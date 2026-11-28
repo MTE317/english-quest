@@ -1,0 +1,224 @@
+[
+  {
+    "timings": [
+      {
+        "name": "drawField",
+        "ms": 2.900000000372529
+      },
+      {
+        "name": "showPanel",
+        "ms": 0.20000000018626451
+      },
+      {
+        "name": "drawField",
+        "ms": 16.699999999720603
+      },
+      {
+        "name": "showPanel",
+        "ms": 3.8999999999068677
+      },
+      {
+        "name": "drawField",
+        "ms": 10.399999999906868
+      },
+      {
+        "name": "showPanel",
+        "ms": 4.599999999627471
+      },
+      {
+        "name": "showQuestion",
+        "ms": 23.700000000186265
+      },
+      {
+        "name": "ask",
+        "ms": 38.60000000009313
+      },
+      {
+        "name": "drawField",
+        "ms": 9.400000000372529
+      },
+      {
+        "name": "showPanel",
+        "ms": 7.100000000093132
+      },
+      {
+        "name": "answer",
+        "ms": 78.60000000009313
+      }
+    ],
+    "frames": [
+      {
+        "name": "ask",
+        "ms": 206.40000000037253
+      },
+      {
+        "name": "answer",
+        "ms": 247
+      }
+    ],
+    "speechEvents": [
+      {
+        "type": "request",
+        "text": "be"
+      },
+      {
+        "type": "error",
+        "error": "synthesis-failed"
+      }
+    ],
+    "voices": [],
+    "history": 0,
+    "overflow": false,
+    "logSize": 40,
+    "errors": [],
+    "openedHistory": 40
+  },
+  {
+    "timings": [
+      {
+        "name": "drawField",
+        "ms": 3.2000000001862645
+      },
+      {
+        "name": "showPanel",
+        "ms": 0.19999999972060323
+      },
+      {
+        "name": "drawField",
+        "ms": 14.899999999906868
+      },
+      {
+        "name": "showPanel",
+        "ms": 5.399999999906868
+      },
+      {
+        "name": "drawField",
+        "ms": 5.100000000093132
+      },
+      {
+        "name": "showPanel",
+        "ms": 4.699999999720603
+      },
+      {
+        "name": "showQuestion",
+        "ms": 14
+      },
+      {
+        "name": "ask",
+        "ms": 24.300000000279397
+      },
+      {
+        "name": "drawField",
+        "ms": 6.599999999627471
+      },
+      {
+        "name": "showPanel",
+        "ms": 4.199999999720603
+      },
+      {
+        "name": "answer",
+        "ms": 48.10000000009313
+      }
+    ],
+    "frames": [
+      {
+        "name": "ask",
+        "ms": 182.79999999981374
+      },
+      {
+        "name": "answer",
+        "ms": 148.6999999997206
+      }
+    ],
+    "speechEvents": [
+      {
+        "type": "request",
+        "text": "be"
+      },
+      {
+        "type": "error",
+        "error": "synthesis-failed"
+      }
+    ],
+    "voices": [],
+    "history": 0,
+    "overflow": false,
+    "logSize": 40,
+    "errors": [],
+    "openedHistory": 40
+  },
+  {
+    "timings": [
+      {
+        "name": "drawField",
+        "ms": 2.7000000001862645
+      },
+      {
+        "name": "showPanel",
+        "ms": 0.09999999962747097
+      },
+      {
+        "name": "drawField",
+        "ms": 10
+      },
+      {
+        "name": "showPanel",
+        "ms": 3.7000000001862645
+      },
+      {
+        "name": "drawField",
+        "ms": 9.299999999813735
+      },
+      {
+        "name": "showPanel",
+        "ms": 7
+      },
+      {
+        "name": "showQuestion",
+        "ms": 24
+      },
+      {
+        "name": "ask",
+        "ms": 38.5
+      },
+      {
+        "name": "drawField",
+        "ms": 8.800000000279397
+      },
+      {
+        "name": "showPanel",
+        "ms": 4.800000000279397
+      },
+      {
+        "name": "answer",
+        "ms": 54.89999999990687
+      }
+    ],
+    "frames": [
+      {
+        "name": "ask",
+        "ms": 168.10000000009313
+      },
+      {
+        "name": "answer",
+        "ms": 157.90000000037253
+      }
+    ],
+    "speechEvents": [
+      {
+        "type": "request",
+        "text": "be"
+      },
+      {
+        "type": "error",
+        "error": "synthesis-failed"
+      }
+    ],
+    "voices": [],
+    "history": 0,
+    "overflow": false,
+    "logSize": 40,
+    "errors": [],
+    "openedHistory": 40
+  }
+]

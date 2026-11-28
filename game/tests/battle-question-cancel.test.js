@@ -7,7 +7,7 @@ import { cancelBattleQuestion } from '../js/battle-question.js';
 const source = readFileSync(new URL('../js/ui/battle-view.js', import.meta.url), 'utf8');
 const cut = (start, end) => source.slice(source.indexOf(start), source.indexOf(end, source.indexOf(start)));
 const uiCode = cut('  function ask(action)', '  function actionLabel(action)')
-  + cut('  function showQuestion()', '  function pronounce(text)');
+  + cut('  function showQuestion()', '  function pronounce(text, options)');
 function harness({ timed = false, review = false } = {}) {
   let clock = 1000, nextTimer = 1, currentPanel;
   const timers = new Map();
@@ -39,7 +39,7 @@ function harness({ timed = false, review = false } = {}) {
     },
     setPending: (battle, action, question) => { battle.pending = { actor: battle.turn.i, action, question }; },
     resolvePending(_data, _game, battle) { calls.resolves++; battle.pending = null; battle.turn = null; },
-    loop() {}, playHits() {}, drawField() {}, actionLabel: action => action.type,
+    loop() {}, playHits() {}, drawField() {}, focusPanel() {}, actionLabel: action => action.type,
     stopSpeech() { calls.stops++; }, speak() {}, pronounce: () => null,
     panel: { isConnected: true, querySelector: () => ({ focus() {} }) },
     showPanel: (title, content, options = {}) => { currentPanel = { title, content, options }; },

@@ -1,0 +1,239 @@
+[
+  {
+    "timings": [
+      {
+        "name": "drawField",
+        "ms": 3
+      },
+      {
+        "name": "showPanel",
+        "ms": 0.2999999998137355
+      },
+      {
+        "name": "drawField",
+        "ms": 12.200000000186265
+      },
+      {
+        "name": "showPanel",
+        "ms": 4.100000000093132
+      },
+      {
+        "name": "drawField",
+        "ms": 10.899999999906868
+      },
+      {
+        "name": "showPanel",
+        "ms": 6
+      },
+      {
+        "name": "showQuestion",
+        "ms": 23.299999999813735
+      },
+      {
+        "name": "ask",
+        "ms": 39.09999999962747
+      },
+      {
+        "name": "drawField",
+        "ms": 4.7000000001862645
+      },
+      {
+        "name": "showPanel",
+        "ms": 3.7999999998137355
+      },
+      {
+        "name": "drawField",
+        "ms": 11.899999999906868
+      },
+      {
+        "name": "showPanel",
+        "ms": 3.400000000372529
+      },
+      {
+        "name": "drawField",
+        "ms": 8.399999999906868
+      },
+      {
+        "name": "showPanel",
+        "ms": 3.1000000000931323
+      },
+      {
+        "name": "showQuestion",
+        "ms": 12.5
+      },
+      {
+        "name": "ask",
+        "ms": 17.199999999720603
+      },
+      {
+        "name": "drawField",
+        "ms": 12.099999999627471
+      },
+      {
+        "name": "showPanel",
+        "ms": 6.7999999998137355
+      },
+      {
+        "name": "answer",
+        "ms": 98.6999999997206
+      }
+    ],
+    "frames": [
+      {
+        "name": "ask",
+        "ms": 196.89999999990687
+      },
+      {
+        "name": "ask",
+        "ms": 33.10000000009313
+      },
+      {
+        "name": "answer",
+        "ms": 259.3000000002794
+      }
+    ],
+    "speechEvents": [
+      {
+        "type": "request",
+        "text": "be"
+      },
+      {
+        "type": "start"
+      },
+      {
+        "type": "request",
+        "text": "be"
+      },
+      {
+        "type": "start"
+      }
+    ],
+    "voices": [
+      {
+        "lang": "en-US",
+        "local": true
+      }
+    ],
+    "history": 0,
+    "overflow": false,
+    "logSize": 40,
+    "errors": [],
+    "direction": "en2ja",
+    "openedHistory": 40
+  },
+  {
+    "timings": [
+      {
+        "name": "drawField",
+        "ms": 2.7000000001862645
+      },
+      {
+        "name": "showPanel",
+        "ms": 0.19999999972060323
+      },
+      {
+        "name": "drawField",
+        "ms": 18.700000000186265
+      },
+      {
+        "name": "showPanel",
+        "ms": 5.800000000279397
+      },
+      {
+        "name": "drawField",
+        "ms": 7.199999999720603
+      },
+      {
+        "name": "showPanel",
+        "ms": 7.5
+      },
+      {
+        "name": "showQuestion",
+        "ms": 17.699999999720603
+      },
+      {
+        "name": "ask",
+        "ms": 21.399999999906868
+      },
+      {
+        "name": "drawField",
+        "ms": 5.5
+      },
+      {
+        "name": "showPanel",
+        "ms": 6.099999999627471
+      },
+      {
+        "name": "drawField",
+        "ms": 1.2999999998137355
+      },
+      {
+        "name": "showPanel",
+        "ms": 0.5
+      },
+      {
+        "name": "drawField",
+        "ms": 1.3999999999068677
+      },
+      {
+        "name": "showPanel",
+        "ms": 0.900000000372529
+      },
+      {
+        "name": "showQuestion",
+        "ms": 2.5
+      },
+      {
+        "name": "ask",
+        "ms": 3.1000000000931323
+      },
+      {
+        "name": "drawField",
+        "ms": 7.5
+      },
+      {
+        "name": "showPanel",
+        "ms": 5.2999999998137355
+      },
+      {
+        "name": "answer",
+        "ms": 63.89999999990687
+      }
+    ],
+    "frames": [
+      {
+        "name": "ask",
+        "ms": 192.40000000037253
+      },
+      {
+        "name": "ask",
+        "ms": 14.600000000093132
+      },
+      {
+        "name": "answer",
+        "ms": 193.60000000009313
+      }
+    ],
+    "speechEvents": [
+      {
+        "type": "request",
+        "text": "be"
+      },
+      {
+        "type": "start"
+      }
+    ],
+    "voices": [
+      {
+        "lang": "en-US",
+        "local": true
+      }
+    ],
+    "history": 0,
+    "overflow": false,
+    "logSize": 40,
+    "errors": [],
+    "direction": "ja2en",
+    "openedHistory": 40
+  }
+]

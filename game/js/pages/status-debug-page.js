@@ -6,9 +6,9 @@ import { LearningStore, loadSettings } from '../storage.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=world-journey-1';
 import { normalizeGame } from '../game-state.js?v=playtest-balance-1';
 import { allowedDungeons } from '../dungeon.js?v=playtest-balance-1';
-import { createBattleView } from '../ui/battle-view.js?v=playtest-balance-1';
+import { createBattleView } from '../ui/battle-view.js?v=battle-audio-perf-1';
 import { createStatusDebugSession } from '../debug-status.js?v=playtest-balance-1';
-import { stopSpeech } from '../speech.js?v=skill-growth-2';
+import { stopSpeech } from '../speech.js?v=battle-audio-perf-1';
 import { setSceneMusic } from '../battle-music.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 

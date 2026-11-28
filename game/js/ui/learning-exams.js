@@ -1,8 +1,8 @@
 // 単語4択と瞬間英作文の二段階試験。分野別の合格記録はLearningStoreに保存する。
-import { runQuiz } from './quiz-runner.js?v=skill-growth-2';
+import { runQuiz } from './quiz-runner.js?v=battle-audio-perf-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { now } from '../storage.js?v=skill-growth-2';
-import { speak, canSpeak, stopSpeech } from '../speech.js?v=skill-growth-2';
+import { speak, canSpeak, stopSpeech } from '../speech.js?v=battle-audio-perf-1';
 import { recordChant } from '../chant.js?v=skill-growth-2';
 import { makePromotionExam, promotionExamState, recordPromotionPart,
   scorePhraseGrades, PHRASE_GRADE_SCORES } from '../promotion.js?v=promotion-exam-1';
