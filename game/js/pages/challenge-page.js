@@ -1,24 +1,24 @@
-import { loadGameData } from '../gamedata.js?v=playtest-balance-1';
+import { loadGameData } from '../gamedata.js?v=total-test-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
-import { LearningStore, now } from '../storage.js?v=skill-growth-2';
-import { GameSession } from '../save.js?v=world-journey-1';
-import { normalizeGame } from '../game-state.js?v=playtest-balance-1';
-import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=enemy-skills-1';
-import { currentRank, returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=playtest-balance-1';
-import { nextRankStatus, checkRankUp } from '../town.js?v=playtest-balance-1';
-import { makeGear, partyCanAct } from '../character.js?v=unique-reroll-1';
+import { LearningStore, now } from '../storage.js?v=total-test-1';
+import { GameSession } from '../save.js?v=total-test-1';
+import { normalizeGame } from '../game-state.js?v=total-test-1';
+import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=total-test-1';
+import { currentRank, returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=total-test-1';
+import { nextRankStatus, checkRankUp } from '../town.js?v=total-test-1';
+import { makeGear, partyCanAct } from '../character.js?v=total-test-1';
 import { rollSet } from '../enchantment-roll.js?v=unique-reroll-1';
 import { arenaReviewWords } from '../study.js?v=skill-growth-2';
-import { runDualPromotionExam } from '../ui/learning-exams.js?v=battle-audio-perf-1';
-import { createBattleView } from '../ui/battle-view.js?v=battle-audio-perf-1';
-import { runQuiz } from '../ui/quiz-runner.js?v=battle-audio-perf-1';
+import { runDualPromotionExam } from '../ui/learning-exams.js?v=total-test-1';
+import { createBattleView } from '../ui/battle-view.js?v=total-test-1';
+import { runQuiz } from '../ui/quiz-runner.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { setSceneMusic } from '../battle-music.js?v=skill-growth-2';
+import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
-import { installGameShell } from '../ui/game-shell.js?v=skill-growth-2';
+import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();

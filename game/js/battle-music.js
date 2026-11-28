@@ -1,5 +1,5 @@
-import { loadSettings } from './storage.js?v=skill-growth-2';
-import './battle-sound.js?v=skill-growth-2';
+import { loadSettings } from './storage.js?v=total-test-1';
+import './battle-sound.js?v=total-test-1';
 
 const tracks = {
   town: 'town-square', tavern: 'guild-tavern', facility: 'town-facility', dungeon: 'dungeon-depths',

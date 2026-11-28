@@ -2,7 +2,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear } from './character.js?v=unique-reroll-1';
+import { makeGear } from './character.js?v=total-test-1';
 import { rollSet } from './enchantment-roll.js?v=unique-reroll-1';
 import { equipmentTier } from './equipment-scaling.js?v=equipment-rarity-1';
 import { splitList } from './csv.js?v=skill-growth-2';

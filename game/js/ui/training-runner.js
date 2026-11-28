@@ -1,10 +1,10 @@
 import { makeQuestion } from '../quiz.js?v=skill-growth-2';
-import { makeTrainingPicker, applyTrainingAnswer, shouldShowChunkHint } from '../training.js?v=advanced-jobs-1';
+import { makeTrainingPicker, applyTrainingAnswer, shouldShowChunkHint } from '../training.js?v=total-test-1';
 import { recordChant } from '../chant.js?v=skill-growth-2';
-import { now } from '../storage.js?v=skill-growth-2';
-import { speak, canSpeak, stopSpeech } from '../speech.js?v=battle-audio-perf-1';
+import { now } from '../storage.js?v=total-test-1';
+import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { awardCompositionSet } from '../workshop-materials.js?v=workshop-materials-1';
+import { awardCompositionSet } from '../workshop-materials.js?v=total-test-1';
 
 const WORD_GRADES = [[1, '×', 'わからない'], [3, '〇', 'わかる'], [4, '◎', '簡単']];
 const REASONS = { due: '期限が来た復習', retry: '苦手問題', new: '新規学習', practice: '練習' };

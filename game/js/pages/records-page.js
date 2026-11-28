@@ -1,15 +1,16 @@
-import { GameSession } from '../save.js?v=world-journey-1';
-import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=skill-growth-2';
+import { GameSession } from '../save.js?v=total-test-1';
+import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=total-test-1';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
-import { learningStatistics } from '../learning-stats.js?v=skill-growth-2';
+import { learningStatistics } from '../learning-stats.js?v=total-test-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { dayToString } from '../srs.js?v=skill-growth-2';
 import { DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { setSceneMusic } from '../battle-music.js?v=skill-growth-2';
+import { setSceneMusic } from '../battle-music.js?v=total-test-1';
+import { SILENT_MODE_HINT } from '../speech.js?v=total-test-1';
 
-import { installGameShell } from '../ui/game-shell.js?v=skill-growth-2';
+import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -37,7 +38,8 @@ async function show() {
     control('出題形式', 'format', [['meaning', '意味の4択'], ['mixed', '意味・空欄・場面を混ぜる'], ['cloze', '空欄を優先'], ['situation', '場面を優先']]),
     el('h2', {}, '音の設定'),
     control('BGM・勝利ファンファーレ', 'music', [['on', 'オン'], ['off', 'オフ']]),
-    control('ボタン・戦闘の効果音', 'effects', [['on', 'オン'], ['off', 'オフ']]));
+    control('ボタン・戦闘の効果音', 'effects', [['on', 'オン'], ['off', 'オフ']]),
+    el('p', { class: 'muted small' }, '英語の読み上げ：', SILENT_MODE_HINT));
   function log() {
     const scheduler = new Scheduler(srs.data);
     const stats = learningStatistics(learningCatalog, store, game, scheduler, scheduler.dayOf(now()));

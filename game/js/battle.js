@@ -11,20 +11,20 @@ import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill 
 //
 // 式・効果の上限は data/balance.json から読む。BATTLE_FORMULAS は旧データ向けの既定値。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { trioItems, trioBlock, trioTargetBlock, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=jobs-31-33-1';
+import { trioItems, trioBlock, trioTargetBlock, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=total-test-1';
 import { natureResources, natureBlock, natureTargetBlock, natureMpSave, natureEvasion, natureIncomingCut,
-  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=jobs-22-24-1';
+  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=total-test-1';
 import { legendaryTarget, legendaryBlock, legendaryTargetBlock, legendaryMpSave, legendaryAttackBonus, legendaryAccuracy,
  legendaryAttackUsed, legendaryIncomingCut, legendaryAfterDamage, legendaryOnCover, legendaryOnHit,
- clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js';
+ clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=total-test-1';
 import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplier,finalIncomingCut,finalBeforeFatal,
- finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js';
+ finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=total-test-1';
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
-  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=jobs-34-36-1';
-import { computeStats, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct } from './character.js?v=unique-reroll-1';
-import { actionSkills, ultimateSkill, memberMods, addMasteryKill, effectiveSkill } from './growth.js?v=unique-reroll-1';
+  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=total-test-1';
+import { computeStats, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct } from './character.js?v=total-test-1';
+import { actionSkills, ultimateSkill, memberMods, addMasteryKill, effectiveSkill } from './growth.js?v=total-test-1';
 import { monsterUnlocks } from './monster-catalog.js?v=inspect-hp-1';
-import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness } from './monster-knowledge.js?v=inspect-hp-1';
+import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness } from './monster-knowledge.js?v=total-test-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
   masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
   masterHealingBonus, masterStatusResist, masterStatusMultiplier, beginMasterAction, startMasterOpportunity, finishMasterOpportunity,
@@ -36,7 +36,7 @@ import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiv
   notePrimaryKill, recordSelfSupport, applySpecialistRules,
   activeMark, preparePursuitAttack, pursuitAccuracy, conditionalTargetCrit, pursuitDefIgnore, pursuitStatusBonus,
   recordPrimaryHits, preparationSnapshot, recordPreparation, applyPursuitJumpRules, isAirborne, landingAction,
-  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=legendary-04-06-1';
+  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=total-test-1';
 
 /** balance.json にまだ式がないもの（sim と同じ） */
 export const BATTLE_FORMULAS = Object.freeze({
@@ -751,8 +751,24 @@ export function actionOptions(data, game, b, i) {
       const id = data.monsters.get(enemy.monsterId)?.materialCommon;
       return [index, enemy.stolen ? 'すでに盗んでいる' : id && data.materials.has(id) ? '' : '盗める通常物資を持っていない'];
     })) : {};
+    // 実行時に対象ごとに確かめる条件は、メニューの段階でも示して押せないようにする（答えた後に失敗させない）。
+    if (s.effect.rules?.release_curse) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((_, index) => [index, ownCurseMark(b, i, index) ? '' : '自分の呪印がない'])));
+    if (['archaeologist_A05', 'archaeologist_A08'].includes(s.id)) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((enemy, index) => [index, enemy.civicMarks?.[i] ? '' : '鑑定印がない'])));
+    const allyTargetReasons = s.id === 'merchant_A03' ? Object.fromEntries(game.party.map((member, index) => [index,
+      index === i ? '自分には渡せない' : member.mp >= maxMp(data, member) ? 'MPが満タン' : ''])) : {};
     const noTarget = Object.keys(targetReasons).length && b.enemies.every((enemy, index) => enemy.hp <= 0 || targetReasons[index]);
-    return { skill: s, reason: skillBlock(data, game, b, i, s) || (noTarget ? '盗める通常物資を持つ敵がいない' : ''), targetReasons, boost: boost ? { mp: boost.mp, bonus: boost.damage } : null,
+    const noAlly = Object.keys(allyTargetReasons).length && game.party.every((member, index) => member.hp <= 0 || b.allies[index].statuses?.petrify || allyTargetReasons[index]);
+    const steal = s.kind === 'utility' && s.effect.rules?.steal;
+    let elements = s.effect.rules?.choose_element ?? s.effect.rules?.choose_mode ?? s.effect.choose_element ?? [];
+    // 今と同じ使い魔の型・皿の味は選べない（選ぶと実行時に失敗する）。
+    if (s.effect.rules?.familiar_mode) elements = elements.filter(mode => mode !== b.allies[i].familiar?.mode);
+    if (s.id === 'cook_A06') elements = elements.filter(taste => taste !== b.allies[i].dish?.taste);
+    // 錬金術師：中和障壁は反応槽にある属性だけ、反応組み替えは先頭と別の属性だけ選べる。
+    if (s.id === 'alchemist_A07') elements = elements.filter(element => (b.allies[i].reagents ?? []).some(x => x.element === element));
+    if (s.id === 'alchemist_A08') elements = elements.filter(element => b.allies[i].reagents?.[0]?.element !== element);
+    const noMode = elements.length === 0 && (s.effect.rules?.choose_element ?? s.effect.rules?.choose_mode ?? s.effect.choose_element ?? []).length > 0;
+    return { skill: s, reason: skillBlock(data, game, b, i, s) || (noTarget ? (steal ? '盗める通常物資を持つ敵がいない' : Object.values(targetReasons).find(Boolean) ?? '選べる敵がいない') : '')
+      || (noAlly ? 'MPを渡せる味方がいない' : '') || (noMode ? '選べる型がない' : ''), targetReasons, allyTargetReasons, boost: boost ? { mp: boost.mp, bonus: boost.damage } : null,
       hpCost: hpPayment(data,game,b,i,s), optionalBlessing: Boolean(s.effect.rules?.optional_blessing && ownedBlessing(b,i)),
       optionalClone: Boolean(s.effect.rules?.optional_clone && cloneCount(b.allies[i])),
       optionalCourage: s.id==='hero_A05' && (b.allies[i].heroCourage??0)>0,
@@ -760,7 +776,7 @@ export function actionOptions(data, game, b, i) {
       itemChoices: trioItems(data, game, s),
       civicItems: civicItems(data, game, s),
       natureChoices: natureResources(b,i,s),
-      elements: s.effect.rules?.choose_element ?? s.effect.rules?.choose_mode ?? s.effect.choose_element ?? [] };
+      elements };
   };
   const skills = knownSkills(data, game.party[i]).map(entry);
   const ultimate = ultimateSkill(data, game.party[i]);

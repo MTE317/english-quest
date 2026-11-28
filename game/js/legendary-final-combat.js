@@ -1,6 +1,6 @@
 // Remaining legendary jobs: battle-only memory, miracles and command resources.
-import {passiveRules,grantMasterEffect,masterShieldRoom} from './job-combat.js';
-import {maxHp,maxMp} from './character.js';
+import {passiveRules,grantMasterEffect,masterShieldRoom} from './job-combat.js?v=total-test-1';
+import {maxHp,maxMp} from './character.js?v=total-test-1';
 
 const rank=(data,m,id)=>passiveRules(data,m).find(x=>x.skill.id===id)?.legendary_final?.level??0;
 const at=(v,l)=>v[Math.min(v.length-1,Math.max(0,l-1))];
@@ -161,9 +161,9 @@ export function runFinal(data,g,b,i,s,target,cm,action,ctx){
      for(const t of party)b.allies[t].overlordMarch={rate:id==='overlord_U01'?.08:at([.05,.07,.09],L),remaining:2,uses:id==='overlord_U01'?2:1,grantedClock:b.actionClock};
    }else if(id==='overlord_A04'){
      a.overlordCover={target};a.masterCover={target:'selected',targetIndex:target,rate:1,cut:at([.10,.15,.20],L),physical_only:false};
-   }else if(id==='overlord_A05')for(const t of party)if(t!==i)ctx.putBuff(t,'str',at([.05,.07,.09],L),2);
+   }else if(id==='overlord_A05'){for(const t of party)if(t!==i)ctx.putBuff(t,'str',at([.05,.07,.09],L),2);}
    else if(id==='overlord_A08'){
-     const extra=action.spendHaki&&(a.overlordHaki??0)>0?1:0;a.overlordHaki-=extra;
+     const extra=action.spendHaki&&(a.overlordHaki??0)>0?1:0;a.overlordHaki=(a.overlordHaki??0)-extra;
      for(const t of party)shield(t,power*(1+extra*.20));
    }else{
      const targets=id==='overlord_A07'?foes:[target];let dealt=false;

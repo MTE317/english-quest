@@ -1,4 +1,4 @@
-import { loadSettings } from './storage.js?v=skill-growth-2';
+import { loadSettings } from './storage.js?v=total-test-1';
 
 let context;
 let resume;

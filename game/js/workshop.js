@@ -1,13 +1,13 @@
 import { roundGold, goldScale } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { makeGear } from './character.js?v=facilities-11-1';
+import { makeGear } from './character.js?v=total-test-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=unique-reroll-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=playtest-balance-1';
-import { currentRank } from './dungeon.js?v=playtest-balance-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=total-test-1';
+import { currentRank } from './dungeon.js?v=total-test-1';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
-import { describeEffect } from './equipment-effects.js?v=unique-reroll-1';
+import { describeEffect } from './equipment-effects.js?v=total-test-1';
 import { equipmentTier } from './equipment-scaling.js?v=equipment-rarity-1';
-import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, stoneFragmentId, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST } from './workshop-materials.js?v=stone-fragments-1';
+import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, stoneFragmentId, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST } from './workshop-materials.js?v=total-test-1';
 
 const facilityFor = () => 'workshop';
 const capFor = (data, game, facility) => data.facilityRanks.find((r) => Number(r.rank) === (game.facilities[facility] ?? 1));

@@ -1,6 +1,6 @@
 // 戦闘と同じ付与率を基準にした、通常時の状態異常のかかりやすさ。
-import { allyStatusChance } from './battle.js?v=enemy-skills-1';
-import { computeStats } from './character.js?v=advanced-jobs-1';
+import { allyStatusChance } from './battle.js?v=total-test-1';
+import { computeStats } from './character.js?v=total-test-1';
 
 export const STATUS_SUSCEPTIBILITY = Object.freeze([
   { symbol: '▲', label: 'かかりやすい', kind: 'weak' },

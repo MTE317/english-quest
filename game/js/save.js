@@ -16,7 +16,7 @@
 // - 戦闘を始めたら setBattle() で保存する。1行動ごとにも setBattle() で保存する
 //   → 負けそうなときに閉じて開き直しても、同じ戦闘の同じところから続く
 // - 全員倒れたら、画面に出す前に wipe() を呼ぶ（その場で保存される）
-import { SAVE_KEY, safeStorage } from './storage.js?v=skill-growth-2';
+import { SAVE_KEY, safeStorage, writeStorage, reportStorageError } from './storage.js?v=total-test-1';
 
 export const SAVE_VERSION = 3;
 const CHANT_BACKUP_KEY = 'englishQuest.chantBackup.v2';
@@ -39,7 +39,8 @@ export class SaveStore {
    * 壊れていたら、中身を BROKEN_KEY に写して残す（上書きで失わないように）
    */
   read() {
-    const raw = this.storage?.getItem(SAVE_KEY);
+    let raw;
+    try { raw = this.storage?.getItem(SAVE_KEY); } catch (e) { reportStorageError('save-read', e); return { status: 'none' }; }
     if (!raw) return { status: 'none' };
     let data;
     try {
@@ -48,14 +49,14 @@ export class SaveStore {
         throw new Error('セーブの形がおかしい');
       }
     } catch (e) {
-      this.storage.setItem(BROKEN_KEY, raw);
+      writeStorage(this.storage, BROKEN_KEY, raw, 'save-broken');
       return { status: 'broken', error: e.message };
     }
     if (data.version > SAVE_VERSION) return { status: 'newer', data };
     while (data.version < SAVE_VERSION) {
       const migrate = MIGRATIONS[data.version];
       if (!migrate) {
-        this.storage.setItem(BROKEN_KEY, raw);
+        writeStorage(this.storage, BROKEN_KEY, raw, 'save-broken');
         return { status: 'broken', error: `版 ${data.version} のセーブを読めない` };
       }
       data = { ...migrate(data), version: data.version + 1 };
@@ -71,14 +72,14 @@ export class SaveStore {
     return { status: 'ok', data };
   }
 
+  /** 容量不足などで書けなくても例外で画面を止めない（失敗時は false）。 */
   write(data) {
     if (!this.storage) return false;
-    this.storage.setItem(SAVE_KEY, JSON.stringify(data));
-    return true;
+    return writeStorage(this.storage, SAVE_KEY, JSON.stringify(data), 'save');
   }
 
   clear() {
-    this.storage?.removeItem(SAVE_KEY);
+    try { this.storage?.removeItem(SAVE_KEY); } catch (e) { reportStorageError('save-clear', e); }
   }
 
   readChantBackup() {
@@ -87,13 +88,13 @@ export class SaveStore {
   }
 
   updateChantBackup(chants) {
-    if (chants) this.storage?.setItem(CHANT_BACKUP_KEY, JSON.stringify(chants));
-    else this.storage?.removeItem(CHANT_BACKUP_KEY);
+    if (chants) writeStorage(this.storage, CHANT_BACKUP_KEY, JSON.stringify(chants), 'chant-backup');
+    else try { this.storage?.removeItem(CHANT_BACKUP_KEY); } catch (e) { reportStorageError('chant-backup', e); }
   }
 
   /** 保存している文字数（容量の目安） */
   byteSize() {
-    return this.storage?.getItem(SAVE_KEY)?.length ?? 0;
+    try { return this.storage?.getItem(SAVE_KEY)?.length ?? 0; } catch { return 0; }
   }
 }
 
