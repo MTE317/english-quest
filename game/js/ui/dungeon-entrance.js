@@ -1,4 +1,4 @@
-import { unlockFootsteps, playDungeonFootstep } from '../dungeon-footsteps.js?v=skill-growth-2';
+import { unlockFootsteps, playDungeonFootstep } from '../dungeon-footsteps.js?v=total-test-1';
 
 let active = null;
 

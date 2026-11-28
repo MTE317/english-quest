@@ -5,3 +5,6 @@ sim/*.json
 !sim/build-catalog.json
 sim/*.txt
 .DS_Store
+
+# 総合テストの出力
+game/verification/total-playtest/out/

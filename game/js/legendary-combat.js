@@ -1,6 +1,6 @@
 // Battle-local state for the first three legendary jobs. All effects are resolved on a real action.
-import { passiveRules, grantMasterEffect } from './job-combat.js';
-import { maxHp, maxMp } from './character.js';
+import { passiveRules, grantMasterEffect } from './job-combat.js?v=total-test-1';
+import { maxHp, maxMp } from './character.js?v=total-test-1';
 
 const rank=(data,m,id)=>passiveRules(data,m).find(x=>x.skill.id===id)?.legendary?.level??0;
 const value=(list,level)=>list[Math.min(level-1,list.length-1)];
@@ -103,7 +103,7 @@ export function runLegendary(data,g,b,i,s,target,cm,action,ctx){
  if(id.startsWith('hero_')){
    if(id==='hero_A02'){a.heroCover={target};a.masterCover={target:'selected',targetIndex:target,rate:1,cut:value([.10,.15,.20],L)+([0,.05,.08,.10][p('P03')]??0),physical_only:false};}
    else if(id==='hero_A03')heal(target,power);
-   else if(id==='hero_A05'){const spent=action.spendCourage&&a.heroCourage>0?1:0;a.heroCourage-=spent;shield(target,power*(1+spent*.2));}
+   else if(id==='hero_A05'){const spent=action.spendCourage&&a.heroCourage>0?1:0;a.heroCourage=(a.heroCourage??0)-spent;shield(target,power*(1+spent*.2));}
    else if(id==='hero_A07'){a.heroCourage--;for(const t of party)heal(t,power);}
    else if(id==='hero_A09'){a.heroCourage-=2;for(const t of party){shield(t,power);b.allies[t].heroGuard=.05;}}
    else if(id==='hero_U01'){const spent=Math.min(3,a.heroCourage??0);a.heroCourage=0;for(const t of all)hit(t,1.55+.2*spent,best(t,['light','slash']),'weapon');for(const t of party){heal(t,.35);shield(t,.40);}}

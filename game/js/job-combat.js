@@ -1,6 +1,6 @@
 // 職業の技能効果。数値は技能マスタ、蓄積は戦闘オブジェクトへ保存する。
-import { effectiveSkill } from './growth.js?v=advanced-jobs-1';
-import { gearDef, maxHp, maxMp } from './character.js?v=advanced-jobs-1';
+import { effectiveSkill } from './growth.js?v=total-test-1';
+import { gearDef, maxHp, maxMp } from './character.js?v=total-test-1';
 
 export const masterTags = (skill) => skill?.effect?.tags ?? [];
 export const weaponSkill = (skill) => Boolean(skill && !skill.isFinal
@@ -381,7 +381,8 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
     const cover = covering.masterCover;
     if(index===actor && covering.masterUltimateCover && (covering.masterUltimateCover.grantedClock!==b.actionClock || !voluntary) && --covering.masterUltimateCover.remaining<=0)delete covering.masterUltimateCover;
     if (!cover || (cover.target === 'selected' ? cover.targetIndex !== actor : index !== actor)) continue;
-    if ((cover.grantedClock !== b.actionClock || !voluntary) && --cover.remaining <= 0) delete covering.masterCover;
+    // 回数を持たない護衛（身代わりの誓い・仁王の構え）は、引き受けた時だけ解除する。
+    if (Number.isFinite(cover.remaining) && (cover.grantedClock !== b.actionClock || !voluntary) && --cover.remaining <= 0) delete covering.masterCover;
   }
   if (a.masterCounter && (a.masterCounter.grantedClock !== b.actionClock || !voluntary) && --a.masterCounter.remaining <= 0) delete a.masterCounter;
   a.lastOpportunityRound = b.round;
@@ -490,14 +491,17 @@ export function advancedTargetBlock(data, game, b, actor, skill, target, action)
   if (rule.move_mark && target === activeMark(game, b, actor)?.target) return '現在の標的と別の敵を選んでください';
   if (skill.kind === 'jump' && !(b.enemies[target]?.hp > 0)) return '生存している敵を選んでください';
   if (skill.effect.tgt === 'selected_enemy' && !(b.enemies[target]?.hp > 0)) return '生存している敵を選んでください';
-  const partyTarget = ['ally_buff','heal','cure'].includes(skill.kind) && skill.effect.tgt!=='self';
+  // 伝説職の味方全体の技能は、画面が対象を選ばせない（target=null）ので単体の対象確認をしない。
+  const declaredTarget = rule.legendary?.target ?? rule.legendary_final?.target;
+  const partyTarget = ['ally_buff','heal','cure'].includes(skill.kind) && skill.effect.tgt!=='self'
+    && (declaredTarget == null || declaredTarget === 'ally');
   if (partyTarget && (!game.party[target] || game.party[target].hp<=0 || b.allies[target].statuses.petrify)) return '生存している対象を選んでください';
   if (rule.move_blessing && (!ownedBlessing(b,actor,action.sourceTarget) || action.sourceTarget===target
     || !game.party[action.sourceTarget]?.hp || b.allies[action.sourceTarget].statuses.petrify)) return '加護の移動元と別の移動先を選んでください';
   if (action.consumeBlessing && rule.optional_blessing && !ownedBlessing(b,actor)) return '消費できる自分の加護がない';
   if (action.consumeClone && rule.optional_clone && !cloneCount(b.allies[actor])) return '消費できる分身がない';
   if (skill.kind==='attack' && !b.enemies.some(enemy=>enemy.hp>0)) return '生存している敵を選んでください';
-  if (skill.kind==='attack' && !['all','random'].includes(skill.effect.tgt) && !(b.enemies[target]?.hp>0)) return '生存している敵を選んでください';
+  if (skill.kind==='attack' && !['all','random'].includes(skill.effect.tgt) && (declaredTarget == null || declaredTarget === 'enemy') && !(b.enemies[target]?.hp>0)) return '生存している敵を選んでください';
   if (action.targets && !rule.orders_party && rule.legendary_final?.target!=='ko_allies' && (!Array.isArray(action.targets) || !action.targets.length || new Set(action.targets).size!==action.targets.length
     || action.targets.length>(skill.effect.target_limit??b.enemies.length) || action.targets.some(i=>!(b.enemies[i]?.hp>0)))) return '異なる生存敵を上限内で選んでください';
   return '';

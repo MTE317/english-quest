@@ -1,7 +1,7 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
-import { describeEffect } from '../equipment-effects.js?v=skill-growth-2';
+import { describeEffect } from '../equipment-effects.js?v=total-test-1';
 
 // 所持品の表示順と選択状態だけを管理し、所持品の保存順は変更しない。
 export function storageView(data, game, state) {

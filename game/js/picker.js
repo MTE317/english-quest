@@ -67,10 +67,13 @@ export class QuestionPicker {
       return { word: this.lex.wordsById.get(id), reason };
     };
 
+    // 保存から再開した出題の状態に、教材の更新でなくなった項目が残っていても出さない。
+    const known = (id) => this.lex.wordsById.has(id);
+    this.retry = this.retry.filter((x) => known(x.id));
     // 1. かすれたルーン（この回でまだ出していないもの）
     while (this.dueQueue.length) {
       const id = this.dueQueue.shift();
-      if (!this.lastAskedAt.has(id)) return pick(id, REASON.DUE);
+      if (!this.lastAskedAt.has(id) && known(id)) return pick(id, REASON.DUE);
     }
     // 2. 間違えた単語のやり直し
     const ri = this.retry.findIndex((x) => x.after <= this.asked);

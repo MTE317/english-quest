@@ -1,33 +1,33 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=playtest-balance-1';
-import { GameSession } from '../save.js?v=world-journey-1';
-import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=playtest-balance-1';
+import { loadGameData } from '../gamedata.js?v=total-test-1';
+import { GameSession } from '../save.js?v=total-test-1';
+import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=total-test-1';
 import {
   computeStats, SLOTS, SLOT_LABEL, STAT_LABEL, canEquip, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
-} from '../character.js?v=recommended-equipment-2';
+} from '../character.js?v=total-test-1';
 import {
   availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
   commonApCost, commonBlock, learnCommon, masteryLevel, isJobMastered, GROWTH_FORMULAS,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
-} from '../growth.js?v=auto-equip-skills-1';
-import { skillMp } from '../battle.js?v=enemy-skills-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=enemy-skills-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=enemy-skills-1';
+} from '../growth.js?v=total-test-1';
+import { skillMp } from '../battle.js?v=total-test-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=total-test-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=total-test-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { describeFixedEffects } from '../equipment-effects.js?v=unique-reroll-1';
+import { describeFixedEffects } from '../equipment-effects.js?v=total-test-1';
 import { describeSkillForUI } from '../skill-effects.js?v=tactical-jobs-1';
 import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=skill-growth-2';
 
-import { setSceneMusic } from '../battle-music.js?v=skill-growth-2';
+import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
-import { installGameShell } from '../ui/game-shell.js?v=skill-growth-2';
+import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
 import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
 import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=skill-growth-2';
-import { skillIcon as renderSkillIcon } from '../ui/skill-icons.js?v=skill-icons-1';
+import { skillIcon as renderSkillIcon } from '../ui/skill-icons.js?v=total-test-1';
 
 const view = document.getElementById('view');
 setSceneMusic('facility');

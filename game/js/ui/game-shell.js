@@ -1,5 +1,7 @@
 import { el } from '../dom.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
+import { installErrorBanner } from './error-banner.js?v=total-test-1';
+import { requestPersistentStorage } from '../storage.js?v=total-test-1';
 
 const destinations = [
   ['town', '町', 'temple', 'index.html'],
@@ -9,6 +11,9 @@ const destinations = [
 ];
 
 export function installGameShell(page, session) {
+  // 例外で画面が止まったように見せず、再読み込みの手段を出す。
+  installErrorBanner();
+  requestPersistentStorage();
   const nav = el('nav', { class: 'travel-nav', 'aria-label': '冒険メニュー' },
     destinations.map(([id, label, mark, href]) => el('a', {
       href, 'aria-current': id === page ? 'page' : null,

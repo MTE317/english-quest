@@ -1,23 +1,23 @@
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
-import { now } from '../storage.js?v=skill-growth-2';
-import { QuestionPicker, REASON_LABEL } from '../picker.js?v=skill-growth-2';
+import { now } from '../storage.js?v=total-test-1';
+import { QuestionPicker, REASON_LABEL } from '../picker.js?v=total-test-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
-import { speak, canSpeak, stopSpeech } from '../speech.js?v=battle-audio-perf-1';
-import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits, enemyIntent, enemyCanAct } from '../battle.js?v=inspect-item-1';
-import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=advanced-jobs-1';
-import { maxHp, maxMp } from '../character.js?v=advanced-jobs-1';
+import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
+import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits, enemyIntent, enemyCanAct } from '../battle.js?v=total-test-1';
+import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=total-test-1';
+import { maxHp, maxMp } from '../character.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { expeditionScene } from './scenery.js?v=skill-growth-2';
-import { monsterKnowledge } from '../monster-knowledge.js?v=fixed-monsters-1';
+import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=inspect-hp-1';
-import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=skill-growth-2';
-import { unlockBattleSound, playBattleHitSound } from '../battle-sound.js?v=skill-growth-2';
+import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';
+import { unlockBattleSound, playBattleHitSound } from '../battle-sound.js?v=total-test-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { ultimateGauge } from './skill-presentation.js?v=skill-growth-2';
-import { skillIcon } from './skill-icons.js?v=skill-icons-1';
+import { skillIcon } from './skill-icons.js?v=total-test-1';
 import { describeSkillEffect, describeSkillForUI } from '../skill-effects.js?v=tactical-jobs-1';
-import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=jobs-19-21-1';
+import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=total-test-1';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
 
 const TARGET_PROMPT = {
@@ -221,15 +221,18 @@ export function allyEffectEntries(data, game, battle, index) {
       + (counter.target != null ? `：対象 ${battle.enemies[counter.target].name}` : '')));
   }
   if (member.hp > 0 && ally.readGuard) special.push(entry(`見切りの間：${data.elements.get(ally.readGuard.element)?.name ?? ally.readGuard.element}の物理攻撃1回を${Math.round(ally.readGuard.rate*100)}%軽減・次の行動開始まで`));
-  for (const cover of [ally.masterCover, ally.masterUltimateCover]) if (cover?.remaining > 0) {
+  // 回数を持たない護衛（身代わりの誓いなど）は、次に引き受けるまで続く。
+  const activeCover = cover => cover && (cover.remaining == null || cover.remaining > 0);
+  const coverDuration = cover => cover.remaining == null ? '（次の1回）' : duration(cover.remaining);
+  for (const cover of [ally.masterCover, ally.masterUltimateCover]) if (activeCover(cover)) {
     const target = cover.target === 'selected' ? game.party[cover.targetIndex]?.name ?? '味方' : '味方全員';
-    special.push(entry(`${target}をかばう${duration(cover.remaining)}`));
+    special.push(entry(`${target}をかばう${coverDuration(cover)}`));
   }
   battle.allies.forEach((other, source) => {
     if (source === index) return;
-    for (const cover of [other.masterCover, other.masterUltimateCover]) if (cover?.remaining > 0
+    for (const cover of [other.masterCover, other.masterUltimateCover]) if (activeCover(cover)
       && game.party[source].hp > 0 && (cover.target === 'all' || cover.targetIndex === index)) {
-      special.push(entry(`${game.party[source].name}がかばう${duration(cover.remaining)}`));
+      special.push(entry(`${game.party[source].name}がかばう${coverDuration(cover)}`));
     }
   });
   return [
@@ -603,15 +606,15 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           listChoice('覇気を残す',`MP ${battleMp(skill)}`,null,()=>chooseBoost({...selected,spendHaki:false})),
           listChoice('覇気を1消費',`MP ${battleMp(skill)}`,'防護量 +20%',()=>chooseBoost({...selected,spendHaki:true}))),
       ],{back});
-      if (!entry.boost) return chooseTarget(selected, 'skill', entry.targetReasons);
+      if (!entry.boost) return chooseTarget(selected, 'skill', { ...entry.targetReasons, ally: entry.allyTargetReasons });
       const baseMp = battleMp(skill);
       const extraMp = entry.boost.mp;
       showPanel(`${skill.name}のMP投入`, [
         el('p', { class: 'battle-notice' }, describeSkillEffect(data, skill)),
         el('div', { class: 'battle-action-list' },
-          listChoice('通常の威力', `MP ${baseMp}`, null, () => chooseTarget(selected, 'skill', entry.targetReasons)),
+          listChoice('通常の威力', `MP ${baseMp}`, null, () => chooseTarget(selected, 'skill', { ...entry.targetReasons, ally: entry.allyTargetReasons })),
           listChoice('追加MPを投入', `MP ${baseMp + extraMp}`, `直接ダメージ +${Math.round(entry.boost.bonus * 100)}%`,
-            () => chooseTarget({ ...selected, boost: true }, 'skill', entry.targetReasons), g.party[b.turn.i].mp < baseMp + extraMp ? 'MPが足りない' : '')),
+            () => chooseTarget({ ...selected, boost: true }, 'skill', { ...entry.targetReasons, ally: entry.allyTargetReasons }), g.party[b.turn.i].mp < baseMp + extraMp ? 'MPが足りない' : '')),
       ], { back });
     };
     const chooseResource = selected => {
@@ -711,6 +714,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       indices = g.party.flatMap((target, index) => target.hp <= 0 && !b.allies[index].statuses?.petrify ? [index] : []);
     } else {
       indices = g.party.flatMap((target, index) => target.hp > 0
+        && !targetReasons.ally?.[index]
         && !(skill?.effect.master && b.allies[index].statuses?.petrify)
         && (!(skill?.effect.rules?.order_front||skill?.effect.rules?.order_speed)||b.queue.some(u=>u.side==='ally'&&u.i===index))
         && !(skill?.effect.rules?.decoy_move && b.allies[b.turn.i].decoy?.target===index)
@@ -762,10 +766,12 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     let question = b.reservedQuestion;
     if (!question) {
       const review = run.questionPool?.length ? run.questionPool : null;
-      const next = review?.length
+      let next = review?.length
         ? { word: lex.wordsById.get(review[(run.challengeQuestions ?? 0) % review.length]), reason: 'practice' }
         : picker.next();
       if (review?.length) run.challengeQuestions = (run.challengeQuestions ?? 0) + 1;
+      // 教材の更新で項目がなくなった・選んだ教材が空の場合も、戦闘を止めずに別の英語を出す。
+      if (!next?.word) next = { word: fallbackWord(), reason: 'practice' };
       const dir = questionDirection(run.direction ?? settings.direction ?? DIRECTION.EN_JA);
       const q = makePracticeQuestion(next.word, lex, { direction: dir, format: run.challenge ? 'meaning' : settings.format ?? 'meaning', familiar: scheduler.isFamiliar(store.get(next.word.id)) });
       question = {
@@ -789,9 +795,20 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     return data.items.get(action.itemId).name;
   }
 
+  function fallbackWord() {
+    const words = [...lex.wordsById.values()];
+    return words[Math.floor(Math.random() * words.length)];
+  }
+
   function showQuestion() {
     const { actor, action, question: q } = b.pending;
     const word = lex.wordsById.get(q.wordId);
+    if (!word) {
+      // 保存された問題の項目が教材から消えていたら、同じ行動のまま問題だけ選び直す。
+      b.pending = null;
+      delete b.reservedQuestion;
+      return ask(action);
+    }
     const isEn = q.direction === DIRECTION.EN_JA;
     const voice = questionSpeech(q);
     const instruction = q.format === 'cloze' ? '空欄に入る英語を選ぶ' : q.format === 'situation' ? '場面に合う英語を選ぶ'

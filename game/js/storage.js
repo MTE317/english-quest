@@ -30,9 +30,54 @@ export function safeStorage(storage) {
   try { return globalThis.localStorage ?? null; } catch { return null; }
 }
 
-/** 旧覚醒の達成日は確認テストの履歴として残す。点数や受験回数は推測しない。 */
+/** 読み込めなかった学習記録の写し（上書きで失わないように残す） */
+export const LEARNING_BROKEN_KEY = `${LEARNING_KEY}.broken`;
+/** 保存に失敗したときに window へ送る出来事。画面は案内を出す（ui/error-banner.js）。 */
+export const STORAGE_ERROR_EVENT = 'englishquest:storage-error';
+
+export function reportStorageError(kind, error) {
+  console.warn('保存に失敗した', kind, error);
+  try {
+    globalThis.dispatchEvent?.(new CustomEvent(STORAGE_ERROR_EVENT, { detail: { kind, message: error?.message ?? String(error) } }));
+  } catch {
+    // 通知できない環境でもゲームは続ける。
+  }
+}
+
+/** 容量不足などで書き込めなくても例外で画面を止めない。成功したら true。 */
+export function writeStorage(storage, key, value, kind = key) {
+  if (!storage) return false;
+  try {
+    storage.setItem(key, value);
+    return true;
+  } catch (error) {
+    reportStorageError(kind, error);
+    return false;
+  }
+}
+
+let persistRequested = false;
+/**
+ * 保存領域を消されにくくするよう、ブラウザに永続化を頼む（Safari・Chrome）。
+ * 許可されない場合も何もしない。Firefoxは確認画面が出るため頼まない。
+ */
+export function requestPersistentStorage(nav = globalThis.navigator) {
+  if (persistRequested) return;
+  persistRequested = true;
+  try {
+    const manager = nav?.storage;
+    if (!manager?.persist || /Firefox\//.test(nav.userAgent ?? '')) return;
+    Promise.resolve(manager.persisted?.() ?? false)
+      .then(done => done || manager.persist())
+      .catch(() => {});
+  } catch {
+    // 対応していないブラウザでは何もしない。
+  }
+}
+
+/** 旧覚醒の達成日は確認テストの履歴として残す。点数や受験回数は推測しない。変えた試験のキーを返す。 */
 function migrateConfirmationHistory(exams, awakened) {
-  let changed = false;
+  const changed = [];
   const ids = new Set([
     ...Object.keys(awakened),
     ...Object.keys(exams).filter((key) => key.startsWith('awakening:')).map((key) => key.slice('awakening:'.length)),
@@ -51,12 +96,18 @@ function migrateConfirmationHistory(exams, awakened) {
       lastPassed: passedDay != null && (lastFailDay == null || passedDay >= lastFailDay),
       legacyImported: true,
     };
-    changed = true;
+    changed.push(key);
   }
   return changed;
 }
 
-/** 学習記録。get / set で1語ずつ扱い、set のたびに保存する。 */
+const emptyPending = () => ({ words: new Set(), daily: new Map(), read: new Set(), awakened: new Set(), exams: new Set() });
+
+/**
+ * 学習記録。get / set で1語ずつ扱い、set のたびに保存する。
+ * 保存のたびに保存領域の最新の記録を読み直し、この画面で変えた分だけを重ねる。
+ * 別のタブや戻る操作で残った古い画面が、新しい記録を古い・空の内容で上書きしないようにするため。
+ */
 export class LearningStore {
   constructor(storage) {
     this.storage = safeStorage(storage);
@@ -66,50 +117,147 @@ export class LearningStore {
     this.read = new Set(); // 資料室で読み解いたルーン
     this.awakened = {}; // 旧版の覚醒履歴。能力・出題条件には使わず、互換のため保存する。
     this.exams = {}; // 試験 → { lastFailDay, passedDay }
+    this.resetAt = 0; // 「学習記録をすべて消す」をした時刻。ほかの画面にも消去を伝える。
+    this.pending = emptyPending(); // まだ保存できていない、この画面での変更
+    this.saveError = null;
     this.load();
   }
-  load() {
+  #clearMemory() {
     this.words.clear();
     this.everLearned = new Set();
     this.daily.clear();
     this.read = new Set();
     this.awakened = {};
     this.exams = {};
-    if (!this.storage) return;
+    this.resetAt = 0;
+  }
+  /** 保存領域の学習記録を読む。壊れていたら写しを残して null。 */
+  #readStored() {
+    if (!this.storage) return null;
+    let raw;
+    try { raw = this.storage.getItem(LEARNING_KEY); } catch (e) { reportStorageError('learning-read', e); return null; }
+    if (!raw) return null;
     try {
-      const raw = this.storage.getItem(LEARNING_KEY);
-      if (!raw) return;
       const obj = JSON.parse(raw);
-      for (const [id, a] of Object.entries(obj.words ?? {})) this.words.set(id, unpack(a));
-      this.everLearned = new Set(obj.everLearned ?? []);
-      for (const [id, rec] of this.words) if (rec.stage === 'learned') this.everLearned.add(id);
-      for (const [day, a] of Object.entries(obj.daily ?? {})) this.daily.set(Number(day), { answered: a[0], correct: a[1] });
-      this.read = new Set(obj.read ?? []);
-      this.awakened = obj.awakened ?? {};
-      this.exams = obj.exams ?? {};
-      if (migrateConfirmationHistory(this.exams, this.awakened)) this.save();
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('学習記録の形がおかしい');
+      return obj;
+    } catch (e) {
+      console.warn('学習記録を読めなかった', e);
+      try {
+        if (!this.storage.getItem(LEARNING_BROKEN_KEY)) writeStorage(this.storage, LEARNING_BROKEN_KEY, raw, 'learning-broken');
+      } catch {}
+      return null;
+    }
+  }
+  #apply(obj) {
+    for (const [id, a] of Object.entries(obj.words ?? {})) if (Array.isArray(a)) this.words.set(id, unpack(a));
+    for (const id of obj.everLearned ?? []) this.everLearned.add(id);
+    for (const [id, rec] of this.words) if (rec.stage === 'learned') this.everLearned.add(id);
+    for (const [day, a] of Object.entries(obj.daily ?? {})) this.daily.set(Number(day), { answered: a[0], correct: a[1] });
+    for (const id of obj.read ?? []) this.read.add(id);
+    Object.assign(this.awakened, obj.awakened ?? {});
+    Object.assign(this.exams, obj.exams ?? {});
+    this.resetAt = Math.max(this.resetAt, Number(obj.resetAt) || 0);
+  }
+  load() {
+    this.#clearMemory();
+    this.pending = emptyPending();
+    try {
+      const obj = this.#readStored();
+      if (obj) this.#apply(obj);
+      const migrated = migrateConfirmationHistory(this.exams, this.awakened);
+      if (migrated.length) {
+        for (const key of migrated) this.pending.exams.add(key);
+        this.save();
+      }
     } catch (e) {
       console.warn('学習記録を読めなかった', e);
     }
   }
-  save() {
-    if (!this.storage) return;
+  /** 他の画面が保存した最新の記録に、この画面の未保存の変更を重ねる。 */
+  #merge(latest) {
+    const latestReset = Number(latest.resetAt) || 0;
+    if (latestReset > this.resetAt) {
+      // 別の画面で学習記録が消された。この画面でまだ保存していない記録だけを残す。
+      const words = [...this.pending.words].map(id => [id, this.words.get(id)]).filter(([, rec]) => rec);
+      const daily = [...this.pending.daily];
+      const read = [...this.pending.read].filter(id => this.read.has(id));
+      const awakened = [...this.pending.awakened].map(id => [id, this.awakened[id]]).filter(([, value]) => value);
+      const exams = [...this.pending.exams].map(key => [key, this.exams[key]]).filter(([, value]) => value);
+      this.#clearMemory();
+      this.#apply(latest);
+      for (const [id, rec] of words) { this.words.set(id, rec); if (rec.stage === 'learned') this.everLearned.add(id); }
+      for (const [day, delta] of daily) {
+        const t = this.daily.get(day) ?? { answered: 0, correct: 0 };
+        this.daily.set(day, { answered: t.answered + delta.answered, correct: t.correct + delta.correct });
+      }
+      for (const id of read) this.read.add(id);
+      for (const [id, value] of awakened) this.awakened[id] = value;
+      for (const [key, value] of exams) this.exams[key] = value;
+      return;
+    }
+    for (const [id, a] of Object.entries(latest.words ?? {})) {
+      if (this.pending.words.has(id) || !Array.isArray(a)) continue;
+      const theirs = unpack(a);
+      const ours = this.words.get(id);
+      if (!ours || (theirs.last ?? 0) >= (ours.last ?? 0)) this.words.set(id, theirs);
+    }
+    for (const id of latest.everLearned ?? []) this.everLearned.add(id);
+    for (const [id, rec] of this.words) if (rec.stage === 'learned') this.everLearned.add(id);
+    const days = new Set([...this.daily.keys(), ...Object.keys(latest.daily ?? {}).map(Number)]);
+    for (const day of days) {
+      const stored = latest.daily?.[day];
+      const delta = this.pending.daily.get(day) ?? { answered: 0, correct: 0 };
+      const mine = this.daily.get(day) ?? { answered: 0, correct: 0 };
+      // 保存済みの合計（他の画面の分を含む）に、この画面の未保存の分を足す。
+      // 保存領域の方が少ない（古い画面が上書きした）場合は、この画面が知っている合計を残す。
+      const answered = Math.max(stored?.[0] ?? 0, mine.answered - delta.answered) + delta.answered;
+      const correct = Math.max(stored?.[1] ?? 0, mine.correct - delta.correct) + delta.correct;
+      this.daily.set(day, { answered, correct });
+    }
+    for (const id of latest.read ?? []) this.read.add(id);
+    for (const [id, value] of Object.entries(latest.awakened ?? {})) if (!this.pending.awakened.has(id)) this.awakened[id] = value;
+    for (const [key, value] of Object.entries(latest.exams ?? {})) if (!this.pending.exams.has(key)) this.exams[key] = value;
+  }
+  #serialize() {
     const words = {};
     for (const [id, rec] of this.words) words[id] = pack(rec);
     const daily = {};
     for (const [day, t] of this.daily) daily[day] = [t.answered, t.correct];
-    this.storage.setItem(LEARNING_KEY, JSON.stringify({
+    return JSON.stringify({
       v: 2, words, everLearned: [...this.everLearned], daily, read: [...this.read], awakened: this.awakened, exams: this.exams,
-    }));
+      ...(this.resetAt ? { resetAt: this.resetAt } : {}),
+    });
+  }
+  /** 保存できたら true。失敗しても変更は覚えておき、次の保存で書き込む。 */
+  save() {
+    if (!this.storage) return false;
+    const latest = this.#readStored();
+    if (latest) this.#merge(latest);
+    if (!writeStorage(this.storage, LEARNING_KEY, this.#serialize(), 'learning')) {
+      this.saveError = new Error('学習記録を保存できませんでした');
+      return false;
+    }
+    this.pending = emptyPending();
+    this.saveError = null;
+    return true;
   }
   get(id) { return this.words.get(id) ?? null; }
-  set(id, rec) { this.words.set(id, rec); if (rec?.stage === 'learned') this.everLearned.add(id); this.save(); }
+  set(id, rec) {
+    this.words.set(id, rec);
+    this.pending.words.add(id);
+    if (rec?.stage === 'learned') this.everLearned.add(id);
+    this.save();
+  }
   /** 1問答えたことを記録する：単語の記録を置きかえ、その日の合計（解いた数・正解数）を足して保存 */
   recordAnswer(id, rec, day, correct) {
     this.words.set(id, rec);
+    this.pending.words.add(id);
     if (rec?.stage === 'learned') this.everLearned.add(id);
     const t = this.daily.get(day) ?? { answered: 0, correct: 0 };
     this.daily.set(day, { answered: t.answered + 1, correct: t.correct + (correct ? 1 : 0) });
+    const delta = this.pending.daily.get(day) ?? { answered: 0, correct: 0 };
+    this.pending.daily.set(day, { answered: delta.answered + 1, correct: delta.correct + (correct ? 1 : 0) });
     this.save();
   }
   /** その日の合計 */
@@ -117,14 +265,15 @@ export class LearningStore {
   entries() { return this.words.entries(); }
   get size() { return this.words.size; }
   /** 保存している文字数（容量の目安） */
-  byteSize() { return this.storage?.getItem(LEARNING_KEY)?.length ?? 0; }
+  byteSize() { try { return this.storage?.getItem(LEARNING_KEY)?.length ?? 0; } catch { return 0; } }
   /** 資料室で読み解いた（予習カードを見た） */
-  markRead(ids) { for (const id of ids) this.read.add(id); this.save(); }
+  markRead(ids) { for (const id of ids) { this.read.add(id); this.pending.read.add(id); } this.save(); }
   isRead(id) { return this.read.has(id) || this.words.has(id); }
   /** @deprecated 旧データを扱う場合だけ使用。新しい確認テストは recordConfirmation で記録する。 */
   setAwakened(stoneId, day) {
     this.awakened[stoneId] = { day };
-    migrateConfirmationHistory(this.exams, this.awakened);
+    this.pending.awakened.add(stoneId);
+    for (const key of migrateConfirmationHistory(this.exams, this.awakened)) this.pending.exams.add(key);
     this.save();
   }
   confirmationResult(stoneId) { return this.exams[`confirmation:${stoneId}`] ?? null; }
@@ -145,21 +294,28 @@ export class LearningStore {
       ...(best ? { bestRate: rate, bestCorrect: correct, bestTotal: total } : {}),
     });
   }
-  setExam(key, value) { this.exams[key] = { ...(this.exams[key] ?? {}), ...value }; this.save(); }
+  setExam(key, value) {
+    this.exams[key] = { ...(this.exams[key] ?? {}), ...value };
+    this.pending.exams.add(key);
+    this.save();
+  }
+  /** すべて消す。消した時刻を残し、ほかの画面の古い記録で復活させない。 */
   clear() {
-    this.words.clear(); this.everLearned.clear(); this.daily.clear(); this.read = new Set(); this.awakened = {}; this.exams = {};
-    this.storage?.removeItem(LEARNING_KEY);
+    this.#clearMemory();
+    this.pending = emptyPending();
+    this.resetAt = Date.now();
+    if (this.storage) writeStorage(this.storage, LEARNING_KEY, this.#serialize(), 'learning');
   }
 }
 
 /** ゲームの進み具合（自動保存）だけを消す。学習記録には触らない。 */
 export function clearProgress(storage) {
-  safeStorage(storage)?.removeItem(SAVE_KEY);
+  try { safeStorage(storage)?.removeItem(SAVE_KEY); } catch (error) { reportStorageError('progress-clear', error); }
 }
 
 // ---- 動作確認用：日付をずらす ----
 export function getDebugDayOffset(storage) {
-  return Number(safeStorage(storage)?.getItem(DEBUG_DAY_OFFSET_KEY) ?? 0) || 0;
+  try { return Number(safeStorage(storage)?.getItem(DEBUG_DAY_OFFSET_KEY) ?? 0) || 0; } catch { return 0; }
 }
 export function setDebugDayOffset(days, storage) {
   const s = safeStorage(storage);
@@ -180,5 +336,5 @@ export function loadSettings(storage) {
 }
 
 export function saveSettings(settings, storage) {
-  safeStorage(storage)?.setItem(SETTINGS_KEY, JSON.stringify(settings));
+  writeStorage(safeStorage(storage), SETTINGS_KEY, JSON.stringify(settings), 'settings');
 }

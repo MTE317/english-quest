@@ -1,22 +1,22 @@
 // 英語学習は訓練場（単語・瞬間英作文・チャンク）と試験の間へ集約する。
-import { loadGameData } from '../gamedata.js?v=playtest-balance-1';
+import { loadGameData } from '../gamedata.js?v=total-test-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
-import { LearningStore, now } from '../storage.js?v=skill-growth-2';
-import { GameSession } from '../save.js?v=world-journey-1';
-import { normalizeGame } from '../game-state.js?v=playtest-balance-1';
-import { nextRankStatus, checkRankUp, promotionMaterialStatus, offerPromotionMaterials } from '../town.js?v=playtest-balance-1';
-import { EXAM_RULES, promotionProgress, promotionExamState } from '../promotion.js?v=promotion-exam-1';
-import { runDualPromotionExam } from '../ui/learning-exams.js?v=battle-audio-perf-1';
-import { learningStatistics } from '../learning-stats.js?v=skill-growth-2';
+import { LearningStore, now } from '../storage.js?v=total-test-1';
+import { GameSession } from '../save.js?v=total-test-1';
+import { normalizeGame } from '../game-state.js?v=total-test-1';
+import { nextRankStatus, checkRankUp, promotionMaterialStatus, offerPromotionMaterials } from '../town.js?v=total-test-1';
+import { EXAM_RULES, promotionProgress, promotionExamState } from '../promotion.js?v=total-test-1';
+import { runDualPromotionExam } from '../ui/learning-exams.js?v=total-test-1';
+import { learningStatistics } from '../learning-stats.js?v=total-test-1';
 import { TRAINING_COUNTS, trainingChunksForSet, trainingWordsForSet,
-  trainingPhrasesForSet, resolveTrainingMode } from '../training.js?v=advanced-jobs-1';
-import { runTrainingSession } from '../ui/training-runner.js?v=battle-audio-perf-1';
-import { availableStoneStages, ENCHANT_POWDER_ID } from '../workshop-materials.js?v=workshop-materials-1';
+  trainingPhrasesForSet, resolveTrainingMode } from '../training.js?v=total-test-1';
+import { runTrainingSession } from '../ui/training-runner.js?v=total-test-1';
+import { availableStoneStages, ENCHANT_POWDER_ID } from '../workshop-materials.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { setSceneMusic } from '../battle-music.js?v=skill-growth-2';
-import { installGameShell } from '../ui/game-shell.js?v=skill-growth-2';
+import { setSceneMusic } from '../battle-music.js?v=total-test-1';
+import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
