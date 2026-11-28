@@ -52,7 +52,11 @@ export function createLootIcons(data, loot, gearName) {
     : el('p', { class: 'victory-empty' }, 'なし');
 }
 
-export function createVictoryView({ data, dungeon, party, result, backpack, totalGold, gearName, actions, primaryActions = [] }) {
+/**
+ * 勝利画面。次の行動（次の戦闘へ・道具を使う・おまかせ回復）は報酬とパーティーの成長の間に置き、
+ * 探索の知らせや地図など補足は最後に置く。
+ */
+export function createVictoryView({ data, dungeon, party, result, backpack, totalGold, gearName, actions, primaryActions = [], extras = [] }) {
   const { loot, growth, floor, battleNumber, battleCount } = result;
 
 
@@ -67,6 +71,7 @@ export function createVictoryView({ data, dungeon, party, result, backpack, tota
         el('div', { class: 'victory-gold' }, el('span', {}, 'ゴールド'), el('strong', {}, `+${loot.gold}`))),
       el('div', { class: 'victory-drops-title' }, 'ドロップ品'),
       createLootIcons(data, loot, gearName)),
+    el('div', { class: 'victory-actions' }, actions),
     el('section', { 'aria-labelledby': 'victory-party-title' },
       el('h3', { id: 'victory-party-title' }, 'パーティーの成長'),
       el('ul', { class: 'victory-party' }, party.map((member, index) =>
@@ -74,6 +79,6 @@ export function createVictoryView({ data, dungeon, party, result, backpack, tota
     el('div', { class: 'victory-expedition' },
       el('span', {}, `バックパック ${backpack}`),
       el('span', {}, `遠征合計 ${totalGold} G`)),
-    el('div', { class: 'victory-actions' }, actions));
+    extras.some(Boolean) ? el('div', { class: 'victory-actions victory-extras' }, extras) : null);
 }
 

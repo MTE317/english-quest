@@ -225,3 +225,17 @@ body:has(.victory-screen) { background: #10171e; }
 .result-item-name { font-size: .78rem; line-height: 1.4; overflow-wrap: anywhere; }
 .result-item-count { color: var(--accent); font-size: .8rem; font-variant-numeric: tabular-nums; }
 .result-icon-tile[data-rarity]:not([data-rarity="common"]) { border-color: #a293db; }
+
+/* 戦闘後の「道具を使う」「おまかせ回復」は横に並べる（勝利画面・遠征中の画面で共通）。 */
+.field-recovery-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+}
+.field-recovery-row button { margin: 0; min-height: 44px; }
+.journey-utilities .field-recovery-row { flex: 1 1 100%; }
+.auto-recovery-help { margin: 0; color: var(--result-dim, inherit); font-size: .74rem; line-height: 1.5; }
+.auto-recovery-result { display: grid; gap: 3px; font-size: .82rem; }
+.auto-recovery-result:focus { outline: none; }
+.auto-recovery-result ol { margin: 4px 0 0; padding-left: 1.4em; }
+.victory-actions .auto-recovery-result { border-color: var(--result-line); background: var(--result-panel); }

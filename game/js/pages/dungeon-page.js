@@ -14,11 +14,12 @@ import {
 import { backpackSlots, backpackUsed, addItem } from '../loot.js?v=total-test-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=total-test-1';
 import { createBattleView } from '../ui/battle-view.js?v=total-test-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=total-test-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=auto-recovery-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=canyon-public-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=auto-recovery-1';
 
 import { expeditionScene } from '../ui/scenery.js?v=skill-growth-2';
 import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
@@ -35,6 +36,7 @@ installGameShell('dungeon', session);
 session.installAutoSave(window);
 let data; let lex; let scheduler; let store; let srs;
 let advancing = false;
+let recoveryReport = null; // 直前の「おまかせ回復」の結果。画面を描き直しても続けて表示する。
 const journeySelection = { stoneId: null, dungeonId: null, lessonId: '00' };
 
 const gearName = (g) => `${data.equipment.get(g.id).name}${g.rarity && g.rarity !== 'common' ? `（${data.rarityTable.find((r) => r.id === g.rarity)?.name ?? '固有'}）` : ''}`;
@@ -229,11 +231,12 @@ function journeyExitActions(run, result) {
         },
       }, el('strong', {}, exit.label), el('span', {}, !exit.known ? '？？？' : exit.to === data.worldRoutes.startStone ? '町へ' : exit.target.name),
       el('small', {}, exit.reason || [exit.known && !exit.target.level ? '到着後、町に帰還' : '', exit.seasonLabel ? `${exit.seasonLabel}のみ` : ''].filter(Boolean).join('・'))))),
-    el('div', { class: 'journey-utilities' }, el('button', { onclick: () => showFieldItems(result) }, '道具を使う'),
+    el('div', { class: 'journey-utilities' }, recoveryButtons(result),
       ...returnItems(data, session.game).map(id => el('button', { onclick: () => {
         if (!confirm(`${data.items.get(id).name}で町に帰りますか？`)) return;
         const pack = summary(run); returnToTown(data, session, id); showReturned(pack);
-      } }, `${data.items.get(id).name}で帰る`)))];
+      } }, `${data.items.get(id).name}で帰る`))),
+    recoveryPanel()];
 }
 
 function debugTools() {
@@ -281,7 +284,43 @@ function explorationNotices(run) {
   }));
 }
 
-function showRun(result = null) {
+// ---------------- 道具を使う・おまかせ回復 ----------------
+function recoveryButtons(result) {
+  return el('div', { class: 'field-recovery-row' },
+    el('button', { type: 'button', onclick: () => showFieldItems(result) }, '道具を使う'),
+    el('button', { type: 'button', class: 'auto-recovery', 'aria-describedby': 'auto-recovery-help',
+      disabled: session.readOnly, onclick: (event) => {
+        // 計算の間も押したことが分かるようにしてから実行する。
+        const button = event.currentTarget;
+        if (button.disabled) return;
+        button.disabled = true;
+        button.textContent = '回復中…';
+        setTimeout(() => runAutoRecovery(result), 30);
+      } }, 'おまかせ回復'));
+}
+
+function recoveryPanel() {
+  const help = el('p', { id: 'auto-recovery-help', class: 'muted small auto-recovery-help' },
+    'おまかせ回復：回復魔法を優先し、足りない分は道具で回復（蘇生→状態異常→HP→MP）。HP・MPには店で今買える道具だけを使います。');
+  if (!recoveryReport) return help;
+  const { steps } = recoveryReport;
+  return el('div', { class: 'panel small auto-recovery-result', role: 'status', tabindex: '-1' },
+    el('strong', {}, 'おまかせ回復の結果'),
+    recoverySummary(recoveryReport).map(line => el('div', {}, line)),
+    steps.length ? el('details', {}, el('summary', {}, `使った順番（${steps.length}回）`),
+      el('ol', {}, steps.map(step => el('li', {}, step.text)))) : null);
+}
+
+function runAutoRecovery(result) {
+  if (!session.run || session.run.battle || session.readOnly) return;
+  let report;
+  session.update(game => { report = autoRecover(data, game); });
+  recoveryReport = report;
+  showRun(result, { recovered: true });
+}
+
+function showRun(result = null, { recovered = false } = {}) {
+  if (!recovered) recoveryReport = null;
   const run = session.run;
   if (!run) return showDeparture();
   if (run.worldArrival) {
@@ -311,7 +350,8 @@ function showRun(result = null) {
     const boss = isBossBattle(data, run);
     actions = [
       el('button', { class: 'primary', onclick: moveToNextBattle }, boss ? '👑 ボスに挑む' : '次の戦闘へ'),
-      el('button', { onclick: () => showFieldItems(result) }, '道具を使う'),
+      recoveryButtons(result),
+      recoveryPanel(),
       ...returnItems(data, g).map((id) => el('button', {
         onclick: () => { if (confirm(`${data.items.get(id).name}で町に帰りますか？`)) { const pack = summary(run); returnToTown(data, session, id); showReturned(pack); } },
       }, `${data.items.get(id).name}で帰る（×${g.items[id]}）`)),
@@ -321,7 +361,8 @@ function showRun(result = null) {
       el('div', { class: 'panel small' }, '帰還ポイントに着いた。ここから町に帰れる。'),
       el('button', { class: 'primary', onclick: moveToNextBattle }, '先へ進む'),
       el('button', { onclick: () => { const pack = summary(run); returnToTown(data, session); showReturned(pack); } }, '町に帰る（拾った物は持ち帰る）'),
-      el('button', { onclick: () => showFieldItems(result) }, '道具を使う'),
+      recoveryButtons(result),
+      recoveryPanel(),
     ];
   } else if (run.state === 'cleared' && run.worldVersion) {
     const [message, choices, ...utilities] = journeyExitActions(run, result);
@@ -333,18 +374,23 @@ function showRun(result = null) {
       el('button', { class: 'primary', onclick: () => { const pack = summary(run); returnToTown(data, session); showReturned(pack); } }, '町に帰る'),
     ];
   }
-  if (run.worldVersion) actions.push(el('details', { class: 'journey-map-toggle' }, el('summary', {}, '探索の地図を見る'),
-    createJourneyMap({ data, game: g, season: run.worldSeason, currentKey: worldNode(data, run.dungeonId).key })));
+  const map = run.worldVersion ? el('details', { class: 'journey-map-toggle' }, el('summary', {}, '探索の地図を見る'),
+    createJourneyMap({ data, game: g, season: run.worldSeason, currentKey: worldNode(data, run.dungeonId).key })) : null;
   const notices = explorationNotices(run);
   if (result?.result === 'win') {
     render(view, createVictoryView({
       data, dungeon: dg, party: g.party, result, backpack,
-      totalGold: run.earned.gold, gearName, primaryActions, actions: [notices, ...actions],
+      totalGold: run.earned.gold, gearName, primaryActions, actions, extras: [notices, map],
     }));
-    view.querySelector('h2').focus({ preventScroll: true });
+    if (!recovered) view.querySelector('h2').focus({ preventScroll: true });
   } else {
     const escaped = result?.result === 'fled' ? el('div', { class: 'panel small' }, '逃げ切った') : null;
-    render(view, head, primaryActions, escaped, notices, partyPanel(), actions);
+    render(view, head, primaryActions, escaped, notices, partyPanel(), actions, map);
+  }
+  if (recovered) {
+    // 押したボタンの近くに結果を出し、画面の先頭へは戻さない。
+    view.querySelector('.auto-recovery-result')?.focus({ preventScroll: true });
+    return;
   }
   window.scrollTo(0, 0);
 }
