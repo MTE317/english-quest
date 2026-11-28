@@ -1,0 +1,105 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+
+let imports = 0;
+async function setup(t, voices = []) {
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  class Utterance extends EventTarget {
+    constructor(text) { super(); this.text = text; }
+    emit(type, error) { const event = new Event(type); event.error = error; this.dispatchEvent(event); }
+  }
+  const synthesis = new EventTarget();
+  synthesis.voices = voices;
+  synthesis.calls = [];
+  synthesis.paused = false;
+  synthesis.getVoices = () => synthesis.voices;
+  synthesis.speak = u => synthesis.calls.push(['speak', u]);
+  synthesis.cancel = () => synthesis.calls.push(['cancel']);
+  synthesis.resume = () => { synthesis.paused = false; synthesis.calls.push(['resume']); };
+  const window = new EventTarget();
+  window.speechSynthesis = synthesis;
+  window.SpeechSynthesisUtterance = Utterance;
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: window });
+  const speech = await import(`../js/speech.js?test=${++imports}`);
+  t.after(() => {
+    speech.stopSpeech();
+    if (previous) Object.defineProperty(globalThis, 'window', previous);
+    else delete globalThis.window;
+  });
+  return { speech, synthesis, window, utterances: () => synthesis.calls.filter(c => c[0] === 'speak').map(c => c[1]) };
+}
+const local = { name: 'English local', voiceURI: 'local', lang: 'en-US', localService: true };
+const remote = { name: 'English network', voiceURI: 'remote', lang: 'en-US', localService: false };
+
+test('通信音声より端末の英語音声を優先し、一時停止状態を解除して再生する', async t => {
+  const h = await setup(t, [remote, { lang: 'ja-JP', localService: true }, local]);
+  h.synthesis.paused = true;
+  let starts = 0;
+  h.speech.speak('hello', { onStart: () => starts++ });
+  assert.deepEqual(h.synthesis.calls.map(c => c[0]), ['resume', 'speak']);
+  const u = h.utterances()[0];
+  assert.equal(u.voice, local);
+  assert.equal(u.volume, 1);
+  u.emit('start'); u.emit('end');
+  assert.equal(starts, 1);
+});
+
+test('音声に失敗したら別の英語音声を1回試し、旧音声の終了イベントは無視する', async t => {
+  const h = await setup(t, [local, remote]);
+  const errors = [];
+  h.speech.speak('test', { onError: e => errors.push(e) });
+  const first = h.utterances()[0];
+  first.emit('error', 'synthesis-failed');
+  assert.equal(h.utterances().length, 2);
+  assert.equal(h.utterances()[1].voice, remote);
+  first.emit('end');
+  h.utterances()[1].emit('error', 'network');
+  assert.deepEqual(errors, ['network']);
+  assert.equal(h.utterances().length, 2);
+});
+
+test('起動時に空だった音声一覧が読み込まれたら、失敗した読み上げを再試行する', async t => {
+  const h = await setup(t);
+  h.speech.speak('ready');
+  h.utterances()[0].emit('error', 'synthesis-failed');
+  h.synthesis.voices = [local];
+  h.synthesis.dispatchEvent(new Event('voiceschanged'));
+  assert.equal(h.utterances().length, 2);
+  assert.equal(h.utterances()[1].voice, local);
+});
+
+test('取り消し・次の問題・ページ離脱後に遅れて到着した音声は再生しない', async t => {
+  const h = await setup(t);
+  h.speech.speak('old');
+  const old = h.utterances()[0];
+  old.emit('error', 'synthesis-failed');
+  h.speech.stopSpeech();
+  h.synthesis.voices = [local];
+  h.synthesis.dispatchEvent(new Event('voiceschanged'));
+  assert.equal(h.utterances().length, 1);
+  h.speech.speak('new');
+  old.emit('error', 'network');
+  assert.equal(h.utterances().length, 2);
+  h.window.dispatchEvent(new Event('pagehide'));
+  assert.equal(h.synthesis.calls.at(-1)[0], 'cancel');
+});
+
+test('自動再生拒否は通知し、再生ボタンから再試行できる', async t => {
+  const h = await setup(t, [local]);
+  const errors = [];
+  h.speech.speak('test', { onError: e => errors.push(e) });
+  h.utterances()[0].emit('error', 'not-allowed');
+  assert.deepEqual(errors, ['not-allowed']);
+  h.speech.speak('test');
+  assert.equal(h.utterances().length, 2);
+});
+
+test('英語音声を利用できない環境でもエラーを通知してゲームを継続できる', async t => {
+  const h = await setup(t);
+  const errors = [];
+  h.synthesis.speak = () => { throw new Error('unavailable'); };
+  h.speech.speak('test', { onError: e => errors.push(e) });
+  delete h.window.speechSynthesis;
+  h.speech.speak('test', { onError: e => errors.push(e) });
+  assert.deepEqual(errors, ['synthesis-failed', 'unavailable']);
+});

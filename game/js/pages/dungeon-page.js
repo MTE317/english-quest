@@ -13,7 +13,7 @@ import {
 } from '../dungeon.js?v=playtest-balance-1';
 import { backpackSlots, backpackUsed, addItem } from '../loot.js?v=fixed-monsters-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=unique-reroll-1';
-import { createBattleView } from '../ui/battle-view.js?v=playtest-balance-1';
+import { createBattleView } from '../ui/battle-view.js?v=battle-audio-perf-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=world-exit-choice-2';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';

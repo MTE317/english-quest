@@ -2,7 +2,7 @@ import { makeQuestion } from '../quiz.js?v=skill-growth-2';
 import { makeTrainingPicker, applyTrainingAnswer, shouldShowChunkHint } from '../training.js?v=advanced-jobs-1';
 import { recordChant } from '../chant.js?v=skill-growth-2';
 import { now } from '../storage.js?v=skill-growth-2';
-import { speak, canSpeak, stopSpeech } from '../speech.js?v=skill-growth-2';
+import { speak, canSpeak, stopSpeech } from '../speech.js?v=battle-audio-perf-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { awardCompositionSet } from '../workshop-materials.js?v=workshop-materials-1';
 

@@ -3,7 +3,7 @@ import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=skill-growth-2';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=skill-growth-2';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
-import { speak, canSpeak, stopSpeech } from '../speech.js?v=skill-growth-2';
+import { speak, canSpeak, stopSpeech } from '../speech.js?v=battle-audio-perf-1';
 import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits, enemyIntent, enemyCanAct } from '../battle.js?v=inspect-item-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=advanced-jobs-1';
 import { maxHp, maxMp } from '../character.js?v=advanced-jobs-1';
@@ -270,7 +270,10 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       el('button', { onclick: () => logDialog.close(), autofocus: true }, '閉じる')));
   logDialog.addEventListener('click', (event) => { if (event.target === logDialog) logDialog.close(); });
   const log = el('button', { class: 'battle-log', 'aria-label': '戦闘ログの履歴を開く',
-    'aria-haspopup': 'dialog', onclick: () => logDialog.showModal() }, latest);
+    'aria-haspopup': 'dialog', onclick: () => {
+      render(history, b.log.map((line) => el('li', {}, line)));
+      logDialog.showModal();
+    } }, latest);
   const panel = el('section', { class: 'battle-controls', 'aria-labelledby': 'battle-controls-title' });
   const encyclopedia = el('dialog', { class: 'battle-encyclopedia', 'aria-labelledby': 'battle-monster-name' });
   encyclopedia.addEventListener('click', (event) => { if (event.target === encyclopedia) encyclopedia.close(); });
@@ -420,10 +423,21 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     encyclopedia.showModal();
   }
 
+  // 同じ表示のカードはDOMを維持し、画像・レイアウトを毎回作り直さない。
+  // 対象選択中のボタンは同じ見た目でもコールバックが変わるので必ず更新する。
+  function renderCards(root, cards) {
+    cards.forEach((card, index) => {
+      const old = root.children[index];
+      if (!old) root.append(card);
+      else if (card.classList.contains('targetable') || !old.isEqualNode(card)) old.replaceWith(card);
+    });
+    while (root.children.length > cards.length) root.lastElementChild.remove();
+  }
+
   function drawField(actor, { kind, indices = [], select } = {}, action = null) {
     if (encyclopedia.open) encyclopedia.close();
     const selectedKind = action ? targetKind(data, action, g.party[actor]) : null;
-    render(enemies, b.enemies.map((enemy, index) => {
+    renderCards(enemies, b.enemies.map((enemy, index) => {
       const targetable = kind === 'enemy' && indices.includes(index);
       const chosen = selectedKind === 'enemy' && action.target === index;
       const visible = monsterBattleVisibility(data,g,enemy);
@@ -440,7 +454,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         class: `battle-enemy${enemy.hp <= 0 ? ' down' : ''}${targetable ? ' targetable' : ''}${chosen ? ' chosen' : ''}`,
         'aria-label': `${label}${intentLabel ? `、${intentLabel}` : ''}、${targetable ? '対象に選ぶ' : '図鑑を開く'}`,
         'aria-haspopup': targetable ? null : 'dialog',
-        onclick: targetable ? () => select(index) : () => inspectEnemy(enemy),
+        onclick: targetable ? () => select(index) : () => inspectEnemy(b.enemies[index]),
       },
         el('span', { class: 'battle-enemy-icon', 'aria-hidden': 'true' }, enemy.icon),
         targetable ? null : el('span', { class: 'battle-inspect', 'aria-hidden': 'true' }, '図鑑'),
@@ -453,7 +467,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         conditions(battleConditionLabels(data, enemy)),
         known.weak.length ? el('span', { class: 'battle-known-weak' }, '弱点 ' + known.weak.join('・')) : null);
     }));
-    render(party, g.party.map((member, index) => {
+    renderCards(party, g.party.map((member, index) => {
       const hp = maxHp(data, member);
       const mp = maxMp(data, member);
       const targetable = (kind === 'ally' || kind === 'ko_ally') && indices.includes(index);
@@ -474,10 +488,22 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           conditions(conditionNames)));
     }));
     render(latest, b.log.slice(-3).map((line) => el('span', { class: 'battle-log-line' }, line)));
-    render(history, b.log.map((line) => el('li', {}, line)));
+  }
+
+  let panelFocusFrame;
+  function focusPanel(node, question = false) {
+    cancelAnimationFrame(panelFocusFrame);
+    panelFocusFrame = requestAnimationFrame(() => {
+      if (!node.isConnected) return;
+      node.focus({ preventScroll: true });
+      if (question && panel.getBoundingClientRect().bottom > window.innerHeight) {
+        panel.scrollIntoView({ block: 'nearest' });
+      }
+    });
   }
 
   function showPanel(title, content, { back, backLabel = '← 戻る', detail, question = false, focus = true } = {}) {
+    cancelAnimationFrame(panelFocusFrame);
     screen.classList.toggle('answering', question);
     partyToggle.setAttribute('aria-expanded', 'false');
     partyToggle.textContent = partyToggleLabel;
@@ -486,10 +512,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       el('div', { class: 'battle-controls-head' }, heading, detail,
         back ? el('button', { class: 'battle-back', onclick: back }, backLabel) : null),
       content);
-    if (focus) heading.focus({ preventScroll: true });
-    if (question && panel.getBoundingClientRect().bottom > window.innerHeight) {
-      panel.scrollIntoView({ block: 'nearest' });
-    }
+    if (focus) focusPanel(heading, question);
   }
 
   function command(icon, label, onclick, detail = null, disabled = false) {
@@ -774,6 +797,16 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const instruction = q.format === 'cloze' ? '空欄に入る英語を選ぶ' : q.format === 'situation' ? '場面に合う英語を選ぶ'
       : isEn ? '日本語の意味を選ぶ' : '英語を選ぶ';
     const title = `${g.party[actor].name}の${actionLabel(action)}`;
+    const speechStatus = el('span', { class: 'battle-speech-status small', role: 'status' });
+    const speechOptions = {
+      onStart: () => { speechStatus.textContent = ''; },
+      onError: error => {
+        if (!speechStatus.isConnected) return;
+        speechStatus.textContent = error === 'not-allowed'
+          ? '🔊を押すと英語音声を再生します。'
+          : '英語音声を再生できませんでした。🔊で再試行できます。端末の英語音声設定も確認してください。';
+      },
+    };
     drawField(actor, {}, action);
 
     let timeout;
@@ -814,28 +847,30 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           el('span', {}, `${word.en} ＝ ${word.ja}`),
           timedOut ? el('span', {}, '時間切れ') : correct ? null : el('span', { class: 'battle-result-choice' }, `選んだ答え　${q.choices[index].text}`)),
         el('div', { class: 'battle-result-actions' },
-          pronounce(voice.answer), el('button', { class: 'battle-next', onclick: loop }, '次へ')),
+          pronounce(voice.answer, speechOptions), el('button', { class: 'battle-next', onclick: loop }, '次へ')),
+        speechStatus,
       ], { focus: false });
-      panel.querySelector('.battle-next').focus();
+      focusPanel(panel.querySelector('.battle-next'));
       playHits(hits);
-      if (!isEn) speak(voice.answer);
+      if (!isEn) speak(voice.answer, speechOptions);
     }
 
     showPanel(title, [
       el('div', { class: 'battle-question' },
         el('div', { class: 'battle-prompt-wrap' }, el('small', {}, instruction),
           el('div', { class: 'battle-prompt', style: 'white-space: pre-line', lang: isEn ? 'en' : 'ja' }, q.prompt)),
-        pronounce(voice.prompt)),
+        pronounce(voice.prompt, speechOptions)),
+      speechStatus,
       el('div', { class: 'battle-answers' }, q.choices.map((choice, index) =>
         el('button', { onclick: () => answer(index), lang: isEn ? 'ja' : 'en' }, el('span', { class: 'choice-letter', 'aria-hidden': 'true' }, String.fromCharCode(65 + index)), el('span', {}, choice.text)))),
     ], { back: cancel, backLabel: '← 取り消し', detail: el('span', { class: `tag ${q.reason}` }, run.timeLimit ? `${run.timeLimit}秒` : REASON_LABEL[q.reason]), question: true });
     if (q.deadline) timeout = setTimeout(() => answer(-1), Math.max(0, q.deadline - Date.now()));
-    if (!q.deadline || Date.now() < q.deadline) speak(voice.prompt);
+    if (!q.deadline || Date.now() < q.deadline) speak(voice.prompt, speechOptions);
   }
 
-  function pronounce(text) {
+  function pronounce(text, options) {
     return text && canSpeak()
-      ? el('button', { class: 'battle-speak', 'aria-label': '英語の発音を聞く', onclick: () => speak(text) }, '🔊')
+      ? el('button', { class: 'battle-speak', 'aria-label': '英語の発音を聞く', onclick: () => speak(text, options) }, '🔊')
       : null;
   }
 

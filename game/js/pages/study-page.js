@@ -8,11 +8,11 @@ import { GameSession } from '../save.js?v=world-journey-1';
 import { normalizeGame } from '../game-state.js?v=playtest-balance-1';
 import { nextRankStatus, checkRankUp, promotionMaterialStatus, offerPromotionMaterials } from '../town.js?v=playtest-balance-1';
 import { EXAM_RULES, promotionProgress, promotionExamState } from '../promotion.js?v=promotion-exam-1';
-import { runDualPromotionExam } from '../ui/learning-exams.js?v=promotion-exam-1';
+import { runDualPromotionExam } from '../ui/learning-exams.js?v=battle-audio-perf-1';
 import { learningStatistics } from '../learning-stats.js?v=skill-growth-2';
 import { TRAINING_COUNTS, trainingChunksForSet, trainingWordsForSet,
   trainingPhrasesForSet, resolveTrainingMode } from '../training.js?v=advanced-jobs-1';
-import { runTrainingSession } from '../ui/training-runner.js?v=workshop-materials-1';
+import { runTrainingSession } from '../ui/training-runner.js?v=battle-audio-perf-1';
 import { availableStoneStages, ENCHANT_POWDER_ID } from '../workshop-materials.js?v=workshop-materials-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=skill-growth-2';
