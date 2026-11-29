@@ -401,6 +401,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const member = g.party[index];
     render(allyDialog, el('div', { class: 'battle-encyclopedia-body' },
       el('h3', { id: 'battle-ally-state-title', tabindex: '-1' }, `${member.name}の状態`),
+      resource('HP', member.hp, maxHp(data, member), 'hp'),
+      resource('MP', member.mp, maxMp(data, member), 'mp'),
       allyEffectEntries(data, g, b, index).map(([title, lines]) => el('section', { class: 'battle-effect-section' },
         el('h4', {}, title),
         lines.length ? el('ul', { class: 'battle-effect-list' }, lines.map(line => el('li', { class: 'battle-effect-row' },
