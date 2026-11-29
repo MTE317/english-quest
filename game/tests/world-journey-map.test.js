@@ -35,3 +35,41 @@ test('通常攻撃のMP回復は最大MPの10%、敵のAPは以前の5倍', () =
   assert.equal(data.monsters.get('slime').baseAp, 5);
   for (const m of data.monsters.values()) if (Number.isSafeInteger(m.baseAp)) assert.equal(m.baseAp % 5, 0, m.id);
 });
+
+test('ワープストーンの欠片：森境の旧道・霧深い林道を踏破すると、始まりのストーンから直接出発できる', async () => {
+  const { worldEntries, gainWarpShard, warpShardEntries } = await import('../js/world-journey.js');
+  const game = createNewGame(data, defaultPartySpecs(data));
+  ensureWorldJourney(data, game);
+  const shardKeys = data.worldRoutes.nodes.filter(n => n.warpShard).map(n => n.key).sort();
+  assert.deepEqual(shardKeys, ['D', 'F']);
+  const start = data.worldRoutes.startStone;
+  assert.ok(!worldEntries(data, game, start).some(n => n.key === 'D'));
+  assert.equal(gainWarpShard(data, game, { dungeonId: worldNode(data, 'A').id }), false, '欠片のない地点では得られない');
+  assert.equal(gainWarpShard(data, game, { dungeonId: worldNode(data, 'D').id }), true);
+  assert.equal(gainWarpShard(data, game, { dungeonId: worldNode(data, 'D').id }), false, '二度目は増えない');
+  assert.deepEqual(warpShardEntries(data, game).map(n => n.key), ['D']);
+  assert.ok(worldEntries(data, game, start).some(n => n.key === 'D'));
+  assert.ok(worldGraph(data, game, 'spring').edges.some(e => e.shard && e.to === 'D'));
+});
+
+test('欠片の地点を踏破すると遠征中に欠片が入り、クリア画面用の印も付く', async () => {
+  const { MemoryStorage } = await import('./helpers.js');
+  const { GameSession } = await import('../js/save.js');
+  const { startRun, startNextBattle, afterBattle } = await import('../js/dungeon.js');
+  // 欠片から出発した遠征で、その地点を踏破する（欠片は一度外してから踏破で得る）
+  const session = new GameSession({ storage: new MemoryStorage() });
+  const game = createNewGame(data, defaultPartySpecs(data));
+  ensureWorldJourney(data, game).shards = ['F'];
+  session.startNew(game);
+  startRun(data, session, { dungeonId: worldNode(data, 'F').id, stoneId: '00', quizState: null, seed: 5 });
+  session.updateRun((run, g) => { g.worldJourney.shards = []; });
+  for (let i = 0; i < worldNode(data, 'F').battles; i++) {
+    startNextBattle(data, session);
+    const b = session.run.battle; b.result = 'win'; for (const e of b.enemies) e.hp = 0;
+    afterBattle(data, session, () => {});
+    if (session.run.state === 'loot') session.updateRun(run => { run.pendingLoot = []; run.state = run.afterLoot ?? 'ready'; });
+  }
+  assert.equal(session.run.state, 'cleared');
+  assert.equal(session.run.warpShardGained, 'F');
+  assert.deepEqual(session.game.worldJourney.shards, ['F']);
+});
