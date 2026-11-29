@@ -175,3 +175,7 @@
 ## モンスターのグラフィック制作資料
 
 地域1の39種の表示名・旧名・モチーフ・外見案は [monster_art_reference.json](monster_art_reference.json)、閲覧用一覧は [制作資料](../docs/monster-art-region1.md)。ゲームの表示名の正本は monsters.csv。制作時は名前ではなく不変の id で画像を対応付ける。
+
+### 素材の区分
+
+`materials.csv` の `kind` は、通常素材 `common`、レア素材 `rare`、季節限定レア素材 `season_rare`、ボス素材 `boss`、工房素材 `workshop`。季節限定の敵の通常ドロップも `common` とし、`season` 列は入手可能な季節の情報として残す。通常素材は `essences.json` の固定対応表に従って変換できる。詳細は `docs/essence-materials.md`。

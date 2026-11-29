@@ -2,7 +2,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 
 export const STACK_SELL_RULES = Object.freeze({
   itemRate: .5,
-  materialRates: Object.freeze({ common: .01, rare: .03, boss: .1 }),
+  materialRates: Object.freeze({ common: .01, rare: .03, season_rare: .03, boss: .1 }),
 });
 
 export function stackSellPrice(data, kind, id) {

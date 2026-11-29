@@ -5,7 +5,7 @@ import { evaluate } from './expr.js?v=skill-growth-2';
 import { makeGear, maxHp, maxMp, gearDef } from './character.js?v=total-test-1';
 import { equipmentTier } from './equipment-scaling.js?v=equipment-rarity-1';
 import { addItem } from './loot.js?v=essence-1';
-import { currentRank, allowedDungeons } from './dungeon.js?v=essence-1';
+import { currentRank, allowedDungeons } from './dungeon.js?v=seasonal-materials-1';
 import { monsterPool } from './encounter.js?v=essence-1';
 import { unlockReportedHuntJobs } from './temple.js?v=skill-growth-2';
 
@@ -107,8 +107,12 @@ function questCandidates(data, game) {
   const definitions = data.quests.filter((q) => ranks.has(q.rank) && data.questTypes.some((t) => t.id === q.type));
   const places = dungeons.map((dungeon) => {
     const available = monsterPool(data, dungeon.id, season);
-    const residents = data.balance.dungeon?.intro_routes?.[dungeon.id]
-      ? available : [...data.monsters.values()].filter((m) => ['normal', 'season'].includes(m.role) && m.dungeons.includes(dungeon.id));
+    const intro = data.balance.dungeon?.intro_routes?.[dungeon.id];
+    // 季節が変わっても地域採集の契約対象を固定し、掲示を引き直さない。
+    const residents = intro
+      ? [...new Set([...intro.formations.flat(), ...Object.values(intro.seasonal ?? {})])]
+        .filter(id => id !== dungeon.bossId).map(id => data.monsters.get(id)).filter(Boolean)
+      : [...data.monsters.values()].filter((m) => ['normal', 'season'].includes(m.role) && m.dungeons.includes(dungeon.id));
     const materialIds = [...new Set(residents.map((m) => m.materialCommon))]
       .filter((id) => data.materials.get(id)?.kind === 'common' && data.materials.get(id)?.rank === dungeon.rank).sort();
     return { dungeon, available, residents, materialIds };
@@ -357,7 +361,7 @@ export function reportQuest(data, game, uid, rng = Math.random) {
     const rareIds = new Set(destinations.flatMap((id) => monsterPool(data, id, season)
       .map((monster) => monster.materialRare)));
     const rares = [...rareIds].map((id) => data.materials.get(id))
-      .filter((m) => m?.kind === 'rare' && m.rank === q.rank);
+      .filter((m) => ['rare', 'season_rare'].includes(m?.kind) && m.rank === q.rank);
     const m = rares[Math.min(rares.length - 1, Math.floor(rng() * rares.length))];
     if (m) { game.storage.materials[m.id] = (game.storage.materials[m.id] ?? 0) + n; lines.push(`${m.name} ×${n}`); }
   }
@@ -580,7 +584,7 @@ export function matchesNeed(data, matId, need) {
   const mat = data.materials.get(matId);
   if (need.id) return Boolean(mat && matId === need.id);
   if (need.exactStage) return Boolean(mat?.kind === 'essence' && mat.essenceStage === need.exactStage);
-  if (!mat || mat.kind === 'essence' || mat.rank < need.minRank || (need.kind && mat.kind !== need.kind)) return false;
+  if (!mat || mat.kind === 'essence' || mat.rank < need.minRank || (need.kind && mat.kind !== need.kind && !(need.kind === 'rare' && mat.kind === 'season_rare'))) return false;
   if (need.element) return mat.element?.split('|').includes(need.element) ?? false;
   if (need.statusGroup) {
     const monster = data.monsters.get(mat.sourceMonster);

@@ -1,9 +1,9 @@
-import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=essence-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=essence-1';
+import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=seasonal-materials-1';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=seasonal-materials-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, canCraft, canBrew, enhance, dismantle, dismantlePowder, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks } from '../workshop.js?v=essence-1';
-import { borrow, repayLoan, loanLimit } from '../town.js?v=essence-1';
+import { craft, brew, canCraft, canBrew, enhance, dismantle, dismantlePowder, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks } from '../workshop.js?v=seasonal-materials-1';
+import { borrow, repayLoan, loanLimit } from '../town.js?v=seasonal-materials-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect } from '../equipment-effects.js?v=total-test-1';
 import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST } from '../workshop-materials.js?v=total-test-1';
@@ -68,7 +68,7 @@ export function workshopView(data, g, act, rng, selection) {
       render(deck, switcher,
         heading('通常素材をエッセンスに変換'),
         el('p', { class: 'small' }, '同じ種類・段階に変わる通常素材を合算し、5個で1個に変換します。無料。端数は素材のまま残ります。'),
-        el('p', { class: 'small muted' }, 'レア・季節・ボス素材は変換しません。エッセンスは調合・制作・付与の方向付けに使います。上位段階への変換はできません。'),
+        el('p', { class: 'small muted' }, '季節限定の敵の通常素材も変換できます。レア・季節限定レア・ボス素材は変換しません。エッセンスは調合・制作・付与の方向付けに使います。上位段階への変換はできません。'),
         el('label', { class: 'small' }, toggle, '受注中の納品・次の昇格に必要な素材を残す'),
         !keepRequired ? el('p', { class: 'small' }, '納品や昇格のための素材も消費します。') : null,
         btn('変換できる分をまとめて変換', () => act(game => convertMaterials(data, game, { keepRequired })), !groups.some(row => row.output)),
@@ -215,7 +215,7 @@ export function workshopView(data, g, act, rng, selection) {
     materialSelect.addEventListener('change', showPreview);
     showPreview();
     return panel('① 全再付与',
-      el('label', {}, '追加エッセンス／季節・ボス素材（任意・1個）', materialSelect),
+      el('label', {}, '追加エッセンス／季節限定レア・ボス素材（任意・1個）', materialSelect),
       preview,
       btn('すべて再抽選する', () => act(game => enchant(data, game, item, materialSelect.value, rng())),
         g.gold < price || (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) < ENCHANT_POWDER_COST));

@@ -39,12 +39,12 @@ test('60種・属性優先・主種族の固定対応を持ち、通常素材だ
   else assert.ok(e.types.includes(data.monsters.get(m.sourceMonster).types[0]),m.id);
  }
 });
-test('異なる素材を合算し、段階は混ぜず、端数・レア・季節・ボスを残す',()=>{
+test('異なる素材を合算し、段階は混ぜず、端数・レア・季節限定レア・ボスを残す',()=>{
  const g=fresh();
  const pairs=Object.entries(data.essences.conversions).filter(([,id])=>id==='essence_beast_dragon_1').slice(0,2).map(([id])=>id);
  const upper=Object.entries(data.essences.conversions).find(([,id])=>id==='essence_beast_dragon_2')[0];
  g.storage.materials={[pairs[0]]:2,[pairs[1]]:4,[upper]:4};
- for(const kind of ['rare','season','boss']){const m=[...data.materials.values()].find(m=>m.kind===kind);if(m)g.storage.materials[m.id]=10;}
+ for(const kind of ['rare','season_rare','boss']){const m=[...data.materials.values()].find(m=>m.kind===kind);if(m)g.storage.materials[m.id]=10;}
  const before=structuredClone(g.storage.materials),gold=g.gold;
  convertMaterials(data,g,{keepRequired:false});
  assert.equal(g.storage.materials.essence_beast_dragon_1,1);
