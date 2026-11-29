@@ -1,4 +1,4 @@
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits } from './world-journey.js?v=playtest-mp-map-ap-1';
+import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard } from './world-journey.js?v=warp-shard-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -13,7 +13,7 @@ import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
 import { makeEncounter, floorRow, planBounty } from './encounter.js?v=alchemy-incense-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=crafted-redesign-1';
 import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=crafted-redesign-1';
-import { advanceDays, calendarOf, countKills, refreshBoard } from './town.js?v=playtest-mp-map-ap-1';
+import { advanceDays, calendarOf, countKills, refreshBoard } from './town.js?v=warp-shard-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { memberMods } from './growth.js?v=crafted-redesign-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=alchemy-incense-1';
@@ -124,6 +124,7 @@ function enterWorldNode(data, game, run, node) {
   run.explorationNotices = [];
   run.worldVisit = (run.worldVisit ?? 0) + 1;
   delete run.bounty;
+  delete run.warpShardGained;
   const map = ensureWorldJourney(data, game);
   if (!map.visited.includes(node.key)) map.visited.push(node.key);
   if (!map.seen.includes(node.key)) map.seen.push(node.key);
@@ -383,6 +384,7 @@ function advance(data, game, run) {
       if (run.worldVersion) {
         run.worldClears[run.dungeonId] = (run.worldClears[run.dungeonId] ?? 0) + 1;
         revealWorldExits(data, game, run);
+        if (gainWarpShard(data, game, run)) run.warpShardGained = worldNode(data, run.dungeonId).key;
       }
     } else {
       if (!run.worldVersion) resolveExploration(data, game, run, row.floor, calendarOf(data, game.day).season?.id, seededRng, receiveLoot);

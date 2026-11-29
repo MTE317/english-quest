@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { worldGraph, worldNode, worldEntries } from '../world-journey.js?v=playtest-mp-map-ap-1';
+import { worldGraph, worldNode, worldEntries, warpShardEntries } from '../world-journey.js?v=warp-shard-1';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -24,7 +24,7 @@ export function createJourneyMap({ data, game, season, currentKey }) {
   svg.append(defs);
   // 同じ行き先の左右出口も記録は別々に保持。図では一本にまとめる。
   const grouped = new Map();
-  for (const edge of graph.edges) {
+  for (const edge of graph.edges.filter(edge => !edge.shard)) {
     const key = `${edge.from}:${edge.to}`;
     const prev = grouped.get(key);
     grouped.set(key, prev ? { ...edge, label: prev.label + '・' + edge.label, passed: prev.passed || edge.passed } : edge);
@@ -49,7 +49,7 @@ export function createJourneyMap({ data, game, season, currentKey }) {
     group.append(svgElement('text', { x: p.x, y: p.y - 4, 'text-anchor': 'middle' }, place.name));
     group.append(svgElement('text', { x: p.x, y: p.y + 16, class: 'journey-sub', 'text-anchor': 'middle' }, place.unknown ? '未踏の地' : stone
       ? reached ? 'ワープ解放済み' : '未到達'
-      : id === currentKey ? '現在地' : reached ? '到達済み' : '未到達'));
+      : id === currentKey ? '現在地' : (graph.map.shards ?? []).includes(id) ? '到達済み・欠片あり' : reached ? '到達済み' : '未到達'));
     svg.append(group);
   }
   const routes = graph.edges.map(edge => el('li', {}, `${point(edge.from)?.name} → ${point(edge.to)?.name}（${edge.label}・${!edge.open ? edge.reason : edge.passed ? '通過済み' : '未通過'}）`));
@@ -62,15 +62,21 @@ export function createJourneyMap({ data, game, season, currentKey }) {
 export function createJourneyDeparture({ data, game, season, selectedStone, selectedDungeon, onStone, onDungeon }) {
   const stones = data.worldRoutes.stones.filter(stone => game.worldJourney.stones.includes(stone.id));
   const entries = worldEntries(data, game, selectedStone);
+  const shardEntries = selectedStone === data.worldRoutes.startStone ? warpShardEntries(data, game) : [];
+  const shardKeys = new Set(shardEntries.map(node => node.key));
+  const destinationButtons = (nodes, label) => el('div', { class: 'atlas-destinations', role: 'group', 'aria-label': label }, nodes.map(node => el('button', {
+    type: 'button', class: 'atlas-destination', 'aria-pressed': String(selectedDungeon === node.id), onclick: () => onDungeon(node.id),
+  }, el('strong', {}, node.name), el('span', {}, `${node.battles}戦`))));
   return el('section', { class: 'journey-departure' },
     el('h2', { class: 'chapter-title' }, 'ワールドマップ'),
     el('div', { class: 'journey-stones', role: 'group', 'aria-label': '出発するワールドストーン' }, stones.map(stone => el('button', {
       type: 'button', 'aria-pressed': String(stone.id === selectedStone), onclick: () => onStone(stone.id),
     }, stone.name))),
     el('p', { class: 'muted' }, selectedStone === data.worldRoutes.startStone ? '町から冒険に出発する。' : `${stones.find(s => s.id === selectedStone)?.name}へワープして出発する。`),
-    entries.length ? el('div', { class: 'atlas-destinations', role: 'group', 'aria-label': '地域の入口' }, entries.map(node => el('button', {
-      type: 'button', class: 'atlas-destination', 'aria-pressed': String(selectedDungeon === node.id), onclick: () => onDungeon(node.id),
-    }, el('strong', {}, node.name), el('span', {}, `${node.battles}戦`))))
+    entries.length ? [destinationButtons(entries.filter(node => !shardKeys.has(node.key)), '地域の入口'),
+      shardEntries.length ? [el('h3', { class: 'journey-shard-heading' }, 'ワープストーンの欠片'),
+        el('p', { class: 'muted small' }, '踏破した場所へ、始まりのワールドストーンから直接出発できる。'),
+        destinationButtons(shardEntries, 'ワープストーンの欠片')] : null]
       : el('p', { class: 'panel', role: 'status' }, 'この地域の続きは準備中です。ワープの解放記録は保存されています。'),
     el('details', {}, el('summary', {}, '探索の地図を見る'), createJourneyMap({ data, game, season })));
 }

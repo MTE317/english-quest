@@ -178,6 +178,7 @@
     {
       "key": "D",
       "id": "world_d",
+      "warpShard": true,
       "name": "森境の旧道",
       "source": "sunlit_forest",
       "level": 4,
@@ -268,6 +269,7 @@
     {
       "key": "F",
       "id": "world_f",
+      "warpShard": true,
       "name": "霧深い林道",
       "source": "misty_marsh",
       "level": 6,

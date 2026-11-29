@@ -80,7 +80,7 @@ export function ensureWorldJourney(data, game) {
     delete game.specialQuest;
   }
   const map = game.worldJourney;
-  for (const key of ['stones', 'seen', 'visited', 'exits', 'paths']) map[key] = [...new Set(map[key] ?? [])];
+  for (const key of ['stones', 'seen', 'visited', 'exits', 'paths', 'shards']) map[key] = [...new Set(map[key] ?? [])];
   if (!map.stones.includes(data.worldRoutes.startStone)) map.stones.push(data.worldRoutes.startStone);
   for (const stone of data.worldRoutes.stones.filter(s => map.stones.includes(s.id))) {
     for (const key of stone.entries) if (!map.seen.includes(key)) map.seen.push(key);
@@ -90,7 +90,25 @@ export function ensureWorldJourney(data, game) {
 
 export function worldEntries(data, game, stoneId = data.worldRoutes?.startStone) {
   if (!game.worldJourney?.stones.includes(stoneId)) return [];
-  return (data.worldRoutes.stones.find(s => s.id === stoneId)?.entries ?? []).map(key => worldNode(data, key)).filter(Boolean);
+  const entries = (data.worldRoutes.stones.find(s => s.id === stoneId)?.entries ?? []).map(key => worldNode(data, key)).filter(Boolean);
+  return stoneId === data.worldRoutes.startStone ? [...entries, ...warpShardEntries(data, game)] : entries;
+}
+
+/** 踏破して手に入れたワープストーンの欠片。始まりのストーンから直接出発できる。 */
+export function warpShardEntries(data, game) {
+  const shards = game.worldJourney?.shards ?? [];
+  return data.worldRoutes.nodes.filter(n => n.warpShard && shards.includes(n.key));
+}
+
+/** 欠片の地点を踏破したら、欠片を手に入れる（地図の記録と一緒に全滅で巻き戻る）。 */
+export function gainWarpShard(data, game, run) {
+  const node = worldNode(data, run.dungeonId);
+  if (!node?.warpShard) return false;
+  const map = ensureWorldJourney(data, game);
+  map.shards ??= [];
+  if (map.shards.includes(node.key)) return false;
+  map.shards.push(node.key);
+  return true;
 }
 
 export function knownWorldDungeons(data, game) {
@@ -128,6 +146,10 @@ export function worldGraph(data, game, season) {
   const edges = [];
   for (const stone of data.worldRoutes.stones.filter(s => map.stones.includes(s.id))) {
     for (const key of stone.entries) edges.push({ id: `${stone.id}:${key}`, from: stone.id, to: key, open: true, passed: map.paths.includes(`${stone.id}:${key}`), label: '入口' });
+  }
+  const start = data.worldRoutes.startStone;
+  for (const node of warpShardEntries(data, game)) {
+    edges.push({ id: `${start}:${node.key}`, from: start, to: node.key, open: true, passed: map.paths.includes(`${start}:${node.key}`), label: 'ワープストーンの欠片', shard: true });
   }
   for (const node of data.worldRoutes.nodes) {
     for (const exit of exitChoices(data, game, { dungeonId: node.id }, season)) {
