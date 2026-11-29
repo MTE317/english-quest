@@ -172,6 +172,42 @@ export function dismantle(data, game, gear) {
   return `装備を分解し、${stage.name}の欠片1個${powder ? `とエンチャント粉${powder}個` : ''}を得た。`;
 }
 
+/** まとめて分解の対象：所持品（装備中は含まない）から★とレアリティで選ぶ。強化済みは指定したときだけ。 */
+export function bulkDismantleTargets(data, game, { stars = [], rarities = [], includeEnhanced = false } = {}) {
+  const starSet = new Set(stars.map(Number)), raritySet = new Set(rarities);
+  return (game.storage?.gear ?? []).filter((gear) => {
+    const def = data.equipment.get(gear.id);
+    if (!def || !starSet.has(Number(def.star ?? 1))) return false;
+    if (!raritySet.has(gear.rarity ?? 'common')) return false;
+    return includeEnhanced || !(gear.enh > 0);
+  });
+}
+
+/** まとめて分解したときに得る素材（欠片の段階ごとの個数と粉の合計） */
+export function bulkDismantleYield(data, gears) {
+  const fragments = {};
+  let powder = 0;
+  for (const gear of gears) {
+    const stage = dismantleFragment(data, gear);
+    fragments[stage.name] = (fragments[stage.name] ?? 0) + 1;
+    powder += dismantlePowder(gear);
+  }
+  return { count: gears.length, fragments, powder };
+}
+
+export function bulkDismantleText({ fragments, powder }) {
+  return [...Object.entries(fragments).map(([name, n]) => `${name}の欠片${n}個`), powder ? `エンチャント粉${powder}個` : null]
+    .filter(Boolean).join('・');
+}
+
+export function dismantleMany(data, game, filter) {
+  const targets = bulkDismantleTargets(data, game, filter);
+  if (!targets.length) throw new Error('条件に合う装備がありません。');
+  const result = bulkDismantleYield(data, targets);
+  for (const gear of targets) dismantle(data, game, gear);
+  return `装備${result.count}個を分解し、${bulkDismantleText(result)}を得た。`;
+}
+
 export function reroll(data, game, gear, stat, rng) {
   const def = data.equipment.get(gear.id);
   if (!def || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');

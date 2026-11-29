@@ -2,7 +2,7 @@ import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } 
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=guild-points-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, canCraft, canBrew, enhance, dismantle, dismantlePowder, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=guild-points-1';
+import { craft, brew, canCraft, canBrew, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=bulk-dismantle-1';
 import { borrow, repayLoan, loanLimit } from '../town.js?v=guild-points-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect } from '../equipment-effects.js?v=total-test-1';
@@ -93,7 +93,7 @@ export function workshopView(data, g, act, rng, selection) {
       ];
       const gear = entries.find(({ item }) => item.uid === selection.gear)?.item ?? entries[0]?.item;
       selection.gear = gear?.uid;
-      render(deck, switcher, iconCatalog(entries.map(({ item, location }) => {
+      render(deck, switcher, bulkDismantlePanel(), iconCatalog(entries.map(({ item, location }) => {
         const def = data.equipment.get(item.id);
         const rarity = item.rarity === 'unique' ? 'ユニーク'
           : data.rarityTable.find(r => r.id === item.rarity)?.name ?? 'コモン';
@@ -163,6 +163,49 @@ export function workshopView(data, g, act, rng, selection) {
           `${data.economy.get(selectedDef.star).craft_gold} G・${genericCraftNeed(data, selectedDef.star).text} ${genericCraftNeed(data, selectedDef.star).count}個`),
         btn('制作する', () => act(game => craft(data, game, selectedDef, rng())), !canMake),
       ] : [], 'この条件で作れる装備はありません。施設ランクか絞り込みを確認してください。'));
+  }
+
+  function bulkDismantlePanel() {
+    const stock = g.storage.gear;
+    if (!stock.length) return null;
+    const starOf = (item) => Number(data.equipment.get(item.id)?.star ?? 1);
+    const stars = [...new Set(stock.map(starOf))].sort((a, b) => a - b);
+    const rarityOrder = [...data.rarityTable.map(r => r.id), 'unique'];
+    const rarityName = (id) => id === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === id)?.name ?? id;
+    const rarities = [...new Set(stock.map(item => item.rarity ?? 'common'))]
+      .sort((a, b) => rarityOrder.indexOf(a) - rarityOrder.indexOf(b));
+    const filter = {
+      stars: (selection.bulkStars ?? []).filter(star => stars.includes(star)),
+      rarities: (selection.bulkRarities ?? []).filter(id => rarities.includes(id)),
+      includeEnhanced: Boolean(selection.bulkEnhanced),
+    };
+    const targets = bulkDismantleTargets(data, g, filter);
+    const result = bulkDismantleYield(data, targets);
+    const toggle = (key, value) => {
+      const list = new Set(selection[key] ?? []);
+      list.has(value) ? list.delete(value) : list.add(value);
+      selection[key] = [...list]; redraw();
+    };
+    const chip = (label, checked, onchange) => el('label', { class: 'bulk-chip' },
+      el('input', { type: 'checkbox', checked, onchange }), label);
+    const skippedEnhanced = filter.includeEnhanced ? 0
+      : bulkDismantleTargets(data, g, { ...filter, includeEnhanced: true }).length - targets.length;
+    const details = el('details', { class: 'panel small bulk-dismantle', open: Boolean(selection.bulkOpen),
+      ontoggle: (e) => { selection.bulkOpen = e.target.open; } },
+      el('summary', {}, 'まとめて分解'),
+      el('p', { class: 'muted' }, '所持品の装備から★とレアリティを選んで、まとめて分解します。装備中のものは対象外です。'),
+      el('fieldset', { class: 'bulk-group' }, el('legend', {}, '★'),
+        stars.map(star => chip(`★${star}`, filter.stars.includes(star), () => toggle('bulkStars', star)))),
+      el('fieldset', { class: 'bulk-group' }, el('legend', {}, 'レアリティ'),
+        rarities.map(id => chip(rarityName(id), filter.rarities.includes(id), () => toggle('bulkRarities', id)))),
+      chip('強化済み（+1以上）も含める', filter.includeEnhanced, (e) => { selection.bulkEnhanced = e.target.checked; redraw(); }),
+      el('p', {}, targets.length ? `対象 ${targets.length}個 → ${bulkDismantleText(result)}` : '★とレアリティを選ぶと対象が表示されます。'),
+      skippedEnhanced > 0 ? el('p', { class: 'muted' }, `強化済みの${skippedEnhanced}個は除いています。`) : null,
+      btn(`${targets.length}個をまとめて分解`, () => {
+        if (confirm(`装備${targets.length}個を分解しますか？ ${bulkDismantleText(result)}を得ます。元には戻せません。`))
+          act((game) => dismantleMany(data, game, filter));
+      }, !targets.length));
+    return details;
   }
 
   function gearOptions(item) {

@@ -11,7 +11,7 @@ import {
 import { maxHp, maxMp, gearDef } from '../character.js?v=playtest-bag-equip-1';
 import { availableJobs, changeJob } from '../growth.js?v=playtest-bag-equip-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=guild-points-1';
+import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=bulk-dismantle-1';
 import { itemShopView, gearShopView } from '../ui/town-shops.js?v=guild-points-1';
 import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
