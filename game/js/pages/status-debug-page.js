@@ -3,11 +3,11 @@ import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, loadSettings } from '../storage.js?v=total-test-1';
-import { GameSession } from '../save.js?v=total-test-1';
+import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { normalizeGame } from '../game-state.js?v=crafted-redesign-1';
 import { allowedDungeons } from '../dungeon.js?v=alchemy-incense-1';
-import { createBattleView } from '../ui/battle-view.js?v=alchemy-incense-1';
-import { createStatusDebugSession } from '../debug-status.js?v=alchemy-incense-1';
+import { createBattleView } from '../ui/battle-view.js?v=battle-checkpoints-1';
+import { createStatusDebugSession } from '../debug-status.js?v=battle-checkpoints-1';
 import { stopSpeech } from '../speech.js?v=total-test-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -84,5 +84,6 @@ const view = document.getElementById('view');
     console.error(error);
   }
 })();
+
 
 

@@ -56,7 +56,8 @@ python3 -m http.server 8000
 | `loot.js` | 報酬（お金・素材・装備のレアリティとランダム効果・固有装備）とバックパック |
 | `ui/battle-view.js` | 戦闘の画面（コマンド・対象・問題） |
 | `encounter.js` | ダンジョンと階から出てくる敵を決める（ボス戦を含む） |
-| `save.js` | ゲームの進み具合の自動保存（1つだけ・上書き）。出発前の写しと戦闘中の進行を保存し、全滅時に町での状態を即時保存 |
+| `save.js` | ゲームの進み具合の自動保存（1つだけ・上書き）。戦闘開始時と終了確定時に保存し、全滅時に町での状態を即時保存 |
+
 | `picker.js` | 出題する単語を選ぶ（復習優先 → 間違えた単語 → 新しい単語 → 練習） |
 | `quiz.js` | 4択の問題を作る（英→日・日→英、誤答の選び方） |
 | `speech.js` | 英語の読み上げ（Web Speech API） |
@@ -123,3 +124,8 @@ node --test tests/*.test.js  # recipes.test.js（171件・制作・戦闘の回�
 対応するキーは `jobsAdvanced`、`jobUnlocks`、`jobWeaponApt`、`jobArmorApt`、
 `skills`、`jobMastery`、`monsters`、`materials`、`dungeons`、`dungeonFloors`、
 `dropTables`、`uniques`。出題教材は `rune_stones.csv` と `lexicon.csv` で追加する。
+
+
+## 戦闘中の保存
+
+戦闘中の出題・回答・取り消しではゲームを保存しない。途中で閉じたり別アプリへ切り替えたりした場合も、再読み込み後は戦闘開始時のHP・MP・道具・敵・出題進行から再開する。学習記録は別途、回答ごとに保存する。勝利・逃走・全滅が確定した時点では結果を保存する。旧版で保存済みの戦闘途中データは、その保存地点から再開し、その後は新しい保存方式を適用する。

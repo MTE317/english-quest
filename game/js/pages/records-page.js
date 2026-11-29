@@ -1,4 +1,4 @@
-import { GameSession } from '../save.js?v=total-test-1';
+import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=total-test-1';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { learningStatistics } from '../learning-stats.js?v=total-test-1';
@@ -101,4 +101,5 @@ async function show() {
 
 setSceneMusic('facility');
 show().catch((error) => render(view, el('p', { class: 'error' }, error.message)));
+
 

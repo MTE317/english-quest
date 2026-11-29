@@ -2,7 +2,7 @@
 //
 // 決まりごと（docs/checklist.md 4章）
 // - 自動保存は1つ。戦闘が1つ終わるたびに保存し、ダンジョンの途中で閉じても再開できる
-// - 読み込み直して全滅をなかったことにはできない
+// - 戦闘途中で閉じた場合は、その戦闘の開始時点から再開する
 // - 全滅時は戦利品を失い、死亡・石化と育成・図鑑・学習の記録を維持して町に帰る
 //
 // 中身
@@ -10,11 +10,11 @@
 //   game … 町にいるときの進み具合（お金・日数・パーティ・持ち物など。中身は次の段階から足していく）
 //   run  … ダンジョンの中にいるときだけある。{ dungeonId, stoneId, floor, battlesDone, snapshot, battle, ... }
 //          snapshot は出発時の所持品や依頼進捗などの復元元
-//          battle は戦っている途中の戦闘の状態（読み込み直すと同じ戦闘の続きから始まる）
+//          battle は戦闘開始時点、または終了が確定した戦闘の状態
 //
 // 全滅をなかったことにさせないための約束（戦闘を作るときに守る）
-// - 戦闘を始めたら setBattle() で保存する。1行動ごとにも setBattle() で保存する
-//   → 負けそうなときに閉じて開き直しても、同じ戦闘の同じところから続く
+// - 戦闘開始時に setBattle() で保存する。行動・出題・回答中はメモリ上だけで更新する
+// - 終了が確定したら保存する。学習記録は別系統で回答ごとに保存する
 // - 全員倒れたら、画面に出す前に wipe() を呼ぶ（その場で保存される）
 import { SAVE_KEY, safeStorage, writeStorage, reportStorageError } from './storage.js?v=total-test-1';
 
@@ -134,6 +134,12 @@ export class GameSession {
 
   /** いまの状態を保存する（いつも上書き） */
   save() {
+    // pagehide・visibilitychange・画面初期化から呼ばれても開始時の保存を維持する。
+    if (this.inBattle && !this.run.battle.result) return false;
+    return this.#persist();
+  }
+
+  #persist() {
     if (!this.state || this.readOnly) return false;
     this.state.savedAt = this.now();
     return this.store.write(this.state);
@@ -182,11 +188,13 @@ export class GameSession {
     this.save();
   }
 
-  /** 戦闘を始めたとき・1行動ごと：戦闘の状態を保存する */
+  /** 戦闘開始時は保存。進行中の差し替えはメモリのみ、終了結果は保存する。 */
   setBattle(battle) {
     this.#needRun();
+    const starting = !this.inBattle;
     this.state.run.battle = clone(battle);
-    this.save();
+    if (starting) this.#persist();
+    else this.save();
   }
 
   /**
@@ -295,5 +303,6 @@ export class GameSession {
     if (!this.state.run) throw new Error('ダンジョンの中ではない');
   }
 }
+
 
 
