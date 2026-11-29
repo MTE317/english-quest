@@ -1,21 +1,19 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=warp-shard-1';
+import { loadGameData } from '../gamedata.js?v=playtest-bag-equip-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
-import { normalizeGame } from '../game-state.js?v=warp-shard-1';
-import { currentRank, seededRng } from '../dungeon.js?v=warp-shard-1';
+import { normalizeGame } from '../game-state.js?v=playtest-bag-equip-1';
+import { currentRank, seededRng } from '../dungeon.js?v=playtest-bag-equip-1';
 import {
   calendarOf, fillBoard, boardSize, QUEST_ACCEPT_LIMIT, acceptQuest, canAcceptQuest, abandonQuest, canReport, reportQuest, questText, questProgress, questDestination, questRewardGold, questRankPoints, questDepositTotal, questAbandonRefund, nextRankStatus, stayInn, revive, reviveCost, checkRankUp,
-  canExpandBackpack, expandBackpack, feeTier,
-  nextBackpackTier,
-} from '../town.js?v=warp-shard-1';
-import { backpackSlots } from '../loot.js?v=crafted-redesign-1';
-import { maxHp, maxMp, gearDef } from '../character.js?v=crafted-redesign-1';
-import { availableJobs, changeJob } from '../growth.js?v=crafted-redesign-1';
-import { explorationStories, acceptExplorationStory, reportExplorationStory } from '../exploration-story.js?v=warp-shard-1';
+  feeTier,
+} from '../town.js?v=playtest-bag-equip-1';
+import { maxHp, maxMp, gearDef } from '../character.js?v=playtest-bag-equip-1';
+import { availableJobs, changeJob } from '../growth.js?v=playtest-bag-equip-1';
+import { explorationStories, acceptExplorationStory, reportExplorationStory } from '../exploration-story.js?v=playtest-bag-equip-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=warp-shard-1';
-import { itemShopView, gearShopView } from '../ui/town-shops.js?v=warp-shard-1';
+import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=playtest-bag-equip-1';
+import { itemShopView, gearShopView } from '../ui/town-shops.js?v=playtest-bag-equip-1';
 import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
 import { storageView } from '../ui/storage-view.js?v=total-test-1';
@@ -292,17 +290,7 @@ function inn() {
 
 function items() {
   const g = session.game;
-  const exp = canExpandBackpack(data, g);
-  const nt = nextBackpackTier(data, g);
-  return [
-    itemShopView(data, g, itemShopSelection, act),
-    el('h2', {}, 'バックパックを広げる'),
-    el('div', { class: 'panel small' },
-      el('div', {}, `今：${backpackSlots(data, g)}枠`),
-      nt ? el('div', {}, `次：${nt.slots}枠（お金 ${nt.gold}${nt.materials ? `・${nt.materials}` : ''}）`) : el('div', {}, '最大'),
-      nt && !exp.ok ? el('div', { class: 'error' }, exp.reasons.join('・')) : null,
-      nt ? el('button', { disabled: !exp.ok, onclick: () => act((gg) => `バックパックが${expandBackpack(data, gg)}枠になった`) }, '広げる') : null),
-  ];
+  return [itemShopView(data, g, itemShopSelection, act)];
 }
 
 function gearShop() {

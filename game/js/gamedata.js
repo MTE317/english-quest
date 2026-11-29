@@ -1,5 +1,5 @@
-import { installEssenceData } from './essences.js?v=warp-shard-1';
-import { installWorldData } from './world-journey.js?v=warp-shard-1';
+import { installEssenceData } from './essences.js?v=playtest-bag-equip-1';
+import { installWorldData } from './world-journey.js?v=playtest-bag-equip-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 import { parseMonsterRewards } from './monster-rewards.js?v=fixed-monsters-1';

@@ -3,7 +3,7 @@
 // シミュレーター（sim/core.py）と同じ式を下の SIM_FORMULAS に置いて使う。docs/requests.md で balance.json への追加を依頼済み。
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v=crafted-redesign-1';
-import { memberMods, masteryMul, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=crafted-redesign-1';
+import { memberMods, masteryMul, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=playtest-bag-equip-1';
 
 export const STATS = ['hp', 'mp', 'str', 'mag', 'def', 'res', 'spd', 'luk'];
 export const STAT_LABEL = { hp: 'HP', mp: 'MP', str: 'STR', mag: 'MAG', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK' };
@@ -330,7 +330,24 @@ function recommendationScore(data, member, profile) {
     + st.mp * (profile.magic ? 0.12 : 0.04) + st.spd * 0.5 + st.luk * 0.1
     + st.evasion * 30 + st.statusResist * 15
     + (rate('PHYS_CUT') + rate('MAGIC_CUT')) * (profile.tank ? 60 : 30)
-    + rate('MP_SAVE') * (profile.magic ? 20 : 10);
+    + rate('MP_SAVE') * (profile.magic ? 20 : 10)
+    + otherEffectTotal(member) * OTHER_EFFECT_WEIGHT;
+}
+
+// 上の評価式に入っていない追加効果・エンチャント（弱点ダメージ・状態異常付与・特効など）は、
+// 種類を見ずに数値の合計で比べる。ビルドを細かく組むときはプレイヤーが自分で選ぶ前提の目安。
+const SCORED_EFFECTS = new Set(['STR', 'MAG', 'DEF', 'RES', 'HP', 'MP', 'SPD', 'LUK', 'CRT', 'EVA', 'STATUS_RES',
+  'CRIT_DMG', 'DEF_PIERCE', 'EXTRA_HIT', 'HEAL_POWER', 'PHYS_CUT', 'MAGIC_CUT', 'MP_SAVE']);
+const OTHER_EFFECT_WEIGHT = 0.3;
+function otherEffectTotal(member) {
+  let total = 0;
+  for (const gear of Object.values(member.equip ?? {})) {
+    if (!gear) continue;
+    for (const [key, value] of Object.entries(gearEffects(gear))) {
+      if (!SCORED_EFFECTS.has(key.split(':')[0]) && Number.isFinite(value)) total += Math.max(0, value);
+    }
+  }
+  return total;
 }
 
 /** 現在装備と所持品から選ぶ。他メンバーの装備・固定枠・使用可能な技能を保護する。 */

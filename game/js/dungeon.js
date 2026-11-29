@@ -1,4 +1,4 @@
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard } from './world-journey.js?v=warp-shard-1';
+import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard } from './world-journey.js?v=playtest-bag-equip-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -8,15 +8,15 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=alchemy-incense-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=playtest-bag-equip-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
-import { makeEncounter, floorRow, planBounty } from './encounter.js?v=alchemy-incense-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=crafted-redesign-1';
-import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=crafted-redesign-1';
-import { advanceDays, calendarOf, countKills, refreshBoard } from './town.js?v=warp-shard-1';
+import { makeEncounter, floorRow, planBounty } from './encounter.js?v=playtest-bag-equip-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=playtest-bag-equip-1';
+import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=playtest-bag-equip-1';
+import { advanceDays, calendarOf, countKills, refreshBoard } from './town.js?v=playtest-bag-equip-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
-import { memberMods } from './growth.js?v=crafted-redesign-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=alchemy-incense-1';
+import { memberMods } from './growth.js?v=playtest-bag-equip-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=playtest-bag-equip-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
@@ -394,6 +394,16 @@ function advance(data, game, run) {
     }
   } else run.state = 'ready';
   if (run.pendingLoot.length) { run.afterLoot = run.state; run.state = 'loot'; }
+}
+
+/** 枠があった頃のセーブで、入りきらずに保留していた物をすべて持ち物に入れる。 */
+export function flushPendingLoot(data, session) {
+  if (session.run?.state !== 'loot' && !session.run?.pendingLoot?.length) return;
+  session.updateRun((run, game) => {
+    addToBackpack(data, game, run.backpack, run.pendingLoot ?? []);
+    run.pendingLoot = [];
+    if (run.state === 'loot') { run.state = run.afterLoot ?? 'ready'; delete run.afterLoot; }
+  });
 }
 
 /** 入りきらなかったものを1つ片付ける：drop を捨てて入れる / drop が null ならあきらめる */

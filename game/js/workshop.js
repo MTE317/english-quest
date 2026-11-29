@@ -1,10 +1,10 @@
-import { genericCraftNeed, essenceWeight } from './essences.js?v=warp-shard-1';
+import { genericCraftNeed, essenceWeight } from './essences.js?v=playtest-bag-equip-1';
 import { roundGold, goldScale } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { makeGear } from './character.js?v=crafted-redesign-1';
+import { makeGear } from './character.js?v=playtest-bag-equip-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=crafted-redesign-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=warp-shard-1';
-import { currentRank } from './dungeon.js?v=warp-shard-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=playtest-bag-equip-1';
+import { currentRank } from './dungeon.js?v=playtest-bag-equip-1';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
 import { describeEffect } from './equipment-effects.js?v=total-test-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
@@ -83,7 +83,6 @@ export function facilityUnlocks(data, id, rank) {
   }
   if (id === 'item_shop') return [
     ...[...data.items.values()].filter(it => it.source === '店' && it.price > 0 && it.shopRank === rank).map(it => it.name),
-    ...data.backpackTiers.filter(t => t.shopRank === rank).map(t => `バックパック${t.slots}枠への拡張資格`),
   ];
   if (id === 'alchemy') return data.alchemyRecipes.filter(r => Number(r.workshop_rank) === rank)
     .map(r => data.items.get(r.result)?.name ?? r.result);

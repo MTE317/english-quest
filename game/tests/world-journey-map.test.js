@@ -41,7 +41,7 @@ test('ワープストーンの欠片：森境の旧道・霧深い林道を踏�
   const game = createNewGame(data, defaultPartySpecs(data));
   ensureWorldJourney(data, game);
   const shardKeys = data.worldRoutes.nodes.filter(n => n.warpShard).map(n => n.key).sort();
-  assert.deepEqual(shardKeys, ['D', 'F']);
+  assert.deepEqual(shardKeys, ['D', 'F', 'J']);
   const start = data.worldRoutes.startStone;
   assert.ok(!worldEntries(data, game, start).some(n => n.key === 'D'));
   assert.equal(gainWarpShard(data, game, { dungeonId: worldNode(data, 'A').id }), false, '欠片のない地点では得られない');
@@ -72,4 +72,34 @@ test('欠片の地点を踏破すると遠征中に欠片が入り、クリア�
   assert.equal(session.run.state, 'cleared');
   assert.equal(session.run.warpShardGained, 'F');
   assert.deepEqual(session.game.worldJourney.shards, ['F']);
+});
+
+test('春霞の渡り路の欠片は春だけ使える', async () => {
+  const { worldEntries, warpShardEntries, warpShardSeasonLabel, currentSeasonId } = await import('../js/world-journey.js');
+  const { calendarOf } = await import('../js/town.js');
+  const game = createNewGame(data, defaultPartySpecs(data));
+  ensureWorldJourney(data, game).shards = ['J'];
+  const start = data.worldRoutes.startStone;
+  const dayOf = season => { for (let d = 1; d < 400; d++) if (calendarOf(data, d).season?.id === season) return d; };
+  for (const day of [1, 31, 61, 91, 121]) assert.equal(currentSeasonId(data, { day }), calendarOf(data, day).season?.id, `day ${day}`);
+  game.day = dayOf('spring');
+  assert.ok(worldEntries(data, game, start).some(n => n.key === 'J'));
+  game.day = dayOf('summer');
+  assert.ok(!worldEntries(data, game, start).some(n => n.key === 'J'), '春以外は出発先に出ない');
+  assert.deepEqual(warpShardEntries(data, game, { includeOutOfSeason: true }).map(n => n.key), ['J'], '画面では季節外として見せる');
+  assert.equal(warpShardSeasonLabel(data, worldNode(data, 'J')), '春のみ');
+});
+
+test('おまかせ装備：評価式に入らない追加効果は、種類を見ずに数値の合計が多い方を選ぶ', async () => {
+  const { makeGear, equipRecommended } = await import('../js/character.js');
+  const game = createNewGame(data, defaultPartySpecs(data));
+  const m = game.party.find(x => x.job === 'warrior') ?? game.party[0];
+  // 胴は1枠だけなので、同じ素体なら追加効果の合計が多い方が選ばれる
+  m.equip.body = null; m.loadout = { actions: [], passives: [] };
+  const plain = makeGear(game, 'heavy_body_t2', { affixes: {} });
+  const rich = makeGear(game, 'heavy_body_t2', { affixes: {} });
+  rich.enchants = [{ stat: 'ELEM_RES:fire', value: 10 }, { stat: 'COUNTER', value: 3 }];
+  game.storage.gear = [plain, rich];
+  equipRecommended(data, game, m);
+  assert.equal(m.equip.body?.uid, rich.uid);
 });

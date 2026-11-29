@@ -1,5 +1,5 @@
 import { makeQuestion } from '../quiz.js?v=skill-growth-2';
-import { makeTrainingPicker, applyTrainingAnswer, shouldShowChunkHint } from '../training.js?v=crafted-redesign-1';
+import { makeTrainingPicker, applyTrainingAnswer, shouldShowChunkHint } from '../training.js?v=playtest-bag-equip-1';
 import { recordChant } from '../chant.js?v=skill-growth-2';
 import { now } from '../storage.js?v=total-test-1';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';

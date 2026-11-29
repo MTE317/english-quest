@@ -94,10 +94,26 @@ export function worldEntries(data, game, stoneId = data.worldRoutes?.startStone)
   return stoneId === data.worldRoutes.startStone ? [...entries, ...warpShardEntries(data, game)] : entries;
 }
 
-/** 踏破して手に入れたワープストーンの欠片。始まりのストーンから直接出発できる。 */
-export function warpShardEntries(data, game) {
+/** 今日の季節（town.js の calendarOf と同じ計算。循環 import を避けるためここで持つ）。 */
+export function currentSeasonId(data, game) {
+  const dpm = data.balance?.calendar?.days_per_month ?? 30;
+  const seasons = data.seasons ?? [];
+  return seasons.length ? seasons[Math.floor(((game.day ?? 1) - 1) / dpm) % seasons.length]?.id : undefined;
+}
+
+/** 踏破して手に入れたワープストーンの欠片。始まりのストーンから直接出発できる。
+ *  季節限定の欠片（warpShardSeasons）は、その季節のあいだだけ使える。 */
+export function warpShardEntries(data, game, { includeOutOfSeason = false } = {}) {
   const shards = game.worldJourney?.shards ?? [];
-  return data.worldRoutes.nodes.filter(n => n.warpShard && shards.includes(n.key));
+  const season = currentSeasonId(data, game);
+  return data.worldRoutes.nodes.filter(n => n.warpShard && shards.includes(n.key)
+    && (includeOutOfSeason || !n.warpShardSeasons?.length || n.warpShardSeasons.includes(season)));
+}
+
+/** 季節限定の欠片の表示名（「春のみ」）。 */
+export function warpShardSeasonLabel(data, node) {
+  const names = (node.warpShardSeasons ?? []).map(id => data.seasons?.find(s => s.id === id)?.name ?? id);
+  return names.length ? `${names.join('・')}のみ` : '';
 }
 
 /** 欠片の地点を踏破したら、欠片を手に入れる（地図の記録と一緒に全滅で巻き戻る）。 */
@@ -148,7 +164,7 @@ export function worldGraph(data, game, season) {
     for (const key of stone.entries) edges.push({ id: `${stone.id}:${key}`, from: stone.id, to: key, open: true, passed: map.paths.includes(`${stone.id}:${key}`), label: '入口' });
   }
   const start = data.worldRoutes.startStone;
-  for (const node of warpShardEntries(data, game)) {
+  for (const node of warpShardEntries(data, game, { includeOutOfSeason: true })) {
     edges.push({ id: `${start}:${node.key}`, from: start, to: node.key, open: true, passed: map.paths.includes(`${start}:${node.key}`), label: 'ワープストーンの欠片', shard: true });
   }
   for (const node of data.worldRoutes.nodes) {

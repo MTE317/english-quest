@@ -1,7 +1,7 @@
 import { roundGold } from './gold.js?v=skill-growth-2';
-import { maxHp, maxMp } from './character.js?v=crafted-redesign-1';
-import { monsterPool } from './encounter.js?v=alchemy-incense-1';
-import { addItem, rollGearDrop } from './loot.js?v=crafted-redesign-1';
+import { maxHp, maxMp } from './character.js?v=playtest-bag-equip-1';
+import { monsterPool } from './encounter.js?v=playtest-bag-equip-1';
+import { addItem, rollGearDrop } from './loot.js?v=playtest-bag-equip-1';
 
 export function planExploration(config, dungeonId, route, rng) {
   if (!config) return [];
