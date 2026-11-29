@@ -29,7 +29,7 @@ import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=playtest-mp-map-ap-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices } from '../world-journey.js?v=playtest-mp-map-ap-1';
 import { chooseWorldExit } from '../dungeon.js?v=playtest-mp-map-ap-1';
-import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=playtest-mp-map-ap-1';
+import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=world-map-labels-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
