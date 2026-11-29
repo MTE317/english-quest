@@ -16,7 +16,7 @@ const enter=()=>{const s=new GameSession({storage:new MemoryStorage()});s.startN
 function win(s){s.run.battle.enemies.forEach(e=>e.hp=0);s.run.battle.result='win';return afterBattle(data,s);}
 
 test('106種の固定報酬が公開7地域と新地域1の39種を網羅し1024体を維持',()=>{
- assert.equal(data.monsters.size,1024);assert.equal(ids.length,7);
+ assert.equal(data.monsters.size,1032);assert.equal(ids.length,7);
  const configured=[...data.monsters.values()].filter(m=>m.baseExp!==undefined);assert.equal(configured.length,106);
  const needed=new Set(Object.keys(data.monsterSkills.monsters));
  for(const id of ids){

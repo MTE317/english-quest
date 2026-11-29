@@ -139,8 +139,8 @@ export function exitChoices(data, game, run, season) {
     const clears = id => (game.cleared?.[worldNode(data, id)?.id ?? id] ?? 0) + (run.worldClears?.[worldNode(data, id)?.id ?? id] ?? 0) > 0;
     const seasonal = !exit.seasons?.length || exit.seasons.includes(season);
     const seasonLabel = exit.seasons?.map(id => data.seasons.find(s => s.id === id)?.name ?? id).join('・');
-    const conditions = (exit.clears ?? []).every(clears) && (exit.flags ?? []).every(flag => game.worldFlags?.[flag] === true)
-      && (exit.quests ?? []).every(id => game.worldJourney?.completedQuests?.includes(id));
+    // クエストは廃止したので、クエスト達成を条件にする道はない（exit.quests は使わない）。
+    const conditions = (exit.clears ?? []).every(clears) && (exit.flags ?? []).every(flag => game.worldFlags?.[flag] === true);
     return { ...exit, target, label: DIRECTIONS[exit.direction], seasonLabel, open: seasonal && conditions,
       reason: !seasonal ? `${seasonLabel}のみ・閉鎖中` : !conditions ? '条件未達成' : '' };
   });

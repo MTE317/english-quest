@@ -23,7 +23,7 @@ import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpport
   civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=playtest-bag-equip-1';
 import { computeStats, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct } from './character.js?v=playtest-bag-equip-1';
 import { actionSkills, ultimateSkill, memberMods, addMasteryKill, effectiveSkill } from './growth.js?v=playtest-bag-equip-1';
-import { monsterUnlocks } from './monster-catalog.js?v=inspect-hp-1';
+import { monsterUnlocks } from './monster-catalog.js?v=guild-points-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness } from './monster-knowledge.js?v=total-test-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
   masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,

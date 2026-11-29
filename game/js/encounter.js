@@ -1,5 +1,5 @@
 // 出てくる敵を決める（ダンジョンと階から）。
-import { makeEnemy } from './battle.js?v=playtest-bag-equip-1';
+import { makeEnemy } from './battle.js?v=guild-points-1';
 import { affixSum } from './character.js?v=playtest-bag-equip-1';
 import { memberMods } from './growth.js?v=playtest-bag-equip-1';
 import { rollMonsterElite } from './monster-stats.js?v=fixed-monsters-1';
@@ -66,9 +66,9 @@ function eliteFor(data, rank, rng) {
   return allowed.find((p) => (draw -= p.appearRate) < 0)?.id ?? null;
 }
 
-export function bountyProbability(data, game, dungeonId, accepted, lure = false) {
+export function bountyProbability(data, game, dungeonId, accepted, lure = false, baseOverride = null) {
   const rules = data.balance.dungeon ?? {};
-  const base = data.dropTables.get(dungeonId)?.bountyChance ?? 0;
+  const base = baseOverride ?? data.dropTables.get(dungeonId)?.bountyChance ?? 0;
   const passive = Math.min(.10, Math.max(0, ...(game.party ?? []).map(member => memberMods(data, member).bounty_chance ?? 0)));
   const gear = (game.party ?? []).some(member => affixSum(member, 'BOUNTY_CHANCE') > 0) ? .05 : 0;
   const item = lure ? (data.items.get('bounty_lure')?.value ?? 0) / 100 : 0;
@@ -80,7 +80,7 @@ export function planBounty(data, game, dungeonId, rng, { lure = false } = {}) {
   if (data.balance.dungeon?.intro_routes?.[dungeonId]) return null;
   const pool = [...data.monsters.values()].filter((m) => m.role === 'bounty' && m.dungeons.includes(dungeonId));
   if (!pool.length) return null;
-  const active = pool.filter((m) => game.quests.some((q) => q.type === 'bounty' && q.target === m.id && q.progress < q.count));
+  const active = pool.filter((m) => (game.quests ?? []).some((q) => q.type === 'bounty' && q.target === m.id && q.progress < q.count));
   const options = active.length ? active : pool;
   if (rng() >= bountyProbability(data, game, dungeonId, active.length > 0, lure)) return null;
   const floors = data.dungeonFloors.filter((row) => row.dungeonId === dungeonId && row.battles > Number(row.lastBattleIsBoss));
@@ -88,6 +88,16 @@ export function planBounty(data, game, dungeonId, rng, { lure = false } = {}) {
   const row = floors[Math.floor(rng() * floors.length)];
   return { monsterId: options[Math.floor(rng() * options.length)].id, floor: row.floor,
     battle: Math.floor(rng() * (row.battles - Number(row.lastBattleIsBoss))) };
+}
+
+/** ワールドの地点に入るとき、賞金首を1体出すか決める。出る戦闘はボス戦以外から選ぶ。 */
+export function planWorldBounty(data, game, node, rng, { lure = false } = {}) {
+  const pool = [...data.monsters.values()].filter((m) => m.role === 'bounty' && m.dungeons.includes(node.id));
+  if (!pool.length) return null;
+  const chance = bountyProbability(data, game, node.id, false, lure, data.worldRoutes?.bountyChance ?? 0);
+  if (rng() >= chance) return null;
+  const battles = Math.max(1, (node.battles ?? 3) - (node.bossId ? 1 : 0));
+  return { monsterId: pool[Math.floor(rng() * pool.length)].id, floor: 1, battle: Math.floor(rng() * battles) };
 }
 
 export function floorRow(data, dungeonId, floor) {

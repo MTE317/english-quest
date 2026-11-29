@@ -53,16 +53,14 @@ test('異なる素材を合算し、段階は混ぜず、端数・レア・季�
  for(const [id,n] of Object.entries(before))if(!pairs.includes(id))assert.equal(g.storage.materials[id],n);
  assert.throws(()=>convertMaterials(data,g,{keepRequired:false}));
 });
-test('受注中の納品とD昇格の必要分を標準で残し、解除時は使える',()=>{
+test('D昇格の必要分を標準で残し、解除時は使える（クエストは廃止したので納品分は残さない）',()=>{
  const g=fresh();g.rank='E+';g.storage.materials={fort_bandit_mat:12};
  g.quests=[{type:'gather',rank:2,count:3,materialIds:['fort_bandit_mat']}];
- const p=conversionPreview(data,g)[0];assert.equal(p.reserved,5);assert.equal(p.output,1);
- convertMaterials(data,g);assert.equal(g.storage.materials.fort_bandit_mat,7);
- convertMaterials(data,g,{keepRequired:false});assert.equal(g.storage.materials.fort_bandit_mat,2);
+ const p=conversionPreview(data,g)[0];assert.equal(p.reserved,2);assert.equal(p.output,2);
+ convertMaterials(data,g);assert.equal(g.storage.materials.fort_bandit_mat,2);
 });
-test('旧形式の採集契約も保護し、不正な個数・不足時は在庫を変更しない',()=>{
- const g=fresh();g.storage.materials={slime_mat:9};g.quests=[{type:'gather',rank:1,count:5}];
- assert.equal(conversionPreview(data,g)[0].output,0);
+test('不正な個数・不足時は在庫を変更しない',()=>{
+ const g=fresh();g.storage.materials={slime_mat:4};
  const old=structuredClone(g);
  for(const count of [0,-1,1.5,NaN,Infinity,3])assert.throws(()=>convertMaterials(data,g,{essenceId:'essence_life_1',count}));
  assert.deepEqual(g,old);

@@ -1033,3 +1033,11 @@ exp_season_12_spring_3_rare,星界の若葉の精霊の霊晶,12,season_rare,exp
 exp_season_12_summer_3_rare,星界の炎舞の精霊の霊晶,12,season_rare,exp_season_12_summer_3,summer,fire
 exp_season_12_autumn_3_rare,星界の実りの妖精の霊晶,12,season_rare,exp_season_12_autumn_3,autumn,dark
 exp_season_12_winter_3_rare,星界の雪光の霊獣の霊晶,12,season_rare,exp_season_12_winter_3,winter,ice
+wb_01_spirit_rare,迷い灯のかけら,1,rare,wb_01_spirit,,
+wb_01_machine_rare,錆び番の歯車,1,rare,wb_01_machine,,
+wb_01_fire_rare,熾火の核,1,rare,wb_01_fire,,
+wb_02_soul_rare,墓守の鍵束,2,rare,wb_02_soul,,
+wb_02_ice_rare,凍てつく涙,2,rare,wb_02_ice,,
+wb_02_water_rare,渦潮の玉,2,rare,wb_02_water,,
+wb_03_thunder_rare,雷鳴の発条,3,rare,wb_03_thunder,,
+wb_03_light_rare,光輪のかけら,3,rare,wb_03_light,,

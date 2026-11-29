@@ -43,7 +43,7 @@ test('4季節の原は各戦1〜3体のスライム、森は毒最大1体、洞�
    if(row.lastBattleIsBoss)assert.deepEqual(enemies.map(e=>e.monsterId),['goblin_boss']);
   }
  }
- assert.equal(data.monsters.size,1024);
+ assert.equal(data.monsters.size,1032);
  const oldRow=data.balance.dungeon.pre_intro_routes.mossy_cave[0];
  const old=makeEncounter(data,'mossy_cave',1,()=>0,{season:'winter',rowOverride:oldRow});
  assert.ok(old.every(e=>e.maxHp>0));

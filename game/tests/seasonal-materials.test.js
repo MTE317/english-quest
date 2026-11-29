@@ -65,12 +65,11 @@ test('通年と季節素材を合算し、旧在庫は季節外でも手動変�
   assert.deepEqual(new GameSession({ storage }).game.storage.materials, restored.game.storage.materials);
 });
 
-test('季節通常素材も納品を保護し、レア素材条件とレア売値は維持する', () => {
+test('季節通常素材も変換でき、レア素材条件とレア売値は維持する', () => {
   const g = fresh();
   g.storage.materials = { fire_lizard_mat: 7 };
-  g.quests = [{ type: 'gather', rank: 2, materialIds: ['fire_lizard_mat'], count: 3 }];
-  assert.equal(conversionPreview(data, g)[0].reserved, 3);
-  assert.equal(conversionPreview(data, g)[0].output, 0);
+  assert.equal(conversionPreview(data, g)[0].reserved, 0);
+  assert.equal(conversionPreview(data, g)[0].output, 1);
   assert.ok(matchesNeed(data, 'fire_lizard_mat', parseMaterialNeed(data, '★1以上の通常素材:1')[0]));
   assert.ok(matchesNeed(data, 'fire_lizard_rare', parseMaterialNeed(data, '★1以上のまれな素材:1')[0]));
   assert.equal(stackSellPrice(data, 'material', 'fire_lizard_rare'), stackSellPrice(data, 'material', 'skeleton_rare'));

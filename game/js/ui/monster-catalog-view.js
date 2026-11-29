@@ -1,6 +1,6 @@
 import { publicMonsterReward } from '../monster-rewards.js?v=fixed-monsters-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { catalogMonsters, monsterUnlocks } from '../monster-catalog.js?v=inspect-hp-1';
+import { catalogMonsters, monsterUnlocks } from '../monster-catalog.js?v=guild-points-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;

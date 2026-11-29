@@ -71,7 +71,7 @@ test('旧セーブのランク・累積点・工房投資と合格済みの試�
   game.examsPassed = ['R04'];
   normalizeGame(data, game);
   assert.equal(game.rank, 'C');
-  assert.ok(game.rankPoints >= 8000);
+  assert.ok(game.rankPoints >= data.ranks.find(r => r.id === 'C').pointsRequired);
   assert.equal(game.facilities.workshop, 4);
   assert.equal(game.facilities.equipment_shop, 4);
   assert.equal(game.facilities.alchemy, 2);
