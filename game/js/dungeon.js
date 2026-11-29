@@ -14,7 +14,7 @@ import { makeEncounter, floorRow, planBounty, planWorldBounty } from './encounte
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=guild-points-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=gold-enhance-cost-1';
 import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=playtest-bag-equip-1';
-import { advanceDays, calendarOf } from './town.js?v=guild-points-1';
+import { advanceDays, calendarOf, checkRankUp } from './town.js?v=guild-points-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { memberMods } from './growth.js?v=playtest-bag-equip-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=guild-points-1';
@@ -335,9 +335,10 @@ export function afterBattle(data, session, updateTown) {
   session.endBattle((g, run) => {
     spendIncense(run);
     run.guildPoints = [];
+    run.rankUps = [];
     if (b.result === 'win') {
       recordMonsterDefeats(g, b.enemies);
-      if (run.worldVersion) awardBattleGuildPoints(data, g, run, b.enemies);
+      if (run.worldVersion) { awardBattleGuildPoints(data, g, run, b.enemies); run.rankUps = checkRankUp(data, g); }
       const r = battleRewards(data, g, b, { dungeonId: run.training || (run.dungeonId === 'howling_canyon' && !run.canyonRouteVersion) ? undefined : run.dungeonId });
       const practice = b.learningRewards;
       if (practice?.answers) {
@@ -397,6 +398,7 @@ function advance(data, game, run) {
         revealWorldExits(data, game, run);
         if (gainWarpShard(data, game, run)) run.warpShardGained = worldNode(data, run.dungeonId).key;
         awardFirstClear(data, game, run, worldNode(data, run.dungeonId));
+        run.rankUps = [...(run.rankUps ?? []), ...checkRankUp(data, game)];
       }
     } else {
       if (!run.worldVersion) resolveExploration(data, game, run, row.floor, calendarOf(data, game.day).season?.id, seededRng, receiveLoot);
