@@ -303,6 +303,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
   let defeatSaved = false;
   function saveProgress() {
+    if (!b.result) return;
     if (b.result === 'lose' && onDefeat) {
       if (!defeatSaved) {
         onDefeat();
@@ -783,7 +784,6 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     setPending(b, action, question);
     delete b.reservedQuestion;
     run.quiz = picker.toState();
-    session.save();
     showQuestion();
     playHits(hits);
   }
@@ -837,7 +837,6 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       active = false;
       clearTimeout(timeout);
       stopSpeech();
-      session.save();
       showCommand();
     }
     function answer(index) {
@@ -903,6 +902,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     },
   };
 }
+
 
 
 

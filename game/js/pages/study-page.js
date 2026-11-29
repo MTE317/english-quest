@@ -4,7 +4,7 @@ import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, now } from '../storage.js?v=total-test-1';
-import { GameSession } from '../save.js?v=total-test-1';
+import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { normalizeGame } from '../game-state.js?v=crafted-redesign-1';
 import { nextRankStatus, checkRankUp, promotionMaterialStatus, offerPromotionMaterials } from '../town.js?v=alchemy-incense-1';
 import { EXAM_RULES, promotionProgress, promotionExamState } from '../promotion.js?v=total-test-1';
@@ -371,4 +371,5 @@ function draw() {
     console.error(e);
   }
 })();
+
 

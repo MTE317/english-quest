@@ -4,7 +4,7 @@ import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, now } from '../storage.js?v=total-test-1';
-import { GameSession } from '../save.js?v=total-test-1';
+import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { normalizeGame } from '../game-state.js?v=crafted-redesign-1';
 import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=alchemy-incense-1';
 import { currentRank, returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=alchemy-incense-1';
@@ -13,7 +13,7 @@ import { makeGear, partyCanAct } from '../character.js?v=crafted-redesign-1';
 import { rollSet } from '../enchantment-roll.js?v=crafted-redesign-1';
 import { arenaReviewWords } from '../study.js?v=skill-growth-2';
 import { runDualPromotionExam } from '../ui/learning-exams.js?v=total-test-1';
-import { createBattleView } from '../ui/battle-view.js?v=alchemy-incense-1';
+import { createBattleView } from '../ui/battle-view.js?v=battle-checkpoints-1';
 import { runQuiz } from '../ui/quiz-runner.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
@@ -233,5 +233,6 @@ function draw() {
   }
   draw();
 })().catch((error) => render(view, el('p', { class: 'error' }, error.message)));
+
 
 

@@ -52,7 +52,7 @@ test('戦闘が終わるたびに保存され、ダンジョンの途中で閉�
   assert.equal(again.game.gold, 112);
 });
 
-test('戦闘の途中で閉じたら、同じ戦闘の同じところから（やり直しはできない）', () => {
+test('戦闘の途中で閉じたら、その戦闘の開始時点から再開する', () => {
   const mem = new MemoryStorage();
   const s = reopen(mem);
   s.startNew(newGame());
@@ -61,7 +61,7 @@ test('戦闘の途中で閉じたら、同じ戦闘の同じところから（�
   s.setBattle({ enemies: [{ id: 'slime', hp: 18 }], party: [{ hp: 1 }], turn: 2, seed: 42 });
   const again = reopen(mem);
   assert.equal(again.inBattle, true);
-  assert.deepEqual(again.run.battle, { enemies: [{ id: 'slime', hp: 18 }], party: [{ hp: 1 }], turn: 2, seed: 42 });
+  assert.deepEqual(again.run.battle, { enemies: [{ id: 'slime', hp: 30 }], party: [{ hp: 5 }], turn: 1, seed: 42 });
 });
 
 test('全滅：入る前に戻り、すぐ保存される。開き直しても全滅はなかったことにならない', () => {
@@ -240,3 +240,74 @@ test('SaveStore：はじめからで学習記録は消えない', () => {
   assert.equal(new SaveStore(mem).read().status, 'none');
   assert.ok(mem.getItem(LEARNING_KEY));
 });
+
+test('出題・回答・取消・自動保存ではゲームを書き込まず、学習回答は残す', () => {
+  const mem = new MemoryStorage();
+  let writes = 0;
+  const setItem = mem.setItem.bind(mem);
+  mem.setItem = (key, value) => { if (key === SAVE_KEY) writes++; setItem(key, value); };
+  const s = reopen(mem);
+  s.startNew({ ...newGame(), party: [{ hp: 100, mp: 20 }], items: { potion: 3 } });
+  s.enterDungeon({ dungeonId: 'mossy_cave', quiz: { asked: 0 } });
+  s.setBattle({ enemies: [{ hp: 30 }], pending: null, seed: 42 });
+  const checkpoint = mem.getItem(SAVE_KEY), before = writes;
+  s.run.battle.pending = { question: { wordId: 'one' } };
+  s.save();
+  s.updateRun((run, game) => {
+    run.quiz.asked++;
+    run.battle.enemies[0].hp = 10;
+    run.battle.pending = null;
+    game.party[0].hp = 40;
+    game.party[0].mp = 5;
+    game.items.potion--;
+  });
+  const learning = new LearningStore(mem);
+  learning.recordAnswer('one', sch.review(null, true, T0), sch.dayOf(T0), true);
+  const page = new EventTarget(), doc = new EventTarget();
+  doc.visibilityState = 'hidden';
+  page.document = doc;
+  const uninstall = s.installAutoSave(page);
+  page.dispatchEvent(new Event('pagehide'));
+  doc.dispatchEvent(new Event('visibilitychange'));
+  uninstall();
+  assert.equal(writes, before);
+  assert.equal(mem.getItem(SAVE_KEY), checkpoint);
+  const again = reopen(mem);
+  assert.equal(again.game.party[0].hp, 100);
+  assert.equal(again.game.party[0].mp, 20);
+  assert.equal(again.game.items.potion, 3);
+  assert.equal(again.run.quiz.asked, 0);
+  assert.equal(again.run.battle.pending, null);
+  assert.equal(new LearningStore(mem).get('one').correct, 1);
+});
+
+for (const result of ['win', 'fled']) test(`${result}確定直後も保存し、再開後に報酬を一度だけ精算できる`, () => {
+  const mem = new MemoryStorage(), s = reopen(mem);
+  s.startNew(newGame());
+  s.enterDungeon({ dungeonId: 'mossy_cave' });
+  s.setBattle({ enemies: [{ hp: 30 }], result: null });
+  s.run.battle.result = result;
+  s.run.battle.enemies[0].hp = 0;
+  assert.equal(s.save(), true);
+  const again = reopen(mem);
+  assert.equal(again.run.battle.result, result);
+  again.endBattle(g => { g.gold += 12; });
+  assert.equal(reopen(mem).game.gold, 112);
+  assert.equal(reopen(mem).inBattle, false);
+  again.setBattle({ enemies: [{ hp: 50 }] });
+  assert.equal(reopen(mem).run.battle.enemies[0].hp, 50);
+  assert.equal(reopen(mem).game.gold, 112);
+});
+
+test('旧版の戦闘途中セーブは読め、その地点を再開の基準として終了まで保持する', () => {
+  const mem = new MemoryStorage();
+  mem.setItem(SAVE_KEY, JSON.stringify({ version: SAVE_VERSION, game: newGame(), run: {
+    acquiredItems: {}, battle: { enemies: [{ hp: 18 }], pending: { question: { wordId: 'one' } } },
+  } }));
+  const s = reopen(mem), checkpoint = mem.getItem(SAVE_KEY);
+  s.run.battle.enemies[0].hp = 10;
+  s.save();
+  assert.equal(mem.getItem(SAVE_KEY), checkpoint);
+  assert.equal(reopen(mem).run.battle.enemies[0].hp, 18);
+});
+

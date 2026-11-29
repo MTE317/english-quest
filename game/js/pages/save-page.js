@@ -2,7 +2,7 @@ import { goldScale } from '../gold.js?v=skill-growth-2';
 import { normalizeGame } from '../game-state.js?v=crafted-redesign-1';
 // 動作確認用：自動保存・ダンジョンの途中からの再開・全滅状態での帰還を試す画面
 // 戦闘とダンジョンはまだないので、報酬（お金・素材・装備・経験値）は「仮」の値を足すだけ
-import { GameSession } from '../save.js?v=total-test-1';
+import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { LearningStore } from '../storage.js?v=total-test-1';
 import { loadGameData } from '../gamedata.js?v=alchemy-incense-1';
 import { gainXp, makeGear, partyCanAct } from '../character.js?v=crafted-redesign-1';
@@ -79,7 +79,7 @@ function draw() {
       );
     } else {
       parts.push(
-        el('button', { onclick: () => { session.setBattle({ turn: r.battle.turn + 1, enemyHp: Math.max(0, r.battle.enemyHp - 10) }); draw(); } }, '1行動する（毎回保存）'),
+        el('button', { onclick: () => { session.setBattle({ turn: r.battle.turn + 1, enemyHp: Math.max(0, r.battle.enemyHp - 10) }); draw(); } }, '1行動する（戦闘終了時に保存）'),
         el('button', {
           class: 'primary',
           onclick: () => {
@@ -129,4 +129,5 @@ function draw() {
     render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`));
   }
 })();
+
 
