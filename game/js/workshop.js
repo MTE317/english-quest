@@ -1,10 +1,10 @@
-import { genericCraftNeed, essenceWeight } from './essences.js?v=essence-1';
+import { genericCraftNeed, essenceWeight } from './essences.js?v=seasonal-materials-1';
 import { roundGold, goldScale } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { makeGear } from './character.js?v=total-test-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=essence-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=essence-1';
-import { currentRank } from './dungeon.js?v=essence-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=seasonal-materials-1';
+import { currentRank } from './dungeon.js?v=seasonal-materials-1';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
 import { describeEffect } from './equipment-effects.js?v=total-test-1';
 import { equipmentTier } from './equipment-scaling.js?v=equipment-rarity-1';
@@ -228,13 +228,13 @@ export function enchantFamilies(data, def, material) {
     const candidates = new Set(enchantCandidates(data, def));
     return [...new Set(allowed.flatMap(f => enchantVariants(data, f)))].filter(f => candidates.has(f));
   }
-  // 季節・ボス素材は従来どおり。通常・レア素材からの直接付与は終了。
-  if (data.essences && !['season', 'boss'].includes(material.kind)
+  // 季節限定レア・ボス素材は直接使用可能。通常素材はエッセンスへ変換して使う。
+  if (data.essences && !['season_rare', 'boss'].includes(material.kind)
     && data.monsters.get(material.sourceMonster)?.role !== 'boss') return [];
   const monster = data.monsters.get(material.sourceMonster);
   const matches = { element: [material.element], monster_type: monster?.types ?? [],
     monster_status: monster?.status ? [monster.status, 'ANY'] : [],
-    material_kind: [material.season ? 'season' : material.kind,
+    material_kind: [material.kind === 'season_rare' ? 'season' : material.kind,
       ...(!material.element || material.element === 'none' ? ['neutral'] : []),
       ...(monster?.role === 'boss' ? ['boss'] : [])] };
   const allowed = data.enchantSources.filter((r) => matches[r.source_kind]?.includes(r.source_value))

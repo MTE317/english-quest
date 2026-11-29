@@ -104,7 +104,7 @@ test('採集報酬のまれな素材は依頼先の通常・季節モンスタ�
       g.quests.push(q);
       g.storage.materials[resident.materialCommon] = 1;
       reportQuest(data, g, q.uid, () => draw);
-      const [reward] = Object.keys(g.storage.materials).filter((id) => data.materials.get(id)?.kind === 'rare');
+      const [reward] = Object.keys(g.storage.materials).filter((id) => ['rare', 'season_rare'].includes(data.materials.get(id)?.kind));
       assert.ok(eligible.has(reward), `${dungeonId}: ${reward}`);
     }
   }
