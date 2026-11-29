@@ -1,6 +1,6 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=crafted-redesign-1';
+import { loadGameData } from '../gamedata.js?v=temple-pace-1';
 import { GameSession } from '../save.js?v=total-test-1';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=crafted-redesign-1';
 import {

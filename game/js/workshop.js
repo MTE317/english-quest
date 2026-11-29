@@ -64,6 +64,12 @@ export function canCraft(data, game, def) {
   } catch { return false; }
 }
 
+/** 施設の最大Lv（data/facilities.csv の max_rank）。 */
+export function facilityMaxRank(data, id) {
+  const max = data.facilities.find((f) => f.id === id)?.maxRank;
+  return Number.isFinite(max) ? max : Infinity;
+}
+
 /** 次の投資で実際に増える内容。空の段階への支払いは許可しない。 */
 export function facilityUnlocks(data, id, rank) {
   const stars = rank === 11 ? [11, 12] : [rank];
@@ -91,7 +97,7 @@ export function facilityUnlocks(data, id, rank) {
 export function facilityUpgrade(data, game, id) {
   const rank = (game.facilities[id] ?? 1) + 1;
   const row = data.facilityRanks.find((r) => Number(r.rank) === rank);
-  if (!row || !data.facilities.some((f) => f.id === id)) throw new Error('施設をこれ以上強化できません。');
+  if (!row || !data.facilities.some((f) => f.id === id) || rank > facilityMaxRank(data, id)) throw new Error('施設をこれ以上強化できません。');
   if (rank > currentRank(data, game).facilityCap) throw new Error('ギルドランクによる施設投資の上限です。');
   if (!facilityUnlocks(data, id, rank).length) throw new Error('このLvの解放内容はまだ実装されていません。');
   const cost = Number(row.invest_cost);

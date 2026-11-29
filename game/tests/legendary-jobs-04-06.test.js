@@ -10,7 +10,7 @@ import {finalLegendarySpecs} from '../../scripts/legendary-jobs-04-06-plans.mjs'
 const data=realGameData();
 function setup(job){
  const party=defaultPartySpecs(data);party[0].job=job;
- const game=createNewGame(data,party);game.facilities.temple=10;
+ const game=createNewGame(data,party);game.facilities.temple=7;game.unlockedJobs=[...(game.unlockedJobs??[]),job];
  const weapon=job==='overlord'?'axe':job==='sage'?'tome':'staff';
  const item=[...data.equipment.values()].find(x=>x.slot==='weapon'&&x.kind===weapon&&!x.unique);
  game.party[0].equip.weapon=makeGear(game,item.id);
@@ -27,10 +27,10 @@ function act(c,id,target=0,more={}){c.m.mp=999;c.b.turn={side:'ally',i:0,bleedPr
  setPending(c.b,{type:'skill',skillId:id,target,...more},{});resolvePending(data,c.game,c.b,true);
  assert.ok(c.b.log.some(x=>x.includes(data.skills.get(id).name+'！')),`${id}: ${c.b.log.at(-1)}`);
 }
-test('残る三職は神殿Lv10で解放され、技能45件の全成長段階が揃う',()=>{
+test('残る三職は解放済みなら選べ（神殿では解放しない）、技能45件の全成長段階が揃う',()=>{
  for(const job of finalLegendarySpecs){const c=setup(job.id);assert.equal(job.skills.length,15);
-  assert.ok(availableJobs(data,c.game).some(x=>x.id===job.id));c.game.facilities.temple=9;
-  assert.ok(!availableJobs(data,c.game).some(x=>x.id===job.id));
+  assert.ok(availableJobs(data,c.game).some(x=>x.id===job.id));c.game.unlockedJobs=c.game.unlockedJobs.filter(id=>id!==job.id);
+  assert.ok(!availableJobs(data,c.game).some(x=>x.id===job.id));c.game.unlockedJobs.push(job.id);
   for(const source of job.skills){const s=data.skills.get(source.id);assert.equal(skillMaxLevel(s),source.maxLevel);
    assert.equal(s.cost,source.cost);
    for(let level=1;level<=source.maxLevel;level++){teach(c,s.id,level);

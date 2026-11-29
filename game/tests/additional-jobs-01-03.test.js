@@ -77,7 +77,7 @@ test('新規・既存セーブは3職を初期から選べ、転職で技能・A
   const c=fixture('warrior','sword');
   c.member.hp=7;c.member.mp=3;const ap=c.member.ap;
   c.game.unlockedJobs=[];
-  c.game.facilities.temple=2;
+  c.game.facilities.temple=Math.max(...ids.map(id=>Number(data.jobUnlocks.get(id).temple_level)));
   assert.deepEqual(availableJobs(data,c.game).filter(job=>ids.includes(job.id)).map(job=>job.id),ids);
   for(const id of ids) {changeJob(data,c.game,0,id);assert.equal(c.member.hp,7);assert.equal(c.member.mp,3);assert.equal(c.member.ap,ap);assert.deepEqual(c.member.learned,[]);}
   normalizeGame(data,c.game);normalizeGame(data,c.game);

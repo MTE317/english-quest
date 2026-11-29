@@ -1,6 +1,6 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=crafted-redesign-1';
+import { loadGameData } from '../gamedata.js?v=temple-pace-1';
 import { GameSession } from '../save.js?v=total-test-1';
 import { normalizeGame } from '../game-state.js?v=crafted-redesign-1';
 import { currentRank, seededRng } from '../dungeon.js?v=crafted-redesign-1';
@@ -14,7 +14,7 @@ import { maxHp, maxMp, gearDef } from '../character.js?v=crafted-redesign-1';
 import { availableJobs, changeJob } from '../growth.js?v=crafted-redesign-1';
 import { explorationStories, acceptExplorationStory, reportExplorationStory } from '../exploration-story.js?v=crafted-redesign-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=crafted-redesign-1';
+import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=temple-pace-1';
 import { itemShopView, gearShopView } from '../ui/town-shops.js?v=crafted-redesign-1';
 import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';

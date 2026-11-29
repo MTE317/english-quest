@@ -1,4 +1,4 @@
-import { loadGameData } from '../gamedata.js?v=crafted-redesign-1';
+import { loadGameData } from '../gamedata.js?v=temple-pace-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';

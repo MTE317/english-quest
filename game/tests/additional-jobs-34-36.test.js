@@ -42,12 +42,12 @@ function prepare(c,id){
   for(const member of c.game.party)member.hp=Math.max(1,maxHp(data,member)-60);
   c.member.ultimateGauge=100;
 }
-test('34〜36の45技能は全成長段階で取得・発動でき、神殿Lv9で解放される',()=>{
+test('34〜36の45技能は全成長段階で取得・発動でき、神殿Lvで解放される',()=>{
   for(const job of civicSpecs.jobs){
     assert.equal(job.skills.length,15);const c=fixture(job.id);
     assert.equal(data.jobs.find(x=>x.id===job.id).skillsReady,true);
     assert.ok(availableJobs(data,c.game).some(x=>x.id===job.id));
-    c.game.facilities.temple=8;assert.ok(!availableJobs(data,c.game).some(x=>x.id===job.id));
+    c.game.facilities.temple=Number(data.jobUnlocks.get(job.id).temple_level)-1;assert.ok(!availableJobs(data,c.game).some(x=>x.id===job.id));
     for(const source of job.skills){
       const skill=data.skills.get(source.id);assert.equal(skillMaxLevel(skill),source.maxLevel,source.id);
       assert.equal(skill.cost,source.cost);assert.deepEqual(skill.effect.prerequisites,source.prerequisites);

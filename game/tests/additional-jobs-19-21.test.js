@@ -11,7 +11,7 @@ const data = realGameData();
 function fixture(job = 'necromancer', seed = 143) {
   const specs = defaultPartySpecs(data); specs[0].job = job;
   const game = createNewGame(data, specs);
-  game.facilities.temple = 6;
+  game.facilities.temple = 7;
   for (const member of game.party) {
     member.lv = 20; member.hp = maxHp(data, member); member.mp = maxMp(data, member);
   }
@@ -45,9 +45,9 @@ test('19〜21の45技能を全成長段階で取得・発動できる',()=>{
     assert.equal(job.skills.length,15);const c=fixture(job.id);
     assert.equal(data.jobs.find(x=>x.id===job.id).skillsReady,true);
     assert.ok(availableJobs(data,c.game).some(x=>x.id===job.id));
-    c.game.facilities.temple=5;
+    c.game.facilities.temple=Number(data.jobUnlocks.get(job.id).temple_level)-1;
     assert.ok(!availableJobs(data,c.game).some(x=>x.id===job.id));
-    c.game.facilities.temple=6;
+    c.game.facilities.temple=Number(data.jobUnlocks.get(job.id).temple_level);
     for(const source of job.skills){
       const skill=data.skills.get(source.id);assert.equal(skillMaxLevel(skill),source.maxLevel,source.id);
       assert.equal(skill.cost,source.cost);assert.deepEqual(skill.effect.prerequisites,source.prerequisites);
