@@ -85,9 +85,9 @@ test('レア以上の装備の抽選重みが2倍になり、装備ドロップ�
   const elite=rollGearDrop(data,fresh(),'world_a',1,rng(),{rareWeightMultiplier:2});
   assert.ok(data.rarityTable.findIndex(r=>r.id===normal.rarity)<2);
   assert.ok(data.rarityTable.findIndex(r=>r.id===elite.rarity)>=2);
-  const d=structuredClone(data);d.dropTables.get('world_a').gearRate=0;
+  const d=structuredClone(data);d.dropTables.get('world_a').gearPerBattle=0;
   assert.equal(rollBattleLoot(d,fresh(),'world_a',1,[makeEnemy(d,'slime',{eliteId:'elite'})],()=>.5).gear.length,0);
-  d.dropTables.get('world_a').gearRate=1;
+  d.dropTables.get('world_a').gearPerBattle=10; // 敵1体ごとの確率が1になる
   const nRng=seededRng(29),eRng=seededRng(29),g=fresh();let n=0,e=0;
   const high=gear=>d.rarityTable.findIndex(r=>r.id===gear.rarity)>=2;
   for(let i=0;i<500;i++){

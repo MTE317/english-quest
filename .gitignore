@@ -9,3 +9,4 @@ sim/*.txt
 # 総合テストの出力
 game/verification/total-playtest/out/
 game/verification/auto-recovery/out/
+game/verification/gear-drops/out/

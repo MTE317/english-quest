@@ -139,6 +139,15 @@ export function rollUniqueDrop(data, game, monsterId, rng) {
   return makeGear(game, u.id, { rarity: 'unique', affixes: rolled.affixes, affixOrigins: rolled.origins });
 }
 
+/** その戦場の1戦あたりの平均の敵数（装備の平均ドロップ数を、敵1体ごとの確率に直すため） */
+export function averageEnemiesPerBattle(data, dungeonId, floor, route = null) {
+  const node = data.worldRoutes?.nodes?.find((n) => n.id === dungeonId);
+  if (node?.counts?.length) return Math.max(1, (node.counts[0] + node.counts[node.counts.length - 1]) / 2);
+  const row = route?.find((r) => r.floor === floor)
+    ?? data.dungeonFloors?.find((r) => r.dungeonId === dungeonId && r.floor === floor);
+  return Math.max(1, row?.enemiesPerBattle ?? 1);
+}
+
 /**
  * 1回の戦闘に勝ったときの報酬
  * @returns { gold, materials: [{id,count}], gear: [gear] }
@@ -159,14 +168,25 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     gold += goldForEnemy(data, dungeonId, e, rng, route);
     for (const m of materialsForEnemy(data, dungeonId, e, rng, materialBonus)) mats[m.id] = (mats[m.id] ?? 0) + m.count;
   }
-  const boss = enemies.find((e) => e.boss);
-  const rareWeightMultiplier = enemies.some(e => e.eliteId === 'elite') ? data.monsterElites.rareGearWeightMultiplier : 1;
-  if (rng() < (boss ? dt.bossGearDrop : dt.gearRate)) gear.push(rollGearDrop(data, game, dungeonId, floor, rng, { rareWeightMultiplier }));
+  const eliteMultiplier = data.monsterElites?.rareGearWeightMultiplier ?? 1;
+  if (Number.isFinite(dt.gearPerBattle)) {
+    // 敵1体ごとに抽選する。平均は gear_drops_per_battle 個で、敵が多い戦闘ほど複数落ちやすい。
+    // ボスは従来どおり boss_gear_drop の確率（確定）。エリートはその敵のドロップだけ上位が出やすい。
+    const chance = Math.min(1, Math.max(0, dt.gearPerBattle) / averageEnemiesPerBattle(data, dungeonId, floor, route));
+    for (const enemy of enemies) {
+      if (rng() >= (enemy.boss ? dt.bossGearDrop : chance)) continue;
+      gear.push(rollGearDrop(data, game, dungeonId, floor, rng, { rareWeightMultiplier: enemy.eliteId === 'elite' ? eliteMultiplier : 1 }));
+    }
+  } else {
+    const boss = enemies.find((e) => e.boss);
+    const rareWeightMultiplier = enemies.some(e => e.eliteId === 'elite') ? eliteMultiplier : 1;
+    if (rng() < (boss ? dt.bossGearDrop : dt.gearRate)) gear.push(rollGearDrop(data, game, dungeonId, floor, rng, { rareWeightMultiplier }));
+  }
   for (const enemy of enemies.filter((e) => e.boss || e.bounty)) {
     const unique = rollUniqueDrop(data, game, enemy.monsterId, rng);
     if (unique) gear.push(unique);
   }
-  return { gold, materials: Object.entries(mats).map(([id, count]) => ({ id, count })), gear };
+  return { gold, materials: Object.entries(mats).map(([id, count]) => ({ id, count })), gear: gear.filter(Boolean) };
 }
 
 // ---------------- バックパック ----------------
