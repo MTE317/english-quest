@@ -2,23 +2,10 @@
 import { setSpeechPlaying } from './battle-music.js?v=total-test-1';
 
 let activeSpeech;
-let hintShown = false;
-const HINT_KEY = 'englishQuest.speechHintShown';
-
 export function canSpeak() {
   return typeof window !== 'undefined' && Boolean(window.speechSynthesis) &&
     typeof window.SpeechSynthesisUtterance === 'function';
 }
-
-/** iPhone・iPad（iPadOSはMacとして名乗るため触れる画面で判定）。 */
-export function isAppleMobile(nav = globalThis.navigator) {
-  if (!nav) return false;
-  return /iP(?:hone|ad|od)/.test(nav.userAgent ?? '') ||
-    (nav.platform === 'MacIntel' && (nav.maxTouchPoints ?? 0) > 1);
-}
-
-/** iPhone・iPadはマナーモード中、BGMが鳴っても読み上げだけが消音される。 */
-export const SILENT_MODE_HINT = 'iPhone・iPadがマナーモード（消音）だと、BGMは鳴っても英語の読み上げは鳴りません。消音を解除してください。';
 
 // Appleの端末にある効果音・歌声などの特殊な声。発音学習には使わない。
 const NOVELTY_VOICES = /^(?:albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|junior|ralph|fred|kathy)\b/i;
@@ -53,36 +40,6 @@ function preferPlaybackSession() {
   } catch {
     // 対応していないブラウザでは何もしない。
   }
-}
-
-function readHintShown() {
-  try { return globalThis.sessionStorage?.getItem(HINT_KEY) === '1'; } catch { return false; }
-}
-
-/** iPhone・iPadでは、最初の読み上げ時に消音の案内を1回だけ出す（同じタブでは繰り返さない）。 */
-function showSilentModeHint() {
-  if (hintShown || !isAppleMobile() || typeof document === 'undefined' || !document.body) return;
-  hintShown = true;
-  if (readHintShown()) return;
-  try { globalThis.sessionStorage?.setItem(HINT_KEY, '1'); } catch {}
-  const toast = document.createElement('div');
-  toast.className = 'speech-hint';
-  toast.setAttribute('role', 'status');
-  toast.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:1000;'
-    + 'padding:10px 12px;border-radius:10px;background:rgba(12,21,38,.94);color:#fff;font-size:14px;line-height:1.5;'
-    + 'box-shadow:0 4px 16px rgba(0,0,0,.35);display:flex;gap:10px;align-items:flex-start';
-  const text = document.createElement('span');
-  text.textContent = `🔇 ${SILENT_MODE_HINT}`;
-  const close = document.createElement('button');
-  close.type = 'button';
-  close.textContent = '閉じる';
-  close.setAttribute('aria-label', '案内を閉じる');
-  close.style.cssText = 'flex:none;min-height:36px;padding:4px 10px';
-  const remove = () => toast.remove();
-  close.addEventListener('click', remove);
-  toast.append(text, close);
-  document.body.append(toast);
-  setTimeout(remove, 9000);
 }
 
 export function stopSpeech() {
@@ -166,7 +123,6 @@ export function speak(text, { onError, onStart } = {}) {
   }
   synthesis.addEventListener?.('voiceschanged', voicesChanged);
   try { start(); } catch { finish('synthesis-failed'); }
-  showSilentModeHint();
 }
 
 if (typeof window !== 'undefined') window.addEventListener('pagehide', stopSpeech);
