@@ -1,5 +1,5 @@
-import { passiveRules } from './job-combat.js?v=total-test-1';
-import { maxHp, maxMp } from './character.js?v=total-test-1';
+import { passiveRules } from './job-combat.js?v=crafted-redesign-1';
+import { maxHp, maxMp } from './character.js?v=crafted-redesign-1';
 
 const passive=(data,m,id)=>passiveRules(data,m).find(x=>x.skill.id===id)?.nature??null;
 const alive=(game,b)=>game.party.flatMap((m,i)=>m.hp>0&&!b.allies[i].statuses?.petrify?[i]:[]);

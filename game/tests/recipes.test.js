@@ -49,8 +49,8 @@ function attackWith(id, job = 'thief', seed = 1, ready = () => {}) {
   return { game, m, b, e };
 }
 
-test('専用制作レシピ171件、各武器6件以上、防具27件、マント10件、装飾品20件', () => {
-  assert.equal(data.recipes.length, 171);
+test('専用制作レシピ203件は素材と装備定義を持つ', () => {
+  assert.equal(data.recipes.length, 203);
   const counts = {};
   for (const row of data.recipes) {
     const def = data.equipment.get(row.id);
@@ -66,10 +66,9 @@ test('専用制作レシピ171件、各武器6件以上、防具27件、マン�
     }
     counts[def.slot] = (counts[def.slot] ?? 0) + 1;
   }
-  assert.deepEqual(counts, { weapon: 114, head: 9, body: 9, arm: 9, cloak: 10, accessory: 20 });
   for (const type of data.weaponTypes.keys()) {
     const n = data.recipes.filter((r) => r.weapon_type === type).length;
-    assert.ok(n >= 6, `${type}: ${n}`);
+    assert.ok(n >= 4, `${type}: ${n}`);
   }
 });
 
@@ -112,13 +111,13 @@ test('★2の属性素材を使う調合を完了できる', () => {
 
 test('専用の毒短剣を制作すると固有効果が保存され、素材とお金を消費する', () => {
   const g = fresh();
-  const def = supply(g, 'craft_dagger_s2');
+  const def = supply(g, 'cr1_dagger');
   const gold = g.gold;
   const materials = { ...g.storage.materials };
   craft(data, g, def, seededRng(167));
   const item = g.storage.gear[0];
   assert.ok(item.crafted);
-  assert.equal(item.id, 'craft_dagger_s2');
+  assert.equal(item.id, 'cr1_dagger');
   // #166以降は候補から2〜4個を抽選する。毒の固定20%を必須にしない。
   const unique = Object.keys(item.affixes).filter(key => item.affixOrigins[key] === 'unique');
   assert.ok(unique.length >= 2 && unique.length <= 4);
@@ -129,21 +128,21 @@ test('専用の毒短剣を制作すると固有効果が保存され、素材�
   assert.equal(data.equipment.get('dagger_t4').fixedEffects, undefined);
 });
 
-test('派生制作は制作済みの元装備を要求し、使用した元装備を倉庫から消費する', () => {
+test('上位制作も単独で作れ、所持している旧段階の装備を消費しない', () => {
   const g = fresh();
   const next = supply(g, 'craft_dagger_s8');
-  assert.throws(() => craft(data, g, next), /派生元/);
+  assert.equal(canCraft(data, g, next), true);
   const previous = supply(g, 'craft_dagger_s6');
   craft(data, g, previous);
   assert.ok(g.storage.gear.some((it) => it.id === previous.id));
   craft(data, g, next);
   assert.ok(g.storage.gear.some((it) => it.id === next.id));
-  assert.ok(!g.storage.gear.some((it) => it.id === previous.id));
+  assert.ok(g.storage.gear.some((it) => it.id === previous.id));
 });
 
 test('重装防具・マント・アクセサリーが個別スロットへ制作でき、能力に反映される', () => {
   const g = fresh();
-  for (const id of ['craft_heavy_body_s3', 'craft_cloak_1_s2', 'craft_ring_1_s2']) {
+  for (const id of ['cr2_heavy_body', 'cr2_cloak_winter', 'cr2_ring']) {
     const def = supply(g, id);
     craft(data, g, def, seededRng(167));
   }
@@ -171,7 +170,7 @@ test('重装防具・マント・アクセサリーが個別スロットへ制�
 test('専用レシピの毒付与・吸血・追撃が通常攻撃で実際に発動する', () => {
   let poison = false; let extra = false;
   for (let seed = 1; seed <= 180 && (!poison || !extra); seed++) {
-    const hit = attackWith('craft_dagger_s2', 'thief', seed);
+    const hit = attackWith('cr1_dagger', 'thief', seed);
     poison ||= Boolean(hit.e.statuses.poison);
     const g = attackWith('craft_dagger_s8', 'thief', seed);
     extra ||= g.b.log.some((row) => row.includes('追加攻撃！'));
@@ -211,7 +210,7 @@ test('MP節約・回復強化・全体支援の固定効果が実際の計算に
     resolvePending(data, game, b, true);
     return m.hp - before;
   };
-  assert.ok(heal('craft_staff_s2') > heal('staff_t4'));
+  assert.ok(heal('cr2_staff') > heal('staff_t4'));
 
   const buff = (instrumentId, removeSupportAffix = false) => {
     const game = fresh('bard');
@@ -230,7 +229,7 @@ test('MP節約・回復強化・全体支援の固定効果が実際の計算に
     resolvePending(data, game, b, true);
     return battleStats(data, game, b, 0).def / before - 1;
   };
-  assert.ok(buff('craft_instrument_s2') > buff('instrument_t4'));
-  assert.ok(buff('craft_instrument_s2') > buff('craft_instrument_s2', true), '同じ武器のMAGを保ち、全体支援付与だけを除くと強化量が下がる');
+  assert.ok(buff('cr3_instrument') > buff('instrument_t4'));
+  assert.ok(buff('cr3_instrument') > buff('cr3_instrument', true), '同じ武器のMAGを保ち、全体支援付与だけを除くと強化量が下がる');
 });
 

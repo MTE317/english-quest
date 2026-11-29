@@ -1,4 +1,4 @@
-import { installEssenceData } from './essences.js?v=rare-steal-1';
+import { installEssenceData } from './essences.js?v=crafted-redesign-1';
 import { installWorldData } from './world-journey.js?v=playtest-balance-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
@@ -124,7 +124,7 @@ export function buildGameData(raw) {
       dropRate: toNumber(r.drop_rate, 0), fixedEffects: parseEffects(r.fixed_effects),
     })),
   ]);
-  // 専用レシピは通常装備を素体に、武器・防具・マント・装飾品を独立したIDで生成する。
+  // 専用レシピは通常装備の定義を参照して独立したIDを生成する。所持装備を材料にはしない。
   // 旧レシピは base_equipment_id がない場合も既存の武器選択方式で読める。
   for (const r of raw.recipes ?? []) {
     if (equipment.has(r.id)) throw new Error(`制作レシピIDが既存装備と重複：${r.id}`);

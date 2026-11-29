@@ -72,10 +72,10 @@ test('鎌と扇は店・工房・ドロップの通常武器リストに含ま�
   assert.ok(data.equipment.get('scythe_t2').source.includes('ドロップ'));
   assert.ok(data.equipment.get('fan_t2').source.includes('ドロップ'));
   g.gold = 1000000;
-  g.storage.materials = { goblin_rare: 2, cave_rat_rare: 2, essence_soul_1: 1, essence_spirit_1: 1 };
-  craft(data, g, data.equipment.get('iron_scythe'));
-  craft(data, g, data.equipment.get('iron_fan'));
-  assert.deepEqual(g.storage.gear.map((it) => it.id), ['iron_scythe', 'iron_fan']);
+  g.storage.materials = { wolf_pup_rare: 1, cave_bat_rare: 1, m01_006_rare: 1, essence_wind_1: 1 };
+  craft(data, g, data.equipment.get('cr1_scythe'));
+  craft(data, g, data.equipment.get('cr1_fan'));
+  assert.deepEqual(g.storage.gear.map((it) => it.id), ['cr1_scythe', 'cr1_fan']);
 });
 
 test('ジョブ適性・両手武器・扇の二刀流禁止を維持', () => {

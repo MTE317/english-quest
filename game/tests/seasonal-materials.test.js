@@ -82,11 +82,10 @@ test('通常素材は直接エンチャント不可、季節限定レアだけ�
   assert.ok([...data.equipment.values()].some(e => enchantFamilies(data, e, data.materials.get('fire_lizard_rare')).includes('EXP')));
 });
 
-test('既存の季節装備レシピは同じ素材IDと個数で製作できる', () => {
-  const g = fresh(), recipe = data.recipes.find(r => r.id === 'flame_sword');
+test('季節装備はレアとエッセンスだけで単独製作できる', () => {
+  const g = fresh(), recipe = data.recipes.find(r => r.id === 'cr3_sword_summer');
   g.gold = 1e7; g.facilities.workshop = 12;
   g.storage.materials = Object.fromEntries(recipe.materials.split('|').map(p => { const [id, n] = p.split(':'); return [id, Number(n)]; }));
-  g.storage.gear.push({ ...makeGear(g, recipe.derive_from), crafted: true });
   const def = data.equipment.get(recipe.id);
   assert.ok(canCraft(data, g, def));
   craft(data, g, def, () => .5);
