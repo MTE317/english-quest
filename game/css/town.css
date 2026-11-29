@@ -229,3 +229,11 @@ body:has(.guild-view) {
   gap: 6px;
   font-size: .9rem;
 }
+
+/* 工房：まとめて分解（指で押しやすいチップ） */
+.bulk-dismantle .bulk-group { border: 0; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.bulk-dismantle .bulk-group legend { font-weight: bold; margin-bottom: 4px; width: 100%; }
+.bulk-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 4px 12px;
+  border: 1px solid var(--line); border-radius: 999px; }
+.bulk-chip input { width: 20px; height: 20px; margin: 0; }
+.bulk-dismantle > .bulk-chip { margin: 4px 0 8px; }

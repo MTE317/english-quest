@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { makeGear } from '../js/character.js';
-import { enhance, dismantle, dismantlePowder, enchant, reroll } from '../js/workshop.js';
+import { enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, reroll } from '../js/workshop.js';
 import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST } from '../js/workshop-materials.js';
 import { numericEffect, enchantCost, facilityValueMul } from '../js/enchantment-roll.js';
 import { readCsv, readJson } from './helpers.js';
@@ -24,7 +24,7 @@ function view(game, selection = { tab: 'gear' }) {
     btn: (label, onclick, disabled = false) => el('button', { onclick, disabled }, label),
     equipmentIcon: () => null, uiIcon: () => null,
     describeFixedEffects: () => '', describeEffect: () => '',
-    enhance, dismantle, dismantlePowder, enchant, reroll, stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST, numericEffect, enchantCost,
+    enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, reroll, stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST, numericEffect, enchantCost,
     panel: (...children) => el('details', {}, ...children), option: (label, value) => el('option', { value }, label),
     enchantFamilies: () => [], facilityValueMul, uniqueCandidates: () => [],
     confirm: () => true,
@@ -205,4 +205,27 @@ test('旧欠片を新しい段階へ一度だけ移し、既存の完成石を�
   const materials = structuredClone(game.storage.materials);
   normalizeGame(data, game);
   assert.deepEqual(game.storage.materials, materials);
+});
+
+test('まとめて分解：★とレアリティのチップで対象を選び、所持品だけを分解する', () => {
+  const game = fresh();
+  const def = [...data.equipment.values()].find(d => d.slot === 'weapon' && d.star === 1);
+  const add = (rarity, enh = 0) => { const g = makeGear(game, def.id); g.rarity = rarity; g.enh = enh; game.storage.gear.push(g); return g; };
+  const keep = add('rare'), plus = add('common', 3);
+  add('common'); add('common');
+  const selection = { tab: 'gear' };
+  const chips = (root) => nodes(root).filter(n => n.tag === 'label' && n.attrs.class === 'bulk-chip');
+  const chip = (root, label) => chips(root).find(n => text(n) === label).children.find(c => c.tag === 'input');
+  let root = view(game, selection);
+  assert.deepEqual(chips(root).map(text).filter(t => t.startsWith('★')), ['★1']);
+  assert.equal(button(root, '0個をまとめて分解').attrs.disabled, true);
+  chip(root, '★1').attrs.onchange({ target: { checked: true } });
+  chip(root = view(game, selection), 'コモン').attrs.onchange({ target: { checked: true } });
+  root = view(game, selection);
+  assert.ok(text(root).includes('強化済みの1個は除いています'));
+  const worn = game.party[0].equip.weapon;
+  button(root, '2個をまとめて分解').attrs.onclick();
+  assert.deepEqual(game.storage.gear, [keep, plus]);
+  assert.equal(game.party[0].equip.weapon, worn);
+  assert.equal(game.storage.materials.enhancement_stone_fragment_1, 2);
 });
