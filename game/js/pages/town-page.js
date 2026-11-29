@@ -1,21 +1,21 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=seasonal-materials-1';
+import { loadGameData } from '../gamedata.js?v=rare-steal-1';
 import { GameSession } from '../save.js?v=total-test-1';
 import { normalizeGame } from '../game-state.js?v=total-test-1';
-import { currentRank, seededRng } from '../dungeon.js?v=seasonal-materials-1';
+import { currentRank, seededRng } from '../dungeon.js?v=rare-steal-1';
 import {
   calendarOf, fillBoard, boardSize, QUEST_ACCEPT_LIMIT, acceptQuest, canAcceptQuest, abandonQuest, canReport, reportQuest, questText, questProgress, questDestination, questRewardGold, questRankPoints, questDepositTotal, questAbandonRefund, nextRankStatus, stayInn, revive, reviveCost, checkRankUp,
   canExpandBackpack, expandBackpack, feeTier,
   nextBackpackTier,
-} from '../town.js?v=seasonal-materials-1';
+} from '../town.js?v=rare-steal-1';
 import { backpackSlots } from '../loot.js?v=essence-1';
 import { maxHp, maxMp, gearDef } from '../character.js?v=total-test-1';
 import { availableJobs, changeJob } from '../growth.js?v=total-test-1';
-import { explorationStories, acceptExplorationStory, reportExplorationStory } from '../exploration-story.js?v=seasonal-materials-1';
+import { explorationStories, acceptExplorationStory, reportExplorationStory } from '../exploration-story.js?v=rare-steal-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=seasonal-materials-1';
-import { itemShopView, gearShopView } from '../ui/town-shops.js?v=seasonal-materials-1';
+import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=rare-steal-1';
+import { itemShopView, gearShopView } from '../ui/town-shops.js?v=rare-steal-1';
 import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
 import { storageView } from '../ui/storage-view.js?v=total-test-1';

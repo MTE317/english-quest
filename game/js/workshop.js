@@ -1,10 +1,10 @@
-import { genericCraftNeed, essenceWeight } from './essences.js?v=seasonal-materials-1';
+import { genericCraftNeed, essenceWeight } from './essences.js?v=rare-steal-1';
 import { roundGold, goldScale } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { makeGear } from './character.js?v=total-test-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=essence-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=seasonal-materials-1';
-import { currentRank } from './dungeon.js?v=seasonal-materials-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=rare-steal-1';
+import { currentRank } from './dungeon.js?v=rare-steal-1';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
 import { describeEffect } from './equipment-effects.js?v=total-test-1';
 import { equipmentTier } from './equipment-scaling.js?v=equipment-rarity-1';

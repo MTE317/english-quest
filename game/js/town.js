@@ -5,8 +5,8 @@ import { evaluate } from './expr.js?v=skill-growth-2';
 import { makeGear, maxHp, maxMp, gearDef } from './character.js?v=total-test-1';
 import { equipmentTier } from './equipment-scaling.js?v=equipment-rarity-1';
 import { addItem } from './loot.js?v=essence-1';
-import { currentRank, allowedDungeons } from './dungeon.js?v=seasonal-materials-1';
-import { monsterPool } from './encounter.js?v=essence-1';
+import { currentRank, allowedDungeons } from './dungeon.js?v=rare-steal-1';
+import { monsterPool } from './encounter.js?v=rare-steal-1';
 import { unlockReportedHuntJobs } from './temple.js?v=skill-growth-2';
 
 export const TOWN_FORMULAS = Object.freeze({
