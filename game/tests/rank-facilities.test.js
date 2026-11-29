@@ -126,7 +126,7 @@ test('新規は基本8職、神殿投資で実装済み職が増え、既存セ�
   assert.equal(availableJobs(data, game).length, 8);
   game.rank = 'E+'; game.gold = 10000;
   facilityUpgrade(data, game, 'temple');
-  assert.equal(availableJobs(data, game).length, 12);
+  assert.equal(availableJobs(data, game).length, 14);
   const legacy = fresh();
   delete legacy.templeUnlockVersion;
   legacy.facilities.temple = 1;
@@ -138,5 +138,21 @@ test('新規は基本8職、神殿投資で実装済み職が増え、既存セ�
 });
 test('調合の新段階には実際に作れるレシピがある', () => {
   for (const lv of [3, 5, 8, 9, 11]) assert.ok(facilityUnlocks(data, 'alchemy', lv).length, `Lv${lv}`);
-  assert.equal(facilityUnlocks(data, 'temple', 11).length, 0);
+  assert.equal(facilityUnlocks(data, 'temple', 8).length, 0);
+});
+
+test('神殿はE+から6職ずつ解放し、B（Lv7）で伝説以外の全職がそろう。Lv7が上限', () => {
+  const rules = [...data.jobUnlocks.values()];
+  for (let lv = 2; lv <= 7; lv++) assert.equal(facilityUnlocks(data, 'temple', lv).length, 6, `Lv${lv}`);
+  const legendary = data.jobs.filter(job => job.tier === 'legendary').map(job => job.id);
+  assert.equal(legendary.length, 6);
+  for (const id of legendary) assert.notEqual(data.jobUnlocks.get(id)?.method, '初期', id);
+  const game = fresh();
+  game.facilities.temple = 7;
+  const available = new Set(availableJobs(data, game).map(job => job.id));
+  for (const job of data.jobs) if (job.skillsReady !== false) assert.equal(available.has(job.id), !legendary.includes(job.id), job.id);
+  assert.equal(data.ranks.find(rank => rank.facilityCap >= 7).id, 'B');
+  game.rank = 'S'; game.gold = 1e9;
+  assert.throws(() => facilityUpgrade(data, game, 'temple'), /これ以上/);
+  assert.ok(rules.every(rule => rule.method !== '初期' || Number(rule.temple_level) <= 7));
 });

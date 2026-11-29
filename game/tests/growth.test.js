@@ -138,6 +138,8 @@ test('基本職への転職は無料で武器を保持し、技能準備中の�
   game.unlockedJobs = [];
   assert.ok(!availableJobs(data, game).some(job=>job.id==='sage'));
   assert.throws(() => changeJob(data, game, 0, 'sage'), /選べない/);
-  game.facilities.temple=10;
+  game.facilities.temple=7;
+  assert.ok(!availableJobs(data,game).some(job=>job.id==='sage'));
+  game.unlockedJobs.push('sage');
   assert.ok(availableJobs(data,game).some(job=>job.id==='sage'));
 });

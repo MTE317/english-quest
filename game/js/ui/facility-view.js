@@ -2,7 +2,7 @@ import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } 
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=crafted-redesign-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, canCraft, canBrew, enhance, dismantle, dismantlePowder, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks } from '../workshop.js?v=crafted-redesign-1';
+import { craft, brew, canCraft, canBrew, enhance, dismantle, dismantlePowder, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=temple-pace-1';
 import { borrow, repayLoan, loanLimit } from '../town.js?v=crafted-redesign-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect } from '../equipment-effects.js?v=total-test-1';
@@ -237,13 +237,14 @@ export function managementView(data, g, act) {
     heading('町への投資'),
     data.facilities.map((f) => {
       const current = g.facilities[f.id] ?? 1;
-      const next = data.facilityRanks.find((r) => Number(r.rank) === current + 1);
+      const next = current < facilityMaxRank(data, f.id) ? data.facilityRanks.find((r) => Number(r.rank) === current + 1) : null;
       const fx = data.facilityEffects.find((r) => r.facility === f.id && Number(r.rank) === current);
       const nextFx = data.facilityEffects.find((r) => r.facility === f.id && Number(r.rank) === current + 1);
       const unlocks = next ? facilityUnlocks(data, f.id, current + 1) : [];
       const cap = data.ranks.find(r => r.id === g.rank)?.facilityCap ?? 1;
       return el('div', { class: 'panel small' }, `${f.name} Lv. ${current}`,
         fx ? el('p', { class: 'muted' }, fx.effect) : null,
+        !next && current >= facilityMaxRank(data, f.id) ? el('p', { class: 'muted small' }, '最大Lvです。') : null,
         next ? el('p', { class: 'muted' }, `次のLv：${nextFx?.effect ?? (unlocks.slice(0, 3).join('・') || '解放内容は準備中')} ／ ${next.invest_cost} G`) : null,
         next && !unlocks.length ? el('p', { class: 'muted small' }, '解放内容の実装後に投資できます。') : null,
         next ? btn(`投資する（${next.invest_cost} G）`, () => act((game) => facilityUpgrade(data, game, f.id)),
@@ -264,7 +265,7 @@ export function templeExtras(data, g, act, selection = {}, jobIcon = () => uiIco
     const opened = (g.unlockedJobs ?? []).includes(rule.job_id)
       || (rule.method === '初期' && (g.facilities?.temple ?? 1) >= Number(rule.temple_level));
     if (opened) return el('p', {}, `${name} ・ 解放済み`);
-    if (rule.method === '討伐報告') return null;
+    if (rule.method === '討伐報告' || rule.method === '未定') return null; // 解放方法が決まるまで一覧に出さない
     if (rule.method === '初期') return el('p', {}, `${name} ・ 神殿Lv${rule.temple_level}で解放`);
     if (rule.method === '発見') {
       const progress = jobDiscoveryProgress(data, g, rule.job_id);

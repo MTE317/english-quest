@@ -96,14 +96,14 @@ test('制作、分解、強化、調合と施設投資が在庫や資金に反�
   assert.equal(g.gold, money + 10);
 });
 
-test('神殿Lv10未満では伝説職へ転職できず素材も減らない', () => {
+test('伝説職は神殿を最大Lvにしても転職できず、解放済みなら選べる', () => {
   const g = game();
   g.storage.materials = { poison_spider_mat: 4, skeleton_mat: 3 };
   const before = structuredClone(g.storage.materials);
-  g.facilities.temple=9;
+  g.facilities.temple=7;
   assert.throws(() => changeJob(data, g, 0, 'sage'), /選べない/);
   assert.deepEqual(g.storage.materials, before);
-  g.facilities.temple=10;
+  g.unlockedJobs.push('sage');
   changeJob(data,g,0,'sage');
   assert.equal(g.party[0].job,'sage');
 });

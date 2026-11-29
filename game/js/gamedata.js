@@ -303,7 +303,7 @@ function buildBattleData(raw) {
       firstBattleSpdPct: toNumber(r.first_battle_spd_pct, 0), statusResistPct: toNumber(r.status_resist_pct, 0), description: r.description,
     })),
     seasons: raw.seasons.map((r) => ({ id: r.id, name: r.name, monthInYear: toNumber(r.month_in_year, 1) })).sort((a, b) => a.monthInYear - b.monthInYear),
-    facilities: raw.facilities.map((r) => ({ id: r.id, name: r.name, role: r.role })),
+    facilities: raw.facilities.map((r) => ({ id: r.id, name: r.name, role: r.role, maxRank: toNumber(r.max_rank, Infinity) })),
   } : {};
   const growth = raw.commonTree ? {
     commonTree: raw.commonTree.map((r) => ({ id: r.id, name: r.name, level: toNumber(r.level, 1), points: toNumber(r.points, 1), apToLearn: toNumber(r.ap_to_learn, toNumber(r.points, 1) * 10), kind: r.kind, effect: r.effect })),

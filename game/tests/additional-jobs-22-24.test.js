@@ -10,7 +10,7 @@ import { natureSpecs } from '../../scripts/additional-jobs-22-24-plans.mjs';
 const data=realGameData();
 function fixture(job){
   const specs=defaultPartySpecs(data);specs[0].job=job;
-  const game=createNewGame(data,specs);game.facilities.temple=6;
+  const game=createNewGame(data,specs);game.facilities.temple=7;
   for(const member of game.party){member.lv=20;member.hp=maxHp(data,member);member.mp=maxMp(data,member);}
   const enemy=Object.assign(makeEnemy(data,'goblin',{lv:1}),{hp:1e7,maxHp:1e7,def:10,res:10,spd:0,weak:[],resist:[],immune:[],statuses:{},buffs:{},debuffs:{},evasion:0,magicRate:0});
   const b=createBattle(data,game,{enemies:[enemy],seed:119});b.round=1;
@@ -37,11 +37,11 @@ function resources(c,id){
   c.member.ultimateGauge=100;
 }
 
-test('22〜24職の45技能は設計の全段階で習得・発動し、神殿Lv6で解放する',()=>{
+test('22〜24職の45技能は設計の全段階で習得・発動し、神殿Lvで解放する',()=>{
   for(const job of natureSpecs.jobs){
     assert.equal(job.skills.length,15);const c=fixture(job.id);
     assert.ok(availableJobs(data,c.game).some(x=>x.id===job.id));
-    c.game.facilities.temple=5;assert.ok(!availableJobs(data,c.game).some(x=>x.id===job.id));
+    c.game.facilities.temple=Number(data.jobUnlocks.get(job.id).temple_level)-1;assert.ok(!availableJobs(data,c.game).some(x=>x.id===job.id));
     for(const source of job.skills){
       const skill=data.skills.get(source.id);assert.equal(skillMaxLevel(skill),source.maxLevel);
       assert.equal(skill.cost,source.cost);assert.deepEqual(skill.effect.prerequisites,source.prerequisites);

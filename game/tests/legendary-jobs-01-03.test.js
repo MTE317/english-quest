@@ -10,7 +10,7 @@ import {legendarySpecs} from '../../scripts/legendary-jobs-01-03-plans.mjs';
 const data=realGameData();
 function setup(job){
  const party=defaultPartySpecs(data);party[0].job=job;
- const game=createNewGame(data,party);game.facilities.temple=10;
+ const game=createNewGame(data,party);game.facilities.temple=7;game.unlockedJobs=[...(game.unlockedJobs??[]),job];
  const weapon=job==='sword_saint'?'katana':'sword';const item=[...data.equipment.values()].find(x=>x.slot==='weapon'&&x.kind===weapon&&!x.unique);
  game.party[0].equip.weapon=makeGear(game,item.id);
  for(const m of game.party){m.lv=25;m.hp=maxHp(data,m);m.mp=maxMp(data,m);}
@@ -27,10 +27,10 @@ function act(c,id,target=0,more={}){
  setPending(c.b,{type:'skill',skillId:id,target,...more},{});resolvePending(data,c.game,c.b,true);
  assert.ok(c.b.log.some(x=>x.includes(data.skills.get(id).name+'！')),`${id}: ${c.b.log.at(-1)}`);
 }
-test('三つの伝説職は神殿Lv10から選べ、各15技能の全段階を保持する',()=>{
+test('三つの伝説職は解放済みなら選べ（神殿では解放しない）、各15技能の全段階を保持する',()=>{
  for(const job of legendarySpecs){const c=setup(job.id);assert.equal(job.skills.length,15);
-  assert.ok(availableJobs(data,c.game).some(x=>x.id===job.id));c.game.facilities.temple=9;
-  assert.ok(!availableJobs(data,c.game).some(x=>x.id===job.id));
+  assert.ok(availableJobs(data,c.game).some(x=>x.id===job.id));c.game.unlockedJobs=c.game.unlockedJobs.filter(id=>id!==job.id);
+  assert.ok(!availableJobs(data,c.game).some(x=>x.id===job.id));c.game.unlockedJobs.push(job.id);
   for(const source of job.skills){const s=data.skills.get(source.id);assert.equal(skillMaxLevel(s),source.maxLevel);assert.equal(s.cost,source.cost);
    for(let level=1;level<=source.maxLevel;level++){teach(c,s.id,level);const effect=effectiveSkill(data,c.m,s).effect;
     assert.equal(effect.rules.legendary.level,level);assert.equal(effect.description,source.description);}
