@@ -4,7 +4,7 @@ import { now } from '../storage.js?v=total-test-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=total-test-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits, enemyIntent, enemyCanAct } from '../battle.js?v=crafted-redesign-1';
+import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits, enemyIntent, enemyCanAct } from '../battle.js?v=alchemy-incense-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=crafted-redesign-1';
 import { maxHp, maxMp } from '../character.js?v=crafted-redesign-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -94,6 +94,8 @@ export function allyEffectEntries(data, game, battle, index) {
   if (member.hp <= 0) statuses.unshift(entry('戦闘不能', null));
 
   const party = timedBuffs(battle.partyBuffs, true), ongoing = [], special = [];
+  if (member.hp > 0) for (const x of battle.incense ?? []) party.push(entry(
+    `${data.items.get(x.itemId)?.name ?? x.itemId}：${buffText(data, x.key, x.value)}（残り${x.battles}戦）`));
   if(member.hp>0 && battle.field?.remaining>0 && game.party[battle.field.source]?.hp>0)
     party.push(entry(`${data.elements.get(battle.field.element)?.name??battle.field.element}の場：直接ダメージ +${Math.round(battle.field.rate*100)}%（${game.party[battle.field.source].name}・残り${battle.field.remaining}行動）`));
   const groups = { [JOB_EFFECT_SECTIONS.party]: party, [JOB_EFFECT_SECTIONS.ongoing]: ongoing, [JOB_EFFECT_SECTIONS.special]: special };

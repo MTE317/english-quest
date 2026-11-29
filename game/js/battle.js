@@ -128,8 +128,8 @@ export function allyStatusChance(data, game, b, i, id, rate, stats = battleStats
   const st = data.statusEffects.get(id);
   const group = st?.group ?? '弱体化';
   const resist = clamp(stats.statusResist + affixSum(game.party[i], `STATUS_RES:${id}`) / 100
-    + bval(b.partyBuffs, 'sres:すべて')
-    + bval(b.partyBuffs, 'sres:' + group) + partyPassive(data, game, b, 'party_sres')
+    + bval(b.partyBuffs, 'sres:すべて') + bval(b.incenseBuffs ?? {}, 'sres:すべて')
+    + bval(b.partyBuffs, 'sres:' + group) + bval(b.incenseBuffs ?? {}, 'sres:' + group) + partyPassive(data, game, b, 'party_sres')
     + masterStatusResist(data, game, b, i, id), 0, f(data, 'status_resist_cap'));
   if (st && memberMods(data, game.party[i]).nopoison && st.kind.startsWith('dot') && st.cure.includes('毒消し')) return 0;
   const shrine = mysticPassive(data, game.party[i], 'shrine_maiden_P04');
@@ -319,7 +319,7 @@ export function battleStats(data, game, b, i) {
 export function allyElementMultiplier(data, game, b, index, element, magic = false) {
   const target = game.party[index];
   const resist = element
-    ? bval(b.partyBuffs, `eres:${element}`) + bval(b.allies[index].buffs, `eres:${element}`) + affixSum(target, `ELEM_RES:${element}`) / 100 + partyPassive(data, game, b, 'party_eres')
+    ? bval(b.partyBuffs, `eres:${element}`) + bval(b.incenseBuffs ?? {}, `eres:${element}`) + bval(b.allies[index].buffs, `eres:${element}`) + affixSum(target, `ELEM_RES:${element}`) / 100 + partyPassive(data, game, b, 'party_eres')
     : 0;
   return 1 - Math.min(f(data, 'element_resist_cap'), resist + (magic || element ? partyPassive(data, game, b, 'party_ecut') : 0));
 }
@@ -725,7 +725,9 @@ function skillBlock(data, game, b, i, s) {
 }
 
 const BATTLE_ITEM_EFFECTS = ['heal_hp', 'heal_hp_pct', 'heal_hp_all', 'heal_hp_all_pct', 'heal_mp', 'heal_mp_pct', 'revive_pct', 'cure_status',
-  'receive_heal', 'buff_str', 'buff_mag', 'buff_def', 'buff_res', 'buff_spd', 'buff_crt', 'resist_elem_all', 'resist_status_all', 'escape', 'inspect_weakness'];
+  'receive_heal', 'buff_str', 'buff_mag', 'buff_def', 'buff_res', 'buff_spd', 'buff_crt', 'escape', 'inspect_weakness'];
+// 香（属性よけ・状態異常よけ）は戦闘の外で使い、数戦のあいだ効く（dungeon.js の useIncense）。
+export const INCENSE_EFFECTS = Object.freeze(['resist_elem_all', 'resist_status_all']);
 
 /** 逃げられる確率。装備の逃走補正は逃げる行動を選ぶ本人の分だけを足す。 */
 export function fleeRate(data, game, b, actor = b.turn?.side === 'ally' ? b.turn.i : null) {
@@ -784,7 +786,7 @@ export function actionOptions(data, game, b, i) {
     const item = data.items.get(id);
     const ok = item && BATTLE_ITEM_EFFECTS.includes(item.effect);
     if (item?.effect === 'escape' && (b.allies[i].beast || fleeRate(data, game, b, i) <= 0)) return { item, count, reason: '逃げられない' };
-    return { item, count, reason: ok ? '' : '戦闘では使えない' };
+    return { item, count, reason: ok ? '' : INCENSE_EFFECTS.includes(item.effect) ? '香は戦闘の外で焚く' : '戦闘では使えない' };
   }).filter((x) => x.item);
   const flee = fleeRate(data, game, b, i);
   return { landing: landingAction(b,i), skills, ultimate: ultimate ? { ...entry(ultimate), gauge: game.party[i].ultimateGauge ?? 0, max: ultimateRules(data).gauge_max ?? 100 } : null,
@@ -2541,14 +2543,19 @@ function doItem(data, game, b, i, it, target, cm) {
       // 治せるのは status_effects.csv の cure 列にこの道具の名前があるもの
       cureAlly(data, game, b, one, (st) => curedBy(st, it.name));
       break;
-    case 'receive_heal': putBuff(b.allies[one].buffs, 'receive_heal', it.value / 100 * cm, turns); log(b, `${game.party[one].name}が受けるHP回復量が増えた`); break;
-    case 'resist_elem_all': putBuff(b.partyBuffs, `eres:${elOrGroup}`, Number(num) / 100 * cm, turns); log(b, '味方全員が守りの香に包まれた'); break;
-    case 'resist_status_all': putBuff(b.partyBuffs, `sres:${elOrGroup}`, Number(num) / 100 * cm, turns); log(b, '味方全員が守りの香に包まれた'); break;
+    case 'receive_heal': {
+      // target が allies の薬は味方全員に効く。同じ薬を重ねても値は足さず、残りターンを戻すだけ。
+      const targets = it.target === 'allies' ? alive : [one];
+      for (const j of targets) putBuff(b.allies[j].buffs, 'receive_heal', it.value / 100 * cm, turns);
+      log(b, targets.length > 1 ? '味方全員が受けるHP回復量が増えた' : `${game.party[one].name}が受けるHP回復量が増えた`);
+      break;
+    }
     default:
       if (it.effect.startsWith('buff_')) {
         const k = it.effect.slice(5);
-        putBuff(b.allies[one].buffs, k, it.value / 100 * cm, turns);
-        log(b, `${game.party[one].name}の力が上がった`);
+        const targets = it.target === 'allies' ? alive : [one];
+        for (const j of targets) putBuff(b.allies[j].buffs, k, it.value / 100 * cm, turns);
+        log(b, targets.length > 1 ? '味方全員の力が上がった' : `${game.party[one].name}の力が上がった`);
       } else log(b, 'しかし何も起こらなかった');
   }
 }

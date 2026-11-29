@@ -1,5 +1,5 @@
 // 出てくる敵を決める（ダンジョンと階から）。
-import { makeEnemy } from './battle.js?v=crafted-redesign-1';
+import { makeEnemy } from './battle.js?v=alchemy-incense-1';
 import { affixSum } from './character.js?v=crafted-redesign-1';
 import { memberMods } from './growth.js?v=crafted-redesign-1';
 import { rollMonsterElite } from './monster-stats.js?v=fixed-monsters-1';

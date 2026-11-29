@@ -1,4 +1,4 @@
-import { installEssenceData } from './essences.js?v=crafted-redesign-1';
+import { installEssenceData } from './essences.js?v=alchemy-incense-1';
 import { installWorldData } from './world-journey.js?v=playtest-balance-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
@@ -242,7 +242,7 @@ function buildBattleData(raw) {
   }));
   const items = raw.items.map((r) => ({
     id: r.id, name: r.name, price: toNumber(r.price, 0), shopRank: toNumber(r.shop_rank, 1), effect: r.effect,
-    value: toNumber(r.value, null), valueText: r.value, target: r.target, description: r.description, turns: toNumber(r.turns, null), source: r.source,
+    value: toNumber(r.value, null), valueText: r.value, target: r.target, description: r.description, turns: toNumber(r.turns, null), battles: toNumber(r.battles, null), source: r.source,
   }));
   const elitePrefixes = raw.elitePrefixes.map((r) => ({
     id: r.id, prefix: r.prefix, mods: parseEliteMods(r.mods),

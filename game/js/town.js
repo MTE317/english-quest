@@ -5,8 +5,8 @@ import { evaluate } from './expr.js?v=skill-growth-2';
 import { makeGear, maxHp, maxMp, gearDef } from './character.js?v=crafted-redesign-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { addItem } from './loot.js?v=crafted-redesign-1';
-import { currentRank, allowedDungeons } from './dungeon.js?v=crafted-redesign-1';
-import { monsterPool } from './encounter.js?v=crafted-redesign-1';
+import { currentRank, allowedDungeons } from './dungeon.js?v=alchemy-incense-1';
+import { monsterPool } from './encounter.js?v=alchemy-incense-1';
 import { unlockReportedHuntJobs } from './temple.js?v=skill-growth-2';
 
 export const TOWN_FORMULAS = Object.freeze({
