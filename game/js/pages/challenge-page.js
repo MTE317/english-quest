@@ -1,4 +1,4 @@
-import { loadGameData } from '../gamedata.js?v=total-test-1';
+import { loadGameData } from '../gamedata.js?v=gear-drops-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
@@ -7,8 +7,8 @@ import { LearningStore, now } from '../storage.js?v=total-test-1';
 import { GameSession } from '../save.js?v=total-test-1';
 import { normalizeGame } from '../game-state.js?v=total-test-1';
 import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=total-test-1';
-import { currentRank, returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=total-test-1';
-import { nextRankStatus, checkRankUp } from '../town.js?v=total-test-1';
+import { currentRank, returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=gear-drops-1';
+import { nextRankStatus, checkRankUp } from '../town.js?v=gear-drops-1';
 import { makeGear, partyCanAct } from '../character.js?v=total-test-1';
 import { rollSet } from '../enchantment-roll.js?v=unique-reroll-1';
 import { arenaReviewWords } from '../study.js?v=skill-growth-2';

@@ -1,7 +1,7 @@
 import { roundGold } from './gold.js?v=skill-growth-2';
 import { maxHp, maxMp } from './character.js?v=total-test-1';
 import { monsterPool } from './encounter.js?v=total-test-1';
-import { addItem, rollGearDrop } from './loot.js?v=total-test-1';
+import { addItem, rollGearDrop } from './loot.js?v=gear-drops-1';
 
 export function planExploration(config, dungeonId, route, rng) {
   if (!config) return [];

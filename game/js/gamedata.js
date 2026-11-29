@@ -260,6 +260,8 @@ function buildBattleData(raw) {
       dungeonId: r.dungeon_id, gearRate: toNumber(r.gear_drop_rate_per_battle, 0), materialRate: toNumber(r.material_rate_per_enemy, 0),
       rareRate: toNumber(r.rare_material_rate, 0), goldShare: toNumber(r.gold_share_of_run_income, 0), bossGoldMul: toNumber(r.boss_gold_mul, 1),
       bossGearDrop: toNumber(r.boss_gear_drop, 0), bountyChance: toNumber(r.bounty_chance_per_run, 0),
+      // 1戦あたりの平均の装備数。あれば敵ごとに抽選し、なければ旧式の1戦1回の抽選（gearRate）にする。
+      gearPerBattle: toNumber(r.gear_drops_per_battle, null),
     })), 'dungeonId'),
     economy: new Map(raw.economy.map((r) => [toNumber(r.dungeon_rank, 1), Object.fromEntries(Object.entries(r).map(([k, v]) => [k, toNumber(v, v)]))])),
     materials: byId(raw.materials.map((r) => ({
