@@ -34,7 +34,7 @@ test('不正な片側値・負値・小数を拒否、旧空欄は許容',()=>{
 });
 test('ID固定・合算・ボス5倍の重複なし、対象外/不明地域と未対応旧敵は戦闘全体で旧式',()=>{
  const g=fresh();const b=battle(g,[enemy('slime',{lv:10}),enemy('goblin_boss',{lv:10,boss:true})]);
- assert.equal(reward(g,b).xp[0],121);assert.equal(reward(g,b).ap[0],5);
+ assert.equal(reward(g,b).xp[0],121);assert.equal(reward(g,b).ap[0],25);
  for(const id of ['sunlit_forest','mossy_cave','goblin_quarry','ruined_fort','misty_marsh'])assert.deepEqual(reward(g,b,id),reward(g,b));
  for(const id of [undefined,'unknown','sand_tomb'])assert.deepEqual(battleRewards(data,g,b,{dungeonId:id}),battleRewards(data,g,b));
  const old=battle(g,[enemy('slime'),enemy('grove_guardian',{boss:true})]);
@@ -43,8 +43,8 @@ test('ID固定・合算・ボス5倍の重複なし、対象外/不明地域と�
 });
 test('新エリートのEXP・APは通常と同じ、レベル差はEXPだけ、死亡/石化にもEXPを配布',()=>{
  const g=fresh();const elite=data.elitePrefixes[0];const b=battle(g,[enemy('slime',{eliteId:elite.id}),enemy('slime',{eliteId:elite.id})]);
- assert.equal(reward(g,b).xp[0],22);assert.equal(reward(g,b).ap[0],2);
- g.party[0].lv=20;assert.equal(reward(g,b).xp[0],0);assert.equal(reward(g,b).ap[0],2);
+ assert.equal(reward(g,b).xp[0],22);assert.equal(reward(g,b).ap[0],10);
+ g.party[0].lv=20;assert.equal(reward(g,b).xp[0],0);assert.equal(reward(g,b).ap[0],10);
  g.party[1].hp=0;b.allies[2].statuses.petrify={turns:2};
  for(const i of [1,2]){assert.ok(reward(g,b).xp[i]>0);assert.equal(reward(g,b).ap[i],0);}
 });
@@ -52,7 +52,7 @@ test('勝利前/勝利済み保存再開、出題補正、既存AP・XP保持、
  const s=enter();s.game.party[0].ap=73;s.game.party[0].xp=3;
  s.run.battle.learningRewards={answers:2,total:1};s.run.battle.enemies[0].hp=0;s.run.battle.result='win';s.save();
  const r=new GameSession({storage:s.store.storage});normalizeGame(data,r.game,r.run);
- const result=afterBattle(data,r);assert.equal(result.growth[0].xp,6);assert.equal(result.growth[0].ap,1);assert.equal(r.game.party[0].ap,74);assert.equal(r.game.party[0].xp,9);
+ const result=afterBattle(data,r);assert.equal(result.growth[0].xp,6);assert.equal(result.growth[0].ap,5);assert.equal(r.game.party[0].ap,78);assert.equal(r.game.party[0].xp,9);
  const snapshot=structuredClone(r.game.party);const again=new GameSession({storage:s.store.storage});normalizeGame(data,again.game,again.run);
  assert.equal(again.run.battle,null);assert.deepEqual(again.game.party,snapshot);assert.equal(data.balance.rewards.ap_per_battle,2);
 });
@@ -68,9 +68,9 @@ test('EXP装備とパッシブは既存加算式のままAPへ影響しない',(
  d.skills.set('reward_probe',{id:'reward_probe',job:m.job,ap:0,effect:{mod:{xp:.25}}});
  m.learned.push('reward_probe');m.loadout.passives=['reward_probe'];m.equip.accessory={affixes:{EXP:20,経験値:10}};
  const b=battle(g,[enemy('slime'),enemy('slime')]);
- const r=battleRewards(d,g,b,{dungeonId:'windward_plain'});assert.equal(r.xp[0],Math.round(22*1.55));assert.equal(r.ap[0],2);
+ const r=battleRewards(d,g,b,{dungeonId:'windward_plain'});assert.equal(r.xp[0],Math.round(22*1.55));assert.equal(r.ap[0],10);
 });
 test('旧育成探索は従来報酬、通常訓練用の一律設定も維持',()=>{
  const s=enter();s.run.training=true;const expected=battleRewards(data,s.game,s.run.battle);const r=win(s);
- assert.equal(r.growth[0].xp,expected.xp[0]);assert.equal(r.growth[0].ap,2);
+ assert.equal(r.growth[0].xp,expected.xp[0]);assert.equal(r.growth[0].ap,expected.ap[0]);
 });

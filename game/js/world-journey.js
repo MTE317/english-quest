@@ -137,6 +137,14 @@ export function worldGraph(data, game, season) {
       edges.push({ id, from: node.key, to: exit.to, label: exit.label, open: exit.open, passed: map.paths.includes(id), reason: exit.reason });
     }
   }
-  return { nodes: data.worldRoutes.nodes.filter(n => map.seen.includes(n.key)),
-    stones: data.worldRoutes.stones.filter(s => visibleStones.has(s.id)), edges, map };
+  // 地図に名前を出すのは、訪れた場所と、解放済みワールドストーンの入口だけ。
+  // 見つけた道の先でまだ訪れていない場所は「？？？」として位置だけ示す。
+  const entryKeys = new Set(data.worldRoutes.stones.filter(s => map.stones.includes(s.id)).flatMap(s => s.entries));
+  const named = n => map.visited.includes(n.key) || entryKeys.has(n.key);
+  const targets = new Set(edges.map(edge => edge.to));
+  const nodes = data.worldRoutes.nodes.filter(n => named(n) || targets.has(n.key))
+    .map(n => named(n) ? n : { ...n, name: '？？？', unknown: true });
+  const stones = data.worldRoutes.stones.filter(s => visibleStones.has(s.id))
+    .map(s => map.stones.includes(s.id) ? s : { ...s, name: '？？？', unknown: true });
+  return { nodes, stones, edges, map };
 }

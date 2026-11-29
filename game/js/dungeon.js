@@ -1,4 +1,4 @@
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits } from './world-journey.js?v=playtest-balance-1';
+import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits } from './world-journey.js?v=playtest-mp-map-ap-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -13,7 +13,7 @@ import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
 import { makeEncounter, floorRow, planBounty } from './encounter.js?v=alchemy-incense-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=crafted-redesign-1';
 import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=crafted-redesign-1';
-import { advanceDays, calendarOf, countKills, refreshBoard } from './town.js?v=alchemy-incense-1';
+import { advanceDays, calendarOf, countKills, refreshBoard } from './town.js?v=playtest-mp-map-ap-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { memberMods } from './growth.js?v=crafted-redesign-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=alchemy-incense-1';
