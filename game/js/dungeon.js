@@ -8,15 +8,15 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy } from './battle.js?v=crafted-redesign-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=alchemy-incense-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
-import { makeEncounter, floorRow, planBounty } from './encounter.js?v=crafted-redesign-1';
+import { makeEncounter, floorRow, planBounty } from './encounter.js?v=alchemy-incense-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=crafted-redesign-1';
 import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=crafted-redesign-1';
-import { advanceDays, calendarOf, countKills, refreshBoard } from './town.js?v=crafted-redesign-1';
+import { advanceDays, calendarOf, countKills, refreshBoard } from './town.js?v=alchemy-incense-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { memberMods } from './growth.js?v=crafted-redesign-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=crafted-redesign-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=alchemy-incense-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
@@ -224,7 +224,53 @@ export function startNextBattle(data, session) {
     quests: session.game.quests ?? [], rowOverride: runFloorRow(data, run),
   });
   run.elitesSeen = (run.elitesSeen ?? 0) + enemies.filter((enemy) => enemy.eliteId).length;
-  session.setBattle(createBattle(data, session.game, { enemies, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0 }));
+  const battle = createBattle(data, session.game, { enemies, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0 });
+  battle.incense = Object.values(run.incense ?? {}).filter((x) => x.battles > 0).map((x) => ({ ...x }));
+  battle.incenseBuffs = incenseBuffs(run);
+  session.setBattle(battle);
+}
+
+// ---------------- 香（遠征中、数戦のあいだ効く） ----------------
+/** 香の効き目の系統。属性よけと状態異常よけは1つずつ同時に効く。 */
+export const incenseSlot = (it) => it?.effect === 'resist_elem_all' ? 'element' : it?.effect === 'resist_status_all' ? 'status' : null;
+
+/** 遠征中に香を焚く。同じ系統の香は後から使ったものに入れ替わる。 */
+export function useIncense(data, session, itemId) {
+  const it = data.items.get(itemId);
+  const slot = incenseSlot(it);
+  if (!slot) throw new Error('香ではありません');
+  if (!session.run) throw new Error('香は遠征中に使います');
+  if (session.run.battle) throw new Error('香は戦闘の外で使います');
+  if (!(session.game.items[itemId] > 0)) throw new Error('持っていない');
+  const [kind, num] = String(it.valueText ?? '').split(':');
+  const battles = Math.max(1, Math.floor(Number(it.battles ?? data.balance.incense?.battles ?? 3)));
+  session.updateRun((run, game) => {
+    game.items[itemId] -= 1;
+    if (game.items[itemId] <= 0) delete game.items[itemId];
+    run.incense ??= {};
+    run.incense[slot] = { itemId, key: `${slot === 'element' ? 'eres' : 'sres'}:${kind}`, value: Number(num) / 100, battles };
+  });
+  return `${it.name}を焚いた（${battles}戦のあいだ効く）`;
+}
+
+/** 戦闘に持ちこむ香の効果（キー → [値, ターン]）。ターンは戦闘中に切れないよう長くとる。 */
+export function incenseBuffs(run) {
+  return Object.fromEntries(Object.values(run?.incense ?? {}).filter((x) => x.battles > 0).map((x) => [x.key, [x.value, 9999]]));
+}
+
+/** 画面に出す香の一覧（「炎よけの香：残り2戦」） */
+export function incenseLines(data, run) {
+  return Object.values(run?.incense ?? {}).filter((x) => x.battles > 0)
+    .map((x) => `${data.items.get(x.itemId)?.name ?? x.itemId}：残り${x.battles}戦`);
+}
+
+/** 戦闘が1つ終わったら（勝利・逃走）香の残りを1減らす。 */
+function spendIncense(run) {
+  for (const [slot, x] of Object.entries(run.incense ?? {})) {
+    x.battles -= 1;
+    if (x.battles <= 0) delete run.incense[slot];
+  }
+  if (run.incense && !Object.keys(run.incense).length) delete run.incense;
 }
 
 /**
@@ -276,6 +322,7 @@ export function afterBattle(data, session, updateTown) {
   const growth = [];
   let loot = null;
   session.endBattle((g, run) => {
+    spendIncense(run);
     if (b.result === 'win') {
       recordMonsterDefeats(g, b.enemies);
       countKills(g, b.enemies, run.dungeonId);
@@ -404,6 +451,7 @@ export function returnItems(data, game) {
 
 /** 戦闘の外で使える道具（回復・気付け・治療） */
 export const FIELD_ITEM_EFFECTS = ['heal_hp', 'heal_hp_pct', 'heal_hp_all', 'heal_hp_all_pct', 'heal_mp', 'heal_mp_pct', 'revive_pct', 'cure_status'];
+export { INCENSE_EFFECTS };
 
 /**
  * 戦闘の外で道具を使う（問題は出ない。強くなる手段ではなく、減ったものを戻すだけ）

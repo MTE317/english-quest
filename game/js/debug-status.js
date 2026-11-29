@@ -1,7 +1,7 @@
 // 専用のテスト戦闘だけで使う。保存先はメモリ内に限定する。
 import { GameSession } from './save.js?v=total-test-1';
-import { createBattle } from './battle.js?v=crafted-redesign-1';
-import { makeEncounter } from './encounter.js?v=crafted-redesign-1';
+import { createBattle } from './battle.js?v=alchemy-incense-1';
+import { makeEncounter } from './encounter.js?v=alchemy-incense-1';
 import { maxHp, maxMp } from './character.js?v=crafted-redesign-1';
 
 export function applyPartyDebugStatus(data, game, battle, statusId) {

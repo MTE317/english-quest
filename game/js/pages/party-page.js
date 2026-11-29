@@ -1,6 +1,6 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=temple-pace-1';
+import { loadGameData } from '../gamedata.js?v=alchemy-incense-1';
 import { GameSession } from '../save.js?v=total-test-1';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=crafted-redesign-1';
 import {
@@ -12,9 +12,9 @@ import {
   commonApCost, commonBlock, learnCommon, masteryLevel, isJobMastered, GROWTH_FORMULAS,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=crafted-redesign-1';
-import { skillMp } from '../battle.js?v=crafted-redesign-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=crafted-redesign-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=crafted-redesign-1';
+import { skillMp } from '../battle.js?v=alchemy-incense-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=alchemy-incense-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=alchemy-incense-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { describeFixedEffects } from '../equipment-effects.js?v=total-test-1';
 import { describeSkillForUI } from '../skill-effects.js?v=tactical-jobs-1';

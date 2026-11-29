@@ -83,10 +83,10 @@ test('汎用製作は種類不問・段階一致、調合は指定系統を消�
  brew(data,g,data.alchemyRecipes.find(r=>r.id==='rc_buff_str_1'));
  assert.equal(g.items.buff_str_1,2);assert.equal(g.storage.materials.essence_beast_dragon_1??0,0);
 });
-test('まとめ調合は通常2回と同じ素材・安い金額で5個、上位レア条件も維持する',()=>{
+test('まとめ調合は通常2回と同じ素材・安い金額で2回分以上作れ、上位レア条件も維持する',()=>{
  for(const r of data.alchemyRecipes.filter(r=>r.id.includes('batch'))){
   const base=data.alchemyRecipes.find(b=>b.result===r.result&&!b.id.includes('batch'));
-  assert.equal(Number(r.qty),5);assert.ok(Number(r.gold)<Number(base.gold)*2);
+  assert.ok(Number(r.qty)>=Number(base.qty)*2,r.id);assert.ok(Number(r.gold)<Number(base.gold)*2,r.id);
   const a=parseMaterialNeed(data,r.materials),b=parseMaterialNeed(data,base.materials);
   assert.equal(a.length,b.length);
   a.forEach((n,i)=>{assert.equal(n.count,b[i].count*2);assert.deepEqual({...n,count:0},{...b[i],count:0});});

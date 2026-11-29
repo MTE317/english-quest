@@ -1,5 +1,5 @@
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=temple-pace-1';
+import { loadGameData } from '../gamedata.js?v=alchemy-incense-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
@@ -10,24 +10,25 @@ import { normalizeGame } from '../game-state.js?v=crafted-redesign-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, afterBattle, returnToTown, continueRun, resolveLoot,
   isBossBattle, runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
-} from '../dungeon.js?v=crafted-redesign-1';
+  INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines,
+} from '../dungeon.js?v=alchemy-incense-1';
 import { backpackSlots, backpackUsed, addItem } from '../loot.js?v=crafted-redesign-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=crafted-redesign-1';
-import { createBattleView } from '../ui/battle-view.js?v=crafted-redesign-1';
+import { createBattleView } from '../ui/battle-view.js?v=alchemy-incense-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=crafted-redesign-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=canyon-public-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=crafted-redesign-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=alchemy-incense-1';
 
 import { expeditionScene } from '../ui/scenery.js?v=skill-growth-2';
 import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=crafted-redesign-1';
+import { calendarOf } from '../town.js?v=alchemy-incense-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices } from '../world-journey.js?v=playtest-balance-1';
-import { chooseWorldExit } from '../dungeon.js?v=crafted-redesign-1';
+import { chooseWorldExit } from '../dungeon.js?v=alchemy-incense-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=playtest-balance-1';
 
 const view = document.getElementById('view');
@@ -179,6 +180,15 @@ function showJourneyDeparture(message) {
   const lessonSelect = el('select', { class: 'select', onchange: event => { state.lessonId = event.target.value; } },
     lessons.map(s => el('option', { value: s.id, selected: s.id === state.lessonId }, s.name)));
   const node = worldNode(data, state.dungeonId);
+  const incenseChoice = (slot, label) => {
+    const ids = Object.keys(game.items).filter((id) => game.items[id] > 0 && incenseSlot(data.items.get(id)) === slot);
+    if (!ids.length) return null;
+    if (state.incense?.[slot] && !ids.includes(state.incense[slot])) state.incense[slot] = '';
+    return el('label', {}, label, el('select', { class: 'select', onchange: (event) => { (state.incense ??= {})[slot] = event.target.value; } },
+      el('option', { value: '' }, '使わない'),
+      ids.map((id) => el('option', { value: id, selected: state.incense?.[slot] === id }, `${data.items.get(id).name}（所持 ${game.items[id]}）`))));
+  };
+  const incenseFields = [incenseChoice('element', '属性よけの香（3戦）'), incenseChoice('status', '状態異常よけの香（3戦）')].filter(Boolean);
   const departure = el('button', { class: 'primary', disabled: !node || !state.lessonId || !partyCanAct(game) || session.readOnly,
     onclick: async () => {
       if (advancing || session.inDungeon) return;
@@ -187,6 +197,8 @@ function showJourneyDeparture(message) {
         const picker = new QuestionPicker({ lex, store, scheduler, stoneId: state.lessonId, nowMs: now() });
         startRun(data, session, { dungeonId: state.dungeonId, worldStoneId: state.stoneId, stoneId: state.lessonId,
           quizState: picker.toState(), seed: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0 });
+        for (const id of Object.values(state.incense ?? {})) if (id && session.game.items[id] > 0) useIncense(data, session, id);
+        state.incense = {};
         await playDungeonEntrance(node.name, () => showRun());
       } catch (error) {
         render(view, el('p', { role: 'alert', class: 'error' }, error.message),
@@ -202,7 +214,7 @@ function showJourneyDeparture(message) {
       onStone: id => { state.stoneId = id; state.dungeonId = null; showJourneyDeparture(); },
       onDungeon: id => { state.dungeonId = id; showJourneyDeparture(); } }),
     node ? el('div', { class: 'panel departure-plan' }, el('h3', {}, node.name),
-      el('label', {}, '学習する教材', lessonSelect), departure) : null,
+      el('label', {}, '学習する教材', lessonSelect), ...incenseFields, departure) : null,
     el('details', { class: 'panel' }, el('summary', {}, '仲間の状態'), partyPanel()),
     new URLSearchParams(location.search).has('debug') ? debugTools() : null);
   session.save();
@@ -286,7 +298,9 @@ function explorationNotices(run) {
 
 // ---------------- 道具を使う・おまかせ回復 ----------------
 function recoveryButtons(result) {
-  return el('div', { class: 'field-recovery-row' },
+  const active = incenseLines(data, session.run);
+  return [active.length ? el('p', { class: 'muted small incense-status', role: 'status' }, `焚いている香：${active.join('・')}`) : null,
+    el('div', { class: 'field-recovery-row' },
     el('button', { type: 'button', onclick: () => showFieldItems(result) }, '道具を使う'),
     el('button', { type: 'button', class: 'auto-recovery', 'aria-describedby': 'auto-recovery-help',
       disabled: session.readOnly, onclick: (event) => {
@@ -296,7 +310,7 @@ function recoveryButtons(result) {
         button.disabled = true;
         button.textContent = '回復中…';
         setTimeout(() => runAutoRecovery(result), 30);
-      } }, 'おまかせ回復'));
+      } }, 'おまかせ回復'))];
 }
 
 function recoveryPanel() {
@@ -437,10 +451,21 @@ function lootActions(result) {
 function showFieldItems(result) {
   const g = session.game;
   const owned = Object.keys(g.items).filter((id) => FIELD_ITEM_EFFECTS.includes(data.items.get(id)?.effect));
+  const incense = session.run ? Object.keys(g.items).filter((id) => INCENSE_EFFECTS.includes(data.items.get(id)?.effect)) : [];
+  const active = incenseLines(data, session.run);
   render(view,
     el('h2', {}, '道具を使う'),
     partyPanel(),
-    owned.length ? null : el('p', { class: 'muted' }, '使える道具を持っていない'),
+    active.length ? el('p', { class: 'panel small incense-status', role: 'status' }, `焚いている香：${active.join('・')}`) : null,
+    owned.length || incense.length ? null : el('p', { class: 'muted' }, '使える道具を持っていない'),
+    incense.map((id) => {
+      const it = data.items.get(id);
+      return el('div', { class: 'panel small' },
+        el('div', { class: 'choice-title' }, `${it.name} ×${g.items[id]}`), el('div', { class: 'muted' }, it.description),
+        el('button', { type: 'button', disabled: session.readOnly, onclick: () => {
+          try { useIncense(data, session, id); showFieldItems(result); } catch (e) { alert(e.message); }
+        } }, '焚く'));
+    }),
     owned.map((id) => {
       const it = data.items.get(id);
       return el('div', { class: 'panel small' },

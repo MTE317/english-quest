@@ -4,7 +4,7 @@ import { normalizeGame } from '../game-state.js?v=crafted-redesign-1';
 // 戦闘とダンジョンはまだないので、報酬（お金・素材・装備・経験値）は「仮」の値を足すだけ
 import { GameSession } from '../save.js?v=total-test-1';
 import { LearningStore } from '../storage.js?v=total-test-1';
-import { loadGameData } from '../gamedata.js?v=temple-pace-1';
+import { loadGameData } from '../gamedata.js?v=alchemy-incense-1';
 import { gainXp, makeGear, partyCanAct } from '../character.js?v=crafted-redesign-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
