@@ -455,6 +455,10 @@
     {
       "key": "J",
       "id": "world_j",
+      "warpShard": true,
+      "warpShardSeasons": [
+        "spring"
+      ],
       "name": "春霞の渡り路",
       "source": "misty_marsh",
       "level": 8,

@@ -1,5 +1,5 @@
 // 通常素材の固定対応表と、町での無料変換。既存セーブの在庫は自動変更しない。
-import { promotionMaterialStatus } from './town.js?v=warp-shard-1';
+import { promotionMaterialStatus } from './town.js?v=playtest-bag-equip-1';
 export const essenceStage = star => Math.ceil(Number(star) / 3);
 
 export function installEssenceData(data, config) {

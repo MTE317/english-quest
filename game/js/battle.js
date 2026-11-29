@@ -11,18 +11,18 @@ import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill 
 //
 // 式・効果の上限は data/balance.json から読む。BATTLE_FORMULAS は旧データ向けの既定値。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { trioItems, trioBlock, trioTargetBlock, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=crafted-redesign-1';
+import { trioItems, trioBlock, trioTargetBlock, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=playtest-bag-equip-1';
 import { natureResources, natureBlock, natureTargetBlock, natureMpSave, natureEvasion, natureIncomingCut,
-  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=crafted-redesign-1';
+  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=playtest-bag-equip-1';
 import { legendaryTarget, legendaryBlock, legendaryTargetBlock, legendaryMpSave, legendaryAttackBonus, legendaryAccuracy,
  legendaryAttackUsed, legendaryIncomingCut, legendaryAfterDamage, legendaryOnCover, legendaryOnHit,
- clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=crafted-redesign-1';
+ clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=playtest-bag-equip-1';
 import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplier,finalIncomingCut,finalBeforeFatal,
- finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=crafted-redesign-1';
+ finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=playtest-bag-equip-1';
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
-  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=crafted-redesign-1';
-import { computeStats, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct } from './character.js?v=crafted-redesign-1';
-import { actionSkills, ultimateSkill, memberMods, addMasteryKill, effectiveSkill } from './growth.js?v=crafted-redesign-1';
+  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=playtest-bag-equip-1';
+import { computeStats, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct } from './character.js?v=playtest-bag-equip-1';
+import { actionSkills, ultimateSkill, memberMods, addMasteryKill, effectiveSkill } from './growth.js?v=playtest-bag-equip-1';
 import { monsterUnlocks } from './monster-catalog.js?v=inspect-hp-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness } from './monster-knowledge.js?v=total-test-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
@@ -36,7 +36,7 @@ import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiv
   notePrimaryKill, recordSelfSupport, applySpecialistRules,
   activeMark, preparePursuitAttack, pursuitAccuracy, conditionalTargetCrit, pursuitDefIgnore, pursuitStatusBonus,
   recordPrimaryHits, preparationSnapshot, recordPreparation, applyPursuitJumpRules, isAirborne, landingAction,
-  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=crafted-redesign-1';
+  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=playtest-bag-equip-1';
 
 /** balance.json にまだ式がないもの（sim と同じ） */
 export const BATTLE_FORMULAS = Object.freeze({

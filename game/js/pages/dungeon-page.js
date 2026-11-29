@@ -1,35 +1,35 @@
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=warp-shard-1';
+import { loadGameData } from '../gamedata.js?v=playtest-bag-equip-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, now, loadSettings } from '../storage.js?v=total-test-1';
 import { QuestionPicker } from '../picker.js?v=total-test-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
-import { normalizeGame } from '../game-state.js?v=warp-shard-1';
+import { normalizeGame } from '../game-state.js?v=playtest-bag-equip-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, afterBattle, returnToTown, continueRun, resolveLoot,
   isBossBattle, runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
-  INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines,
-} from '../dungeon.js?v=warp-shard-1';
-import { backpackSlots, backpackUsed, addItem } from '../loot.js?v=crafted-redesign-1';
-import { maxHp, maxMp, partyCanAct } from '../character.js?v=crafted-redesign-1';
-import { createBattleView } from '../ui/battle-view.js?v=ally-hpmp-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=crafted-redesign-1';
+  INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
+} from '../dungeon.js?v=playtest-bag-equip-1';
+import { backpackSummary, addItem } from '../loot.js?v=playtest-bag-equip-1';
+import { maxHp, maxMp, partyCanAct } from '../character.js?v=playtest-bag-equip-1';
+import { createBattleView } from '../ui/battle-view.js?v=playtest-bag-equip-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=playtest-bag-equip-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=canyon-public-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=warp-shard-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=playtest-bag-equip-1';
 
 import { expeditionScene } from '../ui/scenery.js?v=skill-growth-2';
 import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=warp-shard-1';
-import { worldNode, ensureWorldJourney, worldEntries, exitChoices } from '../world-journey.js?v=warp-shard-1';
-import { chooseWorldExit } from '../dungeon.js?v=warp-shard-1';
-import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=warp-shard-1';
+import { calendarOf } from '../town.js?v=playtest-bag-equip-1';
+import { worldNode, ensureWorldJourney, worldEntries, exitChoices } from '../world-journey.js?v=playtest-bag-equip-1';
+import { chooseWorldExit } from '../dungeon.js?v=playtest-bag-equip-1';
+import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=playtest-bag-equip-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -348,18 +348,19 @@ function showRun(result = null, { recovered = false } = {}) {
   if (run.battle) return battleView().start();
   if (run.state === 'ready' && run.battlesDone === 0) return beginBattle();
   setSceneMusic('dungeon');
+  if (run.state === 'loot' || run.pendingLoot?.length) { flushPendingLoot(data, session); return showRun(result, { recovered }); }
   if (run.state === 'loot') {
     render(view, explorationNotices(run), lootActions(result));
     return;
   }
   const dg = data.dungeons.get(run.dungeonId);
   const g = session.game;
-  const backpack = `${backpackUsed(run.backpack)} / ${backpackSlots(data, g)}`;
+  const backpack = backpackSummary(run.backpack);
   const head = [
     el('div', { class: 'choice-title' }, `${stars(dg.rank)} ${dg.name}`),
     el('div', { class: 'muted small' },
       `${run.floor} / ${runFloorCount(data, run)}階${run.state === 'ready' ? `・${run.battleIndex + 1} / ${runFloorRow(data, run).battles}戦目` : ''}`,
-      `・バックパック ${backpack}・稼いだお金 ${run.earned.gold}`),
+      `・拾った物 ${backpack}・稼いだお金 ${run.earned.gold}`),
   ];
   let actions = [];
   let primaryActions = [];

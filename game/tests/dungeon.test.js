@@ -6,8 +6,9 @@ import { createBattle, nextTurn, setPending, resolvePending } from '../js/battle
 import {
   startRun, expeditionFee, startNextBattle, afterBattle, returnToTown, continueRun, resolveLoot, allowedDungeons, allowedStones, isBossBattle, seededRng,
   returnAfterDefeat, useItemOutsideBattle,
+  flushPendingLoot,
 } from '../js/dungeon.js';
-import { backpackSlots, backpackUsed, addToBackpack, rollBattleLoot, rollGearDrop, addItem } from '../js/loot.js';
+import { backpackSummary, addToBackpack, rollBattleLoot, rollGearDrop, addItem } from '../js/loot.js';
 import { makeEnemy } from '../js/battle.js';
 import { maxHp, maxMp, gainXp, computeStats } from '../js/character.js';
 import { realGameData, realLexicon, readJson, readCsv, MemoryStorage, T0 } from './helpers.js';
@@ -250,19 +251,15 @@ test('帰還ポイントでないところからは帰れない（帰還の羽�
   assert.equal(s.game.items.return_feather, undefined);
 });
 
-test('バックパック：装備は1個1枠、素材は1種類1枠。いっぱいなら残りを返す', () => {
+test('バックパックの枠は廃止：拾った物はいくつでも入り、何も返さない', () => {
   const game = createNewGame(data, party);
-  const cap = backpackSlots(data, game);
-  assert.equal(cap, Number(readCsv('backpack.csv').rows[0].slots));
   const pack = { gear: [], materials: {} };
   addToBackpack(data, game, pack, [{ type: 'material', id: 'slime_mat', count: 5 }, { type: 'material', id: 'slime_mat', count: 3 }]);
-  assert.equal(backpackUsed(pack), 1);
-  const gear = Array.from({ length: cap }, () => ({ type: 'gear', gear: rollGearDrop(data, game, 'mossy_cave', 1, Math.random) }));
-  const left = addToBackpack(data, game, pack, gear);
-  assert.equal(backpackUsed(pack), cap);
-  assert.equal(left.length, 1);
-  // 同じ素材は枠が増えないので入る
-  assert.equal(addToBackpack(data, game, pack, [{ type: 'material', id: 'slime_mat', count: 1 }]).length, 0);
+  assert.equal(pack.materials.slime_mat, 8);
+  const gear = Array.from({ length: 200 }, () => ({ type: 'gear', gear: rollGearDrop(data, game, 'mossy_cave', 1, Math.random) }));
+  assert.deepEqual(addToBackpack(data, game, pack, gear), []);
+  assert.equal(pack.gear.length, 200);
+  assert.equal(backpackSummary(pack), '装備200個・素材1種類');
 });
 
 test('ドロップ：お金は run_income から。装備はダンジョンの装備Lvの範囲。ボスは固有装備を落とすことがある', () => {
@@ -521,7 +518,7 @@ test('固定箱は全滅で再試行でき、途中帰還で確定。調査・�
   assert.ok(allowedDungeons(local, session.game).some(({ id }) => id === 'sunlit_forest'));
 });
 
-test('周回の箱と採集は再発生し、満杯時は再開後に既存の入れ替えで受け取れる', () => {
+test('周回の箱と採集は再発生し、拾った物はそのまま持ち帰れる。枠があった頃の保留分も持ち物に入る', () => {
   const local = structuredClone(data);
   local.balance.dungeon.exploration = {
     ...local.balance.dungeon.exploration, slots: {}, fixed: { mossy_cave: [
@@ -535,23 +532,27 @@ test('周回の箱と採集は再発生し、満杯時は再開後に既存の�
   for (let i = 0; i < 2; i++) {
     session.game.items.return_feather = 1;
     startRun(local, session, expedition);
-    const filler = rollGearDrop(local, session.game, expedition.dungeonId, 1, () => 0.5);
-    session.run.backpack.gear = Array.from({ length: backpackSlots(local, session.game) }, (_, uid) => ({ ...filler, uid: -1 - uid }));
     finishWithoutTurns(local, session, 'fled');
-    assert.equal(session.run.state, 'loot');
+    assert.notEqual(session.run.state, 'loot');
     assert.deepEqual(session.run.explorationNotices.map(({ type }) => type), ['chest', 'gather']);
-    assert.equal(session.run.pendingLoot[0].gear.rarity, 'common');
-    assert.equal(session.run.pendingLoot[1].type, 'material');
-    assert.equal(session.run.pendingLoot.length, 2);
-    session = new GameSession({ storage });
-    for (const uid of [-1, -2]) resolveLoot(local, session, { type: 'gear', uid });
+    assert.equal(session.run.pendingLoot.length, 0);
+    assert.equal(session.run.backpack.gear.length, 1);
     const [[id, count]] = Object.entries(session.run.backpack.materials);
     assert.equal(count, 1);
+    session = new GameSession({ storage });
     returnToTown(local, session, 'return_feather');
     assert.ok(session.game.storage.materials[id] >= 1);
     assert.equal(session.game.exploration, undefined);
   }
+  // 枠があった頃のセーブ：入りきらず保留していた物は、開いたときにすべて持ち物へ入る
+  startRun(local, session, expedition);
+  session.updateRun(run => { run.pendingLoot = [{ type: 'material', id: 'slime_mat', count: 2 }]; run.afterLoot = 'ready'; run.state = 'loot'; });
+  flushPendingLoot(local, session);
+  assert.equal(session.run.state, 'ready');
+  assert.equal(session.run.pendingLoot.length, 0);
+  assert.equal(session.run.backpack.materials.slime_mat, 2);
 });
+
 
 test('旧探索イベントは残すが、対象外のダンジョンはランクや記録だけで開かない', () => {
   const session = newSession();

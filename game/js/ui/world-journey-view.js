@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { worldGraph, worldNode, worldEntries, warpShardEntries } from '../world-journey.js?v=warp-shard-1';
+import { worldGraph, worldNode, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=playtest-bag-equip-1';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -62,11 +62,16 @@ export function createJourneyMap({ data, game, season, currentKey }) {
 export function createJourneyDeparture({ data, game, season, selectedStone, selectedDungeon, onStone, onDungeon }) {
   const stones = data.worldRoutes.stones.filter(stone => game.worldJourney.stones.includes(stone.id));
   const entries = worldEntries(data, game, selectedStone);
-  const shardEntries = selectedStone === data.worldRoutes.startStone ? warpShardEntries(data, game) : [];
+  const shardEntries = selectedStone === data.worldRoutes.startStone ? warpShardEntries(data, game, { includeOutOfSeason: true }) : [];
+  const usable = new Set(entries.map(node => node.key));
   const shardKeys = new Set(shardEntries.map(node => node.key));
-  const destinationButtons = (nodes, label) => el('div', { class: 'atlas-destinations', role: 'group', 'aria-label': label }, nodes.map(node => el('button', {
-    type: 'button', class: 'atlas-destination', 'aria-pressed': String(selectedDungeon === node.id), onclick: () => onDungeon(node.id),
-  }, el('strong', {}, node.name), el('span', {}, `${node.battles}戦`))));
+  const destinationButtons = (nodes, label) => el('div', { class: 'atlas-destinations', role: 'group', 'aria-label': label }, nodes.map(node => {
+    const season = warpShardSeasonLabel(data, node);
+    const closed = !usable.has(node.key);
+    return el('button', {
+      type: 'button', class: 'atlas-destination', disabled: closed, 'aria-pressed': String(selectedDungeon === node.id), onclick: () => onDungeon(node.id),
+    }, el('strong', {}, node.name), el('span', {}, `${node.battles}戦${season ? `・${season}` : ''}${closed ? '（季節外）' : ''}`));
+  }));
   return el('section', { class: 'journey-departure' },
     el('h2', { class: 'chapter-title' }, 'ワールドマップ'),
     el('div', { class: 'journey-stones', role: 'group', 'aria-label': '出発するワールドストーン' }, stones.map(stone => el('button', {

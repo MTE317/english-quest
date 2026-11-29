@@ -2,7 +2,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear } from './character.js?v=crafted-redesign-1';
+import { makeGear } from './character.js?v=playtest-bag-equip-1';
 import { rollSet } from './enchantment-roll.js?v=crafted-redesign-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { splitList } from './csv.js?v=skill-growth-2';
@@ -213,14 +213,17 @@ function needsSlot(pack, entry) {
  * @returns 入らなかったもの
  */
 export function addToBackpack(data, game, pack, entries) {
-  const left = [];
-  const cap = backpackSlots(data, game);
+  // バックパックの枠は廃止した。拾った物はすべて持ち帰る（全滅すると失う点は今までどおり）。
   for (const entry of entries) {
-    if (needsSlot(pack, entry) && backpackUsed(pack) >= cap) { left.push(entry); continue; }
     if (entry.type === 'gear') pack.gear.push(entry.gear);
     else pack.materials[entry.id] = (pack.materials[entry.id] ?? 0) + entry.count;
   }
-  return left;
+  return [];
+}
+
+/** 遠征中に拾った物の数（装備の数・素材の種類） */
+export function backpackSummary(pack) {
+  return `装備${pack?.gear?.length ?? 0}個・素材${Object.keys(pack?.materials ?? {}).length}種類`;
 }
 
 /** バックパックの中身を1つ捨てて、拾ったものを入れる */

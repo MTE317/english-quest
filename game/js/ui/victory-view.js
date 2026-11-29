@@ -1,4 +1,4 @@
-import { maxHp, maxMp } from '../character.js?v=crafted-redesign-1';
+import { maxHp, maxMp } from '../character.js?v=playtest-bag-equip-1';
 import { expeditionScene } from './scenery.js?v=skill-growth-2';
 import { el } from '../dom.js?v=skill-growth-2';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
@@ -77,7 +77,7 @@ export function createVictoryView({ data, dungeon, party, result, backpack, tota
       el('ul', { class: 'victory-party' }, party.map((member, index) =>
         memberCard(data, member, growth[index])))),
     el('div', { class: 'victory-expedition' },
-      el('span', {}, `バックパック ${backpack}`),
+      el('span', {}, `拾った物 ${backpack}`),
       el('span', {}, `遠征合計 ${totalGold} G`)),
     extras.some(Boolean) ? el('div', { class: 'victory-actions victory-extras' }, extras) : null);
 }

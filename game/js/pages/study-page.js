@@ -1,18 +1,18 @@
 // 英語学習は訓練場（単語・瞬間英作文・チャンク）と試験の間へ集約する。
-import { loadGameData } from '../gamedata.js?v=warp-shard-1';
+import { loadGameData } from '../gamedata.js?v=playtest-bag-equip-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, now } from '../storage.js?v=total-test-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
-import { normalizeGame } from '../game-state.js?v=warp-shard-1';
-import { nextRankStatus, checkRankUp, promotionMaterialStatus, offerPromotionMaterials } from '../town.js?v=warp-shard-1';
+import { normalizeGame } from '../game-state.js?v=playtest-bag-equip-1';
+import { nextRankStatus, checkRankUp, promotionMaterialStatus, offerPromotionMaterials } from '../town.js?v=playtest-bag-equip-1';
 import { EXAM_RULES, promotionProgress, promotionExamState } from '../promotion.js?v=total-test-1';
 import { runDualPromotionExam } from '../ui/learning-exams.js?v=total-test-1';
 import { learningStatistics } from '../learning-stats.js?v=total-test-1';
 import { TRAINING_COUNTS, trainingChunksForSet, trainingWordsForSet,
-  trainingPhrasesForSet, resolveTrainingMode } from '../training.js?v=crafted-redesign-1';
-import { runTrainingSession } from '../ui/training-runner.js?v=crafted-redesign-1';
+  trainingPhrasesForSet, resolveTrainingMode } from '../training.js?v=playtest-bag-equip-1';
+import { runTrainingSession } from '../ui/training-runner.js?v=playtest-bag-equip-1';
 import { availableStoneStages, ENCHANT_POWDER_ID } from '../workshop-materials.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
