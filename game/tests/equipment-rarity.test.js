@@ -63,7 +63,7 @@ test('店売りは効果0で、通常ドロップと全再付与はレアリテ�
 test('制作装備はユニークで、固有2〜4個と共通0〜2個を抽選する', () => {
   const game = fresh();
   game.gold = 100000;
-  const recipe = data.recipes.find(r => r.id === 'iron_sword');
+  const recipe = data.recipes.find(r => r.id === 'cr1_sword');
   for (const part of recipe.materials.split('|')) {
     const [id, count] = part.split(':');
     game.storage.materials[id] = Number(count);
@@ -75,7 +75,7 @@ test('制作装備はユニークで、固有2〜4個と共通0〜2個を抽選�
   const kinds = Object.values(gear.affixOrigins);
   assert.ok(kinds.filter(kind => kind === 'unique').length >= 2);
   assert.ok(kinds.filter(kind => kind === 'common').length <= 2);
-  assert.equal(weaponPower(data, game.party.find(m => m.job === 'warrior'), gear),
-    weaponPower(data, game.party.find(m => m.job === 'warrior'), makeGear(game, 'sword_t1')));
+  const common = weaponPower(data, game.party.find(m => m.job === 'warrior'), makeGear(game, 'sword_t1'));
+  assert.ok(Math.abs(weaponPower(data, game.party.find(m => m.job === 'warrior'), gear) / common - 1.10) < 1e-12);
 });
 

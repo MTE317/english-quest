@@ -1,6 +1,6 @@
 // 職業の技能効果。数値は技能マスタ、蓄積は戦闘オブジェクトへ保存する。
-import { effectiveSkill } from './growth.js?v=total-test-1';
-import { gearDef, maxHp, maxMp } from './character.js?v=total-test-1';
+import { effectiveSkill } from './growth.js?v=crafted-redesign-1';
+import { gearDef, maxHp, maxMp } from './character.js?v=crafted-redesign-1';
 
 export const masterTags = (skill) => skill?.effect?.tags ?? [];
 export const weaponSkill = (skill) => Boolean(skill && !skill.isFinal

@@ -2,8 +2,8 @@
 // 式は data/balance.json から読む。balance.json に式として書かれていないもの（説明の文だけのもの）は、
 // シミュレーター（sim/core.py）と同じ式を下の SIM_FORMULAS に置いて使う。docs/requests.md で balance.json への追加を依頼済み。
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
-import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=equipment-rarity-1';
-import { memberMods, masteryMul, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=total-test-1';
+import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v=crafted-redesign-1';
+import { memberMods, masteryMul, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=crafted-redesign-1';
 
 export const STATS = ['hp', 'mp', 'str', 'mag', 'def', 'res', 'spd', 'luk'];
 export const STAT_LABEL = { hp: 'HP', mp: 'MP', str: 'STR', mag: 'MAG', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK' };
@@ -152,7 +152,7 @@ export function armorPieceValue(data, member, gear) {
   const def = gearDef(data, gear);
   const w = data.armorWeights.get(def.armorWeight);
   const total = equipmentTier(data, def.star).armorBase * w.defResMul
-    * rarityBonus(data, gear.rarity).base * (1 + 0.05 * gear.enh) * 1.6;
+    * equipmentBaseMultiplier(data, def, gear) * (1 + 0.05 * gear.enh) * 1.6;
   return (total / ARMOR_SLOTS.length) * (aptitudeMul(data, member.job, def) ?? 0);
 }
 
@@ -161,7 +161,7 @@ export function weaponPower(data, member, gear) {
   if (!gear) return 0;
   const def = gearDef(data, gear);
   const wt = data.weaponTypes.get(def.kind);
-  return equipmentTier(data, def.star).weaponBase * rarityBonus(data, gear.rarity).base
+  return equipmentTier(data, def.star).weaponBase * equipmentBaseMultiplier(data, def, gear)
     * (1 + 0.05 * gear.enh) * wt.powerMul * (aptitudeMul(data, member.job, def) ?? 0)
     * masteryMul(data, member, def.kind); // 武器の熟練度
 }
@@ -173,7 +173,7 @@ export function spellPower(data, member, gear = member.equip?.weapon) {
   const rules = data.basicJobRules?.spell_equipment ?? {};
   if (!(rules.types ?? ['staff', 'tome', 'instrument', 'fan']).includes(def.kind)) return 0;
   const base = (rules.base ?? 3) + (rules.per_level ?? 1.8) * equipmentTier(data, def.star).spellLevelBase;
-  return Math.max(0, base * rarityBonus(data, gear.rarity).base * (1 + 0.05 * (gear.enh ?? 0))
+  return Math.max(0, base * equipmentBaseMultiplier(data, def, gear) * (1 + 0.05 * (gear.enh ?? 0))
     * (aptitudeMul(data, member.job, def) ?? 0));
 }
 /** 鎌術だけに使う術装備補助。通常の鎌の物理威力は加算しない。 */
@@ -182,7 +182,7 @@ export function scytheSpellPower(data, member) {
   if (!gear || gearDef(data,gear).kind!=='scythe') return 0;
   const def=gearDef(data,gear),rules=data.basicJobRules?.spell_equipment??{};
   return Math.max(0,((rules.base??3)+(rules.per_level??1.8)*equipmentTier(data,def.star).spellLevelBase)
-    *rarityBonus(data,gear.rarity).base*(1+.05*(gear.enh??0))*(aptitudeMul(data,member.job,def)??0));
+    *equipmentBaseMultiplier(data,def,gear)*(1+.05*(gear.enh??0))*(aptitudeMul(data,member.job,def)??0));
 }
 
 /** 装備・ジョブ・レベルを合わせた能力値と、派生の値 */
@@ -204,7 +204,7 @@ export function computeStats(data, member) {
   }
   out.def += armor;
   out.res += armor;
-  if (member.equip.cloak) out.res += (equipmentTier(data, gearDef(data, member.equip.cloak).star).armorBase * 0.3) * rarityBonus(data, member.equip.cloak.rarity).base * (1 + 0.05 * member.equip.cloak.enh);
+  if (member.equip.cloak) out.res += (equipmentTier(data, gearDef(data, member.equip.cloak).star).armorBase * 0.3) * equipmentBaseMultiplier(data, gearDef(data, member.equip.cloak), member.equip.cloak) * (1 + 0.05 * member.equip.cloak.enh);
   const mainDef = member.equip.weapon ? gearDef(data, member.equip.weapon) : null;
   const wt = mainDef ? data.weaponTypes.get(mainDef.kind) : null;
   out.spd += armorSpd / ARMOR_SLOTS.length + (wt?.spdMod ?? 0);

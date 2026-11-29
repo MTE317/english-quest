@@ -11,7 +11,7 @@ const fresh = () => createNewGame(data, ['thief', 'warrior', 'knight', 'white_ma
 
 test('制作したユニークの再抽選結果は読み込み時に固定値へ戻らない', () => {
   const game = fresh();
-  const gear = makeGear(game, 'craft_dagger_s2', {
+  const gear = makeGear(game, 'cr1_dagger', {
     rarity: 'unique', affixes: { STR: 4.3, CRT: 2.7 },
     affixOrigins: { STR: 'unique', CRT: 'common' },
   });
@@ -27,7 +27,7 @@ test('ユニークの再抽選結果を保存・再読込しても効果と由�
   const memory = new MemoryStorage();
   const session = new GameSession({ storage: memory, now: () => T0 });
   const game = fresh();
-  const gear = makeGear(game, 'craft_dagger_s2', {
+  const gear = makeGear(game, 'cr1_dagger', {
     rarity: 'unique', affixes: { STR: 4.3, CRT: 2.7 },
     affixOrigins: { STR: 'unique', CRT: 'common' },
   });

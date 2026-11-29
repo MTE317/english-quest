@@ -1,6 +1,6 @@
 // 追加34〜36職の一時資源。保存対象は battle の JSON だけに置く。
-import { passiveRules, grantMasterEffect } from './job-combat.js?v=total-test-1';
-import { maxHp, maxMp } from './character.js?v=total-test-1';
+import { passiveRules, grantMasterEffect } from './job-combat.js?v=crafted-redesign-1';
+import { maxHp, maxMp } from './character.js?v=crafted-redesign-1';
 
 const at=(values,level)=>values[Math.min(values.length-1,Math.max(0,level-1))];
 const passive=(data,member,id)=>passiveRules(data,member).find(x=>x.skill.id===id)?.civic?.level??0;

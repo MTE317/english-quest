@@ -86,7 +86,15 @@
     "xp_to_next": "37.5 * Lv^1.5"
   },
   "rewards": {
-    "fixed_monster_dungeons": ["windward_plain", "sunlit_forest", "mossy_cave", "goblin_quarry", "ruined_fort", "misty_marsh", "howling_canyon"],
+    "fixed_monster_dungeons": [
+      "windward_plain",
+      "sunlit_forest",
+      "mossy_cave",
+      "goblin_quarry",
+      "ruined_fort",
+      "misty_marsh",
+      "howling_canyon"
+    ],
     "xp_per_enemy": "6 + 3.2*enemyLv (boss x5)",
     "overlevel_penalty_per_level": "経験値 × max(0, 1 - 0.25 × max(0, (自分のLv - 敵のLv) - 1))。敵より2レベル高いと減り始め、5レベル高いと0",
     "overlevel_min": 0,
@@ -118,7 +126,9 @@
     "floor1_enemies": 2,
     "other_floor_enemies": 3,
     "boss_battle": "boss + 1",
-    "new_route_boss_escorts": { "howling_canyon": 0 },
+    "new_route_boss_escorts": {
+      "howling_canyon": 0
+    },
     "layout_version": 2,
     "exploration": {
       "slots": {
@@ -749,7 +759,35 @@
       }
     },
     "pre_intro_routes": {
-      "howling_canyon": [{"dungeonId": "howling_canyon", "floor": 1, "enemyLevel": 15, "battles": 1, "enemiesPerBattle": 2, "lastBattleIsBoss": false, "returnPointAfter": false}, {"dungeonId": "howling_canyon", "floor": 2, "enemyLevel": 17, "battles": 1, "enemiesPerBattle": 3, "lastBattleIsBoss": false, "returnPointAfter": true}, {"dungeonId": "howling_canyon", "floor": 3, "enemyLevel": 19, "battles": 1, "enemiesPerBattle": 1, "lastBattleIsBoss": true, "returnPointAfter": false}],
+      "howling_canyon": [
+        {
+          "dungeonId": "howling_canyon",
+          "floor": 1,
+          "enemyLevel": 15,
+          "battles": 1,
+          "enemiesPerBattle": 2,
+          "lastBattleIsBoss": false,
+          "returnPointAfter": false
+        },
+        {
+          "dungeonId": "howling_canyon",
+          "floor": 2,
+          "enemyLevel": 17,
+          "battles": 1,
+          "enemiesPerBattle": 3,
+          "lastBattleIsBoss": false,
+          "returnPointAfter": true
+        },
+        {
+          "dungeonId": "howling_canyon",
+          "floor": 3,
+          "enemyLevel": 19,
+          "battles": 1,
+          "enemiesPerBattle": 1,
+          "lastBattleIsBoss": true,
+          "returnPointAfter": false
+        }
+      ],
       "mossy_cave": [
         {
           "dungeonId": "mossy_cave",
@@ -1042,7 +1080,7 @@
     "crit_cap": 0.85,
     "crit_multiplier_cap": 3,
     "evasion_cap": 0.6,
-    "status_resist_cap": 1.0,
+    "status_resist_cap": 1,
     "damage_cut_cap": 0.7,
     "element_resist_cap": 0.8,
     "minimum_damage_share": 0.08,
@@ -1076,26 +1114,6 @@
       "hexer_p3_s2",
       "thief_p4_s1",
       "thief_p4_s2"
-    ],
-    "build36_recipes": [
-      "craft_dreambreaker",
-      "craft_frost_judgment",
-      "craft_thunder_claw",
-      "craft_silent_tome",
-      "craft_illusion_katana",
-      "craft_dawn_katana",
-      "craft_cycling_blade",
-      "craft_siphon_tome",
-      "craft_battle_mend_staff",
-      "craft_life_barrier_staff",
-      "craft_toxic_needle",
-      "craft_binding_whip",
-      "craft_blood_reaper",
-      "craft_riposte_hammer",
-      "craft_warding_fan",
-      "craft_battle_mend_charm",
-      "craft_cycle_ring",
-      "craft_illusion_cloak"
     ],
     "retired_initial_skills": [
       "warrior_p1_s1",
@@ -1150,5 +1168,8 @@
   },
   "loot": {
     "steal_rare_share": 0.3
+  },
+  "crafting": {
+    "base_multiplier": 1.1
   }
 }

@@ -1,13 +1,13 @@
-import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=rare-steal-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=rare-steal-1';
+import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=crafted-redesign-1';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=crafted-redesign-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, canCraft, canBrew, enhance, dismantle, dismantlePowder, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks } from '../workshop.js?v=rare-steal-1';
-import { borrow, repayLoan, loanLimit } from '../town.js?v=rare-steal-1';
+import { craft, brew, canCraft, canBrew, enhance, dismantle, dismantlePowder, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks } from '../workshop.js?v=crafted-redesign-1';
+import { borrow, repayLoan, loanLimit } from '../town.js?v=crafted-redesign-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect } from '../equipment-effects.js?v=total-test-1';
 import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST } from '../workshop-materials.js?v=total-test-1';
-import { uniqueCandidates, numericEffect, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=essence-1';
+import { uniqueCandidates, numericEffect, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=crafted-redesign-1';
 import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
@@ -155,11 +155,10 @@ export function workshopView(data, g, act, rng, selection) {
         el('p', { class: 'small' }, `固有候補（この中から2〜4個）：${Object.entries(uniqueCandidates(data, selectedDef))
           .map(([key, value]) => describeEffect(data, key, value)).join('、')}`),
         el('p', { class: 'small muted' }, '共通効果も0〜2個付きます。数値は制作時に抽選します。'),
+        el('p', { class: 'small' }, `製作品の基礎性能：×${Number(data.balance.crafting?.base_multiplier ?? 1).toFixed(2)}（武器・防具・マント）。装飾品は抽選効果で性能が決まります。`),
         recipe ? [
           el('p', { class: 'small' }, `制作費：${recipe.gold} G（所持：${g.gold} G）`),
           needs.map(m => el('p', { class: 'small muted' }, `${m.name} ×${m.count}（所持：${m.have}）`)),
-          recipe.derive_from ? el('p', { class: 'small muted' },
-            `派生元：${data.equipment.get(recipe.derive_from)?.name ?? recipe.derive_from}（制作済みの現物を消費）`) : null,
         ] : el('p', { class: 'small muted' },
           `${data.economy.get(selectedDef.star).craft_gold} G・${genericCraftNeed(data, selectedDef.star).text} ${genericCraftNeed(data, selectedDef.star).count}個`),
         btn('制作する', () => act(game => craft(data, game, selectedDef, rng())), !canMake),

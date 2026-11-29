@@ -71,7 +71,7 @@ test('全滅：入る前に戻り、すぐ保存される。開き直しても�
   s.update((g) => { g.day = 5; });
   s.enterDungeon({ dungeonId: 'mossy_cave', stoneId: 'rs_1_001' });
   s.updateRun((run, g) => { g.day += 2; });
-  s.endBattle((g) => { g.gold += 999; g.gear.push({ id: 'iron_sword' }); g.materials.goblin_mat = 50; });
+  s.endBattle((g) => { g.gold += 999; g.gear.push({ id: 'cr1_sword' }); g.materials.goblin_mat = 50; });
   s.setBattle({ turn: 3 });
   s.wipe();
   const again = reopen(mem);
@@ -133,8 +133,8 @@ test('全滅しても図鑑は残り、報酬と依頼進捗は入場時に戻�
     learnMonsterElements(game, boss, boss.weak, true);
     game.gold += 400;
     game.materials.goblin_mat += 5;
-    game.gear.push({ id: 'iron_sword' });
-    game.catalog.gear.push('iron_sword');
+    game.gear.push({ id: 'cr1_sword' });
+    game.catalog.gear.push('cr1_sword');
     game.party[0] = { lv: 3, xp: 20, ap: { warrior: 6 }, learned: ['slash_1', 'slash_2'], hp: 0 };
     game.items.potion -= 2;
     game.quests[0].progress = 1;
@@ -144,7 +144,7 @@ test('全滅しても図鑑は残り、報酬と依頼進捗は入場時に戻�
   const resumed = reopen(mem);
   resumed.wipe();
   const expectedCatalog = {
-    gear: ['wood_sword', 'iron_sword'], monsters: ['goblin', 'owl_boss', 'unexamined_slime'],
+    gear: ['wood_sword', 'cr1_sword'], monsters: ['goblin', 'owl_boss', 'unexamined_slime'],
     affinities: {
       goblin: { elements: ['slash', 'fire', 'dark', 'none'], scanned: false },
       owl_boss: { elements: ['ice', 'wind'], scanned: true },

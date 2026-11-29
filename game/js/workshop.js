@@ -1,13 +1,13 @@
-import { genericCraftNeed, essenceWeight } from './essences.js?v=rare-steal-1';
+import { genericCraftNeed, essenceWeight } from './essences.js?v=crafted-redesign-1';
 import { roundGold, goldScale } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { makeGear } from './character.js?v=total-test-1';
-import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=essence-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=rare-steal-1';
-import { currentRank } from './dungeon.js?v=rare-steal-1';
+import { makeGear } from './character.js?v=crafted-redesign-1';
+import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=crafted-redesign-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=crafted-redesign-1';
+import { currentRank } from './dungeon.js?v=crafted-redesign-1';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
 import { describeEffect } from './equipment-effects.js?v=total-test-1';
-import { equipmentTier } from './equipment-scaling.js?v=equipment-rarity-1';
+import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, stoneFragmentId, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST } from './workshop-materials.js?v=total-test-1';
 
 const facilityFor = () => 'workshop';
@@ -54,8 +54,7 @@ export function canCraft(data, game, def) {
   if (!def) return false;
   const recipe = data.recipes.find((r) => r.id === def.id);
   if ((game.facilities[facilityFor(def)] ?? 1) < Number(recipe?.workshop_rank ?? def.star) ||
-      (!recipe && (!def.source?.includes('制作') || def.unique)) ||
-      (recipe?.derive_from && !game.storage.gear.some((g) => g.id === recipe.derive_from && g.crafted))) return false;
+      (!recipe && (!def.source?.includes('制作') || def.unique))) return false;
   const price = Number(recipe?.gold ?? data.economy.get(def.star)?.craft_gold);
   if (!Number.isFinite(price) || game.gold < price) return false;
   if (recipe) return parseAmounts(recipe.materials).every(({ id, count }) => (game.storage.materials[id] ?? 0) >= count);
@@ -119,15 +118,12 @@ export function craft(data, game, def, rng = Math.random) {
   const rank = Number(recipe?.workshop_rank ?? def.star);
   if (level < rank) throw new Error('工房ランクが足りません。');
   if (!recipe && (!def.source?.includes('制作') || def.unique)) throw new Error('制作できない装備です。');
-  const prerequisite = recipe?.derive_from ? game.storage.gear.find((g) => g.id === recipe.derive_from && g.crafted) : null;
-  if (recipe?.derive_from && !prerequisite) throw new Error('派生元の制作装備を所持品に入れてください。');
   const materials = recipe
     ? Object.fromEntries(parseAmounts(recipe.materials).map(({ id, count }) => [id, count]))
     : typeMaterials(data, game, [genericCraftNeed(data, def.star)]);
   const rolled = rollSet(data, def, 'unique', rng,
     { forceUnique: true, mul: facilityValueMul(data, game) });
   pay(game, Number(recipe?.gold ?? data.economy.get(def.star).craft_gold), materials);
-  if (prerequisite) game.storage.gear.splice(game.storage.gear.indexOf(prerequisite), 1);
   const gear = makeGear(game, def.id, {
     rarity: 'unique', affixes: rolled.affixes, affixOrigins: rolled.origins,
   });

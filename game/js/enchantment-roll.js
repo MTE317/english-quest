@@ -1,4 +1,4 @@
-import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=equipment-rarity-1';
+import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=crafted-redesign-1';
 
 const round = value => Math.round(value * 10) / 10;
 const between = (rng, min, max) => Math.min(max, Math.floor(rng() * (max - min + 1)) + min);

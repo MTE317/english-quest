@@ -1,6 +1,6 @@
 // 追加31〜33職の戦闘内資源。技能実行は battle.js の共通命中・回復処理を使う。
-import { passiveRules, grantMasterEffect, masterShieldRoom } from './job-combat.js?v=total-test-1';
-import { maxHp, maxMp } from './character.js?v=total-test-1';
+import { passiveRules, grantMasterEffect, masterShieldRoom } from './job-combat.js?v=crafted-redesign-1';
+import { maxHp, maxMp } from './character.js?v=crafted-redesign-1';
 
 const at = (values, level) => values[Math.min(values.length-1, Math.max(0, level-1))];
 const passive = (data, member, suffix) => passiveRules(data,member).find(x=>x.skill.id.endsWith(suffix))?.trio?.level ?? 0;

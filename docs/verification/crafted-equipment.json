@@ -1,0 +1,223 @@
+{
+  "method": "同じ★・レベル・職・強化値で付与効果なしの正解通常攻撃を100seed比較。候補倍率は基礎値だけに適用。供給割合は各季節・各地点を等頻度で訪問し通常枠から1体抽選する参考値（季節優先枠・敵数・経路の頻度差は含めない）。",
+  "selectedMultiplier": 1.1,
+  "combat": [
+    {
+      "star": 1,
+      "level": 5,
+      "commonDamage": 75.05,
+      "legendaryDamage": 77.02,
+      "candidates": [
+        {
+          "multiplier": 1.05,
+          "damage": 76.03,
+          "increasePercent": 1.31
+        },
+        {
+          "multiplier": 1.08,
+          "damage": 76.52,
+          "increasePercent": 1.96
+        },
+        {
+          "multiplier": 1.1,
+          "damage": 77.02,
+          "increasePercent": 2.62
+        },
+        {
+          "multiplier": 1.12,
+          "damage": 77.3,
+          "increasePercent": 3
+        }
+      ]
+    },
+    {
+      "star": 2,
+      "level": 15,
+      "commonDamage": 154.86,
+      "legendaryDamage": 158.63,
+      "candidates": [
+        {
+          "multiplier": 1.05,
+          "damage": 156.8,
+          "increasePercent": 1.25
+        },
+        {
+          "multiplier": 1.08,
+          "damage": 157.89,
+          "increasePercent": 1.96
+        },
+        {
+          "multiplier": 1.1,
+          "damage": 158.63,
+          "increasePercent": 2.43
+        },
+        {
+          "multiplier": 1.12,
+          "damage": 159.4,
+          "increasePercent": 2.93
+        }
+      ]
+    },
+    {
+      "star": 3,
+      "level": 25,
+      "commonDamage": 234.74,
+      "legendaryDamage": 240.31,
+      "candidates": [
+        {
+          "multiplier": 1.05,
+          "damage": 237.56,
+          "increasePercent": 1.2
+        },
+        {
+          "multiplier": 1.08,
+          "damage": 239.23,
+          "increasePercent": 1.91
+        },
+        {
+          "multiplier": 1.1,
+          "damage": 240.31,
+          "increasePercent": 2.37
+        },
+        {
+          "multiplier": 1.12,
+          "damage": 241.43,
+          "increasePercent": 2.85
+        }
+      ]
+    }
+  ],
+  "numeric": [
+    {
+      "star": 1,
+      "weapon": {
+        "common": 20.16,
+        "crafted": 22.176000000000005
+      },
+      "armor": {
+        "common": 8.416,
+        "crafted": 9.257600000000002
+      },
+      "spell": {
+        "common": 15.48,
+        "crafted": 17.028000000000002
+      }
+    },
+    {
+      "star": 2,
+      "weapon": {
+        "common": 39.35999999999999,
+        "crafted": 43.296
+      },
+      "armor": {
+        "common": 16.736,
+        "crafted": 18.409599999999998
+      },
+      "spell": {
+        "common": 37.08,
+        "crafted": 40.788000000000004
+      }
+    },
+    {
+      "star": 3,
+      "weapon": {
+        "common": 58.559999999999995,
+        "crafted": 64.416
+      },
+      "armor": {
+        "common": 25.055999999999997,
+        "crafted": 27.561600000000002
+      },
+      "spell": {
+        "common": 58.67999999999999,
+        "crafted": 64.548
+      }
+    }
+  ],
+  "essenceDistribution": [
+    {
+      "id": "essence_beast_dragon_1",
+      "name": "獣竜のエッセンス",
+      "referenceSupplyPercent": 25,
+      "recipeDemand": 13
+    },
+    {
+      "id": "essence_humanoid_demon_1",
+      "name": "人魔のエッセンス",
+      "referenceSupplyPercent": 17,
+      "recipeDemand": 12
+    },
+    {
+      "id": "essence_life_1",
+      "name": "生命のエッセンス",
+      "referenceSupplyPercent": 14.2,
+      "recipeDemand": 9
+    },
+    {
+      "id": "essence_wing_bug_1",
+      "name": "翼虫のエッセンス",
+      "referenceSupplyPercent": 9.2,
+      "recipeDemand": 3
+    },
+    {
+      "id": "essence_wind_1",
+      "name": "風のエッセンス",
+      "referenceSupplyPercent": 7.5,
+      "recipeDemand": 7
+    },
+    {
+      "id": "essence_machine_1",
+      "name": "機巧のエッセンス",
+      "referenceSupplyPercent": 7.2,
+      "recipeDemand": 2
+    },
+    {
+      "id": "essence_earth_1",
+      "name": "土のエッセンス",
+      "referenceSupplyPercent": 7.1,
+      "recipeDemand": 2
+    },
+    {
+      "id": "essence_soul_1",
+      "name": "霊魂のエッセンス",
+      "referenceSupplyPercent": 5.5,
+      "recipeDemand": 5
+    },
+    {
+      "id": "essence_spirit_1",
+      "name": "精霊のエッセンス",
+      "referenceSupplyPercent": 5,
+      "recipeDemand": 4
+    },
+    {
+      "id": "essence_dark_1",
+      "name": "闇のエッセンス",
+      "referenceSupplyPercent": 0.9,
+      "recipeDemand": 2
+    },
+    {
+      "id": "essence_ice_1",
+      "name": "氷のエッセンス",
+      "referenceSupplyPercent": 0.8,
+      "recipeDemand": 2
+    },
+    {
+      "id": "essence_fire_1",
+      "name": "炎のエッセンス",
+      "referenceSupplyPercent": 0.4,
+      "recipeDemand": 3
+    },
+    {
+      "id": "essence_light_1",
+      "name": "光のエッセンス",
+      "referenceSupplyPercent": 0.2,
+      "recipeDemand": 2
+    },
+    {
+      "id": "essence_thunder_1",
+      "name": "雷のエッセンス",
+      "referenceSupplyPercent": 0.1,
+      "recipeDemand": 0
+    }
+  ]
+}

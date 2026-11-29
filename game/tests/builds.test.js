@@ -116,7 +116,7 @@ test('剣は武器スキルの消費を抑え、大剣は武器スキルの威�
 });
 
 test('毒特化は付与者の強化を継続ダメージに反映し、ボスへの再付与で確率が半減しない', () => {
-  const ctx = prepare({ job: 'apothecary', weapon: 'craft_dagger_s2', boss: true });
+  const ctx = prepare({ job: 'apothecary', weapon: 'cr1_dagger', boss: true });
   ctx.member.loadout.passives = ['apothecary_p2_s2', 'hexer_p2_s4'];
   ctx.member.equip.weapon.affixes.STATUS_RATE = 100;
   ctx.member.equip.weapon.affixes.DOT_POWER = 30;
@@ -144,7 +144,7 @@ test('毒特化は付与者の強化を継続ダメージに反映し、ボス�
 });
 
 test('個別の毒付与率と継続ダメージは毒だけに働く', () => {
-  const ctx = prepare({ job: 'apothecary', weapon: 'craft_dagger_s2' });
+  const ctx = prepare({ job: 'apothecary', weapon: 'cr1_dagger' });
   ctx.member.equip.weapon.affixes = {};
   ctx.member.equip.weapon.enchants = [
     { stat: 'STATUS_RATE:poison', value: 100 }, { stat: 'DOT_POWER:poison', value: 30 },
@@ -220,7 +220,7 @@ test('サブ武器の状態異常はサブ通常攻撃の命中で発動し、�
   let triggered = false;
   for (let seed = 1; seed <= 20; seed++) {
     const ctx = prepare({ job: 'thief', weapon: 'katana_t1', seed });
-    ctx.member.equip.offhand = makeGear(ctx.game, 'craft_dagger_s2', { affixes: { 'STATUS_ON_HIT:poison': 50 } });
+    ctx.member.equip.offhand = makeGear(ctx.game, 'cr1_dagger', { affixes: { 'STATUS_ON_HIT:poison': 50 } });
     act(ctx, 'thief_p1_s1');
     assert.equal(ctx.enemy.statuses.poison, undefined);
     act(ctx);
@@ -339,11 +339,11 @@ test('ボスの3巡ごとの予告と全体攻撃はデータで決まり、封�
 test('ビルド向けエンチャントが実在素材で選べ、付与結果も日本語で読める', () => {
   const materials = [...master.materials.values()];
   for (const [id, family] of [
-    ['craft_dagger_s2', 'DOT_POWER:poison'], ['craft_dagger_s2', 'STATUS_RATE:poison'],
-    ['craft_katana_s2', 'CRIT_DMG'], ['craft_bow_s2', 'WEAK_DMG'],
-    ['craft_heavy_body_s3', 'COUNTER'], ['craft_heavy_body_s3', 'ELEM_RES:fire'],
-    ['iron_fan', 'PARTY_BUFF_POWER'], ['craft_staff_s2', 'HEAL_POWER'],
-    ['craft_staff_s2', 'MP_SAVE'], ['craft_staff_s2', 'MP_ON_HIT'],
+    ['cr1_dagger', 'DOT_POWER:poison'], ['cr1_dagger', 'STATUS_RATE:poison'],
+    ['cr2_katana', 'CRIT_DMG'], ['cr2_bow', 'WEAK_DMG'],
+    ['cr2_heavy_body', 'COUNTER'], ['cr2_heavy_body', 'ELEM_RES:fire'],
+    ['cr1_fan', 'PARTY_BUFF_POWER'], ['cr2_staff', 'HEAL_POWER'],
+    ['cr2_staff', 'MP_SAVE'], ['cr2_staff', 'MP_ON_HIT'],
   ]) {
     const ctx = prepare({ rules: master });
     const def = master.equipment.get(id);
