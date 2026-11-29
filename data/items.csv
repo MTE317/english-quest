@@ -14,7 +14,16 @@ x_ether,魔力の秘水,1000,8,heal_mp,120,ally,味方1人のMPを120回復,,店
 revive_salts,気付け薬,60,1,revive_pct,30,ally,戦闘不能の味方をHP30%で起こす,,店
 life_drop,命の雫,400,5,revive_pct,100,ally,戦闘不能の味方をHP100%で起こす,,店
 antidote,毒消し,10,1,cure_status,poison,ally,毒・猛毒を治す,,店
-panacea,万能薬,50,2,cure_status,all,ally,すべての状態異常を治す（石化・呪いを含む）,,店
+blood_salve,血止め薬,15,1,cure_status,bleed|burn,ally,出血・火傷を治す,,店
+numb_remedy,しびれ取り,15,1,cure_status,paralysis|bind,ally,麻痺・束縛を治す,,店
+eye_drops,目薬,15,1,cure_status,blind|confusion,ally,暗闇・混乱を治す,,店
+wake_herb,気付け草,20,2,cure_status,sleep|freeze,ally,睡眠・凍結を治す,,店
+throat_drop,のど薬,20,2,cure_status,silence|seal,ally,沈黙・封印を治す,,店
+courage_nut,勇気の実,20,2,cure_status,fear,ally,恐怖を治す,,店
+purify_draught,浄化の薬,45,3,cure_status,poison|toxic|burn|bleed,ally,毒・猛毒・火傷・出血をまとめて治す,,店
+awaken_draught,目覚めの薬,45,3,cure_status,sleep|paralysis|freeze|bind,ally,睡眠・麻痺・凍結・束縛をまとめて治す,,店
+clarity_draught,澄心の薬,50,3,cure_status,fear|silence|seal|blind|confusion,ally,恐怖・沈黙・封印・暗闇・混乱をまとめて治す,,店
+panacea,万能薬,120,5,cure_status,all,ally,すべての状態異常を治す,,店
 return_feather,帰還の羽,40,1,return_town,,party,ダンジョンから拾ったものを持って帰還する,,店
 smoke_ball,煙玉,20,1,escape,,party,逃走可能な戦闘から確実に逃げる。最終戦を逃げても踏破にはならない,,店
 vital_s,活力の薬,300,3,heal_hp_pct,10,ally,味方1人のHPを最大の10%回復,,店
