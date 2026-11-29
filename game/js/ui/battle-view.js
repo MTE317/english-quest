@@ -6,7 +6,7 @@ import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } fr
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
 import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits, enemyIntent, enemyCanAct } from '../battle.js?v=guild-points-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=playtest-bag-equip-1';
-import { maxHp, maxMp } from '../character.js?v=playtest-bag-equip-1';
+import { maxHp, maxMp } from '../character.js?v=enhance-10pct-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { expeditionScene } from './scenery.js?v=skill-growth-2';
 import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';

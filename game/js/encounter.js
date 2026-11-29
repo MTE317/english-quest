@@ -1,6 +1,6 @@
 // 出てくる敵を決める（ダンジョンと階から）。
 import { makeEnemy } from './battle.js?v=guild-points-1';
-import { affixSum } from './character.js?v=playtest-bag-equip-1';
+import { affixSum } from './character.js?v=enhance-10pct-1';
 import { memberMods } from './growth.js?v=playtest-bag-equip-1';
 import { rollMonsterElite } from './monster-stats.js?v=fixed-monsters-1';
 

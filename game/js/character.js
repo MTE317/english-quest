@@ -147,12 +147,17 @@ export function maxMp(data, member) {
   return Math.max(0, Math.round((baseStat(data, member, 'mp') + affixSum(member, 'MP')) * (1 + (member.room?.mp ?? 0) + (mods.mp ?? 0))));
 }
 
+/** 強化値による装備の値の倍率（1段階ごとの割合は balance.json の enhance_value_per_level） */
+export function enhanceMul(data, gear) {
+  return 1 + Number(data.balance.enhance_value_per_level ?? 0.05) * (gear?.enh ?? 0);
+}
+
 /** 防具（頭・体・腕）1つぶんの防御の値 */
 export function armorPieceValue(data, member, gear) {
   const def = gearDef(data, gear);
   const w = data.armorWeights.get(def.armorWeight);
   const total = equipmentTier(data, def.star).armorBase * w.defResMul
-    * equipmentBaseMultiplier(data, def, gear) * (1 + 0.05 * gear.enh) * 1.6;
+    * equipmentBaseMultiplier(data, def, gear) * enhanceMul(data, gear) * 1.6;
   return (total / ARMOR_SLOTS.length) * (aptitudeMul(data, member.job, def) ?? 0);
 }
 
@@ -162,7 +167,7 @@ export function weaponPower(data, member, gear) {
   const def = gearDef(data, gear);
   const wt = data.weaponTypes.get(def.kind);
   return equipmentTier(data, def.star).weaponBase * equipmentBaseMultiplier(data, def, gear)
-    * (1 + 0.05 * gear.enh) * wt.powerMul * (aptitudeMul(data, member.job, def) ?? 0)
+    * enhanceMul(data, gear) * wt.powerMul * (aptitudeMul(data, member.job, def) ?? 0)
     * masteryMul(data, member, def.kind); // 武器の熟練度
 }
 
@@ -173,7 +178,7 @@ export function spellPower(data, member, gear = member.equip?.weapon) {
   const rules = data.basicJobRules?.spell_equipment ?? {};
   if (!(rules.types ?? ['staff', 'tome', 'instrument', 'fan']).includes(def.kind)) return 0;
   const base = (rules.base ?? 3) + (rules.per_level ?? 1.8) * equipmentTier(data, def.star).spellLevelBase;
-  return Math.max(0, base * equipmentBaseMultiplier(data, def, gear) * (1 + 0.05 * (gear.enh ?? 0))
+  return Math.max(0, base * equipmentBaseMultiplier(data, def, gear) * enhanceMul(data, gear)
     * (aptitudeMul(data, member.job, def) ?? 0));
 }
 /** 鎌術だけに使う術装備補助。通常の鎌の物理威力は加算しない。 */
@@ -182,7 +187,7 @@ export function scytheSpellPower(data, member) {
   if (!gear || gearDef(data,gear).kind!=='scythe') return 0;
   const def=gearDef(data,gear),rules=data.basicJobRules?.spell_equipment??{};
   return Math.max(0,((rules.base??3)+(rules.per_level??1.8)*equipmentTier(data,def.star).spellLevelBase)
-    *equipmentBaseMultiplier(data,def,gear)*(1+.05*(gear.enh??0))*(aptitudeMul(data,member.job,def)??0));
+    *equipmentBaseMultiplier(data,def,gear)*enhanceMul(data,gear)*(aptitudeMul(data,member.job,def)??0));
 }
 
 /** 装備・ジョブ・レベルを合わせた能力値と、派生の値 */
@@ -204,7 +209,7 @@ export function computeStats(data, member) {
   }
   out.def += armor;
   out.res += armor;
-  if (member.equip.cloak) out.res += (equipmentTier(data, gearDef(data, member.equip.cloak).star).armorBase * 0.3) * equipmentBaseMultiplier(data, gearDef(data, member.equip.cloak), member.equip.cloak) * (1 + 0.05 * member.equip.cloak.enh);
+  if (member.equip.cloak) out.res += (equipmentTier(data, gearDef(data, member.equip.cloak).star).armorBase * 0.3) * equipmentBaseMultiplier(data, gearDef(data, member.equip.cloak), member.equip.cloak) * enhanceMul(data, member.equip.cloak);
   const mainDef = member.equip.weapon ? gearDef(data, member.equip.weapon) : null;
   const wt = mainDef ? data.weaponTypes.get(mainDef.kind) : null;
   out.spd += armorSpd / ARMOR_SLOTS.length + (wt?.spdMod ?? 0);
