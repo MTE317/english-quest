@@ -40,5 +40,5 @@ test('峡谷24種の素材/報酬、対象外報酬維持、D+は既存判定で
 
 test('峡谷の掲示候補は発見後だけ現れ、ボスEXPは二重5倍しない',()=>{
  let found=false;for(let seed=1;seed<=40;seed++)for(const unlocked of [false,true]){const g=fresh();g.rank='D';if(unlocked)g.cleared.ruined_fort=1;let n=seed;fillBoard(data,g,()=>((n=Math.imul(n,1664525)+1013904223)>>>0)/2**32);const has=g.board.some(q=>q.dungeonId===id);if(unlocked)found ||= has;else assert.equal(has,false);}assert.ok(found);
- const s=enter();s.run.floor=3;startNextBattle(data,s);const r=battleRewards(data,s.game,s.run.battle,{dungeonId:id});assert.equal(r.xp[0],270);assert.equal(r.ap[0],6);
+ const s=enter();s.run.floor=3;startNextBattle(data,s);const r=battleRewards(data,s.game,s.run.battle,{dungeonId:id});assert.equal(r.xp[0],270);assert.equal(r.ap[0],30);
 });

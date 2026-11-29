@@ -953,8 +953,8 @@
     "fixed_cost": "月末に払うのはギルドの会費だけ（倉庫代はなくし、その分会費を1.5倍にした）"
   },
   "mp_rules": {
-    "normal_attack_regen": "通常攻撃で正解したとき、最大MPの5%を回復（不正解は回復なし）",
-    "normal_attack_regen_rate": 0.05,
+    "normal_attack_regen": "通常攻撃で正解したとき、最大MPの10%を回復（不正解は回復なし）",
+    "normal_attack_regen_rate": 0.1,
     "skill_mp_cost": "ceil(skills.csv の mp × (1 + 0.015 × (Lv - 1)))。Lv99で約2.5倍。mp=0 のスキルは0のまま",
     "skill_mp_per_lv": 0.015,
     "_why": "スキルのMPが固定だと、Lvが上がって最大MPが増えるほどMPが余り、通常攻撃の回復も意味がなくなるため",

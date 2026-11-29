@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { worldGraph, worldNode, worldEntries } from '../world-journey.js?v=playtest-balance-1';
+import { worldGraph, worldNode, worldEntries } from '../world-journey.js?v=playtest-mp-map-ap-1';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -46,8 +46,8 @@ export function createJourneyMap({ data, game, season, currentKey }) {
     const reached = stone ? graph.map.stones.includes(place.id) : graph.map.visited.includes(place.key);
     const group = svgElement('g', { class: `journey-node${stone ? ' stone' : ''}${reached ? ' visited' : ''}${id === currentKey ? ' current' : ''}` });
     group.append(svgElement('rect', { x: p.x - 82, y: p.y - 28, width: 164, height: 56, rx: stone ? 15 : 5 }));
-    group.append(svgElement('text', { x: p.x, y: p.y - 4, 'text-anchor': 'middle' }, stone ? place.name : `${place.key} ${place.name}`));
-    group.append(svgElement('text', { x: p.x, y: p.y + 16, class: 'journey-sub', 'text-anchor': 'middle' }, stone
+    group.append(svgElement('text', { x: p.x, y: p.y - 4, 'text-anchor': 'middle' }, stone || place.unknown ? place.name : `${place.key} ${place.name}`));
+    group.append(svgElement('text', { x: p.x, y: p.y + 16, class: 'journey-sub', 'text-anchor': 'middle' }, place.unknown ? '未踏の地' : stone
       ? reached ? 'ワープ解放済み' : '未到達'
       : id === currentKey ? '現在地' : reached ? '到達済み' : '未到達'));
     svg.append(group);
