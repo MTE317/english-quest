@@ -194,7 +194,7 @@ test('バックパックを広げる：お金と素材の条件（backpack.csv �
   assert.deepEqual(need[0].types.sort(), ['beast', 'humanoid']);
   g.facilities.item_shop = 2;
   assert.equal(canExpandBackpack(data, g).ok, false);
-  g.gold = 6000; g.storage.materials.goblin_mat = 3; g.storage.materials.cave_rat_mat = 2; g.storage.materials.slime_mat = 9;
+  g.storage.materials.essence_life_1 = 1; g.gold = 6000; g.storage.materials.goblin_mat = 3; g.storage.materials.cave_rat_mat = 2; g.storage.materials.slime_mat = 9;
   assert.equal(canExpandBackpack(data, g).ok, true, canExpandBackpack(data, g).reasons.join());
   expandBackpack(data, g);
   assert.equal(g.backpackTier, 2);

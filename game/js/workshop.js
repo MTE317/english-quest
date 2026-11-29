@@ -1,9 +1,10 @@
+import { genericCraftNeed, essenceWeight } from './essences.js?v=essence-1';
 import { roundGold, goldScale } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { makeGear } from './character.js?v=total-test-1';
-import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=unique-reroll-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=gear-drops-1';
-import { currentRank } from './dungeon.js?v=gear-drops-1';
+import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=essence-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=essence-1';
+import { currentRank } from './dungeon.js?v=essence-1';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
 import { describeEffect } from './equipment-effects.js?v=total-test-1';
 import { equipmentTier } from './equipment-scaling.js?v=equipment-rarity-1';
@@ -59,7 +60,7 @@ export function canCraft(data, game, def) {
   if (!Number.isFinite(price) || game.gold < price) return false;
   if (recipe) return parseAmounts(recipe.materials).every(({ id, count }) => (game.storage.materials[id] ?? 0) >= count);
   try {
-    typeMaterials(data, game, [{ count: 4, minRank: def.star, kind: 'common', text: `★${def.star}以上の通常素材` }]);
+    typeMaterials(data, game, [genericCraftNeed(data, def.star)]);
     return true;
   } catch { return false; }
 }
@@ -122,7 +123,7 @@ export function craft(data, game, def, rng = Math.random) {
   if (recipe?.derive_from && !prerequisite) throw new Error('派生元の制作装備を所持品に入れてください。');
   const materials = recipe
     ? Object.fromEntries(parseAmounts(recipe.materials).map(({ id, count }) => [id, count]))
-    : typeMaterials(data, game, [{ count: 4, minRank: def.star, kind: 'common', text: `★${def.star}以上の通常素材` }]);
+    : typeMaterials(data, game, [genericCraftNeed(data, def.star)]);
   const rolled = rollSet(data, def, 'unique', rng,
     { forceUnique: true, mul: facilityValueMul(data, game) });
   pay(game, Number(recipe?.gold ?? data.economy.get(def.star).craft_gold), materials);
@@ -219,6 +220,17 @@ export function enchantCandidates(data, def) {
 // 旧対応表は付与の許可条件ではなく、追加素材が確率を高める効果の表として使う。
 export function enchantFamilies(data, def, material) {
   if (!material || material.kind === 'workshop') return [];
+  if (material.kind === 'essence') {
+    const allowed = data.enchantSources.filter(r =>
+      (r.source_kind === 'element' && r.source_value === material.element) ||
+      (r.source_kind === 'monster_type' && material.types.includes(r.source_value)))
+      .flatMap(r => splitList(r.families)).filter(f => f !== 'ANY');
+    const candidates = new Set(enchantCandidates(data, def));
+    return [...new Set(allowed.flatMap(f => enchantVariants(data, f)))].filter(f => candidates.has(f));
+  }
+  // 季節・ボス素材は従来どおり。通常・レア素材からの直接付与は終了。
+  if (data.essences && !['season', 'boss'].includes(material.kind)
+    && data.monsters.get(material.sourceMonster)?.role !== 'boss') return [];
   const monster = data.monsters.get(material.sourceMonster);
   const matches = { element: [material.element], monster_type: monster?.types ?? [],
     monster_status: monster?.status ? [monster.status, 'ANY'] : [],
@@ -248,6 +260,8 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
   const rolled = rollSet(data, def, gear.rarity, rng, {
     forceUnique: Boolean(gear.crafted),
     preferred: material ? enchantFamilies(data, def, material) : [],
+    preferenceWeight: essenceWeight(data, def, material),
+    weightedOnly: material?.kind === 'essence',
     mul: facilityValueMul(data, game),
   });
   pay(game, enchantCost(data, def), {

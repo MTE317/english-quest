@@ -640,6 +640,7 @@ function healAlly(data, game, b, i, amount, overhealRate = 0) {
   const m = game.party[i];
   if (m.hp <= 0) return 0;
   if (has(b.allies[i], 'noheal', data)) { log(b, `${m.name}は呪いで回復できない`); return 0; }
+  amount *= 1 + Math.max(0, bval(b.allies[i].buffs, 'receive_heal'));
   const before = m.hp;
   const maximum = maxHp(data, m);
   m.hp = Math.min(maximum, Math.round(m.hp + amount));
@@ -724,7 +725,7 @@ function skillBlock(data, game, b, i, s) {
 }
 
 const BATTLE_ITEM_EFFECTS = ['heal_hp', 'heal_hp_pct', 'heal_hp_all', 'heal_hp_all_pct', 'heal_mp', 'heal_mp_pct', 'revive_pct', 'cure_status',
-  'buff_str', 'buff_mag', 'buff_def', 'buff_res', 'buff_spd', 'buff_crt', 'resist_elem_all', 'resist_status_all', 'escape', 'inspect_weakness'];
+  'receive_heal', 'buff_str', 'buff_mag', 'buff_def', 'buff_res', 'buff_spd', 'buff_crt', 'resist_elem_all', 'resist_status_all', 'escape', 'inspect_weakness'];
 
 /** 逃げられる確率。装備の逃走補正は逃げる行動を選ぶ本人の分だけを足す。 */
 export function fleeRate(data, game, b, actor = b.turn?.side === 'ally' ? b.turn.i : null) {
@@ -2529,6 +2530,7 @@ function doItem(data, game, b, i, it, target, cm) {
       // 治せるのは status_effects.csv の cure 列にこの道具の名前があるもの
       cureAlly(data, game, b, one, (st) => curedBy(st, it.name));
       break;
+    case 'receive_heal': putBuff(b.allies[one].buffs, 'receive_heal', it.value / 100 * cm, turns); log(b, `${game.party[one].name}が受けるHP回復量が増えた`); break;
     case 'resist_elem_all': putBuff(b.partyBuffs, `eres:${elOrGroup}`, Number(num) / 100 * cm, turns); log(b, '味方全員が守りの香に包まれた'); break;
     case 'resist_status_all': putBuff(b.partyBuffs, `sres:${elOrGroup}`, Number(num) / 100 * cm, turns); log(b, '味方全員が守りの香に包まれた'); break;
     default:

@@ -29,7 +29,7 @@ function fixture(fn) {
   Object.assign(globalThis, { Node: Element, document: { createElement: t => new Element(t), createTextNode: s => new Element('', String(s)) }, confirm: () => true });
   try {
     const game = createNewGame(data, defaultPartySpecs(data));
-    game.storage.gear = []; game.storage.materials = { slime_mat: 4, enchant_powder: 40, enhancement_stone_1: 3 };
+    game.storage.gear = []; game.storage.materials = { essence_life_1: 1, enchant_powder: 40, enhancement_stone_1: 3 };
     const gear = makeGear(game, 'greatsword_t1', { rarity: 'epic', affixes: { STR: 5, MAG: 3 }, affixOrigins: { STR: 'common', MAG: 'common' } });
     game.storage.gear.push(gear);
     let generators = 0;
@@ -45,6 +45,20 @@ function reload(game) {
 }
 const finite = gear => assert.ok(Object.values(gear.affixes).every(Number.isFinite));
 
+test('素材変換画面で別素材を合算し、納品分を残して保存できる', () => fixture(({game,view,button}) => {
+  game.storage.materials = { goblin_mat: 3, fort_bandit_mat: 7 };
+  game.rank = 'E+';
+  game.quests = [{type:'gather',rank:1,count:3,materialIds:['goblin_mat']}];
+  const root=view({tab:'essence'});
+  assert.ok(root.textContent.includes('人魔のエッセンス'));
+  button(root,'変換できる分をまとめて変換').click();
+  assert.deepEqual(game.storage.materials,{goblin_mat:3,fort_bandit_mat:2,essence_humanoid_demon_1:1});
+  assert.deepEqual(reload(game).storage.materials,game.storage.materials);
+  const after=structuredClone(game);
+  button(view({tab:'essence'}),'変換できる分をまとめて変換').click();
+  assert.deepEqual(game,after);
+}));
+
 test('制作ボタンは一生成器で固有2〜4個を抽選し、一度だけ支払い保存する', () => fixture(({game,view,button,calls}) => {
   const gold = game.gold;
   button(view({ tab: 'craft', craftMode: 'standard', craftCategory: 'weapon', recipe: 'greatsword_t1' }), '制作する').click();
@@ -52,7 +66,7 @@ test('制作ボタンは一生成器で固有2〜4個を抽選し、一度だけ
   const made = game.storage.gear.at(-1), unique = Object.values(made.affixOrigins).filter(x => x === 'unique').length;
   assert.ok(unique >= 2 && unique <= 4); finite(made);
   assert.equal(game.gold, gold - data.economy.get(1).craft_gold);
-  assert.equal(game.storage.materials.slime_mat ?? 0, 0);
+  assert.equal(game.storage.materials.essence_life_1 ?? 0, 0);
   assert.deepEqual(reload(game).storage.gear.at(-1), made);
 }));
 
@@ -80,7 +94,7 @@ test('不足時はボタン無効・表示後の残高不足でも支払いや�
   const count=calls();button(view({tab:'gear',gear:gear.uid}),'すべて再抽選する').click();assert.equal(calls(),count);assert.deepEqual(game,old);
   game.gold=10000;game.storage.materials.enchant_powder=0;const noPowder=structuredClone(game);
   button(view({tab:'gear',gear:gear.uid}),/の数値を引き直す$/).click();assert.deepEqual(game,noPowder);
-  game.storage.materials.slime_mat=0;const noMaterial=structuredClone(game);
+  game.storage.materials.essence_life_1=0;const noMaterial=structuredClone(game);
   button(view({tab:'craft',craftMode:'standard',recipe:'greatsword_t1'}),'制作する').click();assert.deepEqual(game,noMaterial);
 }));
 

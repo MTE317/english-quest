@@ -12,32 +12,21 @@ const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const def = (slot) => [...data.equipment.values()].find((e) => e.slot === slot && e.source.includes('制作') && e.star === 1);
 const material = (predicate) => [...data.materials.values()].find(predicate);
 
-test('既存素材から物理・魔法11属性、状態異常20種と能力ダウンを対象別に選べる', () => {
+test('エッセンスは属性・種族の候補を絞り、通常・レア素材は直接使わない', () => {
   const weapon = def('weapon'), armor = def('body');
-  const fire = material((m) => m.element === 'fire' && m.kind === 'common');
-  const neutral = material((m) => !m.element && m.kind === 'common');
-  const rare = material((m) => m.kind === 'rare');
-  const status = material((m) => data.monsters.get(m.sourceMonster)?.status);
-  const actor = material((m) => data.monsters.get(m.sourceMonster)?.types?.includes('insect'));
-  assert.ok(enchantFamilies(data, weapon, fire).includes('ELEM_DMG:fire'));
-  assert.ok(!enchantFamilies(data, weapon, fire).includes('ELEM_DMG:slash'));
-  assert.ok(enchantFamilies(data, weapon, neutral).includes('ELEM_DMG:slash'));
-  assert.ok(enchantFamilies(data, armor, neutral).includes('ELEM_RES:blunt'));
-  assert.ok(enchantFamilies(data, armor, rare).some((id) => id.startsWith('STATUS_RES:')));
-  assert.ok(enchantFamilies(data, weapon, actor).some((id) => id.startsWith('STATUS_RATE:')));
-  assert.ok(enchantFamilies(data, weapon, status).includes(`VS_STATUS:${data.monsters.get(status.sourceMonster).status}`));
-  assert.ok(enchantCandidates(data, weapon).includes('VS_STATUS:statdown'));
-  assert.ok(enchantFamilies(data, weapon, status).filter((s) => s.startsWith('VS_STATUS:')).length >= 1);
-  assert.equal(enchantCandidates(data, weapon).filter((s) => s.startsWith('VS_STATUS:')).length, 21);
-  assert.ok(!enchantFamilies(data, weapon, status).includes('VS_DEBUFFED'));
-  assert.ok(!enchantFamilies(data, weapon, actor).includes('STATUS_RATE'));
-  assert.ok(!enchantFamilies(data, armor, rare).includes('STATUS_RES'));
-  assert.equal(describeEffect(data, 'ELEM_DMG:slash', 12), '斬撃属性攻撃ダメージ +12%');
+  const fire=data.materials.get('essence_fire_1');
+  assert.ok(enchantFamilies(data,weapon,fire).includes('ELEM_DMG:fire'));
+  assert.ok(!enchantFamilies(data,weapon,fire).includes('ELEM_DMG:slash'));
+  assert.ok(enchantFamilies(data,armor,fire).includes('ELEM_RES:fire'));
+  assert.deepEqual(enchantFamilies(data,weapon,material(m=>m.kind==='common')),[]);
+  assert.deepEqual(enchantFamilies(data,weapon,material(m=>m.kind==='rare')),[]);
+  assert.equal(enchantCandidates(data,weapon).filter(x=>x.startsWith('VS_STATUS:')).length,21);
+  assert.equal(describeEffect(data,'ELEM_DMG:slash',12),'斬撃属性攻撃ダメージ +12%');
 });
 
 test('施設倍率を自動適用し、追加素材は候補を絞るが結果は保証しない', () => {
   const weapon = def('weapon');
-  const common = material(m => m.kind === 'common' && !m.element);
+  const common = data.materials.get('essence_beast_dragon_1');
   const game = fresh(); game.gold = 1e6; game.facilities.workshop = 4;
   game.storage.materials.enchant_powder = 10;
   game.storage.materials[common.id] = 1;

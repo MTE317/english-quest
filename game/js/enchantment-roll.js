@@ -44,13 +44,14 @@ export function candidates(data, slot) {
   });
 }
 
-function pickWeighted(pool, rng, preferred) {
-  const weights = pool.map(row => Number(row.weight ?? 1) * (preferred?.has(row.id) ? 4 : 1));
+function pickWeighted(pool, rng, preferred, preferenceWeight = 4) {
+  const weights = pool.map(row => Number(row.weight ?? 1) * (preferred?.has(row.id) ? preferenceWeight : 1));
   let roll = rng() * weights.reduce((sum, value) => sum + value, 0);
   return pool.find((_, index) => (roll -= weights[index]) < 0) ?? pool.at(-1);
 }
 
-function pickTargeted(pool, rng, preferred) {
+function pickTargeted(pool, rng, preferred, preferenceWeight = 4, weightedOnly = false) {
+  if (weightedOnly) return pickWeighted(pool, rng, preferred, preferenceWeight);
   const boosted = pool.filter(row => preferred.has(row.id));
   // 65% narrows to the material's matches; 35% still draws from every eligible effect.
   return pickWeighted(boosted.length && rng() < 0.65 ? boosted : pool, rng, preferred);
@@ -64,13 +65,13 @@ function baseValue(data, def, row, rarity, mul, rng) {
     * scale * rarityBonus(data, rarity).effect * mul);
 }
 
-export function rollCommon(data, def, rarity, count, rng, { exclude = [], preferred = [], mul = 1 } = {}) {
+export function rollCommon(data, def, rarity, count, rng, { exclude = [], preferred = [], mul = 1, preferenceWeight = 4, weightedOnly = false } = {}) {
   const out = {}, chosen = new Set(exclude);
   let pool = candidates(data, def.slot).filter(row => !chosen.has(row.id));
   const favored = new Set(preferred);
   for (let index = 0; index < count && pool.length; index++) {
     // A targeting material raises the chance for a corresponding effect, without guaranteeing it.
-    const row = pickTargeted(pool, rng, favored);
+    const row = pickTargeted(pool, rng, favored, preferenceWeight, weightedOnly);
     out[row.id] = baseValue(data, def, row, rarity, mul, rng);
     chosen.add(row.id);
     pool = pool.filter(entry => entry.id !== row.id);
@@ -107,13 +108,13 @@ export function uniqueCandidates(data, def) {
   return original;
 }
 
-export function rollUnique(data, def, rng, { preferred = [], mul = 1 } = {}) {
+export function rollUnique(data, def, rng, { preferred = [], mul = 1, preferenceWeight = 4, weightedOnly = false } = {}) {
   const source = uniqueCandidates(data, def);
   let pool = Object.keys(source).map(id => ({ id, weight: 1 }));
   const favored = new Set(preferred);
   const affixes = {}, origins = {};
   for (let index = 0, n = between(rng, 2, 4); index < n; index++) {
-    const row = pickTargeted(pool, rng, favored);
+    const row = pickTargeted(pool, rng, favored, preferenceWeight, weightedOnly);
     const value = Number(source[row.id]);
     affixes[row.id] = numericEffect(row.id) ? round(value * (0.8 + rng() * 0.4) * mul) : 1;
     origins[row.id] = 'unique';
