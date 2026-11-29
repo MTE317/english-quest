@@ -4,9 +4,9 @@ import { roundGold, goldScale, goldLimit } from './gold.js?v=skill-growth-2';
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { makeGear, maxHp, maxMp, gearDef } from './character.js?v=total-test-1';
 import { equipmentTier } from './equipment-scaling.js?v=equipment-rarity-1';
-import { addItem } from './loot.js?v=gear-drops-1';
-import { currentRank, allowedDungeons } from './dungeon.js?v=gear-drops-1';
-import { monsterPool } from './encounter.js?v=total-test-1';
+import { addItem } from './loot.js?v=essence-1';
+import { currentRank, allowedDungeons } from './dungeon.js?v=essence-1';
+import { monsterPool } from './encounter.js?v=essence-1';
 import { unlockReportedHuntJobs } from './temple.js?v=skill-growth-2';
 
 export const TOWN_FORMULAS = Object.freeze({
@@ -548,6 +548,16 @@ export function sellGear(data, game, uid) {
 export function parseMaterialNeed(data, text) {
   const kinds = { 通常: 'common', まれな: 'rare', ボス: 'boss' };
   return String(text ?? '').split('|').filter(Boolean).map((part) => {
+    const exact = /^([a-z0-9_]+):(\d+)$/.exec(part);
+    if (exact) {
+      const count = Number(exact[2]);
+      if (count < 1 || !Number.isSafeInteger(count)) throw new Error('素材数が不正です。');
+      const any = /^essence_any_([1-4])$/.exec(exact[1]);
+      if (any) return { text: '第' + any[1] + '段階のエッセンス（種類不問）', kind: 'essence', exactStage: Number(any[1]), count };
+      const material = data.materials.get(exact[1]);
+      if (!material) throw new Error('素材が見つかりません：' + exact[1]);
+      return { id: exact[1], count, text: material.name };
+    }
     const m = /^★(\d+)以上の(通常|まれな|ボス)素材(?:（(.+?)）)?:(\d+)$/.exec(part);
     const element = /^★(\d+)以上の(.+?)属性の素材:(\d+)$/.exec(part);
     const status = /^★(\d+)以上の、「(.+?)」系の状態異常を使うモンスターの素材:(\d+)$/.exec(part);
@@ -568,7 +578,9 @@ export function parseMaterialNeed(data, text) {
 }
 export function matchesNeed(data, matId, need) {
   const mat = data.materials.get(matId);
-  if (!mat || mat.rank < need.minRank || (need.kind && mat.kind !== need.kind)) return false;
+  if (need.id) return Boolean(mat && matId === need.id);
+  if (need.exactStage) return Boolean(mat?.kind === 'essence' && mat.essenceStage === need.exactStage);
+  if (!mat || mat.kind === 'essence' || mat.rank < need.minRank || (need.kind && mat.kind !== need.kind)) return false;
   if (need.element) return mat.element?.split('|').includes(need.element) ?? false;
   if (need.statusGroup) {
     const monster = data.monsters.get(mat.sourceMonster);

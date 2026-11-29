@@ -70,7 +70,7 @@ test('制作、分解、強化、調合と施設投資が在庫や資金に反�
   const g = game();
   g.gold = 10000;
   g.rank = 'D';
-  g.storage.materials = { goblin_mat: 3, cave_rat_mat: 8 };
+  g.storage.materials = { goblin_rare: 1, cave_rat_rare: 1, essence_humanoid_demon_1: 1, essence_beast_dragon_1: 1 };
   facilityUpgrade(data, g, 'workshop');
   assert.equal(g.facilities.workshop, 2);
   craft(data, g, data.equipment.get('iron_sword'));

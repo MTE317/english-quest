@@ -41,7 +41,7 @@ rock_troll_mat,トロールの皮,3,common,rock_troll,,
 rock_troll_rare,再生する肉,3,rare,rock_troll,,
 canyon_wolf_mat,灰色の牙,3,common,canyon_wolf,,
 canyon_wolf_rare,群れ長の牙,3,rare,canyon_wolf,,
-wind_spirit_mat,風の結晶,3,common,wind_spirit,,
+wind_spirit_mat,風の結晶,3,common,wind_spirit,,wind
 wind_spirit_rare,暴風の核,3,rare,wind_spirit,,
 kamaitachi_mat,風切りの爪,3,season,kamaitachi,spring,wind
 kamaitachi_rare,春嵐の爪,3,rare,kamaitachi,spring,
@@ -101,9 +101,9 @@ grove_guardian_mat,大樹の枝,1,boss,grove_guardian,,
 grove_guardian_rare,大樹の心,1,rare,grove_guardian,,
 marsh_frog_mat,カエルの皮,2,common,marsh_frog,,
 marsh_frog_rare,沼の宝玉,2,rare,marsh_frog,,
-mud_slime_mat,泥のかたまり,2,common,mud_slime,,
+mud_slime_mat,泥のかたまり,2,common,mud_slime,,earth
 mud_slime_rare,沼の核,2,rare,mud_slime,,
-wisp_dragonfly_mat,透けた羽,2,common,wisp_dragonfly,,
+wisp_dragonfly_mat,透けた羽,2,common,wisp_dragonfly,,wind
 wisp_dragonfly_rare,光る目玉,2,rare,wisp_dragonfly,,
 bog_zombie_mat,腐った布,2,common,bog_zombie,,
 bog_zombie_rare,沈んだ指輪,2,rare,bog_zombie,,

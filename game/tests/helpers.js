@@ -36,6 +36,9 @@ import { buildGameData } from '../js/gamedata.js';
 export function realGameData({ world = false } = {}) {
   return buildGameData({
     balance: readJson('balance.json'),
+    essences: readJson('essences.json'),
+    alchemyRecipes: readCsv('alchemy_recipes.csv').rows,
+    facilityEffects: readCsv('facility_effects.csv').rows,
     worldRoutes: world ? readJson('world_routes.json') : undefined,
     basicJobRules: readJson('basic_job_rules.json'),
     skillMigration: readJson('skill_migration.json'),

@@ -85,3 +85,4 @@ sres_weak_1,護りの香,,,resist_status_all,弱体化:40,allies,味方全員が
 sres_weak_2,強い護りの香,,,resist_status_all,弱体化:60,allies,味方全員が4ターン、「弱体化」系の状態異常（呪い・魔力漏出・死の宣告）にかかる確率が60%下がる,4,調合のみ
 sres_weak_3,大いなる護りの香,,,resist_status_all,弱体化:100,allies,味方全員が5ターン、「弱体化」系の状態異常（呪い・魔力漏出・死の宣告）にかからない,5,調合のみ
 sres_all_1,万象の守りの香,,,resist_status_all,すべて:50,allies,味方全員が5ターン、すべての状態異常にかかる確率が50%下がる,5,調合のみ
+life_tonic,生命の薬,,,receive_heal,20,ally,味方1人が受けるHP回復量を3ターン20%増やす。戦闘中のみ,3,調合のみ

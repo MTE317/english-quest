@@ -80,8 +80,8 @@ test('通常制作と調合の実行ボタンは費用・素材・持ち物上�
   g.gold = 100000;
   assert.equal(canCraft(data, g, def), false);
   assert.equal(canBrew(data, g, recipe), false);
-  g.storage.materials.goblin_mat = 4;
-  g.storage.materials.cave_rat_mat = 4;
+  g.storage.materials.essence_life_1 = 1;
+  g.storage.materials.essence_beast_dragon_1 = 1;
   assert.equal(canCraft(data, g, def), true);
   assert.equal(canBrew(data, g, recipe), true);
   g.gold = 0;

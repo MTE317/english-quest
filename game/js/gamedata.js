@@ -1,3 +1,4 @@
+import { installEssenceData } from './essences.js?v=essence-1';
 import { installWorldData } from './world-journey.js?v=playtest-balance-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
@@ -10,6 +11,7 @@ import { STONE_STAGES, stoneFragmentId, ENCHANT_POWDER_ID } from './workshop-mat
 
 const FILES = {
   balance: 'balance.json',
+  essences: 'essences.json',
   worldRoutes: 'world_routes.json',
   basicJobRules: 'basic_job_rules.json',
   skillMigration: 'skill_migration.json',
@@ -142,7 +144,7 @@ export function buildGameData(raw) {
   }
   const aptTable = (rows) => new Map(rows.map((r) => [r.job_id, r]));
 
-  return installMonsterSkills(installMonsterStats(installWorldData(denominateGoldData({
+  return installEssenceData(installMonsterSkills(installMonsterStats(installWorldData(denominateGoldData({
     balance: raw.balance,
     basicJobRules: raw.basicJobRules ?? {},
     skillMigration: raw.skillMigration ?? {},
@@ -172,7 +174,7 @@ export function buildGameData(raw) {
     facilityEffects: raw.facilityEffects ?? [],
     kokuinSlots: raw.kokuinSlots ?? [],
     ...buildBattleData(raw),
-  }), raw.worldRoutes), raw.monsterStats, raw.monsterElites), raw.monsterSkills);
+  }), raw.worldRoutes), raw.monsterStats, raw.monsterElites), raw.monsterSkills), raw.essences);
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */

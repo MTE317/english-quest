@@ -4,7 +4,7 @@ import { now } from '../storage.js?v=total-test-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=total-test-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits, enemyIntent, enemyCanAct } from '../battle.js?v=total-test-1';
+import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits, enemyIntent, enemyCanAct } from '../battle.js?v=essence-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=total-test-1';
 import { maxHp, maxMp } from '../character.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -48,7 +48,7 @@ const BUFF_NAMES = {
   atk: '攻撃力', dmg: '与ダメージ', cut: '被ダメージ軽減', pcut: '物理ダメージ軽減',
   mcut: '魔法ダメージ軽減', eva: '回避率', crt: '会心率', crit: '会心率',
   regen: 'HP継続回復', mp_regen: 'MP継続回復', immune: '状態異常無効',
-  barrier: '障壁', heal: '回復効果', healp: '回復効果',
+  barrier: '障壁', heal: '回復効果', healp: '回復効果', receive_heal: '受けるHP回復量',
 };
 
 export const JOB_EFFECT_SECTIONS = Object.freeze({
