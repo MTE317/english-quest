@@ -14,7 +14,7 @@ import {
 } from '../dungeon.js?v=playtest-mp-map-ap-1';
 import { backpackSlots, backpackUsed, addItem } from '../loot.js?v=crafted-redesign-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=crafted-redesign-1';
-import { createBattleView } from '../ui/battle-view.js?v=battle-checkpoints-1';
+import { createBattleView } from '../ui/battle-view.js?v=ally-hpmp-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=crafted-redesign-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
