@@ -1,5 +1,5 @@
 // 通常素材の固定対応表と、町での無料変換。既存セーブの在庫は自動変更しない。
-import { promotionMaterialStatus } from './town.js?v=playtest-bag-equip-1';
+import { promotionMaterialStatus } from './town.js?v=guild-points-1';
 export const essenceStage = star => Math.ceil(Number(star) / 3);
 
 export function installEssenceData(data, config) {
@@ -38,7 +38,7 @@ export function essenceWeight(data, def, material) {
   return data.essences.enchantWeights[Math.min(gap, data.essences.enchantWeights.length - 1)];
 }
 
-// 納品予定分は変換に使わない。複数契約で同じ素材が必要なら合計して確保する。
+// 次の昇格に必要な素材は変換に使わない。
 export function reservedConversionMaterials(data, game) {
   const stock = game.storage?.materials ?? {}, reserved = {};
   const reserve = (ids, count) => {
@@ -54,10 +54,6 @@ export function reservedConversionMaterials(data, game) {
     const exact = data.essences?.promotionReserve?.[next.id];
     if (exact) for (const [id, count] of Object.entries(exact)) reserve([id], count);
     else for (const row of promotionMaterialStatus(data, game, next).selected) reserve([row.id], row.count);
-  }
-  for (const q of game.quests ?? []) if (q.type === 'gather') {
-    const ids = q.materialIds?.length ? q.materialIds : data.materials.has(q.target) ? [q.target] : Object.keys(stock).filter(id => data.materials.get(id)?.kind === 'common' && data.materials.get(id)?.rank === q.rank);
-    reserve(ids, q.count ?? 0);
   }
   return reserved;
 }

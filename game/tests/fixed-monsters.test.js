@@ -14,8 +14,8 @@ const data = realGameData({world:true});
 const fresh = () => createNewGame(data,defaultPartySpecs(data));
 const stats = e => [e.lv,e.maxHp,e.maxMp,e.str,e.mag,e.def,e.res,e.spd];
 
-test('全1024種が固定Lvと能力を持ち、指定Lv・場所・★が変わっても同じ基本能力',()=>{
-  assert.equal(data.monsters.size,1024);
+test('全1032種が固定Lvと能力を持ち、指定Lv・場所・★が変わっても同じ基本能力',()=>{
+  assert.equal(data.monsters.size,1032);
   for(const m of data.monsters.values()){
     assert.ok(m.fixedStats,m.id);
     const first=makeEnemy(data,m.id,{lv:1,dungeonId:'world_a'});

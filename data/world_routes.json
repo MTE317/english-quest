@@ -649,5 +649,6 @@
     }
   ],
   "maxHealersPerBattle": 1,
-  "seasonalWeightMultiplier": 3
+  "seasonalWeightMultiplier": 3,
+  "bountyChance": 0.08
 }

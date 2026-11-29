@@ -919,7 +919,12 @@
       600
     ],
     "boss_multiplier": 3,
-    "bounty_multiplier": 5
+    "bounty_multiplier": 5,
+    "first_clear_multiplier": 5,
+    "bestiary_multiplier": 5,
+    "boss_first_multiplier": 10,
+    "boss_repeat_multiplier": 2,
+    "bounty_kill_multiplier": 5
   },
   "stars": 12,
   "elite": "★2以降の通常遭遇、1枠ごと6%の候補判定。1戦・1遠征とも最大1体。冠はappear_rateの重み。ボス/賞金首と同時出現しない。",

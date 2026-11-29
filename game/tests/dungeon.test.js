@@ -78,7 +78,7 @@ test('入門から6か所は踏破で解放され、ランクでは増えない'
   assert.equal(allowedDungeons(data, game).length, 6);
 });
 
-test('★2の冒険先も踏破で発見すればR01のまま既存教材で遠征し、依頼を報告できる', () => {
+test('★2の冒険先も踏破で発見すればR01のまま既存教材で遠征し、踏破できる', () => {
   const session = newSession();
   const game = session.game;
   const rng = seededRng({ rng: 9 });
@@ -93,10 +93,7 @@ test('★2の冒険先も踏破で発見すればR01のまま既存教材で遠�
   const available = allowedDungeons(data, game);
   assert.ok(available.some(({ id }) => id === 'ruined_fort'));
   assert.equal(buildWorldMap(data.dungeons, available, game).dungeons.length, 4);
-  makeBoard(data, game, rng);
-  const offer = game.board.find(quest => quest.type === 'boss');
-  assert.ok(offer && available.some(({ id }) => id === offer.dungeonId));
-  const quest = acceptQuest(data, game, offer.uid, rng);
+  const offer = { dungeonId: 'ruined_fort' };
 
   const empty = { id: 'empty', star: 4 };
   const stones = allowedStones({ ...lex, stones: [...lex.stones, empty] });
@@ -121,9 +118,7 @@ test('★2の冒険先も踏破で発見すればR01のまま既存教材で遠�
   assert.equal(session.run?.state, 'cleared');
   returnToTown(data, session);
   assert.equal(session.inDungeon, false);
-  assert.ok(canReport(data, session.game, quest));
-  reportQuest(data, session.game, quest.uid, rng);
-  assert.ok(!session.game.quests.some(active => active.uid === quest.uid));
+  assert.ok(session.game.cleared.ruined_fort > 0);
 });
 
 test('全滅して再読込すると、HP0で町に戻り、戦利品を失っても経験値・APは残る', () => {
@@ -294,39 +289,16 @@ test('道具は種類ごとに10個まで', () => {
   assert.equal(game.items.potion, 10);
 });
 
-test('掲示板：町に戻ると受けていない枠が入れかわり、全滅したら入る前のまま', async () => {
-  const { fillBoard, acceptQuest, boardSize } = await import('../js/town.js');
-  const s = newSession();
-  s.update((g) => { fillBoard(data, g, seededRng({ rng: 5 })); acceptQuest(data, g, g.board[0].uid, seededRng({ rng: 6 })); g.items.return_feather = 1; });
-  const accepted = s.game.quests.map((q) => q.uid);
-  const offers = s.game.board.map((q) => q.uid);
-  // 帰還の羽で帰る → 受けていない枠だけ入れかわる
-  startRun(data, s, { dungeonId: 'mossy_cave', stoneId: 'rs_1_001', quizState: null, seed: 1 });
-  returnToTown(data, s, 'return_feather');
-  assert.deepEqual(s.game.quests.map((q) => q.uid), accepted);
-  assert.equal(s.game.board.length, boardSize(data, s.game));
-  assert.ok(s.game.board.every((q) => !offers.includes(q.uid)));
-  // 全滅 → 掲示板は入る前のまま
-  const before = s.game.board.map((q) => q.uid);
-  startRun(data, s, { dungeonId: 'mossy_cave', stoneId: 'rs_1_001', quizState: null, seed: 2 });
-  for (const m of s.game.party) m.hp = 1;
-  startNextBattle(data, s); fightOut(s, 0);
-  assert.equal(afterBattle(data, s).result, 'lose');
-  assert.deepEqual(s.game.board.map((q) => q.uid), before);
-});
-
-test('石化だけの勝利でも討伐依頼・経験値・ドロップを精算する', () => {
+test('石化だけの勝利でも経験値・ドロップを精算する', () => {
   const session = newSession();
   startRun(data, session, { dungeonId: 'mossy_cave', stoneId: 'rs_1_001', seed: 1 });
   startNextBattle(data, session);
   const battle = session.run.battle;
   const target = battle.enemies[0].monsterId;
-  session.game.quests = [{ type: 'hunt', target, count: 99, progress: 0 }];
   for (const enemy of battle.enemies) enemy.statuses.petrify = { turns: 99, n: 1 };
   assert.equal(nextTurn(data, session.game, battle), null);
   const result = afterBattle(data, session);
   assert.equal(result.result, 'win');
-  assert.equal(session.game.quests[0].progress, battle.enemies.filter((enemy) => enemy.monsterId === target).length);
   assert.ok(result.growth.every(({ xp }) => xp > 0));
   assert.ok(result.loot.gold > 0);
 });

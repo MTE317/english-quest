@@ -5,12 +5,12 @@ import { monsterPool, makeEncounter } from '../js/encounter.js';
 import { catalogMonsters, monsterUnlocks } from '../js/monster-catalog.js';
 import { encounterMonsters, recordMonsterDefeats } from '../js/monster-knowledge.js';
 const counts = (rows, key) => rows.reduce((a, row) => (a[row[key]] = (a[row[key]] ?? 0) + 1, a), {});
-test('モンスター図鑑は1,024体、既存のカテゴリと新闘技場ボスを保持', () => {
+test('モンスター図鑑は1,032体（ワールドの賞金首8体を含む）、既存のカテゴリと新闘技場ボスを保持', () => {
   const data = realGameData(), rows = readCsv('monsters.csv').rows;
-  assert.equal(rows.length, 1024);
-  assert.equal(data.monsters.size, 1024);
+  assert.equal(rows.length, 1032);
+  assert.equal(data.monsters.size, 1032);
   assert.equal(data.statusEffects.size, 20);
-  assert.deepEqual(counts(rows,'role'), { normal:663, season:240, boss:60, bounty:48, arena:13 });
+  assert.deepEqual(counts(rows,'role'), { normal:663, season:240, boss:60, bounty:56, arena:13 });
   for (const row of rows) {
     assert.equal(new Set(row.types.split('|')).size, row.types.split('|').length);
     for (const type of row.types.split('|')) assert.ok(data.monsterTypes.has(type), row.id + ': ' + type);

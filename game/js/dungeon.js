@@ -1,4 +1,4 @@
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard } from './world-journey.js?v=playtest-bag-equip-1';
+import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard } from './world-journey.js?v=guild-points-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -8,15 +8,16 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=playtest-bag-equip-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=guild-points-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
-import { makeEncounter, floorRow, planBounty } from './encounter.js?v=playtest-bag-equip-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty } from './encounter.js?v=guild-points-1';
+import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=guild-points-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=playtest-bag-equip-1';
 import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=playtest-bag-equip-1';
-import { advanceDays, calendarOf, countKills, refreshBoard } from './town.js?v=playtest-bag-equip-1';
+import { advanceDays, calendarOf } from './town.js?v=guild-points-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { memberMods } from './growth.js?v=playtest-bag-equip-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=playtest-bag-equip-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=guild-points-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
@@ -68,7 +69,7 @@ export function allowedStones(lex) {
  * @param quizState QuestionPicker の toState()（出題の状態）
  */
 export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId }) {
-  if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId });
+  if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId, bountyLure });
   if (!partyCanAct(session.game)) throw new Error('全員が死亡または石化しています。神殿で治療してください。');
   const dg = data.dungeons.get(dungeonId);
   if (!dg) throw new Error(`ダンジョン ${dungeonId} がない`);
@@ -125,21 +126,30 @@ function enterWorldNode(data, game, run, node) {
   run.worldVisit = (run.worldVisit ?? 0) + 1;
   delete run.bounty;
   delete run.warpShardGained;
+  // 賞金首は地点ごとに抽選する（おびき寄せ香は遠征全体に効く）。
+  const bounty = planWorldBounty(data, game, node, seededRng(run), { lure: Boolean(run.bountyLure) });
+  if (bounty) run.bounty = bounty;
   const map = ensureWorldJourney(data, game);
   if (!map.visited.includes(node.key)) map.visited.push(node.key);
   if (!map.seen.includes(node.key)) map.seen.push(node.key);
 }
 
-function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone }) {
+function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false }) {
   if (!partyCanAct(session.game)) throw new Error('全員が死亡または石化しています。神殿で治療してください。');
   const map = ensureWorldJourney(data, session.game);
   const node = worldEntries(data, session.game, worldStoneId).find(n => n.id === dungeonId);
   if (!node) throw new Error('このワールドストーンから出発できる入口ではありません');
   const fee = data.worldRoutes.expeditionFee;
   if (session.game.gold < fee) throw new Error('遠征費が足りません');
+  if (bountyLure && !(session.game.items.bounty_lure > 0)) throw new Error('おびき寄せ香を持っていません。');
   session.enterDungeon({ dungeonId, stoneId }, (run, game) => {
     game.gold -= fee;
-    Object.assign(run, { worldVersion: 1, worldStoneId, worldClears: {}, expeditionFee: fee,
+    if (bountyLure) {
+      game.items.bounty_lure -= 1;
+      if (!game.items.bounty_lure) delete game.items.bounty_lure;
+    }
+    ensureGuildRecords(data, game);
+    Object.assign(run, { worldVersion: 1, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       layoutVersion: 2, introRouteVersion: 1, backpack: { gear: [], materials: {} },
       earned: { gold: 0, xp: 0 }, pendingLoot: [], quiz: quizState, rng: seed >>> 0, elitesSeen: 0 });
     run.notices = advanceDays(data, game, data.worldRoutes.expeditionDays);
@@ -324,9 +334,10 @@ export function afterBattle(data, session, updateTown) {
   let loot = null;
   session.endBattle((g, run) => {
     spendIncense(run);
+    run.guildPoints = [];
     if (b.result === 'win') {
       recordMonsterDefeats(g, b.enemies);
-      countKills(g, b.enemies, run.dungeonId);
+      if (run.worldVersion) awardBattleGuildPoints(data, g, run, b.enemies);
       const r = battleRewards(data, g, b, { dungeonId: run.training || (run.dungeonId === 'howling_canyon' && !run.canyonRouteVersion) ? undefined : run.dungeonId });
       const practice = b.learningRewards;
       if (practice?.answers) {
@@ -385,6 +396,7 @@ function advance(data, game, run) {
         run.worldClears[run.dungeonId] = (run.worldClears[run.dungeonId] ?? 0) + 1;
         revealWorldExits(data, game, run);
         if (gainWarpShard(data, game, run)) run.warpShardGained = worldNode(data, run.dungeonId).key;
+        awardFirstClear(data, game, run, worldNode(data, run.dungeonId));
       }
     } else {
       if (!run.worldVersion) resolveExploration(data, game, run, row.floor, calendarOf(data, game.day).season?.id, seededRng, receiveLoot);
@@ -451,8 +463,6 @@ export function returnToTown(data, session, useItem = null) {
       game.cleared = game.cleared ?? {};
       game.cleared[run.dungeonId] = (game.cleared[run.dungeonId] ?? 0) + 1;
     }
-    // 町に戻るたびに、クエストの掲示板の受けていない枠を入れかえる（docs/checklist.md 8章）
-    if (data.quests) refreshBoard(data, game, seededRng(run));
   });
 }
 

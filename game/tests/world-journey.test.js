@@ -166,9 +166,9 @@ test('複合条件は達成順を問わず、季節条件と同時に満たす�
   const d=realGameData({world:true}),{session}=fixture();
   const e=worldNode(d,'I').exits[2];e.clears=['world_a'];e.flags=['bridge'];e.quests=['route-quest'];
   const run={dungeonId:'world_i',worldClears:{world_a:1}};
-  session.game.worldFlags={bridge:true};
   assert.equal(exitChoices(d,session.game,run,'spring')[2].open,false);
-  session.game.worldJourney.completedQuests=['route-quest'];
+  session.game.worldFlags={bridge:true};
+  // クエストは廃止したので、exit.quests は条件にならない
   assert.equal(exitChoices(d,session.game,run,'spring')[2].open,true);
   assert.equal(exitChoices(d,session.game,run,'winter')[2].open,false);
 });

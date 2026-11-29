@@ -1,23 +1,22 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=playtest-bag-equip-1';
+import { loadGameData } from '../gamedata.js?v=guild-points-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
-import { normalizeGame } from '../game-state.js?v=playtest-bag-equip-1';
-import { currentRank, seededRng } from '../dungeon.js?v=playtest-bag-equip-1';
+import { normalizeGame } from '../game-state.js?v=guild-points-1';
+import { currentRank, seededRng } from '../dungeon.js?v=guild-points-1';
 import {
-  calendarOf, fillBoard, boardSize, QUEST_ACCEPT_LIMIT, acceptQuest, canAcceptQuest, abandonQuest, canReport, reportQuest, questText, questProgress, questDestination, questRewardGold, questRankPoints, questDepositTotal, questAbandonRefund, nextRankStatus, stayInn, revive, reviveCost, checkRankUp,
+  calendarOf, nextRankStatus, stayInn, revive, reviveCost,
   feeTier,
-} from '../town.js?v=playtest-bag-equip-1';
+} from '../town.js?v=guild-points-1';
 import { maxHp, maxMp, gearDef } from '../character.js?v=playtest-bag-equip-1';
 import { availableJobs, changeJob } from '../growth.js?v=playtest-bag-equip-1';
-import { explorationStories, acceptExplorationStory, reportExplorationStory } from '../exploration-story.js?v=playtest-bag-equip-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=playtest-bag-equip-1';
-import { itemShopView, gearShopView } from '../ui/town-shops.js?v=playtest-bag-equip-1';
+import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=guild-points-1';
+import { itemShopView, gearShopView } from '../ui/town-shops.js?v=guild-points-1';
 import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
 import { storageView } from '../ui/storage-view.js?v=total-test-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=total-test-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=guild-points-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -39,7 +38,6 @@ let flash = null;
 let templeTab = 'recovery';
 let templeMember = 0;
 let templeJob = null;
-let guildTab = location.hash === '#guild-active' ? 'active' : 'board';
 let catalogTab = 'monsters';
 const monsterCatalogSelection = {};
 
@@ -48,7 +46,7 @@ const rng = () => seededRng({ rng: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 
 
 const facilityGroups = [
   { title: '冒険の準備', cards: [
-    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: '依頼の受注・報告、昇格', show: guild },
+    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ランクとギルドポイント、昇格', show: guild },
     { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル' },
     { id: 'temple', name: '神殿', icon: 'temple', detail: '復活・治療、無料転職・ジョブ解放', show: temple },
     { id: 'inn', name: '宿屋', icon: 'inn', detail: 'HP・MPを回復', show: inn },
@@ -102,11 +100,9 @@ function townCard({ href, id, name, icon }) {
 }
 
 function townActions(g) {
-  const reportable = g.quests.filter((q) => canReport(data, g, q)).length;
   const down = g.party.filter((m) => m.hp <= 0).length;
   const cure = g.party.some((m) => m.persist?.length);
   const actions = [
-    reportable ? el('a', { href: facilityLink('guild') + '#guild-active' }, `報告できる依頼 ${reportable}件`) : null,
     down || cure ? el('a', { href: facilityLink('temple') }, down ? `戦闘不能 ${down}人・神殿へ` : '状態異常の治療へ') : null,
   ].filter(Boolean);
   return actions.length ? el('nav', { class: 'town-actions', 'aria-label': '町でできること' }, actions) : null;
@@ -121,8 +117,8 @@ function townNotices(g) {
 }
 
 const townStops = [
-  { scene: 'tavern', title: 'ギルド酒場', task: '依頼を受ける', href: facilityLink('guild'),
-    guide: '掲示板から依頼を受けよう。討伐や採集の条件を満たして酒場で報告すると、お金とランクポイントを獲得できる。' },
+  { scene: 'tavern', title: 'ギルド酒場', task: 'ランクを確かめる', href: facilityLink('guild'),
+    guide: '遠征で初めての場所を踏破したり、ボスや賞金首を倒したりするとギルドポイントが入る。ランクが上がると施設を強化できる。' },
   { scene: 'wilds', title: '訓練場', task: '単語・英作文・チャンク', href: 'study.html?tab=training',
     guide: '単語の4択、瞬間英作文、チャンク集中、復習を5問から。6人全員に少量のXP・APが入ります。' },
   { scene: 'library', title: '試験の間', task: '昇格試験に挑む', href: 'study.html?tab=exam',
@@ -172,88 +168,32 @@ function showHome(g) {
 function guild() {
   const g = session.game;
   const st = nextRankStatus(data, g);
-  const pending = g.quests.filter((q) => canReport(data, g, q)).length;
-  const card = (q, accepted) => {
-    const ready = accepted && canReport(data, g, q);
-    const accept = accepted ? null : canAcceptQuest(data, g, q);
-    const destination = questDestination(data, q);
-    const deposit = accepted ? q.depositPaid ?? 0 : q.depositGold ?? 0;
-    const refund = questAbandonRefund(data, q, g.day);
-    const type = data.questTypes.find((type) => type.id === q.type)?.name ?? '依頼';
-    return el('li', { class: `guild-contract${ready ? ' reportable' : ''}` },
-      el('div', { class: 'guild-contract-meta' },
-        el('span', {}, `★${q.rank} ${type}`),
-        el('span', {}, accepted ? (ready ? '報告可' : '進行中') : '募集中')),
-      el('h3', {}, questText(data, q)),
-      destination ? el('p', { class: 'small' }, `行き先　${destination}`) : null,
-      el('p', {}, `報酬　${rewardText(q)}`),
-      el('p', { class: 'small' }, deposit ? `${accepted ? '預かり中' : '受注保証金'} ${deposit} G（${q.special ? '期限内の達成で全額返還' : '達成時に全額返還'}）` : '受注無料'),
-      q.special ? el('p', { class: 'small' }, accepted
-        ? `期限 ${q.deadlineDay}日目${q.completedDay != null ? `・達成 ${q.completedDay}日目` : g.day > q.deadlineDay ? '・期限超過' : ''}`
-        : `受注から${q.daysToComplete}日。期限内の達成でゴールド報酬30%増。`) : null,
-      accepted ? el('progress', { max: q.count, value: questProgress(data, g, q), 'aria-label': '依頼の進み具合' }) : null,
-      accepted ? el('span', {}, `${questProgress(data, g, q)} / ${q.count}`) : null,
-      accepted
-        ? ready ? el('button', { onclick: () => act((gg) => reportQuest(data, gg, q.uid, rng())) }, '報告する') : null
-        : el('button', { disabled: !accept.ok, title: accept.reason, onclick: () => act((gg) => {
-          const taken = acceptQuest(data, gg, q.uid, rng());
-          return taken.depositPaid ? `依頼を受けた。保証金 ${taken.depositPaid} G を預けた。` : '依頼を受けた。';
-        }) }, accept.ok ? (deposit ? `${deposit} G を預けて受注` : '依頼を受ける') : accept.reason),
-      accepted ? el('details', { class: 'small' }, el('summary', {}, '依頼を取り下げる'),
-        el('p', {}, deposit ? `保証金 ${refund} G を返還します。手数料は ${deposit - refund} G です。` : '取り下げても費用はかかりません。'),
-        el('p', { class: 'muted small' }, '同じ内容の依頼は、次の遠征から戻るまで再掲されません。'),
-        el('button', { onclick: () => act((gg) => abandonQuest(data, gg, q.uid, rng())) }, 'この依頼を取り下げる')) : null);
-  };
-  const tabs = [['board', '掲示板'], ['active', `受注中 ${g.quests.length}/${QUEST_ACCEPT_LIMIT}`], ['rank', '昇格']];
-  const storyCard = story => el('li', { class: 'panel small' },
-    el('h3', {}, story.title), el('p', {}, story.brief),
-    el('p', {}, `報酬　${story.reward.gold} G・ポイント ${story.reward.points}`),
-    story.ready ? el('button', { onclick: () => act(game => [
-      reportExplorationStory(data, game, story.id), ...checkRankUp(data, game),
-    ]) }, '探索を報告する') : story.accepted ? el('p', {}, '受注中') :
-      el('button', { onclick: () => act(game => acceptExplorationStory(data, game, story.id)) }, '探索依頼を受ける'));
-  const switcher = el('div', { class: 'district-switch', role: 'group', 'aria-label': '酒場の窓口' },
-    tabs.map(([id, title]) => el('button', { 'aria-pressed': String(guildTab === id), onclick: () => {
-      guildTab = id; flash = null; draw();
-      view.querySelector('.district-switch [aria-pressed="true"]')?.focus({ preventScroll: true });
-    } }, title)));
-  if (guildTab === 'board') {
-    const stories = explorationStories(data, g).filter(story => !story.accepted);
-    return [switcher, el('section', { class: 'guild-board', 'aria-labelledby': 'guild-board-title' },
-    el('header', {}, el('h2', { id: 'guild-board-title' }, '依頼掲示板'),
-      el('span', {}, `掲示 ${g.board.length}件・受注中 ${g.quests.length}/${QUEST_ACCEPT_LIMIT}件`)),
-    el('p', { class: 'small muted' }, '発見済みの冒険先に関する依頼だけを掲示しています。'),
-    el('p', { class: 'small muted' }, `所持金 ${g.gold} G・預けている保証金 ${questDepositTotal(g)} G。`),
-    g.specialQuest ? el('ul', { class: 'guild-contracts' }, card(g.specialQuest, false)) : null,
-    stories.length ? el('ul', { class: 'guild-contracts' }, stories.map(storyCard)) : null,
-    g.board.length ? el('ul', { class: 'guild-contracts' }, g.board.map((q) => card(q, false)))
-      : el('p', {}, 'この掲示分の依頼は出そろいました。遠征から戻ると新しい依頼が届きます。'))];
-  }
-  if (guildTab === 'active') return [switcher, el('section', { class: 'guild-board', id: 'guild-active' },
-    el('header', {}, el('h2', {}, '受けている依頼'), el('span', {}, `報告可 ${pending}件・受注中 ${g.quests.length}/${QUEST_ACCEPT_LIMIT}件`)),
-    el('p', { class: 'small muted' }, `預かり保証金 ${questDepositTotal(g)} G。`),
-    explorationStories(data, g).some(story => story.accepted)
-      ? el('ul', { class: 'guild-contracts' }, explorationStories(data, g).filter(story => story.accepted).map(storyCard)) : null,
-    g.quests.length ? el('ul', { class: 'guild-contracts' },
-      [...g.quests].sort((a,b) => Number(canReport(data, g, b)) - Number(canReport(data, g, a))).map((q) => card(q, true)))
-      : el('p', {}, '掲示板で依頼を受けると、ここで進み具合を確認できます。'))];
-  return [switcher,
+  const rec = g.guildRecords ?? {};
+  const rule = data.balance.guild_points ?? {};
+  const base = rule.base_by_star ?? [];
+  const sample = star => base[star - 1] ?? 0;
+  const ways = [
+    ['地点を初めて踏破する', rule.first_clear_multiplier, '1か所につき1回'],
+    ['図鑑の項目を完成させる（ドロップまで判明）', rule.bestiary_multiplier, '1種類につき1回'],
+    ['ボスを初めて倒す', rule.boss_first_multiplier, 'ボスごとに1回'],
+    ['ボスを倒す（2回目から）', rule.boss_repeat_multiplier, '何度でも'],
+    ['賞金首を倒す', rule.bounty_kill_multiplier, '何度でも'],
+  ];
+  return [
     el('h2', {}, '冒険者ランク'),
     el('div', { class: 'panel small' },
       el('div', {}, `${g.rank}・${currentRank(data, g).title}（累積ギルドポイント ${g.rankPoints}）　施設投資上限 Lv${currentRank(data, g).facilityCap}`),
       st ? el('div', { class: 'muted' }, `次は「${st.next.title}」：${st.needs.length ? st.needs.join('・') : '上がれる'}`) : el('div', {}, '最高のランク')),
     st ? el('a', { class: 'btn', href: 'study.html?tab=exam' }, '昇格条件・試験を確認') : null,
+    el('section', { class: 'panel small', 'aria-labelledby': 'guild-points-title' },
+      el('h3', { id: 'guild-points-title' }, 'ギルドポイントの入り方'),
+      el('p', { class: 'small muted' }, '遠征で次のことをすると、その場でポイントが入ります。★が高いほど多く入ります。'),
+      el('ul', {}, ways.map(([label, m, note]) => el('li', {},
+        `${label}：★1 ${sample(1) * (m ?? 0)}・★2 ${sample(2) * (m ?? 0)}・★3 ${sample(3) * (m ?? 0)}（${note}）`))),
+      el('p', { class: 'small' }, `これまで：初踏破 ${rec.clears?.length ?? 0}か所・図鑑の完成 ${rec.bestiary?.length ?? 0}種・討伐したボス ${rec.bosses?.length ?? 0}体`)),
     el('a', { class: 'btn', href: 'study.html' }, 'ギルドの学び舎'),
   ];
 }
-function rewardText(q) {
-  const def = data.quests.find((x) => x.id === q.questId);
-  const gold = questRewardGold(data, session.game, q);
-  const item = def?.rewardItem?.includes('確定ではない') ? '固有装備は討伐時に抽選' : def?.rewardItem;
-  const points = questRankPoints(data, session.game, q);
-  return [gold ? `${gold} G` : null, item || null, `ポイント ${points}`].filter(Boolean).join('・');
-}
-
 function innPartyPanel(g) {
   const resource = (label, value, max, kind) => el('span', { class: `expedition-resource ${kind}` },
     el('span', {}, label), el('span', { class: 'expedition-resource-value' }, `${value}/${max}`),
@@ -433,11 +373,6 @@ function draw() {
       action: heroAction('party.html', 'パーティーを作る'),
     }), stopCards(true));
     return;
-  }
-  // 最初に町を開いたときや、昇格で枠が増えたときに依頼を補充する。
-  if (!session.inDungeon && (g.questBoardVersion !== 3 || (g.board?.length ?? 0) < boardSize(data, g))) {
-    fillBoard(data, g, rng());
-    session.save();
   }
   if (!facility || session.inDungeon) return showHome(g);
 

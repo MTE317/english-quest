@@ -1,35 +1,35 @@
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=playtest-bag-equip-1';
+import { loadGameData } from '../gamedata.js?v=guild-points-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, now, loadSettings } from '../storage.js?v=total-test-1';
 import { QuestionPicker } from '../picker.js?v=total-test-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
-import { normalizeGame } from '../game-state.js?v=playtest-bag-equip-1';
+import { normalizeGame } from '../game-state.js?v=guild-points-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, afterBattle, returnToTown, continueRun, resolveLoot,
   isBossBattle, runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=playtest-bag-equip-1';
+} from '../dungeon.js?v=guild-points-1';
 import { backpackSummary, addItem } from '../loot.js?v=playtest-bag-equip-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=playtest-bag-equip-1';
-import { createBattleView } from '../ui/battle-view.js?v=playtest-bag-equip-1';
+import { createBattleView } from '../ui/battle-view.js?v=guild-points-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=playtest-bag-equip-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=canyon-public-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=playtest-bag-equip-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=guild-points-1';
 
 import { expeditionScene } from '../ui/scenery.js?v=skill-growth-2';
 import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=playtest-bag-equip-1';
-import { worldNode, ensureWorldJourney, worldEntries, exitChoices } from '../world-journey.js?v=playtest-bag-equip-1';
-import { chooseWorldExit } from '../dungeon.js?v=playtest-bag-equip-1';
-import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=playtest-bag-equip-1';
+import { calendarOf } from '../town.js?v=guild-points-1';
+import { worldNode, ensureWorldJourney, worldEntries, exitChoices } from '../world-journey.js?v=guild-points-1';
+import { chooseWorldExit } from '../dungeon.js?v=guild-points-1';
+import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=guild-points-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -189,6 +189,11 @@ function showJourneyDeparture(message) {
       ids.map((id) => el('option', { value: id, selected: state.incense?.[slot] === id }, `${data.items.get(id).name}（所持 ${game.items[id]}）`))));
   };
   const incenseFields = [incenseChoice('element', '属性よけの香（3戦）'), incenseChoice('status', '状態異常よけの香（3戦）')].filter(Boolean);
+  const lureCount = game.items.bounty_lure ?? 0;
+  if (!lureCount) state.bountyLure = false;
+  const lureField = lureCount ? el('label', { class: 'small' },
+    el('input', { type: 'checkbox', checked: Boolean(state.bountyLure), onchange: (event) => { state.bountyLure = event.target.checked; } }),
+    `賞金首のおびき寄せ香を使う（所持 ${lureCount}・この遠征のあいだ賞金首に出会いやすい）`) : null;
   const departure = el('button', { class: 'primary', disabled: !node || !state.lessonId || !partyCanAct(game) || session.readOnly,
     onclick: async () => {
       if (advancing || session.inDungeon) return;
@@ -196,7 +201,8 @@ function showJourneyDeparture(message) {
       try {
         const picker = new QuestionPicker({ lex, store, scheduler, stoneId: state.lessonId, nowMs: now() });
         startRun(data, session, { dungeonId: state.dungeonId, worldStoneId: state.stoneId, stoneId: state.lessonId,
-          quizState: picker.toState(), seed: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0 });
+          quizState: picker.toState(), seed: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0, bountyLure: Boolean(state.bountyLure) });
+        state.bountyLure = false;
         for (const id of Object.values(state.incense ?? {})) if (id && session.game.items[id] > 0) useIncense(data, session, id);
         state.incense = {};
         await playDungeonEntrance(node.name, () => showRun());
@@ -214,7 +220,7 @@ function showJourneyDeparture(message) {
       onStone: id => { state.stoneId = id; state.dungeonId = null; showJourneyDeparture(); },
       onDungeon: id => { state.dungeonId = id; showJourneyDeparture(); } }),
     node ? el('div', { class: 'panel departure-plan' }, el('h3', {}, node.name),
-      el('label', {}, '学習する教材', lessonSelect), ...incenseFields, departure) : null,
+      el('label', {}, '学習する教材', lessonSelect), ...incenseFields, lureField, departure) : null,
     el('details', { class: 'panel' }, el('summary', {}, '仲間の状態'), partyPanel()),
     new URLSearchParams(location.search).has('debug') ? debugTools() : null);
   session.save();
@@ -275,6 +281,16 @@ function debugTools() {
 }
 
 // ---------------- ダンジョンの中 ----------------
+/** 直前の戦闘で入ったギルドポイント */
+function guildPointNotice(run) {
+  const lines = run.guildPoints ?? [];
+  if (!lines.length) return null;
+  const total = lines.reduce((sum, line) => sum + line.points, 0);
+  return el('div', { class: 'panel small guild-point-notice', role: 'status' },
+    el('strong', {}, `ギルドポイント +${total}`),
+    el('ul', {}, lines.map(line => el('li', {}, `${line.label}（+${line.points}）`))));
+}
+
 function explorationNotices(run) {
   const notices = run.explorationNotices ?? [];
   if (!notices.length) return null;
@@ -394,7 +410,7 @@ function showRun(result = null, { recovered = false } = {}) {
   }
   const map = run.worldVersion ? el('details', { class: 'journey-map-toggle' }, el('summary', {}, '探索の地図を見る'),
     createJourneyMap({ data, game: g, season: run.worldSeason, currentKey: worldNode(data, run.dungeonId).key })) : null;
-  const notices = explorationNotices(run);
+  const notices = [explorationNotices(run), guildPointNotice(run)];
   if (result?.result === 'win') {
     render(view, createVictoryView({
       data, dungeon: dg, party: g.party, result, backpack,
