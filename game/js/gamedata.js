@@ -1,4 +1,4 @@
-import { installEssenceData } from './essences.js?v=seasonal-materials-1';
+import { installEssenceData } from './essences.js?v=rare-steal-1';
 import { installWorldData } from './world-journey.js?v=playtest-balance-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';

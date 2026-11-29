@@ -749,8 +749,7 @@ export function actionOptions(data, game, b, i) {
     const boost = !s.isFinal && s.kind === 'attack' && s.effect.base === 'mag'
       ? passiveRules(data, game.party[i]).find(rule => rule.mp_boost)?.mp_boost : null;
     const targetReasons = s.effect.rules?.move_mark ? Object.fromEntries(b.enemies.map((_,index)=>[index,activeMark(game,b,i)?.target===index?'現在の標的と別の敵を選ぶ':''])) : s.kind === 'utility' && s.effect.rules?.steal ? Object.fromEntries(b.enemies.map((enemy, index) => {
-      const id = data.monsters.get(enemy.monsterId)?.materialCommon;
-      return [index, enemy.stolen ? 'すでに盗んでいる' : id && data.materials.has(id) ? '' : '盗める通常物資を持っていない'];
+      return [index, enemy.stolen ? 'すでに盗んでいる' : stealableIds(data, enemy).length ? '' : '盗める物を持っていない'];
     })) : {};
     // 実行時に対象ごとに確かめる条件は、メニューの段階でも示して押せないようにする（答えた後に失敗させない）。
     if (s.effect.rules?.release_curse) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((_, index) => [index, ownCurseMark(b, i, index) ? '' : '自分の呪印がない'])));
@@ -768,7 +767,7 @@ export function actionOptions(data, game, b, i) {
     if (s.id === 'alchemist_A07') elements = elements.filter(element => (b.allies[i].reagents ?? []).some(x => x.element === element));
     if (s.id === 'alchemist_A08') elements = elements.filter(element => b.allies[i].reagents?.[0]?.element !== element);
     const noMode = elements.length === 0 && (s.effect.rules?.choose_element ?? s.effect.rules?.choose_mode ?? s.effect.choose_element ?? []).length > 0;
-    return { skill: s, reason: skillBlock(data, game, b, i, s) || (noTarget ? (steal ? '盗める通常物資を持つ敵がいない' : Object.values(targetReasons).find(Boolean) ?? '選べる敵がいない') : '')
+    return { skill: s, reason: skillBlock(data, game, b, i, s) || (noTarget ? (steal ? '盗める物を持つ敵がいない' : Object.values(targetReasons).find(Boolean) ?? '選べる敵がいない') : '')
       || (noAlly ? 'MPを渡せる味方がいない' : '') || (noMode ? '選べる型がない' : ''), targetReasons, allyTargetReasons, boost: boost ? { mp: boost.mp, bonus: boost.damage } : null,
       hpCost: hpPayment(data,game,b,i,s), optionalBlessing: Boolean(s.effect.rules?.optional_blessing && ownedBlessing(b,i)),
       optionalClone: Boolean(s.effect.rules?.optional_clone && cloneCount(b.allies[i])),
@@ -1706,8 +1705,8 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
         const names = enemy.weak.map((id) => data.elements.get(id)?.name ?? id);
         log(b, `${enemy.name}の弱点：${names.join('・') || 'なし'}`);
       } else if (!enemy.stolen && chance(b, cm * 0.5)) {
-        const id = data.monsters.get(enemy.monsterId)?.materialCommon;
-        if (id && data.materials.has(id)) {
+        const id = stealableIds(data, enemy).length ? stolenItem(data, b, enemy) : null;
+        if (id) {
           enemy.stolen = true;
           (b.stolen ??= []).push(id);
           log(b, `${data.materials.get(id).name}を盗んだ`);
@@ -1928,13 +1927,25 @@ function masterInspect(data, game, b, target, count) {
   log(b, `${enemy.name}のHP：${enemy.hp}/${enemy.maxHp}`);
   log(b, selected.length ? `${enemy.name}の${selected.map(id => data.elements.get(id)?.name ?? id).join('・')}相性を見極めた` : '調査済みの相性に新しい情報はなかった');
 }
+/** 盗めた品物。レア素材を持つ敵からは data の割合でレア素材、それ以外は通常素材。 */
+export function stealableIds(data, enemy) {
+  const m = data.monsters.get(enemy?.monsterId);
+  return [m?.materialCommon, m?.materialRare].filter(id => id && data.materials.has(id));
+}
+export function stolenItem(data, b, enemy) {
+  const m = data.monsters.get(enemy.monsterId);
+  const rare = m?.materialRare && data.materials.has(m.materialRare) ? m.materialRare : null;
+  const common = m?.materialCommon && data.materials.has(m.materialCommon) ? m.materialCommon : null;
+  if (rare && (!common || chance(b, Math.max(0, Math.min(1, Number(data.balance.loot?.steal_rare_share ?? 0)))))) return rare;
+  return common;
+}
 function masterSteal(data, game, b, actor, target, rule, cm) {
   const enemy = b.enemies[target];
   if (!enemy || enemy.stolen) { log(b, 'すでに盗んでいる'); return; }
-  const id = data.monsters.get(enemy.monsterId)?.materialCommon;
-  if (!id || !data.materials.has(id)) { log(b, '盗める通常物資を持っていない'); return; }
+  if (!stealableIds(data, enemy).length) { log(b, '盗める物を持っていない'); return; }
   const rate = Math.min(data.basicJobRules?.caps?.status_rate ?? .95, rule.rate + ruleNumber(data, game.party[actor], 'steal_rate'));
   if (!chance(b, rate * cm)) { log(b, '盗めなかった'); return; }
+  const id = stolenItem(data, b, enemy);
   enemy.stolen = true;
   (b.stolen ??= []).push(id);
   log(b, `${data.materials.get(id).name}を盗んだ`);

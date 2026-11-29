@@ -144,7 +144,7 @@ export function describeSkillEffect(data, skill) {
       break;
     case 'utility':
       parts.push(skill.id === 'hunter_p2_s1' ? '敵一体の弱点を調べ、図鑑に記録する'
-        : '敵一体から通常素材を盗む（基礎成功率50%・一体につき一度）');
+        : '敵一体から素材を盗む（基礎成功率50%・一体につき一度。ときどきレア素材）');
       break;
   }
   for (const [name, rate] of [effect.st, ...(skill.kind === 'attack' ? effect.extra_st ?? [] : [])].filter(Boolean)) {

@@ -1,5 +1,5 @@
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=seasonal-materials-1';
+import { loadGameData } from '../gamedata.js?v=rare-steal-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
@@ -10,24 +10,24 @@ import { normalizeGame } from '../game-state.js?v=total-test-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, afterBattle, returnToTown, continueRun, resolveLoot,
   isBossBattle, runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
-} from '../dungeon.js?v=seasonal-materials-1';
+} from '../dungeon.js?v=rare-steal-1';
 import { backpackSlots, backpackUsed, addItem } from '../loot.js?v=essence-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=total-test-1';
-import { createBattleView } from '../ui/battle-view.js?v=essence-1';
+import { createBattleView } from '../ui/battle-view.js?v=rare-steal-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=auto-recovery-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=canyon-public-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=seasonal-materials-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=rare-steal-1';
 
 import { expeditionScene } from '../ui/scenery.js?v=skill-growth-2';
 import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=seasonal-materials-1';
+import { calendarOf } from '../town.js?v=rare-steal-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices } from '../world-journey.js?v=playtest-balance-1';
-import { chooseWorldExit } from '../dungeon.js?v=seasonal-materials-1';
+import { chooseWorldExit } from '../dungeon.js?v=rare-steal-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=playtest-balance-1';
 
 const view = document.getElementById('view');
