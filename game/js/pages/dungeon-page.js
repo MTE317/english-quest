@@ -11,7 +11,7 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, afterBattle, returnToTown, continueRun, resolveLoot,
   isBossBattle, runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=guild-points-1';
+} from '../dungeon.js?v=rank-up-fix-1';
 import { backpackSummary, addItem } from '../loot.js?v=gold-enhance-cost-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=playtest-bag-equip-1';
 import { createBattleView } from '../ui/battle-view.js?v=guild-points-1';
@@ -28,7 +28,7 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=guild-points-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices } from '../world-journey.js?v=guild-points-1';
-import { chooseWorldExit } from '../dungeon.js?v=guild-points-1';
+import { chooseWorldExit } from '../dungeon.js?v=rank-up-fix-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=guild-points-1';
 
 const view = document.getElementById('view');
@@ -284,11 +284,13 @@ function debugTools() {
 /** 直前の戦闘で入ったギルドポイント */
 function guildPointNotice(run) {
   const lines = run.guildPoints ?? [];
-  if (!lines.length) return null;
+  const rankUps = run.rankUps ?? [];
+  if (!lines.length && !rankUps.length) return null;
   const total = lines.reduce((sum, line) => sum + line.points, 0);
   return el('div', { class: 'panel small guild-point-notice', role: 'status' },
-    el('strong', {}, `ギルドポイント +${total}`),
-    el('ul', {}, lines.map(line => el('li', {}, `${line.label}（+${line.points}）`))));
+    lines.length ? el('strong', {}, `ギルドポイント +${total}`) : null,
+    lines.length ? el('ul', {}, lines.map(line => el('li', {}, `${line.label}（+${line.points}）`))) : null,
+    rankUps.map(line => el('p', { class: 'rank-up' }, el('strong', {}, line))));
 }
 
 function explorationNotices(run) {

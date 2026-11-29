@@ -3,9 +3,9 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { loadGameData } from '../gamedata.js?v=guild-points-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { normalizeGame } from '../game-state.js?v=guild-points-1';
-import { currentRank, seededRng } from '../dungeon.js?v=guild-points-1';
+import { currentRank, seededRng } from '../dungeon.js?v=rank-up-fix-1';
 import {
-  calendarOf, nextRankStatus, stayInn, revive, reviveCost,
+  calendarOf, nextRankStatus, checkRankUp, stayInn, revive, reviveCost,
   feeTier,
 } from '../town.js?v=guild-points-1';
 import { maxHp, maxMp, gearDef } from '../character.js?v=playtest-bag-equip-1';
@@ -184,6 +184,8 @@ function guild() {
     el('div', { class: 'panel small' },
       el('div', {}, `${g.rank}・${currentRank(data, g).title}（累積ギルドポイント ${g.rankPoints}）　施設投資上限 Lv${currentRank(data, g).facilityCap}`),
       st ? el('div', { class: 'muted' }, `次は「${st.next.title}」：${st.needs.length ? st.needs.join('・') : '上がれる'}`) : el('div', {}, '最高のランク')),
+    st && !st.needs.length ? el('button', { class: 'primary', onclick: () => act((gg) => checkRankUp(data, gg).join(' ')) },
+      st.next.materialStar ? '素材を納品して昇格する' : '昇格する') : null,
     st ? el('a', { class: 'btn', href: 'study.html?tab=exam' }, '昇格条件・試験を確認') : null,
     el('section', { class: 'panel small', 'aria-labelledby': 'guild-points-title' },
       el('h3', { id: 'guild-points-title' }, 'ギルドポイントの入り方'),
