@@ -50,6 +50,7 @@ export function goldForEnemy(data, dungeonId, enemy, rng, route = null) {
   let g = evaluate(formula, { run_income: econ.run_income, income_mul: dg.incomeMul, gold_share: dt.goldShare,
     reward_budget: goldRewardBudget(data, dungeonId, route) });
   if (enemy.boss) g *= dt.bossGoldMul;
+  g *= Number(data.balance.loot?.battle_gold_multiplier ?? 1);
   if (enemy.eliteId) g *= data.elitePrefixes.find((p) => p.id === enemy.eliteId)?.rewardMul ?? 1;
   return roundGold(data, g * between(rng, LOOT_FORMULAS.gold_rand));
 }

@@ -2,7 +2,7 @@ import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } 
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=guild-points-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, canCraft, canBrew, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=bulk-dismantle-1';
+import { craft, brew, canCraft, canBrew, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=gold-enhance-cost-1';
 import { borrow, repayLoan, loanLimit } from '../town.js?v=guild-points-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect } from '../equipment-effects.js?v=total-test-1';

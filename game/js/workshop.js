@@ -142,7 +142,7 @@ export function enhance(data, game, gear, rng) {
   const row = data.enhanceRates.find((r) => Number(r.from_level) === gear.enh);
   const cap = Number(capFor(data, game, facilityFor(def))?.enhance_cap ?? 0);
   if (!row || Number(row.to_level) > cap) throw new Error('この工房での強化上限に達しています。');
-  const base = equipmentTier(data, def.star).enhanceBase * 1.8 ** gear.enh;
+  const base = equipmentTier(data, def.star).enhanceBase * Number(data.balance.enhance_cost_growth ?? 1.8) ** gear.enh;
   const stone = stoneRequirement(data, gear.enh);
   if (!stone) throw new Error('これ以上強化できません。');
   pay(game, roundGold(data, goldScale(data) * base * (def.slot === 'weapon' ? 1 : 0.5), 'ceil'), stonePayment(game, stone));
