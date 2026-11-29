@@ -227,7 +227,9 @@ test('同じモジュールは全ページで同じ ?v= で読み込み、重複
   const versions = new Map();
   for (const file of files) {
     const text = readFileSync(file, 'utf8');
-    for (const m of text.matchAll(file.endsWith('.html') ? htmlRef : jsRef)) {
+    // HTML は <script src> と、ページ内に直接書いた import の両方を確かめる。
+    const refs = file.endsWith('.html') ? [...text.matchAll(htmlRef), ...text.matchAll(jsRef)] : text.matchAll(jsRef);
+    for (const m of refs) {
       const target = relative(game, normalize(join(dirname(file), m[2])));
       if (!versions.has(target)) versions.set(target, new Map());
       versions.get(target).set(m[3] ?? '', relative(game, file));
