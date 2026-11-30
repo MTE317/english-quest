@@ -22,14 +22,16 @@ test('依頼ポイントは★と種別に従い、ランクが上がっても�
   assert.equal(questRankPoints(data, game, q), 30);
 });
 
-test('昇格には累積ポイントと訪問可能な★のモンスター素材が要る', () => {
+test('試験のないランクは累積ポイントだけで上がり、試験のあるランクは素材と試験が要る', () => {
   const game = fresh();
+  game.rankPoints = 199;
+  assert.equal(checkRankUp(data, game).length, 0);
   game.rankPoints = 200;
-  assert.ok(nextRankStatus(data, game).needs.some(text => text.includes('素材')));
   game.storage.materials.slime_mat = 1;
+  assert.deepEqual(nextRankStatus(data, game).needs, []);
   assert.equal(checkRankUp(data, game).length, 1);
   assert.equal(game.rank, 'E+');
-  assert.equal(game.storage.materials.slime_mat, undefined);
+  assert.equal(game.storage.materials.slime_mat, 1);
   game.rankPoints = 1200;
   game.storage.materials.fort_bandit_mat = 2;
   assert.equal(checkRankUp(data, game).length, 0);

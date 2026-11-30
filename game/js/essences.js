@@ -1,5 +1,5 @@
 // 通常素材の固定対応表と、町での無料変換。既存セーブの在庫は自動変更しない。
-import { promotionMaterialStatus } from './town.js?v=guild-points-1';
+import { promotionMaterialStatus } from './town.js?v=auto-rank-up-1';
 export const essenceStage = star => Math.ceil(Number(star) / 3);
 
 export function installEssenceData(data, config) {
@@ -50,7 +50,7 @@ export function reservedConversionMaterials(data, game) {
     }
   };
   const next = data.ranks?.[data.ranks.findIndex(r => r.id === game.rank) + 1];
-  if (next?.materialStar && !game.promotionOfferings?.[next.id]) {
+  if (next?.materialStar && next.needsExam && !game.promotionOfferings?.[next.id]) {
     const exact = data.essences?.promotionReserve?.[next.id];
     if (exact) for (const [id, count] of Object.entries(exact)) reserve([id], count);
     else for (const row of promotionMaterialStatus(data, game, next).selected) reserve([row.id], row.count);

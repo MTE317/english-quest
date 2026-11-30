@@ -6,7 +6,7 @@ import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, now } from '../storage.js?v=total-test-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { normalizeGame } from '../game-state.js?v=guild-points-1';
-import { nextRankStatus, checkRankUp, promotionMaterialStatus, offerPromotionMaterials } from '../town.js?v=guild-points-1';
+import { nextRankStatus, checkRankUp, promotionMaterialStatus, offerPromotionMaterials } from '../town.js?v=auto-rank-up-1';
 import { EXAM_RULES, promotionProgress, promotionExamState } from '../promotion.js?v=total-test-1';
 import { runDualPromotionExam } from '../ui/learning-exams.js?v=total-test-1';
 import { learningStatistics } from '../learning-stats.js?v=total-test-1';
@@ -295,7 +295,7 @@ function exam() {
     material.offered ? el('p', {}, '昇級素材：納品済み') : material.needs.length
       ? material.needs.map(row => el('p', {},
         '必要素材：' + row.name + ' ' + row.have + '/' + row.count + (session.game.worldJourney ? '（野盗の出るダンジョン）' : '（崩れた砦）')))
-      : next.materialStar ? el('p', {}, '必要素材：★' + next.materialStar + 'のモンスター素材1個（種類は仮）') : null,
+      : next.materialStar && next.needsExam ? el('p', {}, '必要素材：★' + next.materialStar + 'のモンスター素材1個（種類は仮）') : null,
     progress ? el('p', {}, '学習履歴：単語 ' + progress.words + '/30件・英作文 ' + progress.phrases + '/15件') : null,
     rule ? el('p', {}, '試験：単語30問＋英作文15問・各' + Math.round(rule.passRate * 100) + '%以上で合格') : null,
     rule ? el('p', { class: 'small muted' }, rule.wordPool
