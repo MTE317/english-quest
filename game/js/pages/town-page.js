@@ -7,7 +7,7 @@ import { currentRank, seededRng } from '../dungeon.js?v=rank-up-fix-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, stayInn, revive, reviveCost,
   feeTier,
-} from '../town.js?v=guild-points-1';
+} from '../town.js?v=auto-rank-up-1';
 import { maxHp, maxMp, gearDef } from '../character.js?v=playtest-bag-equip-1';
 import { availableJobs, changeJob } from '../growth.js?v=playtest-bag-equip-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
@@ -185,7 +185,7 @@ function guild() {
       el('div', {}, `${g.rank}・${currentRank(data, g).title}（累積名声ポイント ${g.rankPoints}）　施設投資上限 Lv${currentRank(data, g).facilityCap}`),
       st ? el('div', { class: 'muted' }, `次は「${st.next.title}」：${st.needs.length ? st.needs.join('・') : '上がれる'}`) : el('div', {}, '最高のランク')),
     st && !st.needs.length ? el('button', { class: 'primary', onclick: () => act((gg) => checkRankUp(data, gg).join(' ')) },
-      st.next.materialStar ? '素材を納品して昇格する' : '昇格する') : null,
+      '昇格する') : null,
     st ? el('a', { class: 'btn', href: 'study.html?tab=exam' }, '昇格条件・試験を確認') : null,
     el('section', { class: 'panel small', 'aria-labelledby': 'guild-points-title' },
       el('h3', { id: 'guild-points-title' }, '名声ポイントの入り方'),
@@ -391,6 +391,9 @@ function draw() {
 function refresh() {
   if (session.game && !session.readOnly) {
     normalizeGame(data, session.game, session.run);
+    // 名声ポイントがたまっていれば、町に戻った時点でも自動で昇格する（試験のあるランクは試験の合格後）
+    const rankUps = session.game.party && !session.inDungeon ? checkRankUp(data, session.game) : [];
+    if (rankUps.length) flash = { ok: true, text: rankUps.join('　') };
     session.save();
   }
   draw();

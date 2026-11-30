@@ -396,7 +396,8 @@ function offeringMaterial(data, game, star) {
 export const D_PROMOTION_MATERIALS = Object.freeze([{ id: 'fort_bandit_mat', count: 2, dungeonId: 'ruined_fort' }]);
 
 export function promotionMaterialStatus(data, game, rank) {
-  if (!rank?.materialStar) return { ready: true, offered: true, needs: [], selected: [] };
+  // 素材の納品は試験のあるランクだけ。試験のないランクは名声ポイントだけで上がる
+  if (!rank?.materialStar || !rank.needsExam) return { ready: true, offered: true, needs: [], selected: [] };
   const offered = Boolean(game.promotionOfferings?.[rank.id]);
   if (rank.id === 'D') {
     const discovered = allowedDungeons(data, game).some(dungeon => dungeon.id === 'ruined_fort'

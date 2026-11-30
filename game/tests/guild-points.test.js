@@ -96,7 +96,7 @@ test('ワールドの賞金首は地点ごとの候補から出て、誘い香�
   if (empty) assert.equal(planWorldBounty(data, g, empty, () => 0), null);
 });
 
-test('ポイントがたまれば遠征の勝利で試験のいらないランクに上がり、試験のあるランクでは止まる', async () => {
+test('ポイントがたまれば遠征の勝利で試験のいらないランクに素材なしで上がり、試験のあるランクでは止まる', async () => {
   const { MemoryStorage } = await import('./helpers.js');
   const { GameSession } = await import('../js/save.js');
   const { startRun, startNextBattle, afterBattle } = await import('../js/dungeon.js');
@@ -112,7 +112,22 @@ test('ポイントがたまれば遠征の勝利で試験のいらないラン�
   afterBattle(data, s, () => {});
   assert.equal(s.game.rank, ePlus.id);
   assert.ok(s.run.rankUps.some(line => line.includes(ePlus.title)));
-  assert.equal(s.game.storage.materials.slime_mat ?? 0, 2, '★1素材を1個納品');
+  assert.equal(s.game.storage.materials.slime_mat, 3, '試験のないランクは素材を納品しない');
   assert.equal(nextRankStatus(data, s.game).next.id, 'D');
   assert.ok(nextRankStatus(data, s.game).needs.includes('英語試験に合格する'));
+});
+
+test('試験のないランクは素材がなくても名声ポイントだけで上がり、試験のあるランクは素材と試験が要る', async () => {
+  const { checkRankUp, nextRankStatus, promotionMaterialStatus } = await import('../js/town.js');
+  const g = createNewGame(data, specs);
+  g.storage.materials = {}; g.examsPassed = [];
+  for (const rank of data.ranks.filter(r => !r.needsExam && r.materialStar))
+    assert.equal(promotionMaterialStatus(data, g, rank).ready, true, rank.id);
+  g.rankPoints = data.ranks.find(r => r.id === 'D+').pointsRequired;
+  assert.ok(checkRankUp(data, g).length > 0);
+  assert.equal(g.rank, 'E+', 'D は試験が要るので E+ で止まる');
+  assert.ok(nextRankStatus(data, g).needs.includes('英語試験に合格する'));
+  g.rank = 'D';
+  assert.deepEqual(checkRankUp(data, g).length, 1);
+  assert.equal(g.rank, 'D+');
 });
