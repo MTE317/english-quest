@@ -38,7 +38,7 @@ export function migrateRankFacilities(data, game) {
       if (!game.examsPassed.includes(exam.id)) game.examsPassed.push(exam.id);
     }
     game.notices ??= [];
-    game.notices.push(`ギルドランクを${rank.title}に移行しました。施設の投資Lvと獲得済みの特典を引き継ぎました。`);
+    game.notices.push(`冒険者ランクを${rank.title}に移行しました。施設の投資Lvと獲得済みの特典を引き継ぎました。`);
   }
   for (const key of ['weapon_workshop','armor_workshop','accessory_workshop']) delete game.facilities[key];
   // 旧Lv12は新Lv11に統合。Lv11で★11と★12の両方を扱う。

@@ -281,14 +281,14 @@ function debugTools() {
 }
 
 // ---------------- ダンジョンの中 ----------------
-/** 直前の戦闘で入ったギルドポイント */
+/** 直前の戦闘で入った名声ポイント */
 function guildPointNotice(run) {
   const lines = run.guildPoints ?? [];
   const rankUps = run.rankUps ?? [];
   if (!lines.length && !rankUps.length) return null;
   const total = lines.reduce((sum, line) => sum + line.points, 0);
   return el('div', { class: 'panel small guild-point-notice', role: 'status' },
-    lines.length ? el('strong', {}, `ギルドポイント +${total}`) : null,
+    lines.length ? el('strong', {}, `名声ポイント +${total}`) : null,
     lines.length ? el('ul', {}, lines.map(line => el('li', {}, `${line.label}（+${line.points}）`))) : null,
     rankUps.map(line => el('p', { class: 'rank-up' }, el('strong', {}, line))));
 }

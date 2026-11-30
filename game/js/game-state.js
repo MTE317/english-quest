@@ -80,7 +80,7 @@ function retireGuildQuests(data, game) {
   for (const key of ['specialQuest', 'questBoardByArea', 'questBoardUsed', 'questBoardArea', 'explorationStories']) delete game[key];
   if (active) {
     game.notices ??= [];
-    game.notices.push(`ギルドの依頼は終了しました。受けていた依頼${active}件を取り消し${refund > 0 ? `、預かっていた保証金 ${refund} G を返しました` : 'ました'}。ギルドポイントは、遠征での初踏破・図鑑の完成・ボスと賞金首の討伐で入ります。`);
+    game.notices.push(`ギルドの依頼は終了しました。受けていた依頼${active}件を取り消し${refund > 0 ? `、預かっていた保証金 ${refund} G を返しました` : 'ました'}。名声ポイントは、遠征での初踏破・図鑑の完成・ボスと賞金首の討伐で入ります。`);
   }
   ensureGuildRecords(data, game);
   game.questRetirementVersion = 1;

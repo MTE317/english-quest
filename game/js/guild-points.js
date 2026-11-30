@@ -1,4 +1,4 @@
-// ギルドポイント：クエストの代わりに、遠征での「初めて」と強敵の討伐で入る。
+// 名声ポイント：クエストの代わりに、遠征での「初めて」と強敵の討伐で入る。
 // 倍率は data/balance.json の guild_points、★ごとの基本値は base_by_star。
 // 記録（game.guildRecords）はゲームの進み具合なので、全滅すると遠征前に戻る。
 import { monsterUnlocks, catalogMonsters } from './monster-catalog.js?v=guild-points-1';

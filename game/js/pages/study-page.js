@@ -288,9 +288,9 @@ function exam() {
   const ready = next.needsExam && !session.readOnly && !g.examsPassed?.includes(next.id) &&
     g.rankPoints >= next.pointsRequired && material.ready && progress.wordMet && progress.phraseMet;
   return [el('div', { class: 'panel' },
-    el('h3', {}, '現在のギルドランク：' + g.rank),
+    el('h3', {}, '現在の冒険者ランク：' + g.rank),
     el('p', {}, '次のランク：' + next.id + '・' + next.title),
-    el('p', {}, '累積ギルドポイント：' + (g.rankPoints ?? 0) + ' / ' + next.pointsRequired),
+    el('p', {}, '累積名声ポイント：' + (g.rankPoints ?? 0) + ' / ' + next.pointsRequired),
     el('p', {}, '施設投資上限：Lv' + next.facilityCap),
     material.offered ? el('p', {}, '昇級素材：納品済み') : material.needs.length
       ? material.needs.map(row => el('p', {},
