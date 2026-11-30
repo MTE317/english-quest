@@ -97,7 +97,7 @@ export function facilityUpgrade(data, game, id) {
   const rank = (game.facilities[id] ?? 1) + 1;
   const row = data.facilityRanks.find((r) => Number(r.rank) === rank);
   if (!row || !data.facilities.some((f) => f.id === id) || rank > facilityMaxRank(data, id)) throw new Error('施設をこれ以上強化できません。');
-  if (rank > currentRank(data, game).facilityCap) throw new Error('ギルドランクによる施設投資の上限です。');
+  if (rank > currentRank(data, game).facilityCap) throw new Error('冒険者ランクによる施設投資の上限です。');
   if (!facilityUnlocks(data, id, rank).length) throw new Error('このLvの解放内容はまだ実装されていません。');
   const cost = Number(row.invest_cost);
   const materialRule = row.materials ? parseMaterialNeed(data, row.materials) : [];

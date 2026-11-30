@@ -367,7 +367,7 @@ export function reportQuest(data, game, uid, rng = Math.random) {
   }
   const pts = questRankPoints(data, game, q);
   game.rankPoints = (game.rankPoints ?? 0) + pts;
-  lines.push(`ランクのポイント +${pts}`);
+  lines.push(`名声ポイント +${pts}`);
   lines.push(...unlockReportedHuntJobs(data, game, q));
   if (game.worldJourney) {
     game.worldJourney.completedQuests ??= [];
@@ -433,7 +433,7 @@ export function nextRankStatus(data, game) {
   const next = data.ranks[idx + 1];
   if (!next) return null;
   const needs = [];
-  if ((game.rankPoints ?? 0) < next.pointsRequired) needs.push(`ポイント ${game.rankPoints ?? 0} / ${next.pointsRequired}`);
+  if ((game.rankPoints ?? 0) < next.pointsRequired) needs.push(`名声ポイント ${game.rankPoints ?? 0} / ${next.pointsRequired}`);
   const material = promotionMaterialStatus(data, game, next);
   if (!material.ready) needs.push(next.id === 'D'
       ? `砦の野盗の素材：${material.needs.map(row => `${row.name} ${row.have}/${row.count}`).join('・')}`

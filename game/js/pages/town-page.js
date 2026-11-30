@@ -46,7 +46,7 @@ const rng = () => seededRng({ rng: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 
 
 const facilityGroups = [
   { title: '冒険の準備', cards: [
-    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: 'ランクとギルドポイント、昇格', show: guild },
+    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: '冒険者ランクと名声ポイント、昇格', show: guild },
     { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル' },
     { id: 'temple', name: '神殿', icon: 'temple', detail: '復活・治療、無料転職・ジョブ解放', show: temple },
     { id: 'inn', name: '宿屋', icon: 'inn', detail: 'HP・MPを回復', show: inn },
@@ -118,7 +118,7 @@ function townNotices(g) {
 
 const townStops = [
   { scene: 'tavern', title: 'ギルド酒場', task: 'ランクを確かめる', href: facilityLink('guild'),
-    guide: '遠征で初めての場所を踏破したり、ボスや賞金首を倒したりするとギルドポイントが入る。ランクが上がると施設を強化できる。' },
+    guide: '遠征で初めての場所を踏破したり、ボスや賞金首を倒したりすると名声ポイントが入る。ランクが上がると施設を強化できる。' },
   { scene: 'wilds', title: '訓練場', task: '単語・英作文・チャンク', href: 'study.html?tab=training',
     guide: '単語の4択、瞬間英作文、チャンク集中、復習を5問から。6人全員に少量のXP・APが入ります。' },
   { scene: 'library', title: '試験の間', task: '昇格試験に挑む', href: 'study.html?tab=exam',
@@ -182,14 +182,14 @@ function guild() {
   return [
     el('h2', {}, '冒険者ランク'),
     el('div', { class: 'panel small' },
-      el('div', {}, `${g.rank}・${currentRank(data, g).title}（累積ギルドポイント ${g.rankPoints}）　施設投資上限 Lv${currentRank(data, g).facilityCap}`),
+      el('div', {}, `${g.rank}・${currentRank(data, g).title}（累積名声ポイント ${g.rankPoints}）　施設投資上限 Lv${currentRank(data, g).facilityCap}`),
       st ? el('div', { class: 'muted' }, `次は「${st.next.title}」：${st.needs.length ? st.needs.join('・') : '上がれる'}`) : el('div', {}, '最高のランク')),
     st && !st.needs.length ? el('button', { class: 'primary', onclick: () => act((gg) => checkRankUp(data, gg).join(' ')) },
       st.next.materialStar ? '素材を納品して昇格する' : '昇格する') : null,
     st ? el('a', { class: 'btn', href: 'study.html?tab=exam' }, '昇格条件・試験を確認') : null,
     el('section', { class: 'panel small', 'aria-labelledby': 'guild-points-title' },
-      el('h3', { id: 'guild-points-title' }, 'ギルドポイントの入り方'),
-      el('p', { class: 'small muted' }, '遠征で次のことをすると、その場でポイントが入ります。★が高いほど多く入ります。'),
+      el('h3', { id: 'guild-points-title' }, '名声ポイントの入り方'),
+      el('p', { class: 'small muted' }, '遠征で次のことをすると、その場で名声ポイントが入ります。★が高いほど多く入ります。'),
       el('ul', {}, ways.map(([label, m, note]) => el('li', {},
         `${label}：★1 ${sample(1) * (m ?? 0)}・★2 ${sample(2) * (m ?? 0)}・★3 ${sample(3) * (m ?? 0)}（${note}）`))),
       el('p', { class: 'small' }, `これまで：初踏破 ${rec.clears?.length ?? 0}か所・図鑑の完成 ${rec.bestiary?.length ?? 0}種・討伐したボス ${rec.bosses?.length ?? 0}体`)),
