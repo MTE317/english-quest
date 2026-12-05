@@ -9,7 +9,7 @@ import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending,
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=playtest-bag-equip-1';
 import { maxHp, maxMp } from '../character.js?v=enhance-10pct-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { expeditionScene } from './scenery.js?v=world-map1-1';
+import { expeditionScene } from './scenery.js?v=grassland-art-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=guild-points-1';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';

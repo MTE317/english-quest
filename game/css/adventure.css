@@ -293,3 +293,7 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .scene-temple { --scene: url('../art/temple.webp'); }
 .scene-arena { --scene: url('../art/arena.webp'); }
 .quest-ui .victory-header { background-image: linear-gradient(90deg,#102234e8,#122032ad),var(--scene,url('../art/wilds.webp')); }
+
+/* MAP1 川沿いの草原専用背景。戦闘では草地を中心に見せる。 */
+.scene-grassland { --scene: url('../art/map1-grassland.webp'); }
+.battle-screen.scene-grassland .battle-stage { background-position: center 70%; image-rendering: pixelated; }
