@@ -188,7 +188,7 @@ test('短い経路も旧経路も、一周の基準収入（×戦闘ゴールド
   }
 });
 
-test('最終ボスから逃げても踏破扱いにならず、帰還または再挑戦できる', () => {
+test('最終ボスから逃げても踏破や無料帰還にはならず、同じ戦闘に再挑戦できる', () => {
   const { session } = newSession();
   startRun(data, session, { dungeonId: 'mossy_cave', stoneId: 'rs_1_001', quizState: null, seed: 11 });
   session.run.floor = data.dungeons.get('mossy_cave').floors;
@@ -198,11 +198,13 @@ test('最終ボスから逃げても踏破扱いにならず、帰還または�
   const gold = session.game.gold;
   session.run.battle.result = 'fled';
   assert.equal(afterBattle(data, session).result, 'fled');
-  assert.equal(session.run.state, 'return_point');
+  assert.equal(session.run.state, 'ready');
   assert.equal(session.run.cleared, false);
   assert.ok(isBossBattle(data, session.run));
   assert.equal(session.game.gold, gold);
-  returnToTown(data, session);
+  assert.throws(() => returnToTown(data, session), /帰れない/);
+  session.game.items.return_feather = 1;
+  returnToTown(data, session, 'return_feather');
   assert.equal(session.game.cleared.mossy_cave, undefined);
 });
 

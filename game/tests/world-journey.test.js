@@ -190,7 +190,7 @@ test('煙玉で通常戦から逃走でき、逃走不可では消費せず、�
   battle.canFlee=true;battle.turn={side:'ally',i:0};
   setPending(battle,action,{});resolvePending(data,session.game,battle,true);
   assert.equal(battle.result,'fled');assert.equal(session.game.items.smoke_ball,1);
-  afterBattle(data,session);assert.equal(session.run.floor,2);assert.equal(session.run.earned.gold,0);
+  afterBattle(data,session);assert.equal(session.run.floor,1);assert.equal(session.run.battleIndex,0);assert.equal(session.run.earned.gold,0);
 });
 
 test('移行できない旧依頼は保証金を一度だけ返し、記録を保存。達成済み契約は残す', () => {
