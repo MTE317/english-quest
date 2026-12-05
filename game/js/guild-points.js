@@ -1,6 +1,6 @@
 // 名声ポイント：クエストの代わりに、遠征での「初めて」と強敵の討伐で入る。
 // 倍率は data/balance.json の guild_points、★ごとの基本値は base_by_star。
-// 記録（game.guildRecords）はゲームの進み具合なので、全滅すると遠征前に戻る。
+// 旧遠征では巻き戻し、新しい地域の遠征では名声と付与済み記録を同時に残す。
 import { monsterUnlocks, catalogMonsters } from './monster-catalog.js?v=guild-points-1';
 import { worldNode } from './world-journey.js?v=guild-points-1';
 
@@ -21,7 +21,7 @@ export function ensureGuildRecords(data, game) {
   // 導入前のセーブ：すでに済ませた「初めて」はポイントなしで記録だけ付ける（クエストで受け取り済みのため）。
   const cleared = game.cleared ?? {};
   const defeats = game.catalog?.defeats ?? {};
-  records.clears = (data.worldRoutes?.nodes ?? []).filter(n => (cleared[n.id] ?? 0) > 0).map(n => n.key);
+  records.clears = (data.worldRoutes?.nodes ?? []).filter(n => (cleared[n.id] ?? 0) > 0).map(n => firstClearId(data, n));
   records.bosses = [...new Set((data.worldRoutes?.nodes ?? []).map(n => n.bossId).filter(id => id && (defeats[id] ?? 0) > 0))];
   records.bestiary = catalogMonsters(data)
     .filter(m => monsterUnlocks(m, defeats[m.id] ?? 0).drops).map(m => m.id);
@@ -67,10 +67,14 @@ export function awardBattleGuildPoints(data, game, run, enemies) {
   return lines.filter(Boolean);
 }
 
+const firstClearId = (data, node) => data.worldRoutes?.version === 2 ? node.id : node.key;
+
 /** 地点を初めて踏破したとき */
 export function awardFirstClear(data, game, run, node) {
   const records = ensureGuildRecords(data, game);
-  if (!node || records.clears.includes(node.key)) return null;
-  records.clears.push(node.key);
+  if (!node) return null;
+  const id = firstClearId(data, node);
+  if (records.clears.includes(id)) return null;
+  records.clears.push(id);
   return grant(data, game, run, `${node.name}を初めて踏破`, guildPointBase(data, node.rank) * mul(data, 'first_clear_multiplier', 5));
 }

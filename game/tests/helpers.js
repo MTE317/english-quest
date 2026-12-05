@@ -39,7 +39,7 @@ export function realGameData({ world = false } = {}) {
     essences: readJson('essences.json'),
     alchemyRecipes: readCsv('alchemy_recipes.csv').rows,
     facilityEffects: readCsv('facility_effects.csv').rows,
-    worldRoutes: world ? readJson('world_routes.json') : undefined,
+    worldRoutes: world ? readJson(world === 2 ? 'world_region1.json' : 'world_routes.json') : undefined,
     basicJobRules: readJson('basic_job_rules.json'),
     skillMigration: readJson('skill_migration.json'),
     jobs: readCsv('jobs.csv').rows,

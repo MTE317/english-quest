@@ -150,7 +150,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       if (!game.items.bounty_lure) delete game.items.bounty_lure;
     }
     ensureGuildRecords(data, game);
-    Object.assign(run, { worldVersion: 1, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
+    Object.assign(run, { worldVersion: data.worldRoutes.version, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       layoutVersion: 2, introRouteVersion: 1, backpack: { gear: [], materials: {} },
       earned: { gold: 0, xp: 0 }, pendingLoot: [], quiz: quizState, rng: seed >>> 0, elitesSeen: 0 });
     run.notices = advanceDays(data, game, data.worldRoutes.expeditionDays);
@@ -165,7 +165,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
 export function chooseWorldExit(data, session, direction, expectedVisit) {
   const run = session.run;
   if (!run?.worldVersion || run.battle || run.state !== 'cleared' || run.pendingLoot.length
-    || expectedVisit !== run.worldVisit) throw new Error('現在は出口を選べません');
+    || run.worldFrontier || expectedVisit !== run.worldVisit) throw new Error('現在は出口を選べません');
   const node = worldNode(data, run.dungeonId);
   const exit = exitChoices(data, session.game, run, run.worldSeason).find(e => e.direction === direction);
   if (!exit?.open) throw new Error(exit?.reason || '出口がありません');
@@ -182,10 +182,14 @@ export function chooseWorldExit(data, session, direction, expectedVisit) {
       if (discovered) map.stones.push(stone.id);
       arrival = { stoneId: stone.id, discovered, message: stone.id === data.worldRoutes.startStone
         ? '町に到着した。' : `${stone.name}に到着した。${discovered ? 'ワープを解放した。' : ''}町に帰還した。` };
-      current.worldArrival = arrival;
+      if (current.worldVersion === 2) {
+        // 次地域が未公開でも帰還するかどうかはプレイヤーが決める。
+        current.worldFrontier = stone.id;
+        arrival.message = `${stone.name}に到着した。${discovered ? 'ワープを解放した。' : ''}`;
+      } else current.worldArrival = arrival;
     }
   });
-  if (arrival) returnToTown(data, session);
+  if (arrival && session.run.worldVersion !== 2) returnToTown(data, session);
   return arrival;
 }
 
@@ -229,7 +233,7 @@ export function startNextBattle(data, session) {
   const rng = seededRng(run);
   run.explorationNotices = [];
   const bounty = run.bounty?.floor === run.floor && run.bounty?.battle === run.battleIndex ? run.bounty.monsterId : null;
-  const season = calendarOf(data, session.game.day).season?.id;
+  const season = run.worldSeason ?? calendarOf(data, session.game.day).season?.id;
   const maxElites = Math.max(0, (data.monsterElites?.maxPerExpedition ?? data.balance.dungeon?.elite_max_per_run ?? Infinity) - (run.elitesSeen ?? 0));
   const saved = run.bossEncounter;
   const retryBoss = saved?.dungeonId === run.dungeonId && saved.floor === run.floor
@@ -327,7 +331,14 @@ export function returnAfterDefeat(data, session, updateTown) {
     session.rollbackRun(updateTown); // 戦闘の規定ラウンド数を超えた場合
     return false;
   }
-  session.wipe(updateTown);
+  session.wipe(town => {
+    if (session.run.worldVersion === 2) {
+      for (const key of ['day', 'cleared', 'rank', 'rankPoints', 'guildRecords']) {
+        if (Object.hasOwn(game, key)) town[key] = structuredClone(game[key]);
+      }
+    }
+    updateTown?.(town);
+  });
   return true;
 }
 
@@ -403,7 +414,8 @@ function advance(data, game, run) {
     if (run.floor >= runFloorCount(data, run)) {
       run.state = 'cleared'; run.cleared = true;
       if (run.worldVersion) {
-        run.worldClears[run.dungeonId] = (run.worldClears[run.dungeonId] ?? 0) + 1;
+        const clears = run.worldVersion === 2 ? (game.cleared ??= {}) : run.worldClears;
+        clears[run.dungeonId] = (clears[run.dungeonId] ?? 0) + 1;
         revealWorldExits(data, game, run);
         if (gainWarpShard(data, game, run)) run.warpShardGained = worldNode(data, run.dungeonId).key;
         awardFirstClear(data, game, run, worldNode(data, run.dungeonId));
@@ -450,7 +462,8 @@ export function continueRun(session) {
 export function returnToTown(data, session, useItem = null) {
   const run = session.run;
   if (run.battle) throw new Error('戦闘中は帰還できません');
-  if (run.worldVersion && !useItem && !run.worldArrival) throw new Error('町への出口か帰還の道具が必要です');
+  if (run.worldVersion === 2 && (useItem || run.state !== 'cleared')) throw new Error('踏破後にだけ町へ帰還できます');
+  if (run.worldVersion === 1 && !useItem && !run.worldArrival) throw new Error('町への出口か帰還の道具が必要です');
   if (run.state === 'loot') throw new Error('拾った物を先に整理してください');
   if (useItem && !returnItems(data, session.game).includes(useItem)) throw new Error('帰還の道具を持っていない');
   if (!useItem && !['return_point', 'cleared'].includes(run.state)) throw new Error('ここからは帰れない（帰還ポイントか帰還の道具が必要）');
@@ -466,7 +479,7 @@ export function returnToTown(data, session, useItem = null) {
     const asked = run.quiz?.asked ?? 0;
     if (asked > 0 && run.earned.xp > 0) game.xpPerQuestion = run.earned.xp / asked; // 鍛錬の経験値の目安（sim と同じ考え方）
     // Completed saves from before bossDefeated was introduced already used the boss route.
-    if (run.worldVersion) {
+    if (run.worldVersion === 1) {
       game.cleared ??= {};
       for (const [id, count] of Object.entries(run.worldClears)) game.cleared[id] = (game.cleared[id] ?? 0) + count;
     }

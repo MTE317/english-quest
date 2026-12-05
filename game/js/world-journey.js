@@ -8,6 +8,17 @@ export function worldNode(data, id) {
 export function installWorldData(data, config) {
   if (!config) return data;
   data.worldRoutes = config;
+  const redesigned = config.version === 2;
+  if (redesigned) config.nodes = config.nodes.map(node => {
+    const sections = node.sections;
+    if (!Array.isArray(sections) || !sections.length
+      || sections.some(section => !Number.isInteger(section.battles) || section.battles < 1)
+      || sections.reduce((sum, section) => sum + section.battles, Number(Boolean(node.bossId))) !== node.battles) {
+      throw new Error(`世界地図の区画設定が不正です：${node.key}`);
+    }
+    return { ...node, pool: [...new Set(sections.flatMap(section => section.pool))],
+      counts: sections[0].counts };
+  });
   const keys = new Set(config.nodes.map(node => node.key));
   const stones = new Set(config.stones.map(stone => stone.id));
   if (config.seasonalWeightMultiplier != null && (!Number.isFinite(config.seasonalWeightMultiplier) || config.seasonalWeightMultiplier < 1)) throw new Error('季節の出現倍率が不正です');
@@ -18,14 +29,22 @@ export function installWorldData(data, config) {
     const source = data.dungeons.get(node.source);
     if (!source || data.dungeons.has(node.id) || !Number.isInteger(node.battles) || node.battles < 1
       || !node.pool.length || node.pool.some(id => !data.monsters.has(id)) || (node.bossId && !data.monsters.has(node.bossId))
-      || node.exits.length !== 3 || new Set(node.exits.map(e => e.direction)).size !== 3
+      || (redesigned ? (node.battles > 10 || node.exits.length > 3) : node.exits.length !== 3)
+      || new Set(node.exits.map(e => e.direction)).size !== node.exits.length
       || node.exits.some(e => !DIRECTIONS[e.direction] || (!keys.has(e.to) && !stones.has(e.to)))) throw new Error(`世界地図の設定が不正です：${node.key}`);
-    if (new Set(node.pool).size !== node.pool.length || node.pool.some(id=>data.monsters.get(id).isBoss)
-      || !Array.isArray(node.counts) || node.counts.length !== 2 || node.counts.some(n=>!Number.isInteger(n)||n<1||n>8) || node.counts[0]>node.counts[1]
-      || (node.weights && (Object.keys(node.weights).length !== node.pool.length || node.pool.some(id=>!Number.isFinite(node.weights[id])||node.weights[id]<=0)))
-      || (node.soloMonsters ?? []).some(id=>!node.pool.includes(id))
-      || ['spring','summer','autumn','winter'].some(season=>!node.pool.some(id=>['all',season].includes(data.monsters.get(id).season))))
-      throw new Error(`世界地図の出現設定が不正です：${node.key}`);
+    for (const encounter of node.sections ?? [node]) {
+      if (!encounter.pool.length || new Set(encounter.pool).size !== encounter.pool.length
+        || encounter.pool.some(id => !data.monsters.has(id) || data.monsters.get(id).isBoss)
+        || !Array.isArray(encounter.counts) || encounter.counts.length !== 2
+        || encounter.counts.some(n => !Number.isInteger(n) || n < 1 || n > 8)
+        || encounter.counts[0] > encounter.counts[1]
+        || (encounter.weights && (Object.keys(encounter.weights).length !== encounter.pool.length
+          || encounter.pool.some(id => !Number.isFinite(encounter.weights[id]) || encounter.weights[id] <= 0)))
+        || (encounter.soloMonsters ?? []).some(id => !encounter.pool.includes(id))
+        || ['spring','summer','autumn','winter'].some(season => !encounter.pool.some(id => ['all',season].includes(data.monsters.get(id).season)))) {
+        throw new Error(`世界地図の出現設定が不正です：${node.key}`);
+      }
+    }
     data.dungeons.set(node.id, { ...source, id: node.id, name: node.name, rank: node.rank, days: config.expeditionDays,
       floors: node.battles, returnPointFloor: 0, bossId: node.bossId, worldKey: node.key, character: '',
       enemyMul: source.enemyMul, incomeMul: source.incomeMul });
@@ -34,11 +53,17 @@ export function installWorldData(data, config) {
       const monster = data.monsters.get(id);
       monster.dungeons = [...new Set([...monster.dungeons, node.id])];
     }
-    for (let floor = 1; floor <= node.battles; floor++) data.dungeonFloors.push({
-      dungeonId: node.id, floor, enemyLevel: node.level, battles: 1,
-      enemiesPerBattle: (node.counts[0] + node.counts[1]) / 2,
-      lastBattleIsBoss: Boolean(node.bossId) && floor === node.battles, returnPointAfter: false, bossEscorts: 0,
-    });
+    const sections = node.sections?.flatMap(section => Array(section.battles).fill(section));
+    for (let floor = 1; floor <= node.battles; floor++) {
+      const section = sections?.[floor - 1];
+      const counts = section?.counts ?? node.counts;
+      data.dungeonFloors.push({
+        dungeonId: node.id, floor, enemyLevel: node.level, battles: 1,
+        enemiesPerBattle: (counts[0] + counts[1]) / 2,
+        lastBattleIsBoss: Boolean(node.bossId) && floor === node.battles, returnPointAfter: false, bossEscorts: 0,
+        ...(section ? { worldEncounter: structuredClone(section) } : {}),
+      });
+    }
   }
   return data;
 }
@@ -46,7 +71,7 @@ export function installWorldData(data, config) {
 export function ensureWorldJourney(data, game) {
   if (!data.worldRoutes) return null;
   if (!game.worldJourney) {
-    game.worldJourney = { version: 1, stones: [data.worldRoutes.startStone], seen: [], visited: [], exits: [], paths: [] };
+    game.worldJourney = { version: data.worldRoutes.version, stones: [data.worldRoutes.startStone], seen: [], visited: [], exits: [], paths: [] };
     // 旧地域の依頼は行き先ごとに新しい候補へ対応付け、受注料と進捗を維持する。
     const archived = [];
     for (const quest of game.quests ?? []) {
@@ -91,7 +116,8 @@ export function ensureWorldJourney(data, game) {
 export function worldEntries(data, game, stoneId = data.worldRoutes?.startStone) {
   if (!game.worldJourney?.stones.includes(stoneId)) return [];
   const entries = (data.worldRoutes.stones.find(s => s.id === stoneId)?.entries ?? []).map(key => worldNode(data, key)).filter(Boolean);
-  return stoneId === data.worldRoutes.startStone ? [...entries, ...warpShardEntries(data, game)] : entries;
+  if (stoneId !== data.worldRoutes.startStone) return entries;
+  return [...entries, ...warpShardEntries(data, game).filter(n => !entries.includes(n))];
 }
 
 /** 今日の季節（town.js の calendarOf と同じ計算。循環 import を避けるためここで持つ）。 */
@@ -104,15 +130,18 @@ export function currentSeasonId(data, game) {
 /** 踏破して手に入れたワープストーンの欠片。始まりのストーンから直接出発できる。
  *  季節限定の欠片（warpShardSeasons）は、その季節のあいだだけ使える。 */
 export function warpShardEntries(data, game, { includeOutOfSeason = false } = {}) {
-  const shards = game.worldJourney?.shards ?? [];
-  const season = currentSeasonId(data, game);
-  return data.worldRoutes.nodes.filter(n => n.warpShard && shards.includes(n.key)
-    && (includeOutOfSeason || !n.warpShardSeasons?.length || n.warpShardSeasons.includes(season)));
+  const redesigned = data.worldRoutes.version === 2;
+  const shards = (redesigned ? game.worldJourney?.visited : game.worldJourney?.shards) ?? [];
+  const season = currentSeasonId(data, redesigned
+    ? { day: (game.day ?? 1) + data.worldRoutes.expeditionDays } : game);
+  const restrictions = n => redesigned ? n.seasons : n.warpShardSeasons;
+  return data.worldRoutes.nodes.filter(n => (redesigned || n.warpShard) && shards.includes(n.key)
+    && (includeOutOfSeason || !restrictions(n)?.length || restrictions(n).includes(season)));
 }
 
 /** 季節限定の欠片の表示名（「春のみ」）。 */
 export function warpShardSeasonLabel(data, node) {
-  const names = (node.warpShardSeasons ?? []).map(id => data.seasons?.find(s => s.id === id)?.name ?? id);
+  const names = ((data.worldRoutes.version === 2 ? node.seasons : node.warpShardSeasons) ?? []).map(id => data.seasons?.find(s => s.id === id)?.name ?? id);
   return names.length ? `${names.join('・')}のみ` : '';
 }
 
@@ -137,8 +166,10 @@ export function exitChoices(data, game, run, season) {
   return node.exits.map(exit => {
     const target = worldNode(data, exit.to) ?? data.worldRoutes.stones.find(s => s.id === exit.to);
     const clears = id => (game.cleared?.[worldNode(data, id)?.id ?? id] ?? 0) + (run.worldClears?.[worldNode(data, id)?.id ?? id] ?? 0) > 0;
-    const seasonal = !exit.seasons?.length || exit.seasons.includes(season);
-    const seasonLabel = exit.seasons?.map(id => data.seasons.find(s => s.id === id)?.name ?? id).join('・');
+    const seasonSets = [exit.seasons, target?.seasons].filter(list => list?.length);
+    const seasonal = seasonSets.every(list => list.includes(season));
+    const seasonLabel = seasonSets.length ? seasonSets[0].filter(id => seasonSets.every(list => list.includes(id)))
+      .map(id => data.seasons.find(s => s.id === id)?.name ?? id).join('・') : '';
     // クエストは廃止したので、クエスト達成を条件にする道はない（exit.quests は使わない）。
     const conditions = (exit.clears ?? []).every(clears) && (exit.flags ?? []).every(flag => game.worldFlags?.[flag] === true);
     return { ...exit, target, label: DIRECTIONS[exit.direction], seasonLabel, open: seasonal && conditions,
@@ -164,8 +195,10 @@ export function worldGraph(data, game, season) {
     for (const key of stone.entries) edges.push({ id: `${stone.id}:${key}`, from: stone.id, to: key, open: true, passed: map.paths.includes(`${stone.id}:${key}`), label: '入口' });
   }
   const start = data.worldRoutes.startStone;
+  const availableWarps = new Set(warpShardEntries(data, game).map(n => n.key));
   for (const node of warpShardEntries(data, game, { includeOutOfSeason: true })) {
-    edges.push({ id: `${start}:${node.key}`, from: start, to: node.key, open: true, passed: map.paths.includes(`${start}:${node.key}`), label: 'ワープストーンの欠片', shard: true });
+    if (edges.some(edge => edge.id === `${start}:${node.key}`)) continue;
+    edges.push({ id: `${start}:${node.key}`, from: start, to: node.key, open: availableWarps.has(node.key), passed: map.paths.includes(`${start}:${node.key}`), label: data.worldRoutes.version === 2 ? '到達ワープ' : 'ワープストーンの欠片', shard: true });
   }
   for (const node of data.worldRoutes.nodes) {
     for (const exit of exitChoices(data, game, { dungeonId: node.id }, season)) {
