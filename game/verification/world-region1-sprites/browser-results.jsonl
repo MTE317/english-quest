@@ -6,6 +6,6 @@
 {"width":390,"node":"B","asset":"cave_bat.png","initialWidth":48,"answerWidth":30,"tap":true,"selectedTarget":true,"reload":true,"errors":[]}
 {"width":320,"node":"B","asset":"m01_001.png","initialWidth":48,"answerWidth":30,"tap":true,"selectedTarget":false,"reload":true,"errors":[]}
 {"width":320,"node":"C","asset":"poison_cap.png","initialWidth":48,"answerWidth":30,"tap":true,"selectedTarget":false,"reload":true,"errors":[]}
-{"width":390,"node":"C","asset":"prank_pixie.png","initialWidth":48,"answerWidth":30,"tap":true,"selectedTarget":false,"reload":true,"errors":[]}
 {"width":320,"node":"C","asset":"glowmoss_sprite.png","initialWidth":48,"answerWidth":30,"tap":true,"selectedTarget":false,"reload":true,"errors":[]}
 {"width":390,"node":"C","asset":"mushroom_soldier.png","initialWidth":48,"answerWidth":30,"tap":true,"selectedTarget":false,"reload":true,"errors":[]}
+{"width":390,"node":"C","asset":"prank_pixie.png","initialWidth":48,"answerWidth":30,"tap":true,"selectedTarget":false,"reload":true,"errors":[]}

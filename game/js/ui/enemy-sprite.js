@@ -9,10 +9,10 @@ const sprites = new Map([
   ['cave_rat', new URL('../../assets/enemies/cave_rat.png?v=style-b-1', import.meta.url).href],
   ['cave_bat', new URL('../../assets/enemies/cave_bat.png?v=style-b-1', import.meta.url).href],
   ['m01_001', new URL('../../assets/enemies/m01_001.png?v=style-b-1', import.meta.url).href],
-  ['poison_cap', new URL('../../assets/enemies/poison_cap.png', import.meta.url).href],
-  ['prank_pixie', new URL('../../assets/enemies/prank_pixie.png', import.meta.url).href],
-  ['mushroom_soldier', new URL('../../assets/enemies/mushroom_soldier.png', import.meta.url).href],
-  ['glowmoss_sprite', new URL('../../assets/enemies/glowmoss_sprite.png', import.meta.url).href],
+  ['poison_cap', new URL('../../assets/enemies/poison_cap.png?v=style-b-1', import.meta.url).href],
+  ['prank_pixie', new URL('../../assets/enemies/prank_pixie.png?v=style-b-1', import.meta.url).href],
+  ['mushroom_soldier', new URL('../../assets/enemies/mushroom_soldier.png?v=style-b-1', import.meta.url).href],
+  ['glowmoss_sprite', new URL('../../assets/enemies/glowmoss_sprite.png?v=style-b-1', import.meta.url).href],
 ]);
 const byDungeon = new Map([
   ['region1_a', new Set(['slime', 'nut_squirrel', 'pollen_bug', 'snow_hare'])],
