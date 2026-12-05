@@ -5,7 +5,11 @@ import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { startRun, startNextBattle, chooseWorldBounty, afterBattle, flushPendingLoot, returnToTown, chooseWorldExit, surveyWorldExit, enterWorldFrontier } from '../js/dungeon.js';
 import { worldEntries, worldNode, worldGraph, knownWorldDungeons, exitChoices } from '../js/world-journey.js';
-import { enemyIntent } from '../js/battle.js';
+import { battleRewards, createBattle, enemyIntent } from '../js/battle.js';
+import { makeEncounter } from '../js/encounter.js';
+import { materialsForEnemy } from '../js/loot.js';
+import { fixedBattleRewards } from '../js/monster-rewards.js';
+import { seededRng } from './helpers.js';
 import { spendEnemySkill } from '../js/monster-skills.js';
 
 const d=realGameData({world:'map2'}), origin='map_stone_origin', stone2='map_stone_2';
@@ -39,7 +43,7 @@ test('MAP2は9地点・4段、07の迂回不可、18は16からだけ',()=>{
     '09':{forward:'07'}, '16':{forward:'17',right:'18'}, '07':{forward:'11',right:'12'},
     '17':{}, '18':{}, '11':{forward:'map_stone_6'}, '12':{forward:'map_stone_7'},
   });
-  assert.deepEqual(Object.keys(links).filter(k=>node(k).pending).sort(),['16','17','18']);
+  assert.deepEqual(Object.keys(links).filter(k=>node(k).pending),[]);
   const paths=new Map();
   function traverse(k,path) {
     assert.ok(!path.includes(k));
@@ -71,13 +75,13 @@ test('ストーン2に到達しても自動入場せず、再読込・入場で�
     assert.ok(pools[i<2?0:1].includes(b.enemies[0].monsterId));
     assert.equal(b.enemies[0].boss,false);
   });
-  for(const [direction,open] of [['left',true],['forward',true],['right',false]]) {
+  for(const [direction,open] of [['left',true],['forward',true],['right',true]]) {
     const e=exitChoices(d,s.game,s.run,s.run.worldSeason).find(e=>e.direction===direction);
     assert.deepEqual([e.open,e.town],[open,false]);
   }
   survey(s,'right');
-  assert.throws(()=>choose(s,'right'),/未公開/);
-  assert.ok(!knownWorldDungeons(d,s.game).some(n=>n.worldKey==='16'));
+  assert.ok(knownWorldDungeons(d,s.game).some(n=>n.worldKey==='16'));
+  assert.ok(!worldEntries(d,s.game,origin).some(n=>n.key==='16'));
   returnToTown(d,s);
   assert.ok(worldEntries(d,s.game,origin).some(n=>n.key==='10'));
   departure(s,'10');
@@ -163,4 +167,95 @@ test('MAP2中ボスから逃走して再読込しても、同じ戦闘番号・�
   startNextBattle(d,s);
   assert.deepEqual(s.run.battle.enemies.map(e=>[e.monsterId,e.hp,e.mp]),[[boss.monsterId,boss.maxHp,boss.maxMp]]);
   assert.equal(s.run.bossDefeated,false);
+});
+
+for(const upstream of ['05','16']) test(`${upstream}から青晶の洞窟へ進み、素材地点を踏破後に再訪`,()=>{
+ const {s}=fixture();reachStone(s);enter10(s);clear(s);
+ move(s,upstream==='05'?'left':'right');clear(s);
+ move(s,upstream==='05'?'right':'forward');
+ assert.equal(s.run.dungeonId,node('17').id);
+ for(let i=1;i<=4;i++) win(s,b=>{
+   assert.equal(s.run.floor,i);
+   assert.ok(b.enemies.length>=1&&b.enemies.length<=2);
+   assert.ok(b.enemies.every(e=>!e.boss&&e.lv>=(i<3?8:9)&&e.lv<=(i<3?9:10)));
+ });
+ assert.ok(exitChoices(d,s.game,s.run,s.run.worldSeason).every(e=>e.town));
+ returnToTown(d,s);
+ departure(s,'17');
+ assert.equal(s.run.floor,1);
+});
+
+test('青晶の洞窟の通年Lv10既存敵が、特定2素材を従来のドロップ処理で供給する',()=>{
+ const {s}=fixture(), id=node('17').id;
+ for(const [floor,target] of [[3,'living_tome'],[4,'rogue_mage']]){
+   const def=d.monsters.get(target);
+   assert.deepEqual([def.fixedStats.level,def.season,def.baseExp,def.baseAp],[10,'all',41,10]);
+   assert.equal(def.materialCommon,`${target}_mat`);
+   assert.equal(def.materialRare,`${target}_rare`);
+   for(const season of d.seasons){
+     const enemies=makeEncounter(d,id,floor,()=>0,{season:season.id});
+     const e=enemies.find(e=>e.monsterId===target);
+     assert.ok(e);
+     assert.deepEqual(fixedBattleRewards(d,[e],id),[{exp:41,ap:10}]);
+     assert.ok(materialsForEnemy(d,id,e,()=>0).some(x=>x.id===def.materialCommon));
+   }
+ }
+});
+
+test('霧深い湿原は通常Lv6〜8・2〜3体、同時に複数の妨害役を置かない。旧値は既存報酬にフォールバック',()=>{
+ const {s}=fixture(), id=node('16').id, controls=new Set(['wisp_dragonfly','poison_spider']);
+ const generated=new Set();
+ for(const season of d.seasons) for(let floor=1;floor<=3;floor++){
+   const rng=seededRng(2013);
+   for(let i=0;i<180;i++){
+     const enemies=makeEncounter(d,id,floor,rng,{season:season.id});
+     enemies.forEach(e=>generated.add(e.monsterId));
+     assert.ok(enemies.length>=2&&enemies.length<=3);
+     assert.ok(enemies.every(e=>!e.boss&&e.lv>=6&&e.lv<=8));
+     assert.ok(enemies.filter(e=>controls.has(e.monsterId)).length<=1);
+   }
+ }
+ assert.ok(generated.has('m02_001'));
+ assert.equal(d.monsters.get('m02_001').baseExp,undefined);
+ const enemies=makeEncounter(d,id,3,()=>0,{season:d.seasons[0].id});
+ assert.ok(enemies.some(e=>e.monsterId==='m02_001'));
+ assert.equal(fixedBattleRewards(d,enemies,id),null);
+ const result=battleRewards(d,s.game,createBattle(d,s.game,{enemies,seed:12}),{dungeonId:id});
+ assert.ok(result.xp.every(x=>x>0));
+ assert.ok(result.ap.every(x=>x===d.balance.rewards.ap_per_battle));
+});
+
+test('封じられた貯水殿は湿原からだけ入り、Lv16〜17からLv18〜20になり、7戦すべて通常戦',()=>{
+ const {s}=fixture();
+ assert.throws(()=>departure(s,'18'),/出発できる入口/);
+ reachStone(s);enter10(s);clear(s);
+ move(s,'right');clear(s);move(s,'right');
+ const fortress=node('18');
+ assert.equal(s.run.dungeonId,fortress.id);
+ assert.equal(s.run.worldFrontier,undefined);
+ for(let i=1;i<=7;i++) win(s,b=>{
+   assert.equal(s.run.floor,i);
+   assert.ok(b.enemies.length>=1&&b.enemies.length<=2);
+   assert.ok(b.enemies.every(e=>!e.boss&&e.lv>=(i<=3?16:18)&&e.lv<=(i<=3?17:20)));
+ });
+ assert.equal(s.run.bossDefeated,false);
+ assert.ok(exitChoices(d,s.game,s.run,s.run.worldSeason).every(e=>e.town));
+ returnToTown(d,s);
+ departure(s,'18');
+ assert.equal(s.run.floor,1);
+ assert.equal(fortress.habitat.find(x=>x.id==='exp_moonlit_lake_2').season,'all');
+ for(const [id,lv,role,weak,xp] of [
+   ['map2_reservoir_varnaga',18,'aquatic','thunder',64],['map2_reservoir_aquaguard',19,'golem','blunt',67],
+   ['map2_reservoir_mirage_wraith',20,'ghost','light',70],
+ ]){
+   const m=d.monsters.get(id);
+   assert.deepEqual([m.fixedStats.level,m.isBoss,m.types[0],m.weak,m.baseExp,m.baseAp,m.materialCommon,m.materialRare],
+                    [lv,false,role,[weak],xp,10,undefined,undefined]);
+   assert.deepEqual(fixedBattleRewards(d,[{monsterId:id}],fortress.id),[{exp:xp,ap:10}]);
+ }
+ const early=makeEncounter(d,fortress.id,1,()=>0,{season:'spring'});
+ assert.equal(fixedBattleRewards(d,early,fortress.id),null);
+ const earlyRewards=battleRewards(d,s.game,createBattle(d,s.game,{enemies:early,seed:12}),{dungeonId:fortress.id});
+ assert.ok(earlyRewards.xp.every(x=>x>0));
+ assert.ok(earlyRewards.ap.every(x=>x===d.balance.rewards.ap_per_battle));
 });

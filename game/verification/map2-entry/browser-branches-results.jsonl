@@ -1,0 +1,8 @@
+{"width":320,"upstream":"10","direction":"右","destination":"map2_misty_marsh","reload":true,"enemyCount":2}
+{"width":320,"upstream":"16","direction":"直進","destination":"map2_blue_crystal_cave","reload":true,"enemyCount":1}
+{"width":320,"upstream":"05","direction":"右","destination":"map2_blue_crystal_cave","reload":true,"enemyCount":2}
+{"width":320,"upstream":"16","direction":"右","destination":"map2_sealed_reservoir","reload":true,"enemyCount":1}
+{"width":390,"upstream":"10","direction":"右","destination":"map2_misty_marsh","reload":true,"enemyCount":2}
+{"width":390,"upstream":"16","direction":"直進","destination":"map2_blue_crystal_cave","reload":true,"enemyCount":1}
+{"width":390,"upstream":"05","direction":"右","destination":"map2_blue_crystal_cave","reload":true,"enemyCount":2}
+{"width":390,"upstream":"16","direction":"右","destination":"map2_sealed_reservoir","reload":true,"enemyCount":1}

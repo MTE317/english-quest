@@ -40,7 +40,8 @@ export function installWorldData(data, config) {
     ])].map(id => {
       const mon = data.monsters.get(id);
       if (!mon) throw new Error(`生息個体のIDが不正です：${id}`);
-      return {id,season:mon.season};
+      // 旧通常敵の空欄は通年。編成に採用した個体だけを生息情報へ載せる。
+      return {id,season:mon.season || 'all'};
     });
     return { ...node, ...(habitat ? { habitat } : {}), pool: [...new Set(sections.flatMap(section => section.pool))],
       counts: sections[0].counts };

@@ -100,3 +100,26 @@ test('MAP2の承認済みボス6戦を中ボス64px・地域ボス72pxで表示�
   }
   assert.deepEqual(sizes.sort((a,b)=>a-b),[64,64,72,72,72,72]);
 });
+
+test('MAP2全9地点・37種の候補に画像があり、通常敵は48pxを維持する', () => {
+  const data=realGameData({world:'map2'});
+  const zones=data.worldRoutes.nodes.filter(n=>n.region===2);
+  assert.equal(zones.length,9);
+  assert.ok(zones.every(n=>!n.pending));
+  const seen=new Set();
+  for (const n of zones) {
+    const bosses=Object.values(n.fixedBattles??{});
+    const ids=new Set([...n.sections.flatMap(s=>s.pool),...bosses.flatMap(b=>b.enemies)]);
+    for (const id of ids) {
+      const url=enemySpriteUrl(n.id,id);
+      assert.ok(url,`${n.name}/${id}`);
+      const b=bosses.find(b=>b.boss===id);
+      const size=b ? (b.label==='中ボス'?64:72) : 48;
+      const png=readFileSync(new URL(url));
+      assert.equal(png.readUInt32BE(16),size,id);
+      assert.equal(png.readUInt32BE(20),size,id);
+      seen.add(id);
+    }
+  }
+  assert.equal(seen.size,37);
+});
