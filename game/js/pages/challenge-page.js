@@ -1,4 +1,4 @@
-import { loadGameData } from '../gamedata.js?v=map1-encounters-bg-1';
+import { loadGameData } from '../gamedata.js?v=map2-entry-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
@@ -7,12 +7,12 @@ import { LearningStore } from '../storage.js?v=total-test-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { normalizeGame } from '../game-state.js?v=map1-encounters-bg-1';
 import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=guild-points-1';
-import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=map1-encounters-bg-1';
+import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=map2-entry-1';
 import { checkRankUp } from '../town.js?v=world-map1-1';
 import { makeGear, partyCanAct } from '../character.js?v=enhance-10pct-1';
 import { rollSet } from '../enchantment-roll.js?v=crafted-redesign-1';
 import { arenaReviewWords } from '../study.js?v=renown-only-1';
-import { createBattleView } from '../ui/battle-view.js?v=map1-encounters-bg-1';
+import { createBattleView } from '../ui/battle-view.js?v=map2-boss-art-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 

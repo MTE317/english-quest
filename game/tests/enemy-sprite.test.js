@@ -85,3 +85,18 @@ test('設計#257の全9地点・49種の出現候補に、規定サイズの画�
   assert.equal(enemySpriteUrl('map1_valley','not_an_enemy'),undefined);
   assert.equal(enemySpriteUrl('region1_g','map1_well_keeper'),undefined);
 });
+
+test('MAP2の承認済みボス6戦を中ボス64px・地域ボス72pxで表示できる', () => {
+  const data=realGameData({world:'map2'});
+  const sizes=[];
+  for (const node of data.worldRoutes.nodes.filter(node=>node.region===2)) for (const boss of Object.values(node.fixedBattles??{})) {
+    const url=enemySpriteUrl(node.id,boss.boss);
+    assert.ok(url,boss.boss);
+    const png=readFileSync(new URL(url));
+    const size=boss.label==='中ボス'?64:72;
+    assert.equal(png.readUInt32BE(16),size,boss.boss);
+    assert.equal(png.readUInt32BE(20),size,boss.boss);
+    sizes.push(size);
+  }
+  assert.deepEqual(sizes.sort((a,b)=>a-b),[64,64,72,72,72,72]);
+});
