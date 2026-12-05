@@ -63,3 +63,21 @@ test('初期地域の通常敵とボスプールをすべてカバーする', ()
     if (node.bossId) assert.ok(enemySpriteUrl(id, node.bossId), id + ': ' + node.bossId);
   }
 });
+
+test('MAP1の全9地点で、四季・区間・ボスを含む全32種に画像がある', () => {
+  const cfg = JSON.parse(readFileSync(new URL('../../data/world_map1.json', import.meta.url), 'utf8'));
+  const checked = new Set();
+  assert.equal(cfg.nodes.length, 9);
+  for (const n of cfg.nodes) for (const id of new Set([...n.sections.flatMap(section => section.pool), n.bossId].filter(Boolean))) {
+    const url = enemySpriteUrl(n.id, id);
+    assert.ok(url, `${n.id}: ${id} に画像がない`);
+    checked.add(id);
+    const file = readFileSync(new URL(url));
+    assert.equal(file.subarray(1,4).toString(), 'PNG');
+    assert.equal(file.readUInt32BE(16), 48);
+    assert.equal(file.readUInt32BE(20), 48);
+  }
+  assert.equal(checked.size, 32);
+  assert.equal(enemySpriteUrl('map1_valley','not_an_enemy'), undefined);
+  assert.equal(enemySpriteUrl('region1_g','map1_well_keeper'), undefined);
+});
