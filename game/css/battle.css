@@ -632,3 +632,49 @@ body:has(.battle-screen) { background: #10171e; }
 }
 .battle-list-icon .skill-shop-icon { display: flex; line-height: 0; }
 .battle-list-icon .skill-pixel-icon { display: block; width: 32px; height: 32px; image-rendering: pixelated; }
+
+/* 1〜5体は1列。過去の6体以上の戦闘は折り返して全員表示する。 */
+.battle-screen .battle-enemies.single-row {
+  flex-wrap: nowrap;
+  gap: 4px;
+  padding-inline: 6px;
+}
+.battle-screen .battle-enemies.single-row .battle-enemy {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 100px;
+  padding-inline: 2px;
+  --enemy-art-size: 48px;
+  --enemy-question-size: 30px;
+}
+.battle-screen .battle-enemies.single-row .battle-enemy.boss {
+  flex-grow: 1.5;
+  max-width: 144px;
+  --enemy-art-size: 72px;
+  --enemy-question-size: 45px;
+}
+.battle-screen .battle-enemies.single-row .battle-enemy.midboss {
+  flex-grow: 1.3333;
+  max-width: 132px;
+  --enemy-art-size: 64px;
+  --enemy-question-size: 40px;
+}
+.battle-screen .battle-enemies.single-row .battle-enemy-icon {
+  min-height: 76px;
+}
+.battle-screen .battle-enemies.single-row .battle-enemy {
+  container-type: inline-size;
+}
+.battle-screen .battle-enemies.single-row .battle-enemy-icon {
+  font-size: min(var(--enemy-art-size), 100cqi);
+}
+.battle-screen .battle-enemies.single-row .battle-enemy-sprite {
+  width: min(100%, var(--enemy-art-size));
+}
+.battle-screen.answering .battle-enemies.single-row .battle-enemy-icon {
+  min-height: 49px;
+  font-size: min(var(--enemy-question-size), 100cqi);
+}
+.battle-screen.answering .battle-enemies.single-row .battle-enemy-sprite {
+  width: min(100%, var(--enemy-question-size));
+}

@@ -1,5 +1,5 @@
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=world-map1-1';
+import { loadGameData } from '../gamedata.js?v=battle-five-row-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
@@ -11,10 +11,10 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, afterBattle, returnToTown, continueRun, resolveLoot,
   isBossBattle, runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=world-map1-1';
+} from '../dungeon.js?v=battle-five-row-1';
 import { backpackSummary, addItem } from '../loot.js?v=gold-enhance-cost-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=enhance-10pct-1';
-import { createBattleView } from '../ui/battle-view.js?v=world-map1-art-1';
+import { createBattleView } from '../ui/battle-view.js?v=battle-five-row-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=playtest-bag-equip-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
@@ -27,8 +27,8 @@ import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=world-map1-1';
-import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=world-map1-1';
-import { chooseWorldExit, surveyWorldExit, cancelWorldSurvey } from '../dungeon.js?v=world-map1-1';
+import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=battle-five-row-1';
+import { chooseWorldExit, surveyWorldExit, cancelWorldSurvey } from '../dungeon.js?v=battle-five-row-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=world-map1-1';
 
 const view = document.getElementById('view');
