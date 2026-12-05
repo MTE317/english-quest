@@ -9,7 +9,7 @@ import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending,
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=playtest-bag-equip-1';
 import { maxHp, maxMp } from '../character.js?v=enhance-10pct-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { expeditionScene } from './scenery.js?v=grassland-art-1';
+import { expeditionBattleScene } from './scenery.js?v=map1-battle-backgrounds-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=guild-points-1';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';
@@ -296,7 +296,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   encyclopedia.addEventListener('click', (event) => { if (event.target === encyclopedia) encyclopedia.close(); });
   const allyDialog = el('dialog', { class: 'battle-encyclopedia battle-ally-dialog', 'aria-labelledby': 'battle-ally-state-title' });
   allyDialog.addEventListener('click', event => { if (event.target === allyDialog) allyDialog.close(); });
-  const screen = el('div', { class: `battle-screen scene-${expeditionScene(run.dungeonId, run.challenge)}` },
+  const screen = el('div', { class: `battle-screen scene-${expeditionBattleScene(run.dungeonId, run.challenge)}` },
     el('section', { class: 'battle-stage', 'aria-label': '戦場' },
       el('div', { class: 'battle-location' },
         el('h2', {}, run.label ?? data.dungeons.get(run.dungeonId).name),
