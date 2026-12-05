@@ -13,3 +13,19 @@ export function expeditionScene(dungeonId, challenge) {
   if (challenge) return 'arena';
   return scenery[dungeonId] ?? 'wilds';
 }
+
+// 戦闘背景だけを個別化し、出発・勝利画面や旧ダンジョンは従来の風景を保つ。
+const battleScenery = {
+  map1_well: 'map1-well',
+  map1_woods: 'map1-woods',
+  map1_old_road: 'map1-old-road',
+  map1_hill: 'map1-hill',
+  map1_highway: 'map1-highway',
+  map1_field: 'map1-field',
+  map1_valley: 'map1-valley',
+  map1_castle: 'map1-castle',
+};
+
+export function expeditionBattleScene(dungeonId, challenge) {
+  return challenge ? 'arena' : battleScenery[dungeonId] ?? expeditionScene(dungeonId);
+}

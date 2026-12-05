@@ -1,4 +1,4 @@
-import { allowedDungeons } from './dungeon.js?v=map1-encounters-257';
+import { allowedDungeons } from './dungeon.js?v=map1-encounters-bg-1';
 
 function availableStories(data, game) {
   if (game.worldJourney) return (data.balance.exploration_stories ?? []).filter(story => {

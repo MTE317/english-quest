@@ -1,4 +1,4 @@
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=map1-encounters-257';
+import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=map1-encounters-bg-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -10,7 +10,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
 import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=guild-points-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=map1-encounters-257';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=map1-encounters-bg-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=guild-points-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=gold-enhance-cost-1';
 import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=enhance-10pct-1';

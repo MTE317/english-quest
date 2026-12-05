@@ -1,4 +1,4 @@
-import { ensureWorldJourney } from './world-journey.js?v=map1-encounters-257';
+import { ensureWorldJourney } from './world-journey.js?v=map1-encounters-bg-1';
 import { normalizeAp } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）

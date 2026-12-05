@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { worldGraph, worldNode, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=map1-encounters-257';
+import { worldGraph, worldNode, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=map1-encounters-bg-1';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);

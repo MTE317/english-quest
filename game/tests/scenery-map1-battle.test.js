@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { expeditionBattleScene, expeditionScene } from '../js/ui/scenery.js';
+
+const sources = JSON.parse(readFileSync(new URL('../../data/world_map1.json', import.meta.url)));
+const css = readFileSync(new URL('../css/adventure.css', import.meta.url), 'utf8');
+function webpSize(buf) {
+  assert.equal(buf.toString('ascii',0,4),'RIFF');
+  assert.equal(buf.toString('ascii',8,12),'WEBP');
+  for(let offset=12;offset+8<=buf.length;) {
+    const type=buf.toString('ascii',offset,offset+4), length=buf.readUInt32LE(offset+4), start=offset+8;
+    if (type==='VP8L') {
+      assert.equal(buf[start],0x2f);
+      const packed=buf.readUInt32LE(start+1);
+      return [(packed & 0x3fff)+1, ((packed >>> 14)&0x3fff)+1];
+    }
+    if (type==='VP8 ') return [buf.readUInt16LE(start+6)&0x3fff,buf.readUInt16LE(start+8)&0x3fff];
+    offset=start + length + (length%2);
+  }
+  assert.fail('WebP画像データがない');
+}
+
+test('MAP1の9地点の戦闘背景はすべて固有で、320x180のWebPを表示する', () => {
+  const unique = new Set();
+  for (const {id} of sources.nodes) {
+    const scene = expeditionBattleScene(id);
+    const file = id.replaceAll('_','-')+'.webp';
+    assert.equal(scene,id==='map1_grassland'?'grassland':id.replaceAll('_','-'));
+    assert.ok(css.includes(`.scene-${scene} { --scene: url('../art/${file}'); }`));
+    const buf=readFileSync(new URL('../art/'+file, import.meta.url));
+    assert.deepEqual(webpSize(buf), [320,180],id);
+    unique.add(createHash('sha256').update(buf).digest('hex'));
+  }
+  assert.equal(unique.size,9);
+});
+
+test('旧ダンジョン、闘技場、戦闘外の風景は引き続き従来のもの', () => {
+  assert.equal(expeditionBattleScene('region1_b'),'cavern');
+  assert.equal(expeditionBattleScene('map1_castle',true),'arena');
+  assert.equal(expeditionBattleScene('unknown'),'wilds');
+  assert.equal(expeditionScene('map1_castle'),'temple');
+  assert.equal(expeditionScene('map1_well'),'cavern');
+  assert.equal(expeditionScene('map1_woods'),'wilds');
+});

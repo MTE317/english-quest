@@ -297,3 +297,23 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 /* MAP1 川沿いの草原専用背景。戦闘では草地を中心に見せる。 */
 .scene-grassland { --scene: url('../art/map1-grassland.webp'); }
 .battle-screen.scene-grassland .battle-stage { background-position: center 70%; image-rendering: pixelated; }
+
+/* MAP1 専用戦闘背景は、敵の隊列が低コントラストの地面に重なるよう配置。 */
+.scene-map1-well { --scene: url('../art/map1-well.webp'); }
+.scene-map1-woods { --scene: url('../art/map1-woods.webp'); }
+.scene-map1-old-road { --scene: url('../art/map1-old-road.webp'); }
+.scene-map1-hill { --scene: url('../art/map1-hill.webp'); }
+.scene-map1-highway { --scene: url('../art/map1-highway.webp'); }
+.scene-map1-field { --scene: url('../art/map1-field.webp'); }
+.scene-map1-valley { --scene: url('../art/map1-valley.webp'); }
+.scene-map1-castle { --scene: url('../art/map1-castle.webp'); }
+.battle-screen:is(
+  .scene-map1-well,
+  .scene-map1-woods,
+  .scene-map1-old-road,
+  .scene-map1-hill,
+  .scene-map1-highway,
+  .scene-map1-field,
+  .scene-map1-valley,
+  .scene-map1-castle
+) .battle-stage { background-position: center 70%; image-rendering: pixelated; }
