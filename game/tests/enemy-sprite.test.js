@@ -3,11 +3,12 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { battleEnemyArt, enemySpriteUrl } from '../js/ui/enemy-sprite.js';
 
-test('草原・井戸・小道の通常敵に、48pxの実在するスプライトを用意する', () => {
+test('草原・井戸・小道・旧道の通常敵に、48pxの実在するスプライトを用意する', () => {
   for (const [dungeonId, ids] of Object.entries({
     region1_a: ['slime','nut_squirrel','pollen_bug','snow_hare'],
     region1_b: ['slime','cave_rat','cave_bat','m01_001'],
     region1_c: ['slime','nut_squirrel','poison_cap','prank_pixie','mushroom_soldier','glowmoss_sprite'],
+    region1_d: ['wolf_pup','goblin','m01_002','cave_rat'],
   })) for (const id of ids) {
     const url = enemySpriteUrl(dungeonId,id);
     assert.ok(url);
@@ -20,6 +21,8 @@ test('草原・井戸・小道の通常敵に、48pxの実在するスプライ�
   assert.equal(enemySpriteUrl('world_a','slime'),undefined);
   assert.equal(enemySpriteUrl('region1_b','nut_squirrel'),undefined);
   assert.equal(enemySpriteUrl('region1_f','slime'),undefined);
+  assert.equal(enemySpriteUrl('region1_b','goblin'),undefined);
+  assert.equal(enemySpriteUrl('region1_b','cave_rat'),enemySpriteUrl('region1_d','cave_rat'));
 });
 
 test('画像のない敵または画像取得が失敗した場合は元の絵文字を表示する', t => {
@@ -43,9 +46,9 @@ test('画像のない敵または画像取得が失敗した場合は元の絵�
   assert.equal(battleEnemyArt('region1_a',{monsterId:'cave_bat',icon:'🦇'}).textContent,'🦇');
 });
 
-test('草原・井戸・小道の通常敵プールをすべてカバーする', () => {
+test('草原・井戸・小道・旧道の通常敵プールをすべてカバーする', () => {
   const config = JSON.parse(readFileSync(new URL('../../data/world_region1.json', import.meta.url), 'utf-8'));
-  for (const id of ['region1_a', 'region1_b', 'region1_c']) {
+  for (const id of ['region1_a', 'region1_b', 'region1_c', 'region1_d']) {
     const node = config.nodes.find(n => n.id === id);
     assert.ok(node);
     for (const section of node.sections) {

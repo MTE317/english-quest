@@ -1,6 +1,6 @@
 import { el } from '../dom.js?v=skill-growth-2';
 
-// 草原・井戸・小道の通常敵。対象外・素材のない敵は今までの絵文字表示を保つ。
+// 草原・井戸・小道・旧道の通常敵。対象外・素材のない敵は今までの絵文字表示を保つ。
 const sprites = new Map([
   ['slime', new URL('../../assets/enemies/slime.png?v=style-b-1', import.meta.url).href],
   ['nut_squirrel', new URL('../../assets/enemies/nut_squirrel.png?v=style-b-1', import.meta.url).href],
@@ -13,11 +13,15 @@ const sprites = new Map([
   ['prank_pixie', new URL('../../assets/enemies/prank_pixie.png?v=style-b-1', import.meta.url).href],
   ['mushroom_soldier', new URL('../../assets/enemies/mushroom_soldier.png?v=style-b-1', import.meta.url).href],
   ['glowmoss_sprite', new URL('../../assets/enemies/glowmoss_sprite.png?v=style-b-1', import.meta.url).href],
+  ['wolf_pup', new URL('../../assets/enemies/wolf_pup.png', import.meta.url).href],
+  ['goblin', new URL('../../assets/enemies/goblin.png', import.meta.url).href],
+  ['m01_002', new URL('../../assets/enemies/m01_002.png', import.meta.url).href],
 ]);
 const byDungeon = new Map([
   ['region1_a', new Set(['slime', 'nut_squirrel', 'pollen_bug', 'snow_hare'])],
   ['region1_b', new Set(['slime', 'cave_rat', 'cave_bat', 'm01_001'])],
   ['region1_c', new Set(['slime', 'nut_squirrel', 'poison_cap', 'prank_pixie', 'mushroom_soldier', 'glowmoss_sprite'])],
+  ['region1_d', new Set(['wolf_pup', 'goblin', 'm01_002', 'cave_rat'])],
 ]);
 
 export function enemySpriteUrl(dungeonId, monsterId) {

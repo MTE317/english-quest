@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
-const names = { A: '川沿いの草原', B: '街道の井戸', C: '木漏れ日の小道' };
+const names = { A: '川沿いの草原', B: '街道の井戸', C: '木漏れ日の小道', D: '森境の旧道' };
 const modes = [
  [320, 'A', { seed: 1001, day: 1, art: 'slime' }],
  [390, 'A', { seed: 1000, day: 91, art: 'snow_hare' }],
@@ -14,6 +14,10 @@ const modes = [
  [390, 'C', { seed: 40, day: 1, art: 'prank_pixie' }],
  [320, 'C', { seed: 6, day: 31, art: 'glowmoss_sprite' }],
  [390, 'C', { seed: 5, day: 61, art: 'mushroom_soldier' }],
+ [320, 'D', { seed: 8, day: 1, art: 'wolf_pup' }],
+ [390, 'D', { seed: 1, day: 1, art: 'goblin' }],
+ [320, 'D', { seed: 5, day: 1, art: 'm01_002' }],
+ [390, 'D', { seed: 7, day: 1, art: 'cave_rat' }],
 ].filter(([, node, fixture]) => (!process.env.EQ_SPRITE_NODE || node === process.env.EQ_SPRITE_NODE)
   && (!process.env.EQ_SPRITE_IDS || process.env.EQ_SPRITE_IDS.split(",").includes(fixture?.art)));
 (async () => {
