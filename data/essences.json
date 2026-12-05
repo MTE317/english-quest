@@ -493,11 +493,6 @@
     1.5
   ],
   "genericCraftCount": 1,
-  "promotionReserve": {
-    "D": {
-      "fort_bandit_mat": 2
-    }
-  },
   "earlySources": {
     "m01_001_mat": "earth",
     "mud_slime_mat": "earth",

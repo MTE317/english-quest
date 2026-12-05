@@ -1,17 +1,17 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=guild-points-1';
+import { loadGameData } from '../gamedata.js?v=renown-only-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { normalizeGame } from '../game-state.js?v=guild-points-1';
 import { currentRank, seededRng } from '../dungeon.js?v=rank-up-fix-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, stayInn, revive, reviveCost,
   feeTier,
-} from '../town.js?v=auto-rank-up-1';
+} from '../town.js?v=renown-only-1';
 import { maxHp, maxMp, gearDef } from '../character.js?v=playtest-bag-equip-1';
 import { availableJobs, changeJob } from '../growth.js?v=playtest-bag-equip-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=bulk-dismantle-1';
+import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=renown-only-1';
 import { itemShopView, gearShopView } from '../ui/town-shops.js?v=guild-points-1';
 import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
@@ -59,7 +59,7 @@ const facilityGroups = [
     { id: 'storage', name: '所持品', icon: 'storage', detail: '装備・道具・素材を確認', show: storage },
   ] },
   { title: '挑戦・運営', cards: [
-    { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '対戦と最終試験' },
+    { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝ち抜き戦とメダル交換' },
     { id: 'manage', name: '銀行・投資', icon: 'bank', detail: '融資・返済、施設の強化',
       show: () => managementView(data, session.game, act) },
     { id: 'catalog', name: '図鑑', icon: 'catalog', detail: '魔物・装備・収集記録',
@@ -121,8 +121,6 @@ const townStops = [
     guide: '遠征で初めての場所を踏破したり、ボスや賞金首を倒したりすると名声ポイントが入る。ランクが上がると施設を強化できる。' },
   { scene: 'wilds', title: '訓練場', task: '単語・英作文・チャンク', href: 'study.html?tab=training',
     guide: '単語の4択、瞬間英作文、チャンク集中、復習を5問から。6人全員に少量のXP・APが入ります。' },
-  { scene: 'library', title: '試験の間', task: '昇格試験に挑む', href: 'study.html?tab=exam',
-    guide: '単語と瞬間英作文の2分野を試験し、両方合格するとランク昇格の資格になります。' },
 ];
 
 function stopCards(intro = false) {
@@ -184,9 +182,7 @@ function guild() {
     el('div', { class: 'panel small' },
       el('div', {}, `${g.rank}・${currentRank(data, g).title}（累積名声ポイント ${g.rankPoints}）　施設投資上限 Lv${currentRank(data, g).facilityCap}`),
       st ? el('div', { class: 'muted' }, `次は「${st.next.title}」：${st.needs.length ? st.needs.join('・') : '上がれる'}`) : el('div', {}, '最高のランク')),
-    st && !st.needs.length ? el('button', { class: 'primary', onclick: () => act((gg) => checkRankUp(data, gg).join(' ')) },
-      '昇格する') : null,
-    st ? el('a', { class: 'btn', href: 'study.html?tab=exam' }, '昇格条件・試験を確認') : null,
+    el('p', { class: 'small muted' }, '名声ポイントが必要数に達すると自動で昇格します。施設の強化には別途投資が必要です。'),
     el('section', { class: 'panel small', 'aria-labelledby': 'guild-points-title' },
       el('h3', { id: 'guild-points-title' }, '名声ポイントの入り方'),
       el('p', { class: 'small muted' }, '遠征で次のことをすると、その場で名声ポイントが入ります。★が高いほど多く入ります。'),
@@ -391,7 +387,7 @@ function draw() {
 function refresh() {
   if (session.game && !session.readOnly) {
     normalizeGame(data, session.game, session.run);
-    // 名声ポイントがたまっていれば、町に戻った時点でも自動で昇格する（試験のあるランクは試験の合格後）
+    // 名声ポイントがたまっていれば、町に戻った時点でも自動で昇格する
     const rankUps = session.game.party && !session.inDungeon ? checkRankUp(data, session.game) : [];
     if (rankUps.length) flash = { ok: true, text: rankUps.join('　') };
     session.save();

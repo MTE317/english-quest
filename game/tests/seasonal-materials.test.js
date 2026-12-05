@@ -43,7 +43,7 @@ test('現行マップの炎・氷・雷・光・闇を季節に入手して通�
     assert.ok(drop.some(m => m.id === monster.materialRare));
     const g = fresh();
     g.storage.materials = { [monster.materialCommon]: 5, [monster.materialRare]: 5 };
-    convertMaterials(data, g, { keepRequired: false });
+    convertMaterials(data, g);
     assert.equal(g.storage.materials[`essence_${element}_1`], 1);
     assert.equal(g.storage.materials[monster.materialRare], 5);
     assert.equal(g.storage.materials[monster.materialCommon] ?? 0, 0);
@@ -57,7 +57,7 @@ test('通年と季節素材を合算し、旧在庫は季節外でも手動変�
   session.startNew(g); session.save();
   const restored = new GameSession({ storage });
   assert.deepEqual(restored.game.storage.materials, g.storage.materials);
-  convertMaterials(data, restored.game, { keepRequired: false });
+  convertMaterials(data, restored.game);
   assert.equal(restored.game.storage.materials.essence_wind_1, 1);
   assert.equal((restored.game.storage.materials.wind_spirit_mat ?? 0) + (restored.game.storage.materials.pollen_bug_mat ?? 0), 1);
   assert.equal(restored.game.storage.materials.pollen_bug_rare, 3);

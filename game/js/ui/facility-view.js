@@ -1,9 +1,9 @@
-import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=auto-rank-up-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=auto-rank-up-1';
+import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=renown-only-1';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=renown-only-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, canCraft, canBrew, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=gold-enhance-cost-1';
-import { borrow, repayLoan, loanLimit } from '../town.js?v=auto-rank-up-1';
+import { borrow, repayLoan, loanLimit } from '../town.js?v=renown-only-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect } from '../equipment-effects.js?v=total-test-1';
 import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST } from '../workshop-materials.js?v=total-test-1';
@@ -59,26 +59,20 @@ export function workshopView(data, g, act, rng, selection) {
         },
       }, title)));
     if (selection.tab === 'essence') {
-      const keepRequired = selection.keepRequired !== false;
-      const groups = conversionPreview(data, g, { keepRequired });
-      const toggle = el('input', { type: 'checkbox', checked: keepRequired, onchange: e => {
-        selection.keepRequired = e.target.checked; redraw();
-      } });
+      const groups = conversionPreview(data, g);
       const owned = [...(data.essenceDefs?.values() ?? [])].filter(m => g.storage.materials[m.id] > 0);
       render(deck, switcher,
         heading('通常素材をエッセンスに変換'),
         el('p', { class: 'small' }, '同じ種類・段階に変わる通常素材を合算し、5個で1個に変換します。無料。端数は素材のまま残ります。'),
         el('p', { class: 'small muted' }, '季節限定の敵の通常素材も変換できます。レア・季節限定レア・ボス素材は変換しません。エッセンスは調合・制作・付与の方向付けに使います。上位段階への変換はできません。'),
-        el('label', { class: 'small' }, toggle, '次の昇格に必要な素材を残す'),
-        !keepRequired ? el('p', { class: 'small' }, '昇格のための素材も消費します。') : null,
-        btn('変換できる分をまとめて変換', () => act(game => convertMaterials(data, game, { keepRequired })), !groups.some(row => row.output)),
+        btn('変換できる分をまとめて変換', () => act(game => convertMaterials(data, game, {})), !groups.some(row => row.output)),
         ...groups.map(row => el('section', { class: 'panel small' },
           el('h3', {}, row.name),
-          el('p', {}, '変換可能：' + row.total + '素材 → ' + row.output + '個 ／ 端数' + row.remainder + '素材 ／ 必要分として保持' + row.reserved + '素材'),
+          el('p', {}, '変換可能：' + row.total + '素材 → ' + row.output + '個 ／ 端数' + row.remainder + '素材'),
           el('p', { class: 'muted' }, 'エッセンス所持：' + row.owned + '個'),
-          el('p', { class: 'muted' }, row.sources.map(m => m.name + '：' + m.available + '個使用可能' + (m.reserved ? '（' + m.reserved + '個保持）' : '')).join('・')),
-          btn('1個に変換する', () => act(game => convertMaterials(data, game, { essenceId: row.id, count: 1, keepRequired })), !row.output),
-          btn(row.output + '個にまとめて変換', () => act(game => convertMaterials(data, game, { essenceId: row.id, keepRequired })), !row.output))),
+          el('p', { class: 'muted' }, row.sources.map(m => m.name + '：' + m.available + '個使用可能').join('・')),
+          btn('1個に変換する', () => act(game => convertMaterials(data, game, { essenceId: row.id, count: 1 })), !row.output),
+          btn(row.output + '個にまとめて変換', () => act(game => convertMaterials(data, game, { essenceId: row.id })), !row.output))),
         !groups.length ? el('p', { class: 'muted' }, '変換できる通常素材をまだ持っていません。冒険で素材を持ち帰ってください。') : null,
         heading('エッセンスの所持数'),
         ...owned.map(m => el('p', { class: 'small' }, m.name + ' ×' + g.storage.materials[m.id])),

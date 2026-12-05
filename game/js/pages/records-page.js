@@ -1,7 +1,7 @@
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=total-test-1';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
-import { learningStatistics } from '../learning-stats.js?v=total-test-1';
+import { learningStatistics } from '../learning-stats.js?v=renown-only-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { dayToString } from '../srs.js?v=skill-growth-2';

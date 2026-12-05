@@ -33,10 +33,6 @@ export function migrateRankFacilities(data, game) {
     game.facilities.workshop = Math.max(game.facilities.workshop ?? 1,
       ...previousWorkshop.map(id => game.facilities[id] ?? 1));
     game.facilities.alchemy = Math.max(game.facilities.alchemy ?? 1, game.facilities.item_shop ?? 1);
-    game.examsPassed ??= [];
-    for (const exam of data.ranks.filter(row => row.needsExam && row.pointsRequired <= rank.pointsRequired)) {
-      if (!game.examsPassed.includes(exam.id)) game.examsPassed.push(exam.id);
-    }
     game.notices ??= [];
     game.notices.push(`冒険者ランクを${rank.title}に移行しました。施設の投資Lvと獲得済みの特典を引き継ぎました。`);
   }

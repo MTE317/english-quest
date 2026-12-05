@@ -45,14 +45,14 @@ function reload(game) {
 }
 const finite = gear => assert.ok(Object.values(gear.affixes).every(Number.isFinite));
 
-test('素材変換画面で別素材を合算し、納品分を残して保存できる', () => fixture(({game,view,button}) => {
+test('素材変換画面で旧昇格素材も合算して全量変換し保存できる', () => fixture(({game,view,button}) => {
   game.storage.materials = { goblin_mat: 3, fort_bandit_mat: 7 };
   game.rank = 'E+';
   game.quests = [{type:'gather',rank:1,count:3,materialIds:['goblin_mat']}];
   const root=view({tab:'essence'});
   assert.ok(root.textContent.includes('人魔のエッセンス'));
   button(root,'変換できる分をまとめて変換').click();
-  assert.deepEqual(game.storage.materials,{goblin_mat:3,fort_bandit_mat:2,essence_humanoid_demon_1:1});
+  assert.deepEqual(game.storage.materials,{essence_humanoid_demon_1:2});
   assert.deepEqual(reload(game).storage.materials,game.storage.materials);
   const after=structuredClone(game);
   button(view({tab:'essence'}),'変換できる分をまとめて変換').click();

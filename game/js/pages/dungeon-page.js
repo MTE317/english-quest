@@ -1,5 +1,5 @@
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=guild-points-1';
+import { loadGameData } from '../gamedata.js?v=renown-only-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
@@ -26,7 +26,7 @@ import { expeditionScene } from '../ui/scenery.js?v=skill-growth-2';
 import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=auto-rank-up-1';
+import { calendarOf } from '../town.js?v=renown-only-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices } from '../world-journey.js?v=guild-points-1';
 import { chooseWorldExit } from '../dungeon.js?v=rank-up-fix-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=guild-points-1';
@@ -264,7 +264,7 @@ function debugTools() {
   return el('details', { class: 'panel' },
     el('summary', {}, '動作確認用'),
     el('a', { class: 'btn', href: 'status-debug.html' }, '全員の状態異常を試す'),
-    el('p', { class: 'muted small' }, '本番のゲームにはないボタンです（町の宿屋・道具屋・昇格試験はチェックリスト8・10番で作る）。'),
+    el('p', { class: 'muted small' }, '本番のゲームにはないボタンです（町の宿屋・道具屋はチェックリスト8・10番で作る）。'),
     el('button', {
       onclick: () => {
         session.update((game) => { for (const id of ['potion', 'ether', 'revive_salts', 'antidote', 'panacea', 'return_feather']) if (data.items.has(id)) addItem(game, id, 3); });

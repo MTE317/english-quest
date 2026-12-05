@@ -1,4 +1,12 @@
-import { masteredWordIds, masteredPhraseIds } from './promotion.js?v=total-test-1';
+export function masteredWordIds(store) {
+  return new Set([...(store.everLearned ?? []),
+    ...[...store.entries()].filter(([, record]) => record?.stage === 'learned').map(([id]) => id)]);
+}
+export function masteredPhraseIds(game) {
+  return new Set([...(game?.chants?.masteredIds ?? []),
+    ...Object.entries(game?.chants?.records ?? {})
+      .filter(([, record]) => record?.stage === 'learned').map(([id]) => id)]);
+}
 
 export function learningStatistics(catalog, store, game, scheduler, today) {
   const wordMasteredIds = masteredWordIds(store);

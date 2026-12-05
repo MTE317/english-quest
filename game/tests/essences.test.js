@@ -46,18 +46,18 @@ test('異なる素材を合算し、段階は混ぜず、端数・レア・季�
  g.storage.materials={[pairs[0]]:2,[pairs[1]]:4,[upper]:4};
  for(const kind of ['rare','season_rare','boss']){const m=[...data.materials.values()].find(m=>m.kind===kind);if(m)g.storage.materials[m.id]=10;}
  const before=structuredClone(g.storage.materials),gold=g.gold;
- convertMaterials(data,g,{keepRequired:false});
+ convertMaterials(data,g);
  assert.equal(g.storage.materials.essence_beast_dragon_1,1);
  assert.equal(pairs.reduce((n,id)=>n+(g.storage.materials[id]??0),0),1);
  assert.equal(g.storage.materials[upper],4);assert.equal(g.gold,gold);
  for(const [id,n] of Object.entries(before))if(!pairs.includes(id))assert.equal(g.storage.materials[id],n);
- assert.throws(()=>convertMaterials(data,g,{keepRequired:false}));
+ assert.throws(()=>convertMaterials(data,g));
 });
-test('D昇格の必要分を標準で残し、解除時は使える（クエストは廃止したので納品分は残さない）',()=>{
- const g=fresh();g.rank='E+';g.storage.materials={fort_bandit_mat:12};
+test('旧昇格素材も全量が変換対象となり、昇格用の取り置きをしない',()=>{
+ const g=fresh();g.rank='E+';g.storage.materials={fort_bandit_mat:10};
  g.quests=[{type:'gather',rank:2,count:3,materialIds:['fort_bandit_mat']}];
- const p=conversionPreview(data,g)[0];assert.equal(p.reserved,2);assert.equal(p.output,2);
- convertMaterials(data,g);assert.equal(g.storage.materials.fort_bandit_mat,2);
+ const p=conversionPreview(data,g)[0];assert.equal(p.reserved,0);assert.equal(p.output,2);
+ convertMaterials(data,g);assert.equal(g.storage.materials.fort_bandit_mat,undefined);
 });
 test('不正な個数・不足時は在庫を変更しない',()=>{
  const g=fresh();g.storage.materials={slime_mat:4};
@@ -69,7 +69,7 @@ test('既存素材はロードで変換せず、変換後も保存・再ロー�
  const g=fresh();g.storage.materials={slime_mat:7,goblin_rare:3};
  const storage=new MemoryStorage(),s=new GameSession({storage});s.startNew(g);s.save();
  let restored=new GameSession({storage});assert.deepEqual(restored.game.storage.materials,g.storage.materials);
- convertMaterials(data,restored.game,{keepRequired:false});restored.save();
+ convertMaterials(data,restored.game);restored.save();
  assert.deepEqual(new GameSession({storage}).game.storage.materials,{slime_mat:2,goblin_rare:3,essence_life_1:1});
 });
 test('汎用製作は種類不問・段階一致、調合は指定系統を消費する',()=>{

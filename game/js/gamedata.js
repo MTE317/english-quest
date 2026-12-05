@@ -1,4 +1,4 @@
-import { installEssenceData } from './essences.js?v=auto-rank-up-1';
+import { installEssenceData } from './essences.js?v=renown-only-1';
 import { installWorldData } from './world-journey.js?v=guild-points-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
@@ -53,7 +53,6 @@ const FILES = {
   facilities: 'facilities.csv',
   commonTree: 'common_tree.csv',
   jobMastery: 'job_mastery.csv',
-  exams: 'exams.csv',
   jobUnlocks: 'job_unlocks.csv',
   recipes: 'recipes.csv',
   alchemyRecipes: 'alchemy_recipes.csv',
@@ -276,9 +275,9 @@ function buildBattleData(raw) {
     backpackTiers: raw.backpack.map((r) => ({ tier: toNumber(r.tier, 1), slots: toNumber(r.slots, 12), gold: toNumber(r.gold, 0), materials: r.materials, shopRank: toNumber(r.shop_rank, 1) })),
     ranks: raw.ranks.map((r) => ({
       id: r.id, title: r.title, pointsRequired: toNumber(r.points_required, 0),
-      facilityCap: toNumber(r.facility_cap, 1), materialStar: toNumber(r.material_star, 0),
-      maxDungeonRank: Math.max(1, toNumber(r.material_star, 1)), // 旧UIの推奨★と融資計算用。ダンジョン入場条件ではない。
-      needsBossClear: r.needs_boss_clear === '1', needsExam: r.needs_exam === '1', questBonus: toNumber(r.quest_bonus, 0),
+      facilityCap: toNumber(r.facility_cap, 1),
+      maxDungeonRank: Math.max(1, toNumber(r.economy_star, 1)), // 融資計算用。昇格・ダンジョン入場条件ではない。
+      questBonus: toNumber(r.quest_bonus, 0),
       shopDiscount: toNumber(r.shop_discount, 0), perk: r.perk,
     })),
   } : {};
@@ -308,9 +307,6 @@ function buildBattleData(raw) {
   const growth = raw.commonTree ? {
     commonTree: raw.commonTree.map((r) => ({ id: r.id, name: r.name, level: toNumber(r.level, 1), points: toNumber(r.points, 1), apToLearn: toNumber(r.ap_to_learn, toNumber(r.points, 1) * 10), kind: r.kind, effect: r.effect })),
     jobMastery: raw.jobMastery.map((r) => ({ job: r.job, condition: r.condition, bonus: r.bonus_all_jobs })),
-    exams: (raw.exams ?? []).map((r) => ({
-      id: r.id, kind: r.kind, questions: toNumber(r.questions, 20), passRate: toNumber(r.pass_rate, 0.8), retryAfterDays: toNumber(r.retry_after_days, 1), unlock: r.unlock,
-    })),
   } : {};
   return {
     ...loot,
