@@ -1,7 +1,7 @@
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { makeGear } from './character.js?v=enhance-10pct-1';
+import { makeGear } from './character.js?v=playtest-bag-equip-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=crafted-redesign-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=renown-only-1';
 import { currentRank } from './dungeon.js?v=escape-retry-1';
