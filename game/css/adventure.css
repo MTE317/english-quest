@@ -115,9 +115,6 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .facility-view .town-status { margin-top: 5px; }
 .quest-ui .page-heading { display: flex; flex-direction: column; justify-content: space-between; }
 .quest-ui .page-heading h1 { flex: 0 1 auto; }
-.quest-ui .guild-board { border-radius: 6px; }
-.guild-board .guild-contract { position: relative; padding: 16px 13px 12px; margin-top: 2px; }
-.guild-contract::before { content: ''; width: 7px; height: 7px; position: absolute; top: 3px; left: 50%; border-radius: 50%; background: #936728; box-shadow: inset 0 1px 2px #f7d994,0 1px 2px #725026; }
 .action-feedback { position: sticky; top: 6px; z-index: 4; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 10px 0; padding: 4px 10px 4px 14px; color: #d8ffeb; background: #153736; border: 1px solid #76aa99; border-radius: 6px; }
 .action-feedback.error { color: #ffd3bf; background: #482928; border-color: #ba8376; }
 .action-feedback button { flex: 0 0 44px; width: 44px; min-height: 44px; margin: 0; border: 0; background: none; }
