@@ -1,4 +1,5 @@
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
+import { battleEnemyArt } from './enemy-sprite.js?v=region1-sprites-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=total-test-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=total-test-1';
@@ -420,7 +421,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const { weak, resist, normal, scanned } = monsterKnowledge(data, g, enemy);
     const visible = monsterBattleVisibility(data,g,enemy);
     render(encyclopedia, el('div', { class: 'battle-encyclopedia-body' },
-      el('span', { class: 'battle-enemy-icon', 'aria-hidden': 'true' }, enemy.icon),
+      battleEnemyArt(run.dungeonId, enemy),
       el('h3', { id: 'battle-monster-name' }, enemy.name),
       visible.hp ? resource('HP', enemy.hp, enemy.maxHp, 'hp') : null,
       visible.mp && enemy.maxMp != null ? resource('MP', enemy.mp, enemy.maxMp, 'mp') : null,
@@ -467,7 +468,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         'aria-haspopup': targetable ? null : 'dialog',
         onclick: targetable ? () => select(index) : () => inspectEnemy(b.enemies[index]),
       },
-        el('span', { class: 'battle-enemy-icon', 'aria-hidden': 'true' }, enemy.icon),
+        battleEnemyArt(run.dungeonId, enemy),
         targetable ? null : el('span', { class: 'battle-inspect', 'aria-hidden': 'true' }, '図鑑'),
         el('span', { class: 'battle-unit-name' }, enemy.name),
         enemy.boss || enemy.eliteId ? el('span', { class: 'battle-enemy-marks', 'aria-hidden': 'true', title: enemy.eliteId ? 'エリート：能力が高く、レアドロップ率が上昇' : 'ボス' }, [enemy.boss ? '👑' : '', enemy.eliteId ? '◆' : ''].filter(Boolean).join(' ')) : null,
