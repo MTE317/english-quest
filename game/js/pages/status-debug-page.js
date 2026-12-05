@@ -1,11 +1,11 @@
-import { loadGameData } from '../gamedata.js?v=guild-points-1';
+import { loadGameData } from '../gamedata.js?v=renown-only-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, loadSettings } from '../storage.js?v=total-test-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { normalizeGame } from '../game-state.js?v=guild-points-1';
-import { allowedDungeons } from '../dungeon.js?v=guild-points-1';
+import { allowedDungeons } from '../dungeon.js?v=escape-retry-1';
 import { createBattleView } from '../ui/battle-view.js?v=guild-points-1';
 import { createStatusDebugSession } from '../debug-status.js?v=guild-points-1';
 import { stopSpeech } from '../speech.js?v=total-test-1';

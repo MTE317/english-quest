@@ -1174,9 +1174,13 @@
     "note": "APはキャラごとに全ジョブ・共通パッシブで共通。旧ジョブ別残高を合算し、未使用共通ポイントは1pt=10APで一度だけ換算。以後レベルによる共通ポイント付与は廃止。"
   },
   "loot": {
-    "steal_rare_share": 0.3
+    "steal_rare_share": 0.3,
+    "battle_gold_multiplier": 1.2,
+    "_battle_gold_note": "戦闘で入るゴールドの倍率。2026-11-29 にクエスト報酬の廃止分と強化費用を補うため1.0から1.2へ"
   },
   "crafting": {
     "base_multiplier": 1.1
-  }
+  },
+  "enhance_cost_growth": 1.5,
+  "_enhance_cost_note": "強化のゴールド費用 = ★別強化基準 × enhance_cost_growth^今の強化値 × 部位係数（防具は半額）。2026-11-29 に1.8から1.5へ"
 }

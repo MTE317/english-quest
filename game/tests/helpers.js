@@ -86,7 +86,6 @@ export function realGameData({ world = false } = {}) {
     facilities: readCsv('facilities.csv').rows,
     commonTree: readCsv('common_tree.csv').rows,
     jobMastery: readCsv('job_mastery.csv').rows,
-    exams: readCsv('exams.csv').rows,
     jobUnlocks: readCsv('job_unlocks.csv').rows,
   });
 }

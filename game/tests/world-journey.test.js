@@ -6,7 +6,6 @@ import { GameSession } from '../js/save.js';
 import { startRun, startNextBattle, afterBattle, chooseWorldExit, returnToTown, resolveLoot, runFloorCount, allowedDungeons } from '../js/dungeon.js';
 import { worldNode, worldEntries, exitChoices, worldGraph } from '../js/world-journey.js';
 import { makeEncounter } from '../js/encounter.js';
-import { promotionMaterialStatus } from '../js/town.js';
 import { actionOptions, setPending, resolvePending, targetKind } from '../js/battle.js';
 
 const data = realGameData({ world: true });
@@ -155,13 +154,6 @@ test('最終戦から逃げても踏破できず、ボス逃走による無料�
   win(session);assert.equal(session.run.state,'cleared');
 });
 
-test('D昇格素材は新ルートの野盗から入手でき、発見状態を認識する', () => {
-  const {session}=fixture();session.game.worldJourney.seen.push('C');session.game.storage.materials.fort_bandit_mat=2;
-  const rank=data.ranks.find(r=>r.id==='D');
-  assert.equal(promotionMaterialStatus(data,session.game,rank).ready,true);
-  assert.ok(allowedDungeons(data,session.game).some(d=>d.id==='world_c'));
-});
-
 test('複合条件は達成順を問わず、季節条件と同時に満たす必要がある', () => {
   const d=realGameData({world:true}),{session}=fixture();
   const e=worldNode(d,'I').exits[2];e.clears=['world_a'];e.flags=['bridge'];e.quests=['route-quest'];
@@ -198,7 +190,7 @@ test('煙玉で通常戦から逃走でき、逃走不可では消費せず、�
   battle.canFlee=true;battle.turn={side:'ally',i:0};
   setPending(battle,action,{});resolvePending(data,session.game,battle,true);
   assert.equal(battle.result,'fled');assert.equal(session.game.items.smoke_ball,1);
-  afterBattle(data,session);assert.equal(session.run.floor,2);assert.equal(session.run.earned.gold,0);
+  afterBattle(data,session);assert.equal(session.run.floor,1);assert.equal(session.run.battleIndex,0);assert.equal(session.run.earned.gold,0);
 });
 
 test('移行できない旧依頼は保証金を一度だけ返し、記録を保存。達成済み契約は残す', () => {

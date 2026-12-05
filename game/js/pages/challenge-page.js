@@ -1,20 +1,21 @@
-import { loadGameData } from '../gamedata.js?v=guild-points-1';
+import { loadGameData } from '../gamedata.js?v=renown-only-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
-import { LearningStore, now } from '../storage.js?v=total-test-1';
+import { LearningStore } from '../storage.js?v=total-test-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { normalizeGame } from '../game-state.js?v=guild-points-1';
 import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=guild-points-1';
 import { currentRank, returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=guild-points-1';
 import { nextRankStatus, checkRankUp } from '../town.js?v=guild-points-1';
 import { makeGear, partyCanAct } from '../character.js?v=enhance-10pct-1';
+import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=escape-retry-1';
+import { checkRankUp } from '../town.js?v=renown-only-1';
+import { makeGear, partyCanAct } from '../character.js?v=playtest-bag-equip-1';
 import { rollSet } from '../enchantment-roll.js?v=crafted-redesign-1';
-import { arenaReviewWords } from '../study.js?v=skill-growth-2';
-import { runDualPromotionExam } from '../ui/learning-exams.js?v=total-test-1';
+import { arenaReviewWords } from '../study.js?v=renown-only-1';
 import { createBattleView } from '../ui/battle-view.js?v=guild-points-1';
-import { runQuiz } from '../ui/quiz-runner.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
@@ -25,7 +26,7 @@ const session = new GameSession();
 installGameShell('challenge', session);
 const store = new LearningStore();
 let data; let lex; let scheduler; let config; let tiers; let matches; let shop;
-let catalog; let chantConfig;
+let catalog;
 let message;
 const button = (label, fn, disabled) => el('button', { disabled, onclick: () => {
   try { fn(); } catch (error) { message = error.message; draw(); }
@@ -47,20 +48,6 @@ function start(kind, label, battles, pool, extra = {}) {
   const stoneId = lex.wordsById.get(pool[0]).stoneId;
   session.enterDungeon({ challenge: kind, label, battles, questionPool: shuffled(pool), stoneId, ...extra });
   draw();
-}
-
-function rankCanAttemptFinal() {
-  // S昇級試験の内容は未決定。旧最終試験を新ランクの条件として流用しない。
-  return false;
-}
-
-function finalExam() {
-  if (!rankCanAttemptFinal()) throw new Error('Sランクの昇格条件を確認してください。');
-  const dungeon = [...data.dungeons.values()].filter((d) => d.rank === 12).sort((a, b) => b.enemyMul - a.enemyMul)[0];
-  if (!dungeon) throw new Error('ボスのデータがありません。');
-  const floor = data.dungeonFloors.find((r) => r.dungeonId === dungeon.id && r.lastBattleIsBoss);
-  if (!floor) throw new Error('ボスの階層データがありません。');
-  start('final', 'Sランク最終試験', [[{ id: dungeon.bossId, lv: floor.enemyLevel, boss: true }]], lex.words.map((w) => w.id));
 }
 
 function arena(tier, direction, timed) {
@@ -109,14 +96,7 @@ function completeArena() {
 }
 
 function settleDefeat() {
-  const final = session.run.challenge === 'final';
-  const wiped = returnAfterDefeat(data, session, (game) => {
-    if (final) {
-      const spec = data.exams.find((e) => e.id === 'final');
-      game.finalRetryDay = scheduler.dayOf(now()) + spec.retryAfterDays;
-    }
-    normalizeGame(data, game);
-  });
+  const wiped = returnAfterDefeat(data, session, (game) => normalizeGame(data, game));
   message = wiped ? '全滅した状態で町に帰還しました。仲間は神殿で治療できます。' : '敗退。挑戦前の状態に戻りました。';
 }
 
@@ -128,28 +108,6 @@ function endBattle(result) {
     return;
   }
   draw();
-}
-
-function finalReview() {
-  runDualPromotionExam({
-    view, catalog, store, session, scheduler, chantConfig, rankId: 'S',
-    onFinish: ({ complete }) => {
-      session.rollbackRun((game) => {
-        if (complete) {
-          if (!game.examsPassed.includes('S')) game.examsPassed.push('S');
-          checkRankUp(data, game);
-          addTitle(game, '伝説');
-        } else {
-          const spec = data.exams.find((e) => e.id === 'final');
-          game.finalRetryDay = scheduler.dayOf(now()) + spec.retryAfterDays;
-        }
-      });
-      message = complete
-        ? '最終試験合格！ 単語と瞬間英作文の二分野を達成し、Sランクに到達しました。'
-        : '最終試験は未合格です。合格済みの分野は記録されています。';
-      draw();
-    },
-  });
 }
 
 function showItems() {
@@ -182,8 +140,7 @@ function draw() {
   const banner = message ? el('p', { role: 'status' }, message) : null;
   if (run) {
     if (run.challenge === 'arena' && run.battlesDone >= run.battles.length) { completeArena(); return; }
-    const action = run.challenge === 'final' && run.battlesDone ? button('総復習をはじめる', finalReview)
-      : button(`第${run.battlesDone + 1}戦へ`, startBattle);
+    const action = button(`第${run.battlesDone + 1}戦へ`, startBattle);
     render(view, banner, el('h2', {}, run.label), action,
       run.battlesDone ? button('道具を使う', showItems) : null,
       button('挑戦を中止', () => { session.rollbackRun(); message = '挑戦を中止しました。'; draw(); }));
@@ -221,14 +178,18 @@ function draw() {
 }
 
 (async () => {
-  const [gd, learning, srs, arenaFile, chantFile, t, m, s] = await Promise.all([
-    loadGameData(), loadLearningCatalog(), loadJson('srs.json'), loadJson('arena.json'), loadJson('chant.json'),
+  const [gd, learning, srs, arenaFile, t, m, s] = await Promise.all([
+    loadGameData(), loadLearningCatalog(), loadJson('srs.json'), loadJson('arena.json'),
     loadOptional('arena_tiers.csv'), loadOptional('arena_battles.csv'), loadOptional('arena_shop.csv'),
   ]);
-  data = gd; catalog = learning; lex = catalog.lexicon; scheduler = new Scheduler(srs.data); config = arenaFile.data; chantConfig = chantFile.data;
+  data = gd; catalog = learning; lex = catalog.lexicon; scheduler = new Scheduler(srs.data); config = arenaFile.data;
   tiers = t?.rows ?? []; matches = m?.rows ?? []; shop = s?.rows ?? [];
   if (session.game && !session.readOnly) {
     normalizeGame(data, session.game, session.run);
+    if (session.run?.challenge === 'final') {
+      session.rollbackRun(game => checkRankUp(data, game));
+      message = '昇格試験の廃止に伴い、挑戦前の状態に戻りました。冒険者ランクは名声ポイントで自動的に上がります。';
+    }
     session.save();
   }
   draw();

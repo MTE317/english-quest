@@ -170,7 +170,7 @@ test('短縮前の遠征セーブを最深階から再開し、旧ボスを倒�
   assert.equal(resumed.game.cleared.mossy_cave, 1);
 });
 
-test('短い経路も旧経路も、一周の基準収入を保つ', () => {
+test('短い経路も旧経路も、一周の基準収入（×戦闘ゴールド倍率）を保つ', () => {
   const dungeon = data.dungeons.get('mossy_cave');
   const old = runRoute(data, { dungeonId: dungeon.id, floor: 1, battleIndex: 0 });
   const current = data.dungeonFloors.filter((row) => row.dungeonId === dungeon.id);
@@ -182,12 +182,13 @@ test('短い経路も旧経路も、一周の基準収入を保つ', () => {
       for (let i = 0; i < count; i++) { gold += goldForEnemy(data, dungeon.id, { boss: false }, () => 0.5, route); enemyCount++; }
       if (row.lastBattleIsBoss) { gold += goldForEnemy(data, dungeon.id, { boss: true }, () => 0.5, route); enemyCount++; }
     }
-    const expected = data.economy.get(dungeon.rank).run_income * dungeon.incomeMul * data.dropTables.get(dungeon.id).goldShare;
+    const expected = data.economy.get(dungeon.rank).run_income * dungeon.incomeMul * data.dropTables.get(dungeon.id).goldShare
+      * data.balance.loot.battle_gold_multiplier;
     assert.ok(Math.abs(gold - expected) <= enemyCount * 10, `${gold} / ${expected}`);
   }
 });
 
-test('最終ボスから逃げても踏破扱いにならず、帰還または再挑戦できる', () => {
+test('最終ボスから逃げても踏破や無料帰還にはならず、同じ戦闘に再挑戦できる', () => {
   const { session } = newSession();
   startRun(data, session, { dungeonId: 'mossy_cave', stoneId: 'rs_1_001', quizState: null, seed: 11 });
   session.run.floor = data.dungeons.get('mossy_cave').floors;
@@ -197,11 +198,28 @@ test('最終ボスから逃げても踏破扱いにならず、帰還または�
   const gold = session.game.gold;
   session.run.battle.result = 'fled';
   assert.equal(afterBattle(data, session).result, 'fled');
-  assert.equal(session.run.state, 'return_point');
+  assert.equal(session.run.state, 'ready');
   assert.equal(session.run.cleared, false);
   assert.ok(isBossBattle(data, session.run));
   assert.equal(session.game.gold, gold);
-  returnToTown(data, session);
+  assert.throws(() => returnToTown(data, session), /帰れない/);
+  session.game.items.return_feather = 1;
+  returnToTown(data, session, 'return_feather');
   assert.equal(session.game.cleared.mossy_cave, undefined);
 });
 
+
+test('戦闘ゴールド倍率と強化費用の伸び率は data から読む', async () => {
+  assert.equal(data.balance.loot.battle_gold_multiplier, 1.2);
+  assert.equal(data.balance.enhance_cost_growth, 1.5);
+  const { createNewGame, defaultPartySpecs } = await import('../js/game-state.js');
+  const { makeGear } = await import('../js/character.js');
+  const { enhance } = await import('../js/workshop.js');
+  const game = createNewGame(data, defaultPartySpecs(data));
+  for (const k of Object.keys(game.facilities)) game.facilities[k] = 5;
+  game.gold = 1e7; game.storage.materials = { enhancement_stone_1: 99 };
+  const gear = makeGear(game, 'sword_t1'); game.storage.gear.push(gear);
+  const paid = [];
+  for (let i = 0; i < 3; i++) { const before = game.gold; enhance(data, game, gear, () => 0); paid.push(before - game.gold); }
+  assert.ok(Math.abs(paid[2] / paid[0] - 1.5 ** 2) < 0.05, paid.join(','));
+});

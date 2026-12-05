@@ -4,8 +4,8 @@ import { roundGold, goldScale, goldLimit } from './gold.js?v=skill-growth-2';
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { makeGear, maxHp, maxMp, gearDef } from './character.js?v=enhance-10pct-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
-import { addItem } from './loot.js?v=playtest-bag-equip-1';
-import { currentRank, allowedDungeons } from './dungeon.js?v=guild-points-1';
+import { addItem } from './loot.js?v=gold-enhance-cost-1';
+import { currentRank, allowedDungeons } from './dungeon.js?v=escape-retry-1';
 import { monsterPool } from './encounter.js?v=guild-points-1';
 import { unlockReportedHuntJobs } from './temple.js?v=skill-growth-2';
 
@@ -367,7 +367,7 @@ export function reportQuest(data, game, uid, rng = Math.random) {
   }
   const pts = questRankPoints(data, game, q);
   game.rankPoints = (game.rankPoints ?? 0) + pts;
-  lines.push(`ランクのポイント +${pts}`);
+  lines.push(`名声ポイント +${pts}`);
   lines.push(...unlockReportedHuntJobs(data, game, q));
   if (game.worldJourney) {
     game.worldJourney.completedQuests ??= [];
@@ -381,75 +381,21 @@ export function reportQuest(data, game, uid, rng = Math.random) {
   return lines;
 }
 
-/** ランクの次の段階（上がれるか・何が足りないか） */
-function offeringMaterial(data, game, star) {
-  const reachable = allowedDungeons(data, game).filter(dungeon => dungeon.rank === star);
-  const places = new Set(reachable.map(dungeon => dungeon.id));
-  const candidates = new Set([...data.monsters.values()]
-    .filter(monster => monster.dungeons.some(id => places.has(id)))
-    .flatMap(monster => [monster.materialCommon, monster.materialRare]));
-  return [...candidates].filter(id => id && data.materials.get(id)?.rank === star && (game.storage?.materials?.[id] ?? 0) > 0)
-    .sort((a, b) => Number(data.materials.get(a).kind !== 'common') - Number(data.materials.get(b).kind !== 'common') || a.localeCompare(b))[0] ?? null;
-}
-
-// ★2「崩れた砦」の野盗（通常敵）が落とす素材。後続ランクの個別素材は未決定。
-export const D_PROMOTION_MATERIALS = Object.freeze([{ id: 'fort_bandit_mat', count: 2, dungeonId: 'ruined_fort' }]);
-
-export function promotionMaterialStatus(data, game, rank) {
-  if (!rank?.materialStar) return { ready: true, offered: true, needs: [], selected: [] };
-  const offered = Boolean(game.promotionOfferings?.[rank.id]);
-  if (rank.id === 'D') {
-    const discovered = allowedDungeons(data, game).some(dungeon => dungeon.id === 'ruined_fort'
-      || data.worldRoutes?.nodes.some(node => node.id === dungeon.id && node.pool.includes('fort_bandit')));
-    const needs = D_PROMOTION_MATERIALS.map(row => ({ ...row,
-      name: data.materials.get(row.id)?.name ?? row.id,
-      have: game.storage?.materials?.[row.id] ?? 0 }));
-    return { ready: offered || (discovered && needs.every(row => row.have >= row.count)),
-      offered, needs, selected: offered ? [] : D_PROMOTION_MATERIALS };
-  }
-  const id = offered ? null : offeringMaterial(data, game, rank.materialStar);
-  return { ready: offered || Boolean(id), offered, needs: [],
-    selected: id ? [{ id, count: 1 }] : [] };
-}
-
-/** 受験前に一度だけ納品。失敗や再受験では消費しない。 */
-export function offerPromotionMaterials(data, game, rankId) {
-  const rank = data.ranks.find(row => row.id === rankId);
-  if (!rank || data.ranks[data.ranks.findIndex(row => row.id === game.rank) + 1]?.id !== rankId ||
-      (game.rankPoints ?? 0) < rank.pointsRequired) throw new Error('昇級条件を満たしていません。');
-  const status = promotionMaterialStatus(data, game, rank);
-  if (status.offered) return;
-  if (!status.ready) throw new Error('昇級試験に必要な素材が足りません。');
-  for (const { id, count } of status.selected) {
-    game.storage.materials[id] -= count;
-    if (!game.storage.materials[id]) delete game.storage.materials[id];
-  }
-  game.promotionOfferings ??= {};
-  game.promotionOfferings[rankId] = true;
-}
-
+/** 次のランクに必要なのは累積名声ポイントだけ。旧試験・納品記録は参照しない。 */
 export function nextRankStatus(data, game) {
   const idx = data.ranks.findIndex((r) => r.id === game.rank);
   const next = data.ranks[idx + 1];
   if (!next) return null;
   const needs = [];
-  if ((game.rankPoints ?? 0) < next.pointsRequired) needs.push(`ポイント ${game.rankPoints ?? 0} / ${next.pointsRequired}`);
-  const material = promotionMaterialStatus(data, game, next);
-  if (!material.ready) needs.push(next.id === 'D'
-      ? `砦の野盗の素材：${material.needs.map(row => `${row.name} ${row.have}/${row.count}`).join('・')}`
-    : `★${next.materialStar}のモンスター素材が1個必要`);
-
-  if (next.needsExam && !(game.examsPassed ?? []).includes(next.id)) needs.push('英語試験に合格する');
-  return { next, needs, examOnly: needs.length === 1 && next.needsExam && !(game.examsPassed ?? []).includes(next.id) };
+  if ((game.rankPoints ?? 0) < next.pointsRequired) needs.push(`名声ポイント ${game.rankPoints ?? 0} / ${next.pointsRequired}`);
+  return { next, needs };
 }
 
-/** ポイントがたまっていて試験のいらないランクなら上げる */
+/** 名声が足りるランクまで自動昇格。ポイント・素材は消費せず、施設Lvも変えない。 */
 export function checkRankUp(data, game) {
   const lines = [];
   for (let st = nextRankStatus(data, game); st && st.needs.length === 0; st = nextRankStatus(data, game)) {
-    if (st.next.materialStar) offerPromotionMaterials(data, game, st.next.id);
     game.rank = st.next.id;
-    game.board = []; // 受けていない枠は新しいランクのクエストに入れかえる（町の画面か報告のときに補充）
     lines.push(`冒険者ランクが「${st.next.title}」に上がった！`);
   }
   return lines;

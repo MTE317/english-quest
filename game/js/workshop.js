@@ -1,10 +1,10 @@
-import { genericCraftNeed, essenceWeight } from './essences.js?v=guild-points-1';
+import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { makeGear } from './character.js?v=enhance-10pct-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=crafted-redesign-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=guild-points-1';
-import { currentRank } from './dungeon.js?v=guild-points-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=renown-only-1';
+import { currentRank } from './dungeon.js?v=escape-retry-1';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
 import { describeEffect } from './equipment-effects.js?v=total-test-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
@@ -97,7 +97,7 @@ export function facilityUpgrade(data, game, id) {
   const rank = (game.facilities[id] ?? 1) + 1;
   const row = data.facilityRanks.find((r) => Number(r.rank) === rank);
   if (!row || !data.facilities.some((f) => f.id === id) || rank > facilityMaxRank(data, id)) throw new Error('施設をこれ以上強化できません。');
-  if (rank > currentRank(data, game).facilityCap) throw new Error('ギルドランクによる施設投資の上限です。');
+  if (rank > currentRank(data, game).facilityCap) throw new Error('冒険者ランクによる施設投資の上限です。');
   if (!facilityUnlocks(data, id, rank).length) throw new Error('このLvの解放内容はまだ実装されていません。');
   const cost = Number(row.invest_cost);
   const materialRule = row.materials ? parseMaterialNeed(data, row.materials) : [];
@@ -142,7 +142,7 @@ export function enhance(data, game, gear, rng) {
   const row = data.enhanceRates.find((r) => Number(r.from_level) === gear.enh);
   const cap = Number(capFor(data, game, facilityFor(def))?.enhance_cap ?? 0);
   if (!row || Number(row.to_level) > cap) throw new Error('この工房での強化上限に達しています。');
-  const base = equipmentTier(data, def.star).enhanceBase * 1.8 ** gear.enh;
+  const base = equipmentTier(data, def.star).enhanceBase * Number(data.balance.enhance_cost_growth ?? 1.8) ** gear.enh;
   const stone = stoneRequirement(data, gear.enh);
   if (!stone) throw new Error('これ以上強化できません。');
   pay(game, roundGold(data, goldScale(data) * base * (def.slot === 'weapon' ? 1 : 0.5), 'ceil'), stonePayment(game, stone));

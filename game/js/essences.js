@@ -1,5 +1,4 @@
 // 通常素材の固定対応表と、町での無料変換。既存セーブの在庫は自動変更しない。
-import { promotionMaterialStatus } from './town.js?v=guild-points-1';
 export const essenceStage = star => Math.ceil(Number(star) / 3);
 
 export function installEssenceData(data, config) {
@@ -38,38 +37,15 @@ export function essenceWeight(data, def, material) {
   return data.essences.enchantWeights[Math.min(gap, data.essences.enchantWeights.length - 1)];
 }
 
-// 次の昇格に必要な素材は変換に使わない。
-export function reservedConversionMaterials(data, game) {
-  const stock = game.storage?.materials ?? {}, reserved = {};
-  const reserve = (ids, count) => {
-    for (const id of [...new Set(ids)].sort()) {
-      const take = Math.min(count, Math.max(0, (stock[id] ?? 0) - (reserved[id] ?? 0)));
-      if (take > 0) reserved[id] = (reserved[id] ?? 0) + take;
-      count -= take;
-      if (count <= 0) break;
-    }
-  };
-  const next = data.ranks?.[data.ranks.findIndex(r => r.id === game.rank) + 1];
-  if (next?.materialStar && !game.promotionOfferings?.[next.id]) {
-    const exact = data.essences?.promotionReserve?.[next.id];
-    if (exact) for (const [id, count] of Object.entries(exact)) reserve([id], count);
-    else for (const row of promotionMaterialStatus(data, game, next).selected) reserve([row.id], row.count);
-  }
-  return reserved;
-}
-
-export function conversionPreview(data, game, { keepRequired = true } = {}) {
+export function conversionPreview(data, game) {
   if (!data.essences) return [];
-  const reserved = keepRequired ? reservedConversionMaterials(data, game) : {};
   const groups = new Map();
   for (const [id, count] of Object.entries(game.storage?.materials ?? {}).sort(([a], [b]) => a.localeCompare(b))) {
     const target = data.essences.conversions[id];
     if (!target || !Number.isSafeInteger(count) || count <= 0) continue;
     const group = groups.get(target) ?? { id: target, name: data.materials.get(target).name, total: 0, reserved: 0, sources: [] };
-    const kept = reserved[id] ?? 0;
-    group.total += count - kept;
-    group.reserved += kept;
-    group.sources.push({ id, name: data.materials.get(id).name, count, available: count - kept, reserved: kept });
+    group.total += count;
+    group.sources.push({ id, name: data.materials.get(id).name, count, available: count, reserved: 0 });
     groups.set(target, group);
   }
   return [...groups.values()].map(group => ({ ...group,
@@ -79,9 +55,9 @@ export function conversionPreview(data, game, { keepRequired = true } = {}) {
   })).sort((a, b) => a.id.localeCompare(b.id));
 }
 
-export function convertMaterials(data, game, { essenceId = null, count = null, keepRequired = true } = {}) {
+export function convertMaterials(data, game, { essenceId = null, count = null } = {}) {
   if (count !== null && (!Number.isSafeInteger(count) || count < 1 || !essenceId)) throw new Error('変換個数が不正です。');
-  const groups = conversionPreview(data, game, { keepRequired }).filter(g => !essenceId || g.id === essenceId);
+  const groups = conversionPreview(data, game).filter(g => !essenceId || g.id === essenceId);
   if (essenceId && (!groups.length || (count !== null && count > groups[0].output))) throw new Error('変換できる通常素材が足りません。');
   const plan = groups.filter(g => g.output > 0).map(g => ({ ...g, amount: count ?? g.output }));
   if (!plan.length) throw new Error('変換できる通常素材が足りません。');

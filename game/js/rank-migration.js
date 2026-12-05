@@ -33,12 +33,8 @@ export function migrateRankFacilities(data, game) {
     game.facilities.workshop = Math.max(game.facilities.workshop ?? 1,
       ...previousWorkshop.map(id => game.facilities[id] ?? 1));
     game.facilities.alchemy = Math.max(game.facilities.alchemy ?? 1, game.facilities.item_shop ?? 1);
-    game.examsPassed ??= [];
-    for (const exam of data.ranks.filter(row => row.needsExam && row.pointsRequired <= rank.pointsRequired)) {
-      if (!game.examsPassed.includes(exam.id)) game.examsPassed.push(exam.id);
-    }
     game.notices ??= [];
-    game.notices.push(`ギルドランクを${rank.title}に移行しました。施設の投資Lvと獲得済みの特典を引き継ぎました。`);
+    game.notices.push(`冒険者ランクを${rank.title}に移行しました。施設の投資Lvと獲得済みの特典を引き継ぎました。`);
   }
   for (const key of ['weapon_workshop','armor_workshop','accessory_workshop']) delete game.facilities[key];
   // 旧Lv12は新Lv11に統合。Lv11で★11と★12の両方を扱う。

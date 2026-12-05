@@ -6,6 +6,8 @@ import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { LearningStore } from '../storage.js?v=total-test-1';
 import { loadGameData } from '../gamedata.js?v=guild-points-1';
 import { gainXp, makeGear, partyCanAct } from '../character.js?v=enhance-10pct-1';
+import { loadGameData } from '../gamedata.js?v=renown-only-1';
+import { gainXp, makeGear, partyCanAct } from '../character.js?v=playtest-bag-equip-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 const view = document.getElementById('view');

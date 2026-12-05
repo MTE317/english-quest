@@ -95,3 +95,25 @@ test('ワールドの賞金首は地点ごとの候補から出て、誘い香�
   const empty = data.worldRoutes.nodes.find(n => ![...data.monsters.values()].some(m => m.role === 'bounty' && m.dungeons.includes(n.id)));
   if (empty) assert.equal(planWorldBounty(data, g, empty, () => 0), null);
 });
+
+test('遠征の勝利で旧試験ランクDまで自動昇格し、素材を消費しない', async () => {
+  const { MemoryStorage } = await import('./helpers.js');
+  const { GameSession } = await import('../js/save.js');
+  const { startRun, startNextBattle, afterBattle } = await import('../js/dungeon.js');
+  const { nextRankStatus } = await import('../js/town.js');
+  const s = new GameSession({ storage: new MemoryStorage() });
+  s.startNew(createNewGame(data, specs));
+  const ePlus = data.ranks.find(r => r.id === 'E+');
+  const dRank = data.ranks.find(r => r.id === 'D');
+  s.update(g => { g.rankPoints = dRank.pointsRequired + 10; g.storage.materials = { slime_mat: 3, fort_bandit_mat: 99 }; });
+  startRun(data, s, { dungeonId: 'world_a', stoneId: '00', quizState: null, seed: 3 });
+  if (!s.run.battle) startNextBattle(data, s);
+  const b = s.run.battle; b.result = 'win'; for (const e of b.enemies) e.hp = 0;
+  afterBattle(data, s, () => {});
+  assert.equal(s.game.rank, dRank.id);
+  assert.ok(s.run.rankUps.some(line => line.includes(ePlus.title)));
+  assert.equal(s.game.storage.materials.slime_mat, 3, '試験のないランクは素材を納品しない');
+  assert.equal(nextRankStatus(data, s.game).next.id, 'D+');
+  assert.equal(s.game.storage.materials.fort_bandit_mat, 99);
+  assert.match(nextRankStatus(data, s.game).needs[0], /名声ポイント/);
+});

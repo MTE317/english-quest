@@ -22,24 +22,6 @@ test('依頼ポイントは★と種別に従い、ランクが上がっても�
   assert.equal(questRankPoints(data, game, q), 30);
 });
 
-test('昇格には累積ポイントと訪問可能な★のモンスター素材が要る', () => {
-  const game = fresh();
-  game.rankPoints = 200;
-  assert.ok(nextRankStatus(data, game).needs.some(text => text.includes('素材')));
-  game.storage.materials.slime_mat = 1;
-  assert.equal(checkRankUp(data, game).length, 1);
-  assert.equal(game.rank, 'E+');
-  assert.equal(game.storage.materials.slime_mat, undefined);
-  game.rankPoints = 1200;
-  game.storage.materials.fort_bandit_mat = 2;
-  assert.equal(checkRankUp(data, game).length, 0);
-  game.worldJourney.seen.push('C');
-  assert.ok(nextRankStatus(data, game).needs.some(text => text.includes('試験')));
-  game.examsPassed.push('D');
-  assert.equal(checkRankUp(data, game).length, 1);
-  assert.equal(game.rank, 'D');
-});
-
 test('施設Lv上限はランクで決まり、装備店と工房と調合は別投資', () => {
   const game = fresh();
   game.gold = 100000;
@@ -76,7 +58,7 @@ test('旧セーブのランク・累積点・工房投資と合格済みの試�
   assert.equal(game.facilities.equipment_shop, 4);
   assert.equal(game.facilities.alchemy, 2);
   assert.equal(game.facilities.inn, 3);
-  assert.ok(game.examsPassed.includes('C'));
+  assert.deepEqual(game.examsPassed, ['R04'], '旧合格記録は参照も変更もしない');
   const snapshot = structuredClone(game.facilities);
   normalizeGame(data, game);
   assert.deepEqual(game.facilities, snapshot);

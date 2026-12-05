@@ -1,6 +1,6 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=guild-points-1';
+import { loadGameData } from '../gamedata.js?v=renown-only-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=guild-points-1';
 import {
@@ -306,6 +306,13 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
   render(view,
     memberNavigation(index, tab),
     tab === 'equipment' ? [
+    el('button', { type: 'button', class: 'primary', disabled: session.inDungeon,
+      onclick: () => {
+        session.update(game => equipRecommended(data, game, game.party[index]));
+        showMember(index, 'equipment', null, { scroll: false });
+      },
+    }, 'おまかせ装備'),
+      el('p', { class: 'small muted' }, '適性・役割・セット中のスキルを考慮して選びます。固定した枠は変更しません。'),
     el('h2', {}, '装備'),
     el('ul', { class: 'equipment-slots' },
       SLOTS.map((slot) => {
@@ -332,13 +339,6 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
                 } }), 'おすすめ変更の対象外'));
       })),
     equipmentPanel,
-      el('p', { class: 'small muted' }, '適性・役割・セット中のスキルを考慮して選びます。固定した枠は変更しません。'),
-    el('button', { type: 'button', class: 'primary', disabled: session.inDungeon,
-      onclick: () => {
-        session.update(game => equipRecommended(data, game, game.party[index]));
-        showMember(index, 'equipment', null, { scroll: false });
-      },
-    }, 'おまかせ装備'),
     ] : [
       el('h2', {}, '能力'),
       el('p', { class: 'muted small' }, m.lv < cap ? `次のレベルまで ${xpToNext(data, m.lv) - m.xp}` : '最大レベル'),

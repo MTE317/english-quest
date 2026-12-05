@@ -432,7 +432,10 @@ test('最奥のボス報酬は周回ごとに出る。逃走・途中帰還は�
       assert.ok(result.loot.gold > 0 && result.loot.gear.length > 0 && result.loot.materials.length > 0);
     }
     assert.equal(session.game.cleared.mossy_cave ?? 0, Math.max(0, i - 1));
-    returnToTown(data, session);
+    if (i === 0) {
+      session.game.items.return_feather = 1;
+      returnToTown(data, session, 'return_feather');
+    } else returnToTown(data, session);
     assert.equal(session.game.cleared.mossy_cave ?? 0, i);
   }
 });
@@ -505,11 +508,17 @@ test('周回の箱と採集は再発生し、拾った物はそのまま持ち�
     session.game.items.return_feather = 1;
     startRun(local, session, expedition);
     finishWithoutTurns(local, session, 'fled');
+    assert.equal(session.run.floor, 1);
+    assert.deepEqual(session.run.explorationNotices, []);
+    assert.equal(session.run.backpack.gear.length, 0);
+    assert.deepEqual(session.run.backpack.materials, {});
+    finishWithoutTurns(local, session);
     assert.notEqual(session.run.state, 'loot');
     assert.deepEqual(session.run.explorationNotices.map(({ type }) => type), ['chest', 'gather']);
     assert.equal(session.run.pendingLoot.length, 0);
-    assert.equal(session.run.backpack.gear.length, 1);
-    const [[id, count]] = Object.entries(session.run.backpack.materials);
+    const chestGear = session.run.explorationNotices[0].gear[0];
+    assert.ok(session.run.backpack.gear.some(gear => gear.uid === chestGear.uid));
+    const [{ id, count }] = session.run.explorationNotices[1].materials;
     assert.equal(count, 1);
     session = new GameSession({ storage });
     returnToTown(local, session, 'return_feather');
@@ -557,6 +566,10 @@ test('休憩は生存者だけを部分回復し、上限を超えない', () =>
   survivor.hp = 1;
   survivor.mp = 0;
   finishWithoutTurns(local, session, 'fled');
+  assert.deepEqual(session.run.explorationNotices, []);
+  assert.equal(survivor.hp, 1);
+  assert.equal(survivor.mp, 0);
+  finishWithoutTurns(local, session);
   const [notice] = session.run.explorationNotices;
   assert.equal(notice.type, 'rest');
   assert.equal(session.game.party[0].hp, 0);

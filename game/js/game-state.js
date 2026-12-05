@@ -9,7 +9,7 @@ import { recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { retireLegacyQuestChains } from './retired-quests.js?v=skill-growth-2';
 import { ensureGuildRecords } from './guild-points.js?v=guild-points-1';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
-import { migrateRankFacilities } from './rank-migration.js?v=facilities-11-1';
+import { migrateRankFacilities } from './rank-migration.js?v=renown-only-1';
 import { STONE_STAGES, STONE_FRAGMENT_BY_RARITY, stoneFragmentId } from './workshop-materials.js?v=total-test-1';
 
 export const PARTY_SIZE = 6;
@@ -80,7 +80,7 @@ function retireGuildQuests(data, game) {
   for (const key of ['specialQuest', 'questBoardByArea', 'questBoardUsed', 'questBoardArea', 'explorationStories']) delete game[key];
   if (active) {
     game.notices ??= [];
-    game.notices.push(`ギルドの依頼は終了しました。受けていた依頼${active}件を取り消し${refund > 0 ? `、預かっていた保証金 ${refund} G を返しました` : 'ました'}。ギルドポイントは、遠征での初踏破・図鑑の完成・ボスと賞金首の討伐で入ります。`);
+    game.notices.push(`ギルドの依頼は終了しました。受けていた依頼${active}件を取り消し${refund > 0 ? `、預かっていた保証金 ${refund} G を返しました` : 'ました'}。名声ポイントは、遠征での初踏破・図鑑の完成・ボスと賞金首の討伐で入ります。`);
   }
   ensureGuildRecords(data, game);
   game.questRetirementVersion = 1;

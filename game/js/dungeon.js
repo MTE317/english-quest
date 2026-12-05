@@ -15,6 +15,9 @@ import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './g
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=playtest-bag-equip-1';
 import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=enhance-10pct-1';
 import { advanceDays, calendarOf } from './town.js?v=guild-points-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=gold-enhance-cost-1';
+import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=playtest-bag-equip-1';
+import { advanceDays, calendarOf, checkRankUp } from './town.js?v=renown-only-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { memberMods } from './growth.js?v=playtest-bag-equip-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=guild-points-1';
@@ -126,6 +129,7 @@ function enterWorldNode(data, game, run, node) {
   run.worldVisit = (run.worldVisit ?? 0) + 1;
   delete run.bounty;
   delete run.warpShardGained;
+  delete run.bossEncounter;
   // 賞金首は地点ごとに抽選する（おびき寄せ香は遠征全体に効く）。
   const bounty = planWorldBounty(data, game, node, seededRng(run), { lure: Boolean(run.bountyLure) });
   if (bounty) run.bounty = bounty;
@@ -230,11 +234,21 @@ export function startNextBattle(data, session) {
   const bounty = run.bounty?.floor === run.floor && run.bounty?.battle === run.battleIndex ? run.bounty.monsterId : null;
   const season = calendarOf(data, session.game.day).season?.id;
   const maxElites = Math.max(0, (data.monsterElites?.maxPerExpedition ?? data.balance.dungeon?.elite_max_per_run ?? Infinity) - (run.elitesSeen ?? 0));
-  const enemies = makeEncounter(data, run.dungeonId, run.floor, rng, {
+  const saved = run.bossEncounter;
+  const retryBoss = saved?.dungeonId === run.dungeonId && saved.floor === run.floor
+    && saved.battleIndex === run.battleIndex;
+  const enemies = retryBoss ? structuredClone(saved.enemies) : makeEncounter(data, run.dungeonId, run.floor, rng, {
     boss: isBossBattle(data, run), season, bountyId: bounty, elites: true, maxElites,
     quests: session.game.quests ?? [], rowOverride: runFloorRow(data, run),
   });
-  run.elitesSeen = (run.elitesSeen ?? 0) + enemies.filter((enemy) => enemy.eliteId).length;
+  if (!retryBoss) {
+    run.elitesSeen = (run.elitesSeen ?? 0) + enemies.filter((enemy) => enemy.eliteId).length;
+    // 戦闘開始時の効果を適用する前に保存し、中ボス・ボスと取り巻きを初期状態で再戦する。
+    if (enemies.some(enemy => enemy.boss && !enemy.bounty)) {
+      run.bossEncounter = { dungeonId: run.dungeonId, floor: run.floor, battleIndex: run.battleIndex,
+        enemies: structuredClone(enemies) };
+    } else delete run.bossEncounter;
+  }
   const battle = createBattle(data, session.game, { enemies, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0 });
   battle.incense = Object.values(run.incense ?? {}).filter((x) => x.battles > 0).map((x) => ({ ...x }));
   battle.incenseBuffs = incenseBuffs(run);
@@ -335,9 +349,10 @@ export function afterBattle(data, session, updateTown) {
   session.endBattle((g, run) => {
     spendIncense(run);
     run.guildPoints = [];
+    run.rankUps = [];
     if (b.result === 'win') {
       recordMonsterDefeats(g, b.enemies);
-      if (run.worldVersion) awardBattleGuildPoints(data, g, run, b.enemies);
+      if (run.worldVersion) { awardBattleGuildPoints(data, g, run, b.enemies); run.rankUps = checkRankUp(data, g); }
       const r = battleRewards(data, g, b, { dungeonId: run.training || (run.dungeonId === 'howling_canyon' && !run.canyonRouteVersion) ? undefined : run.dungeonId });
       const practice = b.learningRewards;
       if (practice?.answers) {
@@ -370,16 +385,14 @@ export function afterBattle(data, session, updateTown) {
         run.bossDefeated = true;
       }
     }
-    if (b.result === 'fled' && run.introRouteVersion === 1 && run.floor === runFloorCount(data, run)
-      && !b.enemies.some(enemy => enemy.boss && !enemy.bounty)) {
-      // ボスのいない最終戦も勝利が踏破条件。逃走時は同じ階へ戻す。
+    if (b.result === 'fled') {
+      // 逃走では階・戦闘番号を進めない。通常敵は次の開始時に再抽選し、ボスは保存した編成で再戦。
       run.state = 'ready';
       run.cleared = false;
-    } else if (b.result === 'fled' && b.enemies.some((enemy) => enemy.boss && !enemy.bounty)) {
-      // ボスを倒さず逃げた場合は、帰還するか同じボスへ再挑戦する。踏破扱いにはしない。
-      run.state = run.worldVersion ? 'ready' : 'return_point';
-      run.cleared = false;
-    } else advance(data, g, run);
+    } else {
+      delete run.bossEncounter;
+      advance(data, g, run);
+    }
     if (run.cleared) delete run.bounty;
   });
   return { result: b.result, growth, loot };
@@ -397,6 +410,7 @@ function advance(data, game, run) {
         revealWorldExits(data, game, run);
         if (gainWarpShard(data, game, run)) run.warpShardGained = worldNode(data, run.dungeonId).key;
         awardFirstClear(data, game, run, worldNode(data, run.dungeonId));
+        run.rankUps = [...(run.rankUps ?? []), ...checkRankUp(data, game)];
       }
     } else {
       if (!run.worldVersion) resolveExploration(data, game, run, row.floor, calendarOf(data, game.day).season?.id, seededRng, receiveLoot);
