@@ -23,7 +23,9 @@ const cases = [
 ];
 const accuracies = [.65,.8,.95];
 const mode = process.env.EQ_ROUTE_MODE ?? 'direct';
-assert.ok(['direct','resupply','retry'].includes(mode), mode);
+assert.ok(['direct','resupply','retry','rebuild'].includes(mode), mode);
+const hasRetry = mode === 'retry' || mode === 'rebuild';
+const maxRecoveryTrips = 3;
 const count = Number(process.env.EQ_SAMPLES ?? '24');
 assert.ok(Number.isInteger(count) && count > 0);
 const firstSeed = 172903, seedStep = 7919;
@@ -132,10 +134,7 @@ function simulate(route, season, accuracy, seed) {
   let retry = null;
   const town = { gold:0,visits:0,restocked:{} };
   const steps = route.steps;
-  for (let index=0; index<steps.length; index++) {
-    const [key,direction] = steps[index];
-    const node = worldNode(data,key);
-    assert.equal(session.run.dungeonId, node.id);
+  const playNode = (key, answerRng = answer) => {
     let questions = 0, fights = 0, lastResult;
     while (session.run?.state === 'ready') {
       if (session.run.battlesDone) prepareNextBattle(data,session.game);
@@ -146,7 +145,7 @@ function simulate(route, season, accuracy, seed) {
         if (++iterations > 1500) throw new Error('action cap: '+JSON.stringify({ seed, route:route.id, key, season, accuracy }));
         if (!prepareQuizAction(data,session.game,b)) continue;
         setPending(b,chooseAction(data,session.game,b),{wordId:'synthetic',reason:'neutral'});
-        resolvePending(data,session.game,b,answer() < accuracy);
+        resolvePending(data,session.game,b,answerRng() < accuracy);
         questions++; session.run.quiz.asked++;
       }
       fights++;
@@ -160,19 +159,44 @@ function simulate(route, season, accuracy, seed) {
       }
     }
     const won = session.run?.state === 'cleared';
-    stages.push({ key, questions, fights, won, wiped: lastResult?.wiped ?? false,
+    return { key, questions, fights, won, wiped: lastResult?.wiped ?? false,
       hp: round(partyRatio(session.game,'hp')), mp: round(partyRatio(session.game,'mp')),
       alive: session.game.party.filter(m => partyCanAct({party:[m]})).length,
-    });
+    };
+  };
+  for (let index=0; index<steps.length; index++) {
+    const [key,direction] = steps[index];
+    const node = worldNode(data,key);
+    assert.equal(session.run.dungeonId, node.id);
+    const stage = playNode(key);
+    const { won, fights } = stage;
+    stages.push(stage);
     if (!won) {
-      if (mode === 'retry' && !attemptedRetry && index===steps.length-1 && !session.run) {
+      if (hasRetry && !attemptedRetry && index===steps.length-1 && !session.run) {
         attemptedRetry = true;
         const before = readiness(session.game);
         const costs = restInTown(session.game,town);
-        const after = readiness(session.game);
+        const firstRest = readiness(session.game);
+        const recoveryTrips = [];
+        let after = firstRest;
+        if (mode === 'rebuild' && node.id === 'region1_g') {
+          // 基礎戦力が戻るまで、手前の草原を最大3周。峠用の正誤乱数は消費しない。
+          for (let i = 0; i < maxRecoveryTrips && after.able > 0 && (after.able < 6 || after.hp < .85); i++) {
+            const tripSeed = (seed ^ Math.imul(i+1, 0x1e35a7bd)) >>> 0;
+            startRun(data,session,{ dungeonId:'region1_a',stoneId:'00',quizState:{asked:0},seed:tripSeed });
+            const trip = playNode('A',rngFor(tripSeed ^ 0x275ead3f));
+            if (trip.won) returnToTown(data,session);
+            const goldAfterTrip = session.game.gold;
+            const recoveryCosts = restInTown(session.game,town);
+            recoveryTrips.push({ ...trip, goldBefore:after.gold, goldAfterTrip, costs:recoveryCosts });
+            after = readiness(session.game);
+            if (!trip.won) break;
+          }
+        }
         const canEnter = worldEntries(data,session.game).some(n=>n.id===node.id);
-        retry = { before, costs, after, lossFight:fights, started:after.able > 0 && canEnter,
-          blocked: after.able === 0 ? 'no-member-able' : canEnter ? null : 'entrance-unavailable' };
+        const ready = mode !== 'rebuild' || node.id !== 'region1_g' || (after.able === 6 && after.hp >= .85);
+        retry = { before, costs, firstRest, after, recoveryTrips, lossFight:fights, started:after.able > 0 && canEnter && ready,
+          blocked: after.able === 0 ? 'no-member-able' : !canEnter ? 'entrance-unavailable' : ready ? null : 'party-not-ready' };
         if (!retry.started) break;
         startRun(data,session,{ dungeonId:node.id,stoneId:'00',quizState:{asked:0},seed:seed^0x08b62e58 });
         index--;
@@ -226,13 +250,13 @@ const byRetry = [];
 for (const route of cases) for (const accuracy of accuracies) {
   const r = runs.filter(r=>r.route===route.id && r.accuracy===accuracy);
   const wins = r.filter(r=>r.cleared);
-  if (mode === 'retry') {
+  if (hasRetry) {
     const attempted = r.filter(x=>x.retry);
     const started = attempted.filter(x=>x.retry.started);
     const blocked = attempted.filter(x=>!x.retry.started);
     byRetry.push({ route:route.id, accuracy, eligible:attempted.length, started:started.length,
       won:started.filter(x=>x.cleared).length,
-      blocked:Object.fromEntries(['no-member-able','entrance-unavailable'].map(k=>[k,blocked.filter(x=>x.retry.blocked===k).length])),
+      blocked:Object.fromEntries(['no-member-able','entrance-unavailable',...(mode === 'rebuild' ? ['party-not-ready'] : [])].map(k=>[k,blocked.filter(x=>x.retry.blocked===k).length])),
       medianFirstLossFight:median(attempted.map(x=>x.retry.lossFight)),
       medianGoldBefore:median(attempted.map(x=>x.retry.before.gold)),
       medianGoldAfter:median(attempted.map(x=>x.retry.after.gold)),
@@ -245,6 +269,14 @@ for (const route of cases) for (const accuracy of accuracies) {
       medianHpOnRetry:median(started.map(x=>x.retry.after.hp)),
       medianMpOnRetry:median(started.map(x=>x.retry.after.mp)),
       medianRetryLossFight:median(started.filter(x=>!x.cleared).map(x=>x.stages.at(-1).fights)),
+      ...(mode === 'rebuild' && route.goal ? {
+        recoveryApplicants:attempted.filter(x=>x.retry.recoveryTrips.length).length,
+        recoveryWipes:attempted.filter(x=>x.retry.recoveryTrips.some(y=>y.wiped)).length,
+        fullyReady:attempted.filter(x=>x.retry.after.able===6 && x.retry.after.hp>=.85).length,
+        medianRecoveryTrips:median(attempted.map(x=>x.retry.recoveryTrips.length)),
+        medianExtraQuestions:median(attempted.map(x=>sum(x.retry.recoveryTrips,'questions'))),
+        medianAbleAfterRecovery:median(attempted.map(x=>x.retry.after.able)),
+      } : {}),
     });
   }
   byRoute.push({ route:route.id,accuracy,runs:r.length,clears:wins.length,
@@ -267,9 +299,9 @@ for (const route of cases) for (const accuracy of accuracies) {
 const fixture = preparedNewGame();
 const meta = { mode, fingerprint, sourceUnchanged:sourceFingerprint()===fingerprint, count, accuracies, firstSeed, seedStep,
   fixture:{goldAfterPreparation:fixture.game.gold, items:itemCounts(fixture.game), purchases:fixture.purchases,
-    party:fixture.game.party.map(m=>({job:m.job,skills:m.learned,equipment:Object.fromEntries(Object.entries(m.equip).filter(([,g])=>g).map(([slot,g])=>[slot,g.id]))}))}, byRoute, byStage, ...(mode === 'retry' ? { byRetry } : {}), totalRuns:runs.length,
+    party:fixture.game.party.map(m=>({job:m.job,skills:m.learned,equipment:Object.fromEntries(Object.entries(m.equip).filter(([,g])=>g).map(([slot,g])=>[slot,g.id]))}))}, byRoute, byStage, ...(hasRetry ? { byRetry } : {}), totalRuns:runs.length,
   reloaded:runs.filter(r=>r.reloaded).length };
-const report = process.env.EQ_RETRY_SUMMARY === '1' && mode === 'retry'
+const report = process.env.EQ_RETRY_SUMMARY === '1' && hasRetry
   ? Object.fromEntries(['mode','fingerprint','sourceUnchanged','count','accuracies','firstSeed','seedStep',
     'totalRuns','reloaded','byRetry'].map(k => [k,meta[k]]))
   : meta;

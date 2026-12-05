@@ -72,3 +72,20 @@
 ```sh
 EQ_ROUTE_MODE=retry EQ_SAMPLES=8 EQ_RETRY_SUMMARY=1 EQ_RESULT=./results-retry-readiness.json node game/verification/world-region1/measure.mjs
 ```
+
+### 峠で全滅したあと、草原で立て直す場合
+
+同じ条件で、最初の蘇生・補給後にすぐ峠へ戻らず、川沿いの草原を最大3回攻略する方策を比較した。各回で町に戻り獲得Gを蘇生・治療・宿泊・道具に充て、獲得APと拾った装備も再投資する。行動可能6人かつ全員の平均HP85％以上に戻ったときだけ峠に再入場する。草原で全滅したら打ち切り。85％・3回は、この検証だけの判定条件で、ゲーム内の制約ではない。
+
+| 正答率80％で峠に敗れた経路 | 草原攻略に戻れた数 | 草原で再全滅 | 最大3周で6人・HP条件に復旧 | 草原で増えた問数（中央値） |
+| --- | ---: | ---: | ---: | ---: |
+| 井戸経由 | 4/4 | 0/4 | 0/4 | 68 |
+| 小道経由 | 8/8 | 3/8 | 0/8 | 65.5 |
+
+この方策では**初期地点に戻れるだけでは、峠の全滅からすぐ立て直せなかった**。全滅する前に町へ戻って補給する検証とは状況が異なる。別の稼ぎ先、町の別の資金源、草原4回以上の周回までは測っていない。現時点では、少数の失敗例から単価や仕様の変更を決めない。
+
+[測定結果](results-rebuild-after-wipe.json)の再生成：
+
+```sh
+EQ_ROUTE_MODE=rebuild EQ_SAMPLES=8 EQ_RETRY_SUMMARY=1 EQ_RESULT=./results-rebuild-after-wipe.json node game/verification/world-region1/measure.mjs
+```
