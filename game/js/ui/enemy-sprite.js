@@ -1,6 +1,6 @@
 import { el } from '../dom.js?v=skill-growth-2';
 
-// 草原・井戸・小道・旧道の通常敵。対象外・素材のない敵は今までの絵文字表示を保つ。
+// 草原・井戸・小道・旧道・墓地の通常敵。対象外・素材のない敵は今までの絵文字表示を保つ。
 const sprites = new Map([
   ['slime', new URL('../../assets/enemies/slime.png?v=style-b-1', import.meta.url).href],
   ['nut_squirrel', new URL('../../assets/enemies/nut_squirrel.png?v=style-b-1', import.meta.url).href],
@@ -16,12 +16,21 @@ const sprites = new Map([
   ['wolf_pup', new URL('../../assets/enemies/wolf_pup.png', import.meta.url).href],
   ['goblin', new URL('../../assets/enemies/goblin.png', import.meta.url).href],
   ['m01_002', new URL('../../assets/enemies/m01_002.png', import.meta.url).href],
+  ['skeleton', new URL('../../assets/enemies/skeleton.png', import.meta.url).href],
+  ['fort_bandit', new URL('../../assets/enemies/fort_bandit.png', import.meta.url).href],
+  ['poison_spider', new URL('../../assets/enemies/poison_spider.png', import.meta.url).href],
+  ['wandering_armor', new URL('../../assets/enemies/wandering_armor.png', import.meta.url).href],
+  ['fire_lizard', new URL('../../assets/enemies/fire_lizard.png', import.meta.url).href],
+  ['dark_crow', new URL('../../assets/enemies/dark_crow.png', import.meta.url).href],
+  ['ice_ghost', new URL('../../assets/enemies/ice_ghost.png', import.meta.url).href],
+  ['bog_zombie', new URL('../../assets/enemies/bog_zombie.png', import.meta.url).href],
 ]);
 const byDungeon = new Map([
   ['region1_a', new Set(['slime', 'nut_squirrel', 'pollen_bug', 'snow_hare'])],
   ['region1_b', new Set(['slime', 'cave_rat', 'cave_bat', 'm01_001'])],
   ['region1_c', new Set(['slime', 'nut_squirrel', 'poison_cap', 'prank_pixie', 'mushroom_soldier', 'glowmoss_sprite'])],
   ['region1_d', new Set(['wolf_pup', 'goblin', 'm01_002', 'cave_rat'])],
+  ['region1_e', new Set(['skeleton', 'fort_bandit', 'poison_spider', 'wandering_armor', 'fire_lizard', 'dark_crow', 'ice_ghost', 'bog_zombie'])],
 ]);
 
 export function enemySpriteUrl(dungeonId, monsterId) {
