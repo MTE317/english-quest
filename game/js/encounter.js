@@ -123,10 +123,13 @@ export function makeEncounter(data, dungeonId, floor, rng, {
   const row = rowOverride ?? floorRow(data, dungeonId, floor);
   const world = data.worldRoutes?.nodes.find(node => node.id === dungeonId);
   if (world) {
-    const count = boss ? 1 : world.counts[0] + Math.floor(rng() * (world.counts[1] - world.counts[0] + 1));
-    const choices = encounterWeights(data,dungeonId,season);
+    const profile = row.worldEncounter ?? world;
+    const count = boss ? 1 : profile.counts[0] + Math.floor(rng() * (profile.counts[1] - profile.counts[0] + 1));
+    const choices = encounterWeights(data,dungeonId,season).filter(choice => profile.pool.includes(choice.monster.id))
+      .map(choice => ({ ...choice, weight: (profile.weights?.[choice.monster.id] ?? 1)
+        * (choice.monster.season === season ? data.worldRoutes.seasonalWeightMultiplier ?? 1 : 1) }));
     if (!boss && !choices.length) throw new Error(`${dungeonId} に今の季節に出るモンスターがいない`);
-    const solo = new Set(world.soloMonsters ?? []);
+    const solo = new Set(profile.soloMonsters ?? []);
     const healer = id => data.monsters.get(id).skillProfile?.skills.some(s => s.kind === 'heal');
     const ids = [];
     if (boss) ids.push(world.bossId);

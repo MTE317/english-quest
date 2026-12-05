@@ -13,6 +13,7 @@ const FILES = {
   balance: 'balance.json',
   essences: 'essences.json',
   worldRoutes: 'world_routes.json',
+  worldRegion1: 'world_region1.json',
   basicJobRules: 'basic_job_rules.json',
   skillMigration: 'skill_migration.json',
   jobs: 'jobs.csv',
@@ -143,7 +144,7 @@ export function buildGameData(raw) {
   }
   const aptTable = (rows) => new Map(rows.map((r) => [r.job_id, r]));
 
-  return installEssenceData(installMonsterSkills(installMonsterStats(installWorldData(denominateGoldData({
+  return installEssenceData(installMonsterSkills(installMonsterStats(installWorldMaps(denominateGoldData({
     balance: raw.balance,
     basicJobRules: raw.basicJobRules ?? {},
     skillMigration: raw.skillMigration ?? {},
@@ -173,7 +174,7 @@ export function buildGameData(raw) {
     facilityEffects: raw.facilityEffects ?? [],
     kokuinSlots: raw.kokuinSlots ?? [],
     ...buildBattleData(raw),
-  }), raw.worldRoutes), raw.monsterStats, raw.monsterElites), raw.monsterSkills), raw.essences);
+  }), raw.worldRoutes, raw.worldRegion1), raw.monsterStats, raw.monsterElites), raw.monsterSkills), raw.essences);
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
@@ -323,6 +324,16 @@ function buildBattleData(raw) {
     dungeons: byId(dungeons),
     dungeonFloors: floors,
   };
+}
+
+/** 両方のダンジョン定義を登録し、旧遠征の再開時だけ旧接続を参照できるようにする。 */
+function installWorldMaps(data, current, redesigned) {
+  installWorldData(data, current);
+  if (redesigned) {
+    data.legacyWorldRoutes = data.worldRoutes;
+    installWorldData(data, redesigned);
+  }
+  return data;
 }
 
 let cached = null;

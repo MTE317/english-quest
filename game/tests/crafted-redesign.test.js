@@ -22,9 +22,9 @@ test('★1は全30種類を1件ずつ、★2〜3は各種類1〜3件、候補は
  for(const r of first){const count=early.filter(x=>type(x)===type(r)&&Number(x.workshop_rank)>1).length;assert.ok(count>=1&&count<=3,type(r));}
  for(const r of early)assert.equal(Object.keys(uniqueCandidates(data,data.equipment.get(r.id))).length,4,r.id);
 });
-test('序盤の直接素材は現ワールドで入手でき、★1は通年の通常敵に限定する',()=>{
- const active=new Set(data.worldRoutes.nodes.flatMap(n=>[...n.pool,n.bossId]));
- for(const r of early)for(const {id} of parseAmounts(r.materials)){
+function checkEarlyMaterials(routes, recipes) {
+ const active=new Set(routes.nodes.flatMap(n=>[...n.pool,n.bossId]));
+ for(const r of recipes)for(const {id} of parseAmounts(r.materials)){
   const m=data.materials.get(id);assert.ok(m,id);
   if(m.kind==='essence'){
    const sources=Object.entries(data.essences.conversions).filter(([,e])=>e===id).map(([id])=>data.monsters.get(data.materials.get(id).sourceMonster)).filter(m=>active.has(m.id));
@@ -34,6 +34,12 @@ test('序盤の直接素材は現ワールドで入手でき、★1は通年の�
    if(r.workshop_rank==='1'){assert.equal(monster.season,'all',id);assert.equal(monster.role,'normal',id);}
   }
  }
+}
+test('初期地域で★1〜2の製作素材を入手でき、★1は通年の通常敵に限定する', () => {
+ checkEarlyMaterials(data.worldRoutes, early.filter(r => Number(r.workshop_rank) <= 2));
+});
+test('旧地図では従来どおり★1〜3の製作素材を入手できる', () => {
+ checkEarlyMaterials(data.legacyWorldRoutes, early);
 });
 test('全段階で直接使用はレア・季節限定レア・ボス通常だけ。属性武器は同属性のエッセンスを要求',()=>{
  for(const r of data.recipes){
