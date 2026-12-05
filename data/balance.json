@@ -5,6 +5,19 @@
     "minimum_step": 10,
     "significant_digits": 3
   },
+  "guild_habitat": {
+    "fees": {
+      "map1_grassland": 100,
+      "map1_well": 150,
+      "map1_woods": 150,
+      "map1_old_road": 200,
+      "map1_hill": 200,
+      "map1_highway": 200,
+      "map1_field": 200,
+      "map1_valley": 500,
+      "map1_castle": 1500
+    }
+  },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",
   "enemy": {
     "hp": "(150 + 6.5*Lv) * hp_mul * 1.478 * dungeon.enemy_mul * hp_rank_mul[★]",
