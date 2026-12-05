@@ -7,6 +7,9 @@ export function worldNode(data, id) {
 
 /** 旧遠征の定義は帰還まで固定し、帰還後のみ新しい地図を使う。 */
 export function worldDataForRun(data, run) {
+  if (run?.worldLayout === 'map1' && !run.worldEncounterRevision && data.previousMap1Encounter) {
+    return { ...data, ...data.previousMap1Encounter };
+  }
   const config = run?.worldVersion === 1 ? data.legacyWorldRoutes
     : run?.worldVersion === 2 && !run.worldLayout ? data.previousWorldRoutes : null;
   return config && data.worldRoutes !== config ? { ...data, worldRoutes: config } : data;
@@ -15,15 +18,30 @@ export function worldDataForRun(data, run) {
 export function installWorldData(data, config) {
   if (!config) return data;
   data.worldRoutes = config;
+  for (const material of config.bountyMaterials ?? []) {
+    if (data.materials.has(material.id) || data.monsters.get(material.sourceMonster)?.role!=='bounty') {
+      throw new Error(`賞金首の固有素材が不正です：${material.id}`);
+    }
+    data.materials.set(material.id, material);
+  }
   const redesigned = config.version === 2;
   if (redesigned) config.nodes = config.nodes.map(node => {
     const sections = node.sections;
     if (!Array.isArray(sections) || !sections.length
       || sections.some(section => !Number.isInteger(section.battles) || section.battles < 1)
-      || sections.reduce((sum, section) => sum + section.battles, Number(Boolean(node.bossId))) !== node.battles) {
+      || sections.reduce((sum, section) => sum + section.battles, Object.keys(node.fixedBattles ?? (node.bossId ? {final:true} : {})).length) !== node.battles) {
       throw new Error(`世界地図の区画設定が不正です：${node.key}`);
     }
-    return { ...node, pool: [...new Set(sections.flatMap(section => section.pool))],
+    const habitat = node.fixedBattles && [...new Set([
+      ...sections.flatMap(section => section.pool),
+      ...Object.values(node.fixedBattles).flatMap(fixed => fixed.enemies),
+      ...(node.bounties ?? []).map(bounty => bounty.id),
+    ])].map(id => {
+      const mon = data.monsters.get(id);
+      if (!mon) throw new Error(`生息個体のIDが不正です：${id}`);
+      return {id,season:mon.season};
+    });
+    return { ...node, ...(habitat ? { habitat } : {}), pool: [...new Set(sections.flatMap(section => section.pool))],
       counts: sections[0].counts };
   });
   const keys = new Set(config.nodes.map(node => node.key));
@@ -66,15 +84,30 @@ export function installWorldData(data, config) {
       monster.dungeons = [...new Set([...monster.dungeons, node.id])];
     }
     const sections = node.sections?.flatMap(section => Array(section.battles).fill(section));
+    if (node.fixedBattles) {
+      const expected = Array.from({length:node.battles},(_,i)=>i+1);
+      const authored = [...node.sections.flatMap(s=>s.floorNumbers),...Object.keys(node.fixedBattles).map(Number)].sort((a,b)=>a-b);
+      if (expected.some((f,i)=>f!==authored[i]) || expected.length!==authored.length
+        || Object.values(node.fixedBattles).some(b=>!data.monsters.get(b.boss)?.isBoss || b.enemies[0]!==b.boss
+          || b.enemies.length>5 || b.displayOrder?.length!==b.enemies.length
+          || new Set(b.displayOrder).size!==b.enemies.length || b.displayOrder.some(id=>!b.enemies.includes(id))
+          || b.displayOrder[Math.floor((b.enemies.length-1)/2)]!==b.boss || b.enemies.slice(1).some(id=>!data.monsters.has(id)||data.monsters.get(id).isBoss))
+        || node.bounties.some(b=>data.monsters.get(b.id)?.role!=='bounty'
+          || b.floors.some(f=>!expected.includes(f)||node.fixedBattles[f]))) throw new Error(`戦闘番号の設定が不正です：${node.key}`);
+    }
     for (let floor = 1; floor <= node.battles; floor++) {
-      const section = sections?.[floor - 1];
+      const section = node.fixedBattles ? node.sections.find(s=>s.floorNumbers.includes(floor)) : sections?.[floor - 1];
+      const fixed = node.fixedBattles?.[floor];
       const counts = section?.counts ?? node.counts;
-      const boss = Boolean(node.bossId) && floor === node.battles;
+      const boss = node.fixedBattles ? Boolean(fixed) : Boolean(node.bossId) && floor === node.battles;
       const combatScale = boss ? node.bossCombatScale : node.combatScale;
       data.dungeonFloors.push({
         dungeonId: node.id, floor, enemyLevel: node.level, battles: 1,
-        enemiesPerBattle: (counts[0] + counts[1]) / 2,
-        lastBattleIsBoss: boss, returnPointAfter: false, bossEscorts: 0,
+        enemiesPerBattle: fixed ? fixed.enemies.length : section?.formation
+          ? Object.entries(section.formation.counts).reduce((mean,[count,weight])=>mean+Number(count)*weight/100,0)
+          : (counts[0] + counts[1]) / 2,
+        lastBattleIsBoss: boss, returnPointAfter: false, bossEscorts: fixed ? fixed.enemies.length - 1 : 0,
+        ...(fixed ? { worldFixedEncounter: structuredClone(fixed) } : {}),
         ...(section ? { worldEncounter: structuredClone(section) } : {}),
         ...(combatScale ? { worldCombatScale: structuredClone(combatScale) } : {}),
       });
@@ -242,7 +275,8 @@ export function knownWorldDungeons(data, game) {
 }
 
 export function worldDestinationInfo(data, node) {
-  const ids = [...node.pool, node.bossId].filter(Boolean);
+  // 賞金首は入場前の敵Lv帯・ボス表示の対象に含めない。
+  const ids = [...node.pool, ...Object.values(node.fixedBattles ?? {}).flatMap(x=>x.enemies), node.bossId].filter(Boolean);
   const levels = ids.map(id => data.monsters.get(id)?.fixedStats?.level).filter(Number.isInteger);
   const low = Math.min(...levels), high = Math.max(...levels);
   const level = levels.length ? `敵Lv${low === high ? low : `${low}〜${high}`}` : '';

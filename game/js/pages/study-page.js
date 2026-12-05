@@ -1,11 +1,11 @@
 // 英語学習は訓練場（単語・瞬間英作文・チャンク・復習）へ集約する。
-import { loadGameData } from '../gamedata.js?v=world-map1-1';
+import { loadGameData } from '../gamedata.js?v=map1-encounters-257';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, now } from '../storage.js?v=total-test-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
-import { normalizeGame } from '../game-state.js?v=world-map1-1';
+import { normalizeGame } from '../game-state.js?v=map1-encounters-257';
 import { learningStatistics } from '../learning-stats.js?v=renown-only-1';
 import { TRAINING_COUNTS, trainingChunksForSet, trainingWordsForSet,
   trainingPhrasesForSet, resolveTrainingMode } from '../training.js?v=playtest-bag-equip-1';

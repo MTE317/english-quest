@@ -1,4 +1,4 @@
-import { knownWorldDungeons, worldNode } from './world-journey.js?v=world-map1-1';
+import { knownWorldDungeons, worldNode } from './world-journey.js?v=map1-encounters-257';
 
 const discovery = game => Array.isArray(game.habitatPurchases) ? game.habitatPurchases : [];
 

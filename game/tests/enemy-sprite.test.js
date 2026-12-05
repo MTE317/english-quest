@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { realGameData } from './helpers.js';
 import { battleEnemyArt, enemySpriteUrl } from '../js/ui/enemy-sprite.js';
 
 test('初期地域の通常敵とボスに、48pxの実在するスプライトを用意する', () => {
@@ -64,20 +65,23 @@ test('初期地域の通常敵とボスプールをすべてカバーする', ()
   }
 });
 
-test('MAP1の全9地点で、四季・区間・ボスを含む全32種に画像がある', () => {
-  const cfg = JSON.parse(readFileSync(new URL('../../data/world_map1.json', import.meta.url), 'utf8'));
+test('設計#257の全9地点・49種の出現候補に、規定サイズの画像がある', () => {
+  const spec = JSON.parse(readFileSync(new URL('../../docs/specs/map1-encounters.json', import.meta.url), 'utf8'));
+  const data = realGameData({world:'map1'});
   const checked = new Set();
-  assert.equal(cfg.nodes.length, 9);
-  for (const n of cfg.nodes) for (const id of new Set([...n.sections.flatMap(section => section.pool), n.bossId].filter(Boolean))) {
-    const url = enemySpriteUrl(n.id, id);
-    assert.ok(url, `${n.id}: ${id} に画像がない`);
+  assert.equal(data.worldRoutes.nodes.length,9);
+  assert.equal(spec.catalog.length,49);
+  for (const n of data.worldRoutes.nodes) for (const {id} of n.habitat) {
+    const url = enemySpriteUrl(n.id,id);
+    assert.ok(url,`${n.id}: ${id} に画像がない`);
     checked.add(id);
-    const file = readFileSync(new URL(url));
-    assert.equal(file.subarray(1,4).toString(), 'PNG');
-    assert.equal(file.readUInt32BE(16), 48);
-    assert.equal(file.readUInt32BE(20), 48);
+    const png = readFileSync(new URL(url));
+    const size = id==='map1_castle_lord' ? 72 : (['map1_well_keeper','map1_castle_mordred'].includes(id) ? 64 : 48);
+    assert.equal(png.readUInt32BE(16),size,id);
+    assert.equal(png.readUInt32BE(20),size,id);
+    assert.equal(png.subarray(1,4).toString(),'PNG');
   }
-  assert.equal(checked.size, 32);
-  assert.equal(enemySpriteUrl('map1_valley','not_an_enemy'), undefined);
-  assert.equal(enemySpriteUrl('region1_g','map1_well_keeper'), undefined);
+  assert.deepEqual(checked,new Set(spec.catalog.map(e=>e.id)));
+  assert.equal(enemySpriteUrl('map1_valley','not_an_enemy'),undefined);
+  assert.equal(enemySpriteUrl('region1_g','map1_well_keeper'),undefined);
 });

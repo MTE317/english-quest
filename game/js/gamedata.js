@@ -1,5 +1,5 @@
 import { installEssenceData } from './essences.js?v=renown-only-1';
-import { installWorldData } from './world-journey.js?v=battle-five-row-1';
+import { installWorldData } from './world-journey.js?v=map1-encounters-257';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 import { parseMonsterRewards } from './monster-rewards.js?v=fixed-monsters-1';
@@ -76,8 +76,12 @@ const byId = (rows, key = 'id') => new Map(rows.map((r) => [r[key], r]));
  * @param raw { balance: object, jobs: rows, ... }
  */
 export function buildGameData(raw) {
-  if (raw.worldMap1) raw = { ...raw, monsters: [...raw.monsters, ...(raw.map1Monsters ?? [])],
+  if (raw.worldMap1) {
+    const overrides=raw.worldMap1.fixedRewardsForImportedMonsters ?? {};
+    raw = { ...raw, monsters: [...raw.monsters.map(m=>m.base_exp || !overrides[m.id] ? m
+      : {...m,base_exp:overrides[m.id].exp,base_ap:overrides[m.id].ap}), ...(raw.map1Monsters ?? [])],
     monsterStats: [...(raw.monsterStats ?? []), ...(raw.map1MonsterStats ?? [])] };
+  }
   raw = structuredClone(raw); // 通貨換算で呼出元のCSV/JSONを変更しない。
   const STATS = ['hp', 'mp', 'str', 'mag', 'def', 'res', 'spd', 'luk'];
   const job = (r, tier) => ({
@@ -179,7 +183,7 @@ export function buildGameData(raw) {
     facilityEffects: raw.facilityEffects ?? [],
     kokuinSlots: raw.kokuinSlots ?? [],
     ...buildBattleData(raw),
-  }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1), raw.monsterStats, raw.monsterElites), raw.monsterSkills), raw.essences);
+  }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1), raw.monsterStats, raw.monsterElites), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
@@ -340,6 +344,15 @@ function installWorldMaps(data, current, redesigned, map1) {
   }
   if (map1) {
     data.previousWorldRoutes = data.worldRoutes;
+    if (map1.previousEncounterNodes) {
+      // 同じダンジョンIDを引き継ぐため、旧遠征の表だけ別の辞書に保存する。
+      const old = { ...data, dungeons: new Map(data.dungeons), dropTables: new Map(data.dropTables),
+        dungeonFloors: [...data.dungeonFloors] };
+      installWorldData(old, { ...map1, nodes: map1.previousEncounterNodes,
+        previousEncounterNodes: undefined, encounterRevision: undefined, bountyMaterials: undefined, legacyMap1Encounter: true });
+      data.previousMap1Encounter = Object.fromEntries(
+        ['worldRoutes','dungeons','dropTables','dungeonFloors'].map(key => [key, old[key]]));
+    }
     installWorldData(data, map1);
   }
   return data;

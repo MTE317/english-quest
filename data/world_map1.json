@@ -68,6 +68,2676 @@
       "battles": 3,
       "sections": [
         {
+          "id": "01a",
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "battles": 3,
+          "pool": [
+            "slime",
+            "nut_squirrel",
+            "map1_carabus",
+            "map1_lepus",
+            "pollen_bug",
+            "snow_hare"
+          ],
+          "counts": [
+            2,
+            3
+          ],
+          "formation": {
+            "counts": {
+              "2": 60,
+              "3": 40
+            },
+            "patterns": [
+              {
+                "id": "01a-2A",
+                "count": 2,
+                "weight": 50,
+                "enemies": [
+                  "slime",
+                  "nut_squirrel"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "spring": {
+                    "slot": 1,
+                    "from": "nut_squirrel",
+                    "to": "pollen_bug",
+                    "chance": 0.5
+                  },
+                  "winter": {
+                    "slot": 1,
+                    "from": "nut_squirrel",
+                    "to": "snow_hare",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "01a-2B",
+                "count": 2,
+                "weight": 30,
+                "enemies": [
+                  "map1_carabus",
+                  "map1_lepus"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "spring": {
+                    "slot": 0,
+                    "from": "map1_carabus",
+                    "to": "pollen_bug",
+                    "chance": 0.5
+                  },
+                  "winter": {
+                    "slot": 0,
+                    "from": "map1_carabus",
+                    "to": "snow_hare",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "01a-2C",
+                "count": 2,
+                "weight": 20,
+                "enemies": [
+                  "map1_carabus",
+                  "map1_carabus"
+                ],
+                "type": "同種の群れ",
+                "seasonal_variants": {
+                  "spring": {
+                    "slot": 0,
+                    "from": "map1_carabus",
+                    "to": "pollen_bug",
+                    "chance": 0.5
+                  },
+                  "winter": {
+                    "slot": 0,
+                    "from": "map1_carabus",
+                    "to": "snow_hare",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "01a-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "slime",
+                  "nut_squirrel",
+                  "map1_carabus"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "spring": {
+                    "slot": 2,
+                    "from": "map1_carabus",
+                    "to": "pollen_bug",
+                    "chance": 0.5
+                  },
+                  "winter": {
+                    "slot": 2,
+                    "from": "map1_carabus",
+                    "to": "snow_hare",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "01a-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "slime",
+                  "map1_lepus",
+                  "map1_lepus"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "spring": {
+                    "slot": 1,
+                    "from": "map1_lepus",
+                    "to": "pollen_bug",
+                    "chance": 0.5
+                  },
+                  "winter": {
+                    "slot": 1,
+                    "from": "map1_lepus",
+                    "to": "snow_hare",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "01a-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "map1_carabus",
+                  "map1_carabus",
+                  "nut_squirrel"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "spring": {
+                    "slot": 0,
+                    "from": "map1_carabus",
+                    "to": "pollen_bug",
+                    "chance": 0.5
+                  },
+                  "winter": {
+                    "slot": 0,
+                    "from": "map1_carabus",
+                    "to": "snow_hare",
+                    "chance": 0.5
+                  }
+                }
+              }
+            ],
+            "strong": [],
+            "lowSupport": [
+              "slime",
+              "nut_squirrel",
+              "map1_carabus",
+              "map1_lepus"
+            ]
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "02"
+        },
+        {
+          "direction": "forward",
+          "to": "08"
+        },
+        {
+          "direction": "right",
+          "to": "13"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map1_bounty_almiraj",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardGold": 1000,
+          "material": "map1_almiraj_horn"
+        }
+      ]
+    },
+    {
+      "key": "02",
+      "id": "map1_well",
+      "name": "街道の井戸",
+      "source": "mossy_cave",
+      "rank": 1,
+      "level": 1,
+      "x": 1,
+      "y": 1,
+      "battles": 3,
+      "sections": [
+        {
+          "id": "02a",
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "battles": 2,
+          "pool": [
+            "slime",
+            "cave_rat",
+            "cave_bat",
+            "map1_carabus",
+            "m01_001"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 25,
+              "3": 55,
+              "4": 20
+            },
+            "patterns": [
+              {
+                "id": "02a-2A",
+                "count": 2,
+                "weight": 50,
+                "enemies": [
+                  "slime",
+                  "cave_bat"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "02a-2B",
+                "count": 2,
+                "weight": 30,
+                "enemies": [
+                  "cave_rat",
+                  "map1_carabus"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "02a-2C",
+                "count": 2,
+                "weight": 20,
+                "enemies": [
+                  "map1_carabus",
+                  "m01_001"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "02a-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "slime",
+                  "slime",
+                  "cave_rat"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "02a-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "map1_carabus",
+                  "map1_carabus",
+                  "cave_bat"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "02a-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "slime",
+                  "map1_carabus",
+                  "m01_001"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "02a-4A",
+                "count": 4,
+                "weight": 50,
+                "enemies": [
+                  "slime",
+                  "map1_carabus",
+                  "map1_carabus",
+                  "cave_rat"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "02a-4B",
+                "count": 4,
+                "weight": 30,
+                "enemies": [
+                  "slime",
+                  "map1_carabus",
+                  "cave_bat",
+                  "m01_001"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "02a-4C",
+                "count": 4,
+                "weight": 20,
+                "enemies": [
+                  "cave_bat",
+                  "cave_bat",
+                  "slime",
+                  "map1_carabus"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "m01_001"
+            ],
+            "lowSupport": [
+              "slime",
+              "cave_bat",
+              "map1_carabus"
+            ]
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_5"
+        },
+        {
+          "direction": "forward",
+          "to": "04"
+        },
+        {
+          "direction": "right",
+          "to": "03"
+        }
+      ],
+      "bossId": "map1_well_keeper",
+      "bossKind": "中ボス",
+      "fixedBattles": {
+        "3": {
+          "id": "02-boss",
+          "boss": "map1_well_keeper",
+          "label": "中ボス",
+          "enemies": [
+            "map1_well_keeper",
+            "slime",
+            "cave_bat"
+          ],
+          "displayOrder": [
+            "slime",
+            "map1_well_keeper",
+            "cave_bat"
+          ]
+        }
+      },
+      "bounties": []
+    },
+    {
+      "key": "03",
+      "id": "map1_woods",
+      "name": "木漏れ日の小道",
+      "source": "sunlit_forest",
+      "rank": 1,
+      "level": 1,
+      "x": 1,
+      "y": 2,
+      "battles": 3,
+      "sections": [
+        {
+          "id": "03a",
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "battles": 3,
+          "pool": [
+            "slime",
+            "nut_squirrel",
+            "poison_cap",
+            "prank_pixie",
+            "m01_001",
+            "map1_phalena",
+            "glowmoss_sprite",
+            "mushroom_soldier"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 25,
+              "3": 55,
+              "4": 20
+            },
+            "patterns": [
+              {
+                "id": "03a-2A",
+                "count": 2,
+                "weight": 50,
+                "enemies": [
+                  "nut_squirrel",
+                  "map1_phalena"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 1,
+                    "from": "map1_phalena",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 1,
+                    "from": "map1_phalena",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "03a-2B",
+                "count": 2,
+                "weight": 30,
+                "enemies": [
+                  "slime",
+                  "poison_cap"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 0,
+                    "from": "slime",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 0,
+                    "from": "slime",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "03a-2C",
+                "count": 2,
+                "weight": 20,
+                "enemies": [
+                  "map1_phalena",
+                  "m01_001"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "03a-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "nut_squirrel",
+                  "nut_squirrel",
+                  "map1_phalena"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 2,
+                    "from": "map1_phalena",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 2,
+                    "from": "map1_phalena",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "03a-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "slime",
+                  "poison_cap",
+                  "map1_phalena"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 2,
+                    "from": "map1_phalena",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 2,
+                    "from": "map1_phalena",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "03a-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "nut_squirrel",
+                  "map1_phalena",
+                  "prank_pixie"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 1,
+                    "from": "map1_phalena",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "03a-4A",
+                "count": 4,
+                "weight": 50,
+                "enemies": [
+                  "nut_squirrel",
+                  "nut_squirrel",
+                  "map1_phalena",
+                  "poison_cap"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 2,
+                    "from": "map1_phalena",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 2,
+                    "from": "map1_phalena",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "03a-4B",
+                "count": 4,
+                "weight": 30,
+                "enemies": [
+                  "slime",
+                  "nut_squirrel",
+                  "map1_phalena",
+                  "m01_001"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "03a-4C",
+                "count": 4,
+                "weight": 20,
+                "enemies": [
+                  "nut_squirrel",
+                  "map1_phalena",
+                  "map1_phalena",
+                  "prank_pixie"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 1,
+                    "from": "map1_phalena",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  }
+                }
+              }
+            ],
+            "strong": [
+              "m01_001",
+              "glowmoss_sprite"
+            ],
+            "lowSupport": [
+              "slime",
+              "nut_squirrel",
+              "map1_phalena"
+            ]
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "04"
+        },
+        {
+          "direction": "right",
+          "to": "06"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map1_bounty_almiraj",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardGold": 1000,
+          "material": "map1_almiraj_horn"
+        }
+      ]
+    },
+    {
+      "key": "04",
+      "id": "map1_old_road",
+      "name": "森境の旧道",
+      "source": "sunlit_forest",
+      "rank": 1,
+      "level": 3,
+      "x": 0,
+      "y": 3,
+      "battles": 3,
+      "sections": [
+        {
+          "id": "04a",
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "battles": 2,
+          "pool": [
+            "cave_rat",
+            "wolf_pup",
+            "map1_aper",
+            "map1_kobold"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 25,
+              "3": 55,
+              "4": 20
+            },
+            "patterns": [
+              {
+                "id": "04a-2A",
+                "count": 2,
+                "weight": 50,
+                "enemies": [
+                  "cave_rat",
+                  "map1_aper"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04a-2B",
+                "count": 2,
+                "weight": 30,
+                "enemies": [
+                  "wolf_pup",
+                  "map1_kobold"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04a-2C",
+                "count": 2,
+                "weight": 20,
+                "enemies": [
+                  "cave_rat",
+                  "map1_kobold"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04a-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "cave_rat",
+                  "cave_rat",
+                  "map1_aper"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04a-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "cave_rat",
+                  "map1_kobold",
+                  "wolf_pup"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04a-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "map1_kobold",
+                  "map1_kobold",
+                  "map1_aper"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04a-4A",
+                "count": 4,
+                "weight": 50,
+                "enemies": [
+                  "cave_rat",
+                  "cave_rat",
+                  "map1_aper",
+                  "map1_kobold"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04a-4B",
+                "count": 4,
+                "weight": 30,
+                "enemies": [
+                  "cave_rat",
+                  "map1_aper",
+                  "map1_kobold",
+                  "wolf_pup"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04a-4C",
+                "count": 4,
+                "weight": 20,
+                "enemies": [
+                  "map1_kobold",
+                  "map1_kobold",
+                  "cave_rat",
+                  "map1_aper"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "wolf_pup"
+            ],
+            "lowSupport": [
+              "cave_rat",
+              "map1_aper",
+              "map1_kobold"
+            ]
+          }
+        },
+        {
+          "id": "04b",
+          "floorNumbers": [
+            3
+          ],
+          "battles": 1,
+          "pool": [
+            "cave_rat",
+            "wolf_pup",
+            "map1_aper",
+            "map1_kobold",
+            "goblin",
+            "m01_002"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 25,
+              "3": 55,
+              "4": 20
+            },
+            "patterns": [
+              {
+                "id": "04b-2A",
+                "count": 2,
+                "weight": 50,
+                "enemies": [
+                  "goblin",
+                  "cave_rat"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04b-2B",
+                "count": 2,
+                "weight": 30,
+                "enemies": [
+                  "m01_002",
+                  "map1_kobold"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04b-2C",
+                "count": 2,
+                "weight": 20,
+                "enemies": [
+                  "wolf_pup",
+                  "map1_aper"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04b-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "goblin",
+                  "cave_rat",
+                  "map1_kobold"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04b-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "m01_002",
+                  "map1_aper",
+                  "map1_kobold"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04b-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "wolf_pup",
+                  "cave_rat",
+                  "map1_aper"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04b-4A",
+                "count": 4,
+                "weight": 50,
+                "enemies": [
+                  "goblin",
+                  "cave_rat",
+                  "cave_rat",
+                  "map1_kobold"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04b-4B",
+                "count": 4,
+                "weight": 30,
+                "enemies": [
+                  "m01_002",
+                  "map1_kobold",
+                  "map1_kobold",
+                  "map1_aper"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "04b-4C",
+                "count": 4,
+                "weight": 20,
+                "enemies": [
+                  "wolf_pup",
+                  "cave_rat",
+                  "map1_aper",
+                  "map1_kobold"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "goblin",
+              "m01_002"
+            ],
+            "lowSupport": [
+              "cave_rat",
+              "map1_aper",
+              "map1_kobold"
+            ]
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_2"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": []
+    },
+    {
+      "key": "06",
+      "id": "map1_hill",
+      "name": "花咲く丘",
+      "source": "blooming_hill",
+      "rank": 1,
+      "level": 2,
+      "x": 1,
+      "y": 3,
+      "battles": 3,
+      "sections": [
+        {
+          "id": "06a",
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "battles": 3,
+          "pool": [
+            "nut_squirrel",
+            "poison_cap",
+            "prank_pixie",
+            "m01_006",
+            "map1_lepus",
+            "map1_florula",
+            "glowmoss_sprite",
+            "mushroom_soldier"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 25,
+              "3": 55,
+              "4": 20
+            },
+            "patterns": [
+              {
+                "id": "06a-2A",
+                "count": 2,
+                "weight": 50,
+                "enemies": [
+                  "nut_squirrel",
+                  "map1_florula"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 1,
+                    "from": "map1_florula",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 1,
+                    "from": "map1_florula",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "06a-2B",
+                "count": 2,
+                "weight": 30,
+                "enemies": [
+                  "map1_lepus",
+                  "poison_cap"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "06a-2C",
+                "count": 2,
+                "weight": 20,
+                "enemies": [
+                  "map1_florula",
+                  "m01_006"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {
+                  "autumn": {
+                    "slot": 0,
+                    "from": "map1_florula",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "06a-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "nut_squirrel",
+                  "map1_lepus",
+                  "map1_florula"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 2,
+                    "from": "map1_florula",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 2,
+                    "from": "map1_florula",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "06a-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "nut_squirrel",
+                  "map1_florula",
+                  "poison_cap"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 1,
+                    "from": "map1_florula",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 1,
+                    "from": "map1_florula",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "06a-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "map1_lepus",
+                  "map1_florula",
+                  "prank_pixie"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 1,
+                    "from": "map1_florula",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "06a-4A",
+                "count": 4,
+                "weight": 50,
+                "enemies": [
+                  "nut_squirrel",
+                  "nut_squirrel",
+                  "map1_florula",
+                  "poison_cap"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 2,
+                    "from": "map1_florula",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 2,
+                    "from": "map1_florula",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "06a-4B",
+                "count": 4,
+                "weight": 30,
+                "enemies": [
+                  "nut_squirrel",
+                  "map1_lepus",
+                  "map1_florula",
+                  "prank_pixie"
+                ],
+                "type": "混成",
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 2,
+                    "from": "map1_florula",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  }
+                }
+              },
+              {
+                "id": "06a-4C",
+                "count": 4,
+                "weight": 20,
+                "enemies": [
+                  "map1_lepus",
+                  "map1_lepus",
+                  "map1_florula",
+                  "m01_006"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {
+                  "autumn": {
+                    "slot": 2,
+                    "from": "map1_florula",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                }
+              }
+            ],
+            "strong": [
+              "m01_006"
+            ],
+            "lowSupport": [
+              "nut_squirrel",
+              "map1_lepus",
+              "map1_florula"
+            ]
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_2"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map1_bounty_oberon",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "1": 30,
+            "2": 50,
+            "3": 20
+          },
+          "rewardGold": 3000,
+          "material": "map1_oberon_crystal"
+        }
+      ]
+    },
+    {
+      "key": "08",
+      "id": "map1_highway",
+      "name": "古い街道",
+      "source": "sunlit_forest",
+      "rank": 1,
+      "level": 3,
+      "x": 2,
+      "y": 1,
+      "battles": 3,
+      "sections": [
+        {
+          "id": "08a",
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "battles": 3,
+          "pool": [
+            "goblin",
+            "m01_002",
+            "cave_rat",
+            "map1_kobold",
+            "map1_rascal",
+            "map1_malgin"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 25,
+              "3": 55,
+              "4": 20
+            },
+            "patterns": [
+              {
+                "id": "08a-2A",
+                "count": 2,
+                "weight": 50,
+                "enemies": [
+                  "map1_rascal",
+                  "map1_kobold"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "08a-2B",
+                "count": 2,
+                "weight": 30,
+                "enemies": [
+                  "cave_rat",
+                  "map1_malgin"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "08a-2C",
+                "count": 2,
+                "weight": 20,
+                "enemies": [
+                  "map1_rascal",
+                  "goblin"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "08a-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "map1_rascal",
+                  "map1_rascal",
+                  "map1_kobold"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "08a-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "cave_rat",
+                  "map1_rascal",
+                  "m01_002"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "08a-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "map1_kobold",
+                  "map1_rascal",
+                  "map1_malgin"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "08a-4A",
+                "count": 4,
+                "weight": 50,
+                "enemies": [
+                  "map1_rascal",
+                  "map1_rascal",
+                  "map1_kobold",
+                  "goblin"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "08a-4B",
+                "count": 4,
+                "weight": 30,
+                "enemies": [
+                  "cave_rat",
+                  "map1_rascal",
+                  "map1_kobold",
+                  "m01_002"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "08a-4C",
+                "count": 4,
+                "weight": 20,
+                "enemies": [
+                  "map1_rascal",
+                  "map1_rascal",
+                  "map1_kobold",
+                  "map1_malgin"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "goblin",
+              "m01_002"
+            ],
+            "lowSupport": [
+              "cave_rat",
+              "map1_kobold",
+              "map1_rascal"
+            ]
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_2"
+        },
+        {
+          "direction": "right",
+          "to": "15"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": []
+    },
+    {
+      "key": "13",
+      "id": "map1_field",
+      "name": "群生の野原",
+      "source": "windward_plain",
+      "rank": 1,
+      "level": 2,
+      "x": 4,
+      "y": 1,
+      "battles": 4,
+      "sections": [
+        {
+          "id": "13a",
+          "floorNumbers": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "battles": 4,
+          "pool": [
+            "nut_squirrel",
+            "cave_rat",
+            "wolf_pup",
+            "map1_carabus",
+            "map1_lepus",
+            "map1_aper"
+          ],
+          "counts": [
+            3,
+            5
+          ],
+          "formation": {
+            "counts": {
+              "3": 30,
+              "4": 50,
+              "5": 20
+            },
+            "patterns": [
+              {
+                "id": "13a-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "nut_squirrel",
+                  "nut_squirrel",
+                  "map1_carabus"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "13a-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "map1_lepus",
+                  "cave_rat",
+                  "map1_aper"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "13a-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "nut_squirrel",
+                  "map1_carabus",
+                  "wolf_pup"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "13a-4A",
+                "count": 4,
+                "weight": 50,
+                "enemies": [
+                  "nut_squirrel",
+                  "nut_squirrel",
+                  "nut_squirrel",
+                  "map1_lepus"
+                ],
+                "type": "同種の群れ",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "13a-4B",
+                "count": 4,
+                "weight": 30,
+                "enemies": [
+                  "cave_rat",
+                  "cave_rat",
+                  "map1_carabus",
+                  "map1_aper"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "13a-4C",
+                "count": 4,
+                "weight": 20,
+                "enemies": [
+                  "nut_squirrel",
+                  "map1_lepus",
+                  "map1_carabus",
+                  "wolf_pup"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "13a-5A",
+                "count": 5,
+                "weight": 50,
+                "enemies": [
+                  "nut_squirrel",
+                  "nut_squirrel",
+                  "nut_squirrel",
+                  "map1_lepus",
+                  "map1_carabus"
+                ],
+                "type": "同種の群れ",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "13a-5B",
+                "count": 5,
+                "weight": 30,
+                "enemies": [
+                  "cave_rat",
+                  "cave_rat",
+                  "cave_rat",
+                  "map1_lepus",
+                  "map1_aper"
+                ],
+                "type": "同種の群れ",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "13a-5C",
+                "count": 5,
+                "weight": 20,
+                "enemies": [
+                  "nut_squirrel",
+                  "nut_squirrel",
+                  "map1_lepus",
+                  "map1_carabus",
+                  "wolf_pup"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "wolf_pup"
+            ],
+            "lowSupport": [
+              "nut_squirrel",
+              "cave_rat",
+              "map1_carabus",
+              "map1_lepus",
+              "map1_aper"
+            ]
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "14"
+        },
+        {
+          "direction": "right",
+          "to": "map_stone_4"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map1_bounty_oberon",
+          "floors": [
+            2,
+            3,
+            4
+          ],
+          "escortCounts": {
+            "1": 30,
+            "2": 50,
+            "3": 20
+          },
+          "rewardGold": 3000,
+          "material": "map1_oberon_crystal"
+        }
+      ]
+    },
+    {
+      "key": "14",
+      "id": "map1_valley",
+      "name": "獣群の谷",
+      "source": "misty_marsh",
+      "rank": 3,
+      "level": 5,
+      "x": 4,
+      "y": 2,
+      "battles": 8,
+      "sections": [
+        {
+          "id": "14a",
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "battles": 3,
+          "pool": [
+            "map1_valley_frog",
+            "map1_valley_wisp",
+            "map1_valley_burrower",
+            "map1_valley_needlewing",
+            "map1_valley_mossstag"
+          ],
+          "counts": [
+            3,
+            5
+          ],
+          "formation": {
+            "counts": {
+              "3": 60,
+              "4": 30,
+              "5": 10
+            },
+            "patterns": [
+              {
+                "id": "14a-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_frog"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14a-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "map1_valley_needlewing",
+                  "map1_valley_burrower",
+                  "map1_valley_wisp"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14a-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "map1_valley_needlewing",
+                  "map1_valley_burrower",
+                  "map1_valley_mossstag"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14a-4A",
+                "count": 4,
+                "weight": 50,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_frog"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14a-4B",
+                "count": 4,
+                "weight": 30,
+                "enemies": [
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing",
+                  "map1_valley_burrower",
+                  "map1_valley_wisp"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14a-4C",
+                "count": 4,
+                "weight": 20,
+                "enemies": [
+                  "map1_valley_needlewing",
+                  "map1_valley_burrower",
+                  "map1_valley_frog",
+                  "map1_valley_mossstag"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14a-5A",
+                "count": 5,
+                "weight": 50,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_frog"
+                ],
+                "type": "同種の群れ",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14a-5B",
+                "count": 5,
+                "weight": 30,
+                "enemies": [
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing",
+                  "map1_valley_burrower",
+                  "map1_valley_wisp"
+                ],
+                "type": "同種の群れ",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14a-5C",
+                "count": 5,
+                "weight": 20,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing",
+                  "map1_valley_mossstag"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [],
+            "lowSupport": [
+              "map1_valley_frog",
+              "map1_valley_wisp",
+              "map1_valley_burrower",
+              "map1_valley_needlewing",
+              "map1_valley_mossstag"
+            ]
+          }
+        },
+        {
+          "id": "14b",
+          "floorNumbers": [
+            4,
+            5,
+            6
+          ],
+          "battles": 3,
+          "pool": [
+            "map1_valley_frog",
+            "map1_valley_wisp",
+            "map1_valley_weaver",
+            "map1_valley_hornbeetle",
+            "map1_valley_mossstag",
+            "map1_valley_greymane",
+            "map1_valley_hawk",
+            "map1_valley_burrower",
+            "map1_valley_needlewing"
+          ],
+          "counts": [
+            3,
+            5
+          ],
+          "formation": {
+            "counts": {
+              "3": 30,
+              "4": 50,
+              "5": 20
+            },
+            "patterns": [
+              {
+                "id": "14b-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_weaver"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14b-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "map1_valley_frog",
+                  "map1_valley_needlewing",
+                  "map1_valley_hornbeetle"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14b-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_mossstag",
+                  "map1_valley_greymane"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14b-4A",
+                "count": 4,
+                "weight": 50,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_wisp"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14b-4B",
+                "count": 4,
+                "weight": 30,
+                "enemies": [
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing",
+                  "map1_valley_weaver",
+                  "map1_valley_hawk"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14b-4C",
+                "count": 4,
+                "weight": 20,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_mossstag",
+                  "map1_valley_greymane"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14b-5A",
+                "count": 5,
+                "weight": 50,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing",
+                  "map1_valley_frog"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14b-5B",
+                "count": 5,
+                "weight": 30,
+                "enemies": [
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing",
+                  "map1_valley_burrower",
+                  "map1_valley_hornbeetle"
+                ],
+                "type": "同種の群れ",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14b-5C",
+                "count": 5,
+                "weight": 20,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_weaver",
+                  "map1_valley_hawk"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "map1_valley_greymane",
+              "map1_valley_hawk"
+            ],
+            "lowSupport": [
+              "map1_valley_frog",
+              "map1_valley_wisp",
+              "map1_valley_weaver",
+              "map1_valley_hornbeetle",
+              "map1_valley_mossstag",
+              "map1_valley_burrower",
+              "map1_valley_needlewing"
+            ]
+          }
+        },
+        {
+          "id": "14c",
+          "floorNumbers": [
+            7,
+            8
+          ],
+          "battles": 2,
+          "pool": [
+            "map1_valley_wisp",
+            "map1_valley_weaver",
+            "map1_valley_hornbeetle",
+            "map1_valley_mossstag",
+            "map1_valley_greymane",
+            "map1_valley_rockscorpion",
+            "map1_valley_hawk",
+            "map1_valley_ridgecat",
+            "map1_valley_ironboar",
+            "map1_valley_burrower",
+            "map1_valley_needlewing"
+          ],
+          "counts": [
+            3,
+            5
+          ],
+          "formation": {
+            "counts": {
+              "3": 20,
+              "4": 45,
+              "5": 35
+            },
+            "patterns": [
+              {
+                "id": "14c-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_greymane"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14c-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_hornbeetle",
+                  "map1_valley_rockscorpion"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14c-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "map1_valley_needlewing",
+                  "map1_valley_mossstag",
+                  "map1_valley_hawk"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14c-4A",
+                "count": 4,
+                "weight": 50,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_wisp",
+                  "map1_valley_ridgecat"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14c-4B",
+                "count": 4,
+                "weight": 30,
+                "enemies": [
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing",
+                  "map1_valley_weaver",
+                  "map1_valley_ironboar"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14c-4C",
+                "count": 4,
+                "weight": 20,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_mossstag",
+                  "map1_valley_greymane"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14c-5A",
+                "count": 5,
+                "weight": 50,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing",
+                  "map1_valley_rockscorpion"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14c-5B",
+                "count": 5,
+                "weight": 30,
+                "enemies": [
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing",
+                  "map1_valley_burrower",
+                  "map1_valley_weaver",
+                  "map1_valley_hawk"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "14c-5C",
+                "count": 5,
+                "weight": 20,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_hornbeetle",
+                  "map1_valley_ironboar"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "map1_valley_greymane",
+              "map1_valley_rockscorpion",
+              "map1_valley_hawk",
+              "map1_valley_ridgecat",
+              "map1_valley_ironboar"
+            ],
+            "lowSupport": [
+              "map1_valley_wisp",
+              "map1_valley_weaver",
+              "map1_valley_hornbeetle",
+              "map1_valley_mossstag",
+              "map1_valley_burrower",
+              "map1_valley_needlewing"
+            ]
+          }
+        }
+      ],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_3"
+        }
+      ],
+      "advice": "育成後向け。群れとの8連戦になるので、回復と装備を整えてから挑もう。",
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map1_bounty_grimgar",
+          "floors": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "escortCounts": {
+            "0": 70,
+            "2": 30
+          },
+          "rewardGold": 8000,
+          "material": "map1_grimgar_fang"
+        }
+      ]
+    },
+    {
+      "key": "15",
+      "id": "map1_castle",
+      "name": "荊冠の古城",
+      "source": "obsidian_volcano",
+      "rank": 5,
+      "level": 23,
+      "x": 3,
+      "y": 2,
+      "battles": 9,
+      "sections": [
+        {
+          "id": "15a",
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "battles": 3,
+          "pool": [
+            "map1_nycter",
+            "map1_vesti",
+            "iron_worm",
+            "map1_castle_weaver"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 30,
+              "3": 50,
+              "4": 20
+            },
+            "patterns": [
+              {
+                "id": "15a-2A",
+                "count": 2,
+                "weight": 50,
+                "enemies": [
+                  "map1_nycter",
+                  "iron_worm"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15a-2B",
+                "count": 2,
+                "weight": 30,
+                "enemies": [
+                  "map1_vesti",
+                  "map1_castle_weaver"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15a-2C",
+                "count": 2,
+                "weight": 20,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_vesti"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15a-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_nycter",
+                  "iron_worm"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15a-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_vesti",
+                  "map1_castle_weaver"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15a-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "map1_vesti",
+                  "map1_vesti",
+                  "map1_nycter"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15a-4A",
+                "count": 4,
+                "weight": 50,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_nycter",
+                  "map1_vesti",
+                  "iron_worm"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15a-4B",
+                "count": 4,
+                "weight": 30,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_vesti",
+                  "map1_vesti",
+                  "map1_castle_weaver"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15a-4C",
+                "count": 4,
+                "weight": 20,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_nycter",
+                  "map1_vesti",
+                  "map1_vesti"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "iron_worm",
+              "map1_castle_weaver"
+            ],
+            "lowSupport": [
+              "map1_nycter",
+              "map1_vesti"
+            ]
+          }
+        },
+        {
+          "id": "15b",
+          "floorNumbers": [
+            4,
+            6
+          ],
+          "battles": 2,
+          "pool": [
+            "map1_nycter",
+            "map1_vesti",
+            "map1_castle_weaver",
+            "map1_castle_wraith",
+            "cursed_idol"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 30,
+              "3": 50,
+              "4": 20
+            },
+            "patterns": [
+              {
+                "id": "15b-2A",
+                "count": 2,
+                "weight": 50,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_castle_wraith"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15b-2B",
+                "count": 2,
+                "weight": 30,
+                "enemies": [
+                  "map1_vesti",
+                  "cursed_idol"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15b-2C",
+                "count": 2,
+                "weight": 20,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_castle_weaver"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15b-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_vesti",
+                  "map1_castle_weaver"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15b-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_vesti",
+                  "map1_castle_wraith"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15b-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "map1_vesti",
+                  "map1_vesti",
+                  "cursed_idol"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15b-4A",
+                "count": 4,
+                "weight": 50,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_nycter",
+                  "map1_vesti",
+                  "map1_castle_wraith"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15b-4B",
+                "count": 4,
+                "weight": 30,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_vesti",
+                  "map1_vesti",
+                  "cursed_idol"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15b-4C",
+                "count": 4,
+                "weight": 20,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_vesti",
+                  "map1_castle_weaver",
+                  "map1_castle_weaver"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "map1_castle_wraith",
+              "cursed_idol"
+            ],
+            "lowSupport": [
+              "map1_nycter",
+              "map1_vesti"
+            ]
+          }
+        },
+        {
+          "id": "15c",
+          "floorNumbers": [
+            7,
+            8
+          ],
+          "battles": 2,
+          "pool": [
+            "map1_nycter",
+            "map1_vesti",
+            "m04_007",
+            "map1_castle_knight"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 30,
+              "3": 50,
+              "4": 20
+            },
+            "patterns": [
+              {
+                "id": "15c-2A",
+                "count": 2,
+                "weight": 50,
+                "enemies": [
+                  "m04_007",
+                  "map1_nycter"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15c-2B",
+                "count": 2,
+                "weight": 30,
+                "enemies": [
+                  "map1_castle_knight",
+                  "map1_vesti"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15c-2C",
+                "count": 2,
+                "weight": 20,
+                "enemies": [
+                  "m04_007",
+                  "map1_vesti"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15c-3A",
+                "count": 3,
+                "weight": 50,
+                "enemies": [
+                  "m04_007",
+                  "map1_nycter",
+                  "map1_vesti"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15c-3B",
+                "count": 3,
+                "weight": 30,
+                "enemies": [
+                  "map1_castle_knight",
+                  "map1_nycter",
+                  "map1_vesti"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15c-3C",
+                "count": 3,
+                "weight": 20,
+                "enemies": [
+                  "m04_007",
+                  "m04_007",
+                  "map1_nycter"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15c-4A",
+                "count": 4,
+                "weight": 50,
+                "enemies": [
+                  "m04_007",
+                  "m04_007",
+                  "map1_nycter",
+                  "map1_vesti"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15c-4B",
+                "count": 4,
+                "weight": 30,
+                "enemies": [
+                  "map1_castle_knight",
+                  "map1_nycter",
+                  "map1_nycter",
+                  "map1_vesti"
+                ],
+                "type": "強敵混成",
+                "seasonal_variants": {}
+              },
+              {
+                "id": "15c-4C",
+                "count": 4,
+                "weight": 20,
+                "enemies": [
+                  "m04_007",
+                  "map1_nycter",
+                  "map1_vesti",
+                  "map1_vesti"
+                ],
+                "type": "混成",
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "map1_castle_knight"
+            ],
+            "lowSupport": [
+              "map1_nycter",
+              "map1_vesti"
+            ]
+          }
+        }
+      ],
+      "exits": [],
+      "bossId": "map1_castle_lord",
+      "bossKind": "任意ボス",
+      "fixedBattles": {
+        "5": {
+          "id": "15-midboss",
+          "boss": "map1_castle_mordred",
+          "label": "中ボス",
+          "enemies": [
+            "map1_castle_mordred",
+            "map1_nycter",
+            "map1_vesti"
+          ],
+          "displayOrder": [
+            "map1_nycter",
+            "map1_castle_mordred",
+            "map1_vesti"
+          ]
+        },
+        "9": {
+          "id": "15-boss",
+          "boss": "map1_castle_lord",
+          "label": "任意ボス",
+          "enemies": [
+            "map1_castle_lord",
+            "m04_007",
+            "cursed_idol",
+            "map1_nycter",
+            "map1_vesti"
+          ],
+          "displayOrder": [
+            "map1_nycter",
+            "m04_007",
+            "map1_castle_lord",
+            "cursed_idol",
+            "map1_vesti"
+          ]
+        }
+      },
+      "bounties": []
+    }
+  ],
+  "encounterRevision": "map1-v2",
+  "fixedRewardsForImportedMonsters": {
+    "iron_worm": {
+      "exp": 84,
+      "ap": 25
+    },
+    "cursed_idol": {
+      "exp": 86,
+      "ap": 25
+    },
+    "m04_007": {
+      "exp": 86,
+      "ap": 25
+    }
+  },
+  "bountyMaterials": [
+    {
+      "id": "map1_almiraj_horn",
+      "name": "月角の欠片",
+      "rank": 1,
+      "kind": "boss",
+      "sourceMonster": "map1_bounty_almiraj"
+    },
+    {
+      "id": "map1_oberon_crystal",
+      "name": "夢花の結晶",
+      "rank": 2,
+      "kind": "boss",
+      "sourceMonster": "map1_bounty_oberon"
+    },
+    {
+      "id": "map1_grimgar_fang",
+      "name": "黒牙の紋石",
+      "rank": 3,
+      "kind": "boss",
+      "sourceMonster": "map1_bounty_grimgar"
+    }
+  ],
+  "previousEncounterNodes": [
+    {
+      "key": "01",
+      "id": "map1_grassland",
+      "name": "川沿いの草原",
+      "source": "windward_plain",
+      "rank": 1,
+      "level": 1,
+      "x": 2,
+      "y": 0,
+      "battles": 3,
+      "sections": [
+        {
           "battles": 3,
           "pool": [
             "slime",

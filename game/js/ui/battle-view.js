@@ -1,5 +1,5 @@
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt } from './enemy-sprite.js?v=world-map1-art-1';
+import { battleEnemyArt } from './enemy-sprite.js?v=map1-encounters-257';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=total-test-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=total-test-1';
@@ -9,7 +9,7 @@ import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending,
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=playtest-bag-equip-1';
 import { maxHp, maxMp } from '../character.js?v=enhance-10pct-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { expeditionScene } from './scenery.js?v=grassland-art-1';
+import { expeditionScene } from './scenery.js?v=map1-encounters-257';
 import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=guild-points-1';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';
@@ -254,7 +254,9 @@ export function allyEffectSections(data, game, battle, index) {
 export function enemyDisplayOrders(enemies) {
   const order = enemies.map((_, i) => i);
   if (order.length > 5) return order;
-  const boss = enemies.findIndex(enemy => enemy.boss && !enemy.bounty);
+  const authored=enemies.map(enemy=>enemy.formationDisplayOrder);
+  if (new Set(authored).size===order.length && authored.every(i=>Number.isInteger(i)&&i>=0&&i<order.length)) return authored;
+  const boss = enemies.findIndex(enemy => enemy.bountyUniqueMaterial || (enemy.boss && !enemy.bounty));
   if (boss < 0) return order;
   order.splice(boss, 1);
   order.splice(Math.floor((enemies.length - 1) / 2), 0, boss);
@@ -461,7 +463,9 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (encyclopedia.open) encyclopedia.close();
     const selectedKind = action ? targetKind(data, action, g.party[actor]) : null;
     const displayOrders = enemyDisplayOrders(b.enemies);
-    const midbossId = data.worldRoutes?.nodes.find(node => node.id === run.dungeonId && node.bossKind === '中ボス')?.bossId;
+    const fixed = run.route?.find(row=>row.floor===run.floor)?.worldFixedEncounter;
+    const midbossId = fixed ? (fixed.label==='中ボス' ? fixed.boss : null)
+      : data.worldRoutes?.nodes.find(node => node.id === run.dungeonId && node.bossKind === '中ボス')?.bossId;
     renderCards(enemies, b.enemies.map((enemy, index) => {
       const targetable = kind === 'enemy' && indices.includes(index);
       const chosen = selectedKind === 'enemy' && action.target === index;

@@ -1,4 +1,4 @@
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=battle-five-row-1';
+import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=map1-encounters-257';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -10,7 +10,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
 import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=guild-points-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty } from './encounter.js?v=battle-five-row-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=map1-encounters-257';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=guild-points-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=gold-enhance-cost-1';
 import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=enhance-10pct-1';
@@ -113,7 +113,18 @@ export function startRun(data, session, { dungeonId, stoneId, quizState, seed, b
 }
 
 /** 次のダンジョンに入る。遠征全体の持ち物・戦利品・教材の進捗は引き継ぐ。 */
-function enterWorldNode(data, game, run, node) {
+export function canUseWorldBountyLure(node, run) {
+  if (!node) return false;
+  return !node.bounties || node.bounties.some(b=>!run?.presentedBounties?.includes(b.id));
+}
+
+function validateWorldBountyLure(game, node, run, enabled) {
+  if (!enabled) return;
+  if (!canUseWorldBountyLure(node,run)) throw new Error('この入場では賞金首を抽選できません。');
+  if (!(game.items.bounty_lure>0)) throw new Error('おびき寄せ香を持っていません。');
+}
+
+function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   run.dungeonId = node.id;
   run.floor = 1;
   run.battleIndex = 0;
@@ -125,12 +136,20 @@ function enterWorldNode(data, game, run, node) {
   run.explorationNotices = [];
   run.worldVisit = (run.worldVisit ?? 0) + 1;
   delete run.bounty;
+  delete run.bountyEncounter;
   delete run.warpShardGained;
   delete run.bossEncounter;
   delete run.worldSurvey;
-  // 賞金首は地点ごとに抽選する（おびき寄せ香は遠征全体に効く）。
-  const bounty = planWorldBounty(data, game, node, seededRng(run), { lure: Boolean(run.bountyLure) });
-  if (bounty) run.bounty = bounty;
+  // 公開MAP1の香は対象地点への入場1回のみ。旧遠征は元の遠征全体ルールを保持。
+  if (node.bounties && bountyLure) {
+    game.items.bounty_lure -= 1;
+    if (!game.items.bounty_lure) delete game.items.bounty_lure;
+  }
+  const lure=Boolean(node.bounties ? bountyLure : run.bountyLure);
+  const planSeed=run.rng;
+  const bounty=planWorldBounty(data,game,node,seededRng(run),{lure,presented:run.presentedBounties});
+  if (bounty) run.bounty=bounty.optional ? {...bounty,visit:run.worldVisit,escortRuleVersion:'local-section-season-v1',
+    chance:bountyProbability(data,game,node.id,false,lure,data.worldRoutes.bountyChance),lure,seed:planSeed,state:'planned'} : bounty;
   const map = ensureWorldJourney(data, game);
   if (!map.visited.includes(node.key)) map.visited.push(node.key);
   if (!map.seen.includes(node.key)) map.seen.push(node.key);
@@ -143,22 +162,23 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   if (!node) throw new Error('このワールドストーンから出発できる入口ではありません');
   const fee = data.worldRoutes.expeditionFee;
   if (session.game.gold < fee) throw new Error('遠征費が足りません');
-  if (bountyLure && !(session.game.items.bounty_lure > 0)) throw new Error('おびき寄せ香を持っていません。');
+  validateWorldBountyLure(session.game,node,null,bountyLure);
   session.enterDungeon({ dungeonId, stoneId }, (run, game) => {
     game.gold -= fee;
-    if (bountyLure) {
+    if (bountyLure && !node.bounties) {
       game.items.bounty_lure -= 1;
       if (!game.items.bounty_lure) delete game.items.bounty_lure;
     }
     ensureGuildRecords(data, game);
-    Object.assign(run, { worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
+    Object.assign(run, { worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
+      worldEncounterRevision: data.worldRoutes.encounterRevision, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       layoutVersion: 2, introRouteVersion: 1, backpack: { gear: [], materials: {} },
       earned: { gold: 0, xp: 0 }, pendingLoot: [], quiz: quizState, rng: seed >>> 0, elitesSeen: 0 });
     run.notices = advanceDays(data, game, data.worldRoutes.expeditionDays);
     run.worldSeason = calendarOf(data, game.day).season?.id;
     const edge = `${worldStoneId}:${node.key}`;
     if (!map.paths.includes(edge)) map.paths.push(edge);
-    enterWorldNode(data, game, run, node);
+    enterWorldNode(data, game, run, node, {bountyLure});
   });
 }
 
@@ -201,7 +221,7 @@ export function cancelWorldSurvey(data, session, expectedVisit) {
   session.updateRun(run => { delete run.worldSurvey; });
 }
 
-export function chooseWorldExit(data, session, direction, expectedVisit) {
+export function chooseWorldExit(data, session, direction, expectedVisit, {bountyLure=false} = {}) {
   data = worldDataForRun(data, session.run);
   const run = session.run;
   const exit = checkedWorldExit(data, session, direction, expectedVisit);
@@ -210,12 +230,13 @@ export function chooseWorldExit(data, session, direction, expectedVisit) {
   }
   const node = worldNode(data, run.dungeonId);
   const next = worldNode(data, exit.to);
+  validateWorldBountyLure(session.game,next,run,bountyLure);
   let arrival = null;
   session.updateRun((current, game) => {
     const map = ensureWorldJourney(data, game);
     const edge = `${node.key}:${direction}`;
     if (!map.paths.includes(edge)) map.paths.push(edge);
-    if (next) enterWorldNode(data, game, current, next);
+    if (next) enterWorldNode(data, game, current, next, {bountyLure});
     else {
       const stone = data.worldRoutes.stones.find(s => s.id === exit.to);
       const discovered = !map.stones.includes(stone.id);
@@ -267,6 +288,19 @@ export function isBossBattle(data, run) {
   return !run.training && row.lastBattleIsBoss && run.battleIndex === row.battles - 1;
 }
 
+/** 賞金首の選択は例外なくセーブ上の現在の表示を消費する。 */
+export function chooseWorldBounty(data,session,choice,instanceId) {
+  if (!['challenge','skip'].includes(choice)) throw new Error('賞金首の選択が不正です');
+  const run=session.run;
+  if (run?.state!=='bounty_choice'||run.bountyEncounter?.instanceId!==instanceId||run.battle) throw new Error('賞金首を選べません');
+  session.updateRun(r=>{
+    r.bountyEncounter.state=choice==='challenge'?'challenge':'skipped';
+    r.bounty.state=r.bountyEncounter.state;
+    r.state='ready';
+  });
+  return startNextBattle(data,session);
+}
+
 /** 次の戦闘を始める（敵を決めて保存） */
 export function startNextBattle(data, session) {
   data = worldDataForRun(data, session.run);
@@ -274,17 +308,29 @@ export function startNextBattle(data, session) {
   if (run.state !== 'ready') throw new Error('今は戦闘を始められない');
   const rng = seededRng(run);
   run.explorationNotices = [];
-  const bounty = run.bounty?.floor === run.floor && run.bounty?.battle === run.battleIndex ? run.bounty.monsterId : null;
+  const scheduled = run.bounty?.floor === run.floor && run.bounty?.battle === run.battleIndex ? run.bounty : null;
+  const bounty = scheduled && !scheduled.optional ? scheduled.monsterId : null;
   const season = run.worldSeason ?? calendarOf(data, session.game.day).season?.id;
+  if (scheduled?.optional && !run.bountyEncounter) {
+    const option=makeWorldBountyOffer(data,run.dungeonId,runFloorRow(data,run),scheduled,season,rng);
+    session.updateRun(r=>{
+      r.bountyEncounter={...option,instanceId:`${r.enteredAt}:${r.worldVisit}:${r.floor}:${scheduled.id}`,state:'offered'};
+      r.bounty.state='offered';
+      (r.presentedBounties ??= []).push(scheduled.id);
+      r.state='bounty_choice';
+    });
+    return null;
+  }
+  const bountyFight=scheduled?.optional && run.bountyEncounter?.state==='challenge';
   const maxElites = Math.max(0, (data.monsterElites?.maxPerExpedition ?? data.balance.dungeon?.elite_max_per_run ?? Infinity) - (run.elitesSeen ?? 0));
   const saved = run.bossEncounter;
   const retryBoss = saved?.dungeonId === run.dungeonId && saved.floor === run.floor
     && saved.battleIndex === run.battleIndex;
-  const enemies = retryBoss ? structuredClone(saved.enemies) : makeEncounter(data, run.dungeonId, run.floor, rng, {
+  const enemies = bountyFight ? structuredClone(run.bountyEncounter.enemies) : retryBoss ? structuredClone(saved.enemies) : makeEncounter(data, run.dungeonId, run.floor, rng, {
     boss: isBossBattle(data, run), season, bountyId: bounty, elites: true, maxElites,
     quests: session.game.quests ?? [], rowOverride: runFloorRow(data, run),
   });
-  if (!retryBoss) {
+  if (!retryBoss && !bountyFight) {
     run.elitesSeen = (run.elitesSeen ?? 0) + enemies.filter((enemy) => enemy.eliteId).length;
     // 戦闘開始時の効果を適用する前に保存し、中ボス・ボスと取り巻きを初期状態で再戦する。
     if (enemies.some(enemy => enemy.boss && !enemy.bounty)) {
@@ -293,9 +339,15 @@ export function startNextBattle(data, session) {
     } else delete run.bossEncounter;
   }
   const battle = createBattle(data, session.game, { enemies, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0 });
+  if (bountyFight) {
+    battle.encounterKind='bounty';
+    battle.encounterInstanceId=run.bountyEncounter.instanceId;
+    run.bounty.state=run.bountyEncounter.state='fighting';
+  }
   battle.incense = Object.values(run.incense ?? {}).filter((x) => x.battles > 0).map((x) => ({ ...x }));
   battle.incenseBuffs = incenseBuffs(run);
   session.setBattle(battle);
+  return battle;
 }
 
 // ---------------- 香（遠征中、数戦のあいだ効く） ----------------
@@ -390,7 +442,7 @@ export function afterBattle(data, session, updateTown) {
   const game = session.game;
   if (!b || !['win', 'fled', 'lose'].includes(b.result)) throw new Error('戦闘はまだ終わっていません');
   if (b.result === 'lose') {
-    recordMonsterDefeats(game, b.enemies);
+    recordMonsterDefeats(game, b.encounterKind==='bounty' ? b.enemies.filter(e=>!e.bounty) : b.enemies);
     const wiped = returnAfterDefeat(data, session, updateTown);
     return { result: 'lose', wiped, growth: [], loot: null };
   }
@@ -429,7 +481,16 @@ export function afterBattle(data, session, updateTown) {
         else loot.materials.push({ id, count: 1 });
       }
       loot.gold = roundGold(data, loot.gold * (1 + goldBonus));
-      if (b.enemies.some((e) => e.boss && !e.bounty)) discoverJobs(data, g, run.dungeonId, seededRng(run));
+      if (b.encounterKind==='bounty' && run.bountyEncounter?.instanceId===b.encounterInstanceId
+        && run.bountyEncounter.state==='fighting') {
+        loot.gold += run.bounty.rewardGold;
+        loot.materials.push({id:run.bounty.material,count:1});
+        run.bounty.state=run.bountyEncounter.state='defeated';
+      }
+      const fixed=runFloorRow(data,run).worldFixedEncounter;
+      if ((!fixed || run.floor===runFloorCount(data,run)) && b.enemies.some(e=>e.boss&&!e.bounty)) {
+        discoverJobs(data,g,run.dungeonId,seededRng(run));
+      }
       run.pendingLoot ??= [];
       receiveLoot(data, g, run, loot);
       if (b.enemies.some((enemy) => enemy.boss && !enemy.bounty && enemy.monsterId === data.dungeons.get(run.dungeonId).bossId)) {
@@ -438,7 +499,10 @@ export function afterBattle(data, session, updateTown) {
     }
     if (b.result === 'fled') {
       // 逃走では階・戦闘番号を進めない。通常敵は次の開始時に再抽選し、ボスは保存した編成で再戦。
-      run.state = 'ready';
+      if (b.encounterKind==='bounty') {
+        run.bounty.state=run.bountyEncounter.state='retry';
+        run.state='bounty_choice';
+      } else run.state='ready';
       run.cleared = false;
     } else {
       delete run.bossEncounter;

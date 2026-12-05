@@ -1,0 +1,4 @@
+{"width":320,"dungeonId":"map1_grassland","initial":"ready","reload":true,"floor":3,"enemyCount":2}
+{"width":320,"dungeonId":"map1_hill","initial":"retry","reload":true,"floor":3,"enemyCount":3}
+{"width":390,"dungeonId":"map1_grassland","initial":"ready","reload":true,"floor":3,"enemyCount":2}
+{"width":390,"dungeonId":"map1_hill","initial":"retry","reload":true,"floor":3,"enemyCount":3}

@@ -16,3 +16,17 @@ map1_valley_greymane,7,500,11,57,57,24,21,37,map1_trial
 map1_valley_rockscorpion,7,515,11,56,56,28,22,31,map1_trial
 map1_valley_ridgecat,8,540,12,62,62,24,23,40,map1_trial
 map1_valley_ironboar,9,605,12,65,65,29,24,32,map1_trial
+map1_carabus,1,218,5,15,12,13,7,12,map1_v2_trial
+map1_lepus,2,230,6,16,13,8,8,27,map1_v2_trial
+map1_aper,3,275,6,23,15,12,9,16,map1_v2_trial
+map1_phalena,2,195,9,13,22,7,11,22,map1_v2_trial
+map1_florula,2,210,10,11,22,8,13,16,map1_v2_trial
+map1_kobold,3,255,7,23,17,11,9,22,map1_v2_trial
+map1_rascal,2,225,5,17,13,9,8,23,map1_v2_trial
+map1_malgin,4,300,12,17,34,11,15,18,map1_v2_trial
+map1_nycter,20,945,16,205,140,58,51,78,map1_v2_trial
+map1_vesti,21,985,24,132,246,48,73,64,map1_v2_trial
+map1_castle_mordred,26,1980,36,542,310,121,93,79,map1_v2_trial
+map1_bounty_almiraj,3,650,14,52,30,17,13,29,map1_v2_trial
+map1_bounty_oberon,7,990,22,55,96,30,34,41,map1_v2_trial
+map1_bounty_grimgar,12,1600,27,167,99,53,43,49,map1_v2_trial
