@@ -1,0 +1,9 @@
+﻿monster_id,level,hp,mp,str,mag,def,res,spd,review
+map1_well_keeper,4,539,18,71.69,71.69,21.78,19.8,25.76,map1_trial
+map1_valley_hawk,7,505,10,60,60,26.98,27.55,49.63,map1_trial
+map1_castle_weaver,23,1529,20,387.55,387.55,79.6,79.6,120.64,map1_trial
+map1_castle_wraith,24,1343,20,404.55,404.55,72.86,100.19,86.76,map1_trial
+map1_castle_knight,27,1759,20,465.61,465.61,99.23,90.88,113.49,map1_trial
+map1_castle_lord,30,2412,46,1362.59,1362.59,109.45,91.89,115.23,map1_trial
+map1_valley_frog,5,398,9,42,42,21,22,30,map1_trial
+map1_valley_wisp,6,430,10,49,49,20,24,36,map1_trial

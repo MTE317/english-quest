@@ -125,7 +125,9 @@ export function makeEncounter(data, dungeonId, floor, rng, {
   if (world) {
     const profile = row.worldEncounter ?? world;
     const count = boss ? 1 : profile.counts[0] + Math.floor(rng() * (profile.counts[1] - profile.counts[0] + 1));
-    const choices = encounterWeights(data,dungeonId,season).filter(choice => profile.pool.includes(choice.monster.id))
+    const choices = encounterWeights(data,dungeonId,season).filter(choice => profile.pool.includes(choice.monster.id)
+      && (boss || count !== profile.counts[1] || profile.maxCountLevel == null
+        || choice.monster.fixedStats?.level <= profile.maxCountLevel))
       .map(choice => ({ ...choice, weight: (profile.weights?.[choice.monster.id] ?? 1)
         * (choice.monster.season === season ? data.worldRoutes.seasonalWeightMultiplier ?? 1 : 1) }));
     if (!boss && !choices.length) throw new Error(`${dungeonId} に今の季節に出るモンスターがいない`);

@@ -12,7 +12,7 @@ delete data.worldRoutes; // 旧契約の通貨移行を旧地図の掲示で検�
 test('Gの丸めは小額10・5桁100・6桁1000単位、正の見積は0にならない',()=>{
  for(const [n,want]of [[0,0],[1,10],[530,530],[12345,12300],[123456,123000],[999999,1000000]])assert.equal(roundGold(data,n),want);
  const a=loadData(),b=loadData();assert.equal(a.balance.new_game.gold,10000);assert.equal(b.balance.new_game.gold,10000);
- assert.equal(a.items.get('potion').price,200);assert.equal(data.monsters.size,1032);
+ assert.equal(a.items.get('potion').price,200);assert.equal(data.monsters.size,1040);assert.equal(loadData({worldLayout:'region1'}).monsters.size,1032);
 });
 
 test('旧所持金・借入・全契約・返還マーカーを正確に10倍、再正規化で不変',()=>{

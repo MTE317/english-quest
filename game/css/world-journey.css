@@ -23,3 +23,4 @@
 .journey-exits button:disabled { opacity:.55; }
 .journey-utilities { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
 .journey-map-toggle { margin-top:14px; }
+.journey-map svg.journey-map-expanded { min-width: 820px; max-height: none; }

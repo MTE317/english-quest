@@ -1,0 +1,485 @@
+{
+  "version": 2,
+  "layout": "map1",
+  "startStone": "map_stone_origin",
+  "expeditionDays": 1,
+  "expeditionFee": 0,
+  "seasonalWeightMultiplier": 3,
+  "maxHealersPerBattle": 1,
+  "bountyChance": 0.08,
+  "stones": [
+    {
+      "id": "map_stone_origin",
+      "name": "始まりのワールドストーン",
+      "entries": [
+        "01"
+      ],
+      "x": 2,
+      "y": -1,
+      "region": 1
+    },
+    {
+      "id": "map_stone_2",
+      "name": "ワールドストーン2",
+      "entries": [],
+      "x": 2,
+      "y": 4,
+      "region": 2,
+      "nextArea": {
+        "name": "10 水門の遺跡",
+        "description": "★2・敵Lv5〜9・5戦・ボスなし"
+      }
+    },
+    {
+      "id": "map_stone_3",
+      "name": "ワールドストーン3",
+      "entries": [],
+      "x": 4,
+      "y": 3,
+      "region": 3
+    },
+    {
+      "id": "map_stone_4",
+      "name": "ワールドストーン4",
+      "entries": [],
+      "x": 5,
+      "y": 2,
+      "region": 4
+    },
+    {
+      "id": "map_stone_5",
+      "name": "ワールドストーン5",
+      "entries": [],
+      "x": 0,
+      "y": 2,
+      "region": 5
+    }
+  ],
+  "nodes": [
+    {
+      "key": "01",
+      "id": "map1_grassland",
+      "name": "川沿いの草原",
+      "source": "windward_plain",
+      "rank": 1,
+      "level": 1,
+      "x": 2,
+      "y": 0,
+      "battles": 3,
+      "sections": [
+        {
+          "battles": 3,
+          "pool": [
+            "slime",
+            "nut_squirrel",
+            "pollen_bug",
+            "snow_hare"
+          ],
+          "weights": {
+            "slime": 55,
+            "nut_squirrel": 30,
+            "pollen_bug": 15,
+            "snow_hare": 15
+          },
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "02"
+        },
+        {
+          "direction": "forward",
+          "to": "08"
+        },
+        {
+          "direction": "right",
+          "to": "13"
+        }
+      ]
+    },
+    {
+      "key": "02",
+      "id": "map1_well",
+      "name": "街道の井戸",
+      "source": "mossy_cave",
+      "rank": 1,
+      "level": 1,
+      "x": 1,
+      "y": 1,
+      "battles": 3,
+      "sections": [
+        {
+          "battles": 2,
+          "pool": [
+            "slime",
+            "cave_rat",
+            "cave_bat"
+          ],
+          "weights": {
+            "slime": 25,
+            "cave_rat": 40,
+            "cave_bat": 35
+          },
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_5"
+        },
+        {
+          "direction": "forward",
+          "to": "04"
+        },
+        {
+          "direction": "right",
+          "to": "03"
+        }
+      ],
+      "bossId": "map1_well_keeper",
+      "bossKind": "中ボス"
+    },
+    {
+      "key": "03",
+      "id": "map1_woods",
+      "name": "木漏れ日の小道",
+      "source": "sunlit_forest",
+      "rank": 1,
+      "level": 1,
+      "x": 1,
+      "y": 2,
+      "battles": 3,
+      "sections": [
+        {
+          "battles": 3,
+          "pool": [
+            "slime",
+            "nut_squirrel",
+            "poison_cap",
+            "prank_pixie",
+            "mushroom_soldier",
+            "glowmoss_sprite",
+            "m01_001"
+          ],
+          "weights": {
+            "slime": 15,
+            "nut_squirrel": 35,
+            "poison_cap": 25,
+            "prank_pixie": 15,
+            "mushroom_soldier": 15,
+            "glowmoss_sprite": 10,
+            "m01_001": 10
+          },
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "04"
+        },
+        {
+          "direction": "right",
+          "to": "06"
+        }
+      ]
+    },
+    {
+      "key": "04",
+      "id": "map1_old_road",
+      "name": "森境の旧道",
+      "source": "sunlit_forest",
+      "rank": 1,
+      "level": 3,
+      "x": 0,
+      "y": 3,
+      "battles": 3,
+      "sections": [
+        {
+          "battles": 2,
+          "pool": [
+            "cave_rat",
+            "wolf_pup"
+          ],
+          "weights": {
+            "cave_rat": 45,
+            "wolf_pup": 55
+          },
+          "counts": [
+            1,
+            2
+          ]
+        },
+        {
+          "battles": 1,
+          "pool": [
+            "wolf_pup",
+            "goblin",
+            "m01_002"
+          ],
+          "weights": {
+            "wolf_pup": 45,
+            "goblin": 35,
+            "m01_002": 20
+          },
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_2"
+        }
+      ]
+    },
+    {
+      "key": "06",
+      "id": "map1_hill",
+      "name": "花咲く丘",
+      "source": "blooming_hill",
+      "rank": 1,
+      "level": 2,
+      "x": 1,
+      "y": 3,
+      "battles": 3,
+      "sections": [
+        {
+          "battles": 3,
+          "pool": [
+            "nut_squirrel",
+            "poison_cap",
+            "prank_pixie",
+            "mushroom_soldier",
+            "glowmoss_sprite",
+            "m01_006"
+          ],
+          "weights": {
+            "nut_squirrel": 30,
+            "poison_cap": 18,
+            "prank_pixie": 25,
+            "mushroom_soldier": 15,
+            "glowmoss_sprite": 10,
+            "m01_006": 22
+          },
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_2"
+        }
+      ]
+    },
+    {
+      "key": "08",
+      "id": "map1_highway",
+      "name": "古い街道",
+      "source": "sunlit_forest",
+      "rank": 1,
+      "level": 3,
+      "x": 2,
+      "y": 1,
+      "battles": 3,
+      "sections": [
+        {
+          "battles": 3,
+          "pool": [
+            "cave_rat",
+            "wolf_pup",
+            "goblin",
+            "m01_002"
+          ],
+          "weights": {
+            "cave_rat": 35,
+            "wolf_pup": 35,
+            "goblin": 20,
+            "m01_002": 10
+          },
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_2"
+        },
+        {
+          "direction": "right",
+          "to": "15"
+        }
+      ]
+    },
+    {
+      "key": "13",
+      "id": "map1_field",
+      "name": "群生の野原",
+      "source": "windward_plain",
+      "rank": 1,
+      "level": 2,
+      "x": 4,
+      "y": 1,
+      "battles": 4,
+      "sections": [
+        {
+          "battles": 4,
+          "pool": [
+            "nut_squirrel",
+            "cave_rat",
+            "wolf_pup"
+          ],
+          "weights": {
+            "nut_squirrel": 60,
+            "cave_rat": 24,
+            "wolf_pup": 16
+          },
+          "counts": [
+            2,
+            3
+          ],
+          "maxCountLevel": 3
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "14"
+        },
+        {
+          "direction": "right",
+          "to": "map_stone_4"
+        }
+      ]
+    },
+    {
+      "key": "14",
+      "id": "map1_valley",
+      "name": "獣群の谷",
+      "source": "misty_marsh",
+      "rank": 2,
+      "level": 5,
+      "x": 4,
+      "y": 2,
+      "battles": 5,
+      "sections": [
+        {
+          "battles": 2,
+          "pool": [
+            "map1_valley_frog",
+            "map1_valley_wisp"
+          ],
+          "weights": {
+            "map1_valley_frog": 65,
+            "map1_valley_wisp": 35
+          },
+          "counts": [
+            2,
+            3
+          ]
+        },
+        {
+          "battles": 3,
+          "pool": [
+            "map1_valley_frog",
+            "map1_valley_wisp",
+            "map1_valley_hawk"
+          ],
+          "weights": {
+            "map1_valley_frog": 60,
+            "map1_valley_wisp": 32,
+            "map1_valley_hawk": 8
+          },
+          "counts": [
+            2,
+            4
+          ],
+          "maxCountLevel": 6
+        }
+      ],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_3"
+        }
+      ]
+    },
+    {
+      "key": "15",
+      "id": "map1_castle",
+      "name": "荊冠の古城",
+      "source": "obsidian_volcano",
+      "rank": 5,
+      "level": 23,
+      "x": 3,
+      "y": 2,
+      "battles": 9,
+      "sections": [
+        {
+          "battles": 3,
+          "pool": [
+            "map1_castle_weaver"
+          ],
+          "weights": {
+            "map1_castle_weaver": 1
+          },
+          "counts": [
+            1,
+            3
+          ]
+        },
+        {
+          "battles": 3,
+          "pool": [
+            "map1_castle_weaver",
+            "map1_castle_wraith"
+          ],
+          "weights": {
+            "map1_castle_weaver": 45,
+            "map1_castle_wraith": 55
+          },
+          "counts": [
+            1,
+            2
+          ]
+        },
+        {
+          "battles": 2,
+          "pool": [
+            "map1_castle_knight"
+          ],
+          "weights": {
+            "map1_castle_knight": 1
+          },
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "exits": [],
+      "bossId": "map1_castle_lord",
+      "bossKind": "任意ボス"
+    }
+  ]
+}

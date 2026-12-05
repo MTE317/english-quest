@@ -14,9 +14,11 @@ test('ブラウザのデータ読込経路で新地図を標準にし、旧遠�
   });
   const data = await loadGameData();
   assert.equal(data.worldRoutes.version, 2);
+  assert.equal(data.worldRoutes.layout, 'map1');
+  assert.equal(data.previousWorldRoutes.version, 2);
   assert.equal(data.legacyWorldRoutes.version, 1);
   assert.ok(data.dungeons.has('world_a'));
   const game = createNewGame(data, defaultPartySpecs(data));
-  assert.deepEqual(worldEntries(data, game).map(node => node.id), ['region1_a']);
+  assert.deepEqual(worldEntries(data, game).map(node => node.id), ['map1_grassland']);
   assert.equal(game.items.return_feather, undefined);
 });

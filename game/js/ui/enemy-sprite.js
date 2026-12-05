@@ -44,6 +44,7 @@ const byDungeon = new Map([
 ]);
 
 export function enemySpriteUrl(dungeonId, monsterId) {
+  if (dungeonId?.startsWith('map1_')) return sprites.get(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 

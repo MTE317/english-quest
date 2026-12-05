@@ -7,8 +7,9 @@ export function worldNode(data, id) {
 
 /** 旧遠征の定義は帰還まで固定し、帰還後のみ新しい地図を使う。 */
 export function worldDataForRun(data, run) {
-  return run?.worldVersion === 1 && data.legacyWorldRoutes && data.worldRoutes !== data.legacyWorldRoutes
-    ? { ...data, worldRoutes: data.legacyWorldRoutes } : data;
+  const config = run?.worldVersion === 1 ? data.legacyWorldRoutes
+    : run?.worldVersion === 2 && !run.worldLayout ? data.previousWorldRoutes : null;
+  return config && data.worldRoutes !== config ? { ...data, worldRoutes: config } : data;
 }
 
 export function installWorldData(data, config) {
@@ -48,6 +49,7 @@ export function installWorldData(data, config) {
         || !Array.isArray(encounter.counts) || encounter.counts.length !== 2
         || encounter.counts.some(n => !Number.isInteger(n) || n < 1 || n > 8)
         || encounter.counts[0] > encounter.counts[1]
+        || (encounter.maxCountLevel != null && (!Number.isInteger(encounter.maxCountLevel) || encounter.maxCountLevel < 1))
         || (encounter.weights && (Object.keys(encounter.weights).length !== encounter.pool.length
           || encounter.pool.some(id => !Number.isFinite(encounter.weights[id]) || encounter.weights[id] <= 0)))
         || (encounter.soloMonsters ?? []).some(id => !encounter.pool.includes(id))
@@ -131,9 +133,22 @@ function migrateRegion1(data, game) {
 
 export function ensureWorldJourney(data, game) {
   if (!data.worldRoutes) return null;
+  const layout = data.worldRoutes.layout;
+  if (layout === 'map1' && game.worldJourney && !game.worldJourney.layout) {
+    // 7地点版の記録を保存し、変更した道・ストーンへ誤って対応付けない。
+    game.worldJourney = { version: 2, layout, stones: [], seen: [], visited: [], exits: [], paths: [],
+      previous: game.worldJourney };
+    // 同じ地点を再訪しても名声の初回報酬は重複させない。中ボス追加の井戸は別扱い。
+    const firstClears = game.guildRecords?.clears;
+    for (const [before, after] of Object.entries({
+      region1_a: 'map1_grassland', region1_c: 'map1_woods', region1_d: 'map1_old_road', region1_f: 'map1_hill',
+    })) {
+      if (firstClears?.includes(before) && !firstClears.includes(after)) firstClears.push(after);
+    }
+  }
   if (data.worldRoutes.version === 2) migrateRegion1(data, game);
   if (!game.worldJourney) {
-    game.worldJourney = { version: data.worldRoutes.version, stones: [data.worldRoutes.startStone], seen: [], visited: [], exits: [], paths: [] };
+    game.worldJourney = { version: data.worldRoutes.version, ...(layout ? { layout } : {}), stones: [data.worldRoutes.startStone], seen: [], visited: [], exits: [], paths: [] };
     // 旧地域の依頼は行き先ごとに新しい候補へ対応付け、受注料と進捗を維持する。
     const archived = [];
     for (const quest of game.quests ?? []) {
@@ -226,10 +241,21 @@ export function knownWorldDungeons(data, game) {
   return (game.worldJourney?.seen ?? []).map(key => worldNode(data, key)).filter(Boolean).map(n => data.dungeons.get(n.id));
 }
 
+export function worldDestinationInfo(data, node) {
+  const ids = [...node.pool, node.bossId].filter(Boolean);
+  const levels = ids.map(id => data.monsters.get(id)?.fixedStats?.level).filter(Number.isInteger);
+  const low = Math.min(...levels), high = Math.max(...levels);
+  const level = levels.length ? `敵Lv${low === high ? low : `${low}〜${high}`}` : '';
+  return [`★${node.rank}`, level, `${node.battles}戦`, node.bossId ? node.bossKind ?? 'ボスあり' : 'ボスなし'].filter(Boolean).join('・');
+}
+
 export function exitChoices(data, game, run, season) {
   const node = worldNode(data, run.dungeonId);
   if (!node) return [];
-  return node.exits.map(exit => {
+  const exits = data.worldRoutes.layout === 'map1'
+    ? Object.keys(DIRECTIONS).map(direction => node.exits.find(exit => exit.direction === direction) ?? { direction, to: null })
+    : node.exits;
+  return exits.map(exit => {
     const target = worldNode(data, exit.to) ?? data.worldRoutes.stones.find(s => s.id === exit.to);
     const clears = id => (game.cleared?.[worldNode(data, id)?.id ?? id] ?? 0) + (run.worldClears?.[worldNode(data, id)?.id ?? id] ?? 0) > 0;
     const seasonSets = [exit.seasons, target?.seasons].filter(list => list?.length);
@@ -238,7 +264,7 @@ export function exitChoices(data, game, run, season) {
       .map(id => data.seasons.find(s => s.id === id)?.name ?? id).join('・') : '';
     // クエストは廃止したので、クエスト達成を条件にする道はない（exit.quests は使わない）。
     const conditions = (exit.clears ?? []).every(clears) && (exit.flags ?? []).every(flag => game.worldFlags?.[flag] === true);
-    return { ...exit, target, label: DIRECTIONS[exit.direction], seasonLabel, open: seasonal && conditions,
+    return { ...exit, target, town: exit.to === null, label: DIRECTIONS[exit.direction], seasonLabel, open: seasonal && conditions,
       reason: !seasonal ? `${seasonLabel}のみ・閉鎖中` : !conditions ? '条件未達成' : '' };
   });
 }
@@ -269,7 +295,7 @@ export function worldGraph(data, game, season) {
   for (const node of data.worldRoutes.nodes) {
     for (const exit of exitChoices(data, game, { dungeonId: node.id }, season)) {
       const id = `${node.key}:${exit.direction}`;
-      if (!map.exits.includes(id)) continue;
+      if (!map.exits.includes(id) || exit.town) continue;
       if (!worldNode(data, exit.to)) visibleStones.add(exit.to);
       edges.push({ id, from: node.key, to: exit.to, label: exit.label, open: exit.open, passed: map.paths.includes(id), reason: exit.reason });
     }

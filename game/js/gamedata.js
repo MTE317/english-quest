@@ -1,5 +1,5 @@
 import { installEssenceData } from './essences.js?v=renown-only-1';
-import { installWorldData } from './world-journey.js?v=guild-points-1';
+import { installWorldData } from './world-journey.js?v=world-map1-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 import { parseMonsterRewards } from './monster-rewards.js?v=fixed-monsters-1';
@@ -14,6 +14,9 @@ const FILES = {
   essences: 'essences.json',
   worldRoutes: 'world_routes.json',
   worldRegion1: 'world_region1.json',
+  worldMap1: 'world_map1.json',
+  map1Monsters: 'map1_monsters.csv',
+  map1MonsterStats: 'map1_monster_stats.csv',
   basicJobRules: 'basic_job_rules.json',
   skillMigration: 'skill_migration.json',
   jobs: 'jobs.csv',
@@ -73,6 +76,8 @@ const byId = (rows, key = 'id') => new Map(rows.map((r) => [r[key], r]));
  * @param raw { balance: object, jobs: rows, ... }
  */
 export function buildGameData(raw) {
+  if (raw.worldMap1) raw = { ...raw, monsters: [...raw.monsters, ...(raw.map1Monsters ?? [])],
+    monsterStats: [...(raw.monsterStats ?? []), ...(raw.map1MonsterStats ?? [])] };
   raw = structuredClone(raw); // 通貨換算で呼出元のCSV/JSONを変更しない。
   const STATS = ['hp', 'mp', 'str', 'mag', 'def', 'res', 'spd', 'luk'];
   const job = (r, tier) => ({
@@ -174,7 +179,7 @@ export function buildGameData(raw) {
     facilityEffects: raw.facilityEffects ?? [],
     kokuinSlots: raw.kokuinSlots ?? [],
     ...buildBattleData(raw),
-  }), raw.worldRoutes, raw.worldRegion1), raw.monsterStats, raw.monsterElites), raw.monsterSkills), raw.essences);
+  }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1), raw.monsterStats, raw.monsterElites), raw.monsterSkills), raw.essences);
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
@@ -327,11 +332,15 @@ function buildBattleData(raw) {
 }
 
 /** 両方のダンジョン定義を登録し、旧遠征の再開時だけ旧接続を参照できるようにする。 */
-function installWorldMaps(data, current, redesigned) {
+function installWorldMaps(data, current, redesigned, map1) {
   installWorldData(data, current);
   if (redesigned) {
     data.legacyWorldRoutes = data.worldRoutes;
     installWorldData(data, redesigned);
+  }
+  if (map1) {
+    data.previousWorldRoutes = data.worldRoutes;
+    installWorldData(data, map1);
   }
   return data;
 }
