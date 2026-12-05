@@ -16,7 +16,7 @@
 | 14 獣群の谷 | 8戦・12種 | 12種 |
 | 15 荊冠の古城 | 9戦・4種 | 4種 |
 
-## 48×48pxのプレビュー
+## 透過PNGのプレビュー（通常48px・中ボス64px・ボス72px）
 
 | グラフィック | 敵 | 出現地点 | 画像 |
 | --- | --- | --- | --- |
@@ -68,3 +68,14 @@ node --test game/tests/enemy-sprite.test.js game/tests/world-map1.test.js
 # 別プロセスで python -m http.server 8769
 NODE_PATH=/path/to/test/node_modules CHROMIUM_PATH=/path/to/chromium node game/verification/world-map1-art/browser-smoke.cjs
 ```
+
+## #254対応：ボス画像の描き直し
+
+| 敵 | 旧版 | #254対応版 | 4択中 |
+| --- | :---: | :---: | ---: |
+| 中ボス：井守のグラム | ![旧グラム](https://raw.githubusercontent.com/MTE317/english-quest/c5fd7ae0fae25f5ac7b6dd1922b845718e62e03c/game/assets/enemies/map1_well_keeper.png) | ![新グラム 64px](../../assets/enemies/map1_well_keeper.png) | 40px |
+| 最終ボス：荊冠王 | ![旧荊冠王](https://raw.githubusercontent.com/MTE317/english-quest/c5fd7ae0fae25f5ac7b6dd1922b845718e62e03c/game/assets/enemies/map1_castle_lord.png) | ![新荊冠王 72px](../../assets/enemies/map1_castle_lord.png) | 45px |
+
+グラムは肩・腕と石盾の塊を大きくし、荊冠王は冠の棘と白い顔を一目で読めるよう外套の細かい装飾を減らした。元のBの参照3体とそれぞれの旧絵を使い、ImageGenで1枚ずつ描き直した。表示サイズや戦闘データは#254から変更していない。狭い画面では従来どおり列幅に収まるよう自動縮小する。
+
+[実ゲームのChromium検証ログ](boss-254-results.jsonl)：320/390px×2種×単独／5体で8ケース。5体は表示検証用セーブで、実際のボス編成は変更していない。両幅で中央の画像・図鑑・攻撃・再読込を確認。320pxの5体編成ではグラム59.5px、荊冠王64.9pxに収まる。Safari実機は未確認。

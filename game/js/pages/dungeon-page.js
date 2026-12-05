@@ -14,7 +14,7 @@ import {
 } from '../dungeon.js?v=battle-five-row-1';
 import { backpackSummary, addItem } from '../loot.js?v=gold-enhance-cost-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=enhance-10pct-1';
-import { createBattleView } from '../ui/battle-view.js?v=battle-five-row-1';
+import { createBattleView } from '../ui/battle-view.js?v=map1-boss-art-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=playtest-bag-equip-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';

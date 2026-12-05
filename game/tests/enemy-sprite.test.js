@@ -46,6 +46,9 @@ test('画像のない敵または画像取得が失敗した場合は元の絵�
   const withArt = battleEnemyArt('region1_a',{monsterId:'slime',icon:'🟢'});
   assert.equal(withArt.attrs['aria-hidden'],'true');
   assert.equal(withArt.children[0].attrs.alt,'');
+  assert.equal(withArt.children[0].attrs.width,48);
+  const midboss = battleEnemyArt('map1_well',{monsterId:'map1_well_keeper'});
+  assert.equal(midboss.children[0].attrs.height,64);
   withArt.children[0].listeners.error();
   assert.equal(withArt.textContent,'🟢');
   assert.equal(battleEnemyArt('region1_a',{monsterId:'cave_bat',icon:'🦇'}).textContent,'🦇');
@@ -74,8 +77,9 @@ test('MAP1の全9地点で、四季・区間・ボスを含む全32種に画像�
     checked.add(id);
     const file = readFileSync(new URL(url));
     assert.equal(file.subarray(1,4).toString(), 'PNG');
-    assert.equal(file.readUInt32BE(16), 48);
-    assert.equal(file.readUInt32BE(20), 48);
+    const size = id === n.bossId ? (n.bossKind === '中ボス' ? 64 : 72) : 48;
+    assert.equal(file.readUInt32BE(16), size);
+    assert.equal(file.readUInt32BE(20), size);
   }
   assert.equal(checked.size, 32);
   assert.equal(enemySpriteUrl('map1_valley','not_an_enemy'), undefined);

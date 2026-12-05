@@ -33,7 +33,7 @@ const sprites = new Map([
   ['rock_troll', new URL('../../assets/enemies/rock_troll.png', import.meta.url).href],
   ['stone_giant', new URL('../../assets/enemies/stone_giant.png', import.meta.url).href],
   ['map1_castle_knight', new URL('../../assets/enemies/map1_castle_knight.png', import.meta.url).href],
-  ['map1_castle_lord', new URL('../../assets/enemies/map1_castle_lord.png', import.meta.url).href],
+  ['map1_castle_lord', new URL('../../assets/enemies/map1_castle_lord.png?v=map1-boss-art-1', import.meta.url).href],
   ['map1_castle_weaver', new URL('../../assets/enemies/map1_castle_weaver.png', import.meta.url).href],
   ['map1_castle_wraith', new URL('../../assets/enemies/map1_castle_wraith.png', import.meta.url).href],
   ['map1_valley_burrower', new URL('../../assets/enemies/map1_valley_burrower.png', import.meta.url).href],
@@ -48,7 +48,7 @@ const sprites = new Map([
   ['map1_valley_rockscorpion', new URL('../../assets/enemies/map1_valley_rockscorpion.png', import.meta.url).href],
   ['map1_valley_weaver', new URL('../../assets/enemies/map1_valley_weaver.png', import.meta.url).href],
   ['map1_valley_wisp', new URL('../../assets/enemies/map1_valley_wisp.png', import.meta.url).href],
-  ['map1_well_keeper', new URL('../../assets/enemies/map1_well_keeper.png', import.meta.url).href],
+  ['map1_well_keeper', new URL('../../assets/enemies/map1_well_keeper.png?v=map1-boss-art-1', import.meta.url).href],
 ]);
 const byDungeon = new Map([
   ['region1_a', new Set(['slime', 'nut_squirrel', 'pollen_bug', 'snow_hare'])],
@@ -65,13 +65,16 @@ export function enemySpriteUrl(dungeonId, monsterId) {
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 
+const nativeSize = { map1_well_keeper: 64, map1_castle_lord: 72 };
+
 export function battleEnemyArt(dungeonId, enemy) {
   const icon = enemy.icon ?? '';
   const wrapper = el('span', { class: 'battle-enemy-icon', 'aria-hidden': 'true' });
   const src = enemySpriteUrl(dungeonId, enemy.monsterId);
+  const size = nativeSize[enemy.monsterId] ?? 48;
   if (!src) wrapper.textContent = icon;
   else wrapper.append(el('img', {
-    class: 'battle-enemy-sprite', alt: '', width: 48, height: 48, decoding: 'async',
+    class: 'battle-enemy-sprite', alt: '', width: size, height: size, decoding: 'async',
     onerror: () => { wrapper.textContent = icon; }, src,
   }));
   return wrapper;
