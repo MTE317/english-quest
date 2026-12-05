@@ -5,6 +5,12 @@ export function worldNode(data, id) {
   return data.worldRoutes?.nodes.find(node => node.id === id || node.key === id);
 }
 
+/** 旧遠征の定義は帰還まで固定し、帰還後のみ新しい地図を使う。 */
+export function worldDataForRun(data, run) {
+  return run?.worldVersion === 1 && data.legacyWorldRoutes && data.worldRoutes !== data.legacyWorldRoutes
+    ? { ...data, worldRoutes: data.legacyWorldRoutes } : data;
+}
+
 export function installWorldData(data, config) {
   if (!config) return data;
   data.worldRoutes = config;
@@ -68,8 +74,57 @@ export function installWorldData(data, config) {
   return data;
 }
 
+function migrateRegion1(data, game) {
+  const cfg = data.worldRoutes;
+  const old = game.worldJourney;
+  if (old && old.version !== 2) {
+    const mappings = cfg.legacyMigration ?? {};
+    const next = key => Object.hasOwn(mappings.nodes ?? {}, key) ? mappings.nodes[key] : undefined;
+    const stone = key => Object.hasOwn(mappings.stones ?? {}, key) ? mappings.stones[key] : undefined;
+    const visited = (old.visited ?? []).map(next).filter(Boolean);
+    const map = { version: 2, stones: (old.stones ?? []).map(stone).filter(Boolean), seen: [...visited], visited,
+      exits: [], paths: [], shards: [], legacy: structuredClone(old) };
+    // 旧地図の同じ文字は別地点にも使う。対応表にあり、向きと行き先も一致する道だけを移す。
+    for (const node of data.legacyWorldRoutes?.nodes ?? []) {
+      const newNode = next(node.key) && worldNode(data, next(node.key));
+      if (!newNode) continue;
+      const oldCount = game.cleared?.[node.id];
+      if (Number.isInteger(oldCount) && oldCount > 0) game.cleared[newNode.id] = Math.max(game.cleared[newNode.id] ?? 0, oldCount);
+      if (game.guildRecords?.clears?.includes(node.key) && !game.guildRecords.clears.includes(newNode.id)) {
+        game.guildRecords.clears.push(newNode.id);
+      }
+      for (const exit of node.exits) {
+        const target = next(exit.to) ?? stone(exit.to);
+        if (!target || !newNode.exits.some(e => e.direction === exit.direction && e.to === target)) continue;
+        const oldId = `${node.key}:${exit.direction}`, newId = `${newNode.key}:${exit.direction}`;
+        if ((old.exits ?? []).includes(oldId)) {
+          map.exits.push(newId);
+          if (worldNode(data, target)) map.seen.push(target);
+        }
+        if ((old.paths ?? []).includes(oldId)) map.paths.push(newId);
+      }
+    }
+    game.worldJourney = map;
+  }
+  // 未装備の旧アイテムは設定価格（現行の金額換算済み）で、町にいる最初の1回だけ精算。
+  if (!game.returnFeatherRetired) {
+    game.items ??= {};
+    const owned = game.items.return_feather;
+    const count = Number.isSafeInteger(owned) && owned > 0 ? owned : 0;
+    if (count) {
+      const gold = count * (data.items.get('return_feather')?.price ?? 0);
+      game.gold = (game.gold ?? 0) + gold;
+      game.notices ??= [];
+      game.notices.push(`帰還の羽 ${count}個を ${gold} G に換算しました。`);
+    }
+    delete game.items.return_feather;
+    game.returnFeatherRetired = true;
+  }
+}
+
 export function ensureWorldJourney(data, game) {
   if (!data.worldRoutes) return null;
+  if (data.worldRoutes.version === 2) migrateRegion1(data, game);
   if (!game.worldJourney) {
     game.worldJourney = { version: data.worldRoutes.version, stones: [data.worldRoutes.startStone], seen: [], visited: [], exits: [], paths: [] };
     // 旧地域の依頼は行き先ごとに新しい候補へ対応付け、受注料と進捗を維持する。
@@ -115,7 +170,10 @@ export function ensureWorldJourney(data, game) {
 
 export function worldEntries(data, game, stoneId = data.worldRoutes?.startStone) {
   if (!game.worldJourney?.stones.includes(stoneId)) return [];
-  const entries = (data.worldRoutes.stones.find(s => s.id === stoneId)?.entries ?? []).map(key => worldNode(data, key)).filter(Boolean);
+  const season = data.worldRoutes.version === 2
+    ? currentSeasonId(data, { day: (game.day ?? 1) + data.worldRoutes.expeditionDays }) : null;
+  const entries = (data.worldRoutes.stones.find(s => s.id === stoneId)?.entries ?? []).map(key => worldNode(data, key))
+    .filter(n => n && (data.worldRoutes.version !== 2 || !n.seasons?.length || n.seasons.includes(season)));
   if (stoneId !== data.worldRoutes.startStone) return entries;
   return [...entries, ...warpShardEntries(data, game).filter(n => !entries.includes(n))];
 }
@@ -131,11 +189,12 @@ export function currentSeasonId(data, game) {
  *  季節限定の欠片（warpShardSeasons）は、その季節のあいだだけ使える。 */
 export function warpShardEntries(data, game, { includeOutOfSeason = false } = {}) {
   const redesigned = data.worldRoutes.version === 2;
+  const startEntries = new Set(data.worldRoutes.stones.find(stone => stone.id === data.worldRoutes.startStone)?.entries ?? []);
   const shards = (redesigned ? game.worldJourney?.visited : game.worldJourney?.shards) ?? [];
   const season = currentSeasonId(data, redesigned
     ? { day: (game.day ?? 1) + data.worldRoutes.expeditionDays } : game);
   const restrictions = n => redesigned ? n.seasons : n.warpShardSeasons;
-  return data.worldRoutes.nodes.filter(n => (redesigned || n.warpShard) && shards.includes(n.key)
+  return data.worldRoutes.nodes.filter(n => (redesigned ? !startEntries.has(n.key) : n.warpShard) && shards.includes(n.key)
     && (includeOutOfSeason || !restrictions(n)?.length || restrictions(n).includes(season)));
 }
 
@@ -198,7 +257,7 @@ export function worldGraph(data, game, season) {
   const availableWarps = new Set(warpShardEntries(data, game).map(n => n.key));
   for (const node of warpShardEntries(data, game, { includeOutOfSeason: true })) {
     if (edges.some(edge => edge.id === `${start}:${node.key}`)) continue;
-    edges.push({ id: `${start}:${node.key}`, from: start, to: node.key, open: availableWarps.has(node.key), passed: map.paths.includes(`${start}:${node.key}`), label: data.worldRoutes.version === 2 ? '到達ワープ' : 'ワープストーンの欠片', shard: true });
+    edges.push({ id: `${start}:${node.key}`, reason: !availableWarps.has(node.key) ? '季節外' : '', from: start, to: node.key, open: availableWarps.has(node.key), passed: map.paths.includes(`${start}:${node.key}`), label: data.worldRoutes.version === 2 ? '到達ワープ' : 'ワープストーンの欠片', shard: true });
   }
   for (const node of data.worldRoutes.nodes) {
     for (const exit of exitChoices(data, game, { dungeonId: node.id }, season)) {

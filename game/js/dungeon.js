@@ -1,4 +1,4 @@
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard } from './world-journey.js?v=guild-points-1';
+import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=guild-points-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -163,6 +163,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
 
 /** クリア画面の世代を検証し、連打・古い画面からの移動を拒否する。 */
 export function chooseWorldExit(data, session, direction, expectedVisit) {
+  data = worldDataForRun(data, session.run);
   const run = session.run;
   if (!run?.worldVersion || run.battle || run.state !== 'cleared' || run.pendingLoot.length
     || run.worldFrontier || expectedVisit !== run.worldVisit) throw new Error('現在は出口を選べません');
@@ -228,6 +229,7 @@ export function isBossBattle(data, run) {
 
 /** 次の戦闘を始める（敵を決めて保存） */
 export function startNextBattle(data, session) {
+  data = worldDataForRun(data, session.run);
   const run = session.run;
   if (run.state !== 'ready') throw new Error('今は戦闘を始められない');
   const rng = seededRng(run);
@@ -343,6 +345,7 @@ export function returnAfterDefeat(data, session, updateTown) {
 }
 
 export function afterBattle(data, session, updateTown) {
+  data = worldDataForRun(data, session.run);
   const b = session.run.battle;
   const game = session.game;
   if (!b || !['win', 'fled', 'lose'].includes(b.result)) throw new Error('戦闘はまだ終わっていません');
@@ -465,7 +468,7 @@ export function returnToTown(data, session, useItem = null) {
   if (run.worldVersion === 2 && (useItem || run.state !== 'cleared')) throw new Error('踏破後にだけ町へ帰還できます');
   if (run.worldVersion === 1 && !useItem && !run.worldArrival) throw new Error('町への出口か帰還の道具が必要です');
   if (run.state === 'loot') throw new Error('拾った物を先に整理してください');
-  if (useItem && !returnItems(data, session.game).includes(useItem)) throw new Error('帰還の道具を持っていない');
+  if (useItem && !returnItems(data, session.game, run).includes(useItem)) throw new Error('帰還の道具を持っていない');
   if (!useItem && !['return_point', 'cleared'].includes(run.state)) throw new Error('ここからは帰れない（帰還ポイントか帰還の道具が必要）');
   session.leaveDungeon((game) => {
     if (useItem) {
@@ -491,7 +494,8 @@ export function returnToTown(data, session, useItem = null) {
 }
 
 /** 帰還の道具（items.csv の effect が return_town） */
-export function returnItems(data, game) {
+export function returnItems(data, game, run) {
+  if (run?.worldVersion === 2 || (!run && data.worldRoutes?.version === 2)) return [];
   return Object.keys(game.items ?? {}).filter((id) => data.items.get(id)?.effect === 'return_town' && game.items[id] > 0);
 }
 

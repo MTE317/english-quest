@@ -2,7 +2,7 @@
 //
 // 決まりごと（docs/checklist.md 4章）
 // - 自動保存は1つ。戦闘が1つ終わるたびに保存し、ダンジョンの途中で閉じても再開できる
-// - 戦闘途中で閉じた場合は、その戦闘の開始時点から再開する
+// - 新地図では保存した戦闘途中の状態から、旧遠征ではその戦闘の開始時点から再開する
 // - 全滅時は戦利品を失い、死亡・石化と育成・図鑑・学習の記録を維持して町に帰る
 //
 // 中身
@@ -134,8 +134,8 @@ export class GameSession {
 
   /** いまの状態を保存する（いつも上書き） */
   save() {
-    // pagehide・visibilitychange・画面初期化から呼ばれても開始時の保存を維持する。
-    if (this.inBattle && !this.run.battle.result) return false;
+    // 旧遠征では pagehide や初期化時も開始時の保存を維持する。
+    if (this.inBattle && !this.run.battle.result && this.run.worldVersion !== 2) return false;
     return this.#persist();
   }
 
@@ -188,7 +188,7 @@ export class GameSession {
     this.save();
   }
 
-  /** 戦闘開始時は保存。進行中の差し替えはメモリのみ、終了結果は保存する。 */
+  /** 戦闘開始・終了を保存。新地図の戦闘は途中の状態も保存できる。 */
   setBattle(battle) {
     this.#needRun();
     const starting = !this.inBattle;

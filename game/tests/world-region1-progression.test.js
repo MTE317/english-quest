@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { realGameData, MemoryStorage } from './helpers.js';
-import { createNewGame } from '../js/game-state.js';
+import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
-import { afterBattle, chooseWorldExit, flushPendingLoot, returnToTown, startNextBattle, startRun } from '../js/dungeon.js';
+import { afterBattle, chooseWorldExit, flushPendingLoot, returnItems, returnToTown, startNextBattle, startRun } from '../js/dungeon.js';
+import { itemShopStock } from '../js/town.js';
 import { worldEntries, worldNode } from '../js/world-journey.js';
 
 const data = realGameData({ world: 2 });
@@ -100,4 +101,85 @@ test('Gは区画で敵が変わり、6戦目のボス撃破後に石へ到達し
   assert.throws(() => exit(resumed, 'forward'), /出口/);
   returnToTown(data, resumed);
   assert.equal(resumed.run, null);
+});
+
+test('新規開始では羽の配布と販売なし。旧地図の履歴と羽は一度だけ移行する', () => {
+  const { session } = fixture();
+  const fresh = session.game;
+  assert.equal(fresh.items.return_feather, undefined);
+  assert.equal(fresh.gold, data.balance.new_game.gold);
+  assert.ok(!itemShopStock(data, fresh).some(x => x.item.id === 'return_feather'));
+
+  const legacyData = realGameData({ world: true });
+  const game = createNewGame(legacyData, specs);
+  game.items.return_feather = 4;
+  game.cleared = { world_c: 1, world_e: 2, world_l: 3 };
+  game.worldJourney.visited = ['A','C','E','L'];
+  game.worldJourney.exits = ['A:left','C:right'];
+  game.worldJourney.paths = ['A:left','C:right'];
+  game.guildRecords.clears = ['C','E','L'];
+  const old = structuredClone(game.worldJourney);
+  const before = game.gold;
+  normalizeGame(data, game);
+  assert.deepEqual(game.worldJourney.legacy, old);
+  assert.deepEqual(game.worldJourney.visited, ['A','E','C']);
+  assert.deepEqual(game.worldJourney.paths, ['A:left']);
+  assert.equal(game.cleared.region1_e, 1);
+  assert.equal(game.cleared.region1_c, 2);
+  assert.equal(game.cleared.world_l, 3);
+  assert.ok(game.guildRecords.clears.includes('region1_c'));
+  assert.ok(game.guildRecords.clears.includes('region1_e'));
+  assert.equal(game.items.return_feather, undefined);
+  assert.equal(game.gold, before + 4 * data.items.get('return_feather').price);
+  const after = structuredClone(game);
+  normalizeGame(data, game);
+  assert.deepEqual(game.worldJourney, after.worldJourney);
+  assert.equal(game.gold, after.gold);
+});
+
+test('旧遠征を新データで再開して旧ルートを進み、残った羽だけを帰還後に精算', () => {
+  const legacyData = realGameData({ world: true });
+  const storage = new MemoryStorage();
+  const original = new GameSession({ storage });
+  original.startNew(createNewGame(legacyData, specs));
+  original.game.items.return_feather = 3;
+  startRun(legacyData, original, { dungeonId: 'world_a', stoneId: '00', quizState: { asked: 0 }, seed: 71 });
+  const old = new GameSession({ storage });
+  normalizeGame(data, old.game, old.run);
+  assert.equal(old.run.dungeonId, 'world_a');
+  assert.deepEqual(returnItems(data, old.game, old.run), ['return_feather']);
+  for (let i = 0; i < 3; i++) {
+    startNextBattle(data, old);
+    old.run.battle.enemies.forEach(enemy => { enemy.hp = 0; });
+    old.run.battle.result = 'win';
+    afterBattle(data, old);
+  }
+  exit(old, 'left');
+  assert.equal(old.run.dungeonId, 'world_b');
+  const gold = old.game.gold;
+  returnToTown(data, old, 'return_feather');
+  normalizeGame(data, old.game);
+  assert.ok(old.game.worldJourney.legacy.visited.includes('B'));
+  assert.ok(entrances(old).includes('B'));
+  assert.equal(old.game.cleared.region1_a, 1);
+  assert.equal(old.game.gold, gold + 2 * data.items.get('return_feather').price);
+  assert.equal(old.game.items.return_feather, undefined);
+});
+
+test('新しい遠征では戦闘途中のHP・MP・状態・出題を保存し、再抽選せずに再開', () => {
+  const { storage, session } = fixture();
+  start(session, 'A');
+  startNextBattle(data, session);
+  const b = session.run.battle;
+  b.enemies[0].hp -= 1;
+  b.enemies[0].mp = 0;
+  b.enemies[0].statuses.poison = { remaining: 3 };
+  session.run.quiz = { asked: 5 };
+  session.game.party[0].hp -= 2;
+  assert.equal(session.save(), true);
+  const resumed = new GameSession({ storage });
+  normalizeGame(data, resumed.game, resumed.run);
+  assert.deepEqual(resumed.run.battle.enemies, b.enemies);
+  assert.equal(resumed.game.party[0].hp, session.game.party[0].hp);
+  assert.equal(resumed.run.quiz.asked, 5);
 });

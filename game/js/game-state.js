@@ -49,6 +49,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     backpackTier: data.backpackTiers?.[0]?.tier ?? 1,
     templeUnlockVersion: 1,
   };
+  if (data.worldRoutes?.version === 2) delete game.items.return_feather;
   game.party = partySpecs.map((spec, i) => createMember(data, game, spec, i));
   if (data.basicJobRules) {
     // 新規開始時は初期装備を配布せず、全員が無装備で始める。
