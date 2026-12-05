@@ -1,6 +1,6 @@
 import { el } from '../dom.js?v=skill-growth-2';
 
-// 草原・井戸・小道・旧道・墓地の通常敵。対象外・素材のない敵は今までの絵文字表示を保つ。
+// 初期地域の通常敵とボス。対象外・素材のない敵は今までの絵文字表示を保つ。
 const sprites = new Map([
   ['slime', new URL('../../assets/enemies/slime.png?v=style-b-1', import.meta.url).href],
   ['nut_squirrel', new URL('../../assets/enemies/nut_squirrel.png?v=style-b-1', import.meta.url).href],
@@ -24,6 +24,14 @@ const sprites = new Map([
   ['dark_crow', new URL('../../assets/enemies/dark_crow.png', import.meta.url).href],
   ['ice_ghost', new URL('../../assets/enemies/ice_ghost.png', import.meta.url).href],
   ['bog_zombie', new URL('../../assets/enemies/bog_zombie.png', import.meta.url).href],
+  ['m01_006', new URL('../../assets/enemies/m01_006.png', import.meta.url).href],
+  ['marsh_frog', new URL('../../assets/enemies/marsh_frog.png', import.meta.url).href],
+  ['mud_slime', new URL('../../assets/enemies/mud_slime.png', import.meta.url).href],
+  ['wisp_dragonfly', new URL('../../assets/enemies/wisp_dragonfly.png', import.meta.url).href],
+  ['stone_statue', new URL('../../assets/enemies/stone_statue.png', import.meta.url).href],
+  ['paper_golem', new URL('../../assets/enemies/paper_golem.png', import.meta.url).href],
+  ['rock_troll', new URL('../../assets/enemies/rock_troll.png', import.meta.url).href],
+  ['stone_giant', new URL('../../assets/enemies/stone_giant.png', import.meta.url).href],
 ]);
 const byDungeon = new Map([
   ['region1_a', new Set(['slime', 'nut_squirrel', 'pollen_bug', 'snow_hare'])],
@@ -31,6 +39,8 @@ const byDungeon = new Map([
   ['region1_c', new Set(['slime', 'nut_squirrel', 'poison_cap', 'prank_pixie', 'mushroom_soldier', 'glowmoss_sprite'])],
   ['region1_d', new Set(['wolf_pup', 'goblin', 'm01_002', 'cave_rat'])],
   ['region1_e', new Set(['skeleton', 'fort_bandit', 'poison_spider', 'wandering_armor', 'fire_lizard', 'dark_crow', 'ice_ghost', 'bog_zombie'])],
+  ['region1_f', new Set(['slime', 'nut_squirrel', 'prank_pixie', 'pollen_bug', 'snow_hare', 'mushroom_soldier', 'm01_006', 'marsh_frog', 'mud_slime', 'wisp_dragonfly'])],
+  ['region1_g', new Set(['skeleton', 'fort_bandit', 'stone_statue', 'paper_golem', 'rock_troll', 'stone_giant'])],
 ]);
 
 export function enemySpriteUrl(dungeonId, monsterId) {

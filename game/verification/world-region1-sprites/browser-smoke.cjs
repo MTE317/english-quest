@@ -1,7 +1,7 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
-const names = { A: '川沿いの草原', B: '街道の井戸', C: '木漏れ日の小道', D: '森境の旧道', E: '古い地下墓地' };
+const names = { A: '川沿いの草原', B: '街道の井戸', C: '木漏れ日の小道', D: '森境の旧道', E: '古い地下墓地', F: '花咲く丘', G: '石守りの峠' };
 const modes = [
  [320, 'A', { seed: 1001, day: 1, art: 'slime' }],
  [390, 'A', { seed: 1000, day: 91, art: 'snow_hare' }],
@@ -26,6 +26,16 @@ const modes = [
  [390, 'E', { seed: 387276917, day: 61, floor: 4, art: 'dark_crow' }],
  [320, 'E', { seed: 387276917, day: 91, floor: 4, art: 'ice_ghost' }],
  [390, 'E', { seed: 3668339987, day: 1, floor: 4, art: 'bog_zombie' }],
+ [320, 'F', { seed: 5, day: 1, art: 'm01_006' }],
+ [390, 'F', { seed: 6, day: 1, art: 'marsh_frog' }],
+ [320, 'F', { seed: 7, day: 1, art: 'mud_slime' }],
+ [390, 'F', { seed: 30, day: 1, art: 'wisp_dragonfly' }],
+ [320, 'G', { seed: 4, day: 1, art: 'stone_statue' }],
+ [390, 'G', { seed: 8, day: 1, art: 'skeleton' }],
+ [320, 'G', { seed: 1, day: 1, art: 'fort_bandit' }],
+ [390, 'G', { seed: 387276917, day: 1, floor: 4, art: 'paper_golem' }],
+ [320, 'G', { seed: 3668339987, day: 1, floor: 4, art: 'rock_troll' }],
+ [390, 'G', { seed: 2654435761, day: 1, floor: 6, art: 'stone_giant', boss: true }],
 ].filter(([, node, fixture]) => (!process.env.EQ_SPRITE_NODE || node === process.env.EQ_SPRITE_NODE)
   && (!process.env.EQ_SPRITE_IDS || process.env.EQ_SPRITE_IDS.split(",").includes(fixture?.art)));
 (async () => {
@@ -78,7 +88,7 @@ const modes = [
        localStorage.setItem(key, JSON.stringify(state));
      }, { key, floor:fixture.floor, seed:fixture.seed });
      await page.reload();
-     await page.getByRole('button',{name:'次の戦闘へ',exact:true}).tap();
+     await page.getByRole('button',{name:fixture.boss ? /ボスに挑む/ : '次の戦闘へ',exact:!fixture.boss}).tap();
    }
    const image=page.locator('.battle-enemy .battle-enemy-sprite').first();
    await image.waitFor();
