@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { worldGraph, worldNode, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=guild-points-1';
+import { worldGraph, worldNode, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=world-map1-1';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -13,8 +13,9 @@ export function createJourneyMap({ data, game, season, currentKey }) {
   const places = [...graph.nodes, ...graph.stones];
   const point = id => places.find(p => (p.key ?? p.id) === id);
   const position = p => ({ x: 100 + p.x * 190, y: 65 + (p.y + 1) * 95 });
+  const width = data.worldRoutes.layout ? 200 + 190 * Math.max(...data.worldRoutes.stones.map(p => p.x), ...data.worldRoutes.nodes.map(p => p.x)) : 790;
   const height = Math.max(250, ...places.map(p => position(p).y + 65));
-  const svg = svgElement('svg', { viewBox: `0 0 790 ${height}`, role: 'img', 'aria-label': '発見した場所と道。金色は通った道、点線は未通過、赤は閉鎖中。' });
+  const svg = svgElement('svg', { ...(data.worldRoutes.layout ? { class: 'journey-map-expanded' } : {}), viewBox: `0 0 ${width} ${height}`, role: 'img', 'aria-label': '発見した場所と道。金色は通った道、点線は未通過、赤は閉鎖中。' });
   const defs = svgElement('defs', {});
   for (const [id, color] of [['open', '#8795aa'], ['passed', '#e7bd6c'], ['closed', '#c78181']]) {
     const marker = svgElement('marker', { id: `journey-arrow-${id}`, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' });
@@ -46,7 +47,7 @@ export function createJourneyMap({ data, game, season, currentKey }) {
     const reached = stone ? graph.map.stones.includes(place.id) : graph.map.visited.includes(place.key);
     const group = svgElement('g', { class: `journey-node${stone ? ' stone' : ''}${reached ? ' visited' : ''}${id === currentKey ? ' current' : ''}` });
     group.append(svgElement('rect', { x: p.x - 82, y: p.y - 28, width: 164, height: 56, rx: stone ? 15 : 5 }));
-    group.append(svgElement('text', { x: p.x, y: p.y - 4, 'text-anchor': 'middle' }, place.name));
+    group.append(svgElement('text', { x: p.x, y: p.y - 4, 'text-anchor': 'middle' }, !stone && data.worldRoutes.layout && !place.unknown ? `${id} ${place.name}` : place.name));
     group.append(svgElement('text', { x: p.x, y: p.y + 16, class: 'journey-sub', 'text-anchor': 'middle' }, place.unknown ? '未踏の地' : stone
       ? reached ? 'ワープ解放済み' : '未到達'
       : id === currentKey ? '現在地' : (graph.map.shards ?? []).includes(id) ? '到達済み・欠片あり' : reached ? '到達済み' : '未到達'));
@@ -62,6 +63,7 @@ export function createJourneyMap({ data, game, season, currentKey }) {
 export function createJourneyDeparture({ data, game, season, selectedStone, selectedDungeon, onStone, onDungeon }) {
   const stones = data.worldRoutes.stones.filter(stone => game.worldJourney.stones.includes(stone.id));
   const entries = worldEntries(data, game, selectedStone);
+  const region = stones.find(stone => stone.id === selectedStone)?.region;
   const shardEntries = selectedStone === data.worldRoutes.startStone ? warpShardEntries(data, game, { includeOutOfSeason: true }) : [];
   const revamped = data.worldRoutes.version === 2;
   const warpLabel = revamped ? '到達ワープ' : 'ワープストーンの欠片';
@@ -75,7 +77,7 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
     }, el('strong', {}, node.name), el('span', {}, `${node.battles}戦${season ? `・${season}` : ''}${closed ? '（季節外）' : ''}`));
   }));
   return el('section', { class: 'journey-departure' },
-    el('h2', { class: 'chapter-title' }, 'ワールドマップ'),
+    el('h2', { class: 'chapter-title' }, region ? `ワールドマップ ${region}` : 'ワールドマップ'),
     el('div', { class: 'journey-stones', role: 'group', 'aria-label': '出発するワールドストーン' }, stones.map(stone => el('button', {
       type: 'button', 'aria-pressed': String(stone.id === selectedStone), onclick: () => onStone(stone.id),
     }, stone.name))),
@@ -85,5 +87,5 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
         el('p', { class: 'muted small' }, revamped ? '到達したダンジョンの入口へ、町から直接出発できる。' : '踏破した場所へ、始まりのワールドストーンから直接出発できる。'),
         destinationButtons(shardEntries, warpLabel)] : null]
       : el('p', { class: 'panel', role: 'status' }, 'この地域の続きは準備中です。ワープの解放記録は保存されています。'),
-    el('details', {}, el('summary', {}, '探索の地図を見る'), createJourneyMap({ data, game, season })));
+    !region || region === 1 ? el('details', {}, el('summary', {}, '探索の地図を見る'), createJourneyMap({ data, game, season })) : null);
 }

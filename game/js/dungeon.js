@@ -1,4 +1,4 @@
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=guild-points-1';
+import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=world-map1-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -10,11 +10,11 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
 import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=guild-points-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty } from './encounter.js?v=guild-points-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty } from './encounter.js?v=world-map1-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=guild-points-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=gold-enhance-cost-1';
 import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=enhance-10pct-1';
-import { advanceDays, calendarOf, checkRankUp } from './town.js?v=renown-only-1';
+import { advanceDays, calendarOf, checkRankUp } from './town.js?v=world-map1-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { memberMods } from './growth.js?v=playtest-bag-equip-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=guild-points-1';
@@ -127,6 +127,7 @@ function enterWorldNode(data, game, run, node) {
   delete run.bounty;
   delete run.warpShardGained;
   delete run.bossEncounter;
+  delete run.worldSurvey;
   // 賞金首は地点ごとに抽選する（おびき寄せ香は遠征全体に効く）。
   const bounty = planWorldBounty(data, game, node, seededRng(run), { lure: Boolean(run.bountyLure) });
   if (bounty) run.bounty = bounty;
@@ -150,7 +151,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       if (!game.items.bounty_lure) delete game.items.bounty_lure;
     }
     ensureGuildRecords(data, game);
-    Object.assign(run, { worldVersion: data.worldRoutes.version, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
+    Object.assign(run, { worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       layoutVersion: 2, introRouteVersion: 1, backpack: { gear: [], materials: {} },
       earned: { gold: 0, xp: 0 }, pendingLoot: [], quiz: quizState, rng: seed >>> 0, elitesSeen: 0 });
     run.notices = advanceDays(data, game, data.worldRoutes.expeditionDays);
@@ -161,15 +162,53 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   });
 }
 
-/** クリア画面の世代を検証し、連打・古い画面からの移動を拒否する。 */
-export function chooseWorldExit(data, session, direction, expectedVisit) {
-  data = worldDataForRun(data, session.run);
+/** 道を選べるのは、この遠征で現在のダンジョンを踏破したあとだけ。 */
+function checkedWorldExit(data, session, direction, expectedVisit) {
   const run = session.run;
   if (!run?.worldVersion || run.battle || run.state !== 'cleared' || run.pendingLoot.length
     || run.worldFrontier || expectedVisit !== run.worldVisit) throw new Error('現在は出口を選べません');
-  const node = worldNode(data, run.dungeonId);
   const exit = exitChoices(data, session.game, run, run.worldSeason).find(e => e.direction === direction);
   if (!exit?.open) throw new Error(exit?.reason || '出口がありません');
+  return exit;
+}
+
+/** 調査と実入場を分ける。はずれだけは通常帰還と同時に（1回の保存で）記録。 */
+export function surveyWorldExit(data, session, direction, expectedVisit) {
+  data = worldDataForRun(data, session.run);
+  if (data.worldRoutes.layout !== 'map1') throw new Error('この地図では方向を調査できません');
+  const exit = checkedWorldExit(data, session, direction, expectedVisit);
+  const id = `${worldNode(data, session.run.dungeonId).key}:${direction}`;
+  const record = game => {
+    const map = ensureWorldJourney(data, game);
+    if (!map.exits.includes(id)) map.exits.push(id);
+    if (exit.target?.key && !map.seen.includes(exit.to)) map.seen.push(exit.to);
+  };
+  if (exit.town) {
+    returnToTown(data, session, null, record);
+    return { message: '道を進むと、町へ戻ってきた。' };
+  }
+  session.updateRun((run, game) => {
+    record(game);
+    run.worldSurvey = direction;
+  });
+  return null;
+}
+
+export function cancelWorldSurvey(data, session, expectedVisit) {
+  data = worldDataForRun(data, session.run);
+  const direction = session.run?.worldSurvey;
+  checkedWorldExit(data, session, direction, expectedVisit);
+  session.updateRun(run => { delete run.worldSurvey; });
+}
+
+export function chooseWorldExit(data, session, direction, expectedVisit) {
+  data = worldDataForRun(data, session.run);
+  const run = session.run;
+  const exit = checkedWorldExit(data, session, direction, expectedVisit);
+  if (data.worldRoutes.layout === 'map1' && (run.worldSurvey !== direction || exit.town)) {
+    throw new Error('先にこの道を調査してください');
+  }
+  const node = worldNode(data, run.dungeonId);
   const next = worldNode(data, exit.to);
   let arrival = null;
   session.updateRun((current, game) => {
@@ -185,6 +224,7 @@ export function chooseWorldExit(data, session, direction, expectedVisit) {
         ? '町に到着した。' : `${stone.name}に到着した。${discovered ? 'ワープを解放した。' : ''}町に帰還した。` };
       if (current.worldVersion === 2) {
         // 次地域が未公開でも帰還するかどうかはプレイヤーが決める。
+        delete current.worldSurvey;
         current.worldFrontier = stone.id;
         arrival.message = `${stone.name}に到着した。${discovered ? 'ワープを解放した。' : ''}`;
       } else current.worldArrival = arrival;
@@ -419,7 +459,7 @@ function advance(data, game, run) {
       if (run.worldVersion) {
         const clears = run.worldVersion === 2 ? (game.cleared ??= {}) : run.worldClears;
         clears[run.dungeonId] = (clears[run.dungeonId] ?? 0) + 1;
-        revealWorldExits(data, game, run);
+        if (!data.worldRoutes.layout) revealWorldExits(data, game, run);
         if (gainWarpShard(data, game, run)) run.warpShardGained = worldNode(data, run.dungeonId).key;
         awardFirstClear(data, game, run, worldNode(data, run.dungeonId));
         run.rankUps = [...(run.rankUps ?? []), ...checkRankUp(data, game)];
@@ -462,7 +502,7 @@ export function continueRun(session) {
  * 町に帰る（帰還ポイント・帰還の羽・いちばん奥）。バックパックの中身は倉庫へ
  * @param useItem 帰還の道具の id（帰還ポイント・クリアのときは null）
  */
-export function returnToTown(data, session, useItem = null) {
+export function returnToTown(data, session, useItem = null, beforeSettlement = null) {
   const run = session.run;
   if (run.battle) throw new Error('戦闘中は帰還できません');
   if (run.worldVersion === 2 && (useItem || run.state !== 'cleared')) throw new Error('踏破後にだけ町へ帰還できます');
@@ -471,6 +511,7 @@ export function returnToTown(data, session, useItem = null) {
   if (useItem && !returnItems(data, session.game, run).includes(useItem)) throw new Error('帰還の道具を持っていない');
   if (!useItem && !['return_point', 'cleared'].includes(run.state)) throw new Error('ここからは帰れない（帰還ポイントか帰還の道具が必要）');
   session.leaveDungeon((game) => {
+    beforeSettlement?.(game);
     if (useItem) {
       game.items[useItem] -= 1;
       if (game.items[useItem] <= 0) delete game.items[useItem];

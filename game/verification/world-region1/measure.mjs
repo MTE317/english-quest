@@ -12,7 +12,7 @@ import { worldEntries, worldNode } from '../../js/world-journey.js';
 import { cureAtTemple } from '../../js/temple.js';
 import { MemoryStorage } from '../../tests/helpers.js';
 
-const data = loadData(), fingerprint = sourceFingerprint();
+const data = loadData({ worldLayout: 'region1' }), fingerprint = sourceFingerprint();
 const seasons = data.seasons.map(s => s.id);
 const dates = data.balance.calendar?.days_per_month ?? 30;
 const cases = [

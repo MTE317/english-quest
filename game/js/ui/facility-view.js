@@ -1,9 +1,9 @@
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=renown-only-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=renown-only-1';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=world-map1-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, canCraft, canBrew, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=gold-enhance-cost-1';
-import { borrow, repayLoan, loanLimit } from '../town.js?v=renown-only-1';
+import { borrow, repayLoan, loanLimit } from '../town.js?v=world-map1-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect } from '../equipment-effects.js?v=total-test-1';
 import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST } from '../workshop-materials.js?v=total-test-1';

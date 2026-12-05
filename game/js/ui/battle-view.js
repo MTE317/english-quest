@@ -1,5 +1,5 @@
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt } from './enemy-sprite.js?v=region1-sprites-9';
+import { battleEnemyArt } from './enemy-sprite.js?v=world-map1-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=total-test-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=total-test-1';
@@ -9,7 +9,7 @@ import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending,
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=playtest-bag-equip-1';
 import { maxHp, maxMp } from '../character.js?v=enhance-10pct-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { expeditionScene } from './scenery.js?v=skill-growth-2';
+import { expeditionScene } from './scenery.js?v=world-map1-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=guild-points-1';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';

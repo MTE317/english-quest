@@ -1,20 +1,20 @@
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=renown-only-1';
+import { loadGameData } from '../gamedata.js?v=world-map1-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, now, loadSettings } from '../storage.js?v=total-test-1';
 import { QuestionPicker } from '../picker.js?v=total-test-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
-import { normalizeGame } from '../game-state.js?v=guild-points-1';
+import { normalizeGame } from '../game-state.js?v=world-map1-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, afterBattle, returnToTown, continueRun, resolveLoot,
   isBossBattle, runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=escape-retry-1';
+} from '../dungeon.js?v=world-map1-1';
 import { backpackSummary, addItem } from '../loot.js?v=gold-enhance-cost-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=enhance-10pct-1';
-import { createBattleView } from '../ui/battle-view.js?v=region1-sprites-9';
+import { createBattleView } from '../ui/battle-view.js?v=world-map1-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=playtest-bag-equip-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
@@ -22,14 +22,14 @@ import { createWorldMapView } from '../ui/world-map-view.js?v=canyon-public-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=guild-points-1';
 
-import { expeditionScene } from '../ui/scenery.js?v=skill-growth-2';
+import { expeditionScene } from '../ui/scenery.js?v=world-map1-1';
 import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=renown-only-1';
-import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun } from '../world-journey.js?v=guild-points-1';
-import { chooseWorldExit } from '../dungeon.js?v=escape-retry-1';
-import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=guild-points-1';
+import { calendarOf } from '../town.js?v=world-map1-1';
+import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=world-map1-1';
+import { chooseWorldExit, surveyWorldExit, cancelWorldSurvey } from '../dungeon.js?v=world-map1-1';
+import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=world-map1-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -220,10 +220,61 @@ function showJourneyDeparture(message) {
       onStone: id => { state.stoneId = id; state.dungeonId = null; showJourneyDeparture(); },
       onDungeon: id => { state.dungeonId = id; showJourneyDeparture(); } }),
     node ? el('div', { class: 'panel departure-plan' }, el('h3', {}, node.name),
+      data.worldRoutes.layout ? el('p', {}, worldDestinationInfo(data, node)) : null,
+      node.advice ? el('p', { class: 'muted small' }, node.advice) : null,
       el('label', {}, '学習する教材', lessonSelect), ...incenseFields, lureField, departure) : null,
     el('details', { class: 'panel' }, el('summary', {}, '仲間の状態'), partyPanel()),
     new URLSearchParams(location.search).has('debug') ? debugTools() : null);
   session.save();
+}
+
+function map1ExitChoices(routes, run) {
+  const choices = exitChoices(routes, session.game, run, run.worldSeason);
+  const selected = choices.find(exit => exit.direction === run.worldSurvey);
+  const map = session.game.worldJourney;
+  const key = worldNode(routes, run.dungeonId).key;
+  const label = exit => exit.town ? '町へ戻る道' : exit.target.region
+    ? `${exit.target.name}（MAP${exit.target.region}へ）` : exit.target.name;
+  async function act(exit, confirm = false) {
+    if (advancing || session.run !== run) return;
+    advancing = true;
+    try {
+      const pack = summary(run);
+      if (!confirm) {
+        const returned = surveyWorldExit(data, session, exit.direction, run.worldVisit);
+        if (returned) showReturned(pack, returned.message);
+        else showRun();
+      } else {
+        const arrival = chooseWorldExit(data, session, exit.direction, run.worldVisit);
+        if (arrival) {
+          journeySelection.stoneId = arrival.stoneId;
+          showRun();
+        } else await playDungeonEntrance(data.dungeons.get(session.run.dungeonId).name, () => showRun());
+      }
+    } catch (error) {
+      alert(error.message);
+      session.run ? showRun() : showDeparture();
+    } finally { advancing = false; }
+  }
+  if (selected) return el('section', { class: 'panel', 'aria-label': '行き先の確認' },
+    el('h3', {}, `${selected.label}：${label(selected)}`),
+    selected.target.key ? el('p', {}, worldDestinationInfo(data, selected.target))
+      : el('p', {}, 'ワールドストーンに到着すると、この地域を発見します。戦闘は始まりません。'),
+    selected.target.advice ? el('p', { class: 'muted small' }, selected.target.advice) : null,
+    el('div', { class: 'journey-utilities' },
+      el('button', { type: 'button', class: 'primary', onclick: () => act(selected, true) }, '進む'),
+      el('button', { type: 'button', onclick: () => {
+        if (advancing || session.run !== run) return;
+        cancelWorldSurvey(data, session, run.worldVisit);
+        showRun();
+      } }, '見送る')));
+  return el('div', { class: 'journey-exits', role: 'group', 'aria-label': 'クリア後の行き先' },
+    choices.map(exit => {
+      const known = map.exits.includes(`${key}:${exit.direction}`);
+      return el('button', { type: 'button', disabled: !exit.open, onclick: () => act(exit) },
+        el('strong', {}, exit.label), el('span', {}, known ? label(exit) : '未調査'),
+        el('small', {}, exit.reason || (known && exit.target?.key ? worldDestinationInfo(data, exit.target) : '')));
+    }));
 }
 
 function journeyExitActions(run, result) {
@@ -231,17 +282,18 @@ function journeyExitActions(run, result) {
   const routes = worldDataForRun(data, run);
   const revamped = run.worldVersion === 2;
   const key = worldNode(routes, run.dungeonId).key;
-  const choices = run.worldFrontier ? [] : exitChoices(routes, session.game, run, run.worldSeason).map(exit => ({
+  const choices = run.worldFrontier || routes.worldRoutes.layout ? [] : exitChoices(routes, session.game, run, run.worldSeason).map(exit => ({
     ...exit, known: session.game.worldJourney.paths.includes(`${key}:${exit.direction}`)
       || session.game.worldJourney.visited.includes(exit.to) || session.game.worldJourney.stones.includes(exit.to),
   }));
   const frontier = routes.worldRoutes.stones.find(stone => stone.id === run.worldFrontier);
-  const message = frontier ? `${frontier.name}に到着した。次の地域は準備中です。`
-    : choices.length ? 'ダンジョンを踏破した。次の道を選ぼう。' : 'ダンジョンを踏破した。';
-  return [el('p', { class: 'panel', role: 'status' }, message),
+  const message = frontier ? `${frontier.name}に到着した。${frontier.region ? `MAP${frontier.region}を発見した。内部は準備中です。` : '次の地域は準備中です。'}`
+    : choices.length || routes.worldRoutes.layout ? 'ダンジョンを踏破した。次の道を選ぼう。' : 'ダンジョンを踏破した。';
+  return [el('div', { class: 'panel', role: 'status' }, el('p', {}, message),
+    frontier?.nextArea ? el('p', { class: 'muted small' }, `次の入口（予定）：${frontier.nextArea.name}（${frontier.nextArea.description}）`) : null),
     run.warpShardGained ? el('p', { class: 'panel', role: 'status' },
       `ワープストーンの欠片を手に入れた。次からは始まりのワールドストーンから${worldNode(routes, run.dungeonId).name}へ直接出発できる。`) : null,
-    choices.length ? el('div', { class: 'journey-exits', role: 'group', 'aria-label': 'クリア後の行き先' },
+    routes.worldRoutes.layout ? (frontier ? null : map1ExitChoices(routes, run)) : choices.length ? el('div', { class: 'journey-exits', role: 'group', 'aria-label': 'クリア後の行き先' },
       choices.map(exit => el('button', { type: 'button', disabled: !exit.open,
         onclick: async event => {
           if (advancing) return;
@@ -387,10 +439,12 @@ function showRun(result = null, { recovered = false } = {}) {
   const dg = data.dungeons.get(run.dungeonId);
   const g = session.game;
   const backpack = backpackSummary(run.backpack);
+  const frontier = run.worldFrontier && worldDataForRun(data,run).worldRoutes.stones.find(stone=>stone.id===run.worldFrontier);
   const head = [
-    el('div', { class: 'choice-title' }, `${stars(dg.rank)} ${dg.name}`),
+    frontier?.region ? el('h2', { class: 'choice-title' }, `ワールドマップ ${frontier.region}`)
+      : el('div', { class: 'choice-title' }, `${stars(dg.rank)} ${dg.name}`),
     el('div', { class: 'muted small' },
-      `${run.floor} / ${runFloorCount(data, run)}階${run.state === 'ready' ? `・${run.battleIndex + 1} / ${runFloorRow(data, run).battles}戦目` : ''}`,
+      frontier?.region ? '' : `${run.floor} / ${runFloorCount(data, run)}階${run.state === 'ready' ? `・${run.battleIndex + 1} / ${runFloorRow(data, run).battles}戦目` : ''}`,
       `・拾った物 ${backpack}・稼いだお金 ${run.earned.gold}`),
   ];
   let actions = [];
@@ -425,7 +479,7 @@ function showRun(result = null, { recovered = false } = {}) {
   }
   const routes = worldDataForRun(data, run);
   const map = run.worldVersion ? el('details', { class: 'journey-map-toggle' }, el('summary', {}, '探索の地図を見る'),
-    createJourneyMap({ data: routes, game: g, season: run.worldSeason, currentKey: worldNode(routes, run.dungeonId).key })) : null;
+    createJourneyMap({ data: routes, game: g, season: run.worldSeason, currentKey: run.worldFrontier ?? worldNode(routes, run.dungeonId).key })) : null;
   const notices = [explorationNotices(run), guildPointNotice(run)];
   if (result?.result === 'win') {
     render(view, createVictoryView({

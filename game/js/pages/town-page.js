@@ -1,13 +1,13 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=renown-only-1';
+import { loadGameData } from '../gamedata.js?v=world-map1-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
-import { normalizeGame } from '../game-state.js?v=guild-points-1';
-import { currentRank, seededRng } from '../dungeon.js?v=escape-retry-1';
+import { normalizeGame } from '../game-state.js?v=world-map1-1';
+import { currentRank, seededRng } from '../dungeon.js?v=world-map1-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, stayInn, revive, reviveCost,
   feeTier,
-} from '../town.js?v=renown-only-1';
+} from '../town.js?v=world-map1-1';
 import { maxHp, maxMp, gearDef } from '../character.js?v=enhance-10pct-1';
 import { availableJobs, changeJob } from '../growth.js?v=playtest-bag-equip-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';

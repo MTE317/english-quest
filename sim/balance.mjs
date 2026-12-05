@@ -14,11 +14,12 @@ import { makeEncounter, planBounty } from '../game/js/encounter.js';
 import { rollBattleLoot } from '../game/js/loot.js';
 import { recoverAfterBattle, useItemOutsideBattle } from '../game/js/dungeon.js';
 
-export function loadData() {
+export function loadData({ worldLayout = 'map1' } = {}) {
   const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) => {
     const s = readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8').replace(/^\uFEFF/, '');
     return [key, name.endsWith('.json') ? JSON.parse(s) : parseCsv(s).rows];
   }));
+  if (worldLayout === 'region1') delete raw.worldMap1;
   return buildGameData(raw);
 }
 export function rngFor(seed) {

@@ -35,8 +35,9 @@ function checkEarlyMaterials(routes, recipes) {
   }
  }
 }
-test('初期地域で★1〜2の製作素材を入手でき、★1は通年の通常敵に限定する', () => {
- checkEarlyMaterials(data.worldRoutes, early.filter(r => Number(r.workshop_rank) <= 2));
+test('MAP1で★1の製作素材を通年入手できる。7地点版は★1〜2の供給を保持する', () => {
+ checkEarlyMaterials(data.worldRoutes, early.filter(r => Number(r.workshop_rank) === 1));
+ checkEarlyMaterials(data.previousWorldRoutes, early.filter(r => Number(r.workshop_rank) <= 2));
 });
 test('旧地図では従来どおり★1〜3の製作素材を入手できる', () => {
  checkEarlyMaterials(data.legacyWorldRoutes, early);

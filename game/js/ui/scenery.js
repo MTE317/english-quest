@@ -1,5 +1,6 @@
 // 専用の風景を持たない遠征には、出発地点のフィールドを表示する。
 const scenery = {
+  map1_well: 'cavern', map1_castle: 'temple',
   region1_b: 'cavern', region1_e: 'cavern', region1_g: 'arena',
   mossy_cave: 'cavern', twisted_tunnel: 'cavern', goblin_quarry: 'cavern', roadside_well: 'cavern',
   old_catacomb: 'cavern', amber_dig: 'cavern', crystal_hollow: 'cavern',
