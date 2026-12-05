@@ -125,6 +125,14 @@ body:has(.battle-screen) { background: #10171e; }
   min-height: 50px;
   font-size: 2.5rem;
 }
+.battle-enemy-sprite {
+  display: block;
+  width: min(100%, 48px);
+  height: auto;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+.battle-screen.answering .battle-enemy-sprite { width: min(100%, 30px); }
 .battle-unit-name {
   font-size: .83rem;
   font-weight: 700;
