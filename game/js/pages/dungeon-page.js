@@ -11,7 +11,7 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, afterBattle, returnToTown, continueRun, resolveLoot,
   isBossBattle, runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=rank-up-fix-1';
+} from '../dungeon.js?v=escape-retry-1';
 import { backpackSummary, addItem } from '../loot.js?v=gold-enhance-cost-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=playtest-bag-equip-1';
 import { createBattleView } from '../ui/battle-view.js?v=guild-points-1';
@@ -28,7 +28,7 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=renown-only-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices } from '../world-journey.js?v=guild-points-1';
-import { chooseWorldExit } from '../dungeon.js?v=rank-up-fix-1';
+import { chooseWorldExit } from '../dungeon.js?v=escape-retry-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=guild-points-1';
 
 const view = document.getElementById('view');
@@ -385,7 +385,7 @@ function showRun(result = null, { recovered = false } = {}) {
   if (run.state === 'ready') {
     const boss = isBossBattle(data, run);
     actions = [
-      el('button', { class: 'primary', onclick: moveToNextBattle }, boss ? '👑 ボスに挑む' : '次の戦闘へ'),
+      el('button', { class: 'primary', onclick: moveToNextBattle }, result?.result === 'fled' ? '再挑戦する' : boss ? '👑 ボスに挑む' : '次の戦闘へ'),
       recoveryButtons(result),
       recoveryPanel(),
       ...returnItems(data, g).map((id) => el('button', {
@@ -420,7 +420,7 @@ function showRun(result = null, { recovered = false } = {}) {
     }));
     if (!recovered) view.querySelector('h2').focus({ preventScroll: true });
   } else {
-    const escaped = result?.result === 'fled' ? el('div', { class: 'panel small' }, '逃げ切った') : null;
+    const escaped = result?.result === 'fled' ? el('div', { class: 'panel small' }, '逃げ切った。同じ戦闘から再挑戦します。') : null;
     render(view, head, primaryActions, escaped, notices, partyPanel(), actions, map);
   }
   if (recovered) {
