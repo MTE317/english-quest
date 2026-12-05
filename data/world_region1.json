@@ -241,7 +241,8 @@
             "wandering_armor",
             "fire_lizard",
             "dark_crow",
-            "ice_ghost"
+            "ice_ghost",
+            "bog_zombie"
           ],
           "weights": {
             "skeleton": 40,
@@ -249,7 +250,8 @@
             "wandering_armor": 10,
             "fire_lizard": 10,
             "dark_crow": 10,
-            "ice_ghost": 10
+            "ice_ghost": 10,
+            "bog_zombie": 14
           },
           "counts": [
             1,
@@ -279,7 +281,11 @@
             "prank_pixie",
             "pollen_bug",
             "snow_hare",
-            "mushroom_soldier"
+            "mushroom_soldier",
+            "m01_006",
+            "marsh_frog",
+            "mud_slime",
+            "wisp_dragonfly"
           ],
           "weights": {
             "slime": 20,
@@ -287,7 +293,11 @@
             "prank_pixie": 25,
             "pollen_bug": 15,
             "snow_hare": 15,
-            "mushroom_soldier": 15
+            "mushroom_soldier": 15,
+            "m01_006": 22,
+            "marsh_frog": 12,
+            "mud_slime": 12,
+            "wisp_dragonfly": 9
           },
           "counts": [
             2,
@@ -357,5 +367,20 @@
         }
       ]
     }
-  ]
+  ],
+  "legacyMigration": {
+    "nodes": {
+      "A": "A",
+      "B": "B",
+      "C": "E",
+      "D": "D",
+      "E": "C",
+      "G": "G",
+      "H": "F"
+    },
+    "stones": {
+      "origin": "region1_origin",
+      "stone_2": "region1_frontier"
+    }
+  }
 }

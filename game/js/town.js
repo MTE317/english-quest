@@ -438,7 +438,8 @@ const priceWith = (data, game, p) => roundGold(data, p * (1 - discount(data, gam
 /** 道具屋の品ぞろえ（items.csv の shop_rank が道具屋のランク以下で、店で売るもの） */
 export function itemShopStock(data, game) {
   const rank = game.facilities?.item_shop ?? 1;
-  return [...data.items.values()].filter((it) => it.source === '店' && it.price > 0 && it.shopRank <= rank)
+  return [...data.items.values()].filter((it) => it.source === '店' && it.price > 0 && it.shopRank <= rank
+    && (data.worldRoutes?.version !== 2 || it.effect !== 'return_town'))
     .map((it) => ({ item: it, price: priceWith(data, game, it.price) }));
 }
 export function buyItem(data, game, itemId, count = 1) {
