@@ -1,0 +1,361 @@
+{
+  "version": 2,
+  "startStone": "region1_origin",
+  "expeditionDays": 1,
+  "expeditionFee": 0,
+  "seasonalWeightMultiplier": 3,
+  "maxHealersPerBattle": 1,
+  "bountyChance": 0.08,
+  "stones": [
+    {
+      "id": "region1_origin",
+      "name": "始まりのワールドストーン",
+      "entries": [
+        "A"
+      ],
+      "x": 1,
+      "y": -1
+    },
+    {
+      "id": "region1_frontier",
+      "name": "ワールドストーン2",
+      "entries": [],
+      "x": 1,
+      "y": 5
+    }
+  ],
+  "nodes": [
+    {
+      "key": "A",
+      "id": "region1_a",
+      "name": "川沿いの草原",
+      "source": "windward_plain",
+      "level": 1,
+      "rank": 1,
+      "x": 1,
+      "y": 0,
+      "battles": 3,
+      "sections": [
+        {
+          "battles": 3,
+          "pool": [
+            "slime",
+            "nut_squirrel",
+            "pollen_bug",
+            "snow_hare"
+          ],
+          "weights": {
+            "slime": 55,
+            "nut_squirrel": 30,
+            "pollen_bug": 15,
+            "snow_hare": 15
+          },
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "bossId": "",
+      "exits": [
+        {
+          "direction": "left",
+          "to": "B"
+        },
+        {
+          "direction": "right",
+          "to": "C"
+        }
+      ]
+    },
+    {
+      "key": "B",
+      "id": "region1_b",
+      "name": "街道の井戸",
+      "source": "mossy_cave",
+      "level": 2,
+      "rank": 1,
+      "x": 0,
+      "y": 1,
+      "battles": 3,
+      "sections": [
+        {
+          "battles": 3,
+          "pool": [
+            "slime",
+            "cave_rat",
+            "cave_bat",
+            "m01_001"
+          ],
+          "weights": {
+            "slime": 25,
+            "cave_rat": 40,
+            "cave_bat": 25,
+            "m01_001": 10
+          },
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "bossId": "",
+      "exits": [
+        {
+          "direction": "left",
+          "to": "A"
+        },
+        {
+          "direction": "forward",
+          "to": "D"
+        }
+      ]
+    },
+    {
+      "key": "C",
+      "id": "region1_c",
+      "name": "木漏れ日の小道",
+      "source": "sunlit_forest",
+      "level": 2,
+      "rank": 1,
+      "x": 2,
+      "y": 1,
+      "battles": 3,
+      "sections": [
+        {
+          "battles": 3,
+          "pool": [
+            "slime",
+            "nut_squirrel",
+            "poison_cap",
+            "prank_pixie",
+            "mushroom_soldier",
+            "glowmoss_sprite"
+          ],
+          "weights": {
+            "slime": 15,
+            "nut_squirrel": 35,
+            "poison_cap": 25,
+            "prank_pixie": 15,
+            "mushroom_soldier": 15,
+            "glowmoss_sprite": 10
+          },
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "bossId": "",
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "D"
+        },
+        {
+          "direction": "right",
+          "to": "F"
+        }
+      ]
+    },
+    {
+      "key": "D",
+      "id": "region1_d",
+      "name": "森境の旧道",
+      "source": "sunlit_forest",
+      "level": 4,
+      "rank": 1,
+      "x": 1,
+      "y": 2,
+      "battles": 3,
+      "sections": [
+        {
+          "battles": 3,
+          "pool": [
+            "wolf_pup",
+            "goblin",
+            "m01_002",
+            "cave_rat"
+          ],
+          "weights": {
+            "wolf_pup": 35,
+            "goblin": 30,
+            "m01_002": 25,
+            "cave_rat": 10
+          },
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "bossId": "",
+      "exits": [
+        {
+          "direction": "left",
+          "to": "E"
+        },
+        {
+          "direction": "forward",
+          "to": "G"
+        },
+        {
+          "direction": "right",
+          "to": "C"
+        }
+      ]
+    },
+    {
+      "key": "E",
+      "id": "region1_e",
+      "name": "古い地下墓地",
+      "source": "ruined_fort",
+      "level": 6,
+      "rank": 2,
+      "x": 0,
+      "y": 3,
+      "battles": 6,
+      "sections": [
+        {
+          "battles": 3,
+          "pool": [
+            "skeleton",
+            "fort_bandit",
+            "poison_spider"
+          ],
+          "weights": {
+            "skeleton": 40,
+            "fort_bandit": 25,
+            "poison_spider": 20
+          },
+          "counts": [
+            1,
+            2
+          ]
+        },
+        {
+          "battles": 3,
+          "pool": [
+            "skeleton",
+            "poison_spider",
+            "wandering_armor",
+            "fire_lizard",
+            "dark_crow",
+            "ice_ghost"
+          ],
+          "weights": {
+            "skeleton": 40,
+            "poison_spider": 20,
+            "wandering_armor": 10,
+            "fire_lizard": 10,
+            "dark_crow": 10,
+            "ice_ghost": 10
+          },
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "bossId": "",
+      "exits": []
+    },
+    {
+      "key": "F",
+      "id": "region1_f",
+      "name": "花咲く丘",
+      "source": "blooming_hill",
+      "level": 2,
+      "rank": 1,
+      "x": 3,
+      "y": 2,
+      "battles": 3,
+      "sections": [
+        {
+          "battles": 3,
+          "pool": [
+            "slime",
+            "nut_squirrel",
+            "prank_pixie",
+            "pollen_bug",
+            "snow_hare",
+            "mushroom_soldier"
+          ],
+          "weights": {
+            "slime": 20,
+            "nut_squirrel": 30,
+            "prank_pixie": 25,
+            "pollen_bug": 15,
+            "snow_hare": 15,
+            "mushroom_soldier": 15
+          },
+          "counts": [
+            2,
+            3
+          ]
+        }
+      ],
+      "bossId": "",
+      "exits": [
+        {
+          "direction": "left",
+          "to": "C"
+        }
+      ]
+    },
+    {
+      "key": "G",
+      "id": "region1_g",
+      "name": "石守りの峠",
+      "source": "ruined_fort",
+      "level": 7,
+      "rank": 2,
+      "x": 1,
+      "y": 4,
+      "battles": 6,
+      "sections": [
+        {
+          "battles": 3,
+          "pool": [
+            "skeleton",
+            "fort_bandit",
+            "stone_statue"
+          ],
+          "weights": {
+            "skeleton": 20,
+            "fort_bandit": 30,
+            "stone_statue": 35
+          },
+          "counts": [
+            1,
+            2
+          ]
+        },
+        {
+          "battles": 2,
+          "pool": [
+            "stone_statue",
+            "paper_golem",
+            "rock_troll"
+          ],
+          "weights": {
+            "stone_statue": 35,
+            "paper_golem": 10,
+            "rock_troll": 5
+          },
+          "counts": [
+            1,
+            2
+          ]
+        }
+      ],
+      "bossId": "stone_giant",
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "region1_frontier"
+        }
+      ]
+    }
+  ]
+}
