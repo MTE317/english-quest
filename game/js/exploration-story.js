@@ -1,3 +1,4 @@
+import { allowedDungeons } from './dungeon.js?v=battle-five-row-1';
 import { allowedDungeons } from './dungeon.js?v=map2-completion-1';
 
 function availableStories(data, game) {

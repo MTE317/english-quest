@@ -1,0 +1,8 @@
+{"width":320,"id":"map1_well_keeper","node":"02","floor":3,"season":"spring","enemyCount":1,"mixed":false,"normalWidth":64,"quizWidth":40,"image":true,"catalog":true,"attack":true,"reload":true}
+{"width":320,"id":"map1_well_keeper","node":"02","floor":3,"season":"spring","enemyCount":5,"mixed":true,"normalWidth":59.5,"quizWidth":40,"image":true,"catalog":true,"attack":true,"reload":true}
+{"width":320,"id":"map1_castle_lord","node":"15","floor":9,"season":"spring","enemyCount":1,"mixed":false,"normalWidth":72,"quizWidth":45,"image":true,"catalog":true,"attack":true,"reload":true}
+{"width":320,"id":"map1_castle_lord","node":"15","floor":9,"season":"spring","enemyCount":5,"mixed":true,"normalWidth":64.90625,"quizWidth":45,"image":true,"catalog":true,"attack":true,"reload":true}
+{"width":390,"id":"map1_well_keeper","node":"02","floor":3,"season":"spring","enemyCount":1,"mixed":false,"normalWidth":64,"quizWidth":40,"image":true,"catalog":true,"attack":true,"reload":true}
+{"width":390,"id":"map1_well_keeper","node":"02","floor":3,"season":"spring","enemyCount":5,"mixed":true,"normalWidth":64,"quizWidth":40,"image":true,"catalog":true,"attack":true,"reload":true}
+{"width":390,"id":"map1_castle_lord","node":"15","floor":9,"season":"spring","enemyCount":1,"mixed":false,"normalWidth":72,"quizWidth":45,"image":true,"catalog":true,"attack":true,"reload":true}
+{"width":390,"id":"map1_castle_lord","node":"15","floor":9,"season":"spring","enemyCount":5,"mixed":true,"normalWidth":72,"quizWidth":45,"image":true,"catalog":true,"attack":true,"reload":true}
