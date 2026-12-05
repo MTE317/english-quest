@@ -16,7 +16,9 @@ import { itemShopView, gearShopView } from '../ui/town-shops.js?v=guild-points-1
 import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
 import { storageView } from '../ui/storage-view.js?v=total-test-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=guild-points-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=guild-habitat-1';
+import { buyGuildHabitat } from '../guild-habitat.js?v=guild-habitat-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=guild-habitat-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -40,13 +42,14 @@ let templeMember = 0;
 let templeJob = null;
 let catalogTab = 'monsters';
 const monsterCatalogSelection = {};
+const habitatSelection = {};
 
 const requestedFacility = new URLSearchParams(window.location.search).get('facility');
 const rng = () => seededRng({ rng: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0 });
 
 const facilityGroups = [
   { title: '冒険の準備', cards: [
-    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: '冒険者ランクと名声ポイント、昇格', show: guild },
+    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: '冒険者ランク・名声ポイントと生息情報', show: guild },
     { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル' },
     { id: 'temple', name: '神殿', icon: 'temple', detail: '復活・治療、無料転職・ジョブ解放', show: temple },
     { id: 'inn', name: '宿屋', icon: 'inn', detail: 'HP・MPを回復', show: inn },
@@ -189,6 +192,8 @@ function guild() {
       el('ul', {}, ways.map(([label, m, note]) => el('li', {},
         `${label}：★1 ${sample(1) * (m ?? 0)}・★2 ${sample(2) * (m ?? 0)}・★3 ${sample(3) * (m ?? 0)}（${note}）`))),
       el('p', { class: 'small' }, `これまで：初踏破 ${rec.clears?.length ?? 0}か所・図鑑の完成 ${rec.bestiary?.length ?? 0}種・討伐したボス ${rec.bosses?.length ?? 0}体`)),
+    guildHabitatView(data, g, calendarOf(data,g.day).season?.id, habitatSelection,
+      id => act(gg => buyGuildHabitat(data,gg,id) ? '生息情報を購入しました。' : 'すでに購入済みです。')),
     el('a', { class: 'btn', href: 'study.html' }, 'ギルドの学び舎'),
   ];
 }

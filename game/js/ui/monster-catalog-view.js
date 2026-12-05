@@ -6,7 +6,8 @@ import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
 const row = (label, value) => el('div', { class: 'monster-catalog-row' }, el('dt', {}, label), el('dd', {}, value));
 
-function detail(data, game, monster) {
+export function monsterCatalogDetail(data, game, monster, {showKind=true} = {}) {
+  if (!game.catalog?.monsters?.includes(monster.id)) return [];
   const count = game.catalog?.defeats?.[monster.id] ?? 0;
   const known = monsterUnlocks(monster, count, game.catalog?.affinities?.[monster.id]);
   const threshold = monster.isBoss ? { elements: 2, hp: 1, types: 1, statuses: 3, stats: 4, drops: 5 }
@@ -34,7 +35,7 @@ function detail(data, game, monster) {
   const xp = reward ? `公開ダンジョンの基礎経験値 ${reward.exp}（冠・仲間のレベルなどで変動）` : sample ? `基礎経験値の目安 ${Math.round((6 + 3.2 * sample.lv) * (monster.isBoss ? 5 : 1))}（仲間のレベルなどで変動）` : '';
   return [
     el('header', {}, el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, monster.icon), el('h2', {}, monster.name)),
-    el('p', { class: 'shop-description' }, `討伐 ${count}体${monster.isBoss ? '・ボス' : ''}`),
+    el('p', { class: 'shop-description' }, `討伐 ${count}体${showKind && monster.isBoss ? '・ボス' : ''}`),
     el('dl', { class: 'monster-catalog-facts' },
       row('最大HP', unlock('hp', sample ? `${sample.hp}（${monster.fixedStats ? '通常個体・固定Lv' : '記録したLv'} ${sample.lv}）` : '戦闘での記録なし')),
       row('種族', unlock('types', monster.types.map(id => data.monsterTypes.get(id)?.name ?? id).join('・'))),
@@ -58,7 +59,7 @@ export function monsterCatalogView(data, game, state) {
   function select(monster) {
     state.selected = monster.id;
     for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === monster.id));
-    render(panel, detail(data, game, monster));
+    render(panel, monsterCatalogDetail(data, game, monster));
   }
   render(grid, monsters.map(monster => {
     const seen = encountered.has(monster.id);

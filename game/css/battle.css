@@ -117,7 +117,6 @@ body:has(.battle-screen) { background: #10171e; }
   width: 100%;
   min-height: 86px;
   padding-bottom: 4px;
-  background: radial-gradient(ellipse 32px 7px at 50% calc(100% - 6px), #091312b8, transparent);
   font-size: clamp(2.5rem, 12vw, 3.7rem);
   line-height: 1;
 }

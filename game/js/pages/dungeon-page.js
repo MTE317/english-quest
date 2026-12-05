@@ -18,18 +18,18 @@ import { createBattleView } from '../ui/battle-view.js?v=map1-boss-art-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=playtest-bag-equip-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
-import { createWorldMapView } from '../ui/world-map-view.js?v=canyon-public-1';
+import { createWorldMapView } from '../ui/world-map-view.js?v=map1-battle-backgrounds-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=guild-points-1';
 
-import { expeditionScene } from '../ui/scenery.js?v=world-map1-1';
+import { expeditionScene } from '../ui/scenery.js?v=map1-battle-backgrounds-1';
 import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=world-map1-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=battle-five-row-1';
 import { chooseWorldExit, surveyWorldExit, cancelWorldSurvey } from '../dungeon.js?v=battle-five-row-1';
-import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=world-map1-1';
+import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=departure-simple-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -220,8 +220,6 @@ function showJourneyDeparture(message) {
       onStone: id => { state.stoneId = id; state.dungeonId = null; showJourneyDeparture(); },
       onDungeon: id => { state.dungeonId = id; showJourneyDeparture(); } }),
     node ? el('div', { class: 'panel departure-plan' }, el('h3', {}, node.name),
-      data.worldRoutes.layout ? el('p', {}, worldDestinationInfo(data, node)) : null,
-      node.advice ? el('p', { class: 'muted small' }, node.advice) : null,
       el('label', {}, '学習する教材', lessonSelect), ...incenseFields, lureField, departure) : null,
     el('details', { class: 'panel' }, el('summary', {}, '仲間の状態'), partyPanel()),
     new URLSearchParams(location.search).has('debug') ? debugTools() : null);
