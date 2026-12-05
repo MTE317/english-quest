@@ -74,7 +74,7 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
     const closed = !usable.has(node.key);
     return el('button', {
       type: 'button', class: 'atlas-destination', disabled: closed, 'aria-pressed': String(selectedDungeon === node.id), onclick: () => onDungeon(node.id),
-    }, el('strong', {}, node.name), el('span', {}, `${node.battles}戦${season ? `・${season}` : ''}${closed ? '（季節外）' : ''}`));
+    }, el('strong', {}, node.name), season || closed ? el('span', {}, `${season}${closed ? '（季節外）' : ''}`) : null);
   }));
   return el('section', { class: 'journey-departure' },
     el('h2', { class: 'chapter-title' }, region ? `ワールドマップ ${region}` : 'ワールドマップ'),
