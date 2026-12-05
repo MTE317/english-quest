@@ -19,7 +19,8 @@ test('同じ★・武器種の店売りとドロップは同じ基礎威力で�
   dropped.rarity = 'rare';
   assert.ok(Math.abs(weaponPower(data, member, dropped) / base - 1.04) < 1e-10);
   dropped.enh = 2;
-  assert.ok(Math.abs(weaponPower(data, member, dropped) / base - 1.04 * 1.10) < 1e-10);
+  assert.ok(Math.abs(weaponPower(data, member, dropped) / base - 1.04 * (1 + 2 * data.balance.enhance_value_per_level)) < 1e-10);
+  assert.equal(data.balance.enhance_value_per_level, 0.1);
   assert.equal(data.equipment.get('sword_t1').itemLv, undefined);
 });
 

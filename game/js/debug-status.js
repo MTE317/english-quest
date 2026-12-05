@@ -2,7 +2,7 @@
 import { GameSession } from './save.js?v=battle-checkpoints-1';
 import { createBattle } from './battle.js?v=guild-points-1';
 import { makeEncounter } from './encounter.js?v=guild-points-1';
-import { maxHp, maxMp } from './character.js?v=playtest-bag-equip-1';
+import { maxHp, maxMp } from './character.js?v=enhance-10pct-1';
 
 export function applyPartyDebugStatus(data, game, battle, statusId) {
   const status = statusId ? data.statusEffects.get(statusId) : null;

@@ -2,7 +2,7 @@ import { roundGold, goldScale, goldLimit } from './gold.js?v=skill-growth-2';
 // 町の基本：暦と銀行融資・ギルドのクエストと冒険者ランク・各施設。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear, maxHp, maxMp, gearDef } from './character.js?v=playtest-bag-equip-1';
+import { makeGear, maxHp, maxMp, gearDef } from './character.js?v=enhance-10pct-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { addItem } from './loot.js?v=gold-enhance-cost-1';
 import { currentRank, allowedDungeons } from './dungeon.js?v=escape-retry-1';
