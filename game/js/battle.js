@@ -1,6 +1,6 @@
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { fixedBattleRewards } from './monster-rewards.js?v=fixed-monsters-1';
-import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill } from './monster-skills.js?v=enemy-skills-1';
+import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill, enemyBuffTarget } from './monster-skills.js?v=enemy-skills-1';
 // 戦闘：行動順・通常攻撃とスキル・1行動ごとに1問・属性・状態異常・道具・逃げる。
 //
 // - 戦闘の状態（battle）はすべて JSON にできる形で持つ。乱数も battle.rng に入れておくので、
@@ -1931,10 +1931,12 @@ function masterInspect(data, game, b, target, count) {
 }
 /** 盗めた品物。レア素材を持つ敵からは data の割合でレア素材、それ以外は通常素材。 */
 export function stealableIds(data, enemy) {
+  if (enemy?.bountyUniqueMaterial) return [];
   const m = data.monsters.get(enemy?.monsterId);
   return [m?.materialCommon, m?.materialRare].filter(id => id && data.materials.has(id));
 }
 export function stolenItem(data, b, enemy) {
+  if (enemy.bountyUniqueMaterial) return null;
   const m = data.monsters.get(enemy.monsterId);
   const rare = m?.materialRare && data.materials.has(m.materialRare) ? m.materialRare : null;
   const common = m?.materialCommon && data.materials.has(m.materialCommon) ? m.materialCommon : null;
@@ -2573,7 +2575,7 @@ export function enemyIntent(data, enemy, round) {
   const every = Math.max(2, Number(rule.sweep_every ?? 3));
   if (enemy.skillProfile) {
     const skill = enemy.skillProfile.skills.find(s => s.sweep);
-    const enabled = rule.enabled !== false && enemy.boss && skill && enemySkillAllowed(enemy,skill,round);
+    const enabled = rule.enabled !== false && (enemy.boss || enemy.bounty) && skill && enemySkillAllowed(enemy,skill,round);
     const sweep = Boolean(enabled && round > 0 && round % every === 0);
     const warning = Boolean(enabled && round > 0 && (round+1) % every === 0);
     return {sweep,warning,mp:sweep?skill.mp:0,power:sweep?skill.power:1,
@@ -2790,8 +2792,9 @@ function enemyTurn(data, game, b, e) {
       friend.hp += amount;
       log(b,`${enemy.name}の${skill.name}！ ${friend.name}のHPが${amount}回復した`);
     } else if (skill.kind === 'buff') {
-      putBuff(enemy.buffs ??= {},skill.stat,skill.rate,3);
-      log(b,`${enemy.name}の${skill.name}！ ${ {str:'攻撃力',mag:'魔力',def:'防御力',res:'魔法防御'}[skill.stat]}が上がった`);
+      const ally=enemyBuffTarget(enemy,skill,b.enemies);
+      putBuff(ally.buffs ??= {},skill.stat,skill.rate,3);
+      log(b,`${enemy.name}の${skill.name}！ ${ally.name}の${ {str:'攻撃力',mag:'魔力',def:'防御力',res:'魔法防御'}[skill.stat]}が上がった`);
     }
     if (skill.kind !== 'attack') { finish({performed:true,magic:skill.magic,physical:!skill.magic}); return; }
     intent.power = skill.power;

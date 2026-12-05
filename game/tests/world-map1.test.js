@@ -1,11 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { realGameData, MemoryStorage, seededRng } from './helpers.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
-import { startRun, startNextBattle, afterBattle, flushPendingLoot, returnToTown, chooseWorldExit, surveyWorldExit, cancelWorldSurvey } from '../js/dungeon.js';
+import { startRun, startNextBattle, chooseWorldBounty, afterBattle, flushPendingLoot, returnToTown, chooseWorldExit, surveyWorldExit, cancelWorldSurvey } from '../js/dungeon.js';
 import { worldEntries, worldNode, worldGraph, worldDestinationInfo } from '../js/world-journey.js';
-import { makeEncounter } from '../js/encounter.js';
+import { makeEncounter, makeWorldBountyOffer } from '../js/encounter.js';
+import { enemyDisplayOrders } from '../js/ui/battle-view.js';
+import { enemyIntent, stealableIds } from '../js/battle.js';
+import { enemySkillAllowed, spendEnemySkill } from '../js/monster-skills.js';
+import { buyGuildHabitat, guildHabitatSlots } from '../js/guild-habitat.js';
 
 const data = realGameData({ world: 'map1' });
 function fixture(gameData = data) {
@@ -19,6 +24,7 @@ const start = (s, key = '01', d = data) => startRun(d, s, {
 });
 function win(s, d = data) {
   if (!s.run.battle) startNextBattle(d, s);
+  if (s.run.state==='bounty_choice') chooseWorldBounty(d,s,'skip',s.run.bountyEncounter.instanceId);
   s.run.battle.enemies.forEach(e => { e.hp = 0; });
   s.run.battle.result = 'win';
   afterBattle(d,s);
@@ -89,7 +95,7 @@ test('古城を調査してから見送れる。入場ワープは入るまで�
   const { session:s } = fixture();
   start(s); clear(s); step(s,'forward'); clear(s);
   const castle = worldNode(data,'15');
-  assert.equal(worldDestinationInfo(data,castle),'★5・敵Lv23〜30・9戦・任意ボス');
+  assert.equal(worldDestinationInfo(data,castle),'★5・敵Lv20〜30・9戦・任意ボス');
   assert.equal(worldGraph(data,s.game,'spring').nodes.some(n=>n.key==='15'),false);
   survey(s,'right');
   cancelWorldSurvey(data,s,s.run.worldVisit);
@@ -125,7 +131,7 @@ test('井戸の中ボスから逃げると同じ戦闘に再戦。踏破前に�
   startNextBattle(data,s);
   assert.equal(s.run.floor,3);
   const enemies = structuredClone(s.run.battle.enemies);
-  assert.deepEqual(enemies.map(e=>[e.monsterId,e.lv,e.boss]),[['map1_well_keeper',4,true]]);
+  assert.deepEqual(enemies.map(e=>[e.monsterId,e.lv,e.boss]),[['map1_well_keeper',4,true],['slime',1,false],['cave_bat',1,false]]);
   s.run.battle.enemies[0].hp -= 10;
   s.run.battle.result = 'fled';
   afterBattle(data,s);
@@ -142,7 +148,7 @@ test('四季・全戦闘の抽選で人数、強敵の群れ制限、敵別EXP/A
     const row=data.dungeonFloors.find(r=>r.dungeonId===n.id&&r.floor===floor);
     for (const {id:season} of data.seasons) for (let i=0;i<30;i++) {
       const es=makeEncounter(data,n.id,floor,rng,{season,boss:row.lastBattleIsBoss});
-      if (row.lastBattleIsBoss) assert.equal(es.length,1);
+      if (row.lastBattleIsBoss) assert.deepEqual(es.map(e=>e.monsterId),row.worldFixedEncounter.enemies);
       else {
         const {counts,maxCountLevel}=row.worldEncounter;
         assert.ok(es.length>=counts[0]&&es.length<=counts[1],`${n.id}/${floor}/${season}: ${es.length}`);
@@ -191,7 +197,7 @@ test('育成後の谷は★3・8戦、12種の固定敵を3区間で入れ替え
   const valley=worldNode(data,'14');
   assert.equal(worldDestinationInfo(data,valley),'★3・敵Lv5〜9・8戦・ボスなし');
   assert.equal(valley.pool.length,12);
-  assert.deepEqual(valley.sections.map(({battles,counts})=>[battles,counts]), [[3,[2,3]],[3,[2,4]],[2,[3,5]]]);
+  assert.deepEqual(valley.sections.map(({battles,counts})=>[battles,counts]), [[3,[3,5]],[3,[3,5]],[2,[3,5]]]);
   for (const id of valley.pool) {
     const m = data.monsters.get(id);
     assert.ok(m.dungeons.includes(valley.id));
@@ -206,4 +212,237 @@ test('育成後の谷は★3・8戦、12種の固定敵を3区間で入れ替え
   }
   win(s);
   assert.equal(step(s,'left').stoneId,'map_stone_3');
+});
+
+function startBounty(s,key,seed=1980) {
+  const zone=worldNode(data,key);
+  s.game.worldJourney.visited.push(key);
+  startRun(data,s,{dungeonId:zone.id,stoneId:'00',seed,quizState:null});
+  assert.ok(s.run.bounty?.optional);
+}
+test('賞金首の見送りだけでは図鑑を開かず、同じ戦闘番号の通常戦に進む', () => {
+  let {session:s,storage}=fixture();
+  startBounty(s,'01');
+  while (s.run.floor<s.run.bounty.floor) win(s);
+  const id=s.run.bounty.id;
+  const floor=s.run.floor;
+  assert.equal(startNextBattle(data,s),null);
+  const saved=structuredClone(s.run.bountyEncounter);
+  s=new GameSession({storage});
+  assert.deepEqual(s.run.bountyEncounter,saved);
+  assert.ok(!s.game.catalog.monsters.includes(id));
+  assert.ok(s.run.presentedBounties.includes(id));
+  chooseWorldBounty(data,s,'skip',saved.instanceId);
+  assert.equal(s.run.floor,floor);
+  assert.ok(s.run.battle.enemies.every(e=>!e.bounty));
+  assert.ok(!s.game.catalog.monsters.includes(id));
+  assert.throws(()=>chooseWorldBounty(data,s,'challenge',saved.instanceId),/賞金首を選べません/);
+  s.run.battle.result='fled';
+  afterBattle(data,s);
+  startNextBattle(data,s);
+  assert.ok(s.run.battle.enemies.every(e=>!e.bounty));
+});
+
+test('賞金首の編成と全回復の再戦、勝利ごとの固有素材と図鑑記録', () => {
+  let {session:s,storage}=fixture();
+  startBounty(s,'06');
+  while (s.run.floor<s.run.bounty.floor) win(s);
+  assert.equal(startNextBattle(data,s),null);
+  const b=structuredClone(s.run.bounty), instance=structuredClone(s.run.bountyEncounter);
+  assert.ok(instance.escortCount>=1&&instance.escortCount<=3);
+  assert.equal(instance.enemies[0].boss,false);
+  assert.equal(instance.enemies[0].bounty,true);
+  assert.deepEqual(stealableIds(data,instance.enemies[0]),[]);
+  assert.ok(instance.enemies.slice(1).every(e=>e.eliteId==null&&!e.boss));
+  chooseWorldBounty(data,s,'challenge',instance.instanceId);
+  assert.ok(s.game.catalog.monsters.includes(b.id));
+  s.run.battle.enemies[0].hp=0;
+  s.run.battle.enemies[0].mp=0;
+  s.run.battle.enemies[0].skillUses={heal:2};
+  s.run.battle.result='fled';
+  afterBattle(data,s);
+  assert.equal(s.run.state,'bounty_choice');
+  assert.equal(s.game.catalog.defeats?.[b.id]??0,0);
+  assert.equal(s.run.backpack.materials[b.material]??0,0);
+  s=new GameSession({storage});
+  chooseWorldBounty(data,s,'challenge',instance.instanceId);
+  assert.deepEqual(s.run.battle.enemies.map(e=>[e.monsterId,e.hp,e.mp,e.skillUses]),instance.enemies.map(e=>[e.monsterId,e.hp,e.mp,e.skillUses]));
+  const gold=s.run.earned.gold;
+  win(s);
+  assert.equal(s.game.catalog.defeats[b.id],1);
+  assert.equal(s.run.backpack.materials[b.material],1);
+  assert.ok(s.run.earned.gold-gold>=b.rewardGold);
+  s=new GameSession({storage});
+  assert.throws(()=>afterBattle(data,s),/戦闘はまだ終わっていません/);
+  assert.equal(s.run.backpack.materials[b.material],1);
+});
+
+test('賞金首不在なら香を消費しない。入場で1個だけ消費', () => {
+  const {session:s}=fixture();
+  s.game.worldJourney.visited.push('02');
+  s.game.items.bounty_lure=2;
+  assert.throws(()=>startRun(data,s,{dungeonId:'map1_well',stoneId:'00',seed:1980,bountyLure:true}),/賞金首を抽選できません/);
+  assert.equal(s.game.items.bounty_lure,2);
+  startRun(data,s,{dungeonId:'map1_grassland',stoneId:'00',seed:1980,bountyLure:true});
+  assert.equal(s.game.items.bounty_lure,1);
+  while (s.run.floor<s.run.bounty.floor) win(s);
+  startNextBattle(data,s);
+  chooseWorldBounty(data,s,'skip',s.run.bountyEncounter.instanceId);
+  assert.equal(s.game.items.bounty_lure,1);
+});
+
+test('体数→編成→季節枠を別々に抽選し、50/30/20を二重に掛けない', () => {
+  function run(draws) {
+    const enemies=makeEncounter(data,'map1_grassland',1,()=>draws.shift(),{season:'spring'});
+    return [enemies[0].formationId,enemies.map(e=>e.monsterId),enemies[0].seasonalVariant??null];
+  }
+  assert.deepEqual(run([.59,.49,.49]),['01a-2A',['slime','pollen_bug'],'pollen_bug']);
+  assert.deepEqual(run([.61,.79,.51]),['01a-3B',['slime','map1_lepus','map1_lepus'],null]);
+  assert.deepEqual(run([.61,.81,.51]),['01a-3C',['map1_carabus','map1_carabus','nut_squirrel'],null]);
+});
+
+test('古城の第5戦に中ボス、第9戦に最終ボス。各1体だけボスとする', () => {
+  for (const [floor,expected] of [[5,['map1_castle_mordred','map1_nycter','map1_vesti']],
+    [9,['map1_castle_lord','m04_007','cursed_idol','map1_nycter','map1_vesti']]]) {
+    const rng=()=>{ throw new Error('固定戦闘で乱数を使用'); };
+    const actual=makeEncounter(data,'map1_castle',floor,rng,{boss:true,season:'winter',elites:true});
+    assert.deepEqual(actual.map(e=>e.monsterId),expected);
+    assert.ok(actual[0].boss&&actual.slice(1).every(e=>!e.boss&&!e.bounty&&!e.eliteId));
+    const order=enemyDisplayOrders(actual);
+    const visible=actual.map((enemy,i)=>({id:enemy.monsterId,order:order[i]})).sort((a,b)=>a.order-b.order).map(e=>e.id);
+    assert.deepEqual(visible,floor===5 ? ['map1_nycter','map1_castle_mordred','map1_vesti']
+      : ['map1_nycter','m04_007','map1_castle_lord','cursed_idol','map1_vesti']);
+  }
+});
+
+test('ギルドと図鑑に渡す生息地は49種を網羅する（季節・ボス・賞金首を含む）', () => {
+  const list=new Set(data.worldRoutes.nodes.flatMap(n=>n.habitat.map(h=>h.id)));
+  assert.equal(list.size,49);
+  const grass=worldNode(data,'01').habitat;
+  assert.deepEqual(grass.find(e=>e.id==='pollen_bug'),{id:'pollen_bug',season:'spring'});
+  assert.deepEqual(grass.find(e=>e.id==='map1_bounty_almiraj'),{id:'map1_bounty_almiraj',season:'all'});
+  assert.ok(worldNode(data,'15').habitat.some(e=>e.id==='map1_castle_mordred'));
+});
+
+test('実行用の編成と特殊役タグを設計正本と照合。全許可サイズの御供を四季で生成可能', () => {
+  const spec=JSON.parse(readFileSync(new URL('../../docs/specs/map1-encounters.json',import.meta.url),'utf8'));
+  for (const expected of spec.sections) {
+    const section=worldNode(data,expected.dungeon).sections.find(s=>s.id===expected.id);
+    assert.deepEqual(section.floorNumbers,expected.battles);
+    assert.deepEqual(section.formation.counts,expected.count_probabilities);
+    assert.deepEqual(section.formation.patterns,expected.patterns);
+    assert.deepEqual(section.formation.lowSupport,expected.low_support);
+    assert.deepEqual(section.formation.strong,[...expected.strong,...spec.rules.strong_season_additions[expected.dungeon]??[]]);
+  }
+  const control=new Set(['sleep','paralysis','confusion','stun','fear','freeze','petrify','petrification']);
+  const tags=new Map();
+  for (const m of spec.catalog) {
+    const actual=data.monsters.get(m.id);
+    const statuses=[...new Set([actual.status,...(actual.skillProfile?.skills??[]).map(s=>s.status)].filter(Boolean))];
+    assert.equal(actual.fixedStats.level,m.level,m.id);
+    assert.deepEqual(statuses.sort(),[...m.statuses].sort(),m.id);
+    assert.equal(actual.tactics==='heal'||Boolean(actual.skillProfile?.skills.some(s=>s.kind==='heal')),m.healer,m.id);
+    assert.equal(statuses.some(x=>control.has(x)),m.control,m.id);
+    tags.set(m.id,m);
+  }
+  let checks=0;
+  for (const node of data.worldRoutes.nodes) for (const bounty of node.bounties) for (const floor of bounty.floors) {
+    const row=data.dungeonFloors.find(r=>r.dungeonId===node.id&&r.floor===floor);
+    for (const {id:season} of data.seasons) {
+      let start=0;
+      for (const [size,weight] of Object.entries(bounty.escortCounts)) {
+        const expected=Number(size);
+        for (let i=0;i<8;i++) {
+          let first=true;
+          const instance=makeWorldBountyOffer(data,node.id,row,bounty,season,()=>{
+            if (first) {first=false;return (start+weight/2)/100;}
+            return (i+.5)/8;
+          });
+          assert.equal(instance.escortMonsterIds.length,expected);
+          for (const id of instance.escortMonsterIds) {
+            assert.ok(row.worldEncounter.pool.includes(id));
+            assert.ok(!row.worldEncounter.formation.strong.includes(id));
+            assert.ok(['all',season].includes(tags.get(id).season));
+            assert.ok(instance.escortMonsterIds.filter(x=>x===id).length<=2);
+          }
+          const fighting=instance.enemies.map(e=>tags.get(e.monsterId));
+          assert.ok(fighting.filter(x=>x.healer).length<=1);
+          assert.ok(fighting.filter(x=>x.control).length<=1);
+          assert.ok(fighting.filter(x=>x.statuses.length).length<=2);
+          if (fighting.length>=4) assert.ok(fighting.filter(x=>row.worldEncounter.formation.lowSupport.includes(x.id)).length>=2);
+          checks++;
+        }
+        start+=weight;
+      }
+    }
+  }
+  assert.ok(checks>300);
+});
+
+test('オベロンの回復は間隔2巡かつ2回まで。グリムガルは固定ボス判定せず全体技を使用', () => {
+  const node=worldNode(data,'06');
+  const row=data.dungeonFloors.find(r=>r.dungeonId===node.id&&r.floor===2);
+  const oberon=makeWorldBountyOffer(data,node.id,row,node.bounties[0],'spring',()=>.5).enemies[0];
+  const heal=oberon.skillProfile.skills.find(s=>s.kind==='heal');
+  assert.ok(enemySkillAllowed(oberon,heal,1));
+  spendEnemySkill(oberon,heal,1);
+  assert.ok(!enemySkillAllowed(oberon,heal,2));
+  assert.ok(!enemySkillAllowed(oberon,heal,3));
+  assert.ok(enemySkillAllowed(oberon,heal,4));
+  spendEnemySkill(oberon,heal,4);
+  assert.ok(!enemySkillAllowed(oberon,heal,7));
+  const valley=worldNode(data,'14'), valleyRow=data.dungeonFloors.find(r=>r.dungeonId===valley.id&&r.floor===4);
+  const grimgar=makeWorldBountyOffer(data,valley.id,valleyRow,valley.bounties[0],'spring',()=>.5).enemies[0];
+  assert.equal(grimgar.boss,false);
+  assert.equal(enemyIntent(data,grimgar,data.balance.boss_patterns?.sweep_every??3).sweep,true);
+});
+
+test('更新前から進行中のMAP1遠征は、別地点へ進んでも旧配置を使い、帰還後に新版へ切り替わる', () => {
+  const old={...data,...data.previousMap1Encounter};
+  let {session:s,storage}=fixture(old);
+  start(s,'01',old);
+  assert.equal(s.run.worldEncounterRevision,undefined);
+  clear(s,old);
+  s=new GameSession({storage});
+  step(s,'left');
+  assert.equal(s.run.dungeonId,'map1_well');
+  assert.equal(s.run.route.at(-1).worldFixedEncounter,undefined);
+  win(s);win(s);
+  startNextBattle(data,s);
+  assert.deepEqual(s.run.battle.enemies.map(e=>e.monsterId),['map1_well_keeper']);
+  win(s);
+  returnToTown(data,s);
+  start(s,'01');
+  assert.equal(s.run.worldEncounterRevision,'map1-v2');
+  assert.ok(s.run.route[0].worldEncounter.formation);
+});
+
+test('購入済みの生息情報では、賞金首を見送っても伏せたまま。実際の遭遇で同じ敵の全生息地に反映', () => {
+  let {session:s,storage}=fixture();
+  const ids=['map1_grassland','map1_woods'];
+  const id='map1_bounty_almiraj';
+  const visible = () => ids.map(zone => guildHabitatSlots(data,s.game,zone,'spring').some(slot=>slot.encounteredId===id));
+  s.game.worldJourney.seen.push('03');
+  for (const zone of ids) assert.ok(buyGuildHabitat(data,s.game,zone));
+  function findOffer() {
+    startBounty(s,'01');
+    while (s.run.floor<s.run.bounty.floor) win(s);
+    assert.equal(s.run.bounty.id,id);
+    startNextBattle(data,s);
+  }
+  assert.deepEqual(visible(),[false,false]);
+  findOffer();
+  s=new GameSession({storage});
+  assert.deepEqual(visible(),[false,false]);
+  chooseWorldBounty(data,s,'skip',s.run.bountyEncounter.instanceId);
+  assert.deepEqual(visible(),[false,false]);
+  assert.equal(s.game.catalog.defeats?.[id]??0,0);
+  win(s);clear(s);returnToTown(data,s);
+  findOffer();
+  chooseWorldBounty(data,s,'challenge',s.run.bountyEncounter.instanceId);
+  s=new GameSession({storage});
+  assert.deepEqual(visible(),[true,true]);
+  assert.equal(s.game.catalog.defeats?.[id]??0,0);
+  win(s);
+  assert.equal(s.game.catalog.defeats[id],1);
 });

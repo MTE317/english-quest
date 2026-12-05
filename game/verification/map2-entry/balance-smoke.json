@@ -1,0 +1,327 @@
+{
+  "fingerprint": "e9d51fbb914dd8370b11d44e111401df5b69b7de8ca3b75b0c9a3c6bd6241111",
+  "samplesPerSeason": 4,
+  "results": [
+    {
+      "route": "10 水門の遺跡",
+      "accuracy": 0.65,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:1": 2,
+        "10:2": 9,
+        "10:3": 4,
+        "10:4": 1
+      }
+    },
+    {
+      "route": "10 水門の遺跡",
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:2": 1,
+        "10:3": 4,
+        "10:4": 11
+      }
+    },
+    {
+      "route": "10 水門の遺跡",
+      "accuracy": 0.95,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:2": 2,
+        "10:3": 4,
+        "10:4": 10
+      }
+    },
+    {
+      "route": "05 古い地下墓地→MAP8",
+      "accuracy": 0.65,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:1": 2,
+        "10:2": 9,
+        "10:3": 4,
+        "10:4": 1
+      }
+    },
+    {
+      "route": "05 古い地下墓地→MAP8",
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:2": 1,
+        "10:3": 4,
+        "10:4": 11
+      }
+    },
+    {
+      "route": "05 古い地下墓地→MAP8",
+      "accuracy": 0.95,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:2": 2,
+        "10:3": 4,
+        "10:4": 10
+      }
+    },
+    {
+      "route": "07 石守りの峠",
+      "accuracy": 0.65,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:1": 2,
+        "10:2": 9,
+        "10:3": 4,
+        "10:4": 1
+      }
+    },
+    {
+      "route": "07 石守りの峠",
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:2": 1,
+        "10:3": 4,
+        "10:4": 11
+      }
+    },
+    {
+      "route": "07 石守りの峠",
+      "accuracy": 0.95,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:2": 2,
+        "10:3": 4,
+        "10:4": 10
+      }
+    },
+    {
+      "route": "11 風鳴りの山道→MAP6",
+      "accuracy": 0.65,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:1": 2,
+        "10:2": 9,
+        "10:3": 4,
+        "10:4": 1
+      }
+    },
+    {
+      "route": "11 風鳴りの山道→MAP6",
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:2": 1,
+        "10:3": 4,
+        "10:4": 11
+      }
+    },
+    {
+      "route": "11 風鳴りの山道→MAP6",
+      "accuracy": 0.95,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:2": 2,
+        "10:3": 4,
+        "10:4": 10
+      }
+    },
+    {
+      "route": "12 森王の門→MAP7",
+      "accuracy": 0.65,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:1": 2,
+        "10:2": 9,
+        "10:3": 4,
+        "10:4": 1
+      }
+    },
+    {
+      "route": "12 森王の門→MAP7",
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:2": 1,
+        "10:3": 4,
+        "10:4": 11
+      }
+    },
+    {
+      "route": "12 森王の門→MAP7",
+      "accuracy": 0.95,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "10:2": 2,
+        "10:3": 4,
+        "10:4": 10
+      }
+    }
+  ],
+  "preparation": [
+    {
+      "route": "10 水門の遺跡",
+      "condition": "rest",
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 15,
+      "questions": 216,
+      "hp": 0.53,
+      "failures": {
+        "10:4": 1
+      }
+    },
+    {
+      "route": "05 古い地下墓地→MAP8",
+      "condition": "rest",
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "05:1": 8,
+        "05:2": 2,
+        "05:3": 3,
+        "05:4": 2,
+        "10:4": 1
+      }
+    },
+    {
+      "route": "07 石守りの峠",
+      "condition": "rest",
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "07:1": 2,
+        "07:2": 1,
+        "09:1": 3,
+        "09:3": 5,
+        "09:4": 4,
+        "10:4": 1
+      }
+    },
+    {
+      "route": "11 風鳴りの山道→MAP6",
+      "condition": "rest",
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "07:1": 2,
+        "07:2": 1,
+        "09:1": 3,
+        "09:3": 5,
+        "09:4": 4,
+        "10:4": 1
+      }
+    },
+    {
+      "route": "12 森王の門→MAP7",
+      "condition": "rest",
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 0,
+      "questions": null,
+      "hp": null,
+      "failures": {
+        "07:1": 2,
+        "07:2": 1,
+        "09:1": 3,
+        "09:3": 5,
+        "09:4": 4,
+        "10:4": 1
+      }
+    },
+    {
+      "route": "10 水門の遺跡",
+      "condition": 6,
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 16,
+      "questions": 99.5,
+      "hp": 0.76,
+      "failures": {}
+    },
+    {
+      "route": "10 水門の遺跡",
+      "condition": 8,
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 16,
+      "questions": 78.5,
+      "hp": 0.86,
+      "failures": {}
+    },
+    {
+      "route": "10 水門の遺跡",
+      "condition": 10,
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 16,
+      "questions": 71,
+      "hp": 0.89,
+      "failures": {}
+    },
+    {
+      "route": "10 水門の遺跡",
+      "condition": 12,
+      "accuracy": 0.8,
+      "runs": 16,
+      "wins": 16,
+      "questions": 65,
+      "hp": 0.88,
+      "failures": {}
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+[
+  {
+    "id": "m01_006_rare",
+    "goal": 1,
+    "key": "06",
+    "season": "spring",
+    "battles": 3,
+    "perFloorEncounter": [
+      0.09,
+      0.09,
+      0.09
+    ],
+    "perRunEncounter": 0.24643,
+    "expected": 0.081,
+    "atLeastOne": 0.07883,
+    "expectedRunsForFirstRawDrop": 12.69,
+    "expectedBattlesForFirstRawDrop": 38.06,
+    "atLeastGoal": 0.07883,
+    "meanEquivalentRuns": 12.35
+  },
+  {
+    "id": "m01_006_rare",
+    "goal": 1,
+    "key": "06",
+    "season": "summer",
+    "battles": 3,
+    "perFloorEncounter": [
+      0.09,
+      0.09,
+      0.09
+    ],
+    "perRunEncounter": 0.24643,
+    "expected": 0.081,
+    "atLeastOne": 0.07883,
+    "expectedRunsForFirstRawDrop": 12.69,
+    "expectedBattlesForFirstRawDrop": 38.06,
+    "atLeastGoal": 0.07883,
+    "meanEquivalentRuns": 12.35
+  },
+  {
+    "id": "m01_006_rare",
+    "goal": 1,
+    "key": "06",
+    "season": "autumn",
+    "battles": 3,
+    "perFloorEncounter": [
+      0.09,
+      0.09,
+      0.09
+    ],
+    "perRunEncounter": 0.24643,
+    "expected": 0.081,
+    "atLeastOne": 0.07883,
+    "expectedRunsForFirstRawDrop": 12.69,
+    "expectedBattlesForFirstRawDrop": 38.06,
+    "atLeastGoal": 0.07883,
+    "meanEquivalentRuns": 12.35
+  },
+  {
+    "id": "m01_006_rare",
+    "goal": 1,
+    "key": "06",
+    "season": "winter",
+    "battles": 3,
+    "perFloorEncounter": [
+      0.09,
+      0.09,
+      0.09
+    ],
+    "perRunEncounter": 0.24643,
+    "expected": 0.081,
+    "atLeastOne": 0.07883,
+    "expectedRunsForFirstRawDrop": 12.69,
+    "expectedBattlesForFirstRawDrop": 38.06,
+    "atLeastGoal": 0.07883,
+    "meanEquivalentRuns": 12.35
+  },
+  {
+    "id": "living_tome_rare",
+    "goal": 1,
+    "key": "17",
+    "season": "spring",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0.76,
+      0
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.1824,
+    "atLeastOne": 0.1824,
+    "expectedRunsForFirstRawDrop": 5.48,
+    "expectedBattlesForFirstRawDrop": 21.93,
+    "atLeastGoal": 0.1824,
+    "meanEquivalentRuns": 5.48
+  },
+  {
+    "id": "rogue_mage_rare",
+    "goal": 1,
+    "key": "17",
+    "season": "spring",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0,
+      0.76
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.1824,
+    "atLeastOne": 0.1824,
+    "expectedRunsForFirstRawDrop": 5.48,
+    "expectedBattlesForFirstRawDrop": 21.93,
+    "atLeastGoal": 0.1824,
+    "meanEquivalentRuns": 5.48
+  },
+  {
+    "id": "living_tome_mat",
+    "goal": 1,
+    "key": "17",
+    "season": "spring",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0.76,
+      0
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.532,
+    "atLeastOne": 0.532,
+    "expectedRunsForFirstRawDrop": 1.88,
+    "expectedBattlesForFirstRawDrop": 7.52,
+    "atLeastGoal": 0.532,
+    "meanEquivalentRuns": 1.88
+  },
+  {
+    "id": "rogue_mage_mat",
+    "goal": 1,
+    "key": "17",
+    "season": "spring",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0,
+      0.76
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.532,
+    "atLeastOne": 0.532,
+    "expectedRunsForFirstRawDrop": 1.88,
+    "expectedBattlesForFirstRawDrop": 7.52,
+    "atLeastGoal": 0.532,
+    "meanEquivalentRuns": 1.88
+  },
+  {
+    "id": "living_tome_rare",
+    "goal": 1,
+    "key": "17",
+    "season": "summer",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0.76,
+      0
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.1824,
+    "atLeastOne": 0.1824,
+    "expectedRunsForFirstRawDrop": 5.48,
+    "expectedBattlesForFirstRawDrop": 21.93,
+    "atLeastGoal": 0.1824,
+    "meanEquivalentRuns": 5.48
+  },
+  {
+    "id": "rogue_mage_rare",
+    "goal": 1,
+    "key": "17",
+    "season": "summer",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0,
+      0.76
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.1824,
+    "atLeastOne": 0.1824,
+    "expectedRunsForFirstRawDrop": 5.48,
+    "expectedBattlesForFirstRawDrop": 21.93,
+    "atLeastGoal": 0.1824,
+    "meanEquivalentRuns": 5.48
+  },
+  {
+    "id": "living_tome_mat",
+    "goal": 1,
+    "key": "17",
+    "season": "summer",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0.76,
+      0
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.532,
+    "atLeastOne": 0.532,
+    "expectedRunsForFirstRawDrop": 1.88,
+    "expectedBattlesForFirstRawDrop": 7.52,
+    "atLeastGoal": 0.532,
+    "meanEquivalentRuns": 1.88
+  },
+  {
+    "id": "rogue_mage_mat",
+    "goal": 1,
+    "key": "17",
+    "season": "summer",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0,
+      0.76
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.532,
+    "atLeastOne": 0.532,
+    "expectedRunsForFirstRawDrop": 1.88,
+    "expectedBattlesForFirstRawDrop": 7.52,
+    "atLeastGoal": 0.532,
+    "meanEquivalentRuns": 1.88
+  },
+  {
+    "id": "living_tome_rare",
+    "goal": 1,
+    "key": "17",
+    "season": "autumn",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0.76,
+      0
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.1824,
+    "atLeastOne": 0.1824,
+    "expectedRunsForFirstRawDrop": 5.48,
+    "expectedBattlesForFirstRawDrop": 21.93,
+    "atLeastGoal": 0.1824,
+    "meanEquivalentRuns": 5.48
+  },
+  {
+    "id": "rogue_mage_rare",
+    "goal": 1,
+    "key": "17",
+    "season": "autumn",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0,
+      0.76
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.1824,
+    "atLeastOne": 0.1824,
+    "expectedRunsForFirstRawDrop": 5.48,
+    "expectedBattlesForFirstRawDrop": 21.93,
+    "atLeastGoal": 0.1824,
+    "meanEquivalentRuns": 5.48
+  },
+  {
+    "id": "living_tome_mat",
+    "goal": 1,
+    "key": "17",
+    "season": "autumn",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0.76,
+      0
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.532,
+    "atLeastOne": 0.532,
+    "expectedRunsForFirstRawDrop": 1.88,
+    "expectedBattlesForFirstRawDrop": 7.52,
+    "atLeastGoal": 0.532,
+    "meanEquivalentRuns": 1.88
+  },
+  {
+    "id": "rogue_mage_mat",
+    "goal": 1,
+    "key": "17",
+    "season": "autumn",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0,
+      0.76
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.532,
+    "atLeastOne": 0.532,
+    "expectedRunsForFirstRawDrop": 1.88,
+    "expectedBattlesForFirstRawDrop": 7.52,
+    "atLeastGoal": 0.532,
+    "meanEquivalentRuns": 1.88
+  },
+  {
+    "id": "living_tome_rare",
+    "goal": 1,
+    "key": "17",
+    "season": "winter",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0.76,
+      0
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.1824,
+    "atLeastOne": 0.1824,
+    "expectedRunsForFirstRawDrop": 5.48,
+    "expectedBattlesForFirstRawDrop": 21.93,
+    "atLeastGoal": 0.1824,
+    "meanEquivalentRuns": 5.48
+  },
+  {
+    "id": "rogue_mage_rare",
+    "goal": 1,
+    "key": "17",
+    "season": "winter",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0,
+      0.76
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.1824,
+    "atLeastOne": 0.1824,
+    "expectedRunsForFirstRawDrop": 5.48,
+    "expectedBattlesForFirstRawDrop": 21.93,
+    "atLeastGoal": 0.1824,
+    "meanEquivalentRuns": 5.48
+  },
+  {
+    "id": "living_tome_mat",
+    "goal": 1,
+    "key": "17",
+    "season": "winter",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0.76,
+      0
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.532,
+    "atLeastOne": 0.532,
+    "expectedRunsForFirstRawDrop": 1.88,
+    "expectedBattlesForFirstRawDrop": 7.52,
+    "atLeastGoal": 0.532,
+    "meanEquivalentRuns": 1.88
+  },
+  {
+    "id": "rogue_mage_mat",
+    "goal": 1,
+    "key": "17",
+    "season": "winter",
+    "battles": 4,
+    "perFloorEncounter": [
+      0,
+      0,
+      0,
+      0.76
+    ],
+    "perRunEncounter": 0.76,
+    "expected": 0.532,
+    "atLeastOne": 0.532,
+    "expectedRunsForFirstRawDrop": 1.88,
+    "expectedBattlesForFirstRawDrop": 7.52,
+    "atLeastGoal": 0.532,
+    "meanEquivalentRuns": 1.88
+  }
+]

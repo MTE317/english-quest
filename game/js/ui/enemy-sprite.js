@@ -33,7 +33,7 @@ const sprites = new Map([
   ['rock_troll', new URL('../../assets/enemies/rock_troll.png', import.meta.url).href],
   ['stone_giant', new URL('../../assets/enemies/stone_giant.png', import.meta.url).href],
   ['map1_castle_knight', new URL('../../assets/enemies/map1_castle_knight.png', import.meta.url).href],
-  ['map1_castle_lord', new URL('../../assets/enemies/map1_castle_lord.png', import.meta.url).href],
+  ['map1_castle_lord', new URL('../../assets/enemies/map1_castle_lord.png?v=map1-boss-art-1', import.meta.url).href],
   ['map1_castle_weaver', new URL('../../assets/enemies/map1_castle_weaver.png', import.meta.url).href],
   ['map1_castle_wraith', new URL('../../assets/enemies/map1_castle_wraith.png', import.meta.url).href],
   ['map1_valley_burrower', new URL('../../assets/enemies/map1_valley_burrower.png', import.meta.url).href],
@@ -48,7 +48,45 @@ const sprites = new Map([
   ['map1_valley_rockscorpion', new URL('../../assets/enemies/map1_valley_rockscorpion.png', import.meta.url).href],
   ['map1_valley_weaver', new URL('../../assets/enemies/map1_valley_weaver.png', import.meta.url).href],
   ['map1_valley_wisp', new URL('../../assets/enemies/map1_valley_wisp.png', import.meta.url).href],
-  ['map1_well_keeper', new URL('../../assets/enemies/map1_well_keeper.png', import.meta.url).href],
+  ['map1_well_keeper', new URL('../../assets/enemies/map1_well_keeper.png?v=map1-boss-art-1', import.meta.url).href],
+  ['cursed_idol', new URL('../../assets/enemies/cursed_idol.png', import.meta.url).href],
+  ['iron_worm', new URL('../../assets/enemies/iron_worm.png', import.meta.url).href],
+  ['m04_007', new URL('../../assets/enemies/m04_007.png', import.meta.url).href],
+  ['map1_aper', new URL('../../assets/enemies/map1_aper.png', import.meta.url).href],
+  ['map1_bounty_almiraj', new URL('../../assets/enemies/map1_bounty_almiraj.png', import.meta.url).href],
+  ['map1_bounty_grimgar', new URL('../../assets/enemies/map1_bounty_grimgar.png', import.meta.url).href],
+  ['map1_bounty_oberon', new URL('../../assets/enemies/map1_bounty_oberon.png', import.meta.url).href],
+  ['map1_carabus', new URL('../../assets/enemies/map1_carabus.png', import.meta.url).href],
+  ['map1_castle_mordred', new URL('../../assets/enemies/map1_castle_mordred.png', import.meta.url).href],
+  ['map1_florula', new URL('../../assets/enemies/map1_florula.png', import.meta.url).href],
+  ['map1_kobold', new URL('../../assets/enemies/map1_kobold.png', import.meta.url).href],
+  ['map1_lepus', new URL('../../assets/enemies/map1_lepus.png', import.meta.url).href],
+  ['map1_malgin', new URL('../../assets/enemies/map1_malgin.png', import.meta.url).href],
+  ['map1_nycter', new URL('../../assets/enemies/map1_nycter.png', import.meta.url).href],
+  ['map1_phalena', new URL('../../assets/enemies/map1_phalena.png', import.meta.url).href],
+  ['map1_rascal', new URL('../../assets/enemies/map1_rascal.png', import.meta.url).href],
+  ['map1_vesti', new URL('../../assets/enemies/map1_vesti.png', import.meta.url).href],
+  ['map2_catacombs_nox', new URL('../../assets/enemies/map2_catacombs_nox.png', import.meta.url).href],
+  ['map2_catacombs_verm', new URL('../../assets/enemies/map2_catacombs_verm.png', import.meta.url).href],
+  ['map2_gate_bulk', new URL('../../assets/enemies/map2_gate_bulk.png', import.meta.url).href],
+  ['map2_gate_sylvan', new URL('../../assets/enemies/map2_gate_sylvan.png', import.meta.url).href],
+  ['map2_pass_grondel', new URL('../../assets/enemies/map2_pass_grondel.png', import.meta.url).href],
+  ['map2_trail_valstorm', new URL('../../assets/enemies/map2_trail_valstorm.png', import.meta.url).href],
+  ['canyon_wolf', new URL('../../assets/enemies/canyon_wolf.png', import.meta.url).href],
+  ['exp_moonlit_lake_2', new URL('../../assets/enemies/exp_moonlit_lake_2.png', import.meta.url).href],
+  ['harpy', new URL('../../assets/enemies/harpy.png', import.meta.url).href],
+  ['kamaitachi', new URL('../../assets/enemies/kamaitachi.png', import.meta.url).href],
+  ['living_tome', new URL('../../assets/enemies/living_tome.png', import.meta.url).href],
+  ['m02_001', new URL('../../assets/enemies/m02_001.png', import.meta.url).href],
+  ['m03_001', new URL('../../assets/enemies/m03_001.png', import.meta.url).href],
+  ['m03_002', new URL('../../assets/enemies/m03_002.png', import.meta.url).href],
+  ['map2_reservoir_aquaguard', new URL('../../assets/enemies/map2_reservoir_aquaguard.png', import.meta.url).href],
+  ['map2_reservoir_mirage_wraith', new URL('../../assets/enemies/map2_reservoir_mirage_wraith.png', import.meta.url).href],
+  ['map2_reservoir_varnaga', new URL('../../assets/enemies/map2_reservoir_varnaga.png', import.meta.url).href],
+  ['owl_sage', new URL('../../assets/enemies/owl_sage.png', import.meta.url).href],
+  ['rogue_mage', new URL('../../assets/enemies/rogue_mage.png', import.meta.url).href],
+  ['thunderbird', new URL('../../assets/enemies/thunderbird.png', import.meta.url).href],
+  ['wind_spirit', new URL('../../assets/enemies/wind_spirit.png', import.meta.url).href],
 ]);
 const byDungeon = new Map([
   ['region1_a', new Set(['slime', 'nut_squirrel', 'pollen_bug', 'snow_hare'])],
@@ -61,17 +99,21 @@ const byDungeon = new Map([
 ]);
 
 export function enemySpriteUrl(dungeonId, monsterId) {
-  if (dungeonId?.startsWith('map1_')) return sprites.get(monsterId);
+  if (dungeonId?.startsWith('map1_') || dungeonId?.startsWith('map2_')) return sprites.get(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
+
+const nativeSize = { map1_well_keeper: 64, map1_castle_mordred: 64, map1_castle_lord: 72,
+  map2_catacombs_nox: 72, map2_catacombs_verm: 64, map2_gate_bulk: 64, map2_gate_sylvan: 72, map2_pass_grondel: 72, map2_trail_valstorm: 72 };
 
 export function battleEnemyArt(dungeonId, enemy) {
   const icon = enemy.icon ?? '';
   const wrapper = el('span', { class: 'battle-enemy-icon', 'aria-hidden': 'true' });
   const src = enemySpriteUrl(dungeonId, enemy.monsterId);
+  const size = nativeSize[enemy.monsterId] ?? 48;
   if (!src) wrapper.textContent = icon;
   else wrapper.append(el('img', {
-    class: 'battle-enemy-sprite', alt: '', width: 48, height: 48, decoding: 'async',
+    class: 'battle-enemy-sprite', alt: '', width: size, height: size, decoding: 'async',
     onerror: () => { wrapper.textContent = icon; }, src,
   }));
   return wrapper;

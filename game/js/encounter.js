@@ -91,7 +91,14 @@ export function planBounty(data, game, dungeonId, rng, { lure = false } = {}) {
 }
 
 /** ワールドの地点に入るとき、賞金首を1体出すか決める。出る戦闘はボス戦以外から選ぶ。 */
-export function planWorldBounty(data, game, node, rng, { lure = false } = {}) {
+export function planWorldBounty(data, game, node, rng, { lure = false, presented = [] } = {}) {
+  if (data.worldRoutes.legacyMap1Encounter) return null; // #257導入前のMAP1には賞金首なし。
+  if (node.bounties) {
+    const options=node.bounties.filter(b=>!presented.includes(b.id));
+    if (!options.length || rng()>=bountyProbability(data,game,node.id,false,lure,data.worldRoutes.bountyChance)) return null;
+    const option=options.length===1 ? options[0] : options[Math.floor(rng()*options.length)];
+    return {...structuredClone(option),monsterId:option.id,floor:option.floors[Math.floor(rng()*option.floors.length)],battle:0,optional:true};
+  }
   const pool = [...data.monsters.values()].filter((m) => m.role === 'bounty' && m.dungeons.includes(node.id));
   if (!pool.length) return null;
   const chance = bountyProbability(data, game, node.id, false, lure, data.worldRoutes?.bountyChance ?? 0);
@@ -117,12 +124,97 @@ export function bossEscorts(data) {
  * @param rng () => 0〜1 の乱数
  * @param boss true ならボス戦（ボス＋ふだんの敵）
  */
+function drawWeighted(entries, rng, weight) {
+  if (!entries.length) throw new Error('有効な敵編成がありません');
+  let pick = rng() * entries.reduce((sum,entry)=>sum+weight(entry),0);
+  return entries.find(entry=>(pick-=weight(entry))<0) ?? entries.at(-1);
+}
+
+const ACTION_CONTROL = new Set(['sleep','paralysis','confusion','petrify','petrify_start','stun','fear','freeze']);
+
+function enemyTags(data,id) {
+  const m = data.monsters.get(id);
+  const skills=m.skillProfile?.skills ?? [];
+  const statuses=[m.status,...skills.map(s=>s.status)].filter(Boolean);
+  return {healer:m.tactics==='heal' || skills.some(s=>s.kind==='heal'),
+    status:statuses.length>0,control:statuses.some(id=>ACTION_CONTROL.has(id) || id.startsWith('petrif'))};
+}
+
+export function makeWorldBountyOffer(data, dungeonId, row, option, season, rng) {
+  const profile=row.worldEncounter;
+  const authored=profile?.formation;
+  if (!authored) throw new Error('賞金首の出現区間が不正です');
+  const size=Number(drawWeighted(Object.entries(option.escortCounts),rng,([,weight])=>weight)[0]);
+  const strong=new Set(authored.strong);
+  const low=new Set(authored.lowSupport);
+  const own=enemyTags(data,option.id);
+  const pool=profile.pool.filter(id=>{
+    const m=data.monsters.get(id);
+    return m.role!=='bounty'&&!m.isBoss&&!strong.has(id)&&(m.season==='all'||m.season===season)
+      &&!(own.healer&&enemyTags(data,id).healer);
+  }).map(id=>({id,weight:data.monsters.get(id).season===season ? (data.worldRoutes.seasonalWeightMultiplier ?? 3):1,
+    ...enemyTags(data,id)}));
+  const candidates=[];
+  function collect(ids, weight, healers, control, status, lows) {
+    if (ids.length===size) {
+      if (size<3 || lows>=2) candidates.push({ids,weight});
+      return;
+    }
+    for (const m of pool) {
+      if (ids.filter(id=>id===m.id).length>=2 || healers+Number(m.healer)>1
+        || control+Number(m.control)>1 || status+Number(m.status)>2) continue;
+      collect([...ids,m.id],weight*m.weight,healers+Number(m.healer),control+Number(m.control),status+Number(m.status),lows+Number(low.has(m.id)));
+    }
+  }
+  collect([],1,Number(own.healer),Number(own.control),Number(own.status),0);
+  const escorts=drawWeighted(candidates,rng,x=>x.weight).ids;
+  const main={...makeEnemy(data,option.id,{dungeonId}),bounty:true,boss:false,bountyUniqueMaterial:option.material};
+  const displayOrder=escorts.map((_,i)=>i+1);
+  displayOrder.splice(Math.floor(escorts.length/2),0,0);
+  return {escortCount:escorts.length,escortMonsterIds:escorts,displayOrder,season,escortRuleVersion:'local-section-season-v1',
+    enemies:distinguishNames([main,...escorts.map(id=>makeEnemy(data,id,{dungeonId}))])};
+}
+
+function authoredEncounter(data,dungeonId,formation,rng,{season,elites,maxElites}) {
+  const count=Number(drawWeighted(Object.entries(formation.counts),rng,([,weight])=>weight)[0]);
+  const chosen=drawWeighted(formation.patterns.filter(p=>p.count===count),rng,p=>p.weight);
+  const ids=[...chosen.enemies];
+  const variant=chosen.seasonal_variants[season];
+  const seasonalVariant=variant && rng()<variant.chance ? variant.to : null;
+  if (seasonalVariant) ids[variant.slot]=seasonalVariant;
+  const strong=new Set(formation.strong), low=new Set(formation.lowSupport);
+  const strongCount=ids.filter(id=>strong.has(id)).length,lowCount=ids.filter(id=>low.has(id)).length;
+  let eliteIndex=-1;
+  if (elites && maxElites>0) {
+    const candidates=ids.map((id,i)=>({id,i})).filter(({id})=>data.monsters.get(id)?.eliteEligible);
+    for (let i=candidates.length-1;i>0;i--) {
+      const j=Math.floor(rng()*(i+1));
+      [candidates[i],candidates[j]]=[candidates[j],candidates[i]];
+    }
+    for (const {id,i} of candidates) {
+      if (!rollMonsterElite(data,id,rng)) continue;
+      if (strongCount+Number(!strong.has(id))>1 || (count>=4 && lowCount-Number(low.has(id))<2)) continue;
+      eliteIndex=i;
+      break;
+    }
+  }
+  const enemies=distinguishNames(ids.map((id,i)=>makeEnemy(data,id,{dungeonId,eliteId:i===eliteIndex?'elite':null})));
+  enemies[0].formationId=chosen.id;
+  if (seasonalVariant) enemies[0].seasonalVariant=seasonalVariant;
+  return enemies;
+}
+
 export function makeEncounter(data, dungeonId, floor, rng, {
   boss = false, season, bountyId, elites = false, quests = [], maxElites = Infinity, rowOverride = null,
 } = {}) {
   const row = rowOverride ?? floorRow(data, dungeonId, floor);
   const world = data.worldRoutes?.nodes.find(node => node.id === dungeonId);
   if (world) {
+    if (boss && row.worldFixedEncounter) {
+      const fixed=row.worldFixedEncounter;
+      return distinguishNames(fixed.enemies.map(id=>({...makeEnemy(data,id,{dungeonId,boss:id===fixed.boss}), formationDisplayOrder:fixed.displayOrder?.indexOf(id)})));
+    }
+    if (!boss && row.worldEncounter?.formation) return authoredEncounter(data,dungeonId,row.worldEncounter.formation,rng,{season,elites,maxElites});
     const profile = row.worldEncounter ?? world;
     const count = boss ? 1 : Math.min(5, profile.counts[0] + Math.floor(rng() * (profile.counts[1] - profile.counts[0] + 1)));
     const choices = encounterWeights(data,dungeonId,season).filter(choice => profile.pool.includes(choice.monster.id)
