@@ -1,11 +1,22 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
-const modes = [[320, 'A'], [390, 'A'], [320, 'B'], [390, 'B']];
+const names = { A: '川沿いの草原', B: '街道の井戸', C: '木漏れ日の小道' };
+const modes = [
+ [320, 'A', { seed: 1005, day: 1, art: 'nut_squirrel' }],
+ [390, 'A', { seed: 1000, day: 91, art: 'snow_hare' }],
+ [320, 'B', { seed: 1003, day: 1, art: 'cave_rat' }],
+ [390, 'B', { seed: 1008, day: 1, art: 'cave_bat' }],
+ [320, 'C', { seed: 37, day: 1, art: 'poison_cap' }],
+ [390, 'C', { seed: 40, day: 1, art: 'prank_pixie' }],
+ [320, 'C', { seed: 6, day: 31, art: 'glowmoss_sprite' }],
+ [390, 'C', { seed: 5, day: 61, art: 'mushroom_soldier' }],
+].filter(([, node, fixture]) => (!process.env.EQ_SPRITE_NODE || node === process.env.EQ_SPRITE_NODE)
+  && (!process.env.EQ_SPRITE_IDS || process.env.EQ_SPRITE_IDS.split(",").includes(fixture?.art)));
 (async () => {
  const bundled = process.env.CHROMIUM_PATH ? null : require('@sparticuz/chromium').default;
  const executablePath = process.env.CHROMIUM_PATH ?? await bundled.executablePath();
- for (const [width, node] of modes) {
+ for (const [width, node, fixture] of modes) {
    const browser = await chromium.launch({executablePath,args:bundled?.args ?? ['--no-sandbox']});
    try {
    const context = await browser.newContext({viewport:{width,height:844},hasTouch:true,isMobile:true});
@@ -17,26 +28,34 @@ const modes = [[320, 'A'], [390, 'A'], [320, 'B'], [390, 'B']];
    await page.getByRole('link',{name:'パーティーを作る',exact:true}).tap();
    await page.getByRole('button',{name:'この6人で冒険をはじめる',exact:true}).tap();
    await page.getByRole('link',{name:'冒険先を選ぶ',exact:true}).tap();
-   if (node === 'B') {
-     // B到達済みのテストデータを合成し、通常の到達ワープ操作を確認する。
+   if (node !== 'A' || fixture?.day !== 1) {
+     // 対象地点に到達済みのテストデータを合成し、通常の到達ワープ操作を確認する。
      await page.getByRole('button',{name:/川沿いの草原/}).waitFor();
-     await page.addInitScript(k => {
-       if (sessionStorage.getItem('well-fixture')) return;
-       sessionStorage.setItem('well-fixture', '1');
+     await page.addInitScript(({ k, node, day }) => {
+       if (sessionStorage.getItem('route-fixture')) return;
+       sessionStorage.setItem('route-fixture', '1');
        const state = JSON.parse(localStorage.getItem(k));
-       state.game.worldJourney.seen.push('B');
-       state.game.worldJourney.visited.push('B');
+       state.game.worldJourney.seen.push(node);
+       state.game.worldJourney.visited.push(node);
+       state.game.day = day;
        localStorage.setItem(k, JSON.stringify(state));
-     }, key);
+     }, { k: key, node, day: fixture?.day ?? 1 });
      await page.reload();
-     await page.getByRole('button',{name:/街道の井戸/}).tap();
+     if (node !== 'A') await page.getByRole('button',{name:new RegExp(names[node])}).tap();
+   }
+   if (fixture) {
+     // 出発時のシードを固定し、対象画像が実際に描画されるようにする。
+     await page.clock.setFixedTime(new Date(fixture.seed));
+     await page.evaluate(() => { Math.random = () => 0; });
    }
    await page.getByRole('button',{name:'出発する',exact:true}).tap();
-   await page.getByRole('heading',{name:node === 'A' ? '川沿いの草原' : '街道の井戸',exact:true}).waitFor();
+   await page.getByRole('heading',{name:names[node],exact:true}).waitFor();
    const image=page.locator('.battle-enemy .battle-enemy-sprite').first();
    await image.waitFor();
    await page.locator('.dungeon-entrance').waitFor({state:'detached'});
    await image.evaluate(i=>i.decode());
+   const asset = (await image.getAttribute('src')).split('/').at(-1);
+   if (fixture) assert.equal(asset, fixture.art + '.png');
    const enemy=page.getByRole('button',{name:/図鑑を開く$/}).first();
    assert.equal(await image.evaluate(i=>i.naturalWidth),48);
    const initialWidth=await image.evaluate(i=>Number.parseFloat(getComputedStyle(i).width));
@@ -56,14 +75,14 @@ const modes = [[320, 'A'], [390, 'A'], [320, 'B'], [390, 'B']];
    assert.ok(answerWidth>0&&answerWidth<=30);
    const snap=()=>page.evaluate(k=>{const state=JSON.parse(localStorage.getItem(k));const p=state.run.battle.pending;return {dungeonId:state.run.dungeonId,answerIndex:p.question.answerIndex,sentence:p.question.prompt??p.question.word};},key);
    const before=await snap();
-   assert.equal(before.dungeonId, node === 'A' ? 'region1_a' : 'region1_b');
+   assert.equal(before.dungeonId, 'region1_' + node.toLowerCase());
    await page.reload();
    await page.locator('.battle-answers button').first().waitFor();
    assert.deepEqual(await snap(),before);
    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
    assert.equal(await page.evaluate(()=>innerWidth),width);
    assert.deepEqual(errors,[]);
-   console.log(JSON.stringify({width,node,initialWidth,answerWidth,tap:true,selectedTarget,reload:true,errors}));
+   console.log(JSON.stringify({width,node,asset,initialWidth,answerWidth,tap:true,selectedTarget,reload:true,errors}));
    } finally { await browser.close(); }
  }
 })().catch(e=>{console.error(e);process.exit(1)});
