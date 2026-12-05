@@ -3,12 +3,12 @@ import { el } from '../dom.js?v=skill-growth-2';
 // 草原・井戸・小道の通常敵。対象外・素材のない敵は今までの絵文字表示を保つ。
 const sprites = new Map([
   ['slime', new URL('../../assets/enemies/slime.png?v=style-b-1', import.meta.url).href],
-  ['nut_squirrel', new URL('../../assets/enemies/nut_squirrel.png', import.meta.url).href],
-  ['pollen_bug', new URL('../../assets/enemies/pollen_bug.png', import.meta.url).href],
-  ['snow_hare', new URL('../../assets/enemies/snow_hare.png', import.meta.url).href],
+  ['nut_squirrel', new URL('../../assets/enemies/nut_squirrel.png?v=style-b-1', import.meta.url).href],
+  ['pollen_bug', new URL('../../assets/enemies/pollen_bug.png?v=style-b-1', import.meta.url).href],
+  ['snow_hare', new URL('../../assets/enemies/snow_hare.png?v=style-b-1', import.meta.url).href],
   ['cave_rat', new URL('../../assets/enemies/cave_rat.png?v=style-b-1', import.meta.url).href],
   ['cave_bat', new URL('../../assets/enemies/cave_bat.png?v=style-b-1', import.meta.url).href],
-  ['m01_001', new URL('../../assets/enemies/m01_001.png', import.meta.url).href],
+  ['m01_001', new URL('../../assets/enemies/m01_001.png?v=style-b-1', import.meta.url).href],
   ['poison_cap', new URL('../../assets/enemies/poison_cap.png', import.meta.url).href],
   ['prank_pixie', new URL('../../assets/enemies/prank_pixie.png', import.meta.url).href],
   ['mushroom_soldier', new URL('../../assets/enemies/mushroom_soldier.png', import.meta.url).href],

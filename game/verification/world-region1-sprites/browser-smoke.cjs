@@ -5,8 +5,11 @@ const names = { A: '川沿いの草原', B: '街道の井戸', C: '木漏れ日�
 const modes = [
  [320, 'A', { seed: 1001, day: 1, art: 'slime' }],
  [390, 'A', { seed: 1000, day: 91, art: 'snow_hare' }],
+ [320, 'A', { seed: 5, day: 1, art: 'pollen_bug' }],
+ [390, 'A', { seed: 1005, day: 1, art: 'nut_squirrel' }],
  [320, 'B', { seed: 1003, day: 1, art: 'cave_rat' }],
  [390, 'B', { seed: 1008, day: 1, art: 'cave_bat' }],
+ [320, 'B', { seed: 7, day: 1, art: 'm01_001' }],
  [320, 'C', { seed: 37, day: 1, art: 'poison_cap' }],
  [390, 'C', { seed: 40, day: 1, art: 'prank_pixie' }],
  [320, 'C', { seed: 6, day: 31, art: 'glowmoss_sprite' }],
@@ -28,10 +31,11 @@ const modes = [
    await page.getByRole('link',{name:'パーティーを作る',exact:true}).tap();
    await page.getByRole('button',{name:'この6人で冒険をはじめる',exact:true}).tap();
    await page.getByRole('link',{name:'冒険先を選ぶ',exact:true}).tap();
-   if (node !== 'A' || fixture?.day !== 1) {
+   if (fixture) {
      // 対象地点に到達済みのテストデータを合成し、通常の到達ワープ操作を確認する。
      await page.getByRole('button',{name:/川沿いの草原/}).waitFor();
      await page.addInitScript(({ k, node, day }) => {
+       Math.random = () => 0;
        if (sessionStorage.getItem('route-fixture')) return;
        sessionStorage.setItem('route-fixture', '1');
        const state = JSON.parse(localStorage.getItem(k));
@@ -46,7 +50,7 @@ const modes = [
    if (fixture) {
      // 出発時のシードを固定し、対象画像が実際に描画されるようにする。
      await page.clock.setFixedTime(new Date(fixture.seed));
-     await page.evaluate(() => { Math.random = () => 0; });
+     assert.equal(await page.evaluate(() => Math.random()),0);
    }
    await page.getByRole('button',{name:'出発する',exact:true}).tap();
    await page.getByRole('heading',{name:names[node],exact:true}).waitFor();
