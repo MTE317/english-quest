@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { expeditionBattleScene, expeditionScene } from '../js/ui/scenery.js';
 
 const sources = JSON.parse(readFileSync(new URL('../../data/world_map1.json', import.meta.url)));
+const map2 = JSON.parse(readFileSync(new URL('../../data/world_map2.json', import.meta.url)));
 const css = readFileSync(new URL('../css/adventure.css', import.meta.url), 'utf8');
 function webpSize(buf) {
   assert.equal(buf.toString('ascii',0,4),'RIFF');
@@ -34,6 +35,24 @@ test('MAP1の9地点の戦闘背景はすべて固有で、320x180のWebPを表�
     unique.add(createHash('sha256').update(buf).digest('hex'));
   }
   assert.equal(unique.size,9);
+});
+
+test('MAP2の全9地点に専用の320×180戦闘背景があり、既存MAP1と使い回さない', () => {
+  assert.equal(map2.nodes.length,9);
+  const unique = new Set(sources.nodes.map(({id}) =>
+    createHash('sha256').update(readFileSync(new URL('../art/'+id.replaceAll('_','-')+'.webp', import.meta.url))).digest('hex')));
+  for (const {id} of map2.nodes) {
+    const scene = id.replaceAll('_','-');
+    assert.equal(expeditionBattleScene(id),scene);
+    assert.equal(expeditionBattleScene(id,true),'arena');
+    assert.equal(expeditionScene(id),'wilds');
+    assert.ok(css.includes(`.scene-${scene} { --scene: url('../art/${scene}.webp'); }`));
+    const buf = readFileSync(new URL('../art/'+scene+'.webp', import.meta.url));
+    assert.deepEqual(webpSize(buf),[320,180],id);
+    const hash = createHash('sha256').update(buf).digest('hex');
+    assert.ok(!unique.has(hash),id);
+    unique.add(hash);
+  }
 });
 
 test('旧ダンジョン、闘技場、戦闘外の風景は引き続き従来のもの', () => {

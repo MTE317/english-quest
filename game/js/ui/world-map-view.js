@@ -1,6 +1,6 @@
 import { TRIAL_DUNGEON_IDS } from '../world-map.js?v=canyon-public-1';
 import { el } from '../dom.js?v=skill-growth-2';
-import { expeditionScene } from './scenery.js?v=map1-encounters-bg-1';
+import { expeditionScene } from './scenery.js?v=map2-battle-backgrounds-1';
 
 // ノードの接続を廃止し、公開されている冒険先をカード一覧から選ぶ。
 export function createWorldMapView({ world, discoveries, selectedDungeon, onDungeon }) {
