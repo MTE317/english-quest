@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { realGameData } from './helpers.js';
 import { battleEnemyArt, enemySpriteUrl } from '../js/ui/enemy-sprite.js';
 
 test('初期地域の通常敵とボスに、48pxの実在するスプライトを用意する', () => {
@@ -67,21 +68,66 @@ test('初期地域の通常敵とボスプールをすべてカバーする', ()
   }
 });
 
-test('MAP1の全9地点で、四季・区間・ボスを含む全32種に画像がある', () => {
-  const cfg = JSON.parse(readFileSync(new URL('../../data/world_map1.json', import.meta.url), 'utf8'));
+test('設計#257の全9地点・49種の出現候補に、規定サイズの画像がある', () => {
+  const spec = JSON.parse(readFileSync(new URL('../../docs/specs/map1-encounters.json', import.meta.url), 'utf8'));
+  const data = realGameData({world:'map1'});
   const checked = new Set();
-  assert.equal(cfg.nodes.length, 9);
-  for (const n of cfg.nodes) for (const id of new Set([...n.sections.flatMap(section => section.pool), n.bossId].filter(Boolean))) {
-    const url = enemySpriteUrl(n.id, id);
-    assert.ok(url, `${n.id}: ${id} に画像がない`);
+  assert.equal(data.worldRoutes.nodes.length,9);
+  assert.equal(spec.catalog.length,49);
+  for (const n of data.worldRoutes.nodes) for (const {id} of n.habitat) {
+    const url = enemySpriteUrl(n.id,id);
+    assert.ok(url,`${n.id}: ${id} に画像がない`);
     checked.add(id);
     const file = readFileSync(new URL(url));
     assert.equal(file.subarray(1,4).toString(), 'PNG');
     const size = id === n.bossId ? (n.bossKind === '中ボス' ? 64 : 72) : 48;
     assert.equal(file.readUInt32BE(16), size);
     assert.equal(file.readUInt32BE(20), size);
+    const png = readFileSync(new URL(url));
+    const size = id==='map1_castle_lord' ? 72 : (['map1_well_keeper','map1_castle_mordred'].includes(id) ? 64 : 48);
+    assert.equal(png.readUInt32BE(16),size,id);
+    assert.equal(png.readUInt32BE(20),size,id);
+    assert.equal(png.subarray(1,4).toString(),'PNG');
   }
-  assert.equal(checked.size, 32);
-  assert.equal(enemySpriteUrl('map1_valley','not_an_enemy'), undefined);
-  assert.equal(enemySpriteUrl('region1_g','map1_well_keeper'), undefined);
+  assert.deepEqual(checked,new Set(spec.catalog.map(e=>e.id)));
+  assert.equal(enemySpriteUrl('map1_valley','not_an_enemy'),undefined);
+  assert.equal(enemySpriteUrl('region1_g','map1_well_keeper'),undefined);
+});
+
+test('MAP2の承認済みボス6戦を中ボス64px・地域ボス72pxで表示できる', () => {
+  const data=realGameData({world:'map2'});
+  const sizes=[];
+  for (const node of data.worldRoutes.nodes.filter(node=>node.region===2)) for (const boss of Object.values(node.fixedBattles??{})) {
+    const url=enemySpriteUrl(node.id,boss.boss);
+    assert.ok(url,boss.boss);
+    const png=readFileSync(new URL(url));
+    const size=boss.label==='中ボス'?64:72;
+    assert.equal(png.readUInt32BE(16),size,boss.boss);
+    assert.equal(png.readUInt32BE(20),size,boss.boss);
+    sizes.push(size);
+  }
+  assert.deepEqual(sizes.sort((a,b)=>a-b),[64,64,72,72,72,72]);
+});
+
+test('MAP2全9地点・37種の候補に画像があり、通常敵は48pxを維持する', () => {
+  const data=realGameData({world:'map2'});
+  const zones=data.worldRoutes.nodes.filter(n=>n.region===2);
+  assert.equal(zones.length,9);
+  assert.ok(zones.every(n=>!n.pending));
+  const seen=new Set();
+  for (const n of zones) {
+    const bosses=Object.values(n.fixedBattles??{});
+    const ids=new Set([...n.sections.flatMap(s=>s.pool),...bosses.flatMap(b=>b.enemies)]);
+    for (const id of ids) {
+      const url=enemySpriteUrl(n.id,id);
+      assert.ok(url,`${n.name}/${id}`);
+      const b=bosses.find(b=>b.boss===id);
+      const size=b ? (b.label==='中ボス'?64:72) : 48;
+      const png=readFileSync(new URL(url));
+      assert.equal(png.readUInt32BE(16),size,id);
+      assert.equal(png.readUInt32BE(20),size,id);
+      seen.add(id);
+    }
+  }
+  assert.equal(seen.size,37);
 });

@@ -60,6 +60,7 @@ export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0) {
   const dt = data.dropTables.get(dungeonId);
   const m = data.monsters.get(enemy.monsterId);
   const out = [];
+  if (enemy.bountyUniqueMaterial) return out; // 固有素材は戦闘全体の勝利時に1回だけ加算。
   if (enemy.boss) {
     const [lo, hi] = LOOT_FORMULAS.boss_common_materials;
     if (m.materialCommon) out.push({ id: m.materialCommon, count: lo + Math.floor(rng() * (hi - lo + 1)) });
@@ -143,9 +144,11 @@ export function rollUniqueDrop(data, game, monsterId, rng) {
 /** その戦場の1戦あたりの平均の敵数（装備の平均ドロップ数を、敵1体ごとの確率に直すため） */
 export function averageEnemiesPerBattle(data, dungeonId, floor, route = null) {
   const node = data.worldRoutes?.nodes?.find((n) => n.id === dungeonId);
-  if (node?.counts?.length) return Math.max(1, (node.counts[0] + node.counts[node.counts.length - 1]) / 2);
   const row = route?.find((r) => r.floor === floor)
     ?? data.dungeonFloors?.find((r) => r.dungeonId === dungeonId && r.floor === floor);
+  if (!row?.worldEncounter?.formation && !row?.worldFixedEncounter && node?.counts?.length) {
+    return Math.max(1, (node.counts[0] + node.counts[node.counts.length - 1]) / 2);
+  }
   return Math.max(1, row?.enemiesPerBattle ?? 1);
 }
 

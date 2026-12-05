@@ -16,3 +16,17 @@ map1_valley_greymane,灰牙のヴォルク,🐺,3,map1_valley,beast,fire,,0.73,0
 map1_valley_rockscorpion,岩針のグラニス,🦂,3,map1_valley,insect,wind,,0.95,0.96,0.91,1.04,1.28,0.03,,,earth,all,,0,wisp_dragonfly_mat,wisp_dragonfly_rare,normal,,,,,40,10
 map1_valley_ridgecat,崖駆けのラズカ,🐈,3,map1_valley,beast,fire,ice,0.94,0.89,0.92,0.9,1.34,0.01,burn,0.13,ice,all,,0,nut_squirrel_mat,nut_squirrel_rare,normal,,,,,45,15
 map1_valley_ironboar,鉄牙のボルガ,🐗,3,map1_valley,beast|machine,ice,blunt,1.0,1.01,1.05,1.0,1.24,0.07,,,,all,,0,nut_squirrel_mat,nut_squirrel_rare,normal,,,,,50,15
+map1_carabus,カラブス,🪲,1,map1_grassland|map1_well|map1_field,insect,blunt,,1,1,1,1,1,0,,,,all,,0,,,normal,,,,,11,5
+map1_lepus,レプス,🐇,1,map1_grassland|map1_hill|map1_field,beast,fire,,1,1,1,1,1,0,,,,all,,0,,,normal,,,,,14,5
+map1_aper,アペル,🐗,1,map1_old_road|map1_field,beast,ice,,1,1,1,1,1,0,,,,all,,0,,,normal,,,,,19,5
+map1_phalena,ファレナ,🦋,1,map1_woods,insect,fire,,1,1,1,1,1,0,,,,all,,0,,,normal,,,,,14,5
+map1_florula,フロルラ,🌷,1,map1_hill,plant,fire,earth,1,1,1,1,1,0,,,,all,,0,,,normal,,,,,14,5
+map1_kobold,コボルト,👺,1,map1_old_road|map1_highway,humanoid,ice,,1,1,1,1,1,0,,,,all,,0,,,normal,,,,,18,5
+map1_rascal,ラスカル,🧝,1,map1_highway,humanoid,fire,,1,1,1,1,1,0,,,,all,,0,,,normal,,,,,14,5
+map1_malgin,マルジン,🧙,1,map1_highway,humanoid,ice,fire,1,1,1,1,1,0,,,,all,,0,,,normal,,,,,24,5
+map1_nycter,ニクテル,🦇,5,map1_castle,bird,wind,,1,1,1,1,1,0,,,,all,,0,,,normal,,,,,68,20
+map1_vesti,ヴェスティ,🕯️,5,map1_castle,spirit,water,fire,1,1,1,1,1,0,,,,all,,0,,,normal,,,,,72,20
+map1_castle_mordred,モルドレッド,🛡️,5,map1_castle,undead,light,dark,1,1,1,1,1,0,,,,all,,1,,,boss,,,,,345,45
+map1_bounty_almiraj,アルミラージ,🐇,1,map1_grassland|map1_woods,beast,fire,,1,1,1,1,1,0,,,,all,,1,map1_almiraj_horn,,bounty,,,,,64,15
+map1_bounty_oberon,オベロン,🧚,2,map1_hill|map1_field,fairy,dark,wind,1,1,1,1,1,0,,,,all,,1,map1_oberon_crystal,,bounty,,,,,115,20
+map1_bounty_grimgar,グリムガル,🐺,3,map1_valley,beast,fire,slash,1,1,1,1,1,0,,,,all,,1,map1_grimgar_fang,,bounty,,,,,195,30

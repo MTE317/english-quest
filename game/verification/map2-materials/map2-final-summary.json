@@ -1,0 +1,129 @@
+{
+  "layout": "map2",
+  "pending": [],
+  "pendingBehindPending": [],
+  "reachable": [
+    "map_stone_origin",
+    "01",
+    "02",
+    "08",
+    "13",
+    "map_stone_5",
+    "04",
+    "03",
+    "map_stone_2",
+    "15",
+    "10",
+    "14",
+    "map_stone_4",
+    "06",
+    "05",
+    "09",
+    "16",
+    "17",
+    "18",
+    "map_stone_3",
+    "07",
+    "map_stone_8",
+    "11",
+    "12",
+    "map_stone_6",
+    "map_stone_7"
+  ],
+  "byStar": [
+    {
+      "star": 1,
+      "recipes": 30,
+      "blocked": 0,
+      "bySlot": {
+        "weapon": {
+          "total": 16,
+          "blocked": 0
+        },
+        "head": {
+          "total": 3,
+          "blocked": 0
+        },
+        "body": {
+          "total": 3,
+          "blocked": 0
+        },
+        "arm": {
+          "total": 3,
+          "blocked": 0
+        },
+        "cloak": {
+          "total": 1,
+          "blocked": 0
+        },
+        "accessory": {
+          "total": 4,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "star": 2,
+      "recipes": 32,
+      "blocked": 0,
+      "bySlot": {
+        "weapon": {
+          "total": 19,
+          "blocked": 0
+        },
+        "head": {
+          "total": 2,
+          "blocked": 0
+        },
+        "body": {
+          "total": 4,
+          "blocked": 0
+        },
+        "arm": {
+          "total": 2,
+          "blocked": 0
+        },
+        "cloak": {
+          "total": 1,
+          "blocked": 0
+        },
+        "accessory": {
+          "total": 4,
+          "blocked": 0
+        }
+      }
+    },
+    {
+      "star": 3,
+      "recipes": 28,
+      "blocked": 0,
+      "bySlot": {
+        "weapon": {
+          "total": 16,
+          "blocked": 0
+        },
+        "head": {
+          "total": 2,
+          "blocked": 0
+        },
+        "arm": {
+          "total": 3,
+          "blocked": 0
+        },
+        "body": {
+          "total": 2,
+          "blocked": 0
+        },
+        "cloak": {
+          "total": 1,
+          "blocked": 0
+        },
+        "accessory": {
+          "total": 4,
+          "blocked": 0
+        }
+      }
+    }
+  ],
+  "missing": {}
+}

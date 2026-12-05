@@ -1300,5 +1300,471 @@
         }
       ]
     }
+  },
+  "map1Monsters": {
+    "map1_carabus": {
+      "level": 1,
+      "role": "甲虫。軽い物理攻撃と自己防御。状態異常なし",
+      "skills": [
+        {
+          "id": "map1_carabus_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_carabus_1",
+          "name": "甲殻ガード",
+          "kind": "buff",
+          "magic": false,
+          "mp": 2,
+          "weight": 18,
+          "cooldown": 2,
+          "stat": "def",
+          "rate": 0.22
+        }
+      ]
+    },
+    "map1_lepus": {
+      "level": 2,
+      "role": "野ウサギ。素早い物理役。状態異常なし",
+      "skills": [
+        {
+          "id": "map1_lepus_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_lepus_1",
+          "name": "跳び蹴り",
+          "kind": "attack",
+          "magic": false,
+          "mp": 2,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 1.05
+        }
+      ]
+    },
+    "map1_aper": {
+      "level": 3,
+      "role": "小型イノシシ。物理役。状態異常なし",
+      "skills": [
+        {
+          "id": "map1_aper_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_aper_1",
+          "name": "突進",
+          "kind": "attack",
+          "magic": false,
+          "mp": 2,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 1.12
+        }
+      ]
+    },
+    "map1_phalena": {
+      "level": 2,
+      "role": "蛾。低威力の風魔法。状態異常なし",
+      "skills": [
+        {
+          "id": "map1_phalena_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_phalena_1",
+          "name": "風の鱗粉",
+          "kind": "attack",
+          "magic": true,
+          "mp": 2,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 0.85,
+          "element": "wind"
+        }
+      ]
+    },
+    "map1_florula": {
+      "level": 2,
+      "role": "歩く小花。低威力の土魔法。回復・状態異常なし",
+      "skills": [
+        {
+          "id": "map1_florula_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_florula_1",
+          "name": "種弾",
+          "kind": "attack",
+          "magic": true,
+          "mp": 2,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 0.87,
+          "element": "earth"
+        }
+      ]
+    },
+    "map1_kobold": {
+      "level": 3,
+      "role": "小柄な斥候。物理役。状態異常なし",
+      "skills": [
+        {
+          "id": "map1_kobold_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_kobold_1",
+          "name": "連携突き",
+          "kind": "attack",
+          "magic": false,
+          "mp": 2,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 1.08
+        }
+      ]
+    },
+    "map1_rascal": {
+      "level": 2,
+      "role": "小柄な盗賊。群れを構成する物理役",
+      "skills": [
+        {
+          "id": "map1_rascal_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_rascal_1",
+          "name": "投石",
+          "kind": "attack",
+          "magic": false,
+          "mp": 2,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 0.95
+        }
+      ]
+    },
+    "map1_malgin": {
+      "level": 4,
+      "role": "呪術師。魔法と単体の攻撃支援。回復・状態異常なし",
+      "skills": [
+        {
+          "id": "map1_malgin_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_malgin_1",
+          "name": "火花",
+          "kind": "attack",
+          "magic": true,
+          "mp": 2,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 0.95,
+          "element": "fire"
+        },
+        {
+          "id": "map1_malgin_2",
+          "name": "鼓舞",
+          "kind": "buff",
+          "magic": false,
+          "mp": 2,
+          "weight": 18,
+          "cooldown": 2,
+          "stat": "str",
+          "rate": 0.22,
+          "target": "ally"
+        }
+      ]
+    },
+    "map1_nycter": {
+      "level": 20,
+      "role": "古城のコウモリ。低Lvの物理取り巻き。状態異常なし",
+      "skills": [
+        {
+          "id": "map1_nycter_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_nycter_1",
+          "name": "翼撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 2,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 1.08
+        }
+      ]
+    },
+    "map1_vesti": {
+      "level": 21,
+      "role": "古城の燭火の精。魔法取り巻き。状態異常なし",
+      "skills": [
+        {
+          "id": "map1_vesti_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_vesti_1",
+          "name": "灯火",
+          "kind": "attack",
+          "magic": true,
+          "mp": 2,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 0.94,
+          "element": "fire"
+        }
+      ]
+    },
+    "map1_castle_mordred": {
+      "level": 26,
+      "role": "古城の中ボス。大剣の鎧騎士。回復・状態異常・召喚なし",
+      "skills": [
+        {
+          "id": "map1_castle_mordred_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_castle_mordred_1",
+          "name": "重斬",
+          "kind": "attack",
+          "magic": false,
+          "mp": 2,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 1.16
+        },
+        {
+          "id": "map1_castle_mordred_2",
+          "name": "横薙ぎ",
+          "kind": "attack",
+          "magic": false,
+          "mp": 4,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 0.62,
+          "sweep": true
+        },
+        {
+          "id": "map1_castle_mordred_3",
+          "name": "構え",
+          "kind": "buff",
+          "magic": false,
+          "mp": 2,
+          "weight": 18,
+          "cooldown": 2,
+          "stat": "def",
+          "rate": 0.22
+        }
+      ]
+    },
+    "map1_bounty_almiraj": {
+      "level": 3,
+      "role": "序盤向けの単独型。大きな角を持つ野ウサギ。本人の単体物理攻撃・構えに対処する",
+      "skills": [
+        {
+          "id": "map1_bounty_almiraj_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_bounty_almiraj_1",
+          "name": "角突き",
+          "kind": "attack",
+          "magic": false,
+          "mp": 2,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 1.16
+        },
+        {
+          "id": "map1_bounty_almiraj_2",
+          "name": "身構え",
+          "kind": "buff",
+          "magic": false,
+          "mp": 2,
+          "weight": 18,
+          "cooldown": 2,
+          "stat": "def",
+          "rate": 0.22
+        }
+      ]
+    },
+    "map1_bounty_oberon": {
+      "level": 7,
+      "role": "育成後向け。花冠の妖精王。風魔法と回数制限付き回復を使う",
+      "skills": [
+        {
+          "id": "map1_bounty_oberon_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_bounty_oberon_1",
+          "name": "旋風",
+          "kind": "attack",
+          "magic": true,
+          "mp": 2,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 1.05,
+          "element": "wind"
+        },
+        {
+          "id": "map1_bounty_oberon_2",
+          "name": "花の祝福",
+          "kind": "heal",
+          "magic": true,
+          "mp": 4,
+          "weight": 25,
+          "cooldown": 2,
+          "rate": 0.2,
+          "maxUses": 2
+        }
+      ]
+    },
+    "map1_bounty_grimgar": {
+      "level": 12,
+      "role": "再訪向け。岩のような外殻を持つ黒狼。高い物理火力と出血を使う",
+      "skills": [
+        {
+          "id": "map1_bounty_grimgar_0",
+          "name": "通常攻撃",
+          "kind": "attack",
+          "magic": false,
+          "mp": 0,
+          "weight": 56,
+          "cooldown": 0,
+          "power": 1,
+          "basic": true
+        },
+        {
+          "id": "map1_bounty_grimgar_1",
+          "name": "裂牙",
+          "kind": "attack",
+          "magic": false,
+          "mp": 2,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 1.17,
+          "status": "bleed",
+          "statusRate": 0.23
+        },
+        {
+          "id": "map1_bounty_grimgar_2",
+          "name": "薙ぎ払い",
+          "kind": "attack",
+          "magic": false,
+          "mp": 4,
+          "weight": 24,
+          "cooldown": 1,
+          "power": 0.64,
+          "sweep": true
+        },
+        {
+          "id": "map1_bounty_grimgar_3",
+          "name": "咆哮",
+          "kind": "buff",
+          "magic": false,
+          "mp": 2,
+          "weight": 18,
+          "cooldown": 2,
+          "stat": "str",
+          "rate": 0.22
+        }
+      ]
+    }
   }
 }

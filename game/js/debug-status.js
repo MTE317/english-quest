@@ -2,6 +2,7 @@
 import { GameSession } from './save.js?v=battle-checkpoints-1';
 import { createBattle } from './battle.js?v=guild-points-1';
 import { makeEncounter } from './encounter.js?v=battle-five-row-1';
+import { makeEncounter } from './encounter.js?v=map2-completion-1';
 import { maxHp, maxMp } from './character.js?v=enhance-10pct-1';
 
 export function applyPartyDebugStatus(data, game, battle, statusId) {

@@ -7,6 +7,8 @@ import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { addItem } from './loot.js?v=gold-enhance-cost-1';
 import { currentRank, allowedDungeons } from './dungeon.js?v=battle-five-row-1';
 import { monsterPool } from './encounter.js?v=battle-five-row-1';
+import { currentRank, allowedDungeons } from './dungeon.js?v=map2-completion-1';
+import { monsterPool } from './encounter.js?v=map2-completion-1';
 import { unlockReportedHuntJobs } from './temple.js?v=skill-growth-2';
 
 export const TOWN_FORMULAS = Object.freeze({

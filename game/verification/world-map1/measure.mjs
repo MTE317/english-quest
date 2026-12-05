@@ -6,7 +6,7 @@ import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { buyGear, buyItem } from '../../js/town.js';
 import { learnSkill, equipSkill, learnBlock, equipBlock } from '../../js/growth.js';
 import { GameSession } from '../../js/save.js';
-import { startRun, startNextBattle, afterBattle, surveyWorldExit, chooseWorldExit, returnToTown } from '../../js/dungeon.js';
+import { startRun, startNextBattle, chooseWorldBounty, afterBattle, surveyWorldExit, chooseWorldExit, returnToTown } from '../../js/dungeon.js';
 import { nextTurn, prepareQuizAction, setPending, resolvePending } from '../../js/battle.js';
 import { maxHp, maxMp, equipFromStorage } from '../../js/character.js';
 import { worldNode } from '../../js/world-journey.js';
@@ -88,6 +88,7 @@ function simulate(steps, accuracy, season, seed, fixtureLevel = null) {
       if (session.run.battlesDone) prepareNextBattle(data,session.game);
       const floor = session.run.floor;
       startNextBattle(data,session);
+      if (session.run.state==="bounty_choice") chooseWorldBounty(data,session,"skip",session.run.bountyEncounter.instanceId);
       const b = session.run.battle;
       let iterations = 0;
       while (nextTurn(data,session.game,b)) {

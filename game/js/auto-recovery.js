@@ -18,6 +18,7 @@
 import { createBattle, makeEnemy, setPending, resolvePending, finishBattle, actionOptions, targetKind } from './battle.js?v=guild-points-1';
 import { maxHp, maxMp } from './character.js?v=enhance-10pct-1';
 import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=battle-five-row-1';
+import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=map2-completion-1';
 import { itemShopStock } from './town.js?v=world-map1-1';
 
 export const AUTO_RECOVERY_MAX_STEPS = 200;

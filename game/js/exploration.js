@@ -1,6 +1,7 @@
 import { roundGold } from './gold.js?v=skill-growth-2';
 import { maxHp, maxMp } from './character.js?v=enhance-10pct-1';
 import { monsterPool } from './encounter.js?v=battle-five-row-1';
+import { monsterPool } from './encounter.js?v=map2-completion-1';
 import { addItem, rollGearDrop } from './loot.js?v=gold-enhance-cost-1';
 
 export function planExploration(config, dungeonId, route, rng) {
