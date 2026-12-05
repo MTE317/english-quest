@@ -230,7 +230,7 @@
           },
           "counts": [
             1,
-            2
+            1
           ]
         },
         {
@@ -255,12 +255,16 @@
           },
           "counts": [
             1,
-            2
+            1
           ]
         }
       ],
       "bossId": "",
-      "exits": []
+      "exits": [],
+      "combatScale": {
+        "hp": 0.78,
+        "power": 0.66
+      }
     },
     {
       "key": "F",
@@ -300,8 +304,13 @@
             "wisp_dragonfly": 9
           },
           "counts": [
-            2,
-            3
+            1,
+            2
+          ],
+          "soloMonsters": [
+            "marsh_frog",
+            "mud_slime",
+            "wisp_dragonfly"
           ]
         }
       ],
@@ -338,7 +347,7 @@
           },
           "counts": [
             1,
-            2
+            1
           ]
         },
         {
@@ -355,7 +364,7 @@
           },
           "counts": [
             1,
-            2
+            1
           ]
         }
       ],
@@ -365,7 +374,15 @@
           "direction": "forward",
           "to": "region1_frontier"
         }
-      ]
+      ],
+      "combatScale": {
+        "hp": 0.75,
+        "power": 0.7
+      },
+      "bossCombatScale": {
+        "hp": 0.89,
+        "power": 0.57
+      }
     }
   ],
   "legacyMigration": {

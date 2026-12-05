@@ -147,6 +147,13 @@ export function makeEncounter(data, dungeonId, floor, rng, {
     const enemies = ids.map(id => {
       const eliteId = elites && !boss && eliteCount < eliteLimit ? rollMonsterElite(data, id, rng) : null;
       const enemy = makeEnemy(data, id, { dungeonId, boss, eliteId });
+      // 初期地域の配置ごとの調整。モンスターの標準値・他の地域・報酬は変えない。
+      if (row.worldCombatScale) {
+        const { hp, power } = row.worldCombatScale;
+        enemy.hp = enemy.maxHp = Math.max(1, Math.round(enemy.maxHp * hp));
+        enemy.str = Math.round(enemy.str * power * 100) / 100;
+        enemy.mag = Math.round(enemy.mag * power * 100) / 100;
+      }
       if (enemy.eliteId) eliteCount++;
       return enemy;
     });

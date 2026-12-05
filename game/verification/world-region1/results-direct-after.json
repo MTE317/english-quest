@@ -1,0 +1,913 @@
+{
+  "mode": "direct",
+  "fingerprint": "fcab86e2a5469907bb3b3b12d884f079a36ba2f7b43f283dd542befc788bfd29",
+  "sourceUnchanged": true,
+  "count": 24,
+  "accuracies": [
+    0.65,
+    0.8,
+    0.95
+  ],
+  "firstSeed": 172903,
+  "seedStep": 7919,
+  "fixture": {
+    "goldAfterPreparation": 0,
+    "items": {
+      "potion": 3,
+      "ether": 2,
+      "revive_salts": 1,
+      "antidote": 1
+    },
+    "purchases": [
+      {
+        "job": "warrior",
+        "id": "greatsword_t1",
+        "gold": 760
+      },
+      {
+        "job": "warrior",
+        "id": "heavy_body_t1",
+        "gold": 590
+      },
+      {
+        "job": "knight",
+        "id": "sword_t1",
+        "gold": 760
+      },
+      {
+        "job": "knight",
+        "id": "heavy_body_t1",
+        "gold": 590
+      },
+      {
+        "job": "white_mage",
+        "id": "staff_t1",
+        "gold": 760
+      },
+      {
+        "job": "white_mage",
+        "id": "light_body_t1",
+        "gold": 590
+      },
+      {
+        "job": "thief",
+        "id": "dagger_t1",
+        "gold": 760
+      },
+      {
+        "job": "thief",
+        "id": "light_body_t1",
+        "gold": 590
+      },
+      {
+        "job": "hunter",
+        "id": "bow_t1",
+        "gold": 760
+      },
+      {
+        "job": "hunter",
+        "id": "medium_body_t1",
+        "gold": 590
+      },
+      {
+        "job": "black_mage",
+        "id": "tome_t1",
+        "gold": 760
+      },
+      {
+        "job": "black_mage",
+        "id": "light_body_t1",
+        "gold": 590
+      },
+      {
+        "id": "potion",
+        "count": 3,
+        "gold": 600
+      },
+      {
+        "id": "ether",
+        "count": 2,
+        "gold": 600
+      },
+      {
+        "id": "revive_salts",
+        "count": 1,
+        "gold": 600
+      },
+      {
+        "id": "antidote",
+        "count": 1,
+        "gold": 100
+      }
+    ],
+    "party": [
+      {
+        "job": "warrior",
+        "skills": [
+          "warrior_A01",
+          "warrior_A03"
+        ],
+        "equipment": {
+          "weapon": "greatsword_t1",
+          "body": "heavy_body_t1"
+        }
+      },
+      {
+        "job": "knight",
+        "skills": [
+          "knight_A01",
+          "knight_A02"
+        ],
+        "equipment": {
+          "weapon": "sword_t1",
+          "body": "heavy_body_t1"
+        }
+      },
+      {
+        "job": "white_mage",
+        "skills": [
+          "white_mage_A01",
+          "white_mage_A03"
+        ],
+        "equipment": {
+          "weapon": "staff_t1",
+          "body": "light_body_t1"
+        }
+      },
+      {
+        "job": "thief",
+        "skills": [
+          "thief_A01",
+          "thief_A02"
+        ],
+        "equipment": {
+          "weapon": "dagger_t1",
+          "body": "light_body_t1"
+        }
+      },
+      {
+        "job": "hunter",
+        "skills": [
+          "hunter_A01",
+          "hunter_A02"
+        ],
+        "equipment": {
+          "weapon": "bow_t1",
+          "body": "medium_body_t1"
+        }
+      },
+      {
+        "job": "black_mage",
+        "skills": [
+          "black_mage_A01",
+          "black_mage_A02"
+        ],
+        "equipment": {
+          "weapon": "tome_t1",
+          "body": "light_body_t1"
+        }
+      }
+    ]
+  },
+  "byRoute": [
+    {
+      "route": "left",
+      "accuracy": 0.65,
+      "runs": 96,
+      "clears": 0,
+      "wipes": 96,
+      "medianWinTownCost": null,
+      "attemptedRetries": 0,
+      "medianWinQuestions": null,
+      "medianWinHP": null,
+      "medianWinMP": null,
+      "medianWinGold": null,
+      "medianWinItems": null,
+      "seasons": {
+        "spring": 0,
+        "summer": 0,
+        "autumn": 0,
+        "winter": 0
+      }
+    },
+    {
+      "route": "left",
+      "accuracy": 0.8,
+      "runs": 96,
+      "clears": 0,
+      "wipes": 96,
+      "medianWinTownCost": null,
+      "attemptedRetries": 0,
+      "medianWinQuestions": null,
+      "medianWinHP": null,
+      "medianWinMP": null,
+      "medianWinGold": null,
+      "medianWinItems": null,
+      "seasons": {
+        "spring": 0,
+        "summer": 0,
+        "autumn": 0,
+        "winter": 0
+      }
+    },
+    {
+      "route": "left",
+      "accuracy": 0.95,
+      "runs": 96,
+      "clears": 10,
+      "wipes": 86,
+      "medianWinTownCost": 0,
+      "attemptedRetries": 0,
+      "medianWinQuestions": 221,
+      "medianWinHP": 0.25,
+      "medianWinMP": 0.66,
+      "medianWinGold": 7815,
+      "medianWinItems": 6,
+      "seasons": {
+        "spring": 7,
+        "summer": 1,
+        "autumn": 1,
+        "winter": 1
+      }
+    },
+    {
+      "route": "right",
+      "accuracy": 0.65,
+      "runs": 96,
+      "clears": 0,
+      "wipes": 96,
+      "medianWinTownCost": null,
+      "attemptedRetries": 0,
+      "medianWinQuestions": null,
+      "medianWinHP": null,
+      "medianWinMP": null,
+      "medianWinGold": null,
+      "medianWinItems": null,
+      "seasons": {
+        "spring": 0,
+        "summer": 0,
+        "autumn": 0,
+        "winter": 0
+      }
+    },
+    {
+      "route": "right",
+      "accuracy": 0.8,
+      "runs": 96,
+      "clears": 3,
+      "wipes": 93,
+      "medianWinTownCost": 0,
+      "attemptedRetries": 0,
+      "medianWinQuestions": 272,
+      "medianWinHP": 0.31,
+      "medianWinMP": 0.66,
+      "medianWinGold": 7680,
+      "medianWinItems": 6,
+      "seasons": {
+        "spring": 0,
+        "summer": 1,
+        "autumn": 2,
+        "winter": 0
+      }
+    },
+    {
+      "route": "right",
+      "accuracy": 0.95,
+      "runs": 96,
+      "clears": 15,
+      "wipes": 81,
+      "medianWinTownCost": 0,
+      "attemptedRetries": 0,
+      "medianWinQuestions": 228,
+      "medianWinHP": 0.17,
+      "medianWinMP": 0.71,
+      "medianWinGold": 7140,
+      "medianWinItems": 6,
+      "seasons": {
+        "spring": 3,
+        "summer": 4,
+        "autumn": 4,
+        "winter": 4
+      }
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.65,
+      "runs": 96,
+      "clears": 17,
+      "wipes": 79,
+      "medianWinTownCost": 0,
+      "attemptedRetries": 0,
+      "medianWinQuestions": 241,
+      "medianWinHP": 0.43,
+      "medianWinMP": 0.68,
+      "medianWinGold": 7330,
+      "medianWinItems": 6,
+      "seasons": {
+        "spring": 1,
+        "summer": 6,
+        "autumn": 7,
+        "winter": 3
+      }
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.8,
+      "runs": 96,
+      "clears": 50,
+      "wipes": 46,
+      "medianWinTownCost": 0,
+      "attemptedRetries": 0,
+      "medianWinQuestions": 211,
+      "medianWinHP": 0.56,
+      "medianWinMP": 0.75,
+      "medianWinGold": 7530,
+      "medianWinItems": 6,
+      "seasons": {
+        "spring": 15,
+        "summer": 11,
+        "autumn": 12,
+        "winter": 12
+      }
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.95,
+      "runs": 96,
+      "clears": 77,
+      "wipes": 19,
+      "medianWinTownCost": 0,
+      "attemptedRetries": 0,
+      "medianWinQuestions": 187,
+      "medianWinHP": 0.68,
+      "medianWinMP": 0.77,
+      "medianWinGold": 7680,
+      "medianWinItems": 5,
+      "seasons": {
+        "spring": 19,
+        "summer": 19,
+        "autumn": 20,
+        "winter": 19
+      }
+    },
+    {
+      "route": "hill",
+      "accuracy": 0.65,
+      "runs": 96,
+      "clears": 90,
+      "wipes": 6,
+      "medianWinTownCost": 0,
+      "attemptedRetries": 0,
+      "medianWinQuestions": 124.5,
+      "medianWinHP": 0.72,
+      "medianWinMP": 0.72,
+      "medianWinGold": 4225,
+      "medianWinItems": 4,
+      "seasons": {
+        "spring": 23,
+        "summer": 21,
+        "autumn": 23,
+        "winter": 23
+      }
+    },
+    {
+      "route": "hill",
+      "accuracy": 0.8,
+      "runs": 96,
+      "clears": 92,
+      "wipes": 4,
+      "medianWinTownCost": 0,
+      "attemptedRetries": 0,
+      "medianWinQuestions": 107.5,
+      "medianWinHP": 0.77,
+      "medianWinMP": 0.77,
+      "medianWinGold": 4210,
+      "medianWinItems": 3,
+      "seasons": {
+        "spring": 24,
+        "summer": 21,
+        "autumn": 23,
+        "winter": 24
+      }
+    },
+    {
+      "route": "hill",
+      "accuracy": 0.95,
+      "runs": 96,
+      "clears": 95,
+      "wipes": 1,
+      "medianWinTownCost": 0,
+      "attemptedRetries": 0,
+      "medianWinQuestions": 95,
+      "medianWinHP": 0.8,
+      "medianWinMP": 0.77,
+      "medianWinGold": 4110,
+      "medianWinItems": 3,
+      "seasons": {
+        "spring": 24,
+        "summer": 24,
+        "autumn": 23,
+        "winter": 24
+      }
+    }
+  ],
+  "byStage": [
+    {
+      "route": "left",
+      "accuracy": 0.65,
+      "key": "A",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 35.5,
+      "medianWinHP": 0.87,
+      "medianWinMP": 0.82,
+      "minWinAlive": 6
+    },
+    {
+      "route": "left",
+      "accuracy": 0.65,
+      "key": "B",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 31.5,
+      "medianWinHP": 0.83,
+      "medianWinMP": 0.78,
+      "minWinAlive": 6
+    },
+    {
+      "route": "left",
+      "accuracy": 0.65,
+      "key": "D",
+      "reached": 96,
+      "cleared": 87,
+      "medianWinQuestions": 40,
+      "medianWinHP": 0.67,
+      "medianWinMP": 0.72,
+      "minWinAlive": 2
+    },
+    {
+      "route": "left",
+      "accuracy": 0.65,
+      "key": "G",
+      "reached": 87,
+      "cleared": 0,
+      "medianWinQuestions": null,
+      "medianWinHP": null,
+      "medianWinMP": null,
+      "minWinAlive": null
+    },
+    {
+      "route": "left",
+      "accuracy": 0.8,
+      "key": "A",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 31,
+      "medianWinHP": 0.88,
+      "medianWinMP": 0.84,
+      "minWinAlive": 6
+    },
+    {
+      "route": "left",
+      "accuracy": 0.8,
+      "key": "B",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 29,
+      "medianWinHP": 0.85,
+      "medianWinMP": 0.8,
+      "minWinAlive": 6
+    },
+    {
+      "route": "left",
+      "accuracy": 0.8,
+      "key": "D",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 35,
+      "medianWinHP": 0.73,
+      "medianWinMP": 0.73,
+      "minWinAlive": 2
+    },
+    {
+      "route": "left",
+      "accuracy": 0.8,
+      "key": "G",
+      "reached": 96,
+      "cleared": 0,
+      "medianWinQuestions": null,
+      "medianWinHP": null,
+      "medianWinMP": null,
+      "minWinAlive": null
+    },
+    {
+      "route": "left",
+      "accuracy": 0.95,
+      "key": "A",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 28,
+      "medianWinHP": 0.89,
+      "medianWinMP": 0.84,
+      "minWinAlive": 6
+    },
+    {
+      "route": "left",
+      "accuracy": 0.95,
+      "key": "B",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 25,
+      "medianWinHP": 0.86,
+      "medianWinMP": 0.82,
+      "minWinAlive": 6
+    },
+    {
+      "route": "left",
+      "accuracy": 0.95,
+      "key": "D",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 32,
+      "medianWinHP": 0.8,
+      "medianWinMP": 0.75,
+      "minWinAlive": 5
+    },
+    {
+      "route": "left",
+      "accuracy": 0.95,
+      "key": "G",
+      "reached": 96,
+      "cleared": 10,
+      "medianWinQuestions": 132,
+      "medianWinHP": 0.25,
+      "medianWinMP": 0.66,
+      "minWinAlive": 3
+    },
+    {
+      "route": "right",
+      "accuracy": 0.65,
+      "key": "A",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 35.5,
+      "medianWinHP": 0.87,
+      "medianWinMP": 0.82,
+      "minWinAlive": 6
+    },
+    {
+      "route": "right",
+      "accuracy": 0.65,
+      "key": "C",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 39,
+      "medianWinHP": 0.8,
+      "medianWinMP": 0.73,
+      "minWinAlive": 6
+    },
+    {
+      "route": "right",
+      "accuracy": 0.65,
+      "key": "D",
+      "reached": 96,
+      "cleared": 84,
+      "medianWinQuestions": 41.5,
+      "medianWinHP": 0.6,
+      "medianWinMP": 0.69,
+      "minWinAlive": 1
+    },
+    {
+      "route": "right",
+      "accuracy": 0.65,
+      "key": "G",
+      "reached": 84,
+      "cleared": 0,
+      "medianWinQuestions": null,
+      "medianWinHP": null,
+      "medianWinMP": null,
+      "minWinAlive": null
+    },
+    {
+      "route": "right",
+      "accuracy": 0.8,
+      "key": "A",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 31,
+      "medianWinHP": 0.88,
+      "medianWinMP": 0.84,
+      "minWinAlive": 6
+    },
+    {
+      "route": "right",
+      "accuracy": 0.8,
+      "key": "C",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 32,
+      "medianWinHP": 0.83,
+      "medianWinMP": 0.78,
+      "minWinAlive": 6
+    },
+    {
+      "route": "right",
+      "accuracy": 0.8,
+      "key": "D",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 37,
+      "medianWinHP": 0.71,
+      "medianWinMP": 0.72,
+      "minWinAlive": 2
+    },
+    {
+      "route": "right",
+      "accuracy": 0.8,
+      "key": "G",
+      "reached": 96,
+      "cleared": 3,
+      "medianWinQuestions": 152,
+      "medianWinHP": 0.31,
+      "medianWinMP": 0.66,
+      "minWinAlive": 4
+    },
+    {
+      "route": "right",
+      "accuracy": 0.95,
+      "key": "A",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 28,
+      "medianWinHP": 0.89,
+      "medianWinMP": 0.84,
+      "minWinAlive": 6
+    },
+    {
+      "route": "right",
+      "accuracy": 0.95,
+      "key": "C",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 29,
+      "medianWinHP": 0.83,
+      "medianWinMP": 0.78,
+      "minWinAlive": 6
+    },
+    {
+      "route": "right",
+      "accuracy": 0.95,
+      "key": "D",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 33,
+      "medianWinHP": 0.77,
+      "medianWinMP": 0.74,
+      "minWinAlive": 4
+    },
+    {
+      "route": "right",
+      "accuracy": 0.95,
+      "key": "G",
+      "reached": 96,
+      "cleared": 15,
+      "medianWinQuestions": 132,
+      "medianWinHP": 0.17,
+      "medianWinMP": 0.71,
+      "minWinAlive": 1
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.65,
+      "key": "A",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 35.5,
+      "medianWinHP": 0.87,
+      "medianWinMP": 0.82,
+      "minWinAlive": 6
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.65,
+      "key": "B",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 31.5,
+      "medianWinHP": 0.83,
+      "medianWinMP": 0.78,
+      "minWinAlive": 6
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.65,
+      "key": "D",
+      "reached": 96,
+      "cleared": 87,
+      "medianWinQuestions": 40,
+      "medianWinHP": 0.67,
+      "medianWinMP": 0.72,
+      "minWinAlive": 2
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.65,
+      "key": "E",
+      "reached": 87,
+      "cleared": 17,
+      "medianWinQuestions": 133,
+      "medianWinHP": 0.43,
+      "medianWinMP": 0.68,
+      "minWinAlive": 2
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.8,
+      "key": "A",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 31,
+      "medianWinHP": 0.88,
+      "medianWinMP": 0.84,
+      "minWinAlive": 6
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.8,
+      "key": "B",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 29,
+      "medianWinHP": 0.85,
+      "medianWinMP": 0.8,
+      "minWinAlive": 6
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.8,
+      "key": "D",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 35,
+      "medianWinHP": 0.73,
+      "medianWinMP": 0.73,
+      "minWinAlive": 2
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.8,
+      "key": "E",
+      "reached": 96,
+      "cleared": 50,
+      "medianWinQuestions": 116,
+      "medianWinHP": 0.56,
+      "medianWinMP": 0.75,
+      "minWinAlive": 2
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.95,
+      "key": "A",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 28,
+      "medianWinHP": 0.89,
+      "medianWinMP": 0.84,
+      "minWinAlive": 6
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.95,
+      "key": "B",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 25,
+      "medianWinHP": 0.86,
+      "medianWinMP": 0.82,
+      "minWinAlive": 6
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.95,
+      "key": "D",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 32,
+      "medianWinHP": 0.8,
+      "medianWinMP": 0.75,
+      "minWinAlive": 5
+    },
+    {
+      "route": "cemetery",
+      "accuracy": 0.95,
+      "key": "E",
+      "reached": 96,
+      "cleared": 77,
+      "medianWinQuestions": 101,
+      "medianWinHP": 0.68,
+      "medianWinMP": 0.77,
+      "minWinAlive": 2
+    },
+    {
+      "route": "hill",
+      "accuracy": 0.65,
+      "key": "A",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 35.5,
+      "medianWinHP": 0.87,
+      "medianWinMP": 0.82,
+      "minWinAlive": 6
+    },
+    {
+      "route": "hill",
+      "accuracy": 0.65,
+      "key": "C",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 39,
+      "medianWinHP": 0.8,
+      "medianWinMP": 0.73,
+      "minWinAlive": 6
+    },
+    {
+      "route": "hill",
+      "accuracy": 0.65,
+      "key": "F",
+      "reached": 96,
+      "cleared": 90,
+      "medianWinQuestions": 47,
+      "medianWinHP": 0.72,
+      "medianWinMP": 0.72,
+      "minWinAlive": 2
+    },
+    {
+      "route": "hill",
+      "accuracy": 0.8,
+      "key": "A",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 31,
+      "medianWinHP": 0.88,
+      "medianWinMP": 0.84,
+      "minWinAlive": 6
+    },
+    {
+      "route": "hill",
+      "accuracy": 0.8,
+      "key": "C",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 32,
+      "medianWinHP": 0.83,
+      "medianWinMP": 0.78,
+      "minWinAlive": 6
+    },
+    {
+      "route": "hill",
+      "accuracy": 0.8,
+      "key": "F",
+      "reached": 96,
+      "cleared": 92,
+      "medianWinQuestions": 43,
+      "medianWinHP": 0.77,
+      "medianWinMP": 0.77,
+      "minWinAlive": 4
+    },
+    {
+      "route": "hill",
+      "accuracy": 0.95,
+      "key": "A",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 28,
+      "medianWinHP": 0.89,
+      "medianWinMP": 0.84,
+      "minWinAlive": 6
+    },
+    {
+      "route": "hill",
+      "accuracy": 0.95,
+      "key": "C",
+      "reached": 96,
+      "cleared": 96,
+      "medianWinQuestions": 29,
+      "medianWinHP": 0.83,
+      "medianWinMP": 0.78,
+      "minWinAlive": 6
+    },
+    {
+      "route": "hill",
+      "accuracy": 0.95,
+      "key": "F",
+      "reached": 96,
+      "cleared": 95,
+      "medianWinQuestions": 36,
+      "medianWinHP": 0.8,
+      "medianWinMP": 0.77,
+      "minWinAlive": 2
+    }
+  ],
+  "totalRuns": 1152,
+  "reloaded": 1152
+}

@@ -38,6 +38,10 @@ export function installWorldData(data, config) {
       || (redesigned ? (node.battles > 10 || node.exits.length > 3) : node.exits.length !== 3)
       || new Set(node.exits.map(e => e.direction)).size !== node.exits.length
       || node.exits.some(e => !DIRECTIONS[e.direction] || (!keys.has(e.to) && !stones.has(e.to)))) throw new Error(`世界地図の設定が不正です：${node.key}`);
+    for (const scale of [node.combatScale, node.bossCombatScale]) {
+      if (scale != null && (![scale.hp, scale.power].every(value => Number.isFinite(value) && value > 0)
+        || !redesigned)) throw new Error(`世界地図の戦闘倍率が不正です：${node.key}`);
+    }
     for (const encounter of node.sections ?? [node]) {
       if (!encounter.pool.length || new Set(encounter.pool).size !== encounter.pool.length
         || encounter.pool.some(id => !data.monsters.has(id) || data.monsters.get(id).isBoss)
@@ -63,11 +67,14 @@ export function installWorldData(data, config) {
     for (let floor = 1; floor <= node.battles; floor++) {
       const section = sections?.[floor - 1];
       const counts = section?.counts ?? node.counts;
+      const boss = Boolean(node.bossId) && floor === node.battles;
+      const combatScale = boss ? node.bossCombatScale : node.combatScale;
       data.dungeonFloors.push({
         dungeonId: node.id, floor, enemyLevel: node.level, battles: 1,
         enemiesPerBattle: (counts[0] + counts[1]) / 2,
-        lastBattleIsBoss: Boolean(node.bossId) && floor === node.battles, returnPointAfter: false, bossEscorts: 0,
+        lastBattleIsBoss: boss, returnPointAfter: false, bossEscorts: 0,
         ...(section ? { worldEncounter: structuredClone(section) } : {}),
+        ...(combatScale ? { worldCombatScale: structuredClone(combatScale) } : {}),
       });
     }
   }

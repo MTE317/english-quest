@@ -2,13 +2,14 @@ import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { loadData, rngFor, chooseAction, prepareNextBattle, sourceFingerprint } from '../../../sim/balance.mjs';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
-import { buyGear, buyItem } from '../../js/town.js';
+import { buyGear, buyItem, itemShopStock, revive, reviveCost, stayInn, feeTier } from '../../js/town.js';
 import { learnSkill, equipSkill, learnBlock, equipBlock } from '../../js/growth.js';
 import { GameSession } from '../../js/save.js';
 import { startRun, startNextBattle, afterBattle, chooseWorldExit, returnToTown, flushPendingLoot } from '../../js/dungeon.js';
 import { nextTurn, prepareQuizAction, setPending, resolvePending } from '../../js/battle.js';
-import { maxHp, maxMp, partyCanAct, equipFromStorage } from '../../js/character.js';
+import { maxHp, maxMp, partyCanAct, equipFromStorage, equipRecommended } from '../../js/character.js';
 import { worldEntries, worldNode } from '../../js/world-journey.js';
+import { cureAtTemple } from '../../js/temple.js';
 import { MemoryStorage } from '../../tests/helpers.js';
 
 const data = loadData(), fingerprint = sourceFingerprint();
@@ -21,8 +22,13 @@ const cases = [
   { id: 'hill', steps: [['A','right'], ['C','right'], ['F']] },
 ];
 const accuracies = [.65,.8,.95];
-const count = 24, firstSeed = 172903, seedStep = 7919;
-const itemIds = ['potion','ether','revive_salts','antidote'];
+const mode = process.env.EQ_ROUTE_MODE ?? 'direct';
+assert.ok(['direct','resupply','retry'].includes(mode), mode);
+const count = Number(process.env.EQ_SAMPLES ?? '24');
+assert.ok(Number.isInteger(count) && count > 0);
+const firstSeed = 172903, seedStep = 7919;
+const restock = { potion:3, ether:2, revive_salts:1, antidote:1 };
+const itemIds = Object.keys(restock);
 const itemCounts = game => Object.fromEntries(itemIds.map(id => [id, game.items[id] ?? 0]));
 const round = n => Math.round(n * 100) / 100;
 const partyRatio = (game, resource) => game.party.reduce((sum, m) => sum + m[resource] /
@@ -47,19 +53,47 @@ function preparedNewGame() {
       assert.equal(member.equip[slot].id,id);
       purchases.push({ job:member.job, id, gold:before-game.gold });
     }
-    for (const skill of [...data.skills.values()].filter(s => s.job===member.job && !s.isFinal)) {
-      if (!learnBlock(data,member,skill)) {
-        learnSkill(data,member,skill.id);
-        if (!equipBlock(data,member,skill)) equipSkill(data,member,skill.id);
-      }
-    }
+    investAp(member);
   }
-  for (const [id, expected] of Object.entries({ potion:3, ether:2, revive_salts:1, antidote:1 })) {
+  for (const [id, expected] of Object.entries(restock)) {
     const before = game.gold;
     assert.equal(buyItem(data,game,id,expected),expected);
     purchases.push({ id,count:expected,gold:before-game.gold });
   }
   return { game,purchases };
+}
+
+function investAp(member) {
+  for (const skill of [...data.skills.values()].filter(s => s.job===member.job && !s.isFinal)) {
+    if (!learnBlock(data,member,skill)) {
+      learnSkill(data,member,skill.id);
+      if (!equipBlock(data,member,skill)) equipSkill(data,member,skill.id);
+    }
+  }
+}
+
+function restInTown(game, spent) {
+  const entryGold = game.gold;
+  for (const [i, member] of game.party.entries()) {
+    if (member.hp <= 0 && game.gold >= reviveCost(data,member)) revive(data,game,i);
+    const cureCost = data.balance.temple?.cure_gold
+      ?? data.economy.get(Math.max(1,...Object.keys(game.cleared ?? {}).map(id=>data.dungeons.get(id)?.rank ?? 1))).curse_cure;
+    if (member.persist?.length && game.gold >= cureCost) cureAtTemple(data,game,member);
+    investAp(member);
+    equipRecommended(data,game,member);
+  }
+  const innCost = data.economy.get(feeTier(data,game)).inn_cheap;
+  if (game.gold >= innCost) stayInn(data,game,false);
+  for (const [id, target] of Object.entries(restock)) {
+    const price = itemShopStock(data,game).find(x=>x.item.id===id)?.price;
+    const count = price > 0 ? Math.min(Math.floor(game.gold/price),target-(game.items[id] ?? 0)) : 0;
+    if (count > 0) {
+      const bought = buyItem(data,game,id,count);
+      spent.restocked[id] = (spent.restocked[id] ?? 0)+bought;
+    }
+  }
+  spent.gold += entryGold-game.gold;
+  spent.visits++;
 }
 
 function simulate(route, season, accuracy, seed) {
@@ -75,7 +109,12 @@ function simulate(route, season, accuracy, seed) {
   const answer = rngFor(seed ^ 0x5f3759df);
   const stages = [];
   let reloaded = false;
-  for (const [key, direction] of route.steps) {
+  let prepared = false;
+  let attemptedRetry = false;
+  const town = { gold:0,visits:0,restocked:{} };
+  const steps = route.steps;
+  for (let index=0; index<steps.length; index++) {
+    const [key,direction] = steps[index];
     const node = worldNode(data,key);
     assert.equal(session.run.dungeonId, node.id);
     let questions = 0, fights = 0, lastResult;
@@ -106,8 +145,28 @@ function simulate(route, season, accuracy, seed) {
       hp: round(partyRatio(session.game,'hp')), mp: round(partyRatio(session.game,'mp')),
       alive: session.game.party.filter(m => partyCanAct({party:[m]})).length,
     });
-    if (!won) break;
+    if (!won) {
+      if (mode === 'retry' && !attemptedRetry && index===steps.length-1 && !session.run) {
+        attemptedRetry = true;
+        restInTown(session.game,town);
+        if (!partyCanAct(session.game) || !worldEntries(data,session.game).some(n=>n.id===node.id)) break;
+        startRun(data,session,{ dungeonId:node.id,stoneId:'00',quizState:{asked:0},seed:seed^0x08b62e58 });
+        index--;
+        continue;
+      }
+      break;
+    }
     assert.equal(fights,node.battles);
+    if (mode !== 'direct' && !prepared && index===steps.length-2) {
+      // Return after clearing the waypoint. The final site is not yet visited, so replay the waypoint from its unlocked entrance.
+      prepared = true;
+      returnToTown(data,session);
+      restInTown(session.game,town);
+      if (!partyCanAct(session.game)) break;
+      startRun(data,session,{ dungeonId:node.id,stoneId:'00',quizState:{asked:0},seed:seed^0x2fa332cc });
+      index--;
+      continue;
+    }
     if (direction) {
       const arrival = chooseWorldExit(data,session,direction,session.run.worldVisit);
       if (arrival) {
@@ -117,12 +176,13 @@ function simulate(route, season, accuracy, seed) {
       }
     }
   }
-  const cleared = stages.length === route.steps.length && stages.every(stage => stage.won);
+  const cleared = stages.at(-1)?.key===route.steps.at(-1)[0] && Boolean(stages.at(-1)?.won)
+    && (route.goal ? session.game.worldJourney.stones.includes(route.goal) : true);
   if (cleared) returnToTown(data,session);
   const endItems = itemCounts(session.game);
   return { route:route.id, season, accuracy, seed, cleared, reloaded, stages,
-    endDay:session.game.day, goldDelta:session.game.gold-game.gold,
-    consumed:Object.fromEntries(itemIds.map(id=>[id,startItems[id]-endItems[id]])),
+    endDay:session.game.day, goldDelta:session.game.gold-game.gold,town,attemptedRetry,
+    consumed:Object.fromEntries(itemIds.map(id=>[id,startItems[id]+(town.restocked[id] ?? 0)-endItems[id]])),
     levels:session.game.party.map(m=>m.lv) };
 }
 
@@ -143,13 +203,15 @@ for (const route of cases) for (const accuracy of accuracies) {
   const wins = r.filter(r=>r.cleared);
   byRoute.push({ route:route.id,accuracy,runs:r.length,clears:wins.length,
     wipes:r.filter(x=>x.stages.some(s=>s.wiped)).length,
+    medianWinTownCost:median(wins.map(x=>x.town.gold)),
+    attemptedRetries:r.filter(x=>x.attemptedRetry).length,
     medianWinQuestions:median(wins.map(x=>sum(x.stages,'questions'))),
     medianWinHP:median(wins.map(x=>x.stages.at(-1).hp)), medianWinMP:median(wins.map(x=>x.stages.at(-1).mp)),
     medianWinGold:median(wins.map(x=>x.goldDelta)),
     medianWinItems:median(wins.map(x=>Object.values(x.consumed).reduce((a,b)=>a+b,0))),
     seasons:Object.fromEntries(seasons.map(s=>[s,wins.filter(w=>w.season===s).length])) });
   for (const [key] of route.steps) {
-    const stage = r.flatMap(x=>x.stages).filter(x=>x.key===key);
+    const stage = r.map(x=>x.stages.findLast(s=>s.key===key)).filter(Boolean);
     const stageWins = stage.filter(x=>x.won);
     byStage.push({ route:route.id, accuracy, key, reached:stage.length, cleared:stageWins.length,
       medianWinQuestions:median(stageWins.map(x=>x.questions)), medianWinHP:median(stageWins.map(x=>x.hp)),
@@ -157,10 +219,10 @@ for (const route of cases) for (const accuracy of accuracies) {
   }
 }
 const fixture = preparedNewGame();
-const meta = { fingerprint, sourceUnchanged:sourceFingerprint()===fingerprint, count, accuracies, firstSeed, seedStep,
+const meta = { mode, fingerprint, sourceUnchanged:sourceFingerprint()===fingerprint, count, accuracies, firstSeed, seedStep,
   fixture:{goldAfterPreparation:fixture.game.gold, items:itemCounts(fixture.game), purchases:fixture.purchases,
     party:fixture.game.party.map(m=>({job:m.job,skills:m.learned,equipment:Object.fromEntries(Object.entries(m.equip).filter(([,g])=>g).map(([slot,g])=>[slot,g.id]))}))}, byRoute, byStage, totalRuns:runs.length,
   reloaded:runs.filter(r=>r.reloaded).length };
-const output = new URL('./results.json',import.meta.url);
+const output = new URL(process.env.EQ_RESULT ?? (mode==='direct' ? './results-direct-after.json' : `./results-${mode}.json`),import.meta.url);
 writeFileSync(output, JSON.stringify(meta,null,2)+'\n');
 console.table(byRoute);
