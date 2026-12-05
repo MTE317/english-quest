@@ -1,9 +1,30 @@
-# 川沿いの草原：敵のドット絵の試験導入
+# 初期地域：敵のドット絵
 
-| スライム | スクル | ポルニル |
+| スライム | スクル | ポルニル | ネヴェル |
+| --- | --- | --- | --- |
+| ![スライム](../../assets/enemies/slime.png) | ![スクル](../../assets/enemies/nut_squirrel.png) | ![ポルニル](../../assets/enemies/pollen_bug.png) | ![ネヴェル](../../assets/enemies/snow_hare.png) |
+
+| ラットル | ヴェスパー | アラネア |
 | --- | --- | --- |
-| ![スライム](../../assets/enemies/slime.png) | ![スクル](../../assets/enemies/nut_squirrel.png) | ![ポルニル](../../assets/enemies/pollen_bug.png) |
+| ![ラットル](../../assets/enemies/cave_rat.png) | ![ヴェスパー](../../assets/enemies/cave_bat.png) | ![アラネア](../../assets/enemies/m01_001.png) |
 
-48×48の透過PNGを現行の敵アイコン枠の中で使う。回答中は最大30px。実装範囲は川沿いの草原（`region1_a`）のみで、同じ敵が他ダンジョンに出た場合は旧表示のまま。対応表にない敵や画像取得に失敗した敵も既存の絵文字を表示する。画像自体はタップ判定を持たず、従来の敵ボタンがターゲット指定・図鑑表示を扱う。
+| モルキノ | ピクシー | マイコニド | リュミエル |
+| --- | --- | --- | --- |
+| ![モルキノ](../../assets/enemies/poison_cap.png) | ![ピクシー](../../assets/enemies/prank_pixie.png) | ![マイコニド](../../assets/enemies/mushroom_soldier.png) | ![リュミエル](../../assets/enemies/glowmoss_sprite.png) |
 
-静止画は48pxと30pxで輪郭を確認した。ファイル・寸法・範囲・フォールバックの自動テストあり。スマホ幅でのブラウザ操作と、次のスプライトロットは未確認。
+川沿いの草原・街道の井戸・木漏れ日の小道の通常敵11種。スライムとスクルの絵は同じ敵が出る地点で共用する。48×48の透過PNGを現行の敵アイコン枠の中で使う。回答中は最大30px。絵のない敵、他のダンジョン、画像を読めない場合は今までの絵文字を保つ。タップ・クリックは従来の敵ボタンが受け、攻撃対象の選択・図鑑表示の動作を変えない。
+
+検証：48px・30pxで輪郭を確認。ファイル、寸法、通常敵プールの網羅、対象外と読み込み失敗時のフォールバックを自動テストで確認。先行分は公開版で新規開始から草原へ入り、スクル画像の表示（48px・出題中30px）、図鑑、対象選択から出題まで確認済み。
+
+## スマホ幅の再現手順
+Chromiumのスマホ相当幅320px・390pxで、草原・井戸・小道への入場・図鑑のタップ・通常攻撃の出題・同じ問題からの再開を確認した。8条件すべてで横スクロールおよびページエラーなし。小道の新しい絵4種は春・夏・秋の実際の出現で確認。[結果](browser-results.jsonl)。実機Safariは未確認。
+
+リポジトリのルートで配信サーバーを立て、別のターミナルから実行する。以下はLinuxの例。手元にChromiumがある場合は `CHROMIUM_PATH` で指定できる（その場合、`@sparticuz/chromium` は不要）。テストは実ユーザーのデータを読まず、分離した新規ブラウザープロファイルを使う。井戸と小道は到達済みのテストデータから町のワープを操作する。小道はシードと季節を固定して新規4種それぞれの表示を確認する。
+
+```sh
+python3 -m http.server 8769 --bind 127.0.0.1
+# 別のターミナル（同じリポジトリのルート）
+deps="$(mktemp -d)"
+npm install --prefix "$deps" playwright-core@1.65.2 @sparticuz/chromium@158.0.0
+NODE_PATH="$deps/node_modules" node game/verification/world-region1-sprites/browser-smoke.cjs
+```
