@@ -24,6 +24,15 @@ const battleScenery = {
   map1_field: 'map1-field',
   map1_valley: 'map1-valley',
   map1_castle: 'map1-castle',
+  map2_sluice_ruins: 'map2-sluice-ruins',
+  map2_old_catacombs: 'map2-old-catacombs',
+  map2_white_quarry: 'map2-white-quarry',
+  map2_misty_marsh: 'map2-misty-marsh',
+  map2_stoneguard_pass: 'map2-stoneguard-pass',
+  map2_blue_crystal_cave: 'map2-blue-crystal-cave',
+  map2_sealed_reservoir: 'map2-sealed-reservoir',
+  map2_windward_trail: 'map2-windward-trail',
+  map2_forest_king_gate: 'map2-forest-king-gate',
 };
 
 export function expeditionBattleScene(dungeonId, challenge) {

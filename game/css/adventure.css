@@ -317,3 +317,25 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map1-valley,
   .scene-map1-castle
 ) .battle-stage { background-position: center 70%; image-rendering: pixelated; }
+
+/* MAP2 専用の戦闘背景。曲がり道や岐路・勝利画面の風景はそのまま。 */
+.scene-map2-sluice-ruins { --scene: url('../art/map2-sluice-ruins.webp'); }
+.scene-map2-old-catacombs { --scene: url('../art/map2-old-catacombs.webp'); }
+.scene-map2-white-quarry { --scene: url('../art/map2-white-quarry.webp'); }
+.scene-map2-misty-marsh { --scene: url('../art/map2-misty-marsh.webp'); }
+.scene-map2-stoneguard-pass { --scene: url('../art/map2-stoneguard-pass.webp'); }
+.scene-map2-blue-crystal-cave { --scene: url('../art/map2-blue-crystal-cave.webp'); }
+.scene-map2-sealed-reservoir { --scene: url('../art/map2-sealed-reservoir.webp'); }
+.scene-map2-windward-trail { --scene: url('../art/map2-windward-trail.webp'); }
+.scene-map2-forest-king-gate { --scene: url('../art/map2-forest-king-gate.webp'); }
+.battle-screen:is(
+  .scene-map2-sluice-ruins,
+  .scene-map2-old-catacombs,
+  .scene-map2-white-quarry,
+  .scene-map2-misty-marsh,
+  .scene-map2-stoneguard-pass,
+  .scene-map2-blue-crystal-cave,
+  .scene-map2-sealed-reservoir,
+  .scene-map2-windward-trail,
+  .scene-map2-forest-king-gate
+) .battle-stage { background-position: center 70%; image-rendering: pixelated; }
