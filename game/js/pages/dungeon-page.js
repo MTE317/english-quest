@@ -14,15 +14,15 @@ import {
 } from '../dungeon.js?v=battle-five-row-1';
 import { backpackSummary, addItem } from '../loot.js?v=gold-enhance-cost-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=enhance-10pct-1';
-import { createBattleView } from '../ui/battle-view.js?v=grassland-art-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=playtest-bag-equip-1';
+import { createBattleView } from '../ui/battle-view.js?v=map1-battle-backgrounds-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=map1-battle-backgrounds-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
-import { createWorldMapView } from '../ui/world-map-view.js?v=canyon-public-1';
+import { createWorldMapView } from '../ui/world-map-view.js?v=map1-battle-backgrounds-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=guild-points-1';
 
-import { expeditionScene } from '../ui/scenery.js?v=grassland-art-1';
+import { expeditionScene } from '../ui/scenery.js?v=map1-battle-backgrounds-1';
 import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
