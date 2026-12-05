@@ -63,6 +63,8 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
   const stones = data.worldRoutes.stones.filter(stone => game.worldJourney.stones.includes(stone.id));
   const entries = worldEntries(data, game, selectedStone);
   const shardEntries = selectedStone === data.worldRoutes.startStone ? warpShardEntries(data, game, { includeOutOfSeason: true }) : [];
+  const revamped = data.worldRoutes.version === 2;
+  const warpLabel = revamped ? '到達ワープ' : 'ワープストーンの欠片';
   const usable = new Set(entries.map(node => node.key));
   const shardKeys = new Set(shardEntries.map(node => node.key));
   const destinationButtons = (nodes, label) => el('div', { class: 'atlas-destinations', role: 'group', 'aria-label': label }, nodes.map(node => {
@@ -78,10 +80,10 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
       type: 'button', 'aria-pressed': String(stone.id === selectedStone), onclick: () => onStone(stone.id),
     }, stone.name))),
     el('p', { class: 'muted' }, selectedStone === data.worldRoutes.startStone ? '町から冒険に出発する。' : `${stones.find(s => s.id === selectedStone)?.name}へワープして出発する。`),
-    entries.length ? [destinationButtons(entries.filter(node => !shardKeys.has(node.key)), '地域の入口'),
-      shardEntries.length ? [el('h3', { class: 'journey-shard-heading' }, 'ワープストーンの欠片'),
-        el('p', { class: 'muted small' }, '踏破した場所へ、始まりのワールドストーンから直接出発できる。'),
-        destinationButtons(shardEntries, 'ワープストーンの欠片')] : null]
+    entries.length || shardEntries.length ? [destinationButtons(entries.filter(node => !shardKeys.has(node.key)), '地域の入口'),
+      shardEntries.length ? [el('h3', { class: 'journey-shard-heading' }, warpLabel),
+        el('p', { class: 'muted small' }, revamped ? '到達したダンジョンの入口へ、町から直接出発できる。' : '踏破した場所へ、始まりのワールドストーンから直接出発できる。'),
+        destinationButtons(shardEntries, warpLabel)] : null]
       : el('p', { class: 'panel', role: 'status' }, 'この地域の続きは準備中です。ワープの解放記録は保存されています。'),
     el('details', {}, el('summary', {}, '探索の地図を見る'), createJourneyMap({ data, game, season })));
 }
