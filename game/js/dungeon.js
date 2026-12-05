@@ -12,11 +12,8 @@ import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } f
 import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
 import { makeEncounter, floorRow, planBounty, planWorldBounty } from './encounter.js?v=guild-points-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=guild-points-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=playtest-bag-equip-1';
-import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=enhance-10pct-1';
-import { advanceDays, calendarOf } from './town.js?v=guild-points-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=gold-enhance-cost-1';
-import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=playtest-bag-equip-1';
+import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=enhance-10pct-1';
 import { advanceDays, calendarOf, checkRankUp } from './town.js?v=renown-only-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { memberMods } from './growth.js?v=playtest-bag-equip-1';

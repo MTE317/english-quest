@@ -11,12 +11,9 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, afterBattle, returnToTown, continueRun, resolveLoot,
   isBossBattle, runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=guild-points-1';
-import { backpackSummary, addItem } from '../loot.js?v=playtest-bag-equip-1';
-import { maxHp, maxMp, partyCanAct } from '../character.js?v=enhance-10pct-1';
 } from '../dungeon.js?v=escape-retry-1';
 import { backpackSummary, addItem } from '../loot.js?v=gold-enhance-cost-1';
-import { maxHp, maxMp, partyCanAct } from '../character.js?v=playtest-bag-equip-1';
+import { maxHp, maxMp, partyCanAct } from '../character.js?v=enhance-10pct-1';
 import { createBattleView } from '../ui/battle-view.js?v=guild-points-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=playtest-bag-equip-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
