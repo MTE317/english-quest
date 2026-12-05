@@ -20,6 +20,7 @@ export function loadData({ worldLayout = 'map1' } = {}) {
     return [key, name.endsWith('.json') ? JSON.parse(s) : parseCsv(s).rows];
   }));
   if (worldLayout === 'region1') delete raw.worldMap1;
+  if (worldLayout !== 'map2') delete raw.worldMap2;
   return buildGameData(raw);
 }
 export function rngFor(seed) {

@@ -1,0 +1,987 @@
+{
+  "entryStone": "map_stone_2",
+  "entry": "10",
+  "nodes": [
+    {
+      "key": "10",
+      "id": "map2_sluice_ruins",
+      "name": "水門の遺跡",
+      "region": 2,
+      "x": 2,
+      "y": 0,
+      "battles": 5,
+      "plannedLevels": [
+        5,
+        9
+      ],
+      "plannedBossBattles": [],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "05"
+        },
+        {
+          "direction": "forward",
+          "to": "09"
+        },
+        {
+          "direction": "right",
+          "to": "16"
+        }
+      ],
+      "rank": 2,
+      "source": "misty_marsh",
+      "level": 5,
+      "fixedBattles": {},
+      "bounties": [],
+      "sections": [
+        {
+          "id": "10a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "marsh_frog",
+            "mud_slime"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "10b",
+          "battles": 3,
+          "floorNumbers": [
+            3,
+            4,
+            5
+          ],
+          "pool": [
+            "wisp_dragonfly",
+            "stone_statue",
+            "paper_golem"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "05",
+      "id": "map2_old_catacombs",
+      "name": "古い地下墓地",
+      "region": 2,
+      "x": 1,
+      "y": 1,
+      "battles": 6,
+      "plannedLevels": [
+        6,
+        8
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 3,
+          "level": 7
+        },
+        {
+          "floor": 6,
+          "level": 9
+        }
+      ],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_8",
+          "requiresFinalBoss": true
+        },
+        {
+          "direction": "forward",
+          "to": "07"
+        },
+        {
+          "direction": "right",
+          "to": "17"
+        }
+      ],
+      "source": "ruined_fort",
+      "rank": 2,
+      "level": 6,
+      "bounties": [],
+      "fixedBattles": {
+        "3": {
+          "id": "05-boss-3",
+          "boss": "map2_catacombs_verm",
+          "label": "中ボス",
+          "enemies": [
+            "map2_catacombs_verm"
+          ],
+          "displayOrder": [
+            "map2_catacombs_verm"
+          ]
+        },
+        "6": {
+          "id": "05-boss-6",
+          "boss": "map2_catacombs_nox",
+          "label": "地域ボス",
+          "enemies": [
+            "map2_catacombs_nox"
+          ],
+          "displayOrder": [
+            "map2_catacombs_nox"
+          ]
+        }
+      },
+      "sections": [
+        {
+          "id": "05a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "skeleton",
+            "poison_spider"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "05b",
+          "battles": 2,
+          "floorNumbers": [
+            4,
+            5
+          ],
+          "pool": [
+            "bog_zombie",
+            "wandering_armor",
+            "fire_lizard",
+            "dark_crow",
+            "ice_ghost"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "bossId": "map2_catacombs_nox",
+      "bossKind": "中ボス＋地域ボス"
+    },
+    {
+      "key": "09",
+      "id": "map2_white_quarry",
+      "name": "白石の採石場",
+      "region": 2,
+      "x": 2,
+      "y": 1,
+      "battles": 4,
+      "plannedLevels": [
+        5,
+        8
+      ],
+      "plannedBossBattles": [],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "07"
+        }
+      ],
+      "rank": 2,
+      "source": "ruined_fort",
+      "level": 5,
+      "bounties": [],
+      "fixedBattles": {},
+      "sections": [
+        {
+          "id": "09a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "goblin",
+            "m01_002"
+          ],
+          "counts": [
+            1,
+            2
+          ]
+        },
+        {
+          "id": "09b",
+          "battles": 2,
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "stone_statue"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "key": "16",
+      "id": "map2_misty_marsh",
+      "name": "霧深い湿原",
+      "region": 2,
+      "x": 3,
+      "y": 1,
+      "battles": 3,
+      "plannedLevels": [
+        6,
+        8
+      ],
+      "plannedBossBattles": [],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "17"
+        },
+        {
+          "direction": "right",
+          "to": "18"
+        }
+      ],
+      "rank": 2,
+      "pending": true
+    },
+    {
+      "key": "07",
+      "id": "map2_stoneguard_pass",
+      "name": "石守りの峠",
+      "region": 2,
+      "x": 2,
+      "y": 2,
+      "battles": 4,
+      "plannedLevels": [
+        6,
+        9
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 4,
+          "level": 10
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "11",
+          "requiresFinalBoss": true
+        },
+        {
+          "direction": "right",
+          "to": "12",
+          "requiresFinalBoss": true
+        }
+      ],
+      "source": "ruined_fort",
+      "rank": 2,
+      "level": 6,
+      "bounties": [],
+      "fixedBattles": {
+        "4": {
+          "id": "07-boss-4",
+          "boss": "map2_pass_grondel",
+          "label": "地域ボス",
+          "enemies": [
+            "map2_pass_grondel"
+          ],
+          "displayOrder": [
+            "map2_pass_grondel"
+          ]
+        }
+      },
+      "sections": [
+        {
+          "id": "07a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "skeleton",
+            "fort_bandit"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "07b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "stone_statue",
+            "paper_golem"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "bossId": "map2_pass_grondel",
+      "bossKind": "地域ボス"
+    },
+    {
+      "key": "17",
+      "id": "map2_blue_crystal_cave",
+      "name": "青晶の洞窟",
+      "region": 2,
+      "x": 3,
+      "y": 2,
+      "battles": 4,
+      "plannedLevels": [
+        8,
+        10
+      ],
+      "plannedBossBattles": [],
+      "exits": [],
+      "pending": true
+    },
+    {
+      "key": "18",
+      "id": "map2_sealed_reservoir",
+      "name": "封じられた貯水殿",
+      "region": 2,
+      "x": 4,
+      "y": 2,
+      "battles": 7,
+      "plannedLevels": [
+        16,
+        20
+      ],
+      "plannedBossBattles": [],
+      "exits": [],
+      "rank": 4,
+      "pending": true
+    },
+    {
+      "key": "11",
+      "id": "map2_windward_trail",
+      "name": "風鳴りの山道",
+      "region": 2,
+      "x": 1,
+      "y": 3,
+      "battles": 4,
+      "plannedLevels": [
+        9,
+        11
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 4,
+          "level": 12
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_6",
+          "requiresFinalBoss": true
+        }
+      ],
+      "source": "howling_canyon",
+      "rank": 3,
+      "level": 9,
+      "bounties": [],
+      "fixedBattles": {
+        "4": {
+          "id": "11-boss-4",
+          "boss": "map2_trail_valstorm",
+          "label": "地域ボス",
+          "enemies": [
+            "map2_trail_valstorm"
+          ],
+          "displayOrder": [
+            "map2_trail_valstorm"
+          ]
+        }
+      },
+      "sections": [
+        {
+          "id": "11a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "canyon_wolf",
+            "harpy"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "11b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "wind_spirit",
+            "owl_sage"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "bossId": "map2_trail_valstorm",
+      "bossKind": "地域ボス"
+    },
+    {
+      "key": "12",
+      "id": "map2_forest_king_gate",
+      "name": "森王の門",
+      "region": 2,
+      "x": 2,
+      "y": 3,
+      "battles": 6,
+      "plannedLevels": [
+        9,
+        12
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 3,
+          "level": 11
+        },
+        {
+          "floor": 6,
+          "level": 14
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_7",
+          "requiresFinalBoss": true
+        }
+      ],
+      "source": "howling_canyon",
+      "rank": 3,
+      "level": 9,
+      "bounties": [],
+      "fixedBattles": {
+        "3": {
+          "id": "12-boss-3",
+          "boss": "map2_gate_bulk",
+          "label": "中ボス",
+          "enemies": [
+            "map2_gate_bulk"
+          ],
+          "displayOrder": [
+            "map2_gate_bulk"
+          ]
+        },
+        "6": {
+          "id": "12-boss-6",
+          "boss": "map2_gate_sylvan",
+          "label": "地域ボス",
+          "enemies": [
+            "map2_gate_sylvan"
+          ],
+          "displayOrder": [
+            "map2_gate_sylvan"
+          ]
+        }
+      },
+      "sections": [
+        {
+          "id": "12a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "canyon_wolf",
+            "wind_spirit"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        },
+        {
+          "id": "12b",
+          "battles": 2,
+          "floorNumbers": [
+            4,
+            5
+          ],
+          "pool": [
+            "rock_troll",
+            "owl_sage",
+            "kamaitachi",
+            "thunderbird"
+          ],
+          "counts": [
+            1,
+            1
+          ]
+        }
+      ],
+      "bossId": "map2_gate_sylvan",
+      "bossKind": "中ボス＋地域ボス"
+    }
+  ],
+  "stones": [
+    {
+      "id": "map_stone_6",
+      "name": "ワールドストーン6",
+      "entries": [],
+      "region": 6,
+      "x": 1,
+      "y": 4
+    },
+    {
+      "id": "map_stone_7",
+      "name": "ワールドストーン7",
+      "entries": [],
+      "region": 7,
+      "x": 2,
+      "y": 4
+    },
+    {
+      "id": "map_stone_8",
+      "name": "ワールドストーン8",
+      "entries": [],
+      "region": 8,
+      "x": 0,
+      "y": 2
+    }
+  ],
+  "bosses": {
+    "map2_catacombs_verm": {
+      "monster": {
+        "id": "map2_catacombs_verm",
+        "name": "骨鐘のヴェルム",
+        "icon": "🛡️",
+        "dungeon_rank": 2,
+        "types": "undead",
+        "weak": "blunt",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "base_exp": 100,
+        "base_ap": 16
+      },
+      "stats": {
+        "monster_id": "map2_catacombs_verm",
+        "review": "map2-first-pass",
+        "level": 7,
+        "hp": 955,
+        "mp": 20,
+        "str": 155,
+        "mag": 80,
+        "def": 40,
+        "res": 22,
+        "spd": 29
+      },
+      "skills": {
+        "level": 7,
+        "role": "中ボス・防御と単体物理",
+        "skills": [
+          {
+            "id": "map2_catacombs_verm_0",
+            "name": "鐘盾の打撃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map2_catacombs_verm_1",
+            "name": "骨槌",
+            "kind": "attack",
+            "magic": false,
+            "mp": 2,
+            "weight": 30,
+            "cooldown": 1,
+            "power": 1.25
+          },
+          {
+            "id": "map2_catacombs_verm_2",
+            "name": "骨鐘の構え",
+            "kind": "buff",
+            "magic": false,
+            "mp": 2,
+            "weight": 24,
+            "cooldown": 3,
+            "stat": "def",
+            "rate": 0.25
+          }
+        ]
+      }
+    },
+    "map2_catacombs_nox": {
+      "monster": {
+        "id": "map2_catacombs_nox",
+        "name": "冥燭のノクス",
+        "icon": "🕯️",
+        "dungeon_rank": 2,
+        "types": "ghost",
+        "weak": "light",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "base_exp": 140,
+        "base_ap": 20
+      },
+      "stats": {
+        "monster_id": "map2_catacombs_nox",
+        "review": "map2-first-pass",
+        "level": 9,
+        "hp": 1190,
+        "mp": 24,
+        "str": 115,
+        "mag": 202,
+        "def": 33,
+        "res": 44,
+        "spd": 38
+      },
+      "skills": {
+        "level": 9,
+        "role": "地域ボス・闇魔法",
+        "skills": [
+          {
+            "id": "map2_catacombs_nox_0",
+            "name": "冥火の揺らぎ",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map2_catacombs_nox_1",
+            "name": "黒燭弾",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 30,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "dark"
+          },
+          {
+            "id": "map2_catacombs_nox_2",
+            "name": "冥燭の残響",
+            "kind": "attack",
+            "magic": true,
+            "mp": 5,
+            "weight": 30,
+            "cooldown": 0,
+            "power": 0.55,
+            "sweep": true,
+            "maxUses": 1,
+            "element": "dark"
+          }
+        ]
+      }
+    },
+    "map2_pass_grondel": {
+      "monster": {
+        "id": "map2_pass_grondel",
+        "name": "グランドル",
+        "icon": "🗻",
+        "dungeon_rank": 2,
+        "types": "giant",
+        "weak": "thunder",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "base_exp": 190,
+        "base_ap": 25,
+        "material_common": "stone_giant_mat",
+        "material_rare": "stone_giant_rare",
+        "resist": "slash",
+        "attack_element": "earth"
+      },
+      "stats": {
+        "monster_id": "map2_pass_grondel",
+        "review": "map2-first-pass",
+        "level": 10,
+        "hp": 1001,
+        "mp": 24,
+        "str": 274.68,
+        "mag": 274.68,
+        "def": 53.2,
+        "res": 38,
+        "spd": 27.6
+      },
+      "skills": {
+        "level": 10,
+        "role": "ボス・物理全体",
+        "skills": [
+          {
+            "id": "map2_pass_grondel_0",
+            "name": "岩拳",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map2_pass_grondel_1",
+            "name": "岩砕き",
+            "kind": "attack",
+            "magic": false,
+            "mp": 2,
+            "weight": 30,
+            "cooldown": 1,
+            "power": 1.3
+          },
+          {
+            "id": "map2_pass_grondel_2",
+            "name": "大地震",
+            "kind": "attack",
+            "magic": false,
+            "mp": 4,
+            "weight": 30,
+            "cooldown": 0,
+            "power": 0.65,
+            "element": "earth",
+            "sweep": true
+          }
+        ]
+      }
+    },
+    "map2_trail_valstorm": {
+      "monster": {
+        "id": "map2_trail_valstorm",
+        "name": "ヴァルストーム",
+        "icon": "🦅",
+        "dungeon_rank": 3,
+        "types": "bird",
+        "weak": "pierce",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "base_exp": 270,
+        "base_ap": 30,
+        "material_common": "storm_eagle_mat",
+        "material_rare": "storm_eagle_rare",
+        "resist": "wind",
+        "attack_element": "wind"
+      },
+      "stats": {
+        "monster_id": "map2_trail_valstorm",
+        "review": "map2-first-pass",
+        "level": 12,
+        "hp": 1458,
+        "mp": 26,
+        "str": 535.24,
+        "mag": 535.24,
+        "def": 44.4,
+        "res": 44.4,
+        "spd": 69.16
+      },
+      "skills": {
+        "level": 12,
+        "role": "ボス・風魔法全体",
+        "skills": [
+          {
+            "id": "map2_trail_valstorm_0",
+            "name": "鋭いくちばし",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map2_trail_valstorm_1",
+            "name": "急降下",
+            "kind": "attack",
+            "magic": false,
+            "mp": 2,
+            "weight": 30,
+            "cooldown": 1,
+            "power": 1.3
+          },
+          {
+            "id": "map2_trail_valstorm_2",
+            "name": "嵐の翼",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 30,
+            "cooldown": 0,
+            "power": 0.65,
+            "element": "wind",
+            "sweep": true
+          }
+        ]
+      }
+    },
+    "map2_gate_bulk": {
+      "monster": {
+        "id": "map2_gate_bulk",
+        "name": "樹門のバルク",
+        "icon": "🌳",
+        "dungeon_rank": 3,
+        "types": "golem",
+        "weak": "ice",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "base_exp": 170,
+        "base_ap": 24
+      },
+      "stats": {
+        "monster_id": "map2_gate_bulk",
+        "review": "map2-first-pass",
+        "level": 11,
+        "hp": 1360,
+        "mp": 22,
+        "str": 212,
+        "mag": 95,
+        "def": 48,
+        "res": 34,
+        "spd": 27
+      },
+      "skills": {
+        "level": 11,
+        "role": "中ボス・防御と単体物理",
+        "skills": [
+          {
+            "id": "map2_gate_bulk_0",
+            "name": "根の拳",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map2_gate_bulk_1",
+            "name": "樹門打ち",
+            "kind": "attack",
+            "magic": false,
+            "mp": 2,
+            "weight": 30,
+            "cooldown": 1,
+            "power": 1.27
+          },
+          {
+            "id": "map2_gate_bulk_2",
+            "name": "樹皮の構え",
+            "kind": "buff",
+            "magic": false,
+            "mp": 2,
+            "weight": 24,
+            "cooldown": 3,
+            "stat": "def",
+            "rate": 0.25
+          }
+        ]
+      }
+    },
+    "map2_gate_sylvan": {
+      "monster": {
+        "id": "map2_gate_sylvan",
+        "name": "森王シルヴァン",
+        "icon": "🍃",
+        "dungeon_rank": 3,
+        "types": "giant",
+        "weak": "fire",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "base_exp": 290,
+        "base_ap": 32
+      },
+      "stats": {
+        "monster_id": "map2_gate_sylvan",
+        "review": "map2-first-pass",
+        "level": 14,
+        "hp": 1680,
+        "mp": 25,
+        "str": 290,
+        "mag": 270,
+        "def": 51,
+        "res": 48,
+        "spd": 34
+      },
+      "skills": {
+        "level": 14,
+        "role": "地域ボス・単体物理と風魔法",
+        "skills": [
+          {
+            "id": "map2_gate_sylvan_0",
+            "name": "森王の拳",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map2_gate_sylvan_1",
+            "name": "大樹の一撃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 30,
+            "cooldown": 1,
+            "power": 1.35
+          },
+          {
+            "id": "map2_gate_sylvan_2",
+            "name": "樹冠の烈風",
+            "kind": "attack",
+            "magic": true,
+            "mp": 5,
+            "weight": 30,
+            "cooldown": 0,
+            "power": 0.58,
+            "sweep": true,
+            "maxUses": 1,
+            "element": "wind"
+          }
+        ]
+      }
+    }
+  }
+}

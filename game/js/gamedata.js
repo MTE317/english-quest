@@ -1,5 +1,5 @@
 import { installEssenceData } from './essences.js?v=renown-only-1';
-import { installWorldData } from './world-journey.js?v=map1-encounters-bg-1';
+import { installWorldData } from './world-journey.js?v=map2-entry-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 import { parseMonsterRewards } from './monster-rewards.js?v=fixed-monsters-1';
@@ -15,6 +15,7 @@ const FILES = {
   worldRoutes: 'world_routes.json',
   worldRegion1: 'world_region1.json',
   worldMap1: 'world_map1.json',
+  worldMap2: 'world_map2.json',
   map1Monsters: 'map1_monsters.csv',
   map1MonsterStats: 'map1_monster_stats.csv',
   basicJobRules: 'basic_job_rules.json',
@@ -81,6 +82,14 @@ export function buildGameData(raw) {
     raw = { ...raw, monsters: [...raw.monsters.map(m=>m.base_exp || !overrides[m.id] ? m
       : {...m,base_exp:overrides[m.id].exp,base_ap:overrides[m.id].ap}), ...(raw.map1Monsters ?? [])],
     monsterStats: [...(raw.monsterStats ?? []), ...(raw.map1MonsterStats ?? [])] };
+  }
+  if (raw.worldMap1 && raw.worldMap2?.bosses) {
+    const bosses = Object.values(raw.worldMap2.bosses);
+    raw = { ...raw, monsters: [...raw.monsters, ...bosses.map(boss => boss.monster)],
+      monsterStats: [...raw.monsterStats, ...bosses.map(boss => boss.stats)],
+      monsterSkills: { ...raw.monsterSkills, map1Monsters: { ...raw.monsterSkills?.map1Monsters,
+        ...Object.fromEntries(bosses.map(boss => [boss.monster.id, boss.skills])) } },
+    };
   }
   raw = structuredClone(raw); // 通貨換算で呼出元のCSV/JSONを変更しない。
   const STATS = ['hp', 'mp', 'str', 'mag', 'def', 'res', 'spd', 'luk'];
@@ -183,7 +192,7 @@ export function buildGameData(raw) {
     facilityEffects: raw.facilityEffects ?? [],
     kokuinSlots: raw.kokuinSlots ?? [],
     ...buildBattleData(raw),
-  }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1), raw.monsterStats, raw.monsterElites), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
+  }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1, raw.worldMap2), raw.monsterStats, raw.monsterElites), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
@@ -336,7 +345,7 @@ function buildBattleData(raw) {
 }
 
 /** 両方のダンジョン定義を登録し、旧遠征の再開時だけ旧接続を参照できるようにする。 */
-function installWorldMaps(data, current, redesigned, map1) {
+function installWorldMaps(data, current, redesigned, map1, map2) {
   installWorldData(data, current);
   if (redesigned) {
     data.legacyWorldRoutes = data.worldRoutes;
@@ -353,7 +362,13 @@ function installWorldMaps(data, current, redesigned, map1) {
       data.previousMap1Encounter = Object.fromEntries(
         ['worldRoutes','dungeons','dropTables','dungeonFloors'].map(key => [key, old[key]]));
     }
-    installWorldData(data, map1);
+    const published = map2 ? {
+      ...map1,
+      nodes: [...map1.nodes, ...map2.nodes],
+      stones: [...map1.stones.map(stone => stone.id === map2.entryStone
+        ? { ...stone, entries: [map2.entry], nextArea: undefined } : stone), ...map2.stones],
+    } : map1;
+    installWorldData(data, published);
   }
   return data;
 }

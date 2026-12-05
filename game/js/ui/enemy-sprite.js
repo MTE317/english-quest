@@ -66,6 +66,12 @@ const sprites = new Map([
   ['map1_phalena', new URL('../../assets/enemies/map1_phalena.png', import.meta.url).href],
   ['map1_rascal', new URL('../../assets/enemies/map1_rascal.png', import.meta.url).href],
   ['map1_vesti', new URL('../../assets/enemies/map1_vesti.png', import.meta.url).href],
+  ['map2_catacombs_nox', new URL('../../assets/enemies/map2_catacombs_nox.png', import.meta.url).href],
+  ['map2_catacombs_verm', new URL('../../assets/enemies/map2_catacombs_verm.png', import.meta.url).href],
+  ['map2_gate_bulk', new URL('../../assets/enemies/map2_gate_bulk.png', import.meta.url).href],
+  ['map2_gate_sylvan', new URL('../../assets/enemies/map2_gate_sylvan.png', import.meta.url).href],
+  ['map2_pass_grondel', new URL('../../assets/enemies/map2_pass_grondel.png', import.meta.url).href],
+  ['map2_trail_valstorm', new URL('../../assets/enemies/map2_trail_valstorm.png', import.meta.url).href],
 ]);
 const byDungeon = new Map([
   ['region1_a', new Set(['slime', 'nut_squirrel', 'pollen_bug', 'snow_hare'])],
@@ -78,11 +84,12 @@ const byDungeon = new Map([
 ]);
 
 export function enemySpriteUrl(dungeonId, monsterId) {
-  if (dungeonId?.startsWith('map1_')) return sprites.get(monsterId);
+  if (dungeonId?.startsWith('map1_') || dungeonId?.startsWith('map2_')) return sprites.get(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 
-const nativeSize = { map1_well_keeper: 64, map1_castle_mordred: 64, map1_castle_lord: 72 };
+const nativeSize = { map1_well_keeper: 64, map1_castle_mordred: 64, map1_castle_lord: 72,
+  map2_catacombs_nox: 72, map2_catacombs_verm: 64, map2_gate_bulk: 64, map2_gate_sylvan: 72, map2_pass_grondel: 72, map2_trail_valstorm: 72 };
 
 export function battleEnemyArt(dungeonId, enemy) {
   const icon = enemy.icon ?? '';

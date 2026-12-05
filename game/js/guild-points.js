@@ -2,7 +2,7 @@
 // 倍率は data/balance.json の guild_points、★ごとの基本値は base_by_star。
 // 旧遠征では巻き戻し、新しい地域の遠征では名声と付与済み記録を同時に残す。
 import { monsterUnlocks, catalogMonsters } from './monster-catalog.js?v=guild-points-1';
-import { worldNode } from './world-journey.js?v=map1-encounters-bg-1';
+import { worldNode } from './world-journey.js?v=map2-entry-1';
 
 const rules = (data) => data.balance.guild_points ?? {};
 

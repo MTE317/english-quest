@@ -1,4 +1,4 @@
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=map1-encounters-bg-1';
+import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=map2-entry-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -183,12 +183,12 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
 }
 
 /** 道を選べるのは、この遠征で現在のダンジョンを踏破したあとだけ。 */
-function checkedWorldExit(data, session, direction, expectedVisit) {
+function checkedWorldExit(data, session, direction, expectedVisit, { allowPending = false } = {}) {
   const run = session.run;
   if (!run?.worldVersion || run.battle || run.state !== 'cleared' || run.pendingLoot.length
     || run.worldFrontier || expectedVisit !== run.worldVisit) throw new Error('現在は出口を選べません');
   const exit = exitChoices(data, session.game, run, run.worldSeason).find(e => e.direction === direction);
-  if (!exit?.open) throw new Error(exit?.reason || '出口がありません');
+  if (!exit?.open && !(allowPending && exit?.target?.pending)) throw new Error(exit?.reason || '出口がありません');
   return exit;
 }
 
@@ -196,7 +196,7 @@ function checkedWorldExit(data, session, direction, expectedVisit) {
 export function surveyWorldExit(data, session, direction, expectedVisit) {
   data = worldDataForRun(data, session.run);
   if (data.worldRoutes.layout !== 'map1') throw new Error('この地図では方向を調査できません');
-  const exit = checkedWorldExit(data, session, direction, expectedVisit);
+  const exit = checkedWorldExit(data, session, direction, expectedVisit, { allowPending: true });
   const id = `${worldNode(data, session.run.dungeonId).key}:${direction}`;
   const record = game => {
     const map = ensureWorldJourney(data, game);
@@ -217,7 +217,7 @@ export function surveyWorldExit(data, session, direction, expectedVisit) {
 export function cancelWorldSurvey(data, session, expectedVisit) {
   data = worldDataForRun(data, session.run);
   const direction = session.run?.worldSurvey;
-  checkedWorldExit(data, session, direction, expectedVisit);
+  checkedWorldExit(data, session, direction, expectedVisit, { allowPending: true });
   session.updateRun(run => { delete run.worldSurvey; });
 }
 
@@ -253,6 +253,23 @@ export function chooseWorldExit(data, session, direction, expectedVisit, {bounty
   });
   if (arrival && session.run.worldVersion !== 2) returnToTown(data, session);
   return arrival;
+}
+
+/** ストーン到達とは別に、公開された入口への入場を確定する。遠征は継続。 */
+export function enterWorldFrontier(data, session, dungeonId, expectedVisit) {
+  data = worldDataForRun(data, session.run);
+  const run = session.run;
+  if (!run?.worldFrontier || run.state !== 'cleared' || run.battle || run.pendingLoot?.length
+    || run.worldVisit !== expectedVisit) throw new Error('現在は地域の入口を選べません');
+  const node = worldEntries(data, session.game, run.worldFrontier).find(n => n.id === dungeonId);
+  if (!node) throw new Error('このワールドストーンに公開された入口ではありません');
+  session.updateRun((active, game) => {
+    const map = ensureWorldJourney(data, game);
+    const edge = `${active.worldFrontier}:${node.key}`;
+    if (!map.paths.includes(edge)) map.paths.push(edge);
+    delete active.worldFrontier;
+    enterWorldNode(data, game, active, node);
+  });
 }
 
 export function runRoute(data, run) {

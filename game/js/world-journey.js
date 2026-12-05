@@ -26,6 +26,7 @@ export function installWorldData(data, config) {
   }
   const redesigned = config.version === 2;
   if (redesigned) config.nodes = config.nodes.map(node => {
+    if (node.pending) return { ...node, pool: [] };
     const sections = node.sections;
     if (!Array.isArray(sections) || !sections.length
       || sections.some(section => !Number.isInteger(section.battles) || section.battles < 1)
@@ -51,6 +52,12 @@ export function installWorldData(data, config) {
   if (keys.size !== config.nodes.length || stones.size !== config.stones.length || !stones.has(config.startStone)) throw new Error('世界地図のIDが不正です');
   for (const stone of config.stones) if (stone.entries.some(key => !keys.has(key))) throw new Error('地域の入口が不正です');
   for (const node of config.nodes) {
+    if (node.exits.some(e => !DIRECTIONS[e.direction] || (!keys.has(e.to) && !stones.has(e.to)))
+      || new Set(node.exits.map(e => e.direction)).size !== node.exits.length) throw new Error(`世界地図の接続が不正です：${node.key}`);
+    if (node.pending) continue;
+    if (node.exits.some(exit => exit.requiresFinalBoss && (!node.bossId || node.fixedBattles?.[node.battles]?.boss !== node.bossId))) {
+      throw new Error(`地域出口に最終ボスがいません：${node.key}`);
+    }
     const source = data.dungeons.get(node.source);
     if (!source || data.dungeons.has(node.id) || !Number.isInteger(node.battles) || node.battles < 1
       || !node.pool.length || node.pool.some(id => !data.monsters.has(id)) || (node.bossId && !data.monsters.has(node.bossId))
@@ -194,7 +201,8 @@ export function ensureWorldJourney(data, game) {
         : quest.type === 'bounty' ? false
         : quest.type === 'gather' ? n.pool.some(id => quest.materialIds?.includes(data.monsters.get(id)?.materialCommon))
         : n.pool.includes(quest.target);
-      const node = data.worldRoutes.nodes.find(n => n.source === old && matches(n)) ?? data.worldRoutes.nodes.find(matches);
+      const published = data.worldRoutes.nodes.filter(n => !n.pending);
+      const node = published.find(n => n.source === old && matches(n)) ?? published.find(matches);
       if (node) {
         quest.dungeonId = node.id;
         quest.destinationIds = [node.id];
@@ -228,7 +236,7 @@ export function worldEntries(data, game, stoneId = data.worldRoutes?.startStone)
   const season = data.worldRoutes.version === 2
     ? currentSeasonId(data, { day: (game.day ?? 1) + data.worldRoutes.expeditionDays }) : null;
   const entries = (data.worldRoutes.stones.find(s => s.id === stoneId)?.entries ?? []).map(key => worldNode(data, key))
-    .filter(n => n && (data.worldRoutes.version !== 2 || !n.seasons?.length || n.seasons.includes(season)));
+    .filter(n => n && !n.pending && (data.worldRoutes.version !== 2 || !n.seasons?.length || n.seasons.includes(season)));
   if (stoneId !== data.worldRoutes.startStone) return entries;
   return [...entries, ...warpShardEntries(data, game).filter(n => !entries.includes(n))];
 }
@@ -249,7 +257,7 @@ export function warpShardEntries(data, game, { includeOutOfSeason = false } = {}
   const season = currentSeasonId(data, redesigned
     ? { day: (game.day ?? 1) + data.worldRoutes.expeditionDays } : game);
   const restrictions = n => redesigned ? n.seasons : n.warpShardSeasons;
-  return data.worldRoutes.nodes.filter(n => (redesigned ? !startEntries.has(n.key) : n.warpShard) && shards.includes(n.key)
+  return data.worldRoutes.nodes.filter(n => !n.pending && (redesigned ? !startEntries.has(n.key) : n.warpShard) && shards.includes(n.key)
     && (includeOutOfSeason || !restrictions(n)?.length || restrictions(n).includes(season)));
 }
 
@@ -271,11 +279,12 @@ export function gainWarpShard(data, game, run) {
 }
 
 export function knownWorldDungeons(data, game) {
-  return (game.worldJourney?.seen ?? []).map(key => worldNode(data, key)).filter(Boolean).map(n => data.dungeons.get(n.id));
+  return (game.worldJourney?.seen ?? []).map(key => worldNode(data, key)).filter(n => n && !n.pending).map(n => data.dungeons.get(n.id)).filter(Boolean);
 }
 
 export function worldDestinationInfo(data, node) {
   // 賞金首は入場前の敵Lv帯・ボス表示の対象に含めない。
+  if (node.pending) return '未公開';
   const ids = [...node.pool, ...Object.values(node.fixedBattles ?? {}).flatMap(x=>x.enemies), node.bossId].filter(Boolean);
   const levels = ids.map(id => data.monsters.get(id)?.fixedStats?.level).filter(Number.isInteger);
   const low = Math.min(...levels), high = Math.max(...levels);
@@ -298,8 +307,10 @@ export function exitChoices(data, game, run, season) {
       .map(id => data.seasons.find(s => s.id === id)?.name ?? id).join('・') : '';
     // クエストは廃止したので、クエスト達成を条件にする道はない（exit.quests は使わない）。
     const conditions = (exit.clears ?? []).every(clears) && (exit.flags ?? []).every(flag => game.worldFlags?.[flag] === true);
-    return { ...exit, target, town: exit.to === null, label: DIRECTIONS[exit.direction], seasonLabel, open: seasonal && conditions,
-      reason: !seasonal ? `${seasonLabel}のみ・閉鎖中` : !conditions ? '条件未達成' : '' };
+    const pending = Boolean(node.pending || target?.pending);
+    const needsBoss = exit.requiresFinalBoss && run.bossDefeated !== true;
+    return { ...exit, target, town: exit.to === null, label: DIRECTIONS[exit.direction], seasonLabel, open: seasonal && conditions && !pending && !needsBoss,
+      reason: pending ? '未公開' : needsBoss ? '最終ボス撃破が必要' : !seasonal ? `${seasonLabel}のみ・閉鎖中` : !conditions ? '条件未達成' : '' };
   });
 }
 
@@ -327,7 +338,7 @@ export function worldGraph(data, game, season) {
     edges.push({ id: `${start}:${node.key}`, reason: !availableWarps.has(node.key) ? '季節外' : '', from: start, to: node.key, open: availableWarps.has(node.key), passed: map.paths.includes(`${start}:${node.key}`), label: data.worldRoutes.version === 2 ? '到達ワープ' : 'ワープストーンの欠片', shard: true });
   }
   for (const node of data.worldRoutes.nodes) {
-    for (const exit of exitChoices(data, game, { dungeonId: node.id }, season)) {
+    for (const exit of exitChoices(data, game, { dungeonId: node.id, bossDefeated: (game.cleared?.[node.id] ?? 0) > 0 }, season)) {
       const id = `${node.key}:${exit.direction}`;
       if (!map.exits.includes(id) || exit.town) continue;
       if (!worldNode(data, exit.to)) visibleStones.add(exit.to);
