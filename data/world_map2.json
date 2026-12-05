@@ -258,7 +258,148 @@
         }
       ],
       "rank": 2,
-      "pending": true
+      "source": "misty_marsh",
+      "level": 6,
+      "bounties": [],
+      "fixedBattles": {},
+      "sections": [
+        {
+          "id": "16a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "mud_slime",
+            "wisp_dragonfly",
+            "poison_spider"
+          ],
+          "counts": [
+            2,
+            3
+          ],
+          "formation": {
+            "counts": {
+              "2": 85,
+              "3": 15
+            },
+            "patterns": [
+              {
+                "id": "16a-1",
+                "count": 2,
+                "weight": 55,
+                "enemies": [
+                  "mud_slime",
+                  "wisp_dragonfly"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "16a-2",
+                "count": 2,
+                "weight": 45,
+                "enemies": [
+                  "mud_slime",
+                  "poison_spider"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "16a-3",
+                "count": 3,
+                "weight": 100,
+                "enemies": [
+                  "mud_slime",
+                  "mud_slime",
+                  "wisp_dragonfly"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [],
+            "lowSupport": [
+              "mud_slime",
+              "wisp_dragonfly",
+              "poison_spider"
+            ]
+          }
+        },
+        {
+          "id": "16b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "m02_001",
+            "wisp_dragonfly",
+            "mud_slime",
+            "poison_spider"
+          ],
+          "counts": [
+            2,
+            3
+          ],
+          "formation": {
+            "counts": {
+              "2": 80,
+              "3": 20
+            },
+            "patterns": [
+              {
+                "id": "16b-1",
+                "count": 2,
+                "weight": 50,
+                "enemies": [
+                  "m02_001",
+                  "wisp_dragonfly"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "16b-2",
+                "count": 2,
+                "weight": 30,
+                "enemies": [
+                  "m02_001",
+                  "mud_slime"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "16b-3",
+                "count": 2,
+                "weight": 20,
+                "enemies": [
+                  "mud_slime",
+                  "poison_spider"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "16b-4",
+                "count": 3,
+                "weight": 100,
+                "enemies": [
+                  "m02_001",
+                  "mud_slime",
+                  "wisp_dragonfly"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "m02_001"
+            ],
+            "lowSupport": [
+              "wisp_dragonfly",
+              "mud_slime",
+              "poison_spider"
+            ]
+          }
+        }
+      ]
     },
     {
       "key": "07",
@@ -357,7 +498,185 @@
       ],
       "plannedBossBattles": [],
       "exits": [],
-      "pending": true
+      "source": "ruined_fort",
+      "level": 8,
+      "bounties": [],
+      "fixedBattles": {},
+      "sections": [
+        {
+          "id": "17a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "stone_statue",
+            "paper_golem"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 80,
+              "2": 20
+            },
+            "patterns": [
+              {
+                "id": "17a-1",
+                "count": 1,
+                "weight": 50,
+                "enemies": [
+                  "stone_statue"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "17a-2",
+                "count": 1,
+                "weight": 50,
+                "enemies": [
+                  "paper_golem"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "17a-3",
+                "count": 2,
+                "weight": 100,
+                "enemies": [
+                  "stone_statue",
+                  "paper_golem"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "stone_statue"
+            ],
+            "lowSupport": [
+              "paper_golem"
+            ]
+          }
+        },
+        {
+          "id": "17b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "living_tome",
+            "paper_golem"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 80,
+              "2": 20
+            },
+            "patterns": [
+              {
+                "id": "17b-1",
+                "count": 1,
+                "weight": 70,
+                "enemies": [
+                  "living_tome"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "17b-2",
+                "count": 1,
+                "weight": 30,
+                "enemies": [
+                  "paper_golem"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "17b-3",
+                "count": 2,
+                "weight": 100,
+                "enemies": [
+                  "living_tome",
+                  "paper_golem"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "living_tome"
+            ],
+            "lowSupport": [
+              "paper_golem"
+            ]
+          }
+        },
+        {
+          "id": "17c",
+          "battles": 1,
+          "floorNumbers": [
+            4
+          ],
+          "pool": [
+            "rogue_mage",
+            "wind_spirit"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 80,
+              "2": 20
+            },
+            "patterns": [
+              {
+                "id": "17c-1",
+                "count": 1,
+                "weight": 70,
+                "enemies": [
+                  "rogue_mage"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "17c-2",
+                "count": 1,
+                "weight": 30,
+                "enemies": [
+                  "wind_spirit"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "17c-3",
+                "count": 2,
+                "weight": 100,
+                "enemies": [
+                  "rogue_mage",
+                  "wind_spirit"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "rogue_mage"
+            ],
+            "lowSupport": [
+              "wind_spirit"
+            ]
+          }
+        }
+      ],
+      "rank": 2
     },
     {
       "key": "18",
@@ -374,7 +693,229 @@
       "plannedBossBattles": [],
       "exits": [],
       "rank": 4,
-      "pending": true
+      "source": "moonlit_lake",
+      "level": 16,
+      "bounties": [],
+      "fixedBattles": {},
+      "sections": [
+        {
+          "id": "18a",
+          "battles": 3,
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "pool": [
+            "m03_001",
+            "exp_moonlit_lake_2",
+            "m03_002"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 75,
+              "2": 25
+            },
+            "patterns": [
+              {
+                "id": "18a-1",
+                "count": 1,
+                "weight": 40,
+                "enemies": [
+                  "m03_001"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "18a-2",
+                "count": 1,
+                "weight": 35,
+                "enemies": [
+                  "exp_moonlit_lake_2"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "18a-3",
+                "count": 1,
+                "weight": 25,
+                "enemies": [
+                  "m03_002"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "18a-4",
+                "count": 2,
+                "weight": 65,
+                "enemies": [
+                  "m03_001",
+                  "exp_moonlit_lake_2"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "18a-5",
+                "count": 2,
+                "weight": 35,
+                "enemies": [
+                  "m03_001",
+                  "m03_002"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "m03_002"
+            ],
+            "lowSupport": [
+              "m03_001",
+              "exp_moonlit_lake_2"
+            ]
+          }
+        },
+        {
+          "id": "18b",
+          "battles": 2,
+          "floorNumbers": [
+            4,
+            5
+          ],
+          "pool": [
+            "map2_reservoir_varnaga",
+            "map2_reservoir_aquaguard"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 70,
+              "2": 30
+            },
+            "patterns": [
+              {
+                "id": "18b-1",
+                "count": 1,
+                "weight": 55,
+                "enemies": [
+                  "map2_reservoir_varnaga"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "18b-2",
+                "count": 1,
+                "weight": 45,
+                "enemies": [
+                  "map2_reservoir_aquaguard"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "18b-3",
+                "count": 2,
+                "weight": 100,
+                "enemies": [
+                  "map2_reservoir_varnaga",
+                  "map2_reservoir_aquaguard"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "map2_reservoir_aquaguard"
+            ],
+            "lowSupport": [
+              "map2_reservoir_varnaga"
+            ]
+          }
+        },
+        {
+          "id": "18c",
+          "battles": 2,
+          "floorNumbers": [
+            6,
+            7
+          ],
+          "pool": [
+            "map2_reservoir_mirage_wraith",
+            "map2_reservoir_varnaga",
+            "map2_reservoir_aquaguard"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 70,
+              "2": 30
+            },
+            "patterns": [
+              {
+                "id": "18c-1",
+                "count": 1,
+                "weight": 55,
+                "enemies": [
+                  "map2_reservoir_mirage_wraith"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "18c-2",
+                "count": 1,
+                "weight": 25,
+                "enemies": [
+                  "map2_reservoir_varnaga"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "18c-3",
+                "count": 1,
+                "weight": 20,
+                "enemies": [
+                  "map2_reservoir_aquaguard"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "18c-4",
+                "count": 2,
+                "weight": 70,
+                "enemies": [
+                  "map2_reservoir_varnaga",
+                  "map2_reservoir_mirage_wraith"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "18c-5",
+                "count": 2,
+                "weight": 30,
+                "enemies": [
+                  "map2_reservoir_varnaga",
+                  "map2_reservoir_aquaguard"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "strong": [
+              "map2_reservoir_aquaguard",
+              "map2_reservoir_mirage_wraith"
+            ],
+            "lowSupport": [
+              "map2_reservoir_varnaga"
+            ]
+          }
+        }
+      ]
     },
     {
       "key": "11",
@@ -979,6 +1520,175 @@
             "sweep": true,
             "maxUses": 1,
             "element": "wind"
+          }
+        ]
+      }
+    }
+  },
+  "normalMonsters": {
+    "map2_reservoir_varnaga": {
+      "monster": {
+        "id": "map2_reservoir_varnaga",
+        "name": "ヴェルナガ",
+        "icon": "🐍",
+        "dungeon_rank": 4,
+        "types": "aquatic",
+        "weak": "thunder",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "base_exp": 64,
+        "base_ap": 10,
+        "attack_element": "water"
+      },
+      "stats": {
+        "monster_id": "map2_reservoir_varnaga",
+        "review": "map2-first-pass",
+        "level": 18,
+        "hp": 1350,
+        "mp": 18,
+        "str": 232,
+        "mag": 206,
+        "def": 55,
+        "res": 51,
+        "spd": 64
+      },
+      "skills": {
+        "level": 18,
+        "role": "水棲・単体攻撃",
+        "skills": [
+          {
+            "id": "map2_reservoir_varnaga_basic",
+            "name": "水蛇の牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map2_reservoir_varnaga_spell",
+            "name": "水牙",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 30,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "water"
+          }
+        ]
+      }
+    },
+    "map2_reservoir_aquaguard": {
+      "monster": {
+        "id": "map2_reservoir_aquaguard",
+        "name": "アクアガード",
+        "icon": "🗿",
+        "dungeon_rank": 4,
+        "types": "golem",
+        "weak": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "base_exp": 67,
+        "base_ap": 10
+      },
+      "stats": {
+        "monster_id": "map2_reservoir_aquaguard",
+        "review": "map2-first-pass",
+        "level": 19,
+        "hp": 1560,
+        "mp": 18,
+        "str": 254,
+        "mag": 175,
+        "def": 69,
+        "res": 47,
+        "spd": 48
+      },
+      "skills": {
+        "level": 19,
+        "role": "石兵・単体攻撃と防御",
+        "skills": [
+          {
+            "id": "map2_reservoir_aquaguard_basic",
+            "name": "石の大腕",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map2_reservoir_aquaguard_guard",
+            "name": "水門守の構え",
+            "kind": "buff",
+            "magic": false,
+            "mp": 2,
+            "weight": 20,
+            "cooldown": 3,
+            "stat": "def",
+            "rate": 0.25
+          }
+        ]
+      }
+    },
+    "map2_reservoir_mirage_wraith": {
+      "monster": {
+        "id": "map2_reservoir_mirage_wraith",
+        "name": "ミラージュレイス",
+        "icon": "👻",
+        "dungeon_rank": 4,
+        "types": "ghost",
+        "weak": "light",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "base_exp": 70,
+        "base_ap": 10,
+        "attack_element": "dark"
+      },
+      "stats": {
+        "monster_id": "map2_reservoir_mirage_wraith",
+        "review": "map2-first-pass",
+        "level": 20,
+        "hp": 1380,
+        "mp": 20,
+        "str": 206,
+        "mag": 267,
+        "def": 47,
+        "res": 75,
+        "spd": 68
+      },
+      "skills": {
+        "level": 20,
+        "role": "幽霊・単体魔法",
+        "skills": [
+          {
+            "id": "map2_reservoir_mirage_wraith_basic",
+            "name": "霧影の腕",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map2_reservoir_mirage_wraith_spell",
+            "name": "朧の灯",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 30,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "dark"
           }
         ]
       }

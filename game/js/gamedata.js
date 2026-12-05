@@ -1,5 +1,5 @@
 import { installEssenceData } from './essences.js?v=renown-only-1';
-import { installWorldData } from './world-journey.js?v=map2-entry-1';
+import { installWorldData } from './world-journey.js?v=map2-completion-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
 import { parseMonsterRewards } from './monster-rewards.js?v=fixed-monsters-1';
@@ -83,12 +83,12 @@ export function buildGameData(raw) {
       : {...m,base_exp:overrides[m.id].exp,base_ap:overrides[m.id].ap}), ...(raw.map1Monsters ?? [])],
     monsterStats: [...(raw.monsterStats ?? []), ...(raw.map1MonsterStats ?? [])] };
   }
-  if (raw.worldMap1 && raw.worldMap2?.bosses) {
-    const bosses = Object.values(raw.worldMap2.bosses);
-    raw = { ...raw, monsters: [...raw.monsters, ...bosses.map(boss => boss.monster)],
-      monsterStats: [...raw.monsterStats, ...bosses.map(boss => boss.stats)],
+  if (raw.worldMap1 && raw.worldMap2) {
+    const enemies = Object.values({ ...raw.worldMap2.bosses, ...raw.worldMap2.normalMonsters });
+    raw = { ...raw, monsters: [...raw.monsters, ...enemies.map(enemy => enemy.monster)],
+      monsterStats: [...raw.monsterStats, ...enemies.map(enemy => enemy.stats)],
       monsterSkills: { ...raw.monsterSkills, map1Monsters: { ...raw.monsterSkills?.map1Monsters,
-        ...Object.fromEntries(bosses.map(boss => [boss.monster.id, boss.skills])) } },
+        ...Object.fromEntries(enemies.map(enemy => [enemy.monster.id, enemy.skills])) } },
     };
   }
   raw = structuredClone(raw); // 通貨換算で呼出元のCSV/JSONを変更しない。
