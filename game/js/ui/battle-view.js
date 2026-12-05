@@ -1,5 +1,5 @@
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt } from './enemy-sprite.js?v=region1-sprites-4';
+import { battleEnemyArt } from './enemy-sprite.js?v=region1-sprites-9';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=total-test-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=total-test-1';
