@@ -51,7 +51,7 @@ test('季節限定レアは1個で製作、通常素材のまとめ変換でも�
  for(const r of early)for(const {id,count} of parseAmounts(r.materials)){const m=data.materials.get(id);if(m.kind==='season_rare')assert.equal(count,1,r.id);if(m.kind!=='essence')g.storage.materials[id]=Math.max(g.storage.materials[id]??0,count);}
  const before={...g.storage.materials};
  for(const id of ['goblin_mat','fire_lizard_mat','pollen_bug_mat'])g.storage.materials[id]=5;
- convertMaterials(data,g,{keepRequired:false});
+ convertMaterials(data,g);
  for(const [id,n] of Object.entries(before))assert.equal(g.storage.materials[id],n,id);
  assert.equal(g.storage.materials.essence_fire_1,1);
  assert.ok(!early.find(r=>r.id==='cr1_dagger').materials.includes('essence_'));

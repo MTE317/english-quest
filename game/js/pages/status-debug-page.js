@@ -1,4 +1,4 @@
-import { loadGameData } from '../gamedata.js?v=guild-points-1';
+import { loadGameData } from '../gamedata.js?v=renown-only-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';

@@ -1,7 +1,7 @@
 # English Quest — Claude Code 向けの決まりごと
 
 英単語とフレーズを覚えるためのファンタジーRPG。4択の英語の問題に答えると、パーティが行動する。
-仕様の入口は `docs/specs/README.md`。冒険者ランク・昇級・施設解放の設計正本は `docs/specs/rank-promotion.md`（E〜S表・施設投資・英語試験は実装済み。職業解放条件等は未実装）。`docs/game-overview.md` は旧時点の履歴資料。現行の実装値・データ形式は `game/js/` と `data/` を確認する。
+仕様の入口は `docs/specs/README.md`。冒険者ランク・昇級・施設解放の設計正本は `docs/specs/rank-promotion.md`（E〜Sは名声のみで自動昇格。試験・素材納品は廃止。施設投資・基本44職の解放は実装済み、伝説6職の通常解放条件は未定）。`docs/game-overview.md` は旧時点の履歴資料。現行の実装値・データ形式は `game/js/` と `data/` を確認する。
 
 職業・技能の現行マスターは `docs/jobs-baseline-v2.md`、`docs/basic-jobs-skills-v2.md`、`docs/jobs-master-implementation.md`。追加1〜3職は `docs/additional-jobs-01-03-implementation.md`、追加4〜6職は `docs/additional-jobs-04-06-implementation.md`、追加7〜9職は `docs/additional-jobs-07-09-implementation.md` を参照する。
 競合する旧職・旧技能はこのマスターへ置き換える。基本8職と追加1〜18職は初期から利用可能。残る追加18職・伝説6職は個別技能の実装前に転職させない。
@@ -48,4 +48,4 @@
 4. 戦闘（1人ずつ行動を選ぶ → 問題 → 正解なら行動）
 5. ダンジョン（階層・帰還ポイント・全滅で入る前に戻る）
 6. 町（ギルド・鍛錬・資料室で予習・神殿・宿屋・店・工房）
-7. ルーンストーン（持ち込み・任意の確認テスト・学習履歴）と昇格試験
+7. ルーンストーン（持ち込み・任意の確認テスト・学習履歴）と名声による自動昇格

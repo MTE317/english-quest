@@ -1,15 +1,12 @@
-// 英語学習は訓練場（単語・瞬間英作文・チャンク）と試験の間へ集約する。
-import { loadGameData } from '../gamedata.js?v=guild-points-1';
+// 英語学習は訓練場（単語・瞬間英作文・チャンク・復習）へ集約する。
+import { loadGameData } from '../gamedata.js?v=renown-only-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, now } from '../storage.js?v=total-test-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { normalizeGame } from '../game-state.js?v=guild-points-1';
-import { nextRankStatus, checkRankUp, promotionMaterialStatus, offerPromotionMaterials } from '../town.js?v=auto-rank-up-1';
-import { EXAM_RULES, promotionProgress, promotionExamState } from '../promotion.js?v=total-test-1';
-import { runDualPromotionExam } from '../ui/learning-exams.js?v=total-test-1';
-import { learningStatistics } from '../learning-stats.js?v=total-test-1';
+import { learningStatistics } from '../learning-stats.js?v=renown-only-1';
 import { TRAINING_COUNTS, trainingChunksForSet, trainingWordsForSet,
   trainingPhrasesForSet, resolveTrainingMode } from '../training.js?v=playtest-bag-equip-1';
 import { runTrainingSession } from '../ui/training-runner.js?v=playtest-bag-equip-1';
@@ -25,9 +22,7 @@ session.installAutoSave(window);
 setSceneMusic('facility');
 
 let data; let catalog; let store; let scheduler; let chantConfig;
-const TABS = [['training', '訓練場'], ['exam', '試験の間']];
 const query = new URLSearchParams(location.search);
-let tab = query.get('tab') === 'exam' ? 'exam' : 'training';
 const initialMode = query.get('mode');
 const state = {
   mode: ['phrases', 'chunks'].includes(initialMode) ? 'phrases'
@@ -38,20 +33,6 @@ const state = {
   reviewType: 'both', reviewScope: 'due', count: 10, stoneId: 'enhancement_stone_1',
 };
 let message = '';
-
-function menu() {
-  return el('div', { class: 'tabs study-tabs', role: 'group', 'aria-label': '英語学習' },
-    TABS.map(([id, label]) => el('button', {
-      class: tab === id ? 'on' : '', 'aria-pressed': String(tab === id),
-      onclick: () => {
-        tab = id;
-        const url = new URL(location.href); url.searchParams.set('tab', id);
-        history.replaceState(null, '', url);
-        message = '';
-        draw();
-      },
-    }, label)));
-}
 
 // モードの選択肢と教材の階層を分け、操作中に不要な選択欄を表示しない。
 const MODES = [
@@ -271,69 +252,9 @@ function startTraining() {
           '）。6人合計 XP +' + result.xp + ' / AP +' + result.ap + '。端数は次回へ繰り越します。' +
           (result.materials ? ` ${result.materials.stoneName}を${result.materials.stones}個・エンチャント粉を${result.materials.powder}個獲得。` : '')
         : 'この条件では出題可能な項目がありません。教材や学習モードを変更してください。';
-      tab = 'training'; draw();
+      draw();
     },
   });
-}
-
-function exam() {
-  const g = session.game;
-  const status = nextRankStatus(data, g);
-  const next = status?.next;
-  if (!next) return [el('p', {}, '最高ランクに到達しました。')];
-  const material = promotionMaterialStatus(data, g, next);
-  const progress = next.needsExam ? promotionProgress(catalog, store, g, next.id) : null;
-  const result = next.needsExam ? promotionExamState(store, next.id) : null;
-  const rule = EXAM_RULES[next.id];
-  const ready = next.needsExam && !session.readOnly && !g.examsPassed?.includes(next.id) &&
-    g.rankPoints >= next.pointsRequired && material.ready && progress.wordMet && progress.phraseMet;
-  return [el('div', { class: 'panel' },
-    el('h3', {}, '現在の冒険者ランク：' + g.rank),
-    el('p', {}, '次のランク：' + next.id + '・' + next.title),
-    el('p', {}, '累積名声ポイント：' + (g.rankPoints ?? 0) + ' / ' + next.pointsRequired),
-    el('p', {}, '施設投資上限：Lv' + next.facilityCap),
-    material.offered ? el('p', {}, '昇級素材：納品済み') : material.needs.length
-      ? material.needs.map(row => el('p', {},
-        '必要素材：' + row.name + ' ' + row.have + '/' + row.count + (session.game.worldJourney ? '（野盗の出るダンジョン）' : '（崩れた砦）')))
-      : next.materialStar && next.needsExam ? el('p', {}, '必要素材：★' + next.materialStar + 'のモンスター素材1個（種類は仮）') : null,
-    progress ? el('p', {}, '学習履歴：単語 ' + progress.words + '/30件・英作文 ' + progress.phrases + '/15件') : null,
-    rule ? el('p', {}, '試験：単語30問＋英作文15問・各' + Math.round(rule.passRate * 100) + '%以上で合格') : null,
-    rule ? el('p', { class: 'small muted' }, rule.wordPool
-      ? '最近学んだ単語60件・英作文30件から抽選。候補が少ない場合は学習履歴全体を使用します。'
-      : '学習履歴全体から抽選します。') : null,
-    result ? el('p', {}, '合格記録：単語 ' + (result.wordPassed ? '合格' : '未合格') +
-      '・英作文 ' + (result.phrasePassed ? '合格' : '未合格')) : null,
-    status.needs.length ? el('p', { class: 'muted small' }, '未達成：' + status.needs.join('・')) : null,
-    next.needsExam ? el('button', { class: 'primary', disabled: !ready,
-      onclick: () => startPromotion(next.id) },
-      material.offered ? '昇級試験に再挑戦' : '素材を納品して昇級試験を受ける') : null),
-  ];
-}
-
-function startPromotion(rankId) {
-  const status = nextRankStatus(data, session.game);
-  const progress = promotionProgress(catalog, store, session.game, rankId);
-  if (status?.next.id !== rankId || !progress.wordMet || !progress.phraseMet ||
-      session.game.rankPoints < status.next.pointsRequired ||
-      !promotionMaterialStatus(data, session.game, status.next).ready) {
-    message = '受験条件を確認してください。'; draw(); return;
-  }
-  try {
-    session.update(game => offerPromotionMaterials(data, game, rankId));
-    runDualPromotionExam({ view, catalog, store, session, scheduler, chantConfig, rankId,
-      onFinish: ({ complete }) => {
-        if (complete) {
-          const updates = [];
-          session.update(game => {
-            if (!game.examsPassed.includes(rankId)) game.examsPassed.push(rankId);
-            updates.push(...checkRankUp(data, game));
-          });
-          message = updates.length ? updates.join(' ') : '両部門の試験に合格しました。';
-        } else message = '未合格の部門を復習して再挑戦しましょう。合格済みの部門は保持されます。';
-        tab = 'exam'; draw();
-      },
-    });
-  } catch (error) { message = error.message; draw(); }
 }
 
 function draw() {
@@ -347,10 +268,10 @@ function draw() {
       el('a', { class: 'btn primary', href: 'dungeon.html' }, '遠征を続ける'));
     return;
   }
-  render(view, menu(), message ? el('p', { class: 'panel small', role: 'status' }, message) : null,
+  render(view, message ? el('p', { class: 'panel small', role: 'status' }, message) : null,
     el('section', { class: 'study-room' },
-      el('h2', { class: 'chapter-title' }, tab === 'exam' ? '試験の間' : '訓練場'),
-      tab === 'exam' ? exam() : training()));
+      el('h2', { class: 'chapter-title' }, '訓練場'),
+      training()));
 }
 
 (async () => {

@@ -7,7 +7,7 @@ import {allowedDungeons,startRun,startNextBattle,afterBattle,returnToTown,resolv
 import {makeEncounter,monsterPool} from '../js/encounter.js';
 import {battleRewards} from '../js/battle.js';
 import {buildWorldMap,meetsDiscoveryRule} from '../js/world-map.js';
-import {promotionMaterialStatus,checkRankUp,fillBoard} from '../js/town.js';
+import {checkRankUp,fillBoard} from '../js/town.js';
 const data=realGameData(),id='howling_canyon';
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const enter=()=>{const g=fresh();g.cleared.ruined_fort=1;const s=new GameSession({storage:new MemoryStorage()});s.startNew(g);startRun(data,s,{dungeonId:id,stoneId:'00',quizState:{asked:0},seed:12});return s;};
@@ -31,11 +31,11 @@ test('峡谷旧3階/5階・帰還ポイント・旧報酬を保持',()=>{
  while(s.run.state==='loot')resolveLoot(data,s,null);s.run.state='return_point';s.game.items={};s.run.backpack.materials.harpy_mat=2;s.save();const resumed=new GameSession({storage:s.store.storage});normalizeGame(data,resumed.game,resumed.run);returnToTown(data,resumed);assert.ok(resumed.game.storage.materials.harpy_mat>=2);
  assert.equal(runRoute(data,{dungeonId:id,battleIndex:0}).length,5);assert.deepEqual(runRoute(data,{dungeonId:id,layoutVersion:2,introRouteVersion:1}).map(r=>r.enemyLevel),[15,17,19]);
 });
-test('峡谷24種の素材/報酬、対象外報酬維持、D+は試験がないので素材なしで上がる',()=>{
+test('峡谷24種の素材/報酬、対象外報酬維持、D+は名声だけで上がる',()=>{
  const ids=new Set(['storm_eagle','bounty_03_1']);for(const season of ['spring','summer','autumn','winter'])for(const m of monsterPool(data,id,season))ids.add(m.id);
  assert.equal(ids.size,24);for(const mid of ids){const m=data.monsters.get(mid);assert.ok(m.baseExp>0&&m.baseAp>0);assert.equal(data.materials.get(m.materialCommon).rank,3);}
  const s=enter();startNextBattle(data,s);assert.deepEqual(battleRewards(data,s.game,s.run.battle,{dungeonId:'unpublished'}),battleRewards(data,s.game,s.run.battle));
- const g=fresh();g.cleared.ruined_fort=1;g.rank='D';g.rankPoints=3500;const rank=data.ranks.find(r=>r.id==='D+');assert.equal(rank.needsExam,false);g.storage.materials.harpy_mat=1;assert.equal(promotionMaterialStatus(data,g,rank).ready,true);assert.equal(g.rank,'D');checkRankUp(data,g);assert.equal(g.rank,'D+');assert.equal(g.storage.materials.harpy_mat,1);checkRankUp(data,g);assert.equal(g.rank,'D+');
+ const g=fresh();g.cleared.ruined_fort=1;g.rank='D';g.rankPoints=3500;const rank=data.ranks.find(r=>r.id==='D+');g.storage.materials.harpy_mat=1;assert.equal(g.rank,'D');checkRankUp(data,g);assert.equal(g.rank,'D+');assert.equal(g.storage.materials.harpy_mat,1);checkRankUp(data,g);assert.equal(g.rank,'D+');
 });
 
 test('峡谷の掲示候補は発見後だけ現れ、ボスEXPは二重5倍しない',()=>{

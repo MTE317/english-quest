@@ -125,7 +125,7 @@ test('調合レシピの素材条件は全件読め、属性と状態異常の�
   assert.equal(matchesNeed(data, 'slime_mat', poison), false);
 });
 
-test('ランク：ポイントがたまると「＋」に上がる。本ランクは踏破と昇格試験がいる', () => {
+test('ランク：旧依頼報告後も名声だけで昇格し、Dの追加条件はない', () => {
   const g = fresh();
   g.rankPoints = 190;
   g.storage.materials.slime_mat = 1;
@@ -135,7 +135,7 @@ test('ランク：ポイントがたまると「＋」に上がる。本ラン�
   g.rankPoints = 1200;
   const st = nextRankStatus(data, g);
   assert.equal(st.next.id, 'D');
-  assert.ok(st.needs.some((n) => n.includes("素材")) && st.needs.some((n) => n.includes("試験")));
+  assert.deepEqual(st.needs, []);
 });
 
 test('宿屋：HP・MP が全回復。良い部屋は最大HPが増える（倒れた人は起きない）', () => {

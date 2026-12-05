@@ -6,8 +6,6 @@ import { Scheduler } from '../js/srs.js';
 import { recordChant } from '../js/chant.js';
 import { makeTrainingPicker, trainingChunksForSet, applyTrainingAnswer, shouldShowChunkHint, resolveTrainingMode } from '../js/training.js';
 import { learningStatistics } from '../js/learning-stats.js';
-import { promotionProgress, promotionExamState, makePromotionExam,
-  recordPromotionPart, scorePhraseGrades } from '../js/promotion.js';
 import { arenaReviewWords } from '../js/study.js';
 import { realGameData, realLearningCatalog, realLexicon, MemoryStorage, readJson, seededRng, T0, DAY } from './helpers.js';
 
@@ -248,30 +246,6 @@ test('単語と英作文の習得履歴は、忘れても累積達成として�
   assert.equal(stats.words.masteredNow, 0);
   assert.equal(stats.phrases.masteredEver, 1);
   assert.equal(stats.days.length >= 3, true);
-});
-
-test('昇格には単語・英作文両方の習得実績が必要。二分野合格を別々に保存する', () => {
-  const store = new LearningStore(new MemoryStorage());
-  const game = fresh();
-  const record = learnedRec();
-  for (const word of catalog.words.slice(0, 30)) store.set(word.id, record);
-  game.chants = {
-    records: Object.fromEntries(catalog.phrases.slice(0, 15).map((p) => [p.id, record])),
-    masteredIds: catalog.phrases.slice(0, 15).map((p) => p.id),
-  };
-  const progress = promotionProgress(catalog, store, game, 'D');
-  assert.equal(progress.wordMet, true);
-  assert.equal(progress.phraseMet, true);
-  const plan = makePromotionExam(catalog, store, game, 'D', seededRng(7));
-  assert.equal(plan.words.length, 30);
-  assert.equal(plan.phrases.length, 15);
-  assert.equal(new Set(plan.words.map((x) => x.id)).size, plan.words.length);
-  assert.equal(recordPromotionPart(store, 'D', 'word', 24, 30, d0).complete, false);
-  assert.equal(promotionExamState(store, 'D').wordPassed, true);
-  assert.equal(recordPromotionPart(store, 'D', 'phrase', 11.5, 15, d0).complete, false);
-  assert.equal(recordPromotionPart(store, 'D', 'phrase', 12, 15, d0 + 1).complete, true);
-  assert.equal(promotionExamState(new LearningStore(store.storage), 'D').phrasePassed, true);
-  assert.equal(scorePhraseGrades(['o', 't', 'x']), 1.5);
 });
 
 test('英語学習統計は重複を除いたカテゴリー別の習得を表示できる', () => {
