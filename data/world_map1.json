@@ -377,21 +377,27 @@
       "id": "map1_valley",
       "name": "獣群の谷",
       "source": "misty_marsh",
-      "rank": 2,
+      "rank": 3,
       "level": 5,
       "x": 4,
       "y": 2,
-      "battles": 5,
+      "battles": 8,
       "sections": [
         {
-          "battles": 2,
+          "battles": 3,
           "pool": [
             "map1_valley_frog",
-            "map1_valley_wisp"
+            "map1_valley_wisp",
+            "map1_valley_burrower",
+            "map1_valley_needlewing",
+            "map1_valley_mossstag"
           ],
           "weights": {
-            "map1_valley_frog": 65,
-            "map1_valley_wisp": 35
+            "map1_valley_frog": 30,
+            "map1_valley_wisp": 18,
+            "map1_valley_burrower": 22,
+            "map1_valley_needlewing": 20,
+            "map1_valley_mossstag": 10
           },
           "counts": [
             2,
@@ -403,16 +409,54 @@
           "pool": [
             "map1_valley_frog",
             "map1_valley_wisp",
+            "map1_valley_weaver",
+            "map1_valley_hornbeetle",
+            "map1_valley_mossstag",
+            "map1_valley_greymane",
             "map1_valley_hawk"
           ],
           "weights": {
-            "map1_valley_frog": 60,
-            "map1_valley_wisp": 32,
-            "map1_valley_hawk": 8
+            "map1_valley_frog": 22,
+            "map1_valley_wisp": 19,
+            "map1_valley_weaver": 17,
+            "map1_valley_hornbeetle": 17,
+            "map1_valley_mossstag": 10,
+            "map1_valley_greymane": 9,
+            "map1_valley_hawk": 6
           },
           "counts": [
             2,
             4
+          ],
+          "maxCountLevel": 6
+        },
+        {
+          "battles": 2,
+          "pool": [
+            "map1_valley_wisp",
+            "map1_valley_weaver",
+            "map1_valley_hornbeetle",
+            "map1_valley_mossstag",
+            "map1_valley_greymane",
+            "map1_valley_rockscorpion",
+            "map1_valley_hawk",
+            "map1_valley_ridgecat",
+            "map1_valley_ironboar"
+          ],
+          "weights": {
+            "map1_valley_wisp": 17,
+            "map1_valley_weaver": 18,
+            "map1_valley_hornbeetle": 15,
+            "map1_valley_mossstag": 10,
+            "map1_valley_greymane": 12,
+            "map1_valley_rockscorpion": 10,
+            "map1_valley_hawk": 8,
+            "map1_valley_ridgecat": 6,
+            "map1_valley_ironboar": 4
+          },
+          "counts": [
+            3,
+            5
           ],
           "maxCountLevel": 6
         }
@@ -422,7 +466,8 @@
           "direction": "left",
           "to": "map_stone_3"
         }
-      ]
+      ],
+      "advice": "育成後向け。群れとの8連戦になるので、回復と装備を整えてから挑もう。"
     },
     {
       "key": "15",

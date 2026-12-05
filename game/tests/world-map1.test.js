@@ -186,3 +186,24 @@ test('見送って発見した道は、別の地点で全滅しても記録さ�
   assert.ok(s.game.worldJourney.seen.includes('13'));
   assert.ok(!worldEntries(data,s.game).some(n=>n.key==='13'));
 });
+
+test('育成後の谷は★3・8戦、12種の固定敵を3区間で入れ替える。8戦目の後にだけMAP3へ', () => {
+  const valley=worldNode(data,'14');
+  assert.equal(worldDestinationInfo(data,valley),'★3・敵Lv5〜9・8戦・ボスなし');
+  assert.equal(valley.pool.length,12);
+  assert.deepEqual(valley.sections.map(({battles,counts})=>[battles,counts]), [[3,[2,3]],[3,[2,4]],[2,[3,5]]]);
+  for (const id of valley.pool) {
+    const m = data.monsters.get(id);
+    assert.ok(m.dungeons.includes(valley.id));
+    assert.ok(data.materials.has(m.materialCommon) && data.materials.has(m.materialRare));
+    assert.ok(m.types.every(type=>data.monsterTypes.has(type)));
+  }
+  const { session:s }=fixture();
+  start(s);clear(s);step(s,'right');clear(s);step(s,'forward');
+  for (let i=1;i<=7;i++) {
+    win(s);
+    assert.throws(()=>survey(s,'left'),/出口を選べません/);
+  }
+  win(s);
+  assert.equal(step(s,'left').stoneId,'map_stone_3');
+});

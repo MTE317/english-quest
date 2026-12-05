@@ -8,7 +8,7 @@ import { learnSkill, equipSkill, learnBlock, equipBlock } from '../../js/growth.
 import { GameSession } from '../../js/save.js';
 import { startRun, startNextBattle, afterBattle, surveyWorldExit, chooseWorldExit, returnToTown } from '../../js/dungeon.js';
 import { nextTurn, prepareQuizAction, setPending, resolvePending } from '../../js/battle.js';
-import { maxHp, equipFromStorage } from '../../js/character.js';
+import { maxHp, maxMp, equipFromStorage } from '../../js/character.js';
 import { worldNode } from '../../js/world-journey.js';
 import { MemoryStorage } from '../../tests/helpers.js';
 
@@ -63,12 +63,23 @@ function investAp(member) {
 }
 
 
-function simulate(steps, accuracy, season, seed) {
+function simulate(steps, accuracy, season, seed, fixtureLevel = null) {
   const {game} = preparedNewGame();
+  if (fixtureLevel !== null) {
+    // 戦力差だけを見る人工条件。育成経路や所要時間の測定ではない。
+    game.worldJourney.visited.push('14');
+    for (const member of game.party) {
+      member.lv = fixtureLevel;
+      member.ap += 200;
+      investAp(member);
+      member.hp = maxHp(data,member);
+      member.mp = maxMp(data,member);
+    }
+  }
   game.day = 1 + data.seasons.indexOf(season) * (data.balance.calendar?.days_per_month ?? 30);
   const session = new GameSession({storage:new MemoryStorage()});
   session.startNew(game);
-  startRun(data,session,{dungeonId:worldNode(data,'01').id,stoneId:'00',quizState:{asked:0},seed});
+  startRun(data,session,{dungeonId:worldNode(data,steps[0][0]).id,stoneId:'00',quizState:{asked:0},seed});
   let questions = 0;
   const answer = rngFor(seed ^ 0x5f3759df);
   for (const [key,direction] of steps) {
@@ -105,8 +116,10 @@ function median(xs) {
   const middle = Math.floor(xs.length/2);
   return Math.round((xs.length%2 ? xs[middle] : (xs[middle-1]+xs[middle])/2)*100)/100;
 }
-const out=[];
-for (const [route,steps] of Object.entries(routes)) for (const accuracy of [.65,.8,.95]) {
+const out=[], trained=[];
+const valleyOnly = process.env.EQ_VALLEY_ONLY === '1';
+
+for (const [route,steps] of Object.entries(routes).filter(([route])=>!valleyOnly || route==='MAP3 獣群の谷')) for (const accuracy of [.65,.8,.95]) {
   const runs=[];
   for (const season of data.seasons) for (let i=0;i<N;i++) runs.push(simulate(steps,accuracy,season,172903+i*7919));
   const wins = runs.filter(r=>r.won);
@@ -114,5 +127,14 @@ for (const [route,steps] of Object.entries(routes)) for (const accuracy of [.65,
     .map(key=>[key,runs.filter(r=>!r.won&&`${r.key}:${r.floor}`===key).length]));
   out.push({route,accuracy,runs:runs.length,wins:wins.length,questions:median(wins.map(r=>r.questions)),hp:median(wins.map(r=>r.hp)),failures});
 }
-writeFileSync(process.env.EQ_RESULT ?? new URL('./results.json',import.meta.url),JSON.stringify({fingerprint,samplesPerSeason:N,results:out},null,2)+'\n');
+for (const level of [8,12,16]) {
+  const runs=[];
+  for (const season of data.seasons) for (let i=0;i<N;i++) {
+    runs.push(simulate([['14','left']],.8,season,172903+i*7919,level));
+  }
+  const wins=runs.filter(r=>r.won);
+  trained.push({level,accuracy:.8,runs:runs.length,wins:wins.length,questions:median(wins.map(r=>r.questions)),hp:median(wins.map(r=>r.hp))});
+}
+writeFileSync(process.env.EQ_RESULT ?? new URL('./results.json',import.meta.url),JSON.stringify({fingerprint,samplesPerSeason:N,results:out,trainedValley:trained},null,2)+'\n');
 console.table(out);
+console.table(trained);

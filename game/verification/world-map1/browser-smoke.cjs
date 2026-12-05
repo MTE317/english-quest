@@ -93,8 +93,27 @@ const key = 'englishQuest.save.v2';
     return {materials:game.storage.materials.slime_mat,record:game.worldJourney.exits.includes('08:left'),run};
    },key);
    assert.deepEqual(stored,{materials:5,record:true,run:null});
+   // 13の踏破を再現し、谷の★・8戦・見送りを実UIで確認。
+   const valleyFixture = await page.evaluate(async key => {
+    const [{loadGameData},{GameSession},{startRun}] = await Promise.all([
+     import('/game/js/gamedata.js?v=world-map1-1'),
+     import('/game/js/save.js?v=battle-checkpoints-1'),
+     import('/game/js/dungeon.js?v=world-map1-1'),
+    ]);
+    const data=await loadGameData(), session=new GameSession();
+    session.update(game=>game.worldJourney.visited.push('13'));
+    startRun(data,session,{dungeonId:'map1_field',stoneId:'00',quizState:{asked:0},seed:87122});
+    session.updateRun(run=>{run.state='cleared';run.cleared=true;run.floor=4;});
+    return localStorage.getItem(key);
+   },key);
+   await reloadWithFixture(valleyFixture,'valley-fixture');
+   await btn(/直進.*未調査/).tap();
+   await preview.getByText('★3・敵Lv5〜9・8戦・ボスなし').waitFor();
+   await preview.getByText(/育成後向け/).waitFor();
+   await btn('見送る').tap();
+   assert.equal(await page.evaluate(k=>JSON.parse(localStorage.getItem(k)).game.worldJourney.visited.includes('14'),key),false);
    assert.deepEqual(errors,[]);
-   console.log(JSON.stringify({width,passed:true,casualStart:true,previewReload:true,stoneReload:true,returnAndSettlement:true,pageErrors:errors}));
+   console.log(JSON.stringify({width,passed:true,casualStart:true,previewReload:true,stoneReload:true,returnAndSettlement:true,valleyPreview:true,pageErrors:errors}));
   } finally { await browser.close(); }
  }
 })().catch(e=>{console.error(e);process.exitCode=1});

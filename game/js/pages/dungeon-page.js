@@ -221,6 +221,7 @@ function showJourneyDeparture(message) {
       onDungeon: id => { state.dungeonId = id; showJourneyDeparture(); } }),
     node ? el('div', { class: 'panel departure-plan' }, el('h3', {}, node.name),
       data.worldRoutes.layout ? el('p', {}, worldDestinationInfo(data, node)) : null,
+      node.advice ? el('p', { class: 'muted small' }, node.advice) : null,
       el('label', {}, '学習する教材', lessonSelect), ...incenseFields, lureField, departure) : null,
     el('details', { class: 'panel' }, el('summary', {}, '仲間の状態'), partyPanel()),
     new URLSearchParams(location.search).has('debug') ? debugTools() : null);
@@ -259,6 +260,7 @@ function map1ExitChoices(routes, run) {
     el('h3', {}, `${selected.label}：${label(selected)}`),
     selected.target.key ? el('p', {}, worldDestinationInfo(data, selected.target))
       : el('p', {}, 'ワールドストーンに到着すると、この地域を発見します。戦闘は始まりません。'),
+    selected.target.advice ? el('p', { class: 'muted small' }, selected.target.advice) : null,
     el('div', { class: 'journey-utilities' },
       el('button', { type: 'button', class: 'primary', onclick: () => act(selected, true) }, '進む'),
       el('button', { type: 'button', onclick: () => {
