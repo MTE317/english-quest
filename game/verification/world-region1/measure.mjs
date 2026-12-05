@@ -72,28 +72,46 @@ function investAp(member) {
   }
 }
 
+function readiness(game) {
+  return {
+    gold: game.gold,
+    able: game.party.filter(member => partyCanAct({party:[member]})).length,
+    hp: round(partyRatio(game,'hp')),
+    mp: round(partyRatio(game,'mp')),
+    items: itemCounts(game),
+  };
+}
+
 function restInTown(game, spent) {
   const entryGold = game.gold;
+  const costs = { revival:0, cure:0, inn:0, items:0 };
+  const pay = (category, action) => {
+    const before = game.gold;
+    const result = action();
+    costs[category] += before - game.gold;
+    return result;
+  };
   for (const [i, member] of game.party.entries()) {
-    if (member.hp <= 0 && game.gold >= reviveCost(data,member)) revive(data,game,i);
+    if (member.hp <= 0 && game.gold >= reviveCost(data,member)) pay('revival', () => revive(data,game,i));
     const cureCost = data.balance.temple?.cure_gold
       ?? data.economy.get(Math.max(1,...Object.keys(game.cleared ?? {}).map(id=>data.dungeons.get(id)?.rank ?? 1))).curse_cure;
-    if (member.persist?.length && game.gold >= cureCost) cureAtTemple(data,game,member);
+    if (member.persist?.length && game.gold >= cureCost) pay('cure', () => cureAtTemple(data,game,member));
     investAp(member);
     equipRecommended(data,game,member);
   }
   const innCost = data.economy.get(feeTier(data,game)).inn_cheap;
-  if (game.gold >= innCost) stayInn(data,game,false);
+  if (game.gold >= innCost) pay('inn', () => stayInn(data,game,false));
   for (const [id, target] of Object.entries(restock)) {
     const price = itemShopStock(data,game).find(x=>x.item.id===id)?.price;
     const count = price > 0 ? Math.min(Math.floor(game.gold/price),target-(game.items[id] ?? 0)) : 0;
     if (count > 0) {
-      const bought = buyItem(data,game,id,count);
+      const bought = pay('items', () => buyItem(data,game,id,count));
       spent.restocked[id] = (spent.restocked[id] ?? 0)+bought;
     }
   }
   spent.gold += entryGold-game.gold;
   spent.visits++;
+  return costs;
 }
 
 function simulate(route, season, accuracy, seed) {
@@ -111,6 +129,7 @@ function simulate(route, season, accuracy, seed) {
   let reloaded = false;
   let prepared = false;
   let attemptedRetry = false;
+  let retry = null;
   const town = { gold:0,visits:0,restocked:{} };
   const steps = route.steps;
   for (let index=0; index<steps.length; index++) {
@@ -148,8 +167,13 @@ function simulate(route, season, accuracy, seed) {
     if (!won) {
       if (mode === 'retry' && !attemptedRetry && index===steps.length-1 && !session.run) {
         attemptedRetry = true;
-        restInTown(session.game,town);
-        if (!partyCanAct(session.game) || !worldEntries(data,session.game).some(n=>n.id===node.id)) break;
+        const before = readiness(session.game);
+        const costs = restInTown(session.game,town);
+        const after = readiness(session.game);
+        const canEnter = worldEntries(data,session.game).some(n=>n.id===node.id);
+        retry = { before, costs, after, lossFight:fights, started:after.able > 0 && canEnter,
+          blocked: after.able === 0 ? 'no-member-able' : canEnter ? null : 'entrance-unavailable' };
+        if (!retry.started) break;
         startRun(data,session,{ dungeonId:node.id,stoneId:'00',quizState:{asked:0},seed:seed^0x08b62e58 });
         index--;
         continue;
@@ -181,7 +205,7 @@ function simulate(route, season, accuracy, seed) {
   if (cleared) returnToTown(data,session);
   const endItems = itemCounts(session.game);
   return { route:route.id, season, accuracy, seed, cleared, reloaded, stages,
-    endDay:session.game.day, goldDelta:session.game.gold-game.gold,town,attemptedRetry,
+    endDay:session.game.day, goldDelta:session.game.gold-game.gold,town,attemptedRetry,retry,
     consumed:Object.fromEntries(itemIds.map(id=>[id,startItems[id]+(town.restocked[id] ?? 0)-endItems[id]])),
     levels:session.game.party.map(m=>m.lv) };
 }
@@ -198,9 +222,31 @@ const median = values => {
 const sum = (arr,key) => arr.reduce((acc,x)=>acc+x[key],0);
 const byRoute = [];
 const byStage = [];
+const byRetry = [];
 for (const route of cases) for (const accuracy of accuracies) {
   const r = runs.filter(r=>r.route===route.id && r.accuracy===accuracy);
   const wins = r.filter(r=>r.cleared);
+  if (mode === 'retry') {
+    const attempted = r.filter(x=>x.retry);
+    const started = attempted.filter(x=>x.retry.started);
+    const blocked = attempted.filter(x=>!x.retry.started);
+    byRetry.push({ route:route.id, accuracy, eligible:attempted.length, started:started.length,
+      won:started.filter(x=>x.cleared).length,
+      blocked:Object.fromEntries(['no-member-able','entrance-unavailable'].map(k=>[k,blocked.filter(x=>x.retry.blocked===k).length])),
+      medianFirstLossFight:median(attempted.map(x=>x.retry.lossFight)),
+      medianGoldBefore:median(attempted.map(x=>x.retry.before.gold)),
+      medianGoldAfter:median(attempted.map(x=>x.retry.after.gold)),
+      medianRevival:median(attempted.map(x=>x.retry.costs.revival)),
+      medianCure:median(attempted.map(x=>x.retry.costs.cure)),
+      medianInn:median(attempted.map(x=>x.retry.costs.inn)),
+      medianItems:median(attempted.map(x=>x.retry.costs.items)),
+      restoredAll:attempted.filter(x=>x.retry.after.able===6).length,
+      medianAbleOnRetry:median(started.map(x=>x.retry.after.able)),
+      medianHpOnRetry:median(started.map(x=>x.retry.after.hp)),
+      medianMpOnRetry:median(started.map(x=>x.retry.after.mp)),
+      medianRetryLossFight:median(started.filter(x=>!x.cleared).map(x=>x.stages.at(-1).fights)),
+    });
+  }
   byRoute.push({ route:route.id,accuracy,runs:r.length,clears:wins.length,
     wipes:r.filter(x=>x.stages.some(s=>s.wiped)).length,
     medianWinTownCost:median(wins.map(x=>x.town.gold)),
@@ -221,8 +267,12 @@ for (const route of cases) for (const accuracy of accuracies) {
 const fixture = preparedNewGame();
 const meta = { mode, fingerprint, sourceUnchanged:sourceFingerprint()===fingerprint, count, accuracies, firstSeed, seedStep,
   fixture:{goldAfterPreparation:fixture.game.gold, items:itemCounts(fixture.game), purchases:fixture.purchases,
-    party:fixture.game.party.map(m=>({job:m.job,skills:m.learned,equipment:Object.fromEntries(Object.entries(m.equip).filter(([,g])=>g).map(([slot,g])=>[slot,g.id]))}))}, byRoute, byStage, totalRuns:runs.length,
+    party:fixture.game.party.map(m=>({job:m.job,skills:m.learned,equipment:Object.fromEntries(Object.entries(m.equip).filter(([,g])=>g).map(([slot,g])=>[slot,g.id]))}))}, byRoute, byStage, ...(mode === 'retry' ? { byRetry } : {}), totalRuns:runs.length,
   reloaded:runs.filter(r=>r.reloaded).length };
+const report = process.env.EQ_RETRY_SUMMARY === '1' && mode === 'retry'
+  ? Object.fromEntries(['mode','fingerprint','sourceUnchanged','count','accuracies','firstSeed','seedStep',
+    'totalRuns','reloaded','byRetry'].map(k => [k,meta[k]]))
+  : meta;
 const output = new URL(process.env.EQ_RESULT ?? (mode==='direct' ? './results-direct-after.json' : `./results-${mode}.json`),import.meta.url);
-writeFileSync(output, JSON.stringify(meta,null,2)+'\n');
-console.table(byRoute);
+writeFileSync(output, JSON.stringify(report,null,2)+'\n');
+console.table(byRetry.length ? byRetry : byRoute);
