@@ -3,7 +3,7 @@ const { chromium } = require('playwright-core');
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:8769';
 const names = { A: '川沿いの草原', B: '街道の井戸', C: '木漏れ日の小道' };
 const modes = [
- [320, 'A', { seed: 1005, day: 1, art: 'nut_squirrel' }],
+ [320, 'A', { seed: 1001, day: 1, art: 'slime' }],
  [390, 'A', { seed: 1000, day: 91, art: 'snow_hare' }],
  [320, 'B', { seed: 1003, day: 1, art: 'cave_rat' }],
  [390, 'B', { seed: 1008, day: 1, art: 'cave_bat' }],
@@ -54,7 +54,7 @@ const modes = [
    await image.waitFor();
    await page.locator('.dungeon-entrance').waitFor({state:'detached'});
    await image.evaluate(i=>i.decode());
-   const asset = (await image.getAttribute('src')).split('/').at(-1);
+   const asset = new URL(await image.getAttribute('src')).pathname.split('/').at(-1);
    if (fixture) assert.equal(asset, fixture.art + '.png');
    const enemy=page.getByRole('button',{name:/図鑑を開く$/}).first();
    assert.equal(await image.evaluate(i=>i.naturalWidth),48);
