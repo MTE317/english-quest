@@ -1,12 +1,12 @@
-import { loadGameData } from '../gamedata.js?v=world-map1-1';
+import { loadGameData } from '../gamedata.js?v=battle-five-row-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, loadSettings } from '../storage.js?v=total-test-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { normalizeGame } from '../game-state.js?v=world-map1-1';
-import { allowedDungeons } from '../dungeon.js?v=world-map1-1';
-import { createBattleView } from '../ui/battle-view.js?v=world-map1-art-1';
+import { allowedDungeons } from '../dungeon.js?v=battle-five-row-1';
+import { createBattleView } from '../ui/battle-view.js?v=battle-five-row-1';
 import { createStatusDebugSession } from '../debug-status.js?v=guild-points-1';
 import { stopSpeech } from '../speech.js?v=total-test-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';

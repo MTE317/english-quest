@@ -124,7 +124,7 @@ export function makeEncounter(data, dungeonId, floor, rng, {
   const world = data.worldRoutes?.nodes.find(node => node.id === dungeonId);
   if (world) {
     const profile = row.worldEncounter ?? world;
-    const count = boss ? 1 : profile.counts[0] + Math.floor(rng() * (profile.counts[1] - profile.counts[0] + 1));
+    const count = boss ? 1 : Math.min(5, profile.counts[0] + Math.floor(rng() * (profile.counts[1] - profile.counts[0] + 1)));
     const choices = encounterWeights(data,dungeonId,season).filter(choice => profile.pool.includes(choice.monster.id)
       && (boss || count !== profile.counts[1] || profile.maxCountLevel == null
         || choice.monster.fixedStats?.level <= profile.maxCountLevel))
@@ -187,7 +187,8 @@ export function makeEncounter(data, dungeonId, floor, rng, {
     enemies.push(makeEnemy(data, dg.bossId, { lv: row.enemyLevel, dungeonId, boss: true }));
   }
   const escorts = rowOverride ? rowOverride.bossEscorts : data.balance.dungeon?.new_route_boss_escorts?.[dungeonId];
-  const count = boss ? (Number.isInteger(escorts) ? escorts : bossEscorts(data)) : row.enemiesPerBattle;
+  const requestedCount = boss ? (Number.isInteger(escorts) ? escorts : bossEscorts(data)) : row.enemiesPerBattle;
+  const count = Math.min(requestedCount, 5 - Number(boss) - Number(boss && Boolean(bountyId)));
   const rank = data.dungeons.get(dungeonId).rank;
   const config = data.balance.dungeon ?? {};
   const eliteLimit = Math.max(0, Math.min(maxElites, data.monsterElites?.maxPerBattle ?? config.elite_max_per_battle ?? count));

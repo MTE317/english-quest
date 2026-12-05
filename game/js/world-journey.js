@@ -47,7 +47,7 @@ export function installWorldData(data, config) {
       if (!encounter.pool.length || new Set(encounter.pool).size !== encounter.pool.length
         || encounter.pool.some(id => !data.monsters.has(id) || data.monsters.get(id).isBoss)
         || !Array.isArray(encounter.counts) || encounter.counts.length !== 2
-        || encounter.counts.some(n => !Number.isInteger(n) || n < 1 || n > 8)
+        || encounter.counts.some(n => !Number.isInteger(n) || n < 1 || n > 5)
         || encounter.counts[0] > encounter.counts[1]
         || (encounter.maxCountLevel != null && (!Number.isInteger(encounter.maxCountLevel) || encounter.maxCountLevel < 1))
         || (encounter.weights && (Object.keys(encounter.weights).length !== encounter.pool.length

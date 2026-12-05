@@ -250,6 +250,17 @@ export function allyEffectSections(data, game, battle, index) {
     .map(([title, entries]) => [title, entries.map(entry => entry.label)]);
 }
 
+// 表示位置だけを変える。配列・DOMの順番は攻撃対象と演出のために維持する。
+export function enemyDisplayOrders(enemies) {
+  const order = enemies.map((_, i) => i);
+  if (order.length > 5) return order;
+  const boss = enemies.findIndex(enemy => enemy.boss && !enemy.bounty);
+  if (boss < 0) return order;
+  order.splice(boss, 1);
+  order.splice(Math.floor((enemies.length - 1) / 2), 0, boss);
+  return enemies.map((_, i) => order.indexOf(i));
+}
+
 export function createBattleView({ view, data, lex, scheduler, store, session, onDefeat, onEnd: finishBattle, settings = {} }) {
   const run = session.run;
   const b = run.battle;
@@ -258,7 +269,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     lex, store, scheduler, stoneId: run.quiz?.stoneId ?? run.stoneId ?? lex.stones[0].id,
     nowMs: now(), state: run.quiz ?? null,
   });
-  const enemies = el('div', { class: 'battle-enemies', 'data-count': b.enemies.length, 'aria-label': '敵', role: 'group' });
+  const enemies = el('div', { class: `battle-enemies${b.enemies.length <= 5 ? ' single-row' : ''}`, 'data-count': b.enemies.length, 'aria-label': '敵', role: 'group' });
   const party = el('div', { id: 'battle-party', class: 'battle-party', 'data-count': g.party.length, 'aria-label': `味方${g.party.length}人`, role: 'group' });
   const partyToggleLabel = `仲間${g.party.length}人の状態を見る`;
   const partyToggle = el('button', { class: 'battle-party-toggle', 'aria-controls': party.id, 'aria-expanded': 'false',
@@ -449,6 +460,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   function drawField(actor, { kind, indices = [], select } = {}, action = null) {
     if (encyclopedia.open) encyclopedia.close();
     const selectedKind = action ? targetKind(data, action, g.party[actor]) : null;
+    const displayOrders = enemyDisplayOrders(b.enemies);
+    const midbossId = data.worldRoutes?.nodes.find(node => node.id === run.dungeonId && node.bossKind === '中ボス')?.bossId;
     renderCards(enemies, b.enemies.map((enemy, index) => {
       const targetable = kind === 'enemy' && indices.includes(index);
       const chosen = selectedKind === 'enemy' && action.target === index;
@@ -463,7 +476,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const imminent = intent.sweep && pendingEnemyTurn;
       const intentLabel = enemy.hp > 0 && (intent.warning || imminent) ? intent.label : '';
       return el('button', {
-        class: `battle-enemy${enemy.hp <= 0 ? ' down' : ''}${targetable ? ' targetable' : ''}${chosen ? ' chosen' : ''}`,
+        style: `order: ${displayOrders[index]}`,
+        class: `battle-enemy${enemy.boss ? (enemy.monsterId === midbossId ? ' boss midboss' : ' boss') : ''}${enemy.hp <= 0 ? ' down' : ''}${targetable ? ' targetable' : ''}${chosen ? ' chosen' : ''}`,
         'aria-label': `${label}${intentLabel ? `、${intentLabel}` : ''}、${targetable ? '対象に選ぶ' : '図鑑を開く'}`,
         'aria-haspopup': targetable ? null : 'dialog',
         onclick: targetable ? () => select(index) : () => inspectEnemy(b.enemies[index]),
