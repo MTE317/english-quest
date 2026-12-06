@@ -1,3 +1,7 @@
-# Unified item icons
+# Unified item icons — clean v2
 
-This transparent PNG atlas contains 45 cells of 32×32 native pixels (8 columns × 6 rows; 3 unused cells). Source: approved SFC-style generated item concept sheet, cropped, nearest-neighbor scaled, background removed and quantized to a 31-color pixel palette. The golden resurrection potion is a recolor of the cure potion; the feather represents all other utility/buff/resistance consumables. Equipment rarity frames remain in UI CSS. The list in `game/js/ui/item-icons.js` is the authoritative cell order. No save, item IDs, balance or equipment rules are changed.
+The approved SFC-style redraw replaces all 45 native 32×32 sprites (8 columns × 6 rows, 256×192 PNG, 3 unused cells) without changing cell order, item IDs, balance or UI rarity frames.
+
+Each sprite uses at most 13 opaque colors. Alpha is strictly 0 or 255; transparent pixels have RGB zero. The revised sheet is pixel-identical to the approved individual PNG set. The image was encoded losslessly for GitHub. Pixel SHA-256: `5df76a184b95c0ea5c501a5b4330668d8c8a6c7a27d026757ca9db7d4e2fb579`.
+
+The list in `game/js/ui/item-icons.js` remains authoritative. The gold potion is resurrection and the feather is the generic utility icon.

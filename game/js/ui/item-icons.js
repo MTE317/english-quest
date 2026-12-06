@@ -10,7 +10,7 @@ export const ITEM_SPRITES = Object.freeze([
   'medium-arm','light-arm','cloak','accessory','hp','mp','cure','other',
   'material','essence','stone','powder','revive',
 ]);
-const atlas = new URL('../../art/items/item-icons.png?v=item-pixel-1', import.meta.url);
+const atlas = new URL('../../art/items/item-icons.png?v=item-pixel-2', import.meta.url);
 export function spriteIcon(key, className = 'equipment-icon') {
   const index = ITEM_SPRITES.indexOf(key);
   if (index < 0) return null;
