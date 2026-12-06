@@ -2,7 +2,7 @@
 
 [仕様索引](README.md) · [実装台帳](../implementation-ledger.md)
 
-この文書は全項目を同時に有効にする**公開候補**の正本。現在どの世代が有効かは配信中の設定で判断する。レビュー枝を作成しただけでは公開されない。
+[#306](https://github.com/MTE317/english-quest/pull/306) は `0aa28ae` で `main` に反映済み。持ち方1・付与2・DEX1は `main` で有効。公開サイトへの配信反映は未確認で、稼働中の世代は配信先の設定で別に確認する。
 
 ## 新しい規則と維持するもの
 
@@ -11,7 +11,7 @@
 | 能力値・戦闘 | DEXを追加。能力値の成長、武器の依存率、両手補正と武器種の基礎属性・速度を適用。旧来の武器種一律の特殊効果は置かず、個別装備・技能で発動する。盾はサブ枠のままで、盾の追加通常攻撃は発生しない。 | [戦闘設定](../../data/combat_rules.json) · [DEX動作](../../game/verification/dex-r4/README.md) · [技能調整](../../game/verification/skills-r5/README.md) |
 | 装備・入手 | 武器・盾749定義、うち旧ID620件保持／追加129件。通常敵と強敵から通常装備は従来の個数で落ちる。固有枠は対応する強敵ごとに1回判定し最大1個。現行の初期装備・売却・既存報酬を消さない。 | [武器・盾定義](../../data/individual_equipment_v2.json) · [検証](../../game/verification/individual-r7/README.md) |
 | 固定性能と付与 | 固定相性・追加属性と、固有候補・共通付与は別管理。個体の抽選済み生値や由来を保存し、全再付与するまでは旧個体の値を強制変更しない。設定にあっても実装していない効果は候補に入れない。 | [付与台帳](../../game/verification/affixes-r6/README.md) · [上限と戦闘](../../game/verification/affix-combat-r6/README.md) |
-| 制作・調合・経済 | この世代では武器・盾を専用制作の候補として表示。店売り装備購入は廃止済み。MAP1〜5の対象253件に素材の入手元がある。数・費用・施設Lvは維持。装備を使う場合と施設投資を除いた資金余力は区別し、この公開候補ではG・報酬を一律変更しない。 | [素材対応表](../../game/verification/individual-r7/material-coverage.json) · [進行比較](../../game/verification/world-progression-v2/README.md) |
+| 制作・調合・経済 | この世代では武器・盾を専用制作の候補として表示。店売り装備購入は廃止済み。MAP1〜5の対象253件に素材の入手元がある。数・費用・施設Lvは維持。装備を使う場合と施設投資を除いた資金余力は区別し、この切り替えではG・報酬を一律変更していない。 | [素材対応表](../../game/verification/individual-r7/material-coverage.json) · [進行比較](../../game/verification/world-progression-v2/README.md) |
 | 進行と学習 | MAP1〜5の45地点、敵ごとのEXP/APと学習の独立記録は維持。章の番号順や任意高難度地点・闘技場を必須にしない。50職の成長定義はあるが、伝説6職の通常解放を新設しない。 | [現行MAP1〜5](equipment-and-world-progression-20261206.md) |
 | 範囲外 | #301の防具・マント・装飾506件の全面設計、闘技場の追加設計、MAP6以降、装備ロックUIは今回適用しない。 | [残件](OPEN-ISSUES.md) |
 
@@ -26,4 +26,4 @@
 1. [設定](../../data/equipment_rules.json) の持ち方1と付与2、[戦闘設定](../../data/combat_rules.json) のDEX1を同じPRで切り替える。
 2. 実際の設定ファイルを読むテストと、旧世代を明示したテストの両方をCIで通す。現行の独立した公開済み機能と旧互換を削除しない。
 3. ローカル配信の候補をChromium 320/390pxで操作し、新規・能力表示・MAP1の出題再開・旧町セーブ・制作の支出と再読込を[確認済み](../../game/verification/individual-r7/browser-release-candidate-results.jsonl)。旧タブ、大量在庫1万点、失敗復帰、実逃走・全滅は別の試験で検証済み。物理スマートフォン／iOS Safariと巨大なバックアップ複数本は未確認。
-4. [現行との通し比較](../../game/verification/world-progression-v2/README.md)はシミュレーションで、プレイヤー実測の所要時間ではない。公開はユーザーがレビューした後。自動マージ・本番反映・データ初期化はしない。
+4. [現行との通し比較](../../game/verification/world-progression-v2/README.md)はシミュレーションで、プレイヤー実測の所要時間ではない。[#306](https://github.com/MTE317/english-quest/pull/306) はユーザーがマージ済み。以後の変更も自動マージ・本番反映・データ初期化は行わない。

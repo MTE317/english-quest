@@ -4,7 +4,11 @@
 
 [盾スキル：条件・強化・新規6技能](shield-skills.md) · [盾スキル検証](../../game/verification/shield-skills/README.md)
 
-**公開候補のDEX・装備・付与**：[統合仕様と公開手順](integrated-rules-release.md)。現在の稼働世代と公開候補を区別する。
+## 実装・配信・設計の区分
+
+- **mainで有効**：[#306](https://github.com/MTE317/english-quest/pull/306) でDEX、個別武器・盾、付与・再付与、新レシピを同時に有効化。[統合仕様とセーブ互換](integrated-rules-release.md)を参照。
+- **未確認**：公開サイトへの配信反映、iPhone Safari実機、実プレイでの操作・音声込みの所要時間。[検証チェックリスト](OPEN-ISSUES.md)を参照。
+- **設計のみ**：[#301](https://github.com/MTE317/english-quest/pull/301) の防具・マント・装飾品506件は再設計案で、現行データに未適用。旧仕様は、履歴またはセーブ互換としてのみ参照する。
 
 ## 現行ルールの早見表
 

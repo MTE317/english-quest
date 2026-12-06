@@ -4,7 +4,8 @@
 
 ## 現在位置
 
-- **R9 公開候補の最終レビュー**。基準main：`9b0e5dac7960054a2ab3d44d3f3e2d1529ea19db`。持ち方1・付与2・DEX1を同じPRで切替。マージ・本番反映は別途許可。
+- **現在：R9の #306 は `0aa28ae` でmainに反映済み**。持ち方1・付与2・DEX1を同時に有効化。[マージ後CI通過](https://github.com/MTE317/english-quest/actions/runs/47632684798)。Chromium 320/390pxで旧セーブ・戦闘再開・制作を再確認。公開サイトへの配信反映とiPhone Safari実機は未確認。
+- 以下の各段階にある「未切替」「候補」は当時の状態。現行範囲は[仕様索引](specs/README.md)、検証の残件は[未解決事項](specs/OPEN-ISSUES.md)を参照。
 - **R0・R1完了**。[#290](https://github.com/MTE317/english-quest/pull/290) と [#292](https://github.com/MTE317/english-quest/pull/292) はmain反映済み。[CI修復の検証](../game/verification/roadmap-ci/README.md)／[装備経済の検証](../game/verification/economy-r1/README.md)。
 - **R2完了**。[#293](https://github.com/MTE317/english-quest/pull/293) はmain反映済み、[CI成功](https://github.com/MTE317/english-quest/actions/runs/47621888813)。道具屋・工房の48件表示、町取引の保存失敗、1千/5千/1万点を[検証済み](../game/verification/inventory-r2/README.md)。#291の製作可能フィルターを維持。
 - **R3完了**：[PR #294](https://github.com/MTE317/english-quest/pull/294) はmain反映済み、[PR側CI成功](https://github.com/MTE317/english-quest/actions/runs/47622870048)。110件の持ち方候補、UID／原個体を保持する町移行、旧遠征の維持、未知IDの隔離、旧再抽選表、固定と候補の分離を追加し、[世代0とテスト用世代1](../game/verification/equipment-r3/README.md)を検証。公開世代0のままで、新しいマスターや効果を発動させていない。
@@ -18,7 +19,7 @@
 - [#301](https://github.com/MTE317/english-quest/pull/301) は防具・マント・装飾品506件の設計のみ。今回の稼働データには未適用。
 - **R7d武器系統整理、main反映済み**：[PR #303](https://github.com/MTE317/english-quest/pull/303)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47629679348)。[通常特性の重複除去](../game/verification/individual-r7/README.md#r7d--武器カテゴリーと個体技能の効果を分離)。基礎性能・依存・属性・速度と個別効果・技能は維持。旧戦闘を継続し、町の表示・MP・おすすめと整合。全1,236件、Chromium 320/390px。
 - **R8a旧タブ対策、main反映済み**：[PR #304](https://github.com/MTE317/english-quest/pull/304)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47630558607)。[同一ブラウザーでv3の旧タブが書き戻す問題](../game/verification/individual-r7/README.md#r8a--開いたままの旧タブの保存)を再現し修正。v4の正本を分離、旧クライアントの誤上書きと二重受領を避ける。
-- **R8初回対比較**：[同条件24行](../game/verification/world-progression-v2/r8-default-paired.csv)。全45踏破は8/12→12/12、問題数は平均3,649→3,016。制作41.1→3.75回、残Gは約2.2倍。公開は据え置き。
+- **R8初回対比較**：[同条件24行](../game/verification/world-progression-v2/r8-default-paired.csv)。全45踏破は8/12→12/12、問題数は平均3,649→3,016。制作41.1→3.75回、残Gは約2.2倍。この比較時点では未切替。
 - **R8追加、main反映済み**：[PR #305](https://github.com/MTE317/english-quest/pull/305)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47631467776)。[別編成・支出と資源](../game/verification/world-progression-v2/README.md#r8-編成を変えた追加比較)。物理と魔法寄りはともに4/4全踏破。追加の費用を使う秋2本の残Gは270,270→184,490。施設投資を除くと588,270→872,490で、恒久施設への支出と周回後の余裕を区別。現時点では価格・報酬を動かさない。旧／新規則の実逃走→再読込→勝利精算を確認。
 - **R8★7の最終比較**：制作優先の3周で★7防具3種、調合優先の同一条件は初回踏破後の追加1周で★7薬2個。特上の使い先で選択が分かれる。価格・報酬は変更しない。
 - **R9公開手順**：[統合仕様と切り戻し](specs/integrated-rules-release.md)。Chromiumの実設定・新旧セーブ・MAP1・工房の確認と、旧規則のテストの維持。iOS Safari実機・大きな複数バックアップは未確認。
@@ -48,9 +49,9 @@
 | R4〜5 DEX・武器・技能 | R4/R5 main反映済み | R3と同じ統合ブランチ。#281／279／283。表示・両手・各手の計算・おすすめ、既存技能・盾打ち・継承を一致させる |
 | R6〜7 付与・マスター・供給 | R6〜7 main反映・候補機能検証済み | #288／289をID別統合。未実装IDを抽選しない。固定値／共通上限／固有確率／旧個体を検証し、図鑑の未遭遇情報を保護 |
 | R8 MAP1〜5 | main反映／最上位調合追試済み | R1〜7統合後。正答率70/85/100% × 四季 × 代表編成・装備構成、同シード基準比較。敗北・撤退・復帰・補給・育成・学習込み |
-| R9 仕様統合と残UI | 公開候補PR・承認待ち | 公開範囲の仕様索引から古い説明を外す。旧互換の記録は残す。実機・性能等の未確認を明記し、最終レビューPRを提出 |
+| R9 統合仕様の有効化 | [#306](https://github.com/MTE317/english-quest/pull/306) main反映済み | 実設定・旧互換・ブラウザー検証済み。配信反映・実機は別途確認 |
 
-## 採用前の判断・計測
+## 採用前の判断・計測（履歴）
 
 - ★7向けの第3段階15系統中11系統が未供給（防具9・調合4へ影響）。#288の7素材変換案と#289の供給表を先に突合。既存の到達可能な素材へ寄せるのを優先し、新しい変換ルール・新素材・解禁の大幅変更は別途合意を得る。
 - 旧品を全て新マスターに当てるのではなく、持ち方の変更があるIDを列挙し副装備の退避を同一取引にする。進行中の戦闘は旧ルールで完了できるか検証し、無理なら影響と代案を提示。HP全回復や効果補填の重複は不可。
