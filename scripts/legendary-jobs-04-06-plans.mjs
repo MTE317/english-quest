@@ -12,7 +12,11 @@ export const finalLegendarySpecs=finalLegendaryJobs.map((id,index)=>({id,skills:
     const [code,...name]=label.split(' ');
     const power=[...description.matchAll(/(?:W|M|H|R)(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)*)/g)].map(x=>x[1].split('/').map(Number));
     return {id:`${id}_${code}`,name:name.join(' '),type:code[0]==='P'?'passive':code[0]==='U'?'ultimate':'active',maxLevel:+level,cost:+cost,baseMp:+mp,
-      learnAp:+ap,prerequisites:prerequisites==='—'?[]:prerequisites.split('・').map(x=>x.replace(/ Lv\d+/,'')),description,power};
+      learnAp:+ap,prerequisites:prerequisites==='—'?[]:prerequisites.split('・').map(value=>{
+        const match=/^([AP]\d{2})(?: Lv(\d+))?$/.exec(value);
+        if(!match)throw new Error(`Invalid prerequisite: ${id}_${code}: ${value}`);
+        return {id:`${id}_${match[1]}`,level:Number(match[2]??1)};
+      }),description,power};
   })}));
 export const finalLegendaryPlans=new Map();
 for(const job of finalLegendarySpecs)for(let n=0;n<job.skills.length;n++){
