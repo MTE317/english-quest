@@ -1,10 +1,10 @@
-import { individualDefinition, individualDropProfile, usesIndividualEquipment } from './individual-equipment.js?v=recipe-supply-1';
+import { individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear, offhandWeapon } from './character.js?v=enhance-10pct-1';
+import { makeGear, offhandWeapon } from './character.js?v=individual-weapon-rules-1';
 import { rollSet } from './enchantment-roll.js?v=crafted-redesign-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { splitList } from './csv.js?v=skill-growth-2';
@@ -197,12 +197,12 @@ export function averageEnemiesPerBattle(data, dungeonId, floor, route = null) {
  * 1回の戦闘に勝ったときの報酬
  * @returns { gold, materials: [{id,count}], gear: [gear] }
  */
-export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dropBonus = 0, route = null, affixGeneration = game.affixRulesGeneration ?? 0 } = {}) {
+export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dropBonus = 0, route = null, affixGeneration = game.affixRulesGeneration ?? 0, ruleSnapshot = game } = {}) {
   let gold = 0;
   const mats = {};
   const gear = [];
   // 短剣の素材ドロップ補正はパーティ内で重複しない。他のドロップ補正とは加算。
-  const daggerMul = Math.max(1, ...(game.party ?? []).filter((member) => member.hp > 0).flatMap((member) =>
+  const daggerMul = individualWeaponRules(data,ruleSnapshot) ? 1 : Math.max(1, ...(game.party ?? []).filter((member) => member.hp > 0).flatMap((member) =>
     ['weapon', 'offhand'].map((slot) => {
       const gear = slot === 'offhand' ? offhandWeapon(data, member) : member.equip?.weapon;
       const def = data.equipment.get(gear?.id);

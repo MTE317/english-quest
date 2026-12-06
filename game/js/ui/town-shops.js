@@ -1,6 +1,7 @@
+import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=enhance-10pct-1';
-import { LOOT_FORMULAS } from '../loot.js?v=mass-drops-1';
+import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
+import { LOOT_FORMULAS } from '../loot.js?v=individual-weapon-rules-1';
 import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=comprehensive-audit-1';
 import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=bulk-sell-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=seasonal-materials-1';
@@ -82,7 +83,7 @@ export function equipmentDetails(data, game, def, gear) {
   return el('section', { class: 'shop-comparison' }, el('h3', {}, '装備条件・性能比較'),
     affinity ? el('p', { class: 'small' }, `固定相性：${affinity}`) : null,
     def.slot === 'weapon' ? el('p', { class: 'muted small' },
-      `武器特性：${data.weaponTypes.get(def.kind)?.feature ?? 'なし'}`) : null,
+      `武器特性：${weaponCategoryFeature(data, data.weaponTypes.get(def.kind), game)}`) : null,
     game.party.map((member) => {
       const checks = slots.map((slot) => ({ slot, ...canEquip(data, member, slot, gear) }));
       const allowed = checks.filter(({ ok }) => ok);

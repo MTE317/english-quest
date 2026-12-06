@@ -1,7 +1,7 @@
 import { skillRestRecovery } from './skill-rulebook.js?v=skill-retuning-1';
 // Battle-local state for the first three legendary jobs. All effects are resolved on a real action.
 import { passiveRules, grantMasterEffect } from './job-combat.js?v=playtest-bag-equip-1';
-import { maxHp, maxMp } from './character.js?v=enhance-10pct-1';
+import { maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
 
 const rank=(data,m,id)=>passiveRules(data,m).find(x=>x.skill.id===id)?.legendary?.level??0;
 const value=(list,level)=>list[Math.min(level-1,list.length-1)];

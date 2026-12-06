@@ -1,12 +1,12 @@
-import { definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=recipe-supply-1';
+import { definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=affix-registry-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=storage-pages-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=renown-only-1';
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=comprehensive-audit-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { makeGear } from '../character.js?v=enhance-10pct-1';
-import { equipmentDetails } from './town-shops.js?v=bulk-sell-1';
+import { makeGear } from '../character.js?v=individual-weapon-rules-1';
+import { equipmentDetails } from './town-shops.js?v=individual-weapon-rules-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, craftAccess, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=recipe-supply-1';
 import { borrow, repayLoan, loanLimit } from '../town.js?v=comprehensive-audit-1';
@@ -193,7 +193,7 @@ export function workshopView(data, g, act, rng, selection) {
         el('header', {}, equipmentIcon(selectedDef) ?? uiIcon('gear'), heading(selectedDef.name)),
         selectedDef.recipeDescription ? el('p', { class: 'shop-description' }, selectedDef.recipeDescription) : null,
         selectedDef.slot === 'weapon' ? el('p', { class: 'small muted' },
-          `武器特性：${data.weaponTypes.get(selectedDef.kind)?.feature ?? 'なし'}`) : null,
+          `武器特性：${weaponCategoryFeature(data, data.weaponTypes.get(selectedDef.kind), g)}`) : null,
         el('p', { class: 'small' }, `固有候補（この中から2〜4個）：${Object.entries(uniqueCandidates(data, selectedDef))
           .map(([key, value]) => describeEffect(data, key, Array.isArray(value)?(value[0]+value[1])/2:value)).join('、')}`),
         el('p', { class: 'small muted' }, '共通効果も0〜2個付きます。数値は制作時に抽選します。'),

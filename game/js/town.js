@@ -2,9 +2,9 @@ import { roundGold, goldScale, goldLimit, roundEquipmentGold } from './gold.js?v
 // 町の基本：暦と銀行融資・ギルドのクエストと冒険者ランク・各施設。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { maxHp, maxMp, gearDef } from './character.js?v=enhance-10pct-1';
-import { addItem } from './loot.js?v=mass-drops-1';
-import { currentRank, allowedDungeons } from './dungeon.js?v=mass-drops-1';
+import { maxHp, maxMp, gearDef } from './character.js?v=individual-weapon-rules-1';
+import { addItem } from './loot.js?v=individual-weapon-rules-1';
+import { currentRank, allowedDungeons } from './dungeon.js?v=individual-weapon-rules-1';
 import { monsterPool } from './encounter.js?v=comprehensive-audit-1';
 import { unlockReportedHuntJobs } from './temple.js?v=skill-growth-2';
 

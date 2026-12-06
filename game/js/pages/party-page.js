@@ -1,19 +1,20 @@
-import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=dex-foundation-1';
+import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
+import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=individual-weapon-rules-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
-import { GameSession } from '../save.js?v=save-v4-1';
-import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=comprehensive-audit-1';
+import { GameSession } from '../save.js?v=individual-weapon-rules-1';
+import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, canEquip, slotAcceptsGear, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
-} from '../character.js?v=enhance-10pct-1';
+} from '../character.js?v=individual-weapon-rules-1';
 import {
   availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
   commonApCost, commonBlock, learnCommon, masteryLevel, isJobMastered, GROWTH_FORMULAS,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=playtest-bag-equip-1';
-import { skillMp } from '../battle.js?v=comprehensive-audit-1';
+import { skillMp } from '../battle.js?v=individual-weapon-rules-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=comprehensive-audit-1';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=comprehensive-audit-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
@@ -675,7 +676,7 @@ function showSlot(index, slot, container, refresh) {
         el('p', { class: 'small' }, `現在：${m.equip[slot] ? gearLabel(m.equip[slot], m.job) : '未装備'}`),
         gearNameWithIcon(gear, m.job, 'strong'),
         gearDef(data, gear).slot === 'weapon' ? el('p', { class: 'muted small' },
-          `武器特性：${data.weaponTypes.get(gearDef(data, gear).kind)?.feature ?? 'なし'}`) : null,
+          `武器特性：${weaponCategoryFeature(data, data.weaponTypes.get(gearDef(data, gear).kind), m)}`) : null,
         affinity(gear) ? el('p', { class: 'small' }, `固定相性：${affinity(gear)}`) : null,
         describeFixedEffects(data, gearDef(data, gear)) ? el('p', { class: 'small' },
           `専用効果：${describeFixedEffects(data, gearDef(data, gear))}`) : null,

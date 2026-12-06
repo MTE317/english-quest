@@ -37,7 +37,7 @@ export function installCombatRulebook(data, config) {
     throw new Error('戦闘規則のDEX成長が不正');
   }
   const weaponBalance = config.weaponBalance;
-  const types = new Map();
+  const types = new Map(), baseTypes = new Map();
   const numericWeaponKeys = ['power', 'spell', 'spd', 'crit', 'accuracy', 'pierce', 'resFromSpell', 'mpFromSpell', 'normalAll'];
   for (const row of weaponBalance?.types ?? []) {
     if (!weaponWeights.has(row.id) || types.has(row.id) || !numericWeaponKeys.every(key => Number.isFinite(row[key]))
@@ -46,6 +46,10 @@ export function installCombatRulebook(data, config) {
       throw new Error(`戦闘規則の武器性能が不正: ${row.id}`);
     }
     types.set(row.id, Object.freeze({ ...row, hits: Object.freeze([...row.hits]) }));
+    // #289: retain power, spell and SPD; categorical extras are absent,
+    // not a fallback to the legacy CSV.
+    baseTypes.set(row.id,Object.freeze({id:row.id,power:row.power,spell:row.spell,spd:row.spd,
+      hits:Object.freeze([1]),accuracy:0,crit:0,pierce:0,resFromSpell:0,mpFromSpell:0,normalAll:0}));
   }
   const { armorRates, armorDivisor, equipmentFloor, equipmentCeiling, escapeProposal } = weaponBalance?.speed ?? {};
   if (types.size !== weaponWeights.size || !(weaponBalance.twoHandBase >= 1) || !Number.isFinite(weaponBalance.twoHandBase)
@@ -59,7 +63,7 @@ export function installCombatRulebook(data, config) {
     throw new Error('戦闘規則の装備・速度設定が不正');
   }
   data.combatRulebook = Object.freeze({
-    activeGeneration: config.activeGeneration, jobGrades, weaponWeights, weaponBalance: { ...weaponBalance, types }, dexGrowth: Object.freeze({ base, gradeBase, gradePerLevel }),
+    activeGeneration: config.activeGeneration, jobGrades, weaponWeights, weaponBalance: { ...weaponBalance, types, baseTypes }, dexGrowth: Object.freeze({ base, gradeBase, gradePerLevel }),
   });
 }
 
@@ -88,8 +92,10 @@ export function weaponAbilityContribution(data, stats, weaponType) {
   return weighted;
 }
 
-export function stagedWeaponBalance(data, kind, generation) {
-  return generation === DEX_COMBAT && kind ? data.combatRulebook.weaponBalance.types.get(kind) : null;
+export function stagedWeaponBalance(data, kind, generation, baseOnly=false) {
+  if(generation!==DEX_COMBAT||!kind)return null;
+  const balance=data.combatRulebook.weaponBalance;
+  return (baseOnly?balance.baseTypes:balance.types).get(kind);
 }
 
 export function normalizedFleeBase(data, allySpd, enemySpd, luk, allyLv, enemyLv) {

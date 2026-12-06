@@ -3,6 +3,16 @@ import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-gener
 
 export const usesIndividualEquipment = (data,generation=activeAffixGeneration(data)) =>
   Boolean(data.individualEquipment && usesAffixV2(data,generation));
+// Explicit checkpoint bit: a saved fight without it keeps the old category
+// effects, even if that experimental fight already used affix generation 2.
+export const individualWeaponRules = (data, subject) =>
+  subject?.individualWeaponRules === true && usesIndividualEquipment(data, AFFIX_V2);
+const noCategoryTraits=Object.freeze({});
+export const weaponCategoryTraits = (data, type, subject) =>
+  individualWeaponRules(data,subject)?noCategoryTraits:type?.traits??noCategoryTraits;
+export const weaponCategoryFeature = (data, type, subject) =>
+  individualWeaponRules(data,subject)?'系統共通の追加効果なし。個別装備と技能の効果が適用されます。':type?.feature??'なし';
+
 const canonObject = source=>Object.fromEntries(Object.entries(source??{}).map(([id,v])=>[canonicalEffectId(id),v]));
 const validRange = v=>Array.isArray(v)?v.length===2&&v.every(Number.isFinite)&&v[0]<=v[1]:Number.isFinite(v);
 const publicStatuses = new Set(['starter_only','public','legacy_only','unreleased','legacy_or_unreleased','external_arena']);

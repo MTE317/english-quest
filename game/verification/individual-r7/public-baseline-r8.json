@@ -1,0 +1,303 @@
+{
+  "scope": "R8 matched baseline, public rules generation 0; one seed per season, default six, no bounty hunt",
+  "sourceCommit": "6115648d566fead0fd029cf9e12e9bf11ea22ef3",
+  "sourceFingerprint": "fc5cad31f82e161f4b50cf35528c0f601c5830831b8eac3f030e4122563e7b03",
+  "measurementFingerprint": "8daf91e7442faf17e8ad83e62d90373f9cb29508efe860c65aa2cac57861ce43",
+  "guards": {
+    "layout": "map5",
+    "mode": "legal",
+    "seasons": [
+      "spring",
+      "summer",
+      "autumn",
+      "winter"
+    ],
+    "accuracies": [
+      0.7,
+      0.85,
+      1
+    ],
+    "samples": 1,
+    "tries": 2,
+    "trainingCount": 5,
+    "equipShields": true,
+    "timing": {
+      "secondsPerBattleQuestion": 7,
+      "secondsPerBattle": 4,
+      "secondsPerNode": 16,
+      "secondsPerTownVisit": 24,
+      "secondsPerTrainingPrompt": 18
+    }
+  },
+  "rows": [
+    {
+      "season": "spring",
+      "accuracy": 0.7,
+      "seed": 217903,
+      "cleared": 44,
+      "reached": 45,
+      "unbeaten": [
+        "15"
+      ],
+      "battleQuestions": 4256,
+      "estimatedMinutes": 567.5,
+      "netGold": 152510,
+      "expenses": {
+        "items": 32000,
+        "inn": 4400,
+        "workshop": 544000,
+        "craft": 169550,
+        "revive": 79200
+      },
+      "trainingSets": 2,
+      "apSpent": 3643,
+      "crafts": 38
+    },
+    {
+      "season": "summer",
+      "accuracy": 0.7,
+      "seed": 317012,
+      "cleared": 44,
+      "reached": 45,
+      "unbeaten": [
+        "15"
+      ],
+      "battleQuestions": 4228,
+      "estimatedMinutes": 564.3,
+      "netGold": 155350,
+      "expenses": {
+        "items": 32100,
+        "inn": 4400,
+        "workshop": 544000,
+        "craft": 178050,
+        "cure": 900,
+        "revive": 79200
+      },
+      "trainingSets": 2,
+      "apSpent": 3643,
+      "crafts": 39
+    },
+    {
+      "season": "autumn",
+      "accuracy": 0.7,
+      "seed": 416121,
+      "cleared": 44,
+      "reached": 45,
+      "unbeaten": [
+        "15"
+      ],
+      "battleQuestions": 4058,
+      "estimatedMinutes": 544.4,
+      "netGold": 137950,
+      "expenses": {
+        "items": 30900,
+        "inn": 4400,
+        "workshop": 544000,
+        "craft": 166450,
+        "cure": 1600,
+        "revive": 79200
+      },
+      "trainingSets": 2,
+      "apSpent": 3718,
+      "crafts": 41
+    },
+    {
+      "season": "winter",
+      "accuracy": 0.7,
+      "seed": 515230,
+      "cleared": 45,
+      "reached": 45,
+      "unbeaten": [],
+      "battleQuestions": 4294,
+      "estimatedMinutes": 572,
+      "netGold": 148470,
+      "expenses": {
+        "items": 32400,
+        "inn": 4500,
+        "workshop": 544000,
+        "craft": 180300,
+        "revive": 52800,
+        "cure": 12900
+      },
+      "trainingSets": 2,
+      "apSpent": 3643,
+      "crafts": 46
+    },
+    {
+      "season": "spring",
+      "accuracy": 0.85,
+      "seed": 217903,
+      "cleared": 45,
+      "reached": 45,
+      "unbeaten": [],
+      "battleQuestions": 3603,
+      "estimatedMinutes": 488.6,
+      "netGold": 229080,
+      "expenses": {
+        "items": 27500,
+        "inn": 4500,
+        "workshop": 544000,
+        "craft": 169550,
+        "revive": 26400,
+        "cure": 4300
+      },
+      "trainingSets": 1,
+      "apSpent": 3643,
+      "crafts": 38
+    },
+    {
+      "season": "summer",
+      "accuracy": 0.85,
+      "seed": 317012,
+      "cleared": 45,
+      "reached": 45,
+      "unbeaten": [],
+      "battleQuestions": 3688,
+      "estimatedMinutes": 501.3,
+      "netGold": 187790,
+      "expenses": {
+        "items": 28300,
+        "inn": 4500,
+        "workshop": 544000,
+        "craft": 198150,
+        "revive": 39600,
+        "cure": 12900
+      },
+      "trainingSets": 2,
+      "apSpent": 3643,
+      "crafts": 42
+    },
+    {
+      "season": "autumn",
+      "accuracy": 0.85,
+      "seed": 416121,
+      "cleared": 44,
+      "reached": 45,
+      "unbeaten": [
+        "15"
+      ],
+      "battleQuestions": 3493,
+      "estimatedMinutes": 478.5,
+      "netGold": 138850,
+      "expenses": {
+        "items": 27000,
+        "inn": 4400,
+        "workshop": 544000,
+        "craft": 166450,
+        "cure": 4600,
+        "revive": 79200
+      },
+      "trainingSets": 2,
+      "apSpent": 3718,
+      "crafts": 41
+    },
+    {
+      "season": "winter",
+      "accuracy": 0.85,
+      "seed": 515230,
+      "cleared": 45,
+      "reached": 45,
+      "unbeaten": [],
+      "battleQuestions": 3650,
+      "estimatedMinutes": 496.8,
+      "netGold": 146370,
+      "expenses": {
+        "items": 27600,
+        "inn": 4500,
+        "workshop": 544000,
+        "craft": 180300,
+        "revive": 72600
+      },
+      "trainingSets": 2,
+      "apSpent": 3643,
+      "crafts": 46
+    },
+    {
+      "season": "spring",
+      "accuracy": 1,
+      "seed": 217903,
+      "cleared": 45,
+      "reached": 45,
+      "unbeaten": [],
+      "battleQuestions": 3143,
+      "estimatedMinutes": 434.9,
+      "netGold": 236180,
+      "expenses": {
+        "items": 22700,
+        "inn": 4500,
+        "workshop": 544000,
+        "craft": 169550,
+        "cure": 8600,
+        "revive": 19800
+      },
+      "trainingSets": 1,
+      "apSpent": 3643,
+      "crafts": 38
+    },
+    {
+      "season": "summer",
+      "accuracy": 1,
+      "seed": 317012,
+      "cleared": 45,
+      "reached": 45,
+      "unbeaten": [],
+      "battleQuestions": 3067,
+      "estimatedMinutes": 426.1,
+      "netGold": 243100,
+      "expenses": {
+        "items": 19400,
+        "inn": 4500,
+        "workshop": 544000,
+        "craft": 178050,
+        "cure": 8600
+      },
+      "trainingSets": 1,
+      "apSpent": 3643,
+      "crafts": 39
+    },
+    {
+      "season": "autumn",
+      "accuracy": 1,
+      "seed": 416121,
+      "cleared": 45,
+      "reached": 45,
+      "unbeaten": [],
+      "battleQuestions": 3008,
+      "estimatedMinutes": 419.2,
+      "netGold": 219290,
+      "expenses": {
+        "items": 23900,
+        "inn": 4500,
+        "cure": 5500,
+        "workshop": 544000,
+        "craft": 153050,
+        "revive": 33000
+      },
+      "trainingSets": 1,
+      "apSpent": 3718,
+      "crafts": 39
+    },
+    {
+      "season": "winter",
+      "accuracy": 1,
+      "seed": 515230,
+      "cleared": 45,
+      "reached": 45,
+      "unbeaten": [],
+      "battleQuestions": 3299,
+      "estimatedMinutes": 455.9,
+      "netGold": 155970,
+      "expenses": {
+        "items": 26900,
+        "inn": 4500,
+        "workshop": 544000,
+        "craft": 180300,
+        "revive": 59400,
+        "cure": 4300
+      },
+      "trainingSets": 2,
+      "apSpent": 3643,
+      "crafts": 46
+    }
+  ]
+}

@@ -32,6 +32,9 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8789';
       await page.goto(base+'/game/index.html?facility=workshop');
       await page.getByRole('button',{name:/^小鬼狩りの剣/}).click();
       assert.equal(await page.getByLabel('制作方法').count(),generation?0:1);
+      const expectedFeature=generation?/武器特性：系統共通の追加効果なし/:/武器特性：.*MP消費を10%抑える/;
+      await page.getByText(expectedFeature).first().waitFor();
+      assert.equal((await saved()).individualWeaponRules??false,generation===2);
       await page.getByRole('button',{name:'制作する',exact:true}).click();
       const next=await saved(),item=next.storage.gear.find(g=>g.id===id);
       assert.ok(item);assert.notEqual(item.uid,prior.uid);
@@ -39,11 +42,13 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8789';
       assert.equal(next.gold,game.gold-Number(recipe.gold));
       assert.deepEqual(next.storage.gear.find(g=>g.uid===prior.uid),prior);
       await page.reload();
+      await page.getByRole("button",{name:/^小鬼狩りの剣/}).click();
       await page.getByRole('button',{name:'制作する',exact:true}).waitFor();
       assert.deepEqual(await saved(),next);
+      await page.getByText(expectedFeature).first().waitFor();
       assert.equal(await page.evaluate(()=>localStorage.getItem('englishQuest.learning.v2')),'{"r7":"same"}');
       assert.deepEqual(errors,[]);
-      console.log(JSON.stringify({width,generation,producedOnce:true,priorItemKept:true,learnedHistoryKept:true,errors}));
+      console.log(JSON.stringify({width,generation,producedOnce:true,priorItemKept:true,learnedHistoryKept:true,weaponCategoryMatchesGeneration:true,errors}));
       await page.close();
     }
   }finally{await browser.close();}

@@ -1,12 +1,12 @@
-import { registerActiveIndividualAdditions } from './individual-equipment.js?v=recipe-supply-1';
+import { registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
-import { DEX_COMBAT } from './combat-rulebook.js?v=dex-foundation-1';
+import { DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { ensureWorldJourney } from './world-journey.js?v=map2-completion-1';
 import { normalizeAp } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）
-import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=enhance-10pct-1';
+import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=individual-weapon-rules-1';
 import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=playtest-bag-equip-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { recordStoredMaterials } from './temple.js?v=skill-growth-2';
@@ -187,18 +187,25 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   // 入場時の写しも返還済みにし、全滅で旧能力が復活したり二重返還されたりしないようにする。
   // 戦闘中の能力値は毎回 game.party から算出されるため、行動順や進行の記録は変えない。
   if (run?.snapshot && run.snapshot !== game) normalizeGame(data, run.snapshot, null, { expandParty: false, worldMigration: false });
+  if (run?.individualWeaponRules===true && usesIndividualEquipment(data,AFFIX_V2)) {
+    for(const m of game.party??[])m.individualWeaponRules=true;
+  }
   if (!run && worldMigration) {
     if (usesAffixV2(data)) game.affixRulesGeneration=AFFIX_V2;
-    // Both a fresh town and a returned party use the town boundary. A snapshot
-    // or any active expedition keeps its original member/attack generation.
-    if (data.combatRulebook?.activeGeneration === DEX_COMBAT) {
-      game.combatRulesGeneration = DEX_COMBAT;
-      for (const m of game.party ?? []) {
-        if (m.combatRulesGeneration === DEX_COMBAT) continue;
-        m.combatRulesGeneration = DEX_COMBAT;
-        if (Number.isFinite(m.hp)) m.hp = Math.min(m.hp, maxHp(data, m));
-        if (Number.isFinite(m.mp)) m.mp = Math.min(m.mp, maxMp(data, m));
-      }
+    const useIndividual=usesIndividualEquipment(data);
+    const useDex=data.combatRulebook?.activeGeneration===DEX_COMBAT;
+    if(useIndividual)game.individualWeaponRules=true;
+    if(useDex)game.combatRulesGeneration=DEX_COMBAT;
+    // Adopt only at town. Losing an old category MP bonus clamps the current
+    // amount in exactly the same transaction; no HP/MP is restored.
+    for(const m of game.party??[]){
+      const changed=(useDex && m.combatRulesGeneration!==DEX_COMBAT)||
+        (useIndividual && m.individualWeaponRules!==true);
+      if(useDex)m.combatRulesGeneration=DEX_COMBAT;
+      if(useIndividual)m.individualWeaponRules=true;
+      if(!changed)continue;
+      if(Number.isFinite(m.hp))m.hp=Math.min(m.hp,maxHp(data,m));
+      if(Number.isFinite(m.mp))m.mp=Math.min(m.mp,maxMp(data,m));
     }
     ensureWorldJourney(data, game);
   }

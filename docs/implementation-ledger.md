@@ -4,7 +4,7 @@
 
 ## 現在位置
 
-- **R7c 素材供給の統合ドラフト**。基準main：`968d08ce3fd92ac6562f3b81062e617a102c78c4`。ブランチ `codex/eq-recipe-supply`。作業HEADはGitHubの同名ブランチを参照。
+- **R7d 武器系統整理の統合ドラフト**。基準main：`dbe52f3dc8f7b08615f379debcfa82c5640d3f4f`。ブランチ `codex/eq-weapon-category`。作業HEADはGitHubの同名ブランチを参照。
 - **R0・R1完了**。[#290](https://github.com/MTE317/english-quest/pull/290) と [#292](https://github.com/MTE317/english-quest/pull/292) はmain反映済み。[CI修復の検証](../game/verification/roadmap-ci/README.md)／[装備経済の検証](../game/verification/economy-r1/README.md)。
 - **R2完了**。[#293](https://github.com/MTE317/english-quest/pull/293) はmain反映済み、[CI成功](https://github.com/MTE317/english-quest/actions/runs/47621888813)。道具屋・工房の48件表示、町取引の保存失敗、1千/5千/1万点を[検証済み](../game/verification/inventory-r2/README.md)。#291の製作可能フィルターを維持。
 - **R3完了**：[PR #294](https://github.com/MTE317/english-quest/pull/294) はmain反映済み、[PR側CI成功](https://github.com/MTE317/english-quest/actions/runs/47622870048)。110件の持ち方候補、UID／原個体を保持する町移行、旧遠征の維持、未知IDの隔離、旧再抽選表、固定と候補の分離を追加し、[世代0とテスト用世代1](../game/verification/equipment-r3/README.md)を検証。公開世代0のままで、新しいマスターや効果を発動させていない。
@@ -14,8 +14,10 @@
 - **R6b main反映済み**：[PR #298](https://github.com/MTE317/english-quest/pull/298)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47626079552)。[残り7効果、共有上限、図鑑の開示制御](../game/verification/affix-combat-r6/README.md)。全1,216件、115モジュール、Chromium 320/390px。通常正解MP10%は維持し、装備等の追加枠5%と区別。
 - **R7a main反映済み**：[PR #299](https://github.com/MTE317/english-quest/pull/299)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47627030200)。[749定義・129点の追加・固有一回・素材監査](../game/verification/individual-r7/README.md)。全1,222テスト・Chromium 320/390px。公開武器盾123レシピは入手元を照合済み。他部位15件・調合6件の素材が不足。
 - **R7b保存、main反映済み**：[PR #300](https://github.com/MTE317/english-quest/pull/300)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47627927494)。[v3→v4の町切替](../game/verification/individual-r7/README.md#r7b--セーブ形式と容量)。新規・旧遠征・町帰還・全滅・失敗と再試行を分離し、Chromiumで装備1万点と学習1,500語を保持。旧クライアント再読込は拒否。
-- **R7c素材供給**：[MAP1〜5の入手元](../game/verification/individual-r7/README.md#r7c--map15の素材の不足解消)。装備15・調合6を修正。公開予定253レシピの素材入手元不足0。同じ施設Lvと費用、実際の制作・調合・再読込を確認。
-- **次回**：#289優先で武器カテゴリー由来の特殊効果を整理し、基礎性能・依存・属性・速度と個別効果・技能は維持。旧戦闘と現行表示・おすすめを比較。v4のスマホ実機・より大きな新世代在庫と、MAP1〜5の実周回・進行通しが残る。公開世代は据え置く。
+- **R7c素材供給、main反映済み**：[PR #302](https://github.com/MTE317/english-quest/pull/302)。[MAP1〜5の入手元](../game/verification/individual-r7/README.md#r7c--map15の素材の不足解消)。装備15・調合6を修正。公開予定253レシピの素材入手元不足0。同じ施設Lvと費用、実際の制作・調合・再読込を確認。
+- [#301](https://github.com/MTE317/english-quest/pull/301) は防具・マント・装飾品506件の設計のみ。今回の稼働データには未適用。
+- **R7d武器系統整理**：[通常特性の重複除去](../game/verification/individual-r7/README.md#r7d--武器カテゴリーと個体技能の効果を分離)。基礎性能・依存・属性・速度と個別効果・技能は維持。旧戦闘を継続し、町の表示・MP・おすすめと整合。全1,236件、Chromium 320/390px。
+- **次回**：R8の[公開現行の対照](../game/verification/individual-r7/public-baseline-r8.json)は四季×正答率3段階の12通りを回収。乱数・複数編成・実際に入手した装備で新規則と比較し、敗北・撤退・補給・素材消費・学習と再挑戦を記録する。v4のスマホ実機・より大きな新世代在庫は残件。公開世代は据え置く。
 
 ## マージ済みと実装済みの区別
 

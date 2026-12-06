@@ -1,5 +1,5 @@
 // 初期装備の配布と、武器・防具屋の廃止に伴う一度限りの引継ぎ。
-import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=enhance-10pct-1';
+import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
 
 const VERSION = 1;
 const SLOTS = ['weapon', 'head', 'body', 'arm'];
