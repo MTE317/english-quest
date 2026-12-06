@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=map2-completion-1';
+import { worldGraph, worldEntries, worldDestinationInfo, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=expedition-days-1';
 
 function svgElement(name, attrs, text) {
   const element = document.createElementNS('http://www.w3.org/2000/svg', name);
@@ -85,7 +85,7 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
     const closed = !usable.has(node.key);
     return el('button', {
       type: 'button', class: 'atlas-destination', disabled: closed, 'aria-pressed': String(selectedDungeon === node.id), onclick: () => onDungeon(node.id),
-    }, el('strong', {}, node.name), season || closed ? el('span', {}, `${season}${closed ? '（季節外）' : ''}`) : null);
+    }, el('strong', {}, node.name), el('span', {}, worldDestinationInfo(data, node)), season || closed ? el('span', {}, `${season}${closed ? '（季節外）' : ''}`) : null);
   }));
   return el('section', { class: 'journey-departure' },
     el('h2', { class: 'chapter-title' }, region ? `ワールドマップ ${region}` : 'ワールドマップ'),

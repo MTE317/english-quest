@@ -400,6 +400,13 @@ export function checkRankUp(data, game) {
   return lines;
 }
 
+/** 遠征開始時よりランクが上がっていれば、町で未確認の通知として保存する。 */
+export function queueRankUpNotice(data, game, previousRank) {
+  const previous = data.ranks.findIndex(rank => rank.id === previousRank);
+  const current = data.ranks.findIndex(rank => rank.id === game.rank);
+  if (previous >= 0 && current > previous) game.pendingRankUp = game.rank;
+}
+
 // ---------------- 宿屋 ----------------
 /** 泊まる：倒れていない人の HP・MP が全回復。良い部屋は次の遠征のあいだ効果がある（inn_rooms.csv） */
 export function stayInn(data, game, good) {

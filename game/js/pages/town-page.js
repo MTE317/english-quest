@@ -3,11 +3,11 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { GameSession } from '../save.js?v=study-journal-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
-import { currentRank, seededRng } from '../dungeon.js?v=dungeon-flow-1';
+import { currentRank, seededRng } from '../dungeon.js?v=return-rank-1';
 import {
-  calendarOf, nextRankStatus, checkRankUp, stayInn, revive, reviveCost,
+  calendarOf, nextRankStatus, checkRankUp, queueRankUpNotice, stayInn, revive, reviveCost,
   feeTier,
-} from '../town.js?v=comprehensive-audit-1';
+} from '../town.js?v=return-rank-1';
 import { maxHp, maxMp, gearDef } from '../character.js?v=individual-weapon-rules-1';
 import { availableJobs, changeJob } from '../growth.js?v=playtest-bag-equip-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
@@ -22,6 +22,7 @@ import { guildHabitatView } from '../ui/guild-habitat-view.js?v=map3-ordinary-ar
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
+import { showRankUpNotice } from '../ui/rank-up-notice.js';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=study-journal-1';
@@ -393,12 +394,15 @@ function draw() {
 function refresh() {
   if (session.game && !session.readOnly) {
     normalizeGame(data, session.game, session.run);
-    // 名声ポイントがたまっていれば、町に戻った時点でも自動で昇格する
-    const rankUps = session.game.party && !session.inDungeon ? checkRankUp(data, session.game) : [];
-    if (rankUps.length) flash = { ok: true, text: rankUps.join('　') };
+    if (session.game.party && !session.inDungeon) {
+      const previous = session.game.rank;
+      checkRankUp(data, session.game);
+      queueRankUpNotice(data, session.game, previous);
+    }
     if (session.inDungeon || session.store.isCurrent()) session.save();
   }
   draw();
+  showRankUpNotice(view, data, session);
 }
 
 (async () => {

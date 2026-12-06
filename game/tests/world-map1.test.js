@@ -95,7 +95,7 @@ test('古城を調査してから見送れる。入場ワープは入るまで�
   const { session:s } = fixture();
   start(s); clear(s); step(s,'forward'); clear(s);
   const castle = worldNode(data,'15');
-  assert.equal(worldDestinationInfo(data,castle),'★5・敵Lv20〜30・9戦');
+  assert.equal(worldDestinationInfo(data,castle),'1日');
   assert.equal(worldGraph(data,s.game,'spring').nodes.some(n=>n.key==='15'),false);
   survey(s,'right');
   cancelWorldSurvey(data,s,s.run.worldVisit);
@@ -123,6 +123,33 @@ test('はずれは即帰還・一度だけ精算。再読込後、再訪は1戦�
   assert.throws(()=>surveyWorldExit(data,s,'left',1),/出口を選べません/);
   start(s,'13');
   assert.equal(s.run.floor,1);
+});
+
+test('遠征中の昇格は次の戦闘を挟んでも帰還時の通知に残り、確認後は再表示しない', () => {
+  const { session:s, storage } = fixture();
+  const initialRank = s.game.rank;
+  const next = data.ranks[data.ranks.findIndex(rank => rank.id === initialRank) + 1];
+  s.game.rankPoints = next.pointsRequired - 1;
+  start(s);
+  clear(s);
+  assert.notEqual(s.game.rank, initialRank);
+  assert.equal(s.game.pendingRankUp, undefined);
+  step(s, 'forward');
+  clear(s);
+  const promoted = s.game.rank;
+  returnToTown(data, s);
+
+  const returned = new GameSession({ storage });
+  assert.equal(returned.game.pendingRankUp, promoted);
+  returned.transactTown(game => { delete game.pendingRankUp; });
+  assert.equal(new GameSession({ storage }).game.pendingRankUp, undefined);
+});
+
+test('行き先は遠征の設定日数だけを表示し、未公開の場所は日数を伏せる', () => {
+  const routes = { ...data, worldRoutes: { ...data.worldRoutes, expeditionDays: 3 } };
+  const castle = worldNode(data, '15');
+  assert.equal(worldDestinationInfo(routes, castle), '3日');
+  assert.equal(worldDestinationInfo(routes, { ...castle, pending: true }), '未公開');
 });
 
 test('井戸の中ボスから逃げると同じ戦闘に再戦。踏破前にストーン5へ進めない', () => {
@@ -195,7 +222,7 @@ test('見送って発見した道は、別の地点で全滅しても記録さ�
 
 test('育成後の谷は★3・8戦、12種の固定敵を3区間で入れ替える。8戦目の後にだけMAP3へ', () => {
   const valley=worldNode(data,'14');
-  assert.equal(worldDestinationInfo(data,valley),'★3・敵Lv5〜9・8戦');
+  assert.equal(worldDestinationInfo(data,valley),'1日');
   assert.equal(valley.pool.length,12);
   assert.deepEqual(valley.sections.map(({battles,counts})=>[battles,counts]), [[3,[3,5]],[3,[3,5]],[2,[3,5]]]);
   for (const id of valley.pool) {

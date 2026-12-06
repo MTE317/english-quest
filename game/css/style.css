@@ -157,3 +157,16 @@ button, .btn, .choice-title { overflow-wrap: anywhere; }
 [data-rarity="origin"] { --gear-rarity-color: #ef5964; }
 [data-rarity="unique"] { --gear-rarity-color: #f18cc8; }
 .rarity-star { color: var(--gear-rarity-color, var(--accent)); }
+
+.adventurer-rank-dialog {
+  box-sizing: border-box;
+  width: min(400px, calc(100vw - 32px));
+  padding: 24px;
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  text-align: center;
+}
+.adventurer-rank-dialog::backdrop { background: #050a16c9; }
+.adventurer-rank-dialog h2 { margin: 0; }
