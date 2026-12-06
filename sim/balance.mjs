@@ -14,11 +14,16 @@ import { makeEncounter, planBounty } from '../game/js/encounter.js';
 import { rollBattleLoot } from '../game/js/loot.js';
 import { recoverAfterBattle, useItemOutsideBattle } from '../game/js/dungeon.js';
 
-export function loadData({ worldLayout = 'map1' } = {}) {
+export function loadData({ worldLayout = 'map1', rules = 'configured' } = {}) {
+  if(!['configured','legacy'].includes(rules))throw Error('Unknown rules fixture: '+rules);
   const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) => {
     const s = readFileSync(new URL(`../data/${name}`, import.meta.url), 'utf8').replace(/^\uFEFF/, '');
     return [key, name.endsWith('.json') ? JSON.parse(s) : parseCsv(s).rows];
   }));
+  if (rules==='legacy') {
+    raw.equipmentRules={...raw.equipmentRules,activeHandsGeneration:0,activeAffixGeneration:0};
+    raw.combatRules={...raw.combatRules,activeGeneration:0};
+  }
   if (worldLayout === 'region1') delete raw.worldMap1;
   const regionCount = Number(/^map([1-5])$/.exec(worldLayout)?.[1] ?? 1);
   for (let region = 2; region <= 5; region++) if (region > regionCount) delete raw[`worldMap${region}`];

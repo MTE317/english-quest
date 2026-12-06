@@ -1,3 +1,4 @@
+import { readLegacyRulesJson } from './helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
@@ -10,7 +11,7 @@ import { LEARNING_KEY, SAVE_KEY } from '../js/storage.js';
 import { MemoryStorage, readCsv, readJson } from './helpers.js';
 
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
-  [key, name.endsWith('.json') ? readJson(name) : readCsv(name).rows])));
+  [key, name.endsWith('.json') ? readLegacyRulesJson(name) : readCsv(name).rows])));
 const specs = ['warrior', 'knight', 'black_mage', 'white_mage', 'thief', 'bard'].map((job) => ({ name: job, job, icon: 'x' }));
 const fresh = () => createNewGame(data, specs);
 

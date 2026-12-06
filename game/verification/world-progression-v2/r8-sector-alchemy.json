@@ -1,0 +1,130 @@
+{
+  "ruleset": "integrated",
+  "partyPreset": "default",
+  "season": "autumn",
+  "accuracy": 0.85,
+  "seed": 416121,
+  "sourceFingerprint": "6d2f22940e4b352207bc345f7a261d0ecf0676b05816b13f924e6271c6047ded",
+  "measurementFingerprint": "5ddd9214882c07f53790009484d57a2b57145a3b7d59999fa8f54038d7455251",
+  "priority": "alchemy",
+  "initialCleared": 45,
+  "rank7Brewed": true,
+  "detail": [
+    {
+      "n": 1,
+      "train": {
+        "xp": 558,
+        "ap": 0,
+        "questions": 5,
+        "stoneId": "enhancement_stone_1",
+        "stoneName": "強化石I",
+        "stones": 1,
+        "powder": 1
+      },
+      "craft": [],
+      "brew": [
+        {
+          "op": "brew",
+          "id": "buff_str_2",
+          "paid": 3000,
+          "materials": {
+            "essence_beast_dragon_2": -2
+          },
+          "outcome": "強い力の薬を 2 個作った。"
+        }
+      ],
+      "status": "clear",
+      "questions": 110,
+      "spent": {
+        "cure": 6700,
+        "inn": 100,
+        "enhance": 2370,
+        "enchant": 2305,
+        "brew": 3000
+      },
+      "used": 0
+    },
+    {
+      "n": 2,
+      "train": {
+        "xp": 600,
+        "ap": 0,
+        "questions": 5,
+        "stoneId": "enhancement_stone_1",
+        "stoneName": "強化石I",
+        "stones": 1,
+        "powder": 1
+      },
+      "craft": [],
+      "brew": [
+        {
+          "op": "brew",
+          "id": "buff_crt_3",
+          "paid": 13000,
+          "materials": {
+            "map5_null_rheza_mat": -2,
+            "essence_humanoid_demon_3": -1
+          },
+          "outcome": "大いなる鷹の目の薬を 2 個作った。"
+        }
+      ],
+      "status": "clear",
+      "questions": 84,
+      "spent": {
+        "inn": 100,
+        "items": 800,
+        "brew": 13000,
+        "enhance": 1920,
+        "enchant": 2305
+      },
+      "used": 0
+    },
+    {
+      "n": 3,
+      "train": {
+        "xp": 654,
+        "ap": 0,
+        "questions": 5,
+        "stoneId": "enhancement_stone_1",
+        "stoneName": "強化石I",
+        "stones": 1,
+        "powder": 1
+      },
+      "craft": [
+        {
+          "member": "warrior",
+          "id": "craft_medium_head_s7",
+          "star": 7,
+          "cost": 11500,
+          "sameStar": true
+        },
+        {
+          "member": "white_mage",
+          "id": "craft_medium_body_s7",
+          "star": 7,
+          "cost": 11500,
+          "sameStar": true
+        }
+      ],
+      "brew": [],
+      "status": "clear",
+      "questions": 84,
+      "spent": {
+        "inn": 100,
+        "craft": 23000,
+        "enhance": 2305,
+        "enchant": 2305
+      },
+      "used": 2
+    }
+  ],
+  "finalTownCraft": [
+    {
+      "member": "warrior",
+      "id": "craft_medium_head_s7",
+      "star": 7,
+      "cost": 11500,
+      "sameStar": true
+    }
+  ]
+}

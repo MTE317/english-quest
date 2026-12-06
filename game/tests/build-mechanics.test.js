@@ -1,3 +1,4 @@
+import { readLegacyRulesJson } from './helpers.js';
 // 新しいビルド効果の発動条件と、複数ヒット・正誤・保存をまたぐ境界の検証。
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +11,7 @@ import { recoverAfterBattle } from '../js/dungeon.js';
 import { readCsv, readJson } from './helpers.js';
 
 const master = withEngineSkillFixtures(buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
-  [key, name.endsWith('.json') ? readJson(name) : readCsv(name).rows]))));
+  [key, name.endsWith('.json') ? readLegacyRulesJson(name) : readCsv(name).rows]))));
 const rules = { ...master, balance: { ...master.balance, battle_formulas: {
   ...master.balance.battle_formulas, crit_cap: 0, ally_rand: [1, 1], enemy_rand: [1, 1], turn_rand: [1, 1],
 } } };

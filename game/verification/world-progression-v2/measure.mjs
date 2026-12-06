@@ -21,9 +21,9 @@ import { availableBossBuff, chooseTrainingStone, convertForBuilding, spendOnBuil
 
 const env=process.env;
 const maxMap=Number(env.EQ_MAPS??5), layout='map'+maxMap;
-const data=loadData({worldLayout:layout}), graph=data.worldRoutes;
 const ruleset=env.EQ_RULESET??'public';
-assert.ok(['public','integrated'].includes(ruleset), 'EQ_RULESET: public or integrated');
+assert.ok(['public','legacy','integrated'].includes(ruleset), 'EQ_RULESET: public, legacy or integrated');
+const data=loadData({worldLayout:layout,rules:ruleset==='legacy'?'legacy':'configured'}), graph=data.worldRoutes;
 if(ruleset==='integrated'){
  assert.equal(maxMap,5,'Integrated rules require the complete MAP1–5 data.');
  data.equipmentRules.activeHandsGeneration=1;
@@ -36,6 +36,8 @@ const building=economyPolicy==='build';
 const trainingPolicy=env.EQ_TRAINING_POLICY??'highest';
 assert.ok(['highest','needed'].includes(trainingPolicy),'EQ_TRAINING_POLICY: highest or needed');
 const extraSectorRuns=Number(env.EQ_SECTOR_REPEATS??0);
+const sectorPriority=env.EQ_SECTOR_PRIORITY??'equipment';
+assert.ok(['equipment','alchemy'].includes(sectorPriority)&&(sectorPriority==='equipment'||extraSectorRuns>0));
 assert.ok(Number.isInteger(extraSectorRuns)&&extraSectorRuns>=0&&extraSectorRuns<=5&&(extraSectorRuns===0||maxMap===5));
 const partyPreset=env.EQ_PARTY??'default';
 const partyJobs={
@@ -133,7 +135,7 @@ function assignDrop(g,m,slot) {
  equipFromStorage(data,g,m,slot,best.e.uid);
  return {member:m.job,slot,id:best.e.id,uid:best.e.uid};
 }
-function prep(g,rng,tracker,{train=false}={}) {
+function prep(g,rng,tracker,{train=false,preferRank7Brew=false}={}) {
  const entry={expenses:{},craft:[],equipped:[],train:null,upgrades:[],block:null};
  const before=state(g), buy=(it,qty)=>expense(entry.expenses,'items',g,()=>buyItem(data,g,it,qty));
  try {
@@ -197,6 +199,7 @@ function prep(g,rng,tracker,{train=false}={}) {
   for(const m of g.party){
    const options=[...data.equipment.values()].filter(def=>{
     const slot=def.slot;
+    if(preferRank7Brew&&def.star>=7)return false;
     if(!['weapon','body','head','arm'].includes(slot))return false;
     const current=m.equip[slot]&&gearDef(data,m.equip[slot]);
     const sameStarUpgrade=building&&current?.star===def.star&&Boolean(def.recipeId)&&
@@ -218,7 +221,7 @@ function prep(g,rng,tracker,{train=false}={}) {
    }
   }
   if(building){
-    entry.build=spendOnBuild(data,g,tracker.spendRng,{reserve:reviveReserve,seenReforges:tracker.seenReforges});
+    entry.build=spendOnBuild(data,g,tracker.spendRng,{reserve:reviveReserve,seenReforges:tracker.seenReforges,preferRank7Brew});
     for(const [op,paid] of Object.entries(entry.build.byOp))add(entry.expenses,op,paid);
   }
  }catch(error) {entry.block=error.message;}
@@ -350,14 +353,19 @@ function legal(season,seed,accuracy){
  let sectorRepeat=null;
  if(extraSectorRuns&&clear.has('45')){
   const entries=[];
+  let rank7Brewed=false;
+  const brewPreference=()=>sectorPriority==='alchemy'&&!rank7Brewed;
+  const actualBrew=shop=>shop.build?.events.some(e=>e.op==='brew'&&/^buff_.*_3$/.test(e.id));
   for(let n=1;n<=extraSectorRuns;n++){
-   const shop=prep(s.game,rng,tracker,{train:true});
+   const shop=prep(s.game,rng,tracker,{train:true,preferRank7Brew:brewPreference()});
+   if(actualBrew(shop))rank7Brewed=true;
    const expedition=shop.block?{status:'blocked',reason:shop.block}:traverse(s,'45','sector-repeat',rand,answers,accuracy);
    entries.push({n,shop,expedition});
    if(shop.block)break;
   }
-  const finalTown=prep(s.game,rng,tracker);
-  sectorRepeat={entries,finalTown,final:state(s.game)};
+  const finalTown=prep(s.game,rng,tracker,{preferRank7Brew:brewPreference()});
+  if(actualBrew(finalTown))rank7Brewed=true;
+  sectorRepeat={priority:sectorPriority,rank7Brewed,entries,finalTown,final:state(s.game)};
  }
  return {kind:'legal',policy,season:season.id,seed,accuracy,runs,town,reached:[...reached],clear:[...clear],final,sectorRepeat};
 }
@@ -474,7 +482,7 @@ const legalTotals=runs.map(r=>{
    apPerMemberPerMinute:((combat?.apPerMember??0)+sum(training.map(t=>t.ap))/6)/minutes,
    carriedMaterialsPerMinute:sum(Object.values(r.final.materials))/minutes}:null};
 });
-const out={ruleset,partyPreset,economyPolicy,trainingPolicy,extraSectorRuns,sourceFingerprint:runSourceFingerprint,measurementFingerprint:runMeasurementFingerprint,mode,layout,seasons:seasons.map(x=>x.id),accuracies,samples,tries,trainingCount,
+const out={ruleset,partyPreset,economyPolicy,trainingPolicy,extraSectorRuns,sectorPriority,sourceFingerprint:runSourceFingerprint,measurementFingerprint:runMeasurementFingerprint,mode,layout,seasons:seasons.map(x=>x.id),accuracies,samples,tries,trainingCount,
  timing,equipShields,optionalBountyPolicy:env.EQ_BOUNTIES==='1'?'challenge':'skip',
  standardKit:{level:standardLevel,star:standardStar,ap:standardAp,rarity:'common',enhancement:0},
  aggregate,legalTotals,legal:runs,standard:standards};

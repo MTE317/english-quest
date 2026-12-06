@@ -1,3 +1,4 @@
+import { readLegacyRulesJson } from './helpers.js';
 import * as individual from '../js/individual-equipment.js';
 import * as affix from '../js/affix-rulebook-v2.js';
 import { essenceWeight } from '../js/essences.js';
@@ -15,7 +16,7 @@ import { numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from 
 import { readCsv, readJson } from './helpers.js';
 
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
-  [key, name.endsWith('.json') ? readJson(name) : readCsv(name).rows])));
+  [key, name.endsWith('.json') ? readLegacyRulesJson(name) : readCsv(name).rows])));
 const source = readFileSync(new URL('../js/ui/facility-view.js', import.meta.url), 'utf8');
 const workshopSource = source.slice(source.indexOf('export function workshopView'), source.indexOf('export function managementView'))
   .replace('export function', 'function');

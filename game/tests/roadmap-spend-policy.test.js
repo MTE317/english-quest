@@ -7,7 +7,7 @@ import {makeEnemy,createBattle} from '../js/battle.js';
 import {spendOnBuild,convertForBuilding,availableBossBuff,chooseTrainingStone} from '../verification/world-progression-v2/spend-policy.mjs';
 
 import {STONE_STAGES} from "../js/workshop-materials.js";
-const catalog=loadData({worldLayout:'map5'});
+const catalog=loadData({ rules:'legacy', worldLayout:'map5'});
 function fixture(integrated) {
  const data=structuredClone(catalog);
  if(integrated)data.equipmentRules.activeAffixGeneration=2;

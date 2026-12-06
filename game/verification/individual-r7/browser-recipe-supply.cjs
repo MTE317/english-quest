@@ -5,7 +5,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8789';
   const [{loadData},{createNewGame,defaultPartySpecs},{readJson}]=await Promise.all([
     import('../../../sim/balance.mjs'),import('../../js/game-state.js'),import('../../tests/helpers.js'),
   ]);
-  const data=loadData({worldLayout:'map5'}), key='englishQuest.save.v2';
+  const data=loadData({worldLayout:'map5',rules:'legacy'}), key='englishQuest.save.v2';
   const game=createNewGame(data,defaultPartySpecs(data));
   game.facilities.workshop=7;game.facilities.alchemy=7;game.gold=100000;
   game.storage.materials={map5_tower_arkon_core:1,essence_soul_3:1,essence_humanoid_demon_3:1,map5_null_eyris_mat:2};
@@ -19,8 +19,11 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8789';
       page.setDefaultTimeout(8000);
       page.on('pageerror',e=>errors.push(e.message));
       page.on('response',r=>{if(r.status()>=400)errors.push(r.url());});
-      if(generation)await page.route('**/data/equipment_rules.json',route=>route.fulfill({
-        contentType:'application/json',json:{...readJson('equipment_rules.json'),activeAffixGeneration:generation,activeHandsGeneration:1},
+      await page.route('**/data/equipment_rules.json',route=>route.fulfill({
+        contentType:'application/json',json:{...readJson('equipment_rules.json'),activeAffixGeneration:generation,activeHandsGeneration:generation?1:0},
+      }));
+      await page.route('**/data/combat_rules.json',route=>route.fulfill({
+        contentType:'application/json',json:{...readJson('combat_rules.json'),activeGeneration:generation?1:0},
       }));
       await page.addInitScript(({key,fixture})=>{
         if(!sessionStorage.recipeSupply){

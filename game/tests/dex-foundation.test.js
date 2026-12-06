@@ -10,7 +10,7 @@ import { LEARNING_KEY, SAVE_KEY } from '../js/storage.js';
 import { startRun, returnAfterDefeat, returnToTown } from '../js/dungeon.js';
 import { baseStat, computeStats, dexWeaponReference, makeGear, weaponPower, spellPower, equipmentAttackPreview, equipRecommended, maxHp, maxMp } from '../js/character.js';
 
-const zero = loadData({ worldLayout: 'map5' });
+const zero = loadData({ rules:'legacy', worldLayout: 'map5' });
 const config = readJson('combat_rules.json');
 const proposal = readJson('../docs/design/dex-job-rebalance/proposal.json');
 const stage = () => {
@@ -37,7 +37,7 @@ function normalHit(data, game, battle) {
   return hp - battle.enemies[0].hp;
 }
 
-test('runtime config follows #281 v2 for all 50 jobs and 16 weapons; release defaults to legacy', () => {
+test('runtime config follows #281 v2 for all 50 jobs and 16 weapons; explicit legacy fixture retains generation zero', () => {
   assert.equal(proposal.revision, 'v2-measurement-refinement');
   assert.equal(zero.combatRulebook.activeGeneration, 0);
   assert.equal(config.jobGrades.length, 50);

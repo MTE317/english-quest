@@ -12,7 +12,7 @@ import { startRun } from '../js/dungeon.js';
 import { GameSession } from '../js/save.js';
 import { MemoryStorage, readJson } from './helpers.js';
 
-const zero=loadData({worldLayout:'map5'});
+const zero=loadData({ rules:'legacy', worldLayout:'map5'});
 const stage=()=>{const data=structuredClone(zero);data.equipmentRules.activeAffixGeneration=2;return data;};
 const town=data=>createNewGame(data,defaultPartySpecs(data));
 const sum=(xs,fn)=>xs.reduce((n,x)=>n+fn(x),0);

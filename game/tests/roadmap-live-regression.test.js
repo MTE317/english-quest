@@ -9,7 +9,7 @@ import {LEARNING_KEY} from '../js/storage.js';
 import {startRun,startNextBattle,afterBattle,flushPendingLoot} from '../js/dungeon.js';
 import {rand,fleeRate,resolvePending,setPending} from '../js/battle.js';
 
-const baseline=loadData({worldLayout:'map5'});
+const baseline=loadData({ rules:'legacy', worldLayout:'map5'});
 for(const integrated of [false,true])test(`MAP1 legal opening: escape, reload and reward exactly once, integrated=${integrated}`,()=>{
  const data=structuredClone(baseline);
  if(integrated){

@@ -1,3 +1,4 @@
+import { readLegacyRulesJson } from './helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildGameData,GAME_FILES} from '../js/gamedata.js';
@@ -12,7 +13,7 @@ import {parseAmounts} from '../js/csv.js';
 import {GameSession} from '../js/save.js';
 import {createBattle,makeEnemy,setPending,resolvePending} from '../js/battle.js';
 import {materialsForEnemy} from '../js/loot.js';
-const data=buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([k,n])=>[k,n.endsWith('.json')?readJson(n):readCsv(n).rows])));
+const data=buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([k,n])=>[k,n.endsWith('.json')?readLegacyRulesJson(n):readCsv(n).rows])));
 const early=data.recipes.filter(r=>Number(r.workshop_rank)<=3);
 const authoredBossRecipes=new Map([
  ['cr5_thorn_ward_cloak',['15','map1_castle_lord','map1_thorn_crown_shard','essence_soul_2',2]],
