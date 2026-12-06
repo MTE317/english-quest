@@ -49,8 +49,8 @@ test('13階級・65戦と固有装備・交換リストの参照が有効',()=>{
   }
   for(const row of shop)assert.ok(data.equipment.has(row.gear_id));
 });
-test('MAP1〜3の素材の参照元が有効',()=>{
-  const data=loadData({worldLayout:'map3'}),rows=readCsv('materials.csv').rows;
+test('MAP1〜4の素材の参照元が有効',()=>{
+  const data=loadData({worldLayout:'map4'}),rows=readCsv('materials.csv').rows;
   assert.ok(rows.length>=768);
   for(const row of rows)if(row.source_monster)assert.ok(data.monsters.has(row.source_monster),row.id+' -> '+row.source_monster);
 });

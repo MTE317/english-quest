@@ -10,7 +10,7 @@ import {uniqueCandidates} from '../js/enchantment-roll.js';
 import {convertMaterials} from '../js/essences.js';
 import {parseAmounts} from '../js/csv.js';
 import {GameSession} from '../js/save.js';
-import {makeEnemy} from '../js/battle.js';
+import {createBattle,makeEnemy,setPending,resolvePending} from '../js/battle.js';
 import {materialsForEnemy} from '../js/loot.js';
 const data=buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([k,n])=>[k,n.endsWith('.json')?readJson(n):readCsv(n).rows])));
 const early=data.recipes.filter(r=>Number(r.workshop_rank)<=3);
@@ -22,6 +22,10 @@ const authoredBossRecipes=new Map([
  ['cr_map3_drowned_robe',['24','map3_city_neris','map3_city_neris_core','essence_soul_2',2]],
  ['cr_map3_moon_earring',['25','map3_altar_selene','map3_altar_selene_core','essence_spirit_2',2]],
  ['cr_map3_tide_chest',['26','map3_palace_neptos','map3_palace_neptos_core','essence_water_2',2]],
+ ['cr_map4_lightning_gun',['33','map4_ridge_zaig','map4_ridge_zaig_core','essence_thunder_2',2]],
+ ['cr_map4_starweave',['34','map4_spring_aster','map4_spring_aster_core','essence_soul_2',2]],
+ ['cr_map4_canopy_helm',['35','map4_canopy_caeloth','map4_canopy_caeloth_core','essence_light_2',2]],
+ ['cr_map4_primordial_mail',['36','map4_den_ryuzan','map4_den_ryuzan_core','essence_beast_dragon_2',2]],
 ]);
 const earlyOriginal=early.filter(r=>!authoredBossRecipes.has(r.id));
 function type(r){return r.weapon_type || (r.armor_weight ? r.armor_weight+'_'+r.slot:r.base_equipment_id.split('_t')[0]);}
@@ -66,7 +70,7 @@ test('直接使用はレア・季節限定レア・ボス由来。既存の属�
   assert.equal(r.derive_from,'');
  }
 });
-test('MAP1〜3の新ボス製作品7件は配置先のボスが確定で素材を落とし、仕様どおりの専用素材とエッセンスを消費する',()=>{
+test('MAP1〜4の新ボス製作品11件は配置先のボスが確定で素材を落とし、仕様どおりの専用素材とエッセンスを消費する',()=>{
  for(const [recipeId,[site,monsterId,materialId,essenceId,essenceCount]] of authoredBossRecipes){
   const node=data.worldRoutes.nodes.find(n=>n.key===site);
   assert.ok(Object.values(node.fixedBattles??{}).some(fight=>fight.boss===monsterId),site);
@@ -83,6 +87,30 @@ test('MAP1〜3の新ボス製作品7件は配置先のボスが確定で素材�
  }
  // 鎮魂の杖は光属性が持ち味だが、特記の霊魂エッセンスで製作する。
  assert.equal(data.equipment.get('cr2_nox_requiem_staff').addedElement,'light');
+});
+test('雷穿ちの銃は付与なしでも雷弱点に効き、天護りの兜は重装頭部で盾ではない',()=>{
+ const gun=data.equipment.get('cr_map4_lightning_gun'), helm=data.equipment.get('cr_map4_canopy_helm');
+ assert.deepEqual([gun.kind,gun.slot,gun.addedElement],['gun','weapon','thunder']);
+ assert.deepEqual([helm.slot,helm.armorWeight],['head','heavy']);
+ assert.ok(!data.weaponTypes.has('shield'));
+ assert.ok([...data.equipment.values()].every(d=>d.kind!=='shield'&&d.slot!=='shield'));
+ function damage(withThunder,seed) {
+  const local={...data,equipment:new Map(data.equipment)};
+  if(!withThunder)local.equipment.set(gun.id,{...gun,addedElement:null});
+  const game=fresh(), member=game.party[0];
+  member.equip.weapon=makeGear(game,gun.id,{affixes:{}});
+  member.equip.offhand=null;
+  const enemy=makeEnemy(local,'slime');
+  Object.assign(enemy,{hp:100000,maxHp:100000,weak:['thunder'],resist:[],strongWeak:[],immune:[],spd:0});
+  const battle=createBattle(local,game,{enemies:[enemy],seed});
+  battle.turn={side:'ally',i:0};
+  setPending(battle,{type:'attack',target:0},{});
+  resolvePending(local,game,battle,true);
+  return 100000-battle.enemies[0].hp;
+ }
+ const pairs=[5,11,23,61,97].map(seed=>[damage(true,seed),damage(false,seed)]);
+ assert.ok(pairs.some(([charged,plain])=>plain>0&&charged>plain),JSON.stringify(pairs));
+ assert.ok(pairs.every(([charged,plain])=>charged>=plain),JSON.stringify(pairs));
 });
 test('季節限定レアは1個で製作、通常素材のまとめ変換でもレシピの直接素材は失わない',()=>{
  const g=fresh();

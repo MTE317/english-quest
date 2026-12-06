@@ -117,3 +117,29 @@ test('MAP3で通常II全18件とまとめIIに通年・通常討伐の供給源�
   assert.equal(deferred.length,12);
   assert.ok(deferred.every(r=>r.noSource.length>0));
 });
+
+
+test('MAP4の製作品4件は予定したボスから取れ、基礎I・通常とまとめIIの入手先を狭めない',()=>{
+  const {rows,summary}=auditRecipes(loadData({worldLayout:'map4'}));
+  assert.equal(summary.dungeons.length,36);
+  assert.ok(summary.dungeons.includes('32'));
+  const map4=rows.filter(r=>r.id.startsWith('cr_map4_'));
+  assert.equal(map4.length,4);
+  for(const recipe of map4) {
+    assert.deepEqual(recipe.noSource,[],recipe.id);
+    const [boss,essence]=recipe.needs;
+    assert.ok(boss.sources.every(s=>s.role==='boss'),recipe.id);
+    assert.ok(essence.sources.some(s=>s.role==='normal'&&s.season==='all'&&!s.optional),recipe.id);
+    assert.equal(Boolean(boss.sources.every(s=>s.optional)),recipe.id==='cr_map4_primordial_mail',recipe.id);
+  }
+  const commonAlchemy=rows.filter(r=>r.kind==='alchemy'&&(
+    [1,2,3,5].includes(r.lockedUntil.level)||/^rc_(buff|resist|sres)_.+_2$/.test(r.id)||r.id==='rc_buff_str_2_batch'));
+  assert.equal(commonAlchemy.length,57);
+  for(const recipe of commonAlchemy) {
+    assert.deepEqual(recipe.noSource,[],recipe.id);
+    assert.deepEqual(recipe.seasonalOrOptional,[],recipe.id);
+  }
+  const high=rows.filter(r=>r.kind==='alchemy'&&[7,9,10,11].includes(r.lockedUntil.level));
+  assert.equal(high.length,26);
+  assert.ok(high.every(r=>r.noSource.length>0));
+});

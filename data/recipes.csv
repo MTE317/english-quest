@@ -209,3 +209,7 @@ cr_map3_coral_armguard,珊瑚の腕甲,,3,,map3_coral_shelka_core:3|essence_life
 cr_map3_drowned_robe,深海のローブ,,4,,map3_city_neris_core:3|essence_soul_2:2,240,,body,light,light_body_t7,ELEM_RES:dark:18|RES:8|MAGIC_CUT:4|MP:15,沈都の記憶を織り込んだ、魔法戦向けの法衣
 cr_map3_moon_earring,月潮の耳飾り,,4,,map3_altar_selene_core:3|essence_spirit_2:2,240,,accessory,,charm_t7,MP:18|MP_SAVE:10|MAG:6|HEAL_POWER:5,長い遠征でのMP運用を助ける耳飾り
 cr_map3_tide_chest,潮鎧の胸当て,,4,,map3_palace_neptos_core:3|essence_water_2:2,240,,body,medium,medium_body_t7,ELEM_RES:fire:18|DEF:8|HP:26|MAGIC_CUT:4,潮をまとう鱗で熱を受け流す胸当て
+cr_map4_lightning_gun,雷穿ちの銃,,5,,map4_ridge_zaig_core:3|essence_thunder_2:2,430,thunder,weapon,,gun_t9,ELEM_DMG:thunder:14|TYPE_BONUS:machine:18|DEF_PIERCE:9|SPD:6,雷属性を固定で持つ、機械装甲向けの銃
+cr_map4_starweave,星護りの法衣,,5,,map4_spring_aster_core:3|essence_soul_2:2,430,,body,light,light_body_t9,RES:10|HEAL_POWER:11|MAGIC_CUT:5|MP:22,後続の魔法戦に備える支援型の法衣
+cr_map4_canopy_helm,天護りの兜,,6,,map4_canopy_caeloth_core:3|essence_light_2:2,670,,head,heavy,heavy_head_t11,ELEM_RES:light:20|RES:12|MAGIC_CUT:5|HP:45,盾ではなく光耐性を狙える重装の兜
+cr_map4_primordial_mail,竜鱗の重鎧,,6,,map4_den_ryuzan_core:3|essence_beast_dragon_2:2,670,,body,heavy,heavy_body_t11,ELEM_RES:fire:20|PHYS_CUT:6|DEF:12|HP:60,任意の原竜から得るブレス・強打対策用の重鎧

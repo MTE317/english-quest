@@ -3945,7 +3945,8 @@
         "is_boss": "0",
         "role": "normal",
         "base_exp": 104,
-        "base_ap": 25
+        "base_ap": 25,
+        "material_common": "map3_trench_reference_mola_mat"
       },
       "stats": {
         "monster_id": "map3_trench_reference_mola",
