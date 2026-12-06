@@ -1,3 +1,4 @@
+import { essenceConversionTarget } from '../essences.js?v=renown-only-1';
 import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=comprehensive-audit-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks } from '../monster-catalog.js?v=guild-points-1';
@@ -5,6 +6,21 @@ import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
 const row = (label, value) => el('div', { class: 'monster-catalog-row' }, el('dt', {}, label), el('dd', {}, value));
+
+function revealedEssenceDrops(data,game,monster,loot=null) {
+  if (!game.catalog?.monsters?.includes(monster.id) ||
+      !monsterUnlocks(monster,game.catalog?.defeats?.[monster.id]??0,game.catalog?.affinities?.[monster.id]).drops) return [];
+  const materials=(loot??monsterLootSummary(data,monster)).materials;
+  return [...new Set(materials.map(({id})=>id))].flatMap(id=>{
+    const material=data.materials.get(id);
+    const target=material?.kind==='common' ? essenceConversionTarget(data,id):null;
+    const essence=data.essenceDefs?.get(target);
+    return essence ? [{material,essence}]:[];
+  });
+}
+export function revealedMonsterEssenceIds(data,game,monster) {
+  return new Set(revealedEssenceDrops(data,game,monster).map(({essence})=>essence.id));
+}
 
 export function monsterCatalogDetail(data, game, monster, {showKind=true} = {}) {
   if (!game.catalog?.monsters?.includes(monster.id)) return [];
@@ -28,6 +44,9 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true} = {}) 
   const displayMaterial = id => data.materials.get(id)?.name ?? id;
   const drops = loot.materials.map(({id,min,max}) => displayMaterial(id) + (max > 1 ? ` ×${min === max ? min : `${min}〜${max}`}` : ''));
   drops.push(...loot.unique.map(id => data.equipment.get(id)?.name).filter(Boolean));
+  // Do not look up or render conversion data from a still-locked drop list.
+  const essenceDrops=known.drops ? revealedEssenceDrops(data,game,monster,loot).map(({material,essence})=>
+    `${material.name} → ${essence.name}（${data.essences.conversionCount}個で1個）`):[];
   const stolen = loot.steal.map(displayMaterial).join('・') || 'なし';
   const stats = sample ? `${monster.fixedStats ? '通常個体・固定Lv' : '記録Lv'} ${sample.lv}：MP ${sample.mp}・攻撃 ${Math.round(sample.str)}・魔力 ${Math.round(sample.mag)}・防御 ${Math.round(sample.def)}・魔防 ${Math.round(sample.res)}・素早さ ${Math.round(sample.spd)}`
     : '戦闘での記録なし';
@@ -43,6 +62,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true} = {}) 
       row('状態異常相性', unlock('statuses', statusText)),
       row('HP以外の能力・取得経験値/AP', unlock('stats', `${stats}${xp ? ` ／ ${xp}` : ''}`)),
       row('ドロップ・盗品候補', unlock('drops', `ドロップ：${drops.join('・') || 'なし'} ／ 盗品候補：${stolen}`)),
+      essenceDrops.length ? row('通常素材の変換先',el('ul',{},essenceDrops.map(value=>el('li',{},value)))):null,
     ),
   ];
 }
@@ -50,8 +70,14 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true} = {}) 
 export function monsterCatalogView(data, game, state) {
   const monsters = catalogMonsters(data);
   const encountered = new Set(game.catalog?.monsters ?? []);
-  const selected = monsters.find(m => m.id === state.selected && encountered.has(m.id))
-    ?? monsters.find(m => encountered.has(m.id));
+  // Build options and matches from disclosed drops only, never unencountered monsters.
+  const discoveredEssences=new Map(monsters.filter(m=>encountered.has(m.id)).map(m=>[m.id,revealedMonsterEssenceIds(data,game,m)]));
+  const essenceOptions=[...new Set([...discoveredEssences.values()].flatMap(ids=>[...ids]))]
+    .map(id=>data.essenceDefs.get(id)).sort((a,b)=>a.essenceStage-b.essenceStage||a.name.localeCompare(b.name,'ja'));
+  if(!essenceOptions.some(e=>e.id===state.essence))state.essence='';
+  const visible=state.essence ? monsters.filter(m=>discoveredEssences.get(m.id)?.has(state.essence)):monsters;
+  const selected = visible.find(m => m.id === state.selected && encountered.has(m.id))
+    ?? visible.find(m => encountered.has(m.id));
   state.selected = selected?.id ?? null;
   const grid = el('div', { class: 'shop-grid monster-catalog-grid', role: 'group', 'aria-label': 'モンスター一覧' });
   const panel = el('section', { class: 'shop-detail', 'aria-label': 'モンスターの詳細' });
@@ -61,7 +87,7 @@ export function monsterCatalogView(data, game, state) {
     for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === monster.id));
     render(panel, monsterCatalogDetail(data, game, monster));
   }
-  render(grid, monsters.map(monster => {
+  render(grid, visible.map(monster => {
     const seen = encountered.has(monster.id);
     const button = el('button', {
       type: 'button', class: 'shop-slot', disabled: !seen,
@@ -75,7 +101,15 @@ export function monsterCatalogView(data, game, state) {
   }));
   if (selected) select(selected);
   else render(panel, el('p', { class: 'muted' }, 'ダンジョンで出会ったモンスターの情報がここに記録されます。'));
-  return el('section', { class: 'monster-catalog' },
+  const output=el('section', { class: 'monster-catalog' },
+    essenceOptions.length ? el('label',{class:'small'},'判明した素材の変換先で絞る',
+      el('select',{class:'select',onchange:event=>{
+        state.essence=event.target.value;const value=state.essence;
+        const next=monsterCatalogView(data,game,state);output.replaceWith(next);
+        const select=next.querySelector('select');if(select){select.value=value;select.focus();}
+      }},el('option',{value:''},'すべて'),essenceOptions.map(essence=>
+        el('option',{value:essence.id,selected:essence.id===state.essence},essence.name)))):null,
     el('p', { class: 'small muted' }, `発見 ${monsters.filter(m => encountered.has(m.id)).length} / ${monsters.length}種`),
     el('div', { class: 'shop-layout' }, grid, panel));
+  return output;
 }

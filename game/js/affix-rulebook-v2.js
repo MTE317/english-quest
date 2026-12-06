@@ -13,7 +13,8 @@ const SLOTS = ['weapon','shield','armor','cloak','accessory'];
 const CONNECTED_HANDLERS = new Set(`HP MP STR DEX MAG DEF RES SPD LUK CRT CRIT_DMG EVA DEF_PIERCE WEAK_DMG FIRST_HIT
 NORMAL_SKILL ELEMENT ELEM_DMG ELEM_RES TYPE_BONUS VS_STATUS STATUS_RATE DOT_POWER STATUS_RES PHYS_CUT MAGIC_CUT
 EXTRA_HIT COUNTER EVA_COUNTER HEAL_POWER PARTY_BUFF_POWER MP_SAVE LIFESTEAL MP_ON_HIT CRIT_MP ATTACK_HEAL OVERHEAL_SHIELD
-EXP DROP FLEE FIRST_SPD BOUNTY_CHANCE STATUS_ON_HIT VS_DEBUFFED REGEN ENDURE NORMAL_ALL ALL_STATUS_RES`.split(/\s+/));
+EXP DROP FLEE FIRST_SPD BOUNTY_CHANCE STATUS_ON_HIT VS_DEBUFFED REGEN ENDURE NORMAL_ALL ALL_STATUS_RES
+HIT RES_PIERCE NORMAL_DMG WEAPON_SKILL_DMG MAGIC_DMG SHIELD_POWER HEAL_RECEIVED`.split(/\s+/));
 const RARITIES = ['common','uncommon','rare','epic','legendary','artifact','origin'];
 const round = n => Math.round(n * 10) / 10;
 const uniform = (rng, lo, hi) => lo + Math.min(hi - lo, Math.floor(rng() * (hi - lo + 1)));
@@ -25,6 +26,8 @@ export function installAffixRulebookV2(data, config, materialTable, { fullWorld 
   if (!config) return;
   const { families, slotWeights, weaponWeights, essenceWeights, workshop, twoHand, enhance } = config;
   if (config.schemaVersion !== AFFIX_V2 || !Array.isArray(families) || workshop?.length !== 11 || essenceWeights?.length !== 4
+      || !['directDamagePct','maxTypePct','maxStatusPct','statusRatePct','onHitStatusPct','bonusMpPct']
+        .every(id=>nonnegative(config.combatLimits?.[id]))
       || !workshop.every(positive) || !essenceWeights.every(positive) || !positive(twoHand)
       || ![enhance?.[0],enhance?.[5],enhance?.[10]].every(positive)
       || !nonnegative(config.priorityChance) || config.priorityChance > 1

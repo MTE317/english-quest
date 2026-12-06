@@ -1,3 +1,4 @@
+import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=affix-combat-1';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=map2-completion-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
@@ -14,7 +15,7 @@ import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=comprehensive-audit-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=comprehensive-audit-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=mass-drops-1';
-import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=enhance-10pct-1';
+import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=enhance-10pct-1';
 import { advanceDays, calendarOf, checkRankUp } from './town.js?v=comprehensive-audit-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { memberMods } from './growth.js?v=playtest-bag-equip-1';
@@ -490,7 +491,7 @@ export function afterBattle(data, session, updateTown) {
       });
       recoverAfterBattle(data, g);
       const survivors = g.party.filter((m) => m.hp > 0);
-      const dropBonus = Math.max(0, ...survivors.map((m) => (memberMods(data, m).drop ?? 0) + affixSum(m, 'DROP', data, {includeFixed:false}) / 100));
+      const dropBonus = Math.max(0, ...survivors.map((m) => (memberMods(data, m).drop ?? 0) + (affixBattleV2(data,b)?cappedEquipmentRate(data,m,'DROP'):equipmentRate(data,m,'DROP'))));
       const goldBonus = Math.max(0, ...survivors.map((m) => memberMods(data, m).gold ?? 0));
       loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0 });
       for (const id of b.stolen ?? []) {
