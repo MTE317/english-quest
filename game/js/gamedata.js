@@ -1,3 +1,4 @@
+import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=skill-retuning-1';
 import { installCombatRulebook } from './combat-rulebook.js?v=dex-foundation-1';
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
@@ -38,6 +39,8 @@ const FILES = {
   equipment: 'equipment.csv',
   equipmentRules: 'equipment_rules.json',
   combatRules: 'combat_rules.json',
+  affixRulesV2: 'affix_rules_v2.json',
+  affixMaterialsV2: 'affix_material_preferences_v2.json',
   skillRetuning: 'skill_retuning.json',
   legacyEquipmentAffixes: 'equipment_affix_legacy.json',
   shields: 'shields.json',
@@ -230,6 +233,7 @@ export function buildGameData(raw) {
     data.publicMonsterFixedRewards = rewards;
   }
   installSkillRulebook(data, raw.skillRetuning);
+  installAffixRulebookV2(data, raw.affixRulesV2, raw.affixMaterialsV2, { fullWorld: Boolean(raw.worldMap1 && laterMaps.length === 4) });
   return installMonsterRewardProfiles(data, profiles);
 }
 

@@ -1,0 +1,208 @@
+// #288. Generation 2 is never selected by the published generation-0 data.
+import { activeAffixGeneration, weaponHandsForGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
+import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=crafted-redesign-1';
+
+export const AFFIX_V2 = 2;
+export const affixCategory = slot => ['head','body','arm'].includes(slot) ? 'armor' : slot;
+export const effectFamily = id => id.split(':',1)[0];
+export const canonicalEffectId = id => id === 'STATUS_RES' ? 'ALL_STATUS_RES' : id.replace(/^特効:/,'TYPE_BONUS:');
+const NUMERIC = new Set(['flat','percent','pp']);
+const UNITS = new Set([...NUMERIC,'flag','toggle','fixed_coefficient']);
+const SLOTS = ['weapon','shield','armor','cloak','accessory'];
+// Missing trigger contracts are not candidates, including for crafted/unique gear.
+const CONNECTED_HANDLERS = new Set(`HP MP STR DEX MAG DEF RES SPD LUK CRT CRIT_DMG EVA DEF_PIERCE WEAK_DMG FIRST_HIT
+NORMAL_SKILL ELEMENT ELEM_DMG ELEM_RES TYPE_BONUS VS_STATUS STATUS_RATE DOT_POWER STATUS_RES PHYS_CUT MAGIC_CUT
+EXTRA_HIT COUNTER EVA_COUNTER HEAL_POWER PARTY_BUFF_POWER MP_SAVE LIFESTEAL MP_ON_HIT CRIT_MP ATTACK_HEAL OVERHEAL_SHIELD
+EXP DROP FLEE FIRST_SPD BOUNTY_CHANCE STATUS_ON_HIT VS_DEBUFFED REGEN ENDURE NORMAL_ALL ALL_STATUS_RES`.split(/\s+/));
+const RARITIES = ['common','uncommon','rare','epic','legendary','artifact','origin'];
+const round = n => Math.round(n * 10) / 10;
+const uniform = (rng, lo, hi) => lo + Math.min(hi - lo, Math.floor(rng() * (hi - lo + 1)));
+const positive = x => typeof x === 'number' && Number.isFinite(x) && x > 0;
+const nonnegative = x => typeof x === 'number' && Number.isFinite(x) && x >= 0;
+const range = x => Array.isArray(x) && x.length === 2 && x.every(n=>Number.isInteger(n)&&n>=0) && x[0]<=x[1];
+
+export function installAffixRulebookV2(data, config, materialTable, { fullWorld = false } = {}) {
+  if (!config) return;
+  const { families, slotWeights, weaponWeights, essenceWeights, workshop, twoHand, enhance } = config;
+  if (config.schemaVersion !== AFFIX_V2 || !Array.isArray(families) || workshop?.length !== 11 || essenceWeights?.length !== 4
+      || !workshop.every(positive) || !essenceWeights.every(positive) || !positive(twoHand)
+      || ![enhance?.[0],enhance?.[5],enhance?.[10]].every(positive)
+      || !nonnegative(config.priorityChance) || config.priorityChance > 1
+      || !range(config.uniqueCounts) || !range(config.uniqueCommonCounts) || config.commonCounts?.length !== 7
+      || !config.commonCounts.every(range)) throw new Error('新エンチャント設定の形式が不正です。');
+  const registry = new Map();
+  for (const f of families) {
+    if (!f || !/^[A-Z][A-Z_]*$/.test(f.id) || !UNITS.has(f.unit) || !nonnegative(f.min) || !nonnegative(f.max)
+        || f.min > f.max || !nonnegative(f.weight) || !Array.isArray(f.targets) || !f.targets.length
+        || !SLOTS.every(slot=>nonnegative(slotWeights?.[f.id]?.[slot]))) {
+      throw new Error(`効果系統の定義が不正です：${f?.id}`);
+    }
+    for (const target of f.targets) {
+      const id = target ? `${f.id}:${target}` : f.id;
+      if (registry.has(id)) throw new Error(`効果IDが重複しています：${id}`);
+      const targets = f.id === 'TYPE_BONUS' ? data.monsterTypes : ['ELEMENT','ELEM_DMG','ELEM_RES'].includes(f.id) ? data.elements
+        : ['STATUS_RATE','STATUS_RES','STATUS_ON_HIT','VS_STATUS','DOT_POWER'].includes(f.id) ? data.statusEffects : null;
+      if (target && targets && !targets.has(target) && !(f.id === 'VS_STATUS' && target === 'statdown')) {
+        throw new Error(`存在しない対象です：${id}`);
+      }
+      registry.set(id, {...f,id,family:f.id,numeric:NUMERIC.has(f.unit),supported:CONNECTED_HANDLERS.has(f.id)});
+    }
+  }
+  if (![...data.weaponTypes.keys()].every(id => ['STR','DEX','MAG'].every(key => positive(weaponWeights?.[id]?.[key])))) {
+    throw new Error('武器別エンチャント重みが不足しています。');
+  }
+  const essencePreferences = Object.fromEntries(Object.entries(config.essencePreferences)
+    .map(([family, ids]) => [family,ids.map(canonicalEffectId)]));
+  for (const [family, preferred] of Object.entries(essencePreferences)) {
+    if (!data.essenceDefs?.has(`essence_${family}_1`) || !(preferred ?? []).every(id=>registry.has(id))) {
+      throw new Error(`エッセンスの付与対象が不正です：${family}`);
+    }
+  }
+  for (const [id, target] of Object.entries(config.conversions)) {
+    const material = data.materials.get(id), essence = data.essenceDefs?.get(target);
+    if (material?.kind !== 'common' || !essence || Math.ceil(material.rank / 3) !== essence.essenceStage) {
+      throw new Error(`新エッセンス変換先が不正です：${id}`);
+    }
+  }
+  if (!materialTable || SLOTS.some((slot,i)=>materialTable.slots?.[i] !== slot)
+      || !materialTable.effectIds.every(id=>registry.has(id))) throw new Error('特殊素材の付与対象が不正です。');
+  for (const [material, sets] of Object.entries(materialTable.materials)) {
+    if ((fullWorld && !data.materials.has(material)) || sets.length !== SLOTS.length || sets.some(ids=>!ids.every(k=>Number.isInteger(k)&&Boolean(materialTable.effectIds[k])))) {
+      throw new Error(`特殊素材の対応が不正です：${material}`);
+    }
+  }
+  data.affixV2 = { ...config, registry, materialTable, essencePreferences };
+}
+
+/** Old expeditions pass their pinned generation. Compatibility-only generation 1 is not schema 2. */
+export function usesAffixV2(data, generation = activeAffixGeneration(data)) {
+  return generation === AFFIX_V2 && Boolean(data.affixV2);
+}
+
+export function affixWorkshopMultiplier(data, level, generation = activeAffixGeneration(data)) {
+  return usesAffixV2(data,generation) ? data.affixV2.workshop[Math.max(0,Math.min(10,Math.trunc(Number(level)||1)-1))] : null;
+}
+export function commonAffixV2Candidates(data, def, exclude = []) {
+  const { registry, slotWeights, weaponWeights } = data.affixV2;
+  const slot = affixCategory(def.slot), excluded = new Set([...exclude,
+    ...Object.keys(def.intrinsicEffects ?? {}), ...(def.excludedCommonIds ?? []), ...(def.addedElement ? [`ELEMENT:${def.addedElement}`] : [])].map(canonicalEffectId));
+  const rows = [];
+  for (const row of registry.values()) {
+    const slotWeight = slotWeights[row.family][slot] ?? 0;
+    if (!row.common || !row.supported || !slotWeight || excluded.has(row.id)) continue;
+    // The denominator is the original supported target list, not the remainder after ID exclusion.
+    const weight = row.weight * slotWeight * (slot === 'weapon' ? weaponWeights[def.kind]?.[row.family] ?? 1 : 1) / row.targets.length;
+    if (weight > 0) rows.push({ ...row, weight });
+  }
+  return rows;
+}
+
+export function affixV2Material(data, def, material) {
+  if (!material) return { preferred:[], weight:1, priority:false };
+  const v = data.affixV2;
+  const slot = affixCategory(def.slot);
+  const common = new Set(commonAffixV2Candidates(data,def).map(row=>row.id));
+  for (const id of Object.keys(def.uniquePool ?? {})) {
+    const key=canonicalEffectId(id);
+    if(v.registry.get(key)?.supported)common.add(key);
+  }
+  if (material.kind === 'essence') {
+    const gap = Math.min(3,Math.max(0,Math.ceil(def.star/3)-material.essenceStage));
+    return { preferred:(v.essencePreferences[material.essenceFamily] ?? []).filter(id=>common.has(id)),
+      weight:v.essenceWeights[gap],priority:false };
+  }
+  const { effectIds, slots, materials } = v.materialTable;
+  return { preferred:(materials[material.id]?.[slots.indexOf(slot)] ?? []).map(k=>effectIds[k]).filter(id=>common.has(id)),
+    weight:1,priority:true };
+}
+
+// Conditional on there being at least one COMMON slot. Not the chance across a whole reforge.
+export function commonAffixV2Preview(data,def,material) {
+  const pool=commonAffixV2Candidates(data,def);
+  const choice=affixV2Material(data,def,material);
+  const preferred=new Set(choice.preferred);
+  const base=pool.reduce((n,row)=>n+row.weight*(preferred.has(row.id)?choice.weight:1),0);
+  const preferredMass=pool.reduce((n,row)=>n+(preferred.has(row.id)?row.weight:0),0);
+  const priority=choice.priority&&preferredMass ? data.affixV2.priorityChance : 0;
+  return pool.map(row=>{
+    const likely=preferred.has(row.id);
+    return {...row,preferred:likely,probability: row.weight*(likely?choice.weight:1)/base*(1-priority)
+      +(priority && likely ? priority*row.weight/preferredMass:0)};
+  });
+}
+
+function select(pool, rng, guidance) {
+  const favorable = pool.filter(row=>guidance.preferred.has(row.id));
+  // Consume the one priority opportunity only when a matching legal choice exists.
+  if (guidance.priority && favorable.length) {
+    guidance.priority = false;
+    if (rng() < guidance.priorityChance) pool = favorable;
+  }
+  const weighted = pool.map(row=>[row,row.weight * (guidance.preferred.has(row.id) ? guidance.weight : 1)]);
+  let roll = rng()*weighted.reduce((n,[,w])=>n+w,0);
+  // Flat weighted sampling equals hierarchical draws using each family's remaining leaf mass.
+  return weighted.find(([,w])=>(roll-=w)<0)?.[0] ?? pool.at(-1);
+}
+
+export function affixV2CommonBasis(data, def, row, rarity) {
+  return { min:row.min,max:row.max,scale:row.starScale ? equipmentTier(data,def.star).affixScale : 1,
+    rarity:row.rarityScale ? rarityBonus(data,rarity).effect : 1,workshopScale:row.workshopScale };
+}
+export function affixV2UniqueBasis(data, def, id) {
+  const row = data.affixV2.registry.get(id);
+  const value = def.uniquePool?.[id];
+  const min = Array.isArray(value) ? value[0] : value*.8;
+  const max = Array.isArray(value) ? value[1] : value*1.2;
+  if (!row?.supported || row.unit === 'fixed_coefficient'
+      || (['ELEMENT','STATUS_ON_HIT'].includes(row.family) && def.slot !== 'weapon')
+      || ![min,max].every(nonnegative) || max < min) return null;
+  return { min,max,scale:1,rarity:1,workshopScale:row.workshopScale };
+}
+export function affixV2Sample(basis, rng, mul) {
+  return round((basis.min+(basis.max-basis.min)*rng())*basis.scale*basis.rarity*(basis.workshopScale ? mul : 1));
+}
+
+export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,material=null, source='drop'} = {}) {
+  const { commonCounts, uniqueCounts, uniqueCommonCounts, registry, priorityChance } = data.affixV2;
+  const unique = forceUnique || def.unique || def.recipeId || rarity === 'unique';
+  const affixes={}, origins={};
+  const guide=affixV2Material(data,def,material);
+  const guidance={...guide, preferred:new Set(guide.preferred),priorityChance};
+  const fixed = new Set([...Object.keys(def.intrinsicEffects ?? {}),...(def.excludedCommonIds??[]),
+    ...(def.addedElement ? [`ELEMENT:${def.addedElement}`] : [])].map(canonicalEffectId));
+  if (unique && (!def.uniquePool || Object.keys(def.uniquePool).length !== 4))
+    throw new Error(`${def.id} の新固有抽選表が未実装です。`);
+  if (unique) {
+    let pool=Object.keys(def.uniquePool).map(id=>({id,weight:1,basis:affixV2UniqueBasis(data,def,id)}));
+    if(pool.some(row=>fixed.has(row.id)||row.id!==canonicalEffectId(row.id)||!row.basis))
+      throw new Error(`${def.id} の固有効果に未実装・固定との重複があります。`);
+    for(let i=0,n=uniform(rng,...uniqueCounts);i<n;i++){
+      const row=select(pool,rng,guidance), meta=registry.get(row.id);
+      affixes[row.id]=meta.numeric ? affixV2Sample(row.basis,rng,mul) : meta.min;
+      origins[row.id]='unique';
+      pool=pool.filter(x=>x.id!==row.id);
+    }
+  }
+  const counts=unique ? uniqueCommonCounts : commonCounts[RARITIES.indexOf(rarity)];
+  if(!counts)throw new Error(`不明なレアリティー：${rarity}`);
+  let pool=commonAffixV2Candidates(data,def,Object.keys(affixes));
+  if(new Set(pool.map(row=>row.family)).size<counts[1])throw new Error(`${def.id} の共通効果候補が不足しています。`);
+  for(let i=0,n=uniform(rng,...counts);i<n;i++){
+    const row=select(pool,rng,guidance);
+    affixes[row.id]=row.numeric ? affixV2Sample(affixV2CommonBasis(data,def,row,unique?'unique':rarity),rng,mul) : row.min;
+    origins[row.id]='common';
+    pool=pool.filter(x=>x.family!==row.family);
+  }
+  return {affixes,origins,generation:AFFIX_V2,effectSchema:AFFIX_V2,
+    context:{source,workshopMultiplier:mul,rawIncludes:['star','rarity','workshop']}};
+}
+
+export function derivedAffixV2Value(data, gear, def, member, id, raw) {
+  const row=data.affixV2?.registry.get(id);
+  if(!row?.numeric) return raw;
+  const rules=data.affixV2;
+  const upgrade=row.enhanceScale ? rules.enhance[gear.enh>=10?10:gear.enh>=5?5:0] : 1;
+  const twoHand=row.twoHandScale && def?.slot==='weapon' &&
+    weaponHandsForGeneration(data,def,member?.equipmentRulesGeneration ?? 0)===2 ? rules.twoHand : 1;
+  return raw*upgrade*twoHand;
+}

@@ -1,3 +1,4 @@
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 // 通常素材の固定対応表と、町での無料変換。既存セーブの在庫は自動変更しない。
 export const essenceStage = star => Math.ceil(Number(star) / 3);
 
@@ -37,11 +38,16 @@ export function essenceWeight(data, def, material) {
   return data.essences.enchantWeights[Math.min(gap, data.essences.enchantWeights.length - 1)];
 }
 
+export function essenceConversionTarget(data, materialId) {
+  return (usesAffixV2(data) ? data.affixV2.conversions[materialId] : null)
+    ?? data.essences?.conversions[materialId] ?? null;
+}
+
 export function conversionPreview(data, game) {
   if (!data.essences) return [];
   const groups = new Map();
   for (const [id, count] of Object.entries(game.storage?.materials ?? {}).sort(([a], [b]) => a.localeCompare(b))) {
-    const target = data.essences.conversions[id];
+    const target = essenceConversionTarget(data,id);
     if (!target || !Number.isSafeInteger(count) || count <= 0) continue;
     const group = groups.get(target) ?? { id: target, name: data.materials.get(target).name, total: 0, reserved: 0, sources: [] };
     group.total += count;

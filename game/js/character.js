@@ -1,3 +1,4 @@
+import { AFFIX_V2, derivedAffixV2Value } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { DEX_COMBAT, LEGACY_STATS, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=dex-foundation-1';
 import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-1';
 // パーティのキャラ：能力値・装備8枠・レベル。
@@ -46,6 +47,10 @@ export function makeGear(game, equipId, opts = {}) {
     affixOrigins: opts.affixOrigins ?? {},
   };
   if (opts.affixGeneration != null) gear.affixGeneration = opts.affixGeneration;
+  if (opts.effectSchema === AFFIX_V2) {
+    gear.effectSchema = AFFIX_V2;
+    gear.affixContext = opts.affixContext;
+  }
   return gear;
 }
 
@@ -116,18 +121,27 @@ function grade(data, member, stat, generation) {
   return g;
 }
 
-export function gearEffects(gear, def = null) {
+export function gearEffects(gear, def = null, data = null, member = null) {
   const out = {};
   const scale = gear.enh >= 10 ? 1.1 : gear.enh >= 5 ? 1.05 : 1;
-  for (const [key, value] of Object.entries(gear.affixes ?? {})) out[key] = value * scale;
+  const modern = gear.effectSchema === AFFIX_V2 && data?.affixV2;
+  for (const [key, value] of Object.entries(gear.affixes ?? {})) {
+    const result=modern ? derivedAffixV2Value(data,gear,def,member,key,value):value*scale;
+    // Keep the old runtime key as a read alias; the stored key stays canonical.
+    const runtimeKey=modern && key==='ALL_STATUS_RES' ? 'STATUS_RES' : key;
+    out[runtimeKey]=(out[runtimeKey] ?? 0)+result;
+  }
   for (const slot of gear.enchants ?? []) out[slot.stat] = (out[slot.stat] ?? 0) + slot.value;
   for (const [key, value] of Object.entries(def?.intrinsicEffects ?? {})) out[key] = (out[key] ?? 0) + value;
   return out;
 }
 
-export function affixSum(member, key, data) {
+export function affixSum(member, key, data, { includeFixed = true } = {}) {
   let v = 0;
-  for (const gear of Object.values(member.equip ?? {})) if (gear) v += gearEffects(gear, data?.equipment.get(gear.id))[key] ?? 0;
+  for (const gear of Object.values(member.equip ?? {})) if (gear) {
+    const def=data?.equipment.get(gear.id);
+    v += gearEffects(gear, includeFixed || gear.effectSchema===AFFIX_V2 ? def : null, data, member)[key] ?? 0;
+  }
   return v;
 }
 
@@ -163,14 +177,14 @@ function persistHpFactor(data, member) {
 
 export function maxHp(data, member, generation = memberCombatGeneration(data, member)) {
   const mods = memberMods(data, member);
-  return Math.max(1, Math.round((baseStat(data, member, 'hp', generation) + affixSum(member, 'HP')) * persistHpFactor(data, member) * (1 + (member.room?.hp ?? 0) + (mods.hp ?? 0))));
+  return Math.max(1, Math.round((baseStat(data, member, 'hp', generation) + affixSum(member, 'HP', data, { includeFixed:false })) * persistHpFactor(data, member) * (1 + (member.room?.hp ?? 0) + (mods.hp ?? 0))));
 }
 export function maxMp(data, member, generation = memberCombatGeneration(data, member)) {
   const mods = memberMods(data, member);
   const gear = member.equip?.weapon;
   const rules = stagedWeaponBalance(data, data.equipment.get(gear?.id)?.kind, generation);
   const bonus = rules?.mpFromSpell ? spellPower(data, member, gear, generation) * rules.mpFromSpell : 0;
-  return Math.max(0, Math.round((baseStat(data, member, 'mp', generation) + affixSum(member, 'MP') + bonus) * (1 + (member.room?.mp ?? 0) + (mods.mp ?? 0))));
+  return Math.max(0, Math.round((baseStat(data, member, 'mp', generation) + affixSum(member, 'MP', data, { includeFixed:false }) + bonus) * (1 + (member.room?.mp ?? 0) + (mods.mp ?? 0))));
 }
 
 /** 強化値による装備の値の倍率（1段階ごとの割合は balance.json の enhance_value_per_level） */
@@ -240,7 +254,7 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   const out = {};
   const stats = playerStatKeys(generation);
   for (const s of stats) {
-    out[s] = baseStat(data, member, s, generation) + affixSum(member, s.toUpperCase(), s === 'dex' ? data : undefined);
+    out[s] = baseStat(data, member, s, generation) + affixSum(member, s.toUpperCase(), data, { includeFixed:s==='dex' });
   }
   out.hp = maxHp(data, member, generation);
 
@@ -289,9 +303,9 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   out.offhandAttack = Math.round(weaponPower(data, member, offhandWeapon(data, member), generation));
   const env = { LUK: out.luk, SPD: out.spd, Lv: member.lv, crit_bonus: balance ? 0 : wt?.critBonus ?? 0, armor_evasion: armorEva / ARMOR_SLOTS.length };
   // 装備の効果（CRT・EVA・STATUS_RES は % の値）
-  out.crit = evaluate(formula(data, 'crit'), env) + affixSum(member, 'CRT') / 100 + (mods.crt ?? 0);
-  out.evasion = evaluate(formula(data, 'evasion'), env) + affixSum(member, 'EVA') / 100 + (mods.eva ?? 0);
-  out.statusResist = evaluate(formula(data, 'status_resist'), env) + affixSum(member, 'STATUS_RES') / 100 + (member.room?.sres ?? 0) + (mods.sres ?? 0);
+  out.crit = evaluate(formula(data, 'crit'), env) + affixSum(member, 'CRT', data, { includeFixed:false }) / 100 + (mods.crt ?? 0);
+  out.evasion = evaluate(formula(data, 'evasion'), env) + affixSum(member, 'EVA', data, { includeFixed:false }) / 100 + (mods.eva ?? 0);
+  out.statusResist = evaluate(formula(data, 'status_resist'), env) + affixSum(member, 'STATUS_RES', data, { includeFixed:false }) / 100 + (member.room?.sres ?? 0) + (mods.sres ?? 0);
   const caps = data.balance.battle_formulas ?? {};
   out.crit = Math.max(0, Math.min(caps.crit_cap ?? 0.85, out.crit));
   out.evasion = Math.max(0, Math.min(caps.evasion_cap ?? 0.6, out.evasion));
@@ -396,7 +410,7 @@ export function equipmentAttackPreview(data, member, stats = computeStats(data, 
   const normal = weaponBase * normalHits * (mods.normal_damage == null ? 1 : 1 + mods.normal_damage);
   const subNormal = sub ? ref(sub) * data.combatRulebook.weaponBalance.secondHand : 0;
   const spell = stats.mag + spellPower(data, member);
-  const heal = spell * (gearType?.traits?.heal_mul ?? 1) * (1 + (mods.healp ?? 0) + affixSum(member, 'HEAL_POWER') / 100);
+  const heal = spell * (gearType?.traits?.heal_mul ?? 1) * (1 + (mods.healp ?? 0) + affixSum(member, 'HEAL_POWER', data, { includeFixed:false }) / 100);
   return { normal, subNormal, weaponBase, spell, heal, ref };
 }
 
@@ -432,7 +446,7 @@ function recommendationScore(data, member, profile, skills) {
   const st = computeStats(data, member);
   const wt = member.equip.weapon && data.weaponTypes.get(gearDef(data, member.equip.weapon).kind);
   const traits = wt?.traits ?? {};
-  const rate = key => Math.max(0, Math.min(100, affixSum(member, key))) / 100;
+  const rate = key => Math.max(0, Math.min(100, affixSum(member, key, data, {includeFixed:false}))) / 100;
   const physical = (st.str * (traits.str_mul ?? 1) + st.attack)
     * (traits.weapon_skill_mul ?? 1) * (1 + st.crit * (0.5 + rate('CRIT_DMG')))
     * (1 + rate('DEF_PIERCE') * 0.25 + rate('EXTRA_HIT') * 0.5);
@@ -466,7 +480,7 @@ function otherEffectTotal(data, member) {
   let total = 0;
   for (const gear of Object.values(member.equip ?? {})) {
     if (!gear) continue;
-    for (const [key, value] of Object.entries(gearEffects(gear, data.equipment.get(gear.id)))) {
+    for (const [key, value] of Object.entries(gearEffects(gear, data.equipment.get(gear.id), data, member))) {
       if (!(key === 'DEX' && memberCombatGeneration(data, member) === DEX_COMBAT) && !SCORED_EFFECTS.has(key.split(':')[0]) && Number.isFinite(value)) total += key.startsWith('ELEM_RES:') ? value : Math.max(0, value);
     }
   }

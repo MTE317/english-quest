@@ -490,9 +490,9 @@ export function afterBattle(data, session, updateTown) {
       });
       recoverAfterBattle(data, g);
       const survivors = g.party.filter((m) => m.hp > 0);
-      const dropBonus = Math.max(0, ...survivors.map((m) => (memberMods(data, m).drop ?? 0) + affixSum(m, 'DROP') / 100));
+      const dropBonus = Math.max(0, ...survivors.map((m) => (memberMods(data, m).drop ?? 0) + affixSum(m, 'DROP', data, {includeFixed:false}) / 100));
       const goldBonus = Math.max(0, ...survivors.map((m) => memberMods(data, m).gold ?? 0));
-      loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run) });
+      loot = rollBattleLoot(data, g, run.dungeonId, run.floor, b.enemies, seededRng(run), { dropBonus, route: runRoute(data, run), affixGeneration:run.affixRulesGeneration??0 });
       for (const id of b.stolen ?? []) {
         const existing = loot.materials.find((entry) => entry.id === id);
         if (existing) existing.count += 1;

@@ -1,0 +1,1820 @@
+{
+  "schemaVersion": 2,
+  "source": "#288",
+  "families": [
+    {
+      "id": "HP",
+      "name": "HP",
+      "min": 8,
+      "max": 25,
+      "weight": 10,
+      "unit": "flat",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": true,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": null,
+      "scope": "none"
+    },
+    {
+      "id": "MP",
+      "name": "MP",
+      "min": 3,
+      "max": 8,
+      "weight": 10,
+      "unit": "flat",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": true,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": null,
+      "scope": "none"
+    },
+    {
+      "id": "STR",
+      "name": "STR",
+      "min": 2,
+      "max": 6,
+      "weight": 10,
+      "unit": "flat",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": true,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": null,
+      "scope": "none"
+    },
+    {
+      "id": "DEX",
+      "name": "DEX",
+      "min": 2,
+      "max": 6,
+      "weight": 10,
+      "unit": "flat",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": true,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": null,
+      "scope": "none"
+    },
+    {
+      "id": "MAG",
+      "name": "MAG",
+      "min": 2,
+      "max": 6,
+      "weight": 10,
+      "unit": "flat",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": true,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": null,
+      "scope": "none"
+    },
+    {
+      "id": "DEF",
+      "name": "DEF",
+      "min": 2,
+      "max": 6,
+      "weight": 10,
+      "unit": "flat",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": true,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": null,
+      "scope": "none"
+    },
+    {
+      "id": "RES",
+      "name": "RES",
+      "min": 2,
+      "max": 6,
+      "weight": 10,
+      "unit": "flat",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": true,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": null,
+      "scope": "none"
+    },
+    {
+      "id": "SPD",
+      "name": "SPD",
+      "min": 2,
+      "max": 6,
+      "weight": 10,
+      "unit": "flat",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": true,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": null,
+      "scope": "none"
+    },
+    {
+      "id": "LUK",
+      "name": "LUK",
+      "min": 2,
+      "max": 6,
+      "weight": 10,
+      "unit": "flat",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": true,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": null,
+      "scope": "none"
+    },
+    {
+      "id": "CRT",
+      "name": "会心率",
+      "min": 1,
+      "max": 4,
+      "weight": 6,
+      "unit": "pp",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 85,
+      "scope": "final_all"
+    },
+    {
+      "id": "CRIT_DMG",
+      "name": "会心ダメージ",
+      "min": 5,
+      "max": 12,
+      "weight": 6,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 300,
+      "scope": "final_multiplier"
+    },
+    {
+      "id": "HIT",
+      "name": "命中率",
+      "min": 2,
+      "max": 5,
+      "weight": 6,
+      "unit": "pp",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 100,
+      "scope": "final_all"
+    },
+    {
+      "id": "EVA",
+      "name": "回避率",
+      "min": 1,
+      "max": 4,
+      "weight": 6,
+      "unit": "pp",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 60,
+      "scope": "final_all"
+    },
+    {
+      "id": "DEF_PIERCE",
+      "name": "敵DEF無視",
+      "min": 4,
+      "max": 10,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 70,
+      "scope": "final_all"
+    },
+    {
+      "id": "RES_PIERCE",
+      "name": "敵RES無視",
+      "min": 4,
+      "max": 8,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 50,
+      "scope": "final_all"
+    },
+    {
+      "id": "WEAK_DMG",
+      "name": "弱点ダメージ",
+      "min": 5,
+      "max": 12,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 60,
+      "scope": "equipment"
+    },
+    {
+      "id": "FIRST_HIT",
+      "name": "初撃ダメージ",
+      "min": 10,
+      "max": 20,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 50,
+      "scope": "equipment"
+    },
+    {
+      "id": "NORMAL_SKILL",
+      "name": "通常攻撃後の技能ダメージ",
+      "min": 10,
+      "max": 18,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 40,
+      "scope": "equipment"
+    },
+    {
+      "id": "NORMAL_DMG",
+      "name": "通常攻撃ダメージ",
+      "min": 5,
+      "max": 12,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 60,
+      "scope": "equipment"
+    },
+    {
+      "id": "WEAPON_SKILL_DMG",
+      "name": "武器スキルダメージ",
+      "min": 4,
+      "max": 10,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 60,
+      "scope": "equipment"
+    },
+    {
+      "id": "MAGIC_DMG",
+      "name": "攻撃魔法ダメージ",
+      "min": 4,
+      "max": 10,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 60,
+      "scope": "equipment"
+    },
+    {
+      "id": "ELEMENT",
+      "name": "ELEMENT",
+      "min": 1,
+      "max": 1,
+      "weight": 2,
+      "unit": "flag",
+      "targets": [
+        "fire",
+        "ice",
+        "wind",
+        "earth",
+        "thunder",
+        "water",
+        "light",
+        "dark"
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": false,
+      "workshopScale": false,
+      "enhanceScale": false,
+      "twoHandScale": false,
+      "cap": null,
+      "scope": "set"
+    },
+    {
+      "id": "ELEM_DMG",
+      "name": "ELEM_DMG",
+      "min": 5,
+      "max": 12,
+      "weight": 5,
+      "unit": "percent",
+      "targets": [
+        "slash",
+        "pierce",
+        "blunt",
+        "fire",
+        "ice",
+        "wind",
+        "earth",
+        "thunder",
+        "water",
+        "light",
+        "dark"
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 60,
+      "scope": "equipment_max_target"
+    },
+    {
+      "id": "ELEM_RES",
+      "name": "ELEM_RES",
+      "min": 8,
+      "max": 18,
+      "weight": 5,
+      "unit": "percent",
+      "targets": [
+        "slash",
+        "pierce",
+        "blunt",
+        "fire",
+        "ice",
+        "wind",
+        "earth",
+        "thunder",
+        "water",
+        "light",
+        "dark"
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 80,
+      "scope": "final_all"
+    },
+    {
+      "id": "TYPE_BONUS",
+      "name": "TYPE_BONUS",
+      "min": 8,
+      "max": 18,
+      "weight": 5,
+      "unit": "percent",
+      "targets": [
+        "amorphous",
+        "beast",
+        "humanoid",
+        "bird",
+        "insect",
+        "spirit",
+        "plant",
+        "undead",
+        "golem",
+        "ghost",
+        "giant",
+        "aquatic",
+        "demon",
+        "machine",
+        "fairy",
+        "dragon",
+        "aberration",
+        "divine_beast"
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 60,
+      "scope": "equipment_max_target"
+    },
+    {
+      "id": "VS_STATUS",
+      "name": "VS_STATUS",
+      "min": 5,
+      "max": 12,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        "poison",
+        "toxic",
+        "burn",
+        "bleed",
+        "curse",
+        "sleep",
+        "paralysis",
+        "freeze",
+        "stun",
+        "petrify",
+        "bind",
+        "fear",
+        "silence",
+        "seal",
+        "blind",
+        "confusion",
+        "charm",
+        "taunt",
+        "weaken",
+        "doom",
+        "statdown"
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 60,
+      "scope": "equipment_max_target"
+    },
+    {
+      "id": "STATUS_RATE",
+      "name": "状態異常付与率",
+      "min": 4,
+      "max": 12,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        "poison",
+        "toxic",
+        "burn",
+        "bleed",
+        "curse",
+        "sleep",
+        "paralysis",
+        "freeze",
+        "stun",
+        "petrify",
+        "bind",
+        "fear",
+        "silence",
+        "seal",
+        "blind",
+        "confusion",
+        "charm",
+        "taunt",
+        "weaken",
+        "doom"
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 100,
+      "scope": "equipment"
+    },
+    {
+      "id": "DOT_POWER",
+      "name": "継続ダメージ強化",
+      "min": 6,
+      "max": 15,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        "poison",
+        "toxic",
+        "burn",
+        "bleed"
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 100,
+      "scope": "final_all"
+    },
+    {
+      "id": "STATUS_RES",
+      "name": "状態異常耐性",
+      "min": 5,
+      "max": 15,
+      "weight": 5,
+      "unit": "percent",
+      "targets": [
+        "poison",
+        "toxic",
+        "burn",
+        "bleed",
+        "curse",
+        "sleep",
+        "paralysis",
+        "freeze",
+        "stun",
+        "petrify",
+        "bind",
+        "fear",
+        "silence",
+        "seal",
+        "blind",
+        "confusion",
+        "charm",
+        "taunt",
+        "weaken",
+        "doom"
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 100,
+      "scope": "final_all"
+    },
+    {
+      "id": "PHYS_CUT",
+      "name": "物理ダメージ軽減",
+      "min": 2,
+      "max": 5,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 70,
+      "scope": "final_all"
+    },
+    {
+      "id": "MAGIC_CUT",
+      "name": "魔法ダメージ軽減",
+      "min": 2,
+      "max": 5,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 70,
+      "scope": "final_all"
+    },
+    {
+      "id": "EXTRA_HIT",
+      "name": "追撃率",
+      "min": 3,
+      "max": 7,
+      "weight": 3,
+      "unit": "pp",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 40,
+      "scope": "equipment"
+    },
+    {
+      "id": "COUNTER",
+      "name": "反撃率",
+      "min": 3,
+      "max": 8,
+      "weight": 3,
+      "unit": "pp",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 35,
+      "scope": "equipment"
+    },
+    {
+      "id": "EVA_COUNTER",
+      "name": "物理回避時反撃率",
+      "min": 6,
+      "max": 12,
+      "weight": 3,
+      "unit": "pp",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 35,
+      "scope": "equipment"
+    },
+    {
+      "id": "HEAL_POWER",
+      "name": "回復効果",
+      "min": 5,
+      "max": 12,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 100,
+      "scope": "equipment"
+    },
+    {
+      "id": "PARTY_BUFF_POWER",
+      "name": "全体強化効果",
+      "min": 4,
+      "max": 10,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 50,
+      "scope": "equipment"
+    },
+    {
+      "id": "SHIELD_POWER",
+      "name": "防護量強化",
+      "min": 5,
+      "max": 10,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 50,
+      "scope": "equipment"
+    },
+    {
+      "id": "HEAL_RECEIVED",
+      "name": "被回復量上昇",
+      "min": 5,
+      "max": 10,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 50,
+      "scope": "equipment"
+    },
+    {
+      "id": "MP_SAVE",
+      "name": "スキルMP節約",
+      "min": 3,
+      "max": 8,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 50,
+      "scope": "final_all"
+    },
+    {
+      "id": "LIFESTEAL",
+      "name": "HP吸収",
+      "min": 3,
+      "max": 5,
+      "weight": 3,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 25,
+      "scope": "equipment"
+    },
+    {
+      "id": "MP_ON_HIT",
+      "name": "正解通常攻撃時MP回復",
+      "min": 1,
+      "max": 2,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 5,
+      "scope": "equipment"
+    },
+    {
+      "id": "CRIT_MP",
+      "name": "正解会心時MP回復",
+      "min": 1,
+      "max": 2,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 5,
+      "scope": "equipment"
+    },
+    {
+      "id": "ATTACK_HEAL",
+      "name": "攻撃時の味方回復",
+      "min": 5,
+      "max": 10,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 20,
+      "scope": "equipment"
+    },
+    {
+      "id": "OVERHEAL_SHIELD",
+      "name": "余剰回復の障壁化",
+      "min": 20,
+      "max": 30,
+      "weight": 4,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 60,
+      "scope": "equipment"
+    },
+    {
+      "id": "EXP",
+      "name": "経験値補正",
+      "min": 3,
+      "max": 8,
+      "weight": 2,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 50,
+      "scope": "equipment"
+    },
+    {
+      "id": "DROP",
+      "name": "素材入手補正",
+      "min": 3,
+      "max": 8,
+      "weight": 2,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 30,
+      "scope": "equipment_party_max"
+    },
+    {
+      "id": "FLEE",
+      "name": "逃走率",
+      "min": 5,
+      "max": 15,
+      "weight": 2,
+      "unit": "pp",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 95,
+      "scope": "final_all"
+    },
+    {
+      "id": "FIRST_SPD",
+      "name": "先制速度",
+      "min": 10,
+      "max": 30,
+      "weight": 2,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 50,
+      "scope": "equipment"
+    },
+    {
+      "id": "BOUNTY_CHANCE",
+      "name": "賞金首の遭遇率",
+      "min": 5,
+      "max": 5,
+      "weight": 2,
+      "unit": "toggle",
+      "targets": [
+        ""
+      ],
+      "common": true,
+      "starScale": false,
+      "rarityScale": false,
+      "workshopScale": false,
+      "enhanceScale": false,
+      "twoHandScale": false,
+      "cap": 5,
+      "scope": "party_presence"
+    },
+    {
+      "id": "STATUS_ON_HIT",
+      "name": "STATUS_ON_HIT",
+      "min": 5,
+      "max": 10,
+      "weight": 1,
+      "unit": "pp",
+      "targets": [
+        "poison",
+        "toxic",
+        "burn",
+        "bleed",
+        "curse",
+        "sleep",
+        "paralysis",
+        "freeze",
+        "stun",
+        "petrify",
+        "bind",
+        "fear",
+        "silence",
+        "seal",
+        "blind",
+        "confusion",
+        "charm",
+        "taunt",
+        "weaken",
+        "doom"
+      ],
+      "common": false,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 95,
+      "scope": "final_all"
+    },
+    {
+      "id": "VS_DEBUFFED",
+      "name": "弱体・状態異常への特効",
+      "min": 5,
+      "max": 12,
+      "weight": 0,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": false,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 60,
+      "scope": "equipment_shared_status"
+    },
+    {
+      "id": "REGEN",
+      "name": "毎巡のHP回復",
+      "min": 1,
+      "max": 3,
+      "weight": 0,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": false,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 5,
+      "scope": "equipment"
+    },
+    {
+      "id": "ENDURE",
+      "name": "戦闘中一度だけ致命傷に耐える",
+      "min": 1,
+      "max": 1,
+      "weight": 0,
+      "unit": "flag",
+      "targets": [
+        ""
+      ],
+      "common": false,
+      "starScale": false,
+      "rarityScale": false,
+      "workshopScale": false,
+      "enhanceScale": false,
+      "twoHandScale": false,
+      "cap": 1,
+      "scope": "battle_shared_count"
+    },
+    {
+      "id": "NORMAL_ALL",
+      "name": "通常攻撃の全体化",
+      "min": 20,
+      "max": 20,
+      "weight": 0,
+      "unit": "fixed_coefficient",
+      "targets": [
+        ""
+      ],
+      "common": false,
+      "starScale": false,
+      "rarityScale": false,
+      "workshopScale": false,
+      "enhanceScale": false,
+      "twoHandScale": false,
+      "cap": null,
+      "scope": "max"
+    },
+    {
+      "id": "ALL_STATUS_RES",
+      "name": "全状態異常耐性",
+      "min": 5,
+      "max": 10,
+      "weight": 0,
+      "unit": "percent",
+      "targets": [
+        ""
+      ],
+      "common": false,
+      "starScale": false,
+      "rarityScale": true,
+      "workshopScale": true,
+      "enhanceScale": true,
+      "twoHandScale": true,
+      "cap": 100,
+      "scope": "final_all"
+    }
+  ],
+  "slotWeights": {
+    "HP": {
+      "weapon": 0.5,
+      "shield": 1,
+      "armor": 2,
+      "cloak": 1,
+      "accessory": 2
+    },
+    "MP": {
+      "weapon": 0.5,
+      "shield": 1,
+      "armor": 2,
+      "cloak": 1,
+      "accessory": 2
+    },
+    "STR": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 0.5,
+      "accessory": 2
+    },
+    "DEX": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 0.5,
+      "accessory": 2
+    },
+    "MAG": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 0.5,
+      "accessory": 2
+    },
+    "DEF": {
+      "weapon": 0.5,
+      "shield": 2,
+      "armor": 2,
+      "cloak": 2,
+      "accessory": 1
+    },
+    "RES": {
+      "weapon": 0.5,
+      "shield": 2,
+      "armor": 2,
+      "cloak": 2,
+      "accessory": 1
+    },
+    "SPD": {
+      "weapon": 1,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 2,
+      "accessory": 2
+    },
+    "LUK": {
+      "weapon": 1,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 2,
+      "accessory": 2
+    },
+    "CRT": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 0.5,
+      "accessory": 1
+    },
+    "CRIT_DMG": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 0.5,
+      "accessory": 1
+    },
+    "HIT": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 0.5,
+      "accessory": 1
+    },
+    "EVA": {
+      "weapon": 1,
+      "shield": 2,
+      "armor": 1,
+      "cloak": 2,
+      "accessory": 1
+    },
+    "DEF_PIERCE": {
+      "weapon": 2,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 0,
+      "accessory": 1
+    },
+    "RES_PIERCE": {
+      "weapon": 2,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 0,
+      "accessory": 1
+    },
+    "WEAK_DMG": {
+      "weapon": 2,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 0,
+      "accessory": 1
+    },
+    "FIRST_HIT": {
+      "weapon": 2,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 0,
+      "accessory": 1
+    },
+    "NORMAL_SKILL": {
+      "weapon": 2,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 0,
+      "accessory": 1
+    },
+    "NORMAL_DMG": {
+      "weapon": 2,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 0,
+      "accessory": 1
+    },
+    "WEAPON_SKILL_DMG": {
+      "weapon": 2,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 0,
+      "accessory": 1
+    },
+    "MAGIC_DMG": {
+      "weapon": 2,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 0,
+      "accessory": 1
+    },
+    "ELEMENT": {
+      "weapon": 2,
+      "shield": 0,
+      "armor": 0,
+      "cloak": 0,
+      "accessory": 0
+    },
+    "ELEM_DMG": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0,
+      "cloak": 0.5,
+      "accessory": 1
+    },
+    "ELEM_RES": {
+      "weapon": 0.5,
+      "shield": 2,
+      "armor": 2,
+      "cloak": 2,
+      "accessory": 1
+    },
+    "TYPE_BONUS": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0,
+      "cloak": 0,
+      "accessory": 1
+    },
+    "VS_STATUS": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0,
+      "cloak": 0.5,
+      "accessory": 1
+    },
+    "STATUS_RATE": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0,
+      "cloak": 0.5,
+      "accessory": 1
+    },
+    "DOT_POWER": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0,
+      "cloak": 0.5,
+      "accessory": 1
+    },
+    "STATUS_RES": {
+      "weapon": 0.5,
+      "shield": 2,
+      "armor": 2,
+      "cloak": 1,
+      "accessory": 1
+    },
+    "PHYS_CUT": {
+      "weapon": 0.5,
+      "shield": 2,
+      "armor": 2,
+      "cloak": 2,
+      "accessory": 1
+    },
+    "MAGIC_CUT": {
+      "weapon": 0.5,
+      "shield": 2,
+      "armor": 2,
+      "cloak": 2,
+      "accessory": 1
+    },
+    "EXTRA_HIT": {
+      "weapon": 1,
+      "shield": 2,
+      "armor": 1,
+      "cloak": 2,
+      "accessory": 1
+    },
+    "COUNTER": {
+      "weapon": 1,
+      "shield": 2,
+      "armor": 1,
+      "cloak": 2,
+      "accessory": 1
+    },
+    "EVA_COUNTER": {
+      "weapon": 1,
+      "shield": 2,
+      "armor": 1,
+      "cloak": 2,
+      "accessory": 1
+    },
+    "HEAL_POWER": {
+      "weapon": 1,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 1,
+      "accessory": 2
+    },
+    "PARTY_BUFF_POWER": {
+      "weapon": 1,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 1,
+      "accessory": 2
+    },
+    "SHIELD_POWER": {
+      "weapon": 1,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 1,
+      "accessory": 2
+    },
+    "HEAL_RECEIVED": {
+      "weapon": 1,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 1,
+      "accessory": 2
+    },
+    "MP_SAVE": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 0.5,
+      "accessory": 2
+    },
+    "LIFESTEAL": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 0.5,
+      "accessory": 2
+    },
+    "MP_ON_HIT": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 0.5,
+      "accessory": 2
+    },
+    "CRIT_MP": {
+      "weapon": 2,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 0.5,
+      "accessory": 2
+    },
+    "ATTACK_HEAL": {
+      "weapon": 1,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 1,
+      "accessory": 2
+    },
+    "OVERHEAL_SHIELD": {
+      "weapon": 1,
+      "shield": 1,
+      "armor": 0.5,
+      "cloak": 1,
+      "accessory": 2
+    },
+    "EXP": {
+      "weapon": 0.5,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 2,
+      "accessory": 2
+    },
+    "DROP": {
+      "weapon": 0.5,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 2,
+      "accessory": 2
+    },
+    "FLEE": {
+      "weapon": 0.5,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 2,
+      "accessory": 2
+    },
+    "FIRST_SPD": {
+      "weapon": 0.5,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 2,
+      "accessory": 2
+    },
+    "BOUNTY_CHANCE": {
+      "weapon": 0.5,
+      "shield": 0.5,
+      "armor": 0.5,
+      "cloak": 2,
+      "accessory": 2
+    },
+    "STATUS_ON_HIT": {
+      "weapon": 0,
+      "shield": 0,
+      "armor": 0,
+      "cloak": 0,
+      "accessory": 0
+    },
+    "VS_DEBUFFED": {
+      "weapon": 0,
+      "shield": 0,
+      "armor": 0,
+      "cloak": 0,
+      "accessory": 0
+    },
+    "REGEN": {
+      "weapon": 0,
+      "shield": 0,
+      "armor": 0,
+      "cloak": 0,
+      "accessory": 0
+    },
+    "ENDURE": {
+      "weapon": 0,
+      "shield": 0,
+      "armor": 0,
+      "cloak": 0,
+      "accessory": 0
+    },
+    "NORMAL_ALL": {
+      "weapon": 0,
+      "shield": 0,
+      "armor": 0,
+      "cloak": 0,
+      "accessory": 0
+    },
+    "ALL_STATUS_RES": {
+      "weapon": 0,
+      "shield": 0,
+      "armor": 0,
+      "cloak": 0,
+      "accessory": 0
+    }
+  },
+  "weaponWeights": {
+    "sword": {
+      "STR": 2,
+      "DEX": 1,
+      "MAG": 0.5
+    },
+    "greatsword": {
+      "STR": 2,
+      "DEX": 0.5,
+      "MAG": 0.5
+    },
+    "katana": {
+      "STR": 2,
+      "DEX": 2,
+      "MAG": 0.5
+    },
+    "dagger": {
+      "STR": 1,
+      "DEX": 2,
+      "MAG": 0.5
+    },
+    "axe": {
+      "STR": 2,
+      "DEX": 0.5,
+      "MAG": 0.5
+    },
+    "spear": {
+      "STR": 2,
+      "DEX": 1,
+      "MAG": 0.5
+    },
+    "bow": {
+      "STR": 0.5,
+      "DEX": 2,
+      "MAG": 0.5
+    },
+    "hammer": {
+      "STR": 2,
+      "DEX": 0.5,
+      "MAG": 0.5
+    },
+    "fist": {
+      "STR": 2,
+      "DEX": 1,
+      "MAG": 0.5
+    },
+    "gun": {
+      "STR": 0.5,
+      "DEX": 2,
+      "MAG": 0.5
+    },
+    "whip": {
+      "STR": 1,
+      "DEX": 2,
+      "MAG": 0.5
+    },
+    "scythe": {
+      "STR": 2,
+      "DEX": 1,
+      "MAG": 0.5
+    },
+    "staff": {
+      "STR": 0.5,
+      "DEX": 0.5,
+      "MAG": 2
+    },
+    "tome": {
+      "STR": 0.5,
+      "DEX": 0.5,
+      "MAG": 2
+    },
+    "instrument": {
+      "STR": 0.5,
+      "DEX": 1,
+      "MAG": 2
+    },
+    "fan": {
+      "STR": 0.5,
+      "DEX": 1,
+      "MAG": 2
+    }
+  },
+  "essencePreferences": {
+    "fire": [
+      "ELEMENT:fire",
+      "ELEM_DMG:fire",
+      "ELEM_RES:fire"
+    ],
+    "ice": [
+      "ELEMENT:ice",
+      "ELEM_DMG:ice",
+      "ELEM_RES:ice"
+    ],
+    "wind": [
+      "ELEMENT:wind",
+      "ELEM_DMG:wind",
+      "ELEM_RES:wind"
+    ],
+    "earth": [
+      "ELEMENT:earth",
+      "ELEM_DMG:earth",
+      "ELEM_RES:earth"
+    ],
+    "thunder": [
+      "ELEMENT:thunder",
+      "ELEM_DMG:thunder",
+      "ELEM_RES:thunder"
+    ],
+    "water": [
+      "ELEMENT:water",
+      "ELEM_DMG:water",
+      "ELEM_RES:water"
+    ],
+    "light": [
+      "ELEMENT:light",
+      "ELEM_DMG:light",
+      "ELEM_RES:light"
+    ],
+    "dark": [
+      "ELEMENT:dark",
+      "ELEM_DMG:dark",
+      "ELEM_RES:dark"
+    ],
+    "beast_dragon": [
+      "STR",
+      "CRIT_DMG",
+      "LIFESTEAL",
+      "WEAK_DMG",
+      "TYPE_BONUS:beast",
+      "TYPE_BONUS:dragon"
+    ],
+    "spirit": [
+      "MAG",
+      "MP",
+      "MP_SAVE",
+      "PARTY_BUFF_POWER",
+      "TYPE_BONUS:spirit",
+      "TYPE_BONUS:fairy"
+    ],
+    "machine": [
+      "DEF",
+      "RES",
+      "DEF_PIERCE",
+      "RES_PIERCE",
+      "TYPE_BONUS:golem",
+      "TYPE_BONUS:machine",
+      "TYPE_BONUS:giant"
+    ],
+    "soul": [
+      "RES",
+      "MAGIC_CUT",
+      "MP_ON_HIT",
+      "CRIT_MP",
+      "STATUS_RES",
+      "TYPE_BONUS:ghost",
+      "TYPE_BONUS:divine_beast",
+      "TYPE_BONUS:undead"
+    ],
+    "wing_bug": [
+      "SPD",
+      "DEX",
+      "EVA",
+      "EXTRA_HIT",
+      "TYPE_BONUS:bird",
+      "TYPE_BONUS:insect"
+    ],
+    "humanoid_demon": [
+      "STR",
+      "DEX",
+      "HIT",
+      "COUNTER",
+      "TYPE_BONUS:humanoid",
+      "TYPE_BONUS:aberration",
+      "TYPE_BONUS:demon"
+    ],
+    "life": [
+      "HP",
+      "HEAL_POWER",
+      "HEAL_RECEIVED",
+      "REGEN",
+      "TYPE_BONUS:plant",
+      "TYPE_BONUS:aquatic",
+      "TYPE_BONUS:amorphous"
+    ]
+  },
+  "conversions": {
+    "wind_spirit_mat": "essence_spirit_1",
+    "map5_alloy_jargo_mat": "essence_ice_2",
+    "map4_melt_kryot_mat": "essence_water_2",
+    "map5_core_zenith_mat": "essence_spirit_2",
+    "m03_001_mat": "essence_fire_1",
+    "map5_trans_mill_mat": "essence_wind_2",
+    "map4_obsid_sord_mat": "essence_light_2"
+  },
+  "essenceWeights": [
+    4,
+    3,
+    2,
+    1.5
+  ],
+  "workshop": [
+    1,
+    1.03,
+    1.06,
+    1.09,
+    1.12,
+    1.15,
+    1.18,
+    1.21,
+    1.24,
+    1.27,
+    1.3
+  ],
+  "twoHand": 1.5,
+  "enhance": {
+    "0": 1,
+    "5": 1.05,
+    "10": 1.1
+  },
+  "commonCounts": [
+    [
+      0,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      4
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      4,
+      6
+    ],
+    [
+      5,
+      7
+    ]
+  ],
+  "uniqueCounts": [
+    2,
+    4
+  ],
+  "uniqueCommonCounts": [
+    0,
+    2
+  ],
+  "priorityChance": 0.65
+}

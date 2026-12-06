@@ -1,3 +1,4 @@
+import { AFFIX_V2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { DEX_COMBAT, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance } from './combat-rulebook.js?v=dex-foundation-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
@@ -101,6 +102,11 @@ const weaponTraits = (data, gear) => gear
   : {};
 
 /** スキルの st にある名前で、status_effects.csv にないもの（sim と同じ扱い） */
+// Keep legacy intrinsic lookup semantics. V2 always resolves the same final instance values as the field UI.
+const battleAffix = (data, member, key, includeFixed = null) => affixSum(member,key,data,{includeFixed:includeFixed != null});
+const battleGearEffects = (data, member, gear) => gearEffects(gear,
+  gear.effectSchema === AFFIX_V2 ? data.equipment.get(gear.id) : null, data, member);
+
 const ENEMY_ABILITY_KEYS = ['str', 'mag', 'def', 'res', 'spd'];
 const DEX_PLAYER_ABILITY_KEYS = ['str', 'dex', 'mag', 'def', 'res', 'spd'];
 const playerAbilityKeys = (data, b) => battleCombatGeneration(data, b) === DEX_COMBAT ? DEX_PLAYER_ABILITY_KEYS : ENEMY_ABILITY_KEYS;
@@ -131,7 +137,7 @@ const STATUS_TIERS = Object.freeze({ '★': 2, '◎': 1.5, '〇': 1, '△': 0.5,
 export function allyStatusChance(data, game, b, i, id, rate, stats = battleStats(data, game, b, i)) {
   const st = data.statusEffects.get(id);
   const group = st?.group ?? '弱体化';
-  const resist = clamp(stats.statusResist + affixSum(game.party[i], `STATUS_RES:${id}`) / 100
+  const resist = clamp(stats.statusResist + battleAffix(data,game.party[i], `STATUS_RES:${id}`) / 100
     + bval(b.partyBuffs, 'sres:すべて') + bval(b.incenseBuffs ?? {}, 'sres:すべて')
     + bval(b.partyBuffs, 'sres:' + group) + bval(b.incenseBuffs ?? {}, 'sres:' + group) + partyPassive(data, game, b, 'party_sres')
     + masterStatusResist(data, game, b, i, id), 0, f(data, 'status_resist_cap'));
@@ -330,7 +336,7 @@ export function battleStats(data, game, b, i) {
 export function allyElementMultiplier(data, game, b, index, element, magic = false) {
   const target = game.party[index];
   const resist = element
-    ? bval(b.partyBuffs, `eres:${element}`) + bval(b.incenseBuffs ?? {}, `eres:${element}`) + bval(b.allies[index].buffs, `eres:${element}`) + affixSum(target, `ELEM_RES:${element}`, data) / 100 + partyPassive(data, game, b, 'party_eres')
+    ? bval(b.partyBuffs, `eres:${element}`) + bval(b.incenseBuffs ?? {}, `eres:${element}`) + bval(b.allies[index].buffs, `eres:${element}`) + battleAffix(data,target, `ELEM_RES:${element}`, data) / 100 + partyPassive(data, game, b, 'party_eres')
     : 0;
   return 1 - Math.min(f(data, 'element_resist_cap'), resist + (magic || element ? partyPassive(data, game, b, 'party_ecut') : 0));
 }
@@ -357,7 +363,7 @@ function startRound(data, game, b) {
   const first = b.firstBattle && b.round === 1;
   game.party.forEach((m, i) => {
     if (m.hp <= 0) return;
-    let spd = battleStats(data, game, b, i).spd * (1 + (first ? m.room?.spd1 ?? 0 : 0) + (b.round === 1 ? affixSum(m, 'FIRST_SPD') / 100 + ruleNumber(data, m, 'first_spd') : 0));
+    let spd = battleStats(data, game, b, i).spd * (1 + (first ? m.room?.spd1 ?? 0 : 0) + (b.round === 1 ? battleAffix(data,m, 'FIRST_SPD') / 100 + ruleNumber(data, m, 'first_spd') : 0));
     if (b.round === 1 && memberMods(data, m).first) spd += 1e6; // 早撃ち：1ターン目は必ず先に動く
     units.push({ side: 'ally', i, spd });
   });
@@ -689,7 +695,7 @@ export function skillMp(data, member, skill, { battle = null, actor = null } = {
   const elements = skill.effect?.element ? [skill.effect.element] : skill.elements?.length ? skill.elements : ['none'];
   const neutralMagic = skill.kind === 'attack' && skill.effect?.base === 'mag'
     && elements.length > 0 && elements.every(id => id === 'none');
-  const reduction = Math.min(data.basicJobRules?.caps?.mp_save ?? 0.5, affixSum(member, 'MP_SAVE') / 100
+  const reduction = Math.min(data.basicJobRules?.caps?.mp_save ?? 0.5, battleAffix(data,member, 'MP_SAVE') / 100
     + (neutralMagic ? memberMods(data, member).neutral_magic_mp_save ?? 0 : 0)
     + masterMpSave(data, member, skill, battle, actor) + natureMpSave(data,member,skill,battle,actor)
     + legendaryMpSave(data,member,skill,battle,actor)
@@ -755,7 +761,7 @@ export function fleeRate(data, game, b, actor = b.turn?.side === 'ally' ? b.turn
     luk: avg(sts.map((s) => s.luk)),
     lv_diff: avg(al.map((i) => game.party[i].lv)) - avg(ae.map((e) => e.lv)),
   });
-  const bonus = al.includes(actor) ? affixSum(game.party[actor], 'FLEE') / 100 + ruleNumber(data, game.party[actor], 'flee') : 0;
+  const bonus = al.includes(actor) ? battleAffix(data,game.party[actor], 'FLEE') / 100 + ruleNumber(data, game.party[actor], 'flee') : 0;
   const { min, max } = staged ? data.combatRulebook.weaponBalance.speed.escapeProposal : { min: 0.1, max: 0.95 };
   return Math.max(min, Math.min(max, base + bonus));
 }
@@ -995,7 +1001,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     kind = wt?.attackStat === 'mag' ? 'mag' : 'phys';
     els = wt?.elements ?? ['blunt'];
     if (wdef?.addedElement) els = [...new Set([...els, wdef.addedElement])];
-    if (weapon) els = [...new Set([...els, ...Object.keys(gearEffects(weapon)).filter((key) => key.startsWith('ELEMENT:')).map((key) => key.slice(8))])];
+    if (weapon) els = [...new Set([...els, ...Object.keys(battleGearEffects(data,m,weapon)).filter((key) => key.startsWith('ELEMENT:')).map((key) => key.slice(8))])];
     hits = skill?.effect.master || (staged && skill) ? [1]
       : wt?.id === 'fist' && mods.fist ? [mods.fist, mods.fist] : staged?.hits ?? (wt?.hits?.length ? wt.hits : [1]);
     if (a.imbue && kind === 'phys') { els = [a.imbue]; imb = f(data, 'imbue_mul') + (mods.imbue ?? 0); }
@@ -1046,18 +1052,18 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   for (const [names, v] of mods.wdmg ?? []) if (base === 'weapon' && wt && names.some((n) => nameIs(data.weaponTypes, wt.id, n))) pm += v;
   for (const [name, v] of mods.edmg ?? []) if (els.some((el) => nameIs(data.elements, el, name))) pm += v;
   // 複合属性でも装備による属性攻撃強化は最大の1系統だけ使う。
-  pm += Math.max(0, ...els.map((el) => affixSum(m, `ELEM_DMG:${el}`) / 100));
+  pm += Math.max(0, ...els.map((el) => battleAffix(data,m, `ELEM_DMG:${el}`) / 100));
   for (const [names, v] of mods.tdmg ?? []) if (enemy.types.some((t) => names.some((n) => nameIs(data.monsterTypes, t, n)))) pm += v;
-  for (const type of enemy.types) pm += ((weapon ? gearEffects(weapon)['特効:' + type] ?? 0 : 0) + affixSum(m, 'TYPE_BONUS:' + type)) / 100;
+  for (const type of enemy.types) pm += ((weapon ? battleGearEffects(data,m,weapon)['特効:' + type] ?? 0 : 0) + battleAffix(data,m, 'TYPE_BONUS:' + type)) / 100;
   if (wt?.id === 'gun' && base === 'phys' && skill) pm += mods.bullet ?? 0;
   if (els.some((id) => ['wind', 'earth', 'water'].includes(id) && enemy.weak.includes(id))) pm += mods.weak_wew ?? 0;
   if (Object.keys(enemy.debuffs).length || Object.keys(enemy.statuses).length) pm += mods.vs_debuffed ?? 0;
   if (Object.keys(enemy.debuffs).length || Object.keys(enemy.statuses).length) {
-    pm += affixSum(m, 'VS_DEBUFFED') / 100;
+    pm += battleAffix(data,m, 'VS_DEBUFFED') / 100;
   }
   // 睡眠・凍結は hitEnemy で解ける前に判定する。異常の種類を重ねても上限は共有。
-  const legacyDownBonus = enemy.debuffs.abilityDown ? Math.max(0, affixSum(m, 'VS_STATUS:statdown') / 100) : 0;
-  let statusDamage = Object.keys(enemy.statuses).reduce((sum, id) => sum + Math.max(0, affixSum(m, `VS_STATUS:${id}`) / 100), legacyDownBonus);
+  const legacyDownBonus = enemy.debuffs.abilityDown ? Math.max(0, battleAffix(data,m, 'VS_STATUS:statdown') / 100) : 0;
+  let statusDamage = Object.keys(enemy.statuses).reduce((sum, id) => sum + Math.max(0, battleAffix(data,m, `VS_STATUS:${id}`) / 100), legacyDownBonus);
   for (const [ids, rate, weaponType, element] of mods.status_count_damage ?? []) {
     if (weaponType && (base !== 'weapon' || wt?.id !== weaponType)) continue;
     if (element && !els.includes(element)) continue;
@@ -1071,7 +1077,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const attackBase = (statVal + (base === 'weapon' || kind === 'mag' || skill?.effect.rules?.nature_beast ? wpow : wpow * 0.8)) * mult * cm * dm * imb;
   const pierce = kind === 'phys'
     ? Math.min(data.basicJobRules?.caps?.def_ignore ?? .9, (qigong || base === 'def' ? 0 : staged ? (base === 'weapon' ? staged.pierce : 0) : wt?.defPierce ?? 0) + (skill?.effect.defign ?? 0)
-      + tacticalDefIgnore(b, i, skill) + pursuitDefIgnore(b,i,e,skill) + affixSum(m, 'DEF_PIERCE') / 100
+      + tacticalDefIgnore(b, i, skill) + pursuitDefIgnore(b,i,e,skill) + battleAffix(data,m, 'DEF_PIERCE') / 100
       + (base==='weapon' && wt?.id==='gun' ? ruleNumber(data,m,'gun_def_ignore') : 0)) : 0;
   const defense = kind === 'phys' ? enemy.def * (1 - pierce) : enemy.res;
   const df = defense * statModifier(data, bval(enemy.buffs ?? {}, kind === 'phys' ? 'def' : 'res'),
@@ -1083,7 +1089,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   if (em > 1) em *= skill?.effect.wb ?? 1;
   if (em > 1 && mods.weak_all) em *= 1 + mods.weak_all;
   if (base === 'weapon' && em > 1) em *= traits.weak_damage_mul ?? 1;
-  if (em > 1) em *= 1 + Math.min(0.6, affixSum(m, 'WEAK_DMG') / 100);
+  if (em > 1) em *= 1 + Math.min(0.6, battleAffix(data,m, 'WEAK_DMG') / 100);
   const critBase = st.crit + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
   const accuracy = (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0) + specialistAccuracy(b,i,skill)+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
@@ -1105,7 +1111,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     if (crit) crits += 1;
     total += h * evaluate(f(data, 'ally_damage'), {
       atk:attackBase*(pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore)), em, df, crit: crit ? Math.min(f(data, 'crit_multiplier_cap'), data.balance.battle.crit_mult + (mods.crit_dmg ?? 0)
-        + (mods.crit_damage ?? 0) + affixSum(m, 'CRIT_DMG') / 100) : 1, r: between(b, f(data, 'ally_rand')),
+        + (mods.crit_damage ?? 0) + battleAffix(data,m, 'CRIT_DMG') / 100) : 1, r: between(b, f(data, 'ally_rand')),
     });
   }
   if (a.advancedAction && !masterTags(skill).some(tag => ['reaction','trap'].includes(tag))) a.advancedAction.elements = [...new Set([...(a.advancedAction.elements ?? []), ...els])];
@@ -1168,11 +1174,11 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   const stagedWeapon = stagedWeaponBalance(data, wt?.id, generation);
   const normalAll = stagedWeapon?.normalAll ?? wt?.traits.normal_all_mul ?? 0;
   const weaponAll = normalAll > 0 ? memberMods(data, m).whip ?? normalAll : 0;
-  const allMul = !skill ? Math.max(weaponAll, affixSum(m, 'NORMAL_ALL') / 100) || null : null;
+  const allMul = !skill ? Math.max(weaponAll, battleAffix(data,m, 'NORMAL_ALL') / 100) || null : null;
   if (!skill) log(b, `${m.name}の攻撃！`);
   // 初撃は命中や正誤にかかわらず一行動で消費。全体・連打・二刀目には同じ倍率を渡す。
-  const firstBonus = a.firstAttackUsed ? 0 : Math.min(f(data, 'first_hit_cap'), Math.max(0, affixSum(m, 'FIRST_HIT') / 100));
-  const cycleBonus = skill && normalSkillReady ? Math.min(f(data, 'normal_skill_cap'), Math.max(0, affixSum(m, 'NORMAL_SKILL') / 100)) : 0;
+  const firstBonus = a.firstAttackUsed ? 0 : Math.min(f(data, 'first_hit_cap'), Math.max(0, battleAffix(data,m, 'FIRST_HIT') / 100));
+  const cycleBonus = skill && normalSkillReady ? Math.min(f(data, 'normal_skill_cap'), Math.max(0, battleAffix(data,m, 'NORMAL_SKILL') / 100)) : 0;
   const actionBonus = firstBonus + cycleBonus;
   a.firstAttackUsed = true;
   if (firstBonus > 0) log(b, `${m.name}は初撃に力を込めた！`);
@@ -1180,7 +1186,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   let onHitMpGranted = false;
   let criticalMpGranted = false;
   const thunderCritMp = memberMods(data, m).thunder_crit_mp ?? 0;
-  const gearCritMp = affixSum(m, 'CRIT_MP') / 100;
+  const gearCritMp = battleAffix(data,m, 'CRIT_MP') / 100;
   let extraHitGranted = false;
   let absorbedHp = 0;
   let actualDamage = 0;
@@ -1207,7 +1213,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     if (!skill || (skill.effect.base ?? 'weapon') === 'weapon') {
       const instant = skill?.effect.rules?.instant_lifesteal;
       const ongoing = Object.values(a.masterEffects ?? {}).reduce((sum,effect)=>sum+(effect.lifesteal??0),0);
-      const rate = instant?.rate ?? Math.min(f(data, 'lifesteal_rate_cap'), affixSum(m, 'LIFESTEAL') / 100)
+      const rate = instant?.rate ?? Math.min(f(data, 'lifesteal_rate_cap'), battleAffix(data,m, 'LIFESTEAL') / 100)
         + (skill?.effect.rules?.lifesteal ?? 0) + ongoing;
       if (rate > 0) {
         const cap = instant?.cap ?? Math.max(f(data,'lifesteal_action_cap'),ruleNumber(data,m,'lifesteal_cap'));
@@ -1218,8 +1224,8 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
       }
     }
     // MP回復は通常攻撃1行動につき1回だけ。複数体攻撃で無限に増えない。
-    if (!skill && cm === 1 && !onHitMpGranted && affixSum(m, 'MP_ON_HIT') > 0) {
-      grantMp(Math.ceil(maxMp(data, m) * Math.min(f(data, 'on_hit_mp_cap'), affixSum(m, 'MP_ON_HIT') / 100)), '');
+    if (!skill && cm === 1 && !onHitMpGranted && battleAffix(data,m, 'MP_ON_HIT') > 0) {
+      grantMp(Math.ceil(maxMp(data, m) * Math.min(f(data, 'on_hit_mp_cap'), battleAffix(data,m, 'MP_ON_HIT') / 100)), '');
       onHitMpGranted = true;
     }
     if (cm === 1 && hit?.crits > 0 && !criticalMpGranted) {
@@ -1243,7 +1249,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     const followupUsed=specialistFollowups(data,game,b,i,skill,cm,primaryTarget,secondaryTarget,primaryHits);
     resolveFamiliar(data,game,b,i,skill,cm,primaryTarget,primaryHits,followupUsed);
     if (a.advancedAction) a.advancedAction.actualDamage += actualDamage;
-    if (!skill && cm === 1 && actualDamage > 0 && affixSum(m, 'NORMAL_SKILL') > 0) {
+    if (!skill && cm === 1 && actualDamage > 0 && battleAffix(data,m, 'NORMAL_SKILL') > 0) {
       a.normalSkillReady = true;
       log(b, `${m.name}は次の攻撃技能に備えた`);
     }
@@ -1253,7 +1259,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
       recordHit(b, 'ally', i, before - m.hp);
       log(b, `${m.name}は反動を受けた`);
     }
-    const rate = Math.min(f(data, 'attack_heal_rate_cap'), affixSum(m, 'ATTACK_HEAL') / 100);
+    const rate = Math.min(f(data, 'attack_heal_rate_cap'), battleAffix(data,m, 'ATTACK_HEAL') / 100);
     if (cm !== 1 || actualDamage <= 0 || rate <= 0) return;
     const targets = game.party.map((member, index) => ({ member, index, max: maxHp(data, member) }))
       .filter(({ member, max }) => member.hp > 0 && member.hp < max)
@@ -1316,7 +1322,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     }
     // 追撃は通常攻撃1行動につき最大1回。追加ヒットからの再発動はなし。
     if (!skill && !extraHitGranted && dealt > 0 && b.enemies[e].hp > 0
-      && chance(b, Math.min(f(data, 'extra_hit_cap'), affixSum(m, 'EXTRA_HIT') / 100))) {
+      && chance(b, Math.min(f(data, 'extra_hit_cap'), battleAffix(data,m, 'EXTRA_HIT') / 100))) {
       extraHitGranted = true;
       const beforeExtra = b.enemies[e].hp;
       hitEnemy(data, game, b, i, e, Math.round(primaryDamage * 0.5), { ...r, prefix: '追加攻撃！' });
@@ -1337,7 +1343,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
         if (status) inflictByActor(data, game, b, i, e, [status.name, offhandTrait.chance], cm);
       }
       if (r2.landed && b.enemies[e].hp > 0) {
-        for (const [key, value] of Object.entries(gearEffects(m.equip.offhand))) {
+        for (const [key, value] of Object.entries(battleGearEffects(data,m,m.equip.offhand))) {
           if (!key.startsWith('STATUS_ON_HIT:')) continue;
           const status = data.statusEffects.get(key.slice('STATUS_ON_HIT:'.length));
           if (status) inflictByActor(data, game, b, i, e, [status.name, Math.min(0.5, value / 100)], cm);
@@ -1356,7 +1362,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     }
     // 専用武器の追加状態異常は本体の命中時だけ発動する。
     if (!skill && r.landed && b.enemies[e].hp > 0 && m.equip.weapon) {
-      for (const [key, value] of Object.entries(gearEffects(m.equip.weapon))) {
+      for (const [key, value] of Object.entries(battleGearEffects(data,m,m.equip.weapon))) {
         if (!key.startsWith('STATUS_ON_HIT:')) continue;
         const status = data.statusEffects.get(key.slice('STATUS_ON_HIT:'.length));
         if (status) inflictByActor(data, game, b, i, e, [status.name, Math.min(0.5, value / 100)], cm);
@@ -1470,9 +1476,9 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
   const danceCharm=base?.[0]==='charm' && b.allies[actor]?.advancedAction?.skillId==='dancer_A03'
     ? ruleNumber(data,member,'charm_bonus') : 0;
   return inflictEnemy(data, b, target, [base[0], Math.min(.95,base[1]+danceCharm)], cm,
-    (mods.stat_rate ?? 0) + (affixSum(member, 'STATUS_RATE') + affixSum(member, `STATUS_RATE:${targetId}`)) / 100,
+    (mods.stat_rate ?? 0) + (battleAffix(data,member, 'STATUS_RATE') + battleAffix(data,member, `STATUS_RATE:${targetId}`)) / 100,
     { actor, potency: 1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0)
-      + (affixSum(member, 'DOT_POWER') + affixSum(member, `DOT_POWER:${targetId}`)) / 100) });
+      + (battleAffix(data,member, 'DOT_POWER') + battleAffix(data,member, `DOT_POWER:${targetId}`)) / 100) });
 }
 
 function spreadPoison(data, game, b, actor, defeated) {
@@ -1627,14 +1633,14 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       grantMasterEffect(b, j, s.id, { values: Object.fromEntries(Object.entries(rule.values).map(([key,value])=>[key,value*cm])), remaining: rule.turns, source: i, skillId: s.id, party: true });
     }
   }
-  const shieldRate = cm === 1 ? Math.min(f(data, 'overheal_shield_rate_cap'), affixSum(m, 'OVERHEAL_SHIELD') / 100) : 0;
+  const shieldRate = cm === 1 ? Math.min(f(data, 'overheal_shield_rate_cap'), battleAffix(data,m, 'OVERHEAL_SHIELD') / 100) : 0;
   const allies = (pred = (j) => game.party[j].hp > 0) => game.party.map((x, j) => j).filter(pred);
   const healAmt = () => {
     const st = battleStats(data, game, b, i);
     const traits = weaponTraits(data, m.equip.weapon);
     return evaluate(f(data, 'heal'), { MAG: st.mag, wpow: spellPower(data, m), m: (e.m ?? 1)
       + (e.rules?.dance_ultimate ? (a.advancedAction?.rhythmSpent??0)*.10 : 0), heal_mul: traits.heal_mul ?? 1 }) * cm
-      * (1 + (memberMods(data, m).healp ?? 0) + affixSum(m, 'HEAL_POWER') / 100 + masterHealingBonus(data, game, b, i, s));
+      * (1 + (memberMods(data, m).healp ?? 0) + battleAffix(data,m, 'HEAL_POWER') / 100 + masterHealingBonus(data, game, b, i, s));
   };
   if (e.master && s.kind === 'heal_all' && e.rules?.cure_statuses) {
     for (const j of allies()) if (!isPetrified(b, j)) masterCure(data, game, b, i, j, e.rules.cure_statuses, cm);
@@ -1678,7 +1684,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     correct, spentMp,stats:()=>battleStats(data,game,b,i),
     heal:(t,power)=>{const st=battleStats(data,game,b,i),traits=weaponTraits(data,m.equip.weapon);
       return healAlly(data,game,b,t,evaluate(f(data,'heal'),{MAG:st.mag,wpow:spellPower(data,m),m:power,heal_mul:traits.heal_mul??1})*cm
-        *(1+(memberMods(data,m).healp??0)+affixSum(m,'HEAL_POWER')/100+masterHealingBonus(data,game,b,i,s)));},
+        *(1+(memberMods(data,m).healp??0)+battleAffix(data,m,'HEAL_POWER')/100+masterHealingBonus(data,game,b,i,s)));},
     revive:(t,rate)=>{const member=game.party[t];if(member.hp>0||isPetrified(b,t))return false;
       member.hp=Math.max(1,Math.round(maxHp(data,member)*rate*cm));return true;},
     cure:(t,count)=>{const candidates=Object.entries(b.allies[t].statuses??{}).filter(([id])=>
@@ -1702,7 +1708,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     heal:(t,power,cap=1)=>{
       const st=battleStats(data,game,b,i),traits=weaponTraits(data,m.equip.weapon);
       const amount=evaluate(f(data,'heal'),{MAG:st.mag,wpow:spellPower(data,m),m:power,heal_mul:traits.heal_mul??1})*cm
-        *(1+(memberMods(data,m).healp??0)+affixSum(m,'HEAL_POWER')/100+masterHealingBonus(data,game,b,i,s));
+        *(1+(memberMods(data,m).healp??0)+battleAffix(data,m,'HEAL_POWER')/100+masterHealingBonus(data,game,b,i,s));
       return healAlly(data,game,b,t,Math.min(amount,maxHp(data,game.party[t])*cap));
     },
     healRaw:(t,amount,cap=1)=>healAlly(data,game,b,t,Math.min(amount,maxHp(data,game.party[t])*cap)),
@@ -1803,7 +1809,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     case 'party_buff': {
       if (e.master) break;
       const traitMul = (weaponTraits(data, m.equip.weapon).party_buff_mul ?? 1)
-        * (1 + Math.min(0.5, affixSum(m, 'PARTY_BUFF_POWER') / 100));
+        * (1 + Math.min(0.5, battleAffix(data,m, 'PARTY_BUFF_POWER') / 100));
       for (const [k, v] of Object.entries(e.buff ?? {})) {
         const song = s.job === 'bard' ? memberMods(data, m) : {};
         const base = (v + (k === 'dmg' ? song.song ?? 0 : 0)) * traitMul * cm;
@@ -2049,12 +2055,12 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
     support += (formula.mag_scale ?? .2) * mag / (mag + (formula.mag_divisor ?? 100));
   }
   if (skill.kind === 'party_buff') support *= (weaponTraits(data, member.equip?.weapon).party_buff_mul ?? 1)
-    * (1 + Math.min(.5, affixSum(member, 'PARTY_BUFF_POWER') / 100));
+    * (1 + Math.min(.5, battleAffix(data,member, 'PARTY_BUFF_POWER') / 100));
   const duration = (effect.turns ?? rules.regen?.turns ?? 1) + (song ? ruleNumber(data, member, 'song_extend') : 0);
   if (Object.keys(effect.buff ?? {}).length || rules.regen || rules.mp_save) for (const t of targets) {
     const values = Object.fromEntries(Object.entries(effect.buff ?? {}).map(([key, value]) => [key, value * support * cm]));
     const regen = rules.regen;
-    const healBonus = 1 + (memberMods(data, member).healp ?? 0) + affixSum(member, 'HEAL_POWER') / 100;
+    const healBonus = 1 + (memberMods(data, member).healp ?? 0) + battleAffix(data,member, 'HEAL_POWER') / 100;
     const amount = regen ? (regen.frac ? maxHp(data, game.party[t]) * regen.frac : masterBaseHealing(data, game, b, actor) * regen.m) * support * cm * healBonus : 0;
     grantMasterEffect(b, t, skill.id, { values, source: actor, skillId: skill.id, song, remaining: duration,
       ...(regen ? { regen: { amount, trigger: regen.trigger } } : {}), ...(rules.mp_save ? { mpSave: rules.mp_save } : {}) });
@@ -2448,7 +2454,7 @@ function arcaneMark(data,game,b,actor,target,skill,rule,cm){
   const next={variant:rule.variant,skillId:skill.id,source:actor,remaining:rule.turns,uses:rule.charges,
     grantedEnemyClock:b.enemyActionClock??0,cm,power:stats.mag+spellPower(data,game.party[actor]),
     m:power+extra,status:rule.status??null,
-    statRate:(memberMods(data,game.party[actor]).stat_rate??0)+affixSum(game.party[actor],'STATUS_RATE')/100};
+    statRate:(memberMods(data,game.party[actor]).stat_rate??0)+battleAffix(data,game.party[actor],'STATUS_RATE')/100};
   enemy.curseMarks??={};const old=enemy.curseMarks[actor];
   if(old?.variant===next.variant&&old.m*old.cm>next.m*next.cm)return;
   if(old?.variant===next.variant&&old.m*old.cm===next.m*next.cm)next.remaining=Math.max(old.remaining,next.remaining);
@@ -2907,7 +2913,7 @@ function enemyTurn(data, game, b, e) {
     if (!sureHit && !magic && enemy.statuses.blind && chance(b, data.statusEffects.get('blind').value)) { log(b, `${enemy.name}の攻撃ははずれた`); continue; }
     if (!sureHit && !has(ta, 'noevade_noflee', data) && chance(b, Math.min(f(data, 'evasion_cap'), ts.evasion + targetedEvasion(b, t, e) + shadow.evasion))) {
       log(b, `${target.name}はひらりとかわした`);
-      const retaliation = Math.min(f(data, 'evade_counter_cap'), affixSum(target, 'EVA_COUNTER') / 100);
+      const retaliation = Math.min(f(data, 'evade_counter_cap'), battleAffix(data,target, 'EVA_COUNTER') / 100);
       gearReactions.push(() => {
       if (!magic && enemy.hp > 0 && canAct(game, b, t) && ta.evadeCounterRound !== b.round
         && ta.counterCount < sharedCounterCap && retaliation > 0 && chance(b, retaliation)) {
@@ -2929,7 +2935,7 @@ function enemyTurn(data, game, b, e) {
         enemyStatDebuff(data, enemy, magic ? 'mag' : 'str') + (1 - burn), enemy.boss)
       * (enemy.statuses.fear ? 0.8 : 1);
     const df = magic ? ts.res : ts.def;
-    const gearCut = affixSum(target, magic ? 'MAGIC_CUT' : 'PHYS_CUT') / 100;
+    const gearCut = battleAffix(data,target, magic ? 'MAGIC_CUT' : 'PHYS_CUT') / 100;
     const counterStance = !magic && !isAirborne(b,t) && ta.masterCounter && !ta.masterCounterUsed
       && (ta.masterCounter.target == null || ta.masterCounter.target === e) ? ta.masterCounter : null;
     const incomingElements = Array.isArray(attackElement) ? attackElement : String(attackElement ?? '').split('|');
@@ -2958,7 +2964,7 @@ function enemyTurn(data, game, b, e) {
     if (masterCover && t !== original && target.hp < beforeHp) {onMasterCover(data, game, b, t, true);legendaryOnCover(data,game,b,t,true);}
     for (const id of Object.keys(ta.statuses)) if (data.statusEffects.get(id)?.kind === 'skip_until_hit') delete ta.statuses[id];
     if (target.hp <= 0) continue;
-    const counter = Math.min(1, bval(ta.buffs, 'counter') + Math.min(f(data, 'counter_affix_cap'), affixSum(target, 'COUNTER') / 100));
+    const counter = Math.min(1, bval(ta.buffs, 'counter') + Math.min(f(data, 'counter_affix_cap'), battleAffix(data,target, 'COUNTER') / 100));
     // 反撃から追撃・吸収・追加状態異常は発生しない。
     if (attackStatus) {
       const st = data.statusEffects.get(attackStatus);
@@ -3094,7 +3100,7 @@ export function battleRewards(data, game, b, { dungeonId } = {}) {
       x *= evaluate(f(data, 'overlevel'), { Lv: m.lv, enemyLv: e.lv });
       sum += x;
     }
-    return Math.round(sum * (1 + (memberMods(data, m).xp ?? 0) + (affixSum(m, 'EXP') + affixSum(m, '経験値')) / 100));
+    return Math.round(sum * (1 + (memberMods(data, m).xp ?? 0) + (battleAffix(data,m, 'EXP') + battleAffix(data,m, '経験値')) / 100));
   });
   return { xp, ap: game.party.map((m, i) => (canAct(game, b, i) ? ap : 0)) };
 }
