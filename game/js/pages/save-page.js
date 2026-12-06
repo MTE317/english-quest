@@ -3,7 +3,7 @@ import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 // 動作確認用：自動保存・ダンジョンの途中からの再開・全滅状態での帰還を試す画面
 // 戦闘とダンジョンはまだないので、報酬（お金・素材・装備・経験値）は「仮」の値を足すだけ
 import { GameSession } from '../save.js?v=study-journal-1';
-import { LearningStore } from '../storage.js?v=save-slot-r8-1';
+import { LearningStore } from '../storage.js?v=adventure-learning-1';
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { gainXp, makeGear, partyCanAct } from '../character.js?v=individual-weapon-rules-1';
 import { el, render } from '../dom.js?v=skill-growth-2';

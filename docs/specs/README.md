@@ -34,6 +34,7 @@
 | 旧入門ルート（途中セーブ互換） | [風渡りの原と初回進行](intro-route.md) |
 | 旧★3の公開・D+素材経路（履歴） | [風鳴りの峡谷](howling-canyon-public.md) |
 | 以前の5ダンジョン先行版（履歴） | [旧公開条件](trial-five-dungeons.md) |
+| 冒険の単語学習・復習 | [日次上限50/100/150語・同日反復・再出題](adventure-learning.md)。初期値100語、英作文・チャンクはゲーム内学習の対象外 |
 | 教材の中身 | [教材基本版v1.0](../../data/learning/v1/README.md) |
 | 職業・技能 | [50職の設計基準v2](../jobs-baseline-v2.md)。基本8職・追加36職の44職が実装済み。各追加職の実装記録は `docs/additional-jobs-*-implementation.md`、伝説6職は技能実装済み・通常解放条件未定 |
 | 装備の★・レアリティ・強化値（実装） | [装備・素材・制作](equipment-crafting.md)。装備Lvの表示・計算と製作品質+15%を廃止 |

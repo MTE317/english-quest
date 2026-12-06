@@ -16,7 +16,7 @@
 // - 戦闘開始時に setBattle() で保存する。行動・出題・回答中はメモリ上だけで更新する
 // - 終了が確定したら保存する。学習記録は別系統で回答ごとに保存する
 // - 全員倒れたら、画面に出す前に wipe() を呼ぶ（その場で保存される）
-import { SAVE_KEY, SAVE_V4_KEY, safeStorage, writeStorage, reportStorageError } from './storage.js?v=save-slot-r8-1';
+import { SAVE_KEY, SAVE_V4_KEY, safeStorage, writeStorage, reportStorageError } from './storage.js?v=adventure-learning-1';
 
 export const SAVE_VERSION = 4;
 export const LEGACY_SAVE_VERSION = 3;

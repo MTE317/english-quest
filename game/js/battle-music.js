@@ -1,4 +1,4 @@
-import { loadSettings } from './storage.js?v=save-slot-r8-1';
+import { loadSettings } from './storage.js?v=adventure-learning-1';
 import './battle-sound.js?v=total-test-1';
 
 const tracks = {
