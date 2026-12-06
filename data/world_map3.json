@@ -1,0 +1,4226 @@
+{
+  "entryStone": "map_stone_3",
+  "entry": "19",
+  "nodes": [
+    {
+      "key": "19",
+      "id": "map3_wave_shore",
+      "name": "白波の浜",
+      "region": 3,
+      "x": 2,
+      "y": 0,
+      "battles": 3,
+      "plannedLevels": [
+        8,
+        10
+      ],
+      "plannedBossBattles": [],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "20"
+        },
+        {
+          "direction": "forward",
+          "to": "21"
+        },
+        {
+          "direction": "right",
+          "to": "22"
+        }
+      ],
+      "rank": 3,
+      "source": "howling_canyon",
+      "level": 8,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map3_bounty_barl",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 65,
+            "1": 35
+          },
+          "rewardStar": 3,
+          "rewardGold": 8000,
+          "material": "map3_shore_kail_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "19a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map3_coral_momu",
+            "harpy",
+            "map3_shore_kail"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "19a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_coral_momu"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "19a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "harpy"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "19a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_shore_kail"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "19a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_coral_momu",
+                  "harpy"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "19a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_coral_momu",
+                  "map3_shore_kail"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "19a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_shore_kail",
+                  "harpy"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_coral_momu",
+              "map3_shore_kail"
+            ],
+            "strong": [
+              "harpy"
+            ]
+          }
+        },
+        {
+          "id": "19b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "map3_shore_kail",
+            "map3_coral_momu",
+            "harpy"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "19b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_shore_kail"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "19b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_coral_momu"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "19b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "harpy"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "19b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_shore_kail",
+                  "map3_coral_momu"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "19b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_shore_kail",
+                  "harpy"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "19b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_coral_momu",
+                  "harpy"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_shore_kail",
+              "map3_coral_momu"
+            ],
+            "strong": [
+              "harpy"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "20",
+      "id": "map3_coral_shoals",
+      "name": "珊瑚の浅瀬",
+      "region": 3,
+      "x": 0,
+      "y": 1,
+      "battles": 3,
+      "plannedLevels": [
+        8,
+        11
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 3,
+          "level": 12
+        }
+      ],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_9",
+          "requiresFinalBoss": true
+        },
+        {
+          "direction": "forward",
+          "to": "23"
+        },
+        {
+          "direction": "right",
+          "to": "24"
+        }
+      ],
+      "rank": 3,
+      "source": "howling_canyon",
+      "level": 8,
+      "fixedBattles": {
+        "3": {
+          "id": "20-boss-3",
+          "boss": "map3_coral_shelka",
+          "label": "地域ボス",
+          "enemies": [
+            "map3_coral_shelka"
+          ],
+          "displayOrder": [
+            "map3_coral_shelka"
+          ]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "20a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map3_coral_momu",
+            "map3_shore_kail",
+            "map3_coral_cerula"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "20a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_coral_momu"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "20a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_shore_kail"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "20a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_coral_cerula"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "20a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_coral_momu",
+                  "map3_shore_kail"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "20a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_coral_momu",
+                  "map3_coral_cerula"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "20a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_shore_kail",
+                  "map3_coral_cerula"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_coral_momu",
+              "map3_shore_kail"
+            ],
+            "strong": [
+              "map3_coral_cerula"
+            ]
+          }
+        }
+      ],
+      "bossId": "map3_coral_shelka"
+    },
+    {
+      "key": "21",
+      "id": "map3_seabreeze_cliffs",
+      "name": "潮風の断崖",
+      "region": 3,
+      "x": 2,
+      "y": 1,
+      "battles": 4,
+      "plannedLevels": [
+        9,
+        12
+      ],
+      "plannedBossBattles": [],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "24"
+        }
+      ],
+      "rank": 3,
+      "source": "howling_canyon",
+      "level": 9,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map3_bounty_caelum",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 45,
+            "1": 55
+          },
+          "rewardStar": 3,
+          "rewardGold": 8000,
+          "material": "owl_sage_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "21a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "harpy",
+            "wind_spirit"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "21a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "harpy"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "21a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "wind_spirit"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "21a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "harpy",
+                  "wind_spirit"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "21a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "wind_spirit",
+                  "wind_spirit"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "wind_spirit"
+            ],
+            "strong": [
+              "harpy"
+            ]
+          }
+        },
+        {
+          "id": "21b",
+          "battles": 2,
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "owl_sage",
+            "map3_glint_lira",
+            "wind_spirit"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "21b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "owl_sage"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "21b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_glint_lira"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "21b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "wind_spirit"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "21b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "owl_sage",
+                  "wind_spirit"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "21b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "owl_sage",
+                  "map3_glint_lira"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "21b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "wind_spirit",
+                  "map3_glint_lira"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_glint_lira",
+              "wind_spirit"
+            ],
+            "strong": [
+              "owl_sage"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "22",
+      "id": "map3_surfsong_cave",
+      "name": "潮騒の洞窟",
+      "region": 3,
+      "x": 4,
+      "y": 1,
+      "battles": 4,
+      "plannedLevels": [
+        9,
+        12
+      ],
+      "plannedBossBattles": [],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "25"
+        }
+      ],
+      "rank": 3,
+      "source": "ancient_library",
+      "level": 9,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map3_bounty_caelum",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 45,
+            "1": 55
+          },
+          "rewardStar": 3,
+          "rewardGold": 8000,
+          "material": "owl_sage_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "22a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map3_tide_nera",
+            "map3_shore_kail",
+            "wind_spirit"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "22a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_tide_nera"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "22a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_shore_kail"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "22a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "wind_spirit"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "22a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_tide_nera",
+                  "map3_shore_kail"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "22a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_tide_nera",
+                  "wind_spirit"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "22a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_shore_kail",
+                  "wind_spirit"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_tide_nera",
+              "map3_shore_kail",
+              "wind_spirit"
+            ],
+            "strong": []
+          }
+        },
+        {
+          "id": "22b",
+          "battles": 2,
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "map3_rime_syl",
+            "map3_tide_nera",
+            "map3_shore_kail"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "22b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_rime_syl"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "22b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_tide_nera"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "22b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_shore_kail"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "22b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_rime_syl",
+                  "map3_shore_kail"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "22b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_rime_syl",
+                  "map3_tide_nera"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "22b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_tide_nera",
+                  "map3_shore_kail"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_tide_nera",
+              "map3_shore_kail"
+            ],
+            "strong": [
+              "map3_rime_syl"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "23",
+      "id": "map3_pearl_cove",
+      "name": "真珠の入り江",
+      "region": 3,
+      "x": 0,
+      "y": 2,
+      "battles": 4,
+      "plannedLevels": [
+        10,
+        13
+      ],
+      "plannedBossBattles": [],
+      "exits": [],
+      "rank": 3,
+      "source": "amber_dig",
+      "level": 10,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map3_bounty_barl",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 65,
+            "1": 35
+          },
+          "rewardStar": 3,
+          "rewardGold": 8000,
+          "material": "map3_shore_kail_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "23a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map3_pearl_klav",
+            "map3_pearl_niad",
+            "map3_shore_kail"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "23a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_pearl_klav"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "23a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_pearl_niad"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "23a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_shore_kail"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "23a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_pearl_klav",
+                  "map3_shore_kail"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "23a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_pearl_klav",
+                  "map3_pearl_niad"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "23a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_shore_kail",
+                  "map3_pearl_niad"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_pearl_klav",
+              "map3_shore_kail"
+            ],
+            "strong": [
+              "map3_pearl_niad"
+            ]
+          }
+        },
+        {
+          "id": "23b",
+          "battles": 2,
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "map3_pearl_lamella",
+            "map3_pearl_klav",
+            "map3_pearl_niad"
+          ],
+          "counts": [
+            1,
+            3
+          ],
+          "formation": {
+            "counts": {
+              "1": 45,
+              "2": 40,
+              "3": 15
+            },
+            "patterns": [
+              {
+                "id": "23b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_pearl_lamella"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "23b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_pearl_klav"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "23b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_pearl_niad"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "23b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_pearl_lamella",
+                  "map3_pearl_klav"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "23b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_pearl_klav",
+                  "map3_pearl_niad"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "23b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_pearl_lamella",
+                  "map3_pearl_niad"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "23b-3A",
+                "count": 3,
+                "weight": 1,
+                "enemies": [
+                  "map3_pearl_niad",
+                  "map3_pearl_klav",
+                  "map3_pearl_lamella"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "23b-3B",
+                "count": 3,
+                "weight": 1,
+                "enemies": [
+                  "map3_pearl_klav",
+                  "map3_pearl_lamella",
+                  "map3_pearl_klav"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_pearl_lamella",
+              "map3_pearl_klav"
+            ],
+            "strong": [
+              "map3_pearl_niad"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "24",
+      "id": "map3_drowned_quarter",
+      "name": "水没街区",
+      "region": 3,
+      "x": 2,
+      "y": 2,
+      "battles": 6,
+      "plannedLevels": [
+        11,
+        15
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 3,
+          "level": 14
+        },
+        {
+          "floor": 6,
+          "level": 17
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "26"
+        }
+      ],
+      "rank": 4,
+      "source": "sunken_temple",
+      "level": 11,
+      "fixedBattles": {
+        "3": {
+          "id": "24-boss-3",
+          "boss": "map3_city_zalk",
+          "label": "中ボス",
+          "enemies": [
+            "map3_city_zalk"
+          ],
+          "displayOrder": [
+            "map3_city_zalk"
+          ]
+        },
+        "6": {
+          "id": "24-boss-6",
+          "boss": "map3_city_neris",
+          "label": "地域ボス",
+          "enemies": [
+            "map3_city_neris"
+          ],
+          "displayOrder": [
+            "map3_city_neris"
+          ]
+        }
+      },
+      "bounties": [
+        {
+          "id": "map3_bounty_delgis",
+          "floors": [
+            2,
+            5
+          ],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardStar": 4,
+          "rewardGold": 12000,
+          "material": "map3_moon_wisp_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "24a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map3_coral_cerula",
+            "map3_drowned_ossia",
+            "map3_drowned_velis"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "24a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_coral_cerula"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "24a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_drowned_ossia"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "24a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_drowned_velis"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "24a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_coral_cerula",
+                  "map3_drowned_ossia"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "24a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_coral_cerula",
+                  "map3_drowned_velis"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "24a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_drowned_ossia",
+                  "map3_drowned_velis"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_coral_cerula",
+              "map3_drowned_ossia"
+            ],
+            "strong": [
+              "map3_drowned_velis"
+            ]
+          }
+        },
+        {
+          "id": "24b",
+          "battles": 2,
+          "floorNumbers": [
+            4,
+            5
+          ],
+          "pool": [
+            "map3_drowned_neval",
+            "m03_006",
+            "map3_drowned_krall",
+            "map3_drowned_serag"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "24b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_drowned_neval"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "24b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "m03_006"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "24b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_drowned_krall"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "24b-1D",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_drowned_serag"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "24b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_drowned_neval",
+                  "map3_drowned_krall"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "24b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "m03_006",
+                  "map3_drowned_krall"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "24b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_drowned_neval",
+                  "map3_drowned_serag"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "24b-2D",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_drowned_krall",
+                  "map3_drowned_serag"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_drowned_neval",
+              "map3_drowned_krall"
+            ],
+            "strong": [
+              "m03_006",
+              "map3_drowned_serag"
+            ]
+          }
+        }
+      ],
+      "bossId": "map3_city_neris"
+    },
+    {
+      "key": "25",
+      "id": "map3_moontide_altar",
+      "name": "月潮の祭壇",
+      "region": 3,
+      "x": 4,
+      "y": 2,
+      "battles": 4,
+      "plannedLevels": [
+        12,
+        16
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 4,
+          "level": 18
+        }
+      ],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_10",
+          "requiresFinalBoss": true
+        },
+        {
+          "direction": "right",
+          "to": "27"
+        }
+      ],
+      "rank": 4,
+      "source": "silent_corridor",
+      "level": 12,
+      "fixedBattles": {
+        "4": {
+          "id": "25-boss-4",
+          "boss": "map3_altar_selene",
+          "label": "地域ボス",
+          "enemies": [
+            "map3_altar_selene"
+          ],
+          "displayOrder": [
+            "map3_altar_selene"
+          ]
+        }
+      },
+      "bounties": [
+        {
+          "id": "map3_bounty_delgis",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardStar": 4,
+          "rewardGold": 12000,
+          "material": "map3_moon_wisp_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "25a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map3_moon_aurea",
+            "map3_moon_zephyr",
+            "map3_moon_selun"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "25a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_moon_aurea"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "25a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_moon_zephyr"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "25a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_moon_selun"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "25a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_moon_aurea",
+                  "map3_moon_zephyr"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "25a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_moon_zephyr",
+                  "map3_moon_selun"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "25a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_moon_aurea",
+                  "map3_moon_selun"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_moon_aurea",
+              "map3_moon_zephyr"
+            ],
+            "strong": [
+              "map3_moon_selun"
+            ]
+          }
+        },
+        {
+          "id": "25b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "map3_moon_nimbis",
+            "map3_moon_selun",
+            "map3_moon_wisp"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "25b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_moon_nimbis"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "25b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_moon_selun"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "25b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_moon_wisp"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "25b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_moon_nimbis",
+                  "map3_moon_selun"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "25b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_moon_wisp",
+                  "map3_moon_selun"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_moon_selun"
+            ],
+            "strong": [
+              "map3_moon_nimbis",
+              "map3_moon_wisp"
+            ]
+          }
+        }
+      ],
+      "bossId": "map3_altar_selene"
+    },
+    {
+      "key": "26",
+      "id": "map3_ocean_palace",
+      "name": "海王の宮殿",
+      "region": 3,
+      "x": 2,
+      "y": 3,
+      "battles": 6,
+      "plannedLevels": [
+        14,
+        18
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 3,
+          "level": 18
+        },
+        {
+          "floor": 6,
+          "level": 20
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_11",
+          "requiresFinalBoss": true
+        }
+      ],
+      "rank": 4,
+      "source": "sunken_temple",
+      "level": 14,
+      "fixedBattles": {
+        "3": {
+          "id": "26-boss-3",
+          "boss": "map3_palace_triton",
+          "label": "中ボス",
+          "enemies": [
+            "map3_palace_triton"
+          ],
+          "displayOrder": [
+            "map3_palace_triton"
+          ]
+        },
+        "6": {
+          "id": "26-boss-6",
+          "boss": "map3_palace_neptos",
+          "label": "地域ボス",
+          "enemies": [
+            "map3_palace_neptos"
+          ],
+          "displayOrder": [
+            "map3_palace_neptos"
+          ]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "26a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map3_palace_glacien",
+            "map3_palace_silex",
+            "map3_palace_pyra"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "26a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_palace_glacien"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "26a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_palace_silex"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "26a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_palace_pyra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "26a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_palace_glacien",
+                  "map3_palace_silex"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "26a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_palace_pyra",
+                  "map3_palace_silex"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "26a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_palace_glacien",
+                  "map3_palace_pyra"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_palace_glacien",
+              "map3_palace_pyra"
+            ],
+            "strong": [
+              "map3_palace_silex"
+            ]
+          }
+        },
+        {
+          "id": "26b",
+          "battles": 2,
+          "floorNumbers": [
+            4,
+            5
+          ],
+          "pool": [
+            "map3_palace_brass",
+            "map3_palace_vespa",
+            "map2_reservoir_varnaga"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "26b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_palace_brass"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "26b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_palace_vespa"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "26b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map2_reservoir_varnaga"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "26b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_palace_brass",
+                  "map3_palace_vespa"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "26b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_palace_brass",
+                  "map2_reservoir_varnaga"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_palace_brass"
+            ],
+            "strong": [
+              "map3_palace_vespa",
+              "map2_reservoir_varnaga"
+            ]
+          }
+        }
+      ],
+      "bossId": "map3_palace_neptos"
+    },
+    {
+      "key": "27",
+      "id": "map3_abyssal_trench",
+      "name": "深淵の海溝",
+      "region": 3,
+      "x": 5,
+      "y": 3,
+      "battles": 7,
+      "plannedLevels": [
+        22,
+        26
+      ],
+      "plannedBossBattles": [],
+      "exits": [],
+      "rank": 5,
+      "source": "frozen_peak",
+      "level": 22,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map3_bounty_morla",
+          "floors": [
+            5,
+            7
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map3_trench_meruk_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "27a",
+          "battles": 3,
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "pool": [
+            "map3_trench_meruk",
+            "map3_trench_moray"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "27a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_trench_meruk"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "27a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_trench_moray"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "27a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_trench_meruk",
+                  "map3_trench_meruk"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "27a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_trench_meruk",
+                  "map3_trench_moray"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_trench_meruk"
+            ],
+            "strong": [
+              "map3_trench_moray"
+            ]
+          }
+        },
+        {
+          "id": "27b",
+          "battles": 4,
+          "floorNumbers": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "pool": [
+            "map3_trench_moray",
+            "map3_trench_nevra",
+            "map3_trench_meruk"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "27b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_trench_moray"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "27b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_trench_nevra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "27b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_trench_meruk"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "27b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_trench_moray",
+                  "map3_trench_meruk"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "27b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map3_trench_nevra",
+                  "map3_trench_meruk"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map3_trench_meruk"
+            ],
+            "strong": [
+              "map3_trench_moray",
+              "map3_trench_nevra"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "stones": [
+    {
+      "id": "map_stone_9",
+      "name": "ワールドストーン9",
+      "entries": [],
+      "region": 9,
+      "x": 0,
+      "y": 3
+    },
+    {
+      "id": "map_stone_10",
+      "name": "ワールドストーン10",
+      "entries": [],
+      "region": 10,
+      "x": 3,
+      "y": 3
+    },
+    {
+      "id": "map_stone_11",
+      "name": "ワールドストーン11",
+      "entries": [],
+      "region": 11,
+      "x": 2,
+      "y": 4
+    }
+  ],
+  "bosses": {
+    "map3_coral_shelka": {
+      "monster": {
+        "id": "map3_coral_shelka",
+        "name": "珊瑚甲のシェルカ",
+        "icon": "🦀",
+        "dungeon_rank": 3,
+        "types": "aquatic|amorphous",
+        "weak": "thunder",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "water",
+        "base_exp": 235,
+        "base_ap": 26
+      },
+      "stats": {
+        "monster_id": "map3_coral_shelka",
+        "review": "map3-first-pass",
+        "level": 12,
+        "hp": 1575,
+        "mp": 23,
+        "str": 246,
+        "mag": 185,
+        "def": 51,
+        "res": 38,
+        "spd": 36
+      },
+      "skills": {
+        "level": 12,
+        "role": "ボス・aquatic",
+        "skills": [
+          {
+            "id": "map3_coral_shelka_0",
+            "name": "珊瑚槌",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_coral_shelka_1",
+            "name": "珊瑚泡槍",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "water"
+          },
+          {
+            "id": "map3_coral_shelka_2",
+            "name": "珊瑚の鎧",
+            "kind": "buff",
+            "magic": false,
+            "mp": 3,
+            "weight": 22,
+            "cooldown": 2,
+            "stat": "def",
+            "rate": 0.21
+          }
+        ]
+      }
+    },
+    "map3_city_zalk": {
+      "monster": {
+        "id": "map3_city_zalk",
+        "name": "沈門のザルク",
+        "icon": "⚰️",
+        "dungeon_rank": 4,
+        "types": "undead",
+        "weak": "blunt",
+        "attack_element": "slash",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "pierce",
+        "base_exp": 110,
+        "base_ap": 15
+      },
+      "stats": {
+        "monster_id": "map3_city_zalk",
+        "review": "map3-first-pass",
+        "level": 14,
+        "hp": 1520,
+        "mp": 22,
+        "str": 239,
+        "mag": 176,
+        "def": 58,
+        "res": 36,
+        "spd": 40
+      },
+      "skills": {
+        "level": 14,
+        "role": "ボス・undead",
+        "skills": [
+          {
+            "id": "map3_city_zalk_0",
+            "name": "沈門剣",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_city_zalk_1",
+            "name": "石門の重打",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "blunt"
+          },
+          {
+            "id": "map3_city_zalk_2",
+            "name": "門の構え",
+            "kind": "buff",
+            "magic": false,
+            "mp": 3,
+            "weight": 22,
+            "cooldown": 2,
+            "stat": "def",
+            "rate": 0.21
+          }
+        ]
+      }
+    },
+    "map3_city_neris": {
+      "monster": {
+        "id": "map3_city_neris",
+        "name": "沈都のネリス",
+        "icon": "👑",
+        "dungeon_rank": 4,
+        "types": "undead|ghost",
+        "weak": "light",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "dark|water",
+        "base_exp": 320,
+        "base_ap": 35
+      },
+      "stats": {
+        "monster_id": "map3_city_neris",
+        "review": "map3-first-pass",
+        "level": 17,
+        "hp": 1910,
+        "mp": 27,
+        "str": 216,
+        "mag": 288,
+        "def": 47,
+        "res": 59,
+        "spd": 54
+      },
+      "skills": {
+        "level": 17,
+        "role": "ボス・undead",
+        "skills": [
+          {
+            "id": "map3_city_neris_0",
+            "name": "市庁の闇刃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_city_neris_1",
+            "name": "沈都市に灯る闇",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "dark"
+          },
+          {
+            "id": "map3_city_neris_2",
+            "name": "暮水の呼び声",
+            "kind": "attack",
+            "magic": true,
+            "mp": 5,
+            "weight": 25,
+            "cooldown": 0,
+            "power": 0.56,
+            "element": "water",
+            "sweep": true,
+            "maxUses": 1
+          }
+        ]
+      }
+    },
+    "map3_altar_selene": {
+      "monster": {
+        "id": "map3_altar_selene",
+        "name": "月潮のセレーネ",
+        "icon": "🌙",
+        "dungeon_rank": 4,
+        "types": "spirit",
+        "weak": "dark",
+        "attack_element": "light",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "light",
+        "base_exp": 330,
+        "base_ap": 35
+      },
+      "stats": {
+        "monster_id": "map3_altar_selene",
+        "review": "map3-first-pass",
+        "level": 18,
+        "hp": 1880,
+        "mp": 28,
+        "str": 200,
+        "mag": 288,
+        "def": 44,
+        "res": 64,
+        "spd": 62
+      },
+      "skills": {
+        "level": 18,
+        "role": "ボス・spirit",
+        "skills": [
+          {
+            "id": "map3_altar_selene_0",
+            "name": "月環",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_altar_selene_1",
+            "name": "月蝕の光",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "light"
+          },
+          {
+            "id": "map3_altar_selene_2",
+            "name": "満月の潮騒",
+            "kind": "attack",
+            "magic": true,
+            "mp": 5,
+            "weight": 25,
+            "cooldown": 0,
+            "power": 0.56,
+            "element": "light",
+            "sweep": true,
+            "maxUses": 1
+          }
+        ]
+      }
+    },
+    "map3_palace_triton": {
+      "monster": {
+        "id": "map3_palace_triton",
+        "name": "潮門のトリトン",
+        "icon": "🔱",
+        "dungeon_rank": 4,
+        "types": "aquatic|spirit",
+        "weak": "ice",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "water",
+        "base_exp": 130,
+        "base_ap": 18
+      },
+      "stats": {
+        "monster_id": "map3_palace_triton",
+        "review": "map3-first-pass",
+        "level": 18,
+        "hp": 1805,
+        "mp": 25,
+        "str": 269,
+        "mag": 208,
+        "def": 58,
+        "res": 46,
+        "spd": 50
+      },
+      "skills": {
+        "level": 18,
+        "role": "ボス・aquatic",
+        "skills": [
+          {
+            "id": "map3_palace_triton_0",
+            "name": "潮門の柄打ち",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_palace_triton_1",
+            "name": "門番の潮矢",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "water"
+          },
+          {
+            "id": "map3_palace_triton_2",
+            "name": "潮門防陣",
+            "kind": "buff",
+            "magic": false,
+            "mp": 3,
+            "weight": 22,
+            "cooldown": 2,
+            "stat": "def",
+            "rate": 0.21
+          }
+        ]
+      }
+    },
+    "map3_palace_neptos": {
+      "monster": {
+        "id": "map3_palace_neptos",
+        "name": "海王ネプトス",
+        "icon": "🔱",
+        "dungeon_rank": 4,
+        "types": "aquatic|spirit",
+        "weak": "pierce",
+        "attack_element": "water",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "water|ice",
+        "base_exp": 380,
+        "base_ap": 42
+      },
+      "stats": {
+        "monster_id": "map3_palace_neptos",
+        "review": "map3-first-pass",
+        "level": 20,
+        "hp": 2300,
+        "mp": 30,
+        "str": 298,
+        "mag": 324,
+        "def": 59,
+        "res": 59,
+        "spd": 59
+      },
+      "skills": {
+        "level": 20,
+        "role": "ボス・aquatic",
+        "skills": [
+          {
+            "id": "map3_palace_neptos_0",
+            "name": "海王の三叉槍",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_palace_neptos_1",
+            "name": "宮殿の水槍",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.21,
+            "element": "water"
+          },
+          {
+            "id": "map3_palace_neptos_2",
+            "name": "王潮",
+            "kind": "attack",
+            "magic": true,
+            "mp": 5,
+            "weight": 25,
+            "cooldown": 0,
+            "power": 0.62,
+            "element": "water",
+            "sweep": true,
+            "maxUses": 1
+          }
+        ]
+      }
+    }
+  },
+  "normalMonsters": {
+    "map3_shore_kail": {
+      "monster": {
+        "id": "map3_shore_kail",
+        "name": "カイル",
+        "icon": "🐚",
+        "dungeon_rank": 3,
+        "types": "aquatic",
+        "weak": "thunder|blunt",
+        "attack_element": "water",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_shore_kail_mat",
+        "base_exp": 40,
+        "base_ap": 10
+      },
+      "stats": {
+        "monster_id": "map3_shore_kail",
+        "review": "map3-first-pass",
+        "level": 10,
+        "hp": 1000,
+        "mp": 12,
+        "str": 131,
+        "mag": 122,
+        "def": 35,
+        "res": 34,
+        "spd": 43
+      },
+      "skills": {
+        "level": 10,
+        "role": "通常敵・aquatic",
+        "skills": [
+          {
+            "id": "map3_shore_kail_0",
+            "name": "潮爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_shore_kail_1",
+            "name": "水玉",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "water"
+          }
+        ]
+      }
+    },
+    "map3_coral_momu": {
+      "monster": {
+        "id": "map3_coral_momu",
+        "name": "モム",
+        "icon": "🫧",
+        "dungeon_rank": 3,
+        "types": "amorphous",
+        "weak": "ice|thunder",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_coral_momu_mat",
+        "base_exp": 34,
+        "base_ap": 10
+      },
+      "stats": {
+        "monster_id": "map3_coral_momu",
+        "review": "map3-first-pass",
+        "level": 8,
+        "hp": 870,
+        "mp": 11,
+        "str": 106,
+        "mag": 108,
+        "def": 29,
+        "res": 29,
+        "spd": 33
+      },
+      "skills": {
+        "level": 8,
+        "role": "通常敵・amorphous",
+        "skills": [
+          {
+            "id": "map3_coral_momu_0",
+            "name": "波の体当たり",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_coral_momu_1",
+            "name": "浅瀬の水滴",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "water"
+          }
+        ]
+      }
+    },
+    "map3_coral_cerula": {
+      "monster": {
+        "id": "map3_coral_cerula",
+        "name": "セルラ",
+        "icon": "🦀",
+        "dungeon_rank": 3,
+        "types": "aquatic",
+        "weak": "thunder|blunt",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_coral_cerula_mat",
+        "base_exp": 44,
+        "base_ap": 10
+      },
+      "stats": {
+        "monster_id": "map3_coral_cerula",
+        "review": "map3-first-pass",
+        "level": 11,
+        "hp": 1140,
+        "mp": 13,
+        "str": 149,
+        "mag": 118,
+        "def": 46,
+        "res": 31,
+        "spd": 34
+      },
+      "skills": {
+        "level": 11,
+        "role": "通常敵・aquatic",
+        "skills": [
+          {
+            "id": "map3_coral_cerula_0",
+            "name": "珊瑚鋏",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_coral_cerula_1",
+            "name": "殻を閉じる",
+            "kind": "buff",
+            "magic": false,
+            "mp": 3,
+            "weight": 22,
+            "cooldown": 2,
+            "stat": "def",
+            "rate": 0.21
+          }
+        ]
+      }
+    },
+    "map3_glint_lira": {
+      "monster": {
+        "id": "map3_glint_lira",
+        "name": "リラ",
+        "icon": "🧚",
+        "dungeon_rank": 3,
+        "types": "fairy",
+        "weak": "earth|pierce",
+        "attack_element": "wind",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_glint_lira_mat",
+        "base_exp": 46,
+        "base_ap": 10
+      },
+      "stats": {
+        "monster_id": "map3_glint_lira",
+        "review": "map3-first-pass",
+        "level": 12,
+        "hp": 1000,
+        "mp": 13,
+        "str": 111,
+        "mag": 157,
+        "def": 34,
+        "res": 42,
+        "spd": 54
+      },
+      "skills": {
+        "level": 12,
+        "role": "通常敵・fairy",
+        "skills": [
+          {
+            "id": "map3_glint_lira_0",
+            "name": "小突き",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_glint_lira_1",
+            "name": "潮風の輪",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "wind"
+          }
+        ]
+      }
+    },
+    "map3_tide_nera": {
+      "monster": {
+        "id": "map3_tide_nera",
+        "name": "ネーラ",
+        "icon": "🐠",
+        "dungeon_rank": 3,
+        "types": "aquatic",
+        "weak": "thunder",
+        "attack_element": "water",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_tide_nera_mat",
+        "base_exp": 37,
+        "base_ap": 10
+      },
+      "stats": {
+        "monster_id": "map3_tide_nera",
+        "review": "map3-first-pass",
+        "level": 9,
+        "hp": 960,
+        "mp": 12,
+        "str": 120,
+        "mag": 128,
+        "def": 30,
+        "res": 35,
+        "spd": 39
+      },
+      "skills": {
+        "level": 9,
+        "role": "通常敵・aquatic",
+        "skills": [
+          {
+            "id": "map3_tide_nera_0",
+            "name": "水面返し",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_tide_nera_1",
+            "name": "潮泡",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "water"
+          }
+        ]
+      }
+    },
+    "map3_rime_syl": {
+      "monster": {
+        "id": "map3_rime_syl",
+        "name": "シル・リム",
+        "icon": "❄️",
+        "dungeon_rank": 3,
+        "types": "spirit",
+        "weak": "fire|blunt",
+        "attack_element": "ice",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_rime_syl_mat",
+        "base_exp": 47,
+        "base_ap": 10
+      },
+      "stats": {
+        "monster_id": "map3_rime_syl",
+        "review": "map3-first-pass",
+        "level": 12,
+        "hp": 1050,
+        "mp": 13,
+        "str": 108,
+        "mag": 164,
+        "def": 33,
+        "res": 44,
+        "spd": 42
+      },
+      "skills": {
+        "level": 12,
+        "role": "通常敵・spirit",
+        "skills": [
+          {
+            "id": "map3_rime_syl_0",
+            "name": "霜の小突き",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_rime_syl_1",
+            "name": "霜礫",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "ice"
+          }
+        ]
+      }
+    },
+    "map3_pearl_klav": {
+      "monster": {
+        "id": "map3_pearl_klav",
+        "name": "クラーヴ",
+        "icon": "🪲",
+        "dungeon_rank": 3,
+        "types": "insect",
+        "weak": "fire|blunt",
+        "attack_element": "slash",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_pearl_klav_mat",
+        "base_exp": 39,
+        "base_ap": 10
+      },
+      "stats": {
+        "monster_id": "map3_pearl_klav",
+        "review": "map3-first-pass",
+        "level": 10,
+        "hp": 900,
+        "mp": 12,
+        "str": 125,
+        "mag": 95,
+        "def": 34,
+        "res": 28,
+        "spd": 43
+      },
+      "skills": {
+        "level": 10,
+        "role": "通常敵・insect",
+        "skills": [
+          {
+            "id": "map3_pearl_klav_0",
+            "name": "つや殻の刃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_pearl_klav_1",
+            "name": "すくい爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "slash"
+          }
+        ]
+      }
+    },
+    "map3_pearl_niad": {
+      "monster": {
+        "id": "map3_pearl_niad",
+        "name": "ニアド",
+        "icon": "🐚",
+        "dungeon_rank": 3,
+        "types": "aquatic",
+        "weak": "thunder|slash",
+        "attack_element": "water",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_pearl_niad_mat",
+        "base_exp": 47,
+        "base_ap": 10
+      },
+      "stats": {
+        "monster_id": "map3_pearl_niad",
+        "review": "map3-first-pass",
+        "level": 12,
+        "hp": 1120,
+        "mp": 13,
+        "str": 139,
+        "mag": 156,
+        "def": 37,
+        "res": 38,
+        "spd": 41
+      },
+      "skills": {
+        "level": 12,
+        "role": "通常敵・aquatic",
+        "skills": [
+          {
+            "id": "map3_pearl_niad_0",
+            "name": "貝刃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_pearl_niad_1",
+            "name": "真珠泡",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "water"
+          }
+        ]
+      }
+    },
+    "map3_pearl_lamella": {
+      "monster": {
+        "id": "map3_pearl_lamella",
+        "name": "ラメラ",
+        "icon": "🌿",
+        "dungeon_rank": 3,
+        "types": "plant",
+        "weak": "fire|slash",
+        "attack_element": "slash",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_pearl_lamella_mat",
+        "base_exp": 48,
+        "base_ap": 10
+      },
+      "stats": {
+        "monster_id": "map3_pearl_lamella",
+        "review": "map3-first-pass",
+        "level": 13,
+        "hp": 1050,
+        "mp": 14,
+        "str": 133,
+        "mag": 106,
+        "def": 31,
+        "res": 32,
+        "spd": 27
+      },
+      "skills": {
+        "level": 13,
+        "role": "通常敵・plant",
+        "skills": [
+          {
+            "id": "map3_pearl_lamella_0",
+            "name": "潮葉切り",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_pearl_lamella_1",
+            "name": "葉波",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.02,
+            "element": "water"
+          }
+        ]
+      }
+    },
+    "map3_drowned_ossia": {
+      "monster": {
+        "id": "map3_drowned_ossia",
+        "name": "オッシア",
+        "icon": "💀",
+        "dungeon_rank": 4,
+        "types": "undead",
+        "weak": "light|blunt",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_drowned_ossia_mat",
+        "base_exp": 47,
+        "base_ap": 10
+      },
+      "stats": {
+        "monster_id": "map3_drowned_ossia",
+        "review": "map3-first-pass",
+        "level": 12,
+        "hp": 1150,
+        "mp": 13,
+        "str": 151,
+        "mag": 114,
+        "def": 41,
+        "res": 31,
+        "spd": 39
+      },
+      "skills": {
+        "level": 12,
+        "role": "通常敵・undead",
+        "skills": [
+          {
+            "id": "map3_drowned_ossia_0",
+            "name": "手枷打ち",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_drowned_ossia_1",
+            "name": "骨の鐘音",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "dark"
+          }
+        ]
+      }
+    },
+    "map3_drowned_velis": {
+      "monster": {
+        "id": "map3_drowned_velis",
+        "name": "ヴェリス",
+        "icon": "🕯️",
+        "dungeon_rank": 4,
+        "types": "ghost",
+        "weak": "light|blunt",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_drowned_velis_mat",
+        "base_exp": 50,
+        "base_ap": 12
+      },
+      "stats": {
+        "monster_id": "map3_drowned_velis",
+        "review": "map3-first-pass",
+        "level": 13,
+        "hp": 1120,
+        "mp": 14,
+        "str": 108,
+        "mag": 167,
+        "def": 31,
+        "res": 47,
+        "spd": 47
+      },
+      "skills": {
+        "level": 13,
+        "role": "通常敵・ghost",
+        "skills": [
+          {
+            "id": "map3_drowned_velis_0",
+            "name": "沈影",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_drowned_velis_1",
+            "name": "暮灯",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "dark"
+          }
+        ]
+      }
+    },
+    "map3_drowned_neval": {
+      "monster": {
+        "id": "map3_drowned_neval",
+        "name": "ネヴァル",
+        "icon": "🐡",
+        "dungeon_rank": 4,
+        "types": "aquatic",
+        "weak": "thunder|pierce",
+        "attack_element": "water",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_drowned_neval_mat",
+        "base_exp": 54,
+        "base_ap": 12
+      },
+      "stats": {
+        "monster_id": "map3_drowned_neval",
+        "review": "map3-first-pass",
+        "level": 14,
+        "hp": 1260,
+        "mp": 14,
+        "str": 155,
+        "mag": 166,
+        "def": 44,
+        "res": 41,
+        "spd": 45
+      },
+      "skills": {
+        "level": 14,
+        "role": "通常敵・aquatic",
+        "skills": [
+          {
+            "id": "map3_drowned_neval_0",
+            "name": "沈潮の牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_drowned_neval_1",
+            "name": "潮礫",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "water"
+          }
+        ]
+      }
+    },
+    "map3_drowned_krall": {
+      "monster": {
+        "id": "map3_drowned_krall",
+        "name": "クラル",
+        "icon": "🦀",
+        "dungeon_rank": 4,
+        "types": "insect",
+        "weak": "ice|blunt",
+        "attack_element": "slash",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_drowned_krall_mat",
+        "base_exp": 56,
+        "base_ap": 12
+      },
+      "stats": {
+        "monster_id": "map3_drowned_krall",
+        "review": "map3-first-pass",
+        "level": 15,
+        "hp": 1230,
+        "mp": 15,
+        "str": 166,
+        "mag": 111,
+        "def": 51,
+        "res": 34,
+        "spd": 41
+      },
+      "skills": {
+        "level": 15,
+        "role": "通常敵・insect",
+        "skills": [
+          {
+            "id": "map3_drowned_krall_0",
+            "name": "深貝の鋏",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_drowned_krall_1",
+            "name": "殻崩し",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "blunt"
+          }
+        ]
+      }
+    },
+    "map3_drowned_serag": {
+      "monster": {
+        "id": "map3_drowned_serag",
+        "name": "セラグ",
+        "icon": "🐟",
+        "dungeon_rank": 4,
+        "types": "humanoid|aquatic",
+        "weak": "thunder|light",
+        "attack_element": "pierce",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_drowned_serag_mat",
+        "base_exp": 56,
+        "base_ap": 12
+      },
+      "stats": {
+        "monster_id": "map3_drowned_serag",
+        "review": "map3-first-pass",
+        "level": 15,
+        "hp": 1340,
+        "mp": 15,
+        "str": 171,
+        "mag": 149,
+        "def": 46,
+        "res": 47,
+        "spd": 44
+      },
+      "skills": {
+        "level": 15,
+        "role": "通常敵・humanoid",
+        "skills": [
+          {
+            "id": "map3_drowned_serag_0",
+            "name": "沈都騎槍",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_drowned_serag_1",
+            "name": "水底の槍",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "water"
+          }
+        ]
+      }
+    },
+    "map3_moon_aurea": {
+      "monster": {
+        "id": "map3_moon_aurea",
+        "name": "アウレア",
+        "icon": "🌕",
+        "dungeon_rank": 4,
+        "types": "spirit",
+        "weak": "dark|slash",
+        "attack_element": "light",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_moon_aurea_mat",
+        "base_exp": 46,
+        "base_ap": 10
+      },
+      "stats": {
+        "monster_id": "map3_moon_aurea",
+        "review": "map3-first-pass",
+        "level": 12,
+        "hp": 1050,
+        "mp": 13,
+        "str": 99,
+        "mag": 155,
+        "def": 31,
+        "res": 41,
+        "spd": 43
+      },
+      "skills": {
+        "level": 12,
+        "role": "通常敵・spirit",
+        "skills": [
+          {
+            "id": "map3_moon_aurea_0",
+            "name": "月明かりの突き",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_moon_aurea_1",
+            "name": "満潮の閃",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "light"
+          }
+        ]
+      }
+    },
+    "map3_moon_zephyr": {
+      "monster": {
+        "id": "map3_moon_zephyr",
+        "name": "ゼフィール",
+        "icon": "🍃",
+        "dungeon_rank": 4,
+        "types": "spirit",
+        "weak": "earth|slash",
+        "attack_element": "wind",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_moon_zephyr_mat",
+        "base_exp": 50,
+        "base_ap": 12
+      },
+      "stats": {
+        "monster_id": "map3_moon_zephyr",
+        "review": "map3-first-pass",
+        "level": 13,
+        "hp": 1080,
+        "mp": 14,
+        "str": 114,
+        "mag": 154,
+        "def": 33,
+        "res": 38,
+        "spd": 61
+      },
+      "skills": {
+        "level": 13,
+        "role": "通常敵・spirit",
+        "skills": [
+          {
+            "id": "map3_moon_zephyr_0",
+            "name": "月風の弾",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_moon_zephyr_1",
+            "name": "月影の切り風",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "wind"
+          }
+        ]
+      }
+    },
+    "map3_moon_selun": {
+      "monster": {
+        "id": "map3_moon_selun",
+        "name": "セルーン",
+        "icon": "🧚",
+        "dungeon_rank": 4,
+        "types": "fairy",
+        "weak": "dark|slash",
+        "attack_element": "light",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_moon_selun_mat",
+        "base_exp": 54,
+        "base_ap": 12
+      },
+      "stats": {
+        "monster_id": "map3_moon_selun",
+        "review": "map3-first-pass",
+        "level": 14,
+        "hp": 1150,
+        "mp": 14,
+        "str": 114,
+        "mag": 167,
+        "def": 32,
+        "res": 47,
+        "spd": 55
+      },
+      "skills": {
+        "level": 14,
+        "role": "通常敵・fairy",
+        "skills": [
+          {
+            "id": "map3_moon_selun_0",
+            "name": "月糸突き",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_moon_selun_1",
+            "name": "月白の輪",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "light"
+          }
+        ]
+      }
+    },
+    "map3_moon_nimbis": {
+      "monster": {
+        "id": "map3_moon_nimbis",
+        "name": "ニンビス",
+        "icon": "⚡",
+        "dungeon_rank": 4,
+        "types": "spirit",
+        "weak": "earth|dark",
+        "attack_element": "light",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_moon_nimbis_mat",
+        "base_exp": 57,
+        "base_ap": 12
+      },
+      "stats": {
+        "monster_id": "map3_moon_nimbis",
+        "review": "map3-first-pass",
+        "level": 15,
+        "hp": 1180,
+        "mp": 15,
+        "str": 123,
+        "mag": 178,
+        "def": 37,
+        "res": 43,
+        "spd": 53
+      },
+      "skills": {
+        "level": 15,
+        "role": "通常敵・spirit",
+        "skills": [
+          {
+            "id": "map3_moon_nimbis_0",
+            "name": "月光の刃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_moon_nimbis_1",
+            "name": "月雷",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "thunder"
+          }
+        ]
+      }
+    },
+    "map3_moon_wisp": {
+      "monster": {
+        "id": "map3_moon_wisp",
+        "name": "オルファ",
+        "icon": "👻",
+        "dungeon_rank": 4,
+        "types": "ghost",
+        "weak": "light|blunt",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_moon_wisp_mat",
+        "base_exp": 61,
+        "base_ap": 15
+      },
+      "stats": {
+        "monster_id": "map3_moon_wisp",
+        "review": "map3-first-pass",
+        "level": 16,
+        "hp": 1270,
+        "mp": 16,
+        "str": 121,
+        "mag": 191,
+        "def": 35,
+        "res": 57,
+        "spd": 48
+      },
+      "skills": {
+        "level": 16,
+        "role": "通常敵・ghost",
+        "skills": [
+          {
+            "id": "map3_moon_wisp_0",
+            "name": "夜灯",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_moon_wisp_1",
+            "name": "新月の火",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "dark"
+          }
+        ]
+      }
+    },
+    "map3_palace_glacien": {
+      "monster": {
+        "id": "map3_palace_glacien",
+        "name": "グラシエン",
+        "icon": "🧊",
+        "dungeon_rank": 4,
+        "types": "spirit",
+        "weak": "fire|blunt",
+        "attack_element": "ice",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_palace_glacien_mat",
+        "base_exp": 53,
+        "base_ap": 12
+      },
+      "stats": {
+        "monster_id": "map3_palace_glacien",
+        "review": "map3-first-pass",
+        "level": 14,
+        "hp": 1160,
+        "mp": 14,
+        "str": 113,
+        "mag": 171,
+        "def": 37,
+        "res": 51,
+        "spd": 42
+      },
+      "skills": {
+        "level": 14,
+        "role": "通常敵・spirit",
+        "skills": [
+          {
+            "id": "map3_palace_glacien_0",
+            "name": "氷晶の角",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_palace_glacien_1",
+            "name": "氷花片",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "ice"
+          }
+        ]
+      }
+    },
+    "map3_palace_silex": {
+      "monster": {
+        "id": "map3_palace_silex",
+        "name": "シレクス",
+        "icon": "🪨",
+        "dungeon_rank": 4,
+        "types": "aquatic",
+        "weak": "thunder|blunt",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_palace_silex_mat",
+        "base_exp": 62,
+        "base_ap": 15
+      },
+      "stats": {
+        "monster_id": "map3_palace_silex",
+        "review": "map3-first-pass",
+        "level": 16,
+        "hp": 1430,
+        "mp": 16,
+        "str": 184,
+        "mag": 128,
+        "def": 55,
+        "res": 41,
+        "spd": 36
+      },
+      "skills": {
+        "level": 16,
+        "role": "通常敵・aquatic",
+        "skills": [
+          {
+            "id": "map3_palace_silex_0",
+            "name": "礁石の頭突き",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_palace_silex_1",
+            "name": "石郡砕き",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "earth"
+          }
+        ]
+      }
+    },
+    "map3_palace_pyra": {
+      "monster": {
+        "id": "map3_palace_pyra",
+        "name": "ピュラ",
+        "icon": "🔥",
+        "dungeon_rank": 4,
+        "types": "spirit",
+        "weak": "water|ice",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_palace_pyra_mat",
+        "base_exp": 61,
+        "base_ap": 15
+      },
+      "stats": {
+        "monster_id": "map3_palace_pyra",
+        "review": "map3-first-pass",
+        "level": 16,
+        "hp": 1190,
+        "mp": 16,
+        "str": 110,
+        "mag": 184,
+        "def": 36,
+        "res": 49,
+        "spd": 47
+      },
+      "skills": {
+        "level": 16,
+        "role": "通常敵・spirit",
+        "skills": [
+          {
+            "id": "map3_palace_pyra_0",
+            "name": "微熱の火花",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_palace_pyra_1",
+            "name": "熱泉の火",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    "map3_palace_brass": {
+      "monster": {
+        "id": "map3_palace_brass",
+        "name": "ブラス",
+        "icon": "🗿",
+        "dungeon_rank": 4,
+        "types": "golem",
+        "weak": "blunt|thunder",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_palace_brass_mat",
+        "base_exp": 65,
+        "base_ap": 15
+      },
+      "stats": {
+        "monster_id": "map3_palace_brass",
+        "review": "map3-first-pass",
+        "level": 17,
+        "hp": 1450,
+        "mp": 17,
+        "str": 186,
+        "mag": 147,
+        "def": 61,
+        "res": 37,
+        "spd": 32
+      },
+      "skills": {
+        "level": 17,
+        "role": "通常敵・golem",
+        "skills": [
+          {
+            "id": "map3_palace_brass_0",
+            "name": "床の槌",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_palace_brass_1",
+            "name": "海銅撃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "blunt"
+          }
+        ]
+      }
+    },
+    "map3_palace_vespa": {
+      "monster": {
+        "id": "map3_palace_vespa",
+        "name": "ヴェスパ",
+        "icon": "🦈",
+        "dungeon_rank": 4,
+        "types": "beast|aquatic",
+        "weak": "thunder|slash",
+        "attack_element": "pierce",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_palace_vespa_mat",
+        "base_exp": 65,
+        "base_ap": 15
+      },
+      "stats": {
+        "monster_id": "map3_palace_vespa",
+        "review": "map3-first-pass",
+        "level": 17,
+        "hp": 1370,
+        "mp": 17,
+        "str": 197,
+        "mag": 151,
+        "def": 43,
+        "res": 44,
+        "spd": 62
+      },
+      "skills": {
+        "level": 17,
+        "role": "通常敵・beast",
+        "skills": [
+          {
+            "id": "map3_palace_vespa_0",
+            "name": "潮牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_palace_vespa_1",
+            "name": "潮を裂く牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "water"
+          }
+        ]
+      }
+    },
+    "map3_trench_meruk": {
+      "monster": {
+        "id": "map3_trench_meruk",
+        "name": "メルク",
+        "icon": "🪼",
+        "dungeon_rank": 4,
+        "types": "aberration",
+        "weak": "light|slash",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_trench_meruk_mat",
+        "base_exp": 80,
+        "base_ap": 20
+      },
+      "stats": {
+        "monster_id": "map3_trench_meruk",
+        "review": "map3-first-pass",
+        "level": 22,
+        "hp": 1740,
+        "mp": 19,
+        "str": 232,
+        "mag": 246,
+        "def": 54,
+        "res": 67,
+        "spd": 57
+      },
+      "skills": {
+        "level": 22,
+        "role": "通常敵・aberration",
+        "skills": [
+          {
+            "id": "map3_trench_meruk_0",
+            "name": "底潮の触手",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_trench_meruk_1",
+            "name": "深淵の影糸",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "dark"
+          }
+        ]
+      }
+    },
+    "map3_trench_moray": {
+      "monster": {
+        "id": "map3_trench_moray",
+        "name": "モレイ",
+        "icon": "🐍",
+        "dungeon_rank": 4,
+        "types": "aquatic|aberration",
+        "weak": "thunder|slash",
+        "attack_element": "water",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_trench_moray_mat",
+        "base_exp": 90,
+        "base_ap": 20
+      },
+      "stats": {
+        "monster_id": "map3_trench_moray",
+        "review": "map3-first-pass",
+        "level": 25,
+        "hp": 1890,
+        "mp": 21,
+        "str": 287,
+        "mag": 227,
+        "def": 65,
+        "res": 56,
+        "spd": 70
+      },
+      "skills": {
+        "level": 25,
+        "role": "通常敵・aquatic",
+        "skills": [
+          {
+            "id": "map3_trench_moray_0",
+            "name": "深溝の牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_trench_moray_1",
+            "name": "黒水の吸引",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "water"
+          }
+        ]
+      }
+    },
+    "map3_trench_nevra": {
+      "monster": {
+        "id": "map3_trench_nevra",
+        "name": "ネブラ",
+        "icon": "🫧",
+        "dungeon_rank": 4,
+        "types": "aberration",
+        "weak": "light|slash",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map3_trench_nevra_mat",
+        "base_exp": 94,
+        "base_ap": 20
+      },
+      "stats": {
+        "monster_id": "map3_trench_nevra",
+        "review": "map3-first-pass",
+        "level": 26,
+        "hp": 1790,
+        "mp": 22,
+        "str": 228,
+        "mag": 294,
+        "def": 59,
+        "res": 78,
+        "spd": 63
+      },
+      "skills": {
+        "level": 26,
+        "role": "通常敵・aberration",
+        "skills": [
+          {
+            "id": "map3_trench_nevra_0",
+            "name": "影の体当たり",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_trench_nevra_1",
+            "name": "無音の衝撃",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "none"
+          }
+        ]
+      }
+    },
+    "map3_trench_reference_mola": {
+      "monster": {
+        "id": "map3_trench_reference_mola",
+        "name": "星泉晶モーラ",
+        "icon": "🔷",
+        "dungeon_rank": 5,
+        "types": "spirit",
+        "weak": "light|slash",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "base_exp": 104,
+        "base_ap": 25,
+        "material_common": "map3_trench_reference_mola_mat"
+      },
+      "stats": {
+        "monster_id": "map3_trench_reference_mola",
+        "review": "map3-first-pass",
+        "level": 29,
+        "hp": 2030,
+        "mp": 24,
+        "str": 276,
+        "mag": 329,
+        "def": 65,
+        "res": 87,
+        "spd": 68
+      },
+      "skills": {
+        "level": 29,
+        "role": "通常敵・spirit",
+        "skills": [
+          {
+            "id": "map3_trench_reference_mola_0",
+            "name": "晶触手",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_trench_reference_mola_1",
+            "name": "晶黒の衝撃",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "dark"
+          }
+        ]
+      }
+    }
+  },
+  "bountyMonsters": {
+    "map3_bounty_barl": {
+      "monster": {
+        "id": "map3_bounty_barl",
+        "name": "潮牙のバルル",
+        "icon": "🦈",
+        "dungeon_rank": 3,
+        "types": "aquatic",
+        "weak": "thunder|slash",
+        "attack_element": "pierce",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty",
+        "resist": "water"
+      },
+      "stats": {
+        "monster_id": "map3_bounty_barl",
+        "review": "map3-first-pass",
+        "level": 12,
+        "hp": 1610,
+        "mp": 18,
+        "str": 177,
+        "mag": 153,
+        "def": 38,
+        "res": 38,
+        "spd": 51
+      },
+      "skills": {
+        "level": 12,
+        "role": "賞金首・aquatic",
+        "skills": [
+          {
+            "id": "map3_bounty_barl_0",
+            "name": "潮牙の連撃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_bounty_barl_1",
+            "name": "追い潮の牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "water"
+          }
+        ]
+      }
+    },
+    "map3_bounty_caelum": {
+      "monster": {
+        "id": "map3_bounty_caelum",
+        "name": "潮翼のカエルム",
+        "icon": "🦅",
+        "dungeon_rank": 3,
+        "types": "bird",
+        "weak": "pierce|thunder",
+        "attack_element": "wind",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty",
+        "resist": "wind"
+      },
+      "stats": {
+        "monster_id": "map3_bounty_caelum",
+        "review": "map3-first-pass",
+        "level": 15,
+        "hp": 1780,
+        "mp": 21,
+        "str": 177,
+        "mag": 217,
+        "def": 43,
+        "res": 52,
+        "spd": 79
+      },
+      "skills": {
+        "level": 15,
+        "role": "賞金首・bird",
+        "skills": [
+          {
+            "id": "map3_bounty_caelum_0",
+            "name": "潮翼の切り返し",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_bounty_caelum_1",
+            "name": "岬落とし",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "wind"
+          }
+        ]
+      }
+    },
+    "map3_bounty_delgis": {
+      "monster": {
+        "id": "map3_bounty_delgis",
+        "name": "沈鐘のデルギス",
+        "icon": "🔔",
+        "dungeon_rank": 4,
+        "types": "ghost",
+        "weak": "light|blunt",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty",
+        "resist": "dark"
+      },
+      "stats": {
+        "monster_id": "map3_bounty_delgis",
+        "review": "map3-first-pass",
+        "level": 20,
+        "hp": 2160,
+        "mp": 25,
+        "str": 228,
+        "mag": 279,
+        "def": 49,
+        "res": 62,
+        "spd": 55
+      },
+      "skills": {
+        "level": 20,
+        "role": "賞金首・ghost",
+        "skills": [
+          {
+            "id": "map3_bounty_delgis_0",
+            "name": "沈鐘の影打ち",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_bounty_delgis_1",
+            "name": "沈鐘の余韻",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.17,
+            "element": "dark"
+          }
+        ]
+      }
+    },
+    "map3_bounty_morla": {
+      "monster": {
+        "id": "map3_bounty_morla",
+        "name": "深淵のモルラ",
+        "icon": "🦑",
+        "dungeon_rank": 5,
+        "types": "aberration",
+        "weak": "light|slash",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty",
+        "resist": "dark|water"
+      },
+      "stats": {
+        "monster_id": "map3_bounty_morla",
+        "review": "map3-first-pass",
+        "level": 29,
+        "hp": 2620,
+        "mp": 29,
+        "str": 279,
+        "mag": 350,
+        "def": 65,
+        "res": 82,
+        "spd": 69
+      },
+      "skills": {
+        "level": 29,
+        "role": "賞金首・aberration",
+        "skills": [
+          {
+            "id": "map3_bounty_morla_0",
+            "name": "深淵の触手",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map3_bounty_morla_1",
+            "name": "絶音の脈動",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "none"
+          },
+          {
+            "id": "map3_bounty_morla_2",
+            "name": "墨冠の一条",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 25,
+            "cooldown": 2,
+            "power": 1.1,
+            "element": "dark"
+          }
+        ]
+      }
+    }
+  }
+}

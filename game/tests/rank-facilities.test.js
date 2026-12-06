@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { availableJobs } from '../js/growth.js';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
-import { checkRankUp, nextRankStatus, questRankPoints, gearShopStock } from '../js/town.js';
+import { checkRankUp, nextRankStatus, questRankPoints } from '../js/town.js';
 import { facilityUpgrade, facilityUnlocks, canBrew } from '../js/workshop.js';
 import { readCsv, readJson } from './helpers.js';
 
@@ -22,17 +22,17 @@ test('依頼ポイントは★と種別に従い、ランクが上がっても�
   assert.equal(questRankPoints(data, game, q), 30);
 });
 
-test('施設Lv上限はランクで決まり、装備店と工房と調合は別投資', () => {
+test('施設Lv上限はランクで決まり、廃止した装備店には投資できない', () => {
   const game = fresh();
   game.gold = 100000;
-  assert.throws(() => facilityUpgrade(data, game, 'equipment_shop'), /上限/);
+  assert.throws(() => facilityUpgrade(data, game, 'workshop'), /上限/);
   game.rank = 'D';
-  const initial = gearShopStock(data, game).map(row => row.def.id);
-  facilityUpgrade(data, game, 'equipment_shop');
-  assert.equal(game.facilities.equipment_shop, 2);
+  const before = structuredClone(game);
+  assert.throws(() => facilityUpgrade(data, game, 'equipment_shop'), /これ以上/);
+  assert.deepEqual(game, before);
+  assert.deepEqual(facilityUnlocks(data, 'equipment_shop', 2), []);
   assert.equal(game.facilities.workshop, 1);
   assert.equal(game.facilities.alchemy, 1);
-  assert.notDeepEqual(gearShopStock(data, game).map(row => row.def.id), initial);
   facilityUpgrade(data, game, 'workshop');
   assert.equal(game.facilities.workshop, 2);
   const recipe = data.alchemyRecipes.find(row => Number(row.workshop_rank) === 2);
@@ -49,13 +49,15 @@ test('旧セーブのランク・累積点・工房投資と合格済みの試�
   const game = fresh();
   game.rank = 'R04'; game.rankPoints = 51;
   game.rankFacilityVersion = undefined;
+  delete game.equipmentTransition;
   game.facilities = { weapon_workshop: 2, armor_workshop: 4, accessory_workshop: 3, item_shop: 2, inn: 3 };
   game.examsPassed = ['R04'];
   normalizeGame(data, game);
   assert.equal(game.rank, 'C');
   assert.ok(game.rankPoints >= data.ranks.find(r => r.id === 'C').pointsRequired);
   assert.equal(game.facilities.workshop, 4);
-  assert.equal(game.facilities.equipment_shop, 4);
+  assert.equal(game.facilities.equipment_shop, undefined);
+  assert.equal(game.equipmentTransition.restoredGold, 0);
   assert.equal(game.facilities.alchemy, 2);
   assert.equal(game.facilities.inn, 3);
   assert.deepEqual(game.examsPassed, ['R04'], '旧合格記録は参照も変更もしない');
@@ -67,22 +69,23 @@ test('旧セーブのランク・累積点・工房投資と合格済みの試�
 test('11段階の投資額とギルド上限、★11・★12の同時解放', () => {
   const game = fresh();
   assert.deepEqual(data.ranks.map(row => row.facilityCap), [1,2,3,4,5,6,7,8,9,10,11]);
-  assert.equal(data.facilities.length, 5);
+  assert.ok(!data.facilities.some(f => f.id === 'equipment_shop'));
   assert.equal(data.facilityRanks[1].invest_cost, 3000);
   assert.equal(data.facilityRanks[2].invest_cost, 6000);
   assert.equal(data.facilityRanks.at(-1).invest_cost, 1000000);
   game.rank = 'E+';
   game.gold = 20000;
-  facilityUpgrade(data, game, 'equipment_shop');
+  facilityUpgrade(data, game, 'workshop');
   assert.equal(game.gold, 17000);
-  assert.ok(gearShopStock(data, game).some(row => row.star === 2));
-  assert.throws(() => facilityUpgrade(data, game, 'equipment_shop'), /上限/);
+  assert.ok(facilityUnlocks(data, 'workshop', 2).includes(data.equipment.get('sword_t3').name));
+  assert.throws(() => facilityUpgrade(data, game, 'workshop'), /上限/);
   game.rank = 'S'; game.gold = 2000000;
-  game.facilities.equipment_shop = 10;
-  assert.ok(facilityUnlocks(data, 'equipment_shop', 11).length);
-  facilityUpgrade(data, game, 'equipment_shop');
-  assert.ok(gearShopStock(data, game).some(row => row.star === 11));
-  assert.ok(gearShopStock(data, game).some(row => row.star === 12));
+  game.facilities.workshop = 10;
+  const unlocked = facilityUnlocks(data, 'workshop', 11);
+  assert.ok(unlocked.includes(data.equipment.get('sword_t21').name));
+  assert.ok(unlocked.includes(data.equipment.get('sword_t23').name));
+  facilityUpgrade(data, game, 'workshop');
+  assert.equal(game.facilities.workshop, 11);
 });
 test('神殿Lv7で追加職を解放し、旧Lv12と所持装備は失われない', () => {
   const game = fresh();
@@ -95,10 +98,12 @@ test('神殿Lv7で追加職を解放し、旧Lv12と所持装備は失われな�
   game.facilities.equipment_shop = 12;
   game.facilities.warehouse = 5;
   game.rankFacilityVersion = 1;
+  delete game.equipmentTransition;
   game.storage.gear.push({ uid: 999, id: [...data.equipment.keys()][0] });
   normalizeGame(data, game);
   assert.equal(game.facilities.workshop, 11);
-  assert.equal(game.facilities.equipment_shop, 11);
+  assert.equal(game.facilities.equipment_shop, undefined);
+  assert.equal(game.equipmentTransition.shopLevel, 11);
   assert.equal(game.facilities.warehouse, undefined);
   assert.equal(game.storage.gear.at(-1).uid, 999);
 });

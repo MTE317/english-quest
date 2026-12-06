@@ -2,7 +2,7 @@ import { installEssenceData } from './essences.js?v=renown-only-1';
 import { installWorldData } from './world-journey.js?v=map2-completion-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
-import { parseMonsterRewards } from './monster-rewards.js?v=fixed-monsters-1';
+import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=authored-rewards-1';
 import { denominateGoldData } from './gold.js?v=skill-growth-2';
 // ゲームで使う data/ のファイルをまとめて読み、ID で引ける形にする。
 import { loadCsv, loadJson, loadOptional } from './data.js?v=skill-growth-2';
@@ -16,6 +16,10 @@ const FILES = {
   worldRegion1: 'world_region1.json',
   worldMap1: 'world_map1.json',
   worldMap2: 'world_map2.json',
+  worldMap3: 'world_map3.json',
+  worldMap4: 'world_map4.json',
+  worldMap5: 'world_map5.json',
+  rewardProfiles: 'reward_profiles.json',
   map1Monsters: 'map1_monsters.csv',
   map1MonsterStats: 'map1_monster_stats.csv',
   basicJobRules: 'basic_job_rules.json',
@@ -83,8 +87,9 @@ export function buildGameData(raw) {
       : {...m,base_exp:overrides[m.id].exp,base_ap:overrides[m.id].ap}), ...(raw.map1Monsters ?? [])],
     monsterStats: [...(raw.monsterStats ?? []), ...(raw.map1MonsterStats ?? [])] };
   }
-  if (raw.worldMap1 && raw.worldMap2) {
-    const enemies = Object.values({ ...raw.worldMap2.bosses, ...raw.worldMap2.normalMonsters });
+  const laterMaps = raw.worldMap1 ? [raw.worldMap2, raw.worldMap3, raw.worldMap4, raw.worldMap5].filter(Boolean) : [];
+  if (laterMaps.length) {
+    const enemies = laterMaps.flatMap(map => Object.values({ ...map.bosses, ...map.normalMonsters, ...map.bountyMonsters }));
     raw = { ...raw, monsters: [...raw.monsters, ...enemies.map(enemy => enemy.monster)],
       monsterStats: [...raw.monsterStats, ...enemies.map(enemy => enemy.stats)],
       monsterSkills: { ...raw.monsterSkills, map1Monsters: { ...raw.monsterSkills?.map1Monsters,
@@ -162,7 +167,7 @@ export function buildGameData(raw) {
   }
   const aptTable = (rows) => new Map(rows.map((r) => [r.job_id, r]));
 
-  return installEssenceData(installMonsterSkills(installMonsterStats(installWorldMaps(denominateGoldData({
+  const data = installEssenceData(installMonsterSkills(installMonsterStats(installWorldMaps(denominateGoldData({
     balance: raw.balance,
     basicJobRules: raw.basicJobRules ?? {},
     skillMigration: raw.skillMigration ?? {},
@@ -192,7 +197,12 @@ export function buildGameData(raw) {
     facilityEffects: raw.facilityEffects ?? [],
     kokuinSlots: raw.kokuinSlots ?? [],
     ...buildBattleData(raw),
-  }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1, raw.worldMap2), raw.monsterStats, raw.monsterElites), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
+  }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1, laterMaps), raw.monsterStats, raw.monsterElites), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
+  const profiles = raw.rewardProfiles && raw.worldMap1 ? {
+    ...raw.rewardProfiles.map1,
+    ...Object.assign({}, ...laterMaps.map(map => raw.rewardProfiles['map' + map.entryStone.match(/\d+$/)?.[0]])),
+  } : null;
+  return installMonsterRewardProfiles(data, profiles);
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
@@ -345,7 +355,7 @@ function buildBattleData(raw) {
 }
 
 /** 両方のダンジョン定義を登録し、旧遠征の再開時だけ旧接続を参照できるようにする。 */
-function installWorldMaps(data, current, redesigned, map1, map2) {
+function installWorldMaps(data, current, redesigned, map1, laterMaps) {
   installWorldData(data, current);
   if (redesigned) {
     data.legacyWorldRoutes = data.worldRoutes;
@@ -362,12 +372,17 @@ function installWorldMaps(data, current, redesigned, map1, map2) {
       data.previousMap1Encounter = Object.fromEntries(
         ['worldRoutes','dungeons','dropTables','dungeonFloors'].map(key => [key, old[key]]));
     }
-    const published = map2 ? {
-      ...map1,
-      nodes: [...map1.nodes, ...map2.nodes],
-      stones: [...map1.stones.map(stone => stone.id === map2.entryStone
-        ? { ...stone, entries: [map2.entry], nextArea: undefined } : stone), ...map2.stones],
-    } : map1;
+    const published = laterMaps.reduce((world, map) => {
+      if (!world.stones.some(stone => stone.id === map.entryStone)) {
+        throw new Error(`地域の入口がつながっていません：${map.entryStone}`);
+      }
+      return {
+        ...world,
+        nodes: [...world.nodes, ...map.nodes],
+        stones: [...world.stones.map(stone => stone.id === map.entryStone
+          ? { ...stone, entries: [map.entry], nextArea: undefined } : stone), ...map.stones],
+      };
+    }, map1);
     installWorldData(data, published);
   }
   return data;

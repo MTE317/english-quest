@@ -1,0 +1,4046 @@
+{
+  "entryStone": "map_stone_4",
+  "entry": "28",
+  "nodes": [
+    {
+      "key": "28",
+      "id": "map4_ash_foothills",
+      "name": "灰の山麓",
+      "region": 4,
+      "x": 2,
+      "y": 0,
+      "battles": 4,
+      "plannedLevels": [
+        20,
+        25
+      ],
+      "plannedBossBattles": [],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "29"
+        },
+        {
+          "direction": "forward",
+          "to": "30"
+        },
+        {
+          "direction": "right",
+          "to": "31"
+        }
+      ],
+      "rank": 4,
+      "source": "sunken_temple",
+      "level": 20,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map4_bounty_ashkarn",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 4,
+          "rewardGold": 12000,
+          "material": "map4_ash_drake_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "28a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map4_ash_drake",
+            "map4_ash_hound",
+            "iron_worm"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "28a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_ash_drake"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "28a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_ash_hound"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "28a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "iron_worm"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "28a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_ash_drake",
+                  "map4_ash_hound"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "28a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_ash_drake",
+                  "iron_worm"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "28a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_ash_hound",
+                  "iron_worm"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_ash_drake",
+              "map4_ash_hound",
+              "iron_worm"
+            ],
+            "strong": []
+          }
+        },
+        {
+          "id": "28b",
+          "battles": 2,
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "map4_ash_hound",
+            "map4_ash_mont",
+            "map4_ash_ignis"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "28b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_ash_hound"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "28b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_ash_mont"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "28b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_ash_ignis"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "28b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_ash_hound",
+                  "map4_ash_mont"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "28b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_ash_hound",
+                  "map4_ash_ignis"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "28b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_ash_mont",
+                  "map4_ash_ignis"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_ash_hound",
+              "map4_ash_mont"
+            ],
+            "strong": [
+              "map4_ash_ignis"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "29",
+      "id": "map4_obsidian_crags",
+      "name": "黒曜の岩場",
+      "region": 4,
+      "x": 0,
+      "y": 1,
+      "battles": 4,
+      "plannedLevels": [
+        21,
+        25
+      ],
+      "plannedBossBattles": [],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "32"
+        }
+      ],
+      "rank": 4,
+      "source": "miasma_jungle",
+      "level": 21,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map4_bounty_obsidurn",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 70,
+            "1": 30
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map4_obsid_sord_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "29a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map4_obsid_sord",
+            "iron_worm"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "29a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_obsid_sord"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "29a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "iron_worm"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "29a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_obsid_sord",
+                  "iron_worm"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_obsid_sord",
+              "iron_worm"
+            ],
+            "strong": []
+          }
+        },
+        {
+          "id": "29b",
+          "battles": 2,
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "cursed_idol",
+            "map4_obsid_quarn",
+            "map4_obsid_sord"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "29b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "cursed_idol"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "29b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_obsid_quarn"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "29b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_obsid_sord"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "29b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "cursed_idol",
+                  "map4_obsid_quarn"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "29b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "cursed_idol",
+                  "map4_obsid_sord"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "29b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_obsid_quarn",
+                  "map4_obsid_sord"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "cursed_idol",
+              "map4_obsid_sord"
+            ],
+            "strong": [
+              "map4_obsid_quarn"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "30",
+      "id": "map4_scorching_ascent",
+      "name": "灼熱の登山道",
+      "region": 4,
+      "x": 2,
+      "y": 1,
+      "battles": 5,
+      "plannedLevels": [
+        22,
+        27
+      ],
+      "plannedBossBattles": [],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "33"
+        }
+      ],
+      "rank": 5,
+      "source": "obsidian_volcano",
+      "level": 22,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map4_bounty_ashkarn",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 4,
+          "rewardGold": 12000,
+          "material": "map4_ash_drake_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "30a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map4_flame_flit",
+            "map4_flame_kardra"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "30a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_flame_flit"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "30a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_flame_kardra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "30a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_flame_flit",
+                  "map4_flame_kardra"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_flame_flit"
+            ],
+            "strong": [
+              "map4_flame_kardra"
+            ]
+          }
+        },
+        {
+          "id": "30b",
+          "battles": 3,
+          "floorNumbers": [
+            3,
+            4,
+            5
+          ],
+          "pool": [
+            "map4_flame_ignel",
+            "map4_flame_flit",
+            "map4_ash_ignis"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "30b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_flame_ignel"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "30b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_flame_flit"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "30b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_ash_ignis"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "30b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_flame_ignel",
+                  "map4_flame_flit"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "30b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_flame_ignel",
+                  "map4_ash_ignis"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "30b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_flame_flit",
+                  "map4_ash_ignis"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_flame_flit",
+              "map4_ash_ignis"
+            ],
+            "strong": [
+              "map4_flame_ignel"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "31",
+      "id": "map4_cloudcrest_ridge",
+      "name": "雲上の尾根",
+      "region": 4,
+      "x": 4,
+      "y": 1,
+      "battles": 4,
+      "plannedLevels": [
+        22,
+        27
+      ],
+      "plannedBossBattles": [],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "34"
+        }
+      ],
+      "rank": 5,
+      "source": "frozen_peak",
+      "level": 22,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map4_bounty_stellar",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map4_cloud_lumiel_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "31a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map4_cloud_nival",
+            "map4_cloud_lumiel"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "31a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_cloud_nival"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "31a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_cloud_lumiel"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "31a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_cloud_nival",
+                  "map4_cloud_lumiel"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_cloud_nival"
+            ],
+            "strong": [
+              "map4_cloud_lumiel"
+            ]
+          }
+        },
+        {
+          "id": "31b",
+          "battles": 2,
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "map4_cloud_safir",
+            "map4_cloud_zeon",
+            "map4_cloud_nival"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "31b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_cloud_safir"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "31b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_cloud_zeon"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "31b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_cloud_nival"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "31b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_cloud_safir",
+                  "map4_cloud_zeon"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "31b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_cloud_safir",
+                  "map4_cloud_nival"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "31b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_cloud_zeon",
+                  "map4_cloud_nival"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_cloud_safir",
+              "map4_cloud_nival"
+            ],
+            "strong": [
+              "map4_cloud_zeon"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "32",
+      "id": "map4_meltcrystal_cavern",
+      "name": "熔晶の洞穴",
+      "region": 4,
+      "x": 0,
+      "y": 2,
+      "battles": 5,
+      "plannedLevels": [
+        23,
+        28
+      ],
+      "plannedBossBattles": [],
+      "exits": [],
+      "rank": 5,
+      "source": "dragonbone_vale",
+      "level": 23,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map4_bounty_obsidurn",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 70,
+            "1": 30
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map4_obsid_sord_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "32a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map4_melt_kryot",
+            "map1_castle_weaver"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "32a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_melt_kryot"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "32a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map1_castle_weaver"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "32a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_melt_kryot",
+                  "map1_castle_weaver"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map1_castle_weaver"
+            ],
+            "strong": [
+              "map4_melt_kryot"
+            ]
+          }
+        },
+        {
+          "id": "32b",
+          "battles": 3,
+          "floorNumbers": [
+            3,
+            4,
+            5
+          ],
+          "pool": [
+            "map4_melt_volk",
+            "map4_melt_shara",
+            "map4_melt_kryot"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "32b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_melt_volk"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "32b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_melt_shara"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "32b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_melt_kryot"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "32b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_melt_volk",
+                  "map4_melt_shara"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "32b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_melt_volk",
+                  "map4_melt_kryot"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "32b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_melt_shara",
+                  "map4_melt_kryot"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_melt_shara",
+              "map4_melt_kryot"
+            ],
+            "strong": [
+              "map4_melt_volk"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "33",
+      "id": "map4_thundercrest",
+      "name": "雷鳴の稜線",
+      "region": 4,
+      "x": 2,
+      "y": 2,
+      "battles": 4,
+      "plannedLevels": [
+        25,
+        30
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 4,
+          "level": 32
+        }
+      ],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_12",
+          "requiresFinalBoss": true
+        },
+        {
+          "direction": "forward",
+          "to": "35"
+        },
+        {
+          "direction": "right",
+          "to": "36"
+        }
+      ],
+      "rank": 5,
+      "source": "obsidian_volcano",
+      "level": 25,
+      "fixedBattles": {
+        "4": {
+          "id": "33-boss-4",
+          "boss": "map4_ridge_zaig",
+          "label": "地域ボス",
+          "enemies": [
+            "map4_ridge_zaig"
+          ],
+          "displayOrder": [
+            "map4_ridge_zaig"
+          ]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "33a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map4_ridge_volten",
+            "map4_ridge_ravok",
+            "map4_ridge_olarn"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "33a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_ridge_volten"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "33a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_ridge_ravok"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "33a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_ridge_olarn"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "33a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_ridge_volten",
+                  "map4_ridge_ravok"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "33a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_ridge_volten",
+                  "map4_ridge_olarn"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "33a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_ridge_ravok",
+                  "map4_ridge_olarn"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_ridge_volten",
+              "map4_ridge_olarn"
+            ],
+            "strong": [
+              "map4_ridge_ravok"
+            ]
+          }
+        },
+        {
+          "id": "33b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "map4_ridge_throm",
+            "map4_ridge_olarn"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "33b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_ridge_throm"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "33b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_ridge_olarn"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "33b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_ridge_throm",
+                  "map4_ridge_olarn"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_ridge_olarn"
+            ],
+            "strong": [
+              "map4_ridge_throm"
+            ]
+          }
+        }
+      ],
+      "bossId": "map4_ridge_zaig"
+    },
+    {
+      "key": "34",
+      "id": "map4_starfall_spring",
+      "name": "星降る泉",
+      "region": 4,
+      "x": 4,
+      "y": 2,
+      "battles": 3,
+      "plannedLevels": [
+        24,
+        29
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 3,
+          "level": 31
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_13",
+          "requiresFinalBoss": true
+        }
+      ],
+      "rank": 5,
+      "source": "frozen_peak",
+      "level": 24,
+      "fixedBattles": {
+        "3": {
+          "id": "34-boss-3",
+          "boss": "map4_spring_aster",
+          "label": "地域ボス",
+          "enemies": [
+            "map4_spring_aster"
+          ],
+          "displayOrder": [
+            "map4_spring_aster"
+          ]
+        }
+      },
+      "bounties": [
+        {
+          "id": "map4_bounty_stellar",
+          "floors": [
+            1,
+            2
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map4_cloud_lumiel_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "34a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map4_cloud_lumiel",
+            "map4_spring_lumi",
+            "map3_trench_reference_mola"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "34a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_cloud_lumiel"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "34a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_spring_lumi"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "34a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_trench_reference_mola"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "34a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_cloud_lumiel",
+                  "map4_spring_lumi"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "34a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_cloud_lumiel",
+                  "map3_trench_reference_mola"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "34a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_spring_lumi",
+                  "map3_trench_reference_mola"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_cloud_lumiel",
+              "map4_spring_lumi",
+              "map3_trench_reference_mola"
+            ],
+            "strong": []
+          }
+        }
+      ],
+      "bossId": "map4_spring_aster"
+    },
+    {
+      "key": "35",
+      "id": "map4_firmament_altar",
+      "name": "天蓋の祭壇",
+      "region": 4,
+      "x": 2,
+      "y": 3,
+      "battles": 6,
+      "plannedLevels": [
+        28,
+        32
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 3,
+          "level": 32
+        },
+        {
+          "floor": 6,
+          "level": 35
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_14",
+          "requiresFinalBoss": true
+        }
+      ],
+      "rank": 6,
+      "source": "storm_lighthouse",
+      "level": 28,
+      "fixedBattles": {
+        "3": {
+          "id": "35-boss-3",
+          "boss": "map4_canopy_orion",
+          "label": "中ボス",
+          "enemies": [
+            "map4_canopy_orion"
+          ],
+          "displayOrder": [
+            "map4_canopy_orion"
+          ]
+        },
+        "6": {
+          "id": "35-boss-6",
+          "boss": "map4_canopy_caeloth",
+          "label": "地域ボス",
+          "enemies": [
+            "map4_canopy_caeloth"
+          ],
+          "displayOrder": [
+            "map4_canopy_caeloth"
+          ]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "35a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map4_sky_aurion",
+            "map3_trench_reference_mola"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "35a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_sky_aurion"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "35a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map3_trench_reference_mola"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "35a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_sky_aurion",
+                  "map3_trench_reference_mola"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_sky_aurion",
+              "map3_trench_reference_mola"
+            ],
+            "strong": []
+          }
+        },
+        {
+          "id": "35b",
+          "battles": 2,
+          "floorNumbers": [
+            4,
+            5
+          ],
+          "pool": [
+            "map4_sky_draen",
+            "map4_sky_solfer",
+            "map4_sky_aurion"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "35b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_sky_draen"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "35b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_sky_solfer"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "35b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_sky_aurion"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "35b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_sky_draen",
+                  "map4_sky_solfer"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "35b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_sky_draen",
+                  "map4_sky_aurion"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "35b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_sky_solfer",
+                  "map4_sky_aurion"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_sky_draen",
+              "map4_sky_aurion"
+            ],
+            "strong": [
+              "map4_sky_solfer"
+            ]
+          }
+        }
+      ],
+      "bossId": "map4_canopy_caeloth"
+    },
+    {
+      "key": "36",
+      "id": "map4_primeval_dragon_den",
+      "name": "原初の竜窟",
+      "region": 4,
+      "x": 4,
+      "y": 3,
+      "battles": 9,
+      "plannedLevels": [
+        34,
+        38
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 5,
+          "level": 36
+        },
+        {
+          "floor": 9,
+          "level": 40
+        }
+      ],
+      "exits": [],
+      "rank": 6,
+      "source": "crystal_hollow",
+      "level": 34,
+      "fixedBattles": {
+        "5": {
+          "id": "36-boss-5",
+          "boss": "map4_den_baruk",
+          "label": "中ボス",
+          "enemies": [
+            "map4_den_baruk"
+          ],
+          "displayOrder": [
+            "map4_den_baruk"
+          ]
+        },
+        "9": {
+          "id": "36-boss-9",
+          "boss": "map4_den_ryuzan",
+          "label": "任意ボス",
+          "enemies": [
+            "map4_den_ryuzan"
+          ],
+          "displayOrder": [
+            "map4_den_ryuzan"
+          ]
+        }
+      },
+      "bounties": [
+        {
+          "id": "map4_bounty_kaized",
+          "floors": [
+            7,
+            8
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map4_den_rhodra_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "36a",
+          "battles": 4,
+          "floorNumbers": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "pool": [
+            "map4_den_rhodra",
+            "map4_den_ohrun"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "36a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_den_rhodra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "36a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_den_ohrun"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "36a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_den_rhodra",
+                  "map4_den_ohrun"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_den_rhodra"
+            ],
+            "strong": [
+              "map4_den_ohrun"
+            ]
+          }
+        },
+        {
+          "id": "36b",
+          "battles": 3,
+          "floorNumbers": [
+            6,
+            7,
+            8
+          ],
+          "pool": [
+            "map4_den_ohrun",
+            "map4_den_rugath",
+            "map4_den_rhodra"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "36b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_den_ohrun"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "36b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_den_rugath"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "36b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_den_rhodra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "36b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_den_ohrun",
+                  "map4_den_rugath"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "36b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_den_ohrun",
+                  "map4_den_rhodra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "36b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_den_rugath",
+                  "map4_den_rhodra"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_den_ohrun",
+              "map4_den_rhodra"
+            ],
+            "strong": [
+              "map4_den_rugath"
+            ]
+          }
+        }
+      ],
+      "bossId": "map4_den_ryuzan"
+    }
+  ],
+  "stones": [
+    {
+      "id": "map_stone_12",
+      "name": "ワールドストーン12",
+      "entries": [],
+      "region": 12,
+      "x": 0,
+      "y": 3
+    },
+    {
+      "id": "map_stone_13",
+      "name": "ワールドストーン13",
+      "entries": [],
+      "region": 13,
+      "x": 5,
+      "y": 3
+    },
+    {
+      "id": "map_stone_14",
+      "name": "ワールドストーン14",
+      "entries": [],
+      "region": 14,
+      "x": 2,
+      "y": 4
+    }
+  ],
+  "bosses": {
+    "map4_ridge_zaig": {
+      "monster": {
+        "id": "map4_ridge_zaig",
+        "name": "雷角のザイグ",
+        "icon": "🐲",
+        "dungeon_rank": 5,
+        "types": "dragon|giant",
+        "weak": "earth",
+        "attack_element": "thunder",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "thunder",
+        "base_exp": 555,
+        "base_ap": 52
+      },
+      "stats": {
+        "monster_id": "map4_ridge_zaig",
+        "review": "map4-first-pass",
+        "level": 32,
+        "hp": 2840,
+        "mp": 28,
+        "str": 351,
+        "mag": 345,
+        "def": 61,
+        "res": 60,
+        "spd": 66
+      },
+      "skills": {
+        "level": 32,
+        "role": "ボス・dragon",
+        "skills": [
+          {
+            "id": "map4_ridge_zaig_0",
+            "name": "雷角突き",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_ridge_zaig_1",
+            "name": "雷嶺砲",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "thunder"
+          },
+          {
+            "id": "map4_ridge_zaig_2",
+            "name": "稜線に走る雷",
+            "kind": "attack",
+            "magic": true,
+            "mp": 5,
+            "weight": 25,
+            "cooldown": 0,
+            "power": 0.58,
+            "element": "thunder",
+            "sweep": true,
+            "maxUses": 1
+          }
+        ]
+      }
+    },
+    "map4_spring_aster": {
+      "monster": {
+        "id": "map4_spring_aster",
+        "name": "星泉のアステル",
+        "icon": "🦌",
+        "dungeon_rank": 5,
+        "types": "divine_beast",
+        "weak": "dark",
+        "attack_element": "light",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "light",
+        "base_exp": 520,
+        "base_ap": 50
+      },
+      "stats": {
+        "monster_id": "map4_spring_aster",
+        "review": "map4-first-pass",
+        "level": 31,
+        "hp": 2680,
+        "mp": 29,
+        "str": 303,
+        "mag": 350,
+        "def": 55,
+        "res": 70,
+        "spd": 68
+      },
+      "skills": {
+        "level": 31,
+        "role": "ボス・divine_beast",
+        "skills": [
+          {
+            "id": "map4_spring_aster_0",
+            "name": "星泉の角",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_spring_aster_1",
+            "name": "星の泉流",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.19,
+            "element": "light"
+          },
+          {
+            "id": "map4_spring_aster_2",
+            "name": "星降り",
+            "kind": "attack",
+            "magic": true,
+            "mp": 5,
+            "weight": 25,
+            "cooldown": 0,
+            "power": 0.54,
+            "element": "light",
+            "sweep": true,
+            "maxUses": 1
+          }
+        ]
+      }
+    },
+    "map4_canopy_orion": {
+      "monster": {
+        "id": "map4_canopy_orion",
+        "name": "星門のオリオン",
+        "icon": "🗿",
+        "dungeon_rank": 6,
+        "types": "divine_beast|golem",
+        "weak": "blunt",
+        "attack_element": "light",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "light",
+        "base_exp": 195,
+        "base_ap": 30
+      },
+      "stats": {
+        "monster_id": "map4_canopy_orion",
+        "review": "map4-first-pass",
+        "level": 32,
+        "hp": 2510,
+        "mp": 28,
+        "str": 341,
+        "mag": 315,
+        "def": 72,
+        "res": 63,
+        "spd": 45
+      },
+      "skills": {
+        "level": 32,
+        "role": "ボス・divine_beast",
+        "skills": [
+          {
+            "id": "map4_canopy_orion_0",
+            "name": "星門槌",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_canopy_orion_1",
+            "name": "星殻の反響",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.14,
+            "element": "light"
+          },
+          {
+            "id": "map4_canopy_orion_2",
+            "name": "天蓋を覆う星光",
+            "kind": "buff",
+            "magic": false,
+            "mp": 3,
+            "weight": 22,
+            "cooldown": 2,
+            "stat": "def",
+            "rate": 0.21
+          }
+        ]
+      }
+    },
+    "map4_canopy_caeloth": {
+      "monster": {
+        "id": "map4_canopy_caeloth",
+        "name": "天蓋主カエロス",
+        "icon": "🦁",
+        "dungeon_rank": 6,
+        "types": "divine_beast|dragon",
+        "weak": "pierce",
+        "attack_element": "light",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "light|thunder",
+        "base_exp": 650,
+        "base_ap": 60
+      },
+      "stats": {
+        "monster_id": "map4_canopy_caeloth",
+        "review": "map4-first-pass",
+        "level": 35,
+        "hp": 3360,
+        "mp": 34,
+        "str": 380,
+        "mag": 395,
+        "def": 70,
+        "res": 76,
+        "spd": 68
+      },
+      "skills": {
+        "level": 35,
+        "role": "ボス・divine_beast",
+        "skills": [
+          {
+            "id": "map4_canopy_caeloth_0",
+            "name": "聖光の尾",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_canopy_caeloth_1",
+            "name": "光天の牙",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.21,
+            "element": "light"
+          },
+          {
+            "id": "map4_canopy_caeloth_2",
+            "name": "天空の閃",
+            "kind": "attack",
+            "magic": true,
+            "mp": 5,
+            "weight": 25,
+            "cooldown": 0,
+            "power": 0.61,
+            "element": "light",
+            "sweep": true,
+            "maxUses": 1
+          }
+        ]
+      }
+    },
+    "map4_den_baruk": {
+      "monster": {
+        "id": "map4_den_baruk",
+        "name": "灰竜バルーク",
+        "icon": "🐉",
+        "dungeon_rank": 6,
+        "types": "dragon",
+        "weak": "ice",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "fire",
+        "base_exp": 220,
+        "base_ap": 32
+      },
+      "stats": {
+        "monster_id": "map4_den_baruk",
+        "review": "map4-first-pass",
+        "level": 36,
+        "hp": 2930,
+        "mp": 30,
+        "str": 390,
+        "mag": 363,
+        "def": 76,
+        "res": 70,
+        "spd": 59
+      },
+      "skills": {
+        "level": 36,
+        "role": "ボス・dragon",
+        "skills": [
+          {
+            "id": "map4_den_baruk_0",
+            "name": "灰竜の爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_den_baruk_1",
+            "name": "灰火の咆哮",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "fire"
+          },
+          {
+            "id": "map4_den_baruk_2",
+            "name": "鱗の構え",
+            "kind": "buff",
+            "magic": false,
+            "mp": 3,
+            "weight": 22,
+            "cooldown": 2,
+            "stat": "def",
+            "rate": 0.21
+          }
+        ]
+      }
+    },
+    "map4_den_ryuzan": {
+      "monster": {
+        "id": "map4_den_ryuzan",
+        "name": "原竜リュザン",
+        "icon": "🐲",
+        "dungeon_rank": 6,
+        "types": "dragon",
+        "weak": "water",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "fire|dark",
+        "base_exp": 775,
+        "base_ap": 72
+      },
+      "stats": {
+        "monster_id": "map4_den_ryuzan",
+        "review": "map4-first-pass",
+        "level": 40,
+        "hp": 4210,
+        "mp": 36,
+        "str": 454,
+        "mag": 470,
+        "def": 84,
+        "res": 81,
+        "spd": 61
+      },
+      "skills": {
+        "level": 40,
+        "role": "ボス・dragon",
+        "skills": [
+          {
+            "id": "map4_den_ryuzan_0",
+            "name": "原鱗の牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_den_ryuzan_1",
+            "name": "太古熱閃",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.22,
+            "element": "fire"
+          },
+          {
+            "id": "map4_den_ryuzan_2",
+            "name": "原窟を焼く息",
+            "kind": "attack",
+            "magic": true,
+            "mp": 5,
+            "weight": 25,
+            "cooldown": 0,
+            "power": 0.63,
+            "element": "fire",
+            "sweep": true,
+            "maxUses": 1
+          }
+        ]
+      }
+    }
+  },
+  "normalMonsters": {
+    "map4_ash_drake": {
+      "monster": {
+        "id": "map4_ash_drake",
+        "name": "アッシュル",
+        "icon": "🐉",
+        "dungeon_rank": 4,
+        "types": "dragon",
+        "weak": "ice|water",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_ash_drake_mat",
+        "base_exp": 74,
+        "base_ap": 15
+      },
+      "stats": {
+        "monster_id": "map4_ash_drake",
+        "review": "map4-first-pass",
+        "level": 20,
+        "hp": 1510,
+        "mp": 18,
+        "str": 215,
+        "mag": 206,
+        "def": 52,
+        "res": 47,
+        "spd": 55
+      },
+      "skills": {
+        "level": 20,
+        "role": "通常敵・dragon",
+        "skills": [
+          {
+            "id": "map4_ash_drake_0",
+            "name": "灰竜の爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_ash_drake_1",
+            "name": "火息",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    "map4_ash_hound": {
+      "monster": {
+        "id": "map4_ash_hound",
+        "name": "ヴォルネ",
+        "icon": "🐺",
+        "dungeon_rank": 4,
+        "types": "beast",
+        "weak": "ice|water",
+        "attack_element": "slash",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_ash_hound_mat",
+        "base_exp": 82,
+        "base_ap": 20
+      },
+      "stats": {
+        "monster_id": "map4_ash_hound",
+        "review": "map4-first-pass",
+        "level": 22,
+        "hp": 1510,
+        "mp": 19,
+        "str": 232,
+        "mag": 178,
+        "def": 48,
+        "res": 43,
+        "spd": 67
+      },
+      "skills": {
+        "level": 22,
+        "role": "通常敵・beast",
+        "skills": [
+          {
+            "id": "map4_ash_hound_0",
+            "name": "灰噛み",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_ash_hound_1",
+            "name": "駆ける灰牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    "map4_ash_mont": {
+      "monster": {
+        "id": "map4_ash_mont",
+        "name": "灰渡りモント",
+        "icon": "🪓",
+        "dungeon_rank": 4,
+        "types": "humanoid",
+        "weak": "slash|ice",
+        "attack_element": "slash",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_ash_mont_mat",
+        "base_exp": 88,
+        "base_ap": 20
+      },
+      "stats": {
+        "monster_id": "map4_ash_mont",
+        "review": "map4-first-pass",
+        "level": 24,
+        "hp": 1630,
+        "mp": 20,
+        "str": 242,
+        "mag": 211,
+        "def": 53,
+        "res": 49,
+        "spd": 64
+      },
+      "skills": {
+        "level": 24,
+        "role": "通常敵・humanoid",
+        "skills": [
+          {
+            "id": "map4_ash_mont_0",
+            "name": "煤色の斬り払い",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_ash_mont_1",
+            "name": "灰かぶりの斬",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "slash"
+          }
+        ]
+      }
+    },
+    "map4_ash_ignis": {
+      "monster": {
+        "id": "map4_ash_ignis",
+        "name": "イグニス",
+        "icon": "🐲",
+        "dungeon_rank": 4,
+        "types": "dragon",
+        "weak": "water|ice",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_ash_ignis_mat",
+        "base_exp": 92,
+        "base_ap": 20
+      },
+      "stats": {
+        "monster_id": "map4_ash_ignis",
+        "review": "map4-first-pass",
+        "level": 25,
+        "hp": 1870,
+        "mp": 21,
+        "str": 253,
+        "mag": 243,
+        "def": 59,
+        "res": 56,
+        "spd": 61
+      },
+      "skills": {
+        "level": 25,
+        "role": "通常敵・dragon",
+        "skills": [
+          {
+            "id": "map4_ash_ignis_0",
+            "name": "燃える爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_ash_ignis_1",
+            "name": "赤灰の火球",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    "map4_obsid_sord": {
+      "monster": {
+        "id": "map4_obsid_sord",
+        "name": "ソルド",
+        "icon": "🗿",
+        "dungeon_rank": 4,
+        "types": "giant",
+        "weak": "thunder|blunt",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_obsid_sord_mat",
+        "base_exp": 79,
+        "base_ap": 20
+      },
+      "stats": {
+        "monster_id": "map4_obsid_sord",
+        "review": "map4-first-pass",
+        "level": 21,
+        "hp": 1815,
+        "mp": 19,
+        "str": 228,
+        "mag": 159,
+        "def": 73,
+        "res": 44,
+        "spd": 38
+      },
+      "skills": {
+        "level": 21,
+        "role": "通常敵・giant",
+        "skills": [
+          {
+            "id": "map4_obsid_sord_0",
+            "name": "石鎚",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_obsid_sord_1",
+            "name": "岩の構え",
+            "kind": "buff",
+            "magic": false,
+            "mp": 3,
+            "weight": 22,
+            "cooldown": 2,
+            "stat": "def",
+            "rate": 0.21
+          }
+        ]
+      }
+    },
+    "map4_obsid_quarn": {
+      "monster": {
+        "id": "map4_obsid_quarn",
+        "name": "クァーン",
+        "icon": "🪨",
+        "dungeon_rank": 4,
+        "types": "golem",
+        "weak": "thunder|blunt",
+        "attack_element": "earth",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_obsid_quarn_mat",
+        "base_exp": 93,
+        "base_ap": 22
+      },
+      "stats": {
+        "monster_id": "map4_obsid_quarn",
+        "review": "map4-first-pass",
+        "level": 25,
+        "hp": 1900,
+        "mp": 21,
+        "str": 253,
+        "mag": 187,
+        "def": 78,
+        "res": 52,
+        "spd": 41
+      },
+      "skills": {
+        "level": 25,
+        "role": "通常敵・golem",
+        "skills": [
+          {
+            "id": "map4_obsid_quarn_0",
+            "name": "黒曜拳",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_obsid_quarn_1",
+            "name": "黒曜礫",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "earth"
+          }
+        ]
+      }
+    },
+    "map4_flame_flit": {
+      "monster": {
+        "id": "map4_flame_flit",
+        "name": "フリット",
+        "icon": "🔥",
+        "dungeon_rank": 5,
+        "types": "spirit",
+        "weak": "water|ice",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_flame_flit_mat",
+        "base_exp": 82,
+        "base_ap": 20
+      },
+      "stats": {
+        "monster_id": "map4_flame_flit",
+        "review": "map4-first-pass",
+        "level": 22,
+        "hp": 1490,
+        "mp": 19,
+        "str": 170,
+        "mag": 249,
+        "def": 48,
+        "res": 53,
+        "spd": 55
+      },
+      "skills": {
+        "level": 22,
+        "role": "通常敵・spirit",
+        "skills": [
+          {
+            "id": "map4_flame_flit_0",
+            "name": "炎の体当たり",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_flame_flit_1",
+            "name": "火粉弾",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    "map4_flame_kardra": {
+      "monster": {
+        "id": "map4_flame_kardra",
+        "name": "カルドラ",
+        "icon": "🐲",
+        "dungeon_rank": 5,
+        "types": "dragon",
+        "weak": "water|ice",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_flame_kardra_mat",
+        "base_exp": 90,
+        "base_ap": 22
+      },
+      "stats": {
+        "monster_id": "map4_flame_kardra",
+        "review": "map4-first-pass",
+        "level": 24,
+        "hp": 1830,
+        "mp": 20,
+        "str": 252,
+        "mag": 241,
+        "def": 59,
+        "res": 54,
+        "spd": 52
+      },
+      "skills": {
+        "level": 24,
+        "role": "通常敵・dragon",
+        "skills": [
+          {
+            "id": "map4_flame_kardra_0",
+            "name": "火竜尾",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_flame_kardra_1",
+            "name": "熱風ブレス",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    "map4_flame_ignel": {
+      "monster": {
+        "id": "map4_flame_ignel",
+        "name": "イグネル",
+        "icon": "🐉",
+        "dungeon_rank": 5,
+        "types": "dragon",
+        "weak": "water|ice",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_flame_ignel_mat",
+        "base_exp": 99,
+        "base_ap": 22
+      },
+      "stats": {
+        "monster_id": "map4_flame_ignel",
+        "review": "map4-first-pass",
+        "level": 27,
+        "hp": 2050,
+        "mp": 22,
+        "str": 281,
+        "mag": 269,
+        "def": 66,
+        "res": 58,
+        "spd": 57
+      },
+      "skills": {
+        "level": 27,
+        "role": "通常敵・dragon",
+        "skills": [
+          {
+            "id": "map4_flame_ignel_0",
+            "name": "火鱗の牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_flame_ignel_1",
+            "name": "火口ブレス",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    "map4_cloud_nival": {
+      "monster": {
+        "id": "map4_cloud_nival",
+        "name": "ニヴァル",
+        "icon": "🦅",
+        "dungeon_rank": 5,
+        "types": "bird",
+        "weak": "pierce|thunder",
+        "attack_element": "pierce",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_cloud_nival_mat",
+        "base_exp": 82,
+        "base_ap": 20
+      },
+      "stats": {
+        "monster_id": "map4_cloud_nival",
+        "review": "map4-first-pass",
+        "level": 22,
+        "hp": 1475,
+        "mp": 19,
+        "str": 202,
+        "mag": 217,
+        "def": 45,
+        "res": 46,
+        "spd": 80
+      },
+      "skills": {
+        "level": 22,
+        "role": "通常敵・bird",
+        "skills": [
+          {
+            "id": "map4_cloud_nival_0",
+            "name": "雲翼の嘴",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_cloud_nival_1",
+            "name": "尾根の風刃",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "wind"
+          }
+        ]
+      }
+    },
+    "map4_cloud_lumiel": {
+      "monster": {
+        "id": "map4_cloud_lumiel",
+        "name": "ルミエル",
+        "icon": "🦌",
+        "dungeon_rank": 5,
+        "types": "divine_beast",
+        "weak": "dark|pierce",
+        "attack_element": "light",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_cloud_lumiel_mat",
+        "base_exp": 91,
+        "base_ap": 22
+      },
+      "stats": {
+        "monster_id": "map4_cloud_lumiel",
+        "review": "map4-first-pass",
+        "level": 24,
+        "hp": 1740,
+        "mp": 20,
+        "str": 230,
+        "mag": 251,
+        "def": 52,
+        "res": 61,
+        "spd": 67
+      },
+      "skills": {
+        "level": 24,
+        "role": "通常敵・divine_beast",
+        "skills": [
+          {
+            "id": "map4_cloud_lumiel_0",
+            "name": "空角の突き",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_cloud_lumiel_1",
+            "name": "白光の矢",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "light"
+          }
+        ]
+      }
+    },
+    "map4_cloud_safir": {
+      "monster": {
+        "id": "map4_cloud_safir",
+        "name": "サフィール",
+        "icon": "🧚",
+        "dungeon_rank": 5,
+        "types": "fairy",
+        "weak": "dark|slash",
+        "attack_element": "wind",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_cloud_safir_mat",
+        "base_exp": 92,
+        "base_ap": 22
+      },
+      "stats": {
+        "monster_id": "map4_cloud_safir",
+        "review": "map4-first-pass",
+        "level": 25,
+        "hp": 1630,
+        "mp": 21,
+        "str": 191,
+        "mag": 252,
+        "def": 46,
+        "res": 59,
+        "spd": 75
+      },
+      "skills": {
+        "level": 25,
+        "role": "通常敵・fairy",
+        "skills": [
+          {
+            "id": "map4_cloud_safir_0",
+            "name": "空の小刃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_cloud_safir_1",
+            "name": "雲羽の追風",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "wind"
+          }
+        ]
+      }
+    },
+    "map4_cloud_zeon": {
+      "monster": {
+        "id": "map4_cloud_zeon",
+        "name": "ゼオン",
+        "icon": "🦁",
+        "dungeon_rank": 5,
+        "types": "divine_beast",
+        "weak": "dark|pierce",
+        "attack_element": "light",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_cloud_zeon_mat",
+        "base_exp": 101,
+        "base_ap": 25
+      },
+      "stats": {
+        "monster_id": "map4_cloud_zeon",
+        "review": "map4-first-pass",
+        "level": 27,
+        "hp": 2050,
+        "mp": 22,
+        "str": 276,
+        "mag": 261,
+        "def": 57,
+        "res": 64,
+        "spd": 71
+      },
+      "skills": {
+        "level": 27,
+        "role": "通常敵・divine_beast",
+        "skills": [
+          {
+            "id": "map4_cloud_zeon_0",
+            "name": "天獅子の爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_cloud_zeon_1",
+            "name": "光鬣の輪",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "light"
+          }
+        ]
+      }
+    },
+    "map4_melt_kryot": {
+      "monster": {
+        "id": "map4_melt_kryot",
+        "name": "クリオット",
+        "icon": "🗿",
+        "dungeon_rank": 5,
+        "types": "golem",
+        "weak": "water|blunt",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_melt_kryot_mat",
+        "base_exp": 86,
+        "base_ap": 21
+      },
+      "stats": {
+        "monster_id": "map4_melt_kryot",
+        "review": "map4-first-pass",
+        "level": 23,
+        "hp": 1720,
+        "mp": 20,
+        "str": 238,
+        "mag": 171,
+        "def": 72,
+        "res": 47,
+        "spd": 38
+      },
+      "skills": {
+        "level": 23,
+        "role": "通常敵・golem",
+        "skills": [
+          {
+            "id": "map4_melt_kryot_0",
+            "name": "熔晶拳",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_melt_kryot_1",
+            "name": "岩砕き",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "blunt"
+          }
+        ]
+      }
+    },
+    "map4_melt_shara": {
+      "monster": {
+        "id": "map4_melt_shara",
+        "name": "シャーラ",
+        "icon": "🔥",
+        "dungeon_rank": 5,
+        "types": "spirit",
+        "weak": "water|ice",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_melt_shara_mat",
+        "base_exp": 97,
+        "base_ap": 22
+      },
+      "stats": {
+        "monster_id": "map4_melt_shara",
+        "review": "map4-first-pass",
+        "level": 26,
+        "hp": 1700,
+        "mp": 21,
+        "str": 190,
+        "mag": 282,
+        "def": 50,
+        "res": 62,
+        "spd": 59
+      },
+      "skills": {
+        "level": 26,
+        "role": "通常敵・spirit",
+        "skills": [
+          {
+            "id": "map4_melt_shara_0",
+            "name": "晶炎の返し",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_melt_shara_1",
+            "name": "爆晶弾",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    "map4_melt_volk": {
+      "monster": {
+        "id": "map4_melt_volk",
+        "name": "ヴォルク",
+        "icon": "🪨",
+        "dungeon_rank": 5,
+        "types": "golem",
+        "weak": "water|blunt",
+        "attack_element": "earth",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_melt_volk_mat",
+        "base_exp": 103,
+        "base_ap": 25
+      },
+      "stats": {
+        "monster_id": "map4_melt_volk",
+        "review": "map4-first-pass",
+        "level": 28,
+        "hp": 2300,
+        "mp": 23,
+        "str": 294,
+        "mag": 219,
+        "def": 86,
+        "res": 57,
+        "spd": 42
+      },
+      "skills": {
+        "level": 28,
+        "role": "通常敵・golem",
+        "skills": [
+          {
+            "id": "map4_melt_volk_0",
+            "name": "鉱柱の一撃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_melt_volk_1",
+            "name": "地熱晶の壁",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "earth"
+          }
+        ]
+      }
+    },
+    "map4_ridge_volten": {
+      "monster": {
+        "id": "map4_ridge_volten",
+        "name": "ヴォルテン",
+        "icon": "🐲",
+        "dungeon_rank": 5,
+        "types": "dragon",
+        "weak": "earth|ice",
+        "attack_element": "thunder",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_ridge_volten_mat",
+        "base_exp": 93,
+        "base_ap": 22
+      },
+      "stats": {
+        "monster_id": "map4_ridge_volten",
+        "review": "map4-first-pass",
+        "level": 25,
+        "hp": 1845,
+        "mp": 21,
+        "str": 249,
+        "mag": 265,
+        "def": 59,
+        "res": 57,
+        "spd": 59
+      },
+      "skills": {
+        "level": 25,
+        "role": "通常敵・dragon",
+        "skills": [
+          {
+            "id": "map4_ridge_volten_0",
+            "name": "稜線の牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_ridge_volten_1",
+            "name": "予雷ブレス",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "thunder"
+          }
+        ]
+      }
+    },
+    "map4_ridge_ravok": {
+      "monster": {
+        "id": "map4_ridge_ravok",
+        "name": "ラヴォク",
+        "icon": "🐉",
+        "dungeon_rank": 5,
+        "types": "dragon",
+        "weak": "ice|earth",
+        "attack_element": "slash",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_ridge_ravok_mat",
+        "base_exp": 100,
+        "base_ap": 25
+      },
+      "stats": {
+        "monster_id": "map4_ridge_ravok",
+        "review": "map4-first-pass",
+        "level": 28,
+        "hp": 2040,
+        "mp": 23,
+        "str": 297,
+        "mag": 268,
+        "def": 64,
+        "res": 55,
+        "spd": 65
+      },
+      "skills": {
+        "level": 28,
+        "role": "通常敵・dragon",
+        "skills": [
+          {
+            "id": "map4_ridge_ravok_0",
+            "name": "稜翼の切り返し",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_ridge_ravok_1",
+            "name": "翼雷",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "thunder"
+          }
+        ]
+      }
+    },
+    "map4_ridge_olarn": {
+      "monster": {
+        "id": "map4_ridge_olarn",
+        "name": "オラーン",
+        "icon": "🧌",
+        "dungeon_rank": 5,
+        "types": "giant",
+        "weak": "earth|blunt",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_ridge_olarn_mat",
+        "base_exp": 101,
+        "base_ap": 25
+      },
+      "stats": {
+        "monster_id": "map4_ridge_olarn",
+        "review": "map4-first-pass",
+        "level": 27,
+        "hp": 2140,
+        "mp": 22,
+        "str": 287,
+        "mag": 197,
+        "def": 73,
+        "res": 53,
+        "spd": 39
+      },
+      "skills": {
+        "level": 27,
+        "role": "通常敵・giant",
+        "skills": [
+          {
+            "id": "map4_ridge_olarn_0",
+            "name": "雷打鎚",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_ridge_olarn_1",
+            "name": "尾根の衝撃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "blunt"
+          }
+        ]
+      }
+    },
+    "map4_ridge_throm": {
+      "monster": {
+        "id": "map4_ridge_throm",
+        "name": "スロム",
+        "icon": "⚡",
+        "dungeon_rank": 5,
+        "types": "giant",
+        "weak": "earth|ice",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_ridge_throm_mat",
+        "base_exp": 110,
+        "base_ap": 27
+      },
+      "stats": {
+        "monster_id": "map4_ridge_throm",
+        "review": "map4-first-pass",
+        "level": 30,
+        "hp": 2590,
+        "mp": 24,
+        "str": 315,
+        "mag": 270,
+        "def": 81,
+        "res": 63,
+        "spd": 43
+      },
+      "skills": {
+        "level": 30,
+        "role": "通常敵・giant",
+        "skills": [
+          {
+            "id": "map4_ridge_throm_0",
+            "name": "雷稜の大鎚",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_ridge_throm_1",
+            "name": "帯電のひと押し",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "thunder"
+          }
+        ]
+      }
+    },
+    "map4_spring_lumi": {
+      "monster": {
+        "id": "map4_spring_lumi",
+        "name": "ルミナリ",
+        "icon": "🌿",
+        "dungeon_rank": 5,
+        "types": "plant",
+        "weak": "fire|slash",
+        "attack_element": "wind",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_spring_lumi_mat",
+        "base_exp": 98,
+        "base_ap": 22
+      },
+      "stats": {
+        "monster_id": "map4_spring_lumi",
+        "review": "map4-first-pass",
+        "level": 26,
+        "hp": 1760,
+        "mp": 21,
+        "str": 221,
+        "mag": 254,
+        "def": 51,
+        "res": 66,
+        "spd": 51
+      },
+      "skills": {
+        "level": 26,
+        "role": "通常敵・plant",
+        "skills": [
+          {
+            "id": "map4_spring_lumi_0",
+            "name": "星草の葉打ち",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_spring_lumi_1",
+            "name": "泉風",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "wind"
+          }
+        ]
+      }
+    },
+    "map4_sky_aurion": {
+      "monster": {
+        "id": "map4_sky_aurion",
+        "name": "アウリオン",
+        "icon": "🦌",
+        "dungeon_rank": 6,
+        "types": "divine_beast",
+        "weak": "dark|pierce",
+        "attack_element": "light",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_sky_aurion_mat",
+        "base_exp": 103,
+        "base_ap": 25
+      },
+      "stats": {
+        "monster_id": "map4_sky_aurion",
+        "review": "map4-first-pass",
+        "level": 28,
+        "hp": 2170,
+        "mp": 23,
+        "str": 279,
+        "mag": 283,
+        "def": 62,
+        "res": 68,
+        "spd": 59
+      },
+      "skills": {
+        "level": 28,
+        "role": "通常敵・divine_beast",
+        "skills": [
+          {
+            "id": "map4_sky_aurion_0",
+            "name": "天蓋前の角撃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_sky_aurion_1",
+            "name": "星泉の閃",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "light"
+          }
+        ]
+      }
+    },
+    "map4_sky_draen": {
+      "monster": {
+        "id": "map4_sky_draen",
+        "name": "ドライエン",
+        "icon": "🐉",
+        "dungeon_rank": 6,
+        "types": "dragon",
+        "weak": "dark|earth|pierce",
+        "attack_element": "thunder",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_sky_draen_mat",
+        "base_exp": 112,
+        "base_ap": 30
+      },
+      "stats": {
+        "monster_id": "map4_sky_draen",
+        "review": "map4-first-pass",
+        "level": 31,
+        "hp": 2380,
+        "mp": 24,
+        "str": 323,
+        "mag": 305,
+        "def": 68,
+        "res": 64,
+        "spd": 64
+      },
+      "skills": {
+        "level": 31,
+        "role": "通常敵・dragon",
+        "skills": [
+          {
+            "id": "map4_sky_draen_0",
+            "name": "天蓋翼の返し",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_sky_draen_1",
+            "name": "薄明の雷",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "thunder"
+          }
+        ]
+      }
+    },
+    "map4_sky_solfer": {
+      "monster": {
+        "id": "map4_sky_solfer",
+        "name": "ソルフェ",
+        "icon": "🦁",
+        "dungeon_rank": 6,
+        "types": "divine_beast",
+        "weak": "dark|pierce",
+        "attack_element": "light",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_sky_solfer_mat",
+        "base_exp": 117,
+        "base_ap": 30
+      },
+      "stats": {
+        "monster_id": "map4_sky_solfer",
+        "review": "map4-first-pass",
+        "level": 32,
+        "hp": 2440,
+        "mp": 25,
+        "str": 324,
+        "mag": 323,
+        "def": 67,
+        "res": 78,
+        "spd": 66
+      },
+      "skills": {
+        "level": 32,
+        "role": "通常敵・divine_beast",
+        "skills": [
+          {
+            "id": "map4_sky_solfer_0",
+            "name": "日の爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_sky_solfer_1",
+            "name": "天蓋光",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.19,
+            "element": "light"
+          }
+        ]
+      }
+    },
+    "map4_den_rhodra": {
+      "monster": {
+        "id": "map4_den_rhodra",
+        "name": "ロドラ",
+        "icon": "🐲",
+        "dungeon_rank": 6,
+        "types": "dragon",
+        "weak": "ice|water|pierce",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_den_rhodra_mat",
+        "base_exp": 124,
+        "base_ap": 30
+      },
+      "stats": {
+        "monster_id": "map4_den_rhodra",
+        "review": "map4-first-pass",
+        "level": 34,
+        "hp": 2650,
+        "mp": 26,
+        "str": 352,
+        "mag": 345,
+        "def": 76,
+        "res": 68,
+        "spd": 59
+      },
+      "skills": {
+        "level": 34,
+        "role": "通常敵・dragon",
+        "skills": [
+          {
+            "id": "map4_den_rhodra_0",
+            "name": "原竜の牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_den_rhodra_1",
+            "name": "火床ブレス",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    "map4_den_ohrun": {
+      "monster": {
+        "id": "map4_den_ohrun",
+        "name": "オールン",
+        "icon": "🐉",
+        "dungeon_rank": 6,
+        "types": "dragon",
+        "weak": "water|pierce",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_den_ohrun_mat",
+        "base_exp": 131,
+        "base_ap": 32
+      },
+      "stats": {
+        "monster_id": "map4_den_ohrun",
+        "review": "map4-first-pass",
+        "level": 36,
+        "hp": 2790,
+        "mp": 27,
+        "str": 374,
+        "mag": 364,
+        "def": 79,
+        "res": 74,
+        "spd": 65
+      },
+      "skills": {
+        "level": 36,
+        "role": "通常敵・dragon",
+        "skills": [
+          {
+            "id": "map4_den_ohrun_0",
+            "name": "暗鱗の爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_den_ohrun_1",
+            "name": "煤陰の炎",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    "map4_den_rugath": {
+      "monster": {
+        "id": "map4_den_rugath",
+        "name": "ルガス",
+        "icon": "🐲",
+        "dungeon_rank": 6,
+        "types": "dragon",
+        "weak": "ice|pierce",
+        "attack_element": "slash",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map4_den_rugath_mat",
+        "base_exp": 141,
+        "base_ap": 35
+      },
+      "stats": {
+        "monster_id": "map4_den_rugath",
+        "review": "map4-first-pass",
+        "level": 38,
+        "hp": 3070,
+        "mp": 28,
+        "str": 400,
+        "mag": 393,
+        "def": 86,
+        "res": 77,
+        "spd": 58
+      },
+      "skills": {
+        "level": 38,
+        "role": "通常敵・dragon",
+        "skills": [
+          {
+            "id": "map4_den_rugath_0",
+            "name": "原窟巻き返し",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_den_rugath_1",
+            "name": "揺れを裂く息",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "none"
+          }
+        ]
+      }
+    },
+    "map4_future_berio": {
+      "monster": {
+        "id": "map4_future_berio",
+        "name": "熱喰いのベリオ",
+        "icon": "👹",
+        "dungeon_rank": 7,
+        "types": "demon",
+        "weak": "light|pierce",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "base_exp": 162,
+        "base_ap": 40,
+        "material_common": "map4_future_berio_mat"
+      },
+      "stats": {
+        "monster_id": "map4_future_berio",
+        "review": "map4-first-pass",
+        "level": 43,
+        "hp": 3450,
+        "mp": 32,
+        "str": 405,
+        "mag": 471,
+        "def": 92,
+        "res": 110,
+        "spd": 65
+      },
+      "skills": {
+        "level": 43,
+        "role": "通常敵・demon",
+        "skills": [
+          {
+            "id": "map4_future_berio_0",
+            "name": "封路の爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_future_berio_1",
+            "name": "封熱の魔弾",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "dark"
+          }
+        ]
+      }
+    }
+  },
+  "bountyMonsters": {
+    "map4_bounty_ashkarn": {
+      "monster": {
+        "id": "map4_bounty_ashkarn",
+        "name": "灰翼のアシュカン",
+        "icon": "🐲",
+        "dungeon_rank": 4,
+        "types": "dragon",
+        "weak": "ice|water",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty",
+        "resist": "fire"
+      },
+      "stats": {
+        "monster_id": "map4_bounty_ashkarn",
+        "review": "map4-first-pass",
+        "level": 28,
+        "hp": 2220,
+        "mp": 24,
+        "str": 285,
+        "mag": 262,
+        "def": 60,
+        "res": 55,
+        "spd": 66
+      },
+      "skills": {
+        "level": 28,
+        "role": "賞金首・dragon",
+        "skills": [
+          {
+            "id": "map4_bounty_ashkarn_0",
+            "name": "灰翼の爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_bounty_ashkarn_1",
+            "name": "灰の弧炎",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.16,
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    "map4_bounty_obsidurn": {
+      "monster": {
+        "id": "map4_bounty_obsidurn",
+        "name": "黒晶のオブシルン",
+        "icon": "🧌",
+        "dungeon_rank": 5,
+        "types": "giant",
+        "weak": "thunder|blunt",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty",
+        "resist": "earth"
+      },
+      "stats": {
+        "monster_id": "map4_bounty_obsidurn",
+        "review": "map4-first-pass",
+        "level": 31,
+        "hp": 2710,
+        "mp": 27,
+        "str": 321,
+        "mag": 239,
+        "def": 84,
+        "res": 60,
+        "spd": 43
+      },
+      "skills": {
+        "level": 31,
+        "role": "賞金首・giant",
+        "skills": [
+          {
+            "id": "map4_bounty_obsidurn_0",
+            "name": "黒晶鎚",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_bounty_obsidurn_1",
+            "name": "黒晶盤の揺れ",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.16,
+            "element": "earth"
+          },
+          {
+            "id": "map4_bounty_obsidurn_2",
+            "name": "巨岩守り",
+            "kind": "buff",
+            "magic": false,
+            "mp": 3,
+            "weight": 22,
+            "cooldown": 2,
+            "stat": "def",
+            "rate": 0.21
+          }
+        ]
+      }
+    },
+    "map4_bounty_stellar": {
+      "monster": {
+        "id": "map4_bounty_stellar",
+        "name": "星爪のステラヴ",
+        "icon": "🦁",
+        "dungeon_rank": 5,
+        "types": "divine_beast",
+        "weak": "dark|pierce",
+        "attack_element": "light",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty",
+        "resist": "light"
+      },
+      "stats": {
+        "monster_id": "map4_bounty_stellar",
+        "review": "map4-first-pass",
+        "level": 34,
+        "hp": 2850,
+        "mp": 29,
+        "str": 335,
+        "mag": 352,
+        "def": 67,
+        "res": 74,
+        "spd": 69
+      },
+      "skills": {
+        "level": 34,
+        "role": "賞金首・divine_beast",
+        "skills": [
+          {
+            "id": "map4_bounty_stellar_0",
+            "name": "星爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_bounty_stellar_1",
+            "name": "星光の尾",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "light"
+          }
+        ]
+      }
+    },
+    "map4_bounty_kaized": {
+      "monster": {
+        "id": "map4_bounty_kaized",
+        "name": "炉喰いのカイゼド",
+        "icon": "🐉",
+        "dungeon_rank": 6,
+        "types": "dragon",
+        "weak": "ice|water",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty",
+        "resist": "fire|dark"
+      },
+      "stats": {
+        "monster_id": "map4_bounty_kaized",
+        "review": "map4-first-pass",
+        "level": 43,
+        "hp": 4450,
+        "mp": 36,
+        "str": 425,
+        "mag": 453,
+        "def": 85,
+        "res": 83,
+        "spd": 64
+      },
+      "skills": {
+        "level": 43,
+        "role": "賞金首・dragon",
+        "skills": [
+          {
+            "id": "map4_bounty_kaized_0",
+            "name": "炉噛み",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map4_bounty_kaized_1",
+            "name": "炉喰いの黒炎",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.22,
+            "element": "fire"
+          },
+          {
+            "id": "map4_bounty_kaized_2",
+            "name": "奥炉の反動",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 26,
+            "cooldown": 2,
+            "power": 1.13,
+            "element": "none"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -12,7 +12,7 @@ const data = realGameData();
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const legacy = () => equippedGame(data, defaultPartySpecs(data).slice(0, 4), { partySize: 4 });
 
-test('新規作成は6人を要求し、全員無装備・技能なしで装備を配給しない', () => {
+test('新規作成は6人を要求し、装備4部位を装着する。技能は未修得', () => {
   const specs = defaultPartySpecs(data);
   const game = fresh();
   assert.equal(PARTY_SIZE, 6);
@@ -21,9 +21,10 @@ test('新規作成は6人を要求し、全員無装備・技能なしで装備�
   assert.equal(new Set(game.party.map((member) => member.id)).size, 6);
   const gear = [...game.storage.gear, ...game.party.flatMap((member) => Object.values(member.equip).filter(Boolean))];
   assert.equal(game.storage.gear.length, 0);
+  assert.equal(gear.length, 24);
   assert.equal(new Set(gear.map((item) => item.uid)).size, gear.length);
   for (const member of game.party) {
-    assert.ok(Object.values(member.equip).every(item => item === null));
+    assert.equal(Object.values(member.equip).filter(Boolean).length, 4);
     assert.deepEqual(member.learned, []);
     assert.equal(member.ap, data.basicJobRules.starting_ap);
     assert.equal(member.hp, maxHp(data, member));

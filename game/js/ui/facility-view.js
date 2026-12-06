@@ -1,9 +1,11 @@
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=renown-only-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=world-map1-1';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=authored-rewards-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
+import { makeGear } from '../character.js?v=enhance-10pct-1';
+import { equipmentDetails } from './town-shops.js?v=authored-rewards-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, canCraft, canBrew, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=gold-enhance-cost-1';
-import { borrow, repayLoan, loanLimit } from '../town.js?v=world-map1-1';
+import { craft, brew, craftAccess, canCraft, canBrew, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=authored-rewards-1';
+import { borrow, repayLoan, loanLimit } from '../town.js?v=authored-rewards-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect } from '../equipment-effects.js?v=total-test-1';
 import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST } from '../workshop-materials.js?v=total-test-1';
@@ -23,10 +25,10 @@ function select(label, choices, onChange, state) {
 }
 
 export function workshopView(data, g, act, rng, selection) {
-  const usableDefs = [...data.equipment.values()].filter((def) => {
-    const facility = 'workshop';
-    return def.source?.includes('制作') && !def.unique
-      && Number(data.recipes.find((r) => r.id === def.id)?.workshop_rank ?? def.star) <= (g.facilities[facility] ?? 1);
+  const workshopLevel = g.facilities.workshop ?? 1;
+  const craftEntries = [...data.equipment.values()].flatMap(def => {
+    const access = craftAccess(data, def, workshopLevel);
+    return access ? [{ def, ...access }] : [];
   });
   const alchemy = data.alchemyRecipes.filter((recipe) => Number(recipe.workshop_rank) <= (g.facilities.alchemy ?? 1));
   const deck = el('section', { class: 'workshop-view' });
@@ -119,16 +121,27 @@ export function workshopView(data, g, act, rng, selection) {
     const mode = selection.craftMode ?? 'special';
     const category = selection.craftCategory ?? 'weapon';
     const star = selection.craftStar ?? 'all';
-    const filtered = usableDefs.filter(def =>
-      Boolean(def.recipeId) === (mode === 'special')
+    const filtered = craftEntries.filter(({ def, recipe }) =>
+      Boolean(recipe) === (mode === 'special')
       && categoryOf(def) === category && (star === 'all' || def.star === Number(star)))
-      .sort((a, b) => a.star - b.star || a.name.localeCompare(b.name, 'ja'));
-    const selectedDef = filtered.find(def => def.id === selection.recipe) ?? filtered[0];
+      .sort((a, b) => Number(b.unlocked) - Number(a.unlocked)
+        || a.def.star - b.def.star || a.def.name.localeCompare(b.def.name, 'ja'));
+    const selected = filtered.find(({ def }) => def.id === selection.recipe) ?? filtered[0];
+    const selectedDef = selected?.def;
     selection.recipe = selectedDef?.id;
-    const recipe = data.recipes.find(r => r.id === selectedDef?.id);
-    const needs = recipe ? parseAmounts(recipe.materials).map(({ id, count }) => ({
-      id, count, name: data.materials.get(id)?.name ?? id, have: g.storage.materials[id] ?? 0,
-    })) : [];
+    const recipe = selected?.recipe;
+    const needs = !selectedDef ? [] : recipe
+      ? Object.entries(parseAmounts(recipe.materials).reduce((acc, { id, count }) => {
+        acc[id] = (acc[id] ?? 0) + count;
+        return acc;
+      }, {})).map(([id, count]) => ({ name: data.materials.get(id)?.name ?? id, count, have: g.storage.materials[id] ?? 0 }))
+      : [genericCraftNeed(data, selectedDef.star)].map(need => ({
+        name: need.text, count: need.count,
+        have: Object.entries(g.storage.materials).filter(([id]) => matchesNeed(data, id, need))
+          .reduce((n, [, count]) => n + count, 0),
+      }));
+    const preview = selectedDef ? { ...makeGear({}, selectedDef.id, { rarity: 'unique' }), crafted: true } : null;
+    const price = selectedDef ? Number(recipe?.gold ?? data.economy.get(selectedDef.star).craft_gold) : 0;
     const canMake = canCraft(data, g, selectedDef);
     render(deck, switcher,
       el('div', { class: 'workshop-filters' },
@@ -138,8 +151,8 @@ export function workshopView(data, g, act, rng, selection) {
           value => { selection.craftCategory = value; selection.recipe = null; redraw(); }, category),
         select('★', [['all', 'すべて'], ...Array.from({ length: 12 }, (_, i) => [String(i + 1), `★${i + 1}`])],
           value => { selection.craftStar = value; selection.recipe = null; redraw(); }, star)),
-      el('p', { class: 'muted small' }, `条件に合う制作候補：${filtered.length}件（施設ランクで解放）`),
-      iconCatalog(filtered.map(def => ({ id: def.id, name: def.name, rarity: 'unique', caption: `★${def.star}・ユニーク`,
+      el('p', { class: 'muted small' }, `条件に合う制作候補：${filtered.length}件（解禁済み：${filtered.filter(entry => entry.unlocked).length}件）`),
+      iconCatalog(filtered.map(({ def, requiredLevel, unlocked }) => ({ id: def.id, name: def.name, rarity: 'unique', caption: `★${def.star}・${unlocked ? 'ユニーク' : `工房Lv${requiredLevel}`}`,
         icon: () => equipmentIcon(def) ?? uiIcon('gear') })),
       selectedDef?.id, id => { selection.recipe = id; }, selectedDef ? [
         el('header', {}, equipmentIcon(selectedDef) ?? uiIcon('gear'), heading(selectedDef.name)),
@@ -150,13 +163,16 @@ export function workshopView(data, g, act, rng, selection) {
           .map(([key, value]) => describeEffect(data, key, value)).join('、')}`),
         el('p', { class: 'small muted' }, '共通効果も0〜2個付きます。数値は制作時に抽選します。'),
         el('p', { class: 'small' }, `製作品の基礎性能：×${Number(data.balance.crafting?.base_multiplier ?? 1).toFixed(2)}（武器・防具・マント）。装飾品は抽選効果で性能が決まります。`),
-        recipe ? [
-          el('p', { class: 'small' }, `制作費：${recipe.gold} G（所持：${g.gold} G）`),
-          needs.map(m => el('p', { class: 'small muted' }, `${m.name} ×${m.count}（所持：${m.have}）`)),
-        ] : el('p', { class: 'small muted' },
-          `${data.economy.get(selectedDef.star).craft_gold} G・${genericCraftNeed(data, selectedDef.star).text} ${genericCraftNeed(data, selectedDef.star).count}個`),
+        el('p', { class: `small ${selected.unlocked ? 'muted' : 'error'}` },
+          `解禁：工房Lv${selected.requiredLevel}（現在Lv${workshopLevel}）`),
+        el('p', { class: `small ${g.gold < price ? 'error' : ''}` },
+          `制作費：${price} G（所持：${g.gold} G${g.gold < price ? `／不足：${price - g.gold} G` : ''}）`),
+        needs.map(m => el('p', { class: `small ${m.have < m.count ? 'error' : 'muted'}` },
+          `${m.name} ×${m.count}（所持：${m.have}${m.have < m.count ? `／不足：${m.count - m.have}` : ''}）`)),
+        el('p', { class: 'small muted' }, '性能比較は追加効果の抽選前の値です。'),
+        equipmentDetails(data, g, selectedDef, preview),
         btn('制作する', () => act(game => craft(data, game, selectedDef, rng())), !canMake),
-      ] : [], 'この条件で作れる装備はありません。施設ランクか絞り込みを確認してください。'));
+      ] : [], 'この条件で作れる装備はありません。絞り込みを確認してください。'));
   }
 
   function bulkDismantlePanel() {

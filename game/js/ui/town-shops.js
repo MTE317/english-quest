@@ -1,7 +1,7 @@
 import { el, stars } from '../dom.js?v=skill-growth-2';
-import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, makeGear, SLOT_LABEL } from '../character.js?v=enhance-10pct-1';
-import { LOOT_FORMULAS } from '../loot.js?v=gold-enhance-cost-1';
-import { buyGear, buyItem, gearShopStock, itemShopStock, sellGear, sellPrice } from '../town.js?v=world-map1-1';
+import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=enhance-10pct-1';
+import { LOOT_FORMULAS } from '../loot.js?v=authored-rewards-1';
+import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=authored-rewards-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=seasonal-materials-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { goldText, shopView } from './shop-view.js?v=skill-growth-2';
@@ -51,7 +51,10 @@ export function itemShopView(data, game, state, act) {
       }),
     };
   });
-  return shopView(state, [{ id: 'buy', entries, categories: itemCategories, priceLabel: '単価', empty: '販売中の道具はありません。' }]);
+  return shopView(state, [
+    { id: 'buy', label: '買う', entries, categories: itemCategories, priceLabel: '単価', empty: '販売中の道具はありません。' },
+    sellingCatalog(data, game, act),
+  ]);
 }
 
 function statChanges(before, after, slot) {
@@ -70,7 +73,7 @@ function statChanges(before, after, slot) {
   });
 }
 
-function equipmentDetails(data, game, def, gear) {
+export function equipmentDetails(data, game, def, gear) {
   const slots = { weapon: ['weapon', 'offhand'], accessory: ['accessory1', 'accessory2'] }[def.slot] ?? [def.slot];
   return el('section', { class: 'shop-comparison' }, el('h3', {}, '装備条件・性能比較'),
     def.slot === 'weapon' ? el('p', { class: 'muted small' },
@@ -101,7 +104,7 @@ function gearName(def, gear) {
   return gear.enh > 0 ? `${def.name} +${gear.enh}` : def.name;
 }
 
-export function gearShopView(data, game, state, act) {
+function sellingCatalog(data, game, act) {
   const equipped = game.party.flatMap((member) => Object.values(member.equip).filter(Boolean));
   const owned = new Map();
   for (const { id } of [...game.storage.gear, ...equipped]) owned.set(id, (owned.get(id) ?? 0) + 1);
@@ -120,22 +123,6 @@ export function gearShopView(data, game, state, act) {
     };
   }
 
-  const seen = new Set();
-  const buying = gearShopStock(data, game).filter(({ def }) => {
-    if (seen.has(def.id)) return false;
-    seen.add(def.id);
-    return true;
-  }).map(({ def, price, star }) => ({
-    ...entry(def, makeGear({}, def.id), def.id, price, star),
-    notice: game.gold < price ? '所持金不足' : null,
-    actions: [{
-      title: '購入を確認', count: game.gold >= price ? 1 : 0, total: price, label: '購入する',
-      run: () => act((g) => {
-        buyGear(data, g, def.id);
-        return `${def.name}を買った（−${goldText(price)}）`;
-      }),
-    }],
-  }));
   const selling = game.storage.gear.map((gear) => {
     const def = gearDef(data, gear);
     const price = sellPrice(data, gear);
@@ -162,11 +149,9 @@ export function gearShopView(data, game, state, act) {
       })),
     };
   });
-  return shopView(state, [
-    { id: 'buy', label: '買う', entries: buying, categories: gearCategories, priceLabel: '購入価格', empty: '販売中の装備はありません。' },
-    { id: 'sell', label: '売る', entries: [...selling, ...sellingStacks],
-      categories: [...gearCategories, { id: 'materials', label: '素材' }, { id: 'items', label: '道具' }],
-      priceLabel: '売却単価', empty: '売却できる装備・素材・道具がありません。' },
-  ]);
+  return {
+    id: 'sell', label: '売る', entries: [...selling, ...sellingStacks],
+    categories: [...gearCategories, { id: 'materials', label: '素材' }, { id: 'items', label: '道具' }],
+    priceLabel: '売却単価', empty: '売却できる装備・素材・道具がありません。',
+  };
 }
-

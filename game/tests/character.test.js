@@ -20,6 +20,7 @@ const fresh = () => createNewGame(data, party);
 test('おまかせ装備は同系統なら性能の高い強化装備を選び、二刀流も組む', () => {
   const game = fresh();
   const member = game.party[0];
+  member.equip.weapon = member.equip.body = null; // 倉庫から候補を装着する比較に限定
   const sword = makeGear(game, 'sword_t2');
   const enhanced = makeGear(game, 'sword_t2', { enh: 2 });
   const body = makeGear(game, 'heavy_body_t2');
@@ -29,7 +30,7 @@ test('おまかせ装備は同系統なら性能の高い強化装備を選び�
   assert.equal(member.equip.body.uid, body.uid);
   assert.equal(member.equip.offhand.uid, sword.uid);
   assert.equal(equipRecommended(data, game, member), 0);
-  assert.equal(game.party[1].equip.weapon, null);
+  assert.equal(game.party[1].equip.weapon.id, 'sword_t1');
 });
 
 test('おまかせ装備は両手武器に替えた場合サブ武器を倉庫へ戻す', () => {
@@ -47,7 +48,7 @@ test('おまかせ装備は両手武器に替えた場合サブ武器を倉庫�
 });
 
 
-test('6人・装備8枠・Lv1・HP/MP満タン・無装備で開始する', () => {
+test('6人・装備8枠・Lv1・HP/MP満タン・初期装備4部位で開始する', () => {
   const g = fresh();
   assert.equal(g.party.length, PARTY_SIZE);
   for (const m of g.party) {
@@ -55,7 +56,7 @@ test('6人・装備8枠・Lv1・HP/MP満タン・無装備で開始する', () =
     assert.equal(SLOTS.length, 8);
     assert.equal(m.lv, 1);
     assert.equal(m.hp, computeStats(data, m).hp);
-    assert.ok(Object.values(m.equip).every(gear => gear === null), `${m.job} は無装備`);
+    assert.equal(Object.values(m.equip).filter(Boolean).length, 4, m.job);
     assert.deepEqual(m.learned, []);
     assert.equal(m.ap, data.basicJobRules.starting_ap);
   }
@@ -68,6 +69,7 @@ test('6人・装備8枠・Lv1・HP/MP満タン・無装備で開始する', () =
 test('能力値は balance.json の式どおり（戦士 Lv1：HP=B, STR=A）', () => {
   const p = readJson('balance.json').player;
   const w = fresh().party[0];
+  w.equip = Object.fromEntries(SLOTS.map(slot => [slot, null])); // 装備補正を除いた基礎能力の式
   const st = computeStats(data, w);
   const g = p.grade_points;
   assert.equal(st.hp, 70 + g.B * 30);

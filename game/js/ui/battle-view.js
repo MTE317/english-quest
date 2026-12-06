@@ -1,12 +1,11 @@
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
-import { battleEnemyArt } from './enemy-sprite.js?v=map1-boss-art-1';
-import { battleEnemyArt } from './enemy-sprite.js?v=map2-completion-1';
+import { battleEnemyArt } from './enemy-sprite.js?v=map3-expansion-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
 import { now } from '../storage.js?v=total-test-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=total-test-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits, enemyIntent, enemyCanAct } from '../battle.js?v=guild-points-1';
+import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits, enemyIntent, enemyCanAct } from '../battle.js?v=authored-rewards-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=playtest-bag-equip-1';
 import { maxHp, maxMp } from '../character.js?v=enhance-10pct-1';
 import { el, render } from '../dom.js?v=skill-growth-2';

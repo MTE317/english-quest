@@ -1,8 +1,8 @@
+import { activeRewardProfile } from './monster-rewards.js?v=authored-rewards-1';
 // 名声ポイント：クエストの代わりに、遠征での「初めて」と強敵の討伐で入る。
 // 倍率は data/balance.json の guild_points、★ごとの基本値は base_by_star。
 // 旧遠征では巻き戻し、新しい地域の遠征では名声と付与済み記録を同時に残す。
 import { monsterUnlocks, catalogMonsters } from './monster-catalog.js?v=guild-points-1';
-import { worldNode } from './world-journey.js?v=battle-five-row-1';
 import { worldNode } from './world-journey.js?v=map2-completion-1';
 
 const rules = (data) => data.balance.guild_points ?? {};
@@ -48,7 +48,7 @@ export function awardBattleGuildPoints(data, game, run, enemies) {
     const monster = data.monsters.get(enemy.monsterId);
     if (!monster) continue;
     if (enemy.bounty) {
-      lines.push(grant(data, game, run, `賞金首 ${monster.name}を討伐`, guildPointBase(data, monster.rank) * mul(data, 'bounty_kill_multiplier', 5)));
+      lines.push(grant(data, game, run, `賞金首 ${monster.name}を討伐`, activeRewardProfile(enemy)?.fame ?? guildPointBase(data, monster.rank) * mul(data, 'bounty_kill_multiplier', 5)));
     } else if (enemy.boss && node?.bossId === monster.id) {
       const first = !records.bosses.includes(monster.id);
       if (first) records.bosses.push(monster.id);

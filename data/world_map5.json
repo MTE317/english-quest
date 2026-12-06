@@ -1,0 +1,4199 @@
+{
+  "entryStone": "map_stone_5",
+  "entry": "37",
+  "nodes": [
+    {
+      "key": "37",
+      "id": "map5_transport",
+      "name": "地下搬送路",
+      "region": 5,
+      "x": 2,
+      "y": 0,
+      "battles": 4,
+      "plannedLevels": [
+        25,
+        30
+      ],
+      "plannedBossBattles": [],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "38"
+        },
+        {
+          "direction": "forward",
+          "to": "39"
+        },
+        {
+          "direction": "right",
+          "to": "40"
+        }
+      ],
+      "rank": 5,
+      "source": "obsidian_volcano",
+      "level": 25,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map5_bounty_gearwulf",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map5_trans_orx_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "37a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map5_trans_orx",
+            "map4_obsid_quarn",
+            "map5_trans_mill"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "37a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_orx"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "37a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_obsid_quarn"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "37a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_mill"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "37a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_orx",
+                  "map4_obsid_quarn"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "37a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_orx",
+                  "map5_trans_mill"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "37a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_obsid_quarn",
+                  "map5_trans_mill"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_trans_orx",
+              "map4_obsid_quarn"
+            ],
+            "strong": [
+              "map5_trans_mill"
+            ]
+          }
+        },
+        {
+          "id": "37b",
+          "battles": 2,
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "map5_trans_voltis",
+            "map5_trans_mill",
+            "map5_trans_orx"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "37b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "37b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_mill"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "37b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_orx"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "37b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_voltis",
+                  "map5_trans_mill"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "37b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_voltis",
+                  "map5_trans_orx"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "37b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_mill",
+                  "map5_trans_orx"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_trans_mill",
+              "map5_trans_orx"
+            ],
+            "strong": [
+              "map5_trans_voltis"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "38",
+      "id": "map5_abandoned_foundry",
+      "name": "廃棄された工廠",
+      "region": 5,
+      "x": 0,
+      "y": 1,
+      "battles": 4,
+      "plannedLevels": [
+        26,
+        31
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 4,
+          "level": 32
+        }
+      ],
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_15",
+          "requiresFinalBoss": true
+        },
+        {
+          "direction": "forward",
+          "to": "41"
+        }
+      ],
+      "rank": 5,
+      "source": "dragonbone_vale",
+      "level": 26,
+      "fixedBattles": {
+        "4": {
+          "id": "38-boss-4",
+          "boss": "map5_foundry_bastion",
+          "label": "地域ボス",
+          "enemies": [
+            "map5_foundry_bastion"
+          ],
+          "displayOrder": [
+            "map5_foundry_bastion"
+          ]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "38a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map5_foundry_vulk",
+            "map5_foundry_riol",
+            "map4_melt_shara"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "38a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_foundry_vulk"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "38a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_foundry_riol"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "38a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_melt_shara"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "38a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_foundry_vulk",
+                  "map5_foundry_riol"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "38a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_foundry_vulk",
+                  "map4_melt_shara"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "38a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_foundry_riol",
+                  "map4_melt_shara"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_foundry_vulk",
+              "map5_foundry_riol"
+            ],
+            "strong": [
+              "map4_melt_shara"
+            ]
+          }
+        },
+        {
+          "id": "38b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "map5_foundry_castor",
+            "map5_foundry_riol"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "38b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_foundry_castor"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "38b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_foundry_riol"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "38b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_foundry_castor",
+                  "map5_foundry_riol"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_foundry_riol"
+            ],
+            "strong": [
+              "map5_foundry_castor"
+            ]
+          }
+        }
+      ],
+      "bossId": "map5_foundry_bastion"
+    },
+    {
+      "key": "39",
+      "id": "map5_autonomous_district",
+      "name": "自律機関区",
+      "region": 5,
+      "x": 2,
+      "y": 1,
+      "battles": 5,
+      "plannedLevels": [
+        27,
+        32
+      ],
+      "plannedBossBattles": [],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "42"
+        }
+      ],
+      "rank": 5,
+      "source": "ash_road",
+      "level": 27,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map5_bounty_voldrant",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 65,
+            "1": 35
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map5_auto_veklon_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "39a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map5_auto_trixel",
+            "map5_auto_plating"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "39a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_auto_trixel"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "39a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_auto_plating"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "39a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_auto_trixel",
+                  "map5_auto_plating"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_auto_plating"
+            ],
+            "strong": [
+              "map5_auto_trixel"
+            ]
+          }
+        },
+        {
+          "id": "39b",
+          "battles": 3,
+          "floorNumbers": [
+            3,
+            4,
+            5
+          ],
+          "pool": [
+            "map5_auto_veklon",
+            "map5_auto_plating",
+            "map5_trans_voltis"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "39b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_auto_veklon"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "39b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_auto_plating"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "39b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "39b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_auto_veklon",
+                  "map5_auto_plating"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "39b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_auto_veklon",
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "39b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_auto_plating",
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_auto_plating",
+              "map5_trans_voltis"
+            ],
+            "strong": [
+              "map5_auto_veklon"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "40",
+      "id": "map5_sealed_corridor",
+      "name": "封印回廊",
+      "region": 5,
+      "x": 4,
+      "y": 1,
+      "battles": 4,
+      "plannedLevels": [
+        27,
+        33
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 4,
+          "level": 34
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "43"
+        }
+      ],
+      "rank": 5,
+      "source": "frozen_peak",
+      "level": 27,
+      "fixedBattles": {
+        "4": {
+          "id": "40-boss-4",
+          "boss": "map5_seal_gramus",
+          "label": "中ボス",
+          "enemies": [
+            "map5_seal_gramus"
+          ],
+          "displayOrder": [
+            "map5_seal_gramus"
+          ]
+        }
+      },
+      "bounties": [
+        {
+          "id": "map5_bounty_asmod",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map5_seal_velgra_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "40a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map1_castle_knight",
+            "map5_seal_velgra",
+            "map5_seal_shivra"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "40a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map1_castle_knight"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "40a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_seal_velgra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "40a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_seal_shivra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "40a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map1_castle_knight",
+                  "map5_seal_velgra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "40a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map1_castle_knight",
+                  "map5_seal_shivra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "40a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_seal_velgra",
+                  "map5_seal_shivra"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map1_castle_knight",
+              "map5_seal_shivra"
+            ],
+            "strong": [
+              "map5_seal_velgra"
+            ]
+          }
+        },
+        {
+          "id": "40b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "map5_seal_malvora",
+            "map5_seal_shivra"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "40b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_seal_malvora"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "40b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_seal_shivra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "40b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_seal_malvora",
+                  "map5_seal_shivra"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_seal_shivra"
+            ],
+            "strong": [
+              "map5_seal_malvora"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "41",
+      "id": "map5_alloy_vault",
+      "name": "合金の貯蔵庫",
+      "region": 5,
+      "x": 0,
+      "y": 2,
+      "battles": 4,
+      "plannedLevels": [
+        28,
+        33
+      ],
+      "plannedBossBattles": [],
+      "exits": [],
+      "rank": 5,
+      "source": "dragonbone_vale",
+      "level": 28,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map5_bounty_gearwulf",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map5_trans_orx_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "41a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map4_melt_volk",
+            "map5_alloy_bruk"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "41a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_melt_volk"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "41a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_alloy_bruk"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "41a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_melt_volk",
+                  "map5_alloy_bruk"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_alloy_bruk"
+            ],
+            "strong": [
+              "map4_melt_volk"
+            ]
+          }
+        },
+        {
+          "id": "41b",
+          "battles": 2,
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "map5_alloy_jargo",
+            "map5_alloy_bruk",
+            "map4_melt_volk"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "41b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_alloy_jargo"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "41b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_alloy_bruk"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "41b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_melt_volk"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "41b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_alloy_jargo",
+                  "map5_alloy_bruk"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "41b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_alloy_jargo",
+                  "map4_melt_volk"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "41b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_alloy_bruk",
+                  "map4_melt_volk"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_alloy_bruk",
+              "map4_melt_volk"
+            ],
+            "strong": [
+              "map5_alloy_jargo"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "42",
+      "id": "map5_central_elevator",
+      "name": "中枢昇降塔",
+      "region": 5,
+      "x": 2,
+      "y": 2,
+      "battles": 4,
+      "plannedLevels": [
+        30,
+        35
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 4,
+          "level": 37
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "44"
+        }
+      ],
+      "rank": 6,
+      "source": "storm_lighthouse",
+      "level": 30,
+      "fixedBattles": {
+        "4": {
+          "id": "42-boss-4",
+          "boss": "map5_tower_arkon",
+          "label": "地域ボス",
+          "enemies": [
+            "map5_tower_arkon"
+          ],
+          "displayOrder": [
+            "map5_tower_arkon"
+          ]
+        }
+      },
+      "bounties": [
+        {
+          "id": "map5_bounty_voldrant",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 65,
+            "1": 35
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map5_auto_veklon_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "42a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map5_trans_voltis",
+            "map5_tower_taldor"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "42a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "42a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_tower_taldor"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "42a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_voltis",
+                  "map5_tower_taldor"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_trans_voltis"
+            ],
+            "strong": [
+              "map5_tower_taldor"
+            ]
+          }
+        },
+        {
+          "id": "42b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "map5_tower_volkrax",
+            "map5_trans_voltis"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "42b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_tower_volkrax"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "42b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "42b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_tower_volkrax",
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_trans_voltis"
+            ],
+            "strong": [
+              "map5_tower_volkrax"
+            ]
+          }
+        }
+      ],
+      "bossId": "map5_tower_arkon"
+    },
+    {
+      "key": "43",
+      "id": "map5_corrosion_lab",
+      "name": "侵蝕実験棟",
+      "region": 5,
+      "x": 4,
+      "y": 2,
+      "battles": 5,
+      "plannedLevels": [
+        30,
+        36
+      ],
+      "plannedBossBattles": [],
+      "exits": [
+        {
+          "direction": "right",
+          "to": "45"
+        }
+      ],
+      "rank": 6,
+      "source": "sand_tomb",
+      "level": 30,
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map5_bounty_asmod",
+          "floors": [
+            3,
+            5
+          ],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map5_seal_velgra_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "43a",
+          "battles": 3,
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "pool": [
+            "map5_seal_shivra",
+            "map5_lab_frith",
+            "map5_lab_noedra"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "43a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_seal_shivra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "43a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_lab_frith"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "43a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_lab_noedra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "43a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_seal_shivra",
+                  "map5_lab_frith"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "43a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_seal_shivra",
+                  "map5_lab_noedra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "43a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_lab_frith",
+                  "map5_lab_noedra"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_seal_shivra",
+              "map5_lab_frith"
+            ],
+            "strong": [
+              "map5_lab_noedra"
+            ]
+          }
+        },
+        {
+          "id": "43b",
+          "battles": 2,
+          "floorNumbers": [
+            4,
+            5
+          ],
+          "pool": [
+            "map5_lab_zemorg",
+            "map5_lab_noedra",
+            "map5_seal_shivra"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "43b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_lab_zemorg"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "43b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_lab_noedra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "43b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_seal_shivra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "43b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_lab_zemorg",
+                  "map5_lab_noedra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "43b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_lab_zemorg",
+                  "map5_seal_shivra"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "43b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_lab_noedra",
+                  "map5_seal_shivra"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_lab_noedra",
+              "map5_seal_shivra"
+            ],
+            "strong": [
+              "map5_lab_zemorg"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "key": "44",
+      "id": "map5_ancient_city_heart",
+      "name": "古代都市の心臓",
+      "region": 5,
+      "x": 2,
+      "y": 3,
+      "battles": 7,
+      "plannedLevels": [
+        33,
+        38
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 3,
+          "level": 36
+        },
+        {
+          "floor": 7,
+          "level": 40
+        }
+      ],
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_16",
+          "requiresFinalBoss": true
+        }
+      ],
+      "rank": 6,
+      "source": "storm_lighthouse",
+      "level": 33,
+      "fixedBattles": {
+        "3": {
+          "id": "44-boss-3",
+          "boss": "map5_core_vertig",
+          "label": "中ボス",
+          "enemies": [
+            "map5_core_vertig"
+          ],
+          "displayOrder": [
+            "map5_core_vertig"
+          ]
+        },
+        "7": {
+          "id": "44-boss-7",
+          "boss": "map5_core_lumegis",
+          "label": "地域ボス",
+          "enemies": [
+            "map5_core_lumegis"
+          ],
+          "displayOrder": [
+            "map5_core_lumegis"
+          ]
+        }
+      },
+      "bounties": [],
+      "sections": [
+        {
+          "id": "44a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map5_alloy_jargo",
+            "map5_core_naxel"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "44a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_alloy_jargo"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "44a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_core_naxel"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "44a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_alloy_jargo",
+                  "map5_core_naxel"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_alloy_jargo"
+            ],
+            "strong": [
+              "map5_core_naxel"
+            ]
+          }
+        },
+        {
+          "id": "44b",
+          "battles": 3,
+          "floorNumbers": [
+            4,
+            5,
+            6
+          ],
+          "pool": [
+            "map5_core_vohld",
+            "map5_core_zenith",
+            "map5_alloy_jargo"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "44b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_core_vohld"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "44b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_core_zenith"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "44b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_alloy_jargo"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "44b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_core_vohld",
+                  "map5_core_zenith"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "44b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_core_vohld",
+                  "map5_alloy_jargo"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "44b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_core_zenith",
+                  "map5_alloy_jargo"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_core_vohld",
+              "map5_alloy_jargo"
+            ],
+            "strong": [
+              "map5_core_zenith"
+            ]
+          }
+        }
+      ],
+      "bossId": "map5_core_lumegis"
+    },
+    {
+      "key": "45",
+      "id": "map5_sector_zero",
+      "name": "零号封印区",
+      "region": 5,
+      "x": 5,
+      "y": 3,
+      "battles": 10,
+      "plannedLevels": [
+        40,
+        45
+      ],
+      "plannedBossBattles": [
+        {
+          "floor": 5,
+          "level": 44
+        },
+        {
+          "floor": 10,
+          "level": 48
+        }
+      ],
+      "exits": [],
+      "rank": 7,
+      "source": "drowned_city",
+      "level": 40,
+      "fixedBattles": {
+        "5": {
+          "id": "45-boss-5",
+          "boss": "map5_null_orthez",
+          "label": "中ボス",
+          "enemies": [
+            "map5_null_orthez"
+          ],
+          "displayOrder": [
+            "map5_null_orthez"
+          ]
+        },
+        "10": {
+          "id": "45-boss-10",
+          "boss": "map5_null_azravel",
+          "label": "任意ボス",
+          "enemies": [
+            "map5_null_azravel"
+          ],
+          "displayOrder": [
+            "map5_null_azravel"
+          ]
+        }
+      },
+      "bounties": [
+        {
+          "id": "map5_bounty_nullox",
+          "floors": [
+            8,
+            9
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardStar": 7,
+          "rewardGold": 36000,
+          "material": "map5_null_eyris_mat"
+        }
+      ],
+      "sections": [
+        {
+          "id": "45a",
+          "battles": 4,
+          "floorNumbers": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "pool": [
+            "map5_null_rheza",
+            "map5_null_eyris",
+            "map4_future_berio"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "45a-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_null_rheza"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "45a-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_null_eyris"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "45a-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_future_berio"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "45a-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_null_rheza",
+                  "map5_null_eyris"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "45a-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_null_rheza",
+                  "map4_future_berio"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "45a-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_null_eyris",
+                  "map4_future_berio"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map5_null_rheza",
+              "map5_null_eyris"
+            ],
+            "strong": [
+              "map4_future_berio"
+            ]
+          }
+        },
+        {
+          "id": "45b",
+          "battles": 4,
+          "floorNumbers": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "pool": [
+            "map5_null_lyssa",
+            "map5_null_zenrak",
+            "map4_future_berio",
+            "map5_null_eyris"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 68,
+              "2": 32
+            },
+            "patterns": [
+              {
+                "id": "45b-1A",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_null_lyssa"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "45b-1B",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_null_zenrak"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "45b-1C",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map4_future_berio"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "45b-1D",
+                "count": 1,
+                "weight": 1,
+                "enemies": [
+                  "map5_null_eyris"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "45b-2A",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_null_lyssa",
+                  "map4_future_berio"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "45b-2B",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_null_lyssa",
+                  "map5_null_eyris"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "45b-2C",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_null_zenrak",
+                  "map4_future_berio"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "45b-2D",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map5_null_zenrak",
+                  "map5_null_eyris"
+                ],
+                "seasonal_variants": {}
+              },
+              {
+                "id": "45b-2E",
+                "count": 2,
+                "weight": 1,
+                "enemies": [
+                  "map4_future_berio",
+                  "map5_null_eyris"
+                ],
+                "seasonal_variants": {}
+              }
+            ],
+            "lowSupport": [
+              "map4_future_berio",
+              "map5_null_eyris"
+            ],
+            "strong": [
+              "map5_null_lyssa",
+              "map5_null_zenrak"
+            ]
+          }
+        }
+      ],
+      "bossId": "map5_null_azravel"
+    }
+  ],
+  "stones": [
+    {
+      "id": "map_stone_15",
+      "name": "ワールドストーン15",
+      "entries": [],
+      "region": 15,
+      "x": 0,
+      "y": 3
+    },
+    {
+      "id": "map_stone_16",
+      "name": "ワールドストーン16",
+      "entries": [],
+      "region": 16,
+      "x": 2,
+      "y": 4
+    }
+  ],
+  "bosses": {
+    "map5_foundry_bastion": {
+      "monster": {
+        "id": "map5_foundry_bastion",
+        "name": "炉心機バスティオン",
+        "icon": "⚙️",
+        "dungeon_rank": 5,
+        "types": "machine|amorphous",
+        "weak": "water",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "fire|pierce",
+        "base_exp": 560,
+        "base_ap": 52
+      },
+      "stats": {
+        "monster_id": "map5_foundry_bastion",
+        "review": "map5-first-pass",
+        "level": 32,
+        "hp": 3060,
+        "mp": 29,
+        "str": 340,
+        "mag": 351,
+        "def": 76,
+        "res": 58,
+        "spd": 48
+      },
+      "skills": {
+        "level": 32,
+        "role": "ボス・machine",
+        "skills": [
+          {
+            "id": "map5_foundry_bastion_0",
+            "name": "炉心の臂鎚",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_foundry_bastion_1",
+            "name": "吹き返す鋳火",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "fire"
+          },
+          {
+            "id": "map5_foundry_bastion_2",
+            "name": "工廠の赤熱",
+            "kind": "attack",
+            "magic": true,
+            "mp": 5,
+            "weight": 25,
+            "cooldown": 0,
+            "power": 0.56,
+            "element": "fire",
+            "sweep": true,
+            "maxUses": 1
+          }
+        ]
+      }
+    },
+    "map5_seal_gramus": {
+      "monster": {
+        "id": "map5_seal_gramus",
+        "name": "封門のグラムス",
+        "icon": "👹",
+        "dungeon_rank": 5,
+        "types": "demon|undead",
+        "weak": "light",
+        "attack_element": "slash",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "dark",
+        "base_exp": 210,
+        "base_ap": 30
+      },
+      "stats": {
+        "monster_id": "map5_seal_gramus",
+        "review": "map5-first-pass",
+        "level": 34,
+        "hp": 3000,
+        "mp": 30,
+        "str": 351,
+        "mag": 327,
+        "def": 67,
+        "res": 73,
+        "spd": 52
+      },
+      "skills": {
+        "level": 34,
+        "role": "ボス・demon",
+        "skills": [
+          {
+            "id": "map5_seal_gramus_0",
+            "name": "封門の大刃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_seal_gramus_1",
+            "name": "封門重呪",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.17,
+            "element": "dark",
+            "status": "fear",
+            "statusRate": 0.2
+          },
+          {
+            "id": "map5_seal_gramus_2",
+            "name": "封印壁",
+            "kind": "buff",
+            "magic": false,
+            "mp": 3,
+            "weight": 22,
+            "cooldown": 2,
+            "stat": "res",
+            "rate": 0.21
+          }
+        ]
+      }
+    },
+    "map5_tower_arkon": {
+      "monster": {
+        "id": "map5_tower_arkon",
+        "name": "昇降機アーコン",
+        "icon": "🤖",
+        "dungeon_rank": 6,
+        "types": "machine|golem",
+        "weak": "earth",
+        "attack_element": "thunder",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "thunder|slash",
+        "base_exp": 710,
+        "base_ap": 65
+      },
+      "stats": {
+        "monster_id": "map5_tower_arkon",
+        "review": "map5-first-pass",
+        "level": 37,
+        "hp": 3730,
+        "mp": 34,
+        "str": 399,
+        "mag": 407,
+        "def": 84,
+        "res": 67,
+        "spd": 55
+      },
+      "skills": {
+        "level": 37,
+        "role": "ボス・machine",
+        "skills": [
+          {
+            "id": "map5_tower_arkon_0",
+            "name": "昇降塔の押槍",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_tower_arkon_1",
+            "name": "雷圧の下降線",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "thunder"
+          },
+          {
+            "id": "map5_tower_arkon_2",
+            "name": "昇降塔を覆う帯電",
+            "kind": "attack",
+            "magic": true,
+            "mp": 5,
+            "weight": 25,
+            "cooldown": 0,
+            "power": 0.59,
+            "element": "thunder",
+            "sweep": true,
+            "maxUses": 1
+          }
+        ]
+      }
+    },
+    "map5_core_vertig": {
+      "monster": {
+        "id": "map5_core_vertig",
+        "name": "城核のヴェルティグ",
+        "icon": "⚙️",
+        "dungeon_rank": 6,
+        "types": "machine",
+        "weak": "blunt",
+        "attack_element": "pierce",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "pierce",
+        "base_exp": 230,
+        "base_ap": 34
+      },
+      "stats": {
+        "monster_id": "map5_core_vertig",
+        "review": "map5-first-pass",
+        "level": 36,
+        "hp": 3160,
+        "mp": 30,
+        "str": 376,
+        "mag": 353,
+        "def": 87,
+        "res": 61,
+        "spd": 48
+      },
+      "skills": {
+        "level": 36,
+        "role": "ボス・machine",
+        "skills": [
+          {
+            "id": "map5_core_vertig_0",
+            "name": "城核の穿針",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_core_vertig_1",
+            "name": "外装の断線",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.15,
+            "element": "thunder"
+          },
+          {
+            "id": "map5_core_vertig_2",
+            "name": "機核隔壁",
+            "kind": "buff",
+            "magic": false,
+            "mp": 3,
+            "weight": 22,
+            "cooldown": 2,
+            "stat": "def",
+            "rate": 0.21
+          }
+        ]
+      }
+    },
+    "map5_core_lumegis": {
+      "monster": {
+        "id": "map5_core_lumegis",
+        "name": "都心核ルメギス",
+        "icon": "⚡",
+        "dungeon_rank": 6,
+        "types": "machine|aberration",
+        "weak": "thunder",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "dark|earth",
+        "base_exp": 830,
+        "base_ap": 72
+      },
+      "stats": {
+        "monster_id": "map5_core_lumegis",
+        "review": "map5-first-pass",
+        "level": 40,
+        "hp": 4400,
+        "mp": 38,
+        "str": 420,
+        "mag": 460,
+        "def": 83,
+        "res": 84,
+        "spd": 59
+      },
+      "skills": {
+        "level": 40,
+        "role": "ボス・machine",
+        "skills": [
+          {
+            "id": "map5_core_lumegis_0",
+            "name": "都心核の開放",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_core_lumegis_1",
+            "name": "駆動域の深雷",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.19,
+            "element": "thunder",
+            "status": "paralysis",
+            "statusRate": 0.2
+          },
+          {
+            "id": "map5_core_lumegis_2",
+            "name": "都市回路の暗転",
+            "kind": "attack",
+            "magic": true,
+            "mp": 5,
+            "weight": 25,
+            "cooldown": 0,
+            "power": 0.61,
+            "element": "dark",
+            "sweep": true,
+            "maxUses": 1
+          }
+        ]
+      }
+    },
+    "map5_null_orthez": {
+      "monster": {
+        "id": "map5_null_orthez",
+        "name": "封骸オルテス",
+        "icon": "💀",
+        "dungeon_rank": 7,
+        "types": "aberration|undead",
+        "weak": "ice",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "dark",
+        "base_exp": 265,
+        "base_ap": 42
+      },
+      "stats": {
+        "monster_id": "map5_null_orthez",
+        "review": "map5-first-pass",
+        "level": 44,
+        "hp": 3890,
+        "mp": 33,
+        "str": 431,
+        "mag": 443,
+        "def": 83,
+        "res": 93,
+        "spd": 53
+      },
+      "skills": {
+        "level": 44,
+        "role": "ボス・aberration",
+        "skills": [
+          {
+            "id": "map5_null_orthez_0",
+            "name": "封骸の黒腕",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_null_orthez_1",
+            "name": "解けない縛り",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "dark",
+            "status": "bind",
+            "statusRate": 0.2
+          },
+          {
+            "id": "map5_null_orthez_2",
+            "name": "異形の封殻",
+            "kind": "buff",
+            "magic": false,
+            "mp": 3,
+            "weight": 22,
+            "cooldown": 2,
+            "stat": "def",
+            "rate": 0.21
+          }
+        ]
+      }
+    },
+    "map5_null_azravel": {
+      "monster": {
+        "id": "map5_null_azravel",
+        "name": "零号アズラヴェル",
+        "icon": "👹",
+        "dungeon_rank": 7,
+        "types": "aberration|demon",
+        "weak": "slash",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "1",
+        "role": "boss",
+        "resist": "dark|thunder",
+        "base_exp": 1030,
+        "base_ap": 90
+      },
+      "stats": {
+        "monster_id": "map5_null_azravel",
+        "review": "map5-first-pass",
+        "level": 48,
+        "hp": 5440,
+        "mp": 43,
+        "str": 509,
+        "mag": 544,
+        "def": 96,
+        "res": 113,
+        "spd": 62
+      },
+      "skills": {
+        "level": 48,
+        "role": "ボス・aberration",
+        "skills": [
+          {
+            "id": "map5_null_azravel_0",
+            "name": "零号の鉤刃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_null_azravel_1",
+            "name": "封竜をほどく声",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.22,
+            "element": "none",
+            "status": "seal",
+            "statusRate": 0.2
+          },
+          {
+            "id": "map5_null_azravel_2",
+            "name": "零界を満たす闇",
+            "kind": "attack",
+            "magic": true,
+            "mp": 5,
+            "weight": 25,
+            "cooldown": 0,
+            "power": 0.62,
+            "element": "dark",
+            "sweep": true,
+            "maxUses": 1
+          }
+        ]
+      }
+    }
+  },
+  "normalMonsters": {
+    "map5_trans_orx": {
+      "monster": {
+        "id": "map5_trans_orx",
+        "name": "オルクス",
+        "icon": "🤖",
+        "dungeon_rank": 5,
+        "types": "machine",
+        "weak": "thunder|blunt",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_trans_orx_mat",
+        "base_exp": 93,
+        "base_ap": 22
+      },
+      "stats": {
+        "monster_id": "map5_trans_orx",
+        "review": "map5-first-pass",
+        "level": 25,
+        "hp": 1800,
+        "mp": 21,
+        "str": 248,
+        "mag": 215,
+        "def": 63,
+        "res": 51,
+        "spd": 51
+      },
+      "skills": {
+        "level": 25,
+        "role": "通常敵・machine",
+        "skills": [
+          {
+            "id": "map5_trans_orx_0",
+            "name": "搬送アーム",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_trans_orx_1",
+            "name": "積載ハンマー",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "blunt"
+          }
+        ]
+      }
+    },
+    "map5_trans_mill": {
+      "monster": {
+        "id": "map5_trans_mill",
+        "name": "ミルガ",
+        "icon": "🗿",
+        "dungeon_rank": 5,
+        "types": "golem",
+        "weak": "thunder|blunt",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_trans_mill_mat",
+        "base_exp": 100,
+        "base_ap": 25
+      },
+      "stats": {
+        "monster_id": "map5_trans_mill",
+        "review": "map5-first-pass",
+        "level": 27,
+        "hp": 2050,
+        "mp": 22,
+        "str": 272,
+        "mag": 193,
+        "def": 78,
+        "res": 51,
+        "spd": 39
+      },
+      "skills": {
+        "level": 27,
+        "role": "通常敵・golem",
+        "skills": [
+          {
+            "id": "map5_trans_mill_0",
+            "name": "軌条叩き",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_trans_mill_1",
+            "name": "転がり止め",
+            "kind": "buff",
+            "magic": false,
+            "mp": 3,
+            "weight": 22,
+            "cooldown": 2,
+            "stat": "def",
+            "rate": 0.21
+          }
+        ]
+      }
+    },
+    "map5_trans_voltis": {
+      "monster": {
+        "id": "map5_trans_voltis",
+        "name": "ヴォルティス",
+        "icon": "⚙️",
+        "dungeon_rank": 5,
+        "types": "machine",
+        "weak": "earth|thunder",
+        "attack_element": "thunder",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_trans_voltis_mat",
+        "base_exp": 111,
+        "base_ap": 27
+      },
+      "stats": {
+        "monster_id": "map5_trans_voltis",
+        "review": "map5-first-pass",
+        "level": 30,
+        "hp": 2120,
+        "mp": 24,
+        "str": 277,
+        "mag": 300,
+        "def": 65,
+        "res": 55,
+        "spd": 66
+      },
+      "skills": {
+        "level": 30,
+        "role": "通常敵・machine",
+        "skills": [
+          {
+            "id": "map5_trans_voltis_0",
+            "name": "運搬器の突き",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_trans_voltis_1",
+            "name": "蓄電弾",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "thunder"
+          }
+        ]
+      }
+    },
+    "map5_foundry_vulk": {
+      "monster": {
+        "id": "map5_foundry_vulk",
+        "name": "ヴルク",
+        "icon": "🤖",
+        "dungeon_rank": 5,
+        "types": "machine",
+        "weak": "water|thunder",
+        "attack_element": "fire",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_foundry_vulk_mat",
+        "base_exp": 97,
+        "base_ap": 22
+      },
+      "stats": {
+        "monster_id": "map5_foundry_vulk",
+        "review": "map5-first-pass",
+        "level": 26,
+        "hp": 1855,
+        "mp": 21,
+        "str": 259,
+        "mag": 251,
+        "def": 62,
+        "res": 54,
+        "spd": 50
+      },
+      "skills": {
+        "level": 26,
+        "role": "通常敵・machine",
+        "skills": [
+          {
+            "id": "map5_foundry_vulk_0",
+            "name": "加熱器の爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_foundry_vulk_1",
+            "name": "溶接火弾",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    "map5_foundry_riol": {
+      "monster": {
+        "id": "map5_foundry_riol",
+        "name": "リオール",
+        "icon": "🫧",
+        "dungeon_rank": 5,
+        "types": "amorphous",
+        "weak": "water|thunder",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_foundry_riol_mat",
+        "base_exp": 102,
+        "base_ap": 25
+      },
+      "stats": {
+        "monster_id": "map5_foundry_riol",
+        "review": "map5-first-pass",
+        "level": 28,
+        "hp": 1785,
+        "mp": 23,
+        "str": 231,
+        "mag": 262,
+        "def": 46,
+        "res": 58,
+        "spd": 48
+      },
+      "skills": {
+        "level": 28,
+        "role": "通常敵・amorphous",
+        "skills": [
+          {
+            "id": "map5_foundry_riol_0",
+            "name": "凝金の体当たり",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_foundry_riol_1",
+            "name": "熱泥噴出",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.13,
+            "element": "fire"
+          }
+        ]
+      }
+    },
+    "map5_foundry_castor": {
+      "monster": {
+        "id": "map5_foundry_castor",
+        "name": "カストル",
+        "icon": "⚙️",
+        "dungeon_rank": 5,
+        "types": "machine",
+        "weak": "water|thunder",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_foundry_castor_mat",
+        "base_exp": 116,
+        "base_ap": 28
+      },
+      "stats": {
+        "monster_id": "map5_foundry_castor",
+        "review": "map5-first-pass",
+        "level": 31,
+        "hp": 2450,
+        "mp": 24,
+        "str": 315,
+        "mag": 269,
+        "def": 85,
+        "res": 54,
+        "spd": 39
+      },
+      "skills": {
+        "level": 31,
+        "role": "通常敵・machine",
+        "skills": [
+          {
+            "id": "map5_foundry_castor_0",
+            "name": "母型プレス",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_foundry_castor_1",
+            "name": "鍛型の圧搾",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.17,
+            "element": "blunt"
+          }
+        ]
+      }
+    },
+    "map5_auto_trixel": {
+      "monster": {
+        "id": "map5_auto_trixel",
+        "name": "トリクセル",
+        "icon": "⚡",
+        "dungeon_rank": 5,
+        "types": "machine",
+        "weak": "earth|blunt",
+        "attack_element": "pierce",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_auto_trixel_mat",
+        "base_exp": 101,
+        "base_ap": 25
+      },
+      "stats": {
+        "monster_id": "map5_auto_trixel",
+        "review": "map5-first-pass",
+        "level": 27,
+        "hp": 1960,
+        "mp": 22,
+        "str": 253,
+        "mag": 272,
+        "def": 61,
+        "res": 57,
+        "spd": 67
+      },
+      "skills": {
+        "level": 27,
+        "role": "通常敵・machine",
+        "skills": [
+          {
+            "id": "map5_auto_trixel_0",
+            "name": "差刃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_auto_trixel_1",
+            "name": "自律の雷信号",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "thunder",
+            "status": "paralysis",
+            "statusRate": 0.14
+          }
+        ]
+      }
+    },
+    "map5_auto_plating": {
+      "monster": {
+        "id": "map5_auto_plating",
+        "name": "プラティン",
+        "icon": "🗿",
+        "dungeon_rank": 5,
+        "types": "golem",
+        "weak": "earth|blunt",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_auto_plating_mat",
+        "base_exp": 106,
+        "base_ap": 25
+      },
+      "stats": {
+        "monster_id": "map5_auto_plating",
+        "review": "map5-first-pass",
+        "level": 29,
+        "hp": 2170,
+        "mp": 23,
+        "str": 293,
+        "mag": 212,
+        "def": 83,
+        "res": 53,
+        "spd": 41
+      },
+      "skills": {
+        "level": 29,
+        "role": "通常敵・golem",
+        "skills": [
+          {
+            "id": "map5_auto_plating_0",
+            "name": "合板の拳",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_auto_plating_1",
+            "name": "鋼板打ち",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "blunt"
+          }
+        ]
+      }
+    },
+    "map5_auto_veklon": {
+      "monster": {
+        "id": "map5_auto_veklon",
+        "name": "ヴェクロン",
+        "icon": "⚙️",
+        "dungeon_rank": 5,
+        "types": "machine",
+        "weak": "earth|thunder|blunt",
+        "attack_element": "thunder",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_auto_veklon_mat",
+        "base_exp": 117,
+        "base_ap": 30
+      },
+      "stats": {
+        "monster_id": "map5_auto_veklon",
+        "review": "map5-first-pass",
+        "level": 32,
+        "hp": 2400,
+        "mp": 25,
+        "str": 310,
+        "mag": 319,
+        "def": 73,
+        "res": 62,
+        "spd": 59
+      },
+      "skills": {
+        "level": 32,
+        "role": "通常敵・machine",
+        "skills": [
+          {
+            "id": "map5_auto_veklon_0",
+            "name": "整流槍",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_auto_veklon_1",
+            "name": "誘導雷針",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.16,
+            "element": "thunder"
+          }
+        ]
+      }
+    },
+    "map5_seal_velgra": {
+      "monster": {
+        "id": "map5_seal_velgra",
+        "name": "ヴェルグラ",
+        "icon": "👹",
+        "dungeon_rank": 5,
+        "types": "demon",
+        "weak": "light|blunt",
+        "attack_element": "slash",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_seal_velgra_mat",
+        "base_exp": 105,
+        "base_ap": 25
+      },
+      "stats": {
+        "monster_id": "map5_seal_velgra",
+        "review": "map5-first-pass",
+        "level": 28,
+        "hp": 1910,
+        "mp": 23,
+        "str": 270,
+        "mag": 257,
+        "def": 57,
+        "res": 60,
+        "spd": 55
+      },
+      "skills": {
+        "level": 28,
+        "role": "通常敵・demon",
+        "skills": [
+          {
+            "id": "map5_seal_velgra_0",
+            "name": "封路剣",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_seal_velgra_1",
+            "name": "封路の叫び",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "dark",
+            "status": "fear",
+            "statusRate": 0.14
+          }
+        ]
+      }
+    },
+    "map5_seal_shivra": {
+      "monster": {
+        "id": "map5_seal_shivra",
+        "name": "シヴラ",
+        "icon": "🪼",
+        "dungeon_rank": 5,
+        "types": "aberration",
+        "weak": "light|blunt",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_seal_shivra_mat",
+        "base_exp": 111,
+        "base_ap": 27
+      },
+      "stats": {
+        "monster_id": "map5_seal_shivra",
+        "review": "map5-first-pass",
+        "level": 30,
+        "hp": 2030,
+        "mp": 24,
+        "str": 249,
+        "mag": 307,
+        "def": 52,
+        "res": 67,
+        "spd": 64
+      },
+      "skills": {
+        "level": 30,
+        "role": "通常敵・aberration",
+        "skills": [
+          {
+            "id": "map5_seal_shivra_0",
+            "name": "黒殻の触手",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_seal_shivra_1",
+            "name": "闇膜弾",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "dark"
+          }
+        ]
+      }
+    },
+    "map5_seal_malvora": {
+      "monster": {
+        "id": "map5_seal_malvora",
+        "name": "マルヴォラ",
+        "icon": "👹",
+        "dungeon_rank": 5,
+        "types": "demon",
+        "weak": "light|blunt",
+        "attack_element": "slash",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_seal_malvora_mat",
+        "base_exp": 122,
+        "base_ap": 30
+      },
+      "stats": {
+        "monster_id": "map5_seal_malvora",
+        "review": "map5-first-pass",
+        "level": 33,
+        "hp": 2450,
+        "mp": 25,
+        "str": 323,
+        "mag": 313,
+        "def": 62,
+        "res": 67,
+        "spd": 58
+      },
+      "skills": {
+        "level": 33,
+        "role": "通常敵・demon",
+        "skills": [
+          {
+            "id": "map5_seal_malvora_0",
+            "name": "封印鎌",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_seal_malvora_1",
+            "name": "黒牙波",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.17,
+            "element": "dark"
+          }
+        ]
+      }
+    },
+    "map5_alloy_bruk": {
+      "monster": {
+        "id": "map5_alloy_bruk",
+        "name": "ブルク",
+        "icon": "🛠️",
+        "dungeon_rank": 5,
+        "types": "humanoid",
+        "weak": "light|slash",
+        "attack_element": "pierce",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_alloy_bruk_mat",
+        "base_exp": 112,
+        "base_ap": 27
+      },
+      "stats": {
+        "monster_id": "map5_alloy_bruk",
+        "review": "map5-first-pass",
+        "level": 30,
+        "hp": 1960,
+        "mp": 24,
+        "str": 281,
+        "mag": 220,
+        "def": 63,
+        "res": 55,
+        "spd": 62
+      },
+      "skills": {
+        "level": 30,
+        "role": "通常敵・humanoid",
+        "skills": [
+          {
+            "id": "map5_alloy_bruk_0",
+            "name": "仮面のすくい槍",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_alloy_bruk_1",
+            "name": "さび槍",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "pierce"
+          }
+        ]
+      }
+    },
+    "map5_alloy_jargo": {
+      "monster": {
+        "id": "map5_alloy_jargo",
+        "name": "ジャルゴ",
+        "icon": "⚙️",
+        "dungeon_rank": 5,
+        "types": "machine",
+        "weak": "thunder|blunt",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_alloy_jargo_mat",
+        "base_exp": 121,
+        "base_ap": 30
+      },
+      "stats": {
+        "monster_id": "map5_alloy_jargo",
+        "review": "map5-first-pass",
+        "level": 33,
+        "hp": 2500,
+        "mp": 25,
+        "str": 327,
+        "mag": 253,
+        "def": 83,
+        "res": 56,
+        "spd": 40
+      },
+      "skills": {
+        "level": 33,
+        "role": "通常敵・machine",
+        "skills": [
+          {
+            "id": "map5_alloy_jargo_0",
+            "name": "合金拳",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_alloy_jargo_1",
+            "name": "積層の一押し",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.19,
+            "element": "blunt"
+          }
+        ]
+      }
+    },
+    "map5_tower_taldor": {
+      "monster": {
+        "id": "map5_tower_taldor",
+        "name": "タルドール",
+        "icon": "🗿",
+        "dungeon_rank": 6,
+        "types": "golem",
+        "weak": "earth|blunt",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_tower_taldor_mat",
+        "base_exp": 120,
+        "base_ap": 30
+      },
+      "stats": {
+        "monster_id": "map5_tower_taldor",
+        "review": "map5-first-pass",
+        "level": 32,
+        "hp": 2490,
+        "mp": 25,
+        "str": 316,
+        "mag": 231,
+        "def": 84,
+        "res": 57,
+        "spd": 45
+      },
+      "skills": {
+        "level": 32,
+        "role": "通常敵・golem",
+        "skills": [
+          {
+            "id": "map5_tower_taldor_0",
+            "name": "昇降柱の打撃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_tower_taldor_1",
+            "name": "基柱砕き",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "earth"
+          }
+        ]
+      }
+    },
+    "map5_tower_volkrax": {
+      "monster": {
+        "id": "map5_tower_volkrax",
+        "name": "ヴォルクラクス",
+        "icon": "🤖",
+        "dungeon_rank": 6,
+        "types": "machine",
+        "weak": "earth|thunder",
+        "attack_element": "thunder",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_tower_volkrax_mat",
+        "base_exp": 131,
+        "base_ap": 32
+      },
+      "stats": {
+        "monster_id": "map5_tower_volkrax",
+        "review": "map5-first-pass",
+        "level": 35,
+        "hp": 2570,
+        "mp": 26,
+        "str": 329,
+        "mag": 356,
+        "def": 73,
+        "res": 61,
+        "spd": 62
+      },
+      "skills": {
+        "level": 35,
+        "role": "通常敵・machine",
+        "skills": [
+          {
+            "id": "map5_tower_volkrax_0",
+            "name": "昇降針",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_tower_volkrax_1",
+            "name": "雷圧段",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.19,
+            "element": "thunder"
+          }
+        ]
+      }
+    },
+    "map5_lab_frith": {
+      "monster": {
+        "id": "map5_lab_frith",
+        "name": "フリス",
+        "icon": "👻",
+        "dungeon_rank": 6,
+        "types": "ghost",
+        "weak": "light|wind",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_lab_frith_mat",
+        "base_exp": 116,
+        "base_ap": 28
+      },
+      "stats": {
+        "monster_id": "map5_lab_frith",
+        "review": "map5-first-pass",
+        "level": 31,
+        "hp": 2070,
+        "mp": 24,
+        "str": 240,
+        "mag": 315,
+        "def": 53,
+        "res": 70,
+        "spd": 66
+      },
+      "skills": {
+        "level": 31,
+        "role": "通常敵・ghost",
+        "skills": [
+          {
+            "id": "map5_lab_frith_0",
+            "name": "見えない爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_lab_frith_1",
+            "name": "実験の黒煙",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "dark",
+            "status": "silence",
+            "statusRate": 0.16
+          }
+        ]
+      }
+    },
+    "map5_lab_noedra": {
+      "monster": {
+        "id": "map5_lab_noedra",
+        "name": "ノエドラ",
+        "icon": "🪼",
+        "dungeon_rank": 6,
+        "types": "aberration",
+        "weak": "light|wind",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_lab_noedra_mat",
+        "base_exp": 123,
+        "base_ap": 30
+      },
+      "stats": {
+        "monster_id": "map5_lab_noedra",
+        "review": "map5-first-pass",
+        "level": 33,
+        "hp": 2250,
+        "mp": 25,
+        "str": 265,
+        "mag": 340,
+        "def": 54,
+        "res": 72,
+        "spd": 65
+      },
+      "skills": {
+        "level": 33,
+        "role": "通常敵・aberration",
+        "skills": [
+          {
+            "id": "map5_lab_noedra_0",
+            "name": "試験体の触手",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_lab_noedra_1",
+            "name": "無響の波",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "none"
+          }
+        ]
+      }
+    },
+    "map5_lab_zemorg": {
+      "monster": {
+        "id": "map5_lab_zemorg",
+        "name": "ゼモルグ",
+        "icon": "👹",
+        "dungeon_rank": 6,
+        "types": "demon",
+        "weak": "light|wind",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_lab_zemorg_mat",
+        "base_exp": 138,
+        "base_ap": 33
+      },
+      "stats": {
+        "monster_id": "map5_lab_zemorg",
+        "review": "map5-first-pass",
+        "level": 36,
+        "hp": 2580,
+        "mp": 27,
+        "str": 332,
+        "mag": 364,
+        "def": 63,
+        "res": 73,
+        "spd": 61
+      },
+      "skills": {
+        "level": 36,
+        "role": "通常敵・demon",
+        "skills": [
+          {
+            "id": "map5_lab_zemorg_0",
+            "name": "黒膜の鉤爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_lab_zemorg_1",
+            "name": "侵蝕の闇棘",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.16,
+            "element": "dark",
+            "status": "weaken",
+            "statusRate": 0.16
+          }
+        ]
+      }
+    },
+    "map5_core_naxel": {
+      "monster": {
+        "id": "map5_core_naxel",
+        "name": "ナクセル",
+        "icon": "⚡",
+        "dungeon_rank": 6,
+        "types": "machine",
+        "weak": "earth|light",
+        "attack_element": "thunder",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_core_naxel_mat",
+        "base_exp": 132,
+        "base_ap": 32
+      },
+      "stats": {
+        "monster_id": "map5_core_naxel",
+        "review": "map5-first-pass",
+        "level": 35,
+        "hp": 2530,
+        "mp": 26,
+        "str": 337,
+        "mag": 348,
+        "def": 77,
+        "res": 67,
+        "spd": 57
+      },
+      "skills": {
+        "level": 35,
+        "role": "通常敵・machine",
+        "skills": [
+          {
+            "id": "map5_core_naxel_0",
+            "name": "心核の断路器",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_core_naxel_1",
+            "name": "枢街雷",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.16,
+            "element": "thunder"
+          }
+        ]
+      }
+    },
+    "map5_core_vohld": {
+      "monster": {
+        "id": "map5_core_vohld",
+        "name": "ヴォルド",
+        "icon": "🫧",
+        "dungeon_rank": 6,
+        "types": "aberration",
+        "weak": "light|blunt",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_core_vohld_mat",
+        "base_exp": 137,
+        "base_ap": 33
+      },
+      "stats": {
+        "monster_id": "map5_core_vohld",
+        "review": "map5-first-pass",
+        "level": 36,
+        "hp": 2590,
+        "mp": 27,
+        "str": 312,
+        "mag": 367,
+        "def": 62,
+        "res": 75,
+        "spd": 63
+      },
+      "skills": {
+        "level": 36,
+        "role": "通常敵・aberration",
+        "skills": [
+          {
+            "id": "map5_core_vohld_0",
+            "name": "心層のうねり",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_core_vohld_1",
+            "name": "核喰いの闇",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "dark"
+          }
+        ]
+      }
+    },
+    "map5_core_zenith": {
+      "monster": {
+        "id": "map5_core_zenith",
+        "name": "ゼニス",
+        "icon": "⚙️",
+        "dungeon_rank": 6,
+        "types": "machine",
+        "weak": "earth|light",
+        "attack_element": "thunder",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_core_zenith_mat",
+        "base_exp": 147,
+        "base_ap": 35
+      },
+      "stats": {
+        "monster_id": "map5_core_zenith",
+        "review": "map5-first-pass",
+        "level": 38,
+        "hp": 2980,
+        "mp": 28,
+        "str": 374,
+        "mag": 375,
+        "def": 87,
+        "res": 68,
+        "spd": 54
+      },
+      "skills": {
+        "level": 38,
+        "role": "通常敵・machine",
+        "skills": [
+          {
+            "id": "map5_core_zenith_0",
+            "name": "心壁をなぞる爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_core_zenith_1",
+            "name": "中枢遮断",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.16,
+            "element": "thunder",
+            "status": "paralysis",
+            "statusRate": 0.17
+          }
+        ]
+      }
+    },
+    "map5_null_rheza": {
+      "monster": {
+        "id": "map5_null_rheza",
+        "name": "レーザ",
+        "icon": "👹",
+        "dungeon_rank": 7,
+        "types": "demon",
+        "weak": "light|slash",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_null_rheza_mat",
+        "base_exp": 154,
+        "base_ap": 38
+      },
+      "stats": {
+        "monster_id": "map5_null_rheza",
+        "review": "map5-first-pass",
+        "level": 40,
+        "hp": 3020,
+        "mp": 29,
+        "str": 374,
+        "mag": 394,
+        "def": 76,
+        "res": 85,
+        "spd": 62
+      },
+      "skills": {
+        "level": 40,
+        "role": "通常敵・demon",
+        "skills": [
+          {
+            "id": "map5_null_rheza_0",
+            "name": "零層の刃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_null_rheza_1",
+            "name": "封印火線",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.17,
+            "element": "dark",
+            "status": "seal",
+            "statusRate": 0.18
+          }
+        ]
+      }
+    },
+    "map5_null_eyris": {
+      "monster": {
+        "id": "map5_null_eyris",
+        "name": "エイリス",
+        "icon": "🪼",
+        "dungeon_rank": 7,
+        "types": "aberration",
+        "weak": "light|slash",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_null_eyris_mat",
+        "base_exp": 158,
+        "base_ap": 38
+      },
+      "stats": {
+        "monster_id": "map5_null_eyris",
+        "review": "map5-first-pass",
+        "level": 41,
+        "hp": 3110,
+        "mp": 30,
+        "str": 353,
+        "mag": 433,
+        "def": 74,
+        "res": 89,
+        "spd": 65
+      },
+      "skills": {
+        "level": 41,
+        "role": "通常敵・aberration",
+        "skills": [
+          {
+            "id": "map5_null_eyris_0",
+            "name": "零界の節",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_null_eyris_1",
+            "name": "黒波の間隙",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.19,
+            "element": "none"
+          }
+        ]
+      }
+    },
+    "map5_null_lyssa": {
+      "monster": {
+        "id": "map5_null_lyssa",
+        "name": "リュッサ",
+        "icon": "👻",
+        "dungeon_rank": 7,
+        "types": "ghost|demon",
+        "weak": "light|slash",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_null_lyssa_mat",
+        "base_exp": 171,
+        "base_ap": 42
+      },
+      "stats": {
+        "monster_id": "map5_null_lyssa",
+        "review": "map5-first-pass",
+        "level": 44,
+        "hp": 3280,
+        "mp": 32,
+        "str": 369,
+        "mag": 456,
+        "def": 75,
+        "res": 99,
+        "spd": 68
+      },
+      "skills": {
+        "level": 44,
+        "role": "通常敵・ghost",
+        "skills": [
+          {
+            "id": "map5_null_lyssa_0",
+            "name": "記録影の一打",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_null_lyssa_1",
+            "name": "封蔵の残響",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "dark",
+            "status": "silence",
+            "statusRate": 0.17
+          }
+        ]
+      }
+    },
+    "map5_null_zenrak": {
+      "monster": {
+        "id": "map5_null_zenrak",
+        "name": "ゼンラク",
+        "icon": "🔷",
+        "dungeon_rank": 7,
+        "types": "aberration",
+        "weak": "light|slash",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "material_common": "map5_null_zenrak_mat",
+        "base_exp": 178,
+        "base_ap": 42
+      },
+      "stats": {
+        "monster_id": "map5_null_zenrak",
+        "review": "map5-first-pass",
+        "level": 45,
+        "hp": 3510,
+        "mp": 33,
+        "str": 411,
+        "mag": 471,
+        "def": 81,
+        "res": 106,
+        "spd": 64
+      },
+      "skills": {
+        "level": 45,
+        "role": "通常敵・aberration",
+        "skills": [
+          {
+            "id": "map5_null_zenrak_0",
+            "name": "零晶の歪曲",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_null_zenrak_1",
+            "name": "光明をうばう脈",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "none"
+          }
+        ]
+      }
+    },
+    "map5_reference_alvane": {
+      "monster": {
+        "id": "map5_reference_alvane",
+        "name": "深封晶アルヴェイン",
+        "icon": "🔷",
+        "dungeon_rank": 8,
+        "types": "aberration",
+        "weak": "light|slash",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "normal",
+        "base_exp": 192,
+        "base_ap": 45
+      },
+      "stats": {
+        "monster_id": "map5_reference_alvane",
+        "review": "map5-first-pass",
+        "level": 50,
+        "hp": 3950,
+        "mp": 37,
+        "str": 465,
+        "mag": 504,
+        "def": 95,
+        "res": 110,
+        "spd": 71
+      },
+      "skills": {
+        "level": 50,
+        "role": "通常敵・aberration",
+        "skills": [
+          {
+            "id": "map5_reference_alvane_0",
+            "name": "深封晶の突撃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_reference_alvane_1",
+            "name": "深層の光なき波",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "none"
+          }
+        ]
+      }
+    }
+  },
+  "bountyMonsters": {
+    "map5_bounty_gearwulf": {
+      "monster": {
+        "id": "map5_bounty_gearwulf",
+        "name": "歯輪獣ギアヴルフ",
+        "icon": "⚙️",
+        "dungeon_rank": 5,
+        "types": "machine",
+        "weak": "thunder|blunt",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty",
+        "resist": "pierce"
+      },
+      "stats": {
+        "monster_id": "map5_bounty_gearwulf",
+        "review": "map5-first-pass",
+        "level": 33,
+        "hp": 2850,
+        "mp": 28,
+        "str": 323,
+        "mag": 267,
+        "def": 83,
+        "res": 58,
+        "spd": 52
+      },
+      "skills": {
+        "level": 33,
+        "role": "賞金首・machine",
+        "skills": [
+          {
+            "id": "map5_bounty_gearwulf_0",
+            "name": "歯輪の牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_bounty_gearwulf_1",
+            "name": "巻き込み破甲",
+            "kind": "attack",
+            "magic": false,
+            "mp": 3,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.18,
+            "element": "blunt"
+          }
+        ]
+      }
+    },
+    "map5_bounty_voldrant": {
+      "monster": {
+        "id": "map5_bounty_voldrant",
+        "name": "自律王ヴォルドラント",
+        "icon": "🤖",
+        "dungeon_rank": 6,
+        "types": "machine",
+        "weak": "earth|blunt",
+        "attack_element": "thunder",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty",
+        "resist": "thunder"
+      },
+      "stats": {
+        "monster_id": "map5_bounty_voldrant",
+        "review": "map5-first-pass",
+        "level": 38,
+        "hp": 3520,
+        "mp": 33,
+        "str": 370,
+        "mag": 394,
+        "def": 86,
+        "res": 67,
+        "spd": 63
+      },
+      "skills": {
+        "level": 38,
+        "role": "賞金首・machine",
+        "skills": [
+          {
+            "id": "map5_bounty_voldrant_0",
+            "name": "自律核の槍",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_bounty_voldrant_1",
+            "name": "基幹雷動",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "thunder"
+          }
+        ]
+      }
+    },
+    "map5_bounty_asmod": {
+      "monster": {
+        "id": "map5_bounty_asmod",
+        "name": "侵蝕のアスモド",
+        "icon": "👹",
+        "dungeon_rank": 6,
+        "types": "demon",
+        "weak": "light|wind",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty",
+        "resist": "dark"
+      },
+      "stats": {
+        "monster_id": "map5_bounty_asmod",
+        "review": "map5-first-pass",
+        "level": 40,
+        "hp": 3860,
+        "mp": 35,
+        "str": 376,
+        "mag": 440,
+        "def": 75,
+        "res": 88,
+        "spd": 59
+      },
+      "skills": {
+        "level": 40,
+        "role": "賞金首・demon",
+        "skills": [
+          {
+            "id": "map5_bounty_asmod_0",
+            "name": "侵蝕刃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_bounty_asmod_1",
+            "name": "魔鱗の侵蝕",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "dark",
+            "status": "weaken",
+            "statusRate": 0.2
+          }
+        ]
+      }
+    },
+    "map5_bounty_nullox": {
+      "monster": {
+        "id": "map5_bounty_nullox",
+        "name": "零界のヌロクス",
+        "icon": "🪼",
+        "dungeon_rank": 7,
+        "types": "aberration",
+        "weak": "light|slash",
+        "attack_element": "dark",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty",
+        "resist": "dark"
+      },
+      "stats": {
+        "monster_id": "map5_bounty_nullox",
+        "review": "map5-first-pass",
+        "level": 50,
+        "hp": 5410,
+        "mp": 43,
+        "str": 473,
+        "mag": 509,
+        "def": 98,
+        "res": 110,
+        "spd": 70
+      },
+      "skills": {
+        "level": 50,
+        "role": "賞金首・aberration",
+        "skills": [
+          {
+            "id": "map5_bounty_nullox_0",
+            "name": "零界の多指",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map5_bounty_nullox_1",
+            "name": "虚域のノイズ",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 34,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "none",
+            "status": "silence",
+            "statusRate": 0.2
+          },
+          {
+            "id": "map5_bounty_nullox_2",
+            "name": "界杭の影",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 24,
+            "cooldown": 2,
+            "power": 1.14,
+            "element": "dark"
+          }
+        ]
+      }
+    }
+  }
+}

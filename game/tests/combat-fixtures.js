@@ -18,12 +18,13 @@ export function withEngineSkillFixtures(data) {
   return { ...data, skills };
 }
 
-/** 新規ゲームを作り、その後に配給装備を手動で装着した状態を用意する。 */
+/** 新規ゲームを作り、初期装備のない試験用ジョブには手動で装着する。 */
 export function equippedGame(data, specs, options) {
   const game = createNewGame(data, specs, options);
   game.cleared.windward_plain = 1; // 戦闘基盤テストは入門踏破後の状態から行う。
   for (const member of game.party) {
     for (const [slot, id] of Object.entries(starterGearIds(data, member.job))) {
+      if (member.equip[slot]) continue;
       const index = game.storage.gear.findIndex((gear) => gear.id === id);
       member.equip[slot] = index >= 0 ? game.storage.gear.splice(index, 1)[0] : makeGear(game, id);
     }

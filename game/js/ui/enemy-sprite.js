@@ -99,11 +99,10 @@ const byDungeon = new Map([
 ]);
 
 export function enemySpriteUrl(dungeonId, monsterId) {
-  if (dungeonId?.startsWith('map1_') || dungeonId?.startsWith('map2_')) return sprites.get(monsterId);
+  if (/^map[1-5]_/.test(dungeonId ?? '')) return sprites.get(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 
-const nativeSize = { map1_well_keeper: 64, map1_castle_lord: 72 };
 const nativeSize = { map1_well_keeper: 64, map1_castle_mordred: 64, map1_castle_lord: 72,
   map2_catacombs_nox: 72, map2_catacombs_verm: 64, map2_gate_bulk: 64, map2_gate_sylvan: 72, map2_pass_grondel: 72, map2_trail_valstorm: 72 };
 

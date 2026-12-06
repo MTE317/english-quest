@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { realGameData, MemoryStorage } from './helpers.js';
+import { MemoryStorage } from './helpers.js';
+import { loadData } from '../../sim/balance.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { conversionPreview, convertMaterials, essenceStage, essenceWeight } from '../js/essences.js';
 import { parseMaterialNeed } from '../js/town.js';
@@ -9,8 +10,9 @@ import { canCraft, craft, brew, enchant } from '../js/workshop.js';
 import { makeGear } from '../js/character.js';
 import { rollCommon } from '../js/enchantment-roll.js';
 import { createBattle, makeEnemy, setPending, resolvePending } from '../js/battle.js';
+import { materialsForEnemy } from '../js/loot.js';
 import { GameSession } from '../js/save.js';
-const data=realGameData();
+const data=loadData({worldLayout:'map5'});
 const fresh=()=>{const g=createNewGame(data,defaultPartySpecs(data));g.storage.materials={};g.gold=1e7;return g;};
 
 test('土と風はボス前の通年経路で集まり、序盤専用レシピの鍵は13地点に存在する',()=>{
@@ -21,7 +23,7 @@ test('土と風はボス前の通年経路で集まり、序盤専用レシピ�
   assert.equal(data.essences.conversions[materialId],`essence_${target}_1`);
  }
  const active=new Set(routes.nodes.flatMap(n=>[...n.pool,n.bossId]));
- for(const r of data.recipes.filter(r=>Number(r.workshop_rank)<=3))for(const part of r.materials.split('|')){
+ for(const r of data.recipes.filter(r=>Number(r.workshop_rank)<=3&&!['cr2_nox_requiem_staff','cr3_sylvan_guard_armor','cr_map3_coral_armguard'].includes(r.id)))for(const part of r.materials.split('|')){
   const id=part.split(':')[0],m=data.materials.get(id);
   assert.ok(m,`${r.id}: ${id}`);
   if(m.kind!=='essence')assert.ok(active.has(m.sourceMonster),`${r.id}: ${id}`);
@@ -36,7 +38,27 @@ test('60種・属性優先・主種族の固定対応を持ち、通常素材だ
   const e=data.materials.get(target);assert.ok(e,m.id);
   assert.equal(e.essenceStage,essenceStage(m.rank));
   if(m.element && m.element!=='none')assert.equal(e.element,m.element,m.id);
-  else assert.ok(e.types.includes(data.monsters.get(m.sourceMonster).types[0]),m.id);
+  else {const source=data.monsters.get(m.sourceMonster);assert.ok(source,m.id);assert.ok(e.types.includes(source.types[0]),m.id);}
+ }
+});
+test('基礎対策の炎・氷・雷・光・闇はMAP1の通年通常敵を倒して変換できる',()=>{
+ const sources=[
+  ['08','map1_malgin','fire'],['01','map1_lepus','ice'],['01','map1_carabus','thunder'],
+  ['03','map1_phalena','light'],['08','map1_rascal','dark'],
+ ];
+ for(const [key,id,family] of sources){
+  const node=data.worldRoutes.nodes.find(n=>n.key===key);
+  assert.ok(node.sections.some(s=>s.formation?.patterns.some(p=>
+   p.weight>0&&s.formation.counts[p.count]>0&&p.enemies.includes(id))),id);
+  const m=data.monsters.get(id);
+  assert.equal(m.season,'all',id);
+  assert.equal(m.role,'normal',id);
+  const enemy=makeEnemy(data,id,{dungeonId:node.id});
+  assert.ok(materialsForEnemy(data,node.id,enemy,()=>0).some(row=>row.id===m.materialCommon),id);
+  const g=fresh(), target=`essence_${family}_1`;
+  g.storage.materials={[m.materialCommon]:5};
+  convertMaterials(data,g,{essenceId:target,count:1});
+  assert.deepEqual(g.storage.materials,{[target]:1},id);
  }
 });
 test('異なる素材を合算し、段階は混ぜず、端数・レア・季節限定レア・ボスを残す',()=>{

@@ -4,7 +4,7 @@
 
 冒険者ランクは[E〜Sの現行仕様](../docs/specs/rank-promotion.md)を参照。旧Rランク・月会費は現行仕様ではない。
 
-職業・技能の現行マスターは [50職の基準](../docs/jobs-baseline-v2.md)、[基本8職120技能](../docs/basic-jobs-skills-v2.md)、[実装・検証](../docs/jobs-master-implementation.md) です。新規開始は無装備・技能なし。支度金と初期APで準備してください。
+職業・技能の現行マスターは [50職の基準](../docs/jobs-baseline-v2.md)、[基本8職120技能](../docs/basic-jobs-skills-v2.md)、[実装・検証](../docs/jobs-master-implementation.md) です。新規開始では基本職ごとの初期装備（武器・頭・体・腕）を装着します。技能は未修得なので、初期APで準備してください。
 
 ローカル起動：リポジトリ直下で `node scripts/serve.cjs` を実行し、表示されたURLを開きます。
 

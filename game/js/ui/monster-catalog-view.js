@@ -1,4 +1,4 @@
-import { publicMonsterReward } from '../monster-rewards.js?v=fixed-monsters-1';
+import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=authored-rewards-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks } from '../monster-catalog.js?v=guild-points-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';
@@ -24,15 +24,15 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true} = {}) 
   const statusText = [...data.statusEffects.values()].map(s =>
     `${s.name} ${monster.isBoss && (data.balance.battle_formulas?.boss_status_immune ?? []).includes(s.id)
       ? '×' : monster.statusAffinity?.[s.id] ?? '〇'}`).join('・');
-  const drops = [monster.materialCommon, monster.materialRare]
-    .filter(Boolean).map(id => data.materials.get(id)?.name ?? id);
-  const unique = [...data.equipment.values()].filter(gear => gear.unique && gear.source === monster.id);
-  drops.push(...unique.map(gear => gear.name));
-  const stolen = monster.materialCommon ? data.materials.get(monster.materialCommon)?.name ?? monster.materialCommon : 'なし';
+  const loot = monsterLootSummary(data,monster);
+  const displayMaterial = id => data.materials.get(id)?.name ?? id;
+  const drops = loot.materials.map(({id,min,max}) => displayMaterial(id) + (max > 1 ? ` ×${min === max ? min : `${min}〜${max}`}` : ''));
+  drops.push(...loot.unique.map(id => data.equipment.get(id)?.name).filter(Boolean));
+  const stolen = loot.steal.map(displayMaterial).join('・') || 'なし';
   const stats = sample ? `${monster.fixedStats ? '通常個体・固定Lv' : '記録Lv'} ${sample.lv}：MP ${sample.mp}・攻撃 ${Math.round(sample.str)}・魔力 ${Math.round(sample.mag)}・防御 ${Math.round(sample.def)}・魔防 ${Math.round(sample.res)}・素早さ ${Math.round(sample.spd)}`
     : '戦闘での記録なし';
   const reward = publicMonsterReward(data, monster);
-  const xp = reward ? `公開ダンジョンの基礎経験値 ${reward.exp}（冠・仲間のレベルなどで変動）` : sample ? `基礎経験値の目安 ${Math.round((6 + 3.2 * sample.lv) * (monster.isBoss ? 5 : 1))}（仲間のレベルなどで変動）` : '';
+  const xp = reward ? `公開ダンジョンの基礎経験値 ${reward.exp}・AP ${reward.ap}（冠・仲間のレベルなどで変動）` : sample ? `基礎経験値の目安 ${Math.round((6 + 3.2 * sample.lv) * (monster.isBoss ? 5 : 1))}（仲間のレベルなどで変動）` : '';
   return [
     el('header', {}, el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, monster.icon), el('h2', {}, monster.name)),
     el('p', { class: 'shop-description' }, `討伐 ${count}体${showKind && monster.isBoss ? '・ボス' : ''}`),
@@ -41,7 +41,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true} = {}) 
       row('種族', unlock('types', monster.types.map(id => data.monsterTypes.get(id)?.name ?? id).join('・'))),
       row('攻撃属性相性', known.elements ? elementText : seenElements.length ? `判明済み：${seenElements.join('・')} ／ ${waiting(count, threshold.elements)}` : waiting(count, threshold.elements)),
       row('状態異常相性', unlock('statuses', statusText)),
-      row('HP以外の能力・取得経験値', unlock('stats', `${stats}${xp ? ` ／ ${xp}` : ''}`)),
+      row('HP以外の能力・取得経験値/AP', unlock('stats', `${stats}${xp ? ` ／ ${xp}` : ''}`)),
       row('ドロップ・盗品候補', unlock('drops', `ドロップ：${drops.join('・') || 'なし'} ／ 盗品候補：${stolen}`)),
     ),
   ];
