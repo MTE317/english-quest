@@ -6,6 +6,7 @@ import { el } from '../js/dom.js';
 import { effectiveSkill, skillMaxLevel, learnedSkillLevel } from '../js/growth.js';
 import { describeSkillForUI } from '../js/skill-effects.js';
 import { skillIcon } from '../js/ui/skill-icons.js';
+import { itemIcon } from '../js/ui/item-icons.js';
 
 class TestNode {
   constructor(tag, text = '') { this.tag = tag; this.text = text; this.attrs = {}; this.children = []; this.events = {}; }
@@ -25,12 +26,12 @@ test('戦闘スキル一覧に技名・習得Lvの簡易説明・消費MPと使�
     const member = { name: 'A', mp: 3, learned: [first.id, second.id], skillLevels: { [second.id]: 2 } };
     const entries = [{ skill: first, reason: '' }, { skill: second, reason: 'MPが足りない' }];
     const opts = { skills: entries, ultimate: { skill: ultimate, reason: 'EXが足りない', gauge: 20, max: 100 },
-      items: [{ item: { id: 'potion', name: '回復薬', description: 'HPを回復する。' }, count: 2, reason: '' }] };
+      items: [{ item: { id: 'potion', name: '回復薬', effect: 'heal_hp:50', description: 'HPを回復する。' }, count: 2, reason: '' }] };
     let panel;
     const source = readFileSync(new URL('../js/ui/battle-view.js', import.meta.url), 'utf8');
     const start = source.indexOf('  function showCommand('), end = source.indexOf('  function chooseSkill(', start);
     const context = vm.createContext({
-      el, effectiveSkill, skillMaxLevel, learnedSkillLevel, describeSkillForUI, skillIcon,
+      el, effectiveSkill, skillMaxLevel, learnedSkillLevel, describeSkillForUI, skillIcon, itemIcon,
       data: { skills: new Map([first, second, ultimate].map(skill => [skill.id, skill])) },
       g: { party: [member] }, b: { turn: { i: 0 } }, actionOptions: () => opts,
       drawField() {}, battleMp: skill => skill.mp, chooseTarget() {}, chooseSkill() {},
@@ -55,6 +56,8 @@ test('戦闘スキル一覧に技名・習得Lvの簡易説明・消費MPと使�
     const items = panel.contents.find(node => node?.className === 'battle-action-list').children;
     assert.equal(items[0].children[1].textContent, '×2');
     assert.equal(items[0].children[2].textContent, 'HPを回復する。');
-    assert.ok(!items[0].children.some(node => node.className === 'battle-list-icon'));
+    const itemSprite = items[0].children.find(node => node.className === 'battle-list-icon').children[0];
+    assert.equal(itemSprite.attrs['data-item-icon'], 'hp');
+    assert.equal(itemSprite.attrs['aria-hidden'], 'true');
   } finally { globalThis.document = oldDocument; globalThis.Node = oldNode; }
 });

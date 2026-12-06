@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { weaponIcon } from './weapon-icons.js?v=skill-growth-2';
+import { weaponIcon } from './weapon-icons.js?v=item-pixel-1';
 
 // 承認済みB案。ジョブIDと個別の背景透過PNGを対応させる。
 const jobIds = new Set([

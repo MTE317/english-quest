@@ -97,7 +97,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     assert.match(one(grid, hasClass('rarity-star')).textContent, /^★\d+$/);
     assert.doesNotMatch(grid.children[0].textContent, /コモン|アンコモン|レジェンダリー|オリジン/);
     assert.ok(grid.children[0].className.includes('shop-slot'));
-    assert.ok(all(grid, node => node.tag === 'img').length > 0, '所持品と同じ装備アイコンを表示する');
+    assert.ok(all(grid, node => Boolean(node.getAttribute('data-item-icon'))).length > 0, '所持品と同じ装備アイコンを表示する');
     assert.equal(all(document.body, node=>node.tag==='dialog').length, 0);
     const saveBeforePreview = JSON.stringify(game);
     grid.children[0].click();
