@@ -53,6 +53,7 @@ fs.mkdirSync(out, { recursive: true });
       assert.match(await page.locator('.equipment-current').innerText(), /STR/);
       assert.match(await page.locator('.equipment-current').innerText(), /MAG \+2/);
       assert.match(await page.locator('.equipment-current').innerText(), /武器威力/);
+      assert.doesNotMatch(await page.locator('.equipment-current').innerText(), /装備性能は強化込み|武器特性：/);
       const before=await game();
       await page.getByRole('combobox',{name:'武器種類',exact:true}).selectOption('sword');
       await page.getByRole('combobox',{name:'持ち方',exact:true}).selectOption('1');

@@ -21,8 +21,6 @@ function currentCard(data,member,gear,onUnequip,readOnly) {
     gear?[
       el('p',{class:'small'},equipmentMetadata(data,member,gear)),
       el('dl',{class:'equipment-base-facts'},rows.map(row=>el('div',{},el('dt',{},row.label),el('dd',{},row.value)))),
-      rows.length?el('p',{class:'small muted'},'装備性能は強化込み。適性は比較時の仲間の能力値に反映。'):null,
-      def.slot==='weapon'?el('p',{class:'small'},'武器特性：'+weaponCategoryFeature(data,data.weaponTypes.get(def.kind),member)):null,
       effectsList(equipmentEffectRows(data,member,gear)),
       el('button',{type:'button',disabled:readOnly,onclick:onUnequip},'外して所持品へ'),
     ]:null);
