@@ -1,4 +1,4 @@
-import { sellPrice } from './town.js?v=comprehensive-audit-1';
+import { sellPrice } from './town.js?v=return-rank-1';
 
 /** 所持品のみ。★・レアリティの両方が一致し、装備中と保護対象を除く。 */
 export function bulkSellTargets(data, game, { stars = [], rarities = [], includeEnhanced = false } = {}) {

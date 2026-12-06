@@ -4,7 +4,7 @@ import { roundGold, goldScale, goldLimit, roundEquipmentGold } from './gold.js?v
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { maxHp, maxMp, gearDef } from './character.js?v=individual-weapon-rules-1';
 import { addItem } from './loot.js?v=individual-weapon-rules-1';
-import { currentRank, allowedDungeons } from './dungeon.js?v=dungeon-flow-1';
+import { currentRank, allowedDungeons } from './dungeon.js?v=return-rank-1';
 import { monsterPool } from './encounter.js?v=comprehensive-audit-1';
 import { unlockReportedHuntJobs } from './temple.js?v=skill-growth-2';
 
@@ -398,6 +398,13 @@ export function checkRankUp(data, game) {
     lines.push(`冒険者ランクが「${st.next.title}」に上がった！`);
   }
   return lines;
+}
+
+/** 遠征開始時よりランクが上がっていれば、町で未確認の通知として保存する。 */
+export function queueRankUpNotice(data, game, previousRank) {
+  const previous = data.ranks.findIndex(rank => rank.id === previousRank);
+  const current = data.ranks.findIndex(rank => rank.id === game.rank);
+  if (previous >= 0 && current > previous) game.pendingRankUp = game.rank;
 }
 
 // ---------------- 宿屋 ----------------

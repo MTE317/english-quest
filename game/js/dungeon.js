@@ -1,6 +1,6 @@
 import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=affix-combat-1';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=map2-completion-1';
+import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=expedition-days-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。
@@ -16,7 +16,7 @@ import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOf
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=comprehensive-audit-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=individual-weapon-rules-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=individual-weapon-rules-1';
-import { advanceDays, calendarOf, checkRankUp } from './town.js?v=comprehensive-audit-1';
+import { advanceDays, calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=return-rank-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { memberMods } from './growth.js?v=playtest-bag-equip-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=comprehensive-audit-1';
@@ -474,6 +474,7 @@ export function returnAfterDefeat(data, session, updateTown) {
       }
     }
     updateTown?.(town);
+    queueRankUpNotice(data, town, session.run.snapshot?.rank);
   });
   return true;
 }
@@ -630,6 +631,7 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
     unloadBackpack(game, run.backpack);
     recordStoredMaterials(game);
     commitExploration(game, run.explorationRecords);
+    queueRankUpNotice(data, game, run.snapshot?.rank);
     for (const m of game.party) m.room = null; // 宿屋の良い部屋の効果は1回の遠征だけ
     const asked = run.quiz?.asked ?? 0;
     if (asked > 0 && run.earned.xp > 0) game.xpPerQuestion = run.earned.xp / asked; // 鍛錬の経験値の目安（sim と同じ考え方）

@@ -13,7 +13,7 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=dungeon-flow-1';
+} from '../dungeon.js?v=return-rank-1';
 import { backpackSummary, addItem } from '../loot.js?v=individual-weapon-rules-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=individual-weapon-rules-1';
 import { createBattleView } from '../ui/battle-view.js?v=map3-ordinary-art-1';
@@ -21,6 +21,7 @@ import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=modu
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=map5-battle-backgrounds-1';
+import { showRankUpNotice } from '../ui/rank-up-notice.js';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=comprehensive-audit-1';
 
@@ -28,10 +29,10 @@ import { expeditionScene } from '../ui/scenery.js?v=map5-battle-backgrounds-1';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=comprehensive-audit-1';
-import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=map2-completion-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=dungeon-flow-1';
-import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=dungeon-flow-1';
+import { calendarOf } from '../town.js?v=return-rank-1';
+import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=expedition-days-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=return-rank-1';
+import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=expedition-days-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -259,7 +260,7 @@ function map1ExitChoices(routes, run) {
       const known = map.exits.includes(`${key}:${exit.direction}`);
       return el('button', { type: 'button', disabled: !exit.open || session.readOnly, onclick: () => act(exit) },
         el('strong', {}, exit.label), el('span', {}, known ? label(exit) : '未調査'),
-        el('small', {}, (!exit.target?.pending || known ? exit.reason : '') || (known && exit.target?.key ? worldDestinationInfo(data, exit.target) : '')));
+        el('small', {}, (!exit.target?.pending || known ? exit.reason : '') || (known && exit.target?.key ? worldDestinationInfo(routes, exit.target) : '')));
     })));
 }
 
@@ -309,7 +310,7 @@ function journeyExitActions(run, result) {
           finally { advancing = false; }
         },
       }, el('strong', {}, exit.label), el('span', {}, !exit.known ? '？？？' : exit.to === routes.worldRoutes.startStone ? '町へ' : exit.target.name),
-      el('small', {}, [revamped && Number.isInteger(exit.target.battles) ? `${exit.target.battles}戦` : '',
+      el('small', {}, [exit.known && exit.target?.key && !exit.target.pending ? worldDestinationInfo(routes, exit.target) : '',
         exit.reason || (!revamped && exit.known && !exit.target.level ? '到着後、町に帰還' : ''),
         !exit.reason && exit.seasonLabel ? `${exit.seasonLabel}のみ` : ''].filter(Boolean).join('・'))))) : null,
     revamped ? el('div', { class: 'journey-utilities', role: 'group', 'aria-label': '町への帰還' },
@@ -533,6 +534,7 @@ function showReturned(pack, message = '町に帰還した。') {
     el('div', { class: 'row' },
       el('a', { class: 'btn primary', href: 'index.html' }, '町へ'),
       el('button', { type: 'button', onclick: () => { showDeparture(); window.scrollTo(0, 0); } }, '冒険先一覧へ')));
+  showRankUpNotice(view, data, session);
 }
 
 function lootActions(result) {
@@ -623,6 +625,7 @@ function battleView() {
             el('a', { class: 'btn', href: 'index.html?facility=temple' }, '神殿へ'),
           ] : el('p', {}, '戦闘が長引いたため、遠征前の状態に戻りました。'),
           el('a', { class: 'btn primary', href: 'index.html' }, '町へ'));
+        showRankUpNotice(view, data, session);
         return;
       }
       const { dungeonId, floor, battleIndex } = session.run;
@@ -648,7 +651,10 @@ function battleView() {
       session.save(); }
     if (session.inDungeon && session.run.backpack) showRun();
     else if (session.inDungeon) { session.leaveDungeon(); showDeparture(); } // 古い形の遠征（セーブの確認画面で始めたもの）は終わらせる
-    else showDeparture();
+    else {
+      showDeparture();
+      showRankUpNotice(view, data, session);
+    }
   } catch (e) {
     render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`));
     console.error(e);
