@@ -9,7 +9,7 @@ import { floorRow, makeEncounter, makeWorldBountyOffer, planWorldBounty } from '
 import { materialsForEnemy, rollBattleLoot } from '../js/loot.js';
 import { snapshotRewardProfile } from '../js/monster-rewards.js';
 import { convertMaterials } from '../js/essences.js';
-import { canCraft, craft } from '../js/workshop.js';
+import { canCraft, craft, craftAccess } from '../js/workshop.js';
 import { exitChoices, worldEntries, worldNode } from '../js/world-journey.js';
 
 const data=loadData({worldLayout:'map3'});
@@ -249,15 +249,19 @@ test('地域ボス固有素材2個確定、15%装備抽選は制作品と別。�
     assert.deepEqual(fixedMats.filter(r=>r.id===profile.guaranteed.id),[{id:profile.guaranteed.id,count:2}]);
     const drop=rollBattleLoot(data,game,n.id,floor,[main],()=>0);
     assert.equal(drop.gear.filter(g=>g.id===profile.unique.id).length,1);
-    const row=data.recipes.find(r=>r.materials.includes(`${profile.guaranteed.id}:3`));
-    assert.ok(row);
-    const def=data.equipment.get(row.id);
-    assert.notEqual(row.id,profile.unique.id);
-    game.gold=Number(row.gold);
-    game.facilities.workshop=Number(row.workshop_rank);
+    const legacyRow=data.recipes.find(r=>r.materials.includes(`${profile.guaranteed.id}:3`));
+    assert.ok(legacyRow);
+    const def=data.equipment.get(legacyRow.id);
+    assert.notEqual(def.id,profile.unique.id);
+    const row=craftAccess(data,def,11).recipe;
+    const bossCount=def.id==='cr_map3_tide_chest'?2:3;
+    assert.ok(row.materials.split('|').includes(`${profile.guaranteed.id}:${bossCount}`));
     const ess=/\b(essence_[a-z_]+_\d):(\d)\b/.exec(row.materials);
     assert.ok(ess);
-    game.storage.materials={[profile.guaranteed.id]:2,[ess[1]]:Number(ess[2])};
+    if(def.id==='cr_map3_tide_chest') assert.equal(Number(ess[2]),1);
+    game.gold=Number(row.gold);
+    game.facilities.workshop=Number(row.workshop_rank);
+    game.storage.materials={[profile.guaranteed.id]:bossCount-1,[ess[1]]:Number(ess[2])};
     assert.equal(canCraft(data,game,def),false);
     game.storage.materials[profile.guaranteed.id]+=2;
     assert.equal(canCraft(data,game,def),true);

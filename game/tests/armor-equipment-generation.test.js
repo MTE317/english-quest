@@ -8,7 +8,7 @@ import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-stat
 import { GameSession } from '../js/save.js';
 import { MemoryStorage } from './helpers.js';
 
-const data = loadData({ worldLayout: 'map5' });
+const data = loadData({ worldLayout: 'map5', armorPreview: false });
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const stage = { armorRulesGeneration: ARMOR_DEFINITION_V1, effectSchema: 2 };
 const fit = game => game.party.find(m => m.equip.head?.id === 'heavy_head_t1');
@@ -70,7 +70,7 @@ test('装飾品は二枠でそれぞれ加算し、同じIDでもUID・旧新の
   }
 });
 
-test('試験モードだけで初期配布と工房を有効にし、町で全再付与した1個だけ世代を切り替える', async () => {
+test('新世代で初期配布と工房を有効にし、町で全再付与した1個だけ世代を切り替える', async () => {
   const active = loadData({ worldLayout: 'map5', armorPreview: true });
   const { canCraft, craft, craftAccess, enchant } = await import('../js/workshop.js');
   const { seededRng } = await import('./helpers.js');
@@ -162,4 +162,56 @@ test('全再付与の保存失敗は旧装備・G・粉を保持し、再試行�
   assert.ok(loaded.hp < m.hp);
   assert.equal(checked.gold, snapshot.gold - enchantCost(active, enchantDefinition(active, gear)));
   assert.equal(checked.storage.materials.enchant_powder, snapshot.storage.materials.enchant_powder - enchantPowderCost(active));
+});
+
+test('1万装備の旧新世代混在でも、遠征途中の再読込・全滅復元でUIDと順序を保持する', () => {
+  const active = loadData({ worldLayout: 'map5', armorPreview: true });
+  const g = fresh(), storage = new MemoryStorage();
+  g.storage.gear = Array.from({ length: 10000 }, (_, i) => makeGear(g, i % 2 ? 'u_bulk_bark' : 'heavy_head_t1',
+    i % 2 ? { ...stage, rarity: 'unique' } : {}));
+  normalizeGame(active, g);
+  const snapshot = structuredClone(g.storage.gear);
+  const initial = new GameSession({ storage });
+  initial.startNew(g);
+  initial.enterDungeon({ dungeonId: 'world_a', stoneId: '00' });
+  // Exercise compact saved copies with a changed generation-bearing item.
+  initial.updateRun((_run, state) => { state.storage.gear[55].enh = 1; });
+  const resumed = new GameSession({ storage });
+  normalizeGame(active, resumed.game, resumed.run);
+  assert.equal(resumed.run.armorRulesGeneration, 1);
+  assert.equal(resumed.game.storage.gear[55].enh, 1);
+  assert.equal(resumed.game.storage.gear[55].armorRulesGeneration, 1);
+  assert.deepEqual(resumed.run.snapshot.storage.gear, snapshot);
+  resumed.wipe();
+  const after = new GameSession({ storage });
+  assert.deepEqual(after.game.storage.gear, snapshot);
+  assert.equal(after.game.nextUid, g.nextUid);
+});
+
+test('検証済みの公開候補は新規開始だけ新しい初期防具にし、既存の武器・UIDは取り替えない', () => {
+  const active = loadData({ worldLayout: 'map5' });
+  const legacy = fresh();
+  const worn = structuredClone(legacy.party.map(m => m.equip));
+  const g = createNewGame(active, defaultPartySpecs(active));
+  assert.equal(g.party.flatMap(m => Object.values(m.equip)).filter(x => x?.armorRulesGeneration === 1).length, 18);
+  assert.ok(g.party.every(m => m.equip.weapon.armorRulesGeneration === undefined));
+  normalizeGame(active, legacy);
+  assert.equal(legacy.armorRulesGeneration, 1);
+  assert.deepEqual(legacy.party.map(m => m.equip), worn);
+});
+
+test('切替前から開いていた同じv4保存の画面は、更新済みセーブを上書きできない', () => {
+  const current = loadData({ worldLayout: 'map5' });
+  const storage = new MemoryStorage();
+  const first = new GameSession({ storage });
+  first.startNew(fresh());
+  const stale = new GameSession({ storage });
+  const updated = new GameSession({ storage });
+  normalizeGame(current, updated.game);
+  updated.game.storage.gear.push(makeGear(updated.game, 'u_bulk_bark', { ...stage, rarity: 'unique' }));
+  assert.equal(updated.save(), true);
+  const after = structuredClone(updated.game);
+  assert.equal(stale.save(), false);
+  assert.equal(stale.deleteSave(), false);
+  assert.deepEqual(new GameSession({ storage }).game, after);
 });

@@ -24,7 +24,9 @@ const env=process.env;
 const maxMap=Number(env.EQ_MAPS??5), layout='map'+maxMap;
 const ruleset=env.EQ_RULESET??'public';
 assert.ok(['public','legacy','integrated'].includes(ruleset), 'EQ_RULESET: public, legacy or integrated');
-const data=loadData({worldLayout:layout,rules:ruleset==='legacy'?'legacy':'configured',armorPreview: env.EQ_ARMOR_PREVIEW === '1'}), graph=data.worldRoutes;
+assert.ok(env.EQ_ARMOR_PREVIEW == null || ['0','1'].includes(env.EQ_ARMOR_PREVIEW), 'EQ_ARMOR_PREVIEW must be 0 or 1');
+const armorOverride=env.EQ_ARMOR_PREVIEW == null ? null : env.EQ_ARMOR_PREVIEW === '1';
+const data=loadData({worldLayout:layout,rules:ruleset==='legacy'?'legacy':'configured',armorPreview:armorOverride}), graph=data.worldRoutes;
 if(ruleset==='integrated'){
  assert.equal(maxMap,5,'Integrated rules require the complete MAP1–5 data.');
  data.equipmentRules.activeHandsGeneration=1;
@@ -559,7 +561,7 @@ const legalTotals=runs.map(r=>{
    apPerMemberPerMinute:((combat?.apPerMember??0)+sum(training.map(t=>t.ap))/6)/minutes,
    carriedMaterialsPerMinute:sum(Object.values(r.final.materials))/minutes}:null};
 });
-const out={ruleset,armorPreview:env.EQ_ARMOR_PREVIEW==='1',partyPreset,economyPolicy,trainingPolicy,extraSectorRuns,sectorPriority,sourceFingerprint:runSourceFingerprint,measurementFingerprint:runMeasurementFingerprint,mode,layout,seasons:seasons.map(x=>x.id),accuracies,samples,tries,trainingCount,
+const out={ruleset,armorPreview:data.equipmentRules.activeArmorGeneration === 1,partyPreset,economyPolicy,trainingPolicy,extraSectorRuns,sectorPriority,sourceFingerprint:runSourceFingerprint,measurementFingerprint:runMeasurementFingerprint,mode,layout,seasons:seasons.map(x=>x.id),accuracies,samples,tries,trainingCount,
  timing,equipShields,fameFarmKeys,fameFarmLaps,fameFarmUntilS,optionalBountyPolicy:bountyChoice,journalEvery,recoveryReserve,salvagePolicy,earlyStoneRates,excludedSkills:[...excludedSkills],
  standardKit:{level:standardLevel,star:standardStar,ap:standardAp,legacyMasteryKills:standardMastery,rarity:'common',enhancement:0},
  aggregate,legalTotals,legal:runs,standard:standards};
