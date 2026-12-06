@@ -3,7 +3,7 @@ import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from '../combat-ru
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
-import { GameSession } from '../save.js?v=save-snapshot-r8-1';
+import { GameSession } from '../save.js?v=study-journal-1';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, canEquip, slotAcceptsGear, equipFromStorage, equipRecommended, unequip, gearDef,
@@ -24,7 +24,7 @@ import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, is
 
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
-import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
+import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';

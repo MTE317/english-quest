@@ -1,4 +1,4 @@
-import { GameSession } from '../save.js?v=save-snapshot-r8-1';
+import { GameSession } from '../save.js?v=study-journal-1';
 import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=save-slot-r8-1';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { learningStatistics } from '../learning-stats.js?v=renown-only-1';
@@ -9,7 +9,7 @@ import { DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
-import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
+import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();

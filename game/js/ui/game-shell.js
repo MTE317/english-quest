@@ -6,7 +6,7 @@ import { requestPersistentStorage } from '../storage.js?v=save-slot-r8-1';
 const destinations = [
   ['town', '町', 'temple', 'index.html'],
   ['party', '仲間', 'party', 'party.html'],
-  ['study', '訓練場', 'catalog', 'study.html?tab=training'],
+  ['study', '学習日誌', 'catalog', 'study.html'],
   ['records', '手帳', 'catalog', 'records.html'],
 ];
 
