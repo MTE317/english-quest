@@ -12,6 +12,9 @@ assert.deepEqual(a.seasons,b.seasons);
 assert.deepEqual(a.accuracies,b.accuracies);
 for(const key of ['samples','tries','trainingCount','equipShields','optionalBountyPolicy']) assert.equal(a[key],b[key],key);
 assert.equal(a.partyPreset??'default',b.partyPreset??'default','partyPreset');
+assert.equal(a.economyPolicy??'baseline',b.economyPolicy??'baseline','economyPolicy');
+assert.equal(a.trainingPolicy??'highest',b.trainingPolicy??'highest','trainingPolicy');
+assert.equal(a.extraSectorRuns??0,b.extraSectorRuns??0,'extraSectorRuns');
 assert.deepEqual(a.legal.map(({season,accuracy,seed,policy})=>({season,accuracy,seed,policy})),
   b.legal.map(({season,accuracy,seed,policy})=>({season,accuracy,seed,policy})));
 assert.deepEqual(a.aggregate.map(n=>n.key),b.aggregate.map(n=>n.key));
@@ -40,6 +43,15 @@ file('legal',['case','season','accuracy','seed','nodesReached','nodesCleared','d
  'retainedRawMaterialsPerMinute','spentItems','spentRevive','spentInn','spentCraft','craftCount','map3FirstG',
  'map3FirstLevel','map3FirstQuestions','map2ValstormPartyLv','map2ValstormNodeQuestions',
  'powderFromFights','stonesFromFights','stonesFromTraining','powderFromTraining'],ct);
+if((a.economyPolicy??'baseline')==='build'){
+ const compact=(values)=>JSON.stringify(Object.fromEntries(Object.entries(values??{}).sort()));
+ const workshop=[['before',a],['after',b]].flatMap(([label,run])=>run.legalTotals.map(r=>[
+  label,run.partyPreset,r.season,r.accuracy,r.seed,r.cleared,r.netGold,r.expenses.enhance??0,
+  r.expenses.enchant??0,r.expenses.brew??0,r.expenses.alchemyFacility??0,compact(r.spendCounts),
+  compact(r.houseMaterials),compact(r.refusals),
+ ]));
+ file('workshop',['case','party','season','accuracy','seed','cleared','netG','spentEnhance','spentEnchant','spentBrew','spentAlchemyFacility','actions','workshopMaterialDelta','declined'],workshop);
+}
 const st=[];
 for(const [label,run] of [['before',a],['after',b]]) for(const g of run.aggregate)for(const s of g.standardized??[]) {
  const r=s.rewards,p=r.perMinute;

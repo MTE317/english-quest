@@ -4,7 +4,7 @@
 
 ## 現在位置
 
-- **R8a 進行比較・旧タブの保存互換を検証中**。基準main：`ac40ae114f4f45ccb5841abbdcdd84ffd3644202`。ブランチ `codex/eq-r8-save-and-progression`。作業HEADはGitHubの同名ブランチを参照。
+- **R8b 編成・支出方針別の比較ドラフト**。基準main：`d04a63355ea57adff2e68bbbfd5e020410f0c538`。ブランチ `codex/eq-r8-build-economy`。作業HEADはGitHubの同名ブランチを参照。
 - **R0・R1完了**。[#290](https://github.com/MTE317/english-quest/pull/290) と [#292](https://github.com/MTE317/english-quest/pull/292) はmain反映済み。[CI修復の検証](../game/verification/roadmap-ci/README.md)／[装備経済の検証](../game/verification/economy-r1/README.md)。
 - **R2完了**。[#293](https://github.com/MTE317/english-quest/pull/293) はmain反映済み、[CI成功](https://github.com/MTE317/english-quest/actions/runs/47621888813)。道具屋・工房の48件表示、町取引の保存失敗、1千/5千/1万点を[検証済み](../game/verification/inventory-r2/README.md)。#291の製作可能フィルターを維持。
 - **R3完了**：[PR #294](https://github.com/MTE317/english-quest/pull/294) はmain反映済み、[PR側CI成功](https://github.com/MTE317/english-quest/actions/runs/47622870048)。110件の持ち方候補、UID／原個体を保持する町移行、旧遠征の維持、未知IDの隔離、旧再抽選表、固定と候補の分離を追加し、[世代0とテスト用世代1](../game/verification/equipment-r3/README.md)を検証。公開世代0のままで、新しいマスターや効果を発動させていない。
@@ -17,9 +17,10 @@
 - **R7c素材供給、main反映済み**：[PR #302](https://github.com/MTE317/english-quest/pull/302)。[MAP1〜5の入手元](../game/verification/individual-r7/README.md#r7c--map15の素材の不足解消)。装備15・調合6を修正。公開予定253レシピの素材入手元不足0。同じ施設Lvと費用、実際の制作・調合・再読込を確認。
 - [#301](https://github.com/MTE317/english-quest/pull/301) は防具・マント・装飾品506件の設計のみ。今回の稼働データには未適用。
 - **R7d武器系統整理、main反映済み**：[PR #303](https://github.com/MTE317/english-quest/pull/303)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47629679348)。[通常特性の重複除去](../game/verification/individual-r7/README.md#r7d--武器カテゴリーと個体技能の効果を分離)。基礎性能・依存・属性・速度と個別効果・技能は維持。旧戦闘を継続し、町の表示・MP・おすすめと整合。全1,236件、Chromium 320/390px。
-- **R8a旧タブ対策**：[同一ブラウザーでv3の旧タブが書き戻す問題](../game/verification/individual-r7/README.md#r8a--開いたままの旧タブの保存)を再現し修正。v4の正本を分離、旧クライアントの誤上書きと二重受領を避ける。
+- **R8a旧タブ対策、main反映済み**：[PR #304](https://github.com/MTE317/english-quest/pull/304)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47630558607)。[同一ブラウザーでv3の旧タブが書き戻す問題](../game/verification/individual-r7/README.md#r8a--開いたままの旧タブの保存)を再現し修正。v4の正本を分離、旧クライアントの誤上書きと二重受領を避ける。
 - **R8初回対比較**：[同条件24行](../game/verification/world-progression-v2/r8-default-paired.csv)。全45踏破は8/12→12/12、問題数は平均3,649→3,016。制作41.1→3.75回、残Gは約2.2倍。公開は据え置き。
-- **次回**：別編成対比較・普段使う強化／再付与／調合を含む経済の再計測。現地入手品と支給キットを区別。新世代の実抽選装備1万点はv4遠征約303万文字でChromium再開・全滅を確認。スマホ実機・複数バックアップとリリース前の動作が残る。
+- **R8追加**：[別編成・支出と資源](../game/verification/world-progression-v2/README.md#r8-編成を変えた追加比較)。物理と魔法寄りはともに4/4全踏破。追加の費用を使う秋2本の残Gは270,270→184,490。施設投資を除くと588,270→872,490で、恒久施設への支出と周回後の余裕を区別。現時点では価格・報酬を動かさない。旧／新規則の実逃走→再読込→勝利精算を確認。
+- **次回**：セクターゼロ初回後の3周・★7防具3種を実測済み。制作と特上エッセンスを取り合うため、調合優先の場合の周回と石・粉の使い分けを比較。現地入手・支給キットの区別を維持。v4新世代の実抽選装備1万点は約303万文字でChromium再開・全滅済み。スマホ実機・複数バックアップとリリース前の動作が残る。
 
 ## マージ済みと実装済みの区別
 

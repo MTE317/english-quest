@@ -17,6 +17,7 @@ import { installCombatRulebook } from '../../js/combat-rulebook.js';
 import { worldNode, worldEntries, exitChoices, currentSeasonId } from '../../js/world-journey.js';
 import { afterBattle, startRun, startNextBattle, chooseWorldBounty, surveyWorldExit, chooseWorldExit, returnToTown, flushPendingLoot, useItemOutsideBattle } from '../../js/dungeon.js';
 import { nextTurn, prepareQuizAction, setPending, resolvePending } from '../../js/battle.js';
+import { availableBossBuff, chooseTrainingStone, convertForBuilding, spendOnBuild } from './spend-policy.mjs';
 
 const env=process.env;
 const maxMap=Number(env.EQ_MAPS??5), layout='map'+maxMap;
@@ -29,6 +30,13 @@ if(ruleset==='integrated'){
  data.equipmentRules.activeAffixGeneration=2;
  installCombatRulebook(data,{...readJson('combat_rules.json'),activeGeneration:1});
 }
+const economyPolicy=env.EQ_ECONOMY_POLICY??'baseline';
+assert.ok(['baseline','build'].includes(economyPolicy),'EQ_ECONOMY_POLICY: baseline or build');
+const building=economyPolicy==='build';
+const trainingPolicy=env.EQ_TRAINING_POLICY??'highest';
+assert.ok(['highest','needed'].includes(trainingPolicy),'EQ_TRAINING_POLICY: highest or needed');
+const extraSectorRuns=Number(env.EQ_SECTOR_REPEATS??0);
+assert.ok(Number.isInteger(extraSectorRuns)&&extraSectorRuns>=0&&extraSectorRuns<=5&&(extraSectorRuns===0||maxMap===5));
 const partyPreset=env.EQ_PARTY??'default';
 const partyJobs={
  martial:['warrior','knight','monk','thief','hunter','white_mage'],
@@ -131,7 +139,8 @@ function prep(g,rng,tracker,{train=false}={}) {
  try {
   if(train && trainingCount && tracker.phrase+trainingCount<=phrases.length) {
    let xp=0,ap=0;
-   const stone=availableStoneStages(data,g).at(-1);
+   const stages=availableStoneStages(data,g);
+   const stone=trainingPolicy==='needed'?chooseTrainingStone(data,g,stages):stages.at(-1);
    for(let i=0;i<trainingCount;i++){
     const result=applyTrainingAnswer(data,g,{kind:'phrase',id:phrases[tracker.phrase++],day:0,due:false,passed:tracker.trainRng()<tracker.accuracy});
     assert.ok(result.awarded);
@@ -169,7 +178,8 @@ function prep(g,rng,tracker,{train=false}={}) {
    try {expense(entry.expenses,'workshop',g,()=>facilityUpgrade(data,g,'workshop'));entry.upgrades.push(g.facilities.workshop);}
    catch(error){entry.workshopBlock=error.message;}
   }
-  if(conversionPreview(data,g).some(row=>row.output)) convertMaterials(data,g);
+  if(building)convertForBuilding(data,g);
+  else if(conversionPreview(data,g).some(row=>row.output)) convertMaterials(data,g);
   if(equipShields){
    // One crafted shield for the knight; purchase only with earned supplies and a town revival reserve.
    const knight=g.party.find(m=>m.job==='knight');
@@ -189,17 +199,27 @@ function prep(g,rng,tracker,{train=false}={}) {
     const slot=def.slot;
     if(!['weapon','body','head','arm'].includes(slot))return false;
     const current=m.equip[slot]&&gearDef(data,m.equip[slot]);
-    if(current && (current.star>=def.star || slot==='weapon'&&current.kind!==def.kind || slot!=='weapon'&&current.armorWeight!==def.armorWeight))return false;
+    const sameStarUpgrade=building&&current?.star===def.star&&Boolean(def.recipeId)&&
+      !g.party.some(ally=>Object.values(ally.equip).some(item=>item?.id===def.id))&&
+      !m.equip[slot]?.crafted&&m.equip[slot]?.enh<3;
+    if(current && (current.star>def.star || current.star===def.star&&!sameStarUpgrade ||
+      slot==='weapon'&&current.kind!==def.kind || slot!=='weapon'&&current.armorWeight!==def.armorWeight))return false;
     return canEquip(data,m,slot,{id:def.id}).ok && canCraft(data,g,def);
    }).map(def=>({def,price:Number(craftAccess(data,def,g.facilities.workshop)?.recipe?.gold??data.economy.get(def.star)?.craft_gold)}))
    .filter(a=>a.price<=g.gold-reviveReserve).sort((a,b)=>b.def.star-a.def.star || b.price-a.price);
    const choice=options[0];
    if(choice) {
+    const equipped=m.equip[choice.def.slot];
+    const currentStar=equipped?gearDef(data,equipped).star:null;
     expense(entry.expenses,'craft',g,()=>craft(data,g,choice.def,rng));
     const made=g.storage.gear.at(-1);
     equipFromStorage(data,g,m,choice.def.slot,made.uid);
-    entry.craft.push({member:m.job,id:made.id,star:choice.def.star,cost:choice.price});
+    entry.craft.push({member:m.job,id:made.id,star:choice.def.star,cost:choice.price,sameStar:currentStar===choice.def.star});
    }
+  }
+  if(building){
+    entry.build=spendOnBuild(data,g,tracker.spendRng,{reserve:reviveReserve,seenReforges:tracker.seenReforges});
+    for(const [op,paid] of Object.entries(entry.build.byOp))add(entry.expenses,op,paid);
   }
  }catch(error) {entry.block=error.message;}
  const after=state(g);
@@ -230,11 +250,13 @@ function battleSummary(s,rng,accuracy) {
  startNextBattle(data,s);
  if(s.run.state==='bounty_choice') chooseWorldBounty(data,s,env.EQ_BOUNTIES==='1'?'challenge':'skip',s.run.bountyEncounter.instanceId);
  const b=s.run.battle, ids=b.enemies.map(e=>e.monsterId);
- let questions=0, turns=0;
+ let questions=0, turns=0, choseBossBuff=false, consumedBossBuff=null;
  while(nextTurn(data,s.game,b)) {
   if(++turns>1800) throw Error(`Battle exceeded turn cap: ${s.run.dungeonId}/${floor}`);
   if(!prepareQuizAction(data,s.game,b))continue;
-  setPending(b,chooseAction(data,s.game,b),{wordId:'simulation',reason:'neutral'});
+  const bossBuff=building&&!choseBossBuff?availableBossBuff(data,s.game,b):null;
+  if(bossBuff){choseBossBuff=true;consumedBossBuff=bossBuff.itemId;}
+  setPending(b,bossBuff??chooseAction(data,s.game,b),{wordId:'simulation',reason:'neutral'});
   resolvePending(data,s.game,b,rng()<accuracy);
   questions++;run.quiz.asked++;
  }
@@ -242,7 +264,7 @@ function battleSummary(s,rng,accuracy) {
  if(s.run)flushPendingLoot(data,s);
  return {floor,ids,boss:b.enemies.some(e=>e.boss&&!e.bounty),bounty:b.enemies.some(e=>e.bounty),result:b.result,
   questions,rounds:b.round,xp:sum(result.growth.map(g=>g.xp)),ap:sum(result.growth.map(g=>g.ap)),
-  itemsUsed:resources(s.game.items,beforeItems),gold:result.loot?.gold??0,gear:result.loot?.gear.map(e=>e.id)??[],
+  itemsUsed:resources(s.game.items,beforeItems),attemptedBossBuff:consumedBossBuff,gold:result.loot?.gold??0,gear:result.loot?.gear.map(e=>e.id)??[],
   materials:result.loot?Object.fromEntries(result.loot.materials.map(row=>[row.id,row.count])):{},
   priorPackMaterials:s.run?undefined:storageBefore};
 }
@@ -286,7 +308,8 @@ function legal(season,seed,accuracy){
  const s=new GameSession({storage:new MemoryStorage()});s.startNew(initial(season));
  if(maxMap===5 && !env.EQ_NODE) assert.equal(targets.length,45);
  const runs=[],town=[], reached=new Set(), clear=new Set();
- const tracker={phrase:0,accuracy,trainRng:rngFor(seed^0x35294845)};
+ const tracker={phrase:0,accuracy,trainRng:rngFor(seed^0x35294845),
+   seenReforges:new Set(),spendRng:rngFor(seed^0x3a15915b)};
  const rand=rngFor(seed^0x819aff6f), answers=rngFor(seed^0xaff69eca), rng=rngFor(seed^0x1544401e);
  const attempt=(key,why)=>{
   const result=traverse(s,key,why,rand,answers,accuracy);
@@ -323,7 +346,20 @@ function legal(season,seed,accuracy){
    }
   }
  }
- return {kind:'legal',policy,season:season.id,seed,accuracy,runs,town,reached:[...reached],clear:[...clear],final:state(s.game)};
+ const final=state(s.game);
+ let sectorRepeat=null;
+ if(extraSectorRuns&&clear.has('45')){
+  const entries=[];
+  for(let n=1;n<=extraSectorRuns;n++){
+   const shop=prep(s.game,rng,tracker,{train:true});
+   const expedition=shop.block?{status:'blocked',reason:shop.block}:traverse(s,'45','sector-repeat',rand,answers,accuracy);
+   entries.push({n,shop,expedition});
+   if(shop.block)break;
+  }
+  const finalTown=prep(s.game,rng,tracker);
+  sectorRepeat={entries,finalTown,final:state(s.game)};
+ }
+ return {kind:'legal',policy,season:season.id,seed,accuracy,runs,town,reached:[...reached],clear:[...clear],final,sectorRepeat};
 }
 
 const standardLevel=Number(env.EQ_STANDARD_LEVEL??15);
@@ -386,7 +422,8 @@ function rates(list){
 }
 // Freeze provenance before the sampling loop, not after a long run has finished.
 const runSourceFingerprint=sourceFingerprint();
-const runMeasurementFingerprint=createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex');
+const runMeasurementFingerprint=createHash('sha256').update(readFileSync(new URL(import.meta.url)))
+ .update(readFileSync(new URL('./spend-policy.mjs',import.meta.url))).digest('hex');
 const runs=[],standards=[];
 for(const accuracy of accuracies) for(const season of seasons) for(let n=0;n<samples;n++) {
  const seed=217903+data.seasons.indexOf(season)*99109+n*7919;
@@ -423,14 +460,21 @@ const legalTotals=runs.map(r=>{
  const trainingQuestions=sum(training.map(x=>x.questions));
  const minutes=(r.town.length*timing.secondsPerTownVisit+trainingQuestions*timing.secondsPerTrainingPrompt)/60+(combat?.minutes??0);
  const totalGoldDelta=r.final.gold-Number(data.balance.new_game.gold);
+ const build=r.town.flatMap(t=>t.build?.events??[]);
+ const spendCounts={}, houseMaterials={}, refusals={};
+ for(const event of build){
+   add(spendCounts,event.op,1);
+   for(const [id,qty] of Object.entries(event.materials))add(houseMaterials,id,qty);
+ }
+ for(const visit of r.town)for(const [reason,n] of Object.entries(visit.build?.blocked??{}))add(refusals,reason,n);
  return {seed:r.seed,accuracy:r.accuracy,season:r.season,reached:r.reached.length,cleared:r.clear.length,battle:combat,
-  expenses,equipFromStock,crafts,training,apSpent:sum(r.town.map(t=>t.apSpent)),minutes,netGold:totalGoldDelta,
+  expenses,equipFromStock,crafts,training,spendCounts,houseMaterials,refusals,apSpent:sum(r.town.map(t=>t.apSpent)),minutes,netGold:totalGoldDelta,
   timeIncludingTownAndTraining:minutes?{netGoldPerMinute:totalGoldDelta/minutes,
    xpPerMemberPerMinute:((combat?.xpPerMember??0)+sum(training.map(t=>t.xp))/6)/minutes,
    apPerMemberPerMinute:((combat?.apPerMember??0)+sum(training.map(t=>t.ap))/6)/minutes,
    carriedMaterialsPerMinute:sum(Object.values(r.final.materials))/minutes}:null};
 });
-const out={ruleset,partyPreset,sourceFingerprint:runSourceFingerprint,measurementFingerprint:runMeasurementFingerprint,mode,layout,seasons:seasons.map(x=>x.id),accuracies,samples,tries,trainingCount,
+const out={ruleset,partyPreset,economyPolicy,trainingPolicy,extraSectorRuns,sourceFingerprint:runSourceFingerprint,measurementFingerprint:runMeasurementFingerprint,mode,layout,seasons:seasons.map(x=>x.id),accuracies,samples,tries,trainingCount,
  timing,equipShields,optionalBountyPolicy:env.EQ_BOUNTIES==='1'?'challenge':'skip',
  standardKit:{level:standardLevel,star:standardStar,ap:standardAp,rarity:'common',enhancement:0},
  aggregate,legalTotals,legal:runs,standard:standards};

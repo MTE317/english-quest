@@ -1,0 +1,287 @@
+{
+  "partyPreset": "default",
+  "ruleset": "integrated",
+  "season": "autumn",
+  "accuracy": 0.85,
+  "seed": 416121,
+  "sourceFingerprint": "6d2f22940e4b352207bc345f7a261d0ecf0676b05816b13f924e6271c6047ded",
+  "measurementFingerprint": "0b70912940bdd0b9fd08114d9af3e93246613bf44ccab9d8389684176634817e",
+  "initialFullClear": 45,
+  "initialFinalGold": 200860,
+  "repetitions": [
+    {
+      "n": 1,
+      "shop": {
+        "craft": [],
+        "train": {
+          "xp": 558,
+          "ap": 0,
+          "questions": 5,
+          "stoneId": "enhancement_stone_1",
+          "stoneName": "強化石I",
+          "stones": 1,
+          "powder": 1
+        },
+        "expense": {
+          "cure": 6700,
+          "inn": 100,
+          "enhance": 2370,
+          "enchant": 2305,
+          "brew": 3000
+        },
+        "attempts": [
+          {
+            "op": "enhance",
+            "id": 1768,
+            "paid": 480,
+            "materials": {
+              "enhancement_stone_1": -1
+            }
+          },
+          {
+            "op": "enhance",
+            "id": 1769,
+            "paid": 960,
+            "materials": {
+              "enhancement_stone_fragment_1": -3
+            }
+          },
+          {
+            "op": "enhance",
+            "id": 1481,
+            "paid": 930,
+            "materials": {
+              "enhancement_stone_fragment_2": -6
+            }
+          },
+          {
+            "op": "enchant",
+            "id": 1768,
+            "paid": 2305,
+            "materials": {
+              "enchant_powder": -10
+            }
+          },
+          {
+            "op": "brew",
+            "id": "buff_str_2",
+            "paid": 3000,
+            "materials": {
+              "essence_beast_dragon_2": -2
+            }
+          }
+        ],
+        "block": null,
+        "salvage": 8
+      },
+      "status": "clear",
+      "netExpeditionGold": 84190,
+      "questions": 110,
+      "rank7Materials": {
+        "map4_future_berio_mat": 3,
+        "map5_null_rheza_mat": 2,
+        "map5_null_eyris_mat": 5,
+        "map5_null_azravel_core": 2,
+        "map5_null_zenrak_mat": 2,
+        "map5_null_lyssa_mat": 1
+      }
+    },
+    {
+      "n": 2,
+      "shop": {
+        "craft": [
+          {
+            "member": "warrior",
+            "id": "craft_medium_head_s7",
+            "star": 7,
+            "cost": 11500,
+            "sameStar": true
+          }
+        ],
+        "train": {
+          "xp": 600,
+          "ap": 0,
+          "questions": 5,
+          "stoneId": "enhancement_stone_1",
+          "stoneName": "強化石I",
+          "stones": 1,
+          "powder": 1
+        },
+        "expense": {
+          "inn": 100,
+          "items": 800,
+          "craft": 11500,
+          "enhance": 1920,
+          "enchant": 2305
+        },
+        "attempts": [
+          {
+            "op": "enhance",
+            "id": 1788,
+            "paid": 960,
+            "materials": {
+              "enhancement_stone_1": -1
+            }
+          },
+          {
+            "op": "enhance",
+            "id": 1811,
+            "paid": 960,
+            "materials": {
+              "enhancement_stone_fragment_1": -3
+            }
+          },
+          {
+            "op": "enchant",
+            "id": 1788,
+            "paid": 2305,
+            "materials": {
+              "enchant_powder": -10
+            }
+          }
+        ],
+        "block": null,
+        "salvage": 8
+      },
+      "status": "clear",
+      "netExpeditionGold": 72250,
+      "questions": 85,
+      "rank7Materials": {
+        "map5_null_rheza_mat": 1,
+        "map5_null_eyris_mat": 6,
+        "map5_null_azravel_core": 2,
+        "map5_null_lyssa_mat": 2,
+        "map4_future_berio_mat": 2
+      }
+    },
+    {
+      "n": 3,
+      "shop": {
+        "craft": [
+          {
+            "member": "warrior",
+            "id": "craft_medium_head_s7",
+            "star": 7,
+            "cost": 11500,
+            "sameStar": true
+          },
+          {
+            "member": "white_mage",
+            "id": "craft_medium_body_s7",
+            "star": 7,
+            "cost": 11500,
+            "sameStar": true
+          }
+        ],
+        "train": {
+          "xp": 642,
+          "ap": 0,
+          "questions": 5,
+          "stoneId": "enhancement_stone_1",
+          "stoneName": "強化石I",
+          "stones": 1,
+          "powder": 1
+        },
+        "expense": {
+          "inn": 100,
+          "items": 200,
+          "craft": 23000,
+          "enhance": 2305,
+          "enchant": 2305
+        },
+        "attempts": [
+          {
+            "op": "enhance",
+            "id": 1823,
+            "paid": 960,
+            "materials": {
+              "enhancement_stone_1": -1
+            }
+          },
+          {
+            "op": "enhance",
+            "id": 1769,
+            "paid": 1345,
+            "materials": {
+              "enhancement_stone_fragment_1": -3
+            }
+          },
+          {
+            "op": "enchant",
+            "id": 1823,
+            "paid": 2305,
+            "materials": {
+              "enchant_powder": -10
+            }
+          }
+        ],
+        "block": null,
+        "salvage": 8
+      },
+      "status": "clear",
+      "netExpeditionGold": 73000,
+      "questions": 82,
+      "rank7Materials": {
+        "map5_null_rheza_mat": 2,
+        "map5_null_eyris_mat": 5,
+        "map5_null_azravel_core": 2,
+        "map5_null_lyssa_mat": 2,
+        "map4_future_berio_mat": 2
+      }
+    }
+  ],
+  "finalTown": {
+    "craft": [
+      {
+        "member": "warrior",
+        "id": "craft_heavy_body_s7",
+        "star": 7,
+        "cost": 11500,
+        "sameStar": true
+      },
+      {
+        "member": "white_mage",
+        "id": "craft_medium_body_s7",
+        "star": 7,
+        "cost": 11500,
+        "sameStar": true
+      }
+    ],
+    "train": null,
+    "expense": {
+      "inn": 100,
+      "craft": 23000,
+      "enhance": 2690,
+      "enchant": 2305
+    },
+    "attempts": [
+      {
+        "op": "enhance",
+        "id": 1788,
+        "paid": 1345,
+        "materials": {
+          "enhancement_stone_fragment_1": -3
+        }
+      },
+      {
+        "op": "enhance",
+        "id": 1811,
+        "paid": 1345,
+        "materials": {
+          "enhancement_stone_fragment_1": -3
+        }
+      },
+      {
+        "op": "enchant",
+        "id": 1811,
+        "paid": 2305,
+        "materials": {
+          "enchant_powder": -10
+        }
+      }
+    ],
+    "block": null,
+    "salvage": 8
+  },
+  "finalGold": 343195
+}
