@@ -213,3 +213,7 @@ cr_map4_lightning_gun,雷穿ちの銃,,5,,map4_ridge_zaig_core:3|essence_thunder
 cr_map4_starweave,星護りの法衣,,5,,map4_spring_aster_core:3|essence_soul_2:2,430,,body,light,light_body_t9,RES:10|HEAL_POWER:11|MAGIC_CUT:5|MP:22,後続の魔法戦に備える支援型の法衣
 cr_map4_canopy_helm,天護りの兜,,6,,map4_canopy_caeloth_core:3|essence_light_2:2,670,,head,heavy,heavy_head_t11,ELEM_RES:light:20|RES:12|MAGIC_CUT:5|HP:45,盾ではなく光耐性を狙える重装の兜
 cr_map4_primordial_mail,竜鱗の重鎧,,6,,map4_den_ryuzan_core:3|essence_beast_dragon_2:2,670,,body,heavy,heavy_body_t11,ELEM_RES:fire:20|PHYS_CUT:6|DEF:12|HP:60,任意の原竜から得るブレス・強打対策用の重鎧
+cr_map5_breach_hammer,破甲の戦槌,,5,,map5_foundry_bastion_core:3|essence_machine_2:2,430,,weapon,,hammer_t9,DEF_PIERCE:15|TYPE_BONUS:machine:18|STR:9|CRT:6,厚い機械装甲を叩き割る戦槌
+cr_map5_drive_spear,貫機の槍,,6,,map5_tower_arkon_core:3|essence_machine_2:2,670,,weapon,,spear_t11,DEF_PIERCE:16|SPD:9|TYPE_BONUS:machine:13|WEAK_DMG:9,昇降塔の駆動核から作る刺突と行動順向けの槍
+cr_map5_mechanism_talisman,機封じの護符,,6,,map5_core_lumegis_core:3|essence_machine_2:2,670,,accessory,,charm_t11,VS_STATUS:paralysis:18|VS_STATUS:seal:18|RES:10|HP:42,中枢の記録板を使った、麻痺と封印への対策候補
+cr_map5_nullcloak,封魔の外套,,7,,map5_null_azravel_core:3|essence_humanoid_demon_3:2,1030,,cloak,,cloak_t13,ELEM_RES:dark:22|RES:13|MAGIC_CUT:7|MP:25,任意区画の封印片を織り込んだ対魔法の外套

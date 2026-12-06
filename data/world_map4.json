@@ -3754,7 +3754,8 @@
         "is_boss": "0",
         "role": "normal",
         "base_exp": 162,
-        "base_ap": 40
+        "base_ap": 40,
+        "material_common": "map4_future_berio_mat"
       },
       "stats": {
         "monster_id": "map4_future_berio",

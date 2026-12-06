@@ -12,7 +12,7 @@ import { rollCommon } from '../js/enchantment-roll.js';
 import { createBattle, makeEnemy, setPending, resolvePending } from '../js/battle.js';
 import { materialsForEnemy } from '../js/loot.js';
 import { GameSession } from '../js/save.js';
-const data=loadData({worldLayout:'map4'});
+const data=loadData({worldLayout:'map5'});
 const fresh=()=>{const g=createNewGame(data,defaultPartySpecs(data));g.storage.materials={};g.gold=1e7;return g;};
 
 test('土と風はボス前の通年経路で集まり、序盤専用レシピの鍵は13地点に存在する',()=>{

@@ -131,3 +131,7 @@ u_map4_zaig_drop,ザイグの雷角冠,head,,medium,43,5,map4_ridge_zaig,0.15,EL
 u_map4_aster_drop,星泉の星詠杖,weapon,staff,,43,5,map4_spring_aster,0.15,HEAL_POWER:9|OVERHEAL_SHIELD:12|MP_SAVE:8|MAG:9
 u_map4_caeloth_drop,天蓋主の翼槍,weapon,spear,,53,6,map4_canopy_caeloth,0.15,SPD:9|TYPE_BONUS:divine_beast:15|WEAK_DMG:10|CRT:6
 u_map4_ryuzan_drop,原竜の灼角大剣,weapon,greatsword,,53,6,map4_den_ryuzan,0.15,STR:12|ELEM_DMG:fire:13|DEF_PIERCE:10|TYPE_BONUS:dragon:16
+u_map5_bastion_drop,炉心の灼熱甲,body,,heavy,43,5,map5_foundry_bastion,0.15,ELEM_RES:fire:18|DEF:10|HP:45|PHYS_CUT:4
+u_map5_arkon_drop,昇降機の制御環,accessory,,,53,6,map5_tower_arkon,0.15,SPD:11|ELEM_RES:thunder:15|MP:20|FIRST_SPD:14
+u_map5_lumegis_drop,都心核の演算書,weapon,tome,,53,6,map5_core_lumegis,0.15,MAG:12|MP_SAVE:10|ELEM_DMG:thunder:12|RES:10
+u_map5_azravel_drop,零号の封印刀,weapon,sword,,63,7,map5_null_azravel,0.15,TYPE_BONUS:aberration:22|STR:14|VS_STATUS:seal:12|WEAK_DMG:10

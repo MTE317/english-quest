@@ -1,4 +1,4 @@
-import { loadGameData } from '../gamedata.js?v=map4-expansion-1';
+import { loadGameData } from '../gamedata.js?v=map5-expansion-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';

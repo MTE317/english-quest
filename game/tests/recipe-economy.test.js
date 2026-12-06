@@ -143,3 +143,37 @@ test('MAP4の製作品4件は予定したボスから取れ、基礎I・通常�
   assert.equal(high.length,26);
   assert.ok(high.every(r=>r.noSource.length>0));
 });
+
+
+test('MAP5の新製作品4件は予定のボスが供給し、42→44を43や任意45で迂回できない',()=>{
+  const final=loadData({worldLayout:'map5'});
+  const {rows,summary}=auditRecipes(final);
+  assert.equal(summary.dungeons.length,45);
+  const nodes=new Map(final.worldRoutes.nodes.map(n=>[n.key,n]));
+  const sourcesTo=key=>[...nodes.values()].filter(n=>n.exits.some(e=>e.to===key)).map(n=>n.key);
+  assert.deepEqual(sourcesTo('44'),['42']);
+  assert.deepEqual(sourcesTo('45'),['43']);
+  assert.ok(Object.values(nodes.get('42').fixedBattles).some(encounter=>encounter.boss==='map5_tower_arkon'));
+  assert.ok(nodes.get('45').exits.every(e=>!e.to));
+  const map5=rows.filter(r=>r.id.startsWith('cr_map5_'));
+  assert.equal(map5.length,4);
+  for(const recipe of map5) {
+    assert.deepEqual(recipe.noSource,[],recipe.id);
+    assert.ok(recipe.needs[0].sources.every(source=>source.role==='boss'),recipe.id);
+    if(recipe.id==='cr_map5_nullcloak') {
+      assert.ok(recipe.needs[0].sources.every(source=>source.node==='45'&&source.optional));
+    } else {
+      assert.deepEqual(recipe.seasonalOrOptional,[],recipe.id);
+      assert.ok(recipe.needs[1].sources.some(source=>source.role==='normal'&&source.season==='all'&&!source.optional&&
+        Number(source.node)<=41),recipe.id);
+    }
+  }
+  // 同名の素材や報酬だけでなく、通常ルート外の45を一切使わずに基礎の準備ができることを確認。
+  const dependable=rows.filter(r=>r.kind==='alchemy'&&(
+    [1,2,3,5].includes(r.lockedUntil.level)||/^rc_(buff|resist|sres)_.+_2$/.test(r.id)||r.id==='rc_buff_str_2_batch'));
+  assert.equal(dependable.length,57);
+  for(const recipe of dependable) {
+    assert.deepEqual(recipe.noSource,[],recipe.id);
+    assert.deepEqual(recipe.seasonalOrOptional,[],recipe.id);
+  }
+});
