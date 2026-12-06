@@ -49,6 +49,11 @@ const building=economyPolicy==='build';
 const trainingPolicy=env.EQ_TRAINING_POLICY??'highest';
 assert.ok(['highest','needed'].includes(trainingPolicy),'EQ_TRAINING_POLICY: highest or needed');
 const extraSectorRuns=Number(env.EQ_SECTOR_REPEATS??0);
+const fameFarmKeys=(env.EQ_FAME_FARM??'').split(',').filter(Boolean);
+const fameFarmLaps=Number(env.EQ_FAME_FARM_LAPS??4);
+const fameFarmUntilS=env.EQ_FAME_FARM_UNTIL_S==='1';
+assert.ok(Number.isInteger(fameFarmLaps)&&fameFarmLaps>0&&fameFarmLaps<=200);
+for(const key of fameFarmKeys)assert.ok(worldNode(data,key),key);
 const sectorPriority=env.EQ_SECTOR_PRIORITY??'equipment';
 assert.ok(['equipment','alchemy'].includes(sectorPriority)&&(sectorPriority==='equipment'||extraSectorRuns>0));
 assert.ok(Number.isInteger(extraSectorRuns)&&extraSectorRuns>=0&&extraSectorRuns<=5&&(extraSectorRuns===0||maxMap===5));
@@ -312,9 +317,11 @@ function battleSummary(s,rng,accuracy) {
   questions++;run.quiz.asked++;
  }
  const result=afterBattle(data,s);
+ const fame=s.game.rankPoints??0, rank=s.game.rank;
+ const fameLines=result.result==='win'?[...(s.run?.guildPoints??[])]:[];
  if(s.run)flushPendingLoot(data,s);
  return {floor,ids,boss:b.enemies.some(e=>e.boss&&!e.bounty),bounty:b.enemies.some(e=>e.bounty),result:b.result,
-  questions,actions,rounds:b.round,xp:sum(result.growth.map(g=>g.xp)),ap:sum(result.growth.map(g=>g.ap)),
+  questions,actions,rounds:b.round,fame,rank,fameLines,xp:sum(result.growth.map(g=>g.xp)),ap:sum(result.growth.map(g=>g.ap)),
   itemsUsed:resources(s.game.items,beforeItems),attemptedBossBuff:consumedBossBuff,gold:result.loot?.gold??0,gear:result.loot?.gear.map(e=>e.id)??[],
   materials:result.loot?Object.fromEntries(result.loot.materials.map(row=>[row.id,row.count])):{},
   priorPackMaterials:s.run?undefined:storageBefore};
@@ -398,6 +405,7 @@ function legal(season,seed,accuracy){
   }
  }
  const final=state(s.game);
+ const farmStart=fameFarmKeys.length?structuredClone(s.game):null;
  let sectorRepeat=null;
  if(extraSectorRuns&&clear.has('45')){
   const entries=[];
@@ -415,7 +423,23 @@ function legal(season,seed,accuracy){
   if(actualBrew(finalTown))rank7Brewed=true;
   sectorRepeat={priority:sectorPriority,rank7Brewed,entries,finalTown,final:state(s.game)};
  }
- return {kind:'legal',policy,season:season.id,seed,accuracy,runs,town,reached:[...reached],clear:[...clear],final,sectorRepeat};
+ const fameFarms=fameFarmKeys.map((key,index)=>{
+  if(!clear.has(key))return {key,laps:[],reason:'初回未踏破'};
+  // Start each benchmark from the same legally earned state, not from the
+  // previous candidate farm, and use the game's real route and rewards.
+  const clone=new GameSession({storage:new MemoryStorage()});
+  clone.startNew(structuredClone(farmStart));
+  const draw=rngFor(seed^0x6d2b79f5^index), response=rngFor(seed^0x2a13b14f^index);
+  const farmTracker={...tracker,seenReforges:new Set(tracker.seenReforges),spendRng:rngFor(seed^0x159df097)};
+  const laps=[];
+  for(let i=0;i<fameFarmLaps&&(!fameFarmUntilS||clone.game.rank!=='S');i++){
+   const shop=prep(clone.game,draw,farmTracker);
+   if(shop.block){laps.push({status:'blocked',reason:shop.block,battles:[]});break;}
+   laps.push(traverse(clone,key,'fame-farm',draw,response,accuracy));
+  }
+  return {key,laps};
+ });
+ return {kind:'legal',policy,season:season.id,seed,accuracy,runs,town,reached:[...reached],clear:[...clear],final,sectorRepeat,fameFarms};
 }
 
 const standardLevel=Number(env.EQ_STANDARD_LEVEL??15);
@@ -536,7 +560,7 @@ const legalTotals=runs.map(r=>{
    carriedMaterialsPerMinute:sum(Object.values(r.final.materials))/minutes}:null};
 });
 const out={ruleset,partyPreset,economyPolicy,trainingPolicy,extraSectorRuns,sectorPriority,sourceFingerprint:runSourceFingerprint,measurementFingerprint:runMeasurementFingerprint,mode,layout,seasons:seasons.map(x=>x.id),accuracies,samples,tries,trainingCount,
- timing,equipShields,optionalBountyPolicy:bountyChoice,journalEvery,recoveryReserve,salvagePolicy,earlyStoneRates,excludedSkills:[...excludedSkills],
+ timing,equipShields,fameFarmKeys,fameFarmLaps,fameFarmUntilS,optionalBountyPolicy:bountyChoice,journalEvery,recoveryReserve,salvagePolicy,earlyStoneRates,excludedSkills:[...excludedSkills],
  standardKit:{level:standardLevel,star:standardStar,ap:standardAp,legacyMasteryKills:standardMastery,rarity:'common',enhancement:0},
  aggregate,legalTotals,legal:runs,standard:standards};
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(out,null,2)+'\n');
