@@ -1,3 +1,4 @@
+import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { ensureWorldJourney } from './world-journey.js?v=map2-completion-1';
 import { normalizeAp } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
@@ -90,6 +91,7 @@ function retireGuildQuests(data, game) {
 
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true } = {}) {
   if (!game) return game;
+  const equipmentMigrated = syncEquipmentGeneration(data, game, run, { town: !run && worldMigration });
   migrateGold(data, game, run);
   // 更新前は全員が森・洞窟・石切り場へ進めた。既得の行き先だけを保持する。
   if (!game.introRouteVersion) {
@@ -154,7 +156,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     if (data.skills) { normalizeSkillLevels(data, m); ensureLoadout(data, m); }
     for (const gear of Object.values(m.equip ?? {})) alignCraftedEffects(data, gear);
     m.ultimateGauge = Math.max(0, Math.min(data.basicJobRules?.ultimate?.gauge_max ?? 100, Number(m.ultimateGauge) || 0));
-    if (retiredMembers.has(m) || (masterChanged && masterChangedMembers.has(m))) {
+    if (equipmentMigrated || retiredMembers.has(m) || (masterChanged && masterChangedMembers.has(m))) {
       // 現在値は回復させず、新上限だけを適用する。戦闘不能の HP 0 も維持する。
       if (Number.isFinite(m.hp)) m.hp = Math.min(m.hp, maxHp(data, m));
       if (Number.isFinite(m.mp)) m.mp = Math.min(m.mp, maxMp(data, m));
@@ -165,8 +167,15 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   if (expandParty && !run) expandLegacyParty(data, game);
   // 稼いだ装備や負傷・全滅の反映後、一つの町セーブにだけ廃止補償を適用する。
   if (!run && worldMigration) migrateRetiredGearShop(data, game);
+  const handsMode = activeHandsGeneration(data);
+  if (handsMode && !run && worldMigration) syncEquipmentGeneration(data, game, null, { town: true }); // 新しく加わった仲間にも適用
   for (const member of game.party ?? []) {
     const sub = member.equip?.offhand;
+    if (handsMode && (run || !worldMigration)) continue; // 進行中と全滅復元用の写しに新しい装備変更を適用しない
+    if (equipmentMigrated && sub && reconcileOffhand(data, game, member)) {
+      game.notices.push(`${member.name}のサブ装備を所持品に戻しました。新しい持ち方では併用できません。`);
+      continue;
+    }
     if (reconcileOffhand(data, game, member) && data.equipment.get(sub.id)?.slot === 'weapon') {
       game.notices.push(`${member.name}のサブ武器「${data.equipment.get(sub.id).name}」を所持品に戻しました。二刀流には対応パッシブの習得とセットが必要です。`);
     }
@@ -295,6 +304,8 @@ function retireRuneBonuses(data, game) {
 
 function alignCraftedEffects(data, gear) {
   if (!gear?.crafted) return;
+  // 個別装備へ移行中の既決定値は旧銘柄・世代のまま保持する。
+  if ((activeHandsGeneration(data) || activeAffixGeneration(data)) && gear.affixes && typeof gear.affixes === 'object') return;
   const def = data.equipment?.get(gear.id);
   if (!def?.recipeId || def.unique || gear.affixOrigins) return;
   // 旧セーブの未移行制作品だけ補正する。新仕様の抽選結果は保持する。

@@ -11,7 +11,7 @@ import { borrow, repayLoan, loanLimit } from '../town.js?v=comprehensive-audit-1
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
 import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
-import { uniqueCandidates, numericEffect, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=crafted-redesign-1';
+import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=crafted-redesign-1';
 import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
@@ -282,9 +282,13 @@ export function workshopView(data, g, act, rng, selection) {
       enchantForm(item, definition),
       stats.some(([key]) => numericEffect(key)) ? panel('② 数値だけ再抽選',
         el('p', { class: 'small muted' }, `選んだ効果の種類は変わりません。${price} G・粉${powder}個。数値が下がることもあります。`),
-        stats.filter(([key]) => numericEffect(key)).map(([key, value]) =>
-          btn(`${describeEffect(data, key, value)} の数値を引き直す`,
-            () => act(game => reroll(data, game, currentGear(game, item.uid), key, rng())), !affordable))) : null,
+        stats.filter(([key]) => numericEffect(key)).map(([key, value]) => {
+          const reason = rerollBlockReason(data, definition, item, key);
+          return el('div', {},
+            btn(`${describeEffect(data, key, value)} の数値を引き直す`,
+              () => act(game => reroll(data, game, currentGear(game, item.uid), key, rng())), !affordable || Boolean(reason)),
+            reason ? el('p', { class: 'small muted' }, reason) : null);
+        })) : null,
     ];
   }
 

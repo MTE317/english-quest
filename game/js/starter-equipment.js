@@ -64,7 +64,8 @@ function restoreMissingEquipment(data, game) {
     if (!data.jobsById.has(member.job)) continue;
     member.equip ??= {};
     for (const slot of SLOTS) {
-      if (member.equip[slot]) continue;
+      // 不明な装備を隔離した枠は、旧店の初期装備補填で自動置換しない。
+      if (member.equip[slot] || game.equipmentQuarantine?.some(entry => entry.memberId === member.id && entry.slot === slot)) continue;
       const preferred = preferredGear(data, member, slot);
       const grade = gear => gradeRank.indexOf(aptitudeGrade(data, member.job, data.equipment.get(gear.id)));
       // 全職で装備可能なD適性武器などは代用品と見なさず、技能に合う初期品を優先する。

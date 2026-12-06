@@ -25,6 +25,8 @@
   "enchant_sources.csv",
   "enhance_rates.csv",
   "equipment.csv",
+  "equipment_rules.json",
+  "equipment_affix_legacy.json",
   "shields.json",
   "equipment_tiers.csv",
   "facilities.csv",

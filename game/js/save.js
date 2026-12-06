@@ -20,6 +20,7 @@ import { SAVE_KEY, safeStorage, writeStorage, reportStorageError } from './stora
 
 export const SAVE_VERSION = 3;
 const CHANT_BACKUP_KEY = 'englishQuest.chantBackup.v2';
+const EQUIPMENT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeEquipmentGeneration`;
 const BROKEN_KEY = `${SAVE_KEY}.broken`;
 
 // 外側の保存形式は1→2→3と移行する。職業・技能の実データ移行はnormalizeGameが一度だけ行う。
@@ -33,6 +34,7 @@ export class SaveStore {
   constructor(storage) {
     this.storage = safeStorage(storage);
     this.lastRaw = null;
+    this.lastEquipmentGeneration = 0;
   }
 
   /**
@@ -43,6 +45,7 @@ export class SaveStore {
     let raw;
     try { raw = this.storage?.getItem(SAVE_KEY); } catch (e) { reportStorageError('save-read', e); return { status: 'none' }; }
     this.lastRaw = raw ?? null;
+    this.lastEquipmentGeneration = 0;
     if (!raw) return { status: 'none' };
     let data;
     try {
@@ -54,6 +57,7 @@ export class SaveStore {
       writeStorage(this.storage, BROKEN_KEY, raw, 'save-broken');
       return { status: 'broken', error: e.message };
     }
+    this.lastEquipmentGeneration = data.game.equipmentRulesGeneration ?? 0;
     if (data.version > SAVE_VERSION) return { status: 'newer', data };
     while (data.version < SAVE_VERSION) {
       const migrate = MIGRATIONS[data.version];
@@ -78,8 +82,14 @@ export class SaveStore {
   write(data) {
     if (!this.storage) return false;
     const raw = JSON.stringify(data);
+    const generation = data.game?.equipmentRulesGeneration ?? 0;
+    if (this.lastRaw && generation > this.lastEquipmentGeneration) {
+      // 容量不足で原本を残せない場合、移行後の値で本体を上書きしない。
+      if (!this.isCurrent() || !writeStorage(this.storage, EQUIPMENT_MIGRATION_BACKUP_KEY, this.lastRaw, 'equipment-migration-backup')) return false;
+    }
     if (!writeStorage(this.storage, SAVE_KEY, raw, 'save')) return false;
     this.lastRaw = raw;
+    this.lastEquipmentGeneration = generation;
     return true;
   }
 
@@ -199,6 +209,7 @@ export class GameSession {
     this.state.run = {
       dungeonId,
       goldVersion: this.game.goldVersion,
+      ...(this.game.equipmentRulesGeneration == null ? {} : { equipmentRulesGeneration: this.game.equipmentRulesGeneration }),
       stoneId,
       ...rest,
       floor: 1,
