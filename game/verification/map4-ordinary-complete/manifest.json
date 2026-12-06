@@ -1,0 +1,11 @@
+{
+ "28": ["map4_ash_drake","map4_ash_hound","map4_ash_mont","map4_ash_ignis","map4_bounty_ashkarn"],
+ "29": ["map4_obsid_sord","map4_obsid_quarn","map4_bounty_obsidurn"],
+ "30": ["map4_flame_flit","map4_flame_kardra","map4_flame_ignel"],
+ "31": ["map4_cloud_nival","map4_cloud_lumiel","map4_cloud_safir","map4_cloud_zeon","map4_bounty_stellar"],
+ "32": ["map4_melt_kryot","map4_melt_volk","map4_melt_shara"],
+ "33": ["map4_ridge_volten","map4_ridge_ravok","map4_ridge_olarn","map4_ridge_throm"],
+ "34": ["map4_spring_lumi","map3_trench_reference_mola"],
+ "35": ["map4_sky_aurion","map4_sky_draen","map4_sky_solfer"],
+ "36": ["map4_den_rhodra","map4_den_ohrun","map4_den_rugath","map4_bounty_kaized"]
+}
