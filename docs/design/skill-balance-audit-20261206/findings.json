@@ -1,0 +1,93 @@
+{
+  "baseline_commit": "9932409b54324d2717b03c7dfe8898b61cfa8632",
+  "status": "review-only; no production changes; candidates unapproved",
+  "findings": [
+    {
+      "id": "S01",
+      "priority": "high",
+      "confidence": "confirmed-current",
+      "skills": [
+        "black_mage_U01",
+        "sage_U01",
+        "warrior_U01",
+        "sword_saint_U01"
+      ],
+      "finding": "旧奥義が同一使用者・装備で条件付き伝説奥義の約2.3倍。",
+      "recommendation": "攻撃奥義全体の準備・効果・倍率をそろえる。2.2倍、3.2倍+DEF20%無視は試算候補のみ。",
+      "evidence": [
+        "results/ultimate-pairs.csv"
+      ]
+    },
+    {
+      "id": "S02",
+      "priority": "high",
+      "confidence": "confirmed-current",
+      "skills": [
+        "warrior_P02",
+        "knight_P02"
+      ],
+      "finding": "最大Lv・同容量で数値上優越する7組。取得AP・時期は別。",
+      "recommendation": "単能力鍛錬に装備・戦闘条件や容量による選択理由を付ける。",
+      "evidence": [
+        "results/passive-dominance.csv"
+      ]
+    },
+    {
+      "id": "S03",
+      "priority": "high",
+      "confidence": "design-risk",
+      "skills": [
+        "dragoon_P02",
+        "sword_saint_P02"
+      ],
+      "finding": "DEX案の無条件STR/DEX+12%は同容量の単能力鍛錬より汎用的。",
+      "recommendation": "槍、剣・刀などの装備条件を優先比較。無条件なら容量を検討。",
+      "evidence": [
+        "results/dex-passive-marginals.csv"
+      ]
+    },
+    {
+      "id": "S04",
+      "priority": "medium",
+      "confidence": "conditional-risk",
+      "skills": [
+        "knight_U01",
+        "bard_U01",
+        "knight_A10"
+      ],
+      "finding": "交代使用で高い効果維持。70%軽減上限と効果切れを確認。",
+      "recommendation": "敵行動込みで再検証してから持続・効果・ゲージを選択調整。",
+      "evidence": [
+        "results/ultimate-rotation.csv",
+        "results/defense-caps.csv"
+      ]
+    },
+    {
+      "id": "S05",
+      "priority": "medium",
+      "confidence": "equipment-dependent",
+      "skills": [
+        "knight_A03"
+      ],
+      "finding": "高品質装備のDEF攻撃が攻撃職に近い。両手武器威力1.6で差が縮む。",
+      "recommendation": "装備再設計統合前に弱体化を確定しない。",
+      "evidence": [
+        "results/shield-bash.csv"
+      ]
+    },
+    {
+      "id": "S06",
+      "priority": "low",
+      "confidence": "underpowered-candidate",
+      "skills": [
+        "sage_A06",
+        "sword_saint_A06"
+      ],
+      "finding": "Lv50でMP純増が負。魔力整流は支払額以上を還元しない。",
+      "recommendation": "用途と行動価値を定めて消費と回復量を再設計。",
+      "evidence": [
+        "results/resource-probes.csv"
+      ]
+    }
+  ]
+}

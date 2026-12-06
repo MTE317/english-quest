@@ -1,0 +1,17 @@
+{
+  "baseline_commit": "9932409b54324d2717b03c7dfe8898b61cfa8632",
+  "skills": 764,
+  "job_skills": 763,
+  "levels": 2506,
+  "passives": 261,
+  "ultimate_pair_cases": 216,
+  "shield_cases": 48,
+  "rotation_samples": 1080,
+  "dominance_pairs": 7,
+  "active_screen": 503,
+  "active_statuses": {
+    "executed": 377,
+    "blocked-condition": 126
+  },
+  "source_files": 175
+}
