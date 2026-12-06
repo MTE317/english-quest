@@ -175,9 +175,6 @@ function showParty() {
               el('div', {}, el('span', {}, `MP　${m.mp} / ${st.mp}`), bar(m.mp, st.mp, 'mp')))));
       })),
     new URLSearchParams(location.search).has('debug') ? debugTools() : null,
-    !session.inDungeon ? el('details', { class: 'panel small' }, el('summary', {}, 'パーティーを作り直す'),
-      el('p', { class: 'muted' }, '新しい編成で確定すると冒険を最初から始めます。学習記録は引き継ぎます。'),
-      el('button', { class: 'ghost', onclick: showCreate }, '新しい編成を決める')) : null,
   );
   window.scrollTo(0, 0);
 }
@@ -351,7 +348,6 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
         showMember(index, 'equipment', null, { scroll: false });
       },
     }, 'おまかせ装備'),
-      el('p', { class: 'small muted' }, '適性・役割・セット中のスキルを考慮して選びます。固定した枠は変更しません。'),
     el('h2', {}, '装備'),
     el('ul', { class: 'equipment-slots' },
       SLOTS.map((slot) => {
