@@ -2,7 +2,7 @@
 
 [仕様索引](README.md) · [実装台帳](../implementation-ledger.md)
 
-[#306](https://github.com/MTE317/english-quest/pull/306) は `0aa28ae` で `main` に反映済み。持ち方1・付与2・DEX1は `main` で有効。公開サイトへの配信反映は未確認で、稼働中の世代は配信先の設定で別に確認する。
+[#306](https://github.com/MTE317/english-quest/pull/306) は `0aa28ae` で `main` に反映済み。持ち方1・付与2・DEX1は `main` で有効。[#306のGitHub Pages配信](https://github.com/MTE317/english-quest/actions/runs/47632684416)は成功。[公開版](https://mte317.github.io/english-quest/game/)の配信設定も持ち方1・付与2・DEX1であることを確認した。iPhone Safari実機は未確認。
 
 ## 新しい規則と維持するもの
 
