@@ -1,21 +1,30 @@
-import { el } from '../dom.js?v=skill-growth-2';
-import { weaponIcon } from './weapon-icons.js?v=skill-growth-2';
+import { weaponIcon, weaponIconKey } from './weapon-icons.js?v=item-pixel-1';
+import { spriteIcon } from './item-icons.js?v=item-pixel-1';
+import { weaponHandsForGeneration } from '../equipment-rulebook.js?v=individual-weapon-rules-1';
 
-// 防具は装備の部位ごとに1枚を共用する。軽さ・レアリティ・個別IDでは分けない。
-const armorSlots = new Set(['head', 'arm', 'body', 'cloak', 'shield']);
-const armorBase = new URL('../../art/armor/', import.meta.url);
-
-/** 名前を併記する場所の装飾画像。対象外の部位には画像を追加しない。 */
-export function armorIcon(slot) {
-  if (!armorSlots.has(slot)) return null;
-  return el('img', {
-    class: 'equipment-icon armor-icon', src: new URL(slot === 'shield' ? 'shield.svg' : `${slot}.png`, armorBase).href,
-    width: 32, height: 32, alt: '', 'aria-hidden': 'true', draggable: 'false',
-  });
+const shieldKinds = new Set(['small_shield','shield','great_shield']);
+const armorWeights = new Set(['heavy','medium','light']);
+const armorSlots = new Set(['head','body','arm']);
+export function armorIconKey(slot, kind, weight) {
+  if (slot === 'shield') return shieldKinds.has(kind) ? kind : 'shield';
+  if (slot === 'accessory' || slot === 'accessory1' || slot === 'accessory2') return 'accessory';
+  if (slot === 'cloak') return 'cloak';
+  if (armorSlots.has(slot)) return (armorWeights.has(weight) ? weight : 'heavy') + '-' + slot;
+  return null;
 }
-
-export function equipmentIcon(def) {
+export function armorIcon(slot, kind, weight) {
+  return spriteIcon(armorIconKey(slot, kind, weight), 'equipment-icon armor-icon');
+}
+function iconHands(def, data) {
+  if (data?.weaponTypes) return weaponHandsForGeneration(data, def) ?? def.individualHands ?? def.hands;
+  return def.individualHands ?? def.hands;
+}
+export function equipmentIconKey(def, data) {
   if (!def) return null;
-  return def.slot === 'weapon' ? weaponIcon(def.kind) : armorIcon(def.slot);
+  return def.slot === 'weapon' ? weaponIconKey(def.kind, iconHands(def, data))
+    : armorIconKey(def.slot, def.kind, def.armorWeight);
 }
-
+export function equipmentIcon(def, data) {
+  if (!def) return null;
+  return def.slot === 'weapon' ? weaponIcon(def.kind, iconHands(def, data)) : armorIcon(def.slot, def.kind, def.armorWeight);
+}

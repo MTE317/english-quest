@@ -1,8 +1,9 @@
+import { materialIcon } from './item-icons.js?v=item-pixel-1';
 import { maxHp, maxMp } from '../character.js?v=individual-weapon-rules-1';
 import { expeditionScene } from './scenery.js?v=map2-battle-backgrounds-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
-import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
+import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
 import { describeEffect, describeFixedEffects } from '../equipment-effects.js?v=total-test-1';
@@ -82,7 +83,7 @@ export function createLootIcons(data, loot, gearName, game) {
         const firstComparison = detail.querySelector('details');
         if (firstComparison) firstComparison.open = true;
       } },
-      el('span', { class: 'result-item-icon', 'aria-hidden': 'true' }, equipmentIcon(def) ?? uiIcon('gear')),
+      el('span', { class: 'result-item-icon', 'aria-hidden': 'true' }, equipmentIcon(def, data) ?? uiIcon('gear')),
       el('span', { class: 'result-item-name' }, name),
       el('span', { class: 'result-item-count rarity-star' }, '★' + (def?.star ?? '?')));
     buttons.push(button);
@@ -93,7 +94,7 @@ export function createLootIcons(data, loot, gearName, game) {
     el('div', { class: 'victory-loot-box' },
       gear.length ? el('ul', { class: 'result-icon-grid', 'aria-label': '獲得装備一覧' }, gearTiles) : null,
       materials.length ? iconGrid(materials.map(({ id, count }) => ({
-        name: data.materials.get(id)?.name ?? id, count, icon: () => uiIcon('storage'),
+        name: data.materials.get(id)?.name ?? id, count, icon: () => materialIcon(data.materials.get(id), id),
       })), '獲得素材一覧') : null),
     gear.length ? detail : null);
 }

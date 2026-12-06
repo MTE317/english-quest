@@ -1,3 +1,4 @@
+import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
 import { battleEnemyArt } from './enemy-sprite.js?v=map2-bounty-art-1';
@@ -577,7 +578,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           [describeSkillForUI(data, effectiveSkill(data, member, entry.skill)), entry.reason].filter(Boolean).join(' ／ '),
           () => chooseSkill(entry), entry.reason, skillIcon(data, effectiveSkill(data, member, entry.skill), member)))
         : opts.items.map(({ item, count, reason }) => listChoice(item.name, `×${count}`, reason || item.description,
-          () => choose({ type: 'item', itemId: item.id }), reason));
+          () => choose({ type: 'item', itemId: item.id }), reason, itemIcon(item)));
       showPanel(isSkill ? 'スキル' : 'アイテム', [
         notice,
         choices.length

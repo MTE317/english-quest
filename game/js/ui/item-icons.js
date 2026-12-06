@@ -1,0 +1,41 @@
+import { el } from '../dom.js?v=skill-growth-2';
+
+// 45 individual 32×32px cells in a single transparent 256×192 PNG.
+// Row-major order. Keep this list in sync with art/items/item-icons.png.
+export const ITEM_SPRITES = Object.freeze([
+  'sword','greatsword','katana','katana-2h','dagger','axe','axe-2h','spear',
+  'spear-2h','bow','hammer','hammer-2h','fist','staff','staff-2h','tome',
+  'instrument','instrument-2h','gun','whip','scythe','fan','small_shield','shield',
+  'great_shield','heavy-head','medium-head','light-head','heavy-body','medium-body','light-body','heavy-arm',
+  'medium-arm','light-arm','cloak','accessory','hp','mp','cure','other',
+  'material','essence','stone','powder','revive',
+]);
+const atlas = new URL('../../art/items/item-icons.png?v=item-pixel-1', import.meta.url);
+export function spriteIcon(key, className = 'equipment-icon') {
+  const index = ITEM_SPRITES.indexOf(key);
+  if (index < 0) return null;
+  return el('span', {
+    class: className + ' item-pixel-icon',
+    'data-item-icon': key,
+    'aria-hidden': 'true',
+    style: 'display:inline-block;width:32px;height:32px;min-width:32px;flex:0 0 32px;vertical-align:middle;image-rendering:pixelated;background-image:url("' + atlas.href + '");background-repeat:no-repeat;background-size:256px 192px;background-position:' +
+      (-32 * (index % 8)) + 'px ' + (-32 * Math.floor(index / 8)) + 'px;',
+  });
+}
+export function itemIconKey(item) {
+  const effect = String(typeof item === 'string' ? item : item?.effect ?? '');
+  if (effect.startsWith('heal_hp')) return 'hp';
+  if (effect.startsWith('heal_mp')) return 'mp';
+  if (effect.startsWith('revive')) return 'revive';
+  if (effect.startsWith('cure')) return 'cure';
+  return 'other';
+}
+export const itemIcon = item => spriteIcon(itemIconKey(item));
+export function materialIconKey(material, fallbackId = '') {
+  const id = typeof material === 'string' ? material : material?.id ?? fallbackId;
+  if (id === 'enchant_powder') return 'powder';
+  if (id.startsWith('enhancement_stone_')) return 'stone';
+  if (material?.kind === 'essence' || id.startsWith('essence_')) return 'essence';
+  return 'material';
+}
+export const materialIcon = (material, id) => spriteIcon(materialIconKey(material, id));

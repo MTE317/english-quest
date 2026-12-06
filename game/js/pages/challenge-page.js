@@ -1,3 +1,4 @@
+import { itemIcon } from '../ui/item-icons.js?v=item-pixel-1';
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
@@ -111,7 +112,7 @@ function showItems() {
   const game = session.game;
   const items = Object.entries(game.items).filter(([id, count]) => count > 0 && FIELD_ITEM_EFFECTS.includes(data.items.get(id)?.effect));
   render(view, el('h2', {}, '道具を使う'),
-    items.map(([id, count]) => el('div', { class: 'panel small' }, `${data.items.get(id).name} ×${count}`,
+    items.map(([id, count]) => el('div', { class: 'panel small' }, itemIcon(data.items.get(id)), ` ${data.items.get(id).name} ×${count}`,
       game.party.map((member, index) => button(`${member.name}に使う（HP ${member.hp} / MP ${member.mp}）`, () => {
         session.update((g) => useItemOutsideBattle(data, g, id, index));
         showItems();
