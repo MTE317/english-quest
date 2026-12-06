@@ -9,7 +9,7 @@ import {
   feeTier,
 } from '../town.js?v=return-rank-1';
 import { maxHp, maxMp, gearDef } from '../character.js?v=individual-weapon-rules-1';
-import { availableJobs, changeJob } from '../growth.js?v=playtest-bag-equip-1';
+import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=first-job-fee-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
 import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=module-consistency-1';
 import { itemShopView } from '../ui/town-shops.js?v=rarity-card-1';
@@ -290,6 +290,8 @@ function temple() {
     ?? jobs.find(job => job.id === member.job) ?? jobs[0];
   templeJob = selected?.id ?? null;
   const current = selected?.id === member.job;
+  const fee = selected ? jobChangeFee(data, member, selected.id) : 0;
+  const feeLabel = fee ? `${fee.toLocaleString('ja-JP')} G` : '無料';
   const chooseMember = el('div', { class: 'temple-members', role: 'group', 'aria-label': '転職する仲間' },
     g.party.map((m, i) => el('button', {
       type: 'button', 'aria-pressed': String(i === templeMember),
@@ -316,18 +318,19 @@ function temple() {
     selected.weakness ? el('p', { class: 'small muted' }, `苦手：${selected.weakness}`) : null,
     el('p', {}, `${member.name}：${data.jobsById.get(member.job).name} → ${selected.name}`),
     el('p', { class: 'small' }, `残りAP（全ジョブ共通）：${availableAp(data, member)}`),
-    el('button', { class: 'primary', disabled: current, onclick: () => {
+    el('button', { class: 'primary', disabled: current || g.gold < fee, onclick: () => {
       const index = templeMember;
-      if (!confirm(`${member.name}を${selected.name}に無料転職しますか？`)) return;
+      if (!confirm(`${member.name}を${selected.name}に転職しますか？（${feeLabel}）`)) return;
       act(gg => {
-        changeJob(data, gg, index, selected.id);
-        return `${member.name}は${selected.name}になった`;
+        const paid = changeJob(data, gg, index, selected.id);
+        return `${member.name}は${selected.name}になった${paid ? `（-${paid} G）` : ''}`;
       });
-    } }, current ? '現在のジョブ' : 'このジョブに転職する（無料）')) : null;
+    } }, current ? '現在のジョブ' : `このジョブに転職する（${feeLabel}）`),
+    g.gold < fee ? el('p', { class: 'error small' }, '転職に必要なゴールドが足りません。') : null) : null;
   return [switcher,
     el('h2', {}, '転職する仲間'),
     chooseMember,
-    el('p', { class: 'muted small' }, '転職は何度でも無料。装備できなくなる物は所持品へ戻り、習得スキルとAPは残ります。'),
+    el('p', { class: 'muted small' }, '仲間ごとに、初めて就くジョブだけ転職料がかかります。装備できなくなる物は所持品へ戻り、習得スキルとAPは残ります。'),
     el('div', { class: 'shop-layout temple-job-layout' }, grid, detail),
   ];
 }

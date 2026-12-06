@@ -1,7 +1,7 @@
 import { aptitudeGrade, aptitudeMul, canEquip, computeStats, enhanceMul, equipFromStorage, equipmentAttackPreview,
   gearDef, gearEffects, individualArmorBaseStats, slotAcceptsGear, spellPower, STAT_LABEL, weaponPower } from './character.js?v=individual-weapon-rules-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
-import { effectiveSkill, skillWeaponBlock } from './growth.js?v=playtest-bag-equip-1';
+import { effectiveSkill, skillWeaponBlock } from './growth.js?v=first-job-fee-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { describeEffect, effectLabel } from './equipment-effects.js?v=total-test-1';
