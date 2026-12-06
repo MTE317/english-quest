@@ -526,3 +526,50 @@
   color: #2a1c08;
   font-weight: 700;
 }
+
+/* 装備中の詳細、絞り込み、24件ページ、比較ダイアログ。 */
+.equipment-base-facts { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 12px 0; }
+.equipment-base-facts > div { display: flex; gap: 10px; }
+.equipment-base-facts dd { margin: 0; color: var(--accent); font-weight: 700; }
+.equipment-effect-list { padding-left: 20px; margin: 10px 0; }
+.equipment-effect-list li { margin: 5px 0; overflow-wrap: anywhere; }
+.equipment-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.equipment-filters label { display: grid; gap: 4px; min-width: 0; font-size: .85rem; }
+.equipment-filters select { width: 100%; min-width: 0; box-sizing: border-box; }
+.equipment-filters .equipment-unavailable-toggle { display: flex; align-items: center; grid-column: 1 / -1; gap: 8px; }
+.equipment-unavailable-toggle input { width: 18px; height: 18px; margin: 0; }
+.equipment-picker .equipment-items { grid-template-columns: repeat(auto-fill, minmax(min(100%, 120px), 1fr)); max-height: none; overflow: visible; }
+.equipment-items .shop-slot { min-width: 0; overflow-wrap: anywhere; }
+.equipment-unavailable { color: #ffb29d; font-size: .7rem; }
+.equipment-pagination { display: flex; align-items: center; justify-content: center; gap: 14px; margin-top: 12px; }
+.equipment-pagination button { width: auto; min-width: 70px; }
+.equipment-compare-dialog {
+  box-sizing: border-box; width: min(820px, calc(100vw - 20px)); max-width: none;
+  max-height: calc(100dvh - 24px); padding: 0; border: 2px solid #bda36b;
+  border-radius: 8px; background: #111f33; color: #f2f4f8; box-shadow: 0 16px 60px #000b;
+}
+.equipment-compare-dialog[open] { display: flex; flex-direction: column; }
+.equipment-compare-dialog::backdrop { background: #040a16c9; }
+.equipment-dialog-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; flex-shrink: 0; border-bottom: 1px solid #6b624c; }
+.equipment-dialog-header h2 { margin: 0; font-size: 1.15rem; color: #ffe2a0; }
+.quest-ui .equipment-dialog-header button { width: auto; margin: 0; }
+.equipment-dialog-body { overflow-y: auto; overscroll-behavior: contain; padding: 14px; min-height: 0; }
+.equipment-dialog-body h3 { margin: 20px 0 8px; color: #ffe2a0; font-size: 1rem; }
+.equipment-compare-table { width: 100%; table-layout: fixed; border-collapse: collapse; font-size: .86rem; }
+.quest-ui .equipment-compare-table th, .quest-ui .equipment-compare-table td { white-space: normal; border: 1px solid #41516a; padding: 8px; vertical-align: top; overflow-wrap: anywhere; }
+.equipment-compare-table thead { background: #24344d; }
+.equipment-compare-table th:first-child { width: 27%; }
+.equipment-compare-table tbody th { font-weight: 500; color: #c8d1df; }
+.equipment-compare-table td strong { display: block; }
+.equipment-delta { display: block; font-size: .78rem; margin-top: 4px; }
+.equipment-compare-dialog .gain { color: #9fe1ad; }
+.equipment-compare-dialog .loss { color: #ffad9c; }
+.equipment-warning { padding: 10px; background: #47311e; border-left: 3px solid #efbb6c; color: #ffdcab; font-size: .85rem; }
+.equipment-dialog-actions { display: flex; gap: 8px; flex-shrink: 0; padding: 10px 14px max(10px, env(safe-area-inset-bottom)); border-top: 1px solid #6b624c; background: #142238; }
+.quest-ui .equipment-dialog-actions button { margin: 0; flex: 1; min-width: 0; }
+@media (max-width: 480px) {
+  .equipment-dialog-body { padding: 10px; }
+  .equipment-compare-table { font-size: .78rem; }
+  .equipment-compare-table th, .equipment-compare-table td { padding: 6px; }
+  .equipment-dialog-header { padding: 8px 10px; }
+}

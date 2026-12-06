@@ -6,9 +6,9 @@
 
 ## 実行結果
 
-- `cd game && npm test`：1,270件成功、失敗・スキップ0（Node v24.22.3）。
-- 能力画面の回帰確認追加後、`node --test game/tests/party-equipment.test.js`：4件成功。装備変更・比較・二刀流解除・盾表示に加え、能力値と耐性・適性の表示を維持し、旧熟練度のある仲間でも熟練度欄がないことをDOMテストで確認。
-- `node --experimental-vm-modules --no-warnings scripts/check-game-modules.cjs`：119ブラウザモジュールの構文・リンク成功。
+- `cd game && npm test`：1,276件成功、失敗・スキップ0（Node v24.22.3）。
+- 装備比較UI（#319）を統合し、比較モデル・説明文から熟練度の依存を削除。`node --test game/tests/equipment-picker.test.js game/tests/party-equipment.test.js`：10件成功。装備変更・比較・二刀流解除・盾表示に加え、能力値と耐性・適性の表示を維持し、旧熟練度のある仲間でも熟練度欄がないことをDOMテストで確認。
+- `node --experimental-vm-modules --no-warnings scripts/check-game-modules.cjs`：121ブラウザモジュールの構文・リンク成功。
 - `python -m py_compile sim/core.py sim/battle.py sim/checks.py`：成功。旧Pythonモデルの実行によるバランス検証は行わない。
 - `git diff --check`：成功。
 

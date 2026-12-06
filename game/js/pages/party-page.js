@@ -1,4 +1,4 @@
-import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
+import { equipmentPicker } from '../ui/equipment-picker.js?v=equipment-compare-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=individual-weapon-rules-1';
 import { storageView } from '../ui/storage-view.js?v=storage-pages-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -8,7 +8,7 @@ import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { GameSession } from '../save.js?v=study-journal-1';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import {
-  computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, canEquip, slotAcceptsGear, equipFromStorage, equipRecommended, unequip, gearDef,
+  computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
 } from '../character.js?v=individual-weapon-rules-1';
 import {
@@ -20,7 +20,6 @@ import { skillMp } from '../battle.js?v=individual-weapon-rules-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=comprehensive-audit-1';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=comprehensive-audit-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { describeFixedEffects, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
 import { describeSkillForUI } from '../skill-effects.js?v=tactical-jobs-1';
 import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=skill-growth-2';
 
@@ -40,6 +39,7 @@ session.installAutoSave(window);
 let data;
 const skillCategoryOpen = new Map();
 const storageSelection = {};
+const equipmentSelection = new Map();
 const partyNavigation = document.getElementById('party-navigation');
 let partyTab = new URLSearchParams(location.search).get('tab') === 'storage' ? 'storage' : 'members';
 
@@ -186,13 +186,6 @@ function gearLabel(gear, jobId) {
   return `${def.name}${enh}（★${def.star}${apt ? `・適正${apt}` : ''}）`;
 }
 
-function gearNameWithIcon(gear, jobId, tag = 'span') {
-  const def = gearDef(data, gear);
-  return el(tag, { class: 'equipment-gear-name' },
-    equipmentIcon(def) ?? uiIcon('gear'),
-    el('span', {}, gearLabel(gear, jobId)));
-}
-
 const slotIcons = { weapon: '⚔', offhand: '†', accessory1: '✦', accessory2: '✧' };
 
 function memberBanner(member, { compact = false } = {}) {
@@ -298,7 +291,6 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
   const equipmentPanel = el('section', { class: 'equipment-picker', id: 'equipment-picker', hidden: true });
   const slotButtons = new Map();
   function selectSlot(slot) {
-    if (session.inDungeon) return;
     selectedSlot = slot;
     for (const [id, button] of slotButtons) button.setAttribute('aria-pressed', String(id === slot));
     equipmentPanel.hidden = false;
@@ -334,7 +326,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
         const gear = m.equip[slot];
         const def = gear ? gearDef(data, gear) : null;
         const icon = equipmentIcon(def) ?? armorIcon(slot);
-        const button = el('button', { type: 'button', disabled: session.inDungeon,
+        const button = el('button', { type: 'button',
           'aria-pressed': 'false', 'aria-controls': equipmentPanel.id, onclick: () => selectSlot(slot) },
           el('span', { class: 'equipment-slot-label' },
             icon ?? el('span', { 'aria-hidden': 'true' }, slotIcons[slot]),
@@ -628,95 +620,23 @@ function showSkills(index, jobId, skillId, message = '') {
 // ---------------- 枠を選んで付けかえる ----------------
 const attackPreviewLabels = [['normal', '通常攻撃基礎'], ['subNormal', 'サブ通常基礎'], ['weaponBase', '武器技基礎'],
   ['spell', '攻撃魔法基礎'], ['heal', '回復基礎']];
-function equipmentDisplayStats(member) {
-  const stats = computeStats(data, member);
-  if (!Object.hasOwn(stats, 'dex')) return stats;
-  const preview = equipmentAttackPreview(data, member, stats);
-  for (const [key] of attackPreviewLabels) stats[key] = Math.round(preview[key]);
-  return stats;
-}
-function equipmentChanges(before, after) {
-  const dex = Object.hasOwn(before, 'dex');
-  const stats = [...(dex ? attackPreviewLabels : [['attack', '攻撃力'], ['offhandAttack', 'サブ攻撃']]),
-    ['hp', '最大HP'], ['mp', '最大MP'],
-    ...playerStatKeys(dex ? DEX_COMBAT : 0).filter(key => key !== 'hp' && key !== 'mp').map(key => [key, STAT_LABEL[key]])];
-  const changes = stats.filter(([key]) => before[key] !== after[key]).map(([key, label]) => {
-    const delta = Number((after[key] - before[key]).toFixed(2));
-    return el('span', { class: delta > 0 ? 'gain' : 'loss' },
-      `${label} ${before[key]} → ${after[key]}（${delta > 0 ? '+' : ''}${delta}）`);
-  });
-  return changes.length ? changes : el('span', { class: 'muted' }, '能力値の変化なし');
-}
-
-function previewWith(member, slot, gear) {
-  const preview = structuredClone(member);
-  equipFromStorage(data, { storage: { gear: [gear] } }, preview, slot, gear.uid);
-  return { stats: equipmentDisplayStats(preview), offhandRemoved: member.equip.offhand && !preview.equip.offhand };
-}
-
 function showSlot(index, slot, container, refresh) {
-  const g = session.game;
-  const m = g.party[index];
-  const before = equipmentDisplayStats(m);
-  const affinity = gear => gear && describeIntrinsicEffects(data, gearDef(data, gear));
-  const cands = g.storage.gear.filter(x => slotAcceptsGear(slot, gearDef(data, x)))
-    .map((gear) => ({ gear, check: canEquip(data, m, slot, gear) }))
-    .sort((a, b) => Number(b.check.ok) - Number(a.check.ok) || gearDef(data, b.gear).star - gearDef(data, a.gear).star);
-  const confirmation = el('section', { class: 'equipment-confirm equipment-comparison', hidden: true, 'aria-label': '装備の比較' });
-  const selectedButtons = [];
-  function select(gear, source) {
-    for (const button of selectedButtons) button.setAttribute('aria-pressed', String(button === source));
-    const { stats, offhandRemoved } = previewWith(m, slot, gear);
-    confirmation.hidden = false;
-    render(confirmation,
-      el('div', { role: 'status' },
-        el('h3', {}, '装備の比較'),
-        el('p', { class: 'small' }, `現在：${m.equip[slot] ? gearLabel(m.equip[slot], m.job) : '未装備'}`),
-        gearNameWithIcon(gear, m.job, 'strong'),
-        gearDef(data, gear).slot === 'weapon' ? el('p', { class: 'muted small' },
-          `武器特性：${weaponCategoryFeature(data, data.weaponTypes.get(gearDef(data, gear).kind), m)}`) : null,
-        affinity(gear) ? el('p', { class: 'small' }, `固定相性：${affinity(gear)}`) : null,
-        describeFixedEffects(data, gearDef(data, gear)) ? el('p', { class: 'small' },
-          `専用効果：${describeFixedEffects(data, gearDef(data, gear))}`) : null,
-        el('div', { class: 'equipment-changes' }, equipmentChanges(before, stats)),
-        offhandRemoved && slot === 'weapon' ? el('p', { class: 'small' }, 'サブ装備も所持品へ戻ります。') : null),
-      el('button', { class: 'primary', onclick: () => {
-        session.update((game) => equipFromStorage(data, game, game.party[index], slot, gear.uid));
-        refresh();
-      } }, 'この装備に替える'));
-  }
-  render(container,
-    el('h2', {}, `${SLOT_LABEL[slot]}の装備`),
-    el('section', { class: 'panel equipment-current', 'aria-label': '装備中の装備' },
-      el('h3', {}, '装備中'),
-      m.equip[slot] ? gearNameWithIcon(m.equip[slot], m.job) : el('p', { class: 'muted' }, '未装備'),
-      affinity(m.equip[slot]) ? el('p', { class: 'small' }, `固定相性：${affinity(m.equip[slot])}`) : null,
-      m.equip[slot] ? el('button', { type: 'button', onclick: () => {
-        session.update((game) => unequip(data, game, game.party[index], slot));
-        refresh();
-      } }, '外して所持品へ') : null),
-    el('h3', {}, '所持品の装備'),
-    el('p', { class: 'small muted' }, 'アイコンを選ぶと、装備中のものと比較できます。'),
-    cands.length === 0 ? el('p', { class: 'muted' }, 'この枠につけられる装備は所持品にありません。') : null,
-    el('div', { class: 'shop-grid storage-grid equipment-items', role: 'group', 'aria-label': '所持品の装備一覧' },
-      cands.map(({ gear, check }) => {
-        const def = gearDef(data, gear);
-        const rarity = def.unique || gear.crafted ? 'unique' : gear.rarity || 'common';
-        const rarityName = data.rarityTable.find(entry => entry.id === rarity)?.name
-          ?? ({ unique: 'ユニーク' }[rarity]) ?? rarity;
-        const button = el('button', { type: 'button', class: 'shop-slot', 'data-rarity': rarity,
-          disabled: !check.ok, 'aria-pressed': 'false',
-          'aria-label': `${gearLabel(gear, m.job)}、${rarityName}、${check.ok ? '比較する' : check.reason}`,
-          onclick: () => select(gear, button) },
-          el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, equipmentIcon(def) ?? uiIcon('gear')),
-          el('span', { class: 'shop-slot-name' }, gearLabel(gear, m.job)),
-          el('span', { class: 'shop-slot-count' }, rarityName),
-          el('span', { class: 'shop-slot-count' }, check.ok ? `★${def.star}` : check.reason));
-        selectedButtons.push(button);
-        return button;
-      })),
-    confirmation,
-  );
+  const member = session.game.party[index];
+  const key = `${member.id}:${slot}`;
+  if (!equipmentSelection.has(key)) equipmentSelection.set(key, {});
+  render(container, equipmentPicker({ data, game: session.game, member, slot, state: equipmentSelection.get(key),
+    readOnly: session.inDungeon,
+    onEquip: uid => {
+      if (session.inDungeon) throw new Error('ダンジョンの中では装備を変えられません。');
+      session.update(game => equipFromStorage(data, game, game.party[index], slot, uid));
+      refresh();
+    },
+    onUnequip: () => {
+      if (session.inDungeon) throw new Error('ダンジョンの中では装備を変えられません。');
+      session.update(game => unequip(data, game, game.party[index], slot));
+      refresh();
+    },
+  }));
 }
 
 // ---------------- 動作確認用 ----------------
