@@ -1,4 +1,4 @@
-import { equipmentPicker } from '../ui/equipment-picker.js?v=equipment-compare-1';
+import { equipmentPicker } from '../ui/equipment-picker.js?v=equipment-detail-cleanup-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=individual-weapon-rules-1';
 import { storageView } from '../ui/storage-view.js?v=storage-pages-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';

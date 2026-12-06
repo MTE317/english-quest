@@ -15,14 +15,12 @@ function effectsList(rows) {
     el('span',{class:'muted small'},row.group+'：'),row.text))) : el('p',{class:'small muted'},'付与効果なし');
 }
 function currentCard(data,member,gear,onUnequip,readOnly) {
-  const rows=equipmentBaseRows(data,member,gear), def=gear&&gearDef(data,gear);
+  const rows=equipmentBaseRows(data,member,gear);
   return el('section',{class:'panel equipment-current','aria-label':'装備中の装備'},
     el('h3',{},'装備中'),el('div',{class:'equipment-gear-name'},icon(data,gear),el('strong',{},title(data,gear))),
     gear?[
       el('p',{class:'small'},equipmentMetadata(data,member,gear)),
       el('dl',{class:'equipment-base-facts'},rows.map(row=>el('div',{},el('dt',{},row.label),el('dd',{},row.value)))),
-      rows.length?el('p',{class:'small muted'},'装備性能は強化込み。適性・熟練度は比較時の仲間の能力値に反映。'):null,
-      def.slot==='weapon'?el('p',{class:'small'},'武器特性：'+weaponCategoryFeature(data,data.weaponTypes.get(def.kind),member)):null,
       effectsList(equipmentEffectRows(data,member,gear)),
       el('button',{type:'button',disabled:readOnly,onclick:onUnequip},'外して所持品へ'),
     ]:null);
