@@ -1,3 +1,5 @@
+import { storagePage } from '../storage-list.js?v=storage-pages-1';
+import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 export const goldText = (price) => `${price.toLocaleString('ja-JP')} G`;
@@ -40,16 +42,25 @@ export function shopView(state, catalogs) {
     class: 'shop-confirm', 'aria-labelledby': 'shop-confirm-title', 'aria-describedby': 'shop-confirm-summary',
   });
 
-  function draw(focusOption) {
+  const filteredByView = new Map(), categoryCache = new Map(), extraCache = new Map();
+  function draw(focusOption, focusPage) {
     const catalog = catalogs.find(({ id }) => id === state.mode) ?? catalogs[0];
+    if (!categoryCache.has(catalog.id)) categoryCache.set(catalog.id, new Set(catalog.entries.map(entry => entry.category)));
+    const usedCategories = categoryCache.get(catalog.id);
     const categories = [
       { id: 'all', label: 'すべて' },
-      ...catalog.categories.filter(({ id }) => catalog.entries.some((entry) => entry.category === id)),
+      ...catalog.categories.filter(({ id }) => usedCategories.has(id)),
     ];
     const category = categories.find(({ id }) => id === state.category)?.id ?? 'all';
-    const entries = catalog.entries.filter((entry) => category === 'all' || entry.category === category);
+    const key = `${catalog.id}:${category}`;
+    if (!filteredByView.has(key)) filteredByView.set(key, category === 'all' ? catalog.entries
+      : catalog.entries.filter(entry => entry.category === category));
+    const all = filteredByView.get(key);
+    const page = storagePage(all, state.page ?? 0);
+    const entries = page.entries;
     const selected = entries.find(({ id }) => id === state.item) ?? entries[0];
     state.item = selected?.id;
+    state.page = page.page;
 
     const detail = el('section', { class: 'shop-detail', 'aria-label': '商品詳細' });
     const grid = el('div', { class: 'shop-grid', role: 'group', 'aria-label': '商品一覧', tabindex: '0' });
@@ -82,19 +93,25 @@ export function shopView(state, catalogs) {
       `×${entry.owned}${entry.equipped ? ' ・ 装備中' : ''}${entry.notice ? ' ・ !' : ''}`))));
 
     if (selected) select(selected);
+    if (!extraCache.has(catalog.id)) extraCache.set(catalog.id, catalog.extra?.());
     render(content,
       catalogs.length > 1 ? switcher('取引', catalogs, catalog.id, (id) => {
-        Object.assign(state, { mode: id, category: 'all', item: undefined });
+        Object.assign(state, { mode: id, category: 'all', item: undefined, page: 0 });
         draw(id);
       }) : null,
-      catalog.extra?.(),
+      extraCache.get(catalog.id),
       categories.length > 1 ? switcher('商品カテゴリ', categories, category, (id) => {
         state.category = id;
+        state.page = 0;
         draw(id);
       }) : null,
+      page.pages > 1 ? el('p', { class: 'small muted', 'aria-live': 'polite' },
+        `全${all.length}件 ／ ${page.start + 1}〜${page.end}件`) : null,
+      catalogPagination(page, '商品ページ', (n, focus) => { state.page = n; draw(null, focus); }),
       selected ? el('div', { class: 'shop-layout' }, grid, detail)
         : el('p', { class: 'shop-detail' }, catalog.empty));
     if (focusOption) content.querySelector(`[data-shop-option="${focusOption}"]`)?.focus({ preventScroll: true });
+    if (focusPage) (content.querySelector(`[data-catalog-page="${focusPage}"]:not([disabled])`) ?? grid).focus({ preventScroll: true });
   }
 
   draw();

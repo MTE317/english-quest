@@ -110,52 +110,58 @@ function gearName(def, gear) {
 }
 
 function sellingCatalog(data, game, act, state) {
-  const equipped = game.party.flatMap((member) => Object.values(member.equip).filter(Boolean));
-  const owned = new Map();
-  for (const { id } of [...game.storage.gear, ...equipped]) owned.set(id, (owned.get(id) ?? 0) + 1);
+  let entries;
+  function getEntries() {
+    if (entries) return entries;
+    const equipped = game.party.flatMap((member) => Object.values(member.equip).filter(Boolean));
+    const owned = new Map();
+    for (const source of [game.storage.gear, equipped]) for (const {id} of source) owned.set(id, (owned.get(id) ?? 0) + 1);
 
-  function entry(def, gear, id, price, star) {
-    const kind = data.weaponTypes.get(def.kind)?.name ?? data.armorWeights.get(def.armorWeight)?.name
-      ?? data.shieldTypes?.get(def.kind)?.name ?? SLOT_LABEL[def.slot] ?? '装飾品';
-    const rarity = data.rarityTable.find((r) => r.id === gear.rarity)?.name ?? gear.rarity;
-    return {
-      id, price, rarity: gear.rarity, name: gearName(def, gear), owned: owned.get(def.id) ?? 0,
-      icon: () => equipmentIcon(def) ?? gearIcons[def.slot],
-      category: def.slot === 'weapon' || def.slot === 'accessory' ? def.slot : 'armor',
-      description: [stars(star), kind, rarity].filter(Boolean).join(' ／ '),
-      details: () => equipmentDetails(data, game, def, gear),
-      equipped: equipped.some((item) => item.id === def.id),
-    };
+    function entry(def, gear, id, price, star) {
+      const kind = data.weaponTypes.get(def.kind)?.name ?? data.armorWeights.get(def.armorWeight)?.name
+        ?? data.shieldTypes?.get(def.kind)?.name ?? SLOT_LABEL[def.slot] ?? '装飾品';
+      const rarity = data.rarityTable.find((r) => r.id === gear.rarity)?.name ?? gear.rarity;
+      return {
+        id, price, rarity: gear.rarity, name: gearName(def, gear), owned: owned.get(def.id) ?? 0,
+        icon: () => equipmentIcon(def) ?? gearIcons[def.slot],
+        category: def.slot === 'weapon' || def.slot === 'accessory' ? def.slot : 'armor',
+        description: [stars(star), kind, rarity].filter(Boolean).join(' ／ '),
+        details: () => equipmentDetails(data, game, def, gear),
+        equipped: false,
+      };
+    }
+
+    const selling = game.storage.gear.map((gear) => {
+      const def = gearDef(data, gear);
+      const price = sellPrice(data, gear);
+      return {
+        ...entry(def, gear, String(gear.uid), price, def.star),
+        actions: [{
+          title: '売却を確認', count: 1, total: price, label: '売却する',
+          run: () => act((g) => `${gearName(def, gear)}を売った（+${goldText(sellGear(data, g, gear.uid))}）`),
+        }],
+      };
+    });
+    const sellingStacks = stackSellStock(data, game).map(({ kind, id, count: owned, def, price }) => {
+      const material = kind === 'material';
+      const materialKind = { common: '通常素材', rare: 'まれな素材', season_rare: '季節限定レア素材', boss: 'ボス素材', essence: 'エッセンス' }[def.kind] ?? '素材';
+      return {
+        id: `${kind}:${id}`, name: def.name, owned, price,
+        category: material ? 'materials' : 'items',
+        icon: () => uiIcon(material ? 'storage' : 'items'),
+        description: material ? `${stars(def.rank)} ／ ${materialKind}` : def.description,
+        actions: [...new Set([1, ...(owned >= 5 ? [5] : []), owned])].map(count => ({
+          title: '売却を確認', count, total: price * count,
+          label: count === owned && count > 1 ? `全部売る（${count}個）` : `${count}個売る`,
+          run: () => act(g => `${def.name}を${count}個売った（+${goldText(sellStack(data, g, kind, id, count))}）`),
+        })),
+      };
+    });
+    entries = [...selling, ...sellingStacks];
+    return entries;
   }
-
-  const selling = game.storage.gear.map((gear) => {
-    const def = gearDef(data, gear);
-    const price = sellPrice(data, gear);
-    return {
-      ...entry(def, gear, String(gear.uid), price, def.star), equipped: false,
-      actions: [{
-        title: '売却を確認', count: 1, total: price, label: '売却する',
-        run: () => act((g) => `${gearName(def, gear)}を売った（+${goldText(sellGear(data, g, gear.uid))}）`),
-      }],
-    };
-  });
-  const sellingStacks = stackSellStock(data, game).map(({ kind, id, count: owned, def, price }) => {
-    const material = kind === 'material';
-    const materialKind = { common: '通常素材', rare: 'まれな素材', season_rare: '季節限定レア素材', boss: 'ボス素材', essence: 'エッセンス' }[def.kind] ?? '素材';
-    return {
-      id: `${kind}:${id}`, name: def.name, owned, price,
-      category: material ? 'materials' : 'items',
-      icon: () => uiIcon(material ? 'storage' : 'items'),
-      description: material ? `${stars(def.rank)} ／ ${materialKind}` : def.description,
-      actions: [...new Set([1, ...(owned >= 5 ? [5] : []), owned])].map(count => ({
-        title: '売却を確認', count, total: price * count,
-        label: count === owned && count > 1 ? `全部売る（${count}個）` : `${count}個売る`,
-        run: () => act(g => `${def.name}を${count}個売った（+${goldText(sellStack(data, g, kind, id, count))}）`),
-      })),
-    };
-  });
   return {
-    id: 'sell', label: '売る', entries: [...selling, ...sellingStacks],
+    id: 'sell', label: '売る', get entries() { return getEntries(); },
     extra: () => bulkSellingPanel(data, game, state, act),
     categories: [...gearCategories, { id: 'materials', label: '素材' }, { id: 'items', label: '道具' }],
     priceLabel: '売却単価', empty: '売却できる装備・素材・道具がありません。',
