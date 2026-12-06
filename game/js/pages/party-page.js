@@ -306,7 +306,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
     ...playerStatKeys(generation).filter(k => k !== 'hp' && k !== 'mp').map(k => [STAT_LABEL[k], st[k]]),
   ];
   const combatRows = [
-    ...(generation === DEX_COMBAT ? attackPreviewLabels.map(([key, label]) => [label, Math.round(attack[key])]).filter(([label, value]) => label !== 'サブ通常基礎' || value > 0)
+    ...(generation === DEX_COMBAT ? attackPreviewLabels.map(([key, label]) => [label, Math.round(attack[key])]).filter(([label, value]) => label !== 'サブ攻撃力' || value > 0)
       : [['攻撃力（武器）', st.offhandAttack ? `${st.attack} ＋ ${st.offhandAttack}` : st.attack]]),
     ['クリティカル率', pct(st.crit)], ['回避率', pct(st.evasion)], ['状態異常の耐性', pct(st.statusResist)],
   ];
@@ -658,8 +658,8 @@ function showSkills(index, jobId, skillId, message = '') {
 }
 
 // ---------------- 枠を選んで付けかえる ----------------
-const attackPreviewLabels = [['normal', '通常攻撃基礎'], ['subNormal', 'サブ通常基礎'], ['weaponBase', '武器技基礎'],
-  ['spell', '攻撃魔法基礎'], ['heal', '回復基礎']];
+const attackPreviewLabels = [['normal', '攻撃力'], ['subNormal', 'サブ攻撃力'], ['weaponBase', '武技力'],
+  ['spell', '魔力'], ['heal', '回復力']];
 function showSlot(index, slot, container, refresh) {
   const member = session.game.party[index];
   const key = `${member.id}:${slot}`;
