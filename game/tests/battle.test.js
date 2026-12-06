@@ -1,3 +1,4 @@
+import { makeGear } from '../js/character.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -241,6 +242,7 @@ test('基本8職の前提なしアクティブをAPで習得・装着して実�
     for (const skill of entrances) {
       const game = equippedGame(data, [{ name: 'X', job: job.id, icon: 'x' }, ...party.slice(1)]);
       const member = game.party[0];
+      if (skill.effect.offhand_types?.length) { member.equip.weapon = makeGear(game,'sword_t1'); member.equip.offhand = makeGear(game,skill.effect.offhand_types[0]+'_t1'); }
       member.ap = 1000;
       learnSkill(data, member, skill.id);
       equipSkill(data, member, skill.id);

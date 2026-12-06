@@ -339,6 +339,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
                 } }), 'おすすめ変更の対象外'));
       })),
     equipmentPanel,
+    shieldSkillStatus(m),
     ] : [
       el('h2', {}, '能力'),
       el('p', { class: 'muted small' }, m.lv < cap ? `次のレベルまで ${xpToNext(data, m.lv) - m.xp}` : '最大レベル'),
@@ -350,6 +351,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
       statusSusceptibilityPanel(data, session.game, index),
       elementResistancePanel(data, session.game, index),
       weaponMasteryPanel(m),
+      shieldSkillStatus(m, true),
     ]);
   if (tab === 'equipment' && selectedSlot) selectSlot(selectedSlot);
   window.scrollTo(0, scroll ? 0 : scrollY);
@@ -357,6 +359,18 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
 
 function skillIcon(skill, member) {
   return renderSkillIcon(data, skill, member);
+}
+
+function shieldSkillStatus(member, passiveOnly = false) {
+  const ids = passiveOnly ? member.loadout?.passives ?? [] : [...(member.loadout?.actions ?? []), ...(member.loadout?.passives ?? [])];
+  const skills = ids.map(id => data.skills.get(id)).filter(s => s?.effect?.offhand_types || s?.effect?.shield_bonus);
+  if (!skills.length) return null;
+  return el('section', {class:'panel shield-skill-status'},
+    el('h3', {}, passiveOnly ? '盾パッシブの効果' : '盾とセット中のスキル'),
+    skills.map(base => {
+      const skill = effectiveSkill(data,member,base), reason = skillWeaponBlock(data,member,skill);
+      return el('p', {class:'small'}, `${skill.name}：${reason ? 'セット済み・効果無効（'+reason+'）' : '有効'} ／ ${describeSkillForUI(data,skill)}`);
+    }));
 }
 
 // ---------------- スキル装備・取り外し ----------------
@@ -417,11 +431,11 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '') {
       el('p', { class: 'shop-description' }, [jobName(skill.job), skillCategory(skill), skillCostLabel(skill)].join(' ／ ')),
       el('dl', { class: 'shop-facts' },
         el('div', {}, el('dt', {}, '装備枠'), el('dd', {}, skill.isFinal ? '奥義 1枠' : String(skill.cost))),
-        el('div', {}, el('dt', {}, '武器条件'), el('dd', {}, skillWeaponText(data, skill))),
+        el('div', {}, el('dt', {}, '装備条件'), el('dd', {}, skillWeaponText(data, skill))),
         !isPassiveKind ? el('div', {}, el('dt', {}, '消費MP'), el('dd', {}, String(skillMp(data, member, skill)))) : null,
         el('div', {}, el('dt', {}, '発動Lv'), el('dd', {}, skillMaxLevel(skill)>1?`Lv${level}（習得済みの最高Lv）`:"修得済み"))),
       skill.isFinal ? el('p', { class: 'small muted' }, 'ゲージ満タンで使用できます。転職後も装備でき、奥義は1つだけ装備します。') : null,
-      weaponReason ? el('p', { class: 'small muted' }, `現在の武器は条件を満たしていません：${weaponReason}`) : null,
+      weaponReason ? el('p', { class: 'small muted' }, `現在の装備では使用・発動できません：${weaponReason}`) : null,
       blocked ? el('p', { class: 'small muted' }, blocked) : null,
       el('div', { class: 'shop-actions' },
         el('button', { type: 'button', class: equipped ? 'ghost' : 'primary', disabled: session.inDungeon || !!blocked,
@@ -507,7 +521,7 @@ function showSkills(index, jobId, skillId, message = '') {
       el('p', { class: 'muted small' }, [skill.path, skill.kind === 'passive' ? 'パッシブ' : `MP ${skillMp(data, member, skill)}`,
         skillCostLabel(skill), skill.isFinal && 'ゲージ満タンで使用'].filter(Boolean).join('・')),
       el('p', { class: 'small muted' }, `習得AP ${skill.apToLearn}・前提：${prerequisiteText(data, member, skill)}`),
-      el('p', { class: 'small muted' }, `武器条件：${skillWeaponText(data, skill)}`),
+      el('p', { class: 'small muted' }, `装備条件：${skillWeaponText(data, skill)}`),
       learned && skillMaxLevel(skill) > 1 ? el('section', {},
         el('p', {}, `習得Lv ${level}/${skillMaxLevel(skill)}（習得済みの最高Lvで発動）`),
         next ? el('p', {}, `次のLv: MP ${next.mp}・${describeSkillForUI(data, { ...skill, effect: { ...skill.effect, ...next.effect } }, level + 1)}`) : null,

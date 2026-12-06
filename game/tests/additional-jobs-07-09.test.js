@@ -48,7 +48,7 @@ const near=(actual,expected,margin=1e-8)=>assert.ok(Math.abs(actual-expected)<=m
 const dealt=c=>1e7-c.enemies[0].hp;
 
 test('追加7〜9職は45技能・147段階で、全段階の成長・詳細文・簡素説明・前提が一致する',()=>{
-assert.equal(data.jobs.filter(j=>j.skillsReady).length,50);assert.equal([...data.skills.values()].filter(s=>s.effect.master).length,757);
+assert.equal(data.jobs.filter(j=>j.skillsReady).length,50);assert.equal([...data.skills.values()].filter(s=>s.effect.master).length,763);
   let count=0;const modes={};
   for(const job of spec.jobs){
     const list=[...data.skills.values()].filter(s=>s.job===job.id);assert.equal(list.length,15);

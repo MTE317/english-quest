@@ -60,7 +60,7 @@ test('7技能のジョブ・AP・容量・Lv・説明と自動セット（容量
     assert.equal(s.job,job); assert.equal(s.kind,'passive'); assert.equal(s.cost,2);
     assert.equal(s.apToLearn,kind?15:50); assert.equal(skillMaxLevel(s),1);
     assert.equal(s.name,kind?`二刀流（${data.weaponTypes.get(kind).name}）`:'二刀流マスター');
-    assert.equal(jobSkills(data,job).length,16);
+    assert.equal(jobSkills(data,job).filter(s=>!s.effect.optional_mastery).length,16);
     assert.deepEqual(s.effect.dual_wield_types,kind?[kind]:entries.map(e=>e[0]));
     assert.match(describeSkillForUI(data,s),/セット中/);
     m.ap=100;

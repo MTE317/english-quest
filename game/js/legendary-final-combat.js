@@ -160,7 +160,7 @@ export function runFinal(data,g,b,i,s,target,cm,action,ctx){
      if(id==='overlord_U01')for(const t of foes)hit(t,1.45+.15*cost,undefined,'weapon');
      for(const t of party)b.allies[t].overlordMarch={rate:id==='overlord_U01'?.08:at([.05,.07,.09],L),remaining:2,uses:id==='overlord_U01'?2:1,grantedClock:b.actionClock};
    }else if(id==='overlord_A04'){
-     a.overlordCover={target};a.masterCover={target:'selected',targetIndex:target,rate:1,cut:at([.10,.15,.20],L),physical_only:false};
+     a.overlordCover={target};a.masterCover={target:'selected',targetIndex:target,rate:1,cut:at([.10,.15,.20],L)+(s.effect.rules?.shield_cover_bonus??0),physical_only:false};
    }else if(id==='overlord_A05'){for(const t of party)if(t!==i)ctx.putBuff(t,'str',at([.05,.07,.09],L),2);}
    else if(id==='overlord_A08'){
      const extra=action.spendHaki&&(a.overlordHaki??0)>0?1:0;a.overlordHaki=(a.overlordHaki??0)-extra;

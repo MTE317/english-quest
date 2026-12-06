@@ -73,7 +73,7 @@ test('パッシブも強化したLvを使い、マスター記録だけでは常
 test('奥義は非奥義10種類で解禁し、別枠1つを他職へ継承できる', () => {
   const game = fresh();
   const member = game.party[0];
-  const skills = jobSkills(data, 'warrior').filter((skill) => !skill.isFinal);
+  const skills = jobSkills(data, 'warrior').filter((skill) => !skill.isFinal && !skill.effect.optional_mastery);
   const ultimate = data.skills.get('warrior_U01');
   member.ap = 10000;
   member.learned = [skills[0].id];

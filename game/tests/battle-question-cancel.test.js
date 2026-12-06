@@ -1,3 +1,4 @@
+import { skillEquipmentBlock } from '../js/skill-equipment.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -20,7 +21,7 @@ function harness({ timed = false, review = false } = {}) {
     b: { turn: { side: 'ally', i: 0 }, pending: null },
     g: { party: [{ name: 'A', hp: 100, mp: 10, ultimateGauge: 100 }] },
     run: { timeLimit: timed ? 10 : 0, ...(review ? { questionPool: ['word1'], challenge: 'arena' } : {}) },
-    data: { balance: {} }, lex: { wordsById: new Map([[word.id, word]]) },
+    skillEquipmentBlock, data: { balance: {} }, lex: { wordsById: new Map([[word.id, word]]) },
     picker: { next() { calls.draws++; return { word, reason: 'new' }; }, toState() { return { draws: calls.draws }; }, report() {} },
     scheduler: { isFamiliar: () => false, review() { calls.reviews++; return {}; }, dayOf: () => 1 },
     store: { get: () => ({}), recordAnswer() { calls.answers++; } },
@@ -129,4 +130,11 @@ test('保存・再読み込み後も保持した問題を使用し、試験の�
   assert.equal(JSON.stringify(h.ctx.b.pending.question), before);
   assert.equal(h.ctx.run.challengeQuestions, 1);
   assert.equal(h.calls.questions, 1);
+});
+
+
+test('盾条件を満たさない操作は出題・出血・保存・資源処理より先に拒否する',()=>{
+ const h=harness();h.ctx.data.skills=new Map([['shield-test',{effect:{offhand_types:['shield']}}]]);
+ const before=JSON.stringify(h.ctx.g);h.ctx.ask({type:'skill',skillId:'shield-test'});
+ assert.equal(h.calls.draws,0);assert.equal(h.calls.questions,0);assert.equal(h.calls.bleed,0);assert.equal(h.ctx.b.pending,null);assert.equal(JSON.stringify(h.ctx.g),before);assert.equal(h.panel().title,'装備条件');
 });

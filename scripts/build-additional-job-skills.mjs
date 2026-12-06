@@ -1,3 +1,4 @@
+import { buildShieldSkills } from './build-shield-skills.mjs';
 // 追加1〜15職の設計を、本文の推測ではなく明示した実行データへ変換する。
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
@@ -147,3 +148,5 @@ const balance=fs.readFileSync(new URL('data/balance.json',root),'utf8');
 assert.match(balance,/"lifesteal_action_cap":\s*[\d.]+/);
 fs.writeFileSync(new URL('data/balance.json',root),balance.replace(/"lifesteal_action_cap":\s*[\d.]+/,'"lifesteal_action_cap": 0.1'));
 console.log(`追加1〜36職: ${selected.reduce((n,j)=>n+j.skills.length,0)}技能`);
+
+buildShieldSkills();

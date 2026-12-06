@@ -1,3 +1,4 @@
+import { shieldConditionText } from '../skill-equipment.js?v=shield-skills-1';
 // 習得・装備・戦闘の画面で共通に使う、技能の分類と表示。
 export const SKILL_CATEGORIES = ['攻撃', '回復・治療', '防御・支援', '妨害・調査', 'パッシブ', '奥義'];
 
@@ -28,7 +29,8 @@ export function skillCostLabel(skill) {
 
 export function skillWeaponText(data, skill) {
   const weapons = skill.effect?.weapons?.length ? skill.effect.weapons : skill.effect?.require_weapon ? [skill.effect.require_weapon] : [];
-  return weapons.length ? weapons.map(id => ['none', 'unarmed'].includes(id) ? '素手' : data.weaponTypes.get(id)?.name ?? id).join('・') : '条件なし';
+  const main = weapons.length ? weapons.map(id => ['none', 'unarmed'].includes(id) ? '素手' : data.weaponTypes.get(id)?.name ?? id).join('・') : '';
+  return [main, shieldConditionText(skill)].filter(Boolean).join(' ＋ ') || '条件なし';
 }
 
 export function prerequisiteText(data, member, skill) {

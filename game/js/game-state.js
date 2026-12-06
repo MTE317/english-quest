@@ -220,7 +220,7 @@ function preservePreDualWieldMasters(data, game) {
   for (const member of game.party ?? []) {
     const mastered = new Set(member.masteredJobs ?? []);
     for (const job of jobs) {
-      const previous = jobSkills(data, job).filter(skill => !skill.effect?.dual_wield_types);
+      const previous = jobSkills(data, job).filter(skill => !skill.effect?.dual_wield_types && !skill.effect?.optional_mastery);
       if (previous.length && previous.every(skill => isLearned(member, skill))) mastered.add(job);
     }
     member.masteredJobs = [...mastered];

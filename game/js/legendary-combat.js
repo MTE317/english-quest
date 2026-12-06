@@ -101,7 +101,7 @@ export function runLegendary(data,g,b,i,s,target,cm,action,ctx){
  const best=(t,choices)=>choices.reduce((a,c)=>ctx.elementMultiplier(b.enemies[t],c)>ctx.elementMultiplier(b.enemies[t],a)?c:a);
  const all=enemies(b),party=alive(g,b);
  if(id.startsWith('hero_')){
-   if(id==='hero_A02'){a.heroCover={target};a.masterCover={target:'selected',targetIndex:target,rate:1,cut:value([.10,.15,.20],L)+([0,.05,.08,.10][p('P03')]??0),physical_only:false};}
+   if(id==='hero_A02'){a.heroCover={target};a.masterCover={target:'selected',targetIndex:target,rate:1,cut:value([.10,.15,.20],L)+(s.effect.rules?.shield_cover_bonus??0)+([0,.05,.08,.10][p('P03')]??0),physical_only:false};}
    else if(id==='hero_A03')heal(target,power);
    else if(id==='hero_A05'){const spent=action.spendCourage&&a.heroCourage>0?1:0;a.heroCourage=(a.heroCourage??0)-spent;shield(target,power*(1+spent*.2));}
    else if(id==='hero_A07'){a.heroCourage--;for(const t of party)heal(t,power);}

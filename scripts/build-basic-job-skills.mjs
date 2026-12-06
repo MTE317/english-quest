@@ -1,3 +1,4 @@
+import { buildShieldSkills } from './build-shield-skills.mjs';
 // 基本8職の設計文書を技能マスタへ変換する。数値の変更点はこの定義と設計文書を合わせて更新する。
 import fs from 'node:fs';
 import { specs as originalSpecs } from './parse-basic-spec.mjs';
@@ -245,3 +246,5 @@ const previousRules=JSON.parse(fs.readFileSync(new URL('../data/basic_job_rules.
 if(previousRules.protection)rules.protection=previousRules.protection;
 fs.writeFileSync(new URL('../data/basic_job_rules.json',import.meta.url),JSON.stringify(rules,null,2)+'\n');
 console.log(`基本8職 ${specs.length}技能・${specs.reduce((n,s)=>n+s.levels.length,0)}段階を出力`);
+
+buildShieldSkills();
