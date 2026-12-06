@@ -4,7 +4,7 @@ import { realGameData, readCsv, readJson, MemoryStorage, seededRng } from './hel
 import { makeEnemy } from '../js/battle.js';
 import { makeEncounter } from '../js/encounter.js';
 import { installMonsterStats } from '../js/monster-stats.js';
-import { materialsForEnemy, rollGearDrop, rollBattleLoot } from '../js/loot.js';
+import { materialsForEnemy, rollBattleLoot } from '../js/loot.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { GameSession, SAVE_VERSION } from '../js/save.js';
 import { SAVE_KEY } from '../js/storage.js';
@@ -77,25 +77,13 @@ test('レア素材の確率は3倍で上限100%、通常素材は同じ確率',(
   assert.ok(materialsForEnemy(d,'world_a',elite,()=>.999).some(x=>x.id===m.materialRare));
 });
 
-test('レア以上の装備の抽選重みが2倍になり、装備ドロップ自体の確率は変えない',()=>{
-  const lower=data.rarityTable.slice(0,2).reduce((n,r)=>n+r.weight,0);
-  const higher=data.rarityTable.slice(2).reduce((n,r)=>n+r.weight,0);
-  const draw=(lower/(lower+higher)+lower/(lower+higher*2))/2;
-  const rng=()=>{let calls=0;return()=>++calls===3?draw:0;};
-  const normal=rollGearDrop(data,fresh(),'world_a',1,rng());
-  const elite=rollGearDrop(data,fresh(),'world_a',1,rng(),{rareWeightMultiplier:2});
-  assert.ok(data.rarityTable.findIndex(r=>r.id===normal.rarity)<2);
-  assert.ok(data.rarityTable.findIndex(r=>r.id===elite.rarity)>=2);
-  const d=structuredClone(data);d.dropTables.get('world_a').gearPerBattle=0;
-  assert.equal(rollBattleLoot(d,fresh(),'world_a',1,[makeEnemy(d,'slime',{eliteId:'elite'})],()=>.5).gear.length,0);
-  d.dropTables.get('world_a').gearPerBattle=10; // 敵1体ごとの確率が1になる
-  const nRng=seededRng(29),eRng=seededRng(29),g=fresh();let n=0,e=0;
-  const high=gear=>d.rarityTable.findIndex(r=>r.id===gear.rarity)>=2;
-  for(let i=0;i<500;i++){
-    n+=Number(high(rollBattleLoot(d,g,'world_a',1,[makeEnemy(d,'slime')],nRng).gear[0]));
-    e+=Number(high(rollBattleLoot(d,g,'world_a',1,[makeEnemy(d,'slime',{eliteId:'elite'})],eRng).gear[0]));
-  }
-  assert.ok(e>n*1.2,{normal:n,elite:e});
+test('エリートと同じ戦闘の通常敵で、汎用品の数量と品質を別々に抽選する', () => {
+  const normal = makeEnemy(data, 'slime'), elite = makeEnemy(data, 'slime', { eliteId: 'elite' });
+  const g = fresh();
+  // 同じ固定ロールを使うと通常表はコモン、強敵表はレア。
+  const { gear } = rollBattleLoot(data, g, 'world_a', 1, [normal, elite, normal], () => .45);
+  assert.deepEqual(gear.map(x => x.rarity),
+    [...Array(2).fill('common'), ...Array(6).fill('rare'), ...Array(2).fill('common')]);
 });
 
 test('同じ遠征で次のダンジョンへ進んでもエリート上限を保持し、保存再開で再抽選しない',()=>{
