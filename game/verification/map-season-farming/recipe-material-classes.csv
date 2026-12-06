@@ -1,0 +1,6 @@
+condition,recipes,minimumFacility,maxRequired,recipesUsing,status,bestNode,bestSeason,bestMeanPerLap,battlesPerUnit
+"★10以上のまれな素材","19","9","4","rc_buff_str_4|rc_buff_mag_4|rc_buff_def_4|rc_buff_res_4|rc_buff_spd_4|rc_buff_crt_4|rc_resist_fire_3|rc_resist_ice_3|rc_resist_wind_3|rc_resist_earth_3|rc_resist_thunder_3|rc_resist_water_3|rc_resist_light_3|rc_resist_dark_3|rc_sres_dot_3|rc_sres_lock_3|rc_sres_limit_3|rc_sres_weak_3|rc_incense_grand_batch","no qualifying source","","","",""
+"★10以上のボス素材","6","9","1","rc_buff_str_4|rc_buff_mag_4|rc_buff_def_4|rc_buff_res_4|rc_buff_spd_4|rc_buff_crt_4","no qualifying source","","","",""
+"★11以上のまれな素材","1","11","3","rc_sres_all_1","no qualifying source","","","",""
+"★11以上のボス素材","1","11","2","rc_sres_all_1","no qualifying source","","","",""
+"★7以上の通常素材","6","7","2","rc_buff_str_3|rc_buff_mag_3|rc_buff_def_3|rc_buff_res_3|rc_buff_spd_3|rc_buff_crt_3","sampled","45","spring","10.6134","0.9422"
