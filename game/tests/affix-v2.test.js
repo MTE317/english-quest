@@ -21,8 +21,8 @@ const epsilon=(a,b)=>assert.ok(Math.abs(a-b)<1e-12,`${a} vs ${b}`);
 test('new data installs 55 families, but generation zero rolls old shapes and retains legacy regions',()=>{
   assert.equal(zero.equipmentRules.activeAffixGeneration,0);
   assert.equal(zero.affixV2.families.length,55);
-  assert.equal(zero.affixV2.registry.size,179);
-  assert.equal(loadData({worldLayout:'region1'}).affixV2.registry.size,179);
+  assert.equal(zero.affixV2.registry.size,181);
+  assert.equal(loadData({worldLayout:'region1'}).affixV2.registry.size,181);
   const old=rollSet(zero,zero.equipment.get('sword_t1'),'common',rngFor(1));
   assert.deepEqual(Object.keys(old),['affixes','origins']);
 });

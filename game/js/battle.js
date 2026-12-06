@@ -1,3 +1,4 @@
+import { definitionForInstance } from './individual-equipment.js?v=individual-equipment-1';
 import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=affix-combat-1';
 import { AFFIX_V2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { DEX_COMBAT, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance } from './combat-rulebook.js?v=dex-foundation-1';
@@ -106,7 +107,7 @@ const weaponTraits = (data, gear) => gear
 // Keep legacy intrinsic lookup semantics. V2 always resolves the same final instance values as the field UI.
 const battleAffix = (data, member, key, includeFixed = null) => affixSum(member,key,data,{includeFixed:includeFixed != null});
 const battleGearEffects = (data, member, gear) => gearEffects(gear,
-  gear.effectSchema === AFFIX_V2 ? data.equipment.get(gear.id) : null, data, member);
+  gear.effectSchema === AFFIX_V2 ? definitionForInstance(data,gear) : null, data, member);
 
 const ENEMY_ABILITY_KEYS = ['str', 'mag', 'def', 'res', 'spd'];
 const DEX_PLAYER_ABILITY_KEYS = ['str', 'dex', 'mag', 'def', 'res', 'spd'];

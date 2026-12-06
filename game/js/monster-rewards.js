@@ -1,3 +1,4 @@
+import { usesIndividualEquipment } from './individual-equipment.js?v=individual-equipment-1';
 /** 空欄は旧報酬を使う。片方だけ・不正値はマスターの入力ミス。 */
 export function parseMonsterRewards(row) {
   const exp = String(row.base_exp ?? '').trim();
@@ -96,7 +97,12 @@ export function monsterLootSummary(data, monster) {
     }
   }
   const unique = new Set(role === 'boss' && profile.unique?.chance > 0 ? [profile.unique.id] : []);
-  for (const gear of data.equipment.values()) if (gear.unique && gear.dropRate > 0 &&
+  const individual=usesIndividualEquipment(data)?data.individualEquipment.drops.get(monster.id):null;
+  if(individual){
+    unique.clear();
+    for(const [id] of individual.candidates)unique.add(id);
+  }
+  for (const gear of data.equipment.values()) if (!individual && gear.unique && gear.dropRate > 0 &&
     (gear.source === monster.id || (profile?.legacyUniqueSource && gear.source === profile.legacyUniqueSource))) unique.add(gear.id);
   return { materials: mats, unique: [...unique], steal: monsterStealIds(data,monster,profile) };
 }
