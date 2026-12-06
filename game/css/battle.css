@@ -677,3 +677,20 @@ body:has(.battle-screen) { background: #10171e; }
 .battle-screen.answering .battle-enemies.single-row .battle-enemy-sprite {
   width: min(100%, var(--enemy-question-size));
 }
+
+/* 回復と被ダメージが同時でも、回復量は左側に独立して表示する。 */
+.battle-screen .battle-recovering {
+  box-shadow: inset 0 0 16px #63edaa80, 0 0 12px #63edaa66;
+  border-color: #83efb3;
+}
+.battle-screen .battle-recovery-number {
+  left: 3px;
+  right: auto;
+  color: #c5ffdc;
+  background: #153d2e;
+  border-color: #83efb3;
+  --battle-impact-delay: 0ms;
+  animation-duration: 950ms;
+  pointer-events: none;
+}
+.battle-recovery-number > span { display: block; }

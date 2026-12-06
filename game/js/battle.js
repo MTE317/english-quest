@@ -282,8 +282,10 @@ function log(b, text) {
 
 // 演出用の命中情報は処理中だけ集め、セーブには入れない。
 const hitCollectors = new WeakMap();
+const recoveryCollectors = new WeakSet();
 
-export function collectBattleHits(b, advance) {
+export function collectBattleHits(b, advance, { recoveries = false } = {}) {
+  if (recoveries) recoveryCollectors.add(b);
   const hits = [];
   hitCollectors.set(b, hits);
   try {
@@ -291,11 +293,18 @@ export function collectBattleHits(b, advance) {
     return hits;
   } finally {
     hitCollectors.delete(b);
+    recoveryCollectors.delete(b);
   }
 }
 
 function recordHit(b, side, i, damage, source, effectiveness = 'normal') {
   if (damage > 0) hitCollectors.get(b)?.push({ target: { side, i }, source, damage, effectiveness });
+}
+
+function recordRecovery(b, side, i, amount, resource = 'HP') {
+  if (amount > 0 && recoveryCollectors.has(b)) {
+    hitCollectors.get(b)?.push({ target: { side, i }, recovery: amount, resource });
+  }
 }
 
 // ---------------- 状態の見方 ----------------
@@ -674,6 +683,7 @@ function healAlly(data, game, b, i, amount, overhealRate = 0, shieldCaster = nul
       if (shield > old) log(b, `${m.name}に ${shield}の生命障壁ができた`);
     }
   }
+  recordRecovery(b, 'ally', i, m.hp - before);
   return m.hp - before;
 }
 
@@ -1735,7 +1745,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       return healAlly(data,game,b,t,evaluate(f(data,'heal'),{MAG:st.mag,wpow:spellPower(data,m),m:power,heal_mul:traits.heal_mul??1})*cm
         *(1+(memberMods(data,m).healp??0)+battleAffix(data,m,'HEAL_POWER')/100+masterHealingBonus(data,game,b,i,s)));},
     revive:(t,rate)=>{const member=game.party[t];if(member.hp>0||isPetrified(b,t))return false;
-      member.hp=Math.max(1,Math.round(maxHp(data,member)*rate*cm));return true;},
+      member.hp=Math.max(1,Math.round(maxHp(data,member)*rate*cm));recordRecovery(b,'ally',t,member.hp);return true;},
     cure:(t,count)=>{const candidates=Object.entries(b.allies[t].statuses??{}).filter(([id])=>
       id!=='petrify'&&Boolean(data.statusEffects.get(id)?.cure?.includes('万能薬')))
       .sort((x,y)=>(x[1].turns??99)-(y[1].turns??99)).slice(0,count);
@@ -1832,6 +1842,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       if (e.revive_all) {
         for (const j of allies((x) => game.party[x].hp <= 0 && !isPetrified(b, x))) {
           game.party[j].hp = Math.max(1, Math.round(maxHp(data, game.party[j]) * e.revive_all * cm));
+          recordRecovery(b, 'ally', j, game.party[j].hp);
           log(b, `${game.party[j].name}が起き上がった`);
         }
       }
@@ -1843,6 +1854,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       if (t == null) { log(b, 'しかし誰も倒れていない'); break; }
       if (isPetrified(b, t)) break;
       game.party[t].hp = Math.max(1, Math.round(maxHp(data, game.party[t]) * (e.frac ?? 0.3) * cm));
+      recordRecovery(b, 'ally', t, game.party[t].hp);
       log(b, `${game.party[t].name}が起き上がった`);
       break;
     }
@@ -2171,6 +2183,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
     const selected = dead.includes(target) ? target : dead[0];
     if (selected != null) {
       game.party[selected].hp = Math.max(1, Math.floor(maxHp(data, game.party[selected]) * rules.revive.frac * cm));
+      recordRecovery(b, 'ally', selected, game.party[selected].hp);
       log(b, `${game.party[selected].name}が起き上がった`);
     }
   }
@@ -2619,7 +2632,9 @@ function doItem(data, game, b, i, it, target, cm) {
       const t = game.party[one];
       const mx = maxMp(data, t);
       const v = Math.round((it.effect === 'heal_mp' ? it.value : mx * it.value / 100) * cm);
+      const before = t.mp;
       t.mp = Math.min(mx, t.mp + v);
+      recordRecovery(b, 'ally', one, t.mp - before, 'MP');
       log(b, `${t.name}のMPが ${v} 回復`);
       break;
     }
@@ -2627,6 +2642,7 @@ function doItem(data, game, b, i, it, target, cm) {
       const t = game.party[one];
       if (t.hp > 0 || isPetrified(b, one)) { log(b, 'しかし効果がなかった'); break; }
       t.hp = Math.max(1, Math.round(maxHp(data, t) * it.value / 100 * cm));
+      recordRecovery(b, 'ally', one, t.hp);
       log(b, `${t.name}が起き上がった`);
       break;
     }
@@ -2811,7 +2827,9 @@ function enemyTurn(data, game, b, e) {
   }
   updateMp(data, enemy.statuses, enemy, enemy.maxMp, enemy.mpRegen ?? 0);
   if (enemy.regen && enemy.hp > 0 && !enemy.statuses.petrify && !has(enemy, 'noheal', data)) {
+    const before = enemy.hp;
     enemy.hp = Math.min(enemy.maxHp, Math.round(enemy.hp + enemy.maxHp * enemy.regen));
+    recordRecovery(b, 'enemy', b.enemies.indexOf(enemy), enemy.hp - before);
   }
   const skip = enemy.hp > 0 && (blockedAction(data, b, enemy) || (trapBlocked ? {name:'行動不能'} : null));
   if (enemy.hp <= 0 || skip) {
@@ -2877,6 +2895,7 @@ function enemyTurn(data, game, b, e) {
       const friend = enemyHealTarget(data,b.enemies);
       const amount = Math.min(friend.maxHp-friend.hp,Math.max(1,Math.round(friend.maxHp*skill.rate)));
       friend.hp += amount;
+      recordRecovery(b, 'enemy', b.enemies.indexOf(friend), amount);
       log(b,`${enemy.name}の${skill.name}！ ${friend.name}のHPが${amount}回復した`);
     } else if (skill.kind === 'buff') {
       const ally=enemyBuffTarget(enemy,skill,b.enemies);
@@ -2905,7 +2924,9 @@ function enemyTurn(data, game, b, e) {
           log(b, enemy.name + 'の妨害で' + game.party[index].name + 'の力が下がった');
         } else log(b, game.party[index].name + 'は妨害を防いだ');
       } else {
+        const before = friend.hp;
         friend.hp = Math.min(friend.maxHp, friend.hp + Math.round(friend.maxHp * 0.2));
+        recordRecovery(b, 'enemy', b.enemies.indexOf(friend), friend.hp - before);
         log(b, enemy.name + 'は' + friend.name + 'を回復した');
       }
       finish({performed:true,magic:true});

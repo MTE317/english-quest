@@ -7,7 +7,7 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits, enemyIntent, enemyCanAct } from '../battle.js?v=individual-weapon-rules-1';
+import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits as collectHits, enemyIntent, enemyCanAct } from '../battle.js?v=individual-weapon-rules-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=playtest-bag-equip-1';
 import { maxHp, maxMp } from '../character.js?v=individual-weapon-rules-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -15,7 +15,7 @@ import { expeditionBattleScene } from './scenery.js?v=map2-battle-backgrounds-1'
 import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=guild-points-1';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';
-import { unlockBattleSound, playBattleHitSound } from '../battle-sound.js?v=total-test-1';
+import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '../battle-sound.js?v=battle-recovery-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { ultimateGauge } from './skill-presentation.js?v=skill-growth-2';
 import { skillIcon } from './skill-icons.js?v=playtest-bag-equip-1';
@@ -357,8 +357,30 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
   function playHits(hits) {
     const cardFor = ({ side, i }) => (side === 'ally' ? party : enemies).children[i];
+    const recoveries = new Map();
+    for (const hit of hits) {
+      if (!(hit.recovery > 0)) continue;
+      const card = cardFor(hit.target);
+      if (!card) continue;
+      const amounts = recoveries.get(card) ?? { HP: 0, MP: 0 };
+      amounts[hit.resource] += hit.recovery;
+      recoveries.set(card, amounts);
+    }
+    const recoveryPopups = Array.from(recoveries, ([card, amounts]) => {
+      card.classList.add('battle-recovering');
+      const popup = el('span', {
+        class: 'battle-hit-number battle-recovery-number',
+        role: 'status',
+        onanimationend: () => { popup.remove(); card.classList.remove('battle-recovering'); },
+      }, Object.entries(amounts).filter(([, amount]) => amount > 0)
+        .map(([resource, amount]) => el('span', {}, `${resource} +${amount}`)));
+      card.append(popup);
+      return popup;
+    });
+    if (recoveryPopups.length) playBattleRecoverySound();
     const impacts = new Map();
     for (const { target, source, damage, effectiveness } of hits) {
+      if (!(damage > 0)) continue;
       const card = cardFor(target);
       // 二刀流や連続した敵の攻撃は、受けたカードごとに合計して表示する。
       const impact = impacts.get(card) ?? { damage: 0, effects: new Set() };
@@ -370,7 +392,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       impacts.set(card, impact);
     }
     const played = new Set();
-    return Array.from(impacts, ([card, { damage, effects }]) => {
+    return recoveryPopups.concat(Array.from(impacts, ([card, { damage, effects }]) => {
       const fromAttack = effects.size > 0;
       const effect = effects.has('weak') ? 'weak' : effects.has('resist') ? 'resist' : 'normal';
       const label = effect === 'weak' ? '弱点' : effect === 'resist' ? '耐性' : null;
@@ -395,7 +417,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       }, fromAttack && label ? el('small', {}, label) : null, `−${damage}`);
       card.append(popup);
       return popup;
-    });
+    }));
   }
 
   function resource(label, value, max, cls) {
@@ -939,3 +961,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
 
 
+
+// 回復も描画するが、既存のダメージ集計利用者の契約は維持する。
+function collectBattleHits(battle, advance) {
+  return collectHits(battle, advance, { recoveries: true });
+}

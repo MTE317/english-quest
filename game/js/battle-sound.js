@@ -54,6 +54,27 @@ function makeButtonBuffer(audio) {
   return buffer;
 }
 
+function makeRecoveryBuffer(audio) {
+  const rate = audio.sampleRate;
+  const buffer = audio.createBuffer(1, Math.round(rate * 0.48), rate);
+  const samples = buffer.getChannelData(0);
+  for (let i = 0; i < samples.length; i++) {
+    const t = i / rate;
+    for (const [n, frequency] of [523.25, 659.25, 783.99].entries()) {
+      const elapsed = t - n * 0.09;
+      if (elapsed < 0) continue;
+      const envelope = Math.min(1, elapsed / 0.012) * Math.exp(-elapsed / 0.085)
+        * Math.min(1, (samples.length - i) / (rate * 0.03));
+      samples[i] += Math.sin(2 * Math.PI * frequency * elapsed) * envelope * 0.09;
+    }
+  }
+  return buffer;
+}
+
+export function playBattleRecoverySound() {
+  return playEffect('recovery');
+}
+
 // スマホでも、タップやキーでボタンを押したときに音を有効にする。
 export function unlockBattleSound() {
   try {
@@ -74,7 +95,7 @@ async function playEffect(kind, delay = 0) {
     if (loadSettings().effects === 'off') return;
     if (context?.state !== 'running') await resume;
     if (context?.state !== 'running') return;
-    if (!buffers.has(kind)) buffers.set(kind, kind === 'button' ? makeButtonBuffer(context) : makeHitBuffer(context, kind));
+    if (!buffers.has(kind)) buffers.set(kind, kind === 'recovery' ? makeRecoveryBuffer(context) : kind === 'button' ? makeButtonBuffer(context) : makeHitBuffer(context, kind));
     const source = context.createBufferSource();
     source.buffer = buffers.get(kind);
     source.connect(context.destination);

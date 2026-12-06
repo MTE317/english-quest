@@ -335,3 +335,33 @@ test('複合属性は免疫と弱点のうち有利な倍率を採用する', ()
 });
 
 
+
+
+test('回復演出は実回復量を記録し、全快時には出さず、セーブへ残さない', () => {
+  for (const missing of [0, 1, 30]) {
+    const game = equippedGame(data, party);
+    game.items = { potion: 1 };
+    game.party[1].hp = maxHp(data, game.party[1]) - missing;
+    const b = createBattle(data, game, { enemies: mossyEnemies(), seed: 9 });
+    b.turn = { side: 'ally', i: 0 };
+    const before = game.party[1].hp;
+    setPending(b, { type: 'item', itemId: 'potion', target: 1 }, Q);
+    const events = collectBattleHits(b, () => resolvePending(data, game, b, true), { recoveries: true });
+    const amount = game.party[1].hp - before;
+    assert.deepEqual(events.filter(e => e.recovery), amount > 0
+      ? [{ target: { side: 'ally', i: 1 }, recovery: amount, resource: 'HP' }] : []);
+    assert.ok(!JSON.stringify(b).includes('recovery'));
+    assert.deepEqual(collectBattleHits(b, () => {}, { recoveries: true }), []);
+  }
+});
+
+test('蘇生道具は復活したHPを回復演出として返す', () => {
+  const game = equippedGame(data, party);
+  game.items = { revive_salts: 1 };
+  game.party[1].hp = 0;
+  const b = createBattle(data, game, { enemies: mossyEnemies(), seed: 9 });
+  b.turn = { side: 'ally', i: 0 };
+  setPending(b, { type: 'item', itemId: 'revive_salts', target: 1 }, Q);
+  const events = collectBattleHits(b, () => resolvePending(data, game, b, true), { recoveries: true });
+  assert.deepEqual(events, [{ target: { side: 'ally', i: 1 }, recovery: game.party[1].hp, resource: 'HP' }]);
+});
