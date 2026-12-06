@@ -1,5 +1,7 @@
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=individual-weapon-rules-1';
+import { storageView } from '../ui/storage-view.js?v=storage-pages-1';
+import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
@@ -38,12 +40,41 @@ installGameShell('party', session);
 session.installAutoSave(window);
 let data;
 const skillCategoryOpen = new Map();
+const storageSelection = {};
+const partyNavigation = document.getElementById('party-navigation');
+let partyTab = new URLSearchParams(location.search).get('tab') === 'storage' ? 'storage' : 'members';
+
+function renderPartyTabs() {
+  partyNavigation.hidden = false;
+  view.setAttribute('role', 'tabpanel');
+  view.setAttribute('aria-labelledby', `party-tab-${partyTab}`);
+  render(partyNavigation, sectionTabs({ id: 'party-tab', label: 'パーティーのメニュー',
+    tabs: [['members', '仲間'], ['storage', '所持品']], active: partyTab, panelId: 'view',
+    onSelect: id => {
+      const { scrollX, scrollY } = window;
+      if (id === 'storage') showStorage(); else showParty();
+      window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });
+      document.getElementById(`party-tab-${id}`)?.focus({ preventScroll: true });
+    } }));
+  const url = new URL(location.href);
+  url.searchParams.set('tab', partyTab);
+  history.replaceState(null, '', url);
+}
+
+function showStorage() {
+  partyTab = 'storage';
+  renderPartyTabs();
+  render(view, el('h2', { class: 'chapter-title' }, '所持品'), storageView(data, session.game, storageSelection));
+}
 
 const pct = (x) => `${Math.round(x * 1000) / 10}%`;
 const jobName = (id) => data.jobsById.get(id)?.name ?? id;
 
 // ---------------- キャラメイク（仮） ----------------
 function showCreate() {
+  partyNavigation.hidden = true;
+  view.removeAttribute('role');
+  view.removeAttribute('aria-labelledby');
   const baseJobs = availableJobs(data, {});
   const specs = defaultPartySpecs(data);
   const roster = el('div', { class: 'recruit-roster', role: 'group', 'aria-label': '編集する仲間' });
@@ -125,6 +156,8 @@ function bar(cur, max, cls) {
 }
 
 function showParty() {
+  partyTab = 'members';
+  renderPartyTabs();
   const g = session.game;
   render(view,
     session.inDungeon ? el('div', { class: 'panel small error' }, 'ダンジョンの中では装備を変えられません。') : null,
@@ -746,7 +779,9 @@ function debugTools() {
   try {
     data = await loadGameData();
     if (session.game?.party && !session.readOnly) { normalizeGame(data, session.game, session.run); session.save(); }
-    if (session.hasSave && session.game?.party) showParty();
+    if (session.hasSave && session.game?.party) {
+      if (partyTab === 'storage') showStorage(); else showParty();
+    }
     else showCreate();
   } catch (e) {
     render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`));

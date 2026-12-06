@@ -1,0 +1,38 @@
+[
+  {
+    "width": 320,
+    "guildTabs": "pass",
+    "stayInn": "pass",
+    "habitatDropdowns": "pass",
+    "habitatPurchase": "pass",
+    "partyStorage": "pass",
+    "preservedFiltersAndPage": "pass",
+    "legacyLinks": "pass",
+    "templeJobIcons": "pass",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "guildTabs": "pass",
+    "stayInn": "pass",
+    "habitatDropdowns": "pass",
+    "habitatPurchase": "pass",
+    "partyStorage": "pass",
+    "preservedFiltersAndPage": "pass",
+    "legacyLinks": "pass",
+    "templeJobIcons": "pass",
+    "errors": []
+  },
+  {
+    "width": 1000,
+    "guildTabs": "pass",
+    "stayInn": "pass",
+    "habitatDropdowns": "pass",
+    "habitatPurchase": "pass",
+    "partyStorage": "pass",
+    "preservedFiltersAndPage": "pass",
+    "legacyLinks": "pass",
+    "templeJobIcons": "pass",
+    "errors": []
+  }
+]
