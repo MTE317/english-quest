@@ -41,7 +41,9 @@ async function cases() {
   const executablePath=process.env.CHROMIUM_PATH??await bundled.executablePath();
   const screenshots=process.env.SCREENSHOT_DIR;
   if (screenshots) mkdirSync(screenshots,{recursive:true});
-  const fixtures=await cases();
+  const include=new Set((process.env.EQ_SCENE_IDS ?? process.env.EQ_SCENE_ID ?? '').split(',').filter(Boolean));
+  const fixtures=(await cases()).filter(c=>!include.size||include.has(c.id));
+  assert.ok(fixtures.length,'No selected district');
   for (const width of process.env.EQ_VIEWPORT ? [Number(process.env.EQ_VIEWPORT)] : [320,390]) {
     const browser=await chromium.launch({executablePath,args:bundled?.args??['--no-sandbox']});
     try {
@@ -49,7 +51,7 @@ async function cases() {
       const page=await context.newPage(), errors=[];
       page.setDefaultTimeout(12000);
       page.on('pageerror',e=>errors.push(e.message));
-      for (const [i,{id,count,fixture,image,expectedSprites}] of fixtures.filter(c=>!process.env.EQ_SCENE_ID||c.id===process.env.EQ_SCENE_ID).entries()) {
+      for (const [i,{id,count,fixture,image,expectedSprites}] of fixtures.entries()) {
         await page.addInitScript(({fixture,i})=>{
           if (Number(sessionStorage.getItem('world-bg-fixture')??-1)<i) {
             for (const [key,value] of fixture) {
