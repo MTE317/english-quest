@@ -28,7 +28,7 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=comprehensive-audit-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=map2-completion-1';
-import { chooseWorldExit, surveyWorldExit, cancelWorldSurvey, enterWorldFrontier } from '../dungeon.js?v=comprehensive-audit-1';
+import { chooseWorldExit, surveyWorldExit, cancelWorldSurvey, enterWorldFrontier } from '../dungeon.js?v=mass-drops-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=map2-completion-1';
 
 const view = document.getElementById('view');
