@@ -1,3 +1,4 @@
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 // 出てくる敵を決める（ダンジョンと階から）。
 import { makeEnemy } from './battle.js?v=comprehensive-audit-1';
 import { affixSum } from './character.js?v=enhance-10pct-1';
@@ -70,7 +71,7 @@ export function bountyProbability(data, game, dungeonId, accepted, lure = false,
   const rules = data.balance.dungeon ?? {};
   const base = baseOverride ?? data.dropTables.get(dungeonId)?.bountyChance ?? 0;
   const passive = Math.min(.10, Math.max(0, ...(game.party ?? []).map(member => memberMods(data, member).bounty_chance ?? 0)));
-  const gear = (game.party ?? []).some(member => affixSum(member, 'BOUNTY_CHANCE', data, {includeFixed:false}) > 0) ? .05 : 0;
+  const gear = (game.party ?? []).some(member => (!usesAffixV2(data,game.affixRulesGeneration??0)||member.hp>0) && affixSum(member, 'BOUNTY_CHANCE', data, {includeFixed:false}) > 0) ? .05 : 0;
   const item = lure ? (data.items.get('bounty_lure')?.value ?? 0) / 100 : 0;
   return Math.min(rules.bounty_chance_cap ?? .8,
     Math.max(0, (accepted ? rules.bounty_quest_chance ?? .4 : base) + passive + gear + item));

@@ -1,6 +1,8 @@
 // 専用制作装備の固定効果を日本語で表示する
 const LABELS = {
   HP: 'HP', MP:'MP', ALL_STATUS_RES:'全状態異常耐性', STR: 'STR', DEX: 'DEX', MAG: 'MAG', DEF: 'DEF', RES: 'RES', SPD: 'SPD', LUK: 'LUK',
+  HIT:'命中率', RES_PIERCE:'敵RES無視', NORMAL_DMG:'通常攻撃の威力', WEAPON_SKILL_DMG:'武器技能の威力',
+  MAGIC_DMG:'攻撃魔法の威力', SHIELD_POWER:'防護の耐久値', HEAL_RECEIVED:'回復魔法を受けたときの回復量',
   CRT: '会心率', EVA: '回避率', STATUS_RES: '状態異常耐性', FIRST_SPD: '先制速度',
   CRIT_DMG: '会心ダメージ', WEAK_DMG: '弱点ダメージ', VS_DEBUFFED: '弱体・状態異常への特効',
   DOT_POWER: '継続ダメージ強化', STATUS_RATE: '状態異常付与率',
@@ -15,6 +17,7 @@ const LABELS = {
   ENDURE: '戦闘中一度だけ致命傷に耐える', REGEN: '毎巡のHP回復', NORMAL_ALL: '通常攻撃の全体化',
 };
 const PERCENTS = new Set([
+  'HIT','RES_PIERCE','NORMAL_DMG','WEAPON_SKILL_DMG','MAGIC_DMG','SHIELD_POWER','HEAL_RECEIVED',
   'CRT', 'EVA', 'STATUS_RES', 'ALL_STATUS_RES', 'FIRST_SPD', 'CRIT_DMG', 'WEAK_DMG', 'VS_DEBUFFED',
   'PHYS_CUT', 'MAGIC_CUT', 'HEAL_POWER', 'PARTY_BUFF_POWER', 'DEF_PIERCE', 'MP_SAVE',
   'LIFESTEAL', 'EXTRA_HIT', 'COUNTER', 'MP_ON_HIT', 'DROP', 'EXP', 'FLEE', 'DOT_POWER', 'STATUS_RATE', 'BOUNTY_CHANCE',
@@ -57,7 +60,7 @@ export function describeEffect(data, key, value) {
     || key.startsWith('TYPE_BONUS:') || key.startsWith('ELEM_RES:') || key.startsWith('VS_STATUS:')
     || key.startsWith('ELEM_DMG:') || key.startsWith('STATUS_RATE:') || key.startsWith('STATUS_RES:')
     || key.startsWith('DOT_POWER:');
-  return `${label} ${amount >= 0 ? '+' : ''}${amount}${percentage ? '%' : ''}${note ? `（${note}）` : ''}`;
+  return `${label} ${amount >= 0 ? '+' : ''}${amount}${key === 'HIT' ? 'ポイント' : percentage ? '%' : ''}${note ? `（${note}）` : ''}`;
 }
 export function describeFixedEffects(data, def) {
   const effects = Object.entries(def?.fixedEffects ?? {}).map(([key, value]) => describeEffect(data, key, value));

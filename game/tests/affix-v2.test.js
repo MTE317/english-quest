@@ -38,7 +38,7 @@ test('weights divide by all original family targets; slots, weapon preferences a
   assert.ok(all.find(r=>r.id==='DEX').weight>all.find(r=>r.id==='STR').weight);
   assert.ok(!commonAffixV2Candidates(d,d.equipment.get('shield_t1')).some(r=>r.family==='ELEMENT'));
   for(const key of ['HIT','RES_PIERCE','NORMAL_DMG','MAGIC_DMG','SHIELD_POWER','HEAL_RECEIVED'])
-    assert.ok(!all.some(row=>row.id===key),key);
+    assert.ok(all.some(row=>row.id===key),key);
 });
 
 test('15 essence families and 330 special material maps use valid leaves, a relative weight and one priority slot',()=>{

@@ -1,3 +1,4 @@
+import { generatedShieldAmount } from './affix-combat-v2.js?v=affix-combat-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 // 職業の技能効果。数値は技能マスタ、蓄積は戦闘オブジェクトへ保存する。
 import { effectiveSkill } from './growth.js?v=playtest-bag-equip-1';
@@ -604,7 +605,7 @@ export function applyFirearmSeaArcaneRules(data, game, b, actor, skill, cm, livi
 export function grantBlessing(data, game, b, actor, target, skill, stats, cm) {
   const rule=skill.effect.rules.blessing, formula=data.basicJobRules.protection;
   const base=Math.floor(formula.base+formula.per_level*game.party[actor].lv+formula.stat_scale*stats.res);
-  const shield=Math.max(0,Math.min(masterShieldRoom(data,game,b,target,'blessing'),Math.floor(base*rule.m*cm)));
+  const shield=Math.max(0,Math.min(masterShieldRoom(data,game,b,target,'blessing'),Math.floor(generatedShieldAmount(data,b,game.party[actor],base*rule.m*cm))));
   if (!shield) return;
   const old=b.allies[target].masterEffects.blessing;
   if (old?.skillId===skill.id && old.source===actor && old.shield>shield) return;
@@ -767,7 +768,7 @@ export function noteDuelHit(game, b, actor, enemy) {
 export function grantProtection(data, game, b, actor, target, skill, rule, stats, cm) {
   const formula = data.basicJobRules.protection;
   const base = Math.floor(formula.base + formula.per_level * game.party[actor].lv + formula.stat_scale * stats[rule.stat]);
-  const shield = Math.max(0, Math.floor(Math.min(masterShieldRoom(data, game, b, target, skill.id), base * rule.m * cm)));
+  const shield = Math.max(0, Math.floor(Math.min(masterShieldRoom(data, game, b, target, skill.id), generatedShieldAmount(data,b,game.party[actor],base * rule.m * cm))));
   if (!shield) return;
   grantMasterEffect(b, target, skill.id, { shield, values: {}, remaining: rule.turns, source: actor, skillId: skill.id });
 }
@@ -1044,7 +1045,7 @@ export function applyPursuitJumpRules(data, game, b, actor, skill, target, cm) {
       markedPartyDamage:{target:activeMark(game,b,actor).target,rate:rules.marked_party_damage.rate*cm},remaining:rules.marked_party_damage.turns});
   }
   if (rules.after_self_shield) grantMasterEffect(b,actor,skill.id,{skillId:skill.id,
-    shield:Math.min(masterShieldRoom(data,game,b,actor,skill.id),Math.floor(maxHp(data,game.party[actor])*rules.after_self_shield.hp_fraction*cm)),remaining:rules.after_self_shield.turns});
+    shield:Math.min(masterShieldRoom(data,game,b,actor,skill.id),Math.floor(generatedShieldAmount(data,b,game.party[actor],maxHp(data,game.party[actor])*rules.after_self_shield.hp_fraction*cm))),remaining:rules.after_self_shield.turns});
   if (rules.jump) {
     let boost=0;
     for (const [key,effect] of Object.entries(ally.masterEffects??{})) if (effect.nextJumpDamage) {

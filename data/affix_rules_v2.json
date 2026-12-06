@@ -1816,5 +1816,13 @@
     0,
     2
   ],
-  "priorityChance": 0.65
+  "priorityChance": 0.65,
+  "combatLimits": {
+    "directDamagePct": 150,
+    "maxTypePct": 60,
+    "maxStatusPct": 60,
+    "statusRatePct": 100,
+    "onHitStatusPct": 50,
+    "bonusMpPct": 5
+  }
 }
