@@ -103,12 +103,12 @@ export function createLootIcons(data, loot, gearName, game) {
  * 探索の知らせや地図など補足は最後に置く。
  */
 export function createVictoryView({ data, game, dungeon, party, result, backpack, totalGold, gearName, actions, primaryActions = [], extras = [] }) {
-  const { loot, growth, floor, battleNumber, battleCount } = result;
+  const { loot, growth } = result;
 
 
   return el('div', { class: `victory-screen scene-${expeditionScene(dungeon.id)}` },
     el('header', { class: 'victory-header' },
-      el('p', {}, `${dungeon.name} ・ ${floor} / ${dungeon.floors}階 ・ ${battleNumber} / ${battleCount}戦目`),
+      el('p', {}, dungeon.name),
       el('h2', { tabindex: '-1' }, '勝利！')),
     primaryActions.length ? el('div', { class: 'victory-primary-actions' }, primaryActions) : null,
     el('div', { class: 'victory-actions' }, actions),
