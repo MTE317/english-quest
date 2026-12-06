@@ -1,0 +1,250 @@
+[
+  {
+    "id": "dancer",
+    "name": "踊り子",
+    "selected": {
+      "dex": "B"
+    },
+    "variants": [
+      {
+        "dex": "A"
+      },
+      {
+        "dex": "B"
+      },
+      {
+        "dex": "C"
+      }
+    ],
+    "reason": "DEX Aの副武器増加を抑え、MAG B・SPD Aの即応支援とDEX Bの技術攻撃を両立する。"
+  },
+  {
+    "id": "alchemist",
+    "name": "錬金術師",
+    "selected": {
+      "dex": "C",
+      "spd": "B"
+    },
+    "variants": [
+      {
+        "dex": "B",
+        "spd": "C"
+      },
+      {
+        "dex": "C",
+        "spd": "C"
+      },
+      {
+        "dex": "C",
+        "spd": "B"
+      },
+      {
+        "dex": "D",
+        "spd": "B"
+      }
+    ],
+    "reason": "銃はDEX Cの補助に抑え、MAG Aの薬品を主力にする。火力増を抑えた上でSPDを現行Bへ戻す。"
+  },
+  {
+    "id": "beastmaster",
+    "name": "魔獣使い",
+    "selected": {
+      "dex": "A",
+      "spd": "B"
+    },
+    "variants": [
+      {
+        "dex": "B",
+        "spd": "C"
+      },
+      {
+        "dex": "B",
+        "spd": "B"
+      },
+      {
+        "dex": "A",
+        "spd": "C"
+      },
+      {
+        "dex": "A",
+        "spd": "B"
+      }
+    ],
+    "reason": "相棒のSTR Aと鞭のDEX Aで現行の主人・相棒双方の基礎を維持。SPD Bへ戻し重複弱体化を解消、LUK Dは残す。"
+  },
+  {
+    "id": "apothecary",
+    "name": "薬師",
+    "selected": {
+      "dex": "C",
+      "luk": "C"
+    },
+    "variants": [
+      {
+        "dex": "B",
+        "luk": "D"
+      },
+      {
+        "dex": "C",
+        "luk": "D"
+      },
+      {
+        "dex": "C",
+        "luk": "C"
+      }
+    ],
+    "reason": "DEX Cで短剣は自衛に留め、MAG C/RES Bの薬効とSPD Aを維持。不要になったLUKの追加低下を撤回する。"
+  },
+  {
+    "id": "cook",
+    "name": "料理人",
+    "selected": {
+      "dex": "C",
+      "luk": "C"
+    },
+    "variants": [
+      {
+        "dex": "B",
+        "luk": "D"
+      },
+      {
+        "dex": "C",
+        "luk": "D"
+      },
+      {
+        "dex": "C",
+        "luk": "C"
+      }
+    ],
+    "reason": "DEX Cで短剣を現行基礎へ揃える。LUK Cを維持し、HP/MP AとSPD Dの準備型を残す。"
+  },
+  {
+    "id": "archaeologist",
+    "name": "考古学者",
+    "selected": {
+      "dex": "C",
+      "luk": "B"
+    },
+    "variants": [
+      {
+        "dex": "B",
+        "luk": "C"
+      },
+      {
+        "dex": "C",
+        "luk": "C"
+      },
+      {
+        "dex": "C",
+        "luk": "B"
+      }
+    ],
+    "reason": "鞭はDEX Cの補助、遺物はMAG A。副武器強化を抑えてLUK Bを維持し、探索と遺物を主役にする。"
+  },
+  {
+    "id": "spellblade",
+    "name": "魔法剣士",
+    "selected": {
+      "spd": "B"
+    },
+    "variants": [
+      {
+        "dex": "B",
+        "spd": "C"
+      },
+      {
+        "dex": "B",
+        "spd": "B"
+      },
+      {
+        "dex": "A",
+        "spd": "C"
+      }
+    ],
+    "reason": "STR A・DEX B・MAG B。剣/刀の基礎低下に速度低下まで重ねずSPD Bを維持する。"
+  },
+  {
+    "id": "dragoon",
+    "name": "竜騎士",
+    "selected": {
+      "spd": "B"
+    },
+    "variants": [
+      {
+        "dex": "B",
+        "spd": "C"
+      },
+      {
+        "dex": "B",
+        "spd": "B"
+      },
+      {
+        "dex": "A",
+        "spd": "C"
+      }
+    ],
+    "reason": "槍60/40はSTR A・DEX Bとし、跳躍のタイミングを支えるSPD Bを維持する。"
+  },
+  {
+    "id": "ascetic",
+    "name": "修験者",
+    "selected": {
+      "dex": "B",
+      "spd": "B"
+    },
+    "variants": [
+      {
+        "dex": "C",
+        "spd": "C"
+      },
+      {
+        "dex": "B",
+        "spd": "C"
+      },
+      {
+        "dex": "C",
+        "spd": "B"
+      },
+      {
+        "dex": "B",
+        "spd": "B"
+      }
+    ],
+    "reason": "気功STR Aを維持。拳のDEXをBへ揃え、SPD Bを維持して拳と気功を両立させる。"
+  },
+  {
+    "id": "saint",
+    "name": "聖者",
+    "selected": {
+      "spd": "C"
+    },
+    "variants": [
+      {
+        "spd": "D"
+      },
+      {
+        "spd": "C"
+      }
+    ],
+    "reason": "MAG/RES Aの救援職としてSPD Cを維持。DEX Cは副扇の補助で、不要な救援遅延を課さない。"
+  },
+  {
+    "id": "overlord",
+    "name": "覇王",
+    "selected": {
+      "spd": "C"
+    },
+    "variants": [
+      {
+        "spd": "D"
+      },
+      {
+        "spd": "C"
+      },
+      {
+        "spd": "B"
+      }
+    ],
+    "reason": "STR/HP/DEF Aの重装前衛。DEF B→Aの代償はSPD B→Cとし、Dまで下げる二段階の低下を避ける。"
+  }
+]

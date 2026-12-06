@@ -18,7 +18,10 @@
     "skill_formula_probes": 156,
     "baseline_engine_actions": 1024,
     "map_pressure": 2250,
-    "source_files": 168
+    "source_files": 168,
+    "retuning_candidates": 1368,
+    "retuning_maps": 495,
+    "gun_power_sensitivity": 1080
   },
   "map_summary": [
     {
@@ -185,8 +188,8 @@
       "name": "修験者",
       "weapon": "fist",
       "before": 442.96,
-      "after": 409.16,
-      "change_pct": -7.6305
+      "after": 425.96,
+      "change_pct": -3.8378
     },
     {
       "id": "executioner",
@@ -329,8 +332,8 @@
       "name": "魔獣使い",
       "weapon": "whip",
       "before": 442.96,
-      "after": 374.96,
-      "change_pct": -15.3513
+      "after": 442.96,
+      "change_pct": 0
     },
     {
       "id": "puppeteer",
@@ -345,8 +348,8 @@
       "name": "踊り子",
       "weapon": "fan",
       "before": 348.264,
-      "after": 365.264,
-      "change_pct": 4.8814
+      "after": 348.264,
+      "change_pct": 0
     },
     {
       "id": "strategist",
@@ -377,16 +380,16 @@
       "name": "薬師",
       "weapon": "dagger",
       "before": 273.96,
-      "after": 324.16,
-      "change_pct": 18.3238
+      "after": 256.96,
+      "change_pct": -6.2053
     },
     {
       "id": "alchemist",
       "name": "錬金術師",
       "weapon": "gun",
       "before": 288.4,
-      "after": 372.9,
-      "change_pct": 29.2996
+      "after": 330.9,
+      "change_pct": 14.7365
     },
     {
       "id": "machinist",
@@ -409,16 +412,16 @@
       "name": "料理人",
       "weapon": "dagger",
       "before": 273.96,
-      "after": 341.16,
-      "change_pct": 24.5291
+      "after": 273.96,
+      "change_pct": 0
     },
     {
       "id": "archaeologist",
       "name": "考古学者",
       "weapon": "whip",
       "before": 273.96,
-      "after": 324.16,
-      "change_pct": 18.3238
+      "after": 256.96,
+      "change_pct": -6.2053
     },
     {
       "id": "hero",
