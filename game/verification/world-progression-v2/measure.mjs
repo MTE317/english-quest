@@ -31,6 +31,18 @@ if(ruleset==='integrated'){
  data.equipmentRules.activeAffixGeneration=2;
  installCombatRulebook(data,{...readJson('combat_rules.json'),activeGeneration:1});
 }
+// Measurement-only override for a matched baseline of the two existing Stone I sources.
+const stoneSources=['map1_carabus','map1_aper'];
+if(env.EQ_EARLY_STONE_RATE!=null){
+ const rate=Number(env.EQ_EARLY_STONE_RATE);
+ assert.ok(Number.isFinite(rate)&&rate>=0&&rate<=1);
+ for(const id of stoneSources){
+  const rule=data.rewardProfiles[id]?.rare;
+  assert.equal(rule?.id,'enhancement_stone_1',id);
+  rule.chance=rate;
+ }
+}
+const earlyStoneRates=Object.fromEntries(stoneSources.filter(id=>data.rewardProfiles[id]).map(id=>[id,data.rewardProfiles[id].rare.chance]));
 const economyPolicy=env.EQ_ECONOMY_POLICY??'baseline';
 assert.ok(['baseline','build'].includes(economyPolicy),'EQ_ECONOMY_POLICY: baseline or build');
 const building=economyPolicy==='build';
@@ -524,7 +536,7 @@ const legalTotals=runs.map(r=>{
    carriedMaterialsPerMinute:sum(Object.values(r.final.materials))/minutes}:null};
 });
 const out={ruleset,partyPreset,economyPolicy,trainingPolicy,extraSectorRuns,sectorPriority,sourceFingerprint:runSourceFingerprint,measurementFingerprint:runMeasurementFingerprint,mode,layout,seasons:seasons.map(x=>x.id),accuracies,samples,tries,trainingCount,
- timing,equipShields,optionalBountyPolicy:bountyChoice,journalEvery,recoveryReserve,salvagePolicy,excludedSkills:[...excludedSkills],
+ timing,equipShields,optionalBountyPolicy:bountyChoice,journalEvery,recoveryReserve,salvagePolicy,earlyStoneRates,excludedSkills:[...excludedSkills],
  standardKit:{level:standardLevel,star:standardStar,ap:standardAp,legacyMasteryKills:standardMastery,rarity:'common',enhancement:0},
  aggregate,legalTotals,legal:runs,standard:standards};
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(out,null,2)+'\n');
