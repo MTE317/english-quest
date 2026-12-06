@@ -1,8 +1,8 @@
 // データ確認画面：data/ のファイルごとの行数と、中身の表
 import { loadFiles, loadJson } from '../data.js?v=skill-growth-2';
 import { splitList, parseAmounts } from '../csv.js?v=skill-growth-2';
-import { buildLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
-import { Scheduler } from '../srs.js?v=skill-growth-2';
+import { buildLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
+import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 const view = document.getElementById('view');
@@ -30,7 +30,7 @@ function checks(files) {
       const catalog = buildLearningCatalog(Object.fromEntries(
         Object.entries(keys).map(([key, filename]) => [key, files[filename].rows]),
       ));
-      notes.push(`教材v${catalog.version}：単語 ${catalog.words.length}語・瞬間英作文 ${catalog.phrases.length}文・チャンク ${catalog.chunks.length}型`);
+      notes.push(`教材v${catalog.version}：単語 ${catalog.words.length}語（ゲーム内学習対象）。英作文 ${catalog.phrases.length}文・チャンク ${catalog.chunks.length}型は参照用・対象外`);
       notes.push(`7メイン・${catalog.subcategories.length}サブ、00の教材 ${catalog.wordsByStone.get('00').length}語・${catalog.phrasesByStone.get('00').length}文`);
     } catch (error) { notes.push(`学習教材エラー：${error.message}`); }
   }

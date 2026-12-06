@@ -2,6 +2,9 @@
 // 教材IDとカテゴリー/教材セットの所属を分離し、履歴・習熟度を項目IDに固定する。
 import { loadCsv } from './data.js?v=skill-growth-2';
 
+// 英作文・チャンクは出題・習得集計の対象外。例文の参照整合性と旧データ互換のため保存する。
+export const ACTIVE_LEARNING_TYPES = Object.freeze(['words']);
+
 export const LEARNING_V1_FILES = Object.freeze({
   words: 'learning/v1/words.csv',
   phrases: 'learning/v1/phrases.csv',
@@ -168,7 +171,7 @@ export function buildLearningCatalog(raw) {
     throw new Error('教材v1.0の優先度Sメタデータが300語／120文と一致しません。');
   }
   return {
-    version: '1.0', words, wordsById, phrases, phrasesById, chunks, chunksById,
+    version: '1.0', activeLearningTypes: ACTIVE_LEARNING_TYPES, words, wordsById, phrases, phrasesById, chunks, chunksById,
     mainCategories, subcategories, subcategoryById, phrasesByChunk,
     wordsByStone, phrasesByStone, stones, allStones,
     stonesById: new Map(allStones.map((s) => [s.id, s])),

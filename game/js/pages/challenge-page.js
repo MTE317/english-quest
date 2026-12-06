@@ -1,9 +1,9 @@
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
-import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
-import { Scheduler } from '../srs.js?v=skill-growth-2';
-import { LearningStore } from '../storage.js?v=save-slot-r8-1';
+import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
+import { Scheduler } from '../srs.js?v=adventure-learning-1';
+import { LearningStore } from '../storage.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=study-journal-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=individual-weapon-rules-1';
@@ -12,7 +12,7 @@ import { checkRankUp } from '../town.js?v=comprehensive-audit-1';
 import { makeGear, partyCanAct } from '../character.js?v=individual-weapon-rules-1';
 import { rollSet } from '../enchantment-roll.js?v=crafted-redesign-1';
 import { arenaReviewWords } from '../study.js?v=renown-only-1';
-import { createBattleView } from '../ui/battle-view.js?v=comprehensive-audit-1';
+import { createBattleView } from '../ui/battle-view.js?v=adventure-learning-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 

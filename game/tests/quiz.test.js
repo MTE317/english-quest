@@ -68,20 +68,20 @@ test('慣れたら、つづりの似た単語が選ばれやすい', () => {
   assert.ok(avg < avgAll, `${avg} < ${avgAll}`);
 });
 
-test('初回：新しい単語は上限まで、そのあとは練習', () => {
+test('初回から新規と反復を混ぜ、1日の上限後は練習を続ける', () => {
   const store = new LearningStore(new MemoryStorage());
-  const p = new QuestionPicker({ lex, store, scheduler: sch, stoneId: '00', nowMs: T0 });
+  const p = new QuestionPicker({ lex, store, scheduler: sch, stoneId: '00', nowMs: T0, newDailyLimit: 50 });
   const reasons = [];
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 200; i++) {
     const { word, reason } = p.next();
     reasons.push(reason);
-    store.set(word.id, sch.review(store.get(word.id), true, T0));
+    store.recordAnswer(word.id, sch.review(store.get(word.id), true, T0), sch.dayOf(T0), true);
     p.report(word.id, true);
   }
-  const limit = srs.new_per_run[1];
-  assert.equal(reasons.filter((r) => r === REASON.NEW).length, limit);
-  assert.ok(reasons.slice(0, limit).every((r) => r === REASON.NEW));
-  assert.ok(reasons.slice(limit).every((r) => r === REASON.PRACTICE));
+  assert.equal(reasons.filter(r => r === REASON.NEW).length, 50);
+  assert.ok(reasons.slice(0, 10).includes(REASON.PRACTICE));
+  assert.ok(reasons.slice(-20).every(r => r === REASON.PRACTICE));
+  assert.equal(store.introducedCount(sch.dayOf(T0)), 50);
 });
 
 test('復習優先：かすれたルーン（ほかの石も）を先に出す', () => {
@@ -98,14 +98,14 @@ test('復習優先：かすれたルーン（ほかの石も）を先に出す',
   assert.ok(lex.wordsByStone.get('00').includes(fourth.word));
 });
 
-test('かすれたルーンが多いときは新出を減らす', () => {
+test('復習が多くても設定した日次上限は変えない', () => {
   const store = new LearningStore(new MemoryStorage());
-  const n = srs.reduce_new_when_due_over + 1;
+  const n = srs.review_backlog_threshold + 1;
   for (const w of lex.words.filter((x) => !lex.wordsByStone.get('00').includes(x)).slice(0, n)) {
     store.words.set(w.id, sch.review(null, true, T0));
   }
   const p = new QuestionPicker({ lex, store, scheduler: sch, stoneId: '00', nowMs: T0 + 60 * DAY });
-  assert.equal(p.newLimit, srs.reduced_new_per_run);
+  assert.equal(p.newLimit, 100);
 });
 
 test('間違えた単語はあとでもう一度出る', () => {
@@ -131,10 +131,15 @@ test('出題の状態を保存して戻すと、続きから同じ順で出る',
   const p = new QuestionPicker({ lex, store, scheduler: sch, stoneId: '00', nowMs: T0 });
   for (let i = 0; i < 4; i++) { const x = p.next(); store.set(x.word.id, sch.review(null, i % 2 === 0, T0)); p.report(x.word.id, i % 2 === 0); }
   const saved = JSON.parse(JSON.stringify(p.toState()));
-  const q = new QuestionPicker({ lex, store, scheduler: sch, stoneId: '00', nowMs: T0, state: saved });
+  const copy = new MemoryStorage(); copy.m = new Map(store.storage.m);
+  const restoredStore = new LearningStore(copy);
+  const q = new QuestionPicker({ lex, store: restoredStore, scheduler: sch, stoneId: '00', nowMs: T0, state: saved });
   for (let i = 0; i < 6; i++) {
     const a = p.next(); const b = q.next();
     assert.equal(a.word.id, b.word.id); assert.equal(a.reason, b.reason);
-    p.report(a.word.id, true); q.report(b.word.id, true);
+    for (const [picker, target, x] of [[p, store, a], [q, restoredStore, b]]) {
+      target.recordAnswer(x.word.id, sch.review(target.get(x.word.id), true, T0), sch.dayOf(T0), true);
+      picker.report(x.word.id, true);
+    }
   }
 });

@@ -120,7 +120,7 @@ const townStops = [
   { scene: 'tavern', title: 'ギルド酒場', task: 'ランクを確かめる', href: facilityLink('guild'),
     guide: '遠征で初めての場所を踏破したり、ボスや賞金首を倒したりすると名声ポイントが入る。ランクが上がると施設を強化できる。' },
   { scene: 'wilds', title: '学習日誌', task: '学習時間の記録・素材ガチャ', href: 'study.html',
-    guide: '単語の4択、瞬間英作文、チャンク集中、復習を5問から。6人全員に少量のXP・APが入ります。' },
+    guide: '外部で学習した時間を記録し、学習チケットで素材ガチャを引けます。単語の4択は冒険で取り組めます。' },
 ];
 
 function stopCards() {

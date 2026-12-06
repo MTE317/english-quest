@@ -9,7 +9,7 @@ const sch = new Scheduler(readJson('srs.json'));
 test('srs.json の desired_retention を使う', () => {
   assert.equal(sch.retention, readJson('srs.json').desired_retention);
   assert.ok(!sch.usedFallbacks.includes('desired_retention'));
-  assert.ok(!sch.usedFallbacks.includes('new_per_run'));
+  assert.ok(!sch.usedFallbacks.includes('new_daily_default'));
 });
 
 test('次の復習日は、思い出せる確率が約9割に下がるころ', () => {
@@ -35,16 +35,16 @@ test('正解が続くと間隔が伸び、間違えると縮む', () => {
   assert.equal(rec.due - rec.last, 1);
 });
 
-test('習得は安定度30日以上かつ直近のSRS評価が成功', () => {
-  assert.equal(sch.stageOf({ s: 29.99, streak: 3, stage: 'learned' }), STAGE.LEARNING);
-  assert.equal(sch.stageOf({ s: 30, streak: 1 }), STAGE.LEARNED);
-  assert.equal(sch.stageOf({ s: 50, streak: 1, grade: 1 }), STAGE.LEARNING);
+test('習得には安定度30日と異なる学習日で3回以上の連続正解が必要', () => {
+  assert.equal(sch.stageOf({ s: 29.99, streak: 3, grade: 3 }), STAGE.LEARNING);
+  assert.equal(sch.stageOf({ s: 30, streak: 3, grade: 3 }), STAGE.LEARNED);
+  assert.equal(sch.stageOf({ s: 50, streak: 1, grade: 3 }), STAGE.LEARNING);
+  assert.equal(sch.stageOf({ s: 50, streak: 3, grade: 1 }), STAGE.LEARNING);
   const first = sch.reviewGrade(null, 4, T0);
   const second = sch.reviewGrade(first, 4, T0);
-  assert.equal(first.stage, STAGE.LEARNING);
-  assert.equal(second.streak, 1);
-  assert.equal(second.stage, STAGE.LEARNED);
-  assert.equal(sch.review(second, false, T0 + DAY).stage, STAGE.LEARNING);
+  assert.equal(second.stage, STAGE.LEARNING);
+  assert.equal(second.s, first.s);
+  assert.equal(second.due, first.due);
 });
 
 test('自己評価で間隔を決め、4択の正誤はそのまま保存する', () => {
@@ -72,15 +72,11 @@ test('旧版の習得済み記録は現在の安定度で判定しても累積�
   assert.ok(new LearningStore(memory).everLearned.has('word'));
 });
 
-test('かすれたルーンが増えるにつれて新出を減らす（new_per_run_rule）', () => {
-  const srs = readJson('srs.json');
-  const over = srs.reduce_new_when_due_over;
-  assert.equal(sch.newLimitFor(0), srs.new_per_run[1]);
-  assert.equal(sch.newLimitFor(over), srs.new_per_run[0]);
-  const mid = sch.newLimitFor(Math.round(over / 2));
-  assert.ok(mid < srs.new_per_run[1] && mid > srs.new_per_run[0], String(mid));
-  for (let d = 1; d <= over; d++) assert.ok(sch.newLimitFor(d) <= sch.newLimitFor(d - 1));
-  assert.equal(sch.newLimitFor(over + 1), srs.reduced_new_per_run);
+test('新規上限は50・100・150語、初期値100。復習量は出題割合だけを変える', () => {
+  for (const n of [50, 100, 150]) assert.equal(sch.dailyNewLimit(String(n)), n);
+  for (const n of [undefined, null, 0, 15, 999, 'oops']) assert.equal(sch.dailyNewLimit(n), 100);
+  assert.equal(sch.newQuestionRatio(50), 0.3);
+  assert.equal(sch.newQuestionRatio(51), 0.1);
 });
 
 test('srs.json の数の項目を使い、説明の文だけの fsrs_w は FALLBACK を使う', () => {
