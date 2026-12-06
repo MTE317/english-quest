@@ -1,5 +1,5 @@
 import { maxHp, maxMp } from '../character.js?v=individual-weapon-rules-1';
-import { expeditionScene } from './scenery.js?v=map3-battle-backgrounds-1';
+import { expeditionScene } from './scenery.js?v=map5-battle-backgrounds-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
