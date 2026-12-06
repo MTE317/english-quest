@@ -1,0 +1,25 @@
+{
+  "runsPerCell": 64,
+  "trials": 51840,
+  "rows": 810,
+  "seed": 20261206,
+  "sourceFingerprint": "f43fce53325a518a756e9f199ce0bbab5f9c744170c4fd9da015c395e193e65b",
+  "correctRate": 0.9,
+  "partySize": 6,
+  "changedMembers": 1,
+  "rarity": "rare",
+  "enh": 3,
+  "aptitude": "A",
+  "armor": "medium",
+  "enchant": "none",
+  "mode": "proposal direct-damage model",
+  "limitations": [
+    "敵AIの補助/回復/特殊攻撃・状態異常・奥義・ジョブパッシブ・道具・逃亡は未再現",
+    "敵の攻撃候補だけを重み抽選、MP/クールダウン制約なし",
+    "強制賞金首は現行の供付き抽選を使用。自然遭遇確率ではない",
+    "HP/MP持越し・戦闘後自然回復なし・蘇生なし",
+    "楽器支援を独断で強化しない。instrument2は回復担当比較",
+    "MAPレベル/★は現行node値。Lv50以降はこの試算では実装地域扱いしない",
+    "踏破率は実ゲーム実測ではない。95%Wilson区間は標本誤差のみ"
+  ]
+}
