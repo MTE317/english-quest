@@ -13,7 +13,7 @@ import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } f
 import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=comprehensive-audit-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=comprehensive-audit-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=comprehensive-audit-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=mass-drops-1';
 import { gainXp, maxHp, maxMp, affixSum, partyCanAct } from './character.js?v=enhance-10pct-1';
 import { advanceDays, calendarOf, checkRankUp } from './town.js?v=comprehensive-audit-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';

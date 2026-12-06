@@ -1,0 +1,118 @@
+import { weaponHands } from './dual-wield.js?v=dual-wield-1';
+
+// 通常装備の個数・品質と部位抽選を独立して管理する。
+export const GEAR_DROP_COUNTS = Object.freeze({ normal: [2, 3], strong: [5, 8] });
+export const STRONG_RARITY_WEIGHTS = Object.freeze({ common: 10, uncommon: 20, rare: 35,
+  epic: 23, legendary: 9, artifact: 2.5, origin: 0.5 });
+export const GEAR_SLOT_PROFILES = Object.freeze({
+  weapon: Object.freeze({ weapon: 40, armor: 33, shield: 12, cloak: 5, accessory: 10 }),
+  armor: Object.freeze({ weapon: 33, armor: 40, shield: 12, cloak: 5, accessory: 10 }),
+  other: Object.freeze({ weapon: 30, armor: 30, shield: 18, cloak: 7, accessory: 15 }),
+});
+// MAP1～5: seed 20261206、各MAP3地点ずつ。遠征時には再抽選しない。
+// 個別装備マスター側で確定した割当を設定する場合はこの表を置換する。
+export const DUNGEON_GEAR_PROFILES = Object.freeze({
+  "map1_grassland": "weapon",
+  "map1_well": "armor",
+  "map1_woods": "armor",
+  "map1_old_road": "other",
+  "map1_hill": "armor",
+  "map1_highway": "other",
+  "map1_field": "other",
+  "map1_valley": "weapon",
+  "map1_castle": "weapon",
+  "map2_sluice_ruins": "weapon",
+  "map2_old_catacombs": "other",
+  "map2_white_quarry": "other",
+  "map2_misty_marsh": "armor",
+  "map2_stoneguard_pass": "armor",
+  "map2_blue_crystal_cave": "other",
+  "map2_sealed_reservoir": "weapon",
+  "map2_windward_trail": "weapon",
+  "map2_forest_king_gate": "armor",
+  "map3_wave_shore": "other",
+  "map3_coral_shoals": "other",
+  "map3_seabreeze_cliffs": "armor",
+  "map3_surfsong_cave": "armor",
+  "map3_pearl_cove": "weapon",
+  "map3_drowned_quarter": "other",
+  "map3_moontide_altar": "weapon",
+  "map3_ocean_palace": "weapon",
+  "map3_abyssal_trench": "armor",
+  "map4_ash_foothills": "weapon",
+  "map4_obsidian_crags": "armor",
+  "map4_scorching_ascent": "armor",
+  "map4_cloudcrest_ridge": "other",
+  "map4_meltcrystal_cavern": "other",
+  "map4_thundercrest": "other",
+  "map4_starfall_spring": "weapon",
+  "map4_firmament_altar": "weapon",
+  "map4_primeval_dragon_den": "armor",
+  "map5_transport": "other",
+  "map5_abandoned_foundry": "weapon",
+  "map5_autonomous_district": "armor",
+  "map5_sealed_corridor": "other",
+  "map5_alloy_vault": "armor",
+  "map5_central_elevator": "other",
+  "map5_corrosion_lab": "armor",
+  "map5_ancient_city_heart": "weapon",
+  "map5_sector_zero": "weapon"
+});
+export const gearDropProfile = dungeonId => GEAR_SLOT_PROFILES[DUNGEON_GEAR_PROFILES[dungeonId] ?? 'weapon'];
+
+export const isStrongGearEnemy = enemy => Boolean(enemy.boss || enemy.bounty || enemy.eliteId
+  || ['boss','midboss','bounty'].includes(enemy.rewardProfile?.role));
+export function gearDropCount(enemy, rng) {
+  const [min, max] = GEAR_DROP_COUNTS[isStrongGearEnemy(enemy) ? 'strong' : 'normal'];
+  return min + Math.min(max - min, Math.floor(rng() * (max - min + 1)));
+}
+export function pickWeighted(rows, rng, weight) {
+  const available = rows.filter(row => weight(row) > 0);
+  if (!available.length) return null;
+  let roll = rng() * available.reduce((sum,row) => sum + weight(row), 0);
+  for (const row of available) {
+    roll -= weight(row);
+    if (roll < 0) return row;
+  }
+  return available.at(-1);
+}
+const pick = (rows,rng) => rows.length ? rows[Math.min(rows.length-1,Math.floor(rng()*rows.length))] : null;
+const groups = (rows,key) => {
+  const map = new Map();
+  for (const row of rows) {
+    const k = key(row);
+    if (!map.has(k)) map.set(k, []);
+    map.get(k).push(row);
+  }
+  return [...map.values()];
+};
+
+// 1戦で一度だけ作成。装備数が増えてもカテゴリーの比率は変わらない。
+export function gearDropPool(data, star) {
+  const pool = { weapon: [], armor: [], shield: [], cloak: [], accessory: [] };
+  for (const def of data.equipment.values()) {
+    if (def.unique || def.recipeId || def.star !== star || !def.source?.includes('ドロップ')) continue;
+    const kind = ['head','body','arm'].includes(def.slot) ? 'armor' : def.slot;
+    pool[kind]?.push(def);
+  }
+  return pool;
+}
+export function pickGearDefinition(data, pool, profile, rng) {
+  // 旧マスターなどで部位が未定義なら利用できる部位だけで正規化する。
+  const kind = pickWeighted(Object.keys(profile).filter(k => pool[k]?.length), rng, k => profile[k]);
+  if (!kind) return null;
+  let rows = pool[kind];
+  if (kind === 'armor') {
+    rows = pick(groups(rows, def => def.slot), rng);
+    rows = pick(groups(rows, def => def.armorWeight), rng);
+  } else if (['weapon','shield','accessory'].includes(kind)) {
+    rows = pick(groups(rows, def => def.kind), rng);
+    if (kind === 'weapon') {
+      // 個別の持ち方が実装されたときは共通の参照口から取得する。
+      const one = rows.filter(def => weaponHands(data, def) === 1);
+      const two = rows.filter(def => weaponHands(data, def) === 2);
+      if (one.length && two.length) rows = rng() < .7 ? one : two;
+    }
+  }
+  return pick(rows, rng);
+}

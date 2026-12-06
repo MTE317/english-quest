@@ -11,11 +11,11 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   isBossBattle, runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=comprehensive-audit-1';
-import { backpackSummary, addItem } from '../loot.js?v=comprehensive-audit-1';
+} from '../dungeon.js?v=mass-drops-1';
+import { backpackSummary, addItem } from '../loot.js?v=mass-drops-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=enhance-10pct-1';
 import { createBattleView } from '../ui/battle-view.js?v=comprehensive-audit-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=map2-battle-backgrounds-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=mass-drops-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=map2-battle-backgrounds-1';

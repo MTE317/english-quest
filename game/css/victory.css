@@ -239,3 +239,11 @@ body:has(.victory-screen) { background: #10171e; }
 .auto-recovery-result:focus { outline: none; }
 .auto-recovery-result ol { margin: 4px 0 0; padding-left: 1.4em; }
 .victory-actions .auto-recovery-result { border-color: var(--result-line); background: var(--result-panel); }
+
+/* 大量の戦利品はレアリティ別に表示し、低レアリティは必要時だけ展開する。 */
+.victory-loot-groups { display: grid; gap: .45rem; min-width: 0; }
+.victory-loot-total { margin: 0; font-weight: bold; }
+.victory-loot-group { min-width: 0; padding: .35rem .5rem; border: 1px solid rgba(128,128,128,.35); border-radius: .4rem; }
+.victory-loot-group > h4 { margin: 0 0 .3rem; font-size: .9rem; }
+.victory-loot-group > summary { cursor: pointer; font-weight: bold; font-size: .9rem; }
+.victory-loot-group[open] > summary { margin-bottom: .35rem; }

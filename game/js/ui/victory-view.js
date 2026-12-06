@@ -34,22 +34,57 @@ function memberCard(data, member, growth) {
     conditions.length ? el('div', { class: 'victory-conditions' }, conditions.join('・')) : null);
 }
 
-export function createLootIcons(data, loot, gearName) {
-  const entries = [
-    ...(loot.materials ?? []).map(({ id, count }) => ({
-      name: data.materials.get(id)?.name ?? id, count, icon: () => uiIcon('storage'),
-    })),
-    ...(loot.gear ?? []).map(gear => ({
-      name: gearName(gear), count: 1, rarity: gear.rarity,
-      icon: () => equipmentIcon(data.equipment.get(gear.id)) ?? uiIcon('gear'),
-    })),
-  ];
-  return entries.length ? el('ul', { class: 'result-icon-grid', 'aria-label': '獲得品一覧' },
+const QUALITY_ORDER = ['unique','origin','artifact','legendary','epic','rare','uncommon','common'];
+const LOW_QUALITY = new Set(['common','uncommon','rare']);
+export function lootGearGroups(gear = []) {
+  const groups = new Map();
+  for (const item of gear) {
+    const rarity = QUALITY_ORDER.includes(item.rarity) ? item.rarity : 'common';
+    if (!groups.has(rarity)) groups.set(rarity, []);
+    groups.get(rarity).push(item);
+  }
+  return QUALITY_ORDER.filter(rarity => groups.has(rarity)).map(rarity => ({
+    rarity, items: groups.get(rarity), collapsed: LOW_QUALITY.has(rarity),
+  }));
+}
+function rarityName(data, rarity) {
+  return rarity === 'unique' ? 'ユニーク' : data.rarityTable?.find(row => row.id === rarity)?.name ?? rarity;
+}
+function iconGrid(entries, label) {
+  return el('ul', { class: 'result-icon-grid', 'aria-label': label },
     entries.map(entry => el('li', { class: 'result-icon-tile', 'data-rarity': entry.rarity ?? 'common' },
       el('span', { class: 'result-item-icon', 'aria-hidden': 'true' }, entry.icon()),
       el('span', { class: 'result-item-name' }, entry.name),
-      el('span', { class: 'result-item-count' }, `×${entry.count}`))))
-    : el('p', { class: 'victory-empty' }, 'なし');
+      el('span', { class: 'result-item-count' }, entry.countLabel ?? ('×' + entry.count)))));
+}
+export function createLootIcons(data, loot, gearName) {
+  const gear = loot.gear ?? [], materials = loot.materials ?? [];
+  if (!gear.length && !materials.length) return el('p', { class: 'victory-empty' }, 'なし');
+  const makeGearGrid = (items, rarity) => iconGrid(items.map(item => ({
+    name: gearName(item), count: 1, rarity,
+    countLabel: '★' + (data.equipment.get(item.id)?.star ?? '?'),
+    icon: () => equipmentIcon(data.equipment.get(item.id)) ?? uiIcon('gear'),
+  })), rarityName(data, rarity) + '装備');
+  const groups = lootGearGroups(gear);
+  return el('div', { class: 'victory-loot-groups' },
+    gear.length ? el('p', { class: 'victory-loot-total' }, '装備 ' + gear.length + '個') : null,
+    groups.map(({ rarity, items, collapsed }) => {
+      const label = rarityName(data, rarity) + ' ' + items.length + '個';
+      if (!collapsed) return el('section', { class: 'victory-loot-group', 'data-rarity': rarity },
+        el('h4', {}, label), makeGearGrid(items, rarity));
+      // 大量の低レア品は最初からDOMを生成せず、開いた時だけ一覧を描画する。
+      const content = el('div');
+      const details = el('details', { class: 'victory-loot-group', 'data-rarity': rarity,
+        ontoggle: e => {
+          if (e.target.open && !content.firstChild) content.append(makeGearGrid(items, rarity));
+        } }, el('summary', {}, label), content);
+      return details;
+    }),
+    materials.length ? el('section', { class: 'victory-loot-group' },
+      el('h4', {}, '素材・道具 ' + materials.reduce((sum,row) => sum + row.count, 0) + '個'),
+      iconGrid(materials.map(({ id, count }) => ({
+        name: data.materials.get(id)?.name ?? id, count, icon: () => uiIcon('storage'),
+      })), '獲得素材一覧')) : null);
 }
 
 /**
