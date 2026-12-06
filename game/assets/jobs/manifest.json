@@ -1,0 +1,652 @@
+[
+  {
+    "id": "warrior",
+    "name": "戦士",
+    "sheet": "base",
+    "approvedSource": "exec-37ca9d45-fd24-4945-8769-f2458878515c.png",
+    "transparentAtlasSha256": "f1cdcb8736231241a2ab9cb068f5f4ec17d4e653d98673a4353adee642c1ed61",
+    "crop": [
+      113,
+      126,
+      302,
+      277
+    ]
+  },
+  {
+    "id": "knight",
+    "name": "騎士",
+    "sheet": "base",
+    "approvedSource": "exec-37ca9d45-fd24-4945-8769-f2458878515c.png",
+    "transparentAtlasSha256": "f1cdcb8736231241a2ab9cb068f5f4ec17d4e653d98673a4353adee642c1ed61",
+    "crop": [
+      529,
+      125,
+      288,
+      278
+    ]
+  },
+  {
+    "id": "monk",
+    "name": "武闘家",
+    "sheet": "base",
+    "approvedSource": "exec-37ca9d45-fd24-4945-8769-f2458878515c.png",
+    "transparentAtlasSha256": "f1cdcb8736231241a2ab9cb068f5f4ec17d4e653d98673a4353adee642c1ed61",
+    "crop": [
+      968,
+      125,
+      278,
+      278
+    ]
+  },
+  {
+    "id": "thief",
+    "name": "盗賊",
+    "sheet": "base",
+    "approvedSource": "exec-37ca9d45-fd24-4945-8769-f2458878515c.png",
+    "transparentAtlasSha256": "f1cdcb8736231241a2ab9cb068f5f4ec17d4e653d98673a4353adee642c1ed61",
+    "crop": [
+      1370,
+      137,
+      266,
+      266
+    ]
+  },
+  {
+    "id": "hunter",
+    "name": "狩人",
+    "sheet": "base",
+    "approvedSource": "exec-37ca9d45-fd24-4945-8769-f2458878515c.png",
+    "transparentAtlasSha256": "f1cdcb8736231241a2ab9cb068f5f4ec17d4e653d98673a4353adee642c1ed61",
+    "crop": [
+      125,
+      500,
+      288,
+      292
+    ]
+  },
+  {
+    "id": "black_mage",
+    "name": "黒魔道士",
+    "sheet": "base",
+    "approvedSource": "exec-37ca9d45-fd24-4945-8769-f2458878515c.png",
+    "transparentAtlasSha256": "f1cdcb8736231241a2ab9cb068f5f4ec17d4e653d98673a4353adee642c1ed61",
+    "crop": [
+      542,
+      488,
+      274,
+      303
+    ]
+  },
+  {
+    "id": "white_mage",
+    "name": "白魔道士",
+    "sheet": "base",
+    "approvedSource": "exec-37ca9d45-fd24-4945-8769-f2458878515c.png",
+    "transparentAtlasSha256": "f1cdcb8736231241a2ab9cb068f5f4ec17d4e653d98673a4353adee642c1ed61",
+    "crop": [
+      934,
+      512,
+      278,
+      280
+    ]
+  },
+  {
+    "id": "bard",
+    "name": "吟遊詩人",
+    "sheet": "base",
+    "approvedSource": "exec-37ca9d45-fd24-4945-8769-f2458878515c.png",
+    "transparentAtlasSha256": "f1cdcb8736231241a2ab9cb068f5f4ec17d4e653d98673a4353adee642c1ed61",
+    "crop": [
+      1371,
+      499,
+      287,
+      293
+    ]
+  },
+  {
+    "id": "paladin",
+    "name": "聖騎士",
+    "sheet": "additional01",
+    "approvedSource": "exec-b656c7d7-ba4c-4e5d-b5f4-fa36c47938ea.png",
+    "transparentAtlasSha256": "e115017a01bf6ea2fb541cf8806680dfeeef790440aea368bef4d85db1bbefa2",
+    "crop": [
+      136,
+      106,
+      347,
+      334
+    ]
+  },
+  {
+    "id": "dark_knight",
+    "name": "暗黒騎士",
+    "sheet": "additional01",
+    "approvedSource": "exec-b656c7d7-ba4c-4e5d-b5f4-fa36c47938ea.png",
+    "transparentAtlasSha256": "e115017a01bf6ea2fb541cf8806680dfeeef790440aea368bef4d85db1bbefa2",
+    "crop": [
+      602,
+      122,
+      324,
+      318
+    ]
+  },
+  {
+    "id": "berserker",
+    "name": "狂戦士",
+    "sheet": "additional01",
+    "approvedSource": "exec-b656c7d7-ba4c-4e5d-b5f4-fa36c47938ea.png",
+    "transparentAtlasSha256": "e115017a01bf6ea2fb541cf8806680dfeeef790440aea368bef4d85db1bbefa2",
+    "crop": [
+      1008,
+      125,
+      389,
+      314
+    ]
+  },
+  {
+    "id": "samurai",
+    "name": "侍",
+    "sheet": "additional01",
+    "approvedSource": "exec-b656c7d7-ba4c-4e5d-b5f4-fa36c47938ea.png",
+    "transparentAtlasSha256": "e115017a01bf6ea2fb541cf8806680dfeeef790440aea368bef4d85db1bbefa2",
+    "crop": [
+      160,
+      548,
+      299,
+      336
+    ]
+  },
+  {
+    "id": "gladiator",
+    "name": "剣闘士",
+    "sheet": "additional01",
+    "approvedSource": "exec-b656c7d7-ba4c-4e5d-b5f4-fa36c47938ea.png",
+    "transparentAtlasSha256": "e115017a01bf6ea2fb541cf8806680dfeeef790440aea368bef4d85db1bbefa2",
+    "crop": [
+      582,
+      534,
+      318,
+      351
+    ]
+  },
+  {
+    "id": "warrior_monk",
+    "name": "僧兵",
+    "sheet": "additional01",
+    "approvedSource": "exec-b656c7d7-ba4c-4e5d-b5f4-fa36c47938ea.png",
+    "transparentAtlasSha256": "e115017a01bf6ea2fb541cf8806680dfeeef790440aea368bef4d85db1bbefa2",
+    "crop": [
+      1054,
+      546,
+      327,
+      338
+    ]
+  },
+  {
+    "id": "ascetic",
+    "name": "修験者",
+    "sheet": "additional07",
+    "approvedSource": "exec-0108bba5-fcaa-4a7a-8f2a-154b505f2a65.png",
+    "transparentAtlasSha256": "519cb849d3562a73fc21c5b6a02c7a5b6b5e8a902fb302cc6e07f78bb2305d1e",
+    "crop": [
+      169,
+      122,
+      258,
+      329
+    ]
+  },
+  {
+    "id": "executioner",
+    "name": "処刑人",
+    "sheet": "additional07",
+    "approvedSource": "exec-0108bba5-fcaa-4a7a-8f2a-154b505f2a65.png",
+    "transparentAtlasSha256": "519cb849d3562a73fc21c5b6a02c7a5b6b5e8a902fb302cc6e07f78bb2305d1e",
+    "crop": [
+      554,
+      126,
+      365,
+      325
+    ]
+  },
+  {
+    "id": "ninja",
+    "name": "忍者",
+    "sheet": "additional07",
+    "approvedSource": "exec-0108bba5-fcaa-4a7a-8f2a-154b505f2a65.png",
+    "transparentAtlasSha256": "519cb849d3562a73fc21c5b6a02c7a5b6b5e8a902fb302cc6e07f78bb2305d1e",
+    "crop": [
+      1062,
+      135,
+      336,
+      316
+    ]
+  },
+  {
+    "id": "assassin",
+    "name": "暗殺者",
+    "sheet": "additional07",
+    "approvedSource": "exec-0108bba5-fcaa-4a7a-8f2a-154b505f2a65.png",
+    "transparentAtlasSha256": "519cb849d3562a73fc21c5b6a02c7a5b6b5e8a902fb302cc6e07f78bb2305d1e",
+    "crop": [
+      147,
+      563,
+      302,
+      329
+    ]
+  },
+  {
+    "id": "bounty_hunter",
+    "name": "賞金稼ぎ",
+    "sheet": "additional07",
+    "approvedSource": "exec-0108bba5-fcaa-4a7a-8f2a-154b505f2a65.png",
+    "transparentAtlasSha256": "519cb849d3562a73fc21c5b6a02c7a5b6b5e8a902fb302cc6e07f78bb2305d1e",
+    "crop": [
+      586,
+      560,
+      335,
+      332
+    ]
+  },
+  {
+    "id": "dragoon",
+    "name": "竜騎士",
+    "sheet": "additional07",
+    "approvedSource": "exec-0108bba5-fcaa-4a7a-8f2a-154b505f2a65.png",
+    "transparentAtlasSha256": "519cb849d3562a73fc21c5b6a02c7a5b6b5e8a902fb302cc6e07f78bb2305d1e",
+    "crop": [
+      1055,
+      538,
+      356,
+      354
+    ]
+  },
+  {
+    "id": "gunner",
+    "name": "銃士",
+    "sheet": "additional13",
+    "approvedSource": "exec-12e7e304-772d-4b8e-9ce3-44b77044fba4.png",
+    "transparentAtlasSha256": "bcc33e04bbce89a85eb9c3b23402f4fe1dbe1ea038512f5f4c8a29a3e38a7978",
+    "crop": [
+      122,
+      101,
+      335,
+      350
+    ]
+  },
+  {
+    "id": "pirate",
+    "name": "海賊",
+    "sheet": "additional13",
+    "approvedSource": "exec-12e7e304-772d-4b8e-9ce3-44b77044fba4.png",
+    "transparentAtlasSha256": "bcc33e04bbce89a85eb9c3b23402f4fe1dbe1ea038512f5f4c8a29a3e38a7978",
+    "crop": [
+      570,
+      105,
+      362,
+      346
+    ]
+  },
+  {
+    "id": "spellblade",
+    "name": "魔法剣士",
+    "sheet": "additional13",
+    "approvedSource": "exec-12e7e304-772d-4b8e-9ce3-44b77044fba4.png",
+    "transparentAtlasSha256": "bcc33e04bbce89a85eb9c3b23402f4fe1dbe1ea038512f5f4c8a29a3e38a7978",
+    "crop": [
+      1053,
+      105,
+      341,
+      347
+    ]
+  },
+  {
+    "id": "elementalist",
+    "name": "精霊術士",
+    "sheet": "additional13",
+    "approvedSource": "exec-12e7e304-772d-4b8e-9ce3-44b77044fba4.png",
+    "transparentAtlasSha256": "bcc33e04bbce89a85eb9c3b23402f4fe1dbe1ea038512f5f4c8a29a3e38a7978",
+    "crop": [
+      129,
+      564,
+      350,
+      333
+    ]
+  },
+  {
+    "id": "witch",
+    "name": "魔女",
+    "sheet": "additional13",
+    "approvedSource": "exec-12e7e304-772d-4b8e-9ce3-44b77044fba4.png",
+    "transparentAtlasSha256": "bcc33e04bbce89a85eb9c3b23402f4fe1dbe1ea038512f5f4c8a29a3e38a7978",
+    "crop": [
+      575,
+      530,
+      371,
+      369
+    ]
+  },
+  {
+    "id": "hexer",
+    "name": "呪術師",
+    "sheet": "additional13",
+    "approvedSource": "exec-12e7e304-772d-4b8e-9ce3-44b77044fba4.png",
+    "transparentAtlasSha256": "bcc33e04bbce89a85eb9c3b23402f4fe1dbe1ea038512f5f4c8a29a3e38a7978",
+    "crop": [
+      1055,
+      551,
+      320,
+      349
+    ]
+  },
+  {
+    "id": "necromancer",
+    "name": "死霊術師",
+    "sheet": "additional19",
+    "approvedSource": "exec-1e9d3fb6-2bdf-4411-a926-d2060bbb62ad.png",
+    "transparentAtlasSha256": "964ab5720518b97dfbb47ff51c96e1b489617560a25ec1f22535b41cd0856a8a",
+    "crop": [
+      94,
+      132,
+      368,
+      322
+    ]
+  },
+  {
+    "id": "onmyoji",
+    "name": "陰陽師",
+    "sheet": "additional19",
+    "approvedSource": "exec-1e9d3fb6-2bdf-4411-a926-d2060bbb62ad.png",
+    "transparentAtlasSha256": "964ab5720518b97dfbb47ff51c96e1b489617560a25ec1f22535b41cd0856a8a",
+    "crop": [
+      598,
+      104,
+      334,
+      350
+    ]
+  },
+  {
+    "id": "shrine_maiden",
+    "name": "巫女",
+    "sheet": "additional19",
+    "approvedSource": "exec-1e9d3fb6-2bdf-4411-a926-d2060bbb62ad.png",
+    "transparentAtlasSha256": "964ab5720518b97dfbb47ff51c96e1b489617560a25ec1f22535b41cd0856a8a",
+    "crop": [
+      1053,
+      132,
+      332,
+      322
+    ]
+  },
+  {
+    "id": "summoner",
+    "name": "召喚士",
+    "sheet": "additional19",
+    "approvedSource": "exec-1e9d3fb6-2bdf-4411-a926-d2060bbb62ad.png",
+    "transparentAtlasSha256": "964ab5720518b97dfbb47ff51c96e1b489617560a25ec1f22535b41cd0856a8a",
+    "crop": [
+      127,
+      557,
+      321,
+      343
+    ]
+  },
+  {
+    "id": "druid",
+    "name": "ドルイド",
+    "sheet": "additional19",
+    "approvedSource": "exec-1e9d3fb6-2bdf-4411-a926-d2060bbb62ad.png",
+    "transparentAtlasSha256": "964ab5720518b97dfbb47ff51c96e1b489617560a25ec1f22535b41cd0856a8a",
+    "crop": [
+      573,
+      550,
+      344,
+      349
+    ]
+  },
+  {
+    "id": "astrologer",
+    "name": "占星術師",
+    "sheet": "additional19",
+    "approvedSource": "exec-1e9d3fb6-2bdf-4411-a926-d2060bbb62ad.png",
+    "transparentAtlasSha256": "964ab5720518b97dfbb47ff51c96e1b489617560a25ec1f22535b41cd0856a8a",
+    "crop": [
+      1041,
+      556,
+      343,
+      343
+    ]
+  },
+  {
+    "id": "beastmaster",
+    "name": "魔獣使い",
+    "sheet": "additional25",
+    "approvedSource": "exec-d2ebbb6b-1811-4199-8218-a6497905f04b.png",
+    "transparentAtlasSha256": "97fe9000689f3da4045ee7431608f298222e3eea93074d9cae5c27d62ca15490",
+    "crop": [
+      133,
+      110,
+      332,
+      337
+    ]
+  },
+  {
+    "id": "puppeteer",
+    "name": "人形師",
+    "sheet": "additional25",
+    "approvedSource": "exec-d2ebbb6b-1811-4199-8218-a6497905f04b.png",
+    "transparentAtlasSha256": "97fe9000689f3da4045ee7431608f298222e3eea93074d9cae5c27d62ca15490",
+    "crop": [
+      578,
+      109,
+      329,
+      338
+    ]
+  },
+  {
+    "id": "dancer",
+    "name": "踊り子",
+    "sheet": "additional25",
+    "approvedSource": "exec-d2ebbb6b-1811-4199-8218-a6497905f04b.png",
+    "transparentAtlasSha256": "97fe9000689f3da4045ee7431608f298222e3eea93074d9cae5c27d62ca15490",
+    "crop": [
+      1018,
+      106,
+      376,
+      341
+    ]
+  },
+  {
+    "id": "strategist",
+    "name": "軍師",
+    "sheet": "additional25",
+    "approvedSource": "exec-d2ebbb6b-1811-4199-8218-a6497905f04b.png",
+    "transparentAtlasSha256": "97fe9000689f3da4045ee7431608f298222e3eea93074d9cae5c27d62ca15490",
+    "crop": [
+      126,
+      544,
+      339,
+      347
+    ]
+  },
+  {
+    "id": "jester",
+    "name": "道化師",
+    "sheet": "additional25",
+    "approvedSource": "exec-d2ebbb6b-1811-4199-8218-a6497905f04b.png",
+    "transparentAtlasSha256": "97fe9000689f3da4045ee7431608f298222e3eea93074d9cae5c27d62ca15490",
+    "crop": [
+      584,
+      553,
+      360,
+      340
+    ]
+  },
+  {
+    "id": "gambler",
+    "name": "賭博師",
+    "sheet": "additional25",
+    "approvedSource": "exec-d2ebbb6b-1811-4199-8218-a6497905f04b.png",
+    "transparentAtlasSha256": "97fe9000689f3da4045ee7431608f298222e3eea93074d9cae5c27d62ca15490",
+    "crop": [
+      1026,
+      544,
+      338,
+      348
+    ]
+  },
+  {
+    "id": "apothecary",
+    "name": "薬師",
+    "sheet": "additional31",
+    "approvedSource": "exec-d2219b89-9ff6-4a8a-a753-94a18e860b33.png",
+    "transparentAtlasSha256": "10bff1a7edccc9846d79526461db6cea613343368d31d12a1ae0b34fbd3fd766",
+    "crop": [
+      142,
+      134,
+      292,
+      325
+    ]
+  },
+  {
+    "id": "alchemist",
+    "name": "錬金術師",
+    "sheet": "additional31",
+    "approvedSource": "exec-d2219b89-9ff6-4a8a-a753-94a18e860b33.png",
+    "transparentAtlasSha256": "10bff1a7edccc9846d79526461db6cea613343368d31d12a1ae0b34fbd3fd766",
+    "crop": [
+      590,
+      125,
+      309,
+      335
+    ]
+  },
+  {
+    "id": "machinist",
+    "name": "機工士",
+    "sheet": "additional31",
+    "approvedSource": "exec-d2219b89-9ff6-4a8a-a753-94a18e860b33.png",
+    "transparentAtlasSha256": "10bff1a7edccc9846d79526461db6cea613343368d31d12a1ae0b34fbd3fd766",
+    "crop": [
+      1036,
+      134,
+      342,
+      326
+    ]
+  },
+  {
+    "id": "merchant",
+    "name": "商人",
+    "sheet": "additional31",
+    "approvedSource": "exec-d2219b89-9ff6-4a8a-a753-94a18e860b33.png",
+    "transparentAtlasSha256": "10bff1a7edccc9846d79526461db6cea613343368d31d12a1ae0b34fbd3fd766",
+    "crop": [
+      147,
+      563,
+      316,
+      337
+    ]
+  },
+  {
+    "id": "cook",
+    "name": "料理人",
+    "sheet": "additional31",
+    "approvedSource": "exec-d2219b89-9ff6-4a8a-a753-94a18e860b33.png",
+    "transparentAtlasSha256": "10bff1a7edccc9846d79526461db6cea613343368d31d12a1ae0b34fbd3fd766",
+    "crop": [
+      578,
+      542,
+      342,
+      358
+    ]
+  },
+  {
+    "id": "archaeologist",
+    "name": "考古学者",
+    "sheet": "additional31",
+    "approvedSource": "exec-d2219b89-9ff6-4a8a-a753-94a18e860b33.png",
+    "transparentAtlasSha256": "10bff1a7edccc9846d79526461db6cea613343368d31d12a1ae0b34fbd3fd766",
+    "crop": [
+      1069,
+      569,
+      310,
+      331
+    ]
+  },
+  {
+    "id": "hero",
+    "name": "勇者",
+    "sheet": "legendary",
+    "approvedSource": "exec-85313832-636b-401e-bcdc-96f50264efb9.png",
+    "transparentAtlasSha256": "53a3191f6650dd6b065a7e64606197fd863e9d72b4c954fc9247ec4c17371f68",
+    "crop": [
+      163,
+      128,
+      344,
+      311
+    ]
+  },
+  {
+    "id": "demon_lord",
+    "name": "魔王",
+    "sheet": "legendary",
+    "approvedSource": "exec-85313832-636b-401e-bcdc-96f50264efb9.png",
+    "transparentAtlasSha256": "53a3191f6650dd6b065a7e64606197fd863e9d72b4c954fc9247ec4c17371f68",
+    "crop": [
+      580,
+      117,
+      375,
+      323
+    ]
+  },
+  {
+    "id": "sword_saint",
+    "name": "剣聖",
+    "sheet": "legendary",
+    "approvedSource": "exec-85313832-636b-401e-bcdc-96f50264efb9.png",
+    "transparentAtlasSha256": "53a3191f6650dd6b065a7e64606197fd863e9d72b4c954fc9247ec4c17371f68",
+    "crop": [
+      1038,
+      119,
+      331,
+      320
+    ]
+  },
+  {
+    "id": "sage",
+    "name": "賢者",
+    "sheet": "legendary",
+    "approvedSource": "exec-85313832-636b-401e-bcdc-96f50264efb9.png",
+    "transparentAtlasSha256": "53a3191f6650dd6b065a7e64606197fd863e9d72b4c954fc9247ec4c17371f68",
+    "crop": [
+      161,
+      545,
+      331,
+      341
+    ]
+  },
+  {
+    "id": "saint",
+    "name": "聖者",
+    "sheet": "legendary",
+    "approvedSource": "exec-85313832-636b-401e-bcdc-96f50264efb9.png",
+    "transparentAtlasSha256": "53a3191f6650dd6b065a7e64606197fd863e9d72b4c954fc9247ec4c17371f68",
+    "crop": [
+      606,
+      539,
+      308,
+      348
+    ]
+  },
+  {
+    "id": "overlord",
+    "name": "覇王",
+    "sheet": "legendary",
+    "approvedSource": "exec-85313832-636b-401e-bcdc-96f50264efb9.png",
+    "transparentAtlasSha256": "53a3191f6650dd6b065a7e64606197fd863e9d72b4c954fc9247ec4c17371f68",
+    "crop": [
+      1004,
+      553,
+      417,
+      333
+    ]
+  }
+]
