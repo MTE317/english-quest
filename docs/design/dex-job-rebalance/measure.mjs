@@ -139,6 +139,15 @@ for (const lv of levels) for (let star=1;star<=12;star++) for (const scenario of
   gunRows.push({lv,star,scenario:scenario.id,stat_A:s,aptitude:'S',sword_base:round(s+b),bow_base:round(s+b),gun_base:round(.5*s+2.5*b),gun_vs_bow_pct:pct(s+b,.5*s+2.5*b),gun_weapon_share:round(2.5*b/(.5*s+2.5*b)),minimum_unmultiplied_power_for_parity:round(s/3)});
 }
 csv('gun-growth.csv',gunRows);
+// Sensitivity only: no category coefficient is selected or applied to the proposal.
+const gunSensitivity=[];
+for(const r of gunRows) for(const powerMul of [1.75,2,2.25,2.5,2.75]) {
+  const sc=scenarios.find(x=>x.id===r.scenario);
+  const power=before.equipmentTiers.get(r.star).weaponBase*(1+.1*sc.enh)*before.rarityTable.find(x=>x.id===sc.rarity).baseMul*1.2;
+  const bow=r.stat_A+power,gun=.5*r.stat_A+powerMul*power;
+  gunSensitivity.push({lv:r.lv,star:r.star,scenario:r.scenario,power_mul:powerMul,bow_base:round(bow),gun_base:round(gun),gun_vs_bow_pct:pct(bow,gun)});
+}
+csv('gun-power-sensitivity.csv',gunSensitivity);
 
 // Formula-level probes of changed/retained skill paths and cross-job inheritance.
 // These are not executions of a DEX-aware combat engine.
@@ -171,7 +180,7 @@ for(const [job,weapon,skill,formula] of probeSpecs) for(const lv of levels) {
 }
 csv('skill-formula-probes.csv',probes);
 
-// Exact quadrature for uniform turn speed [0.9,1.1], no random seed required.
+// Midpoint quadrature for uniform turn speed [0.9,1.1], no random seed required.
 function firstProbability(a,b) {
   let total=0; const n=1000;
   for(let i=0;i<n;i++) total+=Math.max(0,Math.min(1,(a*(.9+(i+.5)*.2/n)/b-.9)/.2));
@@ -227,6 +236,49 @@ for(const node of before.worldRoutes.nodes) {
 }
 assert.equal(before.worldRoutes.nodes.length,45);
 assert.equal(mapRows.length,2250);
+// Review iteration: every alternative starts from the same v1 proposal.
+const initial=json(relative(root,resolve(here,'initial-proposal.json')));
+const candidateSets=json(relative(root,resolve(here,'retuning-candidates.json')));
+const v1=structuredClone(before);
+for(const j of initial.jobs) v1.jobsById.get(j.id).grades={...j.grades};
+const candidateRows=[],mapRetuning=[];
+for(const group of candidateSets) {
+  const original=v1.jobsById.get(group.id), live=after.jobsById.get(group.id);
+  assert.deepEqual(live.grades,{...original.grades,...group.selected});
+  for(const key of ['hp','mp','str','mag','def','res'])assert.equal(live.grades[key],original.grades[key],group.id+' core role preserved');
+  const matches=v=>statKeys.every(k=>({...original.grades,...v})[k]===live.grades[k]);
+  assert.equal(group.variants.filter(matches).length,1,group.id+' selected candidate exists exactly once');
+  for(const [i,patch] of group.variants.entries()) {
+    const candidate=structuredClone(v1);candidate.jobsById.get(group.id).grades={...original.grades,...patch};
+    const selected=matches(patch);
+    const kinds=Object.keys(proposal.weapon_weights).filter(k=>['S','A'].includes(before.jobWeaponApt.get(group.id)[k]));
+    for(const lv of levels) for(const sc of scenarios) for(const kind of kinds) {
+      const m=member(group.id,lv,kind,Math.min(10,Math.ceil(lv/10)),sc);
+      const a=stats(before,m),b=stats(v1,m,true),c=stats(candidate,m,true);
+      const wa=attack(before,m,a).w,wb=attack(v1,m,b,true).w,wc=attack(candidate,m,c,true).w;
+      const heal=(data,s)=>(s.mag+spellPower(data,m))*(data.weaponTypes.get(kind).traits.heal_mul??1);
+      const neutral={def:100,res:100,weak:[],resist:[],strongWeak:[],immune:[],evasion:0};
+      candidateRows.push({job:group.id,name:group.name,candidate:i+1,selected,patch:JSON.stringify(patch),lv,star:Math.min(10,Math.ceil(lv/10)),scenario:sc.id,weapon:kind,
+        current_w:round(wa),v1_w:round(wb),candidate_w:round(wc),v1_vs_current_pct:pct(wa,wb),candidate_vs_current_pct:pct(wa,wc),
+        current_spd:a.spd,v1_spd:b.spd,candidate_spd:c.spd,current_crit:round(a.crit),v1_crit:round(b.crit),candidate_crit:round(c.crit),
+        current_normal:round(normalExpected(before,m,a,neutral,false)),v1_normal:round(normalExpected(v1,m,b,neutral,true)),candidate_normal:round(normalExpected(candidate,m,c,neutral,true)),
+        current_magic:round(a.mag+spellPower(before,m)),v1_magic:round(b.mag+spellPower(v1,m)),candidate_magic:round(c.mag+spellPower(candidate,m)),
+        v1_heal:round(heal(v1,b)),candidate_heal:round(heal(candidate,c)),v1_companion:b.str+Math.floor(b.hp*.08),candidate_companion:c.str+Math.floor(c.hp*.08),
+        v1_physical_ehp:round(b.hp*(1+b.def/100)),candidate_physical_ehp:round(c.hp*(1+c.def/100)),v1_magic_ehp:round(b.hp*(1+b.res/100)),candidate_magic_ehp:round(c.hp*(1+c.res/100))});
+      assert.equal(heal(v1,b),heal(candidate,c));
+    }
+  }
+  for(const node of before.worldRoutes.nodes) {
+    const m=member(group.id,node.level,live.startWeapon,node.rank);
+    const a=stats(before,m),b=stats(v1,m,true),c=stats(after,m,true);
+    const enemies=[...new Set(node.habitat.map(x=>x.id))].map(id=>makeEnemy(before,id,{dungeonId:node.id,lv:node.level}));
+    const damage=(data,st,modern)=>mean(enemies.map(e=>normalExpected(data,m,st,e,modern)));
+    const first=st=>mean(enemies.map(e=>firstProbability(st.spd,e.spd)));
+    mapRetuning.push({job:group.id,name:group.name,node:node.id,lv:node.level,star:node.rank,current_normal:round(damage(before,a,false)),v1_normal:round(damage(v1,b,true)),v2_normal:round(damage(after,c,true)),current_first:round(first(a)),v1_first:round(first(b)),v2_first:round(first(c))});
+  }
+}
+csv('retuning-candidates.csv',candidateRows);csv('retuning-map.csv',mapRetuning);
+assert.equal(mapRetuning.length,45*candidateSets.length);
 // Map number comes from the raw map files, not assumptions about node-key ranges.
 const nodeMaps=new Map([1,2,3,4,5].flatMap(n=>raw['worldMap'+n].nodes.map(node=>[node.id,n])));
 for(const row of mapRows){row.map=nodeMaps.get(row.node);assert(row.map>=1&&row.map<=5);}
@@ -244,7 +296,7 @@ const mapSummary=[1,2,3,4,5].map(map=>{
   const entries=mapRows.filter(r=>r.map===map&&before.jobsById.get(r.job).tier==='base');
   return {map,nodes:new Set(entries.map(r=>r.node)).size,level_min:Math.min(...entries.map(r=>r.player_lv)),level_max:Math.max(...entries.map(r=>r.player_lv)),min_normal_change:Math.min(...entries.map(r=>r.normal_change_pct)),max_normal_change:Math.max(...entries.map(r=>r.normal_change_pct)),mean_first_change:round(mean(entries.map(r=>r.new_first_probability-r.old_first_probability))*100)};
 });
-const summary={baseline_commit:proposal.baseline_commit,model:'analytical; not full combat simulation; no clear-rate claims',levels,counts:{jobs:50,stats:statRows.length,weapons:weaponRows.length,support:supportRows.length,gun:gunRows.length,skill_formula_probes:probes.length,baseline_engine_actions:engineChecks.length*64,map_pressure:mapRows.length,source_files:sourcePaths.length},map_summary:mapSummary,starter_lv50:starter.map(r=>({id:r.id,name:r.name,weapon:r.weapon,before:r.old_trait_base,after:r.new_trait_base,change_pct:r.change_pct}))};
+const summary={baseline_commit:proposal.baseline_commit,model:'analytical; not full combat simulation; no clear-rate claims',levels,counts:{jobs:50,stats:statRows.length,weapons:weaponRows.length,support:supportRows.length,gun:gunRows.length,skill_formula_probes:probes.length,baseline_engine_actions:engineChecks.length*64,map_pressure:mapRows.length,source_files:sourcePaths.length,retuning_candidates:candidateRows.length,retuning_maps:mapRetuning.length,gun_power_sensitivity:gunSensitivity.length},map_summary:mapSummary,starter_lv50:starter.map(r=>({id:r.id,name:r.name,weapon:r.weapon,before:r.old_trait_base,after:r.new_trait_base,change_pct:r.change_pct}))};
 writeFileSync(resolve(out,'summary.json'),JSON.stringify(summary,null,2)+'\n');
 writeFileSync(resolve(here,'job-tables.md'), '# 全50ジョブ能力値案・比較・設計意図\n\n未承認の設計案。順番は HP / MP / STR / DEX / MAG / DEF / RES / SPD / LUK。現行DEXは未定義。\n\n## 新能力値\n\n'+table(['ジョブ','区分',...statKeys.map(x=>x.toUpperCase())],jobRows.map(r=>[r.name,r.tier,...statKeys.map(k=>r[k])]))+'\n\n## 現行 → 提案\n\n'+table(['ジョブ',...statKeys.map(x=>x.toUpperCase())],comparison.map(r=>[r.name,...statKeys.map(k=>r[k])]))+'\n\n## 意図・強み・弱み\n\n'+table(['ジョブ','育成軸','意図','強み','弱み'],jobRows.map(r=>[r.name,r.archetype,r.intent,r.strength,r.weakness]))+'\n');
 const aptRows=before.jobs.map(j=>{const p=proposal.jobs.find(p=>p.id===j.id);const apt=before.jobWeaponApt.get(j.id);return[j.name,...['S','A'].map(g=>[...before.weaponTypes.values()].filter(w=>apt[w.id]===g).map(w=>`${w.name}(${Object.entries(proposal.weapon_weights[w.id]).filter(([,v])=>v).map(([s,v])=>`${s.toUpperCase()}${p.grades[s]}×${v}`).join('+')})`).join('／')),JSON.stringify(before.jobArmorApt.get(j.id)),j.style,j.ultimateConcept??'個別技能台帳参照'];});

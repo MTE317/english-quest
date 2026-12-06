@@ -353,17 +353,17 @@
         "hp": "A",
         "mp": "C",
         "str": "A",
-        "dex": "C",
+        "dex": "B",
         "mag": "D",
         "def": "C",
         "res": "A",
-        "spd": "C",
+        "spd": "B",
         "luk": "D"
       },
       "archetype": "STR/耐久",
-      "intent": "STR気功・HP/RES Aを維持。DEX C、SPDをCへ下げ粘る役割に寄せる",
-      "strength": "武器不要の気功と自己回復",
-      "weakness": "低MP・遅め・他者救援が苦手"
+      "intent": "気功STR Aを維持。拳のDEXをBへ揃え、SPD Bを維持して拳と気功を両立させる。",
+      "strength": "STR気功・自己回復、HP/RES A",
+      "weakness": "MP C・DEF C・LUK D、他者救援は苦手"
     },
     {
       "id": "executioner",
@@ -447,13 +447,13 @@
         "mag": "D",
         "def": "B",
         "res": "C",
-        "spd": "C",
+        "spd": "B",
         "luk": "D"
       },
       "archetype": "STR/DEX",
-      "intent": "槍60/40をSTR A・DEX B。HP Aを残しSPDをCへ",
-      "strength": "跳躍の回避窓と対竜性能",
-      "weakness": "MP・LUK、跳躍の手番費用"
+      "intent": "槍60/40はSTR A・DEX Bとし、跳躍のタイミングを支えるSPD Bを維持する。",
+      "strength": "跳躍の回避窓・対竜・HP A",
+      "weakness": "MP C・LUK D、跳躍の手番費用"
     },
     {
       "id": "gunner",
@@ -501,13 +501,13 @@
         "mag": "B",
         "def": "C",
         "res": "C",
-        "spd": "C",
+        "spd": "B",
         "luk": "C"
       },
       "archetype": "STR/MAG",
-      "intent": "STR A・MAG Bを維持、剣にDEX B。SPDをCへ移し三攻撃能力と両立",
-      "strength": "属性付与と武器基礎＋0.35MAG",
-      "weakness": "防御C、刀使用は剣より能力寄与が低い"
+      "intent": "STR A・DEX B・MAG B。剣/刀の基礎低下に速度低下まで重ねずSPD Bを維持する。",
+      "strength": "属性付与とW＋0.35MAG、物魔選択",
+      "weakness": "DEF/RES C、刀の能力寄与とMP負担"
     },
     {
       "id": "elementalist",
@@ -677,17 +677,17 @@
         "hp": "A",
         "mp": "C",
         "str": "A",
-        "dex": "B",
+        "dex": "A",
         "mag": "D",
         "def": "B",
         "res": "C",
-        "spd": "C",
+        "spd": "B",
         "luk": "D"
       },
       "archetype": "STR/DEX",
-      "intent": "STR Aの相棒を残しDEX Bで鞭を支える。SPD C・LUK Dへ",
-      "strength": "主人と相棒の複合攻撃・HP A",
-      "weakness": "相棒耐久・再召喚、鞭単体攻撃は低下"
+      "intent": "相棒のSTR Aと鞭のDEX Aで現行の主人・相棒双方の基礎を維持。SPD Bへ戻し重複弱体化を解消、LUK Dは残す。",
+      "strength": "鞭・槍と相棒の連携、HP A",
+      "weakness": "MP C・LUK D、相棒耐久と再召喚の手番"
     },
     {
       "id": "puppeteer",
@@ -713,7 +713,7 @@
         "hp": "C",
         "mp": "B",
         "str": "D",
-        "dex": "A",
+        "dex": "B",
         "mag": "B",
         "def": "D",
         "res": "B",
@@ -721,9 +721,9 @@
         "luk": "C"
       },
       "archetype": "DEX/MAG",
-      "intent": "DEX A・MAG B・SPD A。STR D/LUK Cと低耐久で副武器火力と釣り合わせる",
-      "strength": "扇・短剣・鞭、即応する舞",
-      "weakness": "MP B、物理耐久と継続回復量"
+      "intent": "DEX Aの副武器増加を抑え、MAG B・SPD Aの即応支援とDEX Bの技術攻撃を両立する。",
+      "strength": "扇・舞と技術武器の使い分け",
+      "weakness": "低HP/DEF、純DEX攻撃は専門職未満"
     },
     {
       "id": "strategist",
@@ -785,17 +785,17 @@
         "hp": "B",
         "mp": "B",
         "str": "D",
-        "dex": "B",
+        "dex": "C",
         "mag": "C",
         "def": "B",
         "res": "B",
         "spd": "A",
-        "luk": "D"
+        "luk": "C"
       },
       "archetype": "回復/DEX",
-      "intent": "DEX Bで毒針、STR/LUK Dへ。処方は現行どおりMAG CとRES Bを使う",
+      "intent": "DEX Cで短剣は自衛に留め、MAG C/RES Bの薬効とSPD Aを維持。不要になったLUKの追加低下を撤回する。",
       "strength": "高速治療・薬効・実道具",
-      "weakness": "回復量は魔法専門職未満、薬効不足"
+      "weakness": "単発火力と回復基礎、薬効不足"
     },
     {
       "id": "alchemist",
@@ -803,17 +803,17 @@
         "hp": "C",
         "mp": "A",
         "str": "D",
-        "dex": "B",
+        "dex": "C",
         "mag": "A",
         "def": "C",
         "res": "B",
-        "spd": "C",
+        "spd": "B",
         "luk": "C"
       },
       "archetype": "DEX/MAG",
-      "intent": "MAG A・DEX Bで銃通常攻撃との選択。SPD/LUK Cへ",
-      "strength": "属性反応・銃での節約",
-      "weakness": "準備・MP・低HP、銃威力は薬品魔法に加算しない"
+      "intent": "銃はDEX Cの補助に抑え、MAG Aの薬品を主力にする。火力増を抑えた上でSPDを現行Bへ戻す。",
+      "strength": "属性反応・MAG薬品、銃での節約",
+      "weakness": "低HP、準備・MP、薬品に銃威力は加算しない"
     },
     {
       "id": "machinist",
@@ -857,17 +857,17 @@
         "hp": "A",
         "mp": "A",
         "str": "C",
-        "dex": "B",
+        "dex": "C",
         "mag": "C",
         "def": "B",
         "res": "B",
         "spd": "D",
-        "luk": "D"
+        "luk": "C"
       },
       "archetype": "支援/耐久",
-      "intent": "DEX Bは短剣の補助、LUK Dへ。HP/MP A・SPD Dの準備型を維持",
-      "strength": "大皿・料理と長期支援",
-      "weakness": "鈍足、仕込みと低MAG"
+      "intent": "DEX Cで短剣を現行基礎へ揃える。LUK Cを維持し、HP/MP AとSPD Dの準備型を残す。",
+      "strength": "大皿・料理と継続支援",
+      "weakness": "SPD D、仕込みの手番とMAG C"
     },
     {
       "id": "archaeologist",
@@ -875,17 +875,17 @@
         "hp": "B",
         "mp": "B",
         "str": "D",
-        "dex": "B",
+        "dex": "C",
         "mag": "A",
         "def": "C",
         "res": "B",
         "spd": "C",
-        "luk": "C"
+        "luk": "B"
       },
       "archetype": "DEX/MAG",
-      "intent": "DEX Bで鞭、MAG Aで遺物。STR D/LUK Cにして両立",
-      "strength": "鑑定・遺物・鞭の補助攻撃",
-      "weakness": "RES B/DEF C、起動とエネルギー"
+      "intent": "鞭はDEX Cの補助、遺物はMAG A。副武器強化を抑えてLUK Bを維持し、探索と遺物を主役にする。",
+      "strength": "鑑定・遺物・LUK B",
+      "weakness": "低STR、鞭の単発火力、起動とエネルギー"
     },
     {
       "id": "hero",
@@ -969,13 +969,13 @@
         "mag": "A",
         "def": "C",
         "res": "A",
-        "spd": "D",
+        "spd": "C",
         "luk": "C"
       },
       "archetype": "回復",
-      "intent": "DEX Cは副扇の補助。SPD D/LUK Cで救済特化を明確に",
+      "intent": "MAG/RES Aの救援職としてSPD Cを維持。DEX Cは副扇の補助で、不要な救援遅延を課さない。",
       "strength": "壊滅からの復帰とRES A",
-      "weakness": "発動前に倒れる危険・奇跡資源"
+      "weakness": "STR D・DEF C・LUK C、奇跡資源と中低SPD"
     },
     {
       "id": "overlord",
@@ -987,13 +987,14 @@
         "mag": "D",
         "def": "A",
         "res": "B",
-        "spd": "D",
+        "spd": "C",
         "luk": "C"
       },
       "archetype": "STR/防御",
-      "intent": "STR/HP/DEF A、DEX C。MAG/ SPD Dで重装前衛へ集約",
-      "strength": "仲間の攻勢から覇気・重装耐久",
-      "weakness": "鈍足、魔法と単独時の覇気獲得"
+      "intent": "STR/HP/DEF Aの重装前衛。DEF B→Aの代償はSPD B→Cとし、Dまで下げる二段階の低下を避ける。",
+      "strength": "仲間の攻勢から覇気、重装耐久",
+      "weakness": "MAG D・SPD C、単独時の覇気獲得"
     }
-  ]
+  ],
+  "revision": "v2-measurement-refinement"
 }
