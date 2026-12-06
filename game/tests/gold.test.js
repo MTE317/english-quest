@@ -6,7 +6,7 @@ import { roundGold } from '../js/gold.js';
 import { GameSession, LEGACY_SAVE_VERSION } from '../js/save.js';
 import { MemoryStorage, readCsv } from './helpers.js';
 import { fillBoard, acceptQuest, reportQuest, questAbandonRefund, itemShopStock, buyItem, loanLimit, repayLoan } from '../js/town.js';
-const data=loadData(),fresh=()=>createNewGame(data,defaultPartySpecs(data));
+const data=loadData({rules:'legacy'}),fresh=()=>createNewGame(data,defaultPartySpecs(data));
 delete data.worldRoutes; // 旧契約の通貨移行を旧地図の掲示で検証する。
 
 test('Gの丸めは小額10・5桁100・6桁1000単位、正の見積は0にならない',()=>{

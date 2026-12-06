@@ -33,7 +33,7 @@ const delta=(before,after)=>Object.fromEntries([...new Set([...Object.keys(befor
   .map(id=>[id,(after[id]??0)-(before[id]??0)]).filter(([,n])=>n));
 const commonGear=new Set(['normal','common','uncommon']);
 
-export function spendOnBuild(data,game,rng,{reserve,seenReforges}){
+export function spendOnBuild(data,game,rng,{reserve,seenReforges,preferRank7Brew=false}){
   const protectedGold=Math.max(0,reserve), entryGold=game.gold;
   const budget=Math.floor(Math.max(0,game.gold-protectedGold)*.25);
   const events=[],blocked={}, byOp={};
@@ -65,6 +65,17 @@ export function spendOnBuild(data,game,rng,{reserve,seenReforges}){
     }else decline('alchemyFacility','budget');
   }
 
+  const brewOne=(rank7Only=false)=>{
+    const buffs=data.alchemyRecipes.filter(row=>boostIds.test(row.result)&&
+    Number(row.workshop_rank)<=(game.facilities.alchemy??1)&&(game.items[row.result]??0)<2&&(!rank7Only||Number(row.workshop_rank)===7))
+    .sort((a,b)=>Number(b.workshop_rank)-Number(a.workshop_rank)||a.id.localeCompare(b.id));
+    const offer=buffs.find(row=>canPay(Number(row.gold))&&canBrew(data,game,row));
+    if(offer){apply('brew',offer.result,()=>brew(data,game,offer));return true;}
+    if(buffs.length)decline('brew',buffs.some(r=>canPay(Number(r.gold)))?'materials':'budget');
+    return false;
+  };
+  const prioritized=preferRank7Brew&&brewOne(true);
+
   const prime=game.party.flatMap(m=>[m.equip.weapon,m.equip.offhand]).filter(Boolean)
     .sort((a,b)=>gearDef(data,b).star-gearDef(data,a).star||a.enh-b.enh||a.uid-b.uid);
   const qCandidates=prime.filter(g=>g.enh<(gearDef(data,g).star>=5?5:3));
@@ -89,12 +100,7 @@ export function spendOnBuild(data,game,rng,{reserve,seenReforges}){
       catch(e){decline('enchant',e.message);}
     }
   }
-  const buffs=data.alchemyRecipes.filter(row=>boostIds.test(row.result)&&
-    Number(row.workshop_rank)<=(game.facilities.alchemy??1)&&(game.items[row.result]??0)<2)
-    .sort((a,b)=>Number(b.workshop_rank)-Number(a.workshop_rank)||a.id.localeCompare(b.id));
-  const offer=buffs.find(row=>canPay(Number(row.gold))&&canBrew(data,game,row));
-  if(offer)apply('brew',offer.result,()=>brew(data,game,offer));
-  else if(buffs.length)decline('brew',buffs.some(r=>canPay(Number(r.gold)))?'materials':'budget');
+  if(!prioritized)brewOne();
   return {events,blocked,byOp,budget};
 }
 

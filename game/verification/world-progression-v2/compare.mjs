@@ -15,6 +15,7 @@ assert.equal(a.partyPreset??'default',b.partyPreset??'default','partyPreset');
 assert.equal(a.economyPolicy??'baseline',b.economyPolicy??'baseline','economyPolicy');
 assert.equal(a.trainingPolicy??'highest',b.trainingPolicy??'highest','trainingPolicy');
 assert.equal(a.extraSectorRuns??0,b.extraSectorRuns??0,'extraSectorRuns');
+assert.equal(a.sectorPriority??'equipment',b.sectorPriority??'equipment','sectorPriority');
 assert.deepEqual(a.legal.map(({season,accuracy,seed,policy})=>({season,accuracy,seed,policy})),
   b.legal.map(({season,accuracy,seed,policy})=>({season,accuracy,seed,policy})));
 assert.deepEqual(a.aggregate.map(n=>n.key),b.aggregate.map(n=>n.key));

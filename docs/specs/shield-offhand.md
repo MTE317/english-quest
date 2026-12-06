@@ -1,5 +1,7 @@
 # 盾・サブ装備
 
+> 新しい設定が有効なときに変更される項目は [統合仕様と公開手順](integrated-rules-release.md) を優先。旧世代で継続中の遠征や旧個体の説明は互換のため保持する。
+
 [現行仕様索引](README.md) · [装備・制作](equipment-crafting.md) · [検証手順と結果](../../game/verification/shield-offhand/README.md)
 
 ## 盾スキル

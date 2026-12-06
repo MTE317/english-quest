@@ -15,7 +15,7 @@ import { essenceConversionTarget } from '../js/essences.js';
 import { GameSession } from '../js/save.js';
 import { startRun } from '../js/dungeon.js';
 
-const zero=loadData({worldLayout:'map5'}), packed=readJson('individual_equipment_v2.json');
+const zero=loadData({ rules:'legacy', worldLayout:'map5'}), packed=readJson('individual_equipment_v2.json');
 const stage=()=>{
   const d=structuredClone(zero);
   d.equipmentRules.activeHandsGeneration=1;d.equipmentRules.activeAffixGeneration=2;
@@ -24,7 +24,7 @@ const stage=()=>{
 const fresh=d=>createNewGame(d,defaultPartySpecs(d));
 const plan=readJson('../docs/design/individual-equipment-20261206/results/equipment.json');
 
-test('749 authored weapons and shields / 129 additions coexist with originals without changing public generation zero',()=>{
+test('749 authored weapons and shields / 129 additions coexist with originals without changing a generation-zero fixture',()=>{
   const d=stage();
   assert.equal(packed.equipment.length,749);
   assert.equal(d.individualEquipment.definitions.size,910);

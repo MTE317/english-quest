@@ -1,3 +1,4 @@
+import { readLegacyRulesJson } from './helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -10,7 +11,7 @@ import { createBattle, makeEnemy } from '../js/battle.js';
 import { MemoryStorage, readCsv, readJson } from './helpers.js';
 
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
-  [key, name.endsWith('.json') ? readJson(name) : readCsv(name).rows])));
+  [key, name.endsWith('.json') ? readLegacyRulesJson(name) : readCsv(name).rows])));
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const rewards = game => structuredClone({ gold: game.gold, points: game.rankPoints,
   materials: game.storage.materials, retired: game.retiredQuestChains });

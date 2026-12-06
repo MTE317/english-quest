@@ -11,7 +11,7 @@ import { parseMaterialNeed, matchesNeed } from '../js/town.js';
 import { canBrew, brew, canCraft, craft, craftAccess } from '../js/workshop.js';
 import { readJson } from './helpers.js';
 
-const old=loadData({worldLayout:'map5'});
+const old=loadData({ rules:'legacy', worldLayout:'map5'});
 const data=structuredClone(old);
 data.equipmentRules.activeAffixGeneration=2;
 const plan=data.equipmentRules.recipeMaterialGeneration2;

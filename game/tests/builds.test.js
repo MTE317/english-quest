@@ -1,3 +1,4 @@
+import { readLegacyRulesJson } from './helpers.js';
 // ビルドの相互作用と、複数ヒット・割合軽減・MP循環の回帰テスト。
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -10,7 +11,7 @@ import { describeEffect } from '../js/equipment-effects.js';
 import { readCsv, readJson } from './helpers.js';
 
 const master = withEngineSkillFixtures(buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
-  [key, name.endsWith('.json') ? readJson(name) : readCsv(name).rows]))));
+  [key, name.endsWith('.json') ? readLegacyRulesJson(name) : readCsv(name).rows]))));
 // 会心・ダメージ幅は比較だけを安定させる。確率・ターン・効果の本体は実エンジンを通す。
 const data = { ...master, balance: { ...master.balance, battle_formulas: {
   ...master.balance.battle_formulas, crit_cap: 0, ally_rand: [1, 1], enemy_rand: [1, 1],

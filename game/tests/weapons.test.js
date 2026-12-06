@@ -1,3 +1,4 @@
+import { readLegacyRulesJson } from './helpers.js';
 // 16武器種のマスタ・戦闘特性・入手経路の回帰テスト
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -11,7 +12,7 @@ import { craft } from '../js/workshop.js';
 import { readCsv, readJson } from './helpers.js';
 
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
-  [key, name.endsWith('.json') ? readJson(name) : readCsv(name).rows])));
+  [key, name.endsWith('.json') ? readLegacyRulesJson(name) : readCsv(name).rows])));
 const member = (job) => ({ name: job, job, icon: 'x' });
 const fresh = (job = 'warrior') => createNewGame(data, [member(job), member('knight'), member('black_mage'), member('white_mage'), member('thief'), member('bard')]);
 

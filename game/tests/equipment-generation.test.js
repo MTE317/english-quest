@@ -13,7 +13,7 @@ import { adaptEquipmentEffectDefinition, installEquipmentRulebook } from '../js/
 import { uniqueCandidates, rollSet, rerollValue, rerollBlockReason } from '../js/enchantment-roll.js';
 import { enchant } from '../js/workshop.js';
 
-const zero=loadData({worldLayout:'map5'});
+const zero=loadData({ rules:'legacy', worldLayout:'map5'});
 const staged=()=>structuredClone(zero);
 const one=()=>{const d=staged();d.equipmentRules.activeHandsGeneration=1;return d;};
 const fresh=()=>createNewGame(zero,defaultPartySpecs(zero));
@@ -22,7 +22,7 @@ const backup=SAVE_KEY+'.beforeEquipmentGeneration';
 const itemCount=g=>[...g.storage.gear,...g.party.flatMap(m=>Object.values(m.equip).filter(Boolean)),
   ...(g.equipmentQuarantine??[]).map(q=>q.gear)].length;
 
-test('採用待ち110件は設計CSVと一致。公開世代0は変更しない',()=>{
+test('採用待ち110件は設計CSVと一致。明示した旧世代0で検証',()=>{
  const active=one();
  const rows=readCsv('../docs/design/individual-equipment-20261206/results/hand-migration.csv').rows;
  assert.equal(rows.length,110);

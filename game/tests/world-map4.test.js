@@ -12,7 +12,7 @@ import { convertMaterials } from '../js/essences.js';
 import { canCraft, craft } from '../js/workshop.js';
 import { exitChoices, worldEntries, worldNode } from '../js/world-journey.js';
 
-const data=loadData({worldLayout:'map4'});
+const data=loadData({ rules:'legacy', worldLayout:'map4'});
 const map4=data.worldRoutes.nodes.filter(n=>n.region===4);
 const node=key=>worldNode(data,key);
 function fixture({unlocked=true}={}){

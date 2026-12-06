@@ -1,6 +1,6 @@
 {
-  "_note": "#281 v2. 公開は0。装備・技能・保存の統合検証まで1を有効にしない。",
-  "activeGeneration": 0,
+  "_note": "#281 v2。統合公開候補はDEX1。装備の持ち方1・付与2と同時に採用。",
+  "activeGeneration": 1,
   "dexGrowth": {
     "base": 8,
     "gradeBase": 6,

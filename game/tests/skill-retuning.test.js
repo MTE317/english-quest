@@ -12,7 +12,7 @@ import { MemoryStorage, readJson } from './helpers.js';
 import { GameSession } from '../js/save.js';
 import { startRun } from '../js/dungeon.js';
 
-const old = loadData({worldLayout:'map5'});
+const old = loadData({ rules:'legacy', worldLayout:'map5'});
 const proposal = readJson('../docs/design/skill-balance-audit-20261206/retuning-proposal.json');
 const cfg = readJson('skill_retuning.json');
 const newData = () => {

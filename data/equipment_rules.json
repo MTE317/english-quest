@@ -1,6 +1,6 @@
 {
-  "_note": "R3基盤。#289の既存ID別変更は世代1の候補。DEX・マスター・入手の統合が済むまで公開世代は0のまま。",
-  "activeHandsGeneration": 0,
+  "_note": "統合公開候補。持ち方1・付与2は combat_rules のDEX1と同時に採用。旧遠征は保存した世代を維持。",
+  "activeHandsGeneration": 1,
   "handsGenerations": {
     "1": {
       "spear_t1": 1,
@@ -115,7 +115,7 @@
       "cr_map5_drive_spear": 1
     }
   },
-  "activeAffixGeneration": 0,
+  "activeAffixGeneration": 2,
   "recipeMaterialGeneration2": {
     "_note": "公開MAP1〜5のみ。未配置素材を既存素材へ。単品数・費用・施設Lvは維持、★7は特上の実入手到達が必要。調合は繰返し用なのでボス素材を要求しない。",
     "craft": {

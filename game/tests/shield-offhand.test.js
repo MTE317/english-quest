@@ -16,7 +16,7 @@ import { materialsForEnemy, rollGearDrop } from '../js/loot.js';
 import { sellGear } from '../js/town.js';
 import { parseAmounts } from '../js/csv.js';
 
-const data = loadData({worldLayout:'map5'});
+const data = loadData({ rules:'legacy', worldLayout:'map5'});
 const equip = (g,m,s,id,opts) => {
   const gear = makeGear(g,id,opts);g.storage.gear.push(gear);
   equipFromStorage(data,g,m,s,gear.uid);return gear;
