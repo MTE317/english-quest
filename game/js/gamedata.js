@@ -1,3 +1,4 @@
+import { installCombatRulebook } from './combat-rulebook.js?v=dex-foundation-1';
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
 import { installEssenceData } from './essences.js?v=renown-only-1';
 import { installWorldData } from './world-journey.js?v=map2-completion-1';
@@ -35,6 +36,7 @@ const FILES = {
   armorWeights: 'armor_weights.csv',
   equipment: 'equipment.csv',
   equipmentRules: 'equipment_rules.json',
+  combatRules: 'combat_rules.json',
   legacyEquipmentAffixes: 'equipment_affix_legacy.json',
   shields: 'shields.json',
   equipmentTiers: 'equipment_tiers.csv',
@@ -207,6 +209,7 @@ export function buildGameData(raw) {
     ...buildBattleData(raw),
   }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1, laterMaps), raw.monsterStats, raw.monsterElites), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
   installEquipmentRulebook(data, raw.equipmentRules);
+  installCombatRulebook(data, raw.combatRules);
   data.legacyEquipmentAffixes = raw.legacyEquipmentAffixes;
   const profiles = raw.rewardProfiles && raw.worldMap1 ? {
     ...raw.rewardProfiles.map1,

@@ -20,6 +20,7 @@ import { SAVE_KEY, safeStorage, writeStorage, reportStorageError } from './stora
 
 export const SAVE_VERSION = 3;
 const CHANT_BACKUP_KEY = 'englishQuest.chantBackup.v2';
+const COMBAT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeCombatGeneration`;
 const EQUIPMENT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeEquipmentGeneration`;
 const BROKEN_KEY = `${SAVE_KEY}.broken`;
 
@@ -35,6 +36,7 @@ export class SaveStore {
     this.storage = safeStorage(storage);
     this.lastRaw = null;
     this.lastEquipmentGeneration = 0;
+    this.lastCombatGeneration = 0;
   }
 
   /**
@@ -46,6 +48,7 @@ export class SaveStore {
     try { raw = this.storage?.getItem(SAVE_KEY); } catch (e) { reportStorageError('save-read', e); return { status: 'none' }; }
     this.lastRaw = raw ?? null;
     this.lastEquipmentGeneration = 0;
+    this.lastCombatGeneration = 0;
     if (!raw) return { status: 'none' };
     let data;
     try {
@@ -58,6 +61,7 @@ export class SaveStore {
       return { status: 'broken', error: e.message };
     }
     this.lastEquipmentGeneration = data.game.equipmentRulesGeneration ?? 0;
+    this.lastCombatGeneration = data.game.combatRulesGeneration ?? 0;
     if (data.version > SAVE_VERSION) return { status: 'newer', data };
     while (data.version < SAVE_VERSION) {
       const migrate = MIGRATIONS[data.version];
@@ -83,6 +87,10 @@ export class SaveStore {
     if (!this.storage) return false;
     const raw = JSON.stringify(data);
     const generation = data.game?.equipmentRulesGeneration ?? 0;
+    const combatGeneration = data.game?.combatRulesGeneration ?? 0;
+    if (this.lastRaw && combatGeneration > this.lastCombatGeneration) {
+      if (!this.isCurrent() || !writeStorage(this.storage, COMBAT_MIGRATION_BACKUP_KEY, this.lastRaw, 'combat-migration-backup')) return false;
+    }
     if (this.lastRaw && generation > this.lastEquipmentGeneration) {
       // 容量不足で原本を残せない場合、移行後の値で本体を上書きしない。
       if (!this.isCurrent() || !writeStorage(this.storage, EQUIPMENT_MIGRATION_BACKUP_KEY, this.lastRaw, 'equipment-migration-backup')) return false;
@@ -90,6 +98,7 @@ export class SaveStore {
     if (!writeStorage(this.storage, SAVE_KEY, raw, 'save')) return false;
     this.lastRaw = raw;
     this.lastEquipmentGeneration = generation;
+    this.lastCombatGeneration = combatGeneration;
     return true;
   }
 
@@ -210,6 +219,7 @@ export class GameSession {
       dungeonId,
       goldVersion: this.game.goldVersion,
       ...(this.game.equipmentRulesGeneration == null ? {} : { equipmentRulesGeneration: this.game.equipmentRulesGeneration }),
+      ...(this.game.combatRulesGeneration == null ? {} : { combatRulesGeneration: this.game.combatRulesGeneration }),
       stoneId,
       ...rest,
       floor: 1,

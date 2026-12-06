@@ -4,7 +4,7 @@ export const SHIELD_NAMES = Object.freeze({small_shield:'小盾',shield:'盾',gr
 export function equippedShieldType(data, member) {
   const main = data.equipment?.get(member.equip?.weapon?.id);
   const sub = data.equipment?.get(member.equip?.offhand?.id);
-  return weaponHands(data,main) === 1 && sub?.slot === 'shield' && SHIELD_NAMES[sub.kind] ? sub.kind : null;
+  return weaponHands(data,main,member.equipmentRulesGeneration) === 1 && sub?.slot === 'shield' && SHIELD_NAMES[sub.kind] ? sub.kind : null;
 }
 export function shieldConditionText(skill) {
   const types = skill?.effect?.offhand_types ?? [];

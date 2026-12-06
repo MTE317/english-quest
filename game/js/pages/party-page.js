@@ -1,10 +1,11 @@
+import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=dex-foundation-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=comprehensive-audit-1';
 import {
-  computeStats, SLOTS, SLOT_LABEL, STAT_LABEL, canEquip, slotAcceptsGear, equipFromStorage, equipRecommended, unequip, gearDef,
+  computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, canEquip, slotAcceptsGear, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
 } from '../character.js?v=enhance-10pct-1';
 import {
@@ -218,8 +219,9 @@ function memberNavigation(index, active, switchMember, {
   ];
 }
 
-function jobAptitudeChart(job) {
-  const stats = ['hp', 'mp', 'str', 'mag', 'def', 'res', 'spd', 'luk'];
+function jobAptitudeChart(job, generation) {
+  const stats = playerStatKeys(generation);
+  const jobGrades = generation === DEX_COMBAT ? data.combatRulebook.jobGrades.get(job?.id) : job?.grades;
   const grades = data.balance.player.grade_points;
   const max = Math.max(1, ...Object.values(grades).filter(Number.isFinite));
   const svgNode = (tag, attrs = {}, ...children) => {
@@ -229,11 +231,11 @@ function jobAptitudeChart(job) {
     return node;
   };
   const point = (index, radius) => {
-    const angle = -Math.PI / 2 + index * Math.PI / 4;
+    const angle = -Math.PI / 2 + index * Math.PI * 2 / stats.length;
     return [180 + Math.cos(angle) * radius, 180 + Math.sin(angle) * radius];
   };
   const polygon = radius => stats.map((_, i) => point(i, radius).join(',')).join(' ');
-  const labels = stats.map(key => `${STAT_LABEL[key]} ${job?.grades?.[key] ?? '―'}`);
+  const labels = stats.map(key => `${STAT_LABEL[key]} ${jobGrades?.[key] ?? '―'}`);
   const chart = svgNode('svg', {
     viewBox: '0 0 360 360', class: 'job-aptitude-chart', role: 'img',
     'aria-label': `${job?.name ?? ''}の能力適性：${labels.join('、')}`,
@@ -242,7 +244,7 @@ function jobAptitudeChart(job) {
     points: polygon(110 * ring / 5), class: 'aptitude-radar-grid',
   }));
   const values = stats.map((key, i) => {
-    const value = grades[job?.grades?.[key]];
+    const value = grades[jobGrades?.[key]];
     return point(i, 110 * (Number.isFinite(value) ? Math.max(0, Math.min(1, value / max)) : 0));
   });
   stats.forEach((_, i) => {
@@ -297,10 +299,13 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
   }
   const st = computeStats(data, m);
   const cap = levelCap(data);
+  const generation = memberCombatGeneration(data, m);
+  const attack = equipmentAttackPreview(data, m, st);
   const statRows = [
     ['HP', `${m.hp} / ${st.hp}`], ['MP', `${m.mp} / ${st.mp}`],
-    ...['str', 'mag', 'def', 'res', 'spd', 'luk'].map(k => [STAT_LABEL[k], st[k]]),
-    ['攻撃力（武器）', st.offhandAttack ? `${st.attack} ＋ ${st.offhandAttack}` : st.attack],
+    ...playerStatKeys(generation).filter(k => k !== 'hp' && k !== 'mp').map(k => [STAT_LABEL[k], st[k]]),
+    ...(generation === DEX_COMBAT ? attackPreviewLabels.map(([key, label]) => [label, Math.round(attack[key])]).filter(([label, value]) => label !== 'サブ通常基礎' || value > 0)
+      : [['攻撃力（武器）', st.offhandAttack ? `${st.attack} ＋ ${st.offhandAttack}` : st.attack]]),
     ['クリティカル率', pct(st.crit)], ['回避率', pct(st.evasion)], ['状態異常の耐性', pct(st.statusResist)],
   ];
   render(view,
@@ -345,9 +350,10 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
       el('p', { class: 'muted small' }, m.lv < cap ? `次のレベルまで ${xpToNext(data, m.lv) - m.xp}` : '最大レベル'),
       el('table', { class: 'stat-table' }, el('tbody', {}, statRows.map(([key, value]) =>
         el('tr', {}, el('th', {}, key), el('td', {}, String(value)))))),
+      generation === DEX_COMBAT ? el('p', { class: 'muted small' }, 'DEXは器用さ。弓や短剣などの攻撃に影響します。攻撃基礎には敵の防御・弱点や会心を含みません。') : null,
       el('details', { class: 'panel aptitude-toggle' },
         el('summary', {}, '能力適性'),
-        jobAptitudeChart(data.jobsById.get(m.job))),
+        jobAptitudeChart(data.jobsById.get(m.job), generation)),
       statusSusceptibilityPanel(data, session.game, index),
       elementResistancePanel(data, session.game, index),
       weaponMasteryPanel(m),
@@ -620,9 +626,20 @@ function showSkills(index, jobId, skillId, message = '') {
 }
 
 // ---------------- 枠を選んで付けかえる ----------------
+const attackPreviewLabels = [['normal', '通常攻撃基礎'], ['subNormal', 'サブ通常基礎'], ['weaponBase', '武器技基礎'],
+  ['spell', '攻撃魔法基礎'], ['heal', '回復基礎']];
+function equipmentDisplayStats(member) {
+  const stats = computeStats(data, member);
+  if (!Object.hasOwn(stats, 'dex')) return stats;
+  const preview = equipmentAttackPreview(data, member, stats);
+  for (const [key] of attackPreviewLabels) stats[key] = Math.round(preview[key]);
+  return stats;
+}
 function equipmentChanges(before, after) {
-  const stats = [['attack', '攻撃力'], ['offhandAttack', 'サブ攻撃'], ['hp', '最大HP'], ['mp', '最大MP'],
-    ...['str', 'mag', 'def', 'res', 'spd', 'luk'].map((key) => [key, STAT_LABEL[key]])];
+  const dex = Object.hasOwn(before, 'dex');
+  const stats = [...(dex ? attackPreviewLabels : [['attack', '攻撃力'], ['offhandAttack', 'サブ攻撃']]),
+    ['hp', '最大HP'], ['mp', '最大MP'],
+    ...playerStatKeys(dex ? DEX_COMBAT : 0).filter(key => key !== 'hp' && key !== 'mp').map(key => [key, STAT_LABEL[key]])];
   const changes = stats.filter(([key]) => before[key] !== after[key]).map(([key, label]) => {
     const delta = Number((after[key] - before[key]).toFixed(2));
     return el('span', { class: delta > 0 ? 'gain' : 'loss' },
@@ -634,13 +651,13 @@ function equipmentChanges(before, after) {
 function previewWith(member, slot, gear) {
   const preview = structuredClone(member);
   equipFromStorage(data, { storage: { gear: [gear] } }, preview, slot, gear.uid);
-  return { stats: computeStats(data, preview), offhandRemoved: member.equip.offhand && !preview.equip.offhand };
+  return { stats: equipmentDisplayStats(preview), offhandRemoved: member.equip.offhand && !preview.equip.offhand };
 }
 
 function showSlot(index, slot, container, refresh) {
   const g = session.game;
   const m = g.party[index];
-  const before = computeStats(data, m);
+  const before = equipmentDisplayStats(m);
   const affinity = gear => gear && describeIntrinsicEffects(data, gearDef(data, gear));
   const cands = g.storage.gear.filter(x => slotAcceptsGear(slot, gearDef(data, x)))
     .map((gear) => ({ gear, check: canEquip(data, m, slot, gear) }))

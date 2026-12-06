@@ -4,7 +4,7 @@ import { skillUIMessage } from './skill-ui-text.js?v=tactical-jobs-1';
 // スキル詳細用の説明。技能データの効果・属性・対象を共通の日本語へ変換する。
 const pct = (value) => `${Math.round(Number(value) * 1000) / 10}%`;
 const names = (value) => (Array.isArray(value) ? value : [value]).join('・');
-const STATS = { hp: '最大HP', mp: '最大MP', str: 'STR', mag: 'MAG', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK' };
+const STATS = { hp: '最大HP', mp: '最大MP', str: 'STR', dex: 'DEX', mag: 'MAG', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK' };
 const PASSIVE_LABELS = {
   crt: '会心率', eva: '回避率', sres: '状態異常耐性', healp: '回復魔法の回復量',
   stat_rate: '状態異常の付与率', dot_power: '継続ダメージ', counter_power: '反撃ダメージ',
