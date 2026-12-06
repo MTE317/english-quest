@@ -15,7 +15,7 @@ function effectsList(rows) {
     el('span',{class:'muted small'},row.group+'：'),row.text))) : el('p',{class:'small muted'},'付与効果なし');
 }
 function currentCard(data,member,gear,onUnequip,readOnly) {
-  const rows=equipmentBaseRows(data,member,gear), def=gear&&gearDef(data,gear);
+  const rows=equipmentBaseRows(data,member,gear);
   return el('section',{class:'panel equipment-current','aria-label':'装備中の装備'},
     el('h3',{},'装備中'),el('div',{class:'equipment-gear-name'},icon(data,gear),el('strong',{},title(data,gear))),
     gear?[

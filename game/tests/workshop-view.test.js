@@ -45,17 +45,23 @@ function reload(game) {
 }
 const finite = gear => assert.ok(Object.values(gear.affixes).every(Number.isFinite));
 
-test('素材変換画面で旧昇格素材も合算して全量変換し保存できる', () => fixture(({game,view,button}) => {
-  game.storage.materials = { goblin_mat: 3, fort_bandit_mat: 7 };
+test('素材変換は一括ボタンだけで全種類を変換し、端数と対象外の素材を残して保存できる', () => fixture(({game,view,button}) => {
+  game.storage.materials = { goblin_mat: 3, fort_bandit_mat: 7, slime_mat: 7,
+    goblin_rare: 2, pollen_bug_rare: 3, goblin_boss_mat: 4, enchant_powder: 10, enhancement_stone_1: 2 };
   game.rank = 'E+';
   game.quests = [{type:'gather',rank:1,count:3,materialIds:['goblin_mat']}];
   const root=view({tab:'essence'});
   assert.ok(root.textContent.includes('人魔のエッセンス'));
-  button(root,'変換できる分をまとめて変換').click();
-  assert.deepEqual(game.storage.materials,{essence_humanoid_demon_1:2});
+  assert.ok(root.textContent.includes('生命のエッセンス'));
+  assert.equal(nodes(root).filter(n => n.tag === 'button' && !n.attrs['data-workshop-tab']).length, 1);
+  button(root,'一括変換').click();
+  assert.deepEqual(game.storage.materials,{essence_humanoid_demon_1:2, essence_life_1:1, slime_mat:2,
+    goblin_rare:2, pollen_bug_rare:3, goblin_boss_mat:4, enchant_powder:10, enhancement_stone_1:2});
   assert.deepEqual(reload(game).storage.materials,game.storage.materials);
   const after=structuredClone(game);
-  button(view({tab:'essence'}),'変換できる分をまとめて変換').click();
+  const disabled = button(view({tab:'essence'}),'一括変換');
+  assert.ok('disabled' in disabled.attrs);
+  disabled.click();
   assert.deepEqual(game,after);
 }));
 
