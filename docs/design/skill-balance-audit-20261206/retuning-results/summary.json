@@ -1,0 +1,17 @@
+{
+  "baseline": "12a4b8633f1f7f12d7e7f9ab1a7449f55f1fa935",
+  "changed_ultimates": 21,
+  "changed_passives": 2,
+  "dex_condition_changes": 2,
+  "resource_redesigns": 2,
+  "ultimate_pair_actions": 432,
+  "ultimate_pair_ratios": 216,
+  "ultimate_family_actions": 108,
+  "passive_rank_pairs": 70,
+  "dex_gate_cases": 160,
+  "shield_cases": 48,
+  "support_battles": 72,
+  "resource_formula_cases": 216,
+  "adjusted_legacy_legend_ratio_max": 1.1667,
+  "pure_dominance_after": 0
+}

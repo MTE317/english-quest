@@ -89,5 +89,17 @@
         "results/resource-probes.csv"
       ]
     }
-  ]
+  ],
+  "followup": {
+    "selected_design": "retuning-proposal.json",
+    "report": "retuning-report.md",
+    "resolutions": {
+      "S01": "21奥義のうち18攻撃奥義を再配分。旧2候補を置換。",
+      "S02": "武芸の基礎・守備の心得をHPとの交換に変更。",
+      "S03": "DEX導入時に主武器条件を追加。",
+      "S04": "騎士・吟遊詩人・狩人の効果量を調整。",
+      "S05": "関連パッシブ変更を反映して再検証。盾技の直接変更なし。",
+      "S06": "消費0・最大MP割合回復の設計に置換。専用実処理の変更は後続実装。"
+    }
+  }
 }
