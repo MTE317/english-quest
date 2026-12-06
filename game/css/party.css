@@ -573,3 +573,22 @@
   .equipment-compare-table th, .equipment-compare-table td { padding: 6px; }
   .equipment-dialog-header { padding: 8px 10px; }
 }
+
+/* 能力画面：既存の個人メニューに合わせた3つの表示切替とコンパクトな能力値。 */
+.member-ability-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; margin: -5px 0 12px; }
+.quest-ui .member-ability-tabs button { min-width: 0; margin: 0; padding-inline: 4px; font-size: .9rem; }
+.quest-ui .member-ability-tabs button[aria-pressed="true"] { border-color: #e5c276; background: #e7bd69; color: #2a1c08; font-weight: 700; }
+.member-ability-body { min-width: 0; }
+.ability-next-level { margin: 0 0 8px; }
+.ability-stat-section { margin: 0 0 14px; }
+.ability-stat-section h3, .ability-effects h3 { margin: 0 0 7px; font-size: 1rem; color: var(--accent); }
+.ability-stat-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 12px; margin: 0; }
+.ability-stat-cell { display: flex; align-items: baseline; justify-content: space-between; gap: 5px; min-width: 0; padding: 5px 4px; border-bottom: 1px solid var(--line); }
+.ability-stat-cell dt { min-width: 0; font-size: .82rem; overflow-wrap: anywhere; }
+.ability-stat-cell dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0; font-size: .95rem; }
+.ability-effects { margin-bottom: 12px; }
+.ability-effect-group { padding: 6px 0; border-top: 1px solid var(--line); }
+.ability-effect-group h4 { margin: 0 0 4px; font-size: .85rem; color: var(--accent); overflow-wrap: anywhere; }
+.ability-effect-group ul { margin: 0; padding-left: 1.1em; font-size: .85rem; }
+.ability-effect-group li { margin: 2px 0; overflow-wrap: anywhere; }
+@media (min-width: 640px) { .ability-stat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
