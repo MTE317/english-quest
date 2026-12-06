@@ -43,7 +43,7 @@ export function skillIconInfo(data, skill = {}, member) {
   const effect = skill.effect ?? {};
   const weaponDependent = effect.base === 'weapon';
   const weapon = weaponDependent ? weaponAppearance(data, skill, member) : null;
-  const magical = weaponDependent ? weapon.magical : effect.base !== 'phys';
+  const magical = weaponDependent ? weapon.magical : !['phys', 'def'].includes(effect.base);
   let elements = weaponDependent ? weapon.elements : skill.elements ?? [];
   if (effect.element === 'best') elements = skill.elements?.length ? skill.elements : ['wind', 'earth', 'water'];
   else if (effect.element) elements = [effect.element];

@@ -1,3 +1,4 @@
+import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-1';
 // パーティのキャラ：能力値・装備8枠・レベル。
 // 式は data/balance.json から読む。balance.json に式として書かれていないもの（説明の文だけのもの）は、
 // シミュレーター（sim/core.py）と同じ式を下の SIM_FORMULAS に置いて使う。docs/requests.md で balance.json への追加を依頼済み。
@@ -327,7 +328,7 @@ function recommendationProfile(data, member, skills) {
   let healing = /回復/.test(job.role ?? '') ? 2 : 0;
   for (const skill of skills) {
     if (skill.effect?.base === 'mag') magical++;
-    if (['weapon', 'str', 'spd', 'luk'].includes(skill.effect?.base)) physical++;
+    if (['weapon', 'def', 'str', 'spd', 'luk'].includes(skill.effect?.base)) physical++;
     if (skill.kind === 'heal') { magical++; healing++; }
   }
   return { magic: magical / (physical + magical), healing: healing > 0,
@@ -397,7 +398,7 @@ export function equipRecommended(data, game, member) {
   const profile = recommendationProfile(data, member, skills);
   let best = { ...original };
   probe.equip = best;
-  let score = recommendationScore(data, probe, profile);
+  let score = recommendationScore(data, probe, profile) + shieldRecommendationBonus(data, probe, skills);
   const consider = equip => {
     const used = new Set();
     probe.equip = equip;
@@ -409,7 +410,7 @@ export function equipRecommended(data, game, member) {
       used.add(gear.uid);
     }
     if (protectedSkills.some(skill => skillWeaponBlock(data, probe, skill))) return;
-    const next = recommendationScore(data, probe, profile);
+    const next = recommendationScore(data, probe, profile) + shieldRecommendationBonus(data, probe, skills);
     // 同点では変更しない。再実行でも同じ装備に落ち着く。
     if (next > score + 1e-8) { score = next; best = { ...equip }; }
   };

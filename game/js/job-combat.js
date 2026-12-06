@@ -1,3 +1,4 @@
+import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 // 職業の技能効果。数値は技能マスタ、蓄積は戦闘オブジェクトへ保存する。
 import { effectiveSkill } from './growth.js?v=playtest-bag-equip-1';
 import { gearDef, maxHp, maxMp } from './character.js?v=enhance-10pct-1';
@@ -9,13 +10,10 @@ export const weaponSkill = (skill) => Boolean(skill && !skill.isFinal
 export const songSkill = (skill) => masterTags(skill).includes('song');
 export const healingSkill = (skill) => masterTags(skill).includes('healing') || ['heal', 'heal_all', 'revive', 'cure', 'cure_all'].includes(skill?.kind);
 export function weaponAllowed(data, member, skill) {
-  const allowed = skill?.effect?.weapons;
-  if (!allowed?.length) return true;
-  const kind = member.equip?.weapon ? gearDef(data, member.equip.weapon).kind : 'none';
-  return allowed.includes(kind) || (!member.equip?.weapon && allowed.includes('unarmed'));
+  return !skillEquipmentBlock(data, member, skill);
 }
 export function passiveRules(data, member) {
-  return (member.loadout?.passives ?? []).map(id => data.skills.get(id)).filter(Boolean)
+  return (member.loadout?.passives ?? []).filter(id => (member.learned ?? []).includes(id)).map(id => data.skills.get(id)).filter(Boolean)
     .map(skill => effectiveSkill(data, member, skill)).filter(skill => weaponAllowed(data, member, skill) && skill.effect?.rules)
     .map(skill => ({ skill, ...skill.effect.rules }));
 }

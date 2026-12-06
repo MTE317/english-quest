@@ -1,3 +1,4 @@
+import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
 import { battleEnemyArt } from './enemy-sprite.js?v=map3-expansion-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
@@ -107,6 +108,7 @@ export function allyEffectEntries(data, game, battle, index) {
     const skill = data.skills.get(id);
     const name = skill?.name ?? (effect.blessing ? '加護' : key);
     const values = Object.entries(effect.values ?? {}).filter(([, value]) => value !== 0).map(([stat, value]) => buffText(data, stat, value));
+    if (effect.consumeDirect) values.push('次の直接攻撃1行動まで・自身の次の行動開始で失効');
     if (effect.shield > 0) values.push(`防護 ${effect.shield} HP`);
     if (effect.blessing) values.push('加護');
     if (effect.regen) values.push(`HP継続回復 ${Math.round(effect.regen.amount ?? 0)}`);
@@ -787,6 +789,10 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   }
 
   function ask(action) {
+    if (action.type === 'skill' && action.skillId) {
+      const reason = skillEquipmentBlock(data,g.party[b.turn.i],data.skills.get(action.skillId));
+      if (reason) return showPanel('装備条件', [el('p', {}, `現在の装備では使用できません：${reason}`)], {back:()=>showCommand('skill')});
+    }
     let ready;
     const hits = collectBattleHits(b, () => { ready = prepareQuizAction(data, g, b); });
     if (!ready) return loop(hits);

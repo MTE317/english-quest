@@ -53,6 +53,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     const code = [
       section('function gearLabel(', 'function memberBanner('),
       section('function showMember(', 'function skillIcon('),
+      section('function shieldSkillStatus(', '// ---------------- スキル装備・取り外し'),
       section('function equipmentChanges(', '// ---------------- 動作確認用'),
     ].join('\n');
     const context = vm.createContext({
@@ -196,4 +197,27 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     one(view,buttonText('この装備に替える')).click();
     assert.equal(member.equip.offhand,sub);assert.equal(game.storage.gear.length,0);
   } finally { globalThis.document=oldDocument;globalThis.Node=oldNode; }
+});
+
+test('盾の装備・能力パネルはセット済みの有効/無効と盾条件を表示する',()=>{
+  const oldDocument=globalThis.document,oldNode=globalThis.Node;
+  globalThis.Node=TestNode;globalThis.document={createElement:tag=>new TestNode(tag),createTextNode:text=>new TestNode('',text)};
+  try{
+    const data=realGameData(),game=createNewGame(data,defaultPartySpecs(data)),member=game.party[0];
+    member.learned=['warrior_A10','knight_A10','thief_P07','knight_P06','paladin_P06'];
+    member.loadout={actions:member.learned.slice(0,2),passives:member.learned.slice(2)};
+    member.equip.weapon=character.makeGear(game,'sword_t1');
+    const source=readFileSync(new URL('../js/pages/party-page.js',import.meta.url),'utf8');
+    const code=source.slice(source.indexOf('function shieldSkillStatus('),source.indexOf('// ---------------- スキル装備・取り外し'));
+    const context=vm.createContext({data,el,...growth,describeSkillForUI});vm.runInContext(code,context);
+    assert.match(context.shieldSkillStatus(member).textContent,/攻守一体：セット済み・効果無効（盾が必要）/);
+    member.equip.offhand=character.makeGear(game,'shield_t1');
+    assert.match(context.shieldSkillStatus(member).textContent,/攻守一体：有効/);
+    assert.match(context.shieldSkillStatus(member).textContent,/城塞の構え：セット済み・効果無効（大盾が必要）/);
+    assert.match(context.shieldSkillStatus(member,true).textContent,/聖盾の心得：有効/);
+    member.equip.offhand=character.makeGear(game,'great_shield_t1');
+    assert.match(context.shieldSkillStatus(member,true).textContent,/大盾の心得：有効/);
+    member.equip.weapon=character.makeGear(game,'greatsword_t1');
+    assert.match(context.shieldSkillStatus(member,true).textContent,/大盾の心得：セット済み・効果無効/);
+  }finally{globalThis.document=oldDocument;globalThis.Node=oldNode;}
 });

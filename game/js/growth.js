@@ -1,3 +1,4 @@
+import { skillEquipmentBlock, applyShieldBonus } from './skill-equipment.js?v=shield-skills-1';
 import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skill-growth-2';
 // 成長：共通AP・技能の修得と強化・装備枠・武器熟練度・ジョブチェンジ。
 // data に数として書かれていないものは GROWTH_FORMULAS に置く（docs/requests.md で依頼済み）。
@@ -78,7 +79,7 @@ export function learnBlock(data, member, skill) {
   if (skill.job !== 'common' && !hasVisitedJob(member, skill.job)) return '先にこのジョブへ転職してください';
   if (skill.isFinal) {
     const required = data.basicJobRules?.ultimate?.required_skills ?? 10;
-    const count = jobSkills(data, skill.job).filter((s) => !s.isFinal && isLearned(member, s)).length;
+    const count = jobSkills(data, skill.job).filter((s) => !s.isFinal && !s.effect?.optional_mastery && isLearned(member, s)).length;
     if (count < required) return `この職の奥義以外を${required}種類修得（${count}/${required}）`;
   }
   if (Array.isArray(skill.effect?.prerequisites)) {
@@ -132,11 +133,11 @@ export function usedSkillLevel(member, skill) {
 /** 元データを変更せず、指定キャラの使用Lvから毎回組み立てる。二重適用しない。 */
 export function effectiveSkill(data, member, skill) {
   const base = data.skills.get(skill.id) ?? skill;
-  if (!base.effect?.levels) return skill;
+  if (!base.effect?.levels) return applyShieldBonus(data, member, skill);
   const level = usedSkillLevel(member, base);
   const upgrade = base.effect.levels?.[level - 2];
-  if (!upgrade) return base;
-  return { ...base, mp: upgrade.mp ?? base.mp, effect: { ...base.effect, ...upgrade.effect }, level };
+  if (!upgrade) return applyShieldBonus(data, member, base);
+  return applyShieldBonus(data, member, { ...base, mp: upgrade.mp ?? base.mp, effect: { ...base.effect, ...upgrade.effect }, level });
 }
 export function upgradeSkillBlock(data, member, skill) {
   const level = learnedSkillLevel(member, skill);
@@ -185,13 +186,7 @@ const isPassive = (s) => s.kind === 'passive';
 
 /** 修得・装着は武器に縛らず、発動時だけ装備条件を確かめる。 */
 export function skillWeaponBlock(data, member, skill) {
-  const weapons = skill?.effect?.weapons;
-  const required = skill?.effect?.require_weapon;
-  if ((!Array.isArray(weapons) || !weapons.length) && !required) return '';
-  const kind = member.equip?.weapon ? gearDef(data, member.equip.weapon).kind : 'unarmed';
-  const allowed = Array.isArray(weapons) && weapons.length ? weapons : [required];
-  if (allowed.includes(kind) || (kind === 'unarmed' && allowed.includes('none'))) return '';
-  return `${allowed.map((id) => ['unarmed', 'none'].includes(id) ? '素手' : data.weaponTypes?.get(id)?.name ?? id).join('・')}が必要`;
+  return skillEquipmentBlock(data, member, skill);
 }
 
 /** 既存セーブを含め、アクティブとパッシブをスキル種別どおりに必ず分離する。 */
@@ -309,7 +304,7 @@ function commonMods(data, member) {
 // ---------------- ジョブを極める ----------------
 export function isJobMastered(data, member, jobId) {
   if ((member.masteredJobs ?? []).includes(jobId)) return true;
-  const skills = jobSkills(data, jobId);
+  const skills = jobSkills(data, jobId).filter(s => !s.effect?.optional_mastery);
   return skills.length > 0 && skills.every((s) => isLearned(member, s));
 }
 

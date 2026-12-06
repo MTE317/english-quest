@@ -1,3 +1,4 @@
+import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill, enemyBuffTarget } from './monster-skills.js?v=enemy-skills-1';
@@ -699,7 +700,8 @@ export function skillMp(data, member, skill, { battle = null, actor = null } = {
 function skillBlock(data, game, b, i, s) {
   const m = game.party[i];
   const a = b.allies[i];
-  if (!weaponAllowed(data, m, s)) return '対応する武器を装備すると使える';
+  const equipmentReason = skillEquipmentBlock(data, m, s);
+  if (equipmentReason) return equipmentReason;
   const advancedBlock = advancedSkillBlock(data, game, b, i, s);
   if (advancedBlock) return advancedBlock;
   const mysticBlock = mysticSkillBlock(b, i, s);
@@ -853,6 +855,11 @@ export function resolvePending(data, game, b, correct) {
   const i = p.actor;
   const m = game.party[i];
   const a = b.allies[i];
+  if (p.action.type === 'skill') {
+    const skill = data.skills.get(p.action.skillId);
+    const reason = skillEquipmentBlock(data, m, skill);
+    if (reason) { b.pending = null; return { blocked: reason }; }
+  }
   // 通常攻撃の準備は次の選択行動だけに持ち越す。失敗・道具・回復で温存しない。
   const normalSkillReady = a.normalSkillReady ?? false;
   a.normalSkillReady = false;
@@ -968,9 +975,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const enemy = b.enemies[e];
   const weapon = offhand ? m.equip.offhand : m.equip.weapon;
   const wdef = weapon ? gearDef(data, weapon) : null;
-  const wt = wdef ? data.weaponTypes.get(wdef.kind) : null;
-  const traits = wt?.traits ?? {};
+  const wt = skill?.effect.base === 'def' ? null : wdef ? data.weaponTypes.get(wdef.kind) : null;
   const base = skill?.effect.base ?? 'weapon';
+  const traits = base === 'def' ? {} : wt?.traits ?? {};
   const mods = memberMods(data, m);
   let kind; let els; let hits;
   let imb = 1;
@@ -982,7 +989,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     hits = skill?.effect.master ? [1] : wt?.id === 'fist' && mods.fist ? [mods.fist, mods.fist] : wt?.hits?.length ? wt.hits : [1];
     if (a.imbue && kind === 'phys') { els = [a.imbue]; imb = f(data, 'imbue_mul') + (mods.imbue ?? 0); }
   } else {
-    kind = base === 'phys' ? 'phys' : 'mag';
+    kind = ['phys', 'def'].includes(base) ? 'phys' : 'mag';
     els = skill.elements ?? [];
     hits = [1];
   }
@@ -999,12 +1006,12 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const mult = ((skill?.effect.m ?? 1) + (skill?.effect.rules?.rhythm_power ?? 0)*(a.advancedAction?.rhythmSpent ?? 0))
     * (skill && base === 'weapon' ? traits.weapon_skill_mul ?? 1 : 1);
   const qigong = masterTags(skill).includes('qigong') || skill?.effect.rules?.no_weapon_power;
-  const statVal = skill?.effect.rules?.nature_snapshot?.mag ?? (skill?.effect.rules?.nature_beast ? st.mag : (kind === 'phys'
+  const statVal = base === 'def' ? st.def : skill?.effect.rules?.nature_snapshot?.mag ?? (skill?.effect.rules?.nature_beast ? st.mag : (kind === 'phys'
     ? (skill?.effect.beststat ? Math.max(st.str, st.mag) : st.str) * (qigong ? 1 : traits.str_mul ?? 1) + (qigong ? 0 : st.mag * (mods.mag2phys ?? 0))
       + st.mag*(skill?.effect.rules?.hybrid_mag_rate??0)
     : st.mag * (skill?.effect.master && base !== 'weapon' ? 1 : traits.mag_mul ?? 1) * (1 + bval(a.buffs, 'magb')))
     + (skill?.effect.rules?.companion_attack ? Math.floor(maxHp(data,m)*.08) : 0));
-  const wpow = skill?.effect.rules?.nature_snapshot?.spell ?? (qigong ? 0 : skill && (base === 'mag'||skill.effect.rules?.nature_beast) ? spellPower(data, m) + (skill.effect.rules?.scythe_spell?scytheSpellPower(data,m):0)
+  const wpow = base === 'def' ? 0 : skill?.effect.rules?.nature_snapshot?.spell ?? (qigong ? 0 : skill && (base === 'mag'||skill.effect.rules?.nature_beast) ? spellPower(data, m) + (skill.effect.rules?.scythe_spell?scytheSpellPower(data,m):0)
     : weaponPower(data, m, weapon) + st.mag * (mods.mag_to_atk ?? 0));
   const bard = !data.basicJobRules && game.party.find((x, j) => x.job === 'bard' && canAct(game, b, j));
   const song = bard ? data.balance.battle.bard_song + (weaponTraits(data, bard.equip.weapon).song_bonus ?? 0) : 0;
@@ -1046,7 +1053,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   if (mods.lowhp_dmg && m.hp < maxHp(data, m) * 0.5) pm += mods.lowhp_dmg;
   const attackBase = (statVal + (base === 'weapon' || kind === 'mag' || skill?.effect.rules?.nature_beast ? wpow : wpow * 0.8)) * mult * cm * dm * imb;
   const pierce = kind === 'phys'
-    ? Math.min(data.basicJobRules?.caps?.def_ignore ?? .9, (qigong ? 0 : wt?.defPierce ?? 0) + (skill?.effect.defign ?? 0)
+    ? Math.min(data.basicJobRules?.caps?.def_ignore ?? .9, (qigong || base === 'def' ? 0 : wt?.defPierce ?? 0) + (skill?.effect.defign ?? 0)
       + tacticalDefIgnore(b, i, skill) + pursuitDefIgnore(b,i,e,skill) + affixSum(m, 'DEF_PIERCE') / 100
       + (base==='weapon' && wt?.id==='gun' ? ruleNumber(data,m,'gun_def_ignore') : 0)) : 0;
   const defense = kind === 'phys' ? enemy.def * (1 - pierce) : enemy.res;
@@ -2033,6 +2040,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
       ...(regen ? { regen: { amount, trigger: regen.trigger } } : {}), ...(rules.mp_save ? { mpSave: rules.mp_save } : {}) });
   }
   if (rules.cover && (rules.cover.target !== 'selected' || target !== actor)) { const key=rules.cover.target==='all'?'masterUltimateCover':'masterCover'; ally[key]={...rules.cover,targetIndex:target,remaining:rules.cover.turns,grantedClock:b.actionClock}; }
+  if (rules.next_direct_cut) grantMasterEffect(b,actor,skill.id,{values:{cut:rules.next_direct_cut*cm},remaining:1,expire:'start',consumeDirect:true,skillId:skill.id});
   if (rules.counter) ally.masterCounter = { ...rules.counter, remaining: rules.counter.turns, grantedClock: b.actionClock, skillId: skill.id,
     ...(rules.counter.targeted ? {target} : {}) };
   if (rules.status_resist) for (const t of targets.length ? targets : [actor]) grantMasterEffect(b, t, skill.id, { statusResist: {...rules.status_resist}, remaining: rules.status_resist.turns });
@@ -2907,6 +2915,7 @@ function enemyTurn(data, game, b, e) {
     const incomingElements = Array.isArray(attackElement) ? attackElement : String(attackElement ?? '').split('|');
     const orderCut=!intent.sweep&&t===original?Math.max(ta.strategistOrder?.type==='guard'?ta.strategistOrder.rate:0,
       ta.strategistUltimate?.guard??0):0;
+    for (const effect of Object.values(ta.masterEffects ?? {})) if (effect.consumeDirect) effect.consumedClock = b.enemyActionClock;
     const cut = 1 - Math.min(f(data, 'damage_cut_cap'), bval(b.partyBuffs, 'cut') + bval(ta.buffs, 'cut')
       + (memberMods(data, target).damage_cut ?? 0) + gearCut + (magic ? 0 : bval(ta.buffs, 'pcut'))
       + masterBuff(data, game, b, t, 'cut') + masterBuff(data, game, b, t, magic ? 'mcut' : 'pcut')
@@ -2956,7 +2965,7 @@ function enemyTurn(data, game, b, e) {
     }
     stanceReactions.push(() => {
     if (!magic && enemy.hp > 0 && counterStance && canAct(game, b, t)
-      && !['sleep', 'freeze', 'stun', 'petrify', 'confusion', 'charm'].some(id => ta.statuses[id])) {
+      && !['sleep', 'freeze', 'stun', 'petrify', 'paralysis', 'confusion', 'charm'].some(id => ta.statuses[id])) {
       if (ta.counterRound !== b.round) { ta.counterRound = b.round; ta.counterCount = 0; }
       if ((ta.counterCount ?? 0) < Math.min(sharedCounterCap, counterStance.limit ?? 1)) {
         ta.counterCount = (ta.counterCount ?? 0) + 1;
@@ -2993,6 +3002,8 @@ function enemyTurn(data, game, b, e) {
     },
   });
   for (const react of gearReactions) react();
+  for (const ally of b.allies) for (const [key,effect] of Object.entries(ally.masterEffects ?? {}))
+    if (effect.consumeDirect && effect.consumedClock === b.enemyActionClock) delete ally.masterEffects[key];
   finishReadGuards(b);
   finish({performed:true,magic:actionMagic,physical:!actionMagic});
 }
