@@ -1,0 +1,167 @@
+id,status,star,workshopLevel,n,mean,p05,p50,p95,materialOnlyMean,censored,seasonal,method,goldIncludes,reason
+cr1_sword,measured,1,1,256,34.18359375,18,30,69,34.18359375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_greatsword,measured,1,1,256,16.24609375,6,12,39,16.24609375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_katana,measured,1,1,256,30.90234375,18,30,48,30.90234375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_dagger,measured,1,1,256,14.82421875,9,12,30,14.82421875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_axe,measured,1,1,256,26.6953125,6,18,78,26.6953125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_spear,measured,1,1,256,17.7578125,7,14,39,17.7578125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_bow,measured,1,1,256,6.390625,4,8,8,6.390625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_hammer,measured,1,1,256,8.4609375,6,7,12,8.4609375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_fist,measured,1,1,256,6.453125,4,8,8,6.453125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_staff,measured,1,1,256,9.22265625,6,9,15,9.22265625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_tome,measured,1,1,256,26.5546875,15,24,45,26.5546875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_instrument,measured,1,1,256,36.05859375,12,33,63,36.05859375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_gun,measured,1,1,256,26.56640625,12,24,42,26.56640625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_whip,measured,1,1,256,9.12890625,6,9,15,9.12890625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_scythe,measured,1,1,256,16.16796875,6,12,39,16.16796875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr1_fan,measured,1,1,256,35.77734375,15,30,66,35.77734375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_sword,measured,2,2,256,28.40625,16,28,48,28.40625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_sword,measured,3,3,256,14.21875,12,12,20,14.21875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_sword_summer,measured,3,3,256,47.05078125,21,45,81,47.05078125,0,"[""summer""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_greatsword_boss,measured,2,2,256,18.796875,10,17,41,18.796875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_greatsword,measured,3,3,256,25.0625,12,20,48,25.0625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_katana,measured,2,2,256,17.58984375,9,18,27,17.58984375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_katana_winter,measured,2,2,256,27.09375,9,24,48,27.09375,0,"[""winter""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_dagger,measured,2,2,256,22.23046875,12,21,39,22.23046875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_dagger,measured,3,3,256,25.234375,12,20,52,25.234375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_dagger_spring,measured,3,3,256,14.91015625,11,14,24,14.91015625,0,"[""spring""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_axe,measured,2,2,256,59.7109375,10,44,176,59.7109375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_axe,measured,3,3,256,12.59375,11,11,17,12.59375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_spear,measured,3,3,256,16.5625,7,15,27,16.5625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_spear_boss,measured,3,3,256,20.25,12,16,40,20.25,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_bow,measured,2,2,256,27.84375,16,24,44,27.84375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_bow_boss,measured,3,3,256,12.3125,4,8,36,12.3125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_hammer,measured,2,2,256,16.15625,8,16,24,16.15625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_hammer_earth,measured,2,2,256,7.18359375,6,6,12,7.18359375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_hammer,measured,3,3,256,15.375,4,16,24,15.375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_fist,measured,2,2,256,35.5234375,16,34,60,35.5234375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_staff,measured,2,2,256,21.70703125,11,19,40,21.70703125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_staff_summer,measured,2,2,256,13.93359375,9,12,24,13.93359375,0,"[""summer""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_staff,measured,3,3,256,30.046875,16,28,52,30.046875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_tome,measured,2,2,256,35.546875,14,36,60,35.546875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_tome_summer,measured,2,2,256,49.8984375,21,45,93,49.8984375,0,"[""summer""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_tome,measured,3,3,256,30.171875,16,28,52,30.171875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_instrument,measured,3,3,256,31.51171875,9,30,57,31.51171875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_gun,measured,2,2,256,27.734375,16,24,44,27.734375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_gun,measured,3,3,256,32.71875,16,28,64,32.71875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_whip,measured,2,2,256,21.05859375,9,18,45,21.05859375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_whip,measured,3,3,256,15.734375,8,16,24,15.734375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_scythe_spring,measured,2,2,256,21.609375,9,18,42,21.609375,0,"[""spring""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr3_scythe,measured,3,3,256,49.2421875,18,46,88,49.2421875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_fan,measured,2,2,256,9.984375,6,9,15,9.984375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr2_fan_autumn,measured,2,2,256,23.87109375,12,21,42,23.87109375,0,"[""autumn""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+tidal_sword,measured,4,4,256,107.265625,38,86,252,107.265625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+obsidian_sword,measured,5,5,256,31.203125,16,28,60,31.203125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+mirror_sword,measured,4,4,256,96.6328125,36,78,246,96.6328125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_greatsword_s4,measured,4,4,256,41.859375,16,40,72,41.859375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_greatsword_s6,measured,6,6,256,20.40625,14,22,30,20.40625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_greatsword_s8,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_greatsword_s10,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_greatsword_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_katana_s4,measured,4,4,256,59.8125,34,58,94,59.8125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_katana_s6,measured,6,6,256,21.5625,21,21,30,21.5625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_katana_s8,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_katana_s10,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_katana_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_dagger_s4,measured,4,4,256,106.2421875,60,96,180,106.2421875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_dagger_s6,measured,6,6,256,108.1015625,20,87,272,108.1015625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_dagger_s8,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_dagger_s10,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_dagger_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_axe_s4,measured,4,4,256,103.8125,48,88,204,103.8125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_axe_s6,measured,6,6,256,60.1875,20,40,160,60.1875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_axe_s8,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_axe_s10,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_axe_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_spear_s4,measured,4,4,256,107.3671875,60,96,180,107.3671875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_spear_s6,measured,6,6,256,21.52734375,21,21,30,21.52734375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_spear_s8,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_spear_s10,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_spear_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_bow_s4,measured,4,4,256,62.078125,34,60,100,62.078125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_bow_s6,measured,6,6,256,28.875,14,26,50,28.875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_bow_s8,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_bow_s10,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_bow_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_hammer_s4,measured,4,4,256,29.734375,12,28,56,29.734375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_hammer_s6,measured,6,6,256,59.34375,20,36,160,59.34375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_hammer_s8,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_hammer_s10,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_hammer_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_fist_s4,measured,4,4,256,104.6328125,46,90,198,104.6328125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_fist_s6,measured,6,6,256,30.46875,12,28,52,30.46875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_fist_s8,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_fist_s10,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_fist_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_staff_s4,measured,4,4,256,74.171875,40,68,128,74.171875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_staff_s6,measured,6,6,256,29.390625,18,30,46,29.390625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_staff_s8,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_staff_s10,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_staff_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_tome_s4,measured,4,4,256,106.6640625,60,102,192,106.6640625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_tome_s6,measured,6,6,256,27.5703125,17,26,44,27.5703125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_tome_s8,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_tome_s10,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_tome_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_instrument_s4,measured,4,4,256,37.375,20,36,64,37.375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_instrument_s6,measured,6,6,256,33.546875,16,32,52,33.546875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_instrument_s8,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_instrument_s10,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_instrument_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_gun_s4,measured,4,4,256,83.40625,44,80,132,83.40625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_gun_s6,measured,6,6,256,16.71875,8,16,24,16.71875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_gun_s8,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_gun_s10,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_gun_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_whip_s4,measured,4,4,256,167.515625,92,156,260,167.515625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_whip_s6,measured,6,6,256,75.1328125,19,54,210,75.1328125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_whip_s8,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_whip_s10,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_whip_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_scythe_s6,measured,6,6,256,26.37890625,18,28,38,26.37890625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_scythe_s9,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_scythe_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_fan_s6,measured,6,6,256,23.984375,8,24,44,23.984375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+craft_fan_s9,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+craft_fan_s12,unreleased,,,0,,,,,,,,,,未公開素材を仮想供給しない
+cr2_nox_requiem_staff,measured,2,2,256,30.375,12,30,48,30.375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_map4_lightning_gun,measured,5,5,256,31.5,12,32,52,31.5,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_map5_breach_hammer,measured,5,5,256,24.015625,16,24,32,24.015625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_map5_drive_spear,measured,6,6,256,22.765625,12,24,32,22.765625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_shield_stone,measured,2,2,256,18.3203125,10,14,42,18.3203125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_shield_coral,measured,3,3,256,15.1640625,9,15,24,15.1640625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_shield_tide,measured,4,4,256,134.3203125,90,132,186,134.3203125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_shield_star,measured,5,5,256,20.58984375,6,18,42,20.58984375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_shield_dragon,measured,6,6,256,31.234375,18,30,46,31.234375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_shield_machine,measured,6,6,256,22.75,16,24,28,22.75,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_shield_seal,measured,7,7,256,22.5390625,20,20,30,22.5390625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_oborozuki,measured,1,1,256,13.734375,9,12,24,13.734375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_brute,measured,1,1,256,15.921875,6,12,39,15.921875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_rainstaff,measured,1,1,256,9.046875,6,9,15,9.046875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_fairybell,measured,1,1,256,34.5234375,12,33,63,34.5234375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_granpierce,measured,2,2,256,15.796875,8,16,24,15.796875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_bonecrusher,measured,2,2,256,35.234375,16,36,54,35.234375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_aquafang,measured,4,4,256,150.375,84,132,270,150.375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_celestia,measured,4,4,256,44.421875,28,44,64,44.421875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_glaciel,measured,4,4,256,105.5859375,60,96,180,105.5859375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_nocturne,measured,4,4,256,52.9921875,18,48,102,52.9921875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_valheit,measured,5,5,256,28.78125,12,28,52,28.78125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_astral,measured,5,5,256,70,50,70,98,70,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_solignis,measured,6,6,256,30.984375,18,30,46,30.984375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_arcray,measured,6,6,256,58.28125,24,40,148,58.28125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_mercurius,measured,6,6,256,27.625,22,26,34,27.625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_abysscode,measured,7,7,256,22.3046875,20,20,30,22.3046875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_mirage,measured,1,1,256,13.265625,6,12,24,13.265625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_ironfang_guard,measured,1,1,256,32.0625,18,30,48,32.0625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_beastwall,measured,1,1,256,16.76171875,6,12,39,16.76171875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_ventoguard,measured,2,2,256,9.8203125,6,9,15,9.8203125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_granrock,measured,2,2,256,16.3125,8,16,24,16.3125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_lumiere,measured,4,4,256,74.71875,44,72,124,74.71875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_pearlshell,measured,4,4,256,149.4375,78,132,270,149.4375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_bronzebastion,measured,4,4,256,70.4609375,22,58,162,70.4609375,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_shadowcrystal,measured,5,5,256,27.671875,12,28,48,27.671875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_voltguard,measured,5,5,256,31.953125,8,32,52,31.953125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_obsidianwall,measured,5,5,256,29.265625,16,28,52,29.265625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_logica,measured,6,6,256,27.5625,18,26,34,27.5625,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_fulgur,measured,6,6,256,62.453125,24,36,160,62.453125,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,
+cr_furnacewall,measured,5,5,256,23.171875,12,24,28,23.171875,0,"[""all""]",adaptive_full_expedition_bootstrap_integer_inventory,battle_and_bounty_minus_expedition_fee; no_sell_no_inn_no_investment,

@@ -1,0 +1,1394 @@
+{
+  "STR": {
+    "slot": "accessory",
+    "stat": "STR",
+    "min": 2,
+    "max": 6,
+    "scales": true,
+    "weight": 8,
+    "id": "STR"
+  },
+  "MAG": {
+    "slot": "accessory",
+    "stat": "MAG",
+    "min": 2,
+    "max": 6,
+    "scales": true,
+    "weight": 8,
+    "id": "MAG"
+  },
+  "CRT": {
+    "slot": "accessory",
+    "stat": "CRT",
+    "min": 1,
+    "max": 4,
+    "scales": false,
+    "weight": 6,
+    "id": "CRT"
+  },
+  "LUK": {
+    "slot": "accessory",
+    "stat": "LUK",
+    "min": 2,
+    "max": 6,
+    "scales": true,
+    "weight": 6,
+    "id": "LUK"
+  },
+  "SPD": {
+    "slot": "accessory",
+    "stat": "SPD",
+    "min": 1,
+    "max": 4,
+    "scales": true,
+    "weight": 6,
+    "id": "SPD"
+  },
+  "TYPE_BONUS:amorphous": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:amorphous"
+  },
+  "TYPE_BONUS:beast": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:beast"
+  },
+  "TYPE_BONUS:humanoid": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:humanoid"
+  },
+  "TYPE_BONUS:bird": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:bird"
+  },
+  "TYPE_BONUS:insect": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:insect"
+  },
+  "TYPE_BONUS:spirit": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:spirit"
+  },
+  "TYPE_BONUS:plant": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:plant"
+  },
+  "TYPE_BONUS:undead": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:undead"
+  },
+  "TYPE_BONUS:golem": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:golem"
+  },
+  "TYPE_BONUS:ghost": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:ghost"
+  },
+  "TYPE_BONUS:giant": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:giant"
+  },
+  "TYPE_BONUS:aquatic": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:aquatic"
+  },
+  "TYPE_BONUS:demon": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:demon"
+  },
+  "TYPE_BONUS:machine": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:machine"
+  },
+  "TYPE_BONUS:fairy": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:fairy"
+  },
+  "TYPE_BONUS:dragon": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:dragon"
+  },
+  "TYPE_BONUS:aberration": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:aberration"
+  },
+  "TYPE_BONUS:divine_beast": {
+    "slot": "weapon",
+    "stat": "TYPE_BONUS",
+    "min": 30,
+    "max": 30,
+    "scales": false,
+    "weight": 5,
+    "id": "TYPE_BONUS:divine_beast"
+  },
+  "ELEMENT:slash": {
+    "slot": "weapon",
+    "stat": "ELEMENT",
+    "min": 1,
+    "max": 1,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEMENT:slash"
+  },
+  "ELEMENT:pierce": {
+    "slot": "weapon",
+    "stat": "ELEMENT",
+    "min": 1,
+    "max": 1,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEMENT:pierce"
+  },
+  "ELEMENT:blunt": {
+    "slot": "weapon",
+    "stat": "ELEMENT",
+    "min": 1,
+    "max": 1,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEMENT:blunt"
+  },
+  "ELEMENT:fire": {
+    "slot": "weapon",
+    "stat": "ELEMENT",
+    "min": 1,
+    "max": 1,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEMENT:fire"
+  },
+  "ELEMENT:ice": {
+    "slot": "weapon",
+    "stat": "ELEMENT",
+    "min": 1,
+    "max": 1,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEMENT:ice"
+  },
+  "ELEMENT:wind": {
+    "slot": "weapon",
+    "stat": "ELEMENT",
+    "min": 1,
+    "max": 1,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEMENT:wind"
+  },
+  "ELEMENT:earth": {
+    "slot": "weapon",
+    "stat": "ELEMENT",
+    "min": 1,
+    "max": 1,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEMENT:earth"
+  },
+  "ELEMENT:thunder": {
+    "slot": "weapon",
+    "stat": "ELEMENT",
+    "min": 1,
+    "max": 1,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEMENT:thunder"
+  },
+  "ELEMENT:water": {
+    "slot": "weapon",
+    "stat": "ELEMENT",
+    "min": 1,
+    "max": 1,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEMENT:water"
+  },
+  "ELEMENT:light": {
+    "slot": "weapon",
+    "stat": "ELEMENT",
+    "min": 1,
+    "max": 1,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEMENT:light"
+  },
+  "ELEMENT:dark": {
+    "slot": "weapon",
+    "stat": "ELEMENT",
+    "min": 1,
+    "max": 1,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEMENT:dark"
+  },
+  "CRIT_DMG": {
+    "slot": "accessory",
+    "stat": "CRIT_DMG",
+    "min": 5,
+    "max": 12,
+    "scales": false,
+    "weight": 5,
+    "id": "CRIT_DMG"
+  },
+  "WEAK_DMG": {
+    "slot": "accessory",
+    "stat": "WEAK_DMG",
+    "min": 5,
+    "max": 12,
+    "scales": false,
+    "weight": 5,
+    "id": "WEAK_DMG"
+  },
+  "STATUS_RATE:poison": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:poison"
+  },
+  "STATUS_RATE:toxic": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:toxic"
+  },
+  "STATUS_RATE:burn": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:burn"
+  },
+  "STATUS_RATE:bleed": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:bleed"
+  },
+  "STATUS_RATE:curse": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:curse"
+  },
+  "STATUS_RATE:sleep": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:sleep"
+  },
+  "STATUS_RATE:paralysis": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:paralysis"
+  },
+  "STATUS_RATE:freeze": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:freeze"
+  },
+  "STATUS_RATE:stun": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:stun"
+  },
+  "STATUS_RATE:petrify": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:petrify"
+  },
+  "STATUS_RATE:bind": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:bind"
+  },
+  "STATUS_RATE:fear": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:fear"
+  },
+  "STATUS_RATE:silence": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:silence"
+  },
+  "STATUS_RATE:seal": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:seal"
+  },
+  "STATUS_RATE:blind": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:blind"
+  },
+  "STATUS_RATE:confusion": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:confusion"
+  },
+  "STATUS_RATE:charm": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:charm"
+  },
+  "STATUS_RATE:taunt": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:taunt"
+  },
+  "STATUS_RATE:weaken": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:weaken"
+  },
+  "STATUS_RATE:doom": {
+    "slot": "accessory",
+    "stat": "STATUS_RATE",
+    "min": 4,
+    "max": 12.5,
+    "scales": false,
+    "weight": 4,
+    "id": "STATUS_RATE:doom"
+  },
+  "DOT_POWER:poison": {
+    "slot": "accessory",
+    "stat": "DOT_POWER",
+    "min": 6,
+    "max": 15,
+    "scales": false,
+    "weight": 4,
+    "id": "DOT_POWER:poison"
+  },
+  "DOT_POWER:toxic": {
+    "slot": "accessory",
+    "stat": "DOT_POWER",
+    "min": 6,
+    "max": 15,
+    "scales": false,
+    "weight": 4,
+    "id": "DOT_POWER:toxic"
+  },
+  "DOT_POWER:burn": {
+    "slot": "accessory",
+    "stat": "DOT_POWER",
+    "min": 6,
+    "max": 15,
+    "scales": false,
+    "weight": 4,
+    "id": "DOT_POWER:burn"
+  },
+  "DOT_POWER:bleed": {
+    "slot": "accessory",
+    "stat": "DOT_POWER",
+    "min": 6,
+    "max": 15,
+    "scales": false,
+    "weight": 4,
+    "id": "DOT_POWER:bleed"
+  },
+  "LIFESTEAL": {
+    "slot": "weapon",
+    "stat": "LIFESTEAL",
+    "min": 3,
+    "max": 5,
+    "scales": false,
+    "weight": 3,
+    "id": "LIFESTEAL"
+  },
+  "MP_ON_HIT": {
+    "slot": "weapon",
+    "stat": "MP_ON_HIT",
+    "min": 1,
+    "max": 2,
+    "scales": false,
+    "weight": 3,
+    "id": "MP_ON_HIT"
+  },
+  "DEF_PIERCE": {
+    "slot": "weapon",
+    "stat": "DEF_PIERCE",
+    "min": 4,
+    "max": 10,
+    "scales": false,
+    "weight": 4,
+    "id": "DEF_PIERCE"
+  },
+  "EXTRA_HIT": {
+    "slot": "weapon",
+    "stat": "EXTRA_HIT",
+    "min": 3,
+    "max": 7,
+    "scales": false,
+    "weight": 3,
+    "id": "EXTRA_HIT"
+  },
+  "HEAL_POWER": {
+    "slot": "accessory",
+    "stat": "HEAL_POWER",
+    "min": 5,
+    "max": 12,
+    "scales": false,
+    "weight": 4,
+    "id": "HEAL_POWER"
+  },
+  "PARTY_BUFF_POWER": {
+    "slot": "accessory",
+    "stat": "PARTY_BUFF_POWER",
+    "min": 4,
+    "max": 10,
+    "scales": false,
+    "weight": 4,
+    "id": "PARTY_BUFF_POWER"
+  },
+  "MP_SAVE": {
+    "slot": "accessory",
+    "stat": "MP_SAVE",
+    "min": 3,
+    "max": 8,
+    "scales": false,
+    "weight": 4,
+    "id": "MP_SAVE"
+  },
+  "VS_STATUS:poison": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:poison"
+  },
+  "VS_STATUS:toxic": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:toxic"
+  },
+  "VS_STATUS:burn": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:burn"
+  },
+  "VS_STATUS:bleed": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:bleed"
+  },
+  "VS_STATUS:curse": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:curse"
+  },
+  "VS_STATUS:sleep": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:sleep"
+  },
+  "VS_STATUS:paralysis": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:paralysis"
+  },
+  "VS_STATUS:freeze": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:freeze"
+  },
+  "VS_STATUS:stun": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:stun"
+  },
+  "VS_STATUS:petrify": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:petrify"
+  },
+  "VS_STATUS:bind": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:bind"
+  },
+  "VS_STATUS:fear": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:fear"
+  },
+  "VS_STATUS:silence": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:silence"
+  },
+  "VS_STATUS:seal": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:seal"
+  },
+  "VS_STATUS:blind": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:blind"
+  },
+  "VS_STATUS:confusion": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:confusion"
+  },
+  "VS_STATUS:charm": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:charm"
+  },
+  "VS_STATUS:taunt": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:taunt"
+  },
+  "VS_STATUS:weaken": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:weaken"
+  },
+  "VS_STATUS:doom": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:doom"
+  },
+  "VS_STATUS:statdown": {
+    "slot": "accessory",
+    "stat": "VS_STATUS",
+    "min": 8,
+    "max": 16,
+    "scales": false,
+    "weight": 3,
+    "id": "VS_STATUS:statdown"
+  },
+  "FIRST_HIT": {
+    "slot": "accessory",
+    "stat": "FIRST_HIT",
+    "min": 8,
+    "max": 15,
+    "scales": false,
+    "weight": 2,
+    "id": "FIRST_HIT"
+  },
+  "NORMAL_SKILL": {
+    "slot": "accessory",
+    "stat": "NORMAL_SKILL",
+    "min": 8,
+    "max": 15,
+    "scales": false,
+    "weight": 2,
+    "id": "NORMAL_SKILL"
+  },
+  "CRIT_MP": {
+    "slot": "accessory",
+    "stat": "CRIT_MP",
+    "min": 1,
+    "max": 1.5,
+    "scales": false,
+    "weight": 2,
+    "id": "CRIT_MP"
+  },
+  "ATTACK_HEAL": {
+    "slot": "accessory",
+    "stat": "ATTACK_HEAL",
+    "min": 3,
+    "max": 6,
+    "scales": false,
+    "weight": 2,
+    "id": "ATTACK_HEAL"
+  },
+  "OVERHEAL_SHIELD": {
+    "slot": "accessory",
+    "stat": "OVERHEAL_SHIELD",
+    "min": 10,
+    "max": 20,
+    "scales": false,
+    "weight": 2,
+    "id": "OVERHEAL_SHIELD"
+  },
+  "ELEM_DMG:slash": {
+    "slot": "accessory",
+    "stat": "ELEM_DMG",
+    "min": 4,
+    "max": 8,
+    "scales": false,
+    "weight": 3,
+    "id": "ELEM_DMG:slash"
+  },
+  "ELEM_DMG:pierce": {
+    "slot": "accessory",
+    "stat": "ELEM_DMG",
+    "min": 4,
+    "max": 8,
+    "scales": false,
+    "weight": 3,
+    "id": "ELEM_DMG:pierce"
+  },
+  "ELEM_DMG:blunt": {
+    "slot": "accessory",
+    "stat": "ELEM_DMG",
+    "min": 4,
+    "max": 8,
+    "scales": false,
+    "weight": 3,
+    "id": "ELEM_DMG:blunt"
+  },
+  "ELEM_DMG:fire": {
+    "slot": "accessory",
+    "stat": "ELEM_DMG",
+    "min": 4,
+    "max": 8,
+    "scales": false,
+    "weight": 3,
+    "id": "ELEM_DMG:fire"
+  },
+  "ELEM_DMG:ice": {
+    "slot": "accessory",
+    "stat": "ELEM_DMG",
+    "min": 4,
+    "max": 8,
+    "scales": false,
+    "weight": 3,
+    "id": "ELEM_DMG:ice"
+  },
+  "ELEM_DMG:wind": {
+    "slot": "accessory",
+    "stat": "ELEM_DMG",
+    "min": 4,
+    "max": 8,
+    "scales": false,
+    "weight": 3,
+    "id": "ELEM_DMG:wind"
+  },
+  "ELEM_DMG:earth": {
+    "slot": "accessory",
+    "stat": "ELEM_DMG",
+    "min": 4,
+    "max": 8,
+    "scales": false,
+    "weight": 3,
+    "id": "ELEM_DMG:earth"
+  },
+  "ELEM_DMG:thunder": {
+    "slot": "accessory",
+    "stat": "ELEM_DMG",
+    "min": 4,
+    "max": 8,
+    "scales": false,
+    "weight": 3,
+    "id": "ELEM_DMG:thunder"
+  },
+  "ELEM_DMG:water": {
+    "slot": "accessory",
+    "stat": "ELEM_DMG",
+    "min": 4,
+    "max": 8,
+    "scales": false,
+    "weight": 3,
+    "id": "ELEM_DMG:water"
+  },
+  "ELEM_DMG:light": {
+    "slot": "accessory",
+    "stat": "ELEM_DMG",
+    "min": 4,
+    "max": 8,
+    "scales": false,
+    "weight": 3,
+    "id": "ELEM_DMG:light"
+  },
+  "ELEM_DMG:dark": {
+    "slot": "accessory",
+    "stat": "ELEM_DMG",
+    "min": 4,
+    "max": 8,
+    "scales": false,
+    "weight": 3,
+    "id": "ELEM_DMG:dark"
+  },
+  "HP": {
+    "slot": "accessory",
+    "stat": "HP",
+    "min": 8,
+    "max": 25,
+    "scales": true,
+    "weight": 8,
+    "id": "HP"
+  },
+  "DEF": {
+    "slot": "accessory",
+    "stat": "DEF",
+    "min": 2,
+    "max": 6,
+    "scales": true,
+    "weight": 6,
+    "id": "DEF"
+  },
+  "RES": {
+    "slot": "accessory",
+    "stat": "RES",
+    "min": 2,
+    "max": 6,
+    "scales": true,
+    "weight": 6,
+    "id": "RES"
+  },
+  "EVA": {
+    "slot": "cloak",
+    "stat": "EVA",
+    "min": 1,
+    "max": 4,
+    "scales": false,
+    "weight": 8,
+    "id": "EVA"
+  },
+  "STATUS_RES:poison": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:poison"
+  },
+  "STATUS_RES:toxic": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:toxic"
+  },
+  "STATUS_RES:burn": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:burn"
+  },
+  "STATUS_RES:bleed": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:bleed"
+  },
+  "STATUS_RES:curse": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:curse"
+  },
+  "STATUS_RES:sleep": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:sleep"
+  },
+  "STATUS_RES:paralysis": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:paralysis"
+  },
+  "STATUS_RES:freeze": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:freeze"
+  },
+  "STATUS_RES:stun": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:stun"
+  },
+  "STATUS_RES:petrify": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:petrify"
+  },
+  "STATUS_RES:bind": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:bind"
+  },
+  "STATUS_RES:fear": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:fear"
+  },
+  "STATUS_RES:silence": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:silence"
+  },
+  "STATUS_RES:seal": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:seal"
+  },
+  "STATUS_RES:blind": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:blind"
+  },
+  "STATUS_RES:confusion": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:confusion"
+  },
+  "STATUS_RES:charm": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:charm"
+  },
+  "STATUS_RES:taunt": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:taunt"
+  },
+  "STATUS_RES:weaken": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:weaken"
+  },
+  "STATUS_RES:doom": {
+    "slot": "accessory",
+    "stat": "STATUS_RES",
+    "min": 5,
+    "max": 20,
+    "scales": false,
+    "weight": 6,
+    "id": "STATUS_RES:doom"
+  },
+  "PHYS_CUT": {
+    "slot": "armor",
+    "stat": "PHYS_CUT",
+    "min": 2,
+    "max": 5,
+    "scales": false,
+    "weight": 5,
+    "id": "PHYS_CUT"
+  },
+  "MAGIC_CUT": {
+    "slot": "cloak",
+    "stat": "MAGIC_CUT",
+    "min": 3,
+    "max": 10,
+    "scales": false,
+    "weight": 6,
+    "id": "MAGIC_CUT"
+  },
+  "COUNTER": {
+    "slot": "accessory",
+    "stat": "COUNTER",
+    "min": 3,
+    "max": 8,
+    "scales": false,
+    "weight": 4,
+    "id": "COUNTER"
+  },
+  "ELEM_RES:slash": {
+    "slot": "accessory",
+    "stat": "ELEM_RES",
+    "min": 10,
+    "max": 25,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEM_RES:slash"
+  },
+  "ELEM_RES:pierce": {
+    "slot": "accessory",
+    "stat": "ELEM_RES",
+    "min": 10,
+    "max": 25,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEM_RES:pierce"
+  },
+  "ELEM_RES:blunt": {
+    "slot": "accessory",
+    "stat": "ELEM_RES",
+    "min": 10,
+    "max": 25,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEM_RES:blunt"
+  },
+  "ELEM_RES:fire": {
+    "slot": "accessory",
+    "stat": "ELEM_RES",
+    "min": 10,
+    "max": 25,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEM_RES:fire"
+  },
+  "ELEM_RES:ice": {
+    "slot": "accessory",
+    "stat": "ELEM_RES",
+    "min": 10,
+    "max": 25,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEM_RES:ice"
+  },
+  "ELEM_RES:wind": {
+    "slot": "accessory",
+    "stat": "ELEM_RES",
+    "min": 10,
+    "max": 25,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEM_RES:wind"
+  },
+  "ELEM_RES:earth": {
+    "slot": "accessory",
+    "stat": "ELEM_RES",
+    "min": 10,
+    "max": 25,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEM_RES:earth"
+  },
+  "ELEM_RES:thunder": {
+    "slot": "accessory",
+    "stat": "ELEM_RES",
+    "min": 10,
+    "max": 25,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEM_RES:thunder"
+  },
+  "ELEM_RES:water": {
+    "slot": "accessory",
+    "stat": "ELEM_RES",
+    "min": 10,
+    "max": 25,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEM_RES:water"
+  },
+  "ELEM_RES:light": {
+    "slot": "accessory",
+    "stat": "ELEM_RES",
+    "min": 10,
+    "max": 25,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEM_RES:light"
+  },
+  "ELEM_RES:dark": {
+    "slot": "accessory",
+    "stat": "ELEM_RES",
+    "min": 10,
+    "max": 25,
+    "scales": false,
+    "weight": 4,
+    "id": "ELEM_RES:dark"
+  },
+  "FIRST_SPD": {
+    "slot": "cloak",
+    "stat": "FIRST_SPD",
+    "min": 10,
+    "max": 30,
+    "scales": false,
+    "weight": 6,
+    "id": "FIRST_SPD"
+  },
+  "FLEE": {
+    "slot": "cloak",
+    "stat": "FLEE",
+    "min": 5,
+    "max": 15,
+    "scales": false,
+    "weight": 6,
+    "id": "FLEE"
+  },
+  "EVA_COUNTER": {
+    "slot": "accessory",
+    "stat": "EVA_COUNTER",
+    "min": 6,
+    "max": 12,
+    "scales": false,
+    "weight": 2,
+    "id": "EVA_COUNTER"
+  },
+  "EXP": {
+    "slot": "accessory",
+    "stat": "EXP",
+    "min": 3,
+    "max": 8,
+    "scales": false,
+    "weight": 2,
+    "id": "EXP"
+  },
+  "DROP": {
+    "slot": "accessory",
+    "stat": "DROP",
+    "min": 3,
+    "max": 8,
+    "scales": false,
+    "weight": 2,
+    "id": "DROP"
+  },
+  "BOUNTY_CHANCE": {
+    "slot": "accessory",
+    "stat": "BOUNTY_CHANCE",
+    "min": 5,
+    "max": 5,
+    "scales": false,
+    "weight": 2,
+    "id": "BOUNTY_CHANCE"
+  },
+  "MP": {
+    "id": "MP"
+  },
+  "DEX": {
+    "id": "DEX"
+  },
+  "DOT_POWER": {
+    "id": "DOT_POWER"
+  },
+  "STATUS_RES": {
+    "id": "STATUS_RES"
+  },
+  "VS_DEBUFFED": {
+    "id": "VS_DEBUFFED"
+  },
+  "NORMAL_ALL": {
+    "id": "NORMAL_ALL"
+  },
+  "ENDURE": {
+    "id": "ENDURE"
+  },
+  "REGEN": {
+    "id": "REGEN"
+  },
+  "STATUS_ON_HIT:poison": {
+    "id": "STATUS_ON_HIT:poison"
+  },
+  "STATUS_ON_HIT:toxic": {
+    "id": "STATUS_ON_HIT:toxic"
+  },
+  "STATUS_ON_HIT:burn": {
+    "id": "STATUS_ON_HIT:burn"
+  },
+  "STATUS_ON_HIT:bleed": {
+    "id": "STATUS_ON_HIT:bleed"
+  },
+  "STATUS_ON_HIT:stun": {
+    "id": "STATUS_ON_HIT:stun"
+  },
+  "STATUS_ON_HIT:bind": {
+    "id": "STATUS_ON_HIT:bind"
+  },
+  "STATUS_ON_HIT:freeze": {
+    "id": "STATUS_ON_HIT:freeze"
+  },
+  "STATUS_ON_HIT:paralysis": {
+    "id": "STATUS_ON_HIT:paralysis"
+  },
+  "STATUS_ON_HIT:blind": {
+    "id": "STATUS_ON_HIT:blind"
+  },
+  "STATUS_ON_HIT:silence": {
+    "id": "STATUS_ON_HIT:silence"
+  },
+  "STATUS_ON_HIT:seal": {
+    "id": "STATUS_ON_HIT:seal"
+  },
+  "STATUS_ON_HIT:doom": {
+    "id": "STATUS_ON_HIT:doom"
+  }
+}

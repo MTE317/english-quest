@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "checks": 11920,
+  "equipment": 749,
+  "recipes": 166,
+  "publicDungeons": 45,
+  "publicStrongEnemies": 47,
+  "inputFiles": 235,
+  "runtimeChanged": false
+}

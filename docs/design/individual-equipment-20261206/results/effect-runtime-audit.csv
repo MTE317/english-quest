@@ -1,0 +1,102 @@
+effectId,status,runtimeEvidence,condition,items
+COUNTER,implemented_family,"[""game/js/battle.js:2890"", ""game/js/battle.js:2941""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,17
+CRIT_DMG,implemented_family,"[""game/js/battle.js:1091""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,44
+CRT,implemented_family,"[""game/js/character.js:253""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,82
+DEF,implemented_family,"[""game/js/battle.js:1057"", ""game/js/character.js:134"", ""game/js/character.js:218""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,30
+DEF_PIERCE,implemented_family,"[""game/js/battle.js:1057""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,31
+DEX,proposed_dependency,"[""docs/design/dex-job-rebalance/proposal.json""]",本体STATS・成長・武器依存・効果表示・共通抽選への導入が必要,35
+DOT_POWER,implemented_family,"[""game/js/battle.js:1455""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。毒・猛毒・炎上・出血のみ。拘束では継続ダメージを発生させない,8
+DOT_POWER:toxic,implemented_family,"[""game/js/battle.js:1455""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。毒・猛毒・炎上・出血のみ。拘束では継続ダメージを発生させない,1
+ELEMENT:dark,implemented_family,"[""game/js/battle.js:988"", ""game/js/loot.js:113""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+ELEMENT:ice,implemented_family,"[""game/js/battle.js:988"", ""game/js/loot.js:113""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+ELEMENT:water,implemented_family,"[""game/js/battle.js:988"", ""game/js/loot.js:113""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,2
+ELEM_DMG:dark,implemented_family,"[""game/js/battle.js:1032""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,8
+ELEM_DMG:fire,implemented_family,"[""game/js/battle.js:1032""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,5
+ELEM_DMG:ice,implemented_family,"[""game/js/battle.js:1032""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,5
+ELEM_DMG:light,implemented_family,"[""game/js/battle.js:1032""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,9
+ELEM_DMG:thunder,implemented_family,"[""game/js/battle.js:1032""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,7
+ELEM_DMG:water,implemented_family,"[""game/js/battle.js:1032""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,5
+ELEM_DMG:wind,implemented_family,"[""game/js/battle.js:1032""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,5
+ELEM_RES:dark,implemented_family,"[""game/js/battle.js:328"", ""game/js/character.js:376""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,3
+ELEM_RES:earth,implemented_family,"[""game/js/battle.js:328"", ""game/js/character.js:376""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,3
+ELEM_RES:fire,implemented_family,"[""game/js/battle.js:328"", ""game/js/character.js:376""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,3
+ELEM_RES:ice,implemented_family,"[""game/js/battle.js:328"", ""game/js/character.js:376""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,2
+ELEM_RES:light,implemented_family,"[""game/js/battle.js:328"", ""game/js/character.js:376""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,3
+ELEM_RES:thunder,implemented_family,"[""game/js/battle.js:328"", ""game/js/character.js:376""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,5
+ELEM_RES:water,implemented_family,"[""game/js/battle.js:328"", ""game/js/character.js:376""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,5
+ELEM_RES:wind,implemented_family,"[""game/js/battle.js:328"", ""game/js/character.js:376""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+ENDURE,implemented_family,"[""game/js/growth.js:346""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,3
+EVA,implemented_family,"[""game/js/battle.js:2890"", ""game/js/character.js:254""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,16
+EVA_COUNTER,implemented_family,"[""game/js/battle.js:2890""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,3
+EXP,implemented_family,"[""game/js/battle.js:3077""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+EXTRA_HIT,implemented_family,"[""game/js/battle.js:1300""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,20
+FIRST_HIT,implemented_family,"[""game/js/battle.js:1155""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,30
+FIRST_SPD,implemented_family,"[""game/js/battle.js:355""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,5
+HEAL_POWER,implemented_family,"[""game/js/battle.js:1617"", ""game/js/battle.js:1661"", ""game/js/battle.js:1685"", ""game/js/battle.js:2037""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,24
+HP,implemented_family,"[""game/js/character.js:134"", ""game/js/character.js:159"", ""game/js/character.js:218""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,27
+LIFESTEAL,implemented_family,"[""game/js/battle.js:1191""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,22
+LUK,implemented_family,"[""game/js/character.js:134"", ""game/js/character.js:218"", ""game/js/character.js:251""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,29
+MAG,implemented_family,"[""game/js/battle.js:2912"", ""game/js/character.js:134"", ""game/js/character.js:218""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,93
+MAGIC_CUT,implemented_family,"[""game/js/battle.js:2912""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,11
+MP,implemented_family,"[""game/js/battle.js:1164"", ""game/js/battle.js:1202"", ""game/js/battle.js:1203"", ""game/js/battle.js:687"", ""game/js/character.js:134"", ""game/js/character.js:163"", ""game/js/character.js:218""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,8
+MP_ON_HIT,implemented_family,"[""game/js/battle.js:1202"", ""game/js/battle.js:1203""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,6
+MP_SAVE,implemented_family,"[""game/js/battle.js:687""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,33
+NORMAL_ALL,implemented_family,"[""game/js/battle.js:1152""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,7
+OVERHEAL_SHIELD,implemented_family,"[""game/js/battle.js:1610""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,5
+PARTY_BUFF_POWER,implemented_family,"[""game/js/battle.js:1786"", ""game/js/battle.js:2032""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,18
+PHYS_CUT,implemented_family,"[""game/js/battle.js:2912""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,9
+REGEN,implemented_family,"[""game/js/growth.js:345""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,5
+RES,implemented_family,"[""game/js/battle.js:131"", ""game/js/battle.js:328"", ""game/js/character.js:134"", ""game/js/character.js:218"", ""game/js/character.js:255"", ""game/js/character.js:376""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,45
+SPD,implemented_family,"[""game/js/battle.js:355"", ""game/js/character.js:134"", ""game/js/character.js:218"", ""game/js/character.js:251""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,52
+STATUS_ON_HIT:bind,implemented_family,"[""game/js/battle.js:1321"", ""game/js/battle.js:1322"", ""game/js/battle.js:1340"", ""game/js/battle.js:1341""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。通常攻撃時の付与。盾単独で攻撃回数を増やさない,5
+STATUS_ON_HIT:bleed,implemented_family,"[""game/js/battle.js:1321"", ""game/js/battle.js:1322"", ""game/js/battle.js:1340"", ""game/js/battle.js:1341""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。通常攻撃時の付与。盾単独で攻撃回数を増やさない,9
+STATUS_ON_HIT:blind,implemented_family,"[""game/js/battle.js:1321"", ""game/js/battle.js:1322"", ""game/js/battle.js:1340"", ""game/js/battle.js:1341""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。通常攻撃時の付与。盾単独で攻撃回数を増やさない,1
+STATUS_ON_HIT:burn,implemented_family,"[""game/js/battle.js:1321"", ""game/js/battle.js:1322"", ""game/js/battle.js:1340"", ""game/js/battle.js:1341""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。通常攻撃時の付与。盾単独で攻撃回数を増やさない,5
+STATUS_ON_HIT:doom,implemented_family,"[""game/js/battle.js:1321"", ""game/js/battle.js:1322"", ""game/js/battle.js:1340"", ""game/js/battle.js:1341""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。通常攻撃時の付与。盾単独で攻撃回数を増やさない,1
+STATUS_ON_HIT:freeze,implemented_family,"[""game/js/battle.js:1321"", ""game/js/battle.js:1322"", ""game/js/battle.js:1340"", ""game/js/battle.js:1341""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。通常攻撃時の付与。盾単独で攻撃回数を増やさない,4
+STATUS_ON_HIT:paralysis,implemented_family,"[""game/js/battle.js:1321"", ""game/js/battle.js:1322"", ""game/js/battle.js:1340"", ""game/js/battle.js:1341""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。通常攻撃時の付与。盾単独で攻撃回数を増やさない,3
+STATUS_ON_HIT:poison,implemented_family,"[""game/js/battle.js:1321"", ""game/js/battle.js:1322"", ""game/js/battle.js:1340"", ""game/js/battle.js:1341""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。通常攻撃時の付与。盾単独で攻撃回数を増やさない,1
+STATUS_ON_HIT:seal,implemented_family,"[""game/js/battle.js:1321"", ""game/js/battle.js:1322"", ""game/js/battle.js:1340"", ""game/js/battle.js:1341""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。通常攻撃時の付与。盾単独で攻撃回数を増やさない,2
+STATUS_ON_HIT:silence,implemented_family,"[""game/js/battle.js:1321"", ""game/js/battle.js:1322"", ""game/js/battle.js:1340"", ""game/js/battle.js:1341""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。通常攻撃時の付与。盾単独で攻撃回数を増やさない,1
+STATUS_ON_HIT:stun,implemented_family,"[""game/js/battle.js:1321"", ""game/js/battle.js:1322"", ""game/js/battle.js:1340"", ""game/js/battle.js:1341""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。通常攻撃時の付与。盾単独で攻撃回数を増やさない,6
+STATUS_ON_HIT:toxic,implemented_family,"[""game/js/battle.js:1321"", ""game/js/battle.js:1322"", ""game/js/battle.js:1340"", ""game/js/battle.js:1341""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効。通常攻撃時の付与。盾単独で攻撃回数を増やさない,4
+STATUS_RATE:bind,implemented_family,"[""game/js/battle.js:1453"", ""game/js/battle.js:2431""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,5
+STATUS_RATE:bleed,implemented_family,"[""game/js/battle.js:1453"", ""game/js/battle.js:2431""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,3
+STATUS_RATE:burn,implemented_family,"[""game/js/battle.js:1453"", ""game/js/battle.js:2431""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,3
+STATUS_RATE:freeze,implemented_family,"[""game/js/battle.js:1453"", ""game/js/battle.js:2431""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,2
+STATUS_RATE:paralysis,implemented_family,"[""game/js/battle.js:1453"", ""game/js/battle.js:2431""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,2
+STATUS_RATE:stun,implemented_family,"[""game/js/battle.js:1453"", ""game/js/battle.js:2431""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+STATUS_RATE:toxic,implemented_family,"[""game/js/battle.js:1453"", ""game/js/battle.js:2431""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+STATUS_RES,implemented_family,"[""game/js/battle.js:131"", ""game/js/character.js:255""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,5
+STATUS_RES:curse,implemented_family,"[""game/js/battle.js:131"", ""game/js/character.js:255""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,2
+STATUS_RES:doom,implemented_family,"[""game/js/battle.js:131"", ""game/js/character.js:255""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+STATUS_RES:freeze,implemented_family,"[""game/js/battle.js:131"", ""game/js/character.js:255""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+STATUS_RES:paralysis,implemented_family,"[""game/js/battle.js:131"", ""game/js/character.js:255""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,4
+STATUS_RES:poison,implemented_family,"[""game/js/battle.js:131"", ""game/js/character.js:255""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+STATUS_RES:seal,implemented_family,"[""game/js/battle.js:131"", ""game/js/character.js:255""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,3
+STATUS_RES:stun,implemented_family,"[""game/js/battle.js:131"", ""game/js/character.js:255""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,4
+STR,implemented_family,"[""game/js/character.js:134"", ""game/js/character.js:218""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,89
+TYPE_BONUS:aberration,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,2
+TYPE_BONUS:amorphous,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+TYPE_BONUS:aquatic,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,3
+TYPE_BONUS:beast,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,2
+TYPE_BONUS:bird,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+TYPE_BONUS:demon,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+TYPE_BONUS:divine_beast,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+TYPE_BONUS:dragon,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,4
+TYPE_BONUS:giant,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+TYPE_BONUS:golem,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,3
+TYPE_BONUS:humanoid,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+TYPE_BONUS:insect,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+TYPE_BONUS:machine,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,5
+TYPE_BONUS:plant,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,2
+TYPE_BONUS:spirit,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,1
+TYPE_BONUS:undead,implemented_family,"[""game/js/battle.js:1034"", ""game/js/loot.js:122"", ""game/js/loot.js:99""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,3
+VS_DEBUFFED,implemented_family,"[""game/js/battle.js:1039""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,7
+VS_STATUS:bind,implemented_family,"[""game/js/battle.js:1042"", ""game/js/battle.js:1043"", ""game/js/loot.js:105""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,4
+VS_STATUS:bleed,implemented_family,"[""game/js/battle.js:1042"", ""game/js/battle.js:1043"", ""game/js/loot.js:105""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,6
+VS_STATUS:freeze,implemented_family,"[""game/js/battle.js:1042"", ""game/js/battle.js:1043"", ""game/js/loot.js:105""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,2
+VS_STATUS:seal,implemented_family,"[""game/js/battle.js:1042"", ""game/js/battle.js:1043"", ""game/js/loot.js:105""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,2
+VS_STATUS:stun,implemented_family,"[""game/js/battle.js:1042"", ""game/js/battle.js:1043"", ""game/js/loot.js:105""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,2
+VS_STATUS:toxic,implemented_family,"[""game/js/battle.js:1042"", ""game/js/battle.js:1043"", ""game/js/loot.js:105""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,2
+WEAK_DMG,implemented_family,"[""game/js/battle.js:1069""]",抽選・固定相性の統合は後続。攻撃時/技能/状態などの条件を満たすときだけ有効,33

@@ -1,0 +1,20 @@
+{
+  "publicItems": 160,
+  "jobs": 50,
+  "rollsPerItem": 64,
+  "itemJobRows": 24800,
+  "shieldJobRows": 14400,
+  "loadoutRows": 21600,
+  "dualStressRows": 1664,
+  "maxFacilityMultiplier": 1.8,
+  "exactKeyDominancePairs": 0,
+  "usesActualCombatEngine": false,
+  "limitations": [
+    "AI/MP rotations/AP/cost/accuracy/target-count not simulated",
+    "no proof of all skill combinations",
+    "matching specialization is a conditional proxy",
+    "shield generic baseline is legendary base and legendary affixes",
+    "DEX common rule is STR clone, pending WORK6"
+  ],
+  "categoryCommonTraitsDefault": "removed per user; WORK3_retained sensitivity also emitted"
+}

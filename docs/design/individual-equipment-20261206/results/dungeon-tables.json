@@ -1,0 +1,407 @@
+[
+  {
+    "id": "map1_grassland",
+    "key": "01",
+    "name": "川沿いの草原",
+    "map": 1,
+    "star": 1,
+    "battles": 3,
+    "table": "weapon"
+  },
+  {
+    "id": "map1_well",
+    "key": "02",
+    "name": "街道の井戸",
+    "map": 1,
+    "star": 1,
+    "battles": 3,
+    "table": "armor"
+  },
+  {
+    "id": "map1_woods",
+    "key": "03",
+    "name": "木漏れ日の小道",
+    "map": 1,
+    "star": 1,
+    "battles": 3,
+    "table": "armor"
+  },
+  {
+    "id": "map1_old_road",
+    "key": "04",
+    "name": "森境の旧道",
+    "map": 1,
+    "star": 1,
+    "battles": 3,
+    "table": "other"
+  },
+  {
+    "id": "map1_hill",
+    "key": "06",
+    "name": "花咲く丘",
+    "map": 1,
+    "star": 1,
+    "battles": 3,
+    "table": "armor"
+  },
+  {
+    "id": "map1_highway",
+    "key": "08",
+    "name": "古い街道",
+    "map": 1,
+    "star": 1,
+    "battles": 3,
+    "table": "other"
+  },
+  {
+    "id": "map1_field",
+    "key": "13",
+    "name": "群生の野原",
+    "map": 1,
+    "star": 1,
+    "battles": 4,
+    "table": "other"
+  },
+  {
+    "id": "map1_valley",
+    "key": "14",
+    "name": "獣群の谷",
+    "map": 1,
+    "star": 3,
+    "battles": 8,
+    "table": "weapon"
+  },
+  {
+    "id": "map1_castle",
+    "key": "15",
+    "name": "荊冠の古城",
+    "map": 1,
+    "star": 5,
+    "battles": 9,
+    "table": "weapon"
+  },
+  {
+    "id": "map2_old_catacombs",
+    "key": "05",
+    "name": "古い地下墓地",
+    "map": 2,
+    "star": 2,
+    "battles": 6,
+    "table": "other"
+  },
+  {
+    "id": "map2_stoneguard_pass",
+    "key": "07",
+    "name": "石守りの峠",
+    "map": 2,
+    "star": 2,
+    "battles": 4,
+    "table": "armor"
+  },
+  {
+    "id": "map2_white_quarry",
+    "key": "09",
+    "name": "白石の採石場",
+    "map": 2,
+    "star": 2,
+    "battles": 4,
+    "table": "other"
+  },
+  {
+    "id": "map2_sluice_ruins",
+    "key": "10",
+    "name": "水門の遺跡",
+    "map": 2,
+    "star": 2,
+    "battles": 5,
+    "table": "weapon"
+  },
+  {
+    "id": "map2_windward_trail",
+    "key": "11",
+    "name": "風鳴りの山道",
+    "map": 2,
+    "star": 3,
+    "battles": 4,
+    "table": "weapon"
+  },
+  {
+    "id": "map2_forest_king_gate",
+    "key": "12",
+    "name": "森王の門",
+    "map": 2,
+    "star": 3,
+    "battles": 6,
+    "table": "armor"
+  },
+  {
+    "id": "map2_misty_marsh",
+    "key": "16",
+    "name": "霧深い湿原",
+    "map": 2,
+    "star": 2,
+    "battles": 3,
+    "table": "armor"
+  },
+  {
+    "id": "map2_blue_crystal_cave",
+    "key": "17",
+    "name": "青晶の洞窟",
+    "map": 2,
+    "star": 2,
+    "battles": 4,
+    "table": "other"
+  },
+  {
+    "id": "map2_sealed_reservoir",
+    "key": "18",
+    "name": "封じられた貯水殿",
+    "map": 2,
+    "star": 4,
+    "battles": 7,
+    "table": "weapon"
+  },
+  {
+    "id": "map3_wave_shore",
+    "key": "19",
+    "name": "白波の浜",
+    "map": 3,
+    "star": 3,
+    "battles": 3,
+    "table": "other"
+  },
+  {
+    "id": "map3_coral_shoals",
+    "key": "20",
+    "name": "珊瑚の浅瀬",
+    "map": 3,
+    "star": 3,
+    "battles": 3,
+    "table": "other"
+  },
+  {
+    "id": "map3_seabreeze_cliffs",
+    "key": "21",
+    "name": "潮風の断崖",
+    "map": 3,
+    "star": 3,
+    "battles": 4,
+    "table": "armor"
+  },
+  {
+    "id": "map3_surfsong_cave",
+    "key": "22",
+    "name": "潮騒の洞窟",
+    "map": 3,
+    "star": 3,
+    "battles": 4,
+    "table": "armor"
+  },
+  {
+    "id": "map3_pearl_cove",
+    "key": "23",
+    "name": "真珠の入り江",
+    "map": 3,
+    "star": 3,
+    "battles": 4,
+    "table": "weapon"
+  },
+  {
+    "id": "map3_drowned_quarter",
+    "key": "24",
+    "name": "水没街区",
+    "map": 3,
+    "star": 4,
+    "battles": 6,
+    "table": "other"
+  },
+  {
+    "id": "map3_moontide_altar",
+    "key": "25",
+    "name": "月潮の祭壇",
+    "map": 3,
+    "star": 4,
+    "battles": 4,
+    "table": "weapon"
+  },
+  {
+    "id": "map3_ocean_palace",
+    "key": "26",
+    "name": "海王の宮殿",
+    "map": 3,
+    "star": 4,
+    "battles": 6,
+    "table": "weapon"
+  },
+  {
+    "id": "map3_abyssal_trench",
+    "key": "27",
+    "name": "深淵の海溝",
+    "map": 3,
+    "star": 5,
+    "battles": 7,
+    "table": "armor"
+  },
+  {
+    "id": "map4_ash_foothills",
+    "key": "28",
+    "name": "灰の山麓",
+    "map": 4,
+    "star": 4,
+    "battles": 4,
+    "table": "weapon"
+  },
+  {
+    "id": "map4_obsidian_crags",
+    "key": "29",
+    "name": "黒曜の岩場",
+    "map": 4,
+    "star": 4,
+    "battles": 4,
+    "table": "armor"
+  },
+  {
+    "id": "map4_scorching_ascent",
+    "key": "30",
+    "name": "灼熱の登山道",
+    "map": 4,
+    "star": 5,
+    "battles": 5,
+    "table": "armor"
+  },
+  {
+    "id": "map4_cloudcrest_ridge",
+    "key": "31",
+    "name": "雲上の尾根",
+    "map": 4,
+    "star": 5,
+    "battles": 4,
+    "table": "other"
+  },
+  {
+    "id": "map4_meltcrystal_cavern",
+    "key": "32",
+    "name": "熔晶の洞穴",
+    "map": 4,
+    "star": 5,
+    "battles": 5,
+    "table": "other"
+  },
+  {
+    "id": "map4_thundercrest",
+    "key": "33",
+    "name": "雷鳴の稜線",
+    "map": 4,
+    "star": 5,
+    "battles": 4,
+    "table": "other"
+  },
+  {
+    "id": "map4_starfall_spring",
+    "key": "34",
+    "name": "星降る泉",
+    "map": 4,
+    "star": 5,
+    "battles": 3,
+    "table": "weapon"
+  },
+  {
+    "id": "map4_firmament_altar",
+    "key": "35",
+    "name": "天蓋の祭壇",
+    "map": 4,
+    "star": 6,
+    "battles": 6,
+    "table": "weapon"
+  },
+  {
+    "id": "map4_primeval_dragon_den",
+    "key": "36",
+    "name": "原初の竜窟",
+    "map": 4,
+    "star": 6,
+    "battles": 9,
+    "table": "armor"
+  },
+  {
+    "id": "map5_transport",
+    "key": "37",
+    "name": "地下搬送路",
+    "map": 5,
+    "star": 5,
+    "battles": 4,
+    "table": "other"
+  },
+  {
+    "id": "map5_abandoned_foundry",
+    "key": "38",
+    "name": "廃棄された工廠",
+    "map": 5,
+    "star": 5,
+    "battles": 4,
+    "table": "weapon"
+  },
+  {
+    "id": "map5_autonomous_district",
+    "key": "39",
+    "name": "自律機関区",
+    "map": 5,
+    "star": 5,
+    "battles": 5,
+    "table": "armor"
+  },
+  {
+    "id": "map5_sealed_corridor",
+    "key": "40",
+    "name": "封印回廊",
+    "map": 5,
+    "star": 5,
+    "battles": 4,
+    "table": "other"
+  },
+  {
+    "id": "map5_alloy_vault",
+    "key": "41",
+    "name": "合金の貯蔵庫",
+    "map": 5,
+    "star": 5,
+    "battles": 4,
+    "table": "armor"
+  },
+  {
+    "id": "map5_central_elevator",
+    "key": "42",
+    "name": "中枢昇降塔",
+    "map": 5,
+    "star": 6,
+    "battles": 4,
+    "table": "other"
+  },
+  {
+    "id": "map5_corrosion_lab",
+    "key": "43",
+    "name": "侵蝕実験棟",
+    "map": 5,
+    "star": 6,
+    "battles": 5,
+    "table": "armor"
+  },
+  {
+    "id": "map5_ancient_city_heart",
+    "key": "44",
+    "name": "古代都市の心臓",
+    "map": 5,
+    "star": 6,
+    "battles": 7,
+    "table": "weapon"
+  },
+  {
+    "id": "map5_sector_zero",
+    "key": "45",
+    "name": "零号封印区",
+    "map": 5,
+    "star": 7,
+    "battles": 10,
+    "table": "weapon"
+  }
+]

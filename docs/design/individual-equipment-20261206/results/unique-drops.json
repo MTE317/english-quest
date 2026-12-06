@@ -1,0 +1,970 @@
+[
+  {
+    "monsterId": "map1_bounty_almiraj",
+    "name": "アルミラージ",
+    "role": "bounty",
+    "dungeons": [
+      "map1_grassland",
+      "map1_woods"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_almiraj_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map1_bounty_grimgar",
+    "name": "グリムガル",
+    "role": "bounty",
+    "dungeons": [
+      "map1_valley"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_grimgar_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map1_bounty_oberon",
+    "name": "オベロン",
+    "role": "bounty",
+    "dungeons": [
+      "map1_field",
+      "map1_hill"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_oberon_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map1_castle_lord",
+    "name": "荊冠王（仮）",
+    "role": "boss",
+    "dungeons": [
+      "map1_castle"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map1_thorn_crown",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map1_thorn_crown": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map1_castle_mordred",
+    "name": "モルドレッド",
+    "role": "midboss",
+    "dungeons": [
+      "map1_castle"
+    ],
+    "slots": 1,
+    "totalProbability": 0.12,
+    "candidates": [
+      {
+        "equipmentId": "u_oathblade",
+        "weight": 1,
+        "absoluteProbability": 0.12
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map1_well_keeper",
+    "name": "井守のグラム",
+    "role": "midboss",
+    "dungeons": [
+      "map1_well"
+    ],
+    "slots": 1,
+    "totalProbability": 0.12,
+    "candidates": [
+      {
+        "equipmentId": "u_well_maul",
+        "weight": 1,
+        "absoluteProbability": 0.12
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map2_bounty_aerok",
+    "name": "裂風のアエロク",
+    "role": "bounty",
+    "dungeons": [
+      "map2_windward_trail"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_aerok_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map2_bounty_gald",
+    "name": "晶殻のガルド",
+    "role": "bounty",
+    "dungeons": [
+      "map2_blue_crystal_cave",
+      "map2_white_quarry"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_gald_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map2_bounty_morvan",
+    "name": "墓灯のモルヴァン",
+    "role": "bounty",
+    "dungeons": [
+      "map2_old_catacombs"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_morvan_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map2_bounty_naglas",
+    "name": "底渦のナグラス",
+    "role": "bounty",
+    "dungeons": [
+      "map2_sealed_reservoir"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_naglas_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map2_catacombs_nox",
+    "name": "冥燭のノクス",
+    "role": "boss",
+    "dungeons": [
+      "map2_old_catacombs"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map2_nox_lantern",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map2_nox_lantern": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map2_catacombs_verm",
+    "name": "骨鐘のヴェルム",
+    "role": "midboss",
+    "dungeons": [
+      "map2_old_catacombs"
+    ],
+    "slots": 1,
+    "totalProbability": 0.12,
+    "candidates": [
+      {
+        "equipmentId": "u_cathedral",
+        "weight": 1,
+        "absoluteProbability": 0.12
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map2_gate_bulk",
+    "name": "樹門のバルク",
+    "role": "midboss",
+    "dungeons": [
+      "map2_forest_king_gate"
+    ],
+    "slots": 1,
+    "totalProbability": 0,
+    "candidates": [],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map2_gate_sylvan",
+    "name": "森王シルヴァン",
+    "role": "boss",
+    "dungeons": [
+      "map2_forest_king_gate"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map2_sylvan_branch",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map2_sylvan_branch": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map2_pass_grondel",
+    "name": "グランドル",
+    "role": "boss",
+    "dungeons": [
+      "map2_stoneguard_pass"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_stone_giant",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_stone_giant": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map2_trail_valstorm",
+    "name": "ヴァルストーム",
+    "role": "boss",
+    "dungeons": [
+      "map2_windward_trail"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_storm_eagle",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_storm_eagle": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map3_altar_selene",
+    "name": "月潮のセレーネ",
+    "role": "boss",
+    "dungeons": [
+      "map3_moontide_altar"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map3_selene_drop",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map3_selene_drop": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map3_bounty_barl",
+    "name": "潮牙のバルル",
+    "role": "bounty",
+    "dungeons": [
+      "map3_pearl_cove",
+      "map3_wave_shore"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_barl_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map3_bounty_caelum",
+    "name": "潮翼のカエルム",
+    "role": "bounty",
+    "dungeons": [
+      "map3_seabreeze_cliffs",
+      "map3_surfsong_cave"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_caelum_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map3_bounty_delgis",
+    "name": "沈鐘のデルギス",
+    "role": "bounty",
+    "dungeons": [
+      "map3_drowned_quarter",
+      "map3_moontide_altar"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_delgis_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map3_bounty_morla",
+    "name": "深淵のモルラ",
+    "role": "bounty",
+    "dungeons": [
+      "map3_abyssal_trench"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_morla_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map3_city_neris",
+    "name": "沈都のネリス",
+    "role": "boss",
+    "dungeons": [
+      "map3_drowned_quarter"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map3_neris_drop",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map3_neris_drop": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map3_city_zalk",
+    "name": "沈門のザルク",
+    "role": "midboss",
+    "dungeons": [
+      "map3_drowned_quarter"
+    ],
+    "slots": 1,
+    "totalProbability": 0.12,
+    "candidates": [
+      {
+        "equipmentId": "u_drowned_blade",
+        "weight": 1,
+        "absoluteProbability": 0.12
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map3_coral_shelka",
+    "name": "珊瑚甲のシェルカ",
+    "role": "boss",
+    "dungeons": [
+      "map3_coral_shoals"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map3_coral_drop",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map3_coral_drop": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map3_palace_neptos",
+    "name": "海王ネプトス",
+    "role": "boss",
+    "dungeons": [
+      "map3_ocean_palace"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map3_neptos_drop",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map3_neptos_drop": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map3_palace_triton",
+    "name": "潮門のトリトン",
+    "role": "midboss",
+    "dungeons": [
+      "map3_ocean_palace"
+    ],
+    "slots": 1,
+    "totalProbability": 0.12,
+    "candidates": [
+      {
+        "equipmentId": "u_leviaguard",
+        "weight": 1,
+        "absoluteProbability": 0.12
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map4_bounty_ashkarn",
+    "name": "灰翼のアシュカン",
+    "role": "bounty",
+    "dungeons": [
+      "map4_ash_foothills",
+      "map4_scorching_ascent"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_ashkarn_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map4_bounty_kaized",
+    "name": "炉喰いのカイゼド",
+    "role": "bounty",
+    "dungeons": [
+      "map4_primeval_dragon_den"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_kaized_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map4_bounty_obsidurn",
+    "name": "黒晶のオブシルン",
+    "role": "bounty",
+    "dungeons": [
+      "map4_meltcrystal_cavern",
+      "map4_obsidian_crags"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_obsidurn_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map4_bounty_stellar",
+    "name": "星爪のステラヴ",
+    "role": "bounty",
+    "dungeons": [
+      "map4_cloudcrest_ridge",
+      "map4_starfall_spring"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_stellar_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map4_canopy_caeloth",
+    "name": "天蓋主カエロス",
+    "role": "boss",
+    "dungeons": [
+      "map4_firmament_altar"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map4_caeloth_drop",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map4_caeloth_drop": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map4_canopy_orion",
+    "name": "星門のオリオン",
+    "role": "midboss",
+    "dungeons": [
+      "map4_firmament_altar"
+    ],
+    "slots": 1,
+    "totalProbability": 0.12,
+    "candidates": [
+      {
+        "equipmentId": "u_orion",
+        "weight": 1,
+        "absoluteProbability": 0.12
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map4_den_baruk",
+    "name": "灰竜バルーク",
+    "role": "midboss",
+    "dungeons": [
+      "map4_primeval_dragon_den"
+    ],
+    "slots": 1,
+    "totalProbability": 0,
+    "candidates": [],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map4_den_ryuzan",
+    "name": "原竜リュザン",
+    "role": "boss",
+    "dungeons": [
+      "map4_primeval_dragon_den"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map4_ryuzan_drop",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map4_ryuzan_drop": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map4_ridge_zaig",
+    "name": "雷角のザイグ",
+    "role": "boss",
+    "dungeons": [
+      "map4_thundercrest"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map4_zaig_drop",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map4_zaig_drop": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map4_spring_aster",
+    "name": "星泉のアステル",
+    "role": "boss",
+    "dungeons": [
+      "map4_starfall_spring"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map4_aster_drop",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map4_aster_drop": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map5_bounty_asmod",
+    "name": "侵蝕のアスモド",
+    "role": "bounty",
+    "dungeons": [
+      "map5_corrosion_lab",
+      "map5_sealed_corridor"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_asmod_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map5_bounty_gearwulf",
+    "name": "歯輪獣ギアヴルフ",
+    "role": "bounty",
+    "dungeons": [
+      "map5_alloy_vault",
+      "map5_transport"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_gearwulf_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map5_bounty_nullox",
+    "name": "零界のヌロクス",
+    "role": "bounty",
+    "dungeons": [
+      "map5_sector_zero"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_nullox_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map5_bounty_voldrant",
+    "name": "自律王ヴォルドラント",
+    "role": "bounty",
+    "dungeons": [
+      "map5_autonomous_district",
+      "map5_central_elevator"
+    ],
+    "slots": 1,
+    "totalProbability": 0.35,
+    "candidates": [
+      {
+        "equipmentId": "u_bounty_voldrant_new",
+        "weight": 1,
+        "absoluteProbability": 0.35
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map5_core_lumegis",
+    "name": "都心核ルメギス",
+    "role": "boss",
+    "dungeons": [
+      "map5_ancient_city_heart"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map5_lumegis_drop",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map5_lumegis_drop": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map5_core_vertig",
+    "name": "城核のヴェルティグ",
+    "role": "midboss",
+    "dungeons": [
+      "map5_ancient_city_heart"
+    ],
+    "slots": 1,
+    "totalProbability": 0.12,
+    "candidates": [
+      {
+        "equipmentId": "u_velgrade",
+        "weight": 1,
+        "absoluteProbability": 0.12
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map5_foundry_bastion",
+    "name": "炉心機バスティオン",
+    "role": "boss",
+    "dungeons": [
+      "map5_abandoned_foundry"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map5_bastion_drop",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map5_bastion_drop": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map5_null_azravel",
+    "name": "零号アズラヴェル",
+    "role": "boss",
+    "dungeons": [
+      "map5_sector_zero"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map5_azravel_drop",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map5_azravel_drop": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map5_null_orthez",
+    "name": "封骸オルテス",
+    "role": "midboss",
+    "dungeons": [
+      "map5_sector_zero"
+    ],
+    "slots": 1,
+    "totalProbability": 0,
+    "candidates": [],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map5_seal_gramus",
+    "name": "封門のグラムス",
+    "role": "midboss",
+    "dungeons": [
+      "map5_sealed_corridor"
+    ],
+    "slots": 1,
+    "totalProbability": 0.12,
+    "candidates": [
+      {
+        "equipmentId": "u_blackkey",
+        "weight": 1,
+        "absoluteProbability": 0.12
+      }
+    ],
+    "currentIndependentRates": {},
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  },
+  {
+    "monsterId": "map5_tower_arkon",
+    "name": "昇降機アーコン",
+    "role": "boss",
+    "dungeons": [
+      "map5_central_elevator"
+    ],
+    "slots": 1,
+    "totalProbability": 0.15,
+    "candidates": [
+      {
+        "equipmentId": "u_map5_arkon_drop",
+        "weight": 1,
+        "absoluteProbability": 0.15
+      }
+    ],
+    "currentIndependentRates": {
+      "u_map5_arkon_drop": 0.15
+    },
+    "repeatable": true,
+    "reason": "候補追加は条件付き抽選内で分配し総確率を維持。賞金首は新設35%、中ボス12%を提案"
+  }
+]

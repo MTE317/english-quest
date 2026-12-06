@@ -1,0 +1,45 @@
+{
+  "baselineCounts": {
+    "generic:weapon": 384,
+    "generic:shield": 36,
+    "unique:weapon": 64,
+    "craft:weapon": 129,
+    "craft:shield": 7
+  },
+  "proposalCounts": {
+    "generic:weapon": 456,
+    "generic:shield": 36,
+    "unique:weapon": 76,
+    "craft:weapon": 145,
+    "craft:shield": 21,
+    "unique:shield": 15
+  },
+  "classification": {
+    "維持": 22,
+    "変更": 243,
+    "統合": 176,
+    "保留": 179,
+    "追加": 129
+  },
+  "publicDedicated": 160,
+  "publicShieldDistribution": {
+    "2:shield": 2,
+    "3:small_shield": 3,
+    "3:great_shield": 3,
+    "4:small_shield": 3,
+    "4:shield": 3,
+    "5:great_shield": 3,
+    "5:small_shield": 2,
+    "1:small_shield": 2,
+    "1:shield": 2,
+    "1:great_shield": 2,
+    "2:small_shield": 2,
+    "2:great_shield": 2,
+    "3:shield": 2,
+    "4:great_shield": 2,
+    "5:shield": 3
+  },
+  "recipeMaterialRepairs": 30,
+  "bossRows": 47,
+  "additions": 129
+}
