@@ -1,7 +1,7 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
-import { GameSession } from '../save.js?v=save-snapshot-r8-1';
+import { GameSession } from '../save.js?v=study-journal-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import { currentRank, seededRng } from '../dungeon.js?v=individual-weapon-rules-1';
 import {
@@ -24,7 +24,7 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
-import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=total-test-1';
+import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=study-journal-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
@@ -57,7 +57,7 @@ const facilityGroups = [
     { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却', show: items },
     { id: 'workshop', name: '工房・調合', icon: 'workshop', detail: '装備の制作・強化、道具の調合',
       show: () => workshopView(data, session.game, act, rng, workshopSelection) },
-    { href: 'study.html?tab=training', name: '訓練場', icon: 'gear', detail: '単語・英作文・チャンク' },
+    { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
     { id: 'storage', name: '所持品', icon: 'storage', detail: '装備・道具・素材を確認', show: storage },
   ] },
   { title: '挑戦・運営', cards: [
@@ -120,7 +120,7 @@ function townNotices(g) {
 const townStops = [
   { scene: 'tavern', title: 'ギルド酒場', task: 'ランクを確かめる', href: facilityLink('guild'),
     guide: '遠征で初めての場所を踏破したり、ボスや賞金首を倒したりすると名声ポイントが入る。ランクが上がると施設を強化できる。' },
-  { scene: 'wilds', title: '訓練場', task: '単語・英作文・チャンク', href: 'study.html?tab=training',
+  { scene: 'wilds', title: '学習日誌', task: '学習時間の記録・素材ガチャ', href: 'study.html',
     guide: '単語の4択、瞬間英作文、チャンク集中、復習を5問から。6人全員に少量のXP・APが入ります。' },
 ];
 

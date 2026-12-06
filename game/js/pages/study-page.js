@@ -1,296 +1,146 @@
-// 英語学習は訓練場（単語・瞬間英作文・チャンク・復習）へ集約する。
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
-import { Scheduler } from '../srs.js?v=skill-growth-2';
-import { LearningStore, now } from '../storage.js?v=save-slot-r8-1';
-import { GameSession } from '../save.js?v=save-snapshot-r8-1';
+import { GameSession } from '../save.js?v=study-journal-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
-import { learningStatistics } from '../learning-stats.js?v=renown-only-1';
-import { TRAINING_COUNTS, trainingChunksForSet, trainingWordsForSet,
-  trainingPhrasesForSet, resolveTrainingMode } from '../training.js?v=playtest-bag-equip-1';
-import { runTrainingSession } from '../ui/training-runner.js?v=playtest-bag-equip-1';
-import { availableStoneStages, ENCHANT_POWDER_ID } from '../workshop-materials.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
+import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
-import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
+import { localDate, journalOf, journalStatus, recordStudy, deleteStudy, drawStudyReward,
+  studyBuckets, bucketStart } from '../study-journal.js?v=study-journal-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();
 installGameShell('study', session);
 session.installAutoSave(window);
 setSceneMusic('facility');
-
-let data; let catalog; let store; let scheduler; let chantConfig;
-const query = new URLSearchParams(location.search);
-const initialMode = query.get('mode');
-const state = {
-  mode: ['phrases', 'chunks'].includes(initialMode) ? 'phrases'
-    : initialMode === 'review' ? 'review' : 'words',
-  phraseMode: initialMode === 'chunks' ? 'chunks' : 'normal',
-  mainId: '00', setId: '00', chunkId: '',
-  chunkSearch: '', chunkLimit: 10, showSubcategories: false,
-  reviewType: 'both', reviewScope: 'due', count: 10, stoneId: 'enhancement_stone_1',
-};
-let message = '';
-
-// モードの選択肢と教材の階層を分け、操作中に不要な選択欄を表示しない。
-const MODES = [
-  ['words', '単語・熟語', '4択で新規学習'],
-  ['phrases', '瞬間英作文', '新規学習・チャンク集中'],
-  ['review', '復習', '期限到来・苦手克服'],
-];
-
-function choiceButtons(options, selected, onSelect, label) {
-  return el('div', { class: 'training-choice-row', role: 'group', 'aria-label': label },
-    options.map(([id, title]) => el('button', {
-      class: 'training-choice', 'aria-pressed': String(selected === id),
-      onclick: () => onSelect(id),
-    }, title)));
-}
-
-function chooseSet(setId, mainId = state.mainId) {
-  state.mainId = mainId;
-  state.setId = setId;
-  state.chunkId = '';
-  state.chunkSearch = '';
-  state.chunkLimit = 10;
-  state.showSubcategories = false;
+let data, config, message = '', isError = false;
+let form = { date: localDate(), category: '英会話', minutes: 30 };
+let period = 'day', anchor = localDate(), historyLimit = 20;
+const colors = ['#74b9ff', '#a29bfe', '#55efc4', '#ffeaa7', '#fdcb6e', '#fd79a8', '#b2bec3'];
+const time = minutes => `${Math.floor(minutes / 60)}時間${minutes % 60}分`;
+function act(fn, onSuccess = () => {}) {
+  try {
+    const result = session.transactTown(fn);
+    onSuccess();
+    message = result || '保存しました。'; isError = false;
+  } catch (error) { message = error.message; isError = true; }
   draw();
 }
-
-function categorySummary(setId) {
-  if (state.mode === 'words') {
-    return trainingWordsForSet(catalog, setId).length + '語';
+function inputPanel() {
+  const amount = el('output', { class: 'study-duration', 'aria-live': 'polite' }, time(form.minutes));
+  const minus = el('button', { type: 'button', 'aria-label': '15分減らす', onclick: () => setMinutes(form.minutes - 15) }, '↓ −15分');
+  const plus = el('button', { type: 'button', 'aria-label': '15分増やす', onclick: () => setMinutes(form.minutes + 15) }, '↑ ＋15分');
+  function setMinutes(value) {
+    form.minutes = Math.max(15, Math.min(1440, value));
+    amount.textContent = time(form.minutes);
+    minus.disabled = form.minutes === 15; plus.disabled = form.minutes === 1440;
   }
-  return trainingPhrasesForSet(catalog, setId).length + '文';
+  setMinutes(form.minutes);
+  return el('section', { class: 'panel study-card', id: 'study-input' },
+    el('h2', {}, form.id ? '学習記録を編集' : '今日の学びを記録'),
+    el('form', { onsubmit: event => {
+      event.preventDefault();
+      act(game => { recordStudy(game, config, form); return '学習を記録しました。'; },
+        () => { form = { date: localDate(), category: form.category, minutes: 30 }; });
+    } },
+    el('div', { class: 'study-fields' },
+      el('label', {}, '学習日', el('input', { type: 'date', required: true, value: form.date, max: localDate(), onchange: event => { form.date = event.target.value; } })),
+      el('label', {}, '学習内容', el('select', { onchange: event => { form.category = event.target.value; } },
+        config.categories.map(category => el('option', { value: category, selected: category === form.category }, category))))),
+    el('div', { class: 'study-time-control' }, minus, amount, plus),
+    el('div', { class: 'study-buttons' }, [30, 60].map(minutes => el('button', {
+      type: 'button', onclick: () => setMinutes(minutes),
+    }, minutes === 30 ? '30分にセット' : '1時間にセット'))),
+    el('div', { class: 'study-buttons' }, el('button', { type: 'submit', class: 'primary' }, form.id ? '変更を保存' : '記録する'),
+      form.id ? el('button', { type: 'button', onclick: () => { form = { date: localDate(), category: form.category, minutes: 30 }; draw(); } }, '編集をやめる') : null)));
 }
-
-function categoryPicker() {
-  const main = catalog.mainCategories.find((category) => category.id === state.mainId);
-  const sub = catalog.subcategoryById.get(state.setId);
-  const selectedSub = sub?.mainId === state.mainId ? sub : null;
-  const currentName = state.setId === 'all' ? '全カテゴリー'
-    : selectedSub?.name ?? main?.name ?? '';
-  const mainButtons = catalog.mainCategories.map((category) => el('button', {
-    class: 'training-main-category',
-    'aria-pressed': String(category.id === state.mainId),
-    onclick: () => chooseSet(category.id, category.id),
-  }, el('strong', {}, category.id + ' ' + category.name),
-  el('small', {}, categorySummary(category.id))));
-  const subcategories = catalog.subcategories.filter((category) => category.mainId === state.mainId);
-  return [
-    el('h3', {}, '教材を選ぶ'),
-    el('p', { class: 'muted small' }, 'まずカテゴリーを選択。必要な場合だけサブカテゴリーへ絞り込めます。'),
-    el('div', { class: 'training-category-grid', role: 'group', 'aria-label': 'メインカテゴリー' },
-      mainButtons),
-    el('button', { class: 'training-all-category', 'aria-pressed': String(state.setId === 'all'),
-      onclick: () => chooseSet('all', 'all'),
-    }, 'すべてのカテゴリーから学ぶ（' + categorySummary('all') + '）'),
-    el('div', { class: 'training-selected-category' },
-      el('div', {},
-        el('strong', {}, '選択中：' + currentName),
-        el('small', {}, '　' + categorySummary(state.setId))),
-      subcategories.length ? el('button', {
-        class: 'ghost training-sub-toggle',
-        'aria-expanded': String(state.showSubcategories),
-        onclick: () => {
-          state.showSubcategories = !state.showSubcategories;
-          draw();
-        },
-      }, state.showSubcategories ? 'サブカテゴリーを閉じる'
-        : selectedSub ? 'サブカテゴリーを変更' : 'サブカテゴリーで絞る') : null,
-      state.showSubcategories ? el('div', {
-        class: 'training-subcategory-grid', role: 'group', 'aria-label': 'サブカテゴリー',
-      }, subcategories.map((category) => el('button', {
-        class: 'training-subcategory', 'aria-pressed': String(state.setId === category.id),
-        onclick: () => chooseSet(category.id, state.mainId),
-      }, el('strong', {}, category.name),
-      el('small', {}, categorySummary(category.id))))) : null),
-  ];
-}
-
-function chunkPicker() {
-  const available = trainingChunksForSet(catalog, state.setId);
-  if (!available.some((chunk) => chunk.id === state.chunkId)) {
-    state.chunkId = available[0]?.id ?? '';
+function chartPanel(entries) {
+  const buckets = studyBuckets(entries, period, anchor, period === 'day' ? 7 : 6);
+  const max = Math.max(60, ...buckets.map(row => row.minutes));
+  const summary = config.categories.map(category => ({ category, minutes: buckets.reduce((sum, row) => sum + (row.categories[category] ?? 0), 0) }));
+  function move(direction) {
+    const d = new Date(`${bucketStart(anchor, period)}T12:00:00`);
+    if (period === 'month') d.setMonth(d.getMonth() + direction * 6);
+    else d.setDate(d.getDate() + direction * (period === 'week' ? 42 : 7));
+    anchor = localDate(d); draw();
   }
-  const selected = available.find((chunk) => chunk.id === state.chunkId);
-  const list = el('div', { class: 'training-chunk-list', role: 'group', 'aria-label': '練習するチャンク' });
-  const search = el('input', {
-    type: 'search', class: 'select', value: state.chunkSearch,
-    placeholder: '表現・意味・IDでチャンクを検索',
-    'aria-label': 'チャンクを検索',
-    oninput: (event) => {
-      state.chunkSearch = event.target.value;
-      state.chunkLimit = 10;
-      paint();
-    },
-  });
-  function paint() {
-    const query = state.chunkSearch.trim().toLowerCase();
-    const matched = available.filter((chunk) =>
-      !query || [chunk.id, chunk.pattern, chunk.meaning]
-        .some((value) => String(value ?? '').toLowerCase().includes(query)));
-    render(list,
-      el('p', { class: 'muted small' }, matched.length + 'チャンクが該当'),
-      matched.slice(0, state.chunkLimit).map((chunk) => el('button', {
-        class: 'training-chunk-choice', 'aria-pressed': String(state.chunkId === chunk.id),
-        onclick: () => {
-          state.chunkId = chunk.id;
-          draw();
-        },
-      }, el('strong', {}, chunk.id + '　' + chunk.pattern),
-      el('small', {}, chunk.exampleCount + '文・' + (chunk.meaning ?? '')))),
-      matched.length > state.chunkLimit ? el('button', {
-        class: 'ghost', onclick: () => {
-          state.chunkLimit += 10;
-          paint();
-        },
-      }, 'さらに10件表示') : null);
-  }
-  paint();
-  return [
-    el('h3', {}, 'チャンクを選ぶ'),
-    el('p', { class: 'muted small' },
-      '選択した教材に含まれる例文があるチャンクだけ表示します。'),
-    available.length ? el('div', { class: 'panel small' },
-      '練習中：' + selected.id + '　' + selected.pattern +
-      '（この教材に含まれる例文 ' + selected.exampleCount + '件）') :
-      el('p', { class: 'muted small' }, 'この教材にはチャンク付きの例文がありません。'),
-    available.length ? el('label', { class: 'small training-chunk-search' },
-      'チャンクを検索', search) : null,
-    available.length ? list : null,
-  ];
+  return el('section', { class: 'panel study-card' }, el('h2', {}, '学習の積み重ね'),
+    el('div', { class: 'study-buttons', role: 'group', 'aria-label': '集計期間' },
+      [['day', '日別'], ['week', '週別'], ['month', '月別']].map(([key, name]) => el('button', {
+        'aria-pressed': String(period === key), onclick: () => { period = key; anchor = localDate(); draw(); },
+      }, name))),
+    el('div', { class: 'study-buttons' }, el('button', { onclick: () => move(-1) }, '← 前の期間'),
+      el('button', { onclick: () => { anchor = localDate(); draw(); } }, '現在'),
+      el('button', { disabled: bucketStart(anchor, period) >= bucketStart(localDate(), period), onclick: () => move(1) }, '次の期間 →')),
+    el('p', { class: 'muted small' }, `${buckets[0].date} 〜 ${buckets.at(-1).date}${period === 'week' ? 'の週（月曜始まり）' : period === 'month' ? 'の月' : ''} ／ 合計 ${time(buckets.reduce((s, r) => s + r.minutes, 0))}`),
+    el('div', { class: 'study-chart', role: 'img', 'aria-label': buckets.map(row => `${row.date}: ${time(row.minutes)}`).join('、') },
+      buckets.map(row => el('div', { class: 'study-chart-column', title: `${row.date} ${time(row.minutes)}` },
+        el('span', { class: 'study-chart-value' }, `${row.minutes}分`),
+        el('div', { class: 'study-chart-track' }, el('div', { class: 'study-chart-stack', style: `height:${row.minutes / max * 100}%` },
+          config.categories.map((category, i) => row.categories[category] ? el('div', {
+            style: `height:${row.categories[category] / row.minutes * 100}%;background:${colors[i]}`,
+          }) : null))),
+        el('small', {}, period === 'month' ? row.date.slice(0, 7) : row.date.slice(5))))),
+    el('div', { class: 'study-legend' }, summary.map((row, i) => el('div', {},
+      el('span', { class: 'study-dot', style: `background:${colors[i]}`, 'aria-hidden': 'true' }), `${row.category}：${time(row.minutes)}`))),
+    buckets.every(row => !row.minutes) ? el('p', { class: 'muted' }, 'この期間の記録はまだありません。最初の学びを記録しましょう。') : null);
 }
-
-function reviewPicker() {
-  return [
-    el('p', { class: 'muted small' },
-      '全カテゴリーの学習済み項目から探します。教材選択は不要です。'),
-    el('h3', {}, '復習する内容'),
-    choiceButtons([
-      ['both', '単語・英作文'], ['words', '単語のみ'], ['phrases', '英作文のみ'],
-    ], state.reviewType, (value) => { state.reviewType = value; draw(); }, '復習する内容'),
-    el('h3', {}, '復習の種類'),
-    choiceButtons([
-      ['due', '期限が来た問題'], ['wrong', '間違えた問題'],
-    ], state.reviewScope, (value) => { state.reviewScope = value; draw(); }, '復習の種類'),
-  ];
+function rewardPanel(status) {
+  const kinds = [['stone', '強化石'], ['powder', 'エンチャント粉'], ['essence', 'エッセンス']];
+  const rank = status.available ? status.rank : session.game.rank;
+  const table = config.ranks[rank];
+  return el('section', { class: 'panel study-card' }, el('h2', {}, `素材ガチャ：${status.available}回`),
+    el('p', {}, `次の1回まで ${time(status.next)}。60分ごとに1回、素材を選んで引けます。`),
+    el('p', { class: 'muted small' }, `次の報酬基準：冒険者ランク ${rank}。回数を獲得した時点のランクで固定されます。`),
+    status.debt ? el('p', { class: 'small' }, '学習時間の修正分を調整中です。受取済みの素材は回収せず、追加の学習時間で調整します。') : null,
+    el('div', { class: 'study-gacha-grid' }, kinds.map(([kind, label]) => el('button', {
+      class: 'study-gacha', disabled: !status.available,
+      onclick: () => act(game => {
+        const reward = drawStudyReward(game, data, config, kind);
+        return `${reward.tier}！ ${reward.name} ×${reward.count}を獲得しました（${reward.rank}ランク）。`;
+      }),
+    }, el('strong', {}, label), el('small', {}, `${table.base[kind]}〜${table.base[kind] * 5}個`), el('span', {}, '1回引く')))),
+    el('details', {}, el('summary', {}, '抽選確率を見る'),
+      el('p', {}, config.tiers.map(tier => `${tier.name} ${tier.weight}%（数量×${tier.multiplier}）`).join(' ／ ')),
+      el('p', {}, '強化石：' + table.stoneWeights.map((weight, i) => `第${i + 1}段階 ${weight}%`).join(' ／ ')),
+      el('p', {}, 'エッセンス：' + table.essenceWeights.map((weight, i) => `${data.essences.stages[i].name} ${weight}%`).join(' ／ ')),
+      el('p', {}, `エッセンスの系統は全${data.essences.families.length}種類から均等に抽選します。等級と数量は別々に抽選します。`)),
+    journalOf(session.game).draws.length ? el('details', {}, el('summary', {}, '最近の獲得素材'),
+      journalOf(session.game).draws.slice(-10).reverse().map(row => el('p', { class: 'small' },
+        `${new Date(row.at).toLocaleString('ja-JP')} ／ ${row.name} ×${row.count}（${row.rank}・${row.tier}）`))) : null);
 }
-
-function training() {
-  const progress = learningStatistics(catalog, store, session.game,
-    scheduler, scheduler.dayOf(now()));
-  const learningMode = state.mode !== 'review';
-  // チャンク一覧は表示より先に生成する。初期チャンクIDを確定させたうえで、
-  // 上部の開始ボタンの disabled 状態を正しく判断する。
-  const chunks = state.mode === 'phrases' && state.phraseMode === 'chunks' ? chunkPicker() : null;
-  return [
-    el('p', { class: 'muted small' },
-      '5問から気軽に学習できます。訓練報酬は育成対象を選ばず、6人全員へ少量のXP・APを付与します。'),
-    el('h3', {}, '学習モード'),
-    el('div', { class: 'training-mode-grid', role: 'group', 'aria-label': '学習モード' },
-      MODES.map(([id, title, note]) => el('button', {
-        class: 'training-mode', 'aria-pressed': String(state.mode === id),
-        onclick: () => { state.mode = id; message = ''; draw(); },
-      }, el('strong', {}, title), el('small', {}, note)))),
-    state.mode === 'phrases' ? [
-      el('h3', {}, '瞬間英作文の練習方法'),
-      choiceButtons([['normal', '通常の英作文'], ['chunks', 'チャンク集中']],
-        state.phraseMode, (value) => {
-          state.phraseMode = value;
-          draw();
-        }, '英作文の練習方法'),
-      el('label', { class: 'small' }, 'セット完了時に受け取る強化石',
-        el('select', { class: 'select', onchange: (event) => { state.stoneId = event.target.value; } },
-          availableStoneStages(data, session.game).map((stage) =>
-            el('option', { value: stage.id, selected: stage.id === state.stoneId }, stage.name)))),
-      el('p', { class: 'small muted' },
-        `5問で石1個・粉1個、10問で石2個・粉1個、15問で石3個・粉1個。粉は共通1種類（現在${session.game.storage.materials[ENCHANT_POWDER_ID] ?? 0}個）。`),
-    ] : null,
-    // 長い教材・チャンク一覧をスクロールする前に訓練を開始できるようにする。
-    el('div', { class: 'training-start-bar' },
-      el('label', { class: 'small training-count-select' }, '問題数',
-        el('select', { class: 'select', onchange: (event) => {
-          state.count = Number(event.target.value);
-          draw();
-        } }, TRAINING_COUNTS.map((n) =>
-          el('option', { value: n, selected: state.count === n }, n + '問')))),
-      el('button', {
-        class: 'primary training-start-button',
-        disabled: state.mode === 'phrases' && state.phraseMode === 'chunks' && !state.chunkId,
-        onclick: startTraining,
-      }, state.count + '問の訓練を始める')),
-    el('div', { class: 'route-facts' }, [
-      ['単語の復習待ち', progress.words.due],
-      ['英作文の復習待ち', progress.phrases.due],
-    ].map(([title, value]) =>
-      el('div', {}, el('small', {}, title), el('strong', {}, String(value))))),
-    learningMode ? categoryPicker() : reviewPicker(),
-    chunks,
-    el('p', { class: 'muted small' },
-      '復習期限に正解すると報酬1.2倍。1項目の報酬は1日1回です。間違えた問題は復習の「苦手克服」から練習できます。'),
-    el('a', { class: 'btn', href: 'records.html?tab=log' }, '学習統計を見る'),
-  ];
-}
-
-function startTraining() {
-  message = '';
-  const mode = resolveTrainingMode(state.mode, state.phraseMode);
-  runTrainingSession({
-    view, catalog, store, session, scheduler, data, chantConfig,
-    options: {
-      mode, setId: state.mode === 'review' ? 'all' : state.setId,
-      chunkId: state.chunkId, reviewType: state.reviewType,
-      reviewScope: state.reviewScope, count: state.count,
-      stoneId: state.stoneId,
-    },
-    onFinish: (result) => {
-      message = result.answered
-        ? result.answered + '問完了（単語' + result.words + '・英作文' + result.phrases +
-          '）。6人合計 XP +' + result.xp + ' / AP +' + result.ap + '。端数は次回へ繰り越します。' +
-          (result.materials ? ` ${result.materials.stoneName}を${result.materials.stones}個・エンチャント粉を${result.materials.powder}個獲得。` : '')
-        : 'この条件では出題可能な項目がありません。教材や学習モードを変更してください。';
-      draw();
-    },
-  });
-}
-
 function draw() {
-  if (!session.game?.party) {
-    render(view, el('p', {}, '先にパーティーを作成してください。'),
-      el('a', { class: 'btn primary', href: 'party.html' }, 'パーティーを作る'));
-    return;
-  }
-  if (session.inDungeon) {
-    render(view, el('p', {}, '遠征中です。町に帰ってから訓練できます。'),
-      el('a', { class: 'btn primary', href: 'dungeon.html' }, '遠征を続ける'));
-    return;
-  }
-  render(view, message ? el('p', { class: 'panel small', role: 'status' }, message) : null,
-    el('section', { class: 'study-room' },
-      el('h2', { class: 'chapter-title' }, '訓練場'),
-      training()));
+  if (!session.game?.party) { render(view, el('p', {}, '先にパーティーを作成してください。'), el('a', { href: 'party.html', class: 'btn' }, 'パーティーを作る')); return; }
+  if (session.inDungeon || session.readOnly) { render(view, el('p', {}, session.inDungeon ? '町に帰ってから学習を記録できます。' : 'このセーブは読み取り専用です。'), el('a', { href: session.inDungeon ? 'dungeon.html' : 'index.html', class: 'btn' }, '戻る')); return; }
+  const entries = journalOf(session.game).entries;
+  const status = journalStatus(session.game, config);
+  const cards = [['累計', status.total], ['今日', studyBuckets(entries, 'day', localDate(), 1)[0].minutes],
+    ['今週', studyBuckets(entries, 'week', localDate(), 1)[0].minutes], ['今月', studyBuckets(entries, 'month', localDate(), 1)[0].minutes]];
+  render(view, el('div', { class: 'study-journal' },
+    el('h1', { class: 'chapter-title' }, '学習日誌'),
+    el('p', { class: 'muted' }, '現実で学んだ時間を、冒険の力に。'),
+    message ? el('p', { class: isError ? 'panel error' : 'panel', role: isError ? 'alert' : 'status' }, message) : null,
+    el('div', { class: 'study-summary' }, cards.map(([label, minutes]) => el('div', { class: 'panel' }, el('small', {}, label), el('strong', {}, time(minutes))))),
+    inputPanel(), chartPanel(entries), rewardPanel(status),
+    el('section', { class: 'panel study-card' }, el('h2', {}, '学習履歴'),
+      el('p', { class: 'small muted' }, '時間を減らすと未使用のガチャ回数も減ります。受取済み分を下回った場合は、今後の学習時間で調整します。'),
+      [...entries].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, historyLimit).map(row =>
+        el('div', { class: 'study-history-row' }, el('div', {}, el('strong', {}, `${row.date}　${row.category}`), el('small', {}, time(row.minutes))),
+          el('div', { class: 'study-buttons' },
+            el('button', { 'aria-label': `${row.date} ${row.category}を編集`, onclick: () => { form = { ...row }; draw(); document.getElementById('study-input').scrollIntoView({ block: 'start' }); } }, '編集'),
+            el('button', { 'aria-label': `${row.date} ${row.category}を削除`, onclick: () => {
+              if (window.confirm(`${row.date}の${row.category}（${time(row.minutes)}）を削除しますか？`)) act(game => {
+                deleteStudy(game, row.id); return '記録を削除しました。';
+              }, () => { if (form.id === row.id) form = { date: localDate(), category: form.category, minutes: 30 }; });
+            } }, '削除')))),
+      !entries.length ? el('p', { class: 'muted' }, 'まだ記録がありません。') : null,
+      entries.length > historyLimit ? el('button', { onclick: () => { historyLimit += 20; draw(); } }, 'さらに20件表示') : null)));
 }
-
 (async () => {
   try {
-    const [gd, srs, cat, cfg] = await Promise.all([
-      loadGameData(), loadJson('srs.json'), loadLearningCatalog(), loadJson('chant.json'),
-    ]);
-    data = gd; catalog = cat; chantConfig = cfg.data;
-    scheduler = new Scheduler(srs.data);
-    store = new LearningStore();
-    if (session.game && !session.readOnly) {
-      normalizeGame(data, session.game, session.run);
-      session.save();
-    }
+    const [gd, rewards] = await Promise.all([loadGameData(), loadJson('study_rewards.json')]);
+    data = gd; config = rewards.data;
+    if (session.game && !session.readOnly && !session.inDungeon) normalizeGame(data, session.game, session.run);
     draw();
-  } catch (e) {
-    render(view, el('p', { class: 'error' }, '読み込みに失敗：' + e.message));
-    console.error(e);
-  }
+  } catch (error) { render(view, el('p', { class: 'error' }, `読み込みに失敗：${error.message}`)); }
 })();
-
-

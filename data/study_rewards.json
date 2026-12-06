@@ -1,0 +1,257 @@
+{
+  "version": 1,
+  "minutesPerDraw": 60,
+  "categories": [
+    "英会話",
+    "AI英会話",
+    "シャドーイング",
+    "音読",
+    "リスニング",
+    "単語",
+    "その他"
+  ],
+  "tiers": [
+    {
+      "name": "通常",
+      "weight": 60,
+      "multiplier": 1
+    },
+    {
+      "name": "良い結果",
+      "weight": 30,
+      "multiplier": 2
+    },
+    {
+      "name": "大当たり",
+      "weight": 9,
+      "multiplier": 3
+    },
+    {
+      "name": "特大当たり",
+      "weight": 1,
+      "multiplier": 5
+    }
+  ],
+  "ranks": {
+    "E": {
+      "stoneWeights": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "essenceWeights": [
+        100,
+        0,
+        0,
+        0
+      ],
+      "base": {
+        "stone": 1,
+        "powder": 5,
+        "essence": 1
+      }
+    },
+    "E+": {
+      "stoneWeights": [
+        65,
+        35,
+        0,
+        0,
+        0
+      ],
+      "essenceWeights": [
+        100,
+        0,
+        0,
+        0
+      ],
+      "base": {
+        "stone": 1,
+        "powder": 5,
+        "essence": 1
+      }
+    },
+    "D": {
+      "stoneWeights": [
+        40,
+        35,
+        25,
+        0,
+        0
+      ],
+      "essenceWeights": [
+        85,
+        15,
+        0,
+        0
+      ],
+      "base": {
+        "stone": 1,
+        "powder": 6,
+        "essence": 2
+      }
+    },
+    "D+": {
+      "stoneWeights": [
+        25,
+        30,
+        30,
+        15,
+        0
+      ],
+      "essenceWeights": [
+        85,
+        15,
+        0,
+        0
+      ],
+      "base": {
+        "stone": 1,
+        "powder": 6,
+        "essence": 2
+      }
+    },
+    "C": {
+      "stoneWeights": [
+        15,
+        20,
+        30,
+        25,
+        10
+      ],
+      "essenceWeights": [
+        40,
+        60,
+        0,
+        0
+      ],
+      "base": {
+        "stone": 2,
+        "powder": 8,
+        "essence": 2
+      }
+    },
+    "C+": {
+      "stoneWeights": [
+        15,
+        20,
+        30,
+        25,
+        10
+      ],
+      "essenceWeights": [
+        40,
+        60,
+        0,
+        0
+      ],
+      "base": {
+        "stone": 2,
+        "powder": 8,
+        "essence": 2
+      }
+    },
+    "B": {
+      "stoneWeights": [
+        10,
+        15,
+        25,
+        30,
+        20
+      ],
+      "essenceWeights": [
+        20,
+        50,
+        30,
+        0
+      ],
+      "base": {
+        "stone": 2,
+        "powder": 10,
+        "essence": 3
+      }
+    },
+    "B+": {
+      "stoneWeights": [
+        10,
+        15,
+        25,
+        30,
+        20
+      ],
+      "essenceWeights": [
+        20,
+        50,
+        30,
+        0
+      ],
+      "base": {
+        "stone": 2,
+        "powder": 10,
+        "essence": 3
+      }
+    },
+    "A": {
+      "stoneWeights": [
+        10,
+        10,
+        20,
+        30,
+        30
+      ],
+      "essenceWeights": [
+        10,
+        25,
+        45,
+        20
+      ],
+      "base": {
+        "stone": 3,
+        "powder": 12,
+        "essence": 3
+      }
+    },
+    "A+": {
+      "stoneWeights": [
+        10,
+        10,
+        20,
+        30,
+        30
+      ],
+      "essenceWeights": [
+        10,
+        25,
+        45,
+        20
+      ],
+      "base": {
+        "stone": 3,
+        "powder": 12,
+        "essence": 3
+      }
+    },
+    "S": {
+      "stoneWeights": [
+        10,
+        10,
+        15,
+        30,
+        35
+      ],
+      "essenceWeights": [
+        10,
+        15,
+        35,
+        40
+      ],
+      "base": {
+        "stone": 3,
+        "powder": 15,
+        "essence": 4
+      }
+    }
+  }
+}

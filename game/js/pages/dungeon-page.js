@@ -5,7 +5,7 @@ import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, now, loadSettings } from '../storage.js?v=save-slot-r8-1';
 import { QuestionPicker } from '../picker.js?v=total-test-1';
-import { GameSession } from '../save.js?v=save-snapshot-r8-1';
+import { GameSession } from '../save.js?v=study-journal-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
@@ -23,7 +23,7 @@ import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=comprehensive-audit-1';
 
 import { expeditionScene } from '../ui/scenery.js?v=map2-battle-backgrounds-1';
-import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
+import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=comprehensive-audit-1';

@@ -4,7 +4,7 @@ import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore } from '../storage.js?v=save-slot-r8-1';
-import { GameSession } from '../save.js?v=save-snapshot-r8-1';
+import { GameSession } from '../save.js?v=study-journal-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=individual-weapon-rules-1';
 import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=individual-weapon-rules-1';
@@ -16,7 +16,7 @@ import { createBattleView } from '../ui/battle-view.js?v=comprehensive-audit-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
-import { installGameShell } from '../ui/game-shell.js?v=total-test-1';
+import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();

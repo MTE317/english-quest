@@ -295,8 +295,11 @@ export class GameSession {
     if (this.readOnly || !this.store.isCurrent()) return false;
     const previous = this.state;
     const previousChants = this.game?.chants ?? this.store.readChantBackup();
+    const previousJournal = this.game?.studyJournal;
     this.state = { version: LEGACY_SAVE_VERSION, savedAt: this.now(), game: clone(game), run: null, lastWipe: null };
     if (previousChants) this.state.game.chants = clone(previousChants);
+    // 現実の学習記録と使用済み報酬は「はじめから」でも維持する。
+    if (previousJournal) this.state.game.studyJournal = clone(previousJournal);
     if (!this.save()) {
       // Keep a first-time legacy session playable in memory, as before.
       if (previous || requiresV4(game)) this.state = previous;
