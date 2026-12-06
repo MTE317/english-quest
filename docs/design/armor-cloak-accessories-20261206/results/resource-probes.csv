@@ -1,0 +1,7 @@
+plan,mode,skill,samples,hits,poisoned,cost,meanNetMp,mpNondecreasing,meanHpRestored,maxHp,meanDamage
+"dual_absorb","ordinary","normal","128","128","0","0","24.1875","128","101.921875","1131","572.2421875"
+"dual_absorb","targeted","normal","128","128","0","0","19.890625","128","118","1180","569.2578125"
+"mp_skill","ordinary","knight_A03","128","128","0","4","-3.46875","17","0","2041","372.7265625"
+"mp_skill","targeted","knight_A03","128","128","0","3","-2.4375","24","0","1998","623.65625"
+"poison_skill","ordinary","thief_A04","128","128","39","9","-9","0","75.5","1013","383.125"
+"poison_skill","targeted","thief_A04","128","128","43","9","-9","0","0","997","557.5"

@@ -1,0 +1,4 @@
+id,quality,keys,trials,paired,pairedHigh,meanCopiesForPairHigh,allFourSignatureHigh
+"cr_venom_cuff","unique","[""DEX"",""DOT_POWER:poison""]","32000","17839","658","48.632218844984806","24"
+"ring_t2","legendary","[""CRT"",""DEX""]","32000","595","23","1391.304347826087",""
+"heavy_head_t14","origin","[""DEF"",""HP""]","32000","7969","295","108.47457627118644",""
