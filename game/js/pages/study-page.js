@@ -15,44 +15,51 @@ session.installAutoSave(window);
 setSceneMusic('facility');
 let data, config, message = '', isError = false;
 let form = { date: localDate(), category: '英会話', minutes: 30 };
+let editForm = null;
+const tabs = [['journal', '学習日記'], ['gacha', '素材ガチャ'], ['history', '学習履歴編集']];
+const initialTab = new URLSearchParams(location.search).get('tab');
+let activeTab = tabs.some(([id]) => id === initialTab) ? initialTab : 'journal';
 let period = 'day', anchor = localDate(), historyLimit = 20;
 const colors = ['#74b9ff', '#a29bfe', '#55efc4', '#ffeaa7', '#fdcb6e', '#fd79a8', '#b2bec3'];
 const time = minutes => `${Math.floor(minutes / 60)}時間${minutes % 60}分`;
-function act(fn, onSuccess = () => {}) {
+function act(fn, onSuccess = () => {}, afterDraw = () => {}) {
+  let succeeded = false;
   try {
     const result = session.transactTown(fn);
     onSuccess();
-    message = result || '保存しました。'; isError = false;
+    message = result || '保存しました。'; isError = false; succeeded = true;
   } catch (error) { message = error.message; isError = true; }
   draw();
+  if (succeeded) afterDraw();
 }
-function inputPanel() {
-  const amount = el('output', { class: 'study-duration', 'aria-live': 'polite' }, time(form.minutes));
-  const minus = el('button', { type: 'button', 'aria-label': '15分減らす', onclick: () => setMinutes(form.minutes - 15) }, '↓ −15分');
-  const plus = el('button', { type: 'button', 'aria-label': '15分増やす', onclick: () => setMinutes(form.minutes + 15) }, '↑ ＋15分');
+function inputPanel(editing = false) {
+  const current = editing ? editForm : form;
+  const amount = el('output', { class: 'study-duration', 'aria-live': 'polite' }, time(current.minutes));
+  const minus = el('button', { type: 'button', 'aria-label': '15分減らす', onclick: () => setMinutes(current.minutes - 15) }, '↓ −15分');
+  const plus = el('button', { type: 'button', 'aria-label': '15分増やす', onclick: () => setMinutes(current.minutes + 15) }, '↑ ＋15分');
   function setMinutes(value) {
-    form.minutes = Math.max(15, Math.min(1440, value));
-    amount.textContent = time(form.minutes);
-    minus.disabled = form.minutes === 15; plus.disabled = form.minutes === 1440;
+    current.minutes = Math.max(15, Math.min(1440, value));
+    amount.textContent = time(current.minutes);
+    minus.disabled = current.minutes === 15; plus.disabled = current.minutes === 1440;
   }
-  setMinutes(form.minutes);
+  setMinutes(current.minutes);
   return el('section', { class: 'panel study-card', id: 'study-input' },
-    el('h2', {}, form.id ? '学習記録を編集' : '今日の学びを記録'),
+    el('h2', {}, current.id ? '学習記録を編集' : '今日の学びを記録'),
     el('form', { onsubmit: event => {
       event.preventDefault();
-      act(game => { recordStudy(game, config, form); return '学習を記録しました。'; },
-        () => { form = { date: localDate(), category: form.category, minutes: 30 }; });
+      act(game => { recordStudy(game, config, current); return '学習を記録しました。'; },
+        () => { if (editing) editForm = null; else form = { date: localDate(), category: current.category, minutes: 30 }; });
     } },
     el('div', { class: 'study-fields' },
-      el('label', {}, '学習日', el('input', { type: 'date', required: true, value: form.date, max: localDate(), onchange: event => { form.date = event.target.value; } })),
-      el('label', {}, '学習内容', el('select', { onchange: event => { form.category = event.target.value; } },
-        config.categories.map(category => el('option', { value: category, selected: category === form.category }, category))))),
+      el('label', {}, '学習日', el('input', { type: 'date', required: true, value: current.date, max: localDate(), onchange: event => { current.date = event.target.value; } })),
+      el('label', {}, '学習内容', el('select', { onchange: event => { current.category = event.target.value; } },
+        config.categories.map(category => el('option', { value: category, selected: category === current.category }, category))))),
     el('div', { class: 'study-time-control' }, minus, amount, plus),
     el('div', { class: 'study-buttons' }, [30, 60].map(minutes => el('button', {
       type: 'button', onclick: () => setMinutes(minutes),
     }, minutes === 30 ? '30分にセット' : '1時間にセット'))),
-    el('div', { class: 'study-buttons' }, el('button', { type: 'submit', class: 'primary' }, form.id ? '変更を保存' : '記録する'),
-      form.id ? el('button', { type: 'button', onclick: () => { form = { date: localDate(), category: form.category, minutes: 30 }; draw(); } }, '編集をやめる') : null)));
+    el('div', { class: 'study-buttons' }, el('button', { type: 'submit', class: 'primary' }, current.id ? '変更を保存' : '記録する'),
+      current.id ? el('button', { type: 'button', onclick: () => { if (editing) editForm = null; else form = { date: localDate(), category: current.category, minutes: 30 }; draw(); } }, '編集をやめる') : null)));
 }
 function chartPanel(entries) {
   const buckets = studyBuckets(entries, period, anchor, period === 'day' ? 7 : 6);
@@ -94,11 +101,14 @@ function rewardPanel(status) {
     el('p', { class: 'muted small' }, `次の報酬基準：冒険者ランク ${rank}。回数を獲得した時点のランクで固定されます。`),
     status.debt ? el('p', { class: 'small' }, '学習時間の修正分を調整中です。受取済みの素材は回収せず、追加の学習時間で調整します。') : null,
     el('div', { class: 'study-gacha-grid' }, kinds.map(([kind, label]) => el('button', {
-      class: 'study-gacha', disabled: !status.available,
-      onclick: () => act(game => {
-        const reward = drawStudyReward(game, data, config, kind);
-        return `${reward.tier}！ ${reward.name} ×${reward.count}を獲得しました（${reward.rank}ランク）。`;
-      }),
+      class: 'study-gacha', id: `study-gacha-${kind}`, disabled: !status.available,
+      onclick: () => {
+        let reward;
+        act(game => {
+          reward = drawStudyReward(game, data, config, kind);
+          return `${reward.name} ×${reward.count}を獲得しました。`;
+        }, () => {}, () => showReward(reward));
+      },
     }, el('strong', {}, label), el('small', {}, `${table.base[kind]}〜${table.base[kind] * 5}個`), el('span', {}, '1回引く')))),
     el('details', {}, el('summary', {}, '抽選確率を見る'),
       el('p', {}, config.tiers.map(tier => `${tier.name} ${tier.weight}%（数量×${tier.multiplier}）`).join(' ／ ')),
@@ -108,6 +118,65 @@ function rewardPanel(status) {
     journalOf(session.game).draws.length ? el('details', {}, el('summary', {}, '最近の獲得素材'),
       journalOf(session.game).draws.slice(-10).reverse().map(row => el('p', { class: 'small' },
         `${new Date(row.at).toLocaleString('ja-JP')} ／ ${row.name} ×${row.count}（${row.rank}・${row.tier}）`))) : null);
+}
+function historyPanel(entries) {
+  return el('section', { class: 'panel study-card' }, el('h2', {}, '学習履歴'),
+      el('p', { class: 'small muted' }, '時間を減らすと未使用のガチャ回数も減ります。受取済み分を下回った場合は、今後の学習時間で調整します。'),
+      [...entries].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, historyLimit).map(row =>
+        el('div', { class: 'study-history-row' }, el('div', {}, el('strong', {}, `${row.date}　${row.category}`), el('small', {}, time(row.minutes))),
+          el('div', { class: 'study-buttons' },
+            el('button', { 'aria-label': `${row.date} ${row.category}を編集`, onclick: () => { editForm = { ...row }; draw(); document.getElementById('study-input').scrollIntoView({ block: 'start' }); } }, '編集'),
+            el('button', { 'aria-label': `${row.date} ${row.category}を削除`, onclick: () => {
+              if (window.confirm(`${row.date}の${row.category}（${time(row.minutes)}）を削除しますか？`)) act(game => {
+                deleteStudy(game, row.id); return '記録を削除しました。';
+              }, () => { if (editForm?.id === row.id) editForm = null; });
+            } }, '削除')))),
+      !entries.length ? el('p', { class: 'muted' }, 'まだ記録がありません。') : null,
+      entries.length > historyLimit ? el('button', { onclick: () => { historyLimit += 20; draw(); } }, 'さらに20件表示') : null);
+}
+function selectTab(id, focus = false) {
+  activeTab = id; message = ''; isError = false;
+  const url = new URL(location.href); url.searchParams.set('tab', id);
+  history.replaceState(null, '', url);
+  draw();
+  if (focus) document.getElementById(`study-tab-${id}`).focus();
+}
+function tabBar() {
+  return el('div', { class: 'study-main-tabs', role: 'tablist', 'aria-label': '学習日誌のメニュー' },
+    tabs.map(([id, label], index) => el('button', {
+      type: 'button', role: 'tab', id: `study-tab-${id}`, 'aria-selected': String(activeTab === id),
+      'aria-controls': `study-panel-${id}`, tabindex: activeTab === id ? '0' : '-1',
+      onclick: () => selectTab(id, true),
+      onkeydown: event => {
+        let next;
+        if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+        if (event.key === 'ArrowLeft') next = (index + tabs.length - 1) % tabs.length;
+        if (event.key === 'Home') next = 0;
+        if (event.key === 'End') next = tabs.length - 1;
+        if (next !== undefined) { event.preventDefault(); selectTab(tabs[next][0], true); }
+      },
+    }, label)));
+}
+function showReward(reward) {
+  // 保存に成功した結果だけを表示。閉じる操作は抽選や素材付与を行わない。
+  const close = () => dialog.close();
+  const dialog = el('dialog', { class: 'study-reward-dialog', 'aria-labelledby': 'study-reward-title',
+    'aria-describedby': 'study-reward-description',
+    onclose: () => {
+      dialog.remove();
+      const trigger = document.getElementById(`study-gacha-${reward.kind}`);
+      (trigger && !trigger.disabled ? trigger : document.getElementById('study-tab-gacha'))?.focus();
+    },
+  }, el('p', { class: 'study-reward-tier' }, reward.tier),
+    el('h2', { id: 'study-reward-title' }, '素材を獲得！'),
+    el('div', { class: 'study-reward-symbol', 'aria-hidden': 'true' }, { stone: '◆', powder: '✦', essence: '◈' }[reward.kind]),
+    el('p', { class: 'study-reward-name', id: 'study-reward-description' }, reward.name),
+    el('strong', { class: 'study-reward-count' }, `×${reward.count}`),
+    el('p', { class: 'muted small' }, `冒険者ランク ${reward.rank} の報酬`),
+    el('p', { class: 'small' }, '所持品に追加しました。'),
+    el('button', { type: 'button', class: 'primary', autofocus: true, onclick: close }, '閉じる'));
+  document.body.append(dialog);
+  dialog.showModal();
 }
 function draw() {
   if (!session.game?.party) { render(view, el('p', {}, '先にパーティーを作成してください。'), el('a', { href: 'party.html', class: 'btn' }, 'パーティーを作る')); return; }
@@ -120,21 +189,14 @@ function draw() {
     el('h1', { class: 'chapter-title' }, '学習日誌'),
     el('p', { class: 'muted' }, '現実で学んだ時間を、冒険の力に。'),
     message ? el('p', { class: isError ? 'panel error' : 'panel', role: isError ? 'alert' : 'status' }, message) : null,
-    el('div', { class: 'study-summary' }, cards.map(([label, minutes]) => el('div', { class: 'panel' }, el('small', {}, label), el('strong', {}, time(minutes))))),
-    inputPanel(), chartPanel(entries), rewardPanel(status),
-    el('section', { class: 'panel study-card' }, el('h2', {}, '学習履歴'),
-      el('p', { class: 'small muted' }, '時間を減らすと未使用のガチャ回数も減ります。受取済み分を下回った場合は、今後の学習時間で調整します。'),
-      [...entries].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id).slice(0, historyLimit).map(row =>
-        el('div', { class: 'study-history-row' }, el('div', {}, el('strong', {}, `${row.date}　${row.category}`), el('small', {}, time(row.minutes))),
-          el('div', { class: 'study-buttons' },
-            el('button', { 'aria-label': `${row.date} ${row.category}を編集`, onclick: () => { form = { ...row }; draw(); document.getElementById('study-input').scrollIntoView({ block: 'start' }); } }, '編集'),
-            el('button', { 'aria-label': `${row.date} ${row.category}を削除`, onclick: () => {
-              if (window.confirm(`${row.date}の${row.category}（${time(row.minutes)}）を削除しますか？`)) act(game => {
-                deleteStudy(game, row.id); return '記録を削除しました。';
-              }, () => { if (form.id === row.id) form = { date: localDate(), category: form.category, minutes: 30 }; });
-            } }, '削除')))),
-      !entries.length ? el('p', { class: 'muted' }, 'まだ記録がありません。') : null,
-      entries.length > historyLimit ? el('button', { onclick: () => { historyLimit += 20; draw(); } }, 'さらに20件表示') : null)));
+    tabBar(),
+    activeTab === 'journal' ? el('div', { class: 'study-summary' }, cards.map(([label, minutes]) => el('div', { class: 'panel' }, el('small', {}, label), el('strong', {}, time(minutes))))) : null,
+    el('div', { class: 'study-tab-panel', role: 'tabpanel', id: `study-panel-${activeTab}`,
+      'aria-labelledby': `study-tab-${activeTab}` },
+      activeTab === 'journal' ? [inputPanel(), chartPanel(entries)] : null,
+      activeTab === 'gacha' ? rewardPanel(status) : null,
+      activeTab === 'history' ? [editForm ? inputPanel(true) : null, historyPanel(entries)] : null)));
+
 }
 (async () => {
   try {

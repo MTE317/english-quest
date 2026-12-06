@@ -41,3 +41,15 @@
 .study-history-row .study-buttons { flex: 0 0 auto; }
 .study-time-control > button { width: auto; margin: 0; }
 .study-gacha { margin: 0; }
+.study-main-tabs { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 18px 0; }
+.study-main-tabs button { margin: 0; padding: 10px 6px; }
+.study-main-tabs button[aria-selected=true] { color: #ffeaa7; border-color: #d7b56d; background: #334053; box-shadow: inset 0 -3px #d7b56d; }
+.study-reward-dialog { box-sizing: border-box; width: min(400px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 28px 24px; border: 2px solid #d7b56d; border-radius: 14px; background: #172438; color: #f3eee5; text-align: center; box-shadow: 0 16px 60px #0009; }
+.study-reward-dialog::backdrop { background: #050a16c9; }
+.study-reward-dialog h2 { margin: 8px 0 12px; }
+.study-reward-tier { color: #ffeaa7; margin: 0; }
+.study-reward-symbol { font-size: 3rem; color: #ffeaa7; }
+.study-reward-name { font-size: 1.3rem; font-weight: bold; }
+.study-reward-count { display: block; font-size: 2.5rem; color: #ffeaa7; }
+.study-reward-dialog button { margin-top: 20px; }
+@media(max-width: 540px) { .study-main-tabs button { font-size: .85rem; } }
