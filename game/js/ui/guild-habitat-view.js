@@ -1,7 +1,7 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { guildHabitatOffers, guildHabitatSlots } from '../guild-habitat.js?v=map2-completion-1';
 import { worldNode } from '../world-journey.js?v=map2-completion-1';
-import { enemySpriteUrl } from './enemy-sprite.js?v=map45-ordinary-art-1';
+import { enemySpriteUrl } from './enemy-sprite.js?v=map3-ordinary-art-1';
 import { monsterCatalogDetail } from './monster-catalog-view.js?v=comprehensive-audit-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
