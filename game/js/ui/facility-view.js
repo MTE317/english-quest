@@ -1,3 +1,4 @@
+import { definitionForInstance, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=individual-equipment-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=affix-registry-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=storage-pages-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
@@ -144,7 +145,7 @@ export function workshopView(data, g, act, rng, selection) {
       ] : [], '作れるレシピがありません。'));
       return;
     }
-    const mode = selection.craftMode ?? 'special';
+    const mode = (usesIndividualEquipment(data)?'special':selection.craftMode) ?? 'special';
     const category = selection.craftCategory ?? 'weapon';
     const star = selection.craftStar ?? 'all';
     const filtered = craftEntries.filter(({ def, recipe }) =>
@@ -154,7 +155,7 @@ export function workshopView(data, g, act, rng, selection) {
       .sort((a, b) => Number(b.unlocked) - Number(a.unlocked)
         || a.def.star - b.def.star || a.def.name.localeCompare(b.def.name, 'ja'));
     const selected = filtered.find(({ def }) => def.id === selection.recipe) ?? filtered[0];
-    const selectedDef = selected?.def;
+    const selectedDef = selected?.def && (usesIndividualEquipment(data)?individualDefinition(data,selected.def.id):selected.def);
     selection.recipe = selectedDef?.id;
     const recipe = selected?.recipe;
     const needs = !selectedDef ? [] : recipe
@@ -172,7 +173,7 @@ export function workshopView(data, g, act, rng, selection) {
     const canMake = canCraft(data, g, selectedDef);
     render(deck, switcher,
       el('div', { class: 'workshop-filters' },
-        select('制作方法', [['special', '専用レシピ'], ['standard', '通常制作']],
+        usesIndividualEquipment(data)?null:select('制作方法', [['special', '専用レシピ'], ['standard', '通常制作']],
           value => { selection.craftMode = value; selection.recipe = null; redraw(); }, mode),
         select('装備種別', craftCategories,
           value => { selection.craftCategory = value; selection.recipe = null; redraw(); }, category),
@@ -186,7 +187,7 @@ export function workshopView(data, g, act, rng, selection) {
               onchange: () => { selection.craftableOnly = only; redraw(); },
             }), label))),
       el('p', { class: 'muted small' }, `条件に合う制作候補：${filtered.length}件（解禁済み：${filtered.filter(entry => entry.unlocked).length}件）`),
-      iconCatalog(filtered.map(({ def, requiredLevel, unlocked }) => ({ id: def.id, name: def.name, rarity: 'unique', caption: `★${def.star}・${unlocked ? 'ユニーク' : `工房Lv${requiredLevel}`}`,
+      iconCatalog(filtered.map(({ def, requiredLevel, unlocked }) => ({ id: def.id, name: usesIndividualEquipment(data)?individualDefinition(data,def.id).name:def.name, rarity: 'unique', caption: `★${def.star}・${unlocked ? 'ユニーク' : `工房Lv${requiredLevel}`}`,
         icon: () => equipmentIcon(def) ?? uiIcon('gear') })),
       selectedDef?.id, id => { selection.recipe = id; }, selectedDef ? [
         el('header', {}, equipmentIcon(selectedDef) ?? uiIcon('gear'), heading(selectedDef.name)),
@@ -194,7 +195,7 @@ export function workshopView(data, g, act, rng, selection) {
         selectedDef.slot === 'weapon' ? el('p', { class: 'small muted' },
           `武器特性：${data.weaponTypes.get(selectedDef.kind)?.feature ?? 'なし'}`) : null,
         el('p', { class: 'small' }, `固有候補（この中から2〜4個）：${Object.entries(uniqueCandidates(data, selectedDef))
-          .map(([key, value]) => describeEffect(data, key, value)).join('、')}`),
+          .map(([key, value]) => describeEffect(data, key, Array.isArray(value)?(value[0]+value[1])/2:value)).join('、')}`),
         el('p', { class: 'small muted' }, '共通効果も0〜2個付きます。数値は制作時に抽選します。'),
         el('p', { class: 'small' }, `製作品の基礎性能：×${Number(data.balance.crafting?.base_multiplier ?? 1).toFixed(2)}（武器・防具・盾・マント）。装飾品は抽選効果で性能が決まります。`),
         el('p', { class: `small ${selected.unlocked ? 'muted' : 'error'}` },
@@ -255,7 +256,7 @@ export function workshopView(data, g, act, rng, selection) {
 
   function gearOptions(item) {
     const inStorage = g.storage.gear.includes(item);
-    const definition = data.equipment.get(item.id);
+    const definition = definitionForInstance(data,item);
     const icon = equipmentIcon(definition);
     const affinity = describeIntrinsicEffects(data, definition);
     const salvage = inStorage ? bulkDismantleText(bulkDismantleYield(data, [item])) : null;
@@ -288,7 +289,7 @@ export function workshopView(data, g, act, rng, selection) {
         if (confirm(`${definition.name}を分解しますか？ ${salvage}を得ます。`))
           act((game) => dismantle(data, game, currentGear(game, item.uid)));
       }) : el('p', { class: 'small muted' }, '装備中のアイテムは分解できません。分解する場合は装備を外してください。'),
-      enchantForm(item, definition),
+      enchantForm(item, usesIndividualEquipment(data)?individualDefinition(data,item.id):definition),
       stats.some(([key]) => hasNumber(key)) ? panel('② 数値だけ再抽選',
         el('p', { class: 'small muted' }, `選んだ効果の種類は変わりません。${price} G・粉${powder}個。数値が下がることもあります。`),
         stats.filter(([key]) => hasNumber(key)).map(([key, value]) => {
@@ -303,6 +304,7 @@ export function workshopView(data, g, act, rng, selection) {
 
   function enchantForm(item, def) {
     const modern=usesAffixV2(data);
+    if(modern&&def.affixV2Unavailable)return panel('① 全再付与',el('p',{class:'small muted'},'旧装備の効果を保持するため、全再付与はできません。'));
     if(modern&&(item.rarity==='unique'||item.crafted||def.unique||def.recipeId)&&!def.uniquePool)
       return panel('① 全再付与',el('p',{class:'small muted'},'この装備の固有候補は準備中です。既存効果は保持されます。'));
     const mats = [...data.materials.values()].filter((m) =>

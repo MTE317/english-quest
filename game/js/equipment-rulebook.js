@@ -27,7 +27,9 @@ export function installEquipmentRulebook(data, config) {
 
 export function weaponHandsForGeneration(data, def, generation = activeHandsGeneration(data)) {
   if (def?.slot !== 'weapon') return undefined;
-  return data.equipmentRules?.handsGenerations?.[generation]?.[def.id] ?? data.weaponTypes.get(def.kind)?.hands;
+  return data.equipmentRules?.handsGenerations?.[generation]?.[def.id]
+    ?? (generation>0 ? data.individualEquipment?.definitions.get(def.id)?.individualHands : undefined)
+    ?? data.weaponTypes.get(def.kind)?.hands;
 }
 
 // 名称が逆転する旧fixedEffects（固有候補）と、新fixedEffects（確定相性）を取り違えない。

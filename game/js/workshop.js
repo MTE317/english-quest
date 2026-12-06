@@ -1,3 +1,4 @@
+import { definitionForInstance, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=individual-equipment-1';
 import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
@@ -54,7 +55,15 @@ export function canBrew(data, game, recipe) {
 
 /** 汎用装備は工房の制作可能★、専用装備はレシピ固有の必要Lvで解放する。 */
 export function craftAccess(data, def, workshopLevel) {
-  if (!def || def.unique || (usesAffixV2(data) && !def.uniquePool)) return null;
+  if (!def || def.unique) return null;
+  if(usesIndividualEquipment(data)){
+    const actual=individualDefinition(data,def.id);
+    const recipe=individualRecipe(data,actual);
+    if(!recipe||!actual.uniquePool)return null;
+    const requiredLevel=Number(recipe.workshop_rank);
+    return {recipe,requiredLevel,unlocked: workshopLevel>=requiredLevel};
+  }
+  if(usesAffixV2(data) && !def.uniquePool)return null;
   const recipe = data.recipes.find(r => r.id === def.id);
   if (!recipe && !def.source?.includes('制作')) return null;
   const requiredLevel = recipe ? Number(recipe.workshop_rank) : Math.min(Infinity,
@@ -141,6 +150,7 @@ export function brew(data, game, recipe) {
 }
 
 export function craft(data, game, def, rng = Math.random) {
+  if(usesIndividualEquipment(data))def=individualDefinition(data,def.id);
   const { price, materials } = craftPayment(data, game, def);
   const rolled = rollSet(data, def, 'unique', rng,
     { forceUnique: true, mul: facilityValueMul(data, game), source:'craft' });
@@ -296,7 +306,7 @@ export function dismantleMany(data, game, filter, expected = null) {
 }
 
 export function reroll(data, game, gear, stat, rng) {
-  const def = data.equipment.get(gear.id);
+  const def = definitionForInstance(data,gear);
   if (!def || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');
   const mul=facilityValueMul(data,game,gear.affixGeneration??0);
   const value = rerollValue(data, def, gear, stat, rng, mul);
@@ -381,9 +391,10 @@ export function enchantFamilies(data, def, material) {
 
 
 export function enchant(data, game, gear, materialId, rng = Math.random) {
-  const def = data.equipment.get(gear.id);
+  const def = individualDefinition(data,gear.id,usesIndividualEquipment(data)?AFFIX_V2:0);
   const material = materialId ? data.materials.get(materialId) : null;
   if (!def) throw new Error('装備がありません。');
+  if(def.affixV2Unavailable)throw new Error('旧装備の固有候補を保持するため全再付与できません。');
   if (materialId && (!material || !enchantFamilies(data, def, material).length)) throw new Error('この素材では候補を絞れません。');
   const rolled = rollSet(data, def, gear.rarity, rng, {
     forceUnique: Boolean(gear.crafted),

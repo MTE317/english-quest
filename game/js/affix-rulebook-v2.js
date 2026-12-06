@@ -51,6 +51,12 @@ export function installAffixRulebookV2(data, config, materialTable, { fullWorld 
       registry.set(id, {...f,id,family:f.id,numeric:NUMERIC.has(f.unit),supported:CONNECTED_HANDLERS.has(f.id)});
     }
   }
+  // Existing aggregate DOT/rate handlers remain available to an authored unique.
+  // They never enter the common pool in addition to the individual targets.
+  for(const id of ['DOT_POWER','STATUS_RATE']){
+    const base=[...registry.values()].find(row=>row.family===id);
+    if(base)registry.set(id,{...base,id,common:false});
+  }
   if (![...data.weaponTypes.keys()].every(id => ['STR','DEX','MAG'].every(key => positive(weaponWeights?.[id]?.[key])))) {
     throw new Error('武器別エンチャント重みが不足しています。');
   }

@@ -1,3 +1,4 @@
+import { registerActiveIndividualAdditions } from './individual-equipment.js?v=individual-equipment-1';
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { DEX_COMBAT } from './combat-rulebook.js?v=dex-foundation-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
@@ -93,6 +94,7 @@ function retireGuildQuests(data, game) {
 
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true } = {}) {
   if (!game) return game;
+  registerActiveIndividualAdditions(data);
   const equipmentMigrated = syncEquipmentGeneration(data, game, run, { town: !run && worldMigration });
   migrateGold(data, game, run);
   // 更新前は全員が森・洞窟・石切り場へ進めた。既得の行き先だけを保持する。

@@ -107,7 +107,9 @@ export function uniqueCandidates(data, def) {
   if (def.uniquePool) {
     if (Object.keys(def.uniquePool).length !== 4 ||
       Object.keys(def.uniquePool).some(key => Object.hasOwn(def.intrinsicEffects ?? {}, key)
-        || (def.excludedCommonIds ?? []).includes(key) || !Number.isFinite(def.uniquePool[key]))) {
+        || (def.excludedCommonIds ?? []).includes(key) ||
+          !(Array.isArray(def.uniquePool[key]) ? def.uniquePool[key].length===2&&def.uniquePool[key].every(Number.isFinite)
+            && def.uniquePool[key][0]<=def.uniquePool[key][1]:Number.isFinite(def.uniquePool[key])))) {
       throw new Error(`${def.id} の固有抽選表が不正です。`);
     }
     return { ...def.uniquePool };

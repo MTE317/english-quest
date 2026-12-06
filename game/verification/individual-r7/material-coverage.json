@@ -1,0 +1,294 @@
+{
+  "scope": "MAP1–5 monster reward sources only; any season, no time/route/sustainability guarantee",
+  "monsters": 202,
+  "materials": 243,
+  "authoredWeaponsAndShields": {
+    "total": 123,
+    "missing": []
+  },
+  "otherPublicCrafts": {
+    "total": 68,
+    "missing": [
+      {
+        "id": "craft_heavy_head_s7",
+        "missing": [
+          {
+            "id": "m07_011_rare",
+            "text": "聖なる鹿の神気の結晶",
+            "count": 1
+          },
+          {
+            "id": "essence_machine_3",
+            "text": "機巧の特上エッセンス",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_heavy_body_s7",
+        "missing": [
+          {
+            "id": "m07_014_rare",
+            "text": "まだらの目玉の怪の異形の目",
+            "count": 1
+          },
+          {
+            "id": "essence_machine_3",
+            "text": "機巧の特上エッセンス",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_heavy_arm_s7",
+        "missing": [
+          {
+            "id": "m07_002_rare",
+            "text": "大クラゲの真珠",
+            "count": 1
+          },
+          {
+            "id": "essence_machine_3",
+            "text": "機巧の特上エッセンス",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_medium_head_s7",
+        "missing": [
+          {
+            "id": "m07_005_rare",
+            "text": "黒い目玉の怪の異形の目",
+            "count": 1
+          },
+          {
+            "id": "essence_beast_dragon_3",
+            "text": "獣竜の特上エッセンス",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_medium_body_s7",
+        "missing": [
+          {
+            "id": "m07_008_rare",
+            "text": "岩の巨人の魔力核",
+            "count": 1
+          },
+          {
+            "id": "essence_beast_dragon_3",
+            "text": "獣竜の特上エッセンス",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_medium_arm_s7",
+        "missing": [
+          {
+            "id": "m07_011_rare",
+            "text": "聖なる鹿の神気の結晶",
+            "count": 1
+          },
+          {
+            "id": "essence_beast_dragon_3",
+            "text": "獣竜の特上エッセンス",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_light_head_s7",
+        "missing": [
+          {
+            "id": "m07_014_rare",
+            "text": "まだらの目玉の怪の異形の目",
+            "count": 1
+          },
+          {
+            "id": "essence_spirit_3",
+            "text": "精霊の特上エッセンス",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_light_body_s7",
+        "missing": [
+          {
+            "id": "m07_002_rare",
+            "text": "大クラゲの真珠",
+            "count": 1
+          },
+          {
+            "id": "essence_spirit_3",
+            "text": "精霊の特上エッセンス",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_light_arm_s7",
+        "missing": [
+          {
+            "id": "m07_005_rare",
+            "text": "黒い目玉の怪の異形の目",
+            "count": 1
+          },
+          {
+            "id": "essence_spirit_3",
+            "text": "精霊の特上エッセンス",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_cloak_4_s6",
+        "missing": [
+          {
+            "id": "m06_010_rare",
+            "text": "風の胞子茸の種",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_cloak_5_s6",
+        "missing": [
+          {
+            "id": "m06_011_rare",
+            "text": "青い腐れ人の呪われた骨",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_cloak_6_s6",
+        "missing": [
+          {
+            "id": "m06_012_rare",
+            "text": "大マンドラの種",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_ring_7_s6",
+        "missing": [
+          {
+            "id": "m06_007_rare",
+            "text": "樹人の種",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_necklace_8_s6",
+        "missing": [
+          {
+            "id": "m06_008_rare",
+            "text": "黒い雷鷹の風切り羽",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "craft_charm_9_s6",
+        "missing": [
+          {
+            "id": "m06_009_rare",
+            "text": "黒い精霊の精霊石",
+            "count": 1
+          }
+        ]
+      }
+    ]
+  },
+  "publicAlchemy": {
+    "total": 62,
+    "missing": [
+      {
+        "id": "rc_buff_str_3",
+        "missing": [
+          {
+            "id": "essence_beast_dragon_3",
+            "text": "獣竜の特上エッセンス",
+            "count": 1
+          },
+          {
+            "id": null,
+            "text": "★7以上のまれな素材",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "rc_buff_mag_3",
+        "missing": [
+          {
+            "id": "essence_spirit_3",
+            "text": "精霊の特上エッセンス",
+            "count": 1
+          },
+          {
+            "id": null,
+            "text": "★7以上のまれな素材",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "rc_buff_def_3",
+        "missing": [
+          {
+            "id": "essence_machine_3",
+            "text": "機巧の特上エッセンス",
+            "count": 1
+          },
+          {
+            "id": null,
+            "text": "★7以上のまれな素材",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "rc_buff_res_3",
+        "missing": [
+          {
+            "id": null,
+            "text": "★7以上のまれな素材",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "rc_buff_spd_3",
+        "missing": [
+          {
+            "id": "essence_wing_bug_3",
+            "text": "翼虫の特上エッセンス",
+            "count": 1
+          },
+          {
+            "id": null,
+            "text": "★7以上のまれな素材",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "rc_buff_crt_3",
+        "missing": [
+          {
+            "id": null,
+            "text": "★7以上のまれな素材",
+            "count": 2
+          }
+        ]
+      }
+    ]
+  }
+}

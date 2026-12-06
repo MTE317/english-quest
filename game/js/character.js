@@ -1,3 +1,4 @@
+import { definitionForInstance } from './individual-equipment.js?v=individual-equipment-1';
 import { AFFIX_V2, derivedAffixV2Value } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { DEX_COMBAT, LEGACY_STATS, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=dex-foundation-1';
 import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-1';
@@ -55,7 +56,7 @@ export function makeGear(game, equipId, opts = {}) {
 }
 
 export function gearDef(data, gear) {
-  const def = data.equipment.get(gear.id);
+  const def = definitionForInstance(data,gear);
   if (!def) throw new Error(`equipment.csv に ${gear.id} がない`);
   return def;
 }
@@ -139,7 +140,7 @@ export function gearEffects(gear, def = null, data = null, member = null) {
 export function affixSum(member, key, data, { includeFixed = true } = {}) {
   let v = 0;
   for (const gear of Object.values(member.equip ?? {})) if (gear) {
-    const def=data?.equipment.get(gear.id);
+    const def=data ? definitionForInstance(data,gear):null;
     v += gearEffects(gear, includeFixed || gear.effectSchema===AFFIX_V2 ? def : null, data, member)[key] ?? 0;
   }
   return v;
@@ -480,7 +481,7 @@ function otherEffectTotal(data, member) {
   let total = 0;
   for (const gear of Object.values(member.equip ?? {})) {
     if (!gear) continue;
-    for (const [key, value] of Object.entries(gearEffects(gear, data.equipment.get(gear.id), data, member))) {
+    for (const [key, value] of Object.entries(gearEffects(gear, definitionForInstance(data,gear), data, member))) {
       if (!(key === 'DEX' && memberCombatGeneration(data, member) === DEX_COMBAT) && !SCORED_EFFECTS.has(key.split(':')[0]) && Number.isFinite(value)) total += key.startsWith('ELEM_RES:') ? value : Math.max(0, value);
     }
   }

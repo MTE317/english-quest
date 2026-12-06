@@ -1,0 +1,103 @@
+import { AFFIX_V2, canonicalEffectId, usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
+import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
+
+export const usesIndividualEquipment = (data,generation=activeAffixGeneration(data)) =>
+  Boolean(data.individualEquipment && usesAffixV2(data,generation));
+const canonObject = source=>Object.fromEntries(Object.entries(source??{}).map(([id,v])=>[canonicalEffectId(id),v]));
+const validRange = v=>Array.isArray(v)?v.length===2&&v.every(Number.isFinite)&&v[0]<=v[1]:Number.isFinite(v);
+const publicStatuses = new Set(['starter_only','public','legacy_only','unreleased','legacy_or_unreleased','external_arena']);
+
+function overlayEffects(data, base, fixedInput, poolInput, {addedElement, allowArchived=false}={}) {
+  const intrinsicEffects=canonObject(fixedInput), uniquePool=canonObject(poolInput);
+  const excludedCommonIds=[...Object.keys(intrinsicEffects),...(addedElement?[`ELEMENT:${addedElement}`]:[])];
+  const hasRegistered=id=>data.affixV2.registry.get(id)?.supported;
+  const invalid=Object.entries(uniquePool).some(([id,v])=>!validRange(v)||!hasRegistered(id)||
+      excludedCommonIds.includes(id)||((id.startsWith('ELEMENT:')||id.startsWith('STATUS_ON_HIT:'))&&base.slot!=='weapon'));
+  if(Object.entries(intrinsicEffects).some(([id,v])=>!Number.isFinite(v)||!hasRegistered(id)) ||
+      (addedElement && (base.slot!=='weapon'||!data.elements.has(addedElement))))throw Error(`固定効果が不正：${base.id}`);
+  if(Object.keys(uniquePool).length!==0 && (Object.keys(uniquePool).length!==4||invalid)){
+    if(allowArchived&&Object.hasOwn(uniquePool,'ELEM_RES'))return {...base,affixV2Unavailable:true};
+    throw Error(`固有効果が不正：${base.id}`);
+  }
+  const {fixedEffects:legacyPool,...rest}=base;
+  return {...rest,intrinsicEffects,addedElement:addedElement??null,excludedCommonIds,
+    ...(Object.keys(uniquePool).length?{uniquePool}:{})};
+}
+
+export function installIndividualEquipment(data, packed, {fullWorld=false}={}) {
+  if(!packed)return;
+  if(packed.schema!==1||!data.affixV2)throw Error('個別装備の設定に対応していません。');
+  const definitions=new Map(), additions=new Map(), archive=new Map(), blocked=new Set();
+  for(const row of packed.equipment){
+    const [id,name,slot,kind,star,hands,classification,status,newDrop,recipeId,element,fixed,pool,description,itemLevel]=row;
+    const old=data.equipment.get(id);
+    if(!id||!name||definitions.has(id)||!publicStatuses.has(status)||!['generic','craft','unique'].includes(classification)
+      ||!Number.isInteger(star)||star<1||star>12||![1,2].includes(hands)
+      ||!(slot==='weapon'?data.weaponTypes.has(kind):slot==='shield'&&hands===1&&data.shieldTypes.has(kind))
+      ||old&&[old.slot,old.kind,old.star].some((v,i)=>v!==[slot,kind,star][i]))throw Error(`個別装備の基本情報が不正：${id}`);
+    if(old)archive.set(id,old);
+    const source=old?.source??(newDrop?'ドロップ':recipeId?'専用制作':null);
+    const base={...old,id,name,slot,kind,star,itemLv:old?.itemLv??itemLevel,source,unique:classification==='unique',
+      recipeId:recipeId??undefined,recipeDescription:description,individualHands:hands,individualStatus:status,individualDrop:newDrop};
+    const def=overlayEffects(data,base,fixed,pool,{addedElement:element});
+    if(classification!=='generic'&&!def.uniquePool)throw Error(`固有候補が不足：${id}`);
+    definitions.set(id,def);
+    if(!old)additions.set(id,def);
+  }
+  for(const [id,fixed,pool] of packed.otherSlots){
+    const base=data.equipment.get(id);
+    if(!base||definitions.has(id))throw Error(`他部位の世代参照が不正：${id}`);
+    archive.set(id,base);
+    const def=overlayEffects(data,base,fixed,pool,{addedElement:base.addedElement,allowArchived:true});
+    if(def.affixV2Unavailable)blocked.add(id);
+    definitions.set(id,def);
+  }
+  const recipes=new Map();
+  for(const [id,itemId,level,gold,status,materials] of packed.recipes){
+    const def=definitions.get(itemId);
+    if(!def||def.recipeId!==id||recipes.has(id)||!Number.isSafeInteger(level)||level<1||level>11
+      ||!Number.isSafeInteger(gold)||gold<0||!['public','unreleased'].includes(status)||
+      !materials.every(([mat,n])=>Number.isSafeInteger(n)&&n>0&&(!fullWorld||data.materials.has(mat))))throw Error(`個別レシピが不正：${id}`);
+    recipes.set(id,{id,itemId,workshop_rank:level,gold,status,materials:materials.map(([mat,n])=>`${mat}:${n}`).join('|')});
+  }
+  const drops=new Map();
+  for(const [id,total,candidates] of packed.drops){
+    if(drops.has(id)||!Number.isFinite(total)||total<0||total>1||Boolean(total)!==Boolean(candidates.length)||
+      (fullWorld&&!data.monsters.has(id))||new Set(candidates.map(c=>c[0])).size!==candidates.length||
+      candidates.some(([key,weight])=>!(definitions.get(key)??data.equipment.get(key))?.unique||blocked.has(key)||!Number.isFinite(weight)||weight<=0))throw Error(`固有報酬の候補が不正：${id}`);
+    drops.set(id,{total,candidates});
+  }
+  const profiles=new Map(packed.tables);
+  if(profiles.size!==packed.tables.length||[...profiles].some(([id,profile])=>!['weapon','armor','other'].includes(profile)||(fullWorld&&!data.dungeons.has(id)))) {
+    throw Error('装備ドロップ地域テーブルが不正です。');
+  }
+  data.individualEquipment={definitions,additions,archive,recipes,drops,profiles,blocked};
+  // Old public data and its half-finished expedition remain unchanged at generation 0.
+  registerActiveIndividualAdditions(data);
+}
+
+export function registerActiveIndividualAdditions(data) {
+  if(usesIndividualEquipment(data))for(const [id,def] of data.individualEquipment.additions)
+    if(!data.equipment.has(id))data.equipment.set(id,def);
+}
+
+export function individualDefinition(data,id,generation) {
+  return usesIndividualEquipment(data,generation) ? data.individualEquipment.definitions.get(id)??data.equipment.get(id)
+    : data.equipment.get(id);
+}
+
+export const definitionForInstance=(data,gear)=>individualDefinition(data,gear.id,gear.effectSchema===AFFIX_V2?AFFIX_V2:0);
+
+export function individualRecipe(data,def) {
+  if(!usesIndividualEquipment(data))return null;
+  const row=data.individualEquipment.recipes.get(def.recipeId??def.id);
+  if(row)return row.status==='public'?row:null;
+  // This work keeps the existing authored non-weapon recipe contracts.
+  if(data.individualEquipment.definitions.has(def.id)&&!['weapon','shield'].includes(def.slot)&&def.recipeId)
+    return data.recipes.find(r=>r.id===def.id)??null;
+  return null;
+}
+
+export function individualDropProfile(data,dungeonId,generation) {
+  return usesIndividualEquipment(data,generation)?data.individualEquipment.profiles.get(dungeonId):null;
+}
