@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { loadCsv } from '../js/data.js';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
-import { GameSession, SAVE_VERSION } from '../js/save.js';
+import { GameSession, LEGACY_SAVE_VERSION } from '../js/save.js';
 import { SAVE_KEY } from '../js/storage.js';
 import { createBattle, makeEnemy } from '../js/battle.js';
 import { MemoryStorage, readCsv, readJson } from './helpers.js';
@@ -90,7 +90,7 @@ test('旧遠征の現在値と復元元を精算し、全滅では遠征中の�
   const battle = JSON.parse(raw).run.battle;
 
   const session = new GameSession({ storage });
-  assert.equal(session.state.version, SAVE_VERSION);
+  assert.equal(session.state.version, LEGACY_SAVE_VERSION);
   assert.equal(session.game.chains.chain_01_1.step, 3);
   assert.equal(session.run.snapshot.chains.chain_01_1.step, 2);
   normalizeGame(data, session.game, session.run);
