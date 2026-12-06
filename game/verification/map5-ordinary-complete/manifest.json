@@ -1,0 +1,11 @@
+{
+ "37": ["map5_trans_orx","map5_trans_mill","map5_trans_voltis","map5_bounty_gearwulf"],
+ "38": ["map5_foundry_vulk","map5_foundry_riol","map5_foundry_castor"],
+ "39": ["map5_auto_trixel","map5_auto_plating","map5_auto_veklon","map5_bounty_voldrant"],
+ "40": ["map5_seal_velgra","map5_seal_shivra","map5_seal_malvora","map5_bounty_asmod"],
+ "41": ["map5_alloy_bruk","map5_alloy_jargo"],
+ "42": ["map5_tower_taldor","map5_tower_volkrax"],
+ "43": ["map5_lab_frith","map5_lab_noedra","map5_lab_zemorg"],
+ "44": ["map5_core_naxel","map5_core_vohld","map5_core_zenith"],
+ "45": ["map5_null_rheza","map5_null_eyris","map4_future_berio","map5_null_lyssa","map5_null_zenrak","map5_bounty_nullox"]
+}
