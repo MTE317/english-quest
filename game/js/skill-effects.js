@@ -91,7 +91,7 @@ export function describeSkillEffect(data, skill) {
       parts.push(...Object.entries(effect.mod ?? {}).map(([key, value]) => passiveText(data, key, value)).filter(Boolean));
       break;
     case 'attack': {
-      const base = { weapon: '武器依存の攻撃', phys: 'STR依存の物理攻撃', def: 'DEF依存の物理攻撃', mag: 'MAG依存の魔法攻撃' }[effect.base ?? 'weapon'];
+      const base = { weapon: '武器依存の攻撃', phys: 'STR依存の物理攻撃', dex:'DEX依存の物理攻撃', def: 'DEF依存の物理攻撃', mag: 'MAG依存の魔法攻撃' }[effect.base ?? 'weapon'];
       parts.push(`${target}に${base}（${elementText(data, skill)}・基礎倍率${effect.m ?? 1}倍）`);
       if (effect.tgt === 'random') parts.push(`${effect.n ?? 1}回攻撃`);
       if (effect.hits?.length > 1) parts.push(`${effect.hits.length}連撃`);
@@ -158,7 +158,7 @@ export function describeSkillEffect(data, skill) {
 
 /** ゲーム画面用の簡素説明。文面未定義の技能は既存の説明を利用する。 */
 export function describeSkillForUI(data, skill, level = skill.level ?? 1) {
-  const text = skillUIMessage(skill, level) ?? describeSkillEffect(data, skill);
+  const text = (skill.effect?.retuned ? null : skillUIMessage(skill, level)) ?? describeSkillEffect(data, skill);
   const condition = shieldConditionText(skill);
   const bonuses = Object.keys(skill.effect?.shield_bonus ?? {}).map(path => {
     const value = path.split('.').reduce((obj,key)=>obj?.[key],skill.effect) ?? 0;

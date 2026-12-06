@@ -1,3 +1,4 @@
+import { installSkillRulebook } from './skill-rulebook.js?v=skill-retuning-1';
 import { installCombatRulebook } from './combat-rulebook.js?v=dex-foundation-1';
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
 import { installEssenceData } from './essences.js?v=renown-only-1';
@@ -37,6 +38,7 @@ const FILES = {
   equipment: 'equipment.csv',
   equipmentRules: 'equipment_rules.json',
   combatRules: 'combat_rules.json',
+  skillRetuning: 'skill_retuning.json',
   legacyEquipmentAffixes: 'equipment_affix_legacy.json',
   shields: 'shields.json',
   equipmentTiers: 'equipment_tiers.csv',
@@ -227,6 +229,7 @@ export function buildGameData(raw) {
     }
     data.publicMonsterFixedRewards = rewards;
   }
+  installSkillRulebook(data, raw.skillRetuning);
   return installMonsterRewardProfiles(data, profiles);
 }
 

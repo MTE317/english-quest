@@ -522,15 +522,16 @@ function showSkills(index, jobId, skillId, message = '') {
     const level = learnedSkillLevel(member, skill);
     const next = skill.effect.levels?.[level - 1];
     const effective = effectiveSkill(data, member, skill);
+    const nextSkill = next && effectiveSkill(data, member, skill, { level: level + 1 });
     render(detail, el('header', {}, skillIcon(skill, member), el('h2', {}, `${skill.name}${learned && skillMaxLevel(skill)>1 ? ` Lv${level}` : ''}`)),
       el('p', { class: 'skill-shop-effect' }, describeSkillForUI(data, effective, level)),
       el('p', { class: 'muted small' }, [skill.path, skill.kind === 'passive' ? 'パッシブ' : `MP ${skillMp(data, member, skill)}`,
         skillCostLabel(skill), skill.isFinal && 'ゲージ満タンで使用'].filter(Boolean).join('・')),
       el('p', { class: 'small muted' }, `習得AP ${skill.apToLearn}・前提：${prerequisiteText(data, member, skill)}`),
-      el('p', { class: 'small muted' }, `装備条件：${skillWeaponText(data, skill)}`),
+      el('p', { class: 'small muted' }, `装備条件：${skillWeaponText(data, effective)}`),
       learned && skillMaxLevel(skill) > 1 ? el('section', {},
         el('p', {}, `習得Lv ${level}/${skillMaxLevel(skill)}（習得済みの最高Lvで発動）`),
-        next ? el('p', {}, `次のLv: MP ${next.mp}・${describeSkillForUI(data, { ...skill, effect: { ...skill.effect, ...next.effect } }, level + 1)}`) : null,
+        next ? el('p', {}, `次のLv: MP ${nextSkill.mp}・${describeSkillForUI(data, nextSkill, level + 1)}`) : null,
         next ? el('button', { disabled: session.inDungeon || !!upgradeReason, onclick: () => updateSkill((m) => upgradeSkill(data, m, skill.id)) },
           upgradeReason || `Lv${level + 1}へ強化（AP ${next.ap}）`) : el('p', { class: 'small muted' }, '最大Lvです。')) : null,
       !learned

@@ -1,3 +1,4 @@
+import { skillRestRecovery } from './skill-rulebook.js?v=skill-retuning-1';
 // Battle-local state for the first three legendary jobs. All effects are resolved on a real action.
 import { passiveRules, grantMasterEffect } from './job-combat.js?v=playtest-bag-equip-1';
 import { maxHp, maxMp } from './character.js?v=enhance-10pct-1';
@@ -125,7 +126,10 @@ export function runLegendary(data,g,b,i,s,target,cm,action,ctx){
  }else if(id.startsWith('sword_saint_')){
    const stage=a.swordChainId===id?a.swordChainStage??0:0;
    if(id==='sword_saint_A04'){ctx.healRaw(i,Math.floor(maxHp(data,m)*value([.08,.10,.12],L)));a.swordGuard=.05;}
-   else if(id==='sword_saint_A06'){m.mp=Math.min(maxMp(data,m),m.mp+value([2,3,4],L));a.swordFocus={rate:.05,grantedClock:b.actionClock};}
+   else if(id==='sword_saint_A06'){const maximum=maxMp(data,m);
+     if(s.effect.rules.correct_mp_recovery != null)m.mp+=skillRestRecovery(m,maximum,s,ctx.correct);
+     else m.mp=Math.min(maximum,m.mp+value([2,3,4],L));
+     a.swordFocus={rate:.05,grantedClock:b.actionClock};}
    else if(id==='sword_saint_A08')a.swordGuard=value([.10,.15,.20],L);
    else {let amount=power;if(id==='sword_saint_U01')amount=2.10+.25*(a.swordChainStage??0);
      const count=id==='sword_saint_A07'?2:1;let dealt=false;

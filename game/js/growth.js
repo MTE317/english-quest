@@ -1,3 +1,4 @@
+import { retuneSkill } from './skill-rulebook.js?v=skill-retuning-1';
 import { skillEquipmentBlock, applyShieldBonus } from './skill-equipment.js?v=shield-skills-1';
 import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skill-growth-2';
 // 成長：共通AP・技能の修得と強化・装備枠・武器熟練度・ジョブチェンジ。
@@ -131,13 +132,14 @@ export function usedSkillLevel(member, skill) {
   return Math.max(1, learnedSkillLevel(member, skill));
 }
 /** 元データを変更せず、指定キャラの使用Lvから毎回組み立てる。二重適用しない。 */
-export function effectiveSkill(data, member, skill) {
+export function effectiveSkill(data, member, skill, { level: requestedLevel, generation } = {}) {
   const base = data.skills.get(skill.id) ?? skill;
-  if (!base.effect?.levels) return applyShieldBonus(data, member, skill);
-  const level = usedSkillLevel(member, base);
-  const upgrade = base.effect.levels?.[level - 2];
-  if (!upgrade) return applyShieldBonus(data, member, base);
-  return applyShieldBonus(data, member, { ...base, mp: upgrade.mp ?? base.mp, effect: { ...base.effect, ...upgrade.effect }, level });
+  const level = requestedLevel == null ? usedSkillLevel(member, base)
+    : Math.min(skillMaxLevel(base), Math.max(1, requestedLevel));
+  const upgrade = base.effect?.levels?.[level - 2];
+  const current = !base.effect?.levels ? skill : !upgrade ? base
+    : { ...base, mp: upgrade.mp ?? base.mp, effect: { ...base.effect, ...upgrade.effect }, level };
+  return applyShieldBonus(data, member, retuneSkill(data, member, current, level, generation));
 }
 export function upgradeSkillBlock(data, member, skill) {
   const level = learnedSkillLevel(member, skill);
@@ -186,7 +188,7 @@ const isPassive = (s) => s.kind === 'passive';
 
 /** 修得・装着は武器に縛らず、発動時だけ装備条件を確かめる。 */
 export function skillWeaponBlock(data, member, skill) {
-  return skillEquipmentBlock(data, member, skill);
+  return skillEquipmentBlock(data, member, effectiveSkill(data, member, skill));
 }
 
 /** 既存セーブを含め、アクティブとパッシブをスキル種別どおりに必ず分離する。 */
@@ -326,8 +328,10 @@ export function memberMods(data, member) {
   if (!data.skills) return out;
   for (const id of member.loadout?.passives ?? []) {
     const skill = data.skills.get(id);
-    if (!skill || !isLearned(member, skill) || skillWeaponBlock(data, member, skill)) continue;
-    const mod = effectiveSkill(data, member, skill).effect.mod ?? {};
+    if (!skill || !isLearned(member, skill)) continue;
+    const resolved = effectiveSkill(data, member, skill);
+    if (skillEquipmentBlock(data, member, resolved)) continue;
+    const mod = resolved.effect.mod ?? {};
     for (const [k, v] of Object.entries(mod)) {
       if (['wdmg', 'edmg', 'tdmg', 'status_count_damage'].includes(k)) out[k] = [...(out[k] ?? []), v];
       else if (typeof v === 'number') out[k] = (out[k] ?? 0) + v;
