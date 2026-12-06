@@ -10,7 +10,7 @@ const data = realGameData({ world: true });
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 
 test('E+からSまで閾値未満では止まり、到達時は学習・素材・試験なしで昇格する', () => {
-  const thresholds = [0, 200, 1200, 2500, 5000, 8000, 12000, 18000, 25000, 33000, 50000];
+  const thresholds = [0, 200, 1200, 2500, 8000, 18000, 32000, 50000, 80000, 125000, 200000];
   assert.deepEqual(data.ranks.map(r => r.pointsRequired), thresholds);
   for (let i = 1; i < data.ranks.length; i++) {
     const g = fresh(), target = data.ranks[i];
@@ -32,7 +32,7 @@ test('E+からSまで閾値未満では止まり、到達時は学習・素材�
 
 test('試験待ちの旧セーブは名声に応じて複数段階上がり、再読込で素材・学習記録・施設を保持する', () => {
   const g = fresh();
-  g.rank = 'E+'; g.rankPoints = 25000;
+  g.rank = 'E+'; g.rankPoints = 80000;
   g.storage.materials = { fort_bandit_mat: 2, slime_mat: 9 };
   g.examsPassed = ['D']; g.promotionOfferings = { C: true };
   g.chants = { records: { old_phrase: { stage: 'learned' } } };
@@ -47,11 +47,11 @@ test('試験待ちの旧セーブは名声に応じて複数段階上がり、�
   normalizeGame(data, resumed.game);
   assert.deepEqual(checkRankUp(data, resumed.game), []);
   assert.deepEqual(resumed.game, s.game);
-  resumed.game.rankPoints = 100000;
+  resumed.game.rankPoints = 200000;
   assert.equal(checkRankUp(data, resumed.game).length, 2);
   assert.equal(resumed.game.rank, 'S');
   assert.equal(nextRankStatus(data, resumed.game), null);
-  assert.equal(resumed.game.rankPoints, 100000);
+  assert.equal(resumed.game.rankPoints, 200000);
 });
 
 test('すでに高いランクの旧セーブは名声が不足していても降格しない', () => {

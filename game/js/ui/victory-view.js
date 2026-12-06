@@ -6,7 +6,7 @@ import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
 import { describeEffect, describeFixedEffects } from '../equipment-effects.js?v=total-test-1';
-import { equipmentDetails } from './town-shops.js?v=individual-weapon-rules-1';
+import { equipmentDetails } from './town-shops.js?v=rarity-card-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
