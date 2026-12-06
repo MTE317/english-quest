@@ -56,6 +56,7 @@ test('セット済み武器限定スキルを使用不能にしない', () => {
 test('固定サブ武器を外す両手武器への交換を防ぐ・空欄も固定できる', () => {
   const { game, member, add } = setup();
   member.equip.weapon = makeGear(game, 'sword_t1');
+  member.learned.push('gladiator_P06'); member.loadout.passives.push('gladiator_P06');
   member.equip.offhand = makeGear(game, 'sword_t1');
   const off = member.equip.offhand;
   member.equipmentLocks = { offhand: true, body: true };

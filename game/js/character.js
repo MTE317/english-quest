@@ -4,6 +4,7 @@
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { memberMods, masteryMul, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=playtest-bag-equip-1';
+import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = ['hp', 'mp', 'str', 'mag', 'def', 'res', 'spd', 'luk'];
 export const STAT_LABEL = { hp: 'HP', mp: 'MP', str: 'STR', mag: 'MAG', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK' };
@@ -83,10 +84,8 @@ export function canEquip(data, member, slot, gear) {
     const main = data.equipment.get(member.equip?.weapon?.id);
     const wt = main?.slot === 'weapon' && data.weaponTypes.get(main.kind);
     if (!wt) return { ok: false, reason: '先に武器の枠に装備する' };
-    if (def.slot === 'shield' && wt.hands !== 1) return { ok: false, reason: '盾は片手武器とだけ併用できる' };
-    if (def.slot === 'weapon' && (!wt.dualWield || !data.weaponTypes.get(def.kind)?.dualWield || wt.hands !== 1)) {
-      return { ok: false, reason: 'この組み合わせでは二刀流できない' };
-    }
+    if (def.slot === 'shield' && weaponHands(data, main) !== 1) return { ok: false, reason: '盾は片手武器とだけ併用できる' };
+    if (def.slot === 'weapon') return dualWieldCheck(data, member, main, def);
   }
   return { ok: true, reason: '' };
 }
@@ -381,6 +380,10 @@ function otherEffectTotal(data, member) {
 
 /** 現在装備と所持品から選ぶ。他メンバーの装備・固定枠・使用可能な技能を保護する。 */
 export function equipRecommended(data, game, member) {
+  const before = { ...member.equip };
+  // 旧セーブやスキル変更後の不適合は固定枠より優先して返却する。
+  ensureLoadout(data, member);
+  reconcileOffhand(data, game, member);
   // 評価中のパッシブ正規化などで実セーブを書き換えない。
   const probe = structuredClone(member);
   const original = { ...member.equip };
@@ -432,7 +435,7 @@ export function equipRecommended(data, game, member) {
     member.equip = best;
     clampHpMp(data, member);
   }
-  return changed;
+  return SLOTS.filter(slot => member.equip[slot]?.uid !== before[slot]?.uid).length;
 }
 
 function clampHpMp(data, member) {

@@ -57,7 +57,7 @@ test('前提は技能の種類と必要Lvを判定する', () => {
 });
 
 test('パッシブも強化したLvを使い、マスター記録だけでは常時能力を増やさない', () => {
-  const member = fresh().party[0];
+  const game = fresh(), member = game.party[0];
   member.ap = 10000;
   const skill = data.skills.get('warrior_P02');
   learnSkill(data, member, skill.id);
@@ -65,7 +65,7 @@ test('パッシブも強化したLvを使い、マスター記録だけでは常
   const first = memberMods(data, member).str;
   upgradeSkill(data, member, skill.id);
   assert.ok(memberMods(data, member).str > first);
-  unequipSkill(member, skill.id);
+  unequipSkill(data, game, member, skill.id);
   member.masteredJobs = data.jobs.map((job) => job.id);
   assert.equal(memberMods(data, member).str ?? 0, 0);
 });

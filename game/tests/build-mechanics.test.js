@@ -29,6 +29,7 @@ function setup({ job = 'warrior', weapon = 'sword_t1', count = 1, data = rules, 
   const member = game.party[0];
   member.equip.weapon = makeGear(game, weapon);
   member.equip.offhand = null;
+  member.loadout.passives.push('sword_saint_P06');
   // 同じ条件で何度も殴れる検証標的。プレイヤーの攻撃・防御・MPは現行式のまま。
   const enemies = Array.from({ length: count }, () => Object.assign(makeEnemy(data, 'goblin', { lv: 20 }), {
     skillProfile: null, // 制御した攻撃でジョブ効果を測る標的。敵固有AIは別途検証する。
@@ -409,7 +410,7 @@ test('魔力の余韻はパッシブ枠へ装備した生存者だけの戦闘�
   recoverAfterBattle(ctx.data, ctx.game);
   assert.equal(ctx.member.mp, 0, '戦闘不能のままでは回復しない');
   ctx.member.hp = 1;
-  unequipSkill(ctx.member, 'common_mana_afterglow');
+  unequipSkill(ctx.data, ctx.game, ctx.member, 'common_mana_afterglow');
   recoverAfterBattle(ctx.data, ctx.game);
   assert.equal(ctx.member.mp, 0, '枠から外すと効果がなくなる');
 });

@@ -88,7 +88,7 @@ const writeCsv = (path, header, rows) => {
   fs.writeFileSync(new URL(path,root),'\uFEFF'+[header.join(','),...rows.map(r=>header.map(k=>cell(r[k])).join(','))].join('\n')+'\n');
 };
 const current = csv('data/skills.csv');
-const rows = current.rows.filter(row => !implementedJobs.includes(row.job));
+const rows = current.rows.filter(row => (!implementedJobs.includes(row.job) || JSON.parse(row.effect_json || '{}').dual_wield_types));
 const selected = [...spec.jobs.filter(job => implementedJobs.includes(job.id) && !tacticalJobs.includes(job.id) && !specialistJobs.includes(job.id)), ...tacticalSpec.jobs, ...specialistSpec.jobs, ...pursuitJumpSpec.jobs, ...firearmSeaArcaneSpec.jobs.filter(job => [...firearmSeaArcaneJobs,...arcaneJobs].includes(job.id)), ...mysticSpecs, ...natureSpecs.jobs, ...companionSpecs.jobs, ...commandSpecs.jobs, ...craftSpecs.jobs, ...civicSpecs.jobs, ...legendarySpecs, ...finalLegendarySpecs];
 const weaponNames = { '刀':'katana', '剣':'sword', '大剣':'greatsword', '槍':'spear', '斧':'axe', '鎌':'scythe', '短剣':'dagger' };
 for (const job of selected) for (const s of job.skills) {

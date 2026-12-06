@@ -28,6 +28,7 @@ function prepare({ job = 'warrior', weapon, seed = 1, count = 1, boss = false, r
     member.equip.weapon = makeGear(game, weapon, { affixes: { ...(def.fixedEffects ?? {}) } });
   }
   member.equip.offhand = null;
+  member.loadout.passives.push('sword_saint_P06');
   const enemies = Array.from({ length: count }, () => Object.assign(makeEnemy(rules, 'goblin', { lv: 20, boss }), {
     skillProfile: null, // 制御した攻撃でジョブ効果を測る標的。敵固有AIは別途検証する。
     maxHp: 100000, hp: 100000, def: 50, res: 50, str: 40, mag: 40, spd: 0,

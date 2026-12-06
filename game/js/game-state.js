@@ -45,7 +45,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     storage: { gear: [], materials: {} },
     items: { ...(start.items ?? {}) },
     introRouteVersion: 1,
-    contentUpdates: { build36: true },
+    contentUpdates: { build36: true, dualWield: true },
     rank: data.ranks?.[0]?.id ?? null, // 冒険者ランク（adventurer_ranks.csv の最初）
     backpackTier: data.backpackTiers?.[0]?.tier ?? 1,
     templeUnlockVersion: 1,
@@ -144,6 +144,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   const masterChangedMembers = new Set((game.party ?? []).filter((member) => member.jobMasterVersion !== JOB_MASTER_VERSION));
   const masterChanged = migrateJobMaster(data, game, run);
   for (const member of game.party ?? []) migrateInitialSkills(data, member);
+  preservePreDualWieldMasters(data, game);
   preserveMasteredJobs(data, game);
   const retiredMembers = retireRuneBonuses(data, game);
   for (const m of game.party ?? []) {
@@ -164,7 +165,12 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   if (expandParty && !run) expandLegacyParty(data, game);
   // 稼いだ装備や負傷・全滅の反映後、一つの町セーブにだけ廃止補償を適用する。
   if (!run && worldMigration) migrateRetiredGearShop(data, game);
-  for (const member of game.party ?? []) reconcileOffhand(data, game, member);
+  for (const member of game.party ?? []) {
+    const sub = member.equip?.offhand;
+    if (reconcileOffhand(data, game, member) && data.equipment.get(sub.id)?.slot === 'weapon') {
+      game.notices.push(`${member.name}のサブ武器「${data.equipment.get(sub.id).name}」を所持品に戻しました。二刀流には対応パッシブの習得とセットが必要です。`);
+    }
+  }
   // 入場時の写しも返還済みにし、全滅で旧能力が復活したり二重返還されたりしないようにする。
   // 戦闘中の能力値は毎回 game.party から算出されるため、行動順や進行の記録は変えない。
   if (run?.snapshot && run.snapshot !== game) normalizeGame(data, run.snapshot, null, { expandParty: false, worldMigration: false });
@@ -207,7 +213,22 @@ function expandLegacyParty(data, game) {
   game.notices.push(`${added.join('・')}が加入し、パーティーが${PARTY_SIZE}人になりました。加入時のレベルは仲間の最低レベル（Lv${level}）です。`);
 }
 
-/** 新技能の追加前に極めていたジョブのボーナスを、一度だけ既得として記録する。 */
+/** 二刀流追加前のジョブマスター達成を一度だけ記録する。能力ボーナスや技能は付与しない。 */
+function preservePreDualWieldMasters(data, game) {
+  if (game.contentUpdates?.dualWield || !data.skills) return;
+  const jobs = new Set([...data.skills.values()].filter(skill => skill.effect?.dual_wield_types).map(skill => skill.job));
+  for (const member of game.party ?? []) {
+    const mastered = new Set(member.masteredJobs ?? []);
+    for (const job of jobs) {
+      const previous = jobSkills(data, job).filter(skill => !skill.effect?.dual_wield_types);
+      if (previous.length && previous.every(skill => isLearned(member, skill))) mastered.add(job);
+    }
+    member.masteredJobs = [...mastered];
+  }
+  game.contentUpdates ??= {};
+  game.contentUpdates.dualWield = true;
+}
+
 function preserveMasteredJobs(data, game) {
   if (game.contentUpdates?.build36) return;
   const addedIds = data.balance?.content_updates?.build36_skills;

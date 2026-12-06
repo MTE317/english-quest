@@ -42,6 +42,7 @@ test('盾36点、専用7点、全職の適性・16武器種の手数と二刀流
   assert.equal(aptitudeGrade(data,'knight',data.equipment.get('great_shield_t1')),'S');
   m.equip.weapon=null;
   assert.equal(canEquip(data,m,'offhand',shield).ok,false);
+  m.learned.push('sword_saint_P06'); m.loadout.passives.push('sword_saint_P06');
   let count=0;
   for (const wt of data.weaponTypes.values()) {
     m.equip.weapon=makeGear(g,wt.id+'_t1');
@@ -91,6 +92,7 @@ test('盾は通常攻撃を増やさず、二刀流の通常攻撃は維持。DE
   const use=id=>{
     const g=fresh(),m=g.party[0];
     equip(g,m,'weapon','sword_t1');
+    m.learned.push('sword_saint_P06'); m.loadout.passives.push('sword_saint_P06');
     const before=computeStats(data,m);
     if(id)equip(g,m,'offhand',id);
     const after=computeStats(data,m);

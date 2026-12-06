@@ -85,12 +85,13 @@ function inspectMaster() {
   assert.equal(data.jobs.filter(job => job.tier === 'additional').length, 36);
   assert.equal(data.jobs.filter(job => job.tier === 'legendary').length, 6);
   const basicSkills=skills.filter(skill=>data.jobsById.get(skill.job)?.tier==='base');
-  assert.equal(basicSkills.length, 120, '基本8職の技能は120種類');
+  assert.equal(basicSkills.length, 122, '基本8職の技能は122種類');
   const rows = [];
   for (const job of basicJobs) {
     const list = jobSkills(data, job.id).filter(skill => skill.effect.master);
-    assert.equal(list.length, 15, `${job.name}の技能は15種類`);
-    assert.equal(list.filter(skill => skill.kind === 'passive').length, 5);
+    const extra = ['monk', 'thief'].includes(job.id) ? 1 : 0;
+    assert.equal(list.length, 15 + extra, `${job.name}の技能数`);
+    assert.equal(list.filter(skill => skill.kind === 'passive').length, 5 + extra);
     assert.equal(list.filter(skill => skill.isFinal).length, 1);
     for (const skill of list) {
       assert.ok([0,2,4].includes(skill.effect.levels?.length));
