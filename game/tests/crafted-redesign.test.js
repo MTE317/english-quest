@@ -26,6 +26,10 @@ const authoredBossRecipes=new Map([
  ['cr_map4_starweave',['34','map4_spring_aster','map4_spring_aster_core','essence_soul_2',2]],
  ['cr_map4_canopy_helm',['35','map4_canopy_caeloth','map4_canopy_caeloth_core','essence_light_2',2]],
  ['cr_map4_primordial_mail',['36','map4_den_ryuzan','map4_den_ryuzan_core','essence_beast_dragon_2',2]],
+ ['cr_map5_breach_hammer',['38','map5_foundry_bastion','map5_foundry_bastion_core','essence_machine_2',2]],
+ ['cr_map5_drive_spear',['42','map5_tower_arkon','map5_tower_arkon_core','essence_machine_2',2]],
+ ['cr_map5_mechanism_talisman',['44','map5_core_lumegis','map5_core_lumegis_core','essence_machine_2',2]],
+ ['cr_map5_nullcloak',['45','map5_null_azravel','map5_null_azravel_core','essence_humanoid_demon_3',2]],
 ]);
 const earlyOriginal=early.filter(r=>!authoredBossRecipes.has(r.id));
 function type(r){return r.weapon_type || (r.armor_weight ? r.armor_weight+'_'+r.slot:r.base_equipment_id.split('_t')[0]);}
@@ -70,7 +74,7 @@ test('直接使用はレア・季節限定レア・ボス由来。既存の属�
   assert.equal(r.derive_from,'');
  }
 });
-test('MAP1〜4の新ボス製作品11件は配置先のボスが確定で素材を落とし、仕様どおりの専用素材とエッセンスを消費する',()=>{
+test('MAP1〜5の新ボス製作品15件は配置先のボスが確定で素材を落とし、仕様どおりの専用素材とエッセンスを消費する',()=>{
  for(const [recipeId,[site,monsterId,materialId,essenceId,essenceCount]] of authoredBossRecipes){
   const node=data.worldRoutes.nodes.find(n=>n.key===site);
   assert.ok(Object.values(node.fixedBattles??{}).some(fight=>fight.boss===monsterId),site);
