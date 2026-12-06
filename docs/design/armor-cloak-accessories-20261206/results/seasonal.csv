@@ -1,0 +1,6 @@
+id,name,star,seasons,materials,fixed
+cr3_medium_arm_spring,怨嗟の手甲,3,"[""spring""]","{""wandering_armor_rare"":1,""essence_dark_1"":1}",{}
+cr2_cloak_winter,凍て霊のマント,2,"[""winter""]","{""ice_ghost_rare"":1,""essence_ice_1"":1}","{""ELEM_RES:ice"":15,""ELEM_RES:fire"":-12}"
+cr3_ring_summer,夏至の指輪,3,"[""summer""]","{""glowmoss_sprite_rare"":1,""essence_light_1"":1}","{""ELEM_RES:light"":15,""ELEM_RES:dark"":-12}"
+cr2_charm_summer,火袋のお守り,2,"[""summer""]","{""fire_lizard_rare"":1,""essence_fire_1"":1}","{""ELEM_RES:fire"":15,""ELEM_RES:ice"":-12}"
+cr_rook_mantle,月鴉の肩掛け,2,"[""autumn""]","{""dark_crow_rare"":1,""essence_dark_1"":1}","{""ELEM_RES:dark"":15,""ELEM_RES:light"":-12}"
