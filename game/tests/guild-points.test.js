@@ -117,3 +117,43 @@ test('遠征の勝利で旧試験ランクDまで自動昇格し、素材を消�
   assert.equal(s.game.storage.materials.fort_bandit_mat, 99);
   assert.match(nextRankStatus(data, s.game).needs[0], /名声ポイント/);
 });
+
+
+test('拡張世界の昇格閾値と施設上限は合意した11段階', async () => {
+  const { checkRankUp, nextRankStatus } = await import('../js/town.js');
+  const expected = [['E',0],['E+',200],['D',1200],['D+',2500],['C',8000],['C+',18000],['B',32000],['B+',50000],['A',80000],['A+',125000],['S',200000]];
+  assert.deepEqual(data.ranks.map(r => [r.id, r.pointsRequired]), expected);
+  for (let i = 1; i < expected.length; i++) {
+    const [id, points] = expected[i];
+    const g = fresh();
+    g.rankPoints = points - 1;
+    const facilities = structuredClone(g.facilities);
+    checkRankUp(data, g);
+    assert.equal(g.rank, expected[i - 1][0]);
+    assert.equal(nextRankStatus(data, g).next.id, id);
+    g.rankPoints = points;
+    checkRankUp(data, g);
+    assert.equal(g.rank, id);
+    assert.equal(g.rankPoints, points);
+    assert.deepEqual(g.facilities, facilities);
+  }
+  const old = fresh();
+  old.rank = 'A';
+  old.rankPoints = 25000;
+  checkRankUp(data, old);
+  assert.equal(old.rank, 'A', '既存ランクは降格しない');
+  assert.equal(old.rankPoints, 25000);
+});
+
+test('旧MAP1〜5実測の名声を新閾値で再分類するとC+またはB', async () => {
+  const { checkRankUp } = await import('../js/town.js');
+  const values = [32670,34170,34170,31020,31020,32520,32670,32670,32670,27380,35420,35420];
+  const counts = {};
+  for (const points of values) {
+    const g = fresh();
+    g.rankPoints = points;
+    checkRankUp(data, g);
+    counts[g.rank] = (counts[g.rank] ?? 0) + 1;
+  }
+  assert.deepEqual(counts, { 'C+': 3, B: 9 });
+});
