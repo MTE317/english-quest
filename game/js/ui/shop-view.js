@@ -87,6 +87,7 @@ export function shopView(state, catalogs) {
         Object.assign(state, { mode: id, category: 'all', item: undefined });
         draw(id);
       }) : null,
+      catalog.extra?.(),
       categories.length > 1 ? switcher('商品カテゴリ', categories, category, (id) => {
         state.category = id;
         draw(id);
