@@ -6,7 +6,7 @@ import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } 
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=comprehensive-audit-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { makeGear } from '../character.js?v=individual-weapon-rules-1';
-import { equipmentDetails } from './town-shops.js?v=individual-weapon-rules-1';
+import { equipmentDetails } from './town-shops.js?v=rarity-card-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, craftAccess, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=recipe-supply-1';
 import { borrow, repayLoan, loanLimit } from '../town.js?v=comprehensive-audit-1';
