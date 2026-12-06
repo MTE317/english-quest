@@ -1,0 +1,8 @@
+"better","better_name","worse","worse_name","cost","better_mod","worse_mod","scope"
+"warrior_P02","武芸の基礎","berserker_P02","剛力","2","{""str"":0.12,""hp"":0.08}","{""str"":0.12}","max-level numerical dominance; acquisition AP and timing separate"
+"warrior_P02","武芸の基礎","bounty_hunter_P02","追跡者の鍛錬","2","{""str"":0.12,""hp"":0.08}","{""str"":0.12}","max-level numerical dominance; acquisition AP and timing separate"
+"warrior_P02","武芸の基礎","dragoon_P02","竜槍の鍛錬","2","{""str"":0.12,""hp"":0.08}","{""str"":0.12}","max-level numerical dominance; acquisition AP and timing separate"
+"warrior_P02","武芸の基礎","gunner_P02","射撃の鍛錬","2","{""str"":0.12,""hp"":0.08}","{""str"":0.12}","max-level numerical dominance; acquisition AP and timing separate"
+"warrior_P02","武芸の基礎","pirate_P02","海賊の腕力","2","{""str"":0.12,""hp"":0.08}","{""str"":0.12}","max-level numerical dominance; acquisition AP and timing separate"
+"warrior_P02","武芸の基礎","beastmaster_P02","剛力の鍛錬","2","{""str"":0.12,""hp"":0.08}","{""str"":0.12}","max-level numerical dominance; acquisition AP and timing separate"
+"knight_P02","守備の心得","gladiator_P02","競技の基礎","2","{""def"":0.18,""hp"":0.07}","{""def"":0.12}","max-level numerical dominance; acquisition AP and timing separate"
