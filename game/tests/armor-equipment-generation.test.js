@@ -126,3 +126,40 @@ test('旧遠征の開始世代・残HPと既存装備は再開/全滅で不変�
   assert.equal(rerun.run.armorRulesGeneration, 1);
   assert.equal(rerun.run.snapshot.armorRulesGeneration, 1);
 });
+
+test('全再付与の保存失敗は旧装備・G・粉を保持し、再試行後は旧刻印を含まない上限だけを適用する', async () => {
+  const active = loadData({ worldLayout: 'map5', armorPreview: true });
+  const { enchant, enchantDefinition } = await import('../js/workshop.js');
+  const { enchantCost } = await import('../js/enchantment-roll.js');
+  const { enchantPowderCost } = await import('../js/workshop-materials.js');
+  const { seededRng } = await import('./helpers.js');
+  const storage = new MemoryStorage(), setItem = storage.setItem.bind(storage);
+  let deny = false;
+  storage.setItem = (key, value) => {
+    if (deny) throw new Error('quota fixture');
+    return setItem(key, value);
+  };
+  const session = new GameSession({ storage });
+  const game = fresh(), m = fit(game), gear = m.equip.head;
+  gear.enchants = [{ stat: 'HP', value: 120 }];
+  m.hp = maxHp(active, m);
+  game.storage.materials.enchant_powder = 20;
+  game.gold = 10000;
+  session.startNew(game);
+  const snapshot = structuredClone(session.game);
+  const work = g => enchant(active, g, fit(g).equip.head, '', seededRng(9));
+  deny = true;
+  assert.throws(() => session.transactTown(work), /保存できなかった/);
+  assert.deepEqual(session.game, snapshot);
+  deny = false;
+  session.transactTown(work);
+  const checked = new GameSession({ storage }).game;
+  const loaded = fit(checked);
+  assert.equal(loaded.equip.head.uid, gear.uid);
+  assert.equal(loaded.equip.head.armorRulesGeneration, 1);
+  assert.equal(loaded.equip.head.enchants, undefined);
+  assert.equal(loaded.hp, maxHp(active, loaded));
+  assert.ok(loaded.hp < m.hp);
+  assert.equal(checked.gold, snapshot.gold - enchantCost(active, enchantDefinition(active, gear)));
+  assert.equal(checked.storage.materials.enchant_powder, snapshot.storage.materials.enchant_powder - enchantPowderCost(active));
+});

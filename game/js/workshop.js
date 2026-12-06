@@ -434,6 +434,8 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
     gear.effectSchema=AFFIX_V2;
     gear.affixContext=rolled.context;
   }
+  delete gear.affixValueContext;
+  delete gear.enchants;
   if (def.armorBaseStatsV1) {
     gear.armorRulesGeneration = ARMOR_DEFINITION_V1;
     for (const member of game.party ?? []) {
@@ -442,8 +444,6 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
       member.mp = Math.min(member.mp, maxMp(data, member));
     }
   }
-  delete gear.affixValueContext;
-  delete gear.enchants;
   return `効果を${Object.keys(rolled.affixes).length}個に再抽選した。`;
 }
 
