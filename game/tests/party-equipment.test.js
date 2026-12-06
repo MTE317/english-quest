@@ -1,3 +1,4 @@
+import { equipmentPicker } from '../js/ui/equipment-picker.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -28,9 +29,16 @@ class TestNode {
   set hidden(value) { if (value) this.attrs.hidden = ''; else delete this.attrs.hidden; }
   append(...nodes) { this.children.push(...nodes.map(n => n instanceof TestNode ? n : new TestNode('', String(n)))); }
   replaceChildren(...nodes) { this.children = []; this.append(...nodes); }
+  querySelectorAll(selector) { return all(this, n => selector.startsWith('.') ? hasClass(selector.slice(1))(n) : n.tag === selector).filter(n=>n!==this); }
+  focus() { document.activeElement = this; }
+  get isConnected() { return true; }
+  showModal() { this.setAttribute('open', ''); }
+  close() { delete this.attrs.open; this.events.close?.(); }
+  remove() { document.body.children = document.body.children.filter(n=>n!==this); }
   addEventListener(type, callback) { this.events[type] = callback; }
   click() { if (!('disabled' in this.attrs)) this.events.click?.({ currentTarget: this }); }
   get textContent() { return this.text + this.children.map(n => n.textContent).join(''); }
+  set textContent(value) { this.text = String(value); this.children = []; }
 }
 const all = (root, predicate) => [root, ...root.children.flatMap(child => all(child, () => true))].filter(predicate);
 const hasClass = name => node => node.className.split(' ').includes(name);
@@ -38,9 +46,11 @@ const one = (root, predicate) => { const node = all(root, predicate)[0]; assert.
 const buttonText = text => node => node.tag === 'button' && node.textContent === text;
 
 test('装備一覧を保って枠・所持品アイコン・比較・変更・取り外しを同じ画面で操作できる', () => {
-  const oldDocument = globalThis.document, oldNode = globalThis.Node;
+  const oldDocument = globalThis.document, oldNode = globalThis.Node, oldWindow = globalThis.window;
   globalThis.Node = TestNode;
-  globalThis.document = { createElement: tag => new TestNode(tag), createTextNode: text => new TestNode('', text) };
+  globalThis.document = { createElement: tag => new TestNode(tag), createTextNode: text => new TestNode('', text),
+    body: new TestNode('body'), documentElement: { style: { overflow: '' } }, querySelector: () => null };
+  globalThis.window = { scrollX: 0, scrollY: 240, scrollTo(x, y) { this.scrollY = typeof x === 'object' ? x.top : y; } };
   try {
     const data = realGameData();
     const game = equippedGame(data, Array.from({ length: 6 }, (_, i) => ({ name: `仲間${i + 1}`, job: i === 1 ? 'knight' : 'warrior', icon: 'x' })));
@@ -48,7 +58,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     const candidate = character.makeGear(game, current.id, { enh: 2 });
     game.storage.gear = [candidate];
     const view = el('main');
-    const window = { scrollY: 240, scrollTo(_x, y) { this.scrollY = y; } };
+    const window = globalThis.window;
     const session = { game, inDungeon: false, update(fn) { fn(game); } };
     const source = readFileSync(new URL('../js/pages/party-page.js', import.meta.url), 'utf8');
     const section = (start, end) => source.slice(source.indexOf(start), source.indexOf(end, source.indexOf(start)));
@@ -60,7 +70,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     ].join('\n');
     const context = vm.createContext({
       ...character, ...combat, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
-      data, session, view, window, structuredClone,
+      data, session, view, window, structuredClone, equipmentPicker, equipmentSelection: new Map(),
       pct: value => String(value),
       memberNavigation: index => el('nav', {}, game.party[index].name),
     });
@@ -79,13 +89,13 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     const grid = one(picker, hasClass('storage-grid'));
     assert.ok(grid.children[0].className.includes('shop-slot'));
     assert.ok(all(grid, node => node.tag === 'img').length > 0, '所持品と同じ装備アイコンを表示する');
-    assert.equal(one(picker, hasClass('equipment-comparison')).hidden, true);
+    assert.equal(all(document.body, node=>node.tag==='dialog').length, 0);
     const saveBeforePreview = JSON.stringify(game);
     grid.children[0].click();
-    const comparison = one(picker, hasClass('equipment-comparison'));
-    assert.equal(comparison.hidden, false);
-    assert.ok(comparison.textContent.includes('現在：'));
-    assert.ok(comparison.textContent.includes('→'));
+    const comparison = one(document.body, node=>node.tag==='dialog');
+    assert.equal(comparison.getAttribute('open'), '');
+    assert.ok(comparison.textContent.includes('装備中'));
+    assert.ok(comparison.textContent.includes('変更後'));
     assert.equal(JSON.stringify(game), saveBeforePreview, '比較だけでは装備や所持品を変更しない');
     one(comparison, buttonText('この装備に替える')).click();
     assert.equal(game.party[0].equip.weapon.uid, candidate.uid);
@@ -98,23 +108,27 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     // 所持品に候補がない枠へ切り替え、古い比較を残さない。
     const slotButtons = one(view, hasClass('equipment-slots')).children.map(li => li.children[0]);
     slotButtons[character.SLOTS.indexOf('head')].click();
-    assert.equal(one(view, hasClass('equipment-comparison')).hidden, true);
+    assert.equal(all(document.body, node=>node.tag==='dialog').length, 0);
     assert.equal(one(view, hasClass('storage-grid')).children.length, 0);
     context.showMember(1, 'equipment');
     assert.equal(one(view, hasClass('equipment-picker')).hidden, true, '別の仲間へ候補選択を持ち越さない');
+    member.equip.weapon = game.storage.gear.shift();
     session.inDungeon = true;
     context.showMember(0, 'equipment');
     one(view, hasClass('equipment-slots')).children[0].children[0].click();
-    assert.equal(one(view, hasClass('equipment-picker')).hidden, true, '冒険中の装備変更禁止を維持する');
+    assert.equal(one(view, hasClass('equipment-picker')).hidden, false, '冒険中も詳細は読める');
+    assert.equal(one(view, buttonText('外して所持品へ')).getAttribute('disabled'), '', '冒険中の装備変更禁止を維持する');
   } finally {
-    globalThis.document = oldDocument; globalThis.Node = oldNode;
+    globalThis.document = oldDocument; globalThis.Node = oldNode; globalThis.window = oldWindow;
   }
 });
 
 test('スキル選択時だけ習得・セットを主メニュー直下に表示し、各画面へ切り替える', () => {
-  const oldDocument = globalThis.document, oldNode = globalThis.Node;
+  const oldDocument = globalThis.document, oldNode = globalThis.Node, oldWindow = globalThis.window;
   globalThis.Node = TestNode;
-  globalThis.document = { createElement: tag => new TestNode(tag), createTextNode: text => new TestNode('', text) };
+  globalThis.document = { createElement: tag => new TestNode(tag), createTextNode: text => new TestNode('', text),
+    body: new TestNode('body'), documentElement: { style: { overflow: '' } }, querySelector: () => null };
+  globalThis.window = { scrollX: 0, scrollY: 240, scrollTo(x, y) { this.scrollY = typeof x === 'object' ? x.top : y; } };
   try {
     const calls = [], view = el('main');
     const source = readFileSync(new URL('../js/pages/party-page.js', import.meta.url), 'utf8');
@@ -154,14 +168,16 @@ test('スキル選択時だけ習得・セットを主メニュー直下に表�
       render(view, context.memberNavigation(0, tab));
       assert.equal(all(view, hasClass('member-skill-tabs')).length, 0);
     }
-  } finally { globalThis.document = oldDocument; globalThis.Node = oldNode; }
+  } finally { globalThis.document = oldDocument; globalThis.Node = oldNode; globalThis.window = oldWindow; }
 });
 
 
 test('二刀流パッシブ解除のクリックで装備返却を通知し、再セットまで候補を無効にする', () => {
-  const oldDocument = globalThis.document, oldNode = globalThis.Node;
+  const oldDocument = globalThis.document, oldNode = globalThis.Node, oldWindow = globalThis.window;
   globalThis.Node = TestNode;
-  globalThis.document = { createElement: tag => new TestNode(tag), createTextNode: text => new TestNode('', text) };
+  globalThis.document = { createElement: tag => new TestNode(tag), createTextNode: text => new TestNode('', text),
+    body: new TestNode('body'), documentElement: { style: { overflow: '' } }, querySelector: () => null };
+  globalThis.window = { scrollX: 0, scrollY: 240, scrollTo(x, y) { this.scrollY = typeof x === 'object' ? x.top : y; } };
   try {
     const data=realGameData(),game=createNewGame(data,defaultPartySpecs(data)),member=game.party[0];
     member.visitedJobs.push('gladiator');member.ap=100;
@@ -173,7 +189,8 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     const section=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
     const context=vm.createContext({
       ...character, ...combat,...growth,...presentation,weaponCategoryFeature,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
-      describeSkillForUI,data,session,view,structuredClone,
+      describeSkillForUI,data,session,view,structuredClone,equipmentPicker,
+      equipmentSelection:new Map([[`${member.id}:offhand`,{showUnavailable:true}]]),
       window:{scrollTo(){}},memberNavigation:()=>[],skillIcon:()=>el('span'),jobName:id=>data.jobsById.get(id)?.name,
       switchSkillTab:fn=>fn(),skillMp:()=>0,
     });
@@ -188,17 +205,20 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     assert.equal(member.equip.offhand,null);assert.equal(game.storage.gear[0],sub);
     context.showSlot(0,'offhand',view,()=>{});
     const candidate=one(view,hasClass('storage-grid')).children[0];
-    assert.equal(candidate.getAttribute('disabled'),'');
+    assert.equal(candidate.getAttribute('disabled'),null, '装備不可でも性能は確認できる');
     assert.match(candidate.textContent,/二刀流（剣）.*習得してセット/);
     const before=JSON.stringify(game);candidate.click();assert.equal(JSON.stringify(game),before);
+    const blockedDialog=one(document.body,node=>node.tag==='dialog');
+    assert.equal(one(blockedDialog,buttonText('この装備に替える')).getAttribute('disabled'),'');
+    blockedDialog.close();
     context.showLoadout(0,'passives','','gladiator_P06');
     one(view,buttonText('装着する')).click();
     context.showSlot(0,'offhand',view,()=>{});
     const allowed=one(view,hasClass('storage-grid')).children[0];
     assert.equal(allowed.getAttribute('disabled'),null);allowed.click();
-    one(view,buttonText('この装備に替える')).click();
+    one(document.body,buttonText('この装備に替える')).click();
     assert.equal(member.equip.offhand,sub);assert.equal(game.storage.gear.length,0);
-  } finally { globalThis.document=oldDocument;globalThis.Node=oldNode; }
+  } finally { globalThis.document=oldDocument;globalThis.Node=oldNode;globalThis.window=oldWindow; }
 });
 
 test('盾の装備・能力パネルはセット済みの有効/無効と盾条件を表示する',()=>{
