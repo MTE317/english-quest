@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { GameSession, SaveStore, SAVE_VERSION } from '../js/save.js';
-import { LearningStore, SAVE_KEY, LEARNING_KEY } from '../js/storage.js';
+import { LearningStore, SAVE_KEY, SAVE_V4_KEY, LEARNING_KEY } from '../js/storage.js';
 import { Scheduler } from '../js/srs.js';
 import { encounterMonsters, learnMonsterElements } from '../js/monster-knowledge.js';
 import { MemoryStorage, readJson, T0 } from './helpers.js';
@@ -362,7 +362,7 @@ test('v4: one exact backup covers concurrent rules; fail backup/live separately 
   assert.throws(() => session.transactTown(g => { upgradeAll(g); g.gold -= 10; }), /保存/);
   assert.equal(mem.getItem(SAVE_KEY), original);
   assert.equal(mem.getItem(V4_BACKUP), null);
-  fail = SAVE_KEY;
+  fail = SAVE_V4_KEY;
   assert.throws(() => session.transactTown(g => { upgradeAll(g); g.gold -= 10; }), /保存/);
   assert.equal(mem.getItem(SAVE_KEY), original);
   assert.deepEqual(successfulBackups, [original]);
@@ -371,7 +371,7 @@ test('v4: one exact backup covers concurrent rules; fail backup/live separately 
   fail = null;
   const stale = reopen(mem);
   session.transactTown(g => { upgradeAll(g); g.gold -= 10; });
-  const saved = mem.getItem(SAVE_KEY), loaded = reopen(mem);
+  const saved = mem.getItem(SAVE_V4_KEY), loaded = reopen(mem);
   assert.equal(loaded.state.version, 4);
   assert.equal(loaded.game.gold, 90);
   assert.deepEqual(loaded.game.gear, JSON.parse(original).game.gear);
@@ -382,7 +382,7 @@ test('v4: one exact backup covers concurrent rules; fail backup/live separately 
   assert.equal(stale.save(), false);
   assert.equal(stale.startNew(newGame()), false);
   assert.equal(stale.deleteSave(), false);
-  assert.equal(mem.getItem(SAVE_KEY), saved);
+  assert.equal(mem.getItem(SAVE_V4_KEY), saved);
 });
 
 test('v4: a failed town cutover blocks expedition rather than starting one under a v3 envelope', () => {
@@ -402,13 +402,84 @@ test('v4: a failed town cutover blocks expedition rather than starting one under
 test('v4: if the initial expedition snapshot does not fit, no entry or charge is retained', () => {
   const mem = new MemoryStorage(), session = reopen(mem);
   session.startNew(upgradeAll(newGame()));
-  const original = mem.getItem(SAVE_KEY), write = mem.setItem.bind(mem);
+  const original = mem.getItem(SAVE_V4_KEY), write = mem.setItem.bind(mem);
   mem.setItem = (key, value) => {
-    if (key === SAVE_KEY && JSON.parse(value).run) throw new Error('QuotaExceededError');
+    if (key === SAVE_V4_KEY && JSON.parse(value).run) throw new Error('QuotaExceededError');
     write(key, value);
   };
   assert.throws(() => session.enterDungeon({ dungeonId: 'test', worldVersion: 2 }, (_, g) => { g.gold -= 50; }), /出発を取り消しました/);
   assert.equal(session.run, null);
   assert.equal(session.game.gold, 100);
+  assert.equal(mem.getItem(SAVE_V4_KEY), original);
+});
+
+test('v4 ignores a later ordinary v3 write to the old slot and repairs the legacy marker on save', () => {
+  const mem = new MemoryStorage(), oldTab = reopen(mem);
+  oldTab.startNew(newGame());
+  const original = mem.getItem(SAVE_KEY);
+  const migrated = reopen(mem);
+  migrated.transactTown(game => { upgradeAll(game); game.gold = 350; });
+  const live = mem.getItem(SAVE_V4_KEY);
+  assert.equal(JSON.parse(mem.getItem(SAVE_KEY)).retiredSaveSlot, true);
+  assert.equal(oldTab.store.isCurrent(), false);
+  assert.equal(oldTab.save(), false);
+  // The unpatched v3 client writes the old key without checking its last read.
+  mem.setItem(SAVE_KEY, JSON.stringify({ ...JSON.parse(original), game: { ...newGame(), gold: 999 } }));
+  assert.equal(migrated.store.byteSize(), live.length);
+  assert.equal(reopen(mem).game.gold, 350);
+  assert.equal(mem.getItem(SAVE_V4_KEY), live);
+  assert.equal(mem.getItem(V4_BACKUP), original);
+  const resumed = reopen(mem);
+  assert.equal(resumed.save(), true);
+  assert.equal(JSON.parse(mem.getItem(SAVE_KEY)).retiredSaveSlot, true);
+  assert.equal(resumed.deleteSave(), true);
+  assert.equal(mem.getItem(SAVE_KEY), null);
+  assert.equal(mem.getItem(SAVE_V4_KEY), null);
+  assert.equal(mem.getItem(V4_BACKUP), original);
+});
+
+test('v4: writing an old-client marker may fail independently without rolling back the canonical transaction', () => {
+  const mem = new MemoryStorage(), session = reopen(mem);
+  session.startNew(newGame());
+  const original = mem.getItem(SAVE_KEY), write = mem.setItem.bind(mem);
+  mem.setItem = (key, value) => {
+    if (key === SAVE_KEY) throw new Error('simulated marker failure');
+    write(key, value);
+  };
+  session.transactTown(g => { upgradeAll(g); g.gold -= 10; });
   assert.equal(mem.getItem(SAVE_KEY), original);
+  assert.equal(reopen(mem).game.gold, 90);
+  assert.equal(mem.getItem(V4_BACKUP), original);
+  mem.setItem = write;
+  assert.equal(reopen(mem).save(), true);
+  assert.equal(JSON.parse(mem.getItem(SAVE_KEY)).retiredSaveSlot, true);
+  assert.equal(reopen(mem).game.gold, 90);
+});
+
+test('an existing v4 on the legacy key relocates without recomputing rewards or the backup', () => {
+  const mem = new MemoryStorage();
+  const originalBackup = JSON.stringify({ version: 3, game: newGame(), run: null });
+  const prior = { version: 4, game: upgradeAll(newGame()), run: { worldVersion: 2, snapshot:newGame(), acquiredItems:{}, battle:{turn:4} } };
+  mem.setItem(SAVE_KEY, JSON.stringify(prior));
+  mem.setItem(V4_BACKUP, originalBackup);
+  const session = reopen(mem);
+  assert.equal(session.run.battle.turn, 4);
+  assert.equal(session.save(), true);
+  assert.deepEqual(reopen(mem).run, prior.run);
+  assert.equal(mem.getItem(V4_BACKUP), originalBackup);
+});
+
+test('do not fall back to stale v3 after an invalid or missing canonical record', () => {
+  const mem = new MemoryStorage(), session = reopen(mem);
+  session.startNew(upgradeAll(newGame()));
+  const marker = mem.getItem(SAVE_KEY);
+  mem.removeItem(SAVE_V4_KEY);
+  const lost = reopen(mem);
+  assert.equal(lost.loadStatus, 'broken');
+  assert.equal(lost.startNew(newGame()), false);
+  assert.equal(mem.getItem(SAVE_KEY), marker);
+  mem.setItem(SAVE_KEY, JSON.stringify({version:3,game:newGame(),run:null}));
+  mem.setItem(SAVE_V4_KEY, '{broken');
+  assert.equal(reopen(mem).loadStatus, 'broken');
+  assert.equal(mem.getItem(SAVE_V4_KEY+'.broken'), '{broken');
 });

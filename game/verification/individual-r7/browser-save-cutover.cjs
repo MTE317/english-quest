@@ -4,6 +4,7 @@ const { chromium } = require('playwright-core');
 const base = process.env.BASE_URL ?? 'http://127.0.0.1:8789';
 const v3Commit = 'a4833cc715bcc129e614bac3d8d48a06734e4fdc';
 const key = 'englishQuest.save.v2';
+const liveKey = 'englishQuest.save.v4';
 const learnKey = 'englishQuest.learning.v2';
 const checkpoint = key + '.beforeV4';
 
@@ -54,30 +55,31 @@ const checkpoint = key + '.beforeV4';
       }, { key, learnKey, fixture, study, checkpoint, priorBackup });
       await page.goto(base + '/game/index.html?facility=workshop');
       await page.getByRole('button', {name:'装備強化・分解', exact:true}).waitFor({timeout:6000}).catch(async e => { throw Error((await page.locator('body').innerText()).slice(-2000),{cause:e}); });
-      const result = await page.evaluate(async ({ key, learnKey, checkpoint, study }) => {
-        const { GameSession } = await import('/game/js/save.js?v=save-v4-1');
+      const result = await page.evaluate(async ({ key, liveKey, learnKey, checkpoint, study }) => {
+        const { GameSession } = await import('/game/js/save.js?v=save-slot-r8-1');
         const { GameSession: OldSession, SAVE_VERSION: oldVersion } = await import('/game/js/save-v3-audit.js');
         const { loadGameData } = await import('/game/js/gamedata.js?v=comprehensive-audit-1');
-        const { normalizeGame } = await import('/game/js/game-state.js?v=comprehensive-audit-1');
+        const { normalizeGame } = await import('/game/js/game-state.js?v=individual-weapon-rules-1');
         const data = await loadGameData();
-        const original = localStorage.getItem(checkpoint), migrated = localStorage.getItem(key);
+        const original = localStorage.getItem(checkpoint), migrated = localStorage.getItem(liveKey);
         const initial = new GameSession();
         if (initial.state.version !== 4 || JSON.parse(original).version !== 3) throw Error('expected town cutover');
         const stale = new OldSession();
         if (stale.loadStatus !== 'newer' || oldVersion !== 3 || stale.save() !== false) throw Error('v3 overwrote');
         // Native browser quota is in force throughout. Only individual failure
         // points are simulated; real writes go through the browser Storage API.
+        localStorage.removeItem(liveKey);
         localStorage.setItem(key, original);
         localStorage.removeItem(checkpoint);
         window.backupWrites = 0;
         const town = new GameSession();
         town.beginTest = () => town.transactTown(game => { normalizeGame(data, game); game.gold -= 7; });
-        for (const k of [checkpoint,key]) {
+        for (const k of [checkpoint,liveKey]) {
           sessionStorage.failCutover = k;
           let refused = false;
           try { town.beginTest(); } catch { refused = true; }
-          if (!refused || localStorage.getItem(key) !== original || town.state.version !== 3) throw Error('failed write changed live');
-          if ((k === key) !== (localStorage.getItem(checkpoint) === original)) throw Error('checkpoint invariant');
+          if (!refused || localStorage.getItem(key) !== original || localStorage.getItem(liveKey) !== null || town.state.version !== 3) throw Error('failed write changed live');
+          if ((k === liveKey) !== (localStorage.getItem(checkpoint) === original)) throw Error('checkpoint invariant');
         }
         sessionStorage.removeItem('failCutover');
         town.beginTest();
@@ -85,12 +87,12 @@ const checkpoint = key + '.beforeV4';
         if (localStorage.getItem(learnKey) !== study || JSON.parse(localStorage.getItem(key + '.beforeEquipmentGeneration')).savedAt !== 2)
           throw Error('history or earlier backup replaced');
         const persisted = new GameSession();
-        const townRaw = localStorage.getItem(key);
+        const townRaw = localStorage.getItem(liveKey);
         localStorage.setItem('cutover-padding', 'a'.repeat(1000000));
         let nativeQuotaRefused = false;
         try { persisted.enterDungeon({ dungeonId: 'quota-test', worldVersion: 2 }, (_, g) => { g.gold -= 100; }); }
         catch (error) { nativeQuotaRefused = error.message.includes('出発を取り消しました'); }
-        if (!nativeQuotaRefused || persisted.run || persisted.game.gold !== town.game.gold || localStorage.getItem(key) !== townRaw)
+        if (!nativeQuotaRefused || persisted.run || persisted.game.gold !== town.game.gold || localStorage.getItem(liveKey) !== townRaw)
           throw Error('real quota did not safely refuse an oversized expedition');
         localStorage.removeItem('cutover-padding');
         const oldGear = JSON.parse(original).game.storage.gear;
@@ -101,7 +103,7 @@ const checkpoint = key + '.beforeV4';
         persisted.setBattle({ turn: 3, enemies: [{ hp: 21 }] });
         const running = new GameSession();
         if (running.run?.battle?.turn !== 3 || running.state.version !== 4) throw Error('run checkpoint did not fit');
-        const liveRunChars = localStorage.getItem(key).length;
+        const liveRunChars = localStorage.getItem(liveKey).length;
         running.game.gold += 999;
         running.wipe();
         const wiped = new GameSession();
@@ -111,10 +113,10 @@ const checkpoint = key + '.beforeV4';
         return { oldVersion, version: wiped.state.version, inventory: oldGear.length, studyChars: study.length,
           backupChars: original.length, migratedChars: migrated.length, liveRunChars, backupWrites: window.backupWrites,
           injectedFailures: ['backup','live'], originalPreserved: true, nativeQuotaRefused, exactGearAndLearning: true, checkpointAndWipe: true };
-      }, { key, learnKey, checkpoint, study });
+      }, { key, liveKey, learnKey, checkpoint, study });
       await page.reload();
       await page.getByRole('button', {name:'装備強化・分解', exact:true}).waitFor({timeout:6000}).catch(async e => { throw Error((await page.locator('body').innerText()).slice(-2000),{cause:e}); });
-      assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).version, key), 4);
+      assert.equal(await page.evaluate(key => JSON.parse(localStorage.getItem(key)).version, liveKey), 4);
       assert.deepEqual(errors, []);
       console.log(JSON.stringify({ width, ...result, errors }));
       await page.close();

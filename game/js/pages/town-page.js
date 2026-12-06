@@ -1,7 +1,7 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
-import { GameSession } from '../save.js?v=individual-weapon-rules-1';
+import { GameSession } from '../save.js?v=save-slot-r8-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import { currentRank, seededRng } from '../dungeon.js?v=individual-weapon-rules-1';
 import {

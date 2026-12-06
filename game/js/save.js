@@ -16,7 +16,7 @@
 // - 戦闘開始時に setBattle() で保存する。行動・出題・回答中はメモリ上だけで更新する
 // - 終了が確定したら保存する。学習記録は別系統で回答ごとに保存する
 // - 全員倒れたら、画面に出す前に wipe() を呼ぶ（その場で保存される）
-import { SAVE_KEY, safeStorage, writeStorage, reportStorageError } from './storage.js?v=total-test-1';
+import { SAVE_KEY, SAVE_V4_KEY, safeStorage, writeStorage, reportStorageError } from './storage.js?v=save-slot-r8-1';
 
 export const SAVE_VERSION = 4;
 export const LEGACY_SAVE_VERSION = 3;
@@ -27,7 +27,9 @@ const CHANT_BACKUP_KEY = 'englishQuest.chantBackup.v2';
 const COMBAT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeCombatGeneration`;
 const EQUIPMENT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeEquipmentGeneration`;
 const V4_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeV4`;
-const BROKEN_KEY = `${SAVE_KEY}.broken`;
+// Older already-loaded scripts only know SAVE_KEY. That slot can no
+// longer be authoritative once v4 has been written successfully.
+const LEGACY_READ_ONLY_MARKER=JSON.stringify({version:SAVE_VERSION,savedAt:0,game:{},run:null,retiredSaveSlot:true});
 
 // 1→2→3は読込で補完。4は新装備ルール適用済みの町で書き込みに成功したときだけ使う。
 // 金額は正式データ読込後のnormalizeGameで換算する。外側の版で旧クライアントの誤書込を防ぐ。
@@ -40,9 +42,22 @@ export class SaveStore {
   constructor(storage) {
     this.storage = safeStorage(storage);
     this.lastRaw = null;
+    this.lastKey = SAVE_KEY;
     this.lastVersion = 0;
     this.lastEquipmentGeneration = 0;
     this.lastCombatGeneration = 0;
+  }
+
+  #active() {
+    const migrated=this.storage?.getItem(SAVE_V4_KEY);
+    return migrated!=null ? [SAVE_V4_KEY,migrated] : [SAVE_KEY,this.storage?.getItem(SAVE_KEY)??null];
+  }
+
+  #markLegacySlot() {
+    try {
+      if(this.storage.getItem(SAVE_KEY)!==LEGACY_READ_ONLY_MARKER)
+        writeStorage(this.storage,SAVE_KEY,LEGACY_READ_ONLY_MARKER,'save-legacy-marker');
+    } catch(e){reportStorageError('save-legacy-marker',e);}
   }
 
   /**
@@ -50,21 +65,27 @@ export class SaveStore {
    * 壊れていたら、中身を BROKEN_KEY に写して残す（上書きで失わないように）
    */
   read() {
-    let raw;
-    try { raw = this.storage?.getItem(SAVE_KEY); } catch (e) { reportStorageError('save-read', e); return { status: 'none' }; }
-    this.lastRaw = raw ?? null;
+    let key,raw;
+    try { [key,raw]=this.#active(); } catch (e) { reportStorageError('save-read', e); return { status: 'none' }; }
+    this.lastKey=key;
+    this.lastRaw=raw;
     this.lastVersion = 0;
     this.lastEquipmentGeneration = 0;
     this.lastCombatGeneration = 0;
-    if (!raw) return { status: 'none' };
+    if (raw===null) return { status: 'none' };
     let data;
     try {
       data = JSON.parse(raw);
       if (!data || typeof data !== 'object' || !Number.isSafeInteger(data.version) || data.version < 1 || !data.game) {
         throw new Error('セーブの形がおかしい');
       }
+      if(key===SAVE_V4_KEY && data.version<SAVE_VERSION) throw new Error('新しい保存先のセーブ形式が不正です。');
+      if(data.retiredSaveSlot){
+        this.lastVersion=SAVE_VERSION+1; // Do not silently start over using a migration marker.
+        return {status:'broken',error:'新しい保存先のセーブが見つかりません。移行前の控えを保持しています。'};
+      }
     } catch (e) {
-      writeStorage(this.storage, BROKEN_KEY, raw, 'save-broken');
+      writeStorage(this.storage, `${key}.broken`, raw, 'save-broken');
       return { status: 'broken', error: e.message };
     }
     this.lastVersion = data.version;
@@ -74,7 +95,7 @@ export class SaveStore {
     while (data.version < LEGACY_SAVE_VERSION) {
       const migrate = MIGRATIONS[data.version];
       if (!migrate) {
-        writeStorage(this.storage, BROKEN_KEY, raw, 'save-broken');
+        writeStorage(this.storage, `${key}.broken`, raw, 'save-broken');
         return { status: 'broken', error: `版 ${data.version} のセーブを読めない` };
       }
       data = { ...migrate(data), version: data.version + 1 };
@@ -94,7 +115,7 @@ export class SaveStore {
   write(data) {
     if (!this.isCurrent() || this.lastVersion > SAVE_VERSION || data.version > SAVE_VERSION) return false;
     const version = Math.max(LEGACY_SAVE_VERSION, this.lastVersion, data.version ?? 0,
-      !data.run && requiresV4(data.game) ? SAVE_VERSION : 0);
+      this.lastKey===SAVE_V4_KEY || (!data.run && requiresV4(data.game)) ? SAVE_VERSION : 0);
     const raw = JSON.stringify({ ...data, version });
     const generation = data.game?.equipmentRulesGeneration ?? 0;
     const combatGeneration = data.game?.combatRulesGeneration ?? 0;
@@ -111,8 +132,17 @@ export class SaveStore {
       if (generation > this.lastEquipmentGeneration &&
         !writeStorage(this.storage, EQUIPMENT_MIGRATION_BACKUP_KEY, this.lastRaw, 'equipment-migration-backup')) return false;
     }
-    if (!this.isCurrent() || !writeStorage(this.storage, SAVE_KEY, raw, 'save')) return false;
+    const key=version===SAVE_VERSION?SAVE_V4_KEY:SAVE_KEY;
+    // A stale v3 write may have consumed quota. Defer retiring it until
+    // there is a committed v4, then reclaim its space before subsequent saves.
+    const alreadyMigrated=this.lastKey===SAVE_V4_KEY;
+    if(alreadyMigrated && this.isCurrent())this.#markLegacySlot();
+    if (!this.isCurrent() || !writeStorage(this.storage, key, raw, 'save')) return false;
+    // The marker is a warning for old clients, not the canonical state.
+    // A marker write failure cannot undo a successful v4 commit.
+    if(key===SAVE_V4_KEY && !alreadyMigrated)this.#markLegacySlot();
     data.version = version;
+    this.lastKey=key;
     this.lastRaw = raw;
     this.lastVersion = version;
     this.lastEquipmentGeneration = generation;
@@ -122,15 +152,24 @@ export class SaveStore {
 
   /** プレイヤーが見ている状態からセーブが変わったか。過去のセーブ形は書き換えない。 */
   isCurrent() {
-    try { return !!this.storage && this.storage.getItem(SAVE_KEY) === this.lastRaw; }
+    try {
+      const [key,raw]=this.#active();
+      return !!this.storage && key===this.lastKey && raw===this.lastRaw;
+    }
     catch { return false; }
   }
 
   clear() {
     if (!this.isCurrent() || this.lastVersion > SAVE_VERSION) return false;
-    try { this.storage.removeItem(SAVE_KEY); }
+    try {
+      // Retire stale legacy contents first. If removing v4 fails, it remains
+      // authoritative; never expose an outdated v3 save after a partial clear.
+      this.storage.removeItem(SAVE_KEY);
+      if(this.lastKey===SAVE_V4_KEY)this.storage.removeItem(SAVE_V4_KEY);
+    }
     catch (e) { reportStorageError('save-clear', e); return false; }
     this.lastRaw = null;
+    this.lastKey=SAVE_KEY;
     this.lastVersion = this.lastEquipmentGeneration = this.lastCombatGeneration = 0;
     return true;
   }
@@ -147,7 +186,7 @@ export class SaveStore {
 
   /** 保存している文字数（容量の目安） */
   byteSize() {
-    try { return this.storage?.getItem(SAVE_KEY)?.length ?? 0; } catch { return 0; }
+    try { return this.#active()[1]?.length ?? 0; } catch { return 0; }
   }
 }
 

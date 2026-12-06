@@ -5,6 +5,7 @@
 
 export const LEARNING_KEY = 'englishQuest.learning.v2';
 export const SAVE_KEY = 'englishQuest.save.v2';
+export const SAVE_V4_KEY = 'englishQuest.save.v4';
 /** @deprecated SAVE_KEY と同じ */
 export const PROGRESS_KEY = SAVE_KEY;
 const DEBUG_DAY_OFFSET_KEY = 'englishQuest.debug.dayOffset';

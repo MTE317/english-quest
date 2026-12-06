@@ -10,7 +10,11 @@ assert.deepEqual(a.timing,b.timing);
 assert.deepEqual(a.standardKit,b.standardKit);
 assert.deepEqual(a.seasons,b.seasons);
 assert.deepEqual(a.accuracies,b.accuracies);
-assert.equal(a.samples,b.samples);
+for(const key of ['samples','tries','trainingCount','equipShields','optionalBountyPolicy']) assert.equal(a[key],b[key],key);
+assert.equal(a.partyPreset??'default',b.partyPreset??'default','partyPreset');
+assert.deepEqual(a.legal.map(({season,accuracy,seed,policy})=>({season,accuracy,seed,policy})),
+  b.legal.map(({season,accuracy,seed,policy})=>({season,accuracy,seed,policy})));
+assert.deepEqual(a.aggregate.map(n=>n.key),b.aggregate.map(n=>n.key));
 const n=v=>Number.isFinite(v)?Math.round(v*100)/100:'';
 const csv=v=>'"'+String(v??'').replaceAll('"','""')+'"';
 function file(suffix,header,rows){
@@ -37,7 +41,7 @@ file('legal',['case','season','accuracy','seed','nodesReached','nodesCleared','d
  'map3FirstLevel','map3FirstQuestions','map2ValstormPartyLv','map2ValstormNodeQuestions',
  'powderFromFights','stonesFromFights','stonesFromTraining','powderFromTraining'],ct);
 const st=[];
-for(const [label,run] of [['before',a],['after',b]]) for(const g of run.aggregate)for(const s of g.standardized) {
+for(const [label,run] of [['before',a],['after',b]]) for(const g of run.aggregate)for(const s of g.standardized??[]) {
  const r=s.rewards,p=r.perMinute;
  st.push([label,g.region,g.key,g.star,g.optional,s.accuracy,r.samples,r.clears,n(r.meanClearQuestions),
   n(r.meanClearMinutes),n(r.meanClearHpRemaining),n(r.meanClearMpRemaining),n(p?.netGold),n(p?.xpPerMember),
