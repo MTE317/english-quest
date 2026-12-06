@@ -9,7 +9,8 @@ import { recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { retireLegacyQuestChains } from './retired-quests.js?v=skill-growth-2';
 import { ensureGuildRecords } from './guild-points.js?v=guild-points-1';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
-import { migrateRankFacilities } from './rank-migration.js?v=renown-only-1';
+import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
+import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=starter-equipment-1';
 import { STONE_STAGES, STONE_FRAGMENT_BY_RARITY, stoneFragmentId } from './workshop-materials.js?v=total-test-1';
 
 export const PARTY_SIZE = 6;
@@ -52,15 +53,15 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
   if (data.worldRoutes?.version === 2) delete game.items.return_feather;
   game.party = partySpecs.map((spec, i) => createMember(data, game, spec, i));
   if (data.basicJobRules) {
-    // 新規開始時は初期装備を配布せず、全員が無装備で始める。
     for (const member of game.party) {
       member.jobMasterVersion = JOB_MASTER_VERSION;
       member.skillGrowthVersion=2;
       member.ultimateGauge = 0;
     }
     game.jobMasterVersion = JOB_MASTER_VERSION;
-    game.notices = ['技能画面でAPを使って技能を修得し、支度金で装備を整えましょう。'];
+    game.notices = ['初期装備を身につけています。技能画面でAPを使って技能を修得し、装備を新しくしたいときは鍛冶を利用しましょう。'];
   }
+  issueStartingEquipment(data, game);
   return normalizeGame(data, game, null, { expandParty: partySize === PARTY_SIZE });
 }
 
@@ -161,6 +162,8 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   for (const gear of game.storage.gear ?? []) alignCraftedEffects(data, gear);
   // 旧4人の遠征は最後まで同じ人数で続ける。戦闘の配列や行動順、全滅前の写しを変えない。
   if (expandParty && !run) expandLegacyParty(data, game);
+  // 稼いだ装備や負傷・全滅の反映後、一つの町セーブにだけ廃止補償を適用する。
+  if (!run && worldMigration) migrateRetiredGearShop(data, game);
   // 入場時の写しも返還済みにし、全滅で旧能力が復活したり二重返還されたりしないようにする。
   // 戦闘中の能力値は毎回 game.party から算出されるため、行動順や進行の記録は変えない。
   if (run?.snapshot && run.snapshot !== game) normalizeGame(data, run.snapshot, null, { expandParty: false, worldMigration: false });

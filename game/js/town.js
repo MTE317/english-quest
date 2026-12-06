@@ -2,8 +2,7 @@ import { roundGold, goldScale, goldLimit } from './gold.js?v=skill-growth-2';
 // 町の基本：暦と銀行融資・ギルドのクエストと冒険者ランク・各施設。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear, maxHp, maxMp, gearDef } from './character.js?v=enhance-10pct-1';
-import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
+import { maxHp, maxMp, gearDef } from './character.js?v=enhance-10pct-1';
 import { addItem } from './loot.js?v=gold-enhance-cost-1';
 import { currentRank, allowedDungeons } from './dungeon.js?v=map2-completion-1';
 import { monsterPool } from './encounter.js?v=map2-completion-1';
@@ -454,30 +453,6 @@ export function buyItem(data, game, itemId, count = 1) {
   return bought;
 }
 
-/** 武器・防具屋の品ぞろえ：施設ランクに応じた★の通常の武器・防具（頭・体・腕）。 */
-export function gearShopStock(data, game) {
-  const level = game.facilities?.equipment_shop ?? 1;
-  const maxStar = level >= 11 ? 12 : level;
-  const out = [];
-  for (let star = 1; star <= maxStar; star++) {
-    const cands = [...data.equipment.values()].filter((e) => !e.unique && e.source.includes('店') && ['weapon', 'head', 'body', 'arm'].includes(e.slot));
-    for (const e of cands.filter((x) => x.star === star)) out.push({ def: e, star, price: priceWith(data, game, gearPrice(data, e)) });
-  }
-  return out;
-}
-export function gearPrice(data, def) {
-  return roundGold(data, goldScale(data) * (def.slot === 'weapon' ? equipmentTier(data, def.star).weaponBase : equipmentTier(data, def.star).armorBase) * 4.5);
-}
-export function buyGear(data, game, equipId) {
-  const e = gearShopStock(data, game).find((x) => x.def.id === equipId);
-  if (!e) throw new Error('売っていない');
-  if (game.gold < e.price) throw new Error('お金が足りない');
-  game.gold -= e.price;
-  const g = makeGear(game, equipId);
-  game.storage.gear.push(g);
-  return g;
-}
-
 /** 所持装備を売る値段 */
 export function sellPrice(data, gear) {
   const def = gearDef(data, gear);
@@ -486,6 +461,9 @@ export function sellPrice(data, gear) {
   return roundGold(data, evaluate(TOWN_FORMULAS.sell_price, { run_income: data.economy.get(star).run_income, rarity_index: ri }));
 }
 export function sellGear(data, game, uid) {
+  if (game.party.some(member => Object.values(member.equip ?? {}).some(gear => gear?.uid === uid))) {
+    throw new Error('装備中は売却できません。');
+  }
   const i = game.storage.gear.findIndex((g) => g.uid === uid);
   if (i < 0) throw new Error('所持品にない');
   const p = sellPrice(data, game.storage.gear[i]);

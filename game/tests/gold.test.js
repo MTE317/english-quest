@@ -5,7 +5,7 @@ import { createNewGame, normalizeGame, defaultPartySpecs } from '../js/game-stat
 import { roundGold } from '../js/gold.js';
 import { GameSession, SAVE_VERSION } from '../js/save.js';
 import { MemoryStorage, readCsv } from './helpers.js';
-import { fillBoard, acceptQuest, reportQuest, questAbandonRefund, itemShopStock, gearShopStock, buyItem, buyGear, sellPrice, loanLimit, repayLoan } from '../js/town.js';
+import { fillBoard, acceptQuest, reportQuest, questAbandonRefund, itemShopStock, buyItem, loanLimit, repayLoan } from '../js/town.js';
 const data=loadData(),fresh=()=>createNewGame(data,defaultPartySpecs(data));
 delete data.worldRoutes; // 旧契約の通貨移行を旧地図の掲示で検証する。
 
@@ -54,8 +54,6 @@ test('旧特別依頼の約定報酬・保証金・期限内加算は丸めで�
 test('表示用単価と購入控除は一致、まとめ買い合計や残高は再丸めしない',()=>{
  const g=fresh(),p=itemShopStock(data,g).find(x=>x.item.id==='potion').price;
  const before=g.gold;assert.equal(buyItem(data,g,'potion',3),3);assert.equal(before-g.gold,p*3);
- const sword=gearShopStock(data,g).find(x=>x.def.id==='sword_t1');const cash=g.gold;
- const gear=buyGear(data,g,sword.def.id);assert.equal(cash-g.gold,sword.price);assert.ok(sellPrice(data,gear)<sword.price);
 });
 
 test('既存未受注53Gは530G、新規掲示も同じ単位。換算済みの微小残高は保持',()=>{

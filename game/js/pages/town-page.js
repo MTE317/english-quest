@@ -2,7 +2,7 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=map2-completion-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
-import { normalizeGame } from '../game-state.js?v=map2-completion-1';
+import { normalizeGame } from '../game-state.js?v=starter-equipment-1';
 import { currentRank, seededRng } from '../dungeon.js?v=map2-completion-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, stayInn, revive, reviveCost,
@@ -11,8 +11,8 @@ import {
 import { maxHp, maxMp, gearDef } from '../character.js?v=enhance-10pct-1';
 import { availableJobs, changeJob } from '../growth.js?v=playtest-bag-equip-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=renown-only-1';
-import { itemShopView, gearShopView } from '../ui/town-shops.js?v=guild-points-1';
+import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=equipment-foundation-1';
+import { itemShopView } from '../ui/town-shops.js?v=equipment-foundation-1';
 import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
 import { storageView } from '../ui/storage-view.js?v=total-test-1';
@@ -33,7 +33,6 @@ session.installAutoSave(window);
 let data;
 const workshopSelection = {};
 const itemShopSelection = {};
-const gearShopSelection = {};
 const storageSelection = {};
 const templeUnlockSelection = {};
 let flash = null;
@@ -55,9 +54,8 @@ const facilityGroups = [
     { id: 'inn', name: '宿屋', icon: 'inn', detail: 'HP・MPを回復', show: inn },
   ] },
   { title: '買い物・強化', cards: [
-    { id: 'gear', name: '武器・防具屋', icon: 'gear', detail: '装備の購入・売却', show: gearShop },
-    { id: 'items', name: '道具屋', icon: 'items', detail: '道具を買う、荷物枠を広げる', show: items },
-    { id: 'workshop', name: '工房・調合', icon: 'workshop', detail: '装備の作成・強化、道具の調合',
+    { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却', show: items },
+    { id: 'workshop', name: '工房・調合', icon: 'workshop', detail: '装備の制作・強化、道具の調合',
       show: () => workshopView(data, session.game, act, rng, workshopSelection) },
     { id: 'storage', name: '所持品', icon: 'storage', detail: '装備・道具・素材を確認', show: storage },
   ] },
@@ -236,13 +234,6 @@ function items() {
   return [itemShopView(data, g, itemShopSelection, act)];
 }
 
-function gearShop() {
-  return [
-    gearShopView(data, session.game, gearShopSelection, act),
-    el('a', { class: 'btn', href: 'party.html' }, 'パーティーの装備を変更'),
-  ];
-}
-
 function templeJobIcon(job) {
   const kinds = { elementalist: 'staff', gunner: 'gun', dancer: 'whip',
     spellblade: 'sword', hexer: 'tome', apothecary: 'dagger' };
@@ -381,7 +372,7 @@ function draw() {
 
   const cal = calendarOf(data, g.day);
   document.title = `${facility.name} - English Quest`;
-  const scene = { guild: 'tavern', inn: 'tavern', temple: 'temple', workshop: 'forge', gear: 'forge' }[facility.id] ?? 'town';
+  const scene = { guild: 'tavern', inn: 'tavern', temple: 'temple', workshop: 'forge' }[facility.id] ?? 'town';
   render(view, sceneHeader(facility.name, scene, { detail: facility.detail, returnToTown: true, status: statusBar(g) }),
     flash?.text ? el('div', { class: `action-feedback ${flash.ok ? '' : 'error'}`, role: 'status' }, flash.text, el('button', { 'aria-label': '通知を閉じる', onclick: (e) => { flash = null; e.currentTarget.parentNode.remove(); } }, '×')) : null,
     facility.id === 'manage' ? el('p', { class: 'panel small' },
