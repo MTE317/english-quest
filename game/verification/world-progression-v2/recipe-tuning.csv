@@ -1,0 +1,14 @@
+﻿id,名称,変更前,変更後,入手ID,置き換え前の追加レア型,理由
+tidal_sword,潮騒の剣,fishman_rare:1|guardian_automaton_rare:1|essence_humanoid_demon_2:1,map3_drowned_neval_rare:1|essence_humanoid_demon_2:2,map3_drowned_neval_rare,common,水没街区の通常水棲敵で水剣を作れる。旧二種のレア指定を一つに整理。
+obsidian_sword,黒曜の剣,obsidian_dragoon_rare:1|lava_golem_rare:1|essence_humanoid_demon_2:1,map4_obsid_sord_rare:1|essence_humanoid_demon_2:2,map4_obsid_sord_rare,common,岩場の通常敵から得る一素材に統合。竜窟や旧地域に依存しない。
+craft_dagger_s4,氷晶の短剣,m04_006_rare:1|essence_ice_2:1,map3_palace_glacien_rare:1|essence_ice_2:2,map3_palace_glacien_rare,common,氷宮の同系統素材を異なる武器種で共有し、竜・火山への選択肢にする。
+craft_axe_s4,灼熱の斧,drill_bot_rare:1|essence_fire_2:1,map3_palace_pyra_rare:1|essence_fire_2:2,map3_palace_pyra_rare,common,火炎系の素材は火の精霊から。斧と拳を別の職で選べる。
+craft_axe_s6,雷霆の戦斧,m06_006_rare:1|essence_thunder_2:1,map5_tower_volkrax_rare:1|essence_thunder_2:2,map5_tower_volkrax_rare,stone,昇降塔の機械が落とす雷素材で斧・鎚を選べ、44の装甲へ備えられる。
+craft_spear_s4,氷針の槍,m04_003_rare:1|essence_ice_2:1,map3_palace_glacien_rare:1|essence_ice_2:2,map3_palace_glacien_rare,common,氷宮の同系統素材を異なる武器種で共有し、竜・火山への選択肢にする。
+craft_hammer_s6,雷鼓の鎚,m06_009_rare:1|essence_thunder_2:1,map5_tower_volkrax_rare:1|essence_thunder_2:2,map5_tower_volkrax_rare,stone,昇降塔の機械が落とす雷素材で斧・鎚を選べ、44の装甲へ備えられる。
+craft_fist_s4,業火の拳,m04_006_rare:1|essence_fire_2:1,map3_palace_pyra_rare:1|essence_fire_2:2,map3_palace_pyra_rare,common,火炎系の素材は火の精霊から。斧と拳を別の職で選べる。
+craft_staff_s4,聖樹の杖,drill_bot_rare:1|essence_light_2:1,map3_moon_aurea_rare:1|essence_light_2:2,map3_moon_aurea_rare,common,沈没・封印路の光対策。機械の動力核ではなく光の精霊へ移す。
+craft_tome_s4,氷輪の魔導書,m04_003_rare:1|essence_ice_2:1,map3_palace_glacien_rare:1|essence_ice_2:2,map3_palace_glacien_rare,common,氷宮の同系統素材を異なる武器種で共有し、竜・火山への選択肢にする。
+craft_whip_s4,雷鳴の鞭,m04_006_rare:1|essence_thunder_2:1,map3_moon_nimbis_rare:1|essence_thunder_2:2,map3_moon_nimbis_rare,common,機械に進む前に拾える、雷属性武器の選択肢。
+craft_ring_4_s4,千里眼の指輪,guardian_automaton_rare:1|essence_life_2:1,map3_palace_brass_rare:1|essence_life_2:2,map3_palace_brass_rare,stone,既存の探索・守備アクセサリーを同じ機巧素材で選べる。
+craft_necklace_5_s4,守護の首飾り,drill_bot_rare:1|essence_life_2:1,map3_palace_brass_rare:1|essence_life_2:2,map3_palace_brass_rare,stone,既存の探索・守備アクセサリーを同じ機巧素材で選べる。

@@ -4,14 +4,14 @@ import { materialsForEnemy } from '../../js/loot.js';
 import { matchesNeed, parseMaterialNeed } from '../../js/town.js';
 import { snapshotRewardProfile } from '../../js/monster-rewards.js';
 
-const layout=process.env.EQ_WORLD_LAYOUT??'map4';
+const layout=process.env.EQ_WORLD_LAYOUT??'map5';
 const data=loadData({worldLayout:layout});
 const uses=new Map();
 const essenceUses=data.essences.conversions;
-for (const [kind,list] of [['制作',data.recipes],['調合',data.alchemyRecipes]]) {
+for (const list of [data.recipes,data.alchemyRecipes]) {
   for (const recipe of list) for (const need of parseMaterialNeed(data,recipe.materials))
-    for(const [id,material] of data.materials) if (matchesNeed(data,id,need)) {
-      const key=kind==='制作'?recipe.id:recipe.id;
+    for(const id of data.materials.keys()) if (matchesNeed(data,id,need)) {
+      const key=recipe.id;
       const names=uses.get(id)??new Set();
       names.add(key);
       uses.set(id,names);
@@ -21,22 +21,28 @@ const result=[];
 const unique=values=>[...new Set(values.filter(Boolean))].sort();
 function row(n,id,role,floors) {
   const m=data.monsters.get(id), profile=snapshotRewardProfile(data,id);
-  const attacks=unique([m.attackElement??'blunt',...m.skillProfile?.skills.filter(s=>s.kind==='attack').map(s=>s.element??m.attackElement??'blunt')??[]]);
-  const weakness=unique(m.weak??[]);
+  const attacks=unique([m.attackElement,...m.skillProfile?.skills.filter(s=>s.kind==='attack').map(s=>s.element)??[]]);
+  const weakness=unique([...(m.weak??[]),...(m.strongWeak??[])]);
   const materialIds=materialsForEnemy(data,n.id,{monsterId:id,boss:role==='boss'||role==='midboss',bounty:role==='bounty',rewardProfile:profile},()=>0).map(x=>x.id);
   const conversions=unique(materialIds.map(id=>essenceUses[id]));
   const recipes=unique([...materialIds,...conversions].flatMap(id=>[...uses.get(id)??[]]));
-  result.push({map:n.region,node:n.key,location:n.name,role,floors,id,name:m.name,level:m.fixedStats?.level??null,season:m.season||'all',types:m.types,
+  const dropTable=data.dropTables.get(n.id);
+  const genericGear=role==='boss'||role==='midboss' ? Boolean(dropTable.bossGearDrop) : Boolean(dropTable.gearPerBattle??dropTable.gearRate);
+  result.push({map:n.region??1,node:n.key,location:n.name,role,floors,id,name:m.name,level:m.fixedStats?.level??null,season:m.season||'all',types:m.types,
     attacks,weakness,materials:materialIds,conversions,recipes,
     genericCraft:unique(conversions.map(id=>data.materials.get(id)?.essenceStage)),
-    gear:profile?.unique?.id??null,baseExp:profile?.exp??m.baseExp??null,baseAp:profile?.ap??m.baseAp??null});
+    gear:profile?.unique?.id??null,genericGear,baseExp:profile?.exp??m.baseExp??null,baseAp:profile?.ap??m.baseAp??null});
 }
 for(const n of data.worldRoutes.nodes.filter(n=>!n.pending)){
   const floorSets=new Map();
-  for(const section of n.sections)for(const id of section.pool) {
-    const fs=floorSets.get(id)??new Set();
-    for(const f of section.floorNumbers??[])fs.add(f);
-    floorSets.set(id,fs);
+  for(const section of n.sections) {
+    const formed=section.formation?.patterns.filter(p=>p.weight>0&&section.formation.counts[p.count]>0)
+      .flatMap(p=>[...p.enemies,...Object.values(p.seasonal_variants??{}).filter(v=>v.chance>0).map(v=>v.to)]);
+    for (const id of formed ?? section.pool) {
+      const fs=floorSets.get(id)??new Set();
+      for (const f of section.floorNumbers??[]) fs.add(f);
+      floorSets.set(id,fs);
+    }
   }
   for(const [id,fs] of floorSets)row(n,id,'normal',[...fs].sort((a,b)=>a-b));
   for(const [f,b] of Object.entries(n.fixedBattles??{})){

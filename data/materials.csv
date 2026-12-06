@@ -1147,3 +1147,11 @@ map5_foundry_bastion_core,制御炉の部品,5,boss,map5_foundry_bastion,,
 map5_tower_arkon_core,駆動核,6,boss,map5_tower_arkon,,
 map5_core_lumegis_core,中枢の記録板,6,boss,map5_core_lumegis,,
 map5_null_azravel_core,零号の封印片,7,boss,map5_null_azravel,,
+map3_drowned_neval_rare,古潮の真珠核,4,rare,map3_drowned_neval,,water
+map3_palace_glacien_rare,氷宮の結晶芯,4,rare,map3_palace_glacien,,ice
+map3_palace_pyra_rare,潮炎の結晶芯,4,rare,map3_palace_pyra,,fire
+map3_moon_aurea_rare,月光の聖粒,4,rare,map3_moon_aurea,,light
+map3_moon_nimbis_rare,雷雲の導片,4,rare,map3_moon_nimbis,,thunder
+map3_palace_brass_rare,青銅の機心,4,rare,map3_palace_brass,,
+map4_obsid_sord_rare,黒晶の鍛片,5,rare,map4_obsid_sord,,earth
+map5_tower_volkrax_rare,中枢雷の蓄片,6,rare,map5_tower_volkrax,,thunder

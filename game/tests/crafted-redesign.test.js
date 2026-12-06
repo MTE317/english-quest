@@ -32,6 +32,8 @@ const authoredBossRecipes=new Map([
  ['cr_map5_nullcloak',['45','map5_null_azravel','map5_null_azravel_core','essence_humanoid_demon_3',2]],
 ]);
 const earlyOriginal=early.filter(r=>!authoredBossRecipes.has(r.id));
+const tunedRecipes=new Set(['tidal_sword','obsidian_sword','craft_dagger_s4','craft_spear_s4','craft_tome_s4',
+ 'craft_axe_s4','craft_fist_s4','craft_staff_s4','craft_whip_s4','craft_ring_4_s4','craft_necklace_5_s4','craft_axe_s6','craft_hammer_s6']);
 function type(r){return r.weapon_type || (r.armor_weight ? r.armor_weight+'_'+r.slot:r.base_equipment_id.split('_t')[0]);}
 const fresh=()=>{const g=createNewGame(data,defaultPartySpecs(data));g.gold=1e9;g.facilities.workshop=11;g.storage.materials={};g.storage.gear=[];return g;};
 function supply(g,r){for(const {id,count} of parseAmounts(r.materials))g.storage.materials[id]=(g.storage.materials[id]??0)+count;}
@@ -70,7 +72,7 @@ test('直接使用はレア・季節限定レア・ボス由来。既存の属�
    if(m.kind==='boss'){const mon=data.monsters.get(m.sourceMonster);assert.equal(mon.role,'boss');assert.ok(mon.materialCommon===id||data.rewardProfiles[mon.id]?.guaranteed?.id===id,id);assert.equal(data.essences.conversions[id],undefined);}
   }
   const element=r.added_element||(def.kind==='fan'?'wind':'');
-  if(element&&!authoredBossRecipes.has(r.id))assert.ok(needs.some(n=>n.id===`essence_${element}_${Math.ceil(def.star/3)}`&&n.count===1),r.id);
+  if(element&&!authoredBossRecipes.has(r.id))assert.ok(needs.some(n=>n.id===`essence_${element}_${Math.ceil(def.star/3)}`&&n.count===(tunedRecipes.has(r.id)?2:1)),r.id);
   assert.equal(r.derive_from,'');
  }
 });
@@ -158,4 +160,25 @@ test('新製作品の再付与・再抽選・保存後も製作倍率と素材�
  const key=Object.keys(gear.affixes).find(k=>!k.startsWith('ELEMENT:')&&k!=='ENDURE');reroll(data,g,gear,key,()=>.9);
  assert.equal(g.storage.materials.enchant_powder??0,0);assert.equal(equipmentBaseMultiplier(data,data.equipment.get(gear.id),gear),1.1);
  const storage=new MemoryStorage(),s=new GameSession({storage});s.startNew(g);s.save();assert.deepEqual(new GameSession({storage}).game.storage.gear[0],gear);
+});
+
+test('供給調整13件は旧素材IDを消さず、対応する普通敵の単一レア枠と同段階エッセンス2個に接続する',()=>{
+ const placed=new Map(data.worldRoutes.nodes.flatMap(n=>n.sections.flatMap(s=>s.pool.map(id=>[id,n]))));
+ const active=new Set(data.worldRoutes.nodes.flatMap(n=>n.sections.flatMap(s=>s.pool)));
+ assert.equal(tunedRecipes.size,13);
+ for(const id of tunedRecipes){
+  const recipe=data.recipes.find(r=>r.id===id);
+  const [rare,essence]=parseAmounts(recipe.materials), star=data.equipment.get(id).star;
+  assert.equal(rare.count,1,id);
+  assert.equal(essence.count,2,id);
+  assert.equal(data.materials.get(essence.id).essenceStage,Math.ceil(star/3),id);
+  const mat=data.materials.get(rare.id), source=data.monsters.get(mat.sourceMonster);
+  const node=placed.get(source.id);assert.ok(node&&active.has(source.id)&&source.season==='all',id);
+  assert.equal(data.rewardProfiles[source.id].rare.type,'material');
+  assert.equal(data.rewardProfiles[source.id].rare.chance,.1);
+  const e=makeEnemy(data,source.id,{dungeonId:node.id});
+  assert.ok(materialsForEnemy(data,node.id,e,()=>0).some(x=>x.id===rare.id&&x.count===1),id);
+ }
+ for(const id of ['fishman_rare','guardian_automaton_rare','sea_serpent_rare','m04_006_rare','m06_009_rare'])
+  assert.ok(data.materials.has(id),id);
 });

@@ -1,0 +1,479 @@
+{
+  "layout": "map5",
+  "all": {
+    "nodes": 45,
+    "placedEnemies": 202,
+    "bounties": 19,
+    "types": [
+      "aberration",
+      "amorphous",
+      "aquatic",
+      "beast",
+      "bird",
+      "demon",
+      "divine_beast",
+      "dragon",
+      "fairy",
+      "ghost",
+      "giant",
+      "golem",
+      "humanoid",
+      "insect",
+      "machine",
+      "plant",
+      "spirit",
+      "undead"
+    ],
+    "attacks": [
+      "blunt",
+      "dark",
+      "earth",
+      "fire",
+      "ice",
+      "light",
+      "none",
+      "pierce",
+      "slash",
+      "thunder",
+      "water",
+      "wind"
+    ],
+    "weakness": [
+      "blunt",
+      "dark",
+      "earth",
+      "fire",
+      "ice",
+      "light",
+      "pierce",
+      "slash",
+      "thunder",
+      "water",
+      "wind"
+    ],
+    "conversions": [
+      "essence_beast_dragon_1",
+      "essence_beast_dragon_2",
+      "essence_dark_1",
+      "essence_dark_2",
+      "essence_dark_3",
+      "essence_earth_1",
+      "essence_earth_2",
+      "essence_fire_1",
+      "essence_fire_2",
+      "essence_humanoid_demon_1",
+      "essence_humanoid_demon_2",
+      "essence_humanoid_demon_3",
+      "essence_ice_1",
+      "essence_ice_2",
+      "essence_life_1",
+      "essence_life_2",
+      "essence_light_1",
+      "essence_light_2",
+      "essence_light_3",
+      "essence_machine_1",
+      "essence_machine_2",
+      "essence_soul_1",
+      "essence_soul_2",
+      "essence_soul_3",
+      "essence_spirit_1",
+      "essence_spirit_2",
+      "essence_thunder_1",
+      "essence_thunder_2",
+      "essence_water_1",
+      "essence_water_2",
+      "essence_wind_1",
+      "essence_wind_2",
+      "essence_wing_bug_1",
+      "essence_wing_bug_2"
+    ],
+    "missingTypes": [],
+    "missingAttackElements": [],
+    "missingWeaknesses": [
+      "none"
+    ]
+  },
+  "byMap": {
+    "1": {
+      "nodes": 9,
+      "placedEnemies": 49,
+      "bounties": 3,
+      "types": [
+        "amorphous",
+        "aquatic",
+        "beast",
+        "bird",
+        "demon",
+        "fairy",
+        "ghost",
+        "golem",
+        "humanoid",
+        "insect",
+        "machine",
+        "plant",
+        "spirit",
+        "undead"
+      ],
+      "attacks": [
+        "dark",
+        "earth",
+        "fire",
+        "ice",
+        "light",
+        "water",
+        "wind"
+      ],
+      "weakness": [
+        "blunt",
+        "dark",
+        "earth",
+        "fire",
+        "ice",
+        "light",
+        "pierce",
+        "slash",
+        "thunder",
+        "water",
+        "wind"
+      ],
+      "conversions": [
+        "essence_beast_dragon_1",
+        "essence_beast_dragon_2",
+        "essence_dark_1",
+        "essence_dark_2",
+        "essence_earth_1",
+        "essence_fire_1",
+        "essence_humanoid_demon_1",
+        "essence_ice_1",
+        "essence_life_1",
+        "essence_light_1",
+        "essence_machine_2",
+        "essence_spirit_1",
+        "essence_thunder_1",
+        "essence_wind_1",
+        "essence_wing_bug_1",
+        "essence_wing_bug_2"
+      ],
+      "missingTypes": [
+        "giant",
+        "dragon",
+        "aberration",
+        "divine_beast"
+      ],
+      "missingAttackElements": [
+        "slash",
+        "pierce",
+        "blunt",
+        "thunder",
+        "none"
+      ],
+      "missingWeaknesses": [
+        "none"
+      ]
+    },
+    "2": {
+      "nodes": 9,
+      "placedEnemies": 41,
+      "bounties": 4,
+      "types": [
+        "amorphous",
+        "aquatic",
+        "beast",
+        "bird",
+        "demon",
+        "ghost",
+        "giant",
+        "golem",
+        "humanoid",
+        "insect",
+        "spirit",
+        "undead"
+      ],
+      "attacks": [
+        "blunt",
+        "dark",
+        "earth",
+        "fire",
+        "ice",
+        "pierce",
+        "thunder",
+        "water",
+        "wind"
+      ],
+      "weakness": [
+        "blunt",
+        "earth",
+        "fire",
+        "ice",
+        "light",
+        "pierce",
+        "slash",
+        "thunder",
+        "wind"
+      ],
+      "conversions": [
+        "essence_beast_dragon_1",
+        "essence_dark_1",
+        "essence_earth_1",
+        "essence_fire_1",
+        "essence_humanoid_demon_1",
+        "essence_ice_1",
+        "essence_life_1",
+        "essence_life_2",
+        "essence_machine_1",
+        "essence_machine_2",
+        "essence_soul_1",
+        "essence_soul_2",
+        "essence_thunder_1",
+        "essence_water_1",
+        "essence_wind_1",
+        "essence_wing_bug_1"
+      ],
+      "missingTypes": [
+        "plant",
+        "machine",
+        "fairy",
+        "dragon",
+        "aberration",
+        "divine_beast"
+      ],
+      "missingAttackElements": [
+        "slash",
+        "light",
+        "none"
+      ],
+      "missingWeaknesses": [
+        "water",
+        "dark",
+        "none"
+      ]
+    },
+    "3": {
+      "nodes": 9,
+      "placedEnemies": 42,
+      "bounties": 4,
+      "types": [
+        "aberration",
+        "amorphous",
+        "aquatic",
+        "beast",
+        "bird",
+        "fairy",
+        "ghost",
+        "golem",
+        "humanoid",
+        "insect",
+        "plant",
+        "spirit",
+        "undead"
+      ],
+      "attacks": [
+        "blunt",
+        "dark",
+        "earth",
+        "fire",
+        "ice",
+        "light",
+        "none",
+        "pierce",
+        "slash",
+        "thunder",
+        "water",
+        "wind"
+      ],
+      "weakness": [
+        "blunt",
+        "dark",
+        "earth",
+        "fire",
+        "ice",
+        "light",
+        "pierce",
+        "slash",
+        "thunder",
+        "water"
+      ],
+      "conversions": [
+        "essence_beast_dragon_2",
+        "essence_dark_2",
+        "essence_earth_2",
+        "essence_fire_2",
+        "essence_humanoid_demon_2",
+        "essence_ice_1",
+        "essence_ice_2",
+        "essence_life_1",
+        "essence_life_2",
+        "essence_light_2",
+        "essence_machine_2",
+        "essence_soul_2",
+        "essence_spirit_2",
+        "essence_thunder_2",
+        "essence_water_1",
+        "essence_water_2",
+        "essence_wind_1",
+        "essence_wind_2",
+        "essence_wing_bug_1",
+        "essence_wing_bug_2"
+      ],
+      "missingTypes": [
+        "giant",
+        "demon",
+        "machine",
+        "dragon",
+        "divine_beast"
+      ],
+      "missingAttackElements": [],
+      "missingWeaknesses": [
+        "wind",
+        "none"
+      ]
+    },
+    "4": {
+      "nodes": 9,
+      "placedEnemies": 41,
+      "bounties": 4,
+      "types": [
+        "beast",
+        "bird",
+        "demon",
+        "divine_beast",
+        "dragon",
+        "fairy",
+        "giant",
+        "golem",
+        "humanoid",
+        "insect",
+        "plant",
+        "spirit"
+      ],
+      "attacks": [
+        "blunt",
+        "dark",
+        "earth",
+        "fire",
+        "light",
+        "none",
+        "pierce",
+        "slash",
+        "thunder",
+        "wind"
+      ],
+      "weakness": [
+        "blunt",
+        "dark",
+        "earth",
+        "fire",
+        "ice",
+        "light",
+        "pierce",
+        "slash",
+        "thunder",
+        "water"
+      ],
+      "conversions": [
+        "essence_beast_dragon_2",
+        "essence_dark_2",
+        "essence_earth_2",
+        "essence_fire_2",
+        "essence_humanoid_demon_2",
+        "essence_life_2",
+        "essence_light_2",
+        "essence_machine_2",
+        "essence_soul_2",
+        "essence_spirit_2",
+        "essence_thunder_2",
+        "essence_wind_2",
+        "essence_wing_bug_2"
+      ],
+      "missingTypes": [
+        "amorphous",
+        "undead",
+        "ghost",
+        "aquatic",
+        "machine",
+        "aberration"
+      ],
+      "missingAttackElements": [
+        "ice",
+        "water"
+      ],
+      "missingWeaknesses": [
+        "wind",
+        "none"
+      ]
+    },
+    "5": {
+      "nodes": 9,
+      "placedEnemies": 42,
+      "bounties": 4,
+      "types": [
+        "aberration",
+        "amorphous",
+        "demon",
+        "ghost",
+        "golem",
+        "humanoid",
+        "machine",
+        "spirit",
+        "undead"
+      ],
+      "attacks": [
+        "blunt",
+        "dark",
+        "earth",
+        "fire",
+        "none",
+        "pierce",
+        "slash",
+        "thunder"
+      ],
+      "weakness": [
+        "blunt",
+        "earth",
+        "ice",
+        "light",
+        "pierce",
+        "slash",
+        "thunder",
+        "water",
+        "wind"
+      ],
+      "conversions": [
+        "essence_dark_2",
+        "essence_dark_3",
+        "essence_earth_2",
+        "essence_fire_2",
+        "essence_humanoid_demon_2",
+        "essence_humanoid_demon_3",
+        "essence_life_2",
+        "essence_light_3",
+        "essence_machine_2",
+        "essence_soul_2",
+        "essence_soul_3",
+        "essence_thunder_2"
+      ],
+      "missingTypes": [
+        "beast",
+        "bird",
+        "insect",
+        "plant",
+        "giant",
+        "aquatic",
+        "fairy",
+        "dragon",
+        "divine_beast"
+      ],
+      "missingAttackElements": [
+        "ice",
+        "wind",
+        "water",
+        "light"
+      ],
+      "missingWeaknesses": [
+        "fire",
+        "dark",
+        "none"
+      ]
+    }
+  }
+}
