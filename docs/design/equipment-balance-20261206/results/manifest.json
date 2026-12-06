@@ -1,0 +1,52 @@
+{
+  "baseline": "7a9e37a05f85710cf6c730fa080c4c88c7a8776e",
+  "runtimeFingerprint": "f43fce53325a518a756e9f199ce0bbab5f9c744170c4fd9da015c395e193e65b",
+  "sourceUnchanged": true,
+  "seed": 20261206,
+  "fullFactorialCases": 1774080,
+  "stagedCases": 924,
+  "dualPairs": 7560,
+  "enchantmentDraws": 33792,
+  "enchantRows": 16896,
+  "skillImpactRows": 349,
+  "stages": [
+    {
+      "lv": 1,
+      "star": 1,
+      "enh": 0
+    },
+    {
+      "lv": 10,
+      "star": 2,
+      "enh": 3
+    },
+    {
+      "lv": 25,
+      "star": 4,
+      "enh": 5
+    },
+    {
+      "lv": 50,
+      "star": 7,
+      "enh": 5
+    },
+    {
+      "lv": 75,
+      "star": 10,
+      "enh": 10
+    },
+    {
+      "lv": 99,
+      "star": 12,
+      "enh": 10
+    }
+  ],
+  "limitations": [
+    "独立式モデル。ゲームエンジン実戦ではない",
+    "DEXプロファイルは仮定",
+    "平均エンチャントは32抽選、P90は効果選別・理論最大ではない",
+    "全直交表はエンチャント無し・中装・中立敵",
+    "等額比較は同★の製作品・強化G期待値のみ。素材/AP/施設制限は別軸",
+    "歌のMAG式を保持。装備補助値は支援倍率へ入れない"
+  ]
+}

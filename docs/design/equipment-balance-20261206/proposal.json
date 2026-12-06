@@ -1,0 +1,642 @@
+{
+  "schemaVersion": 1,
+  "status": "proposal-not-runtime",
+  "baselineCommit": "7a9e37a05f85710cf6c730fa080c4c88c7a8776e",
+  "weapons": [
+    {
+      "id": "sword",
+      "name": "剣",
+      "power": 1,
+      "spd": 0,
+      "crit": 0,
+      "accuracy": 0,
+      "pierce": 0,
+      "hands": [
+        1
+      ],
+      "defaultHands": 1,
+      "dependency": {
+        "str": 0.8,
+        "dex": 0.2,
+        "mag": 0
+      },
+      "spell": 0,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": true
+    },
+    {
+      "id": "greatsword",
+      "name": "大剣",
+      "power": 1.25,
+      "spd": -0.15,
+      "crit": 0,
+      "accuracy": 0,
+      "pierce": 0,
+      "hands": [
+        2
+      ],
+      "defaultHands": 2,
+      "dependency": {
+        "str": 1,
+        "dex": 0,
+        "mag": 0
+      },
+      "spell": 0,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": false
+    },
+    {
+      "id": "katana",
+      "name": "刀",
+      "power": 0.95,
+      "spd": 0.05,
+      "crit": 0.1,
+      "accuracy": 0,
+      "pierce": 0,
+      "hands": [
+        1,
+        2
+      ],
+      "defaultHands": 1,
+      "dependency": {
+        "str": 0.5,
+        "dex": 0.5,
+        "mag": 0
+      },
+      "spell": 0,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": true
+    },
+    {
+      "id": "dagger",
+      "name": "短剣",
+      "power": 0.8,
+      "spd": 0.2,
+      "crit": 0.05,
+      "accuracy": 0,
+      "pierce": 0,
+      "hands": [
+        1
+      ],
+      "defaultHands": 1,
+      "dependency": {
+        "str": 0.2,
+        "dex": 0.8,
+        "mag": 0
+      },
+      "spell": 0,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": true
+    },
+    {
+      "id": "axe",
+      "name": "斧",
+      "power": 1.1,
+      "spd": -0.15,
+      "crit": 0,
+      "accuracy": 0,
+      "pierce": 0.15,
+      "hands": [
+        1,
+        2
+      ],
+      "defaultHands": 1,
+      "dependency": {
+        "str": 1,
+        "dex": 0,
+        "mag": 0
+      },
+      "spell": 0,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": true
+    },
+    {
+      "id": "spear",
+      "name": "槍",
+      "power": 0.95,
+      "spd": 0,
+      "crit": 0,
+      "accuracy": 0.05,
+      "pierce": 0.1,
+      "hands": [
+        1,
+        2
+      ],
+      "defaultHands": 1,
+      "dependency": {
+        "str": 0.6,
+        "dex": 0.4,
+        "mag": 0
+      },
+      "spell": 0,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": false
+    },
+    {
+      "id": "bow",
+      "name": "弓",
+      "power": 0.95,
+      "spd": 0,
+      "crit": 0.05,
+      "accuracy": 0.1,
+      "pierce": 0,
+      "hands": [
+        2
+      ],
+      "defaultHands": 2,
+      "dependency": {
+        "str": 0,
+        "dex": 1,
+        "mag": 0
+      },
+      "spell": 0,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": false
+    },
+    {
+      "id": "hammer",
+      "name": "鎚",
+      "power": 1.1,
+      "spd": -0.1,
+      "crit": 0,
+      "accuracy": 0,
+      "pierce": 0.1,
+      "hands": [
+        1,
+        2
+      ],
+      "defaultHands": 1,
+      "dependency": {
+        "str": 1,
+        "dex": 0,
+        "mag": 0
+      },
+      "spell": 0,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": true
+    },
+    {
+      "id": "fist",
+      "name": "拳",
+      "power": 0.8,
+      "spd": 0.15,
+      "crit": 0,
+      "accuracy": 0,
+      "pierce": 0,
+      "hands": [
+        2
+      ],
+      "defaultHands": 2,
+      "dependency": {
+        "str": 0.8,
+        "dex": 0.2,
+        "mag": 0
+      },
+      "spell": 0,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        0.65,
+        0.65
+      ],
+      "normalAll": 0,
+      "dual": false
+    },
+    {
+      "id": "gun",
+      "name": "銃",
+      "power": 2,
+      "spd": 0,
+      "crit": 0,
+      "accuracy": 0.05,
+      "pierce": 0,
+      "hands": [
+        1
+      ],
+      "defaultHands": 1,
+      "dependency": {
+        "str": 0,
+        "dex": 0.5,
+        "mag": 0
+      },
+      "spell": 0,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": true
+    },
+    {
+      "id": "whip",
+      "name": "鞭",
+      "power": 0.85,
+      "spd": 0.05,
+      "crit": 0,
+      "accuracy": 0,
+      "pierce": 0,
+      "hands": [
+        1
+      ],
+      "defaultHands": 1,
+      "dependency": {
+        "str": 0.2,
+        "dex": 0.8,
+        "mag": 0
+      },
+      "spell": 0,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0.5,
+      "dual": false
+    },
+    {
+      "id": "scythe",
+      "name": "鎌",
+      "power": 1.05,
+      "spd": -0.1,
+      "crit": 0.08,
+      "accuracy": 0,
+      "pierce": 0,
+      "hands": [
+        2
+      ],
+      "defaultHands": 2,
+      "dependency": {
+        "str": 0.6,
+        "dex": 0.4,
+        "mag": 0
+      },
+      "spell": 0,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": false
+    },
+    {
+      "id": "staff",
+      "name": "杖",
+      "power": 1,
+      "spd": 0,
+      "crit": 0,
+      "accuracy": 0,
+      "pierce": 0,
+      "hands": [
+        1,
+        2
+      ],
+      "defaultHands": 1,
+      "dependency": {
+        "str": 0,
+        "dex": 0,
+        "mag": 1
+      },
+      "spell": 1,
+      "resFromSpell": 0.15,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": false
+    },
+    {
+      "id": "tome",
+      "name": "魔導書",
+      "power": 1,
+      "spd": -0.1,
+      "crit": 0,
+      "accuracy": 0,
+      "pierce": 0,
+      "hands": [
+        2
+      ],
+      "defaultHands": 2,
+      "dependency": {
+        "str": 0,
+        "dex": 0,
+        "mag": 1
+      },
+      "spell": 1.15,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": false
+    },
+    {
+      "id": "instrument",
+      "name": "楽器",
+      "power": 0.85,
+      "spd": 0,
+      "crit": 0,
+      "accuracy": 0,
+      "pierce": 0,
+      "hands": [
+        1,
+        2
+      ],
+      "defaultHands": 1,
+      "dependency": {
+        "str": 0,
+        "dex": 0.3,
+        "mag": 0.7
+      },
+      "spell": 0.85,
+      "resFromSpell": 0,
+      "mpFromSpell": 0.2,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": false
+    },
+    {
+      "id": "fan",
+      "name": "扇",
+      "power": 0.85,
+      "spd": 0.15,
+      "crit": 0,
+      "accuracy": 0,
+      "pierce": 0,
+      "hands": [
+        1
+      ],
+      "defaultHands": 1,
+      "dependency": {
+        "str": 0,
+        "dex": 0.2,
+        "mag": 0.8
+      },
+      "spell": 0.9,
+      "resFromSpell": 0,
+      "mpFromSpell": 0,
+      "hits": [
+        1
+      ],
+      "normalAll": 0,
+      "dual": false
+    }
+  ],
+  "twoHand": {
+    "base": 1.6,
+    "enchant": 1.5,
+    "baseCandidates": [
+      1.2,
+      1.3,
+      1.4,
+      1.5,
+      1.6,
+      1.8
+    ],
+    "enchantCandidates": [
+      1.25,
+      1.5,
+      1.75,
+      2
+    ]
+  },
+  "dual": {
+    "second": 0.5,
+    "candidates": [
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7
+    ],
+    "sameTypeCapacity": 2,
+    "mixedCapacity": 4,
+    "masterCapacity": 2,
+    "ap": 15,
+    "masterAp": 50
+  },
+  "shield": {
+    "small": {
+      "defFactor": 0.45,
+      "spd": 0
+    },
+    "standard": {
+      "defFactor": 0.75,
+      "spd": -0.05
+    },
+    "large": {
+      "defFactor": 1.1,
+      "spd": -0.1
+    }
+  },
+  "speed": {
+    "armorRates": {
+      "heavy": -0.15,
+      "medium": 0,
+      "light": 0.05,
+      "none": 0
+    },
+    "armorDivisor": 3,
+    "equipmentFloor": 0.65,
+    "equipmentCeiling": 1.3,
+    "mainOnly": true,
+    "escapeProposal": {
+      "status": "recommended-follow-up-needed-with-percent-SPD",
+      "spdRatioCoefficient": 0.5,
+      "lukNormalizedCoefficient": 0.05,
+      "levelDifferenceCoefficient": 0.02,
+      "min": 0.1,
+      "max": 0.95
+    }
+  },
+  "profiles": {
+    "STR": {
+      "hp": 3,
+      "mp": 2,
+      "str": 4,
+      "dex": 2,
+      "mag": 1,
+      "def": 3,
+      "res": 2,
+      "spd": 2,
+      "luk": 2
+    },
+    "DEX": {
+      "hp": 2,
+      "mp": 2,
+      "str": 2,
+      "dex": 4,
+      "mag": 1,
+      "def": 2,
+      "res": 2,
+      "spd": 4,
+      "luk": 3
+    },
+    "MAG": {
+      "hp": 2,
+      "mp": 4,
+      "str": 1,
+      "dex": 2,
+      "mag": 4,
+      "def": 1,
+      "res": 3,
+      "spd": 2,
+      "luk": 2
+    },
+    "STR_DEX": {
+      "hp": 3,
+      "mp": 2,
+      "str": 3,
+      "dex": 3,
+      "mag": 1,
+      "def": 2,
+      "res": 2,
+      "spd": 3,
+      "luk": 2
+    },
+    "MAG_DEX": {
+      "hp": 2,
+      "mp": 3,
+      "str": 1,
+      "dex": 3,
+      "mag": 3,
+      "def": 2,
+      "res": 2,
+      "spd": 3,
+      "luk": 2
+    },
+    "DEF": {
+      "hp": 4,
+      "mp": 2,
+      "str": 3,
+      "dex": 1,
+      "mag": 1,
+      "def": 4,
+      "res": 3,
+      "spd": 1,
+      "luk": 2
+    },
+    "SUPPORT": {
+      "hp": 3,
+      "mp": 4,
+      "str": 1,
+      "dex": 2,
+      "mag": 4,
+      "def": 2,
+      "res": 3,
+      "spd": 3,
+      "luk": 2
+    }
+  },
+  "enchant": {
+    "numericFamilies": [
+      "HP",
+      "MP",
+      "STR",
+      "DEX",
+      "MAG",
+      "DEF",
+      "RES",
+      "SPD",
+      "LUK",
+      "CRT",
+      "EVA",
+      "FIRST_SPD",
+      "STATUS_RES",
+      "CRIT_DMG",
+      "WEAK_DMG",
+      "TYPE_BONUS",
+      "ELEM_DMG",
+      "ELEM_RES",
+      "VS_DEBUFFED",
+      "VS_STATUS",
+      "STATUS_RATE",
+      "STATUS_ON_HIT",
+      "DOT_POWER",
+      "LIFESTEAL",
+      "MP_ON_HIT",
+      "DEF_PIERCE",
+      "EXTRA_HIT",
+      "HEAL_POWER",
+      "PARTY_BUFF_POWER",
+      "MP_SAVE",
+      "PHYS_CUT",
+      "MAGIC_CUT",
+      "COUNTER",
+      "EVA_COUNTER",
+      "FIRST_HIT",
+      "NORMAL_SKILL",
+      "CRIT_MP",
+      "ATTACK_HEAL",
+      "OVERHEAL_SHIELD",
+      "EXP",
+      "DROP",
+      "FLEE",
+      "REGEN",
+      "特効"
+    ],
+    "unscaledFamilies": [
+      "ELEMENT",
+      "ENDURE",
+      "NORMAL_ALL",
+      "BOUNTY_CHANCE"
+    ],
+    "unknownPolicy": "preserve-without-amplification",
+    "intrinsicPolicy": "preserve-without-amplification",
+    "storage": "raw-values-only",
+    "evaluateAt": "equipment-resolution",
+    "effectCountChange": 0
+  },
+  "shieldAptitude": {
+    "S": 1.2,
+    "A": 1,
+    "B": 0.85,
+    "C": 0.7,
+    "D": 0.55
+  }
+}
