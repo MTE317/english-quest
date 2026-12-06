@@ -7,16 +7,13 @@ import { makeGear, offhandWeapon } from './character.js?v=enhance-10pct-1';
 import { rollSet } from './enchantment-roll.js?v=crafted-redesign-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { splitList } from './csv.js?v=skill-growth-2';
+import { gearDropCount, isStrongGearEnemy, gearDropPool, gearDropProfile, pickGearDefinition, pickWeighted, STRONG_RARITY_WEIGHTS } from './gear-drop-rules.js?v=mass-drops-1';
 
 export const LOOT_FORMULAS = Object.freeze({
   gold_per_enemy: 'run_income * income_mul * gold_share / reward_budget', // 実際の遠征経路へ一周の基準収入を分配
   gold_rand: [0.8, 1.2],
   boss_common_materials: [1, 2], // ボスはふだんの素材を1〜2個
   boss_rare_rate: 0.3,
-  // 装備の部位の割合（武器・頭体腕・マント・アクセサリー）
-  slot_share: { weapon: 0.35, armor: 0.45, cloak: 0.08, accessory: 0.12 },
-  rarity_floor_bonus: 0.08, // 階ごと（レア以上の重みを増やす）
-  rarity_rank_bonus: 0.15, // ★ごと
   stack_max: 99, // 素材は1種類で1枠、99個まで（docs/checklist.md 3章）
   item_max: 10, // 道具は種類ごとに10個まで
 });
@@ -93,11 +90,8 @@ export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0) {
 }
 
 // ---------------- 装備 ----------------
-function rollRarity(data, dungeonId, floor, rng, rareWeightMultiplier = 1) {
-  const dg = data.dungeons.get(dungeonId);
-  const bonus = 1 + LOOT_FORMULAS.rarity_floor_bonus * (floor - 1) + LOOT_FORMULAS.rarity_rank_bonus * (dg.rank - 1);
-  const table = data.rarityTable.map((r, i) => ({ ...r, i, w: r.weight * (i >= 2 ? bonus * rareWeightMultiplier : 1) }));
-  return weighted(rng, table, (r) => r.w);
+function rollRarity(data, rng, strong = false) {
+  return pickWeighted(data.rarityTable, rng, row => strong ? STRONG_RARITY_WEIGHTS[row.id] ?? 0 : row.weight);
 }
 
 /** 対象を持つ付与系統を、実際に働く効果IDへ展開する。ドロップと工房で共通。 */
@@ -137,24 +131,11 @@ export function rollAffixes(data, slot, n, star, rarityIndex, rng) {
 }
 
 /** 落ちた通常装備を1つ作る（地域の★と装備種別で選ぶ）。 */
-export function rollGearDrop(data, game, dungeonId, floor, rng, { commonOnly = false, rareWeightMultiplier = 1 } = {}) {
+export function rollGearDrop(data, game, dungeonId, floor, rng, { commonOnly = false, strong = false, pool = null } = {}) {
   const dg = data.dungeons.get(dungeonId);
-  const share = LOOT_FORMULAS.slot_share;
-  const kind = weighted(rng, Object.keys(share), (k) => share[k]);
-  const slots = kind === 'armor' ? ['head', 'body', 'arm'] : [kind];
-  const cands = [...data.equipment.values()].filter((e) => !e.unique && slots.includes(e.slot)
-    && e.source.includes('ドロップ') && e.star === dg.rank);
-  // 盾は防具枠の一部。敵ごとの装備抽選率と、それ以外の部位比率は変えない。
-  const shields = kind === 'armor' && data.shieldDropWeight > 0
-    ? [...data.equipment.values()].filter(e => e.slot === 'shield' && !e.unique
-      && e.source.includes('ドロップ') && e.star === dg.rank) : [];
-  // 既存部位のくじと同じ乱数回数にして、盾以外のロールをずらさない。
-  const pool = shields.length ? [...cands, ...shields] : cands;
-  if (!pool.length) return null;
-  const shieldWeight = !cands.length ? 1 : shields.length
-    ? cands.length * data.shieldDropWeight / (shields.length * (1 - data.shieldDropWeight)) : 0;
-  const def = weighted(rng, pool, d => d.slot === 'shield' ? shieldWeight : 1);
-  const rar = commonOnly ? { id: 'common' } : rollRarity(data, dungeonId, floor, rng, rareWeightMultiplier);
+  const def = pickGearDefinition(data, pool ?? gearDropPool(data, dg.rank), gearDropProfile(dungeonId), rng);
+  if (!def) return null;
+  const rar = commonOnly ? { id: 'common' } : rollRarity(data, rng, strong);
   const rolled = rollSet(data, def, rar.id, rng);
   return makeGear(game, def.id, { rarity: rar.id, affixes: rolled.affixes, affixOrigins: rolled.origins });
 }
@@ -204,7 +185,6 @@ export function averageEnemiesPerBattle(data, dungeonId, floor, route = null) {
  * @returns { gold, materials: [{id,count}], gear: [gear] }
  */
 export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dropBonus = 0, route = null } = {}) {
-  const dt = data.dropTables.get(dungeonId);
   let gold = 0;
   const mats = {};
   const gear = [];
@@ -220,19 +200,15 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     gold += goldForEnemy(data, dungeonId, e, rng, route);
     for (const m of materialsForEnemy(data, dungeonId, e, rng, materialBonus)) mats[m.id] = (mats[m.id] ?? 0) + m.count;
   }
-  const eliteMultiplier = data.monsterElites?.rareGearWeightMultiplier ?? 1;
-  if (Number.isFinite(dt.gearPerBattle)) {
-    // 敵1体ごとに抽選する。平均は gear_drops_per_battle 個で、敵が多い戦闘ほど複数落ちやすい。
-    // ボスは従来どおり boss_gear_drop の確率（確定）。エリートはその敵のドロップだけ上位が出やすい。
-    const chance = Math.min(1, Math.max(0, dt.gearPerBattle) / averageEnemiesPerBattle(data, dungeonId, floor, route));
-    for (const enemy of enemies) {
-      if (rng() >= (enemy.boss ? dt.bossGearDrop : chance)) continue;
-      gear.push(rollGearDrop(data, game, dungeonId, floor, rng, { rareWeightMultiplier: enemy.eliteId === 'elite' ? eliteMultiplier : 1 }));
+  const pool = gearDropPool(data, data.dungeons.get(dungeonId).rank);
+  for (const enemy of enemies) {
+    const count = gearDropCount(enemy, rng);
+    const strong = isStrongGearEnemy(enemy);
+    for (let n = 0; n < count; n++) {
+      const item = rollGearDrop(data, game, dungeonId, floor, rng, { strong, pool });
+      if (!item) throw new Error('装備ドロップ候補がありません。');
+      gear.push(item);
     }
-  } else {
-    const boss = enemies.find((e) => e.boss);
-    const rareWeightMultiplier = enemies.some(e => e.eliteId === 'elite') ? eliteMultiplier : 1;
-    if (rng() < (boss ? dt.bossGearDrop : dt.gearRate)) gear.push(rollGearDrop(data, game, dungeonId, floor, rng, { rareWeightMultiplier }));
   }
   for (const enemy of enemies.filter((e) => e.boss || e.bounty)) {
     gear.push(...rollStrongEnemyGear(data,game,enemy,rng));

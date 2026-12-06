@@ -171,7 +171,7 @@ test('MAP1〜5の盾レシピの素材は公開配置から取れ、汎用盾は
   }
   g.facilities.workshop=1;g.storage.materials={essence_life_1:3};
   for(const kind of data.shieldTypes.keys()) craft(data,g,data.equipment.get(kind+'_t1'),seededRng(101));
-  const values=[.5,.99,.1,.1],gear=rollGearDrop(data,g,'map1_grassland',1,()=>values.shift()??.1,{commonOnly:true});
+  const values=[.75,.1,.1,.1],gear=rollGearDrop(data,g,'map1_grassland',1,()=>values.shift()??.1,{commonOnly:true});
   assert.equal(data.equipment.get(gear.id).slot,'shield');
   g.storage.gear.push(gear);
   dismantle(data,g,gear);
