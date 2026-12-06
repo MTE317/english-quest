@@ -33,6 +33,15 @@ const battleScenery = {
   map2_sealed_reservoir: 'map2-sealed-reservoir',
   map2_windward_trail: 'map2-windward-trail',
   map2_forest_king_gate: 'map2-forest-king-gate',
+  map3_wave_shore: 'map3-wave-shore',
+  map3_coral_shoals: 'map3-coral-shoals',
+  map3_seabreeze_cliffs: 'map3-seabreeze-cliffs',
+  map3_surfsong_cave: 'map3-surfsong-cave',
+  map3_pearl_cove: 'map3-pearl-cove',
+  map3_drowned_quarter: 'map3-drowned-quarter',
+  map3_moontide_altar: 'map3-moontide-altar',
+  map3_ocean_palace: 'map3-ocean-palace',
+  map3_abyssal_trench: 'map3-abyssal-trench',
 };
 
 export function expeditionBattleScene(dungeonId, challenge) {
