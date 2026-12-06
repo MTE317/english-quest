@@ -18,6 +18,10 @@ const authoredBossRecipes=new Map([
  ['cr5_thorn_ward_cloak',['15','map1_castle_lord','map1_thorn_crown_shard','essence_soul_2',2]],
  ['cr2_nox_requiem_staff',['05','map2_catacombs_nox','map2_nox_candle_wick','essence_soul_1',1]],
  ['cr3_sylvan_guard_armor',['12','map2_gate_sylvan','map2_sylvan_heartwood','essence_life_1',1]],
+ ['cr_map3_coral_armguard',['20','map3_coral_shelka','map3_coral_shelka_core','essence_life_1',1]],
+ ['cr_map3_drowned_robe',['24','map3_city_neris','map3_city_neris_core','essence_soul_2',2]],
+ ['cr_map3_moon_earring',['25','map3_altar_selene','map3_altar_selene_core','essence_spirit_2',2]],
+ ['cr_map3_tide_chest',['26','map3_palace_neptos','map3_palace_neptos_core','essence_water_2',2]],
 ]);
 const earlyOriginal=early.filter(r=>!authoredBossRecipes.has(r.id));
 function type(r){return r.weapon_type || (r.armor_weight ? r.armor_weight+'_'+r.slot:r.base_equipment_id.split('_t')[0]);}
@@ -62,12 +66,16 @@ test('直接使用はレア・季節限定レア・ボス由来。既存の属�
   assert.equal(r.derive_from,'');
  }
 });
-test('新ボス製作品3件は配置先のボスが確定で素材を落とし、仕様どおりの専用素材とエッセンスを消費する',()=>{
+test('MAP1〜3の新ボス製作品7件は配置先のボスが確定で素材を落とし、仕様どおりの専用素材とエッセンスを消費する',()=>{
  for(const [recipeId,[site,monsterId,materialId,essenceId,essenceCount]] of authoredBossRecipes){
   const node=data.worldRoutes.nodes.find(n=>n.key===site);
   assert.ok(Object.values(node.fixedBattles??{}).some(fight=>fight.boss===monsterId),site);
   const enemy=makeEnemy(data,monsterId,{dungeonId:node.id,boss:true});
-  assert.ok(materialsForEnemy(data,node.id,enemy,()=>0.99999).some(d=>d.id===materialId&&d.count===2),recipeId);
+  const material=data.materials.get(materialId);
+  assert.equal(material.kind,'boss',recipeId);
+  assert.equal(material.sourceMonster,monsterId,recipeId);
+  assert.deepEqual(materialsForEnemy(data,node.id,enemy,()=>0.99999)
+    .filter(d=>d.id===materialId),[{id:materialId,count:2}],recipeId);
   const r=data.recipes.find(x=>x.id===recipeId);
   assert.deepEqual(parseAmounts(r.materials),[{id:materialId,count:3},{id:essenceId,count:essenceCount}],recipeId);
   const candidateCount=Object.keys(uniqueCandidates(data,data.equipment.get(recipeId))).length;

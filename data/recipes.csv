@@ -205,3 +205,7 @@ craft_charm_18_s12,世界樹の護符,,11,,m12_003_rare:2|essence_life_4:1,12936
 cr5_thorn_ward_cloak,呪封じの外套,,5,,map1_thorn_crown_shard:3|essence_soul_2:2,430,,cloak,,cloak_t9,ELEM_RES:dark:18|VS_STATUS:silence:15|RES:8|HP:24,荊冠の古城で得た欠片を封じ、闇・沈黙から身を守る
 cr2_nox_requiem_staff,鎮魂の杖,staff,2,,map2_nox_candle_wick:3|essence_soul_1:1,75,light,weapon,,staff_t3,HEAL_POWER:8|TYPE_BONUS:undead:12|MAG:4|MP_SAVE:4,光属性を基礎に持ち、亡者に対処する杖
 cr3_sylvan_guard_armor,樹護りの軽鎧,,3,,map2_sylvan_heartwood:3|essence_life_1:1,135,,body,light,light_body_t5,ELEM_RES:water:16|HEAL_POWER:6|RES:6|HP:20,森王の心材を織り込み、水域で継戦を助ける軽鎧
+cr_map3_coral_armguard,珊瑚の腕甲,,3,,map3_coral_shelka_core:3|essence_life_1:1,135,,arm,medium,medium_arm_t5,ELEM_RES:water:18|DEF:6|PHYS_CUT:4|HP:16,珊瑚甲の結晶を鍛えた、水辺戦闘向けの腕甲
+cr_map3_drowned_robe,深海のローブ,,4,,map3_city_neris_core:3|essence_soul_2:2,240,,body,light,light_body_t7,ELEM_RES:dark:18|RES:8|MAGIC_CUT:4|MP:15,沈都の記憶を織り込んだ、魔法戦向けの法衣
+cr_map3_moon_earring,月潮の耳飾り,,4,,map3_altar_selene_core:3|essence_spirit_2:2,240,,accessory,,charm_t7,MP:18|MP_SAVE:10|MAG:6|HEAL_POWER:5,長い遠征でのMP運用を助ける耳飾り
+cr_map3_tide_chest,潮鎧の胸当て,,4,,map3_palace_neptos_core:3|essence_water_2:2,240,,body,medium,medium_body_t7,ELEM_RES:fire:18|DEF:8|HP:26|MAGIC_CUT:4,潮をまとう鱗で熱を受け流す胸当て

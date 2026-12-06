@@ -1,6 +1,6 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=authored-rewards-1';
+import { loadGameData } from '../gamedata.js?v=map3-expansion-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { normalizeGame } from '../game-state.js?v=authored-rewards-1';
 import { currentRank, seededRng } from '../dungeon.js?v=authored-rewards-1';
@@ -18,7 +18,7 @@ import { equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
 import { storageView } from '../ui/storage-view.js?v=total-test-1';
 import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=authored-rewards-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=map2-completion-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=authored-rewards-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=map3-expansion-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';

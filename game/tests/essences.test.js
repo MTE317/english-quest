@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { realGameData, MemoryStorage } from './helpers.js';
+import { MemoryStorage } from './helpers.js';
+import { loadData } from '../../sim/balance.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { conversionPreview, convertMaterials, essenceStage, essenceWeight } from '../js/essences.js';
 import { parseMaterialNeed } from '../js/town.js';
@@ -11,7 +12,7 @@ import { rollCommon } from '../js/enchantment-roll.js';
 import { createBattle, makeEnemy, setPending, resolvePending } from '../js/battle.js';
 import { materialsForEnemy } from '../js/loot.js';
 import { GameSession } from '../js/save.js';
-const data=realGameData({world:'map2'});
+const data=loadData({worldLayout:'map3'});
 const fresh=()=>{const g=createNewGame(data,defaultPartySpecs(data));g.storage.materials={};g.gold=1e7;return g;};
 
 test('土と風はボス前の通年経路で集まり、序盤専用レシピの鍵は13地点に存在する',()=>{
@@ -22,7 +23,7 @@ test('土と風はボス前の通年経路で集まり、序盤専用レシピ�
   assert.equal(data.essences.conversions[materialId],`essence_${target}_1`);
  }
  const active=new Set(routes.nodes.flatMap(n=>[...n.pool,n.bossId]));
- for(const r of data.recipes.filter(r=>Number(r.workshop_rank)<=3&&!['cr2_nox_requiem_staff','cr3_sylvan_guard_armor'].includes(r.id)))for(const part of r.materials.split('|')){
+ for(const r of data.recipes.filter(r=>Number(r.workshop_rank)<=3&&!['cr2_nox_requiem_staff','cr3_sylvan_guard_armor','cr_map3_coral_armguard'].includes(r.id)))for(const part of r.materials.split('|')){
   const id=part.split(':')[0],m=data.materials.get(id);
   assert.ok(m,`${r.id}: ${id}`);
   if(m.kind!=='essence')assert.ok(active.has(m.sourceMonster),`${r.id}: ${id}`);
