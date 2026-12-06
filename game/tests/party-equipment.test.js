@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { el, render } from '../js/dom.js';
+import * as combat from '../js/combat-rulebook.js';
 import * as character from '../js/character.js';
 import * as growth from '../js/growth.js';
 import * as presentation from '../js/ui/skill-presentation.js';
@@ -54,10 +55,10 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
       section('function gearLabel(', 'function memberBanner('),
       section('function showMember(', 'function skillIcon('),
       section('function shieldSkillStatus(', '// ---------------- スキル装備・取り外し'),
-      section('function equipmentChanges(', '// ---------------- 動作確認用'),
+      section('const attackPreviewLabels', '// ---------------- 動作確認用'),
     ].join('\n');
     const context = vm.createContext({
-      ...character, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
+      ...character, ...combat, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
       data, session, view, window, structuredClone,
       pct: value => String(value),
       memberNavigation: index => el('nav', {}, game.party[index].name),
@@ -170,15 +171,15 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     const source=readFileSync(new URL('../js/pages/party-page.js',import.meta.url),'utf8');
     const section=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
     const context=vm.createContext({
-      ...character,...growth,...presentation,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
+      ...character, ...combat,...growth,...presentation,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
       describeSkillForUI,data,session,view,structuredClone,
       window:{scrollTo(){}},memberNavigation:()=>[],skillIcon:()=>el('span'),jobName:id=>data.jobsById.get(id)?.name,
       switchSkillTab:fn=>fn(),skillMp:()=>0,
     });
     vm.runInContext([
       section('function gearLabel(', 'function memberBanner('),
-      section('function showLoadout(', '// ---------------- スキルの習得'),
-      section('function equipmentChanges(', '// ---------------- 動作確認用'),
+      section('function showLoadout(', 'function showSkills('),
+      section('const attackPreviewLabels', '// ---------------- 動作確認用'),
     ].join('\n'),context);
     context.showLoadout(0,'passives','','gladiator_P06');
     one(view,buttonText('取り外す')).click();

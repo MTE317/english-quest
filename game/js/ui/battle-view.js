@@ -46,7 +46,7 @@ export function battleConditionLabels(data, unit) {
 }
 
 const BUFF_NAMES = {
-  str: 'STR', mag: 'MAG', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK',
+  str: 'STR', dex: 'DEX', mag: 'MAG', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK',
   atk: '攻撃力', dmg: '与ダメージ', cut: '被ダメージ軽減', pcut: '物理ダメージ軽減',
   mcut: '魔法ダメージ軽減', eva: '回避率', crt: '会心率', crit: '会心率',
   regen: 'HP継続回復', mp_regen: 'MP継続回復', immune: '状態異常無効',

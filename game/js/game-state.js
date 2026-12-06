@@ -1,3 +1,4 @@
+import { DEX_COMBAT } from './combat-rulebook.js?v=dex-foundation-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { ensureWorldJourney } from './world-journey.js?v=map2-completion-1';
 import { normalizeAp } from './ap.js?v=skill-growth-2';
@@ -183,7 +184,20 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   // 入場時の写しも返還済みにし、全滅で旧能力が復活したり二重返還されたりしないようにする。
   // 戦闘中の能力値は毎回 game.party から算出されるため、行動順や進行の記録は変えない。
   if (run?.snapshot && run.snapshot !== game) normalizeGame(data, run.snapshot, null, { expandParty: false, worldMigration: false });
-  if (!run && worldMigration) ensureWorldJourney(data, game);
+  if (!run && worldMigration) {
+    // Both a fresh town and a returned party use the town boundary. A snapshot
+    // or any active expedition keeps its original member/attack generation.
+    if (data.combatRulebook?.activeGeneration === DEX_COMBAT) {
+      game.combatRulesGeneration = DEX_COMBAT;
+      for (const m of game.party ?? []) {
+        if (m.combatRulesGeneration === DEX_COMBAT) continue;
+        m.combatRulesGeneration = DEX_COMBAT;
+        if (Number.isFinite(m.hp)) m.hp = Math.min(m.hp, maxHp(data, m));
+        if (Number.isFinite(m.mp)) m.mp = Math.min(m.mp, maxMp(data, m));
+      }
+    }
+    ensureWorldJourney(data, game);
+  }
   return game;
 }
 

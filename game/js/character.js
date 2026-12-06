@@ -1,3 +1,4 @@
+import { DEX_COMBAT, LEGACY_STATS, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=dex-foundation-1';
 import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-1';
 // パーティのキャラ：能力値・装備8枠・レベル。
 // 式は data/balance.json から読む。balance.json に式として書かれていないもの（説明の文だけのもの）は、
@@ -7,8 +8,8 @@ import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v
 import { memberMods, masteryMul, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=playtest-bag-equip-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
-export const STATS = ['hp', 'mp', 'str', 'mag', 'def', 'res', 'spd', 'luk'];
-export const STAT_LABEL = { hp: 'HP', mp: 'MP', str: 'STR', mag: 'MAG', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK' };
+export const STATS = LEGACY_STATS;
+export const STAT_LABEL = { hp: 'HP', mp: 'MP', str: 'STR', dex: 'DEX', mag: 'MAG', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK' };
 
 /** 装備の8枠（サブ装備は武器か盾） */
 export const SLOTS = ['weapon', 'offhand', 'head', 'body', 'arm', 'cloak', 'accessory1', 'accessory2'];
@@ -106,9 +107,10 @@ export function reconcileOffhand(data, game, member) {
 
 // ---------------- 能力値 ----------------
 
-function grade(data, member, stat) {
+function grade(data, member, stat, generation) {
   const job = data.jobsById.get(member.job);
-  const letter = job.grades[stat] ?? (stat === 'mp' ? job.grades.mag : undefined);
+  const grades = generation === DEX_COMBAT ? data.combatRulebook.jobGrades.get(job.id) : job.grades;
+  const letter = grades[stat] ?? (stat === 'mp' ? job.grades.mag : undefined);
   const g = data.balance.player.grade_points[letter];
   if (g == null) throw new Error(`${member.job} の ${stat} の段階「${letter}」が grade_points にない`);
   return g;
@@ -130,9 +132,13 @@ export function affixSum(member, key, data) {
 }
 
 /** レベルとジョブだけで決まる能力値（装備なし） */
-export function baseStat(data, member, stat) {
+export function baseStat(data, member, stat, generation = memberCombatGeneration(data, member)) {
   const p = data.balance.player;
-  const g = grade(data, member, stat);
+  const g = grade(data, member, stat, generation);
+  if (stat === 'dex') {
+    const { base, gradeBase, gradePerLevel } = data.combatRulebook.dexGrowth;
+    return base + gradeBase * g + (member.lv - 1) * (gradePerLevel * g);
+  }
   if (stat === 'mp') return evaluate(p.mp, { g, gMP: g, gMAG: g, Lv: member.lv });
   return evaluate(stat === 'hp' ? p.hp : p.other_stats, { g, Lv: member.lv });
 }
@@ -155,13 +161,16 @@ function persistHpFactor(data, member) {
   return Math.max(0.1, f);
 }
 
-export function maxHp(data, member) {
+export function maxHp(data, member, generation = memberCombatGeneration(data, member)) {
   const mods = memberMods(data, member);
-  return Math.max(1, Math.round((baseStat(data, member, 'hp') + affixSum(member, 'HP')) * persistHpFactor(data, member) * (1 + (member.room?.hp ?? 0) + (mods.hp ?? 0))));
+  return Math.max(1, Math.round((baseStat(data, member, 'hp', generation) + affixSum(member, 'HP')) * persistHpFactor(data, member) * (1 + (member.room?.hp ?? 0) + (mods.hp ?? 0))));
 }
-export function maxMp(data, member) {
+export function maxMp(data, member, generation = memberCombatGeneration(data, member)) {
   const mods = memberMods(data, member);
-  return Math.max(0, Math.round((baseStat(data, member, 'mp') + affixSum(member, 'MP')) * (1 + (member.room?.mp ?? 0) + (mods.mp ?? 0))));
+  const gear = member.equip?.weapon;
+  const rules = stagedWeaponBalance(data, data.equipment.get(gear?.id)?.kind, generation);
+  const bonus = rules?.mpFromSpell ? spellPower(data, member, gear, generation) * rules.mpFromSpell : 0;
+  return Math.max(0, Math.round((baseStat(data, member, 'mp', generation) + affixSum(member, 'MP') + bonus) * (1 + (member.room?.mp ?? 0) + (mods.mp ?? 0))));
 }
 
 /** 強化値による装備の値の倍率（1段階ごとの割合は balance.json の enhance_value_per_level） */
@@ -179,24 +188,42 @@ export function armorPieceValue(data, member, gear) {
 }
 
 /** 武器の攻撃力 */
-export function weaponPower(data, member, gear) {
+function twoHandBase(data, member, def, generation) {
+  return generation === DEX_COMBAT && weaponHands(data, def, member.equipmentRulesGeneration) === 2
+    ? data.combatRulebook.weaponBalance.twoHandBase : 1;
+}
+export function weaponPower(data, member, gear, generation = memberCombatGeneration(data, member)) {
   if (!gear) return 0;
   const def = gearDef(data, gear);
   if (def.slot !== 'weapon') return 0;
   const wt = data.weaponTypes.get(def.kind);
+  const rules = stagedWeaponBalance(data, def.kind, generation);
   return equipmentTier(data, def.star).weaponBase * equipmentBaseMultiplier(data, def, gear)
-    * enhanceMul(data, gear) * wt.powerMul * (aptitudeMul(data, member.job, def) ?? 0)
+    * enhanceMul(data, gear) * (rules?.power ?? wt.powerMul) * twoHandBase(data, member, def, generation) * (aptitudeMul(data, member.job, def) ?? 0)
     * masteryMul(data, member, def.kind); // 武器の熟練度
 }
 
+export function dexWeaponReference(data, member, gear, stats, { magicMultiplier = 1, hybridMagRate = 0, mods } = {}) {
+  const def = gear ? gearDef(data, gear) : null;
+  const type = def?.slot === 'weapon' ? data.weaponTypes.get(def.kind) : null;
+  mods ??= memberMods(data, member);
+  const magic = type?.attackStat === 'mag';
+  return {
+    ability: weaponAbilityContribution(data, stats, type) * (magic ? magicMultiplier : 1)
+      + (magic ? 0 : stats.mag * ((mods.mag2phys ?? 0) + hybridMagRate)),
+    power: weaponPower(data, member, gear, DEX_COMBAT) + stats.mag * (mods.mag_to_atk ?? 0),
+  };
+}
+
 /** 魔法用装備の補助値。物理武器威力や銃の倍率を魔法・回復へ転用しない。 */
-export function spellPower(data, member, gear = member.equip?.weapon) {
+export function spellPower(data, member, gear = member.equip?.weapon, generation = memberCombatGeneration(data, member)) {
   if (!gear) return 0;
   const def = gearDef(data, gear);
   const rules = data.basicJobRules?.spell_equipment ?? {};
   if (!(rules.types ?? ['staff', 'tome', 'instrument', 'fan']).includes(def.kind)) return 0;
   const base = (rules.base ?? 3) + (rules.per_level ?? 1.8) * equipmentTier(data, def.star).spellLevelBase;
-  return Math.max(0, base * equipmentBaseMultiplier(data, def, gear) * enhanceMul(data, gear)
+  const staged = stagedWeaponBalance(data, def.kind, generation);
+  return Math.max(0, base * (staged?.spell ?? 1) * twoHandBase(data, member, def, generation) * equipmentBaseMultiplier(data, def, gear) * enhanceMul(data, gear)
     * (aptitudeMul(data, member.job, def) ?? 0));
 }
 /** 鎌術だけに使う術装備補助。通常の鎌の物理威力は加算しない。 */
@@ -209,11 +236,15 @@ export function scytheSpellPower(data, member) {
 }
 
 /** 装備・ジョブ・レベルを合わせた能力値と、派生の値 */
-export function computeStats(data, member) {
+export function computeStats(data, member, generation = memberCombatGeneration(data, member)) {
   const out = {};
-  for (const s of STATS) out[s] = baseStat(data, member, s) + affixSum(member, s.toUpperCase());
-  out.hp = maxHp(data, member);
+  const stats = playerStatKeys(generation);
+  for (const s of stats) {
+    out[s] = baseStat(data, member, s, generation) + affixSum(member, s.toUpperCase(), s === 'dex' ? data : undefined);
+  }
+  out.hp = maxHp(data, member, generation);
 
+  const balance = generation === DEX_COMBAT ? data.combatRulebook.weaponBalance : null;
   let armor = 0;
   let armorSpd = 0;
   let armorEva = 0;
@@ -221,35 +252,42 @@ export function computeStats(data, member) {
     const gear = member.equip[slot];
     if (!gear) continue;
     armor += armorPieceValue(data, member, gear);
-    const w = data.armorWeights.get(gearDef(data, gear).armorWeight);
-    armorSpd += w.spdMod;
+    const weight = gearDef(data, gear).armorWeight;
+    const w = data.armorWeights.get(weight);
+    armorSpd += balance ? balance.speed.armorRates[weight] ?? 0 : w.spdMod;
     armorEva += w.evasionBonus;
   }
   const sub = member.equip.offhand;
   const subDef = sub && data.equipment.get(sub.id);
   const shield = subDef?.slot === 'shield' && canEquip(data, member, 'offhand', sub).ok
     ? data.shieldTypes?.get(subDef.kind) : null;
+  const shieldBalance = shield && balance ? balance.shields[{ small_shield: 'small', shield: 'standard', great_shield: 'large' }[subDef.kind]] : null;
   if (shield) {
     // H = 同★重装1部位、適性A・強化なし・基礎倍率1。
-    out.def += equipmentTier(data, subDef.star).armorBase * 1.6 / 3 * shield.defFactor
+    out.def += equipmentTier(data, subDef.star).armorBase * 1.6 / 3 * (shieldBalance?.defFactor ?? shield.defFactor)
       * equipmentBaseMultiplier(data, subDef, sub) * enhanceMul(data, sub) * aptitudeMul(data, member.job, subDef);
-    out.spd += shield.spd;
+    if (!balance) out.spd += shield.spd;
   }
   out.def += armor;
   out.res += armor;
   if (member.equip.cloak) out.res += (equipmentTier(data, gearDef(data, member.equip.cloak).star).armorBase * 0.3) * equipmentBaseMultiplier(data, gearDef(data, member.equip.cloak), member.equip.cloak) * enhanceMul(data, member.equip.cloak);
   const mainDef = member.equip.weapon ? gearDef(data, member.equip.weapon) : null;
   const wt = mainDef ? data.weaponTypes.get(mainDef.kind) : null;
-  out.spd += armorSpd / ARMOR_SLOTS.length + (wt?.spdMod ?? 0);
+  const stagedWeapon = stagedWeaponBalance(data, wt?.id, generation);
+  if (balance) {
+    const speed = balance.speed;
+    const equipmentRate = 1 + armorSpd / speed.armorDivisor + (stagedWeapon?.spd ?? 0) + (shieldBalance?.spd ?? 0);
+    out.spd *= Math.max(speed.equipmentFloor, Math.min(speed.equipmentCeiling, equipmentRate));
+    if (stagedWeapon?.resFromSpell) out.res += spellPower(data, member, member.equip.weapon, generation) * stagedWeapon.resFromSpell;
+  } else out.spd += armorSpd / ARMOR_SLOTS.length + (wt?.spdMod ?? 0);
 
   // パッシブ・共通ツリー・ジョブを極めたボーナス（%）
   const mods = memberMods(data, member);
-  for (const s of ['str', 'mag', 'def', 'res', 'spd', 'luk']) out[s] *= 1 + (mods[s] ?? 0);
-  for (const s of STATS) if (s !== 'hp') out[s] = Math.round(out[s]);
-  out.mp = maxMp(data, member);
-  out.attack = Math.round(weaponPower(data, member, member.equip.weapon));
-  out.offhandAttack = Math.round(weaponPower(data, member, offhandWeapon(data, member)));
-  const env = { LUK: out.luk, SPD: out.spd, Lv: member.lv, crit_bonus: wt?.critBonus ?? 0, armor_evasion: armorEva / ARMOR_SLOTS.length };
+  for (const s of stats) if (s !== 'hp' && s !== 'mp') out[s] = Math.round(out[s] * (1 + (mods[s] ?? 0)));
+  out.mp = maxMp(data, member, generation);
+  out.attack = Math.round(weaponPower(data, member, member.equip.weapon, generation));
+  out.offhandAttack = Math.round(weaponPower(data, member, offhandWeapon(data, member), generation));
+  const env = { LUK: out.luk, SPD: out.spd, Lv: member.lv, crit_bonus: balance ? 0 : wt?.critBonus ?? 0, armor_evasion: armorEva / ARMOR_SLOTS.length };
   // 装備の効果（CRT・EVA・STATUS_RES は % の値）
   out.crit = evaluate(formula(data, 'crit'), env) + affixSum(member, 'CRT') / 100 + (mods.crt ?? 0);
   out.evasion = evaluate(formula(data, 'evasion'), env) + affixSum(member, 'EVA') / 100 + (mods.eva ?? 0);
@@ -337,7 +375,60 @@ function recommendationProfile(data, member, skills) {
     tank: /護衛|防御|かばう/.test(job.role ?? '') };
 }
 
-function recommendationScore(data, member, profile) {
+/**
+ * Shared baseline for comparison. The UI labels these as reference values, not
+ * predicted damage against a given target. Target effects/crit RNG are excluded.
+ */
+export function equipmentAttackPreview(data, member, stats = computeStats(data, member)) {
+  if (memberCombatGeneration(data, member) !== DEX_COMBAT) return {};
+  const weapon = member.equip.weapon;
+  const gearType = weapon && data.weaponTypes.get(gearDef(data, weapon).kind);
+  const mods = memberMods(data, member);
+  const ref = (gear, hybridMagRate = 0) => {
+    const row = dexWeaponReference(data, member, gear, stats, { hybridMagRate, mods });
+    return row.ability + row.power;
+  };
+  const weaponBase = ref(weapon);
+  const sub = offhandWeapon(data, member);
+  const staged = stagedWeaponBalance(data, gearType?.id, DEX_COMBAT);
+  const normalHits = gearType?.id === 'fist' && mods.fist ? mods.fist * 2
+    : (staged?.hits ?? [1]).reduce((sum, hit) => sum + hit, 0);
+  const normal = weaponBase * normalHits * (mods.normal_damage == null ? 1 : 1 + mods.normal_damage);
+  const subNormal = sub ? ref(sub) * data.combatRulebook.weaponBalance.secondHand : 0;
+  const spell = stats.mag + spellPower(data, member);
+  const heal = spell * (gearType?.traits?.heal_mul ?? 1) * (1 + (mods.healp ?? 0) + affixSum(member, 'HEAL_POWER') / 100);
+  return { normal, subNormal, weaponBase, spell, heal, ref };
+}
+
+function stagedRecommendationOffense(data, member, stats, skills) {
+  const preview = equipmentAttackPreview(data, member, stats);
+  const attacks = [];
+  const heals = [];
+  for (const skill of skills) {
+    if (skillWeaponBlock(data, member, skill)) continue;
+    const effect = skill.effect ?? {};
+    const rules = effect.rules ?? {};
+    if (skill.kind === 'heal' && !rules.heal_frac && !rules.ticket_heal && !effect.revive_all)
+      heals.push(preview.heal * (effect.m ?? 1));
+    if (skill.kind !== 'attack') continue;
+    const base = effect.base ?? 'weapon';
+    let reference;
+    if (base === 'def') reference = stats.def;
+    else if (rules.no_weapon_power || ['str', 'dex', 'spd', 'luk'].includes(base))
+      reference = stats[base] ?? stats.str;
+    else if (base === 'weapon') reference = preview.ref(rules.hybrid_mag_rate ?? 0);
+    else if (base === 'mag') reference = preview.spell + (rules.scythe_spell ? scytheSpellPower(data, member) : 0);
+    else if (base === 'phys') reference = (effect.beststat ? Math.max(stats.str, stats.mag) : stats.str) + stats.attack * 0.8;
+    else continue;
+    attacks.push(reference * (effect.m ?? 1) * (effect.hits ?? [1]).reduce((sum, hit) => sum + hit, 0));
+  }
+  // Use the best equipped choice in each role without rewarding duplicate skills.
+  const representatives = [attacks, heals].filter(role => role.length).map(role => Math.max(...role));
+  const normal = preview.normal + preview.subNormal;
+  return representatives.length ? (normal + representatives.reduce((a, b) => a + b, 0) / representatives.length) / 2 : normal;
+}
+
+function recommendationScore(data, member, profile, skills) {
   const st = computeStats(data, member);
   const wt = member.equip.weapon && data.weaponTypes.get(gearDef(data, member.equip.weapon).kind);
   const traits = wt?.traits ?? {};
@@ -354,7 +445,9 @@ function recommendationScore(data, member, profile) {
   const spell = spellPower(data, member) + (profile.scythe ? scytheSpellPower(data, member) : 0);
   const magical = (st.mag * (traits.mag_mul ?? 1) + spell)
     * (profile.healing ? (traits.heal_mul ?? 1) * (1 + rate('HEAL_POWER')) : 1);
-  const offense = (1 - profile.magic) * (physical + offhand) + profile.magic * magical;
+  const offense = memberCombatGeneration(data, member) === DEX_COMBAT
+    ? stagedRecommendationOffense(data, member, st, skills)
+    : (1 - profile.magic) * (physical + offhand) + profile.magic * magical;
   // HPとMPは他の能力より桁が大きいため重みを下げる。適性・熟練・追加効果は実能力へ反映済み。
   return offense + (st.def + st.res + st.hp / 8) * (profile.tank ? 0.65 : 0.3)
     + st.mp * (profile.magic ? 0.12 : 0.04) + st.spd * 0.5 + st.luk * 0.1
@@ -374,7 +467,7 @@ function otherEffectTotal(data, member) {
   for (const gear of Object.values(member.equip ?? {})) {
     if (!gear) continue;
     for (const [key, value] of Object.entries(gearEffects(gear, data.equipment.get(gear.id)))) {
-      if (!SCORED_EFFECTS.has(key.split(':')[0]) && Number.isFinite(value)) total += key.startsWith('ELEM_RES:') ? value : Math.max(0, value);
+      if (!(key === 'DEX' && memberCombatGeneration(data, member) === DEX_COMBAT) && !SCORED_EFFECTS.has(key.split(':')[0]) && Number.isFinite(value)) total += key.startsWith('ELEM_RES:') ? value : Math.max(0, value);
     }
   }
   return total;
@@ -399,7 +492,7 @@ export function equipRecommended(data, game, member) {
   const profile = recommendationProfile(data, member, skills);
   let best = { ...original };
   probe.equip = best;
-  let score = recommendationScore(data, probe, profile) + shieldRecommendationBonus(data, probe, skills);
+  let score = recommendationScore(data, probe, profile, skills) + shieldRecommendationBonus(data, probe, skills);
   const consider = equip => {
     const used = new Set();
     probe.equip = equip;
@@ -411,7 +504,7 @@ export function equipRecommended(data, game, member) {
       used.add(gear.uid);
     }
     if (protectedSkills.some(skill => skillWeaponBlock(data, probe, skill))) return;
-    const next = recommendationScore(data, probe, profile) + shieldRecommendationBonus(data, probe, skills);
+    const next = recommendationScore(data, probe, profile, skills) + shieldRecommendationBonus(data, probe, skills);
     // 同点では変更しない。再実行でも同じ装備に落ち着く。
     if (next > score + 1e-8) { score = next; best = { ...equip }; }
   };
@@ -466,6 +559,7 @@ export function starterGearIds(data, jobId) {
 export function createMember(data, game, spec, index) {
   if (!data.jobsById.has(spec.job)) throw new Error(`ジョブ ${spec.job} がない`);
   const member = {
+    ...(data.combatRulebook?.activeGeneration === DEX_COMBAT ? { combatRulesGeneration: DEX_COMBAT } : {}),
     id: `m${index + 1}`, name: spec.name, icon: spec.icon, job: spec.job,
     lv: 1, xp: 0, hp: 0, mp: 0, ap: data.basicJobRules?.starting_ap ?? 30, apVersion: 1, skillAcquisitionVersion: 1, visitedJobs: [spec.job], persist: [], learned: [], common: [], mastery: {}, loadout: null,
     equip: Object.fromEntries(SLOTS.map((s) => [s, null])),

@@ -1,0 +1,1074 @@
+{
+  "_note": "#281 v2. 公開は0。装備・技能・保存の統合検証まで1を有効にしない。",
+  "activeGeneration": 0,
+  "dexGrowth": {
+    "base": 8,
+    "gradeBase": 6,
+    "gradePerLevel": 1.6
+  },
+  "jobGrades": [
+    {
+      "id": "warrior",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "B",
+        "res": "D",
+        "spd": "B",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "knight",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "C",
+        "dex": "C",
+        "mag": "D",
+        "def": "A",
+        "res": "B",
+        "spd": "D",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "monk",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "C",
+        "res": "D",
+        "spd": "B",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "thief",
+      "grades": {
+        "hp": "C",
+        "mp": "C",
+        "str": "C",
+        "dex": "B",
+        "mag": "D",
+        "def": "C",
+        "res": "D",
+        "spd": "A",
+        "luk": "A"
+      }
+    },
+    {
+      "id": "hunter",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "B",
+        "dex": "A",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "C",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "black_mage",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "D",
+        "res": "A",
+        "spd": "B",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "white_mage",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "C",
+        "res": "A",
+        "spd": "C",
+        "luk": "B"
+      }
+    },
+    {
+      "id": "bard",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "B",
+        "mag": "B",
+        "def": "D",
+        "res": "B",
+        "spd": "A",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "paladin",
+      "grades": {
+        "hp": "A",
+        "mp": "B",
+        "str": "B",
+        "dex": "C",
+        "mag": "C",
+        "def": "A",
+        "res": "A",
+        "spd": "D",
+        "luk": "D"
+      }
+    },
+    {
+      "id": "dark_knight",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "C",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "D",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "berserker",
+      "grades": {
+        "hp": "A",
+        "mp": "D",
+        "str": "A",
+        "dex": "D",
+        "mag": "D",
+        "def": "C",
+        "res": "D",
+        "spd": "B",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "samurai",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "A",
+        "dex": "A",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "C",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "gladiator",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "A",
+        "res": "C",
+        "spd": "C",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "warrior_monk",
+      "grades": {
+        "hp": "B",
+        "mp": "B",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "B",
+        "res": "A",
+        "spd": "C",
+        "luk": "D"
+      }
+    },
+    {
+      "id": "ascetic",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "C",
+        "res": "A",
+        "spd": "B",
+        "luk": "D"
+      }
+    },
+    {
+      "id": "executioner",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "B",
+        "res": "D",
+        "spd": "D",
+        "luk": "A"
+      }
+    },
+    {
+      "id": "ninja",
+      "grades": {
+        "hp": "C",
+        "mp": "B",
+        "str": "B",
+        "dex": "B",
+        "mag": "B",
+        "def": "D",
+        "res": "C",
+        "spd": "A",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "assassin",
+      "grades": {
+        "hp": "C",
+        "mp": "C",
+        "str": "B",
+        "dex": "A",
+        "mag": "D",
+        "def": "D",
+        "res": "C",
+        "spd": "A",
+        "luk": "B"
+      }
+    },
+    {
+      "id": "bounty_hunter",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "C",
+        "dex": "A",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "B",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "dragoon",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "B",
+        "luk": "D"
+      }
+    },
+    {
+      "id": "gunner",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "D",
+        "dex": "B",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "A",
+        "luk": "A"
+      }
+    },
+    {
+      "id": "pirate",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "C",
+        "mag": "D",
+        "def": "B",
+        "res": "D",
+        "spd": "B",
+        "luk": "B"
+      }
+    },
+    {
+      "id": "spellblade",
+      "grades": {
+        "hp": "B",
+        "mp": "B",
+        "str": "A",
+        "dex": "B",
+        "mag": "B",
+        "def": "C",
+        "res": "C",
+        "spd": "B",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "elementalist",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "C",
+        "res": "A",
+        "spd": "B",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "witch",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "C",
+        "mag": "A",
+        "def": "D",
+        "res": "B",
+        "spd": "B",
+        "luk": "B"
+      }
+    },
+    {
+      "id": "hexer",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "C",
+        "mag": "A",
+        "def": "D",
+        "res": "A",
+        "spd": "C",
+        "luk": "B"
+      }
+    },
+    {
+      "id": "necromancer",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "D",
+        "res": "A",
+        "spd": "C",
+        "luk": "B"
+      }
+    },
+    {
+      "id": "onmyoji",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "C",
+        "mag": "A",
+        "def": "C",
+        "res": "A",
+        "spd": "C",
+        "luk": "B"
+      }
+    },
+    {
+      "id": "shrine_maiden",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "B",
+        "mag": "B",
+        "def": "C",
+        "res": "A",
+        "spd": "B",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "summoner",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "D",
+        "res": "A",
+        "spd": "C",
+        "luk": "B"
+      }
+    },
+    {
+      "id": "druid",
+      "grades": {
+        "hp": "B",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "C",
+        "res": "A",
+        "spd": "C",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "astrologer",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "C",
+        "mag": "A",
+        "def": "D",
+        "res": "A",
+        "spd": "B",
+        "luk": "B"
+      }
+    },
+    {
+      "id": "beastmaster",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "A",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "B",
+        "luk": "D"
+      }
+    },
+    {
+      "id": "puppeteer",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "B",
+        "mag": "A",
+        "def": "A",
+        "res": "C",
+        "spd": "D",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "dancer",
+      "grades": {
+        "hp": "C",
+        "mp": "B",
+        "str": "D",
+        "dex": "B",
+        "mag": "B",
+        "def": "D",
+        "res": "B",
+        "spd": "A",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "strategist",
+      "grades": {
+        "hp": "B",
+        "mp": "B",
+        "str": "C",
+        "dex": "B",
+        "mag": "C",
+        "def": "B",
+        "res": "B",
+        "spd": "A",
+        "luk": "D"
+      }
+    },
+    {
+      "id": "jester",
+      "grades": {
+        "hp": "C",
+        "mp": "B",
+        "str": "D",
+        "dex": "B",
+        "mag": "B",
+        "def": "D",
+        "res": "C",
+        "spd": "A",
+        "luk": "A"
+      }
+    },
+    {
+      "id": "gambler",
+      "grades": {
+        "hp": "C",
+        "mp": "C",
+        "str": "D",
+        "dex": "B",
+        "mag": "C",
+        "def": "C",
+        "res": "C",
+        "spd": "A",
+        "luk": "A"
+      }
+    },
+    {
+      "id": "apothecary",
+      "grades": {
+        "hp": "B",
+        "mp": "B",
+        "str": "D",
+        "dex": "C",
+        "mag": "C",
+        "def": "B",
+        "res": "B",
+        "spd": "A",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "alchemist",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "C",
+        "mag": "A",
+        "def": "C",
+        "res": "B",
+        "spd": "B",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "machinist",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "C",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "merchant",
+      "grades": {
+        "hp": "B",
+        "mp": "B",
+        "str": "D",
+        "dex": "C",
+        "mag": "C",
+        "def": "B",
+        "res": "B",
+        "spd": "B",
+        "luk": "A"
+      }
+    },
+    {
+      "id": "cook",
+      "grades": {
+        "hp": "A",
+        "mp": "A",
+        "str": "C",
+        "dex": "C",
+        "mag": "C",
+        "def": "B",
+        "res": "B",
+        "spd": "D",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "archaeologist",
+      "grades": {
+        "hp": "B",
+        "mp": "B",
+        "str": "D",
+        "dex": "C",
+        "mag": "A",
+        "def": "C",
+        "res": "B",
+        "spd": "C",
+        "luk": "B"
+      }
+    },
+    {
+      "id": "hero",
+      "grades": {
+        "hp": "A",
+        "mp": "B",
+        "str": "A",
+        "dex": "B",
+        "mag": "B",
+        "def": "B",
+        "res": "B",
+        "spd": "C",
+        "luk": "D"
+      }
+    },
+    {
+      "id": "demon_lord",
+      "grades": {
+        "hp": "A",
+        "mp": "A",
+        "str": "B",
+        "dex": "C",
+        "mag": "A",
+        "def": "C",
+        "res": "B",
+        "spd": "D",
+        "luk": "D"
+      }
+    },
+    {
+      "id": "sword_saint",
+      "grades": {
+        "hp": "B",
+        "mp": "D",
+        "str": "A",
+        "dex": "A",
+        "mag": "D",
+        "def": "C",
+        "res": "C",
+        "spd": "A",
+        "luk": "B"
+      }
+    },
+    {
+      "id": "sage",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "C",
+        "res": "A",
+        "spd": "C",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "saint",
+      "grades": {
+        "hp": "B",
+        "mp": "A",
+        "str": "D",
+        "dex": "C",
+        "mag": "A",
+        "def": "C",
+        "res": "A",
+        "spd": "C",
+        "luk": "C"
+      }
+    },
+    {
+      "id": "overlord",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "C",
+        "mag": "D",
+        "def": "A",
+        "res": "B",
+        "spd": "C",
+        "luk": "C"
+      }
+    }
+  ],
+  "weaponWeights": {
+    "sword": {
+      "str": 0.8,
+      "dex": 0.2,
+      "mag": 0
+    },
+    "greatsword": {
+      "str": 1,
+      "dex": 0,
+      "mag": 0
+    },
+    "katana": {
+      "str": 0.5,
+      "dex": 0.5,
+      "mag": 0
+    },
+    "dagger": {
+      "str": 0.2,
+      "dex": 0.8,
+      "mag": 0
+    },
+    "axe": {
+      "str": 1,
+      "dex": 0,
+      "mag": 0
+    },
+    "spear": {
+      "str": 0.6,
+      "dex": 0.4,
+      "mag": 0
+    },
+    "bow": {
+      "str": 0,
+      "dex": 1,
+      "mag": 0
+    },
+    "hammer": {
+      "str": 1,
+      "dex": 0,
+      "mag": 0
+    },
+    "fist": {
+      "str": 0.8,
+      "dex": 0.2,
+      "mag": 0
+    },
+    "gun": {
+      "str": 0,
+      "dex": 0.5,
+      "mag": 0
+    },
+    "whip": {
+      "str": 0.2,
+      "dex": 0.8,
+      "mag": 0
+    },
+    "scythe": {
+      "str": 0.6,
+      "dex": 0.4,
+      "mag": 0
+    },
+    "staff": {
+      "str": 0,
+      "dex": 0,
+      "mag": 1
+    },
+    "tome": {
+      "str": 0,
+      "dex": 0,
+      "mag": 1
+    },
+    "instrument": {
+      "str": 0,
+      "dex": 0.3,
+      "mag": 0.7
+    },
+    "fan": {
+      "str": 0,
+      "dex": 0.2,
+      "mag": 0.8
+    }
+  },
+  "weaponBalance": {
+    "types": [
+      {
+        "id": "sword",
+        "power": 1,
+        "spell": 0,
+        "spd": 0,
+        "crit": 0,
+        "accuracy": 0,
+        "pierce": 0,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "greatsword",
+        "power": 1.25,
+        "spell": 0,
+        "spd": -0.15,
+        "crit": 0,
+        "accuracy": 0,
+        "pierce": 0,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "katana",
+        "power": 0.95,
+        "spell": 0,
+        "spd": 0.05,
+        "crit": 0.1,
+        "accuracy": 0,
+        "pierce": 0,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "dagger",
+        "power": 0.8,
+        "spell": 0,
+        "spd": 0.2,
+        "crit": 0.05,
+        "accuracy": 0,
+        "pierce": 0,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "axe",
+        "power": 1.1,
+        "spell": 0,
+        "spd": -0.15,
+        "crit": 0,
+        "accuracy": 0,
+        "pierce": 0.15,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "spear",
+        "power": 0.95,
+        "spell": 0,
+        "spd": 0,
+        "crit": 0,
+        "accuracy": 0.05,
+        "pierce": 0.1,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "bow",
+        "power": 0.95,
+        "spell": 0,
+        "spd": 0,
+        "crit": 0.05,
+        "accuracy": 0.1,
+        "pierce": 0,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "hammer",
+        "power": 1.1,
+        "spell": 0,
+        "spd": -0.1,
+        "crit": 0,
+        "accuracy": 0,
+        "pierce": 0.1,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "fist",
+        "power": 0.8,
+        "spell": 0,
+        "spd": 0.15,
+        "crit": 0,
+        "accuracy": 0,
+        "pierce": 0,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          0.65,
+          0.65
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "gun",
+        "power": 2,
+        "spell": 0,
+        "spd": 0,
+        "crit": 0,
+        "accuracy": 0.05,
+        "pierce": 0,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "whip",
+        "power": 0.85,
+        "spell": 0,
+        "spd": 0.05,
+        "crit": 0,
+        "accuracy": 0,
+        "pierce": 0,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0.5
+      },
+      {
+        "id": "scythe",
+        "power": 1.05,
+        "spell": 0,
+        "spd": -0.1,
+        "crit": 0.08,
+        "accuracy": 0,
+        "pierce": 0,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "staff",
+        "power": 1,
+        "spell": 1,
+        "spd": 0,
+        "crit": 0,
+        "accuracy": 0,
+        "pierce": 0,
+        "resFromSpell": 0.15,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "tome",
+        "power": 1,
+        "spell": 1.15,
+        "spd": -0.1,
+        "crit": 0,
+        "accuracy": 0,
+        "pierce": 0,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "instrument",
+        "power": 0.85,
+        "spell": 0.85,
+        "spd": 0,
+        "crit": 0,
+        "accuracy": 0,
+        "pierce": 0,
+        "resFromSpell": 0,
+        "mpFromSpell": 0.2,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      },
+      {
+        "id": "fan",
+        "power": 0.85,
+        "spell": 0.9,
+        "spd": 0.15,
+        "crit": 0,
+        "accuracy": 0,
+        "pierce": 0,
+        "resFromSpell": 0,
+        "mpFromSpell": 0,
+        "hits": [
+          1
+        ],
+        "normalAll": 0
+      }
+    ],
+    "twoHandBase": 1.6,
+    "secondHand": 0.5,
+    "shields": {
+      "small": {
+        "defFactor": 0.45,
+        "spd": 0
+      },
+      "standard": {
+        "defFactor": 0.75,
+        "spd": -0.05
+      },
+      "large": {
+        "defFactor": 1.1,
+        "spd": -0.1
+      }
+    },
+    "speed": {
+      "armorRates": {
+        "heavy": -0.15,
+        "medium": 0,
+        "light": 0.05,
+        "none": 0
+      },
+      "armorDivisor": 3,
+      "equipmentFloor": 0.65,
+      "equipmentCeiling": 1.3,
+      "mainOnly": true,
+      "escapeProposal": {
+        "status": "recommended-follow-up-needed-with-percent-SPD",
+        "spdRatioCoefficient": 0.5,
+        "lukNormalizedCoefficient": 0.05,
+        "levelDifferenceCoefficient": 0.02,
+        "min": 0.1,
+        "max": 0.95
+      }
+    }
+  }
+}
