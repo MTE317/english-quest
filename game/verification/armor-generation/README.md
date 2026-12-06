@@ -27,3 +27,11 @@ for armor in 0 1; do
     EQ_ACCURACIES=.70,.85,.95 node game/verification/world-progression-v2/measure.mjs /tmp/armor-$armor.json
 done
 ```
+
+公開候補72件を実際の工房レシピから選び、現在の遠征経路・敵報酬・エッセンス変換で供給を照合：
+
+```sh
+node game/verification/armor-generation/verify-sources.mjs
+```
+
+MAP1〜5に72/72件の全素材取得経路がある。18件は季節または任意地点・賞金首に依存する素材を1種類以上含む。★6は9件、★7は10件。到達できることと、全員に配る量を短時間で集められることは別。

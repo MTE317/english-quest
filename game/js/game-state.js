@@ -100,7 +100,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     if (armorDefinitionActive(data)) game.armorRulesGeneration = ARMOR_DEFINITION_V1;
     else if (game.armorRulesGeneration === ARMOR_DEFINITION_V1) delete game.armorRulesGeneration;
   }
-  const hasArmorV1 = (game.storage?.gear ?? []).some(g => g.armorRulesGeneration === ARMOR_DEFINITION_V1) ||
+  const hasArmorV1 = (game.storage?.gear ?? []).some(g => g?.armorRulesGeneration === ARMOR_DEFINITION_V1) ||
     (game.party ?? []).some(m => Object.values(m.equip ?? {}).some(g => g?.armorRulesGeneration === ARMOR_DEFINITION_V1));
   if (hasArmorV1 || game.armorRulesGeneration === ARMOR_DEFINITION_V1 || run?.armorRulesGeneration === ARMOR_DEFINITION_V1)
     registerArmorAdditions(data);
