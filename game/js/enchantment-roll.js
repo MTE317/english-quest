@@ -1,3 +1,4 @@
+import { roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=crafted-redesign-1';
 
 const round = value => Math.round(value * 10) / 10;
@@ -12,7 +13,12 @@ export const rarityRange = (data, rarity) => {
   const base = data.rarityTable.find(row => row.id === rarity)?.effects ?? 0;
   return [base, base + 2];
 };
-export const enchantCost = (data, def) => Number(data.economy.get(def.star)?.craft_gold ?? 0) * 2;
+export function enchantCost(data, def, mode = 'full') {
+  const rule = data.balance?.equipment_economy?.enchant?.[mode];
+  const economy = data.economy.get(def.star);
+  return rule ? roundEquipmentGold(Number(economy?.run_income) * rule.goldIncomeRatio)
+    : Number(economy?.craft_gold ?? 0) * 2;
+}
 export const facilityValueMul = (data, game) => Number(data.enchantGrades.find(row =>
   Number(row.workshop_rank) === Number(game.facilities?.workshop ?? 1))?.value_mul ?? 0.7);
 

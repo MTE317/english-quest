@@ -4,11 +4,11 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { makeGear } from '../character.js?v=enhance-10pct-1';
 import { equipmentDetails } from './town-shops.js?v=bulk-sell-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, canCraft, canBrew, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=comprehensive-audit-1';
+import { craft, brew, craftAccess, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=comprehensive-audit-1';
 import { borrow, repayLoan, loanLimit } from '../town.js?v=comprehensive-audit-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
-import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST } from '../workshop-materials.js?v=total-test-1';
+import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
 import { uniqueCandidates, numericEffect, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=crafted-redesign-1';
 import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
@@ -231,28 +231,31 @@ export function workshopView(data, g, act, rng, selection) {
     const definition = data.equipment.get(item.id);
     const icon = equipmentIcon(definition);
     const affinity = describeIntrinsicEffects(data, definition);
+    const salvage = inStorage ? bulkDismantleText(bulkDismantleYield(data, [item])) : null;
     const stats = Object.entries(item.affixes ?? {});
-    const price = enchantCost(data, definition);
-    const affordable = g.gold >= price && (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) >= ENCHANT_POWDER_COST;
+    const price = enchantCost(data, definition, 'value');
+    const powder = enchantPowderCost(data, 'value');
+    const affordable = g.gold >= price && (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) >= powder;
+    const upgrade = enhanceQuote(data, g, item);
     return [
       icon ? el('p', { class: 'gear-with-icon' },
         icon, el('span', {}, `${definition.name}${item.enh > 0 ? ` +${item.enh}` : ''}`)) : null,
       affinity ? el('p', { class: 'small' }, `固定相性：${affinity}`) : null,
       el('p', { class: 'small' }, `エンチャント ${stats.length}個：${stats.length ? stats.map(([key, value]) =>
         `${item.affixOrigins?.[key] === 'unique' ? '固有' : '共通'} ${describeEffect(data, key, value)}`).join('、') : 'なし'}`),
-      item.enh < 10 ? el('p', { class: 'small muted' }, (() => {
-        const stone = stoneRequirement(data, item.enh);
-        return `+${item.enh + 1}：${stone.name} ${availableStones(g, stone)}/${stone.count}個分（石${g.storage.materials[stone.id] ?? 0}個・欠片${g.storage.materials[stoneFragmentId(STONE_STAGES.findIndex(row => row.id === stone.id) + 1)] ?? 0}個、欠片3個＝石1個）`;
+      upgrade ? el('p', { class: 'small muted' }, (() => {
+        const stone = upgrade.stone;
+        return `+${item.enh + 1}：${upgrade.price} G・成功率${Math.round(upgrade.odds * 100)}% ／ ${stone.name} ${availableStones(g, stone)}/${stone.count}個分（石${g.storage.materials[stone.id] ?? 0}個・欠片${g.storage.materials[stoneFragmentId(STONE_STAGES.findIndex(row => row.id === stone.id) + 1)] ?? 0}個、欠片3個＝石1個）`;
       })()) : el('p', { class: 'small muted' }, '強化上限 +10'),
       btn('強化する', () => act((game) => enhance(data, game, item, rng())),
-        !stoneRequirement(data, item.enh) || availableStones(g, stoneRequirement(data, item.enh)) < stoneRequirement(data, item.enh).count),
-      inStorage ? btn(`分解する（${dismantleFragment(data, item).name}の欠片1個・粉${dismantlePowder(item)}個）`, () => {
-        if (confirm(`${definition.name}を分解しますか？ ${dismantleFragment(data, item).name}の欠片1個${dismantlePowder(item) ? `・エンチャント粉${dismantlePowder(item)}個` : ''}を得ます。`))
+        !upgrade?.unlocked || g.gold < upgrade.price || availableStones(g, upgrade.stone) < upgrade.stone.count),
+      inStorage ? btn(`分解する（${salvage}）`, () => {
+        if (confirm(`${definition.name}を分解しますか？ ${salvage}を得ます。`))
           act((game) => dismantle(data, game, item));
       }) : el('p', { class: 'small muted' }, '装備中のアイテムは分解できません。分解する場合は装備を外してください。'),
       enchantForm(item, definition),
       stats.some(([key]) => numericEffect(key)) ? panel('② 数値だけ再抽選',
-        el('p', { class: 'small muted' }, `選んだ効果の種類は変わりません。${price} G・粉${ENCHANT_POWDER_COST}個。数値が下がることもあります。`),
+        el('p', { class: 'small muted' }, `選んだ効果の種類は変わりません。${price} G・粉${powder}個。数値が下がることもあります。`),
         stats.filter(([key]) => numericEffect(key)).map(([key, value]) =>
           btn(`${describeEffect(data, key, value)} の数値を引き直す`,
             () => act(game => reroll(data, game, item, key, rng())), !affordable))) : null,
@@ -265,12 +268,13 @@ export function workshopView(data, g, act, rng, selection) {
     const materialSelect = el('select', { class: 'select' },
       option('追加しない（全候補から抽選）', ''), mats.map((m) => option(`${m.name}（所持${g.storage.materials[m.id]}個）`, m.id)));
     const price = enchantCost(data, def);
+    const powder = enchantPowderCost(data);
     const preview = el('p', { class: 'small muted' });
     const showPreview = () => {
       const material = data.materials.get(materialSelect.value);
       const preferred = material ? enchantFamilies(data, def, material) : [];
       render(preview,
-        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${ENCHANT_POWDER_COST}個。工房ランク${g.facilities.workshop ?? 1}（数値倍率${facilityValueMul(data, g)}倍）。現在の効果はすべて消え、個数も引き直します。`,
+        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。工房ランク${g.facilities.workshop ?? 1}（数値倍率${facilityValueMul(data, g)}倍）。現在の効果はすべて消え、個数も引き直します。`,
         material ? el('span', {}, ` ${material.name}で出やすい効果：${preferred.slice(0, 5)
           .map((id) => effectLabel(data, id)).join('、')}${preferred.length > 5 ? ` ほか${preferred.length - 5}種` : ''}（抽選重み${essenceWeight(data, def, material)}倍・確定ではありません）`) : null);
     };
@@ -280,7 +284,7 @@ export function workshopView(data, g, act, rng, selection) {
       el('label', {}, '追加エッセンス／季節限定レア・ボス素材（任意・1個）', materialSelect),
       preview,
       btn('すべて再抽選する', () => act(game => enchant(data, game, item, materialSelect.value, rng())),
-        g.gold < price || (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) < ENCHANT_POWDER_COST));
+        g.gold < price || (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) < powder));
   }
 
   redraw();

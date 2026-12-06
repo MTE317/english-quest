@@ -2,6 +2,9 @@
 export const goldScale = data => data.balance.gold_economy?.scale ?? 1;
 export const goldVersion = data => data.balance.gold_economy?.version ?? 0;
 
+// 装備経済は既に表示Gで管理。旧10倍換算や通常の丸めを重ねない。
+export const roundEquipmentGold = amount => Math.max(5, Math.round(amount / 5) * 5);
+
 /** 新しい見積額だけ丸める。残高・返金・預かり金・まとめ買い合計は丸めない。 */
 export function roundGold(data, amount, mode = 'round') {
   const scale = goldScale(data);

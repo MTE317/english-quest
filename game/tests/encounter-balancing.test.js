@@ -209,9 +209,9 @@ test('最終ボスから逃げても踏破や無料帰還にはならず、同�
 });
 
 
-test('戦闘ゴールド倍率と強化費用の伸び率は data から読む', async () => {
+test('戦闘ゴールド倍率と段階別強化費用は data から読む', async () => {
   assert.equal(data.balance.loot.battle_gold_multiplier, 1.2);
-  assert.equal(data.balance.enhance_cost_growth, 1.5);
+  assert.deepEqual(data.balance.equipment_economy.enhance.goldIncomeRatios.slice(0,3), [.025,.035,.05]);
   const { createNewGame, defaultPartySpecs } = await import('../js/game-state.js');
   const { makeGear } = await import('../js/character.js');
   const { enhance } = await import('../js/workshop.js');
@@ -221,5 +221,5 @@ test('戦闘ゴールド倍率と強化費用の伸び率は data から読む',
   const gear = makeGear(game, 'sword_t1'); game.storage.gear.push(gear);
   const paid = [];
   for (let i = 0; i < 3; i++) { const before = game.gold; enhance(data, game, gear, () => 0); paid.push(before - game.gold); }
-  assert.ok(Math.abs(paid[2] / paid[0] - 1.5 ** 2) < 0.05, paid.join(','));
+  assert.deepEqual(paid, [40, 55, 75]);
 });

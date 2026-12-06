@@ -158,7 +158,7 @@ test('新製作品の再付与・再抽選・保存後も製作倍率と素材�
  const g=fresh(),r=early.find(r=>r.id==='cr1_sword');supply(g,r);craft(data,g,data.equipment.get(r.id),seededRng(3));const gear=g.storage.gear[0];
  g.storage.materials.enchant_powder=20;enchant(data,g,gear,null,seededRng(5));
  const key=Object.keys(gear.affixes).find(k=>!k.startsWith('ELEMENT:')&&k!=='ENDURE');reroll(data,g,gear,key,()=>.9);
- assert.equal(g.storage.materials.enchant_powder??0,0);assert.equal(equipmentBaseMultiplier(data,data.equipment.get(gear.id),gear),1.1);
+ assert.equal(g.storage.materials.enchant_powder??0,5);assert.equal(equipmentBaseMultiplier(data,data.equipment.get(gear.id),gear),1.1);
  const storage=new MemoryStorage(),s=new GameSession({storage});s.startNew(g);s.save();assert.deepEqual(new GameSession({storage}).game.storage.gear[0],gear);
 });
 
