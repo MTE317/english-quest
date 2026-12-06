@@ -73,7 +73,7 @@ test('IIの通常・まとめ調合は調合所Lv・10個上限・所持G・素�
 });
 
 test('既存の低★特色装備は専用レア1個と対応エッセンス1個。旧ボス例外はそのまま', () => {
-  const ordinary = data.recipes.filter(r => data.equipment.get(r.id).star <= 3 &&
+  const ordinary = data.recipes.filter(r => r.slot !== 'shield' && data.equipment.get(r.id).star <= 3 &&
     !parseAmounts(r.materials).some(({id}) => data.materials.get(id)?.kind === 'boss'));
   assert.equal(ordinary.length,85);
   for (const r of ordinary) {

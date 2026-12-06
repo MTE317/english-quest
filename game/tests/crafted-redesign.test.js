@@ -31,7 +31,7 @@ const authoredBossRecipes=new Map([
  ['cr_map5_mechanism_talisman',['44','map5_core_lumegis','map5_core_lumegis_core','essence_machine_2',2]],
  ['cr_map5_nullcloak',['45','map5_null_azravel','map5_null_azravel_core','essence_humanoid_demon_3',2]],
 ]);
-const earlyOriginal=early.filter(r=>!authoredBossRecipes.has(r.id));
+const earlyOriginal=early.filter(r=>r.slot!=='shield'&&!authoredBossRecipes.has(r.id));
 const tunedRecipes=new Set(['tidal_sword','obsidian_sword','craft_dagger_s4','craft_spear_s4','craft_tome_s4',
  'craft_axe_s4','craft_fist_s4','craft_staff_s4','craft_whip_s4','craft_ring_4_s4','craft_necklace_5_s4','craft_axe_s6','craft_hammer_s6']);
 function type(r){return r.weapon_type || (r.armor_weight ? r.armor_weight+'_'+r.slot:r.base_equipment_id.split('_t')[0]);}
@@ -99,7 +99,7 @@ test('雷穿ちの銃は付与なしでも雷弱点に効き、天護りの兜�
  assert.deepEqual([gun.kind,gun.slot,gun.addedElement],['gun','weapon','thunder']);
  assert.deepEqual([helm.slot,helm.armorWeight],['head','heavy']);
  assert.ok(!data.weaponTypes.has('shield'));
- assert.ok([...data.equipment.values()].every(d=>d.kind!=='shield'&&d.slot!=='shield'));
+ assert.notEqual(helm.kind,'shield');
  function damage(withThunder,seed) {
   const local={...data,equipment:new Map(data.equipment)};
   if(!withThunder)local.equipment.set(gun.id,{...gun,addedElement:null});

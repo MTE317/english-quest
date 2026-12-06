@@ -1,0 +1,302 @@
+{
+  "types": {
+    "small_shield": {
+      "name": "小盾",
+      "defFactor": 0.45,
+      "spd": 0
+    },
+    "shield": {
+      "name": "盾",
+      "defFactor": 0.75,
+      "spd": -2
+    },
+    "great_shield": {
+      "name": "大盾",
+      "defFactor": 1.1,
+      "spd": -5
+    }
+  },
+  "jobAptitudes": {
+    "warrior": {
+      "small_shield": "A",
+      "shield": "A",
+      "great_shield": "B"
+    },
+    "knight": {
+      "small_shield": "B",
+      "shield": "A",
+      "great_shield": "S"
+    },
+    "monk": {
+      "small_shield": "A",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "thief": {
+      "small_shield": "A",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "hunter": {
+      "small_shield": "A",
+      "shield": "B",
+      "great_shield": "C"
+    },
+    "black_mage": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "white_mage": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "bard": {
+      "small_shield": "A",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "paladin": {
+      "small_shield": "B",
+      "shield": "A",
+      "great_shield": "S"
+    },
+    "dark_knight": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "berserker": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "samurai": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "gladiator": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "warrior_monk": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "ascetic": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "executioner": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "ninja": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "assassin": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "bounty_hunter": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "dragoon": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "gunner": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "pirate": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "spellblade": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "elementalist": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "witch": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "hexer": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "necromancer": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "onmyoji": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "shrine_maiden": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "summoner": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "druid": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "astrologer": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "beastmaster": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "puppeteer": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "dancer": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "strategist": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "jester": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "gambler": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "apothecary": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "alchemist": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "machinist": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "merchant": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "cook": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "archaeologist": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "hero": {
+      "small_shield": "B",
+      "shield": "A",
+      "great_shield": "S"
+    },
+    "demon_lord": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "sword_saint": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "sage": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "saint": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    },
+    "overlord": {
+      "small_shield": "B",
+      "shield": "C",
+      "great_shield": "D"
+    }
+  },
+  "dropWeightWithinArmor": 0.1,
+  "intrinsicEffects": {
+    "cr_shield_stone": {
+      "ELEM_RES:thunder": 15,
+      "ELEM_RES:water": -10
+    },
+    "cr_shield_coral": {
+      "ELEM_RES:water": 20,
+      "ELEM_RES:thunder": -15
+    },
+    "cr_shield_tide": {
+      "ELEM_RES:fire": 20,
+      "ELEM_RES:thunder": -15
+    },
+    "cr_shield_star": {
+      "ELEM_RES:light": 20,
+      "ELEM_RES:dark": -15
+    },
+    "cr_shield_dragon": {
+      "ELEM_RES:fire": 30,
+      "ELEM_RES:ice": -25
+    },
+    "cr_shield_machine": {
+      "ELEM_RES:thunder": 30,
+      "ELEM_RES:water": -25
+    },
+    "cr_shield_seal": {
+      "ELEM_RES:dark": 30,
+      "ELEM_RES:light": -25
+    }
+  }
+}

@@ -49,8 +49,9 @@ const targets=[...new Set(targetOrder)].map(k=>groups.find(n=>n.key===k)).filter
 const phrases=readCsv('learning/v1/phrases.csv').rows.filter(r=>r.main_category_id==='00').map(r=>r.phrase_id);
 assert.ok(phrases.length);
 const stocks={potion:5,ether:3,revive_salts:2,antidote:2};
-const primary=['weapon','body','head','arm','cloak','accessory1','accessory2'];
-const slotOf=s=>s.startsWith('accessory')?'accessory':s;
+const equipShields=env.EQ_SHIELDS==='1';
+const primary=['weapon','body','head','arm','cloak','accessory1','accessory2',...(equipShields?['offhand']:[])];
+const slotOf=s=>s.startsWith('accessory')?'accessory':s==='offhand'?'shield':s;
 const mean=array=>array.length?array.reduce((n,x)=>n+x,0)/array.length:null;
 const sum=a=>a.reduce((n,x)=>n+x,0);
 const add=(ledger,id,qty)=>{ if(qty) ledger[id]=(ledger[id]??0)+qty; };
@@ -151,6 +152,20 @@ function prep(g,rng,tracker,{train=false}={}) {
    catch(error){entry.workshopBlock=error.message;}
   }
   if(conversionPreview(data,g).some(row=>row.output)) convertMaterials(data,g);
+  if(equipShields){
+   // One crafted shield for the knight; purchase only with earned supplies and a town revival reserve.
+   const knight=g.party.find(m=>m.job==='knight');
+   if(knight && !knight.equip.offhand){
+    const def=data.equipment.get('great_shield_t1'), price=Number(data.economy.get(1)?.craft_gold);
+    if(g.gold-price>=reviveReserve && canEquip(data,knight,'offhand',def).ok && canCraft(data,g,def)){
+     expense(entry.expenses,'craft',g,()=>craft(data,g,def,rng));
+     const made=g.storage.gear.at(-1);
+     equipFromStorage(data,g,knight,'offhand',made.uid);
+     entry.craft.push({member:knight.job,id:made.id,star:def.star,cost:price});
+    }
+   }
+  }
+
   for(const m of g.party){
    const options=[...data.equipment.values()].filter(def=>{
     const slot=def.slot;
@@ -395,7 +410,7 @@ const legalTotals=runs.map(r=>{
    carriedMaterialsPerMinute:sum(Object.values(r.final.materials))/minutes}:null};
 });
 const out={sourceFingerprint:sourceFingerprint(),measurementFingerprint:createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex'),mode,layout,seasons:seasons.map(x=>x.id),accuracies,samples,tries,trainingCount,
- timing,optionalBountyPolicy:env.EQ_BOUNTIES==='1'?'challenge':'skip',
+ timing,equipShields,optionalBountyPolicy:env.EQ_BOUNTIES==='1'?'challenge':'skip',
  standardKit:{level:standardLevel,star:standardStar,ap:standardAp,rarity:'common',enhancement:0},
  aggregate,legalTotals,legal:runs,standard:standards};
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(out,null,2)+'\n');

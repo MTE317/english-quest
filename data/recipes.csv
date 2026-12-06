@@ -217,3 +217,10 @@ cr_map5_breach_hammer,破甲の戦槌,,5,,map5_foundry_bastion_core:3|essence_ma
 cr_map5_drive_spear,貫機の槍,,6,,map5_tower_arkon_core:3|essence_machine_2:2,670,,weapon,,spear_t11,DEF_PIERCE:16|SPD:9|TYPE_BONUS:machine:13|WEAK_DMG:9,昇降塔の駆動核から作る刺突と行動順向けの槍
 cr_map5_mechanism_talisman,機封じの護符,,6,,map5_core_lumegis_core:3|essence_machine_2:2,670,,accessory,,charm_t11,VS_STATUS:paralysis:18|VS_STATUS:seal:18|RES:10|HP:42,中枢の記録板を使った、麻痺と封印への対策候補
 cr_map5_nullcloak,封魔の外套,,7,,map5_null_azravel_core:3|essence_humanoid_demon_3:2,1030,,cloak,,cloak_t13,ELEM_RES:dark:22|RES:13|MAGIC_CUT:7|MP:25,任意区画の封印片を織り込んだ対魔法の外套
+cr_shield_stone,石守りの盾,,2,,stone_giant_rare:1|essence_earth_1:1,75,,shield,,shield_t2,,
+cr_shield_coral,潮紋の小盾,,3,,map3_coral_shelka_core:3|essence_life_1:1,135,,shield,,small_shield_t3,,
+cr_shield_tide,潮壁の大盾,,4,,map3_palace_neptos_core:3|essence_water_2:2,240,,shield,,great_shield_t4,,
+cr_shield_star,星羽の小盾,,5,,map4_spring_aster_core:3|essence_soul_2:2,430,,shield,,small_shield_t5,,
+cr_shield_dragon,竜鱗の盾,,6,,map4_den_ryuzan_core:3|essence_beast_dragon_2:2,670,,shield,,shield_t6,,
+cr_shield_machine,機殻の大盾,,6,,map5_tower_arkon_core:3|essence_machine_2:2,670,,shield,,great_shield_t6,,
+cr_shield_seal,封影の小盾,,7,,map5_null_azravel_core:3|essence_humanoid_demon_3:2,1030,,shield,,small_shield_t7,,

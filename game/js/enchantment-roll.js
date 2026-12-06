@@ -2,7 +2,7 @@ import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=crafted-red
 
 const round = value => Math.round(value * 10) / 10;
 const between = (rng, min, max) => Math.min(max, Math.floor(rng() * (max - min + 1)) + min);
-const category = slot => ['head', 'body', 'arm'].includes(slot) ? 'armor' : slot;
+const category = slot => ['head', 'body', 'arm', 'shield'].includes(slot) ? 'armor' : slot;
 const family = key => key.split(':')[0];
 const SPECIAL = new Set(['ELEMENT', 'ENDURE']);
 
@@ -95,11 +95,12 @@ const extraEffects = def => {
 };
 
 export function uniqueCandidates(data, def) {
-  const original = { ...(def.fixedEffects ?? {}) };
+  const intrinsic = def.intrinsicEffects ?? {};
+  const original = Object.fromEntries(Object.entries(def.fixedEffects ?? {}).filter(([key]) => !Object.hasOwn(intrinsic, key)));
   const pool = new Map(candidates(data, def.slot).map(row => [row.id, row]));
   for (const key of extraEffects(def)) {
     if (Object.keys(original).length >= 4) break;
-    if (Object.hasOwn(original, key) || !pool.has(key)) continue;
+    if (Object.hasOwn(original, key) || Object.hasOwn(intrinsic, key) || !pool.has(key)) continue;
     const rule = pool.get(key);
     const scale = rule.scales ? Math.min(4, equipmentTier(data, def.star).affixScale / 2) : 1;
     original[key] = numericEffect(key) ? round((Number(rule.min) + Number(rule.max)) / 2 * scale) : 1;

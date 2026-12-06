@@ -233,7 +233,7 @@ export function reroll(data, game, gear, stat, rng) {
 
 // ドロップ品のランダム効果は維持し、工房の候補と数値だけを個別化する。
 function enchantAffixes(data, slot) {
-  const key = ['head', 'body', 'arm'].includes(slot) ? 'armor' : slot;
+  const key = ['head', 'body', 'arm', 'shield'].includes(slot) ? 'armor' : slot;
   const rules = data.affixes.filter((a) => a.slot === key && a.stat !== 'VS_DEBUFFED').map((a) => ({ ...a }));
   for (const override of data.enchantOverrides) {
     if (override.slot !== key) continue;

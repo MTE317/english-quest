@@ -4,7 +4,7 @@ import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=comprehensive-audit-1';
 import {
-  computeStats, SLOTS, SLOT_LABEL, STAT_LABEL, canEquip, equipFromStorage, equipRecommended, unequip, gearDef,
+  computeStats, SLOTS, SLOT_LABEL, STAT_LABEL, canEquip, slotAcceptsGear, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
 } from '../character.js?v=enhance-10pct-1';
 import {
@@ -16,7 +16,7 @@ import { skillMp } from '../battle.js?v=comprehensive-audit-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=comprehensive-audit-1';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=comprehensive-audit-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { describeFixedEffects } from '../equipment-effects.js?v=total-test-1';
+import { describeFixedEffects, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
 import { describeSkillForUI } from '../skill-effects.js?v=tactical-jobs-1';
 import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=skill-growth-2';
 
@@ -623,8 +623,8 @@ function showSlot(index, slot, container, refresh) {
   const g = session.game;
   const m = g.party[index];
   const before = computeStats(data, m);
-  const kind = { offhand: 'weapon', accessory1: 'accessory', accessory2: 'accessory' }[slot] ?? slot;
-  const cands = g.storage.gear.filter((x) => gearDef(data, x).slot === kind)
+  const affinity = gear => gear && describeIntrinsicEffects(data, gearDef(data, gear));
+  const cands = g.storage.gear.filter(x => slotAcceptsGear(slot, gearDef(data, x)))
     .map((gear) => ({ gear, check: canEquip(data, m, slot, gear) }))
     .sort((a, b) => Number(b.check.ok) - Number(a.check.ok) || gearDef(data, b.gear).star - gearDef(data, a.gear).star);
   const confirmation = el('section', { class: 'equipment-confirm equipment-comparison', hidden: true, 'aria-label': '装備の比較' });
@@ -640,10 +640,11 @@ function showSlot(index, slot, container, refresh) {
         gearNameWithIcon(gear, m.job, 'strong'),
         gearDef(data, gear).slot === 'weapon' ? el('p', { class: 'muted small' },
           `武器特性：${data.weaponTypes.get(gearDef(data, gear).kind)?.feature ?? 'なし'}`) : null,
+        affinity(gear) ? el('p', { class: 'small' }, `固定相性：${affinity(gear)}`) : null,
         describeFixedEffects(data, gearDef(data, gear)) ? el('p', { class: 'small' },
           `専用効果：${describeFixedEffects(data, gearDef(data, gear))}`) : null,
         el('div', { class: 'equipment-changes' }, equipmentChanges(before, stats)),
-        offhandRemoved && slot === 'weapon' ? el('p', { class: 'small' }, 'サブ武器も所持品へ戻ります。') : null),
+        offhandRemoved && slot === 'weapon' ? el('p', { class: 'small' }, 'サブ装備も所持品へ戻ります。') : null),
       el('button', { class: 'primary', onclick: () => {
         session.update((game) => equipFromStorage(data, game, game.party[index], slot, gear.uid));
         refresh();
@@ -654,6 +655,7 @@ function showSlot(index, slot, container, refresh) {
     el('section', { class: 'panel equipment-current', 'aria-label': '装備中の装備' },
       el('h3', {}, '装備中'),
       m.equip[slot] ? gearNameWithIcon(m.equip[slot], m.job) : el('p', { class: 'muted' }, '未装備'),
+      affinity(m.equip[slot]) ? el('p', { class: 'small' }, `固定相性：${affinity(m.equip[slot])}`) : null,
       m.equip[slot] ? el('button', { type: 'button', onclick: () => {
         session.update((game) => unequip(data, game, game.party[index], slot));
         refresh();

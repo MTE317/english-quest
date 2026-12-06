@@ -16,9 +16,11 @@ const itemIcons = { hp: '🧪', mp: '💧', cure: '🌿', other: '🌀' };
 const gearCategories = [
   { id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' },
 ];
+import { describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
+
 const gearIcons = { accessory: '💍' };
 const statLabels = {
-  attack: '武器攻撃力', offhandAttack: 'サブ武器攻撃力', def: '防御力', res: '魔法防御力',
+  attack: '武器攻撃力', offhandAttack: 'サブ攻撃力', def: '防御力', res: '魔法防御力',
   hp: 'HP', mp: 'MP', str: 'STR', mag: 'MAG', spd: 'SPD', luk: 'LUK',
   crit: '会心率', evasion: '回避率', statusResist: '状態異常耐性',
 };
@@ -65,7 +67,7 @@ function statChanges(before, after, slot) {
     const to = round(after[key] * scale);
     const delta = round(to - from);
     const mainStat = slot === 'weapon' ? key === 'attack' : slot === 'offhand' ? key === 'offhandAttack'
-      : ['head', 'body', 'arm', 'cloak'].includes(slot) && ['def', 'res'].includes(key);
+      : ['head', 'body', 'arm', 'cloak', 'shield'].includes(slot) && ['def', 'res'].includes(key);
     if (!delta && !mainStat) return [];
     return [el('li', {}, `${label} ${from}${suffix} → ${to}${suffix} `,
       el('strong', { class: delta > 0 ? 'shop-gain' : delta < 0 ? 'error' : 'muted' },
@@ -74,8 +76,10 @@ function statChanges(before, after, slot) {
 }
 
 export function equipmentDetails(data, game, def, gear) {
-  const slots = { weapon: ['weapon', 'offhand'], accessory: ['accessory1', 'accessory2'] }[def.slot] ?? [def.slot];
+  const slots = { weapon: ['weapon', 'offhand'], shield: ['offhand'], accessory: ['accessory1', 'accessory2'] }[def.slot] ?? [def.slot];
+  const affinity = describeIntrinsicEffects(data, def);
   return el('section', { class: 'shop-comparison' }, el('h3', {}, '装備条件・性能比較'),
+    affinity ? el('p', { class: 'small' }, `固定相性：${affinity}`) : null,
     def.slot === 'weapon' ? el('p', { class: 'muted small' },
       `武器特性：${data.weaponTypes.get(def.kind)?.feature ?? 'なし'}`) : null,
     game.party.map((member) => {
@@ -91,11 +95,11 @@ export function equipmentDetails(data, game, def, gear) {
           const projected = { ...member, equip: { ...member.equip } };
           equipFromStorage(data, { storage: { gear: [gear] } }, projected, slot, gear.uid);
           const current = member.equip[slot];
-          const changes = statChanges(computeStats(data, member), computeStats(data, projected), slot);
+          const changes = statChanges(computeStats(data, member), computeStats(data, projected), def.slot === 'shield' ? 'shield' : slot);
           return el('div', { class: 'shop-stat-block' },
             el('strong', {}, `${SLOT_LABEL[slot]} ／ 現在 ${current ? gearName(gearDef(data, current), current) : 'なし'}`),
             changes.length ? el('ul', {}, changes) : el('div', {}, '能力値の変化なし'),
-            member.equip.offhand && !projected.equip.offhand ? el('div', {}, 'サブ武器が外れます') : null);
+            member.equip.offhand && !projected.equip.offhand ? el('div', {}, 'サブ装備が外れます') : null);
         }));
     }));
 }
@@ -111,7 +115,7 @@ function sellingCatalog(data, game, act) {
 
   function entry(def, gear, id, price, star) {
     const kind = data.weaponTypes.get(def.kind)?.name ?? data.armorWeights.get(def.armorWeight)?.name
-      ?? SLOT_LABEL[def.slot] ?? '装飾品';
+      ?? data.shieldTypes?.get(def.kind)?.name ?? SLOT_LABEL[def.slot] ?? '装飾品';
     const rarity = data.rarityTable.find((r) => r.id === gear.rarity)?.name ?? gear.rarity;
     return {
       id, price, rarity: gear.rarity, name: gearName(def, gear), owned: owned.get(def.id) ?? 0,

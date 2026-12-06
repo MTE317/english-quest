@@ -57,7 +57,7 @@ export function describeEffect(data, key, value) {
     || key.startsWith('TYPE_BONUS:') || key.startsWith('ELEM_RES:') || key.startsWith('VS_STATUS:')
     || key.startsWith('ELEM_DMG:') || key.startsWith('STATUS_RATE:') || key.startsWith('STATUS_RES:')
     || key.startsWith('DOT_POWER:');
-  return `${label} +${amount}${percentage ? '%' : ''}${note ? `（${note}）` : ''}`;
+  return `${label} ${amount >= 0 ? '+' : ''}${amount}${percentage ? '%' : ''}${note ? `（${note}）` : ''}`;
 }
 export function describeFixedEffects(data, def) {
   const effects = Object.entries(def?.fixedEffects ?? {}).map(([key, value]) => describeEffect(data, key, value));
@@ -65,3 +65,13 @@ export function describeFixedEffects(data, def) {
   return [...(element ? [element] : []), ...effects].join(' ／ ');
 }
 
+
+/** 確定相性はエンチャント候補・個体の抽選効果と混ぜない。 */
+export function describeIntrinsicEffects(data, def) {
+  return Object.entries(def?.intrinsicEffects ?? {}).map(([key, value]) => {
+    if (!key.startsWith('ELEM_RES:')) return describeEffect(data, key, value);
+    const id = key.slice('ELEM_RES:'.length);
+    const element = data.elements?.get(id)?.name ?? id;
+    return `${element}ダメージ${value >= 0 ? '−' : '＋'}${Math.abs(value)}%`;
+  }).join(' ／ ');
+}

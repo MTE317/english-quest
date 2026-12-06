@@ -56,6 +56,7 @@ export function realGameData({ world = false } = {}) {
     weaponTypes: readCsv('weapon_types.csv').rows,
     armorWeights: readCsv('armor_weights.csv').rows,
     equipment: readCsv('equipment.csv').rows,
+    shields: readJson('shields.json'),
     equipmentTiers: readCsv('equipment_tiers.csv').rows,
     recipes: readCsv('recipes.csv').rows,
     facilityRanks: readCsv('facility_ranks.csv').rows,

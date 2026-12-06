@@ -8,12 +8,13 @@ import { realGameData, seededRng } from './helpers.js';
 const data = realGameData({ world: 'map2' });
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 
-test('工房Lv11で汎用★11・12を同時に解放し、全720件を制作候補にする', () => {
+test('工房Lv11で汎用★11・12を同時に解放し、全756件を制作候補にする', () => {
   const generic = [...data.equipment.values()].filter(def => {
     const access = craftAccess(data, def, 11);
     return access && !access.recipe;
   });
-  assert.equal(generic.length, 720);
+  assert.equal(generic.length, 756);
+  assert.equal(generic.filter(def => def.slot !== 'shield').length, 720);
   const unlocks = facilityUnlocks(data, 'workshop', 11);
   for (const def of generic) {
     assert.ok(craftAccess(data, def, 11).unlocked, def.id);
