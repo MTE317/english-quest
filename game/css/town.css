@@ -112,13 +112,7 @@ body:has(.guild-view) {
   .temple-job-grid { max-height: 20rem; }
 }
 
-/* 倉庫もショップと同じアイコン一覧＋詳細。 */
-.quest-ui .storage-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.storage-sort { display: block; margin-top: 10px; font-size: .85rem; }
-.storage-grid { max-height: 32rem; }
-@media (max-width: 650px) { .storage-grid { max-height: 20rem; } }
-
-/* 12施設を常に4列×3段で表示する。 */
+/* 施設案内を4列で表示する。宿屋と所持品の統合後は10項目。 */
 .quest-ui #facility-list {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
@@ -205,16 +199,3 @@ body:has(.guild-view) {
 .habitat-slot small { color: var(--muted); }
 .habitat-icon { display: grid; place-items: center; width: 40px; height: 40px; font-size: 1.6rem; }
 .habitat-icon img { image-rendering: pixelated; object-fit: contain; }
-
-/* 大量所持品：表示は1ページに制限し、スマートフォンでも操作をまとめる。 */
-.storage-filters { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,125px),1fr)); gap:.5rem; margin:.75rem 0; align-items:end; }
-.storage-filter { display:flex; flex-direction:column; gap:.2rem; min-width:0; font-size:.85rem; }
-.storage-filter > input, .storage-filter > select { width:100%; min-width:0; box-sizing:border-box; }
-.storage-subtype:empty { display:none; }
-.storage-search { grid-column:1/-1; }
-.storage-count { margin:.4rem 0; }
-.storage-pagination { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:.35rem; margin:.45rem 0; }
-.quest-ui .storage-pagination button { width:auto; margin:0; padding:.4rem .55rem; }
-.storage-pagination span { min-width:4rem; text-align:center; font-size:.85rem; }
-.quest-ui .storage-reset { width:auto; margin:0; }
-@media(max-width:650px) { .storage-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } }

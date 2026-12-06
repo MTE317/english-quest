@@ -15,10 +15,10 @@ import { workshopView, managementView, templeExtras } from '../ui/facility-view.
 import { itemShopView } from '../ui/town-shops.js?v=individual-weapon-rules-1';
 import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
-import { storageView } from '../ui/storage-view.js?v=storage-pages-1';
+import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=comprehensive-audit-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=map2-completion-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=comprehensive-audit-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=facility-tabs-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -33,7 +33,6 @@ session.installAutoSave(window);
 let data;
 const workshopSelection = {};
 const itemShopSelection = {};
-const storageSelection = {};
 const templeUnlockSelection = {};
 let flash = null;
 let templeTab = 'recovery';
@@ -43,22 +42,24 @@ let catalogTab = 'monsters';
 const monsterCatalogSelection = {};
 const habitatSelection = {};
 
-const requestedFacility = new URLSearchParams(window.location.search).get('facility');
+const pageParams = new URLSearchParams(window.location.search);
+const requestedFacility = pageParams.get('facility') === 'inn' ? 'guild' : pageParams.get('facility');
+const guildTabs = [['inn', '宿屋'], ['habitat', 'ダンジョンの生息情報'], ['fame', '名声ポイント']];
+let guildTab = pageParams.get('facility') === 'inn' ? 'inn'
+  : guildTabs.some(([id]) => id === pageParams.get('tab')) ? pageParams.get('tab') : 'inn';
 const rng = () => seededRng({ rng: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0 });
 
 const facilityGroups = [
   { title: '冒険の準備', cards: [
-    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: '冒険者ランク・名声ポイントと生息情報', show: guild },
-    { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル' },
+    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: '宿泊・ダンジョンの生息情報・名声ポイント', show: guild },
+    { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
     { id: 'temple', name: '神殿', icon: 'temple', detail: '復活・治療、無料転職・ジョブ解放', show: temple },
-    { id: 'inn', name: '宿屋', icon: 'inn', detail: 'HP・MPを回復', show: inn },
   ] },
   { title: '買い物・強化', cards: [
     { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却', show: items },
     { id: 'workshop', name: '工房・調合', icon: 'workshop', detail: '装備の制作・強化、道具の調合',
       show: () => workshopView(data, session.game, act, rng, workshopSelection) },
     { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
-    { id: 'storage', name: '所持品', icon: 'storage', detail: '装備・道具・素材を確認', show: storage },
   ] },
   { title: '挑戦・運営', cards: [
     { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝ち抜き戦とメダル交換' },
@@ -74,7 +75,7 @@ const facility = facilityGroups.flatMap(({ cards }) => cards)
   .find((card) => card.id === requestedFacility);
 
 function facilityLink(id) {
-  return `index.html?facility=${id}`;
+  return id === 'inn' ? 'index.html?facility=guild&tab=inn' : `index.html?facility=${id}`;
 }
 
 /** 進み具合を変えて保存し、結果を出す。失敗したら理由を出す */
@@ -163,6 +164,24 @@ function showHome(g) {
 }
 
 function guild() {
+  const select = id => {
+    guildTab = id; flash = null;
+    const url = new URL(location.href);
+    url.searchParams.set('facility', 'guild'); url.searchParams.set('tab', id);
+    history.replaceState(null, '', url);
+    draw();
+    document.getElementById(`guild-tab-${id}`)?.focus({ preventScroll: true });
+  };
+  return [sectionTabs({ id: 'guild-tab', label: 'ギルドの窓口', tabs: guildTabs, active: guildTab,
+    panelId: 'guild-content', onSelect: select }),
+    el('section', { id: 'guild-content', class: 'guild-content', role: 'tabpanel', 'aria-labelledby': `guild-tab-${guildTab}` },
+      guildTab === 'inn' ? inn() : guildTab === 'habitat'
+        ? guildHabitatView(data, session.game, calendarOf(data, session.game.day).season?.id, habitatSelection,
+          id => act(game => buyGuildHabitat(data, game, id) ? '生息情報を購入しました。' : 'すでに購入済みです。'))
+        : guildFame())];
+}
+
+function guildFame() {
   const g = session.game;
   const st = nextRankStatus(data, g);
   const rec = g.guildRecords ?? {};
@@ -188,8 +207,6 @@ function guild() {
       el('ul', {}, ways.map(([label, m, note]) => el('li', {},
         `${label}：★1 ${sample(1) * (m ?? 0)}・★2 ${sample(2) * (m ?? 0)}・★3 ${sample(3) * (m ?? 0)}（${note}）`))),
       el('p', { class: 'small' }, `これまで：初踏破 ${rec.clears?.length ?? 0}か所・図鑑の完成 ${rec.bestiary?.length ?? 0}種・討伐したボス ${rec.bosses?.length ?? 0}体`)),
-    guildHabitatView(data, g, calendarOf(data,g.day).season?.id, habitatSelection,
-      id => act(gg => buyGuildHabitat(data,gg,id) ? '生息情報を購入しました。' : 'すでに購入済みです。')),
     el('a', { class: 'btn', href: 'study.html' }, 'ギルドの学び舎'),
   ];
 }
@@ -320,10 +337,6 @@ function temple() {
   ];
 }
 
-function storage() {
-  return storageView(data, session.game, storageSelection);
-}
-
 function catalog() {
   const tabs = [
     ['monsters', 'モンスター図鑑', '出会ったモンスターの記録は、ここに表示します。'],
@@ -391,6 +404,15 @@ function refresh() {
 
 (async () => {
   try {
+    if (pageParams.get('facility') === 'storage') {
+      location.replace('party.html?tab=storage');
+      return;
+    }
+    if (pageParams.get('facility') === 'inn') {
+      const url = new URL(location.href);
+      url.searchParams.set('facility', 'guild'); url.searchParams.set('tab', 'inn');
+      history.replaceState(null, '', url);
+    }
     data = await loadGameData();
     refresh();
     window.addEventListener('pageshow', (event) => {
