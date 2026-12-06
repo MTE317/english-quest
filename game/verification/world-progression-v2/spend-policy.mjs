@@ -2,7 +2,7 @@ import { gearDef } from '../../js/character.js';
 import { actionOptions } from '../../js/battle.js';
 import { brew, canBrew, dismantle, enhance, enhanceQuote, enchant, facilityUpgrade } from '../../js/workshop.js';
 import { enchantCost } from '../../js/enchantment-roll.js';
-import { ENCHANT_POWDER_ID, enchantPowderCost, stonePayment, availableStones } from '../../js/workshop-materials.js';
+import { ENCHANT_POWDER_ID, enchantPowderCost, stonePayment, availableStones, dismantleFragment } from '../../js/workshop-materials.js';
 import { conversionPreview, convertMaterials } from '../../js/essences.js';
 
 /** Optional player spending scenario, not a change to live rules or prices. */
@@ -33,10 +33,10 @@ const delta=(before,after)=>Object.fromEntries([...new Set([...Object.keys(befor
   .map(id=>[id,(after[id]??0)-(before[id]??0)]).filter(([,n])=>n));
 const commonGear=new Set(['normal','common','uncommon']);
 
-export function spendOnBuild(data,game,rng,{reserve,seenReforges,preferRank7Brew=false}){
+export function spendOnBuild(data,game,rng,{reserve,seenReforges,preferRank7Brew=false,salvagePolicy='warehouse'}){
   const protectedGold=Math.max(0,reserve), entryGold=game.gold;
   const budget=Math.floor(Math.max(0,game.gold-protectedGold)*.25);
-  const events=[],blocked={}, byOp={};
+  const events=[],blocked={}, byOp={}, stoneRefusals={};
   const canPay=price=>Number.isSafeInteger(price)&&price>=0&&game.gold-price>=protectedGold&&entryGold-game.gold+price<=budget;
   const decline=(op,why)=>{const key=op+':'+why;blocked[key]=(blocked[key]??0)+1;};
   const apply=(op,id,fn)=>{
@@ -51,8 +51,26 @@ export function spendOnBuild(data,game,rng,{reserve,seenReforges,preferRank7Brew
   const worn=game.party.flatMap(m=>Object.values(m.equip).filter(Boolean));
   const highest=Math.max(...worn.map(g=>gearDef(data,g).star),1);
   const salvage=game.storage.gear.filter(g=>commonGear.has(g.rarity)&&!g.crafted&&g.enh===0&&
-    gearDef(data,g).star<=highest-2).slice(0,8);
-  for(const gear of salvage)apply('salvage',gear.uid,()=>dismantle(data,game,gear));
+    gearDef(data,g).star<=highest-2);
+  // Try a different ordering of the same expendable pieces; do not
+  // dismantle worn, same-tier or valuable gear, or change any yields.
+  if(salvagePolicy==='needed'){
+    const demand=new Map();
+    for(const gear of game.party.flatMap(m=>[m.equip.weapon,m.equip.offhand]).filter(Boolean)){
+      if(gear.enh>=(gearDef(data,gear).star>=5?5:3))continue;
+      const quote=enhanceQuote(data,game,gear);
+      if(quote?.unlocked)demand.set(quote.stone.id,(demand.get(quote.stone.id)??0)+quote.stone.count);
+    }
+    const value=gear=>{
+      const stage=dismantleFragment(data,gear);
+      return Math.max(0,(demand.get(stage.id)??0)-availableStones(game,stage));
+    };
+    for(let i=0;i<8&&salvage.length;i++){
+      salvage.sort((a,b)=>value(b)-value(a)||a.uid-b.uid);
+      const gear=salvage.shift();
+      apply('salvage',gear.uid,()=>dismantle(data,game,gear));
+    }
+  }else for(const gear of salvage.slice(0,8))apply('salvage',gear.uid,()=>dismantle(data,game,gear));
 
   // One additional alchemy-facility investment when allowed. It competes for
   // the same discretionary budget as the actual consumables and reworking.
@@ -84,7 +102,7 @@ export function spendOnBuild(data,game,rng,{reserve,seenReforges,preferRank7Brew
     if(!quote?.unlocked){decline('enhance','facility');continue;}
     if(!canPay(quote.price)){decline('enhance','budget');continue;}
     try {stonePayment(game,quote.stone);}
-    catch(e){decline('enhance','stones');continue;}
+    catch(e){decline('enhance','stones');stoneRefusals[quote.stone.id]=(stoneRefusals[quote.stone.id]??0)+1;continue;}
     apply('enhance',gear.uid,()=>enhance(data,game,gear,rng));
   }
 
@@ -101,7 +119,7 @@ export function spendOnBuild(data,game,rng,{reserve,seenReforges,preferRank7Brew
     }
   }
   if(!prioritized)brewOne();
-  return {events,blocked,byOp,budget};
+  return {events,blocked,byOp,budget,stoneRefusals};
 }
 
 /** One available party buff before attacking a boss, provided nobody is down. */
