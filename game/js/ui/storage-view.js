@@ -107,7 +107,13 @@ export function storageView(data, game, state) {
       const stars=[...new Set(entries.map(e=>e.rank).filter(n=>n>0))].sort((a,b)=>a-b);
       const rarities=[...rarityNames].filter(([id])=>entries.some(e=>e.rarity===id));
       const slots=STORAGE_SLOTS.filter(([id])=>entries.some(e=>e.slot===id));
-      if(mode==='gear') drawSubtype();
+      if(mode==='gear') {
+        // 所持品が変わって以前の絞り込み候補が消えた場合、表示と条件を一致させる。
+        if(!stars.some(n=>String(n)===String(filter.star))) filter.star='';
+        if(!rarities.some(([id])=>id===filter.rarity)) filter.rarity='';
+        if(!slots.some(([id])=>id===filter.slot)) filter.slot='';
+        drawSubtype();
+      }
       render(controls,
         el('label',{class:'storage-filter storage-search'},'名前検索',
           el('input',{type:'search',value:filter.query??'',placeholder:'名前の一部を入力','aria-label':'名前検索',
