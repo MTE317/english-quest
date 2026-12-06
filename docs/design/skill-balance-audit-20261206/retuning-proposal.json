@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "status": "selected design proposal; production unchanged",
+  "baseline_commit": "12a4b8633f1f7f12d7e7f9ab1a7449f55f1fa935",
+  "supersedes": [
+    "README.md candidate ultimate values",
+    "../dex-job-rebalance/skill-review.md dragoon_P02 and sword_saint_P02 conditions"
+  ],
+  "policy": {
+    "weapon_weights": "unchanged",
+    "ultimate_gauge": "unchanged",
+    "capacity_and_ap": "unchanged",
+    "shield_bash": "no direct change; retest combined with knight passive and two-hand power",
+    "skill_reference": "unchanged except previously planned DEX passives"
+  },
+  "ultimate_changes": {
+    "warrior_U01": {
+      "effect_merge": {
+        "m": 2.8,
+        "defign": 0.2,
+        "rules": {
+          "attack_after": {
+            "debuff": {
+              "def": 0.2
+            },
+            "turns": 2
+          }
+        }
+      },
+      "reason": "防御無視と後続DEF低下を持つ単体奥義として倍率も抑える"
+    },
+    "monk_U01": {
+      "effect_merge": {
+        "m": 3.4
+      },
+      "reason": "単体・5分割の純火力枠を残し、6倍の突出を抑える"
+    },
+    "black_mage_U01": {
+      "effect_merge": {
+        "m": 1.9
+      },
+      "reason": "属性異常付き全体攻撃を、記憶成立時の賢者と同じ直接倍率へ"
+    },
+    "dark_knight_U01": {
+      "effect_merge": {
+        "m": 2.6
+      },
+      "reason": "即時吸収と後続吸収の価値を残す"
+    },
+    "berserker_U01": {
+      "effect_merge": {
+        "m": 2.0,
+        "rules": {
+          "after_weapon_buff": {
+            "damage": 0.3
+          }
+        }
+      },
+      "reason": "怒気最大で2.6倍。後続強化と被害増の交換を維持"
+    },
+    "samurai_U01": {
+      "effect_merge": {
+        "m": 2.9
+      },
+      "reason": "攻めの構えで3.335倍、受けの全体物理軽減を維持"
+    },
+    "gladiator_U01": {
+      "effect_merge": {
+        "m": 2.7
+      },
+      "reason": "反撃・標的軽減を含む総効果へ配分"
+    },
+    "warrior_monk_U01": {
+      "effect_merge": {
+        "m": 2.2,
+        "rules": {
+          "before_party_buff": {
+            "values": {
+              "cut": 0.2
+            }
+          }
+        }
+      },
+      "reason": "全体軽減20%と祈念最大2.64倍を両立"
+    },
+    "executioner_U01": {
+      "effect_merge": {
+        "m": 3.0,
+        "rules": {
+          "kill_followup": {
+            "m": 1.0
+          }
+        }
+      },
+      "reason": "瀕死条件の最大3.9倍と撃破追撃を残す"
+    },
+    "assassin_U01": {
+      "effect_merge": {
+        "m": 3.0
+      },
+      "reason": "状態異常・能力低下の準備成立時は最大3.9倍"
+    },
+    "bounty_hunter_U01": {
+      "effect_merge": {
+        "m": 2.8
+      },
+      "reason": "追跡消費時最大3.64倍と束縛・再標的化を残す"
+    },
+    "dragoon_U01": {
+      "effect_merge": {
+        "m": 2.8
+      },
+      "reason": "竜特効最大3.64倍と本人防護を残す"
+    },
+    "spellblade_U01": {
+      "effect_merge": {
+        "m": 2.4
+      },
+      "reason": "W+0.35MAGの複合基礎と後続付与強化を含めて調整"
+    },
+    "ninja_U01": {
+      "effect_merge": {
+        "m": 1.8
+      },
+      "reason": "全体攻撃と分身3体・後続魔法支援を配分"
+    },
+    "gunner_U01": {
+      "effect_merge": {
+        "m": 1.9
+      },
+      "reason": "全体攻撃と無消費装填3を両立"
+    },
+    "pirate_U01": {
+      "effect_merge": {
+        "m": 1.9
+      },
+      "reason": "全体攻撃と全員STR20%支援を配分"
+    },
+    "elementalist_U01": {
+      "effect_merge": {
+        "m": 1.9
+      },
+      "reason": "属性場と全員防護を含む複合効果を配分"
+    },
+    "witch_U01": {
+      "effect_merge": {
+        "m": 1.9
+      },
+      "reason": "MS複合基礎と強化使い魔3反応の後続価値を残す"
+    },
+    "knight_U01": {
+      "effect_merge": {
+        "buff": {
+          "cut": 0.35
+        }
+      },
+      "reason": "かばう2回を残し、全体軽減単独55%を35%へ"
+    },
+    "bard_U01": {
+      "effect_merge": {
+        "buff": {
+          "dmg": 0.25,
+          "cut": 0.15
+        }
+      },
+      "reason": "攻防MPの万能支援を抑える。3行動とMP15%軽減を維持"
+    },
+    "hunter_U01": {
+      "effect_merge": {
+        "rules": {
+          "party_target_damage": {
+            "rate": 0.35
+          }
+        }
+      },
+      "reason": "単一標的の攻撃支援を吟遊詩人25%より強く残す"
+    }
+  },
+  "passive_changes": {
+    "warrior_P02": {
+      "mods_by_level": [
+        {
+          "str": 0.04,
+          "hp": 0
+        },
+        {
+          "str": 0.06,
+          "hp": 0
+        },
+        {
+          "str": 0.06,
+          "hp": 0.04
+        },
+        {
+          "str": 0.07,
+          "hp": 0.06
+        },
+        {
+          "str": 0.08,
+          "hp": 0.08
+        }
+      ],
+      "reason": "HPとの複合鍛錬。単純STR最大12%との交換を作る"
+    },
+    "knight_P02": {
+      "mods_by_level": [
+        {
+          "def": 0.04,
+          "hp": 0
+        },
+        {
+          "def": 0.05,
+          "hp": 0
+        },
+        {
+          "def": 0.06,
+          "hp": 0.03
+        },
+        {
+          "def": 0.08,
+          "hp": 0.05
+        },
+        {
+          "def": 0.1,
+          "hp": 0.07
+        }
+      ],
+      "reason": "HPとの複合鍛錬。単純DEF最大12%との交換を作る"
+    }
+  },
+  "dex_passive_changes": {
+    "dragoon_P02": {
+      "weapons": [
+        "spear"
+      ],
+      "mods_by_level": [
+        {
+          "str": 0.04,
+          "dex": 0.04
+        },
+        {
+          "str": 0.06,
+          "dex": 0.06
+        },
+        {
+          "str": 0.08,
+          "dex": 0.08
+        },
+        {
+          "str": 0.1,
+          "dex": 0.1
+        },
+        {
+          "str": 0.12,
+          "dex": 0.12
+        }
+      ],
+      "reason": "槍を主武器に装備中のみ、STR・DEX両方強化。転職後も条件一致で有効"
+    },
+    "sword_saint_P02": {
+      "weapons": [
+        "sword",
+        "katana"
+      ],
+      "mods_by_level": [
+        {
+          "str": 0.04,
+          "dex": 0.04
+        },
+        {
+          "str": 0.06,
+          "dex": 0.06
+        },
+        {
+          "str": 0.08,
+          "dex": 0.08
+        },
+        {
+          "str": 0.1,
+          "dex": 0.1
+        },
+        {
+          "str": 0.12,
+          "dex": 0.12
+        }
+      ],
+      "reason": "剣・刀を主武器に装備中のみ、STR・DEX両方強化。転職後も条件一致で有効"
+    }
+  },
+  "resource_changes": {
+    "sage_A06": {
+      "base_mp": 0,
+      "recovery_max_mp_rates": [
+        0.06,
+        0.08,
+        0.1
+      ],
+      "correct_only": true,
+      "rounding": "ceil then clamp missing MP",
+      "preserve_memory": true,
+      "reason": "記憶を維持する非攻撃の休息。通常攻撃の10%回復を上限とする"
+    },
+    "sword_saint_A06": {
+      "base_mp": 0,
+      "recovery_max_mp_rates": [
+        0.04,
+        0.06,
+        0.08
+      ],
+      "correct_only": true,
+      "rounding": "ceil then clamp missing MP",
+      "accuracy_points": 5,
+      "reset_chain": true,
+      "reason": "命中準備を伴う休息。通常攻撃よりMP回復を抑える"
+    }
+  },
+  "resource_rules": {
+    "no_refund": "置換する。旧固定回復・払い戻しを重ねない",
+    "no_proc": "攻撃・被弾・撃破・MP支払額参照の派生効果を発生させない",
+    "gauge": "通常アクティブの既存正解規則だけ適用。回復イベントから追加獲得しない",
+    "failure": "MP回復0。静心の命中付与と連続中断は現行行動処理に従う",
+    "no_cooldown": "通常攻撃もMPを回復するため回数制限を新設しない",
+    "requires_runtime_work": "専用処理が固定数値のため、データ変更のみでは実装できない。今回の回復試算は解析式"
+  }
+}
