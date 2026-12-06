@@ -264,11 +264,12 @@ export function equipSkill(data, member, skillId) {
   if (s.isFinal) member.loadout.ultimate = s.id;
   else (isPassive(s) ? member.loadout.passives : member.loadout.actions).push(s.id);
 }
-export function unequipSkill(member, skillId) {
+export function unequipSkill(data, game, member, skillId) {
   if (!member.loadout) return;
   member.loadout.actions = (member.loadout.actions ?? []).filter((x) => x !== skillId);
   member.loadout.passives = (member.loadout.passives ?? []).filter((x) => x !== skillId);
   if (member.loadout.ultimate === skillId) member.loadout.ultimate = null;
+  return reconcileOffhand(data, game, member);
 }
 /** 戦闘で使えるスキル（つけている通常スキル） */
 export function actionSkills(data, member) {
@@ -393,6 +394,7 @@ export function changeJob(data, game, index, jobId) {
     const g = m.equip[slot];
     if (g && aptitudeMul(data, jobId, gearDef(data, g)) == null) unequip(data, game, m, slot);
   }
+  ensureLoadout(data, m);
   reconcileOffhand(data, game, m);
   m.hp = Math.min(m.hp, maxHp(data, m));
   m.mp = Math.min(m.mp, maxMp(data, m));

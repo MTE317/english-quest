@@ -44,9 +44,9 @@ function battle(game, skill) {
   return state;
 }
 
-test('基本8職120技能が1・3・5段階を持ち、各Lvの効果説明と固定装備コストを取得できる', () => {
+test('基本8職122技能が1・3・5段階を持ち、各Lvの効果説明と固定装備コストを取得できる', () => {
   assert.equal(basic.length, 8);
-  assert.equal(leveled.length, 120);
+  assert.equal(leveled.length, 122);
   const pristine = JSON.stringify([...data.skills]);
   for (const skill of leveled) {
     assert.ok([1,3,5].includes(skillMaxLevel(skill)));

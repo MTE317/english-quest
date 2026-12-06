@@ -4,6 +4,10 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { el, render } from '../js/dom.js';
 import * as character from '../js/character.js';
+import * as growth from '../js/growth.js';
+import * as presentation from '../js/ui/skill-presentation.js';
+import { describeSkillForUI } from '../js/skill-effects.js';
+import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { equipmentIcon, armorIcon } from '../js/ui/equipment-icons.js';
 import { uiIcon } from '../js/ui/pixel-icons.js';
 import { describeFixedEffects, describeIntrinsicEffects } from '../js/equipment-effects.js';
@@ -148,4 +152,48 @@ test('スキル選択時だけ習得・セットを主メニュー直下に表�
       assert.equal(all(view, hasClass('member-skill-tabs')).length, 0);
     }
   } finally { globalThis.document = oldDocument; globalThis.Node = oldNode; }
+});
+
+
+test('二刀流パッシブ解除のクリックで装備返却を通知し、再セットまで候補を無効にする', () => {
+  const oldDocument = globalThis.document, oldNode = globalThis.Node;
+  globalThis.Node = TestNode;
+  globalThis.document = { createElement: tag => new TestNode(tag), createTextNode: text => new TestNode('', text) };
+  try {
+    const data=realGameData(),game=createNewGame(data,defaultPartySpecs(data)),member=game.party[0];
+    member.visitedJobs.push('gladiator');member.ap=100;
+    growth.learnAndEquipSkill(data,member,'gladiator_P06');
+    const sub=character.makeGear(game,'sword_t1',{enh:7,rarity:'rare',affixes:{STR:5}});
+    game.storage.gear.push(sub);character.equipFromStorage(data,game,member,'offhand',sub.uid);
+    const view=el('main'),session={game,inDungeon:false,update(fn){fn(game);}};
+    const source=readFileSync(new URL('../js/pages/party-page.js',import.meta.url),'utf8');
+    const section=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
+    const context=vm.createContext({
+      ...character,...growth,...presentation,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
+      describeSkillForUI,data,session,view,structuredClone,
+      window:{scrollTo(){}},memberNavigation:()=>[],skillIcon:()=>el('span'),jobName:id=>data.jobsById.get(id)?.name,
+      switchSkillTab:fn=>fn(),skillMp:()=>0,
+    });
+    vm.runInContext([
+      section('function gearLabel(', 'function memberBanner('),
+      section('function showLoadout(', '// ---------------- スキルの習得'),
+      section('function equipmentChanges(', '// ---------------- 動作確認用'),
+    ].join('\n'),context);
+    context.showLoadout(0,'passives','','gladiator_P06');
+    one(view,buttonText('取り外す')).click();
+    assert.match(one(view,n=>n.getAttribute('role')==='status').textContent,/所持品に戻しました.*二刀流/);
+    assert.equal(member.equip.offhand,null);assert.equal(game.storage.gear[0],sub);
+    context.showSlot(0,'offhand',view,()=>{});
+    const candidate=one(view,hasClass('storage-grid')).children[0];
+    assert.equal(candidate.getAttribute('disabled'),'');
+    assert.match(candidate.textContent,/二刀流（剣）.*習得してセット/);
+    const before=JSON.stringify(game);candidate.click();assert.equal(JSON.stringify(game),before);
+    context.showLoadout(0,'passives','','gladiator_P06');
+    one(view,buttonText('装着する')).click();
+    context.showSlot(0,'offhand',view,()=>{});
+    const allowed=one(view,hasClass('storage-grid')).children[0];
+    assert.equal(allowed.getAttribute('disabled'),null);allowed.click();
+    one(view,buttonText('この装備に替える')).click();
+    assert.equal(member.equip.offhand,sub);assert.equal(game.storage.gear.length,0);
+  } finally { globalThis.document=oldDocument;globalThis.Node=oldNode; }
 });

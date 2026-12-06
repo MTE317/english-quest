@@ -63,7 +63,7 @@ test('AP不足と前提Lvを区別し、装備したパッシブだけ能力値�
 });
 
 test('覚えた他職技能と奥義を持ち出せ、通常容量と奥義1枠は別に管理する', () => {
-  const member = fresh().party[0];
+  const game = fresh(), member = game.party[0];
   const fire = data.skills.get('black_mage_A01');
   assert.equal(equipBlock(data, member, fire), '覚えていない');
   member.visitedJobs.push('black_mage');
@@ -77,7 +77,7 @@ test('覚えた他職技能と奥義を持ち出せ、通常容量と奥義1枠�
   equipSkill(data, member, ultimate.id);
   assert.equal(ultimateSkill(data, member).id, ultimate.id);
   assert.deepEqual(usedCapacity(data, member), used);
-  unequipSkill(member, fire.id);
+  unequipSkill(data, game, member, fire.id);
   assert.deepEqual(actionSkills(data, member), []);
   assert.ok(usedCapacity(data, member).actions <= capacity(data, member).actions);
 });

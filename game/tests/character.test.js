@@ -20,6 +20,7 @@ const fresh = () => createNewGame(data, party);
 test('おまかせ装備は同系統なら性能の高い強化装備を選び、二刀流も組む', () => {
   const game = fresh();
   const member = game.party[0];
+  member.learned.push('gladiator_P06'); member.loadout.passives.push('gladiator_P06');
   member.equip.weapon = member.equip.body = null; // 倉庫から候補を装着する比較に限定
   const sword = makeGear(game, 'sword_t2');
   const enhanced = makeGear(game, 'sword_t2', { enh: 2 });
@@ -36,6 +37,7 @@ test('おまかせ装備は同系統なら性能の高い強化装備を選び�
 test('おまかせ装備は両手武器に替えた場合サブ武器を倉庫へ戻す', () => {
   const game = fresh();
   const member = game.party[0];
+  member.learned.push('gladiator_P06'); member.loadout.passives.push('gladiator_P06');
   member.equip.weapon = makeGear(game, 'sword_t1');
   member.equip.offhand = makeGear(game, 'sword_t2');
   const offhand = member.equip.offhand;
@@ -108,6 +110,7 @@ test('不得意な武器・防具も適性Dで装備できる・枠が違うと�
 test('二刀流：片手武器だけ。両手武器・鞭は不可。武器を外すとサブ武器も外れる', () => {
   const g = fresh();
   const w = g.party[0]; // 戦士：剣S・大剣A
+  w.learned.push('gladiator_P06'); w.loadout.passives.push('gladiator_P06');
   w.equip.weapon = makeGear(g, starterGearIds(data, w.job).weapon);
   const sword2 = makeGear(g, 'sword_t2');
   assert.equal(canEquip(data, w, 'offhand', sword2).ok, true);

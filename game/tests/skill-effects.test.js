@@ -53,9 +53,9 @@ test('治療・蘇生・歌の説明は対象と例外を区別する', () => {
   assert.match(describeSkillEffect(data, data.skills.get('bard_P01')), /奥義.*には適用しない/);
 });
 
-test('基本8職の全396段階が修得最高Lvの説明を表示できる', () => {
+test('基本8職の全398段階が修得最高Lvの説明を表示できる', () => {
   const skills = [...data.skills.values()].filter(skill => skill.effect.master && data.jobsById.get(skill.job)?.tier === 'base');
-  assert.equal(skills.length, 120);
+  assert.equal(skills.length, 122);
   for (const skill of skills) for (let level = 1; level <= 1+skill.effect.levels.length; level += 1) {
     const member = { learned: [skill.id], skillLevels: { [skill.id]: level }, skillUseLevels: { [skill.id]: 1 } };
     const effective = effectiveSkill(data, member, skill);

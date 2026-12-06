@@ -50,10 +50,10 @@ const section=(c,key,actor=0)=>allyEffectEntries(data,c.game,c.b,actor).find(([t
 
 test('追加4〜6職は45技能・137段階で設計と一致し、通常9・パッシブ5・奥義1を保つ',()=>{
 assert.equal(data.jobs.filter(j=>j.skillsReady).length,50);
-  assert.equal([...data.skills.values()].filter(s=>s.effect.master).length,750);
+  assert.equal([...data.skills.values()].filter(s=>s.effect.master).length,757);
   let stages=0;
   for(const job of spec.jobs){
-    const list=[...data.skills.values()].filter(s=>s.job===job.id);assert.equal(list.length,15);
+    const list=[...data.skills.values()].filter(s=>s.job===job.id && !s.effect.dual_wield_types);assert.equal(list.length,15);
     assert.deepEqual([list.filter(s=>s.kind==='passive').length,list.filter(s=>s.isFinal).length],[5,1]);
     for(const source of job.skills){
       const s=data.skills.get(source.id),effects=[s.effect,...s.effect.levels.map(l=>l.effect)];

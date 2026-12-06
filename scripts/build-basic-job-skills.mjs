@@ -237,7 +237,7 @@ for(const spec of specs){
   rows.push({id:spec.id,job:spec.id.replace(/_[APU]\d+$/,''),path:final?'奥義':entry.kind==='passive'?'パッシブ':'アクティブ',stage:Number(spec.id.match(/\d+$/)[0]),name:spec.name,kind:entry.kind,cost:final?0:Number(spec.meta['固定装備コスト']),mp,ap_to_learn:ap,is_final:final?1:0,element:effect.element??'',effect_json:JSON.stringify(effect)});
 }
 // 個別実装済みの追加職を、基本職の再生成で消さない。
-for(const r of current.filter(r=>r.job==='common'||JSON.parse(r.effect_json||'{}').additional))rows.push(r);
+for(const r of current.filter(r=>r.job==='common'||JSON.parse(r.effect_json||'{}').additional||JSON.parse(r.effect_json||'{}').dual_wield_types))rows.push(r);
 const cols=['id','job','path','stage','name','kind','cost','mp','ap_to_learn','is_final','element','effect_json'];
 const cell=v=>{const t=String(v??'');return /[",\n\r]/.test(t)?'"'+t.replaceAll('"','""')+'"':t};
 fs.writeFileSync(new URL('../data/skills.csv',import.meta.url),'\uFEFF'+cols.join(',')+'\n'+rows.map(r=>cols.map(c=>cell(r[c])).join(',')).join('\n')+'\n');

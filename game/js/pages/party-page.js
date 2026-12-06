@@ -377,15 +377,19 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '') {
 
   function changeSkill(skill, equipped) {
     try {
+      let message = '';
       session.update(game => {
         const target = game.party[index];
-        if (equipped) unequipSkill(target, skill.id);
+        if (equipped) {
+          const sub = target.equip.offhand;
+          if (unequipSkill(data, game, target, skill.id)) message = `${data.equipment.get(sub.id).name}を所持品に戻しました（二刀流の条件を満たさなくなったため）。`;
+        }
         else {
-          if (skill.isFinal && target.loadout?.ultimate) unequipSkill(target, target.loadout.ultimate);
+          if (skill.isFinal && target.loadout?.ultimate) unequipSkill(data, game, target, target.loadout.ultimate);
           equipSkill(data, target, skill.id);
         }
       });
-      showLoadout(index, kind, '', skill.id);
+      showLoadout(index, kind, message, skill.id);
     } catch (error) {
       showLoadout(index, kind, error.message, skill.id);
     }
