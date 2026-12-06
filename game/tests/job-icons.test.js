@@ -43,6 +43,7 @@ test('画像は装飾扱いにし、読み込み失敗と未登録職は武器�
   assert.equal(icon.attrs['aria-hidden'], 'true');
   assert.equal(icon.attrs.width, 48);
   icon.events.error();
-  assert.match(icon.replacement.attrs.src, /weapons\/sword\.png$/);
-  assert.match(jobIcon({ id: 'unknown', startWeapon: 'staff' }).attrs.src, /weapons\/staff\.png$/);
+  assert.equal(icon.replacement.attrs['data-item-icon'], 'sword');
+  assert.equal(icon.replacement.attrs['aria-hidden'], 'true');
+  assert.equal(jobIcon({ id: 'unknown', startWeapon: 'staff' }).attrs['data-item-icon'], 'staff');
 });
