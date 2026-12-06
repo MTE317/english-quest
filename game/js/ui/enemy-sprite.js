@@ -91,6 +91,12 @@ const sprites = new Map([
   ['rogue_mage', new URL('../../assets/enemies/rogue_mage.png', import.meta.url).href],
   ['thunderbird', new URL('../../assets/enemies/thunderbird.png', import.meta.url).href],
   ['wind_spirit', new URL('../../assets/enemies/wind_spirit.png', import.meta.url).href],
+  ['map3_coral_shelka', new URL('../../assets/enemies/map3_coral_shelka.png', import.meta.url).href],
+  ['map3_city_zalk', new URL('../../assets/enemies/map3_city_zalk.png', import.meta.url).href],
+  ['map3_city_neris', new URL('../../assets/enemies/map3_city_neris.png', import.meta.url).href],
+  ['map3_altar_selene', new URL('../../assets/enemies/map3_altar_selene.png', import.meta.url).href],
+  ['map3_palace_triton', new URL('../../assets/enemies/map3_palace_triton.png', import.meta.url).href],
+  ['map3_palace_neptos', new URL('../../assets/enemies/map3_palace_neptos.png', import.meta.url).href],
 ]);
 const byDungeon = new Map([
   ['region1_a', new Set(['slime', 'nut_squirrel', 'pollen_bug', 'snow_hare'])],
@@ -108,7 +114,14 @@ export function enemySpriteUrl(dungeonId, monsterId) {
 }
 
 const nativeSize = { map1_well_keeper: 64, map1_castle_mordred: 64, map1_castle_lord: 72,
-  map2_catacombs_nox: 72, map2_catacombs_verm: 64, map2_gate_bulk: 64, map2_gate_sylvan: 72, map2_pass_grondel: 72, map2_trail_valstorm: 72 };
+  map2_catacombs_nox: 72, map2_catacombs_verm: 64, map2_gate_bulk: 64, map2_gate_sylvan: 72, map2_pass_grondel: 72, map2_trail_valstorm: 72,
+  map3_coral_shelka: 72,
+  map3_city_zalk: 64,
+  map3_city_neris: 72,
+  map3_altar_selene: 72,
+  map3_palace_triton: 64,
+  map3_palace_neptos: 72,
+};
 
 export function battleEnemyArt(dungeonId, enemy) {
   const icon = enemy.icon ?? '';

@@ -16,7 +16,7 @@ import {
 } from '../dungeon.js?v=dungeon-flow-1';
 import { backpackSummary, addItem } from '../loot.js?v=individual-weapon-rules-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=individual-weapon-rules-1';
-import { createBattleView } from '../ui/battle-view.js?v=map2-bounty-art-1';
+import { createBattleView } from '../ui/battle-view.js?v=map345-boss-art-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=module-consistency-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
