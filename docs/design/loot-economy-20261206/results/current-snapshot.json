@@ -1,0 +1,3264 @@
+{
+  "currency": {
+    "version": 1,
+    "scale": 10,
+    "minimum_step": 10,
+    "significant_digits": 3
+  },
+  "rarities": [
+    {
+      "id": "common",
+      "name": "コモン",
+      "weight": 50,
+      "effects": 0,
+      "baseMul": 1,
+      "effectMul": 1
+    },
+    {
+      "id": "uncommon",
+      "name": "アンコモン",
+      "weight": 25,
+      "effects": 1,
+      "baseMul": 1.02,
+      "effectMul": 1.02
+    },
+    {
+      "id": "rare",
+      "name": "レア",
+      "weight": 13,
+      "effects": 2,
+      "baseMul": 1.04,
+      "effectMul": 1.04
+    },
+    {
+      "id": "epic",
+      "name": "エピック",
+      "weight": 7,
+      "effects": 3,
+      "baseMul": 1.07,
+      "effectMul": 1.06
+    },
+    {
+      "id": "legendary",
+      "name": "レジェンダリー",
+      "weight": 3.5,
+      "effects": 4,
+      "baseMul": 1.1,
+      "effectMul": 1.08
+    },
+    {
+      "id": "artifact",
+      "name": "アーティファクト",
+      "weight": 1.3,
+      "effects": 4,
+      "baseMul": 1.13,
+      "effectMul": 1.1
+    },
+    {
+      "id": "origin",
+      "name": "オリジン",
+      "weight": 0.2,
+      "effects": 5,
+      "baseMul": 1.16,
+      "effectMul": 1.12
+    }
+  ],
+  "economy": [
+    {
+      "dungeon_rank": 1,
+      "run_income": 1500,
+      "guild_fee": 4500,
+      "inn_cheap": 100,
+      "inn_good": 250,
+      "revive_per_person": 400,
+      "curse_cure": 300,
+      "craft_gold": 400
+    },
+    {
+      "dungeon_rank": 2,
+      "run_income": 2700,
+      "guild_fee": 8100,
+      "inn_cheap": 100,
+      "inn_good": 450,
+      "revive_per_person": 700,
+      "curse_cure": 500,
+      "craft_gold": 750
+    },
+    {
+      "dungeon_rank": 3,
+      "run_income": 4900,
+      "guild_fee": 14400,
+      "inn_cheap": 100,
+      "inn_good": 800,
+      "revive_per_person": 1300,
+      "curse_cure": 900,
+      "craft_gold": 1350
+    },
+    {
+      "dungeon_rank": 4,
+      "run_income": 8800,
+      "guild_fee": 26100,
+      "inn_cheap": 100,
+      "inn_good": 1500,
+      "revive_per_person": 2300,
+      "curse_cure": 1600,
+      "craft_gold": 2400
+    },
+    {
+      "dungeon_rank": 5,
+      "run_income": 16000,
+      "guild_fee": 45000,
+      "inn_cheap": 100,
+      "inn_good": 2600,
+      "revive_per_person": 4000,
+      "curse_cure": 2800,
+      "craft_gold": 4300
+    },
+    {
+      "dungeon_rank": 6,
+      "run_income": 24800,
+      "guild_fee": 69600,
+      "inn_cheap": 100,
+      "inn_good": 4000,
+      "revive_per_person": 6200,
+      "curse_cure": 4300,
+      "craft_gold": 6700
+    },
+    {
+      "dungeon_rank": 7,
+      "run_income": 38400,
+      "guild_fee": 108000,
+      "inn_cheap": 100,
+      "inn_good": 6200,
+      "revive_per_person": 9600,
+      "curse_cure": 6700,
+      "craft_gold": 10300
+    },
+    {
+      "dungeon_rank": 8,
+      "run_income": 59600,
+      "guild_fee": 167400,
+      "inn_cheap": 100,
+      "inn_good": 9700,
+      "revive_per_person": 14900,
+      "curse_cure": 10400,
+      "craft_gold": 16000
+    },
+    {
+      "dungeon_rank": 9,
+      "run_income": 92400,
+      "guild_fee": 259800,
+      "inn_cheap": 100,
+      "inn_good": 15000,
+      "revive_per_person": 23100,
+      "curse_cure": 16200,
+      "craft_gold": 24800
+    },
+    {
+      "dungeon_rank": 10,
+      "run_income": 143100,
+      "guild_fee": 402600,
+      "inn_cheap": 100,
+      "inn_good": 23300,
+      "revive_per_person": 35800,
+      "curse_cure": 25100,
+      "craft_gold": 38500
+    },
+    {
+      "dungeon_rank": 11,
+      "run_income": 221900,
+      "guild_fee": 624000,
+      "inn_cheap": 100,
+      "inn_good": 36100,
+      "revive_per_person": 55500,
+      "curse_cure": 38800,
+      "craft_gold": 59600
+    },
+    {
+      "dungeon_rank": 12,
+      "run_income": 343900,
+      "guild_fee": 967200,
+      "inn_cheap": 100,
+      "inn_good": 55900,
+      "revive_per_person": 86000,
+      "curse_cure": 60200,
+      "craft_gold": 92400
+    }
+  ],
+  "enhance": [
+    {
+      "from_level": "0",
+      "to_level": "1",
+      "success_rate": "1",
+      "cost_formula": "★別強化基準×enhance_cost_growth(1.5)^今の強化値×部位係数",
+      "stone_id": "enhancement_stone_1",
+      "stone_count": "3"
+    },
+    {
+      "from_level": "1",
+      "to_level": "2",
+      "success_rate": "1",
+      "cost_formula": "★別強化基準×enhance_cost_growth(1.5)^今の強化値×部位係数",
+      "stone_id": "enhancement_stone_1",
+      "stone_count": "3"
+    },
+    {
+      "from_level": "2",
+      "to_level": "3",
+      "success_rate": "1",
+      "cost_formula": "★別強化基準×enhance_cost_growth(1.5)^今の強化値×部位係数",
+      "stone_id": "enhancement_stone_1",
+      "stone_count": "3"
+    },
+    {
+      "from_level": "3",
+      "to_level": "4",
+      "success_rate": "1",
+      "cost_formula": "★別強化基準×enhance_cost_growth(1.5)^今の強化値×部位係数",
+      "stone_id": "enhancement_stone_2",
+      "stone_count": "5"
+    },
+    {
+      "from_level": "4",
+      "to_level": "5",
+      "success_rate": "1",
+      "cost_formula": "★別強化基準×enhance_cost_growth(1.5)^今の強化値×部位係数",
+      "stone_id": "enhancement_stone_2",
+      "stone_count": "5"
+    },
+    {
+      "from_level": "5",
+      "to_level": "6",
+      "success_rate": "0.9",
+      "cost_formula": "★別強化基準×enhance_cost_growth(1.5)^今の強化値×部位係数",
+      "stone_id": "enhancement_stone_3",
+      "stone_count": "5"
+    },
+    {
+      "from_level": "6",
+      "to_level": "7",
+      "success_rate": "0.75",
+      "cost_formula": "★別強化基準×enhance_cost_growth(1.5)^今の強化値×部位係数",
+      "stone_id": "enhancement_stone_3",
+      "stone_count": "5"
+    },
+    {
+      "from_level": "7",
+      "to_level": "8",
+      "success_rate": "0.6",
+      "cost_formula": "★別強化基準×enhance_cost_growth(1.5)^今の強化値×部位係数",
+      "stone_id": "enhancement_stone_4",
+      "stone_count": "10"
+    },
+    {
+      "from_level": "8",
+      "to_level": "9",
+      "success_rate": "0.45",
+      "cost_formula": "★別強化基準×enhance_cost_growth(1.5)^今の強化値×部位係数",
+      "stone_id": "enhancement_stone_4",
+      "stone_count": "10"
+    },
+    {
+      "from_level": "9",
+      "to_level": "10",
+      "success_rate": "0.3",
+      "cost_formula": "★別強化基準×enhance_cost_growth(1.5)^今の強化値×部位係数",
+      "stone_id": "enhancement_stone_5",
+      "stone_count": "10"
+    }
+  ],
+  "facilities": [
+    {
+      "rank": "1",
+      "invest_cost": 0,
+      "enhance_cap": "3",
+      "craft_item_lv": "12",
+      "craft_star_cap": "1",
+      "unlocks": 94
+    },
+    {
+      "rank": "2",
+      "invest_cost": 3000,
+      "enhance_cap": "5",
+      "craft_item_lv": "22",
+      "craft_star_cap": "2",
+      "unlocks": 98
+    },
+    {
+      "rank": "3",
+      "invest_cost": 6000,
+      "enhance_cap": "7",
+      "craft_item_lv": "32",
+      "craft_star_cap": "3",
+      "unlocks": 95
+    },
+    {
+      "rank": "4",
+      "invest_cost": 11000,
+      "enhance_cap": "9",
+      "craft_item_lv": "42",
+      "craft_star_cap": "4",
+      "unlocks": 86
+    },
+    {
+      "rank": "5",
+      "invest_cost": 20000,
+      "enhance_cap": "10",
+      "craft_item_lv": "52",
+      "craft_star_cap": "5",
+      "unlocks": 70
+    },
+    {
+      "rank": "6",
+      "invest_cost": 34000,
+      "enhance_cap": "10",
+      "craft_item_lv": "62",
+      "craft_star_cap": "6",
+      "unlocks": 91
+    },
+    {
+      "rank": "7",
+      "invest_cost": 70000,
+      "enhance_cap": "10",
+      "craft_item_lv": "72",
+      "craft_star_cap": "7",
+      "unlocks": 75
+    },
+    {
+      "rank": "8",
+      "invest_cost": 100000,
+      "enhance_cap": "10",
+      "craft_item_lv": "82",
+      "craft_star_cap": "8",
+      "unlocks": 80
+    },
+    {
+      "rank": "9",
+      "invest_cost": 300000,
+      "enhance_cap": "10",
+      "craft_item_lv": "92",
+      "craft_star_cap": "9",
+      "unlocks": 66
+    },
+    {
+      "rank": "10",
+      "invest_cost": 500000,
+      "enhance_cap": "10",
+      "craft_item_lv": "102",
+      "craft_star_cap": "10",
+      "unlocks": 83
+    },
+    {
+      "rank": "11",
+      "invest_cost": 1000000,
+      "enhance_cap": "10",
+      "craft_item_lv": "112",
+      "craft_star_cap": "12",
+      "unlocks": 154
+    }
+  ],
+  "enchantGrades": [
+    {
+      "grade": "1",
+      "workshop_rank": "1",
+      "value_mul": "0.7",
+      "gold": 1000,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "2",
+      "workshop_rank": "2",
+      "value_mul": "0.8",
+      "gold": 1600,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "3",
+      "workshop_rank": "3",
+      "value_mul": "0.9",
+      "gold": 2400,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "4",
+      "workshop_rank": "4",
+      "value_mul": "1.0",
+      "gold": 3400,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "5",
+      "workshop_rank": "5",
+      "value_mul": "1.1",
+      "gold": 4600,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "6",
+      "workshop_rank": "6",
+      "value_mul": "1.2",
+      "gold": 6000,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "7",
+      "workshop_rank": "7",
+      "value_mul": "1.3",
+      "gold": 7600,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "8",
+      "workshop_rank": "8",
+      "value_mul": "1.4",
+      "gold": 9400,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "9",
+      "workshop_rank": "9",
+      "value_mul": "1.5",
+      "gold": 11400,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "10",
+      "workshop_rank": "10",
+      "value_mul": "1.6",
+      "gold": 13600,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "11",
+      "workshop_rank": "11",
+      "value_mul": "1.8",
+      "gold": 16000,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    }
+  ],
+  "ranks": [
+    {
+      "id": "E",
+      "title": "見習い",
+      "pointsRequired": 0,
+      "facilityCap": 1,
+      "maxDungeonRank": 1,
+      "questBonus": 0,
+      "shopDiscount": 0
+    },
+    {
+      "id": "E+",
+      "title": "駆け出し",
+      "pointsRequired": 200,
+      "facilityCap": 2,
+      "maxDungeonRank": 1,
+      "questBonus": 0,
+      "shopDiscount": 0
+    },
+    {
+      "id": "D",
+      "title": "一人前",
+      "pointsRequired": 1200,
+      "facilityCap": 3,
+      "maxDungeonRank": 2,
+      "questBonus": 0,
+      "shopDiscount": 0
+    },
+    {
+      "id": "D+",
+      "title": "熟練",
+      "pointsRequired": 2500,
+      "facilityCap": 4,
+      "maxDungeonRank": 3,
+      "questBonus": 0,
+      "shopDiscount": 0
+    },
+    {
+      "id": "C",
+      "title": "歴戦",
+      "pointsRequired": 5000,
+      "facilityCap": 5,
+      "maxDungeonRank": 4,
+      "questBonus": 0,
+      "shopDiscount": 0
+    },
+    {
+      "id": "C+",
+      "title": "精鋭",
+      "pointsRequired": 8000,
+      "facilityCap": 6,
+      "maxDungeonRank": 5,
+      "questBonus": 0,
+      "shopDiscount": 0
+    },
+    {
+      "id": "B",
+      "title": "達人",
+      "pointsRequired": 12000,
+      "facilityCap": 7,
+      "maxDungeonRank": 7,
+      "questBonus": 0,
+      "shopDiscount": 0
+    },
+    {
+      "id": "B+",
+      "title": "名手",
+      "pointsRequired": 18000,
+      "facilityCap": 8,
+      "maxDungeonRank": 8,
+      "questBonus": 0,
+      "shopDiscount": 0
+    },
+    {
+      "id": "A",
+      "title": "英傑",
+      "pointsRequired": 25000,
+      "facilityCap": 9,
+      "maxDungeonRank": 10,
+      "questBonus": 0,
+      "shopDiscount": 0
+    },
+    {
+      "id": "A+",
+      "title": "英雄",
+      "pointsRequired": 33000,
+      "facilityCap": 10,
+      "maxDungeonRank": 11,
+      "questBonus": 0,
+      "shopDiscount": 0
+    },
+    {
+      "id": "S",
+      "title": "伝説",
+      "pointsRequired": 50000,
+      "facilityCap": 11,
+      "maxDungeonRank": 12,
+      "questBonus": 0,
+      "shopDiscount": 0
+    }
+  ],
+  "bountyChance": 0.08,
+  "elites": {
+    "version": 1,
+    "eligible": [
+      "slime",
+      "goblin",
+      "wolf_pup",
+      "fort_bandit"
+    ],
+    "chance": 0.06,
+    "maxPerBattle": 1,
+    "maxPerExpedition": 1,
+    "statMultipliers": {
+      "hp": 1.5,
+      "mp": 1.2,
+      "str": 1.2,
+      "mag": 1.2,
+      "def": 1.2,
+      "res": 1.2,
+      "spd": 1.1
+    },
+    "rareMaterialMultiplier": 3,
+    "rareGearWeightMultiplier": 2
+  },
+  "battleGoldMultiplier": 1.2,
+  "expeditionFeeRate": 0.08,
+  "newGameGold": 10000,
+  "bank": {
+    "loan_interest_monthly": 0.03,
+    "overdue_interest_monthly": 0.1
+  },
+  "items": [
+    {
+      "id": "reveal_talisman",
+      "name": "看破の札",
+      "price": 200,
+      "shopRank": 1,
+      "effect": "inspect_weakness",
+      "value": 1,
+      "valueText": "1",
+      "target": "enemy",
+      "description": "敵1体のHPと未判明の弱点1つを調べて図鑑に記録する。戦闘中のみ使用可",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "potion",
+      "name": "回復薬",
+      "price": 200,
+      "shopRank": 1,
+      "effect": "heal_hp",
+      "value": 150,
+      "valueText": "150",
+      "target": "ally",
+      "description": "味方1人のHPを150回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "bounty_lure",
+      "name": "賞金首のおびき寄せ香",
+      "price": 300,
+      "shopRank": 1,
+      "effect": "bounty_lure",
+      "value": 15,
+      "valueText": "15",
+      "target": "self",
+      "description": "出発時に使うと賞金首の遭遇率が15ポイント上がる",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "hi_potion",
+      "name": "上回復薬",
+      "price": 900,
+      "shopRank": 3,
+      "effect": "heal_hp",
+      "value": 400,
+      "valueText": "400",
+      "target": "ally",
+      "description": "味方1人のHPを400回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "x_potion",
+      "name": "特上回復薬",
+      "price": 3500,
+      "shopRank": 6,
+      "effect": "heal_hp",
+      "value": 800,
+      "valueText": "800",
+      "target": "ally",
+      "description": "味方1人のHPを800回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "elixir",
+      "name": "秘薬",
+      "price": 12000,
+      "shopRank": 9,
+      "effect": "heal_hp",
+      "value": 1500,
+      "valueText": "1500",
+      "target": "ally",
+      "description": "味方1人のHPを1,500回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "grand_elixir",
+      "name": "霊薬",
+      "price": 35000,
+      "shopRank": 11,
+      "effect": "heal_hp",
+      "value": 2500,
+      "valueText": "2500",
+      "target": "ally",
+      "description": "味方1人のHPを2,500回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "healing_incense",
+      "name": "癒しの香",
+      "price": 2500,
+      "shopRank": 4,
+      "effect": "heal_hp_all",
+      "value": 300,
+      "valueText": "300",
+      "target": "allies",
+      "description": "味方全員のHPを300回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "grand_incense",
+      "name": "大いなる癒しの香",
+      "price": 25000,
+      "shopRank": 9,
+      "effect": "heal_hp_all",
+      "value": 1200,
+      "valueText": "1200",
+      "target": "allies",
+      "description": "味方全員のHPを1,200回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "ether",
+      "name": "魔力の水",
+      "price": 300,
+      "shopRank": 1,
+      "effect": "heal_mp",
+      "value": 30,
+      "valueText": "30",
+      "target": "ally",
+      "description": "味方1人のMPを30回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "hi_ether",
+      "name": "魔力の霊水",
+      "price": 1800,
+      "shopRank": 4,
+      "effect": "heal_mp",
+      "value": 60,
+      "valueText": "60",
+      "target": "ally",
+      "description": "味方1人のMPを60回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "x_ether",
+      "name": "魔力の秘水",
+      "price": 10000,
+      "shopRank": 8,
+      "effect": "heal_mp",
+      "value": 120,
+      "valueText": "120",
+      "target": "ally",
+      "description": "味方1人のMPを120回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "revive_salts",
+      "name": "気付け薬",
+      "price": 600,
+      "shopRank": 1,
+      "effect": "revive_pct",
+      "value": 30,
+      "valueText": "30",
+      "target": "ally",
+      "description": "戦闘不能の味方をHP30%で起こす",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "life_drop",
+      "name": "命の雫",
+      "price": 4000,
+      "shopRank": 5,
+      "effect": "revive_pct",
+      "value": 100,
+      "valueText": "100",
+      "target": "ally",
+      "description": "戦闘不能の味方をHP100%で起こす",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "antidote",
+      "name": "毒消し",
+      "price": 100,
+      "shopRank": 1,
+      "effect": "cure_status",
+      "value": null,
+      "valueText": "poison",
+      "target": "ally",
+      "description": "毒・猛毒を治す",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "blood_salve",
+      "name": "血止め薬",
+      "price": 150,
+      "shopRank": 1,
+      "effect": "cure_status",
+      "value": null,
+      "valueText": "bleed|burn",
+      "target": "ally",
+      "description": "出血・火傷を治す",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "numb_remedy",
+      "name": "しびれ取り",
+      "price": 150,
+      "shopRank": 1,
+      "effect": "cure_status",
+      "value": null,
+      "valueText": "paralysis|bind",
+      "target": "ally",
+      "description": "麻痺・束縛を治す",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "eye_drops",
+      "name": "目薬",
+      "price": 150,
+      "shopRank": 1,
+      "effect": "cure_status",
+      "value": null,
+      "valueText": "blind|confusion",
+      "target": "ally",
+      "description": "暗闇・混乱を治す",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "wake_herb",
+      "name": "気付け草",
+      "price": 200,
+      "shopRank": 2,
+      "effect": "cure_status",
+      "value": null,
+      "valueText": "sleep|freeze",
+      "target": "ally",
+      "description": "睡眠・凍結を治す",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "throat_drop",
+      "name": "のど薬",
+      "price": 200,
+      "shopRank": 2,
+      "effect": "cure_status",
+      "value": null,
+      "valueText": "silence|seal",
+      "target": "ally",
+      "description": "沈黙・封印を治す",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "courage_nut",
+      "name": "勇気の実",
+      "price": 200,
+      "shopRank": 2,
+      "effect": "cure_status",
+      "value": null,
+      "valueText": "fear",
+      "target": "ally",
+      "description": "恐怖を治す",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "purify_draught",
+      "name": "浄化の薬",
+      "price": 450,
+      "shopRank": 3,
+      "effect": "cure_status",
+      "value": null,
+      "valueText": "poison|toxic|burn|bleed",
+      "target": "ally",
+      "description": "毒・猛毒・火傷・出血をまとめて治す",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "awaken_draught",
+      "name": "目覚めの薬",
+      "price": 450,
+      "shopRank": 3,
+      "effect": "cure_status",
+      "value": null,
+      "valueText": "sleep|paralysis|freeze|bind",
+      "target": "ally",
+      "description": "睡眠・麻痺・凍結・束縛をまとめて治す",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "clarity_draught",
+      "name": "澄心の薬",
+      "price": 500,
+      "shopRank": 3,
+      "effect": "cure_status",
+      "value": null,
+      "valueText": "fear|silence|seal|blind|confusion",
+      "target": "ally",
+      "description": "恐怖・沈黙・封印・暗闇・混乱をまとめて治す",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "panacea",
+      "name": "万能薬",
+      "price": 1200,
+      "shopRank": 5,
+      "effect": "cure_status",
+      "value": null,
+      "valueText": "all",
+      "target": "ally",
+      "description": "すべての状態異常を治す",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "return_feather",
+      "name": "帰還の羽",
+      "price": 400,
+      "shopRank": 1,
+      "effect": "return_town",
+      "value": null,
+      "valueText": "",
+      "target": "party",
+      "description": "ダンジョンから拾ったものを持って帰還する",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "smoke_ball",
+      "name": "煙玉",
+      "price": 200,
+      "shopRank": 1,
+      "effect": "escape",
+      "value": null,
+      "valueText": "",
+      "target": "party",
+      "description": "逃走可能な戦闘から確実に逃げる。最終戦を逃げても踏破にはならない",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "vital_s",
+      "name": "活力の薬",
+      "price": 3000,
+      "shopRank": 3,
+      "effect": "heal_hp_pct",
+      "value": 10,
+      "valueText": "10",
+      "target": "ally",
+      "description": "味方1人のHPを最大の10%回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "vital_m",
+      "name": "活力の霊薬",
+      "price": 30000,
+      "shopRank": 6,
+      "effect": "heal_hp_pct",
+      "value": 30,
+      "valueText": "30",
+      "target": "ally",
+      "description": "味方1人のHPを最大の30%回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "vital_l",
+      "name": "活力の神薬",
+      "price": 150000,
+      "shopRank": 10,
+      "effect": "heal_hp_pct",
+      "value": 60,
+      "valueText": "60",
+      "target": "ally",
+      "description": "味方1人のHPを最大の60%回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "vital_all",
+      "name": "活力の香",
+      "price": 80000,
+      "shopRank": 8,
+      "effect": "heal_hp_all_pct",
+      "value": 20,
+      "valueText": "20",
+      "target": "allies",
+      "description": "味方全員のHPを最大の20%回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "mana_s",
+      "name": "魔力の薬",
+      "price": 4000,
+      "shopRank": 3,
+      "effect": "heal_mp_pct",
+      "value": 10,
+      "valueText": "10",
+      "target": "ally",
+      "description": "味方1人のMPを最大の10%回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "mana_m",
+      "name": "魔力の霊薬",
+      "price": 40000,
+      "shopRank": 7,
+      "effect": "heal_mp_pct",
+      "value": 30,
+      "valueText": "30",
+      "target": "ally",
+      "description": "味方1人のMPを最大の30%回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "mana_l",
+      "name": "魔力の神薬",
+      "price": 200000,
+      "shopRank": 10,
+      "effect": "heal_mp_pct",
+      "value": 60,
+      "valueText": "60",
+      "target": "ally",
+      "description": "味方1人のMPを最大の60%回復",
+      "turns": null,
+      "battles": null,
+      "source": "店"
+    },
+    {
+      "id": "buff_str_1",
+      "name": "力の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_str",
+      "value": 15,
+      "valueText": "15",
+      "target": "allies",
+      "description": "味方全員のSTRが4ターン15%上がる",
+      "turns": 4,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_str_2",
+      "name": "強い力の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_str",
+      "value": 25,
+      "valueText": "25",
+      "target": "allies",
+      "description": "味方全員のSTRが4ターン25%上がる",
+      "turns": 4,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_str_3",
+      "name": "大いなる力の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_str",
+      "value": 35,
+      "valueText": "35",
+      "target": "allies",
+      "description": "味方全員のSTRが5ターン35%上がる",
+      "turns": 5,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_str_4",
+      "name": "至高の力の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_str",
+      "value": 50,
+      "valueText": "50",
+      "target": "allies",
+      "description": "味方全員のSTRが5ターン50%上がる",
+      "turns": 5,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_mag_1",
+      "name": "叡智の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_mag",
+      "value": 15,
+      "valueText": "15",
+      "target": "allies",
+      "description": "味方全員のMAGが4ターン15%上がる",
+      "turns": 4,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_mag_2",
+      "name": "強い叡智の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_mag",
+      "value": 25,
+      "valueText": "25",
+      "target": "allies",
+      "description": "味方全員のMAGが4ターン25%上がる",
+      "turns": 4,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_mag_3",
+      "name": "大いなる叡智の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_mag",
+      "value": 35,
+      "valueText": "35",
+      "target": "allies",
+      "description": "味方全員のMAGが5ターン35%上がる",
+      "turns": 5,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_mag_4",
+      "name": "至高の叡智の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_mag",
+      "value": 50,
+      "valueText": "50",
+      "target": "allies",
+      "description": "味方全員のMAGが5ターン50%上がる",
+      "turns": 5,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_def_1",
+      "name": "守りの薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_def",
+      "value": 15,
+      "valueText": "15",
+      "target": "allies",
+      "description": "味方全員のDEFが4ターン15%上がる",
+      "turns": 4,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_def_2",
+      "name": "強い守りの薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_def",
+      "value": 25,
+      "valueText": "25",
+      "target": "allies",
+      "description": "味方全員のDEFが4ターン25%上がる",
+      "turns": 4,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_def_3",
+      "name": "大いなる守りの薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_def",
+      "value": 35,
+      "valueText": "35",
+      "target": "allies",
+      "description": "味方全員のDEFが5ターン35%上がる",
+      "turns": 5,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_def_4",
+      "name": "至高の守りの薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_def",
+      "value": 50,
+      "valueText": "50",
+      "target": "allies",
+      "description": "味方全員のDEFが5ターン50%上がる",
+      "turns": 5,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_res_1",
+      "name": "魔除けの薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_res",
+      "value": 15,
+      "valueText": "15",
+      "target": "allies",
+      "description": "味方全員のRESが4ターン15%上がる",
+      "turns": 4,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_res_2",
+      "name": "強い魔除けの薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_res",
+      "value": 25,
+      "valueText": "25",
+      "target": "allies",
+      "description": "味方全員のRESが4ターン25%上がる",
+      "turns": 4,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_res_3",
+      "name": "大いなる魔除けの薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_res",
+      "value": 35,
+      "valueText": "35",
+      "target": "allies",
+      "description": "味方全員のRESが5ターン35%上がる",
+      "turns": 5,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_res_4",
+      "name": "至高の魔除けの薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_res",
+      "value": 50,
+      "valueText": "50",
+      "target": "allies",
+      "description": "味方全員のRESが5ターン50%上がる",
+      "turns": 5,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_spd_1",
+      "name": "疾風の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_spd",
+      "value": 15,
+      "valueText": "15",
+      "target": "allies",
+      "description": "味方全員のSPDが4ターン15%上がる",
+      "turns": 4,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_spd_2",
+      "name": "強い疾風の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_spd",
+      "value": 25,
+      "valueText": "25",
+      "target": "allies",
+      "description": "味方全員のSPDが4ターン25%上がる",
+      "turns": 4,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_spd_3",
+      "name": "大いなる疾風の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_spd",
+      "value": 35,
+      "valueText": "35",
+      "target": "allies",
+      "description": "味方全員のSPDが5ターン35%上がる",
+      "turns": 5,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_spd_4",
+      "name": "至高の疾風の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_spd",
+      "value": 50,
+      "valueText": "50",
+      "target": "allies",
+      "description": "味方全員のSPDが5ターン50%上がる",
+      "turns": 5,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_crt_1",
+      "name": "鷹の目の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_crt",
+      "value": 5,
+      "valueText": "5",
+      "target": "allies",
+      "description": "味方全員の会心率が4ターン+5%",
+      "turns": 4,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_crt_2",
+      "name": "強い鷹の目の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_crt",
+      "value": 8,
+      "valueText": "8",
+      "target": "allies",
+      "description": "味方全員の会心率が4ターン+8%",
+      "turns": 4,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_crt_3",
+      "name": "大いなる鷹の目の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_crt",
+      "value": 12,
+      "valueText": "12",
+      "target": "allies",
+      "description": "味方全員の会心率が5ターン+12%",
+      "turns": 5,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "buff_crt_4",
+      "name": "至高の鷹の目の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "buff_crt",
+      "value": 17,
+      "valueText": "17",
+      "target": "allies",
+      "description": "味方全員の会心率が5ターン+17%",
+      "turns": 5,
+      "battles": null,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_fire_1",
+      "name": "炎よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "fire:25",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける炎属性のダメージを25%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_fire_2",
+      "name": "強い炎よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "fire:40",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける炎属性のダメージを40%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_fire_3",
+      "name": "大いなる炎よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "fire:60",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける炎属性のダメージを60%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_ice_1",
+      "name": "氷よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "ice:25",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける氷属性のダメージを25%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_ice_2",
+      "name": "強い氷よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "ice:40",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける氷属性のダメージを40%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_ice_3",
+      "name": "大いなる氷よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "ice:60",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける氷属性のダメージを60%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_wind_1",
+      "name": "風よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "wind:25",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける風属性のダメージを25%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_wind_2",
+      "name": "強い風よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "wind:40",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける風属性のダメージを40%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_wind_3",
+      "name": "大いなる風よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "wind:60",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける風属性のダメージを60%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_earth_1",
+      "name": "土よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "earth:25",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける土属性のダメージを25%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_earth_2",
+      "name": "強い土よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "earth:40",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける土属性のダメージを40%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_earth_3",
+      "name": "大いなる土よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "earth:60",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける土属性のダメージを60%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_thunder_1",
+      "name": "雷よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "thunder:25",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける雷属性のダメージを25%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_thunder_2",
+      "name": "強い雷よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "thunder:40",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける雷属性のダメージを40%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_thunder_3",
+      "name": "大いなる雷よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "thunder:60",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける雷属性のダメージを60%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_water_1",
+      "name": "水よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "water:25",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける水属性のダメージを25%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_water_2",
+      "name": "強い水よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "water:40",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける水属性のダメージを40%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_water_3",
+      "name": "大いなる水よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "water:60",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける水属性のダメージを60%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_light_1",
+      "name": "光よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "light:25",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける光属性のダメージを25%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_light_2",
+      "name": "強い光よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "light:40",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける光属性のダメージを40%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_light_3",
+      "name": "大いなる光よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "light:60",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける光属性のダメージを60%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_dark_1",
+      "name": "闇よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "dark:25",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける闇属性のダメージを25%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_dark_2",
+      "name": "強い闇よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "dark:40",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける闇属性のダメージを40%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "resist_dark_3",
+      "name": "大いなる闇よけの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_elem_all",
+      "value": null,
+      "valueText": "dark:60",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が受ける闇属性のダメージを60%減らす",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "sres_dot_1",
+      "name": "浄血の香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_status_all",
+      "value": null,
+      "valueText": "継続ダメージ:40",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が「継続ダメージ」系の状態異常（毒・猛毒・火傷・出血）にかかる確率が40%下がる",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "sres_dot_2",
+      "name": "強い浄血の香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_status_all",
+      "value": null,
+      "valueText": "継続ダメージ:60",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が「継続ダメージ」系の状態異常（毒・猛毒・火傷・出血）にかかる確率が60%下がる",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "sres_dot_3",
+      "name": "大いなる浄血の香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_status_all",
+      "value": null,
+      "valueText": "継続ダメージ:100",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が「継続ダメージ」系の状態異常（毒・猛毒・火傷・出血）にかからない",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "sres_lock_1",
+      "name": "覚醒の香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_status_all",
+      "value": null,
+      "valueText": "行動を封じる:40",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が「行動を封じる」系の状態異常（睡眠・麻痺・凍結・スタン・石化・束縛）にかかる確率が40%下がる",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "sres_lock_2",
+      "name": "強い覚醒の香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_status_all",
+      "value": null,
+      "valueText": "行動を封じる:60",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が「行動を封じる」系の状態異常（睡眠・麻痺・凍結・スタン・石化・束縛）にかかる確率が60%下がる",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "sres_lock_3",
+      "name": "大いなる覚醒の香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_status_all",
+      "value": null,
+      "valueText": "行動を封じる:100",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が「行動を封じる」系の状態異常（睡眠・麻痺・凍結・スタン・石化・束縛）にかからない",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "sres_limit_1",
+      "name": "澄心の香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_status_all",
+      "value": null,
+      "valueText": "行動を制限:40",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が「行動を制限」系の状態異常（恐怖・沈黙・封印・暗闇・混乱・魅了・挑発）にかかる確率が40%下がる",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "sres_limit_2",
+      "name": "強い澄心の香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_status_all",
+      "value": null,
+      "valueText": "行動を制限:60",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が「行動を制限」系の状態異常（恐怖・沈黙・封印・暗闇・混乱・魅了・挑発）にかかる確率が60%下がる",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "sres_limit_3",
+      "name": "大いなる澄心の香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_status_all",
+      "value": null,
+      "valueText": "行動を制限:100",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が「行動を制限」系の状態異常（恐怖・沈黙・封印・暗闇・混乱・魅了・挑発）にかからない",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "sres_weak_1",
+      "name": "護りの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_status_all",
+      "value": null,
+      "valueText": "弱体化:40",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が「弱体化」系の状態異常（呪い・魔力漏出・死の宣告）にかかる確率が40%下がる",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "sres_weak_2",
+      "name": "強い護りの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_status_all",
+      "value": null,
+      "valueText": "弱体化:60",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が「弱体化」系の状態異常（呪い・魔力漏出・死の宣告）にかかる確率が60%下がる",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "sres_weak_3",
+      "name": "大いなる護りの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_status_all",
+      "value": null,
+      "valueText": "弱体化:100",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員が「弱体化」系の状態異常（呪い・魔力漏出・死の宣告）にかからない",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "sres_all_1",
+      "name": "万象の守りの香",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "resist_status_all",
+      "value": null,
+      "valueText": "すべて:50",
+      "target": "allies",
+      "description": "戦闘の外で焚く。3戦のあいだ、味方全員がすべての状態異常にかかる確率が50%下がる",
+      "turns": null,
+      "battles": 3,
+      "source": "調合のみ"
+    },
+    {
+      "id": "life_tonic",
+      "name": "生命の薬",
+      "price": 0,
+      "shopRank": 1,
+      "effect": "receive_heal",
+      "value": 20,
+      "valueText": "20",
+      "target": "allies",
+      "description": "味方全員が受けるHP回復量を4ターン20%増やす。戦闘中のみ",
+      "turns": 4,
+      "battles": null,
+      "source": "調合のみ"
+    }
+  ],
+  "bountyProfiles": [
+    [
+      "map1_bounty_almiraj",
+      {
+        "role": "bounty",
+        "referenceId": "cave_rat",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 1000,
+        "fame": 50,
+        "common": {
+          "id": "nut_squirrel_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_1",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map1_bounty_oberon",
+      {
+        "role": "bounty",
+        "referenceId": "map1_valley_hawk",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 3000,
+        "fame": 150,
+        "common": {
+          "id": "prank_pixie_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_1",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map1_bounty_grimgar",
+      {
+        "role": "bounty",
+        "referenceId": "exp_howling_canyon_6",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 8000,
+        "fame": 250,
+        "common": {
+          "id": "nut_squirrel_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_2",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map2_bounty_morvan",
+      {
+        "role": "bounty",
+        "referenceId": "rogue_mage",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 3000,
+        "fame": 150,
+        "common": {
+          "id": "skeleton_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_1",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map2_bounty_gald",
+      {
+        "role": "bounty",
+        "referenceId": "rock_troll",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 3000,
+        "fame": 150,
+        "common": {
+          "id": "stone_statue_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_1",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map2_bounty_aerok",
+      {
+        "role": "bounty",
+        "referenceId": "m03_006",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 8000,
+        "fame": 250,
+        "common": {
+          "id": "owl_sage_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_2",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map2_bounty_naglas",
+      {
+        "role": "bounty",
+        "referenceId": "iron_worm",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 12000,
+        "fame": 350,
+        "common": {
+          "id": "map2_reservoir_varnaga_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_2",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map3_bounty_barl",
+      {
+        "role": "bounty",
+        "referenceId": "map3_pearl_niad",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 8000,
+        "fame": 250,
+        "common": {
+          "id": "map3_shore_kail_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_2",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map3_bounty_caelum",
+      {
+        "role": "bounty",
+        "referenceId": "m03_006",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 8000,
+        "fame": 250,
+        "common": {
+          "id": "owl_sage_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_2",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map3_bounty_delgis",
+      {
+        "role": "bounty",
+        "referenceId": "map2_reservoir_mirage_wraith",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 12000,
+        "fame": 350,
+        "common": {
+          "id": "map3_moon_wisp_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_2",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map3_bounty_morla",
+      {
+        "role": "bounty",
+        "referenceId": "map3_trench_reference_mola",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 18000,
+        "fame": 500,
+        "common": {
+          "id": "map3_trench_meruk_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_3",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map4_bounty_ashkarn",
+      {
+        "role": "bounty",
+        "referenceId": "map4_ridge_ravok",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 12000,
+        "fame": 350,
+        "common": {
+          "id": "map4_ash_drake_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_2",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map4_bounty_obsidurn",
+      {
+        "role": "bounty",
+        "referenceId": "map4_sky_draen",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 18000,
+        "fame": 500,
+        "common": {
+          "id": "map4_obsid_sord_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_3",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map4_bounty_stellar",
+      {
+        "role": "bounty",
+        "referenceId": "map4_den_rhodra",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 18000,
+        "fame": 500,
+        "common": {
+          "id": "map4_cloud_lumiel_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_3",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map4_bounty_kaized",
+      {
+        "role": "bounty",
+        "referenceId": "map4_future_berio",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 26000,
+        "fame": 650,
+        "common": {
+          "id": "map4_den_rhodra_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_3",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map5_bounty_gearwulf",
+      {
+        "role": "bounty",
+        "referenceId": "map5_alloy_jargo",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 18000,
+        "fame": 500,
+        "common": {
+          "id": "map5_trans_orx_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_3",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map5_bounty_voldrant",
+      {
+        "role": "bounty",
+        "referenceId": "map5_core_zenith",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 26000,
+        "fame": 650,
+        "common": {
+          "id": "map5_auto_veklon_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_3",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map5_bounty_asmod",
+      {
+        "role": "bounty",
+        "referenceId": "map5_null_rheza",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 26000,
+        "fame": 650,
+        "common": {
+          "id": "map5_seal_velgra_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_3",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ],
+    [
+      "map5_bounty_nullox",
+      {
+        "role": "bounty",
+        "referenceId": "map5_reference_alvane",
+        "experienceMultiplier": 3,
+        "apMultiplier": 3,
+        "gold": 36000,
+        "fame": 850,
+        "common": {
+          "id": "map5_null_eyris_mat",
+          "min": 5,
+          "max": 10
+        },
+        "extras": [
+          {
+            "id": "enchant_powder",
+            "min": 2,
+            "max": 2,
+            "chance": 0.3
+          },
+          {
+            "id": "enhancement_stone_4",
+            "min": 1,
+            "max": 1,
+            "chance": 0.2
+          }
+        ]
+      }
+    ]
+  ],
+  "facilitiesDefinitions": [
+    {
+      "id": "workshop",
+      "name": "制作・強化",
+      "role": "装備制作・強化・エンチャント",
+      "maxRank": 11
+    },
+    {
+      "id": "item_shop",
+      "name": "道具屋",
+      "role": "道具の品ぞろえ・バックパック拡張",
+      "maxRank": 11
+    },
+    {
+      "id": "alchemy",
+      "name": "調合所",
+      "role": "調合レシピ",
+      "maxRank": 11
+    },
+    {
+      "id": "temple",
+      "name": "神殿",
+      "role": "転職先の段階解放",
+      "maxRank": 7
+    }
+  ],
+  "alchemy": [
+    {
+      "id": "rc_buff_str_1",
+      "result": "buff_str_1",
+      "qty": "2",
+      "workshop_rank": "1",
+      "materials": "essence_beast_dragon_1:1",
+      "gold": 500,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_str_2",
+      "result": "buff_str_2",
+      "qty": "2",
+      "workshop_rank": "4",
+      "materials": "essence_beast_dragon_2:2",
+      "gold": 3000,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_buff_str_3",
+      "result": "buff_str_3",
+      "qty": "2",
+      "workshop_rank": "7",
+      "materials": "essence_beast_dragon_3:1|★7以上のまれな素材:2",
+      "gold": 13000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_str_4",
+      "result": "buff_str_4",
+      "qty": "2",
+      "workshop_rank": "9",
+      "materials": "essence_beast_dragon_4:1|★10以上のまれな素材:2|★10以上のボス素材:1",
+      "gold": 32000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_mag_1",
+      "result": "buff_mag_1",
+      "qty": "2",
+      "workshop_rank": "1",
+      "materials": "essence_spirit_1:1",
+      "gold": 500,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_mag_2",
+      "result": "buff_mag_2",
+      "qty": "2",
+      "workshop_rank": "4",
+      "materials": "essence_spirit_2:2",
+      "gold": 3000,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_buff_mag_3",
+      "result": "buff_mag_3",
+      "qty": "2",
+      "workshop_rank": "7",
+      "materials": "essence_spirit_3:1|★7以上のまれな素材:2",
+      "gold": 13000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_mag_4",
+      "result": "buff_mag_4",
+      "qty": "2",
+      "workshop_rank": "9",
+      "materials": "essence_spirit_4:1|★10以上のまれな素材:2|★10以上のボス素材:1",
+      "gold": 32000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_def_1",
+      "result": "buff_def_1",
+      "qty": "2",
+      "workshop_rank": "1",
+      "materials": "essence_machine_1:1",
+      "gold": 500,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_def_2",
+      "result": "buff_def_2",
+      "qty": "2",
+      "workshop_rank": "4",
+      "materials": "essence_machine_2:2",
+      "gold": 3000,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_buff_def_3",
+      "result": "buff_def_3",
+      "qty": "2",
+      "workshop_rank": "7",
+      "materials": "essence_machine_3:1|★7以上のまれな素材:2",
+      "gold": 13000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_def_4",
+      "result": "buff_def_4",
+      "qty": "2",
+      "workshop_rank": "9",
+      "materials": "essence_machine_4:1|★10以上のまれな素材:2|★10以上のボス素材:1",
+      "gold": 32000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_res_1",
+      "result": "buff_res_1",
+      "qty": "2",
+      "workshop_rank": "1",
+      "materials": "essence_soul_1:1",
+      "gold": 500,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_res_2",
+      "result": "buff_res_2",
+      "qty": "2",
+      "workshop_rank": "4",
+      "materials": "essence_soul_2:2",
+      "gold": 3000,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_buff_res_3",
+      "result": "buff_res_3",
+      "qty": "2",
+      "workshop_rank": "7",
+      "materials": "essence_soul_3:1|★7以上のまれな素材:2",
+      "gold": 13000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_res_4",
+      "result": "buff_res_4",
+      "qty": "2",
+      "workshop_rank": "9",
+      "materials": "essence_soul_4:1|★10以上のまれな素材:2|★10以上のボス素材:1",
+      "gold": 32000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_spd_1",
+      "result": "buff_spd_1",
+      "qty": "2",
+      "workshop_rank": "1",
+      "materials": "essence_wing_bug_1:1",
+      "gold": 500,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_spd_2",
+      "result": "buff_spd_2",
+      "qty": "2",
+      "workshop_rank": "4",
+      "materials": "essence_wing_bug_2:2",
+      "gold": 3000,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_buff_spd_3",
+      "result": "buff_spd_3",
+      "qty": "2",
+      "workshop_rank": "7",
+      "materials": "essence_wing_bug_3:1|★7以上のまれな素材:2",
+      "gold": 13000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_spd_4",
+      "result": "buff_spd_4",
+      "qty": "2",
+      "workshop_rank": "9",
+      "materials": "essence_wing_bug_4:1|★10以上のまれな素材:2|★10以上のボス素材:1",
+      "gold": 32000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_crt_1",
+      "result": "buff_crt_1",
+      "qty": "2",
+      "workshop_rank": "1",
+      "materials": "essence_humanoid_demon_1:1",
+      "gold": 500,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_crt_2",
+      "result": "buff_crt_2",
+      "qty": "2",
+      "workshop_rank": "4",
+      "materials": "essence_humanoid_demon_2:2",
+      "gold": 3000,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_buff_crt_3",
+      "result": "buff_crt_3",
+      "qty": "2",
+      "workshop_rank": "7",
+      "materials": "essence_humanoid_demon_3:1|★7以上のまれな素材:2",
+      "gold": 13000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_crt_4",
+      "result": "buff_crt_4",
+      "qty": "2",
+      "workshop_rank": "9",
+      "materials": "essence_humanoid_demon_4:1|★10以上のまれな素材:2|★10以上のボス素材:1",
+      "gold": 32000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_fire_1",
+      "result": "resist_fire_1",
+      "qty": "3",
+      "workshop_rank": "2",
+      "materials": "essence_fire_1:1",
+      "gold": 800,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_fire_2",
+      "result": "resist_fire_2",
+      "qty": "3",
+      "workshop_rank": "6",
+      "materials": "essence_fire_2:2",
+      "gold": 7500,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_resist_fire_3",
+      "result": "resist_fire_3",
+      "qty": "3",
+      "workshop_rank": "10",
+      "materials": "essence_fire_4:1|★10以上のまれな素材:2",
+      "gold": 43000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_ice_1",
+      "result": "resist_ice_1",
+      "qty": "3",
+      "workshop_rank": "2",
+      "materials": "essence_ice_1:1",
+      "gold": 800,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_ice_2",
+      "result": "resist_ice_2",
+      "qty": "3",
+      "workshop_rank": "6",
+      "materials": "essence_ice_2:2",
+      "gold": 7500,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_resist_ice_3",
+      "result": "resist_ice_3",
+      "qty": "3",
+      "workshop_rank": "10",
+      "materials": "essence_ice_4:1|★10以上のまれな素材:2",
+      "gold": 43000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_wind_1",
+      "result": "resist_wind_1",
+      "qty": "3",
+      "workshop_rank": "2",
+      "materials": "essence_wind_1:1",
+      "gold": 800,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_wind_2",
+      "result": "resist_wind_2",
+      "qty": "3",
+      "workshop_rank": "6",
+      "materials": "essence_wind_2:2",
+      "gold": 7500,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_resist_wind_3",
+      "result": "resist_wind_3",
+      "qty": "3",
+      "workshop_rank": "10",
+      "materials": "essence_wind_4:1|★10以上のまれな素材:2",
+      "gold": 43000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_earth_1",
+      "result": "resist_earth_1",
+      "qty": "3",
+      "workshop_rank": "2",
+      "materials": "essence_earth_1:1",
+      "gold": 800,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_earth_2",
+      "result": "resist_earth_2",
+      "qty": "3",
+      "workshop_rank": "6",
+      "materials": "essence_earth_2:2",
+      "gold": 7500,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_resist_earth_3",
+      "result": "resist_earth_3",
+      "qty": "3",
+      "workshop_rank": "10",
+      "materials": "essence_earth_4:1|★10以上のまれな素材:2",
+      "gold": 43000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_thunder_1",
+      "result": "resist_thunder_1",
+      "qty": "3",
+      "workshop_rank": "2",
+      "materials": "essence_thunder_1:1",
+      "gold": 800,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_thunder_2",
+      "result": "resist_thunder_2",
+      "qty": "3",
+      "workshop_rank": "6",
+      "materials": "essence_thunder_2:2",
+      "gold": 7500,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_resist_thunder_3",
+      "result": "resist_thunder_3",
+      "qty": "3",
+      "workshop_rank": "10",
+      "materials": "essence_thunder_4:1|★10以上のまれな素材:2",
+      "gold": 43000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_water_1",
+      "result": "resist_water_1",
+      "qty": "3",
+      "workshop_rank": "2",
+      "materials": "essence_water_1:1",
+      "gold": 800,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_water_2",
+      "result": "resist_water_2",
+      "qty": "3",
+      "workshop_rank": "6",
+      "materials": "essence_water_2:2",
+      "gold": 7500,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_resist_water_3",
+      "result": "resist_water_3",
+      "qty": "3",
+      "workshop_rank": "10",
+      "materials": "essence_water_4:1|★10以上のまれな素材:2",
+      "gold": 43000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_light_1",
+      "result": "resist_light_1",
+      "qty": "3",
+      "workshop_rank": "2",
+      "materials": "essence_light_1:1",
+      "gold": 800,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_light_2",
+      "result": "resist_light_2",
+      "qty": "3",
+      "workshop_rank": "6",
+      "materials": "essence_light_2:2",
+      "gold": 7500,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_resist_light_3",
+      "result": "resist_light_3",
+      "qty": "3",
+      "workshop_rank": "10",
+      "materials": "essence_light_4:1|★10以上のまれな素材:2",
+      "gold": 43000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_dark_1",
+      "result": "resist_dark_1",
+      "qty": "3",
+      "workshop_rank": "2",
+      "materials": "essence_dark_1:1",
+      "gold": 800,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_resist_dark_2",
+      "result": "resist_dark_2",
+      "qty": "3",
+      "workshop_rank": "6",
+      "materials": "essence_dark_2:2",
+      "gold": 7500,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_resist_dark_3",
+      "result": "resist_dark_3",
+      "qty": "3",
+      "workshop_rank": "10",
+      "materials": "essence_dark_4:1|★10以上のまれな素材:2",
+      "gold": 43000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_sres_dot_1",
+      "result": "sres_dot_1",
+      "qty": "3",
+      "workshop_rank": "2",
+      "materials": "essence_life_1:1",
+      "gold": 800,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_sres_dot_2",
+      "result": "sres_dot_2",
+      "qty": "3",
+      "workshop_rank": "6",
+      "materials": "essence_life_2:2",
+      "gold": 7500,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_sres_dot_3",
+      "result": "sres_dot_3",
+      "qty": "3",
+      "workshop_rank": "10",
+      "materials": "essence_life_4:1|★10以上のまれな素材:2",
+      "gold": 43000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_sres_lock_1",
+      "result": "sres_lock_1",
+      "qty": "3",
+      "workshop_rank": "2",
+      "materials": "essence_machine_1:1",
+      "gold": 800,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_sres_lock_2",
+      "result": "sres_lock_2",
+      "qty": "3",
+      "workshop_rank": "6",
+      "materials": "essence_machine_2:2",
+      "gold": 7500,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_sres_lock_3",
+      "result": "sres_lock_3",
+      "qty": "3",
+      "workshop_rank": "10",
+      "materials": "essence_machine_4:1|★10以上のまれな素材:2",
+      "gold": 43000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_sres_limit_1",
+      "result": "sres_limit_1",
+      "qty": "3",
+      "workshop_rank": "2",
+      "materials": "essence_spirit_1:1",
+      "gold": 800,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_sres_limit_2",
+      "result": "sres_limit_2",
+      "qty": "3",
+      "workshop_rank": "6",
+      "materials": "essence_spirit_2:2",
+      "gold": 7500,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_sres_limit_3",
+      "result": "sres_limit_3",
+      "qty": "3",
+      "workshop_rank": "10",
+      "materials": "essence_spirit_4:1|★10以上のまれな素材:2",
+      "gold": 43000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_sres_weak_1",
+      "result": "sres_weak_1",
+      "qty": "3",
+      "workshop_rank": "2",
+      "materials": "essence_soul_1:1",
+      "gold": 800,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_sres_weak_2",
+      "result": "sres_weak_2",
+      "qty": "3",
+      "workshop_rank": "6",
+      "materials": "essence_soul_2:2",
+      "gold": 7500,
+      "note": "第2段階エッセンス2個。一般レア素材は不要"
+    },
+    {
+      "id": "rc_sres_weak_3",
+      "result": "sres_weak_3",
+      "qty": "3",
+      "workshop_rank": "10",
+      "materials": "essence_soul_4:1|★10以上のまれな素材:2",
+      "gold": 43000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_sres_all_1",
+      "result": "sres_all_1",
+      "qty": "3",
+      "workshop_rank": "11",
+      "materials": "essence_soul_4:1|★11以上のまれな素材:3|★11以上のボス素材:2",
+      "gold": 66000,
+      "note": "対応する段階のエッセンスを使用"
+    },
+    {
+      "id": "rc_buff_str_batch",
+      "result": "buff_str_1",
+      "qty": "5",
+      "workshop_rank": "3",
+      "materials": "essence_beast_dragon_1:2",
+      "gold": 900,
+      "note": "エッセンス2個で5個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_buff_def_batch",
+      "result": "buff_def_1",
+      "qty": "5",
+      "workshop_rank": "3",
+      "materials": "essence_machine_1:2",
+      "gold": 900,
+      "note": "エッセンス2個で5個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_buff_mag_batch",
+      "result": "buff_mag_1",
+      "qty": "5",
+      "workshop_rank": "3",
+      "materials": "essence_spirit_1:2",
+      "gold": 900,
+      "note": "エッセンス2個で5個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_buff_res_batch",
+      "result": "buff_res_1",
+      "qty": "5",
+      "workshop_rank": "3",
+      "materials": "essence_soul_1:2",
+      "gold": 900,
+      "note": "エッセンス2個で5個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_buff_spd_batch",
+      "result": "buff_spd_1",
+      "qty": "5",
+      "workshop_rank": "3",
+      "materials": "essence_wing_bug_1:2",
+      "gold": 900,
+      "note": "エッセンス2個で5個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_buff_crt_batch",
+      "result": "buff_crt_1",
+      "qty": "5",
+      "workshop_rank": "3",
+      "materials": "essence_humanoid_demon_1:2",
+      "gold": 900,
+      "note": "エッセンス2個で5個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_life_tonic_batch",
+      "result": "life_tonic",
+      "qty": "5",
+      "workshop_rank": "3",
+      "materials": "essence_life_1:2",
+      "gold": 900,
+      "note": "エッセンス2個で5個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_incense_batch",
+      "result": "resist_fire_1",
+      "qty": "6",
+      "workshop_rank": "5",
+      "materials": "essence_fire_1:2",
+      "gold": 1400,
+      "note": "エッセンス2個で6個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_incense_ice_batch",
+      "result": "resist_ice_1",
+      "qty": "6",
+      "workshop_rank": "5",
+      "materials": "essence_ice_1:2",
+      "gold": 1400,
+      "note": "エッセンス2個で6個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_incense_wind_batch",
+      "result": "resist_wind_1",
+      "qty": "6",
+      "workshop_rank": "5",
+      "materials": "essence_wind_1:2",
+      "gold": 1400,
+      "note": "エッセンス2個で6個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_incense_earth_batch",
+      "result": "resist_earth_1",
+      "qty": "6",
+      "workshop_rank": "5",
+      "materials": "essence_earth_1:2",
+      "gold": 1400,
+      "note": "エッセンス2個で6個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_incense_thunder_batch",
+      "result": "resist_thunder_1",
+      "qty": "6",
+      "workshop_rank": "5",
+      "materials": "essence_thunder_1:2",
+      "gold": 1400,
+      "note": "エッセンス2個で6個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_incense_water_batch",
+      "result": "resist_water_1",
+      "qty": "6",
+      "workshop_rank": "5",
+      "materials": "essence_water_1:2",
+      "gold": 1400,
+      "note": "エッセンス2個で6個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_incense_light_batch",
+      "result": "resist_light_1",
+      "qty": "6",
+      "workshop_rank": "5",
+      "materials": "essence_light_1:2",
+      "gold": 1400,
+      "note": "エッセンス2個で6個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_incense_dark_batch",
+      "result": "resist_dark_1",
+      "qty": "6",
+      "workshop_rank": "5",
+      "materials": "essence_dark_1:2",
+      "gold": 1400,
+      "note": "エッセンス2個で6個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_sres_dot_batch",
+      "result": "sres_dot_1",
+      "qty": "6",
+      "workshop_rank": "5",
+      "materials": "essence_life_1:2",
+      "gold": 1400,
+      "note": "エッセンス2個で6個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_sres_lock_batch",
+      "result": "sres_lock_1",
+      "qty": "6",
+      "workshop_rank": "5",
+      "materials": "essence_machine_1:2",
+      "gold": 1400,
+      "note": "エッセンス2個で6個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_sres_limit_batch",
+      "result": "sres_limit_1",
+      "qty": "6",
+      "workshop_rank": "5",
+      "materials": "essence_spirit_1:2",
+      "gold": 1400,
+      "note": "エッセンス2個で6個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_sres_weak_batch",
+      "result": "sres_weak_1",
+      "qty": "6",
+      "workshop_rank": "5",
+      "materials": "essence_soul_1:2",
+      "gold": 1400,
+      "note": "エッセンス2個で6個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_buff_str_2_batch",
+      "result": "buff_str_2",
+      "qty": "5",
+      "workshop_rank": "8",
+      "materials": "essence_beast_dragon_2:4",
+      "gold": 5400,
+      "note": "第2段階エッセンス4個で5個。通常2回より1個多く費用が安い"
+    },
+    {
+      "id": "rc_incense_grand_batch",
+      "result": "resist_fire_3",
+      "qty": "6",
+      "workshop_rank": "10",
+      "materials": "essence_fire_4:2|★10以上のまれな素材:4",
+      "gold": 77000,
+      "note": "エッセンス2個で6個。通常2回より費用が安い"
+    },
+    {
+      "id": "rc_life_tonic",
+      "result": "life_tonic",
+      "qty": "2",
+      "workshop_rank": "1",
+      "materials": "essence_life_1:1",
+      "gold": 500,
+      "note": "受けるHP回復を増やす薬"
+    }
+  ]
+}

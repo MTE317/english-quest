@@ -1,0 +1,194 @@
+{
+  "status": "design_only_review_required",
+  "baseCommit": "9932409b54324d2717b03c7dfe8898b61cfa8632",
+  "currency": "displayed_G_not_raw_CSV_units",
+  "drop": {
+    "normalCount": [
+      2,
+      3
+    ],
+    "strongCount": [
+      5,
+      8
+    ],
+    "normalRarity": [
+      50,
+      25,
+      13,
+      7,
+      3.5,
+      1.3,
+      0.2
+    ],
+    "strongRarity": [
+      10,
+      20,
+      35,
+      23,
+      9,
+      2.5,
+      0.5
+    ],
+    "rarityOrder": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary",
+      "artifact",
+      "origin"
+    ],
+    "uniqueSeparate": true,
+    "rankFloorEliteRarityBonus": false
+  },
+  "sale": {
+    "baseGoldByStar": [
+      5,
+      10,
+      15,
+      20,
+      30,
+      40,
+      50,
+      65,
+      80,
+      100,
+      125,
+      150
+    ],
+    "rarityMultipliers": [
+      1,
+      1,
+      1.2,
+      1.4,
+      1.6,
+      2,
+      2.4,
+      2
+    ],
+    "rounding": "nearest_5_minimum_5_no_roundGold_scale10",
+    "enhancementRefund": 0,
+    "workshopResale": {
+      "fragment": 1,
+      "powder": 1,
+      "wholeStone": 3
+    }
+  },
+  "dismantle": {
+    "scheme": "D2",
+    "fragmentCounts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      2,
+      3,
+      2
+    ],
+    "fragmentStage": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      5,
+      5,
+      "star_bands_1to3_4to5_6to7_8to9_10to12"
+    ],
+    "fragmentPerStone": 3,
+    "powder": "min(3,ceil((affixCount+legacyEnchantCount)/2))",
+    "starCountBonus": 0,
+    "handednessCountBonus": 0,
+    "refundFraction": 0.5,
+    "refundBasis": "floor(actual_paid_fragment_equivalents_per_stage*0.5); exclude previous refunds; old untracked gear gets zero; same UID consumed once",
+    "maxFragmentStageByStar": [
+      2,
+      3,
+      4,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+    ]
+  },
+  "enhance": {
+    "goldIncomeRatios": [
+      0.025,
+      0.035,
+      0.05,
+      0.075,
+      0.1,
+      0.15,
+      0.22,
+      0.32,
+      0.45,
+      0.65
+    ],
+    "stoneCounts": [
+      1,
+      1,
+      1,
+      2,
+      2,
+      3,
+      3,
+      5,
+      5,
+      8
+    ],
+    "successRates": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      0.95,
+      0.85,
+      0.75,
+      0.65,
+      0.55
+    ],
+    "pityPerFailure": 0.05,
+    "lossOnFailure": "pay_cost_keep_level",
+    "nonWeaponGoldMultiplier": 0.5,
+    "stoneSlotMultiplier": 1,
+    "facilityCaps": "unchanged"
+  },
+  "enchant": {
+    "full": {
+      "powder": 10,
+      "goldIncomeRatio": 0.06
+    },
+    "value": {
+      "powder": 5,
+      "goldIncomeRatio": 0.025
+    },
+    "qualityAndTargetMaterialRules": "unchanged",
+    "learningPowderProposalByCount": {
+      "5": 5,
+      "10": 10,
+      "15": 15
+    },
+    "learningStoneCounts": "unchanged_1_2_3_rank_cap_selection",
+    "learningImplementation": "out_of_scope"
+  },
+  "craft": "dedicated_recipes_unchanged_pending_material_feasibility",
+  "facilityInvestments": "unchanged",
+  "battleGold": "unchanged",
+  "bountyGold": "unchanged",
+  "simulation": {
+    "seed": 20261206,
+    "samplesPerSeasonDungeon": 256,
+    "players": 256,
+    "secondsPerQuestion": 7,
+    "secondsPerComposition": 18,
+    "secondsPerBattleOverhead": 4,
+    "secondsPerExpeditionOverhead": 40
+  }
+}

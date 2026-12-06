@@ -1,0 +1,25 @@
+enemyTable,weaponPoolAssumption,handMatch,affixMatchAssumption,probabilityPerDrop,medianDrops,p95Drops,assumption
+normal,16,1,0.01,1.09375e-05,63374,273895,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+normal,16,1,0.05,5.4687499999999994e-05,12675,54778,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+normal,16,1,0.2,0.00021874999999999998,3169,13694,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+normal,16,0.5,0.01,5.46875e-06,126747,547790,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+normal,16,0.5,0.05,2.7343749999999997e-05,25350,109557,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+normal,16,0.5,0.2,0.00010937499999999999,6337,27389,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+normal,22,1,0.01,7.954545454545453e-06,87139,376605,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+normal,22,1,0.05,3.977272727272727e-05,17428,75320,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+normal,22,1,0.2,0.00015909090909090907,4357,18829,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+normal,22,0.5,0.01,3.977272727272727e-06,174277,753212,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+normal,22,0.5,0.05,1.9886363636363634e-05,34856,150642,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+normal,22,0.5,0.2,7.954545454545454e-05,8714,37660,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+strong,16,1,0.01,2.6249999999999998e-05,26406,114122,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+strong,16,1,0.05,0.00013125,5281,22824,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+strong,16,1,0.2,0.000525,1320,5705,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+strong,16,0.5,0.01,1.3124999999999999e-05,52811,228245,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+strong,16,0.5,0.05,6.5625e-05,10562,45648,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+strong,16,0.5,0.2,0.0002625,2641,11411,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+strong,22,1,0.01,1.909090909090909e-05,36308,156918,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+strong,22,1,0.05,9.545454545454545e-05,7262,31383,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+strong,22,1,0.2,0.0003818181818181818,1816,7845,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+strong,22,0.5,0.01,9.545454545454545e-06,72616,313838,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+strong,22,0.5,0.05,4.7727272727272724e-05,14523,62767,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
+strong,22,0.5,0.2,0.0001909090909090909,3631,15691,hypothetical desired >=legendary category/hand/effects; actual affix acceptance not specified
