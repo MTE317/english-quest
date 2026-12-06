@@ -90,7 +90,7 @@ export function equipmentMetadata(data, member, gear) {
   return [rarityLabel(data,rarityOf(gear,def)),`★${def.star}`,`強化 +${gear.enh || 0}`,equipmentType(data,def),
     def.slot === 'weapon' ? (weaponHands(data,def,member.equipmentRulesGeneration)===2?'両手':'片手') : '', grade?`適性 ${grade}`:''].filter(Boolean).join(' ／ ');
 }
-const attackRows = [['normal','通常攻撃基礎'],['subNormal','サブ通常基礎'],['weaponBase','武器技基礎'],['spell','攻撃魔法基礎'],['heal','回復基礎']];
+const attackRows = [['normal','攻撃力'],['subNormal','サブ攻撃力'],['weaponBase','武技力'],['spell','魔力'],['heal','回復力']];
 export function equipmentProjection(data, member, slot, gear) {
   // プレビューは所持品も仲間も複製し、セーブや装備中の個体を変更しない。
   const beforeMember = structuredClone(member), afterMember = structuredClone(member);
