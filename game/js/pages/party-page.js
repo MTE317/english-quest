@@ -344,7 +344,11 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
     tab === 'equipment' ? [
     el('button', { type: 'button', class: 'primary', disabled: session.inDungeon,
       onclick: () => {
-        session.update(game => equipRecommended(data, game, game.party[index]));
+        session.update(game => {
+          const member = game.party[index];
+          delete member.equipmentLocks;
+          equipRecommended(data, game, member);
+        });
         showMember(index, 'equipment', null, { scroll: false });
       },
     }, 'おまかせ装備'),
@@ -361,17 +365,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
             SLOT_LABEL[slot]),
           el('span', { class: 'equipment-slot-name' }, gear ? gearLabel(gear, m.job) : '未装備'));
         slotButtons.set(slot, button);
-          return el('li', {}, button,
-            el('label', { class: 'small' },
-              el('input', { type: 'checkbox', checked: !!m.equipmentLocks?.[slot], disabled: session.inDungeon,
-                onchange: (event) => {
-                  const checked = event.target.checked;
-                  session.update(game => {
-                    const member = game.party[index];
-                    member.equipmentLocks ??= {};
-                    member.equipmentLocks[slot] = checked;
-                  });
-                } }), 'おすすめ変更の対象外'));
+        return el('li', {}, button);
       })),
     equipmentPanel,
     shieldSkillStatus(m),
