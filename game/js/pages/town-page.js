@@ -57,6 +57,7 @@ const facilityGroups = [
     { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却', show: items },
     { id: 'workshop', name: '工房・調合', icon: 'workshop', detail: '装備の制作・強化、道具の調合',
       show: () => workshopView(data, session.game, act, rng, workshopSelection) },
+    { href: 'study.html?tab=training', name: '訓練場', icon: 'gear', detail: '単語・英作文・チャンク' },
     { id: 'storage', name: '所持品', icon: 'storage', detail: '装備・道具・素材を確認', show: storage },
   ] },
   { title: '挑戦・運営', cards: [
@@ -124,17 +125,15 @@ const townStops = [
     guide: '単語の4択、瞬間英作文、チャンク集中、復習を5問から。6人全員に少量のXP・APが入ります。' },
 ];
 
-function stopCards(intro = false) {
+function stopCards() {
   return el('section', { class: 'town-stops' },
-    el('h2', { class: 'chapter-title' }, intro ? 'はじめての冒険ガイド' : '町の行き先'),
-    el('div', { class: 'stop-grid' }, townStops.map(({ scene, title, task, guide, href }) => {
+    el('h2', { class: 'chapter-title' }, 'はじめての冒険ガイド'),
+    el('div', { class: 'stop-grid' }, townStops.map(({ scene, title, task, guide }) => {
       const face = [
         el('span', { class: `stop-art scene-${scene}`, 'aria-hidden': 'true' }),
         el('span', { class: 'stop-label' }, el('small', {}, title), el('strong', {}, task)),
       ];
-      return intro
-        ? el('details', { class: 'stop-card' }, el('summary', {}, face), el('p', {}, guide))
-        : el('a', { class: 'stop-card', href }, face);
+      return el('details', { class: 'stop-card' }, el('summary', {}, face), el('p', {}, guide));
     })));
 }
 
@@ -161,7 +160,7 @@ function showHome(g) {
     action: el('div', { class: 'town-hero-actions' },
       heroAction('dungeon.html', '冒険先を選ぶ'),
       heroAction('party.html', 'パーティー')), status: statusBar(g),
-  }), townActions(g), townNotices(g), stopCards(), facilityDirectory());
+  }), townActions(g), townNotices(g), facilityDirectory());
 }
 
 function guild() {
@@ -365,7 +364,7 @@ function draw() {
     render(view, sceneHeader('冒険者の町', 'town', {
       detail: '仲間を編成してダンジョンへ。英語の4択に正解すると、仲間が攻撃やスキルを繰り出します。',
       action: heroAction('party.html', 'パーティーを作る'),
-    }), stopCards(true));
+    }), stopCards());
     return;
   }
   if (!facility || session.inDungeon) return showHome(g);
