@@ -10,7 +10,7 @@
   "map2": {
     "slime": {"role":"normal","rare":{"type":"material","id":"slime_rare","min":1,"max":1,"chance":0.24}},
     "nut_squirrel": {"role":"normal","rare":{"type":"material","id":"nut_squirrel_rare","min":1,"max":1,"chance":0.3}},
-    "map1_carabus": {"role":"normal","rare":{"type":"stone","id":"enhancement_stone_1","min":1,"max":1,"chance":0.03}},
+    "map1_carabus": {"role":"normal","rare":{"type":"stone","id":"enhancement_stone_1","min":1,"max":1,"chance":0.15}},
     "map1_lepus": {"role":"normal","rare":{"type":"common","min":3,"max":5,"chance":0.1}},
     "pollen_bug": {"role":"normal","rare":{"type":"material","id":"pollen_bug_rare","min":1,"max":1,"chance":0.21}},
     "snow_hare": {"role":"normal","rare":{"type":"common","min":3,"max":5,"chance":0.1}},
@@ -23,7 +23,7 @@
     "glowmoss_sprite": {"role":"normal","rare":{"type":"material","id":"glowmoss_sprite_rare","min":1,"max":1,"chance":0.3}},
     "mushroom_soldier": {"role":"normal","rare":{"type":"common","min":3,"max":5,"chance":0.1}},
     "wolf_pup": {"role":"normal","rare":{"type":"material","id":"wolf_pup_rare","min":1,"max":1,"chance":0.21}},
-    "map1_aper": {"role":"normal","rare":{"type":"stone","id":"enhancement_stone_1","min":1,"max":1,"chance":0.03}},
+    "map1_aper": {"role":"normal","rare":{"type":"stone","id":"enhancement_stone_1","min":1,"max":1,"chance":0.15}},
     "map1_kobold": {"role":"normal","rare":{"type":"none"}},
     "goblin": {"role":"normal","rare":{"type":"material","id":"goblin_rare","min":1,"max":1,"chance":0.24}},
     "m01_002": {"role":"normal","rare":{"type":"material","id":"m01_002_rare","min":1,"max":1,"chance":0.24}},

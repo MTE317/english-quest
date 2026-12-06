@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { loadData } from '../../sim/balance.mjs';
 import { realGameData, MemoryStorage } from './helpers.js';
 import { makeEnemy, stealableIds, stolenItem } from '../js/battle.js';
 import { materialsForEnemy, rollBattleLoot } from '../js/loot.js';
@@ -166,4 +167,24 @@ test('賞金首を倒し切る前の全滅で素材・賞金・名声・討伐�
   assert.equal(loaded.game.rankPoints,0);
   assert.equal(loaded.game.storage.materials[profile.common.id]??0,0);
   assert.equal(loaded.game.catalog.defeats[b.id]??0,0);
+});
+
+test('序盤2種の強化石Iは15%で1個。旧遭遇・他素材・装備抽選に波及しない', () => {
+  const d = loadData({ worldLayout: 'map5' });
+  const pairs = [['map1_carabus', 'map1_grassland'], ['map1_aper', 'map1_old_road']];
+  for (const [monsterId, dungeonId] of pairs) {
+    const enemy = makeEnemy(d, monsterId, { dungeonId });
+    assert.deepEqual(enemy.rewardProfile.rare, rare('stone',stone,1,1,.15));
+    const old = structuredClone(enemy);
+    old.rewardProfile.rare.chance = .03;
+    assert.deepEqual(materialsForEnemy(d,dungeonId,old,()=>.10).filter(x=>x.id===stone),[]);
+    assert.deepEqual(materialsForEnemy(d,dungeonId,enemy,()=>.149).filter(x=>x.id===stone),[{id:stone,count:1}]);
+    assert.deepEqual(materialsForEnemy(d,dungeonId,enemy,()=>.15).filter(x=>x.id===stone),[]);
+    const game = () => ({party:[],nextUid:1,affixRulesGeneration:d.equipmentRules.activeAffixGeneration});
+    const before = rollBattleLoot(d,game(),dungeonId,1,[old],()=>.10);
+    const after = rollBattleLoot(d,game(),dungeonId,1,[enemy],()=>.10);
+    assert.deepEqual({...after,materials:after.materials.filter(m=>m.id!==stone)},before);
+    assert.deepEqual(fixedBattleRewards(d,[enemy],dungeonId),fixedBattleRewards(d,[old],dungeonId));
+    assert.ok(!stealableIds(d,enemy).includes(stone));
+  }
 });
