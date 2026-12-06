@@ -1,6 +1,6 @@
 import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=affix-combat-1';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
-import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=map2-completion-1';
+import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=expedition-days-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // ダンジョンの遠征：行き先・階層・戦利品・帰還を扱う。遠征の進み具合は session.run に保存する。

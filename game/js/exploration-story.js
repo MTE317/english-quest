@@ -1,4 +1,4 @@
-import { allowedDungeons } from './dungeon.js?v=dungeon-flow-1';
+import { allowedDungeons } from './dungeon.js?v=return-rank-1';
 
 function availableStories(data, game) {
   if (game.worldJourney) return (data.balance.exploration_stories ?? []).filter(story => {
