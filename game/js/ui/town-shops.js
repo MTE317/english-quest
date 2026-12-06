@@ -1,10 +1,11 @@
-import { el, stars } from '../dom.js?v=skill-growth-2';
+import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=enhance-10pct-1';
 import { LOOT_FORMULAS } from '../loot.js?v=comprehensive-audit-1';
 import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=comprehensive-audit-1';
+import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=bulk-sell-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=seasonal-materials-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
-import { goldText, shopView } from './shop-view.js?v=skill-growth-2';
+import { goldText, shopView } from './shop-view.js?v=bulk-sell-1';
 import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 
@@ -55,7 +56,7 @@ export function itemShopView(data, game, state, act) {
   });
   return shopView(state, [
     { id: 'buy', label: '買う', entries, categories: itemCategories, priceLabel: '単価', empty: '販売中の道具はありません。' },
-    sellingCatalog(data, game, act),
+    sellingCatalog(data, game, act, state),
   ]);
 }
 
@@ -108,7 +109,7 @@ function gearName(def, gear) {
   return gear.enh > 0 ? `${def.name} +${gear.enh}` : def.name;
 }
 
-function sellingCatalog(data, game, act) {
+function sellingCatalog(data, game, act, state) {
   const equipped = game.party.flatMap((member) => Object.values(member.equip).filter(Boolean));
   const owned = new Map();
   for (const { id } of [...game.storage.gear, ...equipped]) owned.set(id, (owned.get(id) ?? 0) + 1);
@@ -155,7 +156,65 @@ function sellingCatalog(data, game, act) {
   });
   return {
     id: 'sell', label: '売る', entries: [...selling, ...sellingStacks],
+    extra: () => bulkSellingPanel(data, game, state, act),
     categories: [...gearCategories, { id: 'materials', label: '素材' }, { id: 'items', label: '道具' }],
     priceLabel: '売却単価', empty: '売却できる装備・素材・道具がありません。',
   };
+}
+
+/** 工房のまとめて分解と同じ条件選択。変更時は一覧を再描画せず、見積もりだけ更新する。 */
+function bulkSellingPanel(data, game, state, act) {
+  const stock = game.storage.gear;
+  if (!stock.length) return null;
+  const stars = [...new Set(stock.map(gear => Number(data.equipment.get(gear.id)?.star)).filter(Number.isFinite))].sort((a,b) => a-b);
+  const order = [...data.rarityTable.map(r => r.id), 'unique'];
+  const rarities = order.filter(id => stock.some(gear => (gear.rarity ?? 'common') === id));
+  const filter = {
+    stars: (state.bulkSellStars ?? []).filter(star => stars.includes(star)),
+    rarities: (state.bulkSellRarities ?? []).filter(id => rarities.includes(id)),
+    includeEnhanced: Boolean(state.bulkSellEnhanced),
+  };
+  const preview = el('div', { 'aria-live': 'polite' });
+  const chip = (label, checked, onchange) => el('label', { class: 'bulk-chip' },
+    el('input', { type: 'checkbox', checked, onchange }), label);
+  const select = (key, stateKey, value, checked) => {
+    const next = new Set(filter[key]);
+    checked ? next.add(value) : next.delete(value);
+    filter[key] = [...next];
+    state[stateKey] = filter[key];
+    updatePreview();
+  };
+  function updatePreview() {
+    const result = bulkSellQuote(data, bulkSellTargets(data, game, filter));
+    const excluded = filter.includeEnhanced ? 0 :
+      bulkSellTargets(data, game, { ...filter, includeEnhanced: true }).length - result.count;
+    render(preview,
+      el('p', {}, result.count ? '対象 ' + result.count + '個 ／ 合計 ' + goldText(result.total)
+        : '★とレアリティを選択してください（該当装備がない場合は0個）。'),
+      excluded ? el('p', { class: 'muted' }, '強化済みの' + excluded + '個は除いています。') : null,
+      el('button', { type: 'button', class: 'primary', disabled: !result.count, onclick: () => {
+        const snapshot = { stars: [...filter.stars], rarities: [...filter.rarities], includeEnhanced: filter.includeEnhanced };
+        if (confirm('装備' + result.count + '個をまとめて売却しますか？ 合計 ' + goldText(result.total) + '。元には戻せません。')) {
+          act(g => {
+            const sold = sellGearMany(data, g, snapshot, result);
+            return '装備' + sold.count + '個を売った（+' + goldText(sold.total) + '）';
+          });
+        }
+      } }, result.count + '個をまとめて売却'));
+  }
+  const details = el('details', { class: 'panel small bulk-dismantle', open: Boolean(state.bulkSellOpen),
+    ontoggle: e => { state.bulkSellOpen = e.target.open; } },
+    el('summary', {}, 'まとめて売却'),
+    el('p', { class: 'muted' }, '所持品の装備から★とレアリティを選んでまとめて売却します。装備中は対象外です。'),
+    el('fieldset', { class: 'bulk-group' }, el('legend', {}, '★'),
+      stars.map(star => chip('★' + star, filter.stars.includes(star), e => select('stars', 'bulkSellStars', star, e.target.checked)))),
+    el('fieldset', { class: 'bulk-group' }, el('legend', {}, 'レアリティ'),
+      rarities.map(id => chip(id === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === id)?.name ?? id,
+        filter.rarities.includes(id), e => select('rarities', 'bulkSellRarities', id, e.target.checked)))),
+    chip('強化済み（+1以上）も含める', filter.includeEnhanced, e => {
+      state.bulkSellEnhanced = filter.includeEnhanced = e.target.checked;
+      updatePreview();
+    }), preview);
+  updatePreview();
+  return details;
 }
