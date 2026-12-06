@@ -27,7 +27,7 @@ function uncachedAffixSum(member, key) {`;
       const source = readFileSync(fileURLToPath(url), 'utf8');
       const original = 'export function memberMods(data, member) {';
       if (!source.includes(original)) throw Error('growth memoization target changed');
-      // The priority harness fixes equipment, learned skills, mastery bonuses,
+      // The priority harness fixes equipment, learned skills,
       // common tree and passive loadout for each actor after fixture creation.
       const cached = `const simMods = new WeakMap();
 export function memberMods(data, member) {

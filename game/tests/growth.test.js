@@ -4,7 +4,7 @@ import { createNewGame } from '../js/game-state.js';
 import {
   learnBlock, learnSkill, isLearned, jobSkills, ensureLoadout, equipBlock, equipSkill,
   unequipSkill, capacity, usedCapacity, actionSkills, learnCommon, commonBlock,
-  memberMods, parseBonusText, isJobMastered, masteryLevel, addMasteryKill,
+  memberMods, parseBonusText, isJobMastered,
   changeJob, availableJobs, ultimateSkill,
 } from '../js/growth.js';
 import { computeStats, maxHp, canEquip, makeGear, equipFromStorage, gainXp, weaponPower } from '../js/character.js';
@@ -108,21 +108,19 @@ test('全技能修得はマスター判定になるが、枠外の常時能力�
   assert.equal(computeStats(data, member).str, before);
 });
 
-test('武器熟練度は装備条件にせず、30討伐ごとの威力補正と最大値を保つ', () => {
+test('武器熟練度は装備条件にせず、旧討伐数があっても威力に影響しない', () => {
   const game = fresh();
   const member = game.party[0];
   const top = makeGear(game, 'sword_t24');
-  assert.equal(masteryLevel(data, member, 'sword'), 0);
+  assert.equal(member.mastery, undefined);
   assert.equal(canEquip(data, member, 'weapon', top).ok, true);
   game.storage.gear.push(top);
   equipFromStorage(data, game, member, 'weapon', top.uid);
   const before = weaponPower(data, member, member.equip.weapon);
-  for (let n = 0; n < 60; n += 1) addMasteryKill(data, member);
-  assert.equal(masteryLevel(data, member, 'sword'), 2);
-  assert.ok(Math.abs(weaponPower(data, member, member.equip.weapon) / before - 1.04) < 1e-9);
-  for (let n = 0; n < 300; n += 1) addMasteryKill(data, member);
-  assert.equal(masteryLevel(data, member, 'sword'), 10);
-  assert.ok(Math.abs(weaponPower(data, member, member.equip.weapon) / before - 1.2) < 1e-9);
+  for (const kills of [30, 60, 300, 99999]) {
+    member.mastery = { sword: kills };
+    assert.equal(weaponPower(data, member, member.equip.weapon), before);
+  }
 });
 
 test('基本職への転職は無料で武器を保持し、技能準備中の伝説職は選べない', () => {

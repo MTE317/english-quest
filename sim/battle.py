@@ -109,7 +109,6 @@ def deal(u, t, dmg, ctx, S):
     S["dmg_by_job"][u.job] = S["dmg_by_job"].get(u.job, 0) + dmg
     if t.hp <= 0:
         t.hp = 0
-        u.mastery[u.weapon["t"]] = u.mastery.get(u.weapon["t"], 0) + 1
         if u.mods.get("kill_mp"): u.mp = min(u.maxmp(), u.mp + u.mods["kill_mp"])
 
 def inflict(u, t, st, ctx, rng, S):

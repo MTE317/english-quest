@@ -206,10 +206,10 @@ test('追撃撃破から新たな追撃・状態付与・撃破MP・資源獲得
   const id='test_kill_mp_once';data.skills.set(id,{id,job:'executioner',kind:'passive',effect:{mod:{kill_mp:7}}});
   try {
     teach(c,id);c.member.mp=maxMp(data,c.member)-7;
-    const mp=c.member.mp,cost=skillMp(data,c.member,data.skills.get('executioner_A09'),{battle:c.b,actor:0}),kills=c.member.mastery?.axe??0;
+    const mp=c.member.mp,cost=skillMp(data,c.member,data.skills.get('executioner_A09'),{battle:c.b,actor:0});
     c.enemies[0].hp=1;c.enemies[1].hp=1;
     act(c,'executioner_A09',0,{secondaryTarget:1});assert.equal(c.enemies[1].hp,0);assert.equal(c.enemies[2].hp,1e7);
-    assert.equal(c.member.mp,mp-cost+7);assert.equal(c.member.mastery.axe,kills+1);
+    assert.equal(c.member.mp,mp-cost+7);assert.equal(c.member.mastery,undefined);
     assert.equal(c.ally.anger,1);assert.equal(c.b.log.filter(s=>s.includes('断ち継ぐ追撃')).length,1);
     assert.deepEqual(c.enemies[1].statuses,{});assert.ok(c.ally.masterEffects.executioner_P04);
   } finally {data.skills.delete(id);}

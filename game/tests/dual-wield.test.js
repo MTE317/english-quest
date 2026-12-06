@@ -114,7 +114,7 @@ test('解除時は同じ装備実体を返却。マスターが残る場合・�
   unequipSkill(data,g,m,'gladiator_P06');assert.equal(m.equip.offhand,shield);
 });
 
-test('主武器変更と転職は共通判定を通り、習得・セット・適性・熟練を維持', () => {
+test('主武器変更と転職は共通判定を通り、習得・セット・適性と旧セーブの記録を維持', () => {
   const g=fresh(),m=g.party[0];setSkills(m,['gladiator_P06']);
   give(g,m,'weapon','sword');const sub=give(g,m,'offhand','sword');
   m.mastery={sword:90};const loadout=structuredClone(m.loadout),learned=[...m.learned];

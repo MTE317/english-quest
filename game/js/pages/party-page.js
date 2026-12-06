@@ -13,7 +13,7 @@ import {
 } from '../character.js?v=individual-weapon-rules-1';
 import {
   availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
-  commonApCost, commonBlock, learnCommon, masteryLevel, isJobMastered, GROWTH_FORMULAS,
+  commonApCost, commonBlock, learnCommon, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=playtest-bag-equip-1';
 import { skillMp } from '../battle.js?v=individual-weapon-rules-1';
@@ -26,7 +26,6 @@ import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, is
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
-import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
 import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=skill-growth-2';
@@ -285,29 +284,6 @@ function jobAptitudeChart(job, generation) {
   return el('figure', { class: 'job-aptitude-figure' }, chart);
 }
 
-function weaponMasteryPanel(member) {
-  const perLevel = GROWTH_FORMULAS.mastery_kills_per_level;
-  const cap = Math.round(data.balance.battle.mastery_max / data.balance.battle.mastery_per_level);
-  const target = Math.max(1, cap * perLevel);
-  return el('details', { class: 'panel mastery-toggle' },
-    el('summary', {}, '武器の熟練度'),
-    el('ul', { class: 'weapon-mastery-list' }, [...data.weaponTypes.values()].map(type => {
-      const kills = Math.max(0, Number(member.mastery?.[type.id]) || 0);
-      const level = masteryLevel(data, member, type.id);
-      return el('li', { class: 'weapon-mastery-card' },
-        weaponIcon(type.id),
-        el('div', { class: 'weapon-mastery-body' },
-          el('div', { class: 'weapon-mastery-heading' },
-            el('strong', {}, type.name), el('span', {}, `熟練度 ${level}/${cap}`)),
-          el('progress', {
-            class: 'weapon-mastery-bar', max: target, value: Math.min(target, kills),
-            'aria-label': `${type.name}の熟練度 ${level}/${cap}`,
-            'aria-valuetext': level >= cap ? '最大熟練度' : `熟練度 ${level}/${cap}、次の熟練度まで ${perLevel - kills % perLevel}体`,
-          }),
-          el('small', { class: 'muted' }, level >= cap ? 'MAX' : `次の熟練度まで ${perLevel - kills % perLevel}体`)));
-    })));
-}
-
 function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true } = {}) {
   if (tab === 'skills') return showSkills(index);
   const scrollY = window.scrollY;
@@ -372,7 +348,6 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
         jobAptitudeChart(data.jobsById.get(m.job), generation)),
       statusSusceptibilityPanel(data, session.game, index),
       elementResistancePanel(data, session.game, index),
-      weaponMasteryPanel(m),
       shieldSkillStatus(m, true),
     ]);
   if (tab === 'equipment' && selectedSlot) selectSlot(selectedSlot);

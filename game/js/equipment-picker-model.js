@@ -1,7 +1,7 @@
 import { aptitudeGrade, aptitudeMul, canEquip, computeStats, enhanceMul, equipFromStorage, equipmentAttackPreview,
   gearDef, gearEffects, slotAcceptsGear, spellPower, STAT_LABEL, weaponPower } from './character.js?v=individual-weapon-rules-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
-import { masteryMul, effectiveSkill, skillWeaponBlock } from './growth.js?v=playtest-bag-equip-1';
+import { effectiveSkill, skillWeaponBlock } from './growth.js?v=playtest-bag-equip-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { describeEffect, effectLabel } from './equipment-effects.js?v=total-test-1';
@@ -43,7 +43,7 @@ export function equipmentPage(entries, state = {}) {
     entries: filtered.slice(page*EQUIPMENT_PAGE_SIZE,(page+1)*EQUIPMENT_PAGE_SIZE) };
 }
 
-// 装備の素の性能：レアリティ・強化は含め、仲間の適性・熟練度は含めない。
+// 装備の素の性能：レアリティ・強化は含め、仲間の適性は含めない。
 export function equipmentBaseRows(data, member, gear) {
   if (!gear) return [];
   const def = gearDef(data, gear), rows = [];
@@ -52,7 +52,7 @@ export function equipmentBaseRows(data, member, gear) {
   const generation = memberCombatGeneration(data, member);
   if (def.slot === 'weapon') {
     const aptitude = aptitudeMul(data, member.job, def);
-    rows.push({ id:'weapon', label:'武器威力', value:weaponPower(data,member,gear)/aptitude/masteryMul(data,member,def.kind) });
+    rows.push({ id:'weapon', label:'武器威力', value:weaponPower(data,member,gear)/aptitude });
     const spell = spellPower(data,member,gear)/aptitude;
     if (spell) rows.push({id:'spell',label:'術装備補助',value:spell});
   } else if (['head','body','arm'].includes(def.slot)) {

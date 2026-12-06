@@ -27,7 +27,7 @@ import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplie
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
   civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=playtest-bag-equip-1';
 import { computeStats, dexWeaponReference, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=individual-weapon-rules-1';
-import { actionSkills, ultimateSkill, memberMods, addMasteryKill, effectiveSkill } from './growth.js?v=playtest-bag-equip-1';
+import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growth.js?v=playtest-bag-equip-1';
 import { monsterUnlocks } from './monster-catalog.js?v=guild-points-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness } from './monster-knowledge.js?v=total-test-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
@@ -1170,7 +1170,6 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
     if (allowKillEffects) {
       const recovery = duelVictory(data, game, b, i, e, primaryAction);
       if (recovery) healAlly(data, game, b, i, recovery);
-      addMasteryKill(data, m); // 武器の熟練度
       const km = memberMods(data, m).kill_mp;
       if (km) m.mp = Math.min(maxMp(data, m), m.mp + km);
       spreadPoison(data, game, b, i, enemy);
@@ -2803,7 +2802,6 @@ function enemyTurn(data, game, b, e) {
       if (enemy.hp <= 0) {
         const owner = game.party[state.actor];
         if (owner) {
-          addMasteryKill(data, owner);
           owner.mp = Math.min(maxMp(data, owner), owner.mp + (memberMods(data, owner).kill_mp ?? 0));
           spreadPoison(data, game, b, state.actor, enemy);
         }
@@ -2845,7 +2843,6 @@ function enemyTurn(data, game, b, e) {
     }
     const owner = game.party[state.actor];
     if (enemy.hp === 0 && owner) {
-      addMasteryKill(data, owner);
       owner.mp = Math.min(maxMp(data, owner), owner.mp + (memberMods(data, owner).kill_mp ?? 0));
       spreadPoison(data, game, b, state.actor, enemy);
     }

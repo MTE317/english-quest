@@ -21,6 +21,8 @@ function currentCard(data,member,gear,onUnequip,readOnly) {
     gear?[
       el('p',{class:'small'},equipmentMetadata(data,member,gear)),
       el('dl',{class:'equipment-base-facts'},rows.map(row=>el('div',{},el('dt',{},row.label),el('dd',{},row.value)))),
+      rows.length?el('p',{class:'small muted'},'装備性能は強化込み。適性は比較時の仲間の能力値に反映。'):null,
+      def.slot==='weapon'?el('p',{class:'small'},'武器特性：'+weaponCategoryFeature(data,data.weaponTypes.get(def.kind),member)):null,
       effectsList(equipmentEffectRows(data,member,gear)),
       el('button',{type:'button',disabled:readOnly,onclick:onUnequip},'外して所持品へ'),
     ]:null);
@@ -94,13 +96,13 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
           to:el('div',{},icon(data,gear),el('strong',{},title(data,gear)))},
           {label:'種類・品質',from:equipmentMetadata(data,member,current),to:equipmentMetadata(data,member,gear)}]),
         el('h3',{},'装備そのものの性能'),
-        el('p',{class:'small muted'},'強化込み・適性と熟練度を除いた値'),
+        el('p',{class:'small muted'},'強化込み・適性を除いた値'),
         baseRows.length?comparisonTable(baseRows):el('p',{class:'muted'},'付与効果を比較してください。'),
         el('h3',{},'専用効果・エンチャント・相性'),compareEffects(data,member,current,gear),
         entry.def.slot==='weapon'?el('p',{class:'small'},'候補の武器特性：'+weaponCategoryFeature(data,data.weaponTypes.get(entry.def.kind),member)):null,
         el('h3',{},`${member.name}が装備した場合`),
         projection?[
-          el('p',{class:'small muted'},'適性・熟練度・セット中のスキルを含む。攻撃などの基礎値は敵の防御・弱点を含みません。'),
+          el('p',{class:'small muted'},'適性・セット中のスキルを含む。攻撃などの基礎値は敵の防御・弱点を含みません。'),
           projection.offhandRemoved?el('section',{class:'equipment-warning'},
             el('p',{},`サブ装備「${title(data,member.equip.offhand)}」も所持品に戻ります。以下はサブが外れた状態での比較です。`),
             el('strong',{},'サブ装備から失う効果'),effectsList(equipmentEffectRows(data,member,member.equip.offhand))):null,

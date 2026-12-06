@@ -61,7 +61,7 @@ class Char:
                                "node game/verification/jobs-master/measure.mjs をリポジトリ直下で実行してください。"
                                "旧Pythonモデルは新技能の効果・共通AP・奥義ゲージを再現しないため使用できません。")
         s.job, s.name, s.lv, s.xp = job, name, 1, 0
-        s.ap = {job: 0}; s.mastery = {}; s.persist = set(); s.room = {}
+        s.ap = {job: 0}; s.persist = set(); s.room = {}
         s.A, s.P, s.mods, s._key = [], [], {}, None
         J = JOBS[job]; w0 = J["start_weapon"]; a0 = J["arm"]
         s.weapon = dict(t=w0, ilvl=3, q=1.0, enh=0, aff={}, el=None, src="初期", rar=0)
@@ -94,12 +94,11 @@ class Char:
     def maxhp(s):
         return max(1, round(s.base("HP") * (1 + T.get("xs", 0)) * (1 + s.room.get("hp", 0) + s.mods.get("hp", 0) - (0.2 if "衰弱" in s.persist else 0))))
     def maxmp(s): return round((12 + s.grade("MAG") * 6 + (s.lv - 1) * 2) * (1 + s.room.get("mp", 0)))
-    def mastery_lv(s, t=None): return min(10, s.mastery.get(t or s.weapon["t"], 0) // 30)
     def wapt(s, t): return APT.get(JOBS[s.job]["w"].get(t, ""), 0)
     def wpow(s, w=None):
         w = w or s.weapon; wd = WEAPONS[w["t"]]
         apt = s.wapt(w["t"]) or 0.5
-        return (8 + 1.6 * w["ilvl"]) * w["q"] * (1 + 0.05 * w["enh"]) * wd.get("pm", 1) * apt * (1 + 0.02 * s.mastery_lv(w["t"]))
+        return (8 + 1.6 * w["ilvl"]) * w["q"] * (1 + 0.05 * w["enh"]) * wd.get("pm", 1) * apt
     def armor_val(s):
         v = 0
         for p in s.parts.values():

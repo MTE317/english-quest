@@ -4,7 +4,6 @@ import { loadData } from '../../sim/balance.mjs';
 import { realGameData } from './helpers.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeGear, equipFromStorage, computeStats, gearEffects, gearDef, weaponPower, aptitudeMul } from '../js/character.js';
-import { masteryMul } from '../js/growth.js';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentProjection } from '../js/equipment-picker-model.js';
 const modern = loadData({worldLayout:'map5'});
 function fixture(data=modern) {
@@ -68,7 +67,7 @@ test('装備単体の武器威力は適性・熟練度に依存せず、強化�
     const value=equipmentBaseRows(data,member,gear).find(r=>r.id==='weapon').value;
     const mage={...member,job:'black_mage',mastery:{sword:500}};
     assert.equal(equipmentBaseRows(data,mage,gear)[0].value,value);
-    const expected=weaponPower(data,member,gear)/aptitudeMul(data,member.job,gearDef(data,gear))/masteryMul(data,member,'sword');
+    const expected=weaponPower(data,member,gear)/aptitudeMul(data,member.job,gearDef(data,gear));
     assert.ok(Math.abs(value-expected)<.01);
     assert.ok(value>equipmentBaseRows(data,member,{...gear,enh:0,rarity:'common'})[0].value);
   }
