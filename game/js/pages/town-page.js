@@ -11,8 +11,7 @@ import {
 import { maxHp, maxMp, gearDef } from '../character.js?v=individual-weapon-rules-1';
 import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=first-job-fee-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=module-consistency-1';
-import { itemShopView } from '../ui/town-shops.js?v=rarity-card-1';
+import { workshopView, itemShopWithWorkbench, managementView, templeExtras } from '../ui/facility-view.js?v=item-shop-workbench-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -59,8 +58,8 @@ const facilityGroups = [
     { id: 'temple', name: '神殿', icon: 'temple', detail: '復活・治療、無料転職・ジョブ解放', show: temple },
   ] },
   { title: '買い物・強化', cards: [
-    { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却', show: items },
-    { id: 'workshop', name: '工房・調合', icon: 'workshop', detail: '装備の制作・強化、道具の調合',
+    { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却・調合・素材変換', show: items },
+    { id: 'workshop', name: '工房', icon: 'workshop', detail: '装備の制作・強化・分解',
       show: () => workshopView(data, session.game, act, rng, workshopSelection) },
     { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
   ] },
@@ -247,7 +246,7 @@ function inn() {
 
 function items() {
   const g = session.game;
-  return [itemShopView(data, g, itemShopSelection, act)];
+  return [itemShopWithWorkbench(data, g, itemShopSelection, act)];
 }
 
 function temple() {

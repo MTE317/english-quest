@@ -1,4 +1,4 @@
-import { itemIcon, materialIcon } from './item-icons.js?v=item-pixel-1';
+import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=affix-registry-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=storage-pages-1';
@@ -7,7 +7,7 @@ import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } 
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=return-rank-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { makeGear } from '../character.js?v=individual-weapon-rules-1';
-import { equipmentDetails } from './town-shops.js?v=rarity-card-1';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=item-shop-workbench-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, craftAccess, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=recipe-supply-1';
 import { borrow, repayLoan, loanLimit } from '../town.js?v=return-rank-1';
@@ -29,6 +29,77 @@ function select(label, choices, onChange, state) {
       choices.map(([id, name]) => el('option', { value: id, selected: state === id }, name))));
 }
 
+function focusSelectedRecipe(deck) {
+  deck.querySelector('.workshop-grid [aria-pressed="true"]')?.focus({ preventScroll: true });
+}
+
+function workshopCatalog(entries, selectedId, choose, details, empty) {
+  if (!entries.length) return el('p', { class: 'shop-detail muted' }, empty);
+  return el('div', { class: 'shop-layout workshop-layout' },
+    el('div', { class: 'shop-grid workshop-grid', role: 'group', 'aria-label': '選択する一覧' },
+      entries.map(entry => el('button', {
+        type: 'button', class: 'shop-slot', 'data-workshop-item': entry.id,
+        'data-rarity': entry.rarity, title: entry.rarityName,
+        'aria-pressed': String(entry.id === selectedId),
+        'aria-label': [entry.name, entry.rarityName, entry.caption].filter(Boolean).join('、'),
+        onclick: () => choose(entry.id),
+      }, el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, entry.icon()),
+      el('span', { class: 'shop-slot-name' }, entry.name),
+      el('span', { class: 'shop-slot-count' }, entry.caption)))),
+    el('section', { class: 'shop-detail workshop-detail', 'aria-label': '選択した内容の詳細' }, details));
+}
+
+function alchemyView(data, g, act, selection) {
+  const alchemy = data.alchemyRecipes.filter((recipe) => Number(recipe.workshop_rank) <= (g.facilities.alchemy ?? 1));
+  const deck = el('section');
+  function draw() {
+    const recipe = effectiveAlchemyRecipe(data, alchemy.find(r => r.id === selection.brew) ?? alchemy[0]);
+    selection.brew = recipe?.id;
+    const item = recipe ? data.items.get(recipe.result) : null;
+    render(deck, workshopCatalog(alchemy.map(r => ({
+      id: r.id, name: data.items.get(r.result)?.name ?? r.result,
+      caption: `完成 ${r.qty}個`, icon: () => itemIcon(data.items.get(r.result)),
+    })), recipe?.id, id => { selection.brew = id; draw(); focusSelectedRecipe(deck); }, recipe ? [
+      el('header', {}, itemIcon(item), heading(item?.name ?? recipe.result)),
+      item?.description ? el('p', { class: 'shop-description' }, item.description) : null,
+      el('p', { class: 'small' }, `調合費：${recipe.gold} G（所持：${g.gold} G）`),
+      ...parseMaterialNeed(data, recipe.materials).map(need => el('p', { class: 'small muted' },
+        need.text + ' ×' + need.count + '（所持：' + Object.entries(g.storage.materials)
+          .filter(([id]) => matchesNeed(data, id, need)).reduce((n, [, count]) => n + count, 0) + '）')),
+      el('p', { class: 'small' }, `完成 ${recipe.qty}個 ／ 所持 ${g.items[recipe.result] ?? 0}個`),
+      btn('調合する', () => act(game => brew(data, game, recipe)), !canBrew(data, g, recipe)),
+    ] : [], '作れるレシピがありません。'));
+  }
+  draw();
+  return deck;
+}
+
+function materialConversionView(data, g, act) {
+  const groups = conversionPreview(data, g);
+  const owned = [...(data.essenceDefs?.values() ?? [])].filter(m => g.storage.materials[m.id] > 0);
+  return el('section', {},
+    heading('通常素材をエッセンスに変換'),
+    el('p', { class: 'small' }, '同じ種類・段階に変わる通常素材を合算し、5個で1個に変換します。無料。端数は素材のまま残ります。'),
+    el('p', { class: 'small muted' }, '季節限定の敵の通常素材も変換できます。レア・季節限定レア・ボス素材は変換しません。エッセンスは調合・制作・付与の方向付けに使います。上位段階への変換はできません。'),
+    btn('一括変換', () => act(game => convertMaterials(data, game, {})), !groups.some(row => row.output)),
+    ...groups.map(row => el('section', { class: 'panel small' },
+      el('h3', {}, row.name),
+      el('p', {}, '変換可能：' + row.total + '素材 → ' + row.output + '個 ／ 端数' + row.remainder + '素材'),
+      el('p', { class: 'muted' }, 'エッセンス所持：' + row.owned + '個'),
+      el('p', { class: 'muted' }, row.sources.map(m => m.name + '：' + m.available + '個使用可能').join('・')))),
+    !groups.length ? el('p', { class: 'muted' }, '変換できる通常素材をまだ持っていません。冒険で素材を持ち帰ってください。') : null,
+    heading('エッセンスの所持数'),
+    ...owned.map(m => el('p', { class: 'small' }, m.name + ' ×' + g.storage.materials[m.id])),
+    !owned.length ? el('p', { class: 'muted' }, 'まだエッセンスを持っていません。') : null);
+}
+
+export function itemShopWithWorkbench(data, game, selection, act) {
+  return itemShopView(data, game, selection, act, [
+    { id: 'alchemy', label: '調合台', content: () => alchemyView(data, game, act, selection) },
+    { id: 'essence', label: '素材変換', content: () => materialConversionView(data, game, act) },
+  ]);
+}
+
 export function workshopView(data, g, act, rng, selection) {
   const workshopLevel = g.facilities.workshop ?? 1;
   const craftEntries = [...data.equipment.values()].flatMap(def => {
@@ -48,28 +119,14 @@ export function workshopView(data, g, act, rng, selection) {
     if (matches.length !== 1) throw new Error('対象の装備を特定できません。選び直してください。');
     return matches[0];
   };
-  const alchemy = data.alchemyRecipes.filter((recipe) => Number(recipe.workshop_rank) <= (g.facilities.alchemy ?? 1));
   const deck = el('section', { class: 'workshop-view' });
   const categoryOf = (def) => ['head', 'body', 'arm'].includes(def.slot) ? 'armor' : def.slot;
   const craftCategories = [['weapon', '武器'], ['armor', '防具'], ['shield', '盾'], ['cloak', 'マント'], ['accessory', 'アクセサリー']];
-  function iconCatalog(entries, selectedId, choose, details, empty) {
-    if (!entries.length) return el('p', { class: 'shop-detail muted' }, empty);
-    return el('div', { class: 'shop-layout workshop-layout' },
-      el('div', { class: 'shop-grid workshop-grid', role: 'group', 'aria-label': '選択する一覧' },
-        entries.map(entry => el('button', {
-          type: 'button', class: 'shop-slot', 'data-workshop-item': entry.id,
-          'data-rarity': entry.rarity, title: entry.rarityName,
-          'aria-pressed': String(entry.id === selectedId),
-          'aria-label': [entry.name, entry.rarityName, entry.caption].filter(Boolean).join('、'),
-          onclick: () => { choose(entry.id); redraw(); deck.querySelector('.workshop-grid [aria-pressed="true"]')?.focus({ preventScroll: true }); },
-        }, el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, entry.icon()),
-        el('span', { class: 'shop-slot-name' }, entry.name),
-        el('span', { class: 'shop-slot-count' }, entry.caption)))),
-      el('section', { class: 'shop-detail workshop-detail', 'aria-label': '選択した内容の詳細' }, details));
-  }
+  const iconCatalog = (entries, selectedId, choose, details, empty) => workshopCatalog(
+    entries, selectedId, id => { choose(id); redraw(); focusSelectedRecipe(deck); }, details, empty);
 
   function redraw(focusPage) {
-    const tabs = [['craft', '制作'], ['gear', '装備強化・分解'], ['alchemy', '調合台'], ['essence', '素材変換']];
+    const tabs = [['craft', '制作'], ['gear', '装備強化・分解']];
     if (!tabs.some(([id]) => id === selection.tab)) selection.tab = 'craft';
     const switcher = el('div', { class: 'district-switch workshop-tabs', role: 'group', 'aria-label': '工房の窓口' },
       tabs.map(([id, title]) => el('button', { type: 'button', 'data-workshop-tab': id,
@@ -78,25 +135,6 @@ export function workshopView(data, g, act, rng, selection) {
           deck.querySelector('.workshop-tabs [aria-pressed="true"]')?.focus({ preventScroll: true });
         },
       }, title)));
-    if (selection.tab === 'essence') {
-      const groups = conversionPreview(data, g);
-      const owned = [...(data.essenceDefs?.values() ?? [])].filter(m => g.storage.materials[m.id] > 0);
-      render(deck, switcher,
-        heading('通常素材をエッセンスに変換'),
-        el('p', { class: 'small' }, '同じ種類・段階に変わる通常素材を合算し、5個で1個に変換します。無料。端数は素材のまま残ります。'),
-        el('p', { class: 'small muted' }, '季節限定の敵の通常素材も変換できます。レア・季節限定レア・ボス素材は変換しません。エッセンスは調合・制作・付与の方向付けに使います。上位段階への変換はできません。'),
-        btn('一括変換', () => act(game => convertMaterials(data, game, {})), !groups.some(row => row.output)),
-        ...groups.map(row => el('section', { class: 'panel small' },
-          el('h3', {}, row.name),
-          el('p', {}, '変換可能：' + row.total + '素材 → ' + row.output + '個 ／ 端数' + row.remainder + '素材'),
-          el('p', { class: 'muted' }, 'エッセンス所持：' + row.owned + '個'),
-          el('p', { class: 'muted' }, row.sources.map(m => m.name + '：' + m.available + '個使用可能').join('・')))),
-        !groups.length ? el('p', { class: 'muted' }, '変換できる通常素材をまだ持っていません。冒険で素材を持ち帰ってください。') : null,
-        heading('エッセンスの所持数'),
-        ...owned.map(m => el('p', { class: 'small' }, m.name + ' ×' + g.storage.materials[m.id])),
-        !owned.length ? el('p', { class: 'muted' }, 'まだエッセンスを持っていません。') : null);
-      return;
-    }
     if (selection.tab === 'gear') {
       const entries = gearList ??= gearEntries();
       if (selection.gearPage == null && selection.gear != null) {
@@ -123,25 +161,6 @@ export function workshopView(data, g, act, rng, selection) {
         gear ? gearOptions(gear) : [], '強化・分解できる装備がありません。'));
       if (focusPage) (deck.querySelector(`[data-catalog-page="${focusPage}"]:not([disabled])`)
         ?? deck.querySelector('.workshop-grid [aria-pressed="true"]'))?.focus({ preventScroll: true });
-      return;
-    }
-    if (selection.tab === 'alchemy') {
-      const recipe = effectiveAlchemyRecipe(data, alchemy.find(r => r.id === selection.brew) ?? alchemy[0]);
-      selection.brew = recipe?.id;
-      const item = recipe ? data.items.get(recipe.result) : null;
-      render(deck, switcher, iconCatalog(alchemy.map(r => ({
-        id: r.id, name: data.items.get(r.result)?.name ?? r.result,
-        caption: `完成 ${r.qty}個`, icon: () => itemIcon(data.items.get(r.result)),
-      })), recipe?.id, id => { selection.brew = id; }, recipe ? [
-        el('header', {}, itemIcon(item), heading(item?.name ?? recipe.result)),
-        item?.description ? el('p', { class: 'shop-description' }, item.description) : null,
-        el('p', { class: 'small' }, `調合費：${recipe.gold} G（所持：${g.gold} G）`),
-        ...parseMaterialNeed(data, recipe.materials).map(need => el('p', { class: 'small muted' },
-          need.text + ' ×' + need.count + '（所持：' + Object.entries(g.storage.materials)
-            .filter(([id]) => matchesNeed(data, id, need)).reduce((n, [, count]) => n + count, 0) + '）')),
-        el('p', { class: 'small' }, `完成 ${recipe.qty}個 ／ 所持 ${g.items[recipe.result] ?? 0}個`),
-        btn('調合する', () => act(game => brew(data, game, recipe)), !canBrew(data, g, recipe)),
-      ] : [], '作れるレシピがありません。'));
       return;
     }
     const mode = (usesIndividualEquipment(data)?'special':selection.craftMode) ?? 'special';
