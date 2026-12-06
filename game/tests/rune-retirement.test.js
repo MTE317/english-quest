@@ -5,8 +5,8 @@ import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { computeStats, maxHp, maxMp } from '../js/character.js';
 import { memberMods } from '../js/growth.js';
 import { battleStats, battleRewards, createBattle, makeEnemy } from '../js/battle.js';
-import { GameSession } from '../js/save.js';
-import { LEARNING_KEY } from '../js/storage.js';
+import { GameSession, SAVE_VERSION } from '../js/save.js';
+import { LEARNING_KEY, SAVE_KEY } from '../js/storage.js';
 import { MemoryStorage, readCsv, readJson } from './helpers.js';
 
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
@@ -115,34 +115,56 @@ test('遠征中のセーブと入場時の写しを移行し、再読込・全�
   const storage = new MemoryStorage();
   const learningRaw = JSON.stringify({ v: 1, words: { word1: [1, 2, 3, 4, 5, 6, 7, 8, 1] }, awakened: { rs_1_001: { day: 4 } } });
   storage.setItem(LEARNING_KEY, learningRaw);
-  const session = new GameSession({ storage });
+  const setup = new GameSession({ storage });
   const initial = legacy();
-  session.startNew(initial);
-  session.enterDungeon({ dungeonId: 'mossy_cave', stoneId: 'rs_1_001' });
-  session.setBattle(createBattle(data, session.game, { enemies: [makeEnemy(data, 'slime', { lv: 3 })], seed: 7 }));
-  session.game.gold += 300;
-  session.game.party[0].hp = 0;
-  const battleBefore = structuredClone(session.run.battle);
+  setup.startNew(initial);
+  setup.enterDungeon({ dungeonId: 'mossy_cave', stoneId: 'rs_1_001' });
+
+  // 先の戦闘の戦果・負傷を持ち越した、旧版の次の戦闘開始時点を実データとして読み込む。
+  const payload = JSON.parse(storage.getItem(SAVE_KEY));
+  payload.version = 2;
+  payload.game.gold += 300;
+  payload.game.party[0].hp = 0;
+  payload.run.floor = 2;
+  payload.run.battlesDone = 1;
+  payload.run.battle = createBattle(data, payload.game, { enemies: [makeEnemy(data, 'slime', { lv: 3 })], seed: 7 });
+  const raw = JSON.stringify(payload);
+  storage.setItem(SAVE_KEY, raw);
+  const battleBefore = JSON.parse(raw).run.battle;
+
+  const session = new GameSession({ storage });
+  assert.equal(session.state.version, SAVE_VERSION);
+  assert.equal(session.game.gold, initial.gold + 300);
+  assert.equal(session.run.snapshot.gold, initial.gold);
   normalizeGame(data, session.game, session.run);
-  session.save();
   assert.equal(session.game.gold, initial.gold + 70000 + 300);
   assert.equal(session.run.snapshot.gold, initial.gold + 70000);
   assert.equal(session.game.party[0].hp, 0);
   assert.deepEqual(session.run.battle, battleBefore);
   assertRetired(session.game);
   assertRetired(session.run.snapshot);
+  const receipt = { version: 1, gold: 70000, materials: {} };
+  assert.deepEqual(session.game.runeRetirement, receipt);
+  assert.deepEqual(session.run.snapshot.runeRetirement, receipt);
   assert.equal(storage.getItem(LEARNING_KEY), learningRaw);
 
+  assert.equal(session.save(), false);
+  assert.equal(storage.getItem(SAVE_KEY), raw);
   const resumed = new GameSession({ storage });
   normalizeGame(data, resumed.game, resumed.run);
-  resumed.save();
+  normalizeGame(data, resumed.game, resumed.run);
+  assert.deepEqual(resumed.run.battle, battleBefore);
   assert.equal(resumed.game.gold, initial.gold + 70000 + 300);
+  assert.equal(resumed.run.snapshot.gold, initial.gold + 70000);
   resumed.wipe();
   const afterWipe = new GameSession({ storage });
+  assert.equal(afterWipe.run, null);
   normalizeGame(data, afterWipe.game, afterWipe.run);
   afterWipe.save();
   assert.equal(afterWipe.game.gold, initial.gold + 70000);
+  assert.equal(afterWipe.game.party[0].hp, 0);
   assertRetired(afterWipe.game);
+  assert.deepEqual(afterWipe.game.runeRetirement, receipt);
   assert.equal(afterWipe.game.notices.filter((s) => s.includes('返還')).length, 1);
   assert.equal(storage.getItem(LEARNING_KEY), learningRaw);
 });

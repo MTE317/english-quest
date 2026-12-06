@@ -1,5 +1,5 @@
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
-import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=authored-rewards-1';
+import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill, enemyBuffTarget } from './monster-skills.js?v=enemy-skills-1';
 // 戦闘：行動順・通常攻撃とスキル・1行動ごとに1問・属性・状態異常・道具・逃げる。
 //
@@ -3047,14 +3047,19 @@ export function finishBattle(data, game, b) {
 export function battleRewards(data, game, b, { dungeonId } = {}) {
   const fixed = fixedBattleRewards(data, b.enemies, dungeonId);
   const R = data.balance.rewards;
-  const boss = b.enemies.some((e) => e.boss);
-  const legacyAp = boss ? R.ap_per_boss_battle : R.ap_per_battle;
-  const ap = fixed ? fixed.reduce((sum, r) => sum + (r?.ap ?? 0), 0) + (fixed.some(r => !r) ? legacyAp : 0) : legacyAp;
+  // 旧APに個体値はないため、混成戦では未設定の敵の分だけ旧APを一度加算する。
+  // 固定値を持つボス・賞金首は、未設定の取り巻きの旧ボス加算に含めない。
+  const legacy = fixed ? b.enemies.filter((_, i) => !fixed[i]) : b.enemies;
+  const isLegacyBoss = e => e.boss && (!fixed || !e.bounty);
+  const legacyAp = !legacy.length ? 0 : legacy.some(isLegacyBoss) ? R.ap_per_boss_battle : R.ap_per_battle;
+  const ap = (fixed?.reduce((sum, r) => sum + (r?.ap ?? 0), 0) ?? 0) + legacyAp;
   const xp = game.party.map((m, i) => {
     let sum = 0;
     for (const [index, e] of b.enemies.entries()) {
-      let x = fixed?.[index]?.exp ?? evaluate(f(data, 'xp_per_enemy'), { enemyLv: e.lv }) * (e.boss ? f(data, 'boss_xp_mul') : 1);
-      if (e.eliteId) x *= data.elitePrefixes.find((p) => p.id === e.eliteId)?.rewardMul ?? 1;
+      let x = fixed?.[index]?.exp ?? evaluate(f(data, 'xp_per_enemy'), { enemyLv: e.lv }) * (isLegacyBoss(e) ? f(data, 'boss_xp_mul') : 1);
+      if (e.eliteId && !(e.bounty && fixed?.[index] && activeRewardProfile(e))) {
+        x *= data.elitePrefixes.find((p) => p.id === e.eliteId)?.rewardMul ?? 1;
+      }
       x *= evaluate(f(data, 'overlevel'), { Lv: m.lv, enemyLv: e.lv });
       sum += x;
     }

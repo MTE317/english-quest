@@ -202,7 +202,7 @@ test('青晶の洞窟の通年Lv10既存敵が、特定2素材を従来のドロ
  }
 });
 
-test('霧深い湿原は通常Lv6〜8・2〜3体、同時に複数の妨害役を置かない。旧値は既存報酬にフォールバック',()=>{
+test('霧深い湿原は通常Lv6〜8・2〜3体、同時に複数の妨害役を置かず、全員に固定報酬がある',()=>{
  const {s}=fixture(), id=node('16').id, controls=new Set(['wisp_dragonfly','poison_spider']);
  const generated=new Set();
  for(const season of d.seasons) for(let floor=1;floor<=3;floor++){
@@ -219,10 +219,10 @@ test('霧深い湿原は通常Lv6〜8・2〜3体、同時に複数の妨害役�
  assert.equal(d.monsters.get('m02_001').baseExp,undefined);
  const enemies=makeEncounter(d,id,3,()=>0,{season:d.seasons[0].id});
  assert.ok(enemies.some(e=>e.monsterId==='m02_001'));
- assert.equal(fixedBattleRewards(d,enemies,id),null);
+ assert.deepEqual(fixedBattleRewards(d,enemies,id),[{exp:32,ap:10},{exp:35,ap:10}]);
  const result=battleRewards(d,s.game,createBattle(d,s.game,{enemies,seed:12}),{dungeonId:id});
- assert.ok(result.xp.every(x=>x>0));
- assert.ok(result.ap.every(x=>x===d.balance.rewards.ap_per_battle));
+ assert.ok(result.xp.every(x=>x===67));
+ assert.ok(result.ap.every(x=>x===20));
 });
 
 test('封じられた貯水殿は湿原からだけ入り、Lv16〜17からLv18〜20になり、7戦すべて通常戦',()=>{
@@ -254,8 +254,8 @@ test('封じられた貯水殿は湿原からだけ入り、Lv16〜17からLv18�
    assert.deepEqual(fixedBattleRewards(d,[{monsterId:id}],fortress.id),[{exp:xp,ap:10}]);
  }
  const early=makeEncounter(d,fortress.id,1,()=>0,{season:'spring'});
- assert.equal(fixedBattleRewards(d,early,fortress.id),null);
+ assert.deepEqual(fixedBattleRewards(d,early,fortress.id),[{exp:57,ap:10}]);
  const earlyRewards=battleRewards(d,s.game,createBattle(d,s.game,{enemies:early,seed:12}),{dungeonId:fortress.id});
  assert.ok(earlyRewards.xp.every(x=>x>0));
- assert.ok(earlyRewards.ap.every(x=>x===d.balance.rewards.ap_per_battle));
+ assert.ok(earlyRewards.ap.every(x=>x===10));
 });

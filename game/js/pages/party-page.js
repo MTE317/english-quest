@@ -1,8 +1,8 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=map5-expansion-1';
+import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
-import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=authored-rewards-1';
+import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=comprehensive-audit-1';
 import {
   computeStats, SLOTS, SLOT_LABEL, STAT_LABEL, canEquip, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
@@ -12,9 +12,9 @@ import {
   commonApCost, commonBlock, learnCommon, masteryLevel, isJobMastered, GROWTH_FORMULAS,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=playtest-bag-equip-1';
-import { skillMp } from '../battle.js?v=authored-rewards-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=authored-rewards-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=authored-rewards-1';
+import { skillMp } from '../battle.js?v=comprehensive-audit-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=comprehensive-audit-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=comprehensive-audit-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { describeFixedEffects } from '../equipment-effects.js?v=total-test-1';
 import { describeSkillForUI } from '../skill-effects.js?v=tactical-jobs-1';

@@ -2,7 +2,7 @@ import { installEssenceData } from './essences.js?v=renown-only-1';
 import { installWorldData } from './world-journey.js?v=map2-completion-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
-import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=authored-rewards-1';
+import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=comprehensive-audit-1';
 import { denominateGoldData } from './gold.js?v=skill-growth-2';
 // ゲームで使う data/ のファイルをまとめて読み、ID で引ける形にする。
 import { loadCsv, loadJson, loadOptional } from './data.js?v=skill-growth-2';
@@ -202,6 +202,18 @@ export function buildGameData(raw) {
     ...raw.rewardProfiles.map1,
     ...Object.assign({}, ...laterMaps.map(map => raw.rewardProfiles['map' + map.entryStone.match(/\d+$/)?.[0]])),
   } : null;
+  // 公開ルートで再登場する既存敵の報酬。旧ルートの基礎値は上書きしない。
+  if (raw.worldMap1 && raw.worldMap2?.fixedRewardsForImportedMonsters) {
+    const rewards = raw.worldMap2.fixedRewardsForImportedMonsters;
+    for (const [id, row] of Object.entries(rewards)) {
+      const monster = data.monsters.get(id);
+      if (!monster || monster.isBoss || monster.role === 'bounty'
+          || !Number.isSafeInteger(row?.exp) || row.exp < 0 || !Number.isSafeInteger(row?.ap) || row.ap < 0) {
+        throw new Error(`公開ルートの固定報酬が不正：${id}`);
+      }
+    }
+    data.publicMonsterFixedRewards = rewards;
+  }
   return installMonsterRewardProfiles(data, profiles);
 }
 

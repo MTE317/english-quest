@@ -89,3 +89,41 @@ test('MAP1の価格は発見すると固定IDで出る。未設定の将来IDを
   delete data.balance.guild_habitat.fees[CASTLE];
   assert.throws(()=>buyGuildHabitat(data,game,CASTLE),/準備中/);
 });
+
+test('MAP2〜5全36地点は発見後だけ承認済みの固定額で買え、未遭遇は匿名・再読込後の二重請求なし', async () => {
+  const {loadData}=await import('../../sim/balance.mjs');
+  const data=loadData({worldLayout:'map5'});
+  const game=createNewGame(data,defaultPartySpecs(data));
+  const storage=new MemoryStorage(), session=new GameSession({storage});
+  session.startNew(game);
+  const nodes=data.worldRoutes.nodes.filter(n=>n.region>=2);
+  const fees=[0,200,500,800,1200,1500,2000,2500];
+  assert.equal(nodes.length,36);
+  assert.equal(Object.keys(data.balance.guild_habitat.fees).length,45);
+  assert.deepEqual(guildHabitatOffers(data,session.game).map(o=>o.id),[GRASSLAND]);
+  assert.throws(()=>buyGuildHabitat(data,session.game,nodes[0].id),/未発見|まだ発見/);
+  for(const n of nodes){
+    const fee=fees[n.rank];
+    session.update(g=>{
+      g.worldJourney.seen.push(n.key);
+      g.gold=fee-1;
+      const offer=guildHabitatOffers(data,g).find(o=>o.id===n.id);
+      assert.equal(offer.price,fee,n.id);
+      assert.equal(offer.purchased,false,n.id);
+      assert.throws(()=>buyGuildHabitat(data,g,n.id),/所持金/,n.id);
+      assert.equal(g.gold,fee-1,n.id);
+      g.gold=fee;
+      const catalog=structuredClone(g.catalog);
+      assert.equal(buyGuildHabitat(data,g,n.id),true,n.id);
+      assert.equal(g.gold,0,n.id);
+      assert.deepEqual(g.catalog,catalog,n.id);
+      const rows=guildHabitatSlots(data,g,n.id,'spring');
+      assert.equal(rows.length,new Set(n.habitat.map(e=>e.id)).size,n.id);
+      assert.ok(rows.every(r=>r.encounteredId===null && Object.keys(r).length===3),n.id);
+    });
+  }
+  const restored=new GameSession({storage});
+  assert.equal(restored.game.habitatPurchases.length,36);
+  for(const n of nodes)assert.equal(buyGuildHabitat(data,restored.game,n.id),false,n.id);
+  assert.equal(restored.game.gold,0);
+});

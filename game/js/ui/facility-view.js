@@ -1,11 +1,11 @@
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=renown-only-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=authored-rewards-1';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=comprehensive-audit-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { makeGear } from '../character.js?v=enhance-10pct-1';
-import { equipmentDetails } from './town-shops.js?v=authored-rewards-1';
+import { equipmentDetails } from './town-shops.js?v=comprehensive-audit-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, canCraft, canBrew, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=authored-rewards-1';
-import { borrow, repayLoan, loanLimit } from '../town.js?v=authored-rewards-1';
+import { craft, brew, craftAccess, canCraft, canBrew, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=comprehensive-audit-1';
+import { borrow, repayLoan, loanLimit } from '../town.js?v=comprehensive-audit-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect } from '../equipment-effects.js?v=total-test-1';
 import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST } from '../workshop-materials.js?v=total-test-1';
