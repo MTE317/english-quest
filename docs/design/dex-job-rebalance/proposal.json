@@ -1,0 +1,999 @@
+{
+  "status": "proposal_not_approved",
+  "baseline_commit": "ed0aa8e3bbaf79642511f399d49d4156c4c1dafa",
+  "stat_order": [
+    "hp",
+    "mp",
+    "str",
+    "dex",
+    "mag",
+    "def",
+    "res",
+    "spd",
+    "luk"
+  ],
+  "weapon_weights": {
+    "sword": {
+      "str": 0.8,
+      "dex": 0.2,
+      "mag": 0
+    },
+    "greatsword": {
+      "str": 1,
+      "dex": 0,
+      "mag": 0
+    },
+    "katana": {
+      "str": 0.5,
+      "dex": 0.5,
+      "mag": 0
+    },
+    "dagger": {
+      "str": 0.2,
+      "dex": 0.8,
+      "mag": 0
+    },
+    "axe": {
+      "str": 1,
+      "dex": 0,
+      "mag": 0
+    },
+    "spear": {
+      "str": 0.6,
+      "dex": 0.4,
+      "mag": 0
+    },
+    "bow": {
+      "str": 0,
+      "dex": 1,
+      "mag": 0
+    },
+    "hammer": {
+      "str": 1,
+      "dex": 0,
+      "mag": 0
+    },
+    "fist": {
+      "str": 0.8,
+      "dex": 0.2,
+      "mag": 0
+    },
+    "gun": {
+      "str": 0,
+      "dex": 0.5,
+      "mag": 0
+    },
+    "whip": {
+      "str": 0.2,
+      "dex": 0.8,
+      "mag": 0
+    },
+    "scythe": {
+      "str": 0.6,
+      "dex": 0.4,
+      "mag": 0
+    },
+    "staff": {
+      "str": 0,
+      "dex": 0,
+      "mag": 1
+    },
+    "tome": {
+      "str": 0,
+      "dex": 0,
+      "mag": 1
+    },
+    "instrument": {
+      "str": 0,
+      "dex": 0.3,
+      "mag": 0.7
+    },
+    "fan": {
+      "str": 0,
+      "dex": 0.2,
+      "mag": 0.8
+    }
+  },
+  "jobs": [
+    {
+      "id": "warrior",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "B",
+        "res": "D",
+        "spd": "B",
+        "luk": "C"
+      },
+      "archetype": "STR",
+      "intent": "剣のSTR80%を主軸に大剣・斧へ持ち替える基準職。DEX Bで剣の減衰を小さくする",
+      "strength": "準備不要の武器技と重装",
+      "weakness": "魔法・魔法耐久が低い"
+    },
+    {
+      "id": "knight",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "C",
+        "dex": "C",
+        "mag": "D",
+        "def": "A",
+        "res": "B",
+        "spd": "D",
+        "luk": "C"
+      },
+      "archetype": "防御",
+      "intent": "HP・DEF Aと重装で護衛を成立させる。DEX Cで攻撃は補助に留める",
+      "strength": "護衛・反撃・物理耐久",
+      "weakness": "低SPDと低MAG、単独火力"
+    },
+    {
+      "id": "monk",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "C",
+        "res": "D",
+        "spd": "B",
+        "luk": "C"
+      },
+      "archetype": "STR",
+      "intent": "拳80/20を支えるDEX B。気功はSTR Aを維持する",
+      "strength": "連携とSTR気功、HP A",
+      "weakness": "RES D、装備依存の拳と気功の選択"
+    },
+    {
+      "id": "thief",
+      "grades": {
+        "hp": "C",
+        "mp": "C",
+        "str": "C",
+        "dex": "B",
+        "mag": "D",
+        "def": "C",
+        "res": "D",
+        "spd": "A",
+        "luk": "A"
+      },
+      "archetype": "SPD/LUK",
+      "intent": "STR BをCへ移しDEX B。二刀流と妨害を持つのでDEX Aにはしない",
+      "strength": "先手・盗み・妨害・逃走",
+      "weakness": "HP/RESと純攻撃力"
+    },
+    {
+      "id": "hunter",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "B",
+        "dex": "A",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "C",
+        "luk": "C"
+      },
+      "archetype": "DEX",
+      "intent": "STR AをBへ移しDEX A。弓の主火力を維持し槍は副選択にする",
+      "strength": "弓・弱点・種族・DEX罠",
+      "weakness": "SPD C、対策外では平凡"
+    },
+    {
+      "id": "black_mage",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "D",
+        "res": "A",
+        "spd": "B",
+        "luk": "C"
+      },
+      "archetype": "MAG",
+      "intent": "DEX D。即時属性火力を維持、軽装とDEF Dを明確な弱点に残す",
+      "strength": "高MAG・MPと三属性即応",
+      "weakness": "物理耐久とMP依存"
+    },
+    {
+      "id": "white_mage",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "C",
+        "res": "A",
+        "spd": "C",
+        "luk": "B"
+      },
+      "archetype": "回復",
+      "intent": "DEX D。回復MAGとMP・RESを維持し技術火力を持たせない",
+      "strength": "直接回復・治療・継続回復",
+      "weakness": "低STR/DEXと中低SPD"
+    },
+    {
+      "id": "bard",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "B",
+        "mag": "B",
+        "def": "D",
+        "res": "B",
+        "spd": "A",
+        "luk": "C"
+      },
+      "archetype": "支援",
+      "intent": "楽器30/70にDEX Bを与えMAG Bを維持。LUKをCへ移す",
+      "strength": "歌の併用と高SPD・MP",
+      "weakness": "低HP/DEF、単発火力は専門職未満"
+    },
+    {
+      "id": "paladin",
+      "grades": {
+        "hp": "A",
+        "mp": "B",
+        "str": "B",
+        "dex": "C",
+        "mag": "C",
+        "def": "A",
+        "res": "A",
+        "spd": "D",
+        "luk": "D"
+      },
+      "archetype": "防御",
+      "intent": "RES Aの加護と重装を中心に、DEX C。LUKをDへ集約",
+      "strength": "加護・防御・破壊時回復",
+      "weakness": "低SPD、MAG Cで回復専任には及ばない"
+    },
+    {
+      "id": "dark_knight",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "C",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "D",
+        "luk": "C"
+      },
+      "archetype": "STR",
+      "intent": "主力大剣はSTR A、鎌はDEX Cで副武器。MAGをDにしてHP運用へ集中",
+      "strength": "HP支払い・吸収と重装",
+      "weakness": "低SPD、HP支払い時の危険"
+    },
+    {
+      "id": "berserker",
+      "grades": {
+        "hp": "A",
+        "mp": "D",
+        "str": "A",
+        "dex": "D",
+        "mag": "D",
+        "def": "C",
+        "res": "D",
+        "spd": "B",
+        "luk": "C"
+      },
+      "archetype": "STR",
+      "intent": "斧・大剣とSTR A、DEX D。無関係な技術能力を盛らない",
+      "strength": "怒気を蓄えた短期火力",
+      "weakness": "MP/RES Dと被ダメージ増"
+    },
+    {
+      "id": "samurai",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "A",
+        "dex": "A",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "C",
+        "luk": "C"
+      },
+      "archetype": "STR/DEX",
+      "intent": "刀50/50をA/Aで維持。構え・二刀流を考慮しSPDとLUKをCへ",
+      "strength": "刀と剣、構えによる攻守",
+      "weakness": "先手保証なし、魔法に弱い"
+    },
+    {
+      "id": "gladiator",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "A",
+        "res": "C",
+        "spd": "C",
+        "luk": "C"
+      },
+      "archetype": "STR",
+      "intent": "大剣STR A・剣DEX B。DEF Aを維持しLUKをCへ",
+      "strength": "決闘・受け流し・DEF防護",
+      "weakness": "複数敵と魔法、決闘の被害増"
+    },
+    {
+      "id": "warrior_monk",
+      "grades": {
+        "hp": "B",
+        "mp": "B",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "B",
+        "res": "A",
+        "spd": "C",
+        "luk": "D"
+      },
+      "archetype": "STR/DEX",
+      "intent": "槍のDEX BとSTR A、RES A。MAGをDへ整理し気功・祈念を維持",
+      "strength": "槍とSTR気功、RES防護",
+      "weakness": "LUK DとSPD C、祈りに手番が必要"
+    },
+    {
+      "id": "ascetic",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "C",
+        "mag": "D",
+        "def": "C",
+        "res": "A",
+        "spd": "C",
+        "luk": "D"
+      },
+      "archetype": "STR/耐久",
+      "intent": "STR気功・HP/RES Aを維持。DEX C、SPDをCへ下げ粘る役割に寄せる",
+      "strength": "武器不要の気功と自己回復",
+      "weakness": "低MP・遅め・他者救援が苦手"
+    },
+    {
+      "id": "executioner",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "B",
+        "res": "D",
+        "spd": "D",
+        "luk": "A"
+      },
+      "archetype": "STR/LUK",
+      "intent": "斧のSTR A、鎌のDEX B。LUK Aを残しSPDをDへ",
+      "strength": "低HP処刑・出血特効",
+      "weakness": "鈍足・RES Dで先手の仕留めには支援が必要"
+    },
+    {
+      "id": "ninja",
+      "grades": {
+        "hp": "C",
+        "mp": "B",
+        "str": "B",
+        "dex": "B",
+        "mag": "B",
+        "def": "D",
+        "res": "C",
+        "spd": "A",
+        "luk": "C"
+      },
+      "archetype": "DEX/MAG",
+      "intent": "STR/DEX/MAG Bで刀・短剣・忍術を両立。LUKをCへ",
+      "strength": "分身・高速行動・物魔選択",
+      "weakness": "DEF D、準備手番と各単発の上限"
+    },
+    {
+      "id": "assassin",
+      "grades": {
+        "hp": "C",
+        "mp": "C",
+        "str": "B",
+        "dex": "A",
+        "mag": "D",
+        "def": "D",
+        "res": "C",
+        "spd": "A",
+        "luk": "B"
+      },
+      "archetype": "DEX",
+      "intent": "STRをB・DEXをAへ。SPD A、LUKはBで無条件会心を抑える",
+      "strength": "短剣・弓と隙への一撃",
+      "weakness": "低耐久、状態異常の準備依存"
+    },
+    {
+      "id": "bounty_hunter",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "C",
+        "dex": "A",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "B",
+        "luk": "C"
+      },
+      "archetype": "DEX",
+      "intent": "STRをC・DEXをA。追跡パッシブもDEXへ移しLUKをCへ",
+      "strength": "標的集中と拘束、弓・銃・短剣",
+      "weakness": "複数標的の切替と準備負担"
+    },
+    {
+      "id": "dragoon",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "C",
+        "luk": "D"
+      },
+      "archetype": "STR/DEX",
+      "intent": "槍60/40をSTR A・DEX B。HP Aを残しSPDをCへ",
+      "strength": "跳躍の回避窓と対竜性能",
+      "weakness": "MP・LUK、跳躍の手番費用"
+    },
+    {
+      "id": "gunner",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "D",
+        "dex": "B",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "A",
+        "luk": "A"
+      },
+      "archetype": "DEX/装備",
+      "intent": "旧STR Bと同じDEX Bで銃威力を維持。STRはDにする",
+      "strength": "装備成長・特殊弾・SPD/LUK A",
+      "weakness": "能力だけでは火力を伸ばしにくく装弾が必要"
+    },
+    {
+      "id": "pirate",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "C",
+        "mag": "D",
+        "def": "B",
+        "res": "D",
+        "spd": "B",
+        "luk": "B"
+      },
+      "archetype": "STR",
+      "intent": "斧STR Aを中心にDEX Cで剣・銃は副武器として維持",
+      "strength": "開幕・撃破後の攻勢とHP",
+      "weakness": "RES D、勢いを作れない長期戦"
+    },
+    {
+      "id": "spellblade",
+      "grades": {
+        "hp": "B",
+        "mp": "B",
+        "str": "A",
+        "dex": "B",
+        "mag": "B",
+        "def": "C",
+        "res": "C",
+        "spd": "C",
+        "luk": "C"
+      },
+      "archetype": "STR/MAG",
+      "intent": "STR A・MAG Bを維持、剣にDEX B。SPDをCへ移し三攻撃能力と両立",
+      "strength": "属性付与と武器基礎＋0.35MAG",
+      "weakness": "防御C、刀使用は剣より能力寄与が低い"
+    },
+    {
+      "id": "elementalist",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "C",
+        "res": "A",
+        "spd": "B",
+        "luk": "C"
+      },
+      "archetype": "MAG",
+      "intent": "DEX D。場はMAG・属性相性で成立するので既存配分を維持",
+      "strength": "三属性の場と術の連携",
+      "weakness": "敵側も場の恩恵、物理耐久"
+    },
+    {
+      "id": "witch",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "C",
+        "mag": "A",
+        "def": "D",
+        "res": "B",
+        "spd": "B",
+        "luk": "B"
+      },
+      "archetype": "MAG",
+      "intent": "鎌通常攻撃は物理のままDEX C。LUK AをBへ、MS鎌術はMAG Aを維持",
+      "strength": "使い魔・氷闇・鎌術",
+      "weakness": "通常鎌攻撃と物理耐久、使い魔の回数"
+    },
+    {
+      "id": "hexer",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "C",
+        "mag": "A",
+        "def": "D",
+        "res": "A",
+        "spd": "C",
+        "luk": "B"
+      },
+      "archetype": "MAG",
+      "intent": "DEX Cは鞭・鎌の補助。SPDをCへ寄せ行動反応を主戦術にする",
+      "strength": "呪印とRES・MAG A",
+      "weakness": "低DEF、敵が条件行動しない場面"
+    },
+    {
+      "id": "necromancer",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "D",
+        "res": "A",
+        "spd": "C",
+        "luk": "B"
+      },
+      "archetype": "MAG",
+      "intent": "DEX Dで魂・MAG鎌術・RES防護を維持する",
+      "strength": "魂循環と亡霊・吸収",
+      "weakness": "通常鎌攻撃は弱い、魂の手番費用"
+    },
+    {
+      "id": "onmyoji",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "C",
+        "mag": "A",
+        "def": "C",
+        "res": "A",
+        "spd": "C",
+        "luk": "B"
+      },
+      "archetype": "MAG",
+      "intent": "扇のDEXをCに限定。MAG/RES Aを主とし交替運用で差別化",
+      "strength": "光闇交替と結界",
+      "weakness": "SPD C・物理耐久、符消費"
+    },
+    {
+      "id": "shrine_maiden",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "B",
+        "mag": "B",
+        "def": "C",
+        "res": "A",
+        "spd": "B",
+        "luk": "C"
+      },
+      "archetype": "回復/支援",
+      "intent": "MAG B・DEX Bで扇を扱う。LUKをCへ下げRESと予防を残す",
+      "strength": "異常予防・神楽・RES A",
+      "weakness": "瞬間回復は白魔道士未満、神楽の選択"
+    },
+    {
+      "id": "summoner",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "D",
+        "res": "A",
+        "spd": "C",
+        "luk": "B"
+      },
+      "archetype": "MAG",
+      "intent": "DEX D。契約による攻守回復の切替を主役とし既存値を維持",
+      "strength": "契約別の大効果",
+      "weakness": "契約回数・準備手番・低物理耐久"
+    },
+    {
+      "id": "druid",
+      "grades": {
+        "hp": "B",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "C",
+        "res": "A",
+        "spd": "C",
+        "luk": "C"
+      },
+      "archetype": "MAG",
+      "intent": "DEX D。獣化もMAG参照を保持しSTR/DEX投資を要求しない",
+      "strength": "植物・獣化とHP B",
+      "weakness": "種の準備、変身中の使用制限"
+    },
+    {
+      "id": "astrologer",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "C",
+        "mag": "A",
+        "def": "D",
+        "res": "A",
+        "spd": "B",
+        "luk": "B"
+      },
+      "archetype": "MAG",
+      "intent": "DEX Cは副扇の補助。予約と先読みが主役、他能力は維持",
+      "strength": "遅延発動・予兆の先読み",
+      "weakness": "対象消滅と発動待ち、低DEF"
+    },
+    {
+      "id": "beastmaster",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "C",
+        "luk": "D"
+      },
+      "archetype": "STR/DEX",
+      "intent": "STR Aの相棒を残しDEX Bで鞭を支える。SPD C・LUK Dへ",
+      "strength": "主人と相棒の複合攻撃・HP A",
+      "weakness": "相棒耐久・再召喚、鞭単体攻撃は低下"
+    },
+    {
+      "id": "puppeteer",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "B",
+        "mag": "A",
+        "def": "A",
+        "res": "C",
+        "spd": "D",
+        "luk": "C"
+      },
+      "archetype": "DEX/MAG/防御",
+      "intent": "MAG/DEF AにDEX B。RES C・SPD Dにして攻防の手動切替を重視",
+      "strength": "人形の魔法とDEF防護",
+      "weakness": "本人HP C・鈍足・換装手番"
+    },
+    {
+      "id": "dancer",
+      "grades": {
+        "hp": "C",
+        "mp": "B",
+        "str": "D",
+        "dex": "A",
+        "mag": "B",
+        "def": "D",
+        "res": "B",
+        "spd": "A",
+        "luk": "C"
+      },
+      "archetype": "DEX/MAG",
+      "intent": "DEX A・MAG B・SPD A。STR D/LUK Cと低耐久で副武器火力と釣り合わせる",
+      "strength": "扇・短剣・鞭、即応する舞",
+      "weakness": "MP B、物理耐久と継続回復量"
+    },
+    {
+      "id": "strategist",
+      "grades": {
+        "hp": "B",
+        "mp": "B",
+        "str": "C",
+        "dex": "B",
+        "mag": "C",
+        "def": "B",
+        "res": "B",
+        "spd": "A",
+        "luk": "D"
+      },
+      "archetype": "支援/SPD",
+      "intent": "DEX Bで副武器を扱いLUK Dへ。号令は対象の能力を使う",
+      "strength": "行動順と次の行動への支援",
+      "weakness": "本人の直接火力、命令対象への依存"
+    },
+    {
+      "id": "jester",
+      "grades": {
+        "hp": "C",
+        "mp": "B",
+        "str": "D",
+        "dex": "B",
+        "mag": "B",
+        "def": "D",
+        "res": "C",
+        "spd": "A",
+        "luk": "A"
+      },
+      "archetype": "SPD/LUK",
+      "intent": "DEX Bで楽器・鞭・短剣、STR D。MAG BとSPD/LUK Aを保持",
+      "strength": "囮と手品、先行妨害",
+      "weakness": "HP/DEF・囮の期限"
+    },
+    {
+      "id": "gambler",
+      "grades": {
+        "hp": "C",
+        "mp": "C",
+        "str": "D",
+        "dex": "B",
+        "mag": "C",
+        "def": "C",
+        "res": "C",
+        "spd": "A",
+        "luk": "A"
+      },
+      "archetype": "LUK/DEX",
+      "intent": "STR BをDへ、DEX Bで旧銃攻撃寄与を維持。LUK Aが主役",
+      "strength": "成否選択・銃・失敗時保険",
+      "weakness": "低耐久、結果の振れ"
+    },
+    {
+      "id": "apothecary",
+      "grades": {
+        "hp": "B",
+        "mp": "B",
+        "str": "D",
+        "dex": "B",
+        "mag": "C",
+        "def": "B",
+        "res": "B",
+        "spd": "A",
+        "luk": "D"
+      },
+      "archetype": "回復/DEX",
+      "intent": "DEX Bで毒針、STR/LUK Dへ。処方は現行どおりMAG CとRES Bを使う",
+      "strength": "高速治療・薬効・実道具",
+      "weakness": "回復量は魔法専門職未満、薬効不足"
+    },
+    {
+      "id": "alchemist",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "B",
+        "mag": "A",
+        "def": "C",
+        "res": "B",
+        "spd": "C",
+        "luk": "C"
+      },
+      "archetype": "DEX/MAG",
+      "intent": "MAG A・DEX Bで銃通常攻撃との選択。SPD/LUK Cへ",
+      "strength": "属性反応・銃での節約",
+      "weakness": "準備・MP・低HP、銃威力は薬品魔法に加算しない"
+    },
+    {
+      "id": "machinist",
+      "grades": {
+        "hp": "B",
+        "mp": "C",
+        "str": "A",
+        "dex": "B",
+        "mag": "D",
+        "def": "B",
+        "res": "C",
+        "spd": "C",
+        "luk": "C"
+      },
+      "archetype": "STR/DEX",
+      "intent": "STR Aで工具、DEX Bで銃。MAG D/LUK Cへ整理する",
+      "strength": "装置攻撃・護衛・整備",
+      "weakness": "低MPと燃料/設置回数、行動が遅め"
+    },
+    {
+      "id": "merchant",
+      "grades": {
+        "hp": "B",
+        "mp": "B",
+        "str": "D",
+        "dex": "C",
+        "mag": "C",
+        "def": "B",
+        "res": "B",
+        "spd": "B",
+        "luk": "A"
+      },
+      "archetype": "支援/LUK",
+      "intent": "DEX Cで自衛、STR Dへ。MAG C/RES Bの補給回復・防護を保持",
+      "strength": "物資とMP融通、LUK A",
+      "weakness": "単発火力、道具在庫・補給札"
+    },
+    {
+      "id": "cook",
+      "grades": {
+        "hp": "A",
+        "mp": "A",
+        "str": "C",
+        "dex": "B",
+        "mag": "C",
+        "def": "B",
+        "res": "B",
+        "spd": "D",
+        "luk": "D"
+      },
+      "archetype": "支援/耐久",
+      "intent": "DEX Bは短剣の補助、LUK Dへ。HP/MP A・SPD Dの準備型を維持",
+      "strength": "大皿・料理と長期支援",
+      "weakness": "鈍足、仕込みと低MAG"
+    },
+    {
+      "id": "archaeologist",
+      "grades": {
+        "hp": "B",
+        "mp": "B",
+        "str": "D",
+        "dex": "B",
+        "mag": "A",
+        "def": "C",
+        "res": "B",
+        "spd": "C",
+        "luk": "C"
+      },
+      "archetype": "DEX/MAG",
+      "intent": "DEX Bで鞭、MAG Aで遺物。STR D/LUK Cにして両立",
+      "strength": "鑑定・遺物・鞭の補助攻撃",
+      "weakness": "RES B/DEF C、起動とエネルギー"
+    },
+    {
+      "id": "hero",
+      "grades": {
+        "hp": "A",
+        "mp": "B",
+        "str": "A",
+        "dex": "B",
+        "mag": "B",
+        "def": "B",
+        "res": "B",
+        "spd": "C",
+        "luk": "D"
+      },
+      "archetype": "STR/MAG",
+      "intent": "STR A・DEX B・MAG Bで救援型。SPD C/LUK Dで万能最速を避ける",
+      "strength": "危機対応と勇気・HP A",
+      "weakness": "先行救援には速度支援、専門魔法に及ばない"
+    },
+    {
+      "id": "demon_lord",
+      "grades": {
+        "hp": "A",
+        "mp": "A",
+        "str": "B",
+        "dex": "C",
+        "mag": "A",
+        "def": "C",
+        "res": "B",
+        "spd": "D",
+        "luk": "D"
+      },
+      "archetype": "STR/MAG",
+      "intent": "MAG A・STR B、DEX Cで副鎌。LUK D、低SPD/DEFを残す",
+      "strength": "高消費権能・変身",
+      "weakness": "物理耐久と遅さ、MP消耗"
+    },
+    {
+      "id": "sword_saint",
+      "grades": {
+        "hp": "B",
+        "mp": "D",
+        "str": "A",
+        "dex": "A",
+        "mag": "D",
+        "def": "C",
+        "res": "C",
+        "spd": "A",
+        "luk": "B"
+      },
+      "archetype": "STR/DEX",
+      "intent": "STR/DEX AとSPD A。MP D・DEF/RES C・LUK Bで攻撃に特化",
+      "strength": "刀・剣と極意の継続",
+      "weakness": "打たれ弱さ、MPと行動切替で極意中断"
+    },
+    {
+      "id": "sage",
+      "grades": {
+        "hp": "C",
+        "mp": "A",
+        "str": "D",
+        "dex": "D",
+        "mag": "A",
+        "def": "C",
+        "res": "A",
+        "spd": "C",
+        "luk": "C"
+      },
+      "archetype": "MAG",
+      "intent": "DEX D。SPD Cにして六元素と複合詠唱を速度と交換する",
+      "strength": "属性範囲と記憶の再利用",
+      "weakness": "低HP/STR/DEX、即応性は黒魔道士に劣る"
+    },
+    {
+      "id": "saint",
+      "grades": {
+        "hp": "B",
+        "mp": "A",
+        "str": "D",
+        "dex": "C",
+        "mag": "A",
+        "def": "C",
+        "res": "A",
+        "spd": "D",
+        "luk": "C"
+      },
+      "archetype": "回復",
+      "intent": "DEX Cは副扇の補助。SPD D/LUK Cで救済特化を明確に",
+      "strength": "壊滅からの復帰とRES A",
+      "weakness": "発動前に倒れる危険・奇跡資源"
+    },
+    {
+      "id": "overlord",
+      "grades": {
+        "hp": "A",
+        "mp": "C",
+        "str": "A",
+        "dex": "C",
+        "mag": "D",
+        "def": "A",
+        "res": "B",
+        "spd": "D",
+        "luk": "C"
+      },
+      "archetype": "STR/防御",
+      "intent": "STR/HP/DEF A、DEX C。MAG/ SPD Dで重装前衛へ集約",
+      "strength": "仲間の攻勢から覇気・重装耐久",
+      "weakness": "鈍足、魔法と単独時の覇気獲得"
+    }
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "baseline_commit": "ed0aa8e3bbaf79642511f399d49d4156c4c1dafa",
+  "model": "analytical; not full combat simulation; no clear-rate claims",
+  "levels": [
+    1,
+    10,
+    25,
+    50,
+    75,
+    99
+  ],
+  "counts": {
+    "jobs": 50,
+    "stats": 600,
+    "weapons": 2070,
+    "support": 300,
+    "gun": 216,
+    "skill_formula_probes": 156,
+    "baseline_engine_actions": 1024,
+    "map_pressure": 2250,
+    "source_files": 168
+  },
+  "map_summary": [
+    {
+      "map": 1,
+      "nodes": 9,
+      "level_min": 1,
+      "level_max": 23,
+      "min_normal_change": -3.6688,
+      "max_normal_change": 0,
+      "mean_first_change": 0
+    },
+    {
+      "map": 2,
+      "nodes": 9,
+      "level_min": 5,
+      "level_max": 16,
+      "min_normal_change": -3.6232,
+      "max_normal_change": 0,
+      "mean_first_change": 0
+    },
+    {
+      "map": 3,
+      "nodes": 9,
+      "level_min": 8,
+      "level_max": 22,
+      "min_normal_change": -3.5721,
+      "max_normal_change": 0,
+      "mean_first_change": 0
+    },
+    {
+      "map": 4,
+      "nodes": 9,
+      "level_min": 20,
+      "level_max": 34,
+      "min_normal_change": -3.8646,
+      "max_normal_change": 0,
+      "mean_first_change": 0
+    },
+    {
+      "map": 5,
+      "nodes": 9,
+      "level_min": 25,
+      "level_max": 40,
+      "min_normal_change": -3.9532,
+      "max_normal_change": 0,
+      "mean_first_change": 0
+    }
+  ],
+  "starter_lv50": [
+    {
+      "id": "warrior",
+      "name": "戦士",
+      "weapon": "sword",
+      "before": 442.96,
+      "after": 425.96,
+      "change_pct": -3.8378
+    },
+    {
+      "id": "knight",
+      "name": "騎士",
+      "weapon": "sword",
+      "before": 273.96,
+      "after": 273.96,
+      "change_pct": 0
+    },
+    {
+      "id": "monk",
+      "name": "武闘家",
+      "weapon": "fist",
+      "before": 442.96,
+      "after": 425.96,
+      "change_pct": -3.8378
+    },
+    {
+      "id": "thief",
+      "name": "盗賊",
+      "weapon": "dagger",
+      "before": 357.96,
+      "after": 341.16,
+      "change_pct": -4.6933
+    },
+    {
+      "id": "hunter",
+      "name": "狩人",
+      "weapon": "bow",
+      "before": 442.96,
+      "after": 442.96,
+      "change_pct": 0
+    },
+    {
+      "id": "black_mage",
+      "name": "黒魔道士",
+      "weapon": "tome",
+      "before": 477.56,
+      "after": 477.56,
+      "change_pct": 0
+    },
+    {
+      "id": "white_mage",
+      "name": "白魔道士",
+      "weapon": "staff",
+      "before": 442.96,
+      "after": 442.96,
+      "change_pct": 0
+    },
+    {
+      "id": "bard",
+      "name": "吟遊詩人",
+      "weapon": "instrument",
+      "before": 357.96,
+      "after": 357.96,
+      "change_pct": 0
+    },
+    {
+      "id": "paladin",
+      "name": "聖騎士",
+      "weapon": "hammer",
+      "before": 357.96,
+      "after": 357.96,
+      "change_pct": 0
+    },
+    {
+      "id": "dark_knight",
+      "name": "暗黒騎士",
+      "weapon": "greatsword",
+      "before": 467.2,
+      "after": 467.2,
+      "change_pct": 0
+    },
+    {
+      "id": "berserker",
+      "name": "狂戦士",
+      "weapon": "axe",
+      "before": 442.96,
+      "after": 442.96,
+      "change_pct": 0
+    },
+    {
+      "id": "samurai",
+      "name": "侍",
+      "weapon": "katana",
+      "before": 442.96,
+      "after": 442.96,
+      "change_pct": 0
+    },
+    {
+      "id": "gladiator",
+      "name": "剣闘士",
+      "weapon": "greatsword",
+      "before": 467.2,
+      "after": 467.2,
+      "change_pct": 0
+    },
+    {
+      "id": "warrior_monk",
+      "name": "僧兵",
+      "weapon": "spear",
+      "before": 442.96,
+      "after": 408.96,
+      "change_pct": -7.6756
+    },
+    {
+      "id": "ascetic",
+      "name": "修験者",
+      "weapon": "fist",
+      "before": 442.96,
+      "after": 409.16,
+      "change_pct": -7.6305
+    },
+    {
+      "id": "executioner",
+      "name": "処刑人",
+      "weapon": "axe",
+      "before": 442.96,
+      "after": 442.96,
+      "change_pct": 0
+    },
+    {
+      "id": "ninja",
+      "name": "忍者",
+      "weapon": "katana",
+      "before": 357.96,
+      "after": 357.96,
+      "change_pct": 0
+    },
+    {
+      "id": "assassin",
+      "name": "暗殺者",
+      "weapon": "dagger",
+      "before": 442.96,
+      "after": 425.96,
+      "change_pct": -3.8378
+    },
+    {
+      "id": "bounty_hunter",
+      "name": "賞金稼ぎ",
+      "weapon": "bow",
+      "before": 442.96,
+      "after": 442.96,
+      "change_pct": 0
+    },
+    {
+      "id": "dragoon",
+      "name": "竜騎士",
+      "weapon": "spear",
+      "before": 442.96,
+      "after": 408.96,
+      "change_pct": -7.6756
+    },
+    {
+      "id": "gunner",
+      "name": "銃士",
+      "weapon": "gun",
+      "before": 372.9,
+      "after": 372.9,
+      "change_pct": 0
+    },
+    {
+      "id": "pirate",
+      "name": "海賊",
+      "weapon": "axe",
+      "before": 442.96,
+      "after": 442.96,
+      "change_pct": 0
+    },
+    {
+      "id": "spellblade",
+      "name": "魔法剣士",
+      "weapon": "sword",
+      "before": 442.96,
+      "after": 425.96,
+      "change_pct": -3.8378
+    },
+    {
+      "id": "elementalist",
+      "name": "精霊術士",
+      "weapon": "staff",
+      "before": 442.96,
+      "after": 442.96,
+      "change_pct": 0
+    },
+    {
+      "id": "witch",
+      "name": "魔女",
+      "weapon": "scythe",
+      "before": 193.808,
+      "after": 227.808,
+      "change_pct": 17.5431
+    },
+    {
+      "id": "hexer",
+      "name": "呪術師",
+      "weapon": "tome",
+      "before": 477.56,
+      "after": 477.56,
+      "change_pct": 0
+    },
+    {
+      "id": "necromancer",
+      "name": "死霊術師",
+      "weapon": "scythe",
+      "before": 193.808,
+      "after": 193.808,
+      "change_pct": 0
+    },
+    {
+      "id": "onmyoji",
+      "name": "陰陽師",
+      "weapon": "fan",
+      "before": 433.264,
+      "after": 399.464,
+      "change_pct": -7.8012
+    },
+    {
+      "id": "shrine_maiden",
+      "name": "巫女",
+      "weapon": "fan",
+      "before": 348.264,
+      "after": 348.264,
+      "change_pct": 0
+    },
+    {
+      "id": "summoner",
+      "name": "召喚士",
+      "weapon": "tome",
+      "before": 477.56,
+      "after": 477.56,
+      "change_pct": 0
+    },
+    {
+      "id": "druid",
+      "name": "ドルイド",
+      "weapon": "staff",
+      "before": 442.96,
+      "after": 442.96,
+      "change_pct": 0
+    },
+    {
+      "id": "astrologer",
+      "name": "占星術師",
+      "weapon": "tome",
+      "before": 477.56,
+      "after": 477.56,
+      "change_pct": 0
+    },
+    {
+      "id": "beastmaster",
+      "name": "魔獣使い",
+      "weapon": "whip",
+      "before": 442.96,
+      "after": 374.96,
+      "change_pct": -15.3513
+    },
+    {
+      "id": "puppeteer",
+      "name": "人形師",
+      "weapon": "instrument",
+      "before": 442.96,
+      "after": 417.46,
+      "change_pct": -5.7567
+    },
+    {
+      "id": "dancer",
+      "name": "踊り子",
+      "weapon": "fan",
+      "before": 348.264,
+      "after": 365.264,
+      "change_pct": 4.8814
+    },
+    {
+      "id": "strategist",
+      "name": "軍師",
+      "weapon": "fan",
+      "before": 264.264,
+      "after": 281.064,
+      "change_pct": 6.3573
+    },
+    {
+      "id": "jester",
+      "name": "道化師",
+      "weapon": "instrument",
+      "before": 357.96,
+      "after": 357.96,
+      "change_pct": 0
+    },
+    {
+      "id": "gambler",
+      "name": "賭博師",
+      "weapon": "gun",
+      "before": 372.9,
+      "after": 372.9,
+      "change_pct": 0
+    },
+    {
+      "id": "apothecary",
+      "name": "薬師",
+      "weapon": "dagger",
+      "before": 273.96,
+      "after": 324.16,
+      "change_pct": 18.3238
+    },
+    {
+      "id": "alchemist",
+      "name": "錬金術師",
+      "weapon": "gun",
+      "before": 288.4,
+      "after": 372.9,
+      "change_pct": 29.2996
+    },
+    {
+      "id": "machinist",
+      "name": "機工士",
+      "weapon": "hammer",
+      "before": 442.96,
+      "after": 442.96,
+      "change_pct": 0
+    },
+    {
+      "id": "merchant",
+      "name": "商人",
+      "weapon": "dagger",
+      "before": 273.96,
+      "after": 256.96,
+      "change_pct": -6.2053
+    },
+    {
+      "id": "cook",
+      "name": "料理人",
+      "weapon": "dagger",
+      "before": 273.96,
+      "after": 341.16,
+      "change_pct": 24.5291
+    },
+    {
+      "id": "archaeologist",
+      "name": "考古学者",
+      "weapon": "whip",
+      "before": 273.96,
+      "after": 324.16,
+      "change_pct": 18.3238
+    },
+    {
+      "id": "hero",
+      "name": "勇者",
+      "weapon": "sword",
+      "before": 442.96,
+      "after": 425.96,
+      "change_pct": -3.8378
+    },
+    {
+      "id": "demon_lord",
+      "name": "魔王",
+      "weapon": "greatsword",
+      "before": 382.2,
+      "after": 382.2,
+      "change_pct": 0
+    },
+    {
+      "id": "sword_saint",
+      "name": "剣聖",
+      "weapon": "katana",
+      "before": 442.96,
+      "after": 442.96,
+      "change_pct": 0
+    },
+    {
+      "id": "sage",
+      "name": "賢者",
+      "weapon": "tome",
+      "before": 477.56,
+      "after": 477.56,
+      "change_pct": 0
+    },
+    {
+      "id": "saint",
+      "name": "聖者",
+      "weapon": "staff",
+      "before": 442.96,
+      "after": 442.96,
+      "change_pct": 0
+    },
+    {
+      "id": "overlord",
+      "name": "覇王",
+      "weapon": "axe",
+      "before": 442.96,
+      "after": 442.96,
+      "change_pct": 0
+    }
+  ]
+}
