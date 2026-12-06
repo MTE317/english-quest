@@ -684,7 +684,7 @@ function isMagicSkill(s) {
 /** スキルを今使えるか → 使えない理由（使えるなら ''） */
 export function skillMp(data, member, skill, { battle = null, actor = null } = {}) {
   if (skill.effect?.jump_landing) return 0;
-  skill = effectiveSkill(data, member, skill);
+  skill = effectiveSkill(data, member, skill, { generation: battle ? battleCombatGeneration(data, battle) : undefined });
   const rate = data.balance.mp_rules?.skill_mp_per_lv ?? 0;
   const elements = skill.effect?.element ? [skill.effect.element] : skill.elements?.length ? skill.elements : ['none'];
   const neutralMagic = skill.kind === 'attack' && skill.effect?.base === 'mag'
@@ -864,7 +864,7 @@ export function resolvePending(data, game, b, correct) {
   const m = game.party[i];
   const a = b.allies[i];
   if (p.action.type === 'skill') {
-    const skill = data.skills.get(p.action.skillId);
+    const skill = effectiveSkill(data, m, data.skills.get(p.action.skillId), { generation:battleCombatGeneration(data, b) });
     const reason = skillEquipmentBlock(data, m, skill);
     if (reason) { b.pending = null; return { blocked: reason }; }
   }
@@ -894,7 +894,7 @@ export function resolvePending(data, game, b, correct) {
   const reserved=a.landingReady;
   const act = reserved ? landingAction(b,i) ?? p.action : p.action;
   const chosenSkill = reserved && act.type==='landing' ? reserved.skill
-    : act.type === 'skill' ? effectiveSkill(data, m, data.skills.get(act.skillId)) : null;
+    : act.type === 'skill' ? effectiveSkill(data, m, data.skills.get(act.skillId), { generation:battleCombatGeneration(data, b) }) : null;
   beginMasterAction(data, game, b, i, chosenSkill);
   if (act.type === 'attack') {
     const beast=a.beast?{id:'druid_beast_attack',kind:'attack',elements:['blunt'],effect:{master:true,base:'phys',element:'blunt',m:.75,rules:{nature_beast:true,nature_normal_attack:true}}}:null;
@@ -908,11 +908,11 @@ export function resolvePending(data, game, b, correct) {
       }
     }
   }
-  else if (act.type === 'skill') doSkill(data, game, b, i, data.skills.get(act.skillId), act.target, cm, normalSkillReady, act);
+  else if (act.type === 'skill') doSkill(data, game, b, i, data.skills.get(act.skillId), act.target, cm, normalSkillReady, act, correct);
   else if (act.type === 'landing' && reserved) {
     delete a.landingReady;
     a.advancedAction.damageBonus+=reserved.boost;
-    doSkill(data,game,b,i,reserved.skill,act.target,cm*reserved.cm,normalSkillReady,act);
+    doSkill(data,game,b,i,reserved.skill,act.target,cm*reserved.cm,normalSkillReady,act,correct);
   }
   else if (act.type === 'item') { a.advancedAction.executed = true; doItem(data, game, b, i, data.items.get(act.itemId), act.target, cm); }
   else if (act.type === 'flee'&&!a.beast) { a.advancedAction.executed = true; doFlee(data, game, b, correct, i); }
@@ -1000,7 +1000,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
       : wt?.id === 'fist' && mods.fist ? [mods.fist, mods.fist] : staged?.hits ?? (wt?.hits?.length ? wt.hits : [1]);
     if (a.imbue && kind === 'phys') { els = [a.imbue]; imb = f(data, 'imbue_mul') + (mods.imbue ?? 0); }
   } else {
-    kind = ['phys', 'def'].includes(base) ? 'phys' : 'mag';
+    kind = ['phys', 'def', 'dex'].includes(base) ? 'phys' : 'mag';
     els = skill.elements ?? [];
     hits = [1];
   }
@@ -1021,14 +1021,14 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const dexWeapon = base === 'weapon' && !qigong && !skill?.effect.rules?.nature_beast
     && !skill?.effect.rules?.nature_snapshot && generation === DEX_COMBAT
     ? dexWeaponReference(data, m, weapon, st, { magicMultiplier: 1 + bval(a.buffs, 'magb'), hybridMagRate: skill?.effect.rules?.hybrid_mag_rate ?? 0, mods }) : null;
-  const statVal = dexWeapon ? dexWeapon.ability
+  const statVal = generation === DEX_COMBAT && base === 'dex' ? st.dex : dexWeapon ? dexWeapon.ability
     + (skill?.effect.rules?.companion_attack ? Math.floor(maxHp(data,m)*.08) : 0)
     : base === 'def' ? st.def : skill?.effect.rules?.nature_snapshot?.mag ?? (skill?.effect.rules?.nature_beast ? st.mag : (kind === 'phys'
     ? (skill?.effect.beststat ? Math.max(st.str, st.mag) : st.str) * (qigong ? 1 : traits.str_mul ?? 1) + (qigong ? 0 : st.mag * (mods.mag2phys ?? 0))
       + st.mag*(skill?.effect.rules?.hybrid_mag_rate??0)
     : st.mag * ((staged && wt?.id === 'tome') || (skill?.effect.master && base !== 'weapon') ? 1 : traits.mag_mul ?? 1) * (1 + bval(a.buffs, 'magb')))
     + (skill?.effect.rules?.companion_attack ? Math.floor(maxHp(data,m)*.08) : 0));
-  const wpow = base === 'def' ? 0 : skill?.effect.rules?.nature_snapshot?.spell ?? (qigong ? 0 : skill && (base === 'mag'||skill.effect.rules?.nature_beast) ? spellPower(data, m, m.equip.weapon, generation) + (skill.effect.rules?.scythe_spell?scytheSpellPower(data,m):0)
+  const wpow = base === 'def' || base === 'dex' ? 0 : skill?.effect.rules?.nature_snapshot?.spell ?? (qigong ? 0 : skill && (base === 'mag'||skill.effect.rules?.nature_beast) ? spellPower(data, m, m.equip.weapon, generation) + (skill.effect.rules?.scythe_spell?scytheSpellPower(data,m):0)
     : dexWeapon?.power ?? (weaponPower(data, m, weapon, generation) + st.mag * (mods.mag_to_atk ?? 0)));
   const bard = !data.basicJobRules && game.party.find((x, j) => x.job === 'bard' && canAct(game, b, j));
   const song = bard ? data.balance.battle.bard_song + (weaponTraits(data, bard.equip.weapon).song_bonus ?? 0) : 0;
@@ -1564,8 +1564,8 @@ function natureContext(data,game,b,i,cm=1){
   };
 }
 
-function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, action = {}) {
-  if (!s.effect?.jump_landing) s = effectiveSkill(data, game.party[i], s);
+function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, action = {}, correct = false) {
+  if (!s.effect?.jump_landing) s = effectiveSkill(data, game.party[i], s, { generation:battleCombatGeneration(data, b) });
   const m = game.party[i];
   const a = b.allies[i];
   const block = skillBlock(data, game, b, i, s);
@@ -1661,7 +1661,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   }
   if(e.rules?.nature){a.advancedAction.executed=true;runNature(data,game,b,i,s,target,cm,action,natureContext(data,game,b,i,cm));}
   else if(e.rules?.legendary){a.advancedAction.executed=true;runLegendary(data,game,b,i,s,target,cm,action,{
-    stats:()=>battleStats(data,game,b,i),elementMultiplier:(enemy,element)=>elementMul(data,enemy,element),
+    correct, stats:()=>battleStats(data,game,b,i),elementMultiplier:(enemy,element)=>elementMul(data,enemy,element),
     heal:(t,power)=>{const st=battleStats(data,game,b,i);return healAlly(data,game,b,t,evaluate(f(data,'heal'),{MAG:st.mag,wpow:spellPower(data,m),m:power,heal_mul:weaponTraits(data,m.equip.weapon).heal_mul??1})*cm);},
     healRaw:(t,amount)=>healAlly(data,game,b,t,amount),
     shield:(t,amount,key)=>{const room=masterShieldRoom(data,game,b,t,key);const value=Math.max(0,Math.floor(Math.min(room,amount*cm,maxHp(data,game.party[t])*.5)));
@@ -1675,7 +1675,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     },
   });}
   else if(e.rules?.legendary_final){a.advancedAction.executed=true;runFinal(data,game,b,i,s,target,cm,action,{
-    spentMp,stats:()=>battleStats(data,game,b,i),
+    correct, spentMp,stats:()=>battleStats(data,game,b,i),
     heal:(t,power)=>{const st=battleStats(data,game,b,i),traits=weaponTraits(data,m.equip.weapon);
       return healAlly(data,game,b,t,evaluate(f(data,'heal'),{MAG:st.mag,wpow:spellPower(data,m),m:power,heal_mul:traits.heal_mul??1})*cm
         *(1+(memberMods(data,m).healp??0)+affixSum(m,'HEAL_POWER')/100+masterHealingBonus(data,game,b,i,s)));},

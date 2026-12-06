@@ -1,3 +1,4 @@
+import { skillRestRecovery } from './skill-rulebook.js?v=skill-retuning-1';
 // Remaining legendary jobs: battle-only memory, miracles and command resources.
 import {passiveRules,grantMasterEffect,masterShieldRoom} from './job-combat.js?v=playtest-bag-equip-1';
 import {maxHp,maxMp} from './character.js?v=enhance-10pct-1';
@@ -125,7 +126,11 @@ export function runFinal(data,g,b,i,s,target,cm,action,ctx){
  if(id.startsWith('sage_')){
    const old=a.sageMemory?.element,el=action.element;
    if(id==='sage_A05'){b.allies[target].sageWard={element:old,rate:at([.15,.20,.25],L),remaining:2,grantedClock:b.actionClock};}
-   else if(id==='sage_A06')m.mp=Math.min(maxMp(data,m),m.mp+Math.min(ctx.spentMp,at([3,4,5],L)));
+   else if(id==='sage_A06'){
+     const maximum=maxMp(data,m);
+     if(s.effect.rules.correct_mp_recovery != null)m.mp+=skillRestRecovery(m,maximum,s,ctx.correct);
+     else m.mp=Math.min(maximum,m.mp+Math.min(ctx.spentMp,at([3,4,5],L)));
+   }
    else if(id==='sage_A07')a.sageMemory={element:el,level:L};
    else if(id==='sage_U01'){
      const combined=old&&old!==el;delete a.sageMemory;
@@ -161,7 +166,10 @@ export function runFinal(data,g,b,i,s,target,cm,action,ctx){
      for(const t of party)b.allies[t].overlordMarch={rate:id==='overlord_U01'?.08:at([.05,.07,.09],L),remaining:2,uses:id==='overlord_U01'?2:1,grantedClock:b.actionClock};
    }else if(id==='overlord_A04'){
      a.overlordCover={target};a.masterCover={target:'selected',targetIndex:target,rate:1,cut:at([.10,.15,.20],L)+(s.effect.rules?.shield_cover_bonus??0),physical_only:false};
-   }else if(id==='overlord_A05'){for(const t of party)if(t!==i)ctx.putBuff(t,'str',at([.05,.07,.09],L),2);}
+   }else if(id==='overlord_A05'){for(const t of party)if(t!==i){
+      const rate=at([.05,.07,.09],L);ctx.putBuff(t,'str',rate,2);
+      if(s.effect.rules.share_dex)ctx.putBuff(t,'dex',rate,2);
+   }}
    else if(id==='overlord_A08'){
      const extra=action.spendHaki&&(a.overlordHaki??0)>0?1:0;a.overlordHaki=(a.overlordHaki??0)-extra;
      for(const t of party)shield(t,power*(1+extra*.20));

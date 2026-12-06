@@ -127,6 +127,7 @@ export function runCivic(data,game,b,actor,skill,target,cm,action,ctx){
     if(id==='merchant_A09')for(const t of all()){game.party[t].mp=Math.min(maxMp(data,game.party[t]),game.party[t].mp+at([4,6,8],L));heal(t,at([.20,.30,.40],L),true);}
     if(id==='merchant_U01')for(const t of all()){heal(t,.55);game.party[t].mp=Math.min(maxMp(data,game.party[t]),game.party[t].mp+6);shield(t,R()*.45);}
   }else if(id.startsWith('cook_')){
+    const strBoost=str=>skill.effect.rules.share_dex?{str,dex:str}:{str};
     const dish=a.dish,portion=()=>{dish.portions--;if(!dish.portions)delete a.dish;};
     const afterMeal=(t,healed)=>{const level=passiveLevel('P03');if(level&&healed>0)markEffect(t,'cook_P03',{cut:at([.03,.05,.07],level)*cm},{remaining:1});};
     if(id==='cook_A01'){a.dish={taste:action.element,portions:passiveLevel('P01')?4:3,preparing:true,remaining:at([3,3,4,4,5],L),grantedClock:b.actionClock,mpPaid:ctx.spentMp};a.dishPrepared++;}
@@ -137,7 +138,7 @@ export function runCivic(data,game,b,actor,skill,target,cm,action,ctx){
       const extra=consumed?(p05?Math.min(at([.25,.28,.30],p05),dishExtra):dishExtra):(p05?at([.05,.08,.10],p05):0);
       if(consumed)portion();afterMeal(target,heal(target,at([.40,.50,.60,.70,.80],L)*(1+extra))*(consumed?1:0));
     }
-    if(id==='cook_A03'){portion();markEffect(target,id,{str:at([.08,.11,.14],L)*cm});afterMeal(target,heal(target,at([.25,.35,.45],L)));}
+    if(id==='cook_A03'){portion();markEffect(target,id,strBoost(at([.08,.11,.14],L)*cm));afterMeal(target,heal(target,at([.25,.35,.45],L)));}
     if(id==='cook_A04'){portion();markEffect(target,id,{def:at([.06,.09,.12],L)*cm,res:at([.06,.09,.12],L)*cm});ctx.cure(target,['poison','toxic'],1);}
     if(id==='cook_A05'){portion();afterMeal(target,heal(target,at([.50,.65,.80],L)));game.party[target].mp=Math.min(maxMp(data,game.party[target]),game.party[target].mp+at([2,3,4],L));}
     if(id==='cook_A06'){dish.taste=action.element;portion();heal(actor,at([.20,.30,.40],L));}
@@ -146,7 +147,7 @@ export function runCivic(data,game,b,actor,skill,target,cm,action,ctx){
       const taste=dish.taste;dish.portions-=2;if(!dish.portions)delete a.dish;
       for(const t of all()){
         afterMeal(t,heal(t,at([.30,.40,.50],L)));
-        if(taste==='meat')markEffect(t,id,{str:.05*cm});
+        if(taste==='meat')markEffect(t,id,strBoost(.05*cm));
         if(taste==='vegetable')markEffect(t,id,{def:.05*cm,res:.05*cm});
         if(taste==='soup')game.party[t].mp=Math.min(maxMp(data,game.party[t]),game.party[t].mp+2);
       }
@@ -154,7 +155,7 @@ export function runCivic(data,game,b,actor,skill,target,cm,action,ctx){
     if(id==='cook_A09'){const power=at([.25,.35,.45],L)*dish.portions;delete a.dish;for(const t of foes())attack(t,power,'fire');}
     if(id==='cook_U01'){
       if(dish)delete a.dish;
-      for(const t of all()){heal(t,.80);markEffect(t,id,{str:.08*cm,def:.08*cm,res:.08*cm});}
+      for(const t of all()){heal(t,.80);markEffect(t,id,{...strBoost(.08*cm),def:.08*cm,res:.08*cm});}
     }
   }else if(id.startsWith('archaeologist_')){
     const relic=a.relic;
