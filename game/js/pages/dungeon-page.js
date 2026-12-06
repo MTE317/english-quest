@@ -5,15 +5,15 @@ import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, now, loadSettings } from '../storage.js?v=total-test-1';
 import { QuestionPicker } from '../picker.js?v=total-test-1';
-import { GameSession } from '../save.js?v=save-v4-1';
-import { normalizeGame } from '../game-state.js?v=comprehensive-audit-1';
+import { GameSession } from '../save.js?v=individual-weapon-rules-1';
+import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   isBossBattle, runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=mass-drops-1';
-import { backpackSummary, addItem } from '../loot.js?v=mass-drops-1';
-import { maxHp, maxMp, partyCanAct } from '../character.js?v=enhance-10pct-1';
+} from '../dungeon.js?v=individual-weapon-rules-1';
+import { backpackSummary, addItem } from '../loot.js?v=individual-weapon-rules-1';
+import { maxHp, maxMp, partyCanAct } from '../character.js?v=individual-weapon-rules-1';
 import { createBattleView } from '../ui/battle-view.js?v=comprehensive-audit-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=mass-drops-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
@@ -28,7 +28,7 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=comprehensive-audit-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=map2-completion-1';
-import { chooseWorldExit, surveyWorldExit, cancelWorldSurvey, enterWorldFrontier } from '../dungeon.js?v=mass-drops-1';
+import { chooseWorldExit, surveyWorldExit, cancelWorldSurvey, enterWorldFrontier } from '../dungeon.js?v=individual-weapon-rules-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=map2-completion-1';
 
 const view = document.getElementById('view');

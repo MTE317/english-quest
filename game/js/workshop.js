@@ -1,12 +1,12 @@
-import { definitionForInstance, effectiveAlchemyRecipe, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=recipe-supply-1';
+import { definitionForInstance, effectiveAlchemyRecipe, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { makeGear } from './character.js?v=enhance-10pct-1';
+import { makeGear } from './character.js?v=individual-weapon-rules-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=crafted-redesign-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=comprehensive-audit-1';
-import { currentRank } from './dungeon.js?v=mass-drops-1';
+import { currentRank } from './dungeon.js?v=individual-weapon-rules-1';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
 import { describeEffect } from './equipment-effects.js?v=total-test-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';

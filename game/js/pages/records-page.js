@@ -1,4 +1,4 @@
-import { GameSession } from '../save.js?v=save-v4-1';
+import { GameSession } from '../save.js?v=individual-weapon-rules-1';
 import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=total-test-1';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { learningStatistics } from '../learning-stats.js?v=renown-only-1';

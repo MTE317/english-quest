@@ -1,6 +1,6 @@
-import { definitionForInstance } from './individual-equipment.js?v=recipe-supply-1';
+import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, derivedAffixV2Value } from './affix-rulebook-v2.js?v=affix-registry-1';
-import { DEX_COMBAT, LEGACY_STATS, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=dex-foundation-1';
+import { DEX_COMBAT, LEGACY_STATS, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-1';
 // パーティのキャラ：能力値・装備8枠・レベル。
 // 式は data/balance.json から読む。balance.json に式として書かれていないもの（説明の文だけのもの）は、
@@ -183,7 +183,7 @@ export function maxHp(data, member, generation = memberCombatGeneration(data, me
 export function maxMp(data, member, generation = memberCombatGeneration(data, member)) {
   const mods = memberMods(data, member);
   const gear = member.equip?.weapon;
-  const rules = stagedWeaponBalance(data, data.equipment.get(gear?.id)?.kind, generation);
+  const rules = stagedWeaponBalance(data, data.equipment.get(gear?.id)?.kind, generation, individualWeaponRules(data,member));
   const bonus = rules?.mpFromSpell ? spellPower(data, member, gear, generation) * rules.mpFromSpell : 0;
   return Math.max(0, Math.round((baseStat(data, member, 'mp', generation) + affixSum(member, 'MP', data, { includeFixed:false }) + bonus) * (1 + (member.room?.mp ?? 0) + (mods.mp ?? 0))));
 }
@@ -288,7 +288,7 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   if (member.equip.cloak) out.res += (equipmentTier(data, gearDef(data, member.equip.cloak).star).armorBase * 0.3) * equipmentBaseMultiplier(data, gearDef(data, member.equip.cloak), member.equip.cloak) * enhanceMul(data, member.equip.cloak);
   const mainDef = member.equip.weapon ? gearDef(data, member.equip.weapon) : null;
   const wt = mainDef ? data.weaponTypes.get(mainDef.kind) : null;
-  const stagedWeapon = stagedWeaponBalance(data, wt?.id, generation);
+  const stagedWeapon = stagedWeaponBalance(data, wt?.id, generation, individualWeaponRules(data,member));
   if (balance) {
     const speed = balance.speed;
     const equipmentRate = 1 + armorSpd / speed.armorDivisor + (stagedWeapon?.spd ?? 0) + (shieldBalance?.spd ?? 0);
@@ -302,7 +302,7 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   out.mp = maxMp(data, member, generation);
   out.attack = Math.round(weaponPower(data, member, member.equip.weapon, generation));
   out.offhandAttack = Math.round(weaponPower(data, member, offhandWeapon(data, member), generation));
-  const env = { LUK: out.luk, SPD: out.spd, Lv: member.lv, crit_bonus: balance ? 0 : wt?.critBonus ?? 0, armor_evasion: armorEva / ARMOR_SLOTS.length };
+  const env = { LUK: out.luk, SPD: out.spd, Lv: member.lv, crit_bonus: balance || individualWeaponRules(data,member) ? 0 : wt?.critBonus ?? 0, armor_evasion: armorEva / ARMOR_SLOTS.length };
   // 装備の効果（CRT・EVA・STATUS_RES は % の値）
   out.crit = evaluate(formula(data, 'crit'), env) + affixSum(member, 'CRT', data, { includeFixed:false }) / 100 + (mods.crt ?? 0);
   out.evasion = evaluate(formula(data, 'evasion'), env) + affixSum(member, 'EVA', data, { includeFixed:false }) / 100 + (mods.eva ?? 0);
@@ -405,13 +405,13 @@ export function equipmentAttackPreview(data, member, stats = computeStats(data, 
   };
   const weaponBase = ref(weapon);
   const sub = offhandWeapon(data, member);
-  const staged = stagedWeaponBalance(data, gearType?.id, DEX_COMBAT);
+  const staged = stagedWeaponBalance(data, gearType?.id, DEX_COMBAT, individualWeaponRules(data,member));
   const normalHits = gearType?.id === 'fist' && mods.fist ? mods.fist * 2
     : (staged?.hits ?? [1]).reduce((sum, hit) => sum + hit, 0);
   const normal = weaponBase * normalHits * (mods.normal_damage == null ? 1 : 1 + mods.normal_damage);
   const subNormal = sub ? ref(sub) * data.combatRulebook.weaponBalance.secondHand : 0;
   const spell = stats.mag + spellPower(data, member);
-  const heal = spell * (gearType?.traits?.heal_mul ?? 1) * (1 + (mods.healp ?? 0) + affixSum(member, 'HEAL_POWER', data, { includeFixed:false }) / 100);
+  const heal = spell * (weaponCategoryTraits(data,gearType,member).heal_mul ?? 1) * (1 + (mods.healp ?? 0) + affixSum(member, 'HEAL_POWER', data, { includeFixed:false }) / 100);
   return { normal, subNormal, weaponBase, spell, heal, ref };
 }
 
@@ -446,7 +446,7 @@ function stagedRecommendationOffense(data, member, stats, skills) {
 function recommendationScore(data, member, profile, skills) {
   const st = computeStats(data, member);
   const wt = member.equip.weapon && data.weaponTypes.get(gearDef(data, member.equip.weapon).kind);
-  const traits = wt?.traits ?? {};
+  const traits = weaponCategoryTraits(data,wt,member);
   const rate = key => Math.max(0, Math.min(100, affixSum(member, key, data, {includeFixed:false}))) / 100;
   const physical = (st.str * (traits.str_mul ?? 1) + st.attack)
     * (traits.weapon_skill_mul ?? 1) * (1 + st.crit * (0.5 + rate('CRIT_DMG')))
@@ -455,7 +455,7 @@ function recommendationScore(data, member, profile, skills) {
   const subWeapon = offhandWeapon(data, member);
   const offType = subWeapon && data.weaponTypes.get(gearDef(data, subWeapon).kind);
   const offhand = offType
-    ? (st.str * (offType.traits?.str_mul ?? 1) + st.offhandAttack)
+    ? (st.str * (weaponCategoryTraits(data,offType,member).str_mul ?? 1) + st.offhandAttack)
       * (data.balance.battle.dual_wield_second_hit ?? 0.5) * 0.5 : 0;
   const spell = spellPower(data, member) + (profile.scythe ? scytheSpellPower(data, member) : 0);
   const magical = (st.mag * (traits.mag_mul ?? 1) + spell)

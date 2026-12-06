@@ -1,5 +1,5 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { gearDef, gearEffects } from '../character.js?v=enhance-10pct-1';
+import { gearDef, gearEffects } from '../character.js?v=individual-weapon-rules-1';
 
 export const PHYSICAL_SKILL_ELEMENTS = Object.freeze(['slash', 'blunt', 'pierce']);
 export const MAGIC_SKILL_ELEMENTS = Object.freeze(['fire', 'ice', 'wind', 'earth', 'thunder', 'water', 'light', 'dark', 'none']);

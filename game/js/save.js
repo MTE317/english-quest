@@ -254,6 +254,7 @@ export class GameSession {
       goldVersion: this.game.goldVersion,
       ...(this.game.equipmentRulesGeneration == null ? {} : { equipmentRulesGeneration: this.game.equipmentRulesGeneration }),
       ...(this.game.affixRulesGeneration == null ? {} : { affixRulesGeneration: this.game.affixRulesGeneration }),
+      ...(this.game.individualWeaponRules === true ? { individualWeaponRules: true } : {}),
       ...(this.game.combatRulesGeneration == null ? {} : { combatRulesGeneration: this.game.combatRulesGeneration }),
       stoneId,
       ...rest,

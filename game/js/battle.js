@@ -1,7 +1,7 @@
-import { definitionForInstance } from './individual-equipment.js?v=recipe-supply-1';
+import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=affix-combat-1';
 import { AFFIX_V2 } from './affix-rulebook-v2.js?v=affix-registry-1';
-import { DEX_COMBAT, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance } from './combat-rulebook.js?v=dex-foundation-1';
+import { DEX_COMBAT, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
@@ -26,7 +26,7 @@ import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplie
  finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=playtest-bag-equip-1';
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
   civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=playtest-bag-equip-1';
-import { computeStats, dexWeaponReference, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=enhance-10pct-1';
+import { computeStats, dexWeaponReference, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=individual-weapon-rules-1';
 import { actionSkills, ultimateSkill, memberMods, addMasteryKill, effectiveSkill } from './growth.js?v=playtest-bag-equip-1';
 import { monsterUnlocks } from './monster-catalog.js?v=guild-points-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness } from './monster-knowledge.js?v=total-test-1';
@@ -99,9 +99,7 @@ export const BATTLE_FORMULAS = Object.freeze({
 });
 
 /** 武器種ごとの特性は data/weapon_types.csv の traits_json に集約する。 */
-const weaponTraits = (data, gear) => gear
-  ? data.weaponTypes.get(gearDef(data, gear).kind)?.traits ?? {}
-  : {};
+const weaponTraits = (data, gear, subject) => weaponCategoryTraits(data, gear && data.weaponTypes.get(gearDef(data, gear).kind), subject);
 
 /** スキルの st にある名前で、status_effects.csv にないもの（sim と同じ扱い） */
 // Keep legacy intrinsic lookup semantics. V2 always resolves the same final instance values as the field UI.
@@ -256,6 +254,7 @@ export function createBattle(data, game, { enemies, seed = Date.now(), canFlee =
   encounterMonsters(game, enemies);
   const b = {
     ...(game.affixRulesGeneration === AFFIX_V2 ? { affixRulesGeneration:AFFIX_V2 } : {}),
+    ...(individualWeaponRules(data,game) ? { individualWeaponRules:true } : {}),
     v: 1, rng: seed >>> 0, round: 0, queue: [], turn: null, result: null, canFlee, firstBattle,
     allies: game.party.map((m) => ({
       statuses: Object.fromEntries((m.persist ?? []).filter((id) => data.statusEffects.has(id) && id !== 'stun' && id !== 'taunt').map((id) => [id, { turns: data.statusEffects.get(id).turns, n: 1, ...m.persistState?.[id],
@@ -707,7 +706,7 @@ export function skillMp(data, member, skill, { battle = null, actor = null } = {
     + finalMpSave(data,member,skill,battle,actor));
   if(skill.id==='druid_A07'&&actor!=null&&battle?.allies[actor]?.beast)return 0;
   const weaponSkill = skill.kind === 'attack' && (skill.effect?.base ?? 'weapon') === 'weapon';
-  const weaponMul = weaponSkill ? weaponTraits(data, member.equip?.weapon).weapon_skill_mp_mul ?? 1 : 1;
+  const weaponMul = weaponSkill ? weaponTraits(data, member.equip?.weapon, battle??member).weapon_skill_mp_mul ?? 1 : 1;
   const multiplier = Math.max(1 - (data.basicJobRules?.caps?.mp_save ?? .5), (1 - reduction) * weaponMul);
   const value = Math.ceil(skill.mp * (1 + rate * (member.lv - 1)) * multiplier);
   return skill.mp > 0 && !skill.isFinal ? Math.max(data.basicJobRules?.rounding?.minimum_mp ?? 1, value) : value;
@@ -997,8 +996,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const wt = skill?.effect.base === 'def' ? null : wdef ? data.weaponTypes.get(wdef.kind) : null;
   const base = skill?.effect.base ?? 'weapon';
   const generation = battleCombatGeneration(data, b);
-  const staged = stagedWeaponBalance(data, wt?.id, generation);
-  const traits = base === 'def' ? {} : wt?.traits ?? {};
+  const baseOnly=individualWeaponRules(data,b);
+  const staged = stagedWeaponBalance(data, wt?.id, generation,baseOnly);
+  const traits = base === 'def' ? {} : weaponCategoryTraits(data,wt,b);
   const mods = memberMods(data, m);
   let kind; let els; let hits;
   let imb = 1;
@@ -1008,7 +1008,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     if (wdef?.addedElement) els = [...new Set([...els, wdef.addedElement])];
     if (weapon) els = [...new Set([...els, ...Object.keys(battleGearEffects(data,m,weapon)).filter((key) => key.startsWith('ELEMENT:')).map((key) => key.slice(8))])];
     hits = skill?.effect.master || (staged && skill) ? [1]
-      : wt?.id === 'fist' && mods.fist ? [mods.fist, mods.fist] : staged?.hits ?? (wt?.hits?.length ? wt.hits : [1]);
+      : wt?.id === 'fist' && mods.fist ? [mods.fist, mods.fist] : staged?.hits ?? (!baseOnly && wt?.hits?.length ? wt.hits : [1]);
     if (a.imbue && kind === 'phys') { els = [a.imbue]; imb = f(data, 'imbue_mul') + (mods.imbue ?? 0); }
   } else {
     kind = ['phys', 'def', 'dex'].includes(base) ? 'phys' : 'mag';
@@ -1042,7 +1042,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const wpow = base === 'def' || base === 'dex' ? 0 : skill?.effect.rules?.nature_snapshot?.spell ?? (qigong ? 0 : skill && (base === 'mag'||skill.effect.rules?.nature_beast) ? spellPower(data, m, m.equip.weapon, generation) + (skill.effect.rules?.scythe_spell?scytheSpellPower(data,m):0)
     : dexWeapon?.power ?? (weaponPower(data, m, weapon, generation) + st.mag * (mods.mag_to_atk ?? 0)));
   const bard = !data.basicJobRules && game.party.find((x, j) => x.job === 'bard' && canAct(game, b, j));
-  const song = bard ? data.balance.battle.bard_song + (weaponTraits(data, bard.equip.weapon).song_bonus ?? 0) : 0;
+  const song = bard ? data.balance.battle.bard_song + (weaponTraits(data, bard.equip.weapon, b).song_bonus ?? 0) : 0;
   // STR/MAG の強化は battleStats に含む。ここで二重に掛けない。
   const dm = 1 + Math.min(data.balance.battle.buff_cap, song + bval(b.partyBuffs, 'dmg'));
   // パッシブ：武器・属性・種別へのダメージ、ピンチのときのダメージ
@@ -1099,7 +1099,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   if (mods.lowhp_dmg && m.hp < maxHp(data, m) * 0.5) pm += mods.lowhp_dmg;
   const attackBase = (statVal + (base === 'weapon' || kind === 'mag' || skill?.effect.rules?.nature_beast ? wpow : wpow * 0.8)) * mult * cm * dm * imb;
   const pierce = kind === 'phys'
-    ? Math.min(data.basicJobRules?.caps?.def_ignore ?? .9, (qigong || base === 'def' ? 0 : staged ? (base === 'weapon' ? staged.pierce : 0) : wt?.defPierce ?? 0) + (skill?.effect.defign ?? 0)
+    ? Math.min(data.basicJobRules?.caps?.def_ignore ?? .9, (qigong || base === 'def' ? 0 : staged ? (base === 'weapon' ? staged.pierce : 0) : baseOnly ? 0 : wt?.defPierce ?? 0) + (skill?.effect.defign ?? 0)
       + tacticalDefIgnore(b, i, skill) + pursuitDefIgnore(b,i,e,skill) + battleAffix(data,m, 'DEF_PIERCE') / 100
       + (base==='weapon' && wt?.id==='gun' ? ruleNumber(data,m,'gun_def_ignore') : 0)) : 0;
   const magicalPierce=modernAffixes && kind==='mag'
@@ -1196,8 +1196,10 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   const mainDef = m.equip.weapon ? gearDef(data, m.equip.weapon) : null;
   const wt = mainDef ? data.weaponTypes.get(mainDef.kind) : null;
   const generation = battleCombatGeneration(data, b);
-  const stagedWeapon = stagedWeaponBalance(data, wt?.id, generation);
-  const normalAll = stagedWeapon?.normalAll ?? wt?.traits.normal_all_mul ?? 0;
+  const baseOnly=individualWeaponRules(data,b);
+  const traits=weaponCategoryTraits(data,wt,b);
+  const stagedWeapon = stagedWeaponBalance(data, wt?.id, generation,baseOnly);
+  const normalAll = stagedWeapon?.normalAll ?? traits.normal_all_mul ?? 0;
   const weaponAll = normalAll > 0 ? memberMods(data, m).whip ?? normalAll : 0;
   const allMul = !skill ? Math.max(weaponAll, battleAffix(data,m, 'NORMAL_ALL') / 100) || null : null;
   if (!skill) log(b, `${m.name}の攻撃！`);
@@ -1366,7 +1368,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
       hits.push([secondDealt, r2]);
       // サブ武器の通常攻撃固有効果も命中時に発動する（例：鎚のスタン）
       secondLanded=r2.landed;
-      const offhandTrait = weaponTraits(data, m.equip.offhand).normal_status;
+      const offhandTrait = weaponTraits(data, m.equip.offhand, b).normal_status;
       if (!modernAffixes && r2.landed && b.enemies[e].hp > 0 && offhandTrait) {
         const status = data.statusEffects.get(offhandTrait.id);
         if (status) inflictByActor(data, game, b, i, e, [status.name, offhandTrait.chance], cm);
@@ -1384,8 +1386,8 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     const ap = memberMods(data, m).auto_poison;
     if (!skill && ap && r.landed && b.enemies[e].hp > 0) inflictByActor(data, game, b, i, e, [data.statusEffects.get('poison').name, ap], cm);
     // 通常攻撃で発動する武器固有の状態異常（鎚・鎌）
-    if (!modernAffixes && !skill && r.landed && b.enemies[e].hp > 0 && wt?.traits.normal_status) {
-      const effect = wt.traits.normal_status;
+    if (!modernAffixes && !skill && r.landed && b.enemies[e].hp > 0 && traits.normal_status) {
+      const effect = traits.normal_status;
       const status = data.statusEffects.get(effect.id);
       if (status) inflictByActor(data, game, b, i, e, [status.name, effect.chance], cm);
     }
@@ -1405,7 +1407,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
       };
       for (const [gear,landed] of [[m.equip.weapon,r.landed],[m.equip.offhand,secondLanded]]) {
         if(!gear || !landed)continue;
-        const trait=weaponTraits(data,gear).normal_status;
+        const trait=weaponTraits(data,gear,b).normal_status;
         if(trait)offer(trait.id,trait.chance);
         for(const [id,value] of Object.entries(battleGearEffects(data,m,gear)))
           if(id.startsWith('STATUS_ON_HIT:'))offer(id.slice(14),value/100);
@@ -1416,13 +1418,13 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     }
     for (const [index, [damage, hit]] of hits.entries()) weaponHitBonus(damage, hit, index === 0);
     // 槍の貫通：通常攻撃時に別の敵へ追加攻撃（連鎖しない）
-    if (!skill && dealt > 0 && wt?.traits.splash_chance) {
+    if (!skill && dealt > 0 && traits.splash_chance) {
       const others = livingEnemies(b).filter((j) => j !== e);
-      if (others.length && chance(b, wt.traits.splash_chance)) {
+      if (others.length && chance(b, traits.splash_chance)) {
         const other = pick(b, others);
         const extra = attackDamage(data, game, b, i, other, null, cm, { actionBonus });
         const beforeOther = b.enemies[other].hp;
-        hitEnemy(data, game, b, i, other, Math.round(extra.damage * (wt.traits.splash_mul ?? 0.5)),
+        hitEnemy(data, game, b, i, other, Math.round(extra.damage * (traits.splash_mul ?? 0.5)),
           { ...extra, prefix: `貫通！${describeHit(extra)}` });
         weaponHitBonus(Math.max(0, beforeOther - b.enemies[other].hp), extra);
       }
@@ -1587,7 +1589,7 @@ function natureContext(data,game,b,i,cm=1){
     stats:()=>battleStats(data,game,b,i),
     snapshot:()=>({mag:battleStats(data,game,b,i).mag,spell:spellPower(data,member)}),
     heal:(target,power,snapshot=null)=>{
-      const st=battleStats(data,game,b,i),traits=weaponTraits(data,member.equip.weapon);
+      const st=battleStats(data,game,b,i),traits=weaponTraits(data,member.equip.weapon,b);
       const value=evaluate(f(data,'heal'),{MAG:snapshot?.mag??st.mag,wpow:snapshot?.spell??spellPower(data,member),m:power,heal_mul:traits.heal_mul??1})*cm;
       return healAlly(data,game,b,target,value);
     },
@@ -1684,7 +1686,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   const allies = (pred = (j) => game.party[j].hp > 0) => game.party.map((x, j) => j).filter(pred);
   const healAmt = () => {
     const st = battleStats(data, game, b, i);
-    const traits = weaponTraits(data, m.equip.weapon);
+    const traits = weaponTraits(data, m.equip.weapon, b);
     const equipmentHealing=affixBattleV2(data,b) ? cappedEquipmentRate(data,m,'HEAL_POWER') : battleAffix(data,m,'HEAL_POWER')/100;
     return evaluate(f(data, 'heal'), { MAG: st.mag, wpow: spellPower(data, m), m: (e.m ?? 1)
       + (e.rules?.dance_ultimate ? (a.advancedAction?.rhythmSpent??0)*.10 : 0), heal_mul: traits.heal_mul ?? 1 }) * cm
@@ -1716,7 +1718,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   if(e.rules?.nature){a.advancedAction.executed=true;runNature(data,game,b,i,s,target,cm,action,natureContext(data,game,b,i,cm));}
   else if(e.rules?.legendary){a.advancedAction.executed=true;runLegendary(data,game,b,i,s,target,cm,action,{
     correct, stats:()=>battleStats(data,game,b,i),elementMultiplier:(enemy,element)=>elementMul(data,enemy,element),
-    heal:(t,power)=>{const st=battleStats(data,game,b,i);return healAlly(data,game,b,t,evaluate(f(data,'heal'),{MAG:st.mag,wpow:spellPower(data,m),m:power,heal_mul:weaponTraits(data,m.equip.weapon).heal_mul??1})*cm);},
+    heal:(t,power)=>{const st=battleStats(data,game,b,i);return healAlly(data,game,b,t,evaluate(f(data,'heal'),{MAG:st.mag,wpow:spellPower(data,m),m:power,heal_mul:weaponTraits(data,m.equip.weapon,b).heal_mul??1})*cm);},
     healRaw:(t,amount)=>healAlly(data,game,b,t,amount),
     shield:(t,amount,key)=>{const room=masterShieldRoom(data,game,b,t,key);const value=Math.max(0,Math.floor(Math.min(room,generatedShieldAmount(data,b,m,amount*cm),maxHp(data,game.party[t])*.5)));
       if(value)grantMasterEffect(b,t,key,{shield:value,remaining:2,source:i,skillId:key,grantedClock:b.actionClock});return value;},
@@ -1730,7 +1732,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   });}
   else if(e.rules?.legendary_final){a.advancedAction.executed=true;runFinal(data,game,b,i,s,target,cm,action,{
     correct, spentMp,stats:()=>battleStats(data,game,b,i),
-    heal:(t,power)=>{const st=battleStats(data,game,b,i),traits=weaponTraits(data,m.equip.weapon);
+    heal:(t,power)=>{const st=battleStats(data,game,b,i),traits=weaponTraits(data,m.equip.weapon,b);
       return healAlly(data,game,b,t,evaluate(f(data,'heal'),{MAG:st.mag,wpow:spellPower(data,m),m:power,heal_mul:traits.heal_mul??1})*cm
         *(1+(memberMods(data,m).healp??0)+battleAffix(data,m,'HEAL_POWER')/100+masterHealingBonus(data,game,b,i,s)));},
     revive:(t,rate)=>{const member=game.party[t];if(member.hp>0||isPetrified(b,t))return false;
@@ -1754,7 +1756,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     elementMultiplier:(enemy,element)=>elementMul(data,enemy,element),
     elementName:element=>data.elements.get(element)?.name??element,
     heal:(t,power,cap=1)=>{
-      const st=battleStats(data,game,b,i),traits=weaponTraits(data,m.equip.weapon);
+      const st=battleStats(data,game,b,i),traits=weaponTraits(data,m.equip.weapon,b);
       const amount=evaluate(f(data,'heal'),{MAG:st.mag,wpow:spellPower(data,m),m:power,heal_mul:traits.heal_mul??1})*cm
         *(1+(memberMods(data,m).healp??0)+battleAffix(data,m,'HEAL_POWER')/100+masterHealingBonus(data,game,b,i,s));
       return healAlly(data,game,b,t,Math.min(amount,maxHp(data,game.party[t])*cap));
@@ -1858,7 +1860,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     }
     case 'party_buff': {
       if (e.master) break;
-      const traitMul = (weaponTraits(data, m.equip.weapon).party_buff_mul ?? 1)
+      const traitMul = (weaponTraits(data, m.equip.weapon, b).party_buff_mul ?? 1)
         * (1 + Math.min(0.5, battleAffix(data,m, 'PARTY_BUFF_POWER') / 100));
       for (const [k, v] of Object.entries(e.buff ?? {})) {
         const song = s.job === 'bard' ? memberMods(data, m) : {};
@@ -2104,7 +2106,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
     const mag = battleStats(data, game, b, actor).mag;
     support += (formula.mag_scale ?? .2) * mag / (mag + (formula.mag_divisor ?? 100));
   }
-  if (skill.kind === 'party_buff') support *= (weaponTraits(data, member.equip?.weapon).party_buff_mul ?? 1)
+  if (skill.kind === 'party_buff') support *= (weaponTraits(data, member.equip?.weapon, b).party_buff_mul ?? 1)
     * (1 + Math.min(.5, battleAffix(data,member, 'PARTY_BUFF_POWER') / 100));
   const duration = (effect.turns ?? rules.regen?.turns ?? 1) + (song ? ruleNumber(data, member, 'song_extend') : 0);
   if (Object.keys(effect.buff ?? {}).length || rules.regen || rules.mp_save) for (const t of targets) {

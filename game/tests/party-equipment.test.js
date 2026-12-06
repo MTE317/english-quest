@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { weaponCategoryFeature } from '../js/individual-equipment.js';
 import { el, render } from '../js/dom.js';
 import * as combat from '../js/combat-rulebook.js';
 import * as character from '../js/character.js';
@@ -58,7 +59,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
       section('const attackPreviewLabels', '// ---------------- 動作確認用'),
     ].join('\n');
     const context = vm.createContext({
-      ...character, ...combat, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
+      ...character, ...combat, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
       data, session, view, window, structuredClone,
       pct: value => String(value),
       memberNavigation: index => el('nav', {}, game.party[index].name),
@@ -171,7 +172,7 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     const source=readFileSync(new URL('../js/pages/party-page.js',import.meta.url),'utf8');
     const section=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
     const context=vm.createContext({
-      ...character, ...combat,...growth,...presentation,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
+      ...character, ...combat,...growth,...presentation,weaponCategoryFeature,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
       describeSkillForUI,data,session,view,structuredClone,
       window:{scrollTo(){}},memberNavigation:()=>[],skillIcon:()=>el('span'),jobName:id=>data.jobsById.get(id)?.name,
       switchSkillTab:fn=>fn(),skillMp:()=>0,
