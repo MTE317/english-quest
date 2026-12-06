@@ -1,4 +1,5 @@
 import { equipmentPicker } from '../ui/equipment-picker.js?v=party-equipment-fix-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=equipment-compare-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=individual-weapon-rules-1';
 import { storageView } from '../ui/storage-view.js?v=storage-pages-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -284,7 +285,7 @@ function jobAptitudeChart(job, generation) {
   return el('figure', { class: 'job-aptitude-figure' }, chart);
 }
 
-function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true } = {}) {
+function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true, abilityMode = 'stats' } = {}) {
   if (tab === 'skills') return showSkills(index);
   const scrollY = window.scrollY;
   const m = session.game.party[index];
@@ -300,15 +301,66 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
   const cap = levelCap(data);
   const generation = memberCombatGeneration(data, m);
   const attack = equipmentAttackPreview(data, m, st);
-  const statRows = [
+  const baseRows = [
     ['HP', `${m.hp} / ${st.hp}`], ['MP', `${m.mp} / ${st.mp}`],
     ...playerStatKeys(generation).filter(k => k !== 'hp' && k !== 'mp').map(k => [STAT_LABEL[k], st[k]]),
+  ];
+  const combatRows = [
     ...(generation === DEX_COMBAT ? attackPreviewLabels.map(([key, label]) => [label, Math.round(attack[key])]).filter(([label, value]) => label !== 'サブ通常基礎' || value > 0)
       : [['攻撃力（武器）', st.offhandAttack ? `${st.attack} ＋ ${st.offhandAttack}` : st.attack]]),
     ['クリティカル率', pct(st.crit)], ['回避率', pct(st.evasion)], ['状態異常の耐性', pct(st.statusResist)],
   ];
+  function abilityPanel() {
+    const modes = [['stats', '能力値'], ['status', '状態異常'], ['elements', '属性相性']];
+    const body = el('div', { id: 'member-ability-body', class: 'member-ability-body' });
+    const buttons = new Map();
+    const statGrid = (title, rows) => el('section', { class: 'ability-stat-section' },
+      el('h3', {}, title),
+      el('dl', { class: 'ability-stat-grid' }, rows.map(([key, value]) =>
+        el('div', { class: 'ability-stat-cell' }, el('dt', {}, key), el('dd', {}, String(value))))));
+    function effectPanel() {
+      const groups = SLOTS.flatMap(slot => {
+        const gear = m.equip[slot];
+        if (!gear) return [];
+        const rows = equipmentEffectRows(data, m, gear);
+        if (!rows.length) return [];
+        return [el('div', { class: 'ability-effect-group' },
+          el('h4', {}, SLOT_LABEL[slot], '：', gearDef(data, gear).name),
+          el('ul', {}, rows.map(row => el('li', {},
+            el('span', { class: 'muted small' }, row.group + '：'), row.text))))];
+      });
+      return el('section', { class: 'panel ability-effects' },
+        el('h3', {}, 'エンチャント・付与効果'),
+        groups.length ? groups : el('p', { class: 'small muted' }, '付与効果なし'));
+    }
+    function selectMode(mode) {
+      abilityMode = mode;
+      for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === mode));
+      if (mode === 'status') return render(body, statusSusceptibilityPanel(data, session.game, index));
+      if (mode === 'elements') return render(body, elementResistancePanel(data, session.game, index));
+      render(body,
+        el('p', { class: 'muted small ability-next-level' }, m.lv < cap ? `次のレベルまで ${xpToNext(data, m.lv) - m.xp}` : '最大レベル'),
+        statGrid('基礎能力', baseRows),
+        statGrid('戦闘能力', combatRows),
+        effectPanel(),
+        el('details', { class: 'panel aptitude-toggle' },
+          el('summary', {}, '能力適性'),
+          jobAptitudeChart(data.jobsById.get(m.job), generation)),
+        shieldSkillStatus(m, true));
+    }
+    const nav = el('div', { class: 'member-ability-tabs', role: 'group', 'aria-label': '能力のメニュー' },
+      modes.map(([id, title]) => {
+        const button = el('button', { type: 'button', 'aria-controls': body.id,
+          onclick: () => { if (abilityMode !== id) selectMode(id); } }, title);
+        buttons.set(id, button);
+        return button;
+      }));
+    selectMode(modes.some(([id]) => id === abilityMode) ? abilityMode : 'stats');
+    return [nav, body];
+  }
   render(view,
-    memberNavigation(index, tab),
+    memberNavigation(index, tab, tab === 'equipment' ? undefined : next =>
+      showMember(next, tab, null, { abilityMode })),
     tab === 'equipment' ? [
     el('button', { type: 'button', class: 'primary', disabled: session.inDungeon,
       onclick: () => {
@@ -337,19 +389,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true 
       })),
     equipmentPanel,
     shieldSkillStatus(m),
-    ] : [
-      el('h2', {}, '能力'),
-      el('p', { class: 'muted small' }, m.lv < cap ? `次のレベルまで ${xpToNext(data, m.lv) - m.xp}` : '最大レベル'),
-      el('table', { class: 'stat-table' }, el('tbody', {}, statRows.map(([key, value]) =>
-        el('tr', {}, el('th', {}, key), el('td', {}, String(value)))))),
-      generation === DEX_COMBAT ? el('p', { class: 'muted small' }, 'DEXは器用さ。弓や短剣などの攻撃に影響します。攻撃基礎には敵の防御・弱点や会心を含みません。') : null,
-      el('details', { class: 'panel aptitude-toggle' },
-        el('summary', {}, '能力適性'),
-        jobAptitudeChart(data.jobsById.get(m.job), generation)),
-      statusSusceptibilityPanel(data, session.game, index),
-      elementResistancePanel(data, session.game, index),
-      shieldSkillStatus(m, true),
-    ]);
+    ] : abilityPanel());
   if (tab === 'equipment' && selectedSlot) selectSlot(selectedSlot);
   window.scrollTo(0, scroll ? 0 : scrollY);
 }

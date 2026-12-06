@@ -1,4 +1,5 @@
 import { equipmentPicker } from '../js/ui/equipment-picker.js';
+import { equipmentEffectRows } from '../js/equipment-picker-model.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -70,7 +71,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     ].join('\n');
     const context = vm.createContext({
       ...character, ...combat, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
-      data, session, view, window, structuredClone, equipmentPicker, equipmentSelection: new Map(),
+      data, session, view, window, structuredClone, equipmentPicker, equipmentEffectRows, equipmentSelection: new Map(),
       pct: value => String(value),
       memberNavigation: index => el('nav', {}, game.party[index].name),
       jobAptitudeChart: () => el('div', {}, '適性グラフ'),
@@ -124,12 +125,27 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     assert.equal(one(view, hasClass('equipment-picker')).hidden, false, '冒険中も詳細は読める');
     assert.equal(one(view, buttonText('外して所持品へ')).getAttribute('disabled'), '', '冒険中の装備変更禁止を維持する');
     member.mastery = { sword: 300 };
-    context.showMember(0, 'stats');
-    assert.ok(view.textContent.includes('能力適性'));
-    assert.ok(view.textContent.includes('状態異常耐性'));
-    assert.ok(view.textContent.includes('属性耐性'));
-    assert.ok(!view.textContent.includes('熟練'), '旧熟練度が残っていても能力画面には表示しない');
-    assert.ok(one(view, hasClass('stat-table')).textContent.includes('HP'));
+    member.equip.weapon.enchants = [{ stat: 'MAG', value: 3 }];
+    const beforeAbilities = JSON.stringify(game);
+    context.showMember(0, 'abilities');
+    const abilityTabs = one(view, hasClass('member-ability-tabs'));
+    const body = one(view, hasClass('member-ability-body'));
+    assert.deepEqual(abilityTabs.children.map(node => node.textContent), ['能力値', '状態異常', '属性相性']);
+    assert.equal(abilityTabs.children[0].getAttribute('aria-pressed'), 'true');
+    assert.equal(all(body, hasClass('ability-stat-grid')).length, 2);
+    assert.match(one(body, hasClass('ability-stat-grid')).textContent, /HP.*MP/);
+    assert.match(body.textContent, /能力適性/);
+    assert.match(one(body, hasClass('ability-effects')).textContent, /エンチャント：MAG \+3/);
+    assert.doesNotMatch(body.textContent, /DEXは器用さ|熟練|属性耐性/);
+    abilityTabs.children[1].click();
+    assert.equal(abilityTabs.children[1].getAttribute('aria-pressed'), 'true');
+    assert.equal(body.textContent, '状態異常耐性');
+    abilityTabs.children[2].click();
+    assert.equal(abilityTabs.children[2].getAttribute('aria-pressed'), 'true');
+    assert.equal(body.textContent, '属性耐性');
+    abilityTabs.children[0].click();
+    assert.match(body.textContent, /能力適性/);
+    assert.equal(JSON.stringify(game), beforeAbilities, '閲覧だけでゲームデータを変更しない');
   } finally {
     globalThis.document = oldDocument; globalThis.Node = oldNode; globalThis.window = oldWindow;
   }
