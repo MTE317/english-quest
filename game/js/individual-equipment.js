@@ -127,7 +127,46 @@ export function individualDefinition(data,id,generation) {
     : data.equipment.get(id);
 }
 
-export const definitionForInstance=(data,gear)=>individualDefinition(data,gear.id,gear.effectSchema===AFFIX_V2?AFFIX_V2:0);
+export const ARMOR_DEFINITION_V1 = 1;
+const armorSlots = new Set(['head', 'body', 'arm', 'cloak', 'accessory']);
+const armorBaseStats = new Set(['DEF', 'RES', 'HP', 'MP', 'STR', 'DEX', 'MAG', 'SPD']);
+
+export function installArmorEquipment(data, packed) {
+  if (!packed) return;
+  if (packed.schema !== ARMOR_DEFINITION_V1 || !data.individualEquipment)
+    throw Error('防具・マント・装飾品の設定に対応していません。');
+  const definitions = new Map();
+  for (const row of packed.equipment) {
+    const { id, slot, name, star, base: armorBaseStatsV1, armorWeight, kind, category,
+      status, classification, itemLv, recipeId, description, intrinsicEffects, uniquePool } = row;
+    const old = data.equipment.get(id);
+    if (!id || !name || definitions.has(id) || !armorSlots.has(slot) ||
+      !Number.isInteger(star) || star < 1 || star > 12 ||
+      !['public', 'starter_only', 'legacy_only', 'deferred'].includes(status) ||
+      !['generic', 'craft', 'unique'].includes(classification) ||
+      (['head', 'body', 'arm'].includes(slot) ? !data.armorWeights.has(armorWeight) : Boolean(armorWeight)) ||
+      (old && (old.slot !== slot || old.star !== star || (old.armorWeight || null) !== (armorWeight || null))) ||
+      !armorBaseStatsV1 || Object.entries(armorBaseStatsV1).some(([key, value]) => !armorBaseStats.has(key) || !Number.isFinite(value)))
+      throw Error(`防具の個別定義が不正：${id}`);
+    const base = { ...old, id, slot, name, star, armorWeight, kind,
+      armorCategory: category, armorStatus: status, armorClassification: classification, armorBaseStatsV1,
+      itemLv: old?.itemLv ?? itemLv, recipeId: recipeId ?? undefined, recipeDescription: description,
+      unique: classification === 'unique' };
+    definitions.set(id, overlayEffects(data, base, intrinsicEffects, uniquePool));
+  }
+  // Separate from R7a: do not overwrite current non-weapon overlays or register
+  // new acquisition sources until the explicit opt-in and save checks land.
+  data.armorEquipment = { definitions };
+}
+
+export function definitionForInstance(data, gear) {
+  if (gear.armorRulesGeneration === ARMOR_DEFINITION_V1) {
+    const named = data.armorEquipment?.definitions.get(gear.id);
+    if (!named) throw Error(`参照できない防具世代です：${gear.id}`);
+    return named;
+  }
+  return individualDefinition(data, gear.id, gear.effectSchema === AFFIX_V2 ? AFFIX_V2 : 0);
+}
 
 export function individualRecipe(data,def) {
   if(!usesIndividualEquipment(data))return null;

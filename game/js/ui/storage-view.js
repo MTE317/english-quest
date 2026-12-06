@@ -1,5 +1,6 @@
+import { itemIcon, materialIcon } from './item-icons.js?v=item-pixel-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
+import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
 import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=storage-pages-1';
@@ -42,7 +43,7 @@ export function storageView(data, game, state) {
     const buttons = new Map();
     let selectedId;
     const icon = entry => el('span',{class:'shop-item-icon','aria-hidden':'true'}, entry.gear
-      ? equipmentIcon(entry.def) ?? uiIcon('gear') : uiIcon(mode==='materials'?'storage':'items'));
+      ? equipmentIcon(entry.def, data) ?? uiIcon('gear') : (mode==='materials'?materialIcon(entry.def,entry.id):itemIcon(entry.def)));
     function select(entry) {
       const old=buttons.get(selectedId); if(old) old.setAttribute('aria-pressed','false');
       selectedId=entry.id; state.selected[mode]=entry.id;

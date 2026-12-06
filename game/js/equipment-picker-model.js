@@ -1,5 +1,5 @@
 import { aptitudeGrade, aptitudeMul, canEquip, computeStats, enhanceMul, equipFromStorage, equipmentAttackPreview,
-  gearDef, gearEffects, slotAcceptsGear, spellPower, STAT_LABEL, weaponPower } from './character.js?v=individual-weapon-rules-1';
+  gearDef, gearEffects, individualArmorBaseStats, slotAcceptsGear, spellPower, STAT_LABEL, weaponPower } from './character.js?v=individual-weapon-rules-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { effectiveSkill, skillWeaponBlock } from './growth.js?v=playtest-bag-equip-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=individual-weapon-rules-1';
@@ -50,6 +50,8 @@ export function equipmentBaseRows(data, member, gear) {
   const scale = equipmentBaseMultiplier(data, def, gear)*enhanceMul(data, gear);
   const tier = equipmentTier(data, def.star);
   const generation = memberCombatGeneration(data, member);
+  const armor = individualArmorBaseStats(data, gear);
+  if (armor) return Object.entries(armor).map(([id, value]) => ({ id, label: ({def:'防御力', res:'魔法防御力'})[id] ?? STAT_LABEL[id] ?? id, value: round(value) }));
   if (def.slot === 'weapon') {
     const aptitude = aptitudeMul(data, member.job, def);
     rows.push({ id:'weapon', label:'武器威力', value:weaponPower(data,member,gear)/aptitude });

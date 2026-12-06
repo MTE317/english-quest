@@ -123,3 +123,41 @@ test('MAP2全9地点・37種の候補に画像があり、通常敵は48pxを維
   }
   assert.equal(seen.size,37);
 });
+
+test('MAP2の賞金首4種が全5地点で別々の48px透過スプライトに解決される', t => {
+  const data = realGameData({world:'map2'});
+  const createElement = tag => ({
+    tag, attrs: {}, children: [],
+    setAttribute(k, v) { this.attrs[k] = v; },
+    addEventListener() {},
+    append(child) { this.children.push(child); },
+  });
+  const prior = globalThis.document;
+  globalThis.document = { createElement };
+  t.after(() => {
+    if (prior === undefined) delete globalThis.document;
+    else globalThis.document = prior;
+  });
+  let placements = 0;
+  const sprites = new Map();
+  for (const node of data.worldRoutes.nodes.filter(n => n.region === 2)) for (const { id } of node.bounties) {
+    placements++;
+    const monster = data.monsters.get(id);
+    assert.ok(node.habitat.some(h => h.id === id), id);
+    const sprite = enemySpriteUrl(node.id, id);
+    const png = readFileSync(new URL(sprite));
+    assert.ok(new URL(sprite).pathname.endsWith('/' + id + '.png'), id);
+    assert.equal(png.subarray(1,4).toString(),'PNG');
+    assert.equal(png.readUInt32BE(16),48,id);
+    assert.equal(png.readUInt32BE(20),48,id);
+    assert.equal(png[25], 6, id + ' should use RGBA');
+    if (sprites.has(id)) assert.equal(sprite, sprites.get(id), id);
+    sprites.set(id, sprite);
+    const [img] = battleEnemyArt(node.id,{monsterId:id,icon:monster.icon}).children;
+    assert.equal(img.tag,'img');
+    assert.equal(img.attrs.alt,'');
+    assert.equal(img.attrs.src,sprite);
+  }
+  assert.equal(placements,5);
+  assert.equal(new Set(sprites.values()).size,4);
+});

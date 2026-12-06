@@ -1,3 +1,4 @@
+import { itemIcon, materialIcon } from './item-icons.js?v=item-pixel-1';
 import { definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=affix-registry-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=storage-pages-1';
@@ -14,7 +15,7 @@ import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?
 import { effectLabel, describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
 import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
 import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=crafted-redesign-1';
-import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
+import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
 const heading = (text) => el('h2', {}, text);
@@ -117,7 +118,7 @@ export function workshopView(data, g, act, rng, selection) {
           const rarity = def?.unique || item.crafted ? 'unique' : item.rarity ?? 'common';
           const rarityName = rarity === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === rarity)?.name ?? rarity;
           return { id: String(item.uid), name: `${def?.name ?? item.id}${item.enh > 0 ? ' +' + item.enh : ''}`,
-            rarity, rarityName, caption: `★${def?.star ?? '?'} ／ ${location}`, icon: () => equipmentIcon(def) ?? uiIcon('gear') };
+            rarity, rarityName, caption: `★${def?.star ?? '?'} ／ ${location}`, icon: () => equipmentIcon(def, data) ?? uiIcon('gear') };
         }), gear ? String(gear.uid) : '', id => { selection.gear = page.entries.find(({ item }) => String(item.uid) === id)?.item.uid; },
         gear ? gearOptions(gear) : [], '強化・分解できる装備がありません。'));
       if (focusPage) (deck.querySelector(`[data-catalog-page="${focusPage}"]:not([disabled])`)
@@ -130,9 +131,9 @@ export function workshopView(data, g, act, rng, selection) {
       const item = recipe ? data.items.get(recipe.result) : null;
       render(deck, switcher, iconCatalog(alchemy.map(r => ({
         id: r.id, name: data.items.get(r.result)?.name ?? r.result,
-        caption: `完成 ${r.qty}個`, icon: () => uiIcon('items'),
+        caption: `完成 ${r.qty}個`, icon: () => itemIcon(data.items.get(r.result)),
       })), recipe?.id, id => { selection.brew = id; }, recipe ? [
-        el('header', {}, uiIcon('items'), heading(item?.name ?? recipe.result)),
+        el('header', {}, itemIcon(item), heading(item?.name ?? recipe.result)),
         item?.description ? el('p', { class: 'shop-description' }, item.description) : null,
         el('p', { class: 'small' }, `調合費：${recipe.gold} G（所持：${g.gold} G）`),
         ...parseMaterialNeed(data, recipe.materials).map(need => el('p', { class: 'small muted' },
@@ -186,9 +187,9 @@ export function workshopView(data, g, act, rng, selection) {
             }), label))),
       el('p', { class: 'muted small' }, `条件に合う制作候補：${filtered.length}件（解禁済み：${filtered.filter(entry => entry.unlocked).length}件）`),
       iconCatalog(filtered.map(({ def, requiredLevel, unlocked }) => ({ id: def.id, name: usesIndividualEquipment(data)?individualDefinition(data,def.id).name:def.name, rarity: 'unique', rarityName: 'ユニーク', caption: `★${def.star}${unlocked ? '' : `・工房Lv${requiredLevel}`}`,
-        icon: () => equipmentIcon(def) ?? uiIcon('gear') })),
+        icon: () => equipmentIcon(def, data) ?? uiIcon('gear') })),
       selectedDef?.id, id => { selection.recipe = id; }, selectedDef ? [
-        el('header', {}, equipmentIcon(selectedDef) ?? uiIcon('gear'), heading(selectedDef.name)),
+        el('header', {}, equipmentIcon(selectedDef, data) ?? uiIcon('gear'), heading(selectedDef.name)),
         selectedDef.recipeDescription ? el('p', { class: 'shop-description' }, selectedDef.recipeDescription) : null,
         selectedDef.slot === 'weapon' ? el('p', { class: 'small muted' },
           `武器特性：${weaponCategoryFeature(data, data.weaponTypes.get(selectedDef.kind), g)}`) : null,
@@ -255,7 +256,7 @@ export function workshopView(data, g, act, rng, selection) {
   function gearOptions(item) {
     const inStorage = g.storage.gear.includes(item);
     const definition = definitionForInstance(data,item);
-    const icon = equipmentIcon(definition);
+    const icon = equipmentIcon(definition, data);
     const affinity = describeIntrinsicEffects(data, definition);
     const salvage = inStorage ? bulkDismantleText(bulkDismantleYield(data, [item])) : null;
     const stats = Object.entries(item.affixes ?? {});

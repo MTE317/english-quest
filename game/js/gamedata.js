@@ -1,4 +1,4 @@
-import { installIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=skill-retuning-1';
 import { installCombatRulebook } from './combat-rulebook.js?v=individual-weapon-rules-1';
@@ -42,6 +42,7 @@ const FILES = {
   combatRules: 'combat_rules.json',
   affixRulesV2: 'affix_rules_v2.json',
   individualEquipment: 'individual_equipment_v2.json',
+  armorEquipment: 'armor_equipment_v1.json',
   affixMaterialsV2: 'affix_material_preferences_v2.json',
   skillRetuning: 'skill_retuning.json',
   legacyEquipmentAffixes: 'equipment_affix_legacy.json',
@@ -237,6 +238,7 @@ export function buildGameData(raw) {
   installSkillRulebook(data, raw.skillRetuning);
   installAffixRulebookV2(data, raw.affixRulesV2, raw.affixMaterialsV2, { fullWorld: Boolean(raw.worldMap1 && laterMaps.length === 4) });
   installIndividualEquipment(data, raw.individualEquipment, { fullWorld:Boolean(raw.worldMap1 && laterMaps.length===4) });
+  installArmorEquipment(data, raw.armorEquipment);
   return installMonsterRewardProfiles(data, profiles);
 }
 

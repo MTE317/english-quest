@@ -28,7 +28,7 @@ import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
-import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
+import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=skill-growth-2';
 import { skillIcon as renderSkillIcon } from '../ui/skill-icons.js?v=playtest-bag-equip-1';
 
@@ -377,7 +377,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
       SLOTS.map((slot) => {
         const gear = m.equip[slot];
         const def = gear ? gearDef(data, gear) : null;
-        const icon = equipmentIcon(def) ?? armorIcon(slot);
+        const icon = equipmentIcon(def, data) ?? armorIcon(slot);
         const button = el('button', { type: 'button',
           'aria-pressed': 'false', 'aria-controls': equipmentPanel.id, onclick: () => selectSlot(slot) },
           el('span', { class: 'equipment-slot-label' },

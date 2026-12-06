@@ -1,6 +1,6 @@
 import { el } from '../dom.js?v=skill-growth-2';
 
-// 初期地域の通常敵とボス。対象外・素材のない敵は今までの絵文字表示を保つ。
+// 専用画像がある敵だけ登録する。対象外・素材のない敵は今までの絵文字表示を保つ。
 const sprites = new Map([
   ['slime', new URL('../../assets/enemies/slime.png?v=style-b-1', import.meta.url).href],
   ['nut_squirrel', new URL('../../assets/enemies/nut_squirrel.png?v=style-b-1', import.meta.url).href],
@@ -66,6 +66,10 @@ const sprites = new Map([
   ['map1_phalena', new URL('../../assets/enemies/map1_phalena.png', import.meta.url).href],
   ['map1_rascal', new URL('../../assets/enemies/map1_rascal.png', import.meta.url).href],
   ['map1_vesti', new URL('../../assets/enemies/map1_vesti.png', import.meta.url).href],
+  ['map2_bounty_morvan', new URL('../../assets/enemies/map2_bounty_morvan.png', import.meta.url).href],
+  ['map2_bounty_gald', new URL('../../assets/enemies/map2_bounty_gald.png', import.meta.url).href],
+  ['map2_bounty_aerok', new URL('../../assets/enemies/map2_bounty_aerok.png', import.meta.url).href],
+  ['map2_bounty_naglas', new URL('../../assets/enemies/map2_bounty_naglas.png', import.meta.url).href],
   ['map2_catacombs_nox', new URL('../../assets/enemies/map2_catacombs_nox.png', import.meta.url).href],
   ['map2_catacombs_verm', new URL('../../assets/enemies/map2_catacombs_verm.png', import.meta.url).href],
   ['map2_gate_bulk', new URL('../../assets/enemies/map2_gate_bulk.png', import.meta.url).href],
