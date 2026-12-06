@@ -40,11 +40,14 @@ async function fixtures() {
 
 (async () => {
   const cases = await fixtures();
+  const onlyIds = new Set((process.env.EQ_BOSS_IDS ?? '').split(',').filter(Boolean));
+  const selected = onlyIds.size ? cases.filter(c => onlyIds.has(c.id)) : cases;
+  if (onlyIds.size) assert.equal(selected.length, onlyIds.size, 'Unknown or excluded boss ID');
   const widths = (process.env.EQ_BOSS_WIDTHS ?? '320,390').split(',').map(Number);
   for (const width of widths) {
     const browser = await chromium.launch({
       executablePath: process.env.CHROMIUM_PATH,
-      args: ['--no-sandbox', '--no-zygote', '--disable-dev-shm-usage', '--disable-gpu', '--single-process'],
+      args: ['--no-sandbox', '--no-zygote', '--disable-dev-shm-usage', '--disable-gpu', '--single-process', '--mute-audio'],
     });
     try {
       const context = await browser.newContext({ viewport: { width, height: 844 }, hasTouch: true, isMobile: true });
@@ -53,7 +56,7 @@ async function fixtures() {
         const page = await context.newPage(), errors = [];
         page.setDefaultTimeout(8000);
         page.on('pageerror', error => errors.push(error.message));
-        for (const { id, key, region, size, fixture } of cases) {
+        for (const { id, key, region, size, fixture } of selected) {
           await page.goto(base + '/boss-art-fixture');
           await page.evaluate(({ key, fixture }) => localStorage.setItem(key, fixture), { key, fixture });
           await page.goto(base + '/game/dungeon.html');

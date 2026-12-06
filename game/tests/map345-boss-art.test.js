@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { loadData } from '../../sim/balance.mjs';
 import { battleEnemyArt, enemySpriteUrl } from '../js/ui/enemy-sprite.js';
 
-test('MAP3の固定ボスは各敵専用の透過スプライトを規定サイズで描画する', t => {
+test('MAP3〜5の固定ボスは各敵専用の透過スプライトを規定サイズで描画する', t => {
   const data = loadData({ worldLayout: 'map5' });
   const counts = new Map();
   const ids = new Set();
@@ -20,7 +20,7 @@ test('MAP3の固定ボスは各敵専用の透過スプライトを規定サイ�
     if (previous === undefined) delete globalThis.document;
     else globalThis.document = previous;
   });
-  for (const node of data.worldRoutes.nodes.filter(n => n.region === 3)) {
+  for (const node of data.worldRoutes.nodes.filter(n => [3, 4, 5].includes(n.region))) {
     for (const fight of Object.values(node.fixedBattles ?? {})) {
       const monsterId = fight.boss;
       assert.ok(fight.enemies.includes(monsterId));
@@ -48,5 +48,5 @@ test('MAP3の固定ボスは各敵専用の透過スプライトを規定サイ�
       assert.equal(enemySpriteUrl('region1_b', monsterId), undefined);
     }
   }
-  assert.deepEqual([...counts], [[3, 6]]);
+  assert.deepEqual([...counts], [[3, 6], [4, 6], [5, 7]]);
 });
