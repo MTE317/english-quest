@@ -1,0 +1,8 @@
+{
+  "samplesPerSeasonDungeon": 256,
+  "expeditions": 46080,
+  "versions": 3,
+  "actualGameEncounterAndLoot": true,
+  "assumedVictories": true,
+  "bootstrapPerDungeon": 256
+}
