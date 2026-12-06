@@ -218,3 +218,14 @@ body:has(.guild-view) {
 .storage-pagination span { min-width:4rem; text-align:center; font-size:.85rem; }
 .quest-ui .storage-reset { width:auto; margin:0; }
 @media(max-width:650px) { .storage-filters { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* 神殿の転職・解放一覧に共通の50職スプライト。 */
+.job-icon {
+  display: inline-block;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  vertical-align: middle;
+}
