@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import {data,csv,put,json} from './common.mjs';
+import {createNewGame,defaultPartySpecs} from '../../../game/js/game-state.js';
+import {makeGear,maxHp,maxMp} from '../../../game/js/character.js';
+import {makeEnemy,createBattle,setPending,resolvePending} from '../../../game/js/battle.js';
+const uniques=json('docs/design/enchant-essence-20261206/unique-pools.json'),cases=[];
+for(const u of uniques)if(u.slot!=='weapon')for(const id of Object.keys(u.uniquePool))if(id.startsWith('ELEMENT:')||id.startsWith('STATUS_ON_HIT:')||id.startsWith('特効:'))cases.push({u,id});
+function probe(c,slot,seed){const g=createNewGame(data,defaultPartySpecs(data));for(const m of g.party){m.lv=30;m.loadout={actions:[],passives:[]};m.learned=[];m.common=[];m.mastery={};for(const k of Object.keys(m.equip))m.equip[k]=null;m.equip.weapon=makeGear(g,'sword_t3');m.hp=maxHp(data,m);m.mp=maxMp(data,m);}const m=g.party[0];if(slot==='weapon')m.equip.weapon.affixes={[c.id]:100};else if(slot!=='none')m.equip[slot==='accessory'?'accessory1':slot]=makeGear(g,c.u.id,{affixes:{[c.id]:100}});
+ const e=Object.assign(makeEnemy(data,'goblin'),{hp:1e7,maxHp:1e7,def:30,res:30,evasion:0,weak:['dark','light'],strongWeak:[],resist:[],immune:[],types:[c.id.split(':')[1]],statusAffinity:{},skillProfile:null});const b=createBattle(data,g,{enemies:[e],seed});b.round=1;b.turn={side:'ally',i:0,bleedProcessed:true};b.queue=[{side:'ally',i:1}];setPending(b,{type:'attack',target:0},{});const r=resolvePending(data,g,b,true);assert(!r.blocked);return {damage:1e7-b.enemies[0].hp,statuses:Object.keys(b.enemies[0].statuses).sort()};}
+const rows=[];for(const c of cases){let slotChanges=0,weaponChanges=0;for(let seed=1;seed<=32;seed++){const baseline=probe(c,'none',seed),actual=probe(c,c.u.slot,seed),positive=probe(c,'weapon',seed);slotChanges+=JSON.stringify(baseline)!==JSON.stringify(actual);weaponChanges+=JSON.stringify(baseline)!==JSON.stringify(positive);}assert.equal(slotChanges,0);assert(weaponChanges>0,c.id);rows.push({equipment:c.u.id,slot:c.u.slot,effect:c.id,seeds:32,changedOnActualSlot:slotChanges,changedOnWeaponControl:weaponChanges});}
+csv('inactive-engine-probes.csv',rows);put('probe-counts.json',{affected:cases.length,actions:cases.length*32*3,pairedCases:cases.length*32});console.log('inactive probes',cases.length);

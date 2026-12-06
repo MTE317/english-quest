@@ -1,0 +1,7 @@
+"enemy","minimumRarity","perItem","meanCount","atLeastOne"
+"normal","rare","0.25","2.5","0.5078125"
+"normal","legendary","0.05","2.5","0.12006250000000007"
+"normal","origin","0.002","2.5","0.004992003999999994"
+"strong","rare","0.7","6.5","0.9991391725"
+"strong","legendary","0.12","6.5","0.5598884688101375"
+"strong","origin","0.005","6.5","0.03204126178423458"

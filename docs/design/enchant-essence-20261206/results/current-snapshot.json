@@ -1,0 +1,333 @@
+{
+  "counts": {
+    "effects": 179,
+    "families": 55,
+    "unique": 361,
+    "statuses": 20,
+    "types": 18
+  },
+  "caps": {
+    "boss_status_mul": 0.75,
+    "boss_control_mul": 0.45,
+    "boss_dot_mul": 0.65,
+    "boss_status_immune": [
+      "petrify",
+      "doom"
+    ],
+    "dot_tick_cap": 0.12,
+    "dot_power_cap": 1,
+    "status_rate_cap": 0.95,
+    "crit_cap": 0.85,
+    "crit_multiplier_cap": 3,
+    "evasion_cap": 0.6,
+    "status_resist_cap": 1,
+    "damage_cut_cap": 0.7,
+    "element_resist_cap": 0.8,
+    "minimum_damage_share": 0.08,
+    "debuff_cap": 0.5,
+    "lifesteal_rate_cap": 0.25,
+    "lifesteal_action_cap": 0.1,
+    "on_hit_mp_cap": 0.05,
+    "extra_hit_cap": 0.4,
+    "counter_affix_cap": 0.35,
+    "counter_power": 0.75,
+    "status_damage_cap": 0.6,
+    "first_hit_cap": 0.5,
+    "normal_skill_cap": 0.4,
+    "evade_counter_cap": 0.35,
+    "evade_counter_power": 0.65,
+    "critical_mp_cap": 0.05,
+    "bonus_mp_action_cap": 0.05,
+    "attack_heal_rate_cap": 0.2,
+    "attack_heal_action_cap": 0.08,
+    "overheal_shield_rate_cap": 0.6,
+    "overheal_shield_hp_cap": 0.2,
+    "overheal_shield_turns": 2
+  },
+  "skillCaps": {
+    "stat_buff": 1,
+    "stat_debuff": 0.5,
+    "damage_cut": 0.7,
+    "mp_save": 0.5,
+    "def_ignore": 0.7,
+    "status_rate": 0.95,
+    "crit": 0.85,
+    "evasion": 0.6,
+    "shield_hp": 0.5,
+    "song_same_name": 1,
+    "counter_per_round": 1,
+    "cover_per_round": 1,
+    "ultimate_cover_per_round": 2
+  },
+  "tiers": [
+    [
+      1,
+      {
+        "weaponBase": 16.8,
+        "armorBase": 13.15,
+        "spellLevelBase": 5.5,
+        "fixedDamageBase": 53,
+        "affixScale": 1.458333,
+        "enhanceBase": 42
+      }
+    ],
+    [
+      2,
+      {
+        "weaponBase": 32.8,
+        "armorBase": 26.15,
+        "spellLevelBase": 15.5,
+        "fixedDamageBase": 113,
+        "affixScale": 2.291667,
+        "enhanceBase": 82
+      }
+    ],
+    [
+      3,
+      {
+        "weaponBase": 48.8,
+        "armorBase": 39.15,
+        "spellLevelBase": 25.5,
+        "fixedDamageBase": 173,
+        "affixScale": 3.125,
+        "enhanceBase": 122
+      }
+    ],
+    [
+      4,
+      {
+        "weaponBase": 64.8,
+        "armorBase": 52.15,
+        "spellLevelBase": 35.5,
+        "fixedDamageBase": 233,
+        "affixScale": 3.958333,
+        "enhanceBase": 162
+      }
+    ],
+    [
+      5,
+      {
+        "weaponBase": 80.8,
+        "armorBase": 65.15,
+        "spellLevelBase": 45.5,
+        "fixedDamageBase": 293,
+        "affixScale": 4.791667,
+        "enhanceBase": 202
+      }
+    ],
+    [
+      6,
+      {
+        "weaponBase": 96.8,
+        "armorBase": 78.15,
+        "spellLevelBase": 55.5,
+        "fixedDamageBase": 353,
+        "affixScale": 5.625,
+        "enhanceBase": 242
+      }
+    ],
+    [
+      7,
+      {
+        "weaponBase": 112.8,
+        "armorBase": 91.15,
+        "spellLevelBase": 65.5,
+        "fixedDamageBase": 413,
+        "affixScale": 6.458333,
+        "enhanceBase": 282
+      }
+    ],
+    [
+      8,
+      {
+        "weaponBase": 128.8,
+        "armorBase": 104.15,
+        "spellLevelBase": 75.5,
+        "fixedDamageBase": 473,
+        "affixScale": 7.291667,
+        "enhanceBase": 322
+      }
+    ],
+    [
+      9,
+      {
+        "weaponBase": 144.8,
+        "armorBase": 117.15,
+        "spellLevelBase": 85.5,
+        "fixedDamageBase": 533,
+        "affixScale": 8.125,
+        "enhanceBase": 362
+      }
+    ],
+    [
+      10,
+      {
+        "weaponBase": 160.8,
+        "armorBase": 130.15,
+        "spellLevelBase": 95.5,
+        "fixedDamageBase": 593,
+        "affixScale": 8.958333,
+        "enhanceBase": 402
+      }
+    ],
+    [
+      11,
+      {
+        "weaponBase": 176.8,
+        "armorBase": 143.15,
+        "spellLevelBase": 105.5,
+        "fixedDamageBase": 653,
+        "affixScale": 9.791667,
+        "enhanceBase": 442
+      }
+    ],
+    [
+      12,
+      {
+        "weaponBase": 192.8,
+        "armorBase": 156.15,
+        "spellLevelBase": 115.5,
+        "fixedDamageBase": 713,
+        "affixScale": 10.625,
+        "enhanceBase": 482
+      }
+    ]
+  ],
+  "rarities": [
+    {
+      "id": "common",
+      "name": "コモン",
+      "weight": 50,
+      "effects": 0,
+      "baseMul": 1,
+      "effectMul": 1
+    },
+    {
+      "id": "uncommon",
+      "name": "アンコモン",
+      "weight": 25,
+      "effects": 1,
+      "baseMul": 1.02,
+      "effectMul": 1.02
+    },
+    {
+      "id": "rare",
+      "name": "レア",
+      "weight": 13,
+      "effects": 2,
+      "baseMul": 1.04,
+      "effectMul": 1.04
+    },
+    {
+      "id": "epic",
+      "name": "エピック",
+      "weight": 7,
+      "effects": 3,
+      "baseMul": 1.07,
+      "effectMul": 1.06
+    },
+    {
+      "id": "legendary",
+      "name": "レジェンダリー",
+      "weight": 3.5,
+      "effects": 4,
+      "baseMul": 1.1,
+      "effectMul": 1.08
+    },
+    {
+      "id": "artifact",
+      "name": "アーティファクト",
+      "weight": 1.3,
+      "effects": 4,
+      "baseMul": 1.13,
+      "effectMul": 1.1
+    },
+    {
+      "id": "origin",
+      "name": "オリジン",
+      "weight": 0.2,
+      "effects": 5,
+      "baseMul": 1.16,
+      "effectMul": 1.12
+    }
+  ],
+  "grades": [
+    {
+      "grade": "1",
+      "workshop_rank": "1",
+      "value_mul": "0.7",
+      "gold": 1000,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "2",
+      "workshop_rank": "2",
+      "value_mul": "0.8",
+      "gold": 1600,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "3",
+      "workshop_rank": "3",
+      "value_mul": "0.9",
+      "gold": 2400,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "4",
+      "workshop_rank": "4",
+      "value_mul": "1.0",
+      "gold": 3400,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "5",
+      "workshop_rank": "5",
+      "value_mul": "1.1",
+      "gold": 4600,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "6",
+      "workshop_rank": "6",
+      "value_mul": "1.2",
+      "gold": 6000,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "7",
+      "workshop_rank": "7",
+      "value_mul": "1.3",
+      "gold": 7600,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "8",
+      "workshop_rank": "8",
+      "value_mul": "1.4",
+      "gold": 9400,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "9",
+      "workshop_rank": "9",
+      "value_mul": "1.5",
+      "gold": 11400,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "10",
+      "workshop_rank": "10",
+      "value_mul": "1.6",
+      "gold": 13600,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    },
+    {
+      "grade": "11",
+      "workshop_rank": "11",
+      "value_mul": "1.8",
+      "gold": 16000,
+      "note": "付けるのも、1枠やり直すのも同じ費用"
+    }
+  ]
+}

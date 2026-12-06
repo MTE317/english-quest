@@ -1,0 +1,37 @@
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {data,csv,put,write,rngFor,family,stats} from './common.mjs';
+import {P,pool,draw,drawUnique,value,prefers} from './model.mjs';
+import {enchantFamilies} from '../../../game/js/workshop.js';
+const uniqueN=Number(process.env.EQ_UNIQUE_N??1000),trialN=Number(process.env.EQ_EXTRA_N??100000);
+const u=JSON.parse(readFileSync(new URL('./unique-pools.json',import.meta.url))),rows=[],rng=rngFor(20261207);
+for(const e of u){const ids=Object.keys(e.proposedUniquePool);assert.equal(ids.length,4,e.id);assert(!ids.some(id=>id in e.fixed),e.id);const lengths=[],counts={};
+ for(let i=0;i<uniqueN;i++){const remaining=[...ids],selected=[];for(let n=2+Math.floor(rng()*3);n>0;n--){const index=Math.floor(rng()*remaining.length);selected.push(remaining.splice(index,1)[0]);}
+ const s=['head','body','arm'].includes(e.slot)?'armor':e.slot,extras=draw(pool(s,'sword',[],1,[...Object.keys(e.fixed),...selected]),Math.floor(rng()*3),rng);
+ const all=[...selected,...extras.map(x=>x.id)];assert.equal(new Set(all).size,all.length);assert(all.every(id=>!(id in e.fixed)));lengths.push(all.length);for(const id of all)counts[id]=(counts[id]??0)+1;
+ }rows.push({id:e.id,fixed:e.fixed,pool:ids,...stats(lengths),inclusion:counts});}
+csv('unique-simulation.csv',rows);
+const material=[];for(const m of data.materials.values())if(['season_rare','boss'].includes(m.kind)||data.monsters.get(m.sourceMonster)?.role==='boss'){
+ const old={},next={};const monster=data.monsters.get(m.sourceMonster);const es=P.essences.filter(e=>e.element?e.element===m.element:e.types?.some(t=>monster?.types.includes(t))),pref=[...new Set(es.flatMap(e=>e.preferred))];
+ if(monster?.status)pref.push('STATUS_RATE:'+monster.status,'VS_STATUS:'+monster.status,'STATUS_RES:'+monster.status,...(['poison','toxic','burn','bleed'].includes(monster.status)?['DOT_POWER:'+monster.status]:[]));
+ for(const slot of ['weapon','shield','armor','cloak','accessory']){old[slot]=enchantFamilies(data,{slot:slot==='armor'?'head':slot,star:m.rank},m);next[slot]=pool(slot).flatMap(g=>g.options.map(o=>o.id)).filter(id=>prefers(id,pref));}
+ material.push({id:m.id,name:m.name,kind:m.kind,star:m.rank,source:m.sourceMonster,oldPreferred:old,proposedPreferred:next,priorityChance:.65,prioritySlots:1,fallback:'ordinary weights when no remaining matches; reject use when no matches from start'});
+}write('material-preferences.json',material);
+// Compare broad 65% old priority semantics vs one priority slot, isolating the proposal pool.
+const rare=[];for(const budget of [1,7])for(const ri of [0,2,6]){const preferred=P.essences.find(e=>e.id==='fire').preferred,g=pool('weapon'),N=trialN;let any=0,two=0,exact=0;for(let i=0;i<N;i++){const a=draw(g,P.commonCounts[ri][0]+Math.floor(rng()*3),rng,{rareMaterial:true,preferred,rareBudget:budget});any+=a.some(x=>prefers(x.id,preferred));two+=a.filter(x=>prefers(x.id,preferred)).length>=2;exact+=a.some(x=>x.id==='ELEM_DMG:fire');}rare.push({budget,rarity:data.rarityTable[ri].id,N,pAny:any/N,pTwo:two/N,pExact:exact/N});}csv('rare-material-comparison.csv',rare);
+const caps={CRT:['final_all',85,'battle_formulas.crit_cap'],CRIT_DMG:['final_all',300,'battle_formulas.crit_multiplier_cap; total multiplier'],EVA:['final_all',60,'battle_formulas.evasion_cap'],DEF_PIERCE:['final_all',data.basicJobRules.caps.def_ignore*100,'basic_job_rules.caps.def_ignore'],MP_SAVE:['final_all',data.basicJobRules.caps.mp_save*100,'basic_job_rules.caps.mp_save'],WEAK_DMG:['equipment',60,'battle.js hardcoded .6'],VS_STATUS:['equipment+skill',60,'battle_formulas.status_damage_cap'],TYPE_BONUS:['sum_matching_types',null,'battle.js no explicit cap'],ELEM_DMG:['max_matching_element',null,'battle.js no explicit cap'],HEAL_POWER:['add_equipment_and_skill',null,'battle.js no explicit cap'],PARTY_BUFF_POWER:['equipment',50,'battle.js hardcoded .5'],PHYS_CUT:['final_all',70,'battle_formulas.damage_cut_cap'],MAGIC_CUT:['final_all',70,'battle_formulas.damage_cut_cap'],ELEM_RES:['final_all',80,'battle_formulas.element_resist_cap'],STATUS_RATE:['base_rate_multiplier',95,'final success cap, not bonus cap'],STATUS_RES:['final_all',100,'battle_formulas.status_resist_cap'],EXTRA_HIT:['equipment',40,'battle_formulas.extra_hit_cap'],COUNTER:['equipment',35,'battle_formulas.counter_affix_cap'],EVA_COUNTER:['equipment',35,'battle_formulas.evade_counter_cap'],LIFESTEAL:['equipment_rate',25,'battle_formulas.lifesteal_rate_cap; action HP10%'],MP_ON_HIT:['action_mp',5,'shared bonus_mp_action_cap'],CRIT_MP:['action_mp',5,'shared bonus_mp_action_cap'],FIRST_HIT:['equipment',50,'battle_formulas.first_hit_cap'],NORMAL_SKILL:['equipment',40,'battle_formulas.normal_skill_cap'],ATTACK_HEAL:['equipment',20,'rate cap; target HP8% per action'],OVERHEAL_SHIELD:['equipment',60,'rate cap; target HP20% shield'],DOT_POWER:['total',100,'dot_power_cap; tick HP12%'],BOUNTY_CHANCE:['party_presence',5,'encounter.js boolean check; final encounter 80%'],ENDURE:['battle',1,'growth.js endure=1'],NORMAL_ALL:['max',null,'all-hit damage coefficient'],REGEN:['sum',null,'growth.js adds to mods.regen']};
+csv('caps-comparison.csv',P.families.map(f=>({id:f.id,currentScope:caps[f.id]?.[0]??(f.unit==='flat'?'sum':f.decision==='追加'?'unimplemented':'no explicit cap'),currentCap:caps[f.id]?.[1]??null,currentEvidence:caps[f.id]?.[2]??'',proposalScope:f.scope,proposalCap:f.cap,trigger:f.trigger,stackRule:['TYPE_BONUS','VS_STATUS','ELEM_DMG'].includes(f.id)?'sum same target, max matching target':f.unit==='flag'?'boolean union':f.unit==='toggle'?'presence only':'sum then cap',interaction:['NORMAL_DMG','WEAPON_SKILL_DMG','MAGIC_DMG','TYPE_BONUS','VS_STATUS','ELEM_DMG','FIRST_HIT','NORMAL_SKILL','VS_DEBUFFED'].includes(f.id)?'equipment damage bonuses share +150% additive budget':'SPEC.md'})));
+// Equal quality drops per enemy: analytic independent trials. Does not alter economy.
+const distribution=JSON.parse(readFileSync(new URL('./proposal.json',import.meta.url))),loot=[];
+for(const [enemy,probs,lo,hi]of [['normal',P.normalRarity,2,3],['strong',P.strongRarity,5,8]])for(const quality of [2,4,6]){const p=probs.slice(quality).reduce((a,b)=>a+b,0);loot.push({enemy,minimumRarity:data.rarityTable[quality].id,perItem:p,meanCount:(lo+hi)/2,atLeastOne:Array.from({length:hi-lo+1},(_,i)=>1-(1-p)**(lo+i)).reduce((a,b)=>a+b,0)/(hi-lo+1)});}csv('loot-quality.csv',loot);
+const uniqueTarget=[];
+for(const slot of ['weapon','shield','accessory']){
+ const def=u.find(e=>e.slot===slot&&Object.keys(e.proposedUniquePool).includes('HP'))??u.find(e=>e.slot===slot);
+ const target=Object.keys(def.proposedUniquePool)[0];
+ for(const mode of ['none','essence','rare']){let exact=0,high=0;const N=trialN;
+ for(let i=0;i<N;i++){const a=drawUnique(def,rng,{preferred:[target],boost:mode==='essence'?4:1,rareMaterial:mode==='rare'});exact+=a.some(x=>x.id===target);high+=a.some(x=>x.id===target&&x.q>=.8);assert(new Set(a.map(x=>x.id)).size===a.length);}
+ uniqueTarget.push({equipment:def.id,slot,target,mode,N,pExact:exact/N,pHigh:high/N,expectedRerolls:N/exact,condition:'one existing unique candidate targeted; no essence can introduce a fifth unique candidate'});
+ }
+}
+csv('unique-targeting.csv',uniqueTarget);
+put('extra-counts.json',{uniqueSets:u.length*uniqueN,uniqueTargetedSets:9*trialN,rareMaterialConditions:rare.length,rareMaterialSamples:6*trialN,materialDefinitions:material.length});console.log('extra complete');
