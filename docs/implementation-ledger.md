@@ -4,13 +4,14 @@
 
 ## 現在位置
 
-- **R5〜R7 統合ドラフト**。基準main：`41c9867477e1d3f9506e815aed328bc96903148e`。ブランチ `codex/eq-abilities-and-equipment`。作業HEADはGitHubの同名ブランチを参照。
+- **R6〜R7 統合ドラフト**。基準main：`072e8b26d950dd48d08744e57552a25e98c10bc4`。ブランチ `codex/eq-affixes-and-items`。作業HEADはGitHubの同名ブランチを参照。
 - **R0・R1完了**。[#290](https://github.com/MTE317/english-quest/pull/290) と [#292](https://github.com/MTE317/english-quest/pull/292) はmain反映済み。[CI修復の検証](../game/verification/roadmap-ci/README.md)／[装備経済の検証](../game/verification/economy-r1/README.md)。
 - **R2完了**。[#293](https://github.com/MTE317/english-quest/pull/293) はmain反映済み、[CI成功](https://github.com/MTE317/english-quest/actions/runs/47621888813)。道具屋・工房の48件表示、町取引の保存失敗、1千/5千/1万点を[検証済み](../game/verification/inventory-r2/README.md)。#291の製作可能フィルターを維持。
 - **R3完了**：[PR #294](https://github.com/MTE317/english-quest/pull/294) はmain反映済み、[PR側CI成功](https://github.com/MTE317/english-quest/actions/runs/47622870048)。110件の持ち方候補、UID／原個体を保持する町移行、旧遠征の維持、未知IDの隔離、旧再抽選表、固定と候補の分離を追加し、[世代0とテスト用世代1](../game/verification/equipment-r3/README.md)を検証。公開世代0のままで、新しいマスターや効果を発動させていない。
 - **R4基盤、main反映済み**：[PR #295](https://github.com/MTE317/english-quest/pull/295)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47623734118)。[50職×6レベル、武器と装備比較、旧遠征継続、町移行](../game/verification/dex-r4/README.md)。全1,187テスト、Chromium 320/390px。
-- **R5記録**：[27技能・付随DEX参照、18奥義の実行、旧途中MP、習得と表示](../game/verification/skills-r5/README.md)。全1,199テスト、Chromium 320/390px。
-- **次回**：同じブランチでR6 #288 の効果種類・ロール・工房倍率・エッセンスの方向づけを接続。既存ハンドラーを確認し、未実装効果は追加しない。R7で#289の個別持ち方・固定・供給へ接続。学習粉の増量は別変更として残す。
+- **R5基盤、main反映済み**：[PR #296](https://github.com/MTE317/english-quest/pull/296)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47624437856)。[27技能・付随DEX参照、18奥義の実行、旧途中MP、習得と表示](../game/verification/skills-r5/README.md)。全1,199テスト、Chromium 320/390px。
+- **R6a記録**：[系統別抽選・出現の目安・エッセンス7変換・生値と由来](../game/verification/affixes-r6/README.md)。公開付与0。1,207テスト、Chromium 320/390px。
+- **次回**：R6bの未接続7系統、特効・直接加算・状態付与の共有上限、図鑑の開示を接続。#288の通常正解MP「基礎5%」記述は、稼働中の通常正解10%と分離する（調整対象は装備からの追加MP枠5%）。R7で#289個別装備と★7供給、v4と同時移行の保存試験。学習粉の増量は別変更。
 
 ## マージ済みと実装済みの区別
 
@@ -34,8 +35,8 @@
 | R1 経済 | main確認済み #292 | R0通過。単品／一括売却の同額、工房素材売価、D2低★上限、一度限りの資源回収、失敗強化の投入も記録。旧品に推定返還を付けない。学習粉案は石1/2/3と二重受領防止を別確認 |
 | R2 大量在庫・保存 | main確認済み #293 | R1の処分UI・工房・保存失敗を1千/5千/1万件で検証。一括分解の在庫・資源移動はR1で一括化済み。旧データと保存失敗からの再試行を確認 |
 | R3 互換・共通スキーマ | main確認済み #294（公開世代は未切替） | UID不変、個別hands、固定・固有・共通、raw値・生成世代。戦闘／遠征／全滅の復元経路と2回ロードを検証 |
-| R4〜5 DEX・武器・技能 | R4 main反映／R5ローカル検証済み | R3と同じ統合ブランチ。#281／279／283。表示・両手・各手の計算・おすすめ、既存技能・盾打ち・継承を一致させる |
-| R6〜7 付与・マスター・供給 | 未着手 | #288／289をID別統合。未実装IDを抽選しない。固定値／共通上限／固有確率／旧個体を検証し、図鑑の未遭遇情報を保護 |
+| R4〜5 DEX・武器・技能 | R4/R5 main反映済み | R3と同じ統合ブランチ。#281／279／283。表示・両手・各手の計算・おすすめ、既存技能・盾打ち・継承を一致させる |
+| R6〜7 付与・マスター・供給 | R6a基盤検証済み／R6b・R7は次 | #288／289をID別統合。未実装IDを抽選しない。固定値／共通上限／固有確率／旧個体を検証し、図鑑の未遭遇情報を保護 |
 | R8 MAP1〜5 | 未着手 | R1〜7統合後。正答率70/85/100% × 四季 × 代表編成・装備構成、同シード基準比較。敗北・撤退・復帰・補給・育成・学習込み |
 | R9 仕様統合と残UI | 未着手 | 公開範囲の仕様索引から古い説明を外す。旧互換の記録は残す。実機・性能等の未確認を明記し、最終レビューPRを提出 |
 

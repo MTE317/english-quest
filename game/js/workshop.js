@@ -1,4 +1,4 @@
-import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
+import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
@@ -54,7 +54,7 @@ export function canBrew(data, game, recipe) {
 
 /** 汎用装備は工房の制作可能★、専用装備はレシピ固有の必要Lvで解放する。 */
 export function craftAccess(data, def, workshopLevel) {
-  if (!def || def.unique) return null;
+  if (!def || def.unique || (usesAffixV2(data) && !def.uniquePool)) return null;
   const recipe = data.recipes.find(r => r.id === def.id);
   if (!recipe && !def.source?.includes('制作')) return null;
   const requiredLevel = recipe ? Number(recipe.workshop_rank) : Math.min(Infinity,
@@ -102,7 +102,7 @@ export function facilityUnlocks(data, id, rank) {
       .filter(def => craftAccess(data, def, rank)?.unlocked && !craftAccess(data, def, rank - 1)?.unlocked)
       .map(def => def.name);
     const grade = data.enchantGrades.find(r => Number(r.workshop_rank) === rank);
-    return [...recipes, ...(grade ? [`エンチャント倍率 ${grade.value_mul}倍`] : [])];
+    return [...recipes, ...(grade ? [`エンチャント倍率 ${facilityValueMul(data,{facilities:{workshop:rank}})}倍`] : [])];
   }
   if (id === 'item_shop') return [
     ...[...data.items.values()].filter(it => it.source === '店' && it.price > 0 && it.shopRank === rank).map(it => it.name),
@@ -143,11 +143,11 @@ export function brew(data, game, recipe) {
 export function craft(data, game, def, rng = Math.random) {
   const { price, materials } = craftPayment(data, game, def);
   const rolled = rollSet(data, def, 'unique', rng,
-    { forceUnique: true, mul: facilityValueMul(data, game) });
+    { forceUnique: true, mul: facilityValueMul(data, game), source:'craft' });
   pay(game, price, materials);
   const gear = makeGear(game, def.id, {
     rarity: 'unique', affixes: rolled.affixes, affixOrigins: rolled.origins,
-    affixGeneration: activeAffixGeneration(data) || undefined,
+    affixGeneration:rolled.generation, effectSchema:rolled.effectSchema, affixContext:rolled.context,
   });
   gear.crafted = true;
   game.storage.gear.push(gear);
@@ -298,9 +298,11 @@ export function dismantleMany(data, game, filter, expected = null) {
 export function reroll(data, game, gear, stat, rng) {
   const def = data.equipment.get(gear.id);
   if (!def || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');
-  const value = rerollValue(data, def, gear, stat, rng, facilityValueMul(data, game));
+  const mul=facilityValueMul(data,game,gear.affixGeneration??0);
+  const value = rerollValue(data, def, gear, stat, rng, mul);
   pay(game, enchantCost(data, def, 'value'), { [ENCHANT_POWDER_ID]: enchantPowderCost(data, 'value') });
   gear.affixes[stat] = value;
+  if(gear.effectSchema===AFFIX_V2)(gear.affixValueContext??={})[stat]={source:'reroll',workshopMultiplier:mul};
   return `${describeEffect(data, stat, value)} に変わった。`;
 }
 
@@ -335,6 +337,7 @@ function enchantVariants(data, family) {
 
 // 部位で付与できるすべての個別効果。素材なしでもここから抽選する。
 export function enchantCandidates(data, def) {
+  if(usesAffixV2(data))return commonAffixV2Candidates(data,def).map(row=>row.id);
   const excluded = new Set(['STATUS_RATE', 'STATUS_RES', 'DOT_POWER', 'VS_DEBUFFED']);
   return [...new Set(enchantAffixes(data, def.slot)
     .flatMap((affix) => enchantVariants(data, affix.stat))
@@ -344,6 +347,7 @@ export function enchantCandidates(data, def) {
 // 旧対応表は付与の許可条件ではなく、追加素材が確率を高める効果の表として使う。
 export function enchantFamilies(data, def, material) {
   if (!material || material.kind === 'workshop') return [];
+  if(usesAffixV2(data))return affixV2Material(data,def,material).preferred;
   if (material.kind === 'essence') {
     const allowed = data.enchantSources.filter(r =>
       (r.source_kind === 'element' && r.source_value === material.element) ||
@@ -386,7 +390,7 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
     preferred: material ? enchantFamilies(data, def, material) : [],
     preferenceWeight: essenceWeight(data, def, material),
     weightedOnly: material?.kind === 'essence',
-    mul: facilityValueMul(data, game),
+    mul: facilityValueMul(data, game), material, source:'workshop',
   });
   pay(game, enchantCost(data, def), {
     [ENCHANT_POWDER_ID]: enchantPowderCost(data),
@@ -394,9 +398,13 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
   });
   gear.affixes = rolled.affixes;
   gear.affixOrigins = rolled.origins;
-  const generation = activeAffixGeneration(data);
-  if (generation) gear.affixGeneration = generation;
+  if (rolled.generation) gear.affixGeneration = rolled.generation;
   else delete gear.affixGeneration;
+  if(rolled.effectSchema===AFFIX_V2){
+    gear.effectSchema=AFFIX_V2;
+    gear.affixContext=rolled.context;
+  }
+  delete gear.affixValueContext;
   delete gear.enchants;
   return `効果を${Object.keys(rolled.affixes).length}個に再抽選した。`;
 }

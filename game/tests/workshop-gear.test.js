@@ -1,3 +1,5 @@
+import * as affix from '../js/affix-rulebook-v2.js';
+import { essenceWeight } from '../js/essences.js';
 import { storagePage, STORAGE_PAGE_SIZE } from '../js/storage-list.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,7 +23,7 @@ const text = root => typeof root === 'object' ? (root.children ?? []).map(text).
 function view(game, selection = { tab: 'gear' }) {
   const el = (tag, attrs = {}, ...children) => ({ tag, attrs, children: children.flat(Infinity).filter(c => c != null && c !== false), querySelector: () => null, addEventListener() {} });
   const context = vm.createContext({
-    storagePage, STORAGE_PAGE_SIZE, catalogPagination: () => null,
+    ...affix, essenceWeight, storagePage, STORAGE_PAGE_SIZE, catalogPagination: () => null,
     el, render: (root, ...children) => { root.children = children.flat(Infinity).filter(c => c != null && c !== false); },
     btn: (label, onclick, disabled = false) => el('button', { onclick, disabled }, label),
     equipmentIcon: () => null, uiIcon: () => null,

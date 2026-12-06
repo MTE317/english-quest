@@ -1,3 +1,4 @@
+import { AFFIX_V2, usesAffixV2, rollAffixV2, affixWorkshopMultiplier, affixV2CommonBasis, affixV2UniqueBasis, affixV2Sample } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=crafted-redesign-1';
@@ -20,8 +21,9 @@ export function enchantCost(data, def, mode = 'full') {
   return rule ? roundEquipmentGold(Number(economy?.run_income) * rule.goldIncomeRatio)
     : Number(economy?.craft_gold ?? 0) * 2;
 }
-export const facilityValueMul = (data, game) => Number(data.enchantGrades.find(row =>
-  Number(row.workshop_rank) === Number(game.facilities?.workshop ?? 1))?.value_mul ?? 0.7);
+export const facilityValueMul = (data, game, generation = activeAffixGeneration(data)) =>
+  affixWorkshopMultiplier(data, game.facilities?.workshop, generation) ?? Number(data.enchantGrades.find(row =>
+    Number(row.workshop_rank) === Number(game.facilities?.workshop ?? 1))?.value_mul ?? 0.7);
 
 function rulesFor(data, slot) {
   const kind = category(slot);
@@ -140,6 +142,13 @@ export function rollUnique(data, def, rng, { preferred = [], mul = 1, preference
 }
 
 export function rollSet(data, def, rarity, rng, options = {}) {
+  const generation = options.generation ?? activeAffixGeneration(data);
+  if (usesAffixV2(data,generation)) return rollAffixV2(data,def,rarity,rng,options);
+  const rolled = rollLegacySet(data,def,rarity,rng,options);
+  return generation ? { ...rolled,generation } : rolled;
+}
+
+function rollLegacySet(data, def, rarity, rng, options) {
   if (!options.forceUnique && !uniqueGear(def)) {
     const [min, max] = rarityRange(data, rarity);
     const affixes = rollCommon(data, def, rarity, between(rng, min, max), rng, options);
@@ -181,11 +190,27 @@ function rerollBasis(data, def, gear, key) {
 }
 
 export function rerollBlockReason(data, def, gear, key) {
-  try { rerollBasis(data, def, gear, key); return ''; }
+  try { gear.effectSchema === AFFIX_V2 ? rerollBasisV2(data,def,gear,key) : rerollBasis(data,def,gear,key); return ''; }
   catch (error) { return error.message; }
 }
 
+function rerollBasisV2(data,def,gear,id) {
+  const row=data.affixV2?.registry.get(id);
+  if (!row?.numeric || !row.supported || !Object.hasOwn(gear.affixes ?? {},id)
+      || Object.hasOwn(def.intrinsicEffects ?? {},id) || (def.excludedCommonIds ?? []).includes(id)) {
+    throw new Error('この効果の数値は再抽選できません。');
+  }
+  const origin=gear.affixOrigins?.[id];
+  if(origin==='unique') {
+    const basis=affixV2UniqueBasis(data,def,id);
+    if(basis)return basis;
+  }
+  if(origin==='common'&&row.common)return affixV2CommonBasis(data,def,row,gear.rarity);
+  throw new Error('この効果の元の抽選表が見つかりません。');
+}
+
 export function rerollValue(data, def, gear, key, rng, mul) {
+  if(gear.effectSchema===AFFIX_V2)return affixV2Sample(rerollBasisV2(data,def,gear,key),rng,mul);
   const basis = rerollBasis(data, def, gear, key);
   if (basis.unique != null) return round(basis.unique * (0.8 + rng() * 0.4) * mul);
   return round((basis.min + (basis.max - basis.min) * rng()) * basis.scale * basis.rarity * mul);

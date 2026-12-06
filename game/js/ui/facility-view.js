@@ -1,3 +1,4 @@
+import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=affix-registry-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=storage-pages-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=renown-only-1';
@@ -259,6 +260,14 @@ export function workshopView(data, g, act, rng, selection) {
     const affinity = describeIntrinsicEffects(data, definition);
     const salvage = inStorage ? bulkDismantleText(bulkDismantleYield(data, [item])) : null;
     const stats = Object.entries(item.affixes ?? {});
+    const owner=g.party.find(m=>Object.values(m.equip??{}).some(gear=>gear?.uid===item.uid));
+    const describeRoll=(key,raw)=>{
+      const effective=item.effectSchema===AFFIX_V2
+        ? derivedAffixV2Value(data,item,definition,owner??g,key,raw):raw;
+      return describeEffect(data,key,effective)+(effective!==raw?`（元の数値 ${raw}）`:'');
+    };
+    const hasNumber=key=>item.effectSchema===AFFIX_V2
+      ? data.affixV2?.registry.get(key)?.numeric===true:numericEffect(key);
     const price = enchantCost(data, definition, 'value');
     const powder = enchantPowderCost(data, 'value');
     const affordable = g.gold >= price && (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) >= powder;
@@ -268,7 +277,7 @@ export function workshopView(data, g, act, rng, selection) {
         icon, el('span', {}, `${definition.name}${item.enh > 0 ? ` +${item.enh}` : ''}`)) : null,
       affinity ? el('p', { class: 'small' }, `固定相性：${affinity}`) : null,
       el('p', { class: 'small' }, `エンチャント ${stats.length}個：${stats.length ? stats.map(([key, value]) =>
-        `${item.affixOrigins?.[key] === 'unique' ? '固有' : '共通'} ${describeEffect(data, key, value)}`).join('、') : 'なし'}`),
+        `${item.affixOrigins?.[key] === 'unique' ? '固有' : item.affixOrigins?.[key] === 'common' ? '共通' : '旧方式'} ${describeRoll(key,value)}`).join('、') : 'なし'}`),
       upgrade ? el('p', { class: 'small muted' }, (() => {
         const stone = upgrade.stone;
         return `+${item.enh + 1}：${upgrade.price} G・成功率${Math.round(upgrade.odds * 100)}% ／ ${stone.name} ${availableStones(g, stone)}/${stone.count}個分（石${g.storage.materials[stone.id] ?? 0}個・欠片${g.storage.materials[stoneFragmentId(STONE_STAGES.findIndex(row => row.id === stone.id) + 1)] ?? 0}個、欠片3個＝石1個）`;
@@ -280,12 +289,12 @@ export function workshopView(data, g, act, rng, selection) {
           act((game) => dismantle(data, game, currentGear(game, item.uid)));
       }) : el('p', { class: 'small muted' }, '装備中のアイテムは分解できません。分解する場合は装備を外してください。'),
       enchantForm(item, definition),
-      stats.some(([key]) => numericEffect(key)) ? panel('② 数値だけ再抽選',
+      stats.some(([key]) => hasNumber(key)) ? panel('② 数値だけ再抽選',
         el('p', { class: 'small muted' }, `選んだ効果の種類は変わりません。${price} G・粉${powder}個。数値が下がることもあります。`),
-        stats.filter(([key]) => numericEffect(key)).map(([key, value]) => {
+        stats.filter(([key]) => hasNumber(key)).map(([key, value]) => {
           const reason = rerollBlockReason(data, definition, item, key);
           return el('div', {},
-            btn(`${describeEffect(data, key, value)} の数値を引き直す`,
+            btn(`${describeRoll(key,value)} の数値を引き直す`,
               () => act(game => reroll(data, game, currentGear(game, item.uid), key, rng())), !affordable || Boolean(reason)),
             reason ? el('p', { class: 'small muted' }, reason) : null);
         })) : null,
@@ -293,6 +302,9 @@ export function workshopView(data, g, act, rng, selection) {
   }
 
   function enchantForm(item, def) {
+    const modern=usesAffixV2(data);
+    if(modern&&(item.rarity==='unique'||item.crafted||def.unique||def.recipeId)&&!def.uniquePool)
+      return panel('① 全再付与',el('p',{class:'small muted'},'この装備の固有候補は準備中です。既存効果は保持されます。'));
     const mats = [...data.materials.values()].filter((m) =>
       g.storage.materials[m.id] > 0 && enchantFamilies(data, def, m).length);
     const materialSelect = el('select', { class: 'select' },
@@ -303,10 +315,16 @@ export function workshopView(data, g, act, rng, selection) {
     const showPreview = () => {
       const material = data.materials.get(materialSelect.value);
       const preferred = material ? enchantFamilies(data, def, material) : [];
+      const guide=modern?affixV2Material(data,def,material):null;
+      const probabilities=modern&&!def.uniquePool&&!item.crafted?commonAffixV2Preview(data,def,material):[];
+      const relevant=probabilities.filter(row=>!material||row.preferred).sort((a,b)=>b.probability-a.probability).slice(0,5);
+      const direction=guide?.priority?'最初の有効枠だけ65%で優先。残りは通常抽選'
+        : `抽選重み${guide?.weight??essenceWeight(data, def, material)}倍・確定ではありません`;
       render(preview,
-        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。工房ランク${g.facilities.workshop ?? 1}（数値倍率${facilityValueMul(data, g)}倍）。現在の効果はすべて消え、個数も引き直します。`,
+        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。工房ランク${g.facilities.workshop ?? 1}（数値倍率${facilityValueMul(data, g)}倍）。${modern?'固定相性を除いた抽選効果':'現在の効果'}は消え、個数も引き直します。`,
         material ? el('span', {}, ` ${material.name}で出やすい効果：${preferred.slice(0, 5)
-          .map((id) => effectLabel(data, id)).join('、')}${preferred.length > 5 ? ` ほか${preferred.length - 5}種` : ''}（抽選重み${essenceWeight(data, def, material)}倍・確定ではありません）`) : null);
+          .map((id) => effectLabel(data, id)).join('、')}${preferred.length > 5 ? ` ほか${preferred.length - 5}種` : ''}（${direction}）`) : null,
+        relevant.length ? el('span', {}, ` 共通効果が1枠以上ある場合の初回：${relevant.map(row=>`${effectLabel(data,row.id)} ${(row.probability*100).toFixed(1)}%`).join('、')}`) : null);
     };
     materialSelect.addEventListener('change', showPreview);
     showPreview();

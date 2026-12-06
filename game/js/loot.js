@@ -1,4 +1,3 @@
-import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
@@ -132,30 +131,30 @@ export function rollAffixes(data, slot, n, star, rarityIndex, rng) {
 }
 
 /** 落ちた通常装備を1つ作る（地域の★と装備種別で選ぶ）。 */
-export function rollGearDrop(data, game, dungeonId, floor, rng, { commonOnly = false, strong = false, pool = null } = {}) {
+export function rollGearDrop(data, game, dungeonId, floor, rng, { commonOnly = false, strong = false, pool = null, affixGeneration = game.affixRulesGeneration ?? 0 } = {}) {
   const dg = data.dungeons.get(dungeonId);
   const def = pickGearDefinition(data, pool ?? gearDropPool(data, dg.rank), gearDropProfile(dungeonId), rng, game.equipmentRulesGeneration ?? 0);
   if (!def) return null;
   const rar = commonOnly ? { id: 'common' } : rollRarity(data, rng, strong);
-  const rolled = rollSet(data, def, rar.id, rng);
-  return makeGear(game, def.id, { rarity: rar.id, affixes: rolled.affixes, affixOrigins: rolled.origins, affixGeneration: activeAffixGeneration(data) || undefined });
+  const rolled = rollSet(data, def, rar.id, rng, {generation:affixGeneration});
+  return makeGear(game, def.id, { rarity: rar.id, affixes: rolled.affixes, affixOrigins: rolled.origins, affixGeneration:rolled.generation,effectSchema:rolled.effectSchema,affixContext:rolled.context });
 }
 
-function rollUniqueGear(data,game,def,chance,rng) {
+function rollUniqueGear(data,game,def,chance,rng, generation) {
   if (!def?.unique || rng() >= chance) return null;
-  const rolled = rollSet(data,def,'unique',rng);
-  return makeGear(game,def.id,{rarity:'unique',affixes:rolled.affixes,affixOrigins:rolled.origins,affixGeneration:activeAffixGeneration(data)||undefined});
+  const rolled = rollSet(data,def,'unique',rng,{generation});
+  return makeGear(game,def.id,{rarity:'unique',affixes:rolled.affixes,affixOrigins:rolled.origins,affixGeneration:rolled.generation,effectSchema:rolled.effectSchema,affixContext:rolled.context});
 }
 
 /** ボスの固有装備（uniques.csv の drop_rate） */
-export function rollUniqueDrop(data, game, monsterId, rng) {
+export function rollUniqueDrop(data, game, monsterId, rng, generation=game.affixRulesGeneration??0) {
   const u = [...data.equipment.values()].find((e) => e.unique && e.source === monsterId);
-  return rollUniqueGear(data,game,u,u?.dropRate,rng);
+  return rollUniqueGear(data,game,u,u?.dropRate,rng,generation);
 }
 
-function rollStrongEnemyGear(data,game,enemy,rng) {
+function rollStrongEnemyGear(data,game,enemy,rng,generation) {
   const profile = activeRewardProfile(enemy);
-  if (profile?.role !== 'boss') return [rollUniqueDrop(data,game,enemy.monsterId,rng)].filter(Boolean);
+  if (profile?.role !== 'boss') return [rollUniqueDrop(data,game,enemy.monsterId,rng,generation)].filter(Boolean);
   const sourceIds = new Set([enemy.monsterId,profile.legacyUniqueSource].filter(Boolean));
   const gearById = new Map();
   for (const source of sourceIds) {
@@ -167,7 +166,7 @@ function rollStrongEnemyGear(data,game,enemy,rng) {
     // 同じ品の旧枠は置き換え、異なる既存ユニークは引き続き旧確率で落とす。
     gearById.set(profile.unique.id,{def,chance:profile.unique.chance});
   }
-  return [...gearById.values()].map(({def,chance})=>rollUniqueGear(data,game,def,chance,rng)).filter(Boolean);
+  return [...gearById.values()].map(({def,chance})=>rollUniqueGear(data,game,def,chance,rng,generation)).filter(Boolean);
 }
 
 /** その戦場の1戦あたりの平均の敵数（装備の平均ドロップ数を、敵1体ごとの確率に直すため） */
@@ -185,7 +184,7 @@ export function averageEnemiesPerBattle(data, dungeonId, floor, route = null) {
  * 1回の戦闘に勝ったときの報酬
  * @returns { gold, materials: [{id,count}], gear: [gear] }
  */
-export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dropBonus = 0, route = null } = {}) {
+export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dropBonus = 0, route = null, affixGeneration = game.affixRulesGeneration ?? 0 } = {}) {
   let gold = 0;
   const mats = {};
   const gear = [];
@@ -206,13 +205,13 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     const count = gearDropCount(enemy, rng);
     const strong = isStrongGearEnemy(enemy);
     for (let n = 0; n < count; n++) {
-      const item = rollGearDrop(data, game, dungeonId, floor, rng, { strong, pool });
+      const item = rollGearDrop(data, game, dungeonId, floor, rng, { strong, pool, affixGeneration });
       if (!item) throw new Error('装備ドロップ候補がありません。');
       gear.push(item);
     }
   }
   for (const enemy of enemies.filter((e) => e.boss || e.bounty)) {
-    gear.push(...rollStrongEnemyGear(data,game,enemy,rng));
+    gear.push(...rollStrongEnemyGear(data,game,enemy,rng,affixGeneration));
   }
   return { gold, materials: Object.entries(mats).map(([id, count]) => ({ id, count })), gear: gear.filter(Boolean) };
 }

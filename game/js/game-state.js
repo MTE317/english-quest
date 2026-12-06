@@ -1,3 +1,4 @@
+import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { DEX_COMBAT } from './combat-rulebook.js?v=dex-foundation-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { ensureWorldJourney } from './world-journey.js?v=map2-completion-1';
@@ -185,6 +186,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   // 戦闘中の能力値は毎回 game.party から算出されるため、行動順や進行の記録は変えない。
   if (run?.snapshot && run.snapshot !== game) normalizeGame(data, run.snapshot, null, { expandParty: false, worldMigration: false });
   if (!run && worldMigration) {
+    if (usesAffixV2(data)) game.affixRulesGeneration=AFFIX_V2;
     // Both a fresh town and a returned party use the town boundary. A snapshot
     // or any active expedition keeps its original member/attack generation.
     if (data.combatRulebook?.activeGeneration === DEX_COMBAT) {

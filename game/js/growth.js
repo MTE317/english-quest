@@ -346,8 +346,8 @@ export function memberMods(data, member) {
     common.mp_regen -= Math.min(treeRate, passiveRate);
   }
   add(out, common);
-  out.regen = (out.regen ?? 0) + affixSum(member, 'REGEN') / 100;
-  if (affixSum(member, 'ENDURE') > 0) out.endure = 1;
+  out.regen = (out.regen ?? 0) + affixSum(member, 'REGEN', data, {includeFixed:false}) / 100;
+  if (affixSum(member, 'ENDURE', data, {includeFixed:false}) > 0) out.endure = 1;
   // マスター状態は実績用。装着枠の外から常時能力を加算しない。
   return out;
 }
