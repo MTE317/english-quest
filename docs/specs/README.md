@@ -7,7 +7,8 @@
 ## 実装・配信・設計の区分
 
 - **mainで有効**：[#306](https://github.com/MTE317/english-quest/pull/306) でDEX、個別武器・盾、付与・再付与、新レシピを同時に有効化。[統合仕様とセーブ互換](integrated-rules-release.md)を参照。
-- **未確認**：公開サイトへの配信反映、iPhone Safari実機、実プレイでの操作・音声込みの所要時間。[検証チェックリスト](OPEN-ISSUES.md)を参照。
+- **配信済み**：[#306のGitHub Pages配信](https://github.com/MTE317/english-quest/actions/runs/47632684416) と[公開版](https://mte317.github.io/english-quest/game/)の有効設定を確認済み。
+- **未確認**：iPhone Safari実機、実プレイでの操作・音声込みの所要時間。[検証チェックリスト](OPEN-ISSUES.md)を参照。
 - **設計のみ**：[#301](https://github.com/MTE317/english-quest/pull/301) の防具・マント・装飾品506件は再設計案で、現行データに未適用。旧仕様は、履歴またはセーブ互換としてのみ参照する。
 
 ## 現行ルールの早見表

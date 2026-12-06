@@ -4,7 +4,7 @@
 
 ## 現在位置
 
-- **現在：R9の #306 は `0aa28ae` でmainに反映済み**。持ち方1・付与2・DEX1を同時に有効化。[マージ後CI通過](https://github.com/MTE317/english-quest/actions/runs/47632684798)。Chromium 320/390pxで旧セーブ・戦闘再開・制作を再確認。公開サイトへの配信反映とiPhone Safari実機は未確認。
+- **現在：R9の #306 は `0aa28ae` でmainに反映済み**。持ち方1・付与2・DEX1を同時に有効化。[マージ後CI通過](https://github.com/MTE317/english-quest/actions/runs/47632684798)。Chromium 320/390pxで旧セーブ・戦闘再開・制作を再確認。[#306のGitHub Pages配信](https://github.com/MTE317/english-quest/actions/runs/47632684416) と公開版の有効設定を確認済み。iPhone Safari実機は未確認。
 - 以下の各段階にある「未切替」「候補」は当時の状態。現行範囲は[仕様索引](specs/README.md)、検証の残件は[未解決事項](specs/OPEN-ISSUES.md)を参照。
 - **R0・R1完了**。[#290](https://github.com/MTE317/english-quest/pull/290) と [#292](https://github.com/MTE317/english-quest/pull/292) はmain反映済み。[CI修復の検証](../game/verification/roadmap-ci/README.md)／[装備経済の検証](../game/verification/economy-r1/README.md)。
 - **R2完了**。[#293](https://github.com/MTE317/english-quest/pull/293) はmain反映済み、[CI成功](https://github.com/MTE317/english-quest/actions/runs/47621888813)。道具屋・工房の48件表示、町取引の保存失敗、1千/5千/1万点を[検証済み](../game/verification/inventory-r2/README.md)。#291の製作可能フィルターを維持。
