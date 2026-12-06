@@ -1,0 +1,99 @@
+{
+  "status": "design_only_not_runtime",
+  "seed": 20261206,
+  "sourceCommit": "90e45b6dc8ccb10f8780cc1740f74a9123dc6dde",
+  "tables": {
+    "weapon": [
+      0.4,
+      0.33,
+      0.12,
+      0.05,
+      0.1
+    ],
+    "armor": [
+      0.33,
+      0.4,
+      0.12,
+      0.05,
+      0.1
+    ],
+    "other": [
+      0.3,
+      0.3,
+      0.18,
+      0.07,
+      0.15
+    ]
+  },
+  "tableOrder": [
+    "weapon",
+    "armor",
+    "shield",
+    "cloak",
+    "accessory"
+  ],
+  "weaponCategories": "uniform_16",
+  "mixedHands": {
+    "1": 0.7,
+    "2": 0.3
+  },
+  "shieldCategories": "uniform_3",
+  "dropRef": "../loot-economy-20261206/proposal.json#drop",
+  "genericCraftingEnabled": false,
+  "categoryCommonTraits": "disabled except base power, spell scaling, speed and base elements; WORK3 retained traits measured separately",
+  "uniquePoolCount": 4,
+  "uniqueDraw": [
+    2,
+    4
+  ],
+  "commonDraw": [
+    0,
+    2
+  ],
+  "numericJitter": [
+    0.8,
+    1.2
+  ],
+  "fixedNeverReroll": true,
+  "rawCeilings": {
+    "CRT": 8,
+    "CRIT_DMG": 16,
+    "EVA": 5,
+    "EXTRA_HIT": 8,
+    "DEF_PIERCE": 12,
+    "RES_PIERCE": 12,
+    "TYPE_BONUS": 20,
+    "WEAK_DMG": 12,
+    "VS_STATUS": 18,
+    "VS_DEBUFFED": 14,
+    "DOT_POWER": 14,
+    "ELEM_DMG": 14,
+    "ELEM_RES": 20,
+    "LIFESTEAL": 4,
+    "MP_SAVE": 9,
+    "MP_ON_HIT": 2,
+    "HEAL_POWER": 12,
+    "PARTY_BUFF_POWER": 9,
+    "COUNTER": 7,
+    "EVA_COUNTER": 7,
+    "PHYS_CUT": 5,
+    "MAGIC_CUT": 5,
+    "STATUS_ON_HIT": 12,
+    "STATUS_RATE": 12,
+    "STATUS_RES": 15,
+    "FIRST_HIT": 18,
+    "FIRST_SPD": 15,
+    "OVERHEAL_SHIELD": 15,
+    "EXP": 8,
+    "DROP": 6,
+    "REGEN": 3,
+    "NORMAL_ALL": 20,
+    "BOUNTY_CHANCE": 1,
+    "ENDURE": 1
+  },
+  "fixedExcludedFromAllPools": true,
+  "mergeIdsOnLoad": false,
+  "saleDismantle": "defer WORK5",
+  "essenceConversions": "read current material-ID map; defer WORK6 changes",
+  "noShopNoSetNoDerivation": true
+}

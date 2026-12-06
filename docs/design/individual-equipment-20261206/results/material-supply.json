@@ -1,0 +1,7936 @@
+{
+  "slime_mat": [
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "slime",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "slime",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "slime",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "slime_rare": [
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "slime",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "slime",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "slime",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "nut_squirrel_mat": [
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "nut_squirrel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "nut_squirrel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "nut_squirrel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "nut_squirrel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_almiraj",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_almiraj",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_burrower",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_mossstag",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_greymane",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_ridgecat",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_ironboar",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_bounty_grimgar",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "nut_squirrel_rare": [
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "nut_squirrel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "nut_squirrel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "nut_squirrel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "nut_squirrel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_burrower",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_mossstag",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_greymane",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_ridgecat",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_ironboar",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map1_carabus_mat": [
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_carabus",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_carabus",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_carabus",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "enhancement_stone_1": [
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_carabus",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_carabus",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_carabus",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_almiraj",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_almiraj",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_old_road",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_aper",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_aper",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_oberon",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_oberon",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_bounty_morvan",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_white_quarry",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_bounty_gald",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_bounty_gald",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map1_lepus_mat": [
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_lepus",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_lepus",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_lepus",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_lepus",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_lepus",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_lepus",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "pollen_bug_mat": [
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "spring",
+      "monster": "pollen_bug",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "pollen_bug_rare": [
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "spring",
+      "monster": "pollen_bug",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "snow_hare_mat": [
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "winter",
+      "monster": "snow_hare",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "winter",
+      "monster": "snow_hare",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "enchant_powder": [
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_almiraj",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_almiraj",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_phalena",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_florula",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_oberon",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_oberon",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_malgin",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_bounty_grimgar",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_bounty_morvan",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_white_quarry",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_bounty_gald",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_bounty_gald",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_mirage_wraith",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_bounty_naglas",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "owl_sage",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "owl_sage",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "owl_sage",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "map2_bounty_aerok",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_wave_shore",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_barl",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_barl",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_glint_lira",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_caelum",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_caelum",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_bounty_delgis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_bounty_delgis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_selun",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_wisp",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_bounty_morla",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_bounty_ashkarn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_ashkarn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_bounty_obsidurn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_obsidurn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_zeon",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_stellar",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_stellar",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_spring_lumi",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_trench_reference_mola",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map3_trench_reference_mola",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_sky_solfer",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_bounty_kaized",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_trans_voltis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_trans_voltis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_trans_voltis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_gearwulf",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_gearwulf",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_voldrant",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_bounty_voldrant",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_seal_shivra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_seal_shivra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_asmod",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_bounty_asmod",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_lab_frith",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_core_vohld",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_null_lyssa",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_bounty_nullox",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "cave_rat_mat": [
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_rat",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_old_road",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_rat",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_rat",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_rat",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "cave_rat_rare": [
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_rat",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_old_road",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_rat",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_rat",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_rat",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "cave_bat_mat": [
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_bat",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "cave_bat_rare": [
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_bat",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m01_001_mat": [
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_001",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_001",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m01_001_rare": [
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_001",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_001",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "goblin_boss_mat": [
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_well_keeper",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "goblin_boss_rare": [
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_well_keeper",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "poison_cap_mat": [
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "poison_cap",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "poison_cap",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "poison_cap_rare": [
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "poison_cap",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "poison_cap",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "prank_pixie_mat": [
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "prank_pixie",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "prank_pixie",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_oberon",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_oberon",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "prank_pixie_rare": [
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "prank_pixie",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "prank_pixie",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map1_phalena_mat": [
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_phalena",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "glowmoss_sprite_mat": [
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "summer",
+      "monster": "glowmoss_sprite",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "summer",
+      "monster": "glowmoss_sprite",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "glowmoss_sprite_rare": [
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "summer",
+      "monster": "glowmoss_sprite",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "summer",
+      "monster": "glowmoss_sprite",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "mushroom_soldier_mat": [
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "autumn",
+      "monster": "mushroom_soldier",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "autumn",
+      "monster": "mushroom_soldier",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "autumn",
+      "monster": "mushroom_soldier",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "autumn",
+      "monster": "mushroom_soldier",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "wolf_pup_mat": [
+    {
+      "dungeon": "map1_old_road",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "wolf_pup",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "wolf_pup",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "wolf_pup_rare": [
+    {
+      "dungeon": "map1_old_road",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "wolf_pup",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "wolf_pup",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "goblin_mat": [
+    {
+      "dungeon": "map1_old_road",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "goblin",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "goblin",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_white_quarry",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "goblin",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "goblin_rare": [
+    {
+      "dungeon": "map1_old_road",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "goblin",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "goblin",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_white_quarry",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "goblin",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m01_002_mat": [
+    {
+      "dungeon": "map1_old_road",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_002",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_002",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_white_quarry",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "m01_002",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m01_002_rare": [
+    {
+      "dungeon": "map1_old_road",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_002",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_002",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_white_quarry",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "m01_002",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m01_006_mat": [
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_006",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m01_006_rare": [
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_006",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map1_rascal_mat": [
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_rascal",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_rascal",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map1_malgin_mat": [
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_malgin",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "marsh_frog_mat": [
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_frog",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "marsh_frog",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "marsh_frog_rare": [
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_frog",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "marsh_frog",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "wisp_dragonfly_mat": [
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_wisp",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_needlewing",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_weaver",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_hornbeetle",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_rockscorpion",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "wisp_dragonfly",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_misty_marsh",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "wisp_dragonfly",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "wisp_dragonfly_rare": [
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_wisp",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_needlewing",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_weaver",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_hornbeetle",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_rockscorpion",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "wisp_dragonfly",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_misty_marsh",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "wisp_dragonfly",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m02_006_mat": [
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_hawk",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "enhancement_stone_2": [
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_bounty_grimgar",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_aquaguard",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_bounty_naglas",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "map2_bounty_aerok",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "rock_troll",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_wave_shore",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_barl",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_barl",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_caelum",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_caelum",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_bounty_delgis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_bounty_delgis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_silex",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_bounty_ashkarn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_ashkarn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map1_nycter_mat": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_nycter",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_nycter",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "iron_worm_mat": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "iron_worm",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "iron_worm",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "iron_worm",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "iron_worm_rare": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "iron_worm",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "iron_worm",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "iron_worm",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "mine_spider_mat": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_weaver",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_weaver",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "mine_spider_rare": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_weaver",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_weaver",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m04_004_mat": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_wraith",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "cursed_idol_mat": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "cursed_idol",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "cursed_idol",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "cursed_idol_rare": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "cursed_idol",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "cursed_idol",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m04_007_mat": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "m04_007",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_knight",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_knight",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "silent_corridor_boss_mat": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_lord",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map1_thorn_crown_shard": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_lord",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "silent_corridor_boss_rare": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_lord",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "mud_slime_mat": [
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "mud_slime",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_misty_marsh",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "mud_slime",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "mud_slime_rare": [
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "mud_slime",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_misty_marsh",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "mud_slime",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "stone_statue_mat": [
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "stone_statue",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_white_quarry",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "stone_statue",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "stone_statue",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "stone_statue",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_white_quarry",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_bounty_gald",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_bounty_gald",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "stone_statue_rare": [
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "stone_statue",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_white_quarry",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "stone_statue",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "stone_statue",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "stone_statue",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "paper_golem_mat": [
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "paper_golem",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "paper_golem",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "paper_golem",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "paper_golem_rare": [
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "paper_golem",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "paper_golem",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "paper_golem",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "skeleton_mat": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "skeleton",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "skeleton",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_bounty_morvan",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "skeleton_rare": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "skeleton",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "skeleton",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "poison_spider_mat": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "poison_spider",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_misty_marsh",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "poison_spider",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "poison_spider_rare": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "poison_spider",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_misty_marsh",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "poison_spider",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "bog_zombie_mat": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "bog_zombie",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "bog_zombie_rare": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "bog_zombie",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "wandering_armor_mat": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "spring",
+      "monster": "wandering_armor",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "wandering_armor_rare": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "spring",
+      "monster": "wandering_armor",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "fire_lizard_mat": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "summer",
+      "monster": "fire_lizard",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "fire_lizard_rare": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "summer",
+      "monster": "fire_lizard",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "dark_crow_mat": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "autumn",
+      "monster": "dark_crow",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "dark_crow_rare": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "autumn",
+      "monster": "dark_crow",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "ice_ghost_mat": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "winter",
+      "monster": "ice_ghost",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "ice_ghost_rare": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "winter",
+      "monster": "ice_ghost",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map2_nox_candle_wick": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_catacombs_nox",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m02_001_mat": [
+    {
+      "dungeon": "map2_misty_marsh",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "m02_001",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_misty_marsh",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "m02_001",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "fort_bandit_mat": [
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "fort_bandit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "fort_bandit_rare": [
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "fort_bandit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "stone_giant_mat": [
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_pass_grondel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "stone_giant_rare": [
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_pass_grondel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "living_tome_mat": [
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "living_tome",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "living_tome_rare": [
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "living_tome",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "rogue_mage_mat": [
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "rogue_mage",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "rogue_mage_rare": [
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "rogue_mage",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "wind_spirit_mat": [
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "wind_spirit_rare": [
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m03_001_mat": [
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "m03_001",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m03_006_mat": [
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "exp_moonlit_lake_2",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "exp_moonlit_lake_2",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "m03_006",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m03_002_mat": [
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "m03_002",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "m03_002",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map2_reservoir_varnaga_mat": [
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_varnaga",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_varnaga",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_varnaga",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_varnaga",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_bounty_naglas",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map2_reservoir_aquaguard_mat": [
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_aquaguard",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map2_reservoir_mirage_wraith_mat": [
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_mirage_wraith",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "canyon_wolf_mat": [
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "canyon_wolf",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "canyon_wolf",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "canyon_wolf_rare": [
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "canyon_wolf",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "canyon_wolf",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "harpy_mat": [
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "harpy",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_wave_shore",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "harpy",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "harpy",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "harpy_rare": [
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "harpy",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_wave_shore",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "harpy",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "harpy",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "owl_sage_mat": [
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "owl_sage",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "owl_sage",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "owl_sage",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "map2_bounty_aerok",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_caelum",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_caelum",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "storm_eagle_mat": [
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "map2_trail_valstorm",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "storm_eagle_rare": [
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "map2_trail_valstorm",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "rock_troll_mat": [
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "rock_troll",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "kamaitachi_mat": [
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "spring",
+      "monster": "kamaitachi",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "spring",
+      "monster": "kamaitachi",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "thunderbird_mat": [
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "summer",
+      "monster": "thunderbird",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map2_sylvan_heartwood": [
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "map2_gate_sylvan",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_coral_momu_mat": [
+    {
+      "dungeon": "map3_wave_shore",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_coral_momu",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_coral_shoals",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_coral_momu",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_wave_shore",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_coral_momu",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_coral_shoals",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_coral_momu",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_shore_kail_mat": [
+    {
+      "dungeon": "map3_wave_shore",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_shore_kail",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_coral_shoals",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_shore_kail",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_shore_kail",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_shore_kail",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_wave_shore",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_barl",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_barl",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_coral_cerula_mat": [
+    {
+      "dungeon": "map3_coral_shoals",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_coral_cerula",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_coral_cerula",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_coral_shoals",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_coral_cerula",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_coral_cerula",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_coral_shelka_core": [
+    {
+      "dungeon": "map3_coral_shoals",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_coral_shelka",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_glint_lira_mat": [
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_glint_lira",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_tide_nera_mat": [
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_tide_nera",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_rime_syl_mat": [
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_rime_syl",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_rime_syl",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_pearl_klav_mat": [
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_pearl_klav",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_pearl_klav",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_pearl_niad_mat": [
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_pearl_niad",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_pearl_niad",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_pearl_lamella_mat": [
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_pearl_lamella",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_pearl_lamella",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_drowned_ossia_mat": [
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_ossia",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_drowned_velis_mat": [
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_velis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_velis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_drowned_neval_mat": [
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_neval",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_drowned_neval_rare": [
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_neval",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "m03_006_rare": [
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "m03_006",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_drowned_krall_mat": [
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_krall",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_krall",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_drowned_serag_mat": [
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_serag",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_serag",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_city_neris_core": [
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_city_neris",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_moon_wisp_mat": [
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_bounty_delgis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_bounty_delgis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_wisp",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_moon_aurea_mat": [
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_aurea",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_moon_aurea_rare": [
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_aurea",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_moon_zephyr_mat": [
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_zephyr",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_zephyr",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_moon_selun_mat": [
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_selun",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_moon_nimbis_mat": [
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_nimbis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_moon_nimbis_rare": [
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_nimbis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_altar_selene_core": [
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_altar_selene",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_palace_glacien_mat": [
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_glacien",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_palace_glacien_rare": [
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_glacien",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_palace_silex_mat": [
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_silex",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_palace_pyra_mat": [
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_pyra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_palace_pyra_rare": [
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_pyra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_palace_brass_mat": [
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_brass",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_palace_brass_rare": [
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_brass",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_palace_vespa_mat": [
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_vespa",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_vespa",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_palace_neptos_core": [
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_neptos",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_trench_meruk_mat": [
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_trench_meruk",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_trench_meruk",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_bounty_morla",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_trench_moray_mat": [
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_trench_moray",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_trench_moray",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_trench_nevra_mat": [
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_trench_nevra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "enhancement_stone_3": [
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_bounty_morla",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_bounty_obsidurn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_obsidurn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_stellar",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_stellar",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_kryot",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_throm",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_den_ohrun",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_bounty_kaized",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_gearwulf",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_gearwulf",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_foundry_castor",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_auto_plating",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_voldrant",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_bounty_voldrant",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_asmod",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_bounty_asmod",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_core_naxel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_ash_drake_mat": [
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_drake",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_bounty_ashkarn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_ashkarn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_ash_hound_mat": [
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_hound",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_hound",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_ash_mont_mat": [
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_mont",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_mont",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_ash_ignis_mat": [
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_ignis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ash_ignis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_ignis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ash_ignis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_obsid_sord_mat": [
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_obsid_sord",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_bounty_obsidurn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_obsidurn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_obsid_sord_rare": [
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_obsid_sord",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_obsid_quarn_mat": [
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_obsid_quarn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_obsid_quarn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_obsid_quarn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_obsid_quarn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_flame_flit_mat": [
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_flame_flit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_flame_flit",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_flame_kardra_mat": [
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_flame_kardra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_flame_ignel_mat": [
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_flame_ignel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_flame_ignel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_cloud_nival_mat": [
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_nival",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_cloud_lumiel_mat": [
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_lumiel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_lumiel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_lumiel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_lumiel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_stellar",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_stellar",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_cloud_safir_mat": [
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_safir",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_safir",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_cloud_zeon_mat": [
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_zeon",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_melt_kryot_mat": [
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_kryot",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_melt_volk_mat": [
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_volk",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_volk",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_volk",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_volk",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_melt_shara_mat": [
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_shara",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_shara",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_shara",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_shara",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_ridge_volten_mat": [
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_volten",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_volten",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_ridge_ravok_mat": [
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_ravok",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_ravok",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_ridge_olarn_mat": [
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_olarn",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_ridge_throm_mat": [
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_throm",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_ridge_zaig_core": [
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_zaig",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_spring_lumi_mat": [
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_spring_lumi",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map3_trench_reference_mola_mat": [
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_trench_reference_mola",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map3_trench_reference_mola",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_spring_aster_core": [
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_spring_aster",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_sky_aurion_mat": [
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_sky_aurion",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_sky_aurion",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_sky_draen_mat": [
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_sky_draen",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_sky_draen",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_sky_solfer_mat": [
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_sky_solfer",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_canopy_caeloth_core": [
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_canopy_caeloth",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_den_rhodra_mat": [
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_den_rhodra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_den_rhodra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_bounty_kaized",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_den_ohrun_mat": [
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_den_ohrun",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_den_rugath_mat": [
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_den_rugath",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_den_ryuzan_core": [
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_den_ryuzan",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_trans_orx_mat": [
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_trans_orx",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_trans_orx",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_gearwulf",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_gearwulf",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_trans_mill_mat": [
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_trans_mill",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_trans_voltis_mat": [
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_trans_voltis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_trans_voltis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_trans_voltis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_foundry_vulk_mat": [
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_foundry_vulk",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_foundry_vulk",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_foundry_riol_mat": [
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_foundry_riol",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_foundry_castor_mat": [
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_foundry_castor",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_foundry_bastion_core": [
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_foundry_bastion",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_auto_trixel_mat": [
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_auto_trixel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_auto_plating_mat": [
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_auto_plating",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_auto_veklon_mat": [
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_auto_veklon",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_auto_veklon",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_voldrant",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_bounty_voldrant",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_seal_velgra_mat": [
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_seal_velgra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_seal_velgra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_asmod",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_bounty_asmod",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_seal_shivra_mat": [
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_seal_shivra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_seal_shivra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_seal_malvora_mat": [
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_seal_malvora",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_seal_malvora",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_alloy_bruk_mat": [
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_alloy_bruk",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_alloy_bruk",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_alloy_jargo_mat": [
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_alloy_jargo",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_alloy_jargo",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_alloy_jargo",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_alloy_jargo",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_tower_taldor_mat": [
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_tower_taldor",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_tower_taldor",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_tower_volkrax_mat": [
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_tower_volkrax",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_tower_volkrax_rare": [
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_tower_volkrax",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_tower_arkon_core": [
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_tower_arkon",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_lab_frith_mat": [
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_lab_frith",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_lab_noedra_mat": [
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_lab_noedra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_lab_noedra",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_lab_zemorg_mat": [
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_lab_zemorg",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_core_naxel_mat": [
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_core_naxel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_core_vohld_mat": [
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_core_vohld",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_core_zenith_mat": [
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_core_zenith",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_core_zenith",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_core_lumegis_core": [
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_core_lumegis",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_null_rheza_mat": [
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_null_rheza",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_null_eyris_mat": [
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_null_eyris",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_null_eyris",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_bounty_nullox",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map4_future_berio_mat": [
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map4_future_berio",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map4_future_berio",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_null_lyssa_mat": [
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_null_lyssa",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_null_zenrak_mat": [
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_null_zenrak",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "enhancement_stone_4": [
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_null_zenrak",
+      "conversionFrom": null,
+      "conversionCount": 1
+    },
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_bounty_nullox",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "map5_null_azravel_core": [
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_null_azravel",
+      "conversionFrom": null,
+      "conversionCount": 1
+    }
+  ],
+  "essence_life_1": [
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "slime",
+      "conversionFrom": "slime_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "slime",
+      "conversionFrom": "slime_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "slime",
+      "conversionFrom": "slime_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "poison_cap",
+      "conversionFrom": "poison_cap_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "poison_cap",
+      "conversionFrom": "poison_cap_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_frog",
+      "conversionFrom": "marsh_frog_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "marsh_frog",
+      "conversionFrom": "marsh_frog_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_wave_shore",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_shore_kail",
+      "conversionFrom": "map3_shore_kail_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_coral_shoals",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_shore_kail",
+      "conversionFrom": "map3_shore_kail_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_shore_kail",
+      "conversionFrom": "map3_shore_kail_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_shore_kail",
+      "conversionFrom": "map3_shore_kail_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_wave_shore",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_barl",
+      "conversionFrom": "map3_shore_kail_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_barl",
+      "conversionFrom": "map3_shore_kail_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_wave_shore",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_coral_momu",
+      "conversionFrom": "map3_coral_momu_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_coral_shoals",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_coral_momu",
+      "conversionFrom": "map3_coral_momu_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_wave_shore",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_coral_momu",
+      "conversionFrom": "map3_coral_momu_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_coral_shoals",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_coral_momu",
+      "conversionFrom": "map3_coral_momu_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_pearl_lamella",
+      "conversionFrom": "map3_pearl_lamella_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_pearl_lamella",
+      "conversionFrom": "map3_pearl_lamella_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_beast_dragon_1": [
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_rat",
+      "conversionFrom": "cave_rat_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_old_road",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_rat",
+      "conversionFrom": "cave_rat_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_rat",
+      "conversionFrom": "cave_rat_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_rat",
+      "conversionFrom": "cave_rat_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "canyon_wolf",
+      "conversionFrom": "canyon_wolf_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "canyon_wolf",
+      "conversionFrom": "canyon_wolf_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_old_road",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "wolf_pup",
+      "conversionFrom": "wolf_pup_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "wolf_pup",
+      "conversionFrom": "wolf_pup_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "nut_squirrel",
+      "conversionFrom": "nut_squirrel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "nut_squirrel",
+      "conversionFrom": "nut_squirrel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "nut_squirrel",
+      "conversionFrom": "nut_squirrel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "nut_squirrel",
+      "conversionFrom": "nut_squirrel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_almiraj",
+      "conversionFrom": "nut_squirrel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_almiraj",
+      "conversionFrom": "nut_squirrel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_burrower",
+      "conversionFrom": "nut_squirrel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_mossstag",
+      "conversionFrom": "nut_squirrel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_greymane",
+      "conversionFrom": "nut_squirrel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_ridgecat",
+      "conversionFrom": "nut_squirrel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_ironboar",
+      "conversionFrom": "nut_squirrel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_bounty_grimgar",
+      "conversionFrom": "nut_squirrel_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_humanoid_demon_1": [
+    {
+      "dungeon": "map1_old_road",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "goblin",
+      "conversionFrom": "goblin_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "goblin",
+      "conversionFrom": "goblin_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_white_quarry",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "goblin",
+      "conversionFrom": "goblin_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "fort_bandit",
+      "conversionFrom": "fort_bandit_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "living_tome",
+      "conversionFrom": "living_tome_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "rogue_mage",
+      "conversionFrom": "rogue_mage_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_old_road",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_002",
+      "conversionFrom": "m01_002_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_002",
+      "conversionFrom": "m01_002_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_white_quarry",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "m01_002",
+      "conversionFrom": "m01_002_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_wing_bug_1": [
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "cave_bat",
+      "conversionFrom": "cave_bat_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "poison_spider",
+      "conversionFrom": "poison_spider_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_misty_marsh",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "poison_spider",
+      "conversionFrom": "poison_spider_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "harpy",
+      "conversionFrom": "harpy_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_wave_shore",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "harpy",
+      "conversionFrom": "harpy_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "harpy",
+      "conversionFrom": "harpy_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "owl_sage",
+      "conversionFrom": "owl_sage_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "owl_sage",
+      "conversionFrom": "owl_sage_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "owl_sage",
+      "conversionFrom": "owl_sage_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "map2_bounty_aerok",
+      "conversionFrom": "owl_sage_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_caelum",
+      "conversionFrom": "owl_sage_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_bounty_caelum",
+      "conversionFrom": "owl_sage_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_pearl_klav",
+      "conversionFrom": "map3_pearl_klav_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_pearl_klav",
+      "conversionFrom": "map3_pearl_klav_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_soul_1": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "skeleton",
+      "conversionFrom": "skeleton_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "skeleton",
+      "conversionFrom": "skeleton_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_bounty_morvan",
+      "conversionFrom": "skeleton_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "bog_zombie",
+      "conversionFrom": "bog_zombie_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_machine_1": [
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "stone_statue",
+      "conversionFrom": "stone_statue_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_white_quarry",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "stone_statue",
+      "conversionFrom": "stone_statue_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "stone_statue",
+      "conversionFrom": "stone_statue_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "stone_statue",
+      "conversionFrom": "stone_statue_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_white_quarry",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_bounty_gald",
+      "conversionFrom": "stone_statue_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "map2_bounty_gald",
+      "conversionFrom": "stone_statue_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "rock_troll",
+      "conversionFrom": "rock_troll_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "paper_golem",
+      "conversionFrom": "paper_golem_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_stoneguard_pass",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "paper_golem",
+      "conversionFrom": "paper_golem_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "paper_golem",
+      "conversionFrom": "paper_golem_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_wind_1": [
+    {
+      "dungeon": "map2_blue_crystal_cave",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": "wind_spirit_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_windward_trail",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": "wind_spirit_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": "wind_spirit_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": "wind_spirit_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "wind_spirit",
+      "conversionFrom": "wind_spirit_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_wisp",
+      "conversionFrom": "wisp_dragonfly_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_needlewing",
+      "conversionFrom": "wisp_dragonfly_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_weaver",
+      "conversionFrom": "wisp_dragonfly_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_hornbeetle",
+      "conversionFrom": "wisp_dragonfly_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_rockscorpion",
+      "conversionFrom": "wisp_dragonfly_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "wisp_dragonfly",
+      "conversionFrom": "wisp_dragonfly_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_misty_marsh",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "wisp_dragonfly",
+      "conversionFrom": "wisp_dragonfly_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_006",
+      "conversionFrom": "m01_006_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_valley",
+      "map": 1,
+      "star": 3,
+      "season": "all",
+      "monster": "map1_valley_hawk",
+      "conversionFrom": "m02_006_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "m03_001",
+      "conversionFrom": "m03_001_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "spring",
+      "monster": "pollen_bug",
+      "conversionFrom": "pollen_bug_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "autumn",
+      "monster": "dark_crow",
+      "conversionFrom": "dark_crow_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "spring",
+      "monster": "kamaitachi",
+      "conversionFrom": "kamaitachi_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "spring",
+      "monster": "kamaitachi",
+      "conversionFrom": "kamaitachi_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_seabreeze_cliffs",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_glint_lira",
+      "conversionFrom": "map3_glint_lira_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_machine_2": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "cursed_idol",
+      "conversionFrom": "cursed_idol_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "cursed_idol",
+      "conversionFrom": "cursed_idol_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_aquaguard",
+      "conversionFrom": "map2_reservoir_aquaguard_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_brass",
+      "conversionFrom": "map3_palace_brass_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_obsid_sord",
+      "conversionFrom": "map4_obsid_sord_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_bounty_obsidurn",
+      "conversionFrom": "map4_obsid_sord_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_obsidurn",
+      "conversionFrom": "map4_obsid_sord_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_kryot",
+      "conversionFrom": "map4_melt_kryot_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_olarn",
+      "conversionFrom": "map4_ridge_olarn_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_trans_orx",
+      "conversionFrom": "map5_trans_orx_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_trans_orx",
+      "conversionFrom": "map5_trans_orx_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_gearwulf",
+      "conversionFrom": "map5_trans_orx_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_gearwulf",
+      "conversionFrom": "map5_trans_orx_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_trans_mill",
+      "conversionFrom": "map5_trans_mill_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_foundry_castor",
+      "conversionFrom": "map5_foundry_castor_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_auto_plating",
+      "conversionFrom": "map5_auto_plating_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_auto_veklon",
+      "conversionFrom": "map5_auto_veklon_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_auto_veklon",
+      "conversionFrom": "map5_auto_veklon_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_voldrant",
+      "conversionFrom": "map5_auto_veklon_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_bounty_voldrant",
+      "conversionFrom": "map5_auto_veklon_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_alloy_jargo",
+      "conversionFrom": "map5_alloy_jargo_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_alloy_jargo",
+      "conversionFrom": "map5_alloy_jargo_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_alloy_jargo",
+      "conversionFrom": "map5_alloy_jargo_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_alloy_jargo",
+      "conversionFrom": "map5_alloy_jargo_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_tower_taldor",
+      "conversionFrom": "map5_tower_taldor_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_tower_taldor",
+      "conversionFrom": "map5_tower_taldor_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_core_zenith",
+      "conversionFrom": "map5_core_zenith_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_core_zenith",
+      "conversionFrom": "map5_core_zenith_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_spirit_1": [
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "prank_pixie",
+      "conversionFrom": "prank_pixie_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "prank_pixie",
+      "conversionFrom": "prank_pixie_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_oberon",
+      "conversionFrom": "prank_pixie_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_bounty_oberon",
+      "conversionFrom": "prank_pixie_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_earth_1": [
+    {
+      "dungeon": "map2_sluice_ruins",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "mud_slime",
+      "conversionFrom": "mud_slime_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_misty_marsh",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "mud_slime",
+      "conversionFrom": "mud_slime_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_001",
+      "conversionFrom": "m01_001_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "m01_001",
+      "conversionFrom": "m01_001_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "m03_002",
+      "conversionFrom": "m03_002_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "m03_002",
+      "conversionFrom": "m03_002_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "autumn",
+      "monster": "mushroom_soldier",
+      "conversionFrom": "mushroom_soldier_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "autumn",
+      "monster": "mushroom_soldier",
+      "conversionFrom": "mushroom_soldier_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "autumn",
+      "monster": "mushroom_soldier",
+      "conversionFrom": "mushroom_soldier_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "autumn",
+      "monster": "mushroom_soldier",
+      "conversionFrom": "mushroom_soldier_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_wing_bug_2": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_weaver",
+      "conversionFrom": "mine_spider_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_weaver",
+      "conversionFrom": "mine_spider_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_nycter",
+      "conversionFrom": "map1_nycter_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_nycter",
+      "conversionFrom": "map1_nycter_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_krall",
+      "conversionFrom": "map3_drowned_krall_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_krall",
+      "conversionFrom": "map3_drowned_krall_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_nival",
+      "conversionFrom": "map4_cloud_nival_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_beast_dragon_2": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "iron_worm",
+      "conversionFrom": "iron_worm_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "iron_worm",
+      "conversionFrom": "iron_worm_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "iron_worm",
+      "conversionFrom": "iron_worm_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_vespa",
+      "conversionFrom": "map3_palace_vespa_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_vespa",
+      "conversionFrom": "map3_palace_vespa_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_drake",
+      "conversionFrom": "map4_ash_drake_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_bounty_ashkarn",
+      "conversionFrom": "map4_ash_drake_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_ashkarn",
+      "conversionFrom": "map4_ash_drake_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_hound",
+      "conversionFrom": "map4_ash_hound_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_hound",
+      "conversionFrom": "map4_ash_hound_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_flame_kardra",
+      "conversionFrom": "map4_flame_kardra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_ravok",
+      "conversionFrom": "map4_ridge_ravok_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_ravok",
+      "conversionFrom": "map4_ridge_ravok_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_sky_draen",
+      "conversionFrom": "map4_sky_draen_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_sky_draen",
+      "conversionFrom": "map4_sky_draen_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_den_rhodra",
+      "conversionFrom": "map4_den_rhodra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_den_rhodra",
+      "conversionFrom": "map4_den_rhodra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_bounty_kaized",
+      "conversionFrom": "map4_den_rhodra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_den_rugath",
+      "conversionFrom": "map4_den_rugath_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_water_1": [
+    {
+      "dungeon": "map2_misty_marsh",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "m02_001",
+      "conversionFrom": "m02_001_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_misty_marsh",
+      "map": 2,
+      "star": 2,
+      "season": "all",
+      "monster": "m02_001",
+      "conversionFrom": "m02_001_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "exp_moonlit_lake_2",
+      "conversionFrom": "m03_006_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "exp_moonlit_lake_2",
+      "conversionFrom": "m03_006_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "m03_006",
+      "conversionFrom": "m03_006_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_coral_shoals",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_coral_cerula",
+      "conversionFrom": "map3_coral_cerula_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_coral_cerula",
+      "conversionFrom": "map3_coral_cerula_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_coral_shoals",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_coral_cerula",
+      "conversionFrom": "map3_coral_cerula_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_coral_cerula",
+      "conversionFrom": "map3_coral_cerula_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_tide_nera",
+      "conversionFrom": "map3_tide_nera_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_pearl_niad",
+      "conversionFrom": "map3_pearl_niad_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_pearl_cove",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_pearl_niad",
+      "conversionFrom": "map3_pearl_niad_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_dark_2": [
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_wraith",
+      "conversionFrom": "m04_004_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "m04_007",
+      "conversionFrom": "m04_007_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_castle",
+      "map": 1,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_knight",
+      "conversionFrom": "m04_007_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map1_castle_knight",
+      "conversionFrom": "m04_007_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_velis",
+      "conversionFrom": "map3_drowned_velis_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_velis",
+      "conversionFrom": "map3_drowned_velis_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_trench_nevra",
+      "conversionFrom": "map3_trench_nevra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_primeval_dragon_den",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_den_ohrun",
+      "conversionFrom": "map4_den_ohrun_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_seal_shivra",
+      "conversionFrom": "map5_seal_shivra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_seal_shivra",
+      "conversionFrom": "map5_seal_shivra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_lab_noedra",
+      "conversionFrom": "map5_lab_noedra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_lab_noedra",
+      "conversionFrom": "map5_lab_noedra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_core_vohld",
+      "conversionFrom": "map5_core_vohld_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_light_1": [
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "summer",
+      "monster": "glowmoss_sprite",
+      "conversionFrom": "glowmoss_sprite_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "summer",
+      "monster": "glowmoss_sprite",
+      "conversionFrom": "glowmoss_sprite_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_woods",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_phalena",
+      "conversionFrom": "map1_phalena_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_ice_1": [
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "winter",
+      "monster": "snow_hare",
+      "conversionFrom": "snow_hare_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "winter",
+      "monster": "snow_hare",
+      "conversionFrom": "snow_hare_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "winter",
+      "monster": "ice_ghost",
+      "conversionFrom": "ice_ghost_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_lepus",
+      "conversionFrom": "map1_lepus_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_lepus",
+      "conversionFrom": "map1_lepus_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_lepus",
+      "conversionFrom": "map1_lepus_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_lepus",
+      "conversionFrom": "map1_lepus_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_hill",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_lepus",
+      "conversionFrom": "map1_lepus_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_lepus",
+      "conversionFrom": "map1_lepus_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_rime_syl",
+      "conversionFrom": "map3_rime_syl_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_surfsong_cave",
+      "map": 3,
+      "star": 3,
+      "season": "all",
+      "monster": "map3_rime_syl",
+      "conversionFrom": "map3_rime_syl_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_dark_1": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "spring",
+      "monster": "wandering_armor",
+      "conversionFrom": "wandering_armor_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_rascal",
+      "conversionFrom": "map1_rascal_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_rascal",
+      "conversionFrom": "map1_rascal_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_fire_1": [
+    {
+      "dungeon": "map2_old_catacombs",
+      "map": 2,
+      "star": 2,
+      "season": "summer",
+      "monster": "fire_lizard",
+      "conversionFrom": "fire_lizard_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_highway",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_malgin",
+      "conversionFrom": "map1_malgin_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_thunder_1": [
+    {
+      "dungeon": "map2_forest_king_gate",
+      "map": 2,
+      "star": 3,
+      "season": "summer",
+      "monster": "thunderbird",
+      "conversionFrom": "thunderbird_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_grassland",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_carabus",
+      "conversionFrom": "map1_carabus_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_well",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_carabus",
+      "conversionFrom": "map1_carabus_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map1_field",
+      "map": 1,
+      "star": 1,
+      "season": "all",
+      "monster": "map1_carabus",
+      "conversionFrom": "map1_carabus_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_life_2": [
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_varnaga",
+      "conversionFrom": "map2_reservoir_varnaga_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_varnaga",
+      "conversionFrom": "map2_reservoir_varnaga_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_varnaga",
+      "conversionFrom": "map2_reservoir_varnaga_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_varnaga",
+      "conversionFrom": "map2_reservoir_varnaga_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_bounty_naglas",
+      "conversionFrom": "map2_reservoir_varnaga_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_trench_moray",
+      "conversionFrom": "map3_trench_moray_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_trench_moray",
+      "conversionFrom": "map3_trench_moray_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_spring_lumi",
+      "conversionFrom": "map4_spring_lumi_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_foundry_riol",
+      "conversionFrom": "map5_foundry_riol_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_soul_2": [
+    {
+      "dungeon": "map2_sealed_reservoir",
+      "map": 2,
+      "star": 4,
+      "season": "all",
+      "monster": "map2_reservoir_mirage_wraith",
+      "conversionFrom": "map2_reservoir_mirage_wraith_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_ossia",
+      "conversionFrom": "map3_drowned_ossia_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_bounty_delgis",
+      "conversionFrom": "map3_moon_wisp_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_bounty_delgis",
+      "conversionFrom": "map3_moon_wisp_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_wisp",
+      "conversionFrom": "map3_moon_wisp_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_lumiel",
+      "conversionFrom": "map4_cloud_lumiel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_lumiel",
+      "conversionFrom": "map4_cloud_lumiel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_lumiel",
+      "conversionFrom": "map4_cloud_lumiel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_lumiel",
+      "conversionFrom": "map4_cloud_lumiel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_stellar",
+      "conversionFrom": "map4_cloud_lumiel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_bounty_stellar",
+      "conversionFrom": "map4_cloud_lumiel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_sky_aurion",
+      "conversionFrom": "map4_sky_aurion_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_sky_aurion",
+      "conversionFrom": "map4_sky_aurion_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_lab_frith",
+      "conversionFrom": "map5_lab_frith_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_water_2": [
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_neval",
+      "conversionFrom": "map3_drowned_neval_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_humanoid_demon_2": [
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_serag",
+      "conversionFrom": "map3_drowned_serag_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_drowned_quarter",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_drowned_serag",
+      "conversionFrom": "map3_drowned_serag_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_trench_meruk",
+      "conversionFrom": "map3_trench_meruk_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_trench_meruk",
+      "conversionFrom": "map3_trench_meruk_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_abyssal_trench",
+      "map": 3,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_bounty_morla",
+      "conversionFrom": "map3_trench_meruk_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_mont",
+      "conversionFrom": "map4_ash_mont_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_mont",
+      "conversionFrom": "map4_ash_mont_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_seal_velgra",
+      "conversionFrom": "map5_seal_velgra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_seal_velgra",
+      "conversionFrom": "map5_seal_velgra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_bounty_asmod",
+      "conversionFrom": "map5_seal_velgra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_bounty_asmod",
+      "conversionFrom": "map5_seal_velgra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_seal_malvora",
+      "conversionFrom": "map5_seal_malvora_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_sealed_corridor",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_seal_malvora",
+      "conversionFrom": "map5_seal_malvora_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_alloy_bruk",
+      "conversionFrom": "map5_alloy_bruk_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_alloy_bruk",
+      "conversionFrom": "map5_alloy_bruk_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_corrosion_lab",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_lab_zemorg",
+      "conversionFrom": "map5_lab_zemorg_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_light_2": [
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_aurea",
+      "conversionFrom": "map3_moon_aurea_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_zeon",
+      "conversionFrom": "map4_cloud_zeon_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map4_sky_solfer",
+      "conversionFrom": "map4_sky_solfer_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_wind_2": [
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_zephyr",
+      "conversionFrom": "map3_moon_zephyr_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_zephyr",
+      "conversionFrom": "map3_moon_zephyr_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_safir",
+      "conversionFrom": "map4_cloud_safir_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_cloudcrest_ridge",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_cloud_safir",
+      "conversionFrom": "map4_cloud_safir_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_spirit_2": [
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_selun",
+      "conversionFrom": "map3_moon_selun_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_starfall_spring",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map3_trench_reference_mola",
+      "conversionFrom": "map3_trench_reference_mola_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_firmament_altar",
+      "map": 4,
+      "star": 6,
+      "season": "all",
+      "monster": "map3_trench_reference_mola",
+      "conversionFrom": "map3_trench_reference_mola_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_thunder_2": [
+    {
+      "dungeon": "map3_moontide_altar",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_moon_nimbis",
+      "conversionFrom": "map3_moon_nimbis_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_volten",
+      "conversionFrom": "map4_ridge_volten_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_volten",
+      "conversionFrom": "map4_ridge_volten_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_thundercrest",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ridge_throm",
+      "conversionFrom": "map4_ridge_throm_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_trans_voltis",
+      "conversionFrom": "map5_trans_voltis_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_trans_voltis",
+      "conversionFrom": "map5_trans_voltis_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_trans_voltis",
+      "conversionFrom": "map5_trans_voltis_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_autonomous_district",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_auto_trixel",
+      "conversionFrom": "map5_auto_trixel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_central_elevator",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_tower_volkrax",
+      "conversionFrom": "map5_tower_volkrax_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_ancient_city_heart",
+      "map": 5,
+      "star": 6,
+      "season": "all",
+      "monster": "map5_core_naxel",
+      "conversionFrom": "map5_core_naxel_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_ice_2": [
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_glacien",
+      "conversionFrom": "map3_palace_glacien_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_earth_2": [
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_silex",
+      "conversionFrom": "map3_palace_silex_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_obsid_quarn",
+      "conversionFrom": "map4_obsid_quarn_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_obsid_quarn",
+      "conversionFrom": "map4_obsid_quarn_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_obsidian_crags",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_obsid_quarn",
+      "conversionFrom": "map4_obsid_quarn_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_transport",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_obsid_quarn",
+      "conversionFrom": "map4_obsid_quarn_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_volk",
+      "conversionFrom": "map4_melt_volk_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_volk",
+      "conversionFrom": "map4_melt_volk_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_volk",
+      "conversionFrom": "map4_melt_volk_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_alloy_vault",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_volk",
+      "conversionFrom": "map4_melt_volk_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_fire_2": [
+    {
+      "dungeon": "map3_ocean_palace",
+      "map": 3,
+      "star": 4,
+      "season": "all",
+      "monster": "map3_palace_pyra",
+      "conversionFrom": "map3_palace_pyra_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_ignis",
+      "conversionFrom": "map4_ash_ignis_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ash_ignis",
+      "conversionFrom": "map4_ash_ignis_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_ash_foothills",
+      "map": 4,
+      "star": 4,
+      "season": "all",
+      "monster": "map4_ash_ignis",
+      "conversionFrom": "map4_ash_ignis_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_ash_ignis",
+      "conversionFrom": "map4_ash_ignis_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_flame_flit",
+      "conversionFrom": "map4_flame_flit_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_flame_flit",
+      "conversionFrom": "map4_flame_flit_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_flame_ignel",
+      "conversionFrom": "map4_flame_ignel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_scorching_ascent",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_flame_ignel",
+      "conversionFrom": "map4_flame_ignel_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_shara",
+      "conversionFrom": "map4_melt_shara_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_shara",
+      "conversionFrom": "map4_melt_shara_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map4_meltcrystal_cavern",
+      "map": 4,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_shara",
+      "conversionFrom": "map4_melt_shara_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map4_melt_shara",
+      "conversionFrom": "map4_melt_shara_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_foundry_vulk",
+      "conversionFrom": "map5_foundry_vulk_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_abandoned_foundry",
+      "map": 5,
+      "star": 5,
+      "season": "all",
+      "monster": "map5_foundry_vulk",
+      "conversionFrom": "map5_foundry_vulk_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_dark_3": [
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_null_rheza",
+      "conversionFrom": "map5_null_rheza_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_humanoid_demon_3": [
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_null_eyris",
+      "conversionFrom": "map5_null_eyris_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_null_eyris",
+      "conversionFrom": "map5_null_eyris_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_bounty_nullox",
+      "conversionFrom": "map5_null_eyris_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map4_future_berio",
+      "conversionFrom": "map4_future_berio_mat",
+      "conversionCount": 5
+    },
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map4_future_berio",
+      "conversionFrom": "map4_future_berio_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_soul_3": [
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_null_lyssa",
+      "conversionFrom": "map5_null_lyssa_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_light_3": [
+    {
+      "dungeon": "map5_sector_zero",
+      "map": 5,
+      "star": 7,
+      "season": "all",
+      "monster": "map5_null_zenrak",
+      "conversionFrom": "map5_null_zenrak_mat",
+      "conversionCount": 5
+    }
+  ],
+  "essence_beast_dragon_3": [],
+  "essence_beast_dragon_4": [],
+  "essence_dark_4": [],
+  "essence_life_3": [],
+  "essence_life_4": [],
+  "essence_light_4": [],
+  "essence_machine_3": [],
+  "essence_machine_4": [],
+  "essence_soul_4": [],
+  "essence_spirit_3": [],
+  "essence_spirit_4": [],
+  "essence_water_4": [],
+  "essence_wind_4": [],
+  "essence_wing_bug_3": [],
+  "essence_wing_bug_4": [],
+  "m08_001_rare": [],
+  "m08_004_rare": [],
+  "m08_007_rare": [],
+  "m08_010_rare": [],
+  "m08_013_rare": [],
+  "m09_005_rare": [],
+  "m09_008_rare": [],
+  "m10_002_rare": [],
+  "m10_005_rare": [],
+  "m10_008_rare": [],
+  "m10_011_rare": [],
+  "m10_014_rare": [],
+  "m12_003_rare": [],
+  "m12_006_rare": [],
+  "m12_009_rare": [],
+  "m12_012_rare": [],
+  "m12_015_rare": []
+}
