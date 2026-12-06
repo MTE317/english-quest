@@ -1,9 +1,5 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=battle-five-row-1';
-import { GameSession } from '../save.js?v=battle-checkpoints-1';
-import { normalizeGame } from '../game-state.js?v=world-map1-1';
-import { currentRank, seededRng } from '../dungeon.js?v=battle-five-row-1';
 import { loadGameData } from '../gamedata.js?v=map2-completion-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
 import { normalizeGame } from '../game-state.js?v=map2-completion-1';

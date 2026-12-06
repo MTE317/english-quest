@@ -1,4 +1,3 @@
-import { ensureWorldJourney } from './world-journey.js?v=battle-five-row-1';
 import { ensureWorldJourney } from './world-journey.js?v=map2-completion-1';
 import { normalizeAp } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';

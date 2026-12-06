@@ -4,7 +4,6 @@ import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { makeGear } from './character.js?v=enhance-10pct-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=crafted-redesign-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=world-map1-1';
-import { currentRank } from './dungeon.js?v=battle-five-row-1';
 import { currentRank } from './dungeon.js?v=map2-completion-1';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
 import { describeEffect } from './equipment-effects.js?v=total-test-1';

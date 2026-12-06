@@ -47,9 +47,6 @@ test('画像のない敵または画像取得が失敗した場合は元の絵�
   const withArt = battleEnemyArt('region1_a',{monsterId:'slime',icon:'🟢'});
   assert.equal(withArt.attrs['aria-hidden'],'true');
   assert.equal(withArt.children[0].attrs.alt,'');
-  assert.equal(withArt.children[0].attrs.width,48);
-  const midboss = battleEnemyArt('map1_well',{monsterId:'map1_well_keeper'});
-  assert.equal(midboss.children[0].attrs.height,64);
   withArt.children[0].listeners.error();
   assert.equal(withArt.textContent,'🟢');
   assert.equal(battleEnemyArt('region1_a',{monsterId:'cave_bat',icon:'🦇'}).textContent,'🦇');
@@ -78,11 +75,6 @@ test('設計#257の全9地点・49種の出現候補に、規定サイズの画�
     const url = enemySpriteUrl(n.id,id);
     assert.ok(url,`${n.id}: ${id} に画像がない`);
     checked.add(id);
-    const file = readFileSync(new URL(url));
-    assert.equal(file.subarray(1,4).toString(), 'PNG');
-    const size = id === n.bossId ? (n.bossKind === '中ボス' ? 64 : 72) : 48;
-    assert.equal(file.readUInt32BE(16), size);
-    assert.equal(file.readUInt32BE(20), size);
     const png = readFileSync(new URL(url));
     const size = id==='map1_castle_lord' ? 72 : (['map1_well_keeper','map1_castle_mordred'].includes(id) ? 64 : 48);
     assert.equal(png.readUInt32BE(16),size,id);

@@ -1,5 +1,4 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { worldGraph, worldNode, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=battle-five-row-1';
 import { worldGraph, worldEntries, warpShardEntries, warpShardSeasonLabel } from '../world-journey.js?v=map2-completion-1';
 
 function svgElement(name, attrs, text) {

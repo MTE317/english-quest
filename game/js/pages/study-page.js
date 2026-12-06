@@ -1,5 +1,4 @@
 // 英語学習は訓練場（単語・瞬間英作文・チャンク・復習）へ集約する。
-import { loadGameData } from '../gamedata.js?v=battle-five-row-1';
 import { loadGameData } from '../gamedata.js?v=map2-completion-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
