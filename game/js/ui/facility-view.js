@@ -123,7 +123,8 @@ export function workshopView(data, g, act, rng, selection) {
     const star = selection.craftStar ?? 'all';
     const filtered = craftEntries.filter(({ def, recipe }) =>
       Boolean(recipe) === (mode === 'special')
-      && categoryOf(def) === category && (star === 'all' || def.star === Number(star)))
+      && categoryOf(def) === category && (star === 'all' || def.star === Number(star))
+      && (!selection.craftableOnly || canCraft(data, g, def)))
       .sort((a, b) => Number(b.unlocked) - Number(a.unlocked)
         || a.def.star - b.def.star || a.def.name.localeCompare(b.def.name, 'ja'));
     const selected = filtered.find(({ def }) => def.id === selection.recipe) ?? filtered[0];
@@ -151,6 +152,13 @@ export function workshopView(data, g, act, rng, selection) {
           value => { selection.craftCategory = value; selection.recipe = null; redraw(); }, category),
         select('★', [['all', 'すべて'], ...Array.from({ length: 12 }, (_, i) => [String(i + 1), `★${i + 1}`])],
           value => { selection.craftStar = value; selection.recipe = null; redraw(); }, star)),
+      el('div', { class: 'row', role: 'radiogroup', 'aria-label': '製作可能な装備の絞り込み' },
+        [[false, 'すべて'], [true, '製作可能']].map(([only, label]) =>
+          el('label', { class: 'bulk-chip' },
+            el('input', { type: 'radio', name: 'craft-availability', value: only ? 'craftable' : 'all',
+              checked: Boolean(selection.craftableOnly) === only,
+              onchange: () => { selection.craftableOnly = only; redraw(); },
+            }), label))),
       el('p', { class: 'muted small' }, `条件に合う制作候補：${filtered.length}件（解禁済み：${filtered.filter(entry => entry.unlocked).length}件）`),
       iconCatalog(filtered.map(({ def, requiredLevel, unlocked }) => ({ id: def.id, name: def.name, rarity: 'unique', caption: `★${def.star}・${unlocked ? 'ユニーク' : `工房Lv${requiredLevel}`}`,
         icon: () => equipmentIcon(def) ?? uiIcon('gear') })),
@@ -384,6 +392,3 @@ export function templeExtras(data, g, act, selection = {}, jobIcon = () => uiIco
     offerings.length ? panel('神殿の儀式', offerings) : null,
   ];
 }
-
-
-
