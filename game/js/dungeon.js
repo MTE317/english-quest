@@ -142,6 +142,7 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   delete run.warpShardGained;
   delete run.bossEncounter;
   delete run.worldSurvey;
+  delete run.worldEntryNotice;
   // 公開MAP1の香は対象地点への入場1回のみ。旧遠征は元の遠征全体ルールを保持。
   if (node.bounties && bountyLure) {
     game.items.bounty_lure -= 1;
@@ -223,22 +224,41 @@ export function cancelWorldSurvey(data, session, expectedVisit) {
   session.updateRun(run => { delete run.worldSurvey; });
 }
 
-export function chooseWorldExit(data, session, direction, expectedVisit, {bountyLure=false} = {}) {
+// 画面からの方向選択は調査と入場を一度の保存で確定する。
+export function travelWorldExit(data, session, direction, expectedVisit, { bountyLure = false } = {}) {
+  return chooseWorldExit(data, session, direction, expectedVisit, { commit: true, bountyLure });
+}
+
+export function chooseWorldExit(data, session, direction, expectedVisit, {bountyLure=false, commit=false} = {}) {
   data = worldDataForRun(data, session.run);
   const run = session.run;
   const exit = checkedWorldExit(data, session, direction, expectedVisit);
-  if (data.worldRoutes.layout === 'map1' && (run.worldSurvey !== direction || exit.town)) {
+  if (!commit && data.worldRoutes.layout === 'map1' && (run.worldSurvey !== direction || exit.town)) {
     throw new Error('先にこの道を調査してください');
   }
   const node = worldNode(data, run.dungeonId);
   const next = worldNode(data, exit.to);
   validateWorldBountyLure(session.game,next,run,bountyLure);
+  if (commit && exit.town) {
+    returnToTown(data, session, null, game => {
+      const map = ensureWorldJourney(data, game);
+      const edge = `${node.key}:${direction}`;
+      if (!map.exits.includes(edge)) map.exits.push(edge);
+      if (!map.paths.includes(edge)) map.paths.push(edge);
+    });
+    return { message: '道を進むと、町へ戻ってきた。' };
+  }
   let arrival = null;
   session.updateRun((current, game) => {
     const map = ensureWorldJourney(data, game);
     const edge = `${node.key}:${direction}`;
     if (!map.paths.includes(edge)) map.paths.push(edge);
-    if (next) enterWorldNode(data, game, current, next, {bountyLure});
+    if (commit && !map.exits.includes(edge)) map.exits.push(edge);
+    if (next) {
+      const discovered = !map.visited.includes(next.key);
+      enterWorldNode(data, game, current, next, {bountyLure});
+      if (commit) current.worldEntryNotice = `「${next.name}」${discovered ? 'を発見した。' : 'に到着した。'}`;
+    }
     else {
       const stone = data.worldRoutes.stones.find(s => s.id === exit.to);
       const discovered = !map.stones.includes(stone.id);
@@ -250,6 +270,7 @@ export function chooseWorldExit(data, session, direction, expectedVisit, {bounty
         delete current.worldSurvey;
         current.worldFrontier = stone.id;
         arrival.message = `${stone.name}に到着した。${discovered ? 'ワープを解放した。' : ''}`;
+        if (commit) current.worldEntryNotice = `「${stone.name}」${discovered ? 'を発見した。ワープを解放した。' : 'に到着した。'}`;
       } else current.worldArrival = arrival;
     }
   });
@@ -271,6 +292,7 @@ export function enterWorldFrontier(data, session, dungeonId, expectedVisit) {
     if (!map.paths.includes(edge)) map.paths.push(edge);
     delete active.worldFrontier;
     enterWorldNode(data, game, active, node);
+    active.worldEntryNotice = `「${node.name}」に到着した。`;
   });
 }
 
@@ -325,6 +347,7 @@ export function startNextBattle(data, session) {
   data = worldDataForRun(data, session.run);
   const run = session.run;
   if (run.state !== 'ready') throw new Error('今は戦闘を始められない');
+  delete run.worldEntryNotice;
   const rng = seededRng(run);
   run.explorationNotices = [];
   const scheduled = run.bounty?.floor === run.floor && run.bounty?.battle === run.battleIndex ? run.bounty : null;

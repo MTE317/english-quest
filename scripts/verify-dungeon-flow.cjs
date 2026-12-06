@@ -1,0 +1,174 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const root = path.resolve(__dirname, '..');
+const out = process.env.RESULT_DIR || '/tmp/english-quest-dungeon-flow';
+const base = 'http://english-quest.test';
+fs.mkdirSync(out, { recursive: true });
+(async () => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/tmp/chromium', headless: true, args: ['--no-sandbox'] });
+  const results = [];
+  try {
+    for (const width of [390, 1000]) {
+      const context = await browser.newContext({ viewport: { width, height: 844 } });
+      const page = await context.newPage(), errors = [];
+      page.on('pageerror', error => errors.push(error.message));
+      await context.route('**/*', async route => {
+        const url = new URL(route.request().url());
+        if (url.origin !== base) return route.abort();
+        if (url.pathname === '/fixture') return route.fulfill({ contentType: 'text/html', body: '<!doctype html><html><body></body></html>' });
+        const file = path.resolve(root, '.' + decodeURIComponent(url.pathname));
+        if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) return route.fulfill({ status: 404, body: 'Not found' });
+        const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.css': 'text/css', '.csv': 'text/csv', '.png': 'image/png', '.webp': 'image/webp', '.mp3': 'audio/mpeg' };
+        return route.fulfill({ contentType: types[path.extname(file)] || 'application/octet-stream', body: fs.readFileSync(file) });
+      });
+      async function fixture(mode) {
+        await page.goto(base + '/fixture');
+        return page.evaluate(async mode => {
+          const { loadGameData } = await import('/game/js/gamedata.js?v=comprehensive-audit-1');
+          const { createNewGame, defaultPartySpecs } = await import('/game/js/game-state.js?v=individual-weapon-rules-1');
+          const { GameSession } = await import('/game/js/save.js?v=study-journal-1');
+          const flow = await import('/game/js/dungeon.js?v=dungeon-flow-1');
+          const data = await loadGameData(), session = new GameSession();
+          const game = createNewGame(data, defaultPartySpecs(data));
+          game.items.potion = 20;
+          game.worldJourney.stones.push('map_stone_2');
+          session.startNew(game);
+          window.fixture = { data, session, flow };
+          if (mode === 'departure') return;
+          flow.startRun(data, session, { dungeonId: 'map1_grassland', stoneId: '00', seed: mode === 'bounty' ? 1980 : 48312, quizState: null });
+          function win(final = false) {
+            if (!session.run.battle) flow.startNextBattle(data, session);
+            if (session.run.state === 'bounty_choice') flow.chooseWorldBounty(data, session, 'challenge', session.run.bountyEncounter.instanceId);
+            session.run.battle.enemies.forEach(enemy => { enemy.hp = 0; });
+            session.run.battle.result = 'win';
+            if (final) { session.save(); return; }
+            flow.afterBattle(data, session); flow.flushPendingLoot(data, session);
+          }
+          if (mode === 'bounty') {
+            if (!session.run.bounty?.optional) throw Error('Bounty seed missing');
+            while (session.run.floor < session.run.bounty.floor) win();
+            flow.startNextBattle(data, session);
+            return session.run.bountyEncounter.instanceId;
+          }
+          if (mode === 'victory') { win(true); return; }
+          while (session.run.state === 'ready') win();
+        }, mode);
+      }
+      await fixture('departure');
+      await page.goto(base + '/game/dungeon.html');
+      await page.getByRole('button', { name: '出発する', exact: true }).waitFor();
+      await page.screenshot({ path: path.join(out, `departure-initial-${width}.png`), fullPage: true });
+      const departRect = await page.getByRole('button', { name: '出発する', exact: true }).boundingBox();
+      const entriesRect = await page.locator('[aria-label="地域の入口"]').boundingBox();
+      assert.ok(departRect.y + departRect.height < entriesRect.y);
+      assert.equal(await page.getByRole('combobox', { name: 'ワールドマップ', exact: true }).count(), 1);
+      await page.getByRole('combobox', { name: 'ワールドマップ', exact: true }).selectOption('map_stone_2');
+      await page.getByRole('heading', { name: 'ワールドマップ 2', exact: true }).waitFor();
+      await page.screenshot({ path: path.join(out, `departure-${width}.png`), fullPage: true });
+
+      await fixture('cleared');
+      await page.goto(base + '/game/dungeon.html');
+      await page.locator('.journey-exits button').filter({ hasText: '直進' }).click();
+      await page.getByText('「古い街道」を発見した。', { exact: true }).waitFor();
+      assert.equal(await page.locator('.journey-exits').count(), 0);
+      assert.equal(await page.getByRole('button', { name: '見送る', exact: true }).count(), 0);
+      await page.getByRole('button', { name: '道具を使う', exact: true }).click();
+      await page.getByRole('button', { name: 'もどる', exact: true }).click();
+      await page.getByRole('button', { name: 'おまかせ回復', exact: true }).click();
+      await page.getByText('おまかせ回復の結果', { exact: true }).waitFor();
+      await page.reload();
+      await page.getByRole('button', { name: '先に進む', exact: true }).waitFor();
+      assert.equal(await page.locator('.journey-exits').count(), 0);
+      await page.screenshot({ path: path.join(out, `arrival-${width}.png`), fullPage: true });
+
+      // Move the same run to the stone, preserving all travel state.
+      await page.goto(base + '/fixture');
+      await page.evaluate(async () => {
+        const { loadGameData } = await import('/game/js/gamedata.js?v=comprehensive-audit-1');
+        const { GameSession } = await import('/game/js/save.js?v=study-journal-1');
+        const flow = await import('/game/js/dungeon.js?v=dungeon-flow-1');
+        const data = await loadGameData(), session = new GameSession();
+        while (session.run.state === 'ready') {
+          flow.startNextBattle(data, session);
+          if (session.run.state === 'bounty_choice') flow.chooseWorldBounty(data, session, 'challenge', session.run.bountyEncounter.instanceId);
+          session.run.battle.enemies.forEach(e => { e.hp = 0; }); session.run.battle.result = 'win';
+          flow.afterBattle(data, session); flow.flushPendingLoot(data, session);
+        }
+      });
+      await page.goto(base + '/game/dungeon.html');
+      await page.locator('.journey-exits button').filter({ hasText: '直進' }).click();
+      await page.getByRole('button', { name: '先に進む', exact: true }).waitFor();
+      assert.equal(await page.locator('.journey-exits').count(), 0);
+      assert.equal(await page.getByRole('button', { name: 'おまかせ回復', exact: true }).count(), 1);
+      await page.reload();
+      await page.getByRole('button', { name: '先に進む', exact: true }).waitFor();
+      await page.screenshot({ path: path.join(out, `stone-${width}.png`), fullPage: true });
+
+      await fixture('victory');
+      await page.goto(base + '/game/dungeon.html');
+      await page.locator('.victory-rewards').waitFor({ timeout: 30000 });
+      const rewards = await page.locator('.victory-rewards').boundingBox();
+      for (const name of ['次の戦闘へ', '道具を使う', 'おまかせ回復']) {
+        const rect = await page.getByRole('button', { name, exact: true }).boundingBox();
+        assert.ok(rect.y + rect.height <= rewards.y, name);
+      }
+      await page.locator('[aria-label="獲得装備一覧"] button').first().click();
+      await page.getByRole('heading', { name: '装備条件・性能比較', exact: true }).waitFor();
+      assert.equal(await page.locator('.victory-loot-group').count(), 0);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      await page.screenshot({ path: path.join(out, `victory-${width}.png`), fullPage: true });
+
+      await fixture('departure');
+      const individualLoot = await page.evaluate(async () => {
+        const { data, session } = window.fixture;
+        const { createLootIcons } = await import('/game/js/ui/victory-view.js?v=dungeon-flow-1');
+        const { makeGear } = await import('/game/js/character.js?v=individual-weapon-rules-1');
+        const gear = [makeGear(session.game, 'sword_t1', { rarity: 'common', affixes: { STR: 2 } }),
+          makeGear(session.game, 'sword_t1', { rarity: 'epic', affixes: { STR: 9 } })];
+        const before = JSON.stringify(gear);
+        const view = createLootIcons(data, { gear }, item => data.equipment.get(item.id).name, session.game);
+        document.body.append(view);
+        const buttons = [...view.querySelectorAll('button')];
+        buttons[0].click();
+        const epic = view.querySelector('.victory-loot-detail').textContent;
+        buttons[1].click();
+        const common = view.querySelector('.victory-loot-detail').textContent;
+        return { rarities: buttons.map(b => b.dataset.rarity), epic, common, unchanged: JSON.stringify(gear) === before,
+          selected: buttons.map(b => b.getAttribute('aria-pressed')) };
+      });
+      assert.deepEqual(individualLoot.rarities, ['epic', 'common']);
+      assert.match(individualLoot.epic, /STR.*9/);
+      assert.match(individualLoot.common, /STR.*2/);
+      assert.ok(individualLoot.unchanged);
+      assert.deepEqual(individualLoot.selected, ['false', 'true']);
+
+      await fixture('bounty');
+      await page.goto(base + '/game/dungeon.html');
+      await page.locator('.battle-screen').waitFor();
+      assert.equal(await page.getByRole('button', { name: '挑戦する', exact: true }).count(), 0);
+      assert.equal(await page.getByRole('button', { name: '見送って通常戦へ', exact: true }).count(), 0);
+      // Simulate a completed escape and verify recovery remains available before retrying.
+      await page.goto(base + '/fixture');
+      await page.evaluate(async () => {
+        const { loadGameData } = await import('/game/js/gamedata.js?v=comprehensive-audit-1');
+        const { GameSession } = await import('/game/js/save.js?v=study-journal-1');
+        const { afterBattle } = await import('/game/js/dungeon.js?v=dungeon-flow-1');
+        const data = await loadGameData(), session = new GameSession();
+        if (session.run.battle.encounterKind !== 'bounty') throw Error('Expected bounty fight');
+        session.run.battle.result = 'fled'; afterBattle(data, session);
+      });
+      await page.goto(base + '/game/dungeon.html');
+      await page.getByRole('button', { name: '道具を使う', exact: true }).waitFor();
+      assert.equal(await page.locator('.battle-screen').count(), 0);
+      await page.reload();
+      await page.getByRole('button', { name: 'おまかせ回復', exact: true }).waitFor();
+      assert.deepEqual(errors, []);
+      results.push({ width, departure: 'pass', committedTravel: 'pass', stone: 'pass', victory: 'pass', bounty: 'pass', errors });
+      await context.close();
+    }
+    fs.writeFileSync(path.join(out, 'results.json'), JSON.stringify(results, null, 2));
+    console.log(JSON.stringify(results));
+  } finally { await browser.close(); }
+})().catch(error => { console.error(error); process.exitCode = 1; });

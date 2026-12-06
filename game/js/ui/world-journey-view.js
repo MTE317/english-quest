@@ -71,7 +71,7 @@ export function createJourneyMap({ data, game, season, currentKey, region }) {
     el('details', {}, el('summary', {}, '発見した道を一覧で見る'), el('ul', { class: 'journey-route-list' }, routes)));
 }
 
-export function createJourneyDeparture({ data, game, season, selectedStone, selectedDungeon, onStone, onDungeon }) {
+export function createJourneyDeparture({ data, game, season, selectedStone, selectedDungeon, onStone, onDungeon, departureAction }) {
   const stones = data.worldRoutes.stones.filter(stone => game.worldJourney.stones.includes(stone.id));
   const entries = worldEntries(data, game, selectedStone);
   const region = stones.find(stone => stone.id === selectedStone)?.region;
@@ -89,9 +89,12 @@ export function createJourneyDeparture({ data, game, season, selectedStone, sele
   }));
   return el('section', { class: 'journey-departure' },
     el('h2', { class: 'chapter-title' }, region ? `ワールドマップ ${region}` : 'ワールドマップ'),
-    el('div', { class: 'journey-stones', role: 'group', 'aria-label': '出発するワールドストーン' }, stones.map(stone => el('button', {
-      type: 'button', 'aria-pressed': String(stone.id === selectedStone), onclick: () => onStone(stone.id),
-    }, stone.name))),
+    el('label', {}, 'ワールドマップ', el('select', { class: 'select', 'aria-label': 'ワールドマップ',
+      onchange: event => onStone(event.target.value),
+    }, stones.map(stone => el('option', { value: stone.id, selected: stone.id === selectedStone },
+      `${stone.region ? `MAP${stone.region}：` : ''}${stone.name}`)))),
+    departureAction ? el('div', { class: 'panel departure-plan' },
+      el('h3', {}, entries.find(node => node.id === selectedDungeon)?.name ?? '行き先を選択'), departureAction) : null,
     el('p', { class: 'muted' }, selectedStone === data.worldRoutes.startStone ? '町から冒険に出発する。' : `${stones.find(s => s.id === selectedStone)?.name}へワープして出発する。`),
     entries.length || shardEntries.length ? [destinationButtons(entries.filter(node => !shardKeys.has(node.key)), '地域の入口'),
       shardEntries.length ? [el('h3', { class: 'journey-shard-heading' }, warpLabel),
