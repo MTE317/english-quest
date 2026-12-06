@@ -1,3 +1,5 @@
+import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=storage-pages-1';
+import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=renown-only-1';
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=comprehensive-audit-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -30,6 +32,19 @@ export function workshopView(data, g, act, rng, selection) {
     const access = craftAccess(data, def, workshopLevel);
     return access ? [{ def, ...access }] : [];
   });
+  const gearEntries = () => [
+    ...g.storage.gear.map(item => ({ item, location: '所持品' })),
+    ...g.party.flatMap(member => Object.values(member.equip ?? {}).filter(Boolean)
+      .map(item => ({ item, location: `${member.name}：装備中` }))),
+  ];
+  let gearList, bulkPanel;
+  // 取引は別のセーブコピー上で行う。表示用の個体を直接変更しない。
+  const currentGear = (game, uid) => {
+    const equipped = (game.party ?? []).flatMap(member => Object.values(member.equip ?? {}));
+    const matches = [...game.storage.gear.filter(item => item.uid === uid), ...equipped.filter(item => item?.uid === uid)];
+    if (matches.length !== 1) throw new Error('対象の装備を特定できません。選び直してください。');
+    return matches[0];
+  };
   const alchemy = data.alchemyRecipes.filter((recipe) => Number(recipe.workshop_rank) <= (g.facilities.alchemy ?? 1));
   const deck = el('section', { class: 'workshop-view' });
   const categoryOf = (def) => ['head', 'body', 'arm'].includes(def.slot) ? 'armor' : def.slot;
@@ -50,7 +65,7 @@ export function workshopView(data, g, act, rng, selection) {
       el('section', { class: 'shop-detail workshop-detail', 'aria-label': '選択した内容の詳細' }, details));
   }
 
-  function redraw() {
+  function redraw(focusPage) {
     const tabs = [['craft', '制作'], ['gear', '装備強化・分解'], ['alchemy', '調合台'], ['essence', '素材変換']];
     if (!tabs.some(([id]) => id === selection.tab)) selection.tab = 'craft';
     const switcher = el('div', { class: 'district-switch workshop-tabs', role: 'group', 'aria-label': '工房の窓口' },
@@ -82,21 +97,31 @@ export function workshopView(data, g, act, rng, selection) {
       return;
     }
     if (selection.tab === 'gear') {
-      const entries = [
-        ...g.storage.gear.map(item => ({ item, location: '所持品' })),
-        ...g.party.flatMap(member => Object.values(member.equip ?? {}).filter(Boolean)
-          .map(item => ({ item, location: `${member.name}：装備中` }))),
-      ];
-      const gear = entries.find(({ item }) => item.uid === selection.gear)?.item ?? entries[0]?.item;
+      const entries = gearList ??= gearEntries();
+      if (selection.gearPage == null && selection.gear != null) {
+        // 最初に詳細から来た場合、指定した個体があるページを開く。
+        const index = entries.findIndex(({item}) => item.uid === selection.gear);
+        if (index >= 0) selection.gearPage = Math.floor(index / STORAGE_PAGE_SIZE);
+      }
+      const page = storagePage(entries, selection.gearPage ?? 0);
+      selection.gearPage = page.page;
+      const gear = page.entries.find(({ item }) => item.uid === selection.gear)?.item ?? page.entries[0]?.item;
       selection.gear = gear?.uid;
-      render(deck, switcher, bulkDismantlePanel(), iconCatalog(entries.map(({ item, location }) => {
-        const def = data.equipment.get(item.id);
-        const rarity = item.rarity === 'unique' ? 'ユニーク'
-          : data.rarityTable.find(r => r.id === item.rarity)?.name ?? 'コモン';
-        return { id: String(item.uid), name: `${def?.name ?? item.id}${item.enh > 0 ? ' +' + item.enh : ''}`,
-          rarity: item.rarity, caption: `${rarity} ／ ${location}`, icon: () => equipmentIcon(def) ?? uiIcon('gear') };
-      }), gear ? String(gear.uid) : '', id => { selection.gear = entries.find(({ item }) => String(item.uid) === id)?.item.uid; },
-      gear ? gearOptions(gear) : [], '強化・分解できる装備がありません。'));
+      if (bulkPanel === undefined) bulkPanel = bulkDismantlePanel();
+      render(deck, switcher, bulkPanel,
+        page.pages > 1 ? el('p', { class: 'small muted', 'aria-live': 'polite' },
+          `全${entries.length}件 ／ ${page.start + 1}〜${page.end}件`) : null,
+        catalogPagination(page, '工房の装備ページ', (n, focus) => { selection.gearPage = n; redraw(focus); }),
+        iconCatalog(page.entries.map(({ item, location }) => {
+          const def = data.equipment.get(item.id);
+          const rarity = item.rarity === 'unique' ? 'ユニーク'
+            : data.rarityTable.find(r => r.id === item.rarity)?.name ?? 'コモン';
+          return { id: String(item.uid), name: `${def?.name ?? item.id}${item.enh > 0 ? ' +' + item.enh : ''}`,
+            rarity: item.rarity, caption: `${rarity} ／ ${location}`, icon: () => equipmentIcon(def) ?? uiIcon('gear') };
+        }), gear ? String(gear.uid) : '', id => { selection.gear = page.entries.find(({ item }) => String(item.uid) === id)?.item.uid; },
+        gear ? gearOptions(gear) : [], '強化・分解できる装備がありません。'));
+      if (focusPage) (deck.querySelector(`[data-catalog-page="${focusPage}"]:not([disabled])`)
+        ?? deck.querySelector('.workshop-grid [aria-pressed="true"]'))?.focus({ preventScroll: true });
       return;
     }
     if (selection.tab === 'alchemy') {
@@ -199,10 +224,11 @@ export function workshopView(data, g, act, rng, selection) {
     };
     const targets = bulkDismantleTargets(data, g, filter);
     const result = bulkDismantleYield(data, targets);
+    const expected = { ...result, uids: targets.map(item => item.uid) };
     const toggle = (key, value) => {
       const list = new Set(selection[key] ?? []);
       list.has(value) ? list.delete(value) : list.add(value);
-      selection[key] = [...list]; redraw();
+      selection[key] = [...list]; bulkPanel = undefined; redraw();
     };
     const chip = (label, checked, onchange) => el('label', { class: 'bulk-chip' },
       el('input', { type: 'checkbox', checked, onchange }), label);
@@ -216,12 +242,12 @@ export function workshopView(data, g, act, rng, selection) {
         stars.map(star => chip(`★${star}`, filter.stars.includes(star), () => toggle('bulkStars', star)))),
       el('fieldset', { class: 'bulk-group' }, el('legend', {}, 'レアリティ'),
         rarities.map(id => chip(rarityName(id), filter.rarities.includes(id), () => toggle('bulkRarities', id)))),
-      chip('強化済み（+1以上）も含める', filter.includeEnhanced, (e) => { selection.bulkEnhanced = e.target.checked; redraw(); }),
+      chip('強化済み（+1以上）も含める', filter.includeEnhanced, (e) => { selection.bulkEnhanced = e.target.checked; bulkPanel = undefined; redraw(); }),
       el('p', {}, targets.length ? `対象 ${targets.length}個 → ${bulkDismantleText(result)}` : '★とレアリティを選ぶと対象が表示されます。'),
       skippedEnhanced > 0 ? el('p', { class: 'muted' }, `強化済みの${skippedEnhanced}個は除いています。`) : null,
       btn(`${targets.length}個をまとめて分解`, () => {
         if (confirm(`装備${targets.length}個を分解しますか？ ${bulkDismantleText(result)}を得ます。元には戻せません。`))
-          act((game) => dismantleMany(data, game, filter));
+          act((game) => dismantleMany(data, game, filter, expected));
       }, !targets.length));
     return details;
   }
@@ -247,18 +273,18 @@ export function workshopView(data, g, act, rng, selection) {
         const stone = upgrade.stone;
         return `+${item.enh + 1}：${upgrade.price} G・成功率${Math.round(upgrade.odds * 100)}% ／ ${stone.name} ${availableStones(g, stone)}/${stone.count}個分（石${g.storage.materials[stone.id] ?? 0}個・欠片${g.storage.materials[stoneFragmentId(STONE_STAGES.findIndex(row => row.id === stone.id) + 1)] ?? 0}個、欠片3個＝石1個）`;
       })()) : el('p', { class: 'small muted' }, '強化上限 +10'),
-      btn('強化する', () => act((game) => enhance(data, game, item, rng())),
+      btn('強化する', () => act((game) => enhance(data, game, currentGear(game, item.uid), rng())),
         !upgrade?.unlocked || g.gold < upgrade.price || availableStones(g, upgrade.stone) < upgrade.stone.count),
       inStorage ? btn(`分解する（${salvage}）`, () => {
         if (confirm(`${definition.name}を分解しますか？ ${salvage}を得ます。`))
-          act((game) => dismantle(data, game, item));
+          act((game) => dismantle(data, game, currentGear(game, item.uid)));
       }) : el('p', { class: 'small muted' }, '装備中のアイテムは分解できません。分解する場合は装備を外してください。'),
       enchantForm(item, definition),
       stats.some(([key]) => numericEffect(key)) ? panel('② 数値だけ再抽選',
         el('p', { class: 'small muted' }, `選んだ効果の種類は変わりません。${price} G・粉${powder}個。数値が下がることもあります。`),
         stats.filter(([key]) => numericEffect(key)).map(([key, value]) =>
           btn(`${describeEffect(data, key, value)} の数値を引き直す`,
-            () => act(game => reroll(data, game, item, key, rng())), !affordable))) : null,
+            () => act(game => reroll(data, game, currentGear(game, item.uid), key, rng())), !affordable))) : null,
     ];
   }
 
@@ -283,7 +309,7 @@ export function workshopView(data, g, act, rng, selection) {
     return panel('① 全再付与',
       el('label', {}, '追加エッセンス／季節限定レア・ボス素材（任意・1個）', materialSelect),
       preview,
-      btn('すべて再抽選する', () => act(game => enchant(data, game, item, materialSelect.value, rng())),
+      btn('すべて再抽選する', () => act(game => enchant(data, game, currentGear(game, item.uid), materialSelect.value, rng())),
         g.gold < price || (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) < powder));
   }
 

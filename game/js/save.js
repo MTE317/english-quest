@@ -32,6 +32,7 @@ const clone = (x) => (x == null ? x : structuredClone(x));
 export class SaveStore {
   constructor(storage) {
     this.storage = safeStorage(storage);
+    this.lastRaw = null;
   }
 
   /**
@@ -41,6 +42,7 @@ export class SaveStore {
   read() {
     let raw;
     try { raw = this.storage?.getItem(SAVE_KEY); } catch (e) { reportStorageError('save-read', e); return { status: 'none' }; }
+    this.lastRaw = raw ?? null;
     if (!raw) return { status: 'none' };
     let data;
     try {
@@ -75,7 +77,16 @@ export class SaveStore {
   /** 容量不足などで書けなくても例外で画面を止めない（失敗時は false）。 */
   write(data) {
     if (!this.storage) return false;
-    return writeStorage(this.storage, SAVE_KEY, JSON.stringify(data), 'save');
+    const raw = JSON.stringify(data);
+    if (!writeStorage(this.storage, SAVE_KEY, raw, 'save')) return false;
+    this.lastRaw = raw;
+    return true;
+  }
+
+  /** プレイヤーが見ている状態からセーブが変わったか。過去のセーブ形は書き換えない。 */
+  isCurrent() {
+    try { return !!this.storage && this.storage.getItem(SAVE_KEY) === this.lastRaw; }
+    catch { return false; }
   }
 
   clear() {
@@ -159,6 +170,26 @@ export class GameSession {
     this.#need();
     fn(this.state.game);
     this.save();
+  }
+
+  /** 町の取引だけを仮コピーで処理し、保存できた場合にだけ画面の状態を確定。 */
+  transactTown(fn) {
+    this.#need();
+    if (this.inDungeon) throw new Error('遠征中は町で取引できません。');
+    if (this.readOnly) throw new Error('このセーブは読み取り専用です。');
+    const check = () => {
+      if (!this.store.isCurrent()) throw new Error('セーブを確認できません。別の画面で更新していたら、再読み込みしてから操作してください。');
+    };
+    check();
+    const pending = { ...this.state, game: clone(this.game) };
+    const result = fn(pending.game);
+    pending.savedAt = this.now();
+    check();
+    if (!this.store.write(pending)) {
+      throw new Error('保存できなかったため操作を取り消しました。保存を確認してから、もう一度お試しください。');
+    }
+    this.state = pending;
+    return result;
   }
 
   /** ダンジョンに入る。入る直前の game を写しておく */

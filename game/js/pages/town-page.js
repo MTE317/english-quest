@@ -80,8 +80,7 @@ function facilityLink(id) {
 /** 進み具合を変えて保存し、結果を出す。失敗したら理由を出す */
 function act(fn) {
   try {
-    let msg;
-    session.update((g) => { msg = fn(g); recordStoredMaterials(g); });
+    const msg = session.transactTown((g) => { const result = fn(g); recordStoredMaterials(g); return result; });
     flash = { ok: true, text: Array.isArray(msg) ? msg.join('　') : msg };
   } catch (e) { flash = { ok: false, text: e.message }; }
   draw();
@@ -385,7 +384,7 @@ function refresh() {
     // 名声ポイントがたまっていれば、町に戻った時点でも自動で昇格する
     const rankUps = session.game.party && !session.inDungeon ? checkRankUp(data, session.game) : [];
     if (rankUps.length) flash = { ok: true, text: rankUps.join('　') };
-    session.save();
+    if (session.inDungeon || session.store.isCurrent()) session.save();
   }
   draw();
 }

@@ -277,9 +277,18 @@ export function bulkDismantleText({ fragments, powder }) {
     .filter(Boolean).join('・');
 }
 
-export function dismantleMany(data, game, filter) {
+export function dismantleMany(data, game, filter, expected = null) {
   const targets = bulkDismantleTargets(data, game, filter);
   if (!targets.length) throw new Error('条件に合う装備がありません。');
+  if (expected) {
+    const now = bulkDismantleYield(data, targets);
+    const uids = new Set(expected.uids);
+    if (uids.size !== targets.length || targets.some(gear => !uids.has(gear.uid))
+      || now.powder !== expected.powder || STONE_STAGES.some(({name}) =>
+        (now.fragments[name] ?? 0) !== (expected.fragments[name] ?? 0))) {
+      throw new Error('分解の対象か報酬が変わりました。もう一度確認してください。');
+    }
+  }
   const result = disposeGear(data, game, targets);
   return `装備${result.count}個を分解し、${bulkDismantleText(result)}を得た。`;
 }
