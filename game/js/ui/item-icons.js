@@ -27,7 +27,7 @@ export function itemIconKey(item) {
   if (effect.startsWith('heal_hp')) return 'hp';
   if (effect.startsWith('heal_mp')) return 'mp';
   if (effect.startsWith('revive')) return 'revive';
-  if (effect.startsWith('cure')) return 'cure';
+  if (effect.startsWith('cure') || effect.startsWith('buff_') || effect === 'receive_heal') return 'cure';
   return 'other';
 }
 export const itemIcon = item => spriteIcon(itemIconKey(item));

@@ -54,6 +54,12 @@ fs.mkdirSync(out, { recursive: true });
           }
           if (mode === 'victory') { win(true); return; }
           while (session.run.state === 'ready') win();
+          if (mode === 'boss') {
+            flow.travelWorldExit(data, session, 'left', session.run.worldVisit);
+            win();
+            win();
+            if (!flow.isBossBattle(data, session.run)) throw Error('Expected upcoming boss fight');
+          }
         }, mode);
       }
       await fixture('departure');
@@ -79,7 +85,7 @@ fs.mkdirSync(out, { recursive: true });
       await page.getByRole('button', { name: 'おまかせ回復', exact: true }).click();
       await page.getByText('おまかせ回復の結果', { exact: true }).waitFor();
       await page.reload();
-      await page.getByRole('button', { name: '先に進む', exact: true }).waitFor();
+      await page.getByRole('button', { name: '先へ進む', exact: true }).waitFor();
       assert.equal(await page.locator('.journey-exits').count(), 0);
       await page.screenshot({ path: path.join(out, `arrival-${width}.png`), fullPage: true });
 
@@ -99,18 +105,18 @@ fs.mkdirSync(out, { recursive: true });
       });
       await page.goto(base + '/game/dungeon.html');
       await page.locator('.journey-exits button').filter({ hasText: '直進' }).click();
-      await page.getByRole('button', { name: '先に進む', exact: true }).waitFor();
+      await page.getByRole('button', { name: '先へ進む', exact: true }).waitFor();
       assert.equal(await page.locator('.journey-exits').count(), 0);
       assert.equal(await page.getByRole('button', { name: 'おまかせ回復', exact: true }).count(), 1);
       await page.reload();
-      await page.getByRole('button', { name: '先に進む', exact: true }).waitFor();
+      await page.getByRole('button', { name: '先へ進む', exact: true }).waitFor();
       await page.screenshot({ path: path.join(out, `stone-${width}.png`), fullPage: true });
 
       await fixture('victory');
       await page.goto(base + '/game/dungeon.html');
       await page.locator('.victory-rewards').waitFor({ timeout: 30000 });
       const rewards = await page.locator('.victory-rewards').boundingBox();
-      for (const name of ['次の戦闘へ', '道具を使う', 'おまかせ回復']) {
+      for (const name of ['先へ進む', '道具を使う', 'おまかせ回復']) {
         const rect = await page.getByRole('button', { name, exact: true }).boundingBox();
         assert.ok(rect.y + rect.height <= rewards.y, name);
       }
@@ -143,6 +149,19 @@ fs.mkdirSync(out, { recursive: true });
       assert.match(individualLoot.common, /STR.*2/);
       assert.ok(individualLoot.unchanged);
       assert.deepEqual(individualLoot.selected, ['false', 'true']);
+
+      await fixture('boss');
+      await page.goto(base + '/game/dungeon.html');
+      const advance = page.getByRole('button', { name: '先へ進む', exact: true });
+      await advance.waitFor();
+      assert.equal(await page.getByRole('button', { name: /ボスに挑む/ }).count(), 0);
+      assert.equal(await page.locator('.battle-screen').count(), 0);
+      await advance.click();
+      await page.locator('.battle-screen').waitFor();
+      assert.equal(await page.evaluate(async () => {
+        const { GameSession } = await import('/game/js/save.js?v=study-journal-1');
+        return new GameSession().run.battle.enemies.some(enemy => enemy.monsterId === 'map1_well_keeper' && enemy.boss);
+      }), true);
 
       await fixture('bounty');
       await page.goto(base + '/game/dungeon.html');
