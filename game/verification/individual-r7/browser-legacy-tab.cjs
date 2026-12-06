@@ -11,7 +11,7 @@ const repro=process.argv.includes('--repro');
 (async()=>{
  const [{loadData},{createNewGame,defaultPartySpecs},{readJson},{makeGear}]=await Promise.all([
    import('../../../sim/balance.mjs'),import('../../js/game-state.js'),import('../../tests/helpers.js'),import('../../js/character.js')]);
- const data=loadData({worldLayout:'map5'}),g=createNewGame(data,defaultPartySpecs(data));
+ const data=loadData({worldLayout:'map5',rules:'legacy'}),g=createNewGame(data,defaultPartySpecs(data));
  const gear=makeGear(g,'sword_t1',{enh:7,affixes:{STR:3}});g.storage.gear=[gear];g.gold=20000;
  const fixture=JSON.stringify({version:3,savedAt:42,game:g,run:null});
  const study='{"v":2,"words":{"sample":[2.45,5,19500000,19900000,11,4,6,20,2]}}';

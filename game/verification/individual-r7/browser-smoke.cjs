@@ -6,7 +6,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8789';
     import('../../../sim/balance.mjs'),import('../../js/game-state.js'),import('../../js/character.js'),
     import('../../js/save.js'),import('../../tests/helpers.js'),import('../../js/csv.js')
   ]);
-  const data=loadData({worldLayout:'map5'}), key='englishQuest.save.v2',id='cr1_sword';
+  const data=loadData({worldLayout:'map5',rules:'legacy'}), key='englishQuest.save.v2',id='cr1_sword';
   const bundle=process.env.CHROMIUM_PATH?null:require('@sparticuz/chromium').default;
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??await bundle.executablePath(),args:bundle?.args??['--no-sandbox']});
   try{
@@ -19,8 +19,11 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8789';
       const original=mem.getItem(key),page=await browser.newPage({viewport:{width,height:844},isMobile:true,hasTouch:true});
       page.setDefaultTimeout(10000);
       const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('response',r=>{if(r.status()>=400)errors.push(r.url());});
-      if(generation)await page.route('**/data/equipment_rules.json',route=>route.fulfill({
-        contentType:'application/json',json:{...readJson('equipment_rules.json'),activeAffixGeneration:generation,activeHandsGeneration:1},
+      await page.route('**/data/equipment_rules.json',route=>route.fulfill({
+        contentType:'application/json',json:{...readJson('equipment_rules.json'),activeAffixGeneration:generation,activeHandsGeneration:generation?1:0},
+      }));
+      await page.route('**/data/combat_rules.json',route=>route.fulfill({
+        contentType:'application/json',json:{...readJson('combat_rules.json'),activeGeneration:generation?1:0},
       }));
       await page.addInitScript(({key,original})=>{
         if(!sessionStorage.getItem('r7-fixture')){

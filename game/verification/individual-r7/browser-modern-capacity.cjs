@@ -6,7 +6,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8793';
    {rollGearDrop},{gearDropPool},{makeGear},{readJson}]=await Promise.all([
    import('../../../sim/balance.mjs'),import('../../js/combat-rulebook.js'),import('../../js/game-state.js'),
    import('../../js/loot.js'),import('../../js/gear-drop-rules.js'),import('../../js/character.js'),import('../../tests/helpers.js')]);
- const data=loadData({worldLayout:'map5'}), rng=rngFor(5231);
+ const data=loadData({worldLayout:'map5',rules:'legacy'}), rng=rngFor(5231);
  const town=()=>createNewGame(data,defaultPartySpecs(data));
  const legacy=town();
  legacy.storage.gear=Array.from({length:10000},(_,i)=>makeGear(legacy,['sword_t1','shield_t1','spear_t1'][i%3],

@@ -13,7 +13,7 @@ const checkpoint = key + '.beforeV4';
     await Promise.all([import('../../../sim/balance.mjs'), import('../../js/game-state.js'),
       import('../../js/character.js'), import('../../tests/helpers.js')]);
   const oldSource = execFileSync('git', ['show', v3Commit + ':game/js/save.js'], { encoding: 'utf8' });
-  const data = loadData({ worldLayout: 'map5' });
+  const data = loadData({ worldLayout: 'map5', rules:'legacy' });
   const g = createNewGame(data, defaultPartySpecs(data));
   g.storage.gear = Array.from({ length: 10000 }, (_, i) => makeGear(g, ['sword_t1', 'shield_t1', 'spear_t1'][i % 3], {
     rarity: i % 5 ? 'common' : 'artifact', enh: i % 11,
