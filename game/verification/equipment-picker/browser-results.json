@@ -1,0 +1,44 @@
+[
+  {
+    "width": 320,
+    "currentDetails": true,
+    "filters": true,
+    "pagination": true,
+    "comparison": true,
+    "saveUnchangedByPreview": true,
+    "equip": true,
+    "preservedPage": true,
+    "escapeFocusAndScroll": true,
+    "unavailable": true,
+    "dungeonReadOnly": true,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "currentDetails": true,
+    "filters": true,
+    "pagination": true,
+    "comparison": true,
+    "saveUnchangedByPreview": true,
+    "equip": true,
+    "preservedPage": true,
+    "escapeFocusAndScroll": true,
+    "unavailable": true,
+    "dungeonReadOnly": true,
+    "errors": []
+  },
+  {
+    "width": 1000,
+    "currentDetails": true,
+    "filters": true,
+    "pagination": true,
+    "comparison": true,
+    "saveUnchangedByPreview": true,
+    "equip": true,
+    "preservedPage": true,
+    "escapeFocusAndScroll": true,
+    "unavailable": true,
+    "dungeonReadOnly": true,
+    "errors": []
+  }
+]
