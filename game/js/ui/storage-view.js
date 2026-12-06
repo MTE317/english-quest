@@ -1,102 +1,135 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
-import { describeEffect } from '../equipment-effects.js?v=total-test-1';
+import { describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
+import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=storage-pages-1';
 
-// 所持品の表示順と選択状態だけを管理し、所持品の保存順は変更しない。
+// 一覧は最大48個。フィルタ・並べ替え・ページ移動では保存処理を呼ばない。
 export function storageView(data, game, state) {
-  const rarityIds = [...data.rarityTable.map(r => r.id), 'unique'];
-  const rarityNames = new Map([...data.rarityTable.map(r => [r.id, r.name]), ['unique', 'ユニーク']]);
-  const rarityOf = (gear, def) => def.unique || gear.crafted ? 'unique' : gear.rarity || 'common';
-  const modes = [
-    { id: 'materials', label: '素材' }, { id: 'gear', label: '装備' }, { id: 'items', label: '道具' },
-  ];
-  const root = el('section', { class: 'storage-view', 'aria-label': '所持品' });
+  const rarityNames = new Map([...data.rarityTable.map(r => [r.id,r.name]), ['unique','ユニーク']]);
+  const modes = [{ id:'materials',label:'素材' },{ id:'gear',label:'装備' },{ id:'items',label:'道具' }];
+  const root = el('section', { class:'storage-view', 'aria-label':'所持品' });
+  state.sorts ??= {}; state.selected ??= {}; state.pages ??= {}; state.filters ??= {};
+  const cache = new Map(), sortedCache = new Map();
   function entriesFor(mode) {
-    if (mode === 'gear') return game.storage.gear.map((gear, index) => {
-      const def = data.equipment.get(gear.id);
-      const rarity = rarityOf(gear, def ?? {});
-      return { id: String(gear.uid ?? index), name: (def?.name ?? gear.id) + (gear.enh > 0 ? ` +${gear.enh}` : ''),
-        owned: 1, rank: def?.star ?? 0, rarity, rarityOrder: rarityIds.indexOf(rarity), def, gear,
-        icon: () => equipmentIcon(def) ?? uiIcon('gear'),
-        description: [rarityNames.get(rarity) ?? rarity, def ? `★${def.star}` : ''].filter(Boolean).join(' ／ ') };
-    });
-    const stock = mode === 'materials' ? game.storage.materials : game.items;
-    const catalog = mode === 'materials' ? data.materials : data.items;
-    return Object.entries(stock).filter(([, n]) => n > 0).map(([id, owned]) => {
-      const def = catalog.get(id);
-      return { id, name: def?.name ?? id, owned, rank: mode === 'materials' ? def?.rank ?? 0 : 0,
-        def, icon: () => uiIcon(mode === 'materials' ? 'storage' : 'items'),
-        description: mode === 'materials' ? `★${def?.rank ?? 1}` : def?.description ?? '' };
-    });
+    if (!cache.has(mode)) cache.set(mode,storageEntries(data,game,mode));
+    return cache.get(mode);
   }
-  function draw(focus) {
-    const mode = modes.some(m => m.id === state.mode) ? state.mode : 'materials';
+  function sortedFor(mode,sort) {
+    const key = mode+':'+sort;
+    if (!sortedCache.has(key)) sortedCache.set(key,sortStorage(entriesFor(mode),sort));
+    return sortedCache.get(key);
+  }
+  function drawMode(focusTab = false) {
+    const mode = modes.some(m=>m.id===state.mode) ? state.mode : 'materials';
     state.mode = mode;
+    const entries = entriesFor(mode);
+    const filter = state.filters[mode] ??= {};
     const options = [
-      ...(mode === 'gear' ? [['rarity_desc', 'レアリティ：高い順'], ['rarity_asc', 'レアリティ：低い順']] : []),
-      ...(mode === 'materials' ? [['rank_desc', '★ランク：高い順'], ['rank_asc', '★ランク：低い順']] : []),
-      ['name', '名前順'], ['count', '所持数：多い順'],
+      ...(mode==='gear' ? [['rarity_desc','レアリティ：高い順'],['rarity_asc','レアリティ：低い順'],
+        ['rank_desc','★：高い順'],['rank_asc','★：低い順'],['enh_desc','強化値：高い順'],['enh_asc','強化値：低い順'],['recent','所持品に追加された順（新しい順）']] : []),
+      ...(mode==='materials' ? [['rank_desc','★ランク：高い順'],['rank_asc','★ランク：低い順']] : []),
+      ['name','名前順'], ...(mode!=='gear' ? [['count','所持数：多い順']] : []),
     ];
-    state.sorts ??= {};
-    const sort = options.some(([id]) => id === state.sorts[mode]) ? state.sorts[mode] : options[0][0];
-    state.sorts[mode] = sort;
-    const entries = entriesFor(mode).sort((a, b) => {
-      const primary = sort === 'rarity_desc' ? b.rarityOrder - a.rarityOrder
-        : sort === 'rarity_asc' ? a.rarityOrder - b.rarityOrder
-        : sort === 'rank_desc' ? b.rank - a.rank : sort === 'rank_asc' ? a.rank - b.rank
-        : sort === 'count' ? b.owned - a.owned : 0;
-      return primary || (sort.startsWith('rarity') ? b.rank - a.rank : 0)
-        || a.name.localeCompare(b.name, 'ja', { numeric: true }) || a.id.localeCompare(b.id, 'ja', { numeric: true });
-    });
-    state.selected ??= {};
-    const selected = entries.find(e => e.id === state.selected[mode]) ?? entries[0];
-    state.selected[mode] = selected?.id;
-    const grid = el('div', { class: 'shop-grid storage-grid', role: 'group', 'aria-label': '所持品一覧', tabindex: '0' });
-    const detail = el('section', { class: 'shop-detail', 'aria-label': '所持品の詳細' });
+    let sort = options.some(([id])=>id===state.sorts[mode]) ? state.sorts[mode] : options[0][0];
+    state.sorts[mode]=sort;
+    const results = el('div', { class:'storage-results' });
+    const grid = el('div', { class:'shop-grid storage-grid', role:'group', 'aria-label':'所持品一覧', tabindex:'0' });
+    const detail = el('section', { class:'shop-detail', 'aria-label':'所持品の詳細' });
+    const summary = el('p',{class:'small muted storage-count','aria-live':'polite'});
+    const nav = el('nav',{'aria-label':'所持品ページ','class':'storage-pagination'});
+    const controls = el('div',{class:'storage-filters'});
     const buttons = new Map();
-    const icon = entry => el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, entry.icon());
+    let selectedId;
+    const icon = entry => el('span',{class:'shop-item-icon','aria-hidden':'true'}, entry.gear
+      ? equipmentIcon(entry.def) ?? uiIcon('gear') : uiIcon(mode==='materials'?'storage':'items'));
     function select(entry) {
-      state.selected[mode] = entry.id;
-      for (const [id, button] of buttons) button.setAttribute('aria-pressed', String(id === entry.id));
+      const old=buttons.get(selectedId); if(old) old.setAttribute('aria-pressed','false');
+      selectedId=entry.id; state.selected[mode]=entry.id;
+      buttons.get(selectedId)?.setAttribute('aria-pressed','true');
+      const fixed = entry.gear ? describeIntrinsicEffects(data,entry.def) : '';
       render(detail,
-        el('header', {}, icon(entry), el('h2', {}, entry.name)),
-        el('p', { class: 'shop-description' }, entry.description),
-        el('p', {}, `所持数：${entry.owned}個`),
-        entry.gear ? [
-          ...Object.entries(entry.gear.affixes ?? {}).map(([key, value]) =>
-            el('p', { class: 'small' }, `${entry.gear.affixOrigins?.[key] === 'unique' ? '固有' : '共通'}：${describeEffect(data, key, value)}`)),
-        ] : null);
+        el('header',{},icon(entry),el('h2',{},entry.name)),
+        el('p',{class:'shop-description'},entry.description),
+        el('p',{},'所持数：'+entry.owned+'個'),
+        fixed ? el('p',{class:'small'},'固定：'+fixed) : null,
+        entry.gear ? Object.entries(entry.gear.affixes ?? {}).map(([key,value])=>
+          el('p',{class:'small'},(entry.gear.affixOrigins?.[key]==='unique'?'固有':'共通')+'：'+describeEffect(data,key,value))) : null);
     }
-    render(grid, entries.map(entry => {
-      const button = el('button', { type: 'button', class: 'shop-slot', 'data-rarity': entry.rarity ?? 'common',
-        'aria-pressed': String(entry.id === selected?.id),
-        'aria-label': `${entry.name}、${entry.description}、所持${entry.owned}個`,
-        onclick: () => select(entry),
-      }, icon(entry), el('span', { class: 'shop-slot-name' }, entry.name),
-      el('span', { class: 'shop-slot-count' }, entry.rarity ? rarityNames.get(entry.rarity) ?? entry.rarity : mode === 'materials' ? `★${entry.rank}` : ''),
-      el('span', { class: 'shop-slot-count' }, `×${entry.owned}`));
-      buttons.set(entry.id, button);
-      return button;
-    }));
-    if (selected) select(selected);
-    render(root,
-      el('div', { class: 'district-switch storage-tabs', role: 'group', 'aria-label': '所持品の種類' },
-        modes.map(m => el('button', { type: 'button', 'data-storage-tab': m.id,
-          'aria-pressed': String(mode === m.id), onclick: () => { state.mode = m.id; draw('tab'); },
-        }, m.label))),
-      el('label', { class: 'storage-sort' }, '並べ替え',
-        el('select', { class: 'select', 'aria-label': '所持品の並べ替え', onchange: event => {
-          state.sorts[mode] = event.target.value; draw('sort');
-        } }, options.map(([id, title]) => el('option', { value: id, selected: sort === id }, title)))),
-      el('p', { class: 'small muted' }, `${modes.find(m => m.id === mode).label}：${entries.length}${mode === 'gear' ? '個' : '種類'}`),
-      selected ? el('div', { class: 'shop-layout' }, grid, detail)
-        : el('p', { class: 'shop-detail muted' }, 'この種類の所持品はありません。'));
-    if (focus === 'sort') root.querySelector('select')?.focus({ preventScroll: true });
-    if (focus === 'tab') root.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    let filteredEntries = [];
+    function drawPage(focusPage) {
+      const p=storagePage(filteredEntries,state.pages[mode]??0);
+      state.pages[mode]=p.page;
+      buttons.clear(); selectedId=undefined;
+      const selected = p.entries.find(e=>e.id===state.selected[mode]) ?? p.entries[0];
+      render(grid,p.entries.map(entry=>{
+        const button=el('button',{type:'button',class:'shop-slot','data-rarity':entry.rarity??'common',
+          'aria-pressed':'false','aria-label':entry.name+'、'+entry.description+'、所持'+entry.owned+'個',
+          onclick:()=>select(entry)},icon(entry),el('span',{class:'shop-slot-name'},entry.name),
+          el('span',{class:'shop-slot-count'},entry.gear ? '★'+entry.rank+' ／ '+(rarityNames.get(entry.rarity)??entry.rarity)
+            : mode==='materials'?'★'+entry.rank:''),
+          entry.gear?null:el('span',{class:'shop-slot-count'},'×'+entry.owned));
+        buttons.set(entry.id,button);return button;
+      }));
+      grid.scrollTop=0;
+      if(selected) select(selected); else { delete state.selected[mode]; render(detail); }
+      const unit=mode==='gear'?'個':'種類';
+      render(summary,'全'+entries.length+unit+' ／ 該当'+filteredEntries.length+unit+
+        (filteredEntries.length?' ／ '+(p.start+1)+'～'+p.end+'を表示':''));
+      const goto = (page,focus) => { state.pages[mode]=page; drawPage(focus); };
+      render(nav,
+        el('button',{type:'button','data-storage-page':'first',disabled:p.page===0,onclick:()=>goto(0,'first')},'最初'),
+        el('button',{type:'button','data-storage-page':'prev',disabled:p.page===0,onclick:()=>goto(p.page-1,'prev')},'前へ'),
+        el('span',{},(p.page+1)+' / '+p.pages),
+        el('button',{type:'button','data-storage-page':'next',disabled:p.page>=p.pages-1,onclick:()=>goto(p.page+1,'next')},'次へ'),
+        el('button',{type:'button','data-storage-page':'last',disabled:p.page>=p.pages-1,onclick:()=>goto(p.pages-1,'last')},'最後'));
+      render(results,summary,filteredEntries.length ? nav : null,
+        selected ? el('div',{class:'shop-layout'},grid,detail)
+          : el('p',{class:'shop-detail muted'},entries.length?'条件に合う所持品がありません。':'この種類の所持品はありません。'));
+      if(focusPage) (nav.querySelector?.('[data-storage-page="'+focusPage+'"]:not([disabled])') ?? grid).focus?.({preventScroll:true});
+    }
+    function refresh(resetPage=true) {
+      if(resetPage){state.pages[mode]=0; delete state.selected[mode];}
+      filteredEntries=filterStorage(sortedFor(mode,sort),filter);
+      drawPage();
+    }
+    const option = (id,title,current) => el('option',{value:id,selected:String(id)===String(current)},title);
+    const selectControl=(label,key,choices,change) => el('label',{class:'storage-filter'},label,
+      el('select',{class:'select','aria-label':label,onchange:e=>{filter[key]=e.target.value;change?.();refresh();}},
+        choices.map(([id,title])=>option(id,title,filter[key]??''))));
+    const subtypeHost=el('div',{class:'storage-subtype'});
+    function drawSubtype() {
+      const byType=new Map(entries.filter(e=>e.slot===filter.slot&&e.subtype).map(e=>[e.subtype,e.typeName]));
+      if(!byType.has(filter.subtype)) filter.subtype='';
+      render(subtypeHost,byType.size?selectControl('装備種別','subtype',[['','すべて'],...byType]):null);
+    }
+    function drawControls() {
+      const stars=[...new Set(entries.map(e=>e.rank).filter(n=>n>0))].sort((a,b)=>a-b);
+      const rarities=[...rarityNames].filter(([id])=>entries.some(e=>e.rarity===id));
+      const slots=STORAGE_SLOTS.filter(([id])=>entries.some(e=>e.slot===id));
+      if(mode==='gear') drawSubtype();
+      render(controls,
+        el('label',{class:'storage-filter storage-search'},'名前検索',
+          el('input',{type:'search',value:filter.query??'',placeholder:'名前の一部を入力','aria-label':'名前検索',
+            oninput:e=>{filter.query=e.target.value;refresh();}})),
+        mode==='gear'?[
+          selectControl('★','star',[['','すべて'],...stars.map(n=>[String(n),'★'+n])]),
+          selectControl('レアリティ','rarity',[['','すべて'],...rarities]),
+          selectControl('装備部位','slot',[['','すべて'],...slots],()=>{filter.subtype='';drawSubtype();}),
+          subtypeHost,
+        ]:null,
+        el('label',{class:'storage-filter'},'並べ替え',
+          el('select',{class:'select','aria-label':'所持品の並べ替え',onchange:e=>{state.sorts[mode]=sort=e.target.value;refresh();}},
+            options.map(([id,title])=>option(id,title,sort)))),
+        el('button',{type:'button',class:'storage-reset',onclick:()=>{
+          for(const key of Object.keys(filter)) delete filter[key];drawControls();refresh();
+        }},'絞り込み解除'));
+    }
+    const tabs=el('div',{class:'district-switch storage-tabs',role:'group','aria-label':'所持品の種類'},
+      modes.map(m=>el('button',{type:'button','data-storage-tab':m.id,'aria-pressed':String(mode===m.id),
+        onclick:()=>{state.mode=m.id;drawMode(true);}},m.label)));
+    drawControls(); refresh(false); render(root,tabs,controls,results);
+    if(focusTab) tabs.querySelector?.('[aria-pressed="true"]')?.focus?.({preventScroll:true});
   }
-  draw();
-  return root;
+  drawMode();return root;
 }
-
-

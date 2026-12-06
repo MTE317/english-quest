@@ -15,7 +15,7 @@ import { workshopView, managementView, templeExtras } from '../ui/facility-view.
 import { itemShopView } from '../ui/town-shops.js?v=bulk-sell-1';
 import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
-import { storageView } from '../ui/storage-view.js?v=total-test-1';
+import { storageView } from '../ui/storage-view.js?v=storage-pages-1';
 import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=comprehensive-audit-1';
 import { buyGuildHabitat } from '../guild-habitat.js?v=map2-completion-1';
 import { guildHabitatView } from '../ui/guild-habitat-view.js?v=comprehensive-audit-1';
