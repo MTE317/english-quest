@@ -7,7 +7,7 @@ import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-
 // シミュレーター（sim/core.py）と同じ式を下の SIM_FORMULAS に置いて使う。docs/requests.md で balance.json への追加を依頼済み。
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v=crafted-redesign-1';
-import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=playtest-bag-equip-1';
+import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=first-job-fee-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = LEGACY_STATS;

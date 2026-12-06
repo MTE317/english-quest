@@ -1,7 +1,7 @@
 import { generatedShieldAmount } from './affix-combat-v2.js?v=affix-combat-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 // 職業の技能効果。数値は技能マスタ、蓄積は戦闘オブジェクトへ保存する。
-import { effectiveSkill } from './growth.js?v=playtest-bag-equip-1';
+import { effectiveSkill } from './growth.js?v=first-job-fee-1';
 import { gearDef, maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
 
 export const masterTags = (skill) => skill?.effect?.tags ?? [];

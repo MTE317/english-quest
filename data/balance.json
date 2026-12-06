@@ -1046,6 +1046,9 @@
     "starter_enhance": 0,
     "retired_shop_investment_gold": [0, 3000, 6000, 11000, 20000, 34000, 70000, 100000, 300000, 500000, 1000000]
   },
+  "job_change": {
+    "first_fee": 300
+  },
   "new_game": {
     "gold": 1000,
     "day": 1,

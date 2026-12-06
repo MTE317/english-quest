@@ -336,8 +336,7 @@ export function prepareParty(data, dungeon, profileId = 'balanced', preparation 
     }
     m.loadout = { actions: [], passives: [] }; m.learned = []; m.ap = 0; m.visitedJobs = [m.job];
     const toLearn = [...wanted].map((id) => data.skills.get(id)).sort((a, b) => a.stage - b.stage || a.id.localeCompare(b.id));
-    // 新カタログの持ち出しは実際に無料転職してAPを習得する。
-    // 転職回数と学習順序は比較条件として記録するが、JP・Gの費用は発生しない。
+    // 比較用ビルドの組み立てにも通常の転職処理を使い、練習中の転職料を記録する。
     const originalJob = m.job;
     if (build) {
       const jobOrder = [originalJob, ...new Set(toLearn.filter((s) => s.job !== originalJob).map((s) => s.job))];
@@ -346,8 +345,8 @@ export function prepareParty(data, dungeon, profileId = 'balanced', preparation 
     const trainAs = (jobId) => {
       if (!build || m.job === jobId) return;
       const from = m.job;
-      changeJob(data, game, i, jobId);
-      fixture.assembly.jobTraining.push({ member: i, from, to: jobId });
+      const gold = changeJob(data, game, i, jobId);
+      fixture.assembly.jobTraining.push({ member: i, from, to: jobId, gold });
     };
     fixture.assembly.ap[m.id] = {};
     for (const s of toLearn) {

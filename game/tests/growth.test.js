@@ -123,7 +123,7 @@ test('武器熟練度は装備条件にせず、旧討伐数があっても威�
   }
 });
 
-test('基本職への転職は無料で武器を保持し、技能準備中の伝説職は選べない', () => {
+test('初回の転職料は仲間ごとに300 Gで再転職は無料。武器を保持し準備中の伝説職は選べない', () => {
   const game = fresh();
   const member = game.party[0];
   member.equip.weapon = makeGear(game, 'sword_t1');
@@ -131,7 +131,17 @@ test('基本職への転職は無料で武器を保持し、技能準備中の�
   changeJob(data, game, 0, 'black_mage');
   assert.equal(member.job, 'black_mage');
   assert.equal(member.equip.weapon.id, 'sword_t1');
-  assert.equal(game.gold, gold);
+  assert.equal(game.gold, gold - 300);
+  changeJob(data, game, 0, 'warrior');
+  changeJob(data, game, 0, 'black_mage');
+  assert.equal(game.gold, gold - 300);
+  game.gold = 299;
+  const before = structuredClone(game);
+  assert.throws(() => changeJob(data, game, 1, 'black_mage'), /ゴールドが足りません/);
+  assert.deepEqual(game, before);
+  game.gold = 300;
+  changeJob(data, game, 1, 'black_mage');
+  assert.equal(game.gold, 0);
   assert.deepEqual(member.learned, []);
   game.unlockedJobs = [];
   assert.ok(!availableJobs(data, game).some(job=>job.id==='sage'));

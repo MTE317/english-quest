@@ -360,6 +360,10 @@ export function availableJobs(data, game) {
       && Number(data.jobUnlocks.get(j.id).temple_level) <= (game.facilities?.temple ?? 1)) || unlocked.has(j.id)));
 }
 
+export function jobChangeFee(data, member, jobId) {
+  return hasVisitedJob(member, jobId) ? 0 : (data.balance?.job_change?.first_fee ?? 0);
+}
+
 /**
  * ジョブを変える。新しいジョブで装備できない（適正×）物は所持品へ。
  * 修得済みの技能と奥義の装着は転職後も保持する。
@@ -368,6 +372,8 @@ export function changeJob(data, game, index, jobId) {
   const m = game.party[index];
   if (!availableJobs(data, game).some((j) => j.id === jobId)) throw new Error('そのジョブはまだ選べない');
   if (m.job === jobId) throw new Error('今のジョブと同じ');
+  const fee = jobChangeFee(data, m, jobId);
+  if (fee > 0 && (game.gold ?? 0) < fee) throw new Error('転職に必要なゴールドが足りません。');
   normalizeAp(data, m);
   m.job = jobId;
   if (!m.visitedJobs.includes(jobId)) m.visitedJobs.push(jobId);
@@ -379,6 +385,8 @@ export function changeJob(data, game, index, jobId) {
   reconcileOffhand(data, game, m);
   m.hp = Math.min(m.hp, maxHp(data, m));
   m.mp = Math.min(m.mp, maxMp(data, m));
+  if (fee > 0) game.gold -= fee;
+  return fee;
 }
 
 
