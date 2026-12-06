@@ -45,6 +45,15 @@ export function shopView(state, catalogs) {
   const filteredByView = new Map(), categoryCache = new Map(), extraCache = new Map();
   function draw(focusOption, focusPage) {
     const catalog = catalogs.find(({ id }) => id === state.mode) ?? catalogs[0];
+    const tabs = catalogs.length > 1 ? switcher('取引', catalogs, catalog.id, (id) => {
+      Object.assign(state, { mode: id, category: 'all', item: undefined, page: 0 });
+      draw(id);
+    }) : null;
+    if (catalog.content) {
+      render(content, tabs, catalog.content());
+      if (focusOption) content.querySelector(`[data-shop-option="${focusOption}"]`)?.focus({ preventScroll: true });
+      return;
+    }
     if (!categoryCache.has(catalog.id)) categoryCache.set(catalog.id, new Set(catalog.entries.map(entry => entry.category)));
     const usedCategories = categoryCache.get(catalog.id);
     const categories = [
@@ -95,10 +104,7 @@ export function shopView(state, catalogs) {
     if (selected) select(selected);
     if (!extraCache.has(catalog.id)) extraCache.set(catalog.id, catalog.extra?.());
     render(content,
-      catalogs.length > 1 ? switcher('取引', catalogs, catalog.id, (id) => {
-        Object.assign(state, { mode: id, category: 'all', item: undefined, page: 0 });
-        draw(id);
-      }) : null,
+      tabs,
       extraCache.get(catalog.id),
       categories.length > 1 ? switcher('商品カテゴリ', categories, category, (id) => {
         state.category = id;

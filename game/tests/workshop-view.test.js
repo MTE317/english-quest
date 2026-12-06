@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { workshopView } from '../js/ui/facility-view.js';
+import { itemShopWithWorkbench, workshopView } from '../js/ui/facility-view.js';
 import { realGameData, MemoryStorage } from './helpers.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeGear } from '../js/character.js';
@@ -20,6 +20,7 @@ class Element {
   addEventListener(k, v) { this.events[k] = v; }
   get value() { return this.attrs.value ?? this.children.find(n => n.tag === 'option')?.value ?? ''; }
   get textContent() { return this.text + this.children.map(n => n.textContent).join(''); }
+  querySelector() { return null; }
   click() { if (!('disabled' in this.attrs)) this.events.click?.(); }
 }
 const nodes = n => [n, ...n.children.flatMap(nodes)];
@@ -36,7 +37,8 @@ function fixture(fn) {
     const factory = () => { generators++; return seededRng({ rng: 167 }); };
     const view = selection => workshopView(data, game, f => f(game), factory, selection);
     const button = (root, text) => { const b = nodes(root).find(n => n.tag === 'button' && (typeof text === 'string' ? n.textContent === text : text.test(n.textContent))); assert.ok(b, String(text)); return b; };
-    fn({ game, gear, view, button, calls: () => generators });
+    const shop = selection => itemShopWithWorkbench(data, game, selection, f => f(game));
+    fn({ game, gear, view, shop, button, calls: () => generators });
   } finally { Object.assign(globalThis, saved); }
 }
 function reload(game) {
@@ -45,24 +47,41 @@ function reload(game) {
 }
 const finite = gear => assert.ok(Object.values(gear.affixes).every(Number.isFinite));
 
-test('素材変換は一括ボタンだけで全種類を変換し、端数と対象外の素材を残して保存できる', () => fixture(({game,view,button}) => {
+test('道具屋では一括ボタンで素材を変換し、端数と対象外の素材を残して保存できる', () => fixture(({game,shop,button}) => {
   game.storage.materials = { goblin_mat: 3, fort_bandit_mat: 7, slime_mat: 7,
     goblin_rare: 2, pollen_bug_rare: 3, goblin_boss_mat: 4, enchant_powder: 10, enhancement_stone_1: 2 };
   game.rank = 'E+';
   game.quests = [{type:'gather',rank:1,count:3,materialIds:['goblin_mat']}];
-  const root=view({tab:'essence'});
+  const root=shop({mode:'essence'});
   assert.ok(root.textContent.includes('人魔のエッセンス'));
   assert.ok(root.textContent.includes('生命のエッセンス'));
-  assert.equal(nodes(root).filter(n => n.tag === 'button' && !n.attrs['data-workshop-tab']).length, 1);
+  assert.equal(nodes(root).filter(n => n.tag === 'button' && !n.attrs['data-shop-option']).length, 1);
   button(root,'一括変換').click();
   assert.deepEqual(game.storage.materials,{essence_humanoid_demon_1:2, essence_life_1:1, slime_mat:2,
     goblin_rare:2, pollen_bug_rare:3, goblin_boss_mat:4, enchant_powder:10, enhancement_stone_1:2});
   assert.deepEqual(reload(game).storage.materials,game.storage.materials);
   const after=structuredClone(game);
-  const disabled = button(view({tab:'essence'}),'一括変換');
+  const disabled = button(shop({mode:'essence'}),'一括変換');
   assert.ok('disabled' in disabled.attrs);
   disabled.click();
   assert.deepEqual(game,after);
+}));
+
+test('道具屋の調合台で調合でき、工房には両機能のタブが出ない', () => fixture(({game,view,shop,button}) => {
+  game.storage.materials.essence_beast_dragon_1 = 1;
+  const gold = game.gold;
+  const state = { mode: 'essence' };
+  const root = shop(state);
+  button(root, '調合台').click();
+  assert.equal(state.mode, 'alchemy');
+  button(root, '調合する').click();
+  const recipe = data.alchemyRecipes.find(row => row.id === 'rc_buff_str_1');
+  assert.equal(game.gold, gold - Number(recipe.gold));
+  assert.equal(reload(game).items.buff_str_1, 2);
+  assert.equal(game.storage.materials.essence_beast_dragon_1 ?? 0, 0);
+  const workshop = view({});
+  assert.deepEqual(nodes(workshop).filter(node => node.attrs['data-workshop-tab']).map(node => node.textContent),
+    ['制作', '装備強化・分解']);
 }));
 
 test('制作ボタンは一生成器で固有2〜4個を抽選し、一度だけ支払い保存する', () => fixture(({game,view,button,calls}) => {

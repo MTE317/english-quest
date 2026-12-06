@@ -7,7 +7,7 @@ import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=return
 import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=bulk-sell-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=seasonal-materials-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
-import { goldText, shopView } from './shop-view.js?v=rarity-card-1';
+import { goldText, shopView } from './shop-view.js?v=item-shop-workbench-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 
@@ -29,7 +29,7 @@ const percentStats = ['crit', 'evasion', 'statusResist'];
 const round = (value) => Math.round(value * 100) / 100;
 
 
-export function itemShopView(data, game, state, act) {
+export function itemShopView(data, game, state, act, serviceTabs = []) {
   const entries = itemShopStock(data, game).map(({ item, price }) => {
     const owned = game.items[item.id] ?? 0;
     const category = itemIconKey(item);
@@ -51,6 +51,7 @@ export function itemShopView(data, game, state, act) {
   return shopView(state, [
     { id: 'buy', label: '買う', entries, categories: itemCategories, priceLabel: '単価', empty: '販売中の道具はありません。' },
     sellingCatalog(data, game, act, state),
+    ...serviceTabs,
   ]);
 }
 

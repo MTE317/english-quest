@@ -72,9 +72,17 @@ const root = path.resolve(__dirname, '..'), base = 'http://english-quest.test';
         'index.html?facility=temple', 'index.html?facility=items', 'index.html?facility=manage',
         'dungeon.html', 'challenge.html', 'records.html', 'records.html?tab=settings', 'save.html', 'quiz.html']) await visit(url);
       await visit('index.html?facility=workshop');
-      for (const name of ['制作', '装備強化・分解', '調合台', '素材変換']) {
+      for (const name of ['制作', '装備強化・分解']) {
         await page.getByRole('button', { name, exact: true }).click();
         await healthy(`workshop-${name}`);
+      }
+      for (const name of ['調合台', '素材変換']) {
+        assert.equal(await page.getByRole('button', { name, exact: true }).count(), 0);
+      }
+      await visit('index.html?facility=items');
+      for (const name of ['買う', '売る', '調合台', '素材変換']) {
+        await page.getByRole('button', { name, exact: true }).click();
+        await healthy(`item-shop-${name}`);
       }
       const convert = page.getByRole('button', { name: /一括変換/ });
       assert.equal(await convert.count(), 1);
