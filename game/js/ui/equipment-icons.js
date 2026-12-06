@@ -1,6 +1,6 @@
 import { weaponIcon, weaponIconKey } from './weapon-icons.js?v=item-pixel-1';
 import { spriteIcon } from './item-icons.js?v=item-pixel-1';
-import { weaponHandsForGeneration } from '../equipment-rulebook.js?v=individual-weapon-rules-1';
+import { weaponHandsForGeneration } from '../equipment-rulebook.js?v=equipment-generation-1';
 
 const shieldKinds = new Set(['small_shield','shield','great_shield']);
 const armorWeights = new Set(['heavy','medium','light']);
