@@ -1,5 +1,5 @@
 // 専用のテスト戦闘だけで使う。保存先はメモリ内に限定する。
-import { GameSession } from './save.js?v=battle-checkpoints-1';
+import { GameSession } from './save.js?v=save-v4-1';
 import { createBattle } from './battle.js?v=comprehensive-audit-1';
 import { makeEncounter } from './encounter.js?v=comprehensive-audit-1';
 import { maxHp, maxMp } from './character.js?v=enhance-10pct-1';

@@ -21,7 +21,7 @@ test('セーブがなければ hasSave は false。はじめからで保存さ�
   const again = reopen(mem);
   assert.equal(again.hasSave, true);
   assert.deepEqual(again.game, newGame());
-  assert.equal(again.state.version, SAVE_VERSION);
+  assert.equal(again.state.version, 3);
 });
 
 test('自動保存は1つ：変えるたびに同じ場所に上書き', () => {
@@ -311,3 +311,104 @@ test('旧版の戦闘途中セーブは読め、その地点を再開の基準�
   assert.equal(reopen(mem).run.battle.enemies[0].hp, 18);
 });
 
+
+const V4_BACKUP = SAVE_KEY + '.beforeV4';
+const upgradeAll = (game) => Object.assign(game, {
+  affixRulesGeneration: 2, equipmentRulesGeneration: 1, combatRulesGeneration: 1,
+});
+
+test('v4: new integrated town saves use v4; public/partial saves continue as v3', () => {
+  for (const mark of [undefined, { combatRulesGeneration: 1, equipmentRulesGeneration: 1 }, upgradeAll({})]) {
+    const mem = new MemoryStorage();
+    assert.equal(reopen(mem).startNew(Object.assign(newGame(), mark)), true);
+    assert.equal(reopen(mem).state.version, mark?.affixRulesGeneration ? 4 : 3);
+    assert.equal(mem.getItem(V4_BACKUP), null);
+  }
+});
+
+test('v4: a v3 checkpoint and its snapshots stay v3 until returned to town', () => {
+  for (const finish of ['wipe', 'leaveDungeon']) {
+    const mem = new MemoryStorage(), session = reopen(mem);
+    session.startNew(newGame());
+    session.enterDungeon({ dungeonId: 'test', worldVersion: 2 });
+    session.setBattle({ turn: 2 });
+    const resumed = reopen(mem);
+    assert.equal(resumed.state.version, 3);
+    assert.equal(resumed.run.battle.turn, 2);
+    assert.equal(resumed.save(), true);
+    assert.equal(mem.getItem(V4_BACKUP), null);
+    resumed.endBattle();
+    if (finish === 'wipe') resumed.wipe(upgradeAll);
+    else resumed.leaveDungeon(upgradeAll);
+    assert.equal(reopen(mem).state.version, 4);
+    assert.equal(JSON.parse(mem.getItem(V4_BACKUP)).run.battlesDone, 1);
+    assert.equal(reopen(mem).run, null);
+  }
+});
+
+test('v4: one exact backup covers concurrent rules; fail backup/live separately and retry atomically', () => {
+  const mem = new MemoryStorage(), session = reopen(mem), older = SAVE_KEY + '.beforeEquipmentGeneration';
+  mem.setItem(older, '{"prior":true}');
+  mem.setItem(LEARNING_KEY, '{"separate":true}');
+  session.startNew({ ...newGame(), gear: [{ id: 'sword', uid: 33, affixes: { STR: 7 } }] });
+  const original = mem.getItem(SAVE_KEY), originalWrite = mem.setItem.bind(mem);
+  const successfulBackups = [];
+  let fail = V4_BACKUP;
+  mem.setItem = (key, value) => {
+    if (key === fail) throw new Error('QuotaExceededError');
+    if (key.endsWith('.beforeV4')) successfulBackups.push(value);
+    originalWrite(key, value);
+  };
+  assert.throws(() => session.transactTown(g => { upgradeAll(g); g.gold -= 10; }), /保存/);
+  assert.equal(mem.getItem(SAVE_KEY), original);
+  assert.equal(mem.getItem(V4_BACKUP), null);
+  fail = SAVE_KEY;
+  assert.throws(() => session.transactTown(g => { upgradeAll(g); g.gold -= 10; }), /保存/);
+  assert.equal(mem.getItem(SAVE_KEY), original);
+  assert.deepEqual(successfulBackups, [original]);
+  assert.equal(session.state.version, 3);
+  assert.equal(session.game.gold, 100);
+  fail = null;
+  const stale = reopen(mem);
+  session.transactTown(g => { upgradeAll(g); g.gold -= 10; });
+  const saved = mem.getItem(SAVE_KEY), loaded = reopen(mem);
+  assert.equal(loaded.state.version, 4);
+  assert.equal(loaded.game.gold, 90);
+  assert.deepEqual(loaded.game.gear, JSON.parse(original).game.gear);
+  assert.deepEqual(successfulBackups, [original]);
+  assert.equal(mem.getItem(older), '{"prior":true}');
+  assert.equal(mem.getItem(SAVE_KEY + '.beforeCombatGeneration'), null);
+  assert.equal(mem.getItem(LEARNING_KEY), '{"separate":true}');
+  assert.equal(stale.save(), false);
+  assert.equal(stale.startNew(newGame()), false);
+  assert.equal(stale.deleteSave(), false);
+  assert.equal(mem.getItem(SAVE_KEY), saved);
+});
+
+test('v4: a failed town cutover blocks expedition rather than starting one under a v3 envelope', () => {
+  const mem = new MemoryStorage(), session = reopen(mem);
+  session.startNew(newGame());
+  const original = mem.getItem(SAVE_KEY), originalWrite = mem.setItem.bind(mem);
+  mem.setItem = (key, value) => {
+    if (key === V4_BACKUP) throw new Error('QuotaExceededError');
+    originalWrite(key, value);
+  };
+  upgradeAll(session.game);
+  assert.throws(() => session.enterDungeon({ dungeonId: 'test' }), /保存/);
+  assert.equal(session.run, null);
+  assert.equal(mem.getItem(SAVE_KEY), original);
+});
+
+test('v4: if the initial expedition snapshot does not fit, no entry or charge is retained', () => {
+  const mem = new MemoryStorage(), session = reopen(mem);
+  session.startNew(upgradeAll(newGame()));
+  const original = mem.getItem(SAVE_KEY), write = mem.setItem.bind(mem);
+  mem.setItem = (key, value) => {
+    if (key === SAVE_KEY && JSON.parse(value).run) throw new Error('QuotaExceededError');
+    write(key, value);
+  };
+  assert.throws(() => session.enterDungeon({ dungeonId: 'test', worldVersion: 2 }, (_, g) => { g.gold -= 50; }), /出発を取り消しました/);
+  assert.equal(session.run, null);
+  assert.equal(session.game.gold, 100);
+  assert.equal(mem.getItem(SAVE_KEY), original);
+});

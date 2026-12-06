@@ -6,7 +6,7 @@ import { makeEncounter } from '../js/encounter.js';
 import { installMonsterStats } from '../js/monster-stats.js';
 import { materialsForEnemy, rollBattleLoot } from '../js/loot.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
-import { GameSession, SAVE_VERSION } from '../js/save.js';
+import { GameSession, LEGACY_SAVE_VERSION } from '../js/save.js';
 import { SAVE_KEY } from '../js/storage.js';
 import { startRun, startNextBattle, afterBattle, resolveLoot, chooseWorldExit } from '../js/dungeon.js';
 import { encounterMonsters } from '../js/monster-knowledge.js';
@@ -125,7 +125,7 @@ test('最初の遭遇がエリートでも図鑑の基礎記録は通常個体�
   const savedBattle=JSON.parse(raw).run.battle;
 
   const reload=new GameSession({storage});
-  assert.equal(reload.state.version,SAVE_VERSION);
+  assert.equal(reload.state.version,LEGACY_SAVE_VERSION);
   assert.deepEqual(reload.run.battle.enemies[0],savedBattle.enemies[0]);
   normalizeGame(data,reload.game,reload.run);
   assert.deepEqual(reload.run.battle,savedBattle);

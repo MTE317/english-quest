@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createNewGame } from '../js/game-state.js';
 import { applyTrainingAnswer } from '../js/training.js';
 import { xpToNext, maxHp, maxMp } from '../js/character.js';
-import { GameSession, SAVE_VERSION } from '../js/save.js';
+import { GameSession, LEGACY_SAVE_VERSION } from '../js/save.js';
 import { realGameData, MemoryStorage } from './helpers.js';
 const data=realGameData();
 const floorRatio=data.balance.training.xp_min_level_fraction;
@@ -46,7 +46,7 @@ test('既存セーブの小数繰越・日内履歴・中断再開を変更せ�
  const mem=new MemoryStorage(),session=new GameSession({storage:mem});session.startNew(fresh());
  session.update(g=>{g.party[0].lv=25;g.party[0].trainingCredit={xp:.9,ap:{warrior:.99,knight:.75}};answer(g,'first');});
  const before=structuredClone(session.game),reopened=new GameSession({storage:mem});
- assert.equal(reopened.state.version,SAVE_VERSION);assert.deepEqual(reopened.game,before);
+ assert.equal(reopened.state.version,LEGACY_SAVE_VERSION);assert.deepEqual(reopened.game,before);
  reopened.update(g=>assert.equal(answer(g,'first').awarded,false));
  assert.deepEqual(reopened.game,before);
  const continuous=structuredClone(before);

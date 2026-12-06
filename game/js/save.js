@@ -18,13 +18,18 @@
 // - 全員倒れたら、画面に出す前に wipe() を呼ぶ（その場で保存される）
 import { SAVE_KEY, safeStorage, writeStorage, reportStorageError } from './storage.js?v=total-test-1';
 
-export const SAVE_VERSION = 3;
+export const SAVE_VERSION = 4;
+export const LEGACY_SAVE_VERSION = 3;
+// v4 is the compatibility barrier for the integrated individual gear + affix schema.
+// Partial previews (hands or combat alone) still use the legacy envelope.
+const requiresV4 = (game) => (game?.affixRulesGeneration ?? 0) >= 2;
 const CHANT_BACKUP_KEY = 'englishQuest.chantBackup.v2';
 const COMBAT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeCombatGeneration`;
 const EQUIPMENT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeEquipmentGeneration`;
+const V4_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeV4`;
 const BROKEN_KEY = `${SAVE_KEY}.broken`;
 
-// 外側の保存形式は1→2→3と移行する。職業・技能の実データ移行はnormalizeGameが一度だけ行う。
+// 1→2→3は読込で補完。4は新装備ルール適用済みの町で書き込みに成功したときだけ使う。
 // 金額は正式データ読込後のnormalizeGameで換算する。外側の版で旧クライアントの誤書込を防ぐ。
 const MIGRATIONS = { 1: data => ({ ...data }), 2: data => ({ ...data }) };
 
@@ -35,6 +40,7 @@ export class SaveStore {
   constructor(storage) {
     this.storage = safeStorage(storage);
     this.lastRaw = null;
+    this.lastVersion = 0;
     this.lastEquipmentGeneration = 0;
     this.lastCombatGeneration = 0;
   }
@@ -47,23 +53,25 @@ export class SaveStore {
     let raw;
     try { raw = this.storage?.getItem(SAVE_KEY); } catch (e) { reportStorageError('save-read', e); return { status: 'none' }; }
     this.lastRaw = raw ?? null;
+    this.lastVersion = 0;
     this.lastEquipmentGeneration = 0;
     this.lastCombatGeneration = 0;
     if (!raw) return { status: 'none' };
     let data;
     try {
       data = JSON.parse(raw);
-      if (!data || typeof data !== 'object' || typeof data.version !== 'number' || !data.game) {
+      if (!data || typeof data !== 'object' || !Number.isSafeInteger(data.version) || data.version < 1 || !data.game) {
         throw new Error('セーブの形がおかしい');
       }
     } catch (e) {
       writeStorage(this.storage, BROKEN_KEY, raw, 'save-broken');
       return { status: 'broken', error: e.message };
     }
+    this.lastVersion = data.version;
     this.lastEquipmentGeneration = data.game.equipmentRulesGeneration ?? 0;
     this.lastCombatGeneration = data.game.combatRulesGeneration ?? 0;
     if (data.version > SAVE_VERSION) return { status: 'newer', data };
-    while (data.version < SAVE_VERSION) {
+    while (data.version < LEGACY_SAVE_VERSION) {
       const migrate = MIGRATIONS[data.version];
       if (!migrate) {
         writeStorage(this.storage, BROKEN_KEY, raw, 'save-broken');
@@ -84,19 +92,29 @@ export class SaveStore {
 
   /** 容量不足などで書けなくても例外で画面を止めない（失敗時は false）。 */
   write(data) {
-    if (!this.storage) return false;
-    const raw = JSON.stringify(data);
+    if (!this.isCurrent() || this.lastVersion > SAVE_VERSION || data.version > SAVE_VERSION) return false;
+    const version = Math.max(LEGACY_SAVE_VERSION, this.lastVersion, data.version ?? 0,
+      !data.run && requiresV4(data.game) ? SAVE_VERSION : 0);
+    const raw = JSON.stringify({ ...data, version });
     const generation = data.game?.equipmentRulesGeneration ?? 0;
     const combatGeneration = data.game?.combatRulesGeneration ?? 0;
-    if (this.lastRaw && combatGeneration > this.lastCombatGeneration) {
-      if (!this.isCurrent() || !writeStorage(this.storage, COMBAT_MIGRATION_BACKUP_KEY, this.lastRaw, 'combat-migration-backup')) return false;
+    if (this.lastRaw && version === SAVE_VERSION && this.lastVersion < SAVE_VERSION) {
+      // One exact original covers all simultaneous generation changes. Older
+      // backups are left intact; a failed live write can reuse this checkpoint.
+      try {
+        if (this.storage.getItem(V4_MIGRATION_BACKUP_KEY) !== this.lastRaw
+          && !writeStorage(this.storage, V4_MIGRATION_BACKUP_KEY, this.lastRaw, 'save-v4-backup')) return false;
+      } catch (e) { reportStorageError('save-v4-backup', e); return false; }
+    } else if (this.lastRaw && version < SAVE_VERSION) {
+      if (combatGeneration > this.lastCombatGeneration &&
+        !writeStorage(this.storage, COMBAT_MIGRATION_BACKUP_KEY, this.lastRaw, 'combat-migration-backup')) return false;
+      if (generation > this.lastEquipmentGeneration &&
+        !writeStorage(this.storage, EQUIPMENT_MIGRATION_BACKUP_KEY, this.lastRaw, 'equipment-migration-backup')) return false;
     }
-    if (this.lastRaw && generation > this.lastEquipmentGeneration) {
-      // 容量不足で原本を残せない場合、移行後の値で本体を上書きしない。
-      if (!this.isCurrent() || !writeStorage(this.storage, EQUIPMENT_MIGRATION_BACKUP_KEY, this.lastRaw, 'equipment-migration-backup')) return false;
-    }
-    if (!writeStorage(this.storage, SAVE_KEY, raw, 'save')) return false;
+    if (!this.isCurrent() || !writeStorage(this.storage, SAVE_KEY, raw, 'save')) return false;
+    data.version = version;
     this.lastRaw = raw;
+    this.lastVersion = version;
     this.lastEquipmentGeneration = generation;
     this.lastCombatGeneration = combatGeneration;
     return true;
@@ -109,7 +127,12 @@ export class SaveStore {
   }
 
   clear() {
-    try { this.storage?.removeItem(SAVE_KEY); } catch (e) { reportStorageError('save-clear', e); }
+    if (!this.isCurrent() || this.lastVersion > SAVE_VERSION) return false;
+    try { this.storage.removeItem(SAVE_KEY); }
+    catch (e) { reportStorageError('save-clear', e); return false; }
+    this.lastRaw = null;
+    this.lastVersion = this.lastEquipmentGeneration = this.lastCombatGeneration = 0;
+    return true;
   }
 
   readChantBackup() {
@@ -177,11 +200,18 @@ export class GameSession {
 
   /** はじめから（いまのセーブは上書きされる。学習記録は消えない） */
   startNew(game) {
-    this.readOnly = false;
+    if (this.readOnly || !this.store.isCurrent()) return false;
+    const previous = this.state;
     const previousChants = this.game?.chants ?? this.store.readChantBackup();
-    this.state = { version: SAVE_VERSION, savedAt: this.now(), game: clone(game), run: null, lastWipe: null };
+    this.state = { version: LEGACY_SAVE_VERSION, savedAt: this.now(), game: clone(game), run: null, lastWipe: null };
     if (previousChants) this.state.game.chants = clone(previousChants);
-    if (this.save()) this.store.updateChantBackup(null);
+    if (!this.save()) {
+      // Keep a first-time legacy session playable in memory, as before.
+      if (previous || requiresV4(game)) this.state = previous;
+      return false;
+    }
+    this.store.updateChantBackup(null);
+    return true;
   }
 
   /** 町にいるときに進み具合を変える：update((game) => { game.gold += 10 }) */
@@ -215,6 +245,10 @@ export class GameSession {
   enterDungeon({ dungeonId, stoneId, ...rest } = {}, initialize) {
     this.#need();
     if (this.state.run) throw new Error('すでにダンジョンの中にいる');
+    if (requiresV4(this.game) && (this.state.version < SAVE_VERSION || !this.store.isCurrent()) && !this.save()) {
+      throw new Error('新しい装備データを保存できなかったため出発できません。保存容量を確認してください。');
+    }
+    const savedAt = this.state.savedAt;
     this.state.run = {
       dungeonId,
       goldVersion: this.game.goldVersion,
@@ -231,7 +265,14 @@ export class GameSession {
       battle: null,
     };
     initialize?.(this.state.run, this.state.game);
-    this.save();
+    if (!this.save() && this.state.version === SAVE_VERSION) {
+      // The initial expedition checkpoint includes a full town snapshot. If
+      // it will not fit, do not charge supplies or leave an unsaved expedition.
+      this.state.game = this.state.run.snapshot;
+      this.state.run = null;
+      this.state.savedAt = savedAt;
+      throw new Error('遠征の開始地点を保存できないため、出発を取り消しました。');
+    }
   }
 
   /** ダンジョンの中の状態を変える（階を進めるなど）：updateRun((run, game) => { run.floor += 1 }) */
@@ -327,11 +368,12 @@ export class GameSession {
 
   /** セーブを消す（学習記録は消さない） */
   deleteSave({ includeLearning = false } = {}) {
+    if (this.readOnly || !this.store.clear()) return false;
     if (includeLearning) this.store.updateChantBackup(null);
     else if (this.game?.chants) this.store.updateChantBackup(this.game.chants);
-    this.store.clear();
     this.state = null;
     this.readOnly = false;
+    return true;
   }
 
   /** 閉じるとき・裏に回ったときにも保存する */

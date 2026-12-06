@@ -4,7 +4,7 @@
 
 ## 現在位置
 
-- **R7 統合ドラフト**。基準main：`e88737f8383710a0ca1c15c38ebd1c39d9ea5700`。ブランチ `codex/eq-individual-equipment`。作業HEADはGitHubの同名ブランチを参照。
+- **R7b 統合ドラフト**。基準main：`a4833cc715bcc129e614bac3d8d48a06734e4fdc`。ブランチ `codex/eq-recipe-and-save-cutover`。作業HEADはGitHubの同名ブランチを参照。
 - **R0・R1完了**。[#290](https://github.com/MTE317/english-quest/pull/290) と [#292](https://github.com/MTE317/english-quest/pull/292) はmain反映済み。[CI修復の検証](../game/verification/roadmap-ci/README.md)／[装備経済の検証](../game/verification/economy-r1/README.md)。
 - **R2完了**。[#293](https://github.com/MTE317/english-quest/pull/293) はmain反映済み、[CI成功](https://github.com/MTE317/english-quest/actions/runs/47621888813)。道具屋・工房の48件表示、町取引の保存失敗、1千/5千/1万点を[検証済み](../game/verification/inventory-r2/README.md)。#291の製作可能フィルターを維持。
 - **R3完了**：[PR #294](https://github.com/MTE317/english-quest/pull/294) はmain反映済み、[PR側CI成功](https://github.com/MTE317/english-quest/actions/runs/47622870048)。110件の持ち方候補、UID／原個体を保持する町移行、旧遠征の維持、未知IDの隔離、旧再抽選表、固定と候補の分離を追加し、[世代0とテスト用世代1](../game/verification/equipment-r3/README.md)を検証。公開世代0のままで、新しいマスターや効果を発動させていない。
@@ -12,8 +12,9 @@
 - **R5基盤、main反映済み**：[PR #296](https://github.com/MTE317/english-quest/pull/296)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47624437856)。[27技能・付随DEX参照、18奥義の実行、旧途中MP、習得と表示](../game/verification/skills-r5/README.md)。全1,199テスト、Chromium 320/390px。
 - **R6a基盤、main反映済み**：[PR #297](https://github.com/MTE317/english-quest/pull/297)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47625297748)。[系統別抽選・出現の目安・エッセンス7変換・生値と由来](../game/verification/affixes-r6/README.md)。公開付与0。1,207テスト、Chromium 320/390px。
 - **R6b main反映済み**：[PR #298](https://github.com/MTE317/english-quest/pull/298)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47626079552)。[残り7効果、共有上限、図鑑の開示制御](../game/verification/affix-combat-r6/README.md)。全1,216件、115モジュール、Chromium 320/390px。通常正解MP10%は維持し、装備等の追加枠5%と区別。
-- **R7a記録**：[749定義・129点の追加・固有一回・素材監査](../game/verification/individual-r7/README.md)。全1,222テスト・Chromium 320/390px。公開武器盾123レシピは入手元を照合済み。他部位15件・調合6件の素材が不足。
-- **次回**：R7bで★7防具9＋既存★6他部位6＋最上位バフ調合6の不足を既存素材・費用の範囲で解消。★7「まれな素材」条件は個別エッセンスと別の不足。#289と#279の武器特性の重複点検、v4/旧クライアントと同時移行の容量試験。MAP通しの前に公開世代を上げない。
+- **R7a main反映済み**：[PR #299](https://github.com/MTE317/english-quest/pull/299)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47627030200)。[749定義・129点の追加・固有一回・素材監査](../game/verification/individual-r7/README.md)。全1,222テスト・Chromium 320/390px。公開武器盾123レシピは入手元を照合済み。他部位15件・調合6件の素材が不足。
+- **R7b保存**：[v3→v4の町切替](../game/verification/individual-r7/README.md#r7b--セーブ形式と容量)。新規・旧遠征・町帰還・全滅・失敗と再試行を分離し、Chromiumで装備1万点と学習1,500語を保持。旧クライアント再読込は拒否。
+- **次回**：R7bで★7防具9＋既存★6他部位6＋最上位バフ調合6の不足を既存素材・費用の範囲で解消。★7「まれな素材」条件は個別エッセンスと別の不足。#289と#279の武器特性の重複点検。v4検証は旧セッションを開き続けた場合と、より大きな新世代在庫の実機容量が残る。MAP通しの前に公開世代を上げない。
 
 ## マージ済みと実装済みの区別
 
