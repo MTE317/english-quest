@@ -17,6 +17,7 @@ const FILES = {
   worldMap1: 'world_map1.json',
   worldMap2: 'world_map2.json',
   worldMap3: 'world_map3.json',
+  worldMap4: 'world_map4.json',
   rewardProfiles: 'reward_profiles.json',
   map1Monsters: 'map1_monsters.csv',
   map1MonsterStats: 'map1_monster_stats.csv',
