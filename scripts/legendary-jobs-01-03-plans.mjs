@@ -7,7 +7,11 @@ export const legendarySpecs=sections.map(({id,body})=>({id,skills:body.split('\n
   const [,label,level,cost,mp,ap,prerequisites,description]=line.split('|').map(x=>x.trim());
   const [code,...name]=label.split(' ');
   const powers=[...description.matchAll(/(?:W|M|H|R)(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)*)/g)];
-  return {id:`${id}_${code}`,name:name.join(' '),type:code[0]==='P'?'passive':code[0]==='U'?'ultimate':'active',maxLevel:+level,cost:+cost,baseMp:+mp,learnAp:+ap,prerequisites:prerequisites==='—'?[]:prerequisites.split('・').map(x=>x.replace(/ Lv\d+/,'')),description,powers:powers.map(x=>x[1].split('/').map(Number))};
+  return {id:`${id}_${code}`,name:name.join(' '),type:code[0]==='P'?'passive':code[0]==='U'?'ultimate':'active',maxLevel:+level,cost:+cost,baseMp:+mp,learnAp:+ap,prerequisites:prerequisites==='—'?[]:prerequisites.split('・').map(value=>{
+        const match=/^([AP]\d{2})(?: Lv(\d+))?$/.exec(value);
+        if(!match)throw new Error(`Invalid prerequisite: ${id}_${code}: ${value}`);
+        return {id:`${id}_${match[1]}`,level:Number(match[2]??1)};
+      }),description,powers:powers.map(x=>x[1].split('/').map(Number))};
 })}));
 const targets={hero:['enemy','ally','ally','enemy','ally','enemy','allies','enemy','allies','none','none','none','none','none','enemies'],
  demon_lord:['enemy','enemy','self','enemy','enemy','enemy','self','enemies','enemy','none','none','none','none','none','enemies'],

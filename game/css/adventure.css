@@ -339,3 +339,25 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map2-windward-trail,
   .scene-map2-forest-king-gate
 ) .battle-stage { background-position: center 70%; image-rendering: pixelated; }
+
+/* MAP3の専用戦闘背景。水際・遺跡の意匠は敵の後ろと左右に寄せる。 */
+.scene-map3-wave-shore { --scene: url('../art/map3-wave-shore.webp'); }
+.scene-map3-coral-shoals { --scene: url('../art/map3-coral-shoals.webp'); }
+.scene-map3-seabreeze-cliffs { --scene: url('../art/map3-seabreeze-cliffs.webp'); }
+.scene-map3-surfsong-cave { --scene: url('../art/map3-surfsong-cave.webp'); }
+.scene-map3-pearl-cove { --scene: url('../art/map3-pearl-cove.webp'); }
+.scene-map3-drowned-quarter { --scene: url('../art/map3-drowned-quarter.webp'); }
+.scene-map3-moontide-altar { --scene: url('../art/map3-moontide-altar.webp'); }
+.scene-map3-ocean-palace { --scene: url('../art/map3-ocean-palace.webp'); }
+.scene-map3-abyssal-trench { --scene: url('../art/map3-abyssal-trench.webp'); }
+.battle-screen:is(
+  .scene-map3-wave-shore,
+  .scene-map3-coral-shoals,
+  .scene-map3-seabreeze-cliffs,
+  .scene-map3-surfsong-cave,
+  .scene-map3-pearl-cove,
+  .scene-map3-drowned-quarter,
+  .scene-map3-moontide-altar,
+  .scene-map3-ocean-palace,
+  .scene-map3-abyssal-trench
+) .battle-stage { background-position: center 70%; image-rendering: pixelated; }
