@@ -1,0 +1,11 @@
+{
+  "seed": 20261206,
+  "full": 100000,
+  "broad": 10000,
+  "conditions": 347,
+  "samples": 7610000,
+  "numericConditions": 559020,
+  "highDefinition": "raw quantile >= 0.8",
+  "rareMaterial": "65% on first slot only; same exact 3 fire preferences; see material-preferences.json for real inputs",
+  "confidence": "normal SE supplied; zero observed is not impossible; expected attempts undefined for zero hits"
+}

@@ -1,0 +1,8 @@
+"id","from","to","reason"
+"wind_spirit_mat","essence_wind_1","essence_spirit_1","第1段階のwind集中を緩和しspiritの通年周回先を追加（素材★・敵性能不変）"
+"map5_alloy_jargo_mat","essence_machine_2","essence_ice_2","第2段階のmachine集中を緩和しiceの通年周回先を追加（素材★・敵性能不変）"
+"map4_melt_kryot_mat","essence_machine_2","essence_water_2","第2段階のmachine集中を緩和しwaterの通年周回先を追加（素材★・敵性能不変）"
+"map5_core_zenith_mat","essence_machine_2","essence_spirit_2","第2段階のmachine集中を緩和しspiritの通年周回先を追加（素材★・敵性能不変）"
+"m03_001_mat","essence_wind_1","essence_fire_1","第1段階のwind集中を緩和しfireの通年周回先を追加（素材★・敵性能不変）"
+"map5_trans_mill_mat","essence_machine_2","essence_wind_2","第2段階のmachine集中を緩和しwindの通年周回先を追加（素材★・敵性能不変）"
+"map4_obsid_sord_mat","essence_machine_2","essence_light_2","第2段階のmachine集中を緩和しlightの通年周回先を追加（素材★・敵性能不変）"

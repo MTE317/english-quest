@@ -1,0 +1,12 @@
+{
+  "runtimeBattles": 312,
+  "pressureBattles": 208,
+  "analyticConditions": 11232,
+  "extremeCases": 96,
+  "statusCases": 1152,
+  "resourceCases": 36,
+  "allJobs": 50,
+  "builds": 13,
+  "currentEngine": true,
+  "proposalEngine": false
+}

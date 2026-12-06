@@ -1,0 +1,24 @@
+{
+  "samplesPerDungeonSeason": 256,
+  "expeditions": 46080,
+  "monsters": 155,
+  "commonMaterials": 138,
+  "changes": 7,
+  "seed": 20261206,
+  "allVictoryAssumption": true,
+  "actualEncounterAndLoot": true,
+  "allYearTier1And2": true,
+  "missingTier3": [
+    "essence_fire_3",
+    "essence_ice_3",
+    "essence_wind_3",
+    "essence_earth_3",
+    "essence_thunder_3",
+    "essence_water_3",
+    "essence_beast_dragon_3",
+    "essence_spirit_3",
+    "essence_machine_3",
+    "essence_wing_bug_3",
+    "essence_life_3"
+  ]
+}
