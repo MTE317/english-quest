@@ -44,7 +44,7 @@ test('749 authored weapons and shields / 129 additions coexist with originals wi
   assert.ok(craftAccess(zero,zero.equipment.get('sword_t1'),1));
 });
 
-test('new common pool uses #289 availability without changing old draws, rates, starter allocations or route tables',()=>{
+test('new common pool uses #289 availability with generation-specific gear and unchanged starter allocations',()=>{
   const d=stage(), game=fresh(d);
   const ids=[];
   for(let star=1;star<=12;star++){
@@ -59,7 +59,7 @@ test('new common pool uses #289 availability without changing old draws, rates, 
   assert.deepEqual(game.party.map(m=>m.equip.weapon.id),fresh(zero).party.map(m=>m.equip.weapon.id));
   assert.equal(rollGearDrop(d,game,'map1_grassland',1,rngFor(40)).effectSchema,2);
   assert.equal(rollGearDrop(d,game,'map1_grassland',1,rngFor(40),{affixGeneration:0}).effectSchema,undefined);
-  assert.equal(gearDropCount({},()=>0),2);assert.equal(gearDropCount({boss:true},()=>.99),8);
+  assert.equal(gearDropCount({},()=>0),0);assert.equal(gearDropCount({boss:true},()=>.99),3);
   assert.equal(d.individualEquipment.profiles.size,45);
 });
 

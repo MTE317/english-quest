@@ -83,7 +83,7 @@ test('エリートと同じ戦闘の通常敵で、汎用品の数量と品質�
   // 同じ固定ロールを使うと通常表はコモン、強敵表はレア。
   const { gear } = rollBattleLoot(data, g, 'world_a', 1, [normal, elite, normal], () => .45);
   assert.deepEqual(gear.map(x => x.rarity),
-    [...Array(2).fill('common'), ...Array(6).fill('rare'), ...Array(2).fill('common')]);
+    ['common', 'rare', 'rare', 'common']);
 });
 
 test('同じ遠征で次のダンジョンへ進んでもエリート上限を保持し、保存再開で再抽選しない',()=>{
