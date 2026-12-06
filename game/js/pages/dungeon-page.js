@@ -1,3 +1,5 @@
+import { itemIcon, materialIcon } from '../ui/item-icons.js?v=item-pixel-1';
+import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
@@ -540,7 +542,7 @@ function lootActions(result) {
   const label = entry.type === 'gear' ? gearName(entry.gear) : `${data.materials.get(entry.id)?.name}×${entry.count}`;
   return [
     el('h2', {}, 'バックパックがいっぱい'),
-    el('div', { class: 'panel' }, '拾った物：', el('b', {}, label)),
+    el('div', { class: 'panel' }, '拾った物：', entry.type === 'gear' ? equipmentIcon(data.equipment.get(entry.gear.id), data) : materialIcon(data.materials.get(entry.id), entry.id), el('b', {}, label)),
     el('p', { class: 'muted small' }, '中の何かと入れ替えるか、あきらめるかを選んでください。'),
     el('ul', { class: 'choice-list' },
       run.backpack.gear.map((x) => el('li', {}, el('button', { onclick: () => { resolveLoot(data, session, { type: 'gear', uid: x.uid }); showRun(result); } }, `捨てる：${gearName(x)}`))),
@@ -562,7 +564,7 @@ function showFieldItems(result) {
     incense.map((id) => {
       const it = data.items.get(id);
       return el('div', { class: 'panel small' },
-        el('div', { class: 'choice-title' }, `${it.name} ×${g.items[id]}`), el('div', { class: 'muted' }, it.description),
+        el('div', { class: 'choice-title' }, itemIcon(it), ` ${it.name} ×${g.items[id]}`), el('div', { class: 'muted' }, it.description),
         el('button', { type: 'button', disabled: session.readOnly, onclick: () => {
           try { useIncense(data, session, id); showFieldItems(result); } catch (e) { alert(e.message); }
         } }, '焚く'));
@@ -570,7 +572,7 @@ function showFieldItems(result) {
     owned.map((id) => {
       const it = data.items.get(id);
       return el('div', { class: 'panel small' },
-        el('div', { class: 'choice-title' }, `${it.name} ×${g.items[id]}`), el('div', { class: 'muted' }, it.description),
+        el('div', { class: 'choice-title' }, itemIcon(it), ` ${it.name} ×${g.items[id]}`), el('div', { class: 'muted' }, it.description),
         el('div', { class: 'field-item-targets', role: 'group', 'aria-label': `${it.name}を使う仲間` }, g.party.map((m, i) => el('button', {
           'aria-label': `${m.name}に${it.name}を使う`,
           onclick: () => {

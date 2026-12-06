@@ -1,3 +1,4 @@
+import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=item-pixel-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
@@ -7,20 +8,18 @@ import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selli
 import { stackSellStock, sellStack } from '../shop-selling.js?v=seasonal-materials-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { goldText, shopView } from './shop-view.js?v=rarity-card-1';
-import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
+import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 
 const itemCategories = [
   { id: 'hp', label: 'HP回復' }, { id: 'mp', label: 'MP回復' },
-  { id: 'cure', label: '蘇生・治療' }, { id: 'other', label: 'その他' },
+  { id: 'cure', label: '状態異常回復' }, { id: 'revive', label: '復活' }, { id: 'other', label: '道具' },
 ];
-const itemIcons = { hp: '🧪', mp: '💧', cure: '🌿', other: '🌀' };
 const gearCategories = [
   { id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' },
 ];
 import { describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
 
-const gearIcons = { accessory: '💍' };
 const statLabels = {
   attack: '武器攻撃力', offhandAttack: 'サブ攻撃力', def: '防御力', res: '魔法防御力',
   hp: 'HP', mp: 'MP', str: 'STR', mag: 'MAG', spd: 'SPD', luk: 'LUK',
@@ -29,21 +28,15 @@ const statLabels = {
 const percentStats = ['crit', 'evasion', 'statusResist'];
 const round = (value) => Math.round(value * 100) / 100;
 
-function itemCategory(effect) {
-  if (effect.startsWith('heal_hp')) return 'hp';
-  if (effect.startsWith('heal_mp')) return 'mp';
-  if (effect.startsWith('revive') || effect.startsWith('cure')) return 'cure';
-  return 'other';
-}
 
 export function itemShopView(data, game, state, act) {
   const entries = itemShopStock(data, game).map(({ item, price }) => {
     const owned = game.items[item.id] ?? 0;
-    const category = itemCategory(item.effect);
+    const category = itemIconKey(item);
     const room = Math.max(0, LOOT_FORMULAS.item_max - owned);
     const affordable = Math.floor(game.gold / price);
     return {
-      id: item.id, name: item.name, description: item.description, owned, price, category, icon: itemIcons[category],
+      id: item.id, name: item.name, description: item.description, owned, price, category, icon: () => itemIcon(item),
       notice: !room ? '所持上限' : !affordable ? '所持金不足' : null,
       actions: [1, 5].map((requested) => {
         const count = Math.min(requested, room, affordable);
@@ -125,7 +118,7 @@ function sellingCatalog(data, game, act, state) {
       const rarity = rarityId === 'unique' ? 'ユニーク' : data.rarityTable.find((r) => r.id === rarityId)?.name ?? rarityId;
       return {
         id, price, rarity: rarityId, rarityName: rarity, name: gearName(def, gear), owned: owned.get(def.id) ?? 0,
-        icon: () => equipmentIcon(def) ?? gearIcons[def.slot],
+        icon: () => equipmentIcon(def, data) ?? uiIcon('gear'),
         category: def.slot === 'weapon' || def.slot === 'accessory' ? def.slot : 'armor',
         description: [stars(star), kind, rarity].filter(Boolean).join(' ／ '),
         details: () => equipmentDetails(data, game, def, gear),
@@ -150,7 +143,7 @@ function sellingCatalog(data, game, act, state) {
       return {
         id: `${kind}:${id}`, name: def.name, owned, price,
         category: material ? 'materials' : 'items',
-        icon: () => uiIcon(material ? 'storage' : 'items'),
+        icon: () => material ? materialIcon(def, id) : itemIcon(def),
         description: material ? `${stars(def.rank)} ／ ${materialKind}` : def.description,
         actions: [...new Set([1, ...(owned >= 5 ? [5] : []), owned])].map(count => ({
           title: '売却を確認', count, total: price * count,

@@ -1,3 +1,4 @@
+import { spriteIcon } from '../ui/item-icons.js?v=item-pixel-1';
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=study-journal-1';
@@ -169,7 +170,7 @@ function showReward(reward) {
     },
   }, el('p', { class: 'study-reward-tier' }, reward.tier),
     el('h2', { id: 'study-reward-title' }, '素材を獲得！'),
-    el('div', { class: 'study-reward-symbol', 'aria-hidden': 'true' }, { stone: '◆', powder: '✦', essence: '◈' }[reward.kind]),
+    el('div', { class: 'study-reward-symbol', 'aria-hidden': 'true' }, spriteIcon(reward.kind)),
     el('p', { class: 'study-reward-name', id: 'study-reward-description' }, reward.name),
     el('strong', { class: 'study-reward-count' }, `×${reward.count}`),
     el('p', { class: 'muted small' }, `冒険者ランク ${reward.rank} の報酬`),

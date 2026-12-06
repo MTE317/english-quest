@@ -2,13 +2,13 @@ import { describeSkillForUI } from '../skill-effects.js?v=tactical-jobs-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=individual-weapon-rules-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
-import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
+import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,
   equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=equipment-compare-1';
 
 const title = (data,gear) => gear ? gearDef(data,gear).name+(gear.enh ? ` +${gear.enh}`:'') : '未装備';
-const icon = (data,gear) => gear ? equipmentIcon(gearDef(data,gear)) ?? uiIcon('gear') : uiIcon('gear');
+const icon = (data,gear) => gear ? equipmentIcon(gearDef(data,gear), data) ?? uiIcon('gear') : uiIcon('gear');
 const amount = n => Number(n.toFixed(2));
 function effectsList(rows) {
   return rows.length ? el('ul',{class:'equipment-effect-list'},rows.map(row=>el('li',{},

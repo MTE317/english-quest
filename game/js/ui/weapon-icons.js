@@ -1,20 +1,14 @@
 import { el } from '../dom.js?v=skill-growth-2';
+import { spriteIcon } from './item-icons.js?v=item-pixel-1';
 
-// data/weapon_types.csv の武器種IDに対応する32×32pxの画像。
-const weaponTypes = new Set([
-  'sword', 'greatsword', 'katana', 'dagger', 'axe', 'spear', 'bow', 'hammer',
-  'fist', 'staff', 'tome', 'instrument', 'gun', 'whip', 'scythe', 'fan',
-]);
-const iconBase = new URL('../../art/weapons/', import.meta.url);
-
-/** 名前を併記する場所の装飾画像。呼ぶたびに新しい要素を返す。 */
-export function weaponIcon(kind) {
-  if (!weaponTypes.has(kind)) {
-    return el('span', { class: 'weapon-icon weapon-icon-fallback', 'aria-hidden': 'true' }, '◇');
-  }
-  return el('img', {
-    class: 'weapon-icon', src: new URL(`${kind}.png`, iconBase).href,
-    width: 32, height: 32, alt: '', 'aria-hidden': 'true', draggable: 'false',
-  });
+const types = new Set(['sword','greatsword','katana','dagger','axe','spear','bow','hammer',
+  'fist','staff','tome','instrument','gun','whip','scythe','fan']);
+const variableHands = new Set(['katana','axe','spear','hammer','staff','instrument']);
+export function weaponIconKey(kind, hands) {
+  if (!types.has(kind)) return null;
+  return variableHands.has(kind) && Number(hands) === 2 ? kind + '-2h' : kind;
 }
-
+export function weaponIcon(kind, hands) {
+  return spriteIcon(weaponIconKey(kind, hands), 'weapon-icon')
+    ?? el('span', { class: 'weapon-icon weapon-icon-fallback', 'aria-hidden': 'true' }, '◇');
+}
