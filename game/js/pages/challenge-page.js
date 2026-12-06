@@ -1,4 +1,4 @@
-import { loadGameData } from '../gamedata.js?v=authored-rewards-1';
+import { loadGameData } from '../gamedata.js?v=map3-expansion-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
@@ -12,7 +12,7 @@ import { checkRankUp } from '../town.js?v=authored-rewards-1';
 import { makeGear, partyCanAct } from '../character.js?v=enhance-10pct-1';
 import { rollSet } from '../enchantment-roll.js?v=crafted-redesign-1';
 import { arenaReviewWords } from '../study.js?v=renown-only-1';
-import { createBattleView } from '../ui/battle-view.js?v=authored-rewards-1';
+import { createBattleView } from '../ui/battle-view.js?v=map3-expansion-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 

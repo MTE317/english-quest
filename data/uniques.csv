@@ -123,3 +123,7 @@ u_arena_champion_13,闘技場の覇王の証,weapon,sword,,125,12,arena_champion
 u_map1_thorn_crown,荊冠王の面甲,head,,heavy,43,5,map1_castle_lord,0.15,DEF:10|ELEM_RES:dark:14|VS_STATUS:curse:12|HP:45
 u_map2_nox_lantern,冥燭の提灯,accessory,,,14,2,map2_catacombs_nox,0.15,MAG:4|RES:3|ELEM_RES:dark:10|MP_SAVE:5
 u_map2_sylvan_branch,森王の若枝弓,weapon,bow,,23,3,map2_gate_sylvan,0.15,SPD:5|WEAK_DMG:8|TYPE_BONUS:plant:12|CRT:5
+u_map3_coral_drop,シェルカの潮断槌,weapon,hammer,,23,3,map3_coral_shelka,0.15,STR:6|DEF_PIERCE:7|TYPE_BONUS:aquatic:12|CRT:4
+u_map3_neris_drop,沈都の鐘杖,weapon,staff,,33,4,map3_city_neris,0.15,MAG:7|MP_SAVE:6|ELEM_RES:water:10|HEAL_POWER:6
+u_map3_selene_drop,月潮の星冠,head,,light,33,4,map3_altar_selene,0.15,LUK:8|ELEM_RES:light:14|RES:7|CRIT_MP:6
+u_map3_neptos_drop,海王の渦槍,weapon,spear,,33,4,map3_palace_neptos,0.15,STR:8|SPD:5|ELEM_DMG:water:12|CRIT_DMG:9

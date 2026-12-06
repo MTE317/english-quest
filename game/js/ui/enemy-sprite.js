@@ -99,7 +99,7 @@ const byDungeon = new Map([
 ]);
 
 export function enemySpriteUrl(dungeonId, monsterId) {
-  if (dungeonId?.startsWith('map1_') || dungeonId?.startsWith('map2_')) return sprites.get(monsterId);
+  if (/^map[1-5]_/.test(dungeonId ?? '')) return sprites.get(monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 

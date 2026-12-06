@@ -1,5 +1,5 @@
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=authored-rewards-1';
+import { loadGameData } from '../gamedata.js?v=map3-expansion-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
@@ -14,7 +14,7 @@ import {
 } from '../dungeon.js?v=authored-rewards-1';
 import { backpackSummary, addItem } from '../loot.js?v=authored-rewards-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=enhance-10pct-1';
-import { createBattleView } from '../ui/battle-view.js?v=authored-rewards-1';
+import { createBattleView } from '../ui/battle-view.js?v=map3-expansion-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=map2-battle-backgrounds-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
@@ -447,6 +447,10 @@ function showRun(result = null, { recovered = false } = {}) {
   if (run.battle) return battleView().start();
   if (run.state === 'bounty_choice') {
     const offer=run.bountyEncounter, main=offer.enemies[0], bounty=run.bounty;
+    const prize=main.rewardProfile?.role==='bounty' ? main.rewardProfile : null;
+    const reward=prize
+      ? `${prize.gold.toLocaleString('ja-JP')} G・名声${prize.fame}・通常素材${prize.common.min}〜${prize.common.max}個（粉・強化石は抽選）`
+      : `${bounty.rewardGold.toLocaleString('ja-JP')} G・固有素材1個`;
     const select=choice=>{
       if (session.run!==run || run.state!=='bounty_choice' || session.readOnly) return;
       chooseWorldBounty(data,session,choice,offer.instanceId);
@@ -455,7 +459,7 @@ function showRun(result = null, { recovered = false } = {}) {
     render(view,el('section',{class:'panel'},
       el('h2',{}, offer.state==='retry' ? '賞金首との再戦' : '賞金首を発見'),
       el('p',{},`${main.name}・敵Lv${main.lv}・合計${offer.enemies.length}体`),
-      el('p',{class:'muted'},`討伐報酬：${bounty.rewardGold.toLocaleString('ja-JP')} G・固有素材1個`),
+      el('p',{class:'muted'},`討伐報酬：${reward}`),
       el('div',{class:'journey-utilities'},
         el('button',{type:'button',class:'primary',disabled:session.readOnly,onclick:()=>select('challenge')},offer.state==='retry'?'同じ賞金首へ再挑戦':'挑戦する'),
         el('button',{type:'button',disabled:session.readOnly,onclick:()=>select('skip')},'見送って通常戦へ'))));

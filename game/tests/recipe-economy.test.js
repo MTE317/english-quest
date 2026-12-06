@@ -4,6 +4,8 @@ import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { brew, canBrew, canCraft, craft } from '../js/workshop.js';
 import { parseAmounts } from '../js/csv.js';
 import { realGameData, seededRng } from './helpers.js';
+import { loadData } from '../../sim/balance.mjs';
+import { auditRecipes } from '../verification/recipe-economy/audit.mjs';
 
 const data = realGameData({ world: 'map2' });
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
@@ -95,4 +97,23 @@ test('既存の低★特色装備は専用レア1個と対応エッセンス1個
   assert.deepEqual(game.storage.materials,{});
   assert.equal(game.storage.gear.at(-1).id,def.id);
   assert.equal(game.storage.gear.at(-1).rarity,'unique');
+});
+
+
+test('MAP3で通常II全18件とまとめIIに通年・通常討伐の供給源がある。III・IVの供給は未整備',()=>{
+  const {rows,summary}=auditRecipes(loadData({worldLayout:'map3'}));
+  assert.equal(summary.dungeons.length,27);
+  assert.ok(summary.dungeons.includes('23'));
+  const ii=rows.filter(r=>r.kind==='alchemy'&&(/^rc_(buff|resist|sres)_.+_2$/.test(r.id)||r.id==='rc_buff_str_2_batch'));
+  assert.equal(ii.length,19);
+  for(const recipe of ii){
+    assert.deepEqual(recipe.noSource,[],recipe.id);
+    for(const need of recipe.needs) {
+      assert.ok(need.sources.some(s=>s.role==='normal'&&s.season==='all'&&!s.optional&&
+        Number(s.node)>=19&&Number(s.node)<=26),recipe.id);
+    }
+  }
+  const deferred=rows.filter(r=>r.kind==='alchemy'&&/^rc_buff_.+_[34]$/.test(r.id));
+  assert.equal(deferred.length,12);
+  assert.ok(deferred.every(r=>r.noSource.length>0));
 });
