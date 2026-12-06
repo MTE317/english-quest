@@ -483,3 +483,44 @@ test('do not fall back to stale v3 after an invalid or missing canonical record'
   assert.equal(reopen(mem).loadStatus, 'broken');
   assert.equal(mem.getItem(SAVE_V4_KEY+'.broken'), '{broken');
 });
+
+test('v4 packs unchanged warehouse gear by UID and restores changed/deleted items from the snapshot', () => {
+  const mem=new MemoryStorage(), session=reopen(mem);
+  const init=upgradeAll({ ...newGame(), storage:{gear:[
+    { uid:51, id:'sword', enh:2, affixes:{STR:5} },
+    { uid:52, id:'dagger', enh:0, affixes:{DEX:3} },
+    { uid:53, id:'staff', enh:0, affixes:{MAG:5} },
+  ],materials:{example_mat:2}} });
+  session.startNew(init);
+  session.enterDungeon({dungeonId:'test',worldVersion:2});
+  const town=structuredClone(session.run.snapshot);
+  assert.equal(JSON.parse(mem.getItem(SAVE_V4_KEY)).run.snapshotGearEncoding,'uid-v1');
+  assert.deepEqual(JSON.parse(mem.getItem(SAVE_V4_KEY)).run.snapshot.storage.gear,[51,52,53]);
+  session.updateRun((_,g)=>{
+    g.storage.gear.shift();
+    g.storage.gear[0].affixes.DEX=17;
+    g.storage.gear.push({uid:54,id:'hammer',affixes:{}});
+    g.storage.gear.reverse();
+  });
+  const packed=JSON.parse(mem.getItem(SAVE_V4_KEY));
+  assert.deepEqual(packed.run.snapshot.storage.gear,[...town.storage.gear.slice(0,2),53]);
+  const resumed=reopen(mem);
+  assert.deepEqual(resumed.run.snapshot,town);
+  assert.equal(resumed.run.snapshotGearEncoding,undefined);
+  resumed.game.storage.gear.find(x=>x.uid===53).affixes.MAG=21;
+  assert.deepEqual(resumed.run.snapshot,town,'the live item must not alias the restore snapshot');
+  resumed.wipe();
+  assert.deepEqual(reopen(mem).game.storage,town.storage);
+});
+
+test('v4 rejects an impossible reference instead of copying older storage into a migrated expedition', () => {
+  const mem=new MemoryStorage();
+  mem.setItem(SAVE_KEY,JSON.stringify({version:3,game:newGame(),run:null}));
+  const broken=JSON.stringify({version:4,game:{...newGame(),storage:{gear:[]}},run:{
+    snapshotGearEncoding:'uid-v1',snapshot:{storage:{gear:[458]}},
+  }});
+  mem.setItem(SAVE_V4_KEY,broken);
+  assert.equal(reopen(mem).loadStatus,'broken');
+  assert.equal(mem.getItem(SAVE_V4_KEY),broken);
+  assert.equal(mem.getItem(SAVE_V4_KEY+'.broken'),broken);
+});

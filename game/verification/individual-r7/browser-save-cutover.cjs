@@ -56,7 +56,7 @@ const checkpoint = key + '.beforeV4';
       await page.goto(base + '/game/index.html?facility=workshop');
       await page.getByRole('button', {name:'装備強化・分解', exact:true}).waitFor({timeout:6000}).catch(async e => { throw Error((await page.locator('body').innerText()).slice(-2000),{cause:e}); });
       const result = await page.evaluate(async ({ key, liveKey, learnKey, checkpoint, study }) => {
-        const { GameSession } = await import('/game/js/save.js?v=save-slot-r8-1');
+        const { GameSession } = await import('/game/js/save.js?v=save-snapshot-r8-1');
         const { GameSession: OldSession, SAVE_VERSION: oldVersion } = await import('/game/js/save-v3-audit.js');
         const { loadGameData } = await import('/game/js/gamedata.js?v=comprehensive-audit-1');
         const { normalizeGame } = await import('/game/js/game-state.js?v=individual-weapon-rules-1');
@@ -88,7 +88,14 @@ const checkpoint = key + '.beforeV4';
           throw Error('history or earlier backup replaced');
         const persisted = new GameSession();
         const townRaw = localStorage.getItem(liveKey);
-        localStorage.setItem('cutover-padding', 'a'.repeat(1000000));
+        // Fill to just below the real browser quota, including when v4's
+        // warehouse snapshot is packed and its marginal increase is small.
+        let low=0,high=5*1024*1024;
+        while(high-low>512){
+          const mid=(low+high)>>>1;
+          try {localStorage.setItem('cutover-padding','a'.repeat(mid));low=mid;}
+          catch(e){if(e.name!=='QuotaExceededError')throw e;high=mid;}
+        }
         let nativeQuotaRefused = false;
         try { persisted.enterDungeon({ dungeonId: 'quota-test', worldVersion: 2 }, (_, g) => { g.gold -= 100; }); }
         catch (error) { nativeQuotaRefused = error.message.includes('出発を取り消しました'); }

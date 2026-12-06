@@ -1,4 +1,4 @@
-import { GameSession } from '../save.js?v=save-slot-r8-1';
+import { GameSession } from '../save.js?v=save-snapshot-r8-1';
 import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=save-slot-r8-1';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { learningStatistics } from '../learning-stats.js?v=renown-only-1';

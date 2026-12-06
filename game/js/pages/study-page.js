@@ -4,7 +4,7 @@ import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
 import { LearningStore, now } from '../storage.js?v=save-slot-r8-1';
-import { GameSession } from '../save.js?v=save-slot-r8-1';
+import { GameSession } from '../save.js?v=save-snapshot-r8-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import { learningStatistics } from '../learning-stats.js?v=renown-only-1';
 import { TRAINING_COUNTS, trainingChunksForSet, trainingWordsForSet,

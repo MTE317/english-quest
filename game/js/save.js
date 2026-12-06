@@ -37,6 +37,58 @@ const MIGRATIONS = { 1: data => ({ ...data }), 2: data => ({ ...data }) };
 
 const clone = (x) => (x == null ? x : structuredClone(x));
 
+const SNAPSHOT_GEAR_ENCODING='uid-v1';
+
+// Store the full original item only when the same exact instance is no
+// longer present in live storage. Order and UID are retained. The runtime
+// snapshot is never mutated and is fully reconstructed on read.
+function storageGearByUid(items){
+  if(!Array.isArray(items))return null;
+  const index=new Map();
+  for(const item of items){
+    const uid=item?.uid;
+    if(!Number.isSafeInteger(uid)||uid<1||index.has(uid))return null;
+    index.set(uid,item);
+  }
+  return index;
+}
+
+function serializeSave(data,version){
+  const run=data.run, storage=run?.snapshot?.storage, original=storage?.gear;
+  if(version!==SAVE_VERSION||!Array.isArray(original)||!original.length)return JSON.stringify({...data,version});
+  const current=storageGearByUid(data.game?.storage?.gear);
+  if(!current)return JSON.stringify({...data,version});
+  let referenced=0;
+  const compact=original.map((item)=>{
+    const itemNow=current.get(item?.uid);
+    if(itemNow&&(item===itemNow||JSON.stringify(item)===JSON.stringify(itemNow))){
+      referenced++;
+      return item.uid;
+    }
+    return item;
+  });
+  if(!referenced)return JSON.stringify({...data,version});
+  return JSON.stringify({...data,version,run:{...run,snapshotGearEncoding:SNAPSHOT_GEAR_ENCODING,
+    snapshot:{...run.snapshot,storage:{...storage,gear:compact}}}});
+}
+
+function restorePackedSnapshot(data){
+  const run=data.run;
+  if(!run?.snapshotGearEncoding)return;
+  const gear=run.snapshot?.storage?.gear, current=storageGearByUid(data.game?.storage?.gear);
+  if(data.version!==SAVE_VERSION||run.snapshotGearEncoding!==SNAPSHOT_GEAR_ENCODING||!Array.isArray(gear)||!current)
+    throw new Error('遠征の装備復元形式が不正です。');
+  run.snapshot.storage.gear=clone(gear.map((item)=>{
+    if(typeof item!=='number'){
+      if(!item||typeof item!=='object'||Array.isArray(item))throw new Error('遠征の装備復元形式が不正です。');
+      return item;
+    }
+    if(!current.has(item))throw new Error('遠征の装備復元に必要なUIDが見つかりません。');
+    return current.get(item);
+  }));
+  delete run.snapshotGearEncoding;
+}
+
 /** セーブの読み書きだけをする（1つの場所に上書き） */
 export class SaveStore {
   constructor(storage) {
@@ -80,6 +132,7 @@ export class SaveStore {
         throw new Error('セーブの形がおかしい');
       }
       if(key===SAVE_V4_KEY && data.version<SAVE_VERSION) throw new Error('新しい保存先のセーブ形式が不正です。');
+      if(data.version<=SAVE_VERSION)restorePackedSnapshot(data);
       if(data.retiredSaveSlot){
         this.lastVersion=SAVE_VERSION+1; // Do not silently start over using a migration marker.
         return {status:'broken',error:'新しい保存先のセーブが見つかりません。移行前の控えを保持しています。'};
@@ -116,7 +169,7 @@ export class SaveStore {
     if (!this.isCurrent() || this.lastVersion > SAVE_VERSION || data.version > SAVE_VERSION) return false;
     const version = Math.max(LEGACY_SAVE_VERSION, this.lastVersion, data.version ?? 0,
       this.lastKey===SAVE_V4_KEY || (!data.run && requiresV4(data.game)) ? SAVE_VERSION : 0);
-    const raw = JSON.stringify({ ...data, version });
+    const raw = serializeSave(data,version);
     const generation = data.game?.equipmentRulesGeneration ?? 0;
     const combatGeneration = data.game?.combatRulesGeneration ?? 0;
     if (this.lastRaw && version === SAVE_VERSION && this.lastVersion < SAVE_VERSION) {
