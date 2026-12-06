@@ -250,7 +250,7 @@ test('封じられた貯水殿は湿原からだけ入り、Lv16〜17からLv18�
  ]){
    const m=d.monsters.get(id);
    assert.deepEqual([m.fixedStats.level,m.isBoss,m.types[0],m.weak,m.baseExp,m.baseAp,m.materialCommon,m.materialRare],
-                    [lv,false,role,[weak],xp,10,undefined,undefined]);
+                    [lv,false,role,[weak],xp,10,`${id}_mat`,undefined]);
    assert.deepEqual(fixedBattleRewards(d,[{monsterId:id}],fortress.id),[{exp:xp,ap:10}]);
  }
  const early=makeEncounter(d,fortress.id,1,()=>0,{season:'spring'});

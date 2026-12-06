@@ -19,11 +19,119 @@ function configured(monster) {
 export function fixedBattleRewards(data, enemies, dungeonId) {
   if ((!data.balance.rewards.fixed_monster_dungeons?.includes(dungeonId) && !data.worldRoutes?.nodes.some(n => n.id === dungeonId)) || !enemies.length) return null;
   const monsters = enemies.map(e => data.monsters.get(e.monsterId));
-  if (!monsters.every(configured)) return null;
-  return monsters.map((monster, i) => ({ exp: monster.baseExp, ap: monster.baseAp + (enemies[i].eliteId && enemies[i].eliteId !== 'elite' ? 1 : 0) }));
+  const bounties = enemies.map(e => e.bounty && activeRewardProfile(e));
+  if (!monsters.every(configured) && !bounties.some(Boolean)) return null;
+  return monsters.map((monster, i) => bounties[i] ? { exp: bounties[i].exp, ap: bounties[i].ap }
+    : !configured(monster) ? null
+      : { exp: monster.baseExp, ap: monster.baseAp + (enemies[i].eliteId && enemies[i].eliteId !== 'elite' ? 1 : 0) });
 }
 
 /** 図鑑の値は公開地域での基礎値と明記し、遭遇Lvから再計算しない。 */
 export function publicMonsterReward(data, monster) {
+  const profile = monster && snapshotRewardProfile(data, monster.id);
+  if (profile?.role === 'bounty') return { exp: profile.exp, ap: profile.ap };
   return configured(monster) ? { exp: monster.baseExp, ap: monster.baseAp } : null;
+}
+
+/** 報酬を出現時に固定し、遠征中のセーブを別の版で読み込んでも遡って変更しない。 */
+export function snapshotRewardProfile(data, monsterId) {
+  const source = Object.hasOwn(data.rewardProfiles ?? {}, monsterId) && data.rewardProfiles[monsterId];
+  if (!source) return undefined;
+  const profile = structuredClone(source);
+  if (profile.role === 'bounty') {
+    const reference = data.monsters.get(profile.referenceId);
+    // 参照先の通常個体に基礎EXP/APを指定する。同行敵の報酬には適用しない。
+    if (!configured(reference)) throw new Error(`賞金首 ${monsterId} の通常報酬参照が不正です：${profile.referenceId}`);
+    profile.exp = Math.round(reference.baseExp * profile.experienceMultiplier);
+    profile.ap = Math.round(reference.baseAp * profile.apMultiplier);
+  }
+  return profile;
+}
+
+export function activeRewardProfile(enemy) {
+  const profile = enemy?.rewardProfile;
+  if (!profile) return null;
+  if (enemy.bounty) return profile.role === 'bounty' ? profile : null;
+  if (enemy.boss) return ['boss','midboss'].includes(profile.role) ? profile : null;
+  return profile.role === 'normal' ? profile : null;
+}
+
+/** 盗めるのは従来どおり一個。追加の粉・石・確定戦利品は勝利専用。 */
+export function monsterStealIds(data, monster, profile) {
+  if (!monster || profile?.role === 'bounty') return [];
+  const rare = profile?.role === 'normal'
+    ? (profile.rare?.type === 'material' && profile.rare.chance > 0 ? profile.rare.id : null)
+    : monster.materialRare;
+  return [...new Set([monster.materialCommon, rare].filter(id => id && data.materials.has(id)))];
+}
+
+export function monsterLootSummary(data, monster) {
+  const profile = snapshotRewardProfile(data, monster.id);
+  const role = profile?.role;
+  const mats = [];
+  const add = (id, min, max = min) => {
+    if (id && data.materials.has(id)) mats.push({id,min,max});
+  };
+  if (role === 'bounty') {
+    add(profile.common.id,profile.common.min,profile.common.max);
+    for (const row of profile.extras ?? []) if (row.chance > 0) add(row.id,row.min,row.max);
+  } else {
+    if (monster.materialCommon !== profile?.guaranteed?.id) add(monster.materialCommon,1,(['boss','midboss'].includes(role) || (!role && monster.isBoss)) ? 2 : 1);
+    if (role === 'normal') {
+      const row = profile.rare;
+      if (row?.chance > 0) add(row.type === 'common' ? monster.materialCommon : row.id,row.min,row.max);
+    } else {
+      if (role === 'boss') add(profile.guaranteed?.id,profile.guaranteed?.count);
+      if (monster.materialRare !== profile?.guaranteed?.id) add(monster.materialRare,1);
+    }
+  }
+  const unique = new Set(role === 'boss' && profile.unique?.chance > 0 ? [profile.unique.id] : []);
+  for (const gear of data.equipment.values()) if (gear.unique && gear.dropRate > 0 &&
+    (gear.source === monster.id || (profile?.legacyUniqueSource && gear.source === profile.legacyUniqueSource))) unique.add(gear.id);
+  return { materials: mats, unique: [...unique], steal: monsterStealIds(data,monster,profile) };
+}
+
+/** マスターの名前・ID・範囲の誤りを読み込み時に知らせる。 */
+export function installMonsterRewardProfiles(data, profiles) {
+  if (!profiles) return data;
+  const percent = rate => Number.isFinite(rate) && rate >= 0 && rate <= 1;
+  const quantity = n => Number.isSafeInteger(n) && n > 0;
+  const amount = n => Number.isSafeInteger(n) && n >= 0;
+  const material = row => row?.id && data.materials.has(row.id);
+  const range = row => quantity(row?.min) && quantity(row?.max) && row.max >= row.min;
+  for (const [id,profile] of Object.entries(profiles)) {
+    const monster = data.monsters.get(id);
+    const role = profile?.role;
+    const bad = () => { throw new Error(`モンスター報酬定義が不正です：${id} (${role ?? 'no role'})`); };
+    if (!monster || !['normal','midboss','boss','bounty'].includes(role)) bad();
+    if (role === 'normal') {
+      const row = profile.rare;
+      if (!row || !['none','common','material','powder','stone'].includes(row.type)) bad();
+      if (row.type === 'none') continue;
+      if (!percent(row.chance) || !range(row)) bad();
+      if (row.type === 'common') {
+        if (!monster.materialCommon || data.materials.get(monster.materialCommon)?.kind !== 'common') bad();
+      } else {
+        if (!material(row)) bad();
+        if (row.type === 'powder' && row.id !== 'enchant_powder') bad();
+        if (row.type === 'stone' && !/^enhancement_stone_[1-5]$/.test(row.id)) bad();
+      }
+    } else if (role === 'boss') {
+      if (!material(profile.guaranteed) || !quantity(profile.guaranteed.count)
+          || !data.equipment.get(profile.unique?.id)?.unique || !percent(profile.unique.chance)
+          || (profile.legacyUniqueSource && !data.monsters.has(profile.legacyUniqueSource))) bad();
+    } else if (role === 'bounty') {
+      const ref = data.monsters.get(profile.referenceId);
+      if (!configured(ref) || ref.isBoss || ref.role === 'bounty'
+          || (ref.fixedStats && monster.fixedStats && ref.fixedStats.level !== monster.fixedStats.level)
+          || !Number.isFinite(profile.experienceMultiplier) || profile.experienceMultiplier <= 0
+          || !Number.isFinite(profile.apMultiplier) || profile.apMultiplier <= 0
+          || !amount(profile.gold) || !amount(profile.fame)
+          || !range(profile.common) || data.materials.get(profile.common.id)?.kind !== 'common'
+          || !Array.isArray(profile.extras)
+          || profile.extras.some(row => !material(row) || !range(row) || !percent(row.chance))) bad();
+    }
+  }
+  data.rewardProfiles = profiles;
+  return data;
 }

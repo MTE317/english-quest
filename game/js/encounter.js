@@ -1,5 +1,5 @@
 // 出てくる敵を決める（ダンジョンと階から）。
-import { makeEnemy } from './battle.js?v=guild-points-1';
+import { makeEnemy } from './battle.js?v=authored-rewards-1';
 import { affixSum } from './character.js?v=enhance-10pct-1';
 import { memberMods } from './growth.js?v=playtest-bag-equip-1';
 import { rollMonsterElite } from './monster-stats.js?v=fixed-monsters-1';
@@ -143,10 +143,10 @@ function enemyTags(data,id) {
 export function makeWorldBountyOffer(data, dungeonId, row, option, season, rng) {
   const profile=row.worldEncounter;
   const authored=profile?.formation;
-  if (!authored) throw new Error('賞金首の出現区間が不正です');
+  if (!profile?.pool?.length) throw new Error('賞金首の出現区間が不正です');
   const size=Number(drawWeighted(Object.entries(option.escortCounts),rng,([,weight])=>weight)[0]);
-  const strong=new Set(authored.strong);
-  const low=new Set(authored.lowSupport);
+  const strong=new Set(authored?.strong);
+  const low=new Set(authored?.lowSupport ?? profile.pool);
   const own=enemyTags(data,option.id);
   const pool=profile.pool.filter(id=>{
     const m=data.monsters.get(id);

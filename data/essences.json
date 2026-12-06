@@ -484,7 +484,16 @@
     "m12_020_mat": "essence_dark_4",
     "m12_021_mat": "essence_dark_4",
     "m12_022_mat": "essence_dark_4",
-    "m12_023_mat": "essence_dark_4"
+    "m12_023_mat": "essence_dark_4",
+    "map1_carabus_mat": "essence_thunder_1",
+    "map1_lepus_mat": "essence_ice_1",
+    "map1_phalena_mat": "essence_light_1",
+    "map1_rascal_mat": "essence_dark_1",
+    "map1_malgin_mat": "essence_fire_1",
+    "map1_nycter_mat": "essence_wing_bug_2",
+    "map2_reservoir_varnaga_mat": "essence_life_2",
+    "map2_reservoir_aquaguard_mat": "essence_machine_2",
+    "map2_reservoir_mirage_wraith_mat": "essence_soul_2"
   },
   "enchantWeights": [
     4,

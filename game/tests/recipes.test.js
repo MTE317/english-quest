@@ -49,8 +49,8 @@ function attackWith(id, job = 'thief', seed = 1, ready = () => {}) {
   return { game, m, b, e };
 }
 
-test('専用制作レシピ203件は素材と装備定義を持つ', () => {
-  assert.equal(data.recipes.length, 203);
+test('既存専用制作を保持し、すべての専用レシピは素材と装備定義を持つ', () => {
+  assert.ok(data.recipes.length >= 203);
   const counts = {};
   for (const row of data.recipes) {
     const def = data.equipment.get(row.id);

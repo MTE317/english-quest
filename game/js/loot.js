@@ -1,3 +1,4 @@
+import { activeRewardProfile } from './monster-rewards.js?v=authored-rewards-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
@@ -55,22 +56,40 @@ export function goldForEnemy(data, dungeonId, enemy, rng, route = null) {
   return roundGold(data, g * between(rng, LOOT_FORMULAS.gold_rand));
 }
 
+const countInRange = (rng, min, max = min) => min === max ? min : min + Math.floor(rng() * (max - min + 1));
+
 /** 倒した敵1体ぶんの素材 → [{ id, count }] */
 export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0) {
   const dt = data.dropTables.get(dungeonId);
   const m = data.monsters.get(enemy.monsterId);
-  const out = [];
-  if (enemy.bountyUniqueMaterial) return out; // 固有素材は戦闘全体の勝利時に1回だけ加算。
-  if (enemy.boss) {
-    const [lo, hi] = LOOT_FORMULAS.boss_common_materials;
-    if (m.materialCommon) out.push({ id: m.materialCommon, count: lo + Math.floor(rng() * (hi - lo + 1)) });
-    if (m.materialRare && rng() < LOOT_FORMULAS.boss_rare_rate) out.push({ id: m.materialRare, count: 1 });
+  const profile = activeRewardProfile(enemy);
+  const out = new Map();
+  const add = (id,count) => {
+    if (id && data.materials.has(id)) out.set(id,(out.get(id) ?? 0) + count);
+  };
+  const addRoll = (row,id = row?.id,multiplier = 1) => {
+    if (row && id && rng() < Math.min(1,row.chance * multiplier)) add(id,countInRange(rng,row.min,row.max));
+  };
+  if (profile?.role === 'bounty') {
+    const common = profile.common;
+    add(common.id,countInRange(rng,common.min,common.max));
+    for (const row of profile.extras ?? []) addRoll(row);
+  } else if (enemy.bountyUniqueMaterial) {
+    return []; // 旧遠征の固有素材は、勝利精算で従来どおり一回だけ。
+  } else if (enemy.boss) {
+    const guaranteed = profile?.role === 'boss' && profile.guaranteed;
+    if (m.materialCommon && m.materialCommon !== guaranteed?.id) add(m.materialCommon,countInRange(rng,...LOOT_FORMULAS.boss_common_materials));
+    if (guaranteed) add(guaranteed.id,guaranteed.count);
+    if (m.materialRare && m.materialRare !== guaranteed?.id && rng() < LOOT_FORMULAS.boss_rare_rate) add(m.materialRare,1);
   } else {
-    if (m.materialCommon && rng() < dt.materialRate * (1 + dropBonus)) out.push({ id: m.materialCommon, count: 1 });
+    if (m.materialCommon && rng() < dt.materialRate * (1 + dropBonus)) add(m.materialCommon,1);
     const rareMultiplier = enemy.eliteId === 'elite' ? data.monsterElites.rareMaterialMultiplier : 1;
-    if (m.materialRare && rng() < Math.min(1, dt.rareRate * rareMultiplier)) out.push({ id: m.materialRare, count: 1 });
+    if (profile?.role === 'normal') {
+      const row = profile.rare;
+      if (row?.type !== 'none') addRoll(row,row?.type === 'common' ? m.materialCommon : row?.id,rareMultiplier);
+    } else if (m.materialRare && rng() < Math.min(1,dt.rareRate * rareMultiplier)) add(m.materialRare,1);
   }
-  return out.filter((x) => data.materials.has(x.id));
+  return [...out].map(([id,count])=>({id,count}));
 }
 
 // ---------------- 装備 ----------------
@@ -133,12 +152,33 @@ export function rollGearDrop(data, game, dungeonId, floor, rng, { commonOnly = f
   return makeGear(game, def.id, { rarity: rar.id, affixes: rolled.affixes, affixOrigins: rolled.origins });
 }
 
+function rollUniqueGear(data,game,def,chance,rng) {
+  if (!def?.unique || rng() >= chance) return null;
+  const rolled = rollSet(data,def,'unique',rng);
+  return makeGear(game,def.id,{rarity:'unique',affixes:rolled.affixes,affixOrigins:rolled.origins});
+}
+
 /** ボスの固有装備（uniques.csv の drop_rate） */
 export function rollUniqueDrop(data, game, monsterId, rng) {
   const u = [...data.equipment.values()].find((e) => e.unique && e.source === monsterId);
-  if (!u || rng() >= u.dropRate) return null;
-  const rolled = rollSet(data, u, 'unique', rng);
-  return makeGear(game, u.id, { rarity: 'unique', affixes: rolled.affixes, affixOrigins: rolled.origins });
+  return rollUniqueGear(data,game,u,u?.dropRate,rng);
+}
+
+function rollStrongEnemyGear(data,game,enemy,rng) {
+  const profile = activeRewardProfile(enemy);
+  if (profile?.role !== 'boss') return [rollUniqueDrop(data,game,enemy.monsterId,rng)].filter(Boolean);
+  const sourceIds = new Set([enemy.monsterId,profile.legacyUniqueSource].filter(Boolean));
+  const gearById = new Map();
+  for (const source of sourceIds) {
+    const def = [...data.equipment.values()].find(e => e.unique && e.source === source);
+    if (def) gearById.set(def.id,{def,chance:def.dropRate});
+  }
+  if (profile.unique) {
+    const def = data.equipment.get(profile.unique.id);
+    // 同じ品の旧枠は置き換え、異なる既存ユニークは引き続き旧確率で落とす。
+    gearById.set(profile.unique.id,{def,chance:profile.unique.chance});
+  }
+  return [...gearById.values()].map(({def,chance})=>rollUniqueGear(data,game,def,chance,rng)).filter(Boolean);
 }
 
 /** その戦場の1戦あたりの平均の敵数（装備の平均ドロップ数を、敵1体ごとの確率に直すため） */
@@ -187,8 +227,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     if (rng() < (boss ? dt.bossGearDrop : dt.gearRate)) gear.push(rollGearDrop(data, game, dungeonId, floor, rng, { rareWeightMultiplier }));
   }
   for (const enemy of enemies.filter((e) => e.boss || e.bounty)) {
-    const unique = rollUniqueDrop(data, game, enemy.monsterId, rng);
-    if (unique) gear.push(unique);
+    gear.push(...rollStrongEnemyGear(data,game,enemy,rng));
   }
   return { gold, materials: Object.entries(mats).map(([id, count]) => ({ id, count })), gear: gear.filter(Boolean) };
 }

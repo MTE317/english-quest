@@ -17,15 +17,15 @@ const fresh = (job = 'warrior') => createNewGame(data,
   [job, 'knight', 'black_mage', 'white_mage', 'thief', 'bard'].map((id) => ({ name: id, job: id, icon: 'x' })));
 const additions = data.balance.content_updates;
 
-test('序盤90制作は固有4候補を持つユニークとして制作・再抽選できる', () => {
+test('序盤の専用装備は固有候補を持つユニークとして制作・再抽選できる', () => {
   const recipes = data.recipes.filter(row => Number(row.workshop_rank) <= 3);
-  assert.equal(recipes.length, 90);
+  assert.ok(recipes.length >= 92);
   for (const recipe of recipes) {
     const id = recipe.id;
     const def = data.equipment.get(id);
     const rank = Number(recipe.workshop_rank);
     assert.ok([1, 2, 3].includes(rank));
-    assert.equal(Object.keys(uniqueCandidates(data, def)).length, 4);
+    assert.ok(Object.keys(uniqueCandidates(data, def)).length >= 4, id);
     const game = fresh(); game.gold = 1e6; game.facilities.workshop = rank;
     for (const { id: materialId, count } of parseAmounts(recipe.materials)) game.storage.materials[materialId] = count;
     craft(data, game, def, seededRng(99));

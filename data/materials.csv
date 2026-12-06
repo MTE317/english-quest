@@ -1041,3 +1041,15 @@ wb_02_ice_rare,凍てつく涙,2,rare,wb_02_ice,,
 wb_02_water_rare,渦潮の玉,2,rare,wb_02_water,,
 wb_03_thunder_rare,雷鳴の発条,3,rare,wb_03_thunder,,
 wb_03_light_rare,光輪のかけら,3,rare,wb_03_light,,
+map1_carabus_mat,帯電甲片,1,common,map1_carabus,,thunder
+map1_lepus_mat,霜毛,1,common,map1_lepus,,ice
+map1_phalena_mat,灯翅の燐粉,1,common,map1_phalena,,light
+map1_rascal_mat,影染めの布,1,common,map1_rascal,,dark
+map1_malgin_mat,火術の灰,1,common,map1_malgin,,fire
+map1_nycter_mat,夜鳴きの骨片,5,common,map1_nycter,,
+map2_reservoir_varnaga_mat,ヴェルナガの水鱗,4,common,map2_reservoir_varnaga,,
+map2_reservoir_aquaguard_mat,貯水殿の合金片,4,common,map2_reservoir_aquaguard,,
+map2_reservoir_mirage_wraith_mat,水鏡の残滓,4,common,map2_reservoir_mirage_wraith,,
+map1_thorn_crown_shard,呪冠の欠片,5,boss,map1_castle_lord,,dark
+map2_nox_candle_wick,冥燭の蝋芯,2,boss,map2_catacombs_nox,,dark
+map2_sylvan_heartwood,森王の心材,3,boss,map2_gate_sylvan,,

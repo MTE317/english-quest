@@ -2,7 +2,7 @@ import { installEssenceData } from './essences.js?v=renown-only-1';
 import { installWorldData } from './world-journey.js?v=map2-completion-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
-import { parseMonsterRewards } from './monster-rewards.js?v=fixed-monsters-1';
+import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=authored-rewards-1';
 import { denominateGoldData } from './gold.js?v=skill-growth-2';
 // ゲームで使う data/ のファイルをまとめて読み、ID で引ける形にする。
 import { loadCsv, loadJson, loadOptional } from './data.js?v=skill-growth-2';
@@ -16,6 +16,7 @@ const FILES = {
   worldRegion1: 'world_region1.json',
   worldMap1: 'world_map1.json',
   worldMap2: 'world_map2.json',
+  rewardProfiles: 'reward_profiles.json',
   map1Monsters: 'map1_monsters.csv',
   map1MonsterStats: 'map1_monster_stats.csv',
   basicJobRules: 'basic_job_rules.json',
@@ -84,7 +85,7 @@ export function buildGameData(raw) {
     monsterStats: [...(raw.monsterStats ?? []), ...(raw.map1MonsterStats ?? [])] };
   }
   if (raw.worldMap1 && raw.worldMap2) {
-    const enemies = Object.values({ ...raw.worldMap2.bosses, ...raw.worldMap2.normalMonsters });
+    const enemies = Object.values({ ...raw.worldMap2.bosses, ...raw.worldMap2.normalMonsters, ...raw.worldMap2.bountyMonsters });
     raw = { ...raw, monsters: [...raw.monsters, ...enemies.map(enemy => enemy.monster)],
       monsterStats: [...raw.monsterStats, ...enemies.map(enemy => enemy.stats)],
       monsterSkills: { ...raw.monsterSkills, map1Monsters: { ...raw.monsterSkills?.map1Monsters,
@@ -162,7 +163,7 @@ export function buildGameData(raw) {
   }
   const aptTable = (rows) => new Map(rows.map((r) => [r.job_id, r]));
 
-  return installEssenceData(installMonsterSkills(installMonsterStats(installWorldMaps(denominateGoldData({
+  const data = installEssenceData(installMonsterSkills(installMonsterStats(installWorldMaps(denominateGoldData({
     balance: raw.balance,
     basicJobRules: raw.basicJobRules ?? {},
     skillMigration: raw.skillMigration ?? {},
@@ -193,6 +194,11 @@ export function buildGameData(raw) {
     kokuinSlots: raw.kokuinSlots ?? [],
     ...buildBattleData(raw),
   }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1, raw.worldMap2), raw.monsterStats, raw.monsterElites), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
+  const profiles = raw.rewardProfiles && raw.worldMap1 ? {
+    ...raw.rewardProfiles.map1,
+    ...(raw.worldMap2 ? raw.rewardProfiles.map2 : {}),
+  } : null;
+  return installMonsterRewardProfiles(data, profiles);
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
