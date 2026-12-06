@@ -1,3 +1,4 @@
+// @deprecated ゲーム内学習の対象外。旧データ・履歴検証用に保持。現行画面からは呼び出さない。
 import { normalizeAp, gainAp } from './ap.js?v=skill-growth-2';
 import { gainXp, xpToNext, levelCap } from './character.js?v=individual-weapon-rules-1';
 

@@ -1,7 +1,8 @@
+// @deprecated ゲーム内学習の対象外。旧データ・履歴検証用に保持。現行画面からは呼び出さない。
 import { makeQuestion } from '../quiz.js?v=skill-growth-2';
 import { makeTrainingPicker, applyTrainingAnswer, shouldShowChunkHint } from '../training.js?v=playtest-bag-equip-1';
 import { recordChant } from '../chant.js?v=skill-growth-2';
-import { now } from '../storage.js?v=save-slot-r8-1';
+import { now } from '../storage.js?v=adventure-learning-1';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { awardCompositionSet } from '../workshop-materials.js?v=total-test-1';

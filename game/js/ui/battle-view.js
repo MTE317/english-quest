@@ -2,8 +2,8 @@ import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
 import { battleEnemyArt } from './enemy-sprite.js?v=map3-expansion-1';
 import { cancelBattleQuestion } from '../battle-question.js?v=battle-cancel-1';
-import { now } from '../storage.js?v=save-slot-r8-1';
-import { QuestionPicker, REASON_LABEL } from '../picker.js?v=total-test-1';
+import { now } from '../storage.js?v=adventure-learning-1';
+import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
 import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits, enemyIntent, enemyCanAct } from '../battle.js?v=individual-weapon-rules-1';
@@ -801,7 +801,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const review = run.questionPool?.length ? run.questionPool : null;
       let next = review?.length
         ? { word: lex.wordsById.get(review[(run.challengeQuestions ?? 0) % review.length]), reason: 'practice' }
-        : picker.next();
+        : picker.next(now());
       if (review?.length) run.challengeQuestions = (run.challengeQuestions ?? 0) + 1;
       // 教材の更新で項目がなくなった・選んだ教材が空の場合も、戦闘を止めずに別の英語を出す。
       if (!next?.word) next = { word: fallbackWord(), reason: 'practice' };
@@ -880,7 +880,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const correct = !timedOut && index === q.answerIndex;
       const time = now();
       const rec = scheduler.review(store.get(word.id), correct, time);
-      store.recordAnswer(word.id, rec, scheduler.dayOf(time), correct);
+      store.recordAnswer(word.id, rec, scheduler.dayOf(time), correct, { retryGap: scheduler.retryGap });
       picker.report(word.id, correct);
       run.quiz = picker.toState();
       const rewards = (b.learningRewards ??= { answers: 0, total: 0 });

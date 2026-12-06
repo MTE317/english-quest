@@ -1,9 +1,9 @@
 // 動作確認用：ルーンストーンを選んで10問解く画面
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
-import { Scheduler, STAGE_LABEL, dayToString } from '../srs.js?v=skill-growth-2';
-import { LearningStore, now, getDebugDayOffset, setDebugDayOffset } from '../storage.js?v=save-slot-r8-1';
-import { QuestionPicker, REASON_LABEL } from '../picker.js?v=total-test-1';
+import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
+import { Scheduler, STAGE_LABEL, dayToString } from '../srs.js?v=adventure-learning-1';
+import { LearningStore, loadSettings, now, getDebugDayOffset, setDebugDayOffset } from '../storage.js?v=adventure-learning-1';
+import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makeQuestion, questionSpeech, DIRECTION, DIRECTION_LABEL } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -55,7 +55,7 @@ function showSelect() {
     el('div', { class: 'panel' },
       el('div', {}, `今日：${dayToString(today)}`, offset ? el('span', { class: 'error' }, `（テスト用に${offset}日ずらし中）`) : null),
       el('div', {}, `かすれたルーン（復習の時期が来た単語）：${due}語`),
-      el('div', { class: 'muted small' }, `1回で初めて出す単語：${scheduler.newLimitFor(due)}語まで`),
+      el('div', { class: 'muted small' }, `1日に初めて出す単語：${scheduler.dailyNewLimit(loadSettings().newDailyLimit)}語まで`),
       el('div', { class: 'muted small' }, `今日解いた数：${store.dailyTotal(today).answered}問（正解 ${store.dailyTotal(today).correct}）`),
     ),
     el('h2', {}, '教材を選ぶ'),
@@ -115,7 +115,7 @@ function startTest() {
   const askNext = () => {
     stopSpeech();
     if (results.length >= QUESTIONS_PER_TEST) return showResult(results);
-    const next = picker.next();
+    const next = picker.next(now());
     if (!next) return showResult(results);
     const dir = direction === MIXED
       ? (Math.random() < 0.5 ? DIRECTION.EN_JA : DIRECTION.JA_EN)

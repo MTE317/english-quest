@@ -11,18 +11,19 @@ export const PROGRESS_KEY = SAVE_KEY;
 const DEBUG_DAY_OFFSET_KEY = 'englishQuest.debug.dayOffset';
 
 // 1語ぶんの記録は配列で保存して小さくする（15,000語で1MB未満にするため）
-// [s, d, last, due, correct, wrong, streak, streakDay, stage, grade]
+// [s, d, last, due, correct, wrong, streak, streakDay, stage, grade, retryAfter?, retryDay?]
 const STAGE_CODE = { learning: 1, learned: 2 };
 const CODE_STAGE = { 1: 'learning', 2: 'learned' };
 
 function pack(rec) {
-  return [rec.s, rec.d, rec.last, rec.due, rec.correct, rec.wrong, rec.streak, rec.streakDay ?? -1, STAGE_CODE[rec.stage] ?? 1, ...(rec.grade == null ? [] : [rec.grade])];
+  return [rec.s, rec.d, rec.last, rec.due, rec.correct, rec.wrong, rec.streak, rec.streakDay ?? -1, STAGE_CODE[rec.stage] ?? 1, ...(rec.retryAfter != null ? [rec.grade ?? null, rec.retryAfter, rec.retryDay] : rec.grade == null ? [] : [rec.grade])];
 }
 function unpack(a) {
   return {
     s: a[0], d: a[1], last: a[2], due: a[3], correct: a[4], wrong: a[5], streak: a[6],
     streakDay: a[7] < 0 ? null : a[7], stage: CODE_STAGE[a[8]] ?? 'learning',
-    ...(a.length > 9 ? { grade: a[9] } : {}),
+    ...(a.length > 9 && a[9] != null ? { grade: a[9] } : {}),
+    ...(a.length > 11 ? { retryAfter: a[10], retryDay: a[11] } : {}),
   };
 }
 
@@ -102,7 +103,7 @@ function migrateConfirmationHistory(exams, awakened) {
   return changed;
 }
 
-const emptyPending = () => ({ words: new Set(), daily: new Map(), read: new Set(), awakened: new Set(), exams: new Set() });
+const emptyPending = () => ({ words: new Set(), daily: new Map(), introduced: new Map(), read: new Set(), awakened: new Set(), exams: new Set() });
 
 /**
  * 学習記録。get / set で1語ずつ扱い、set のたびに保存する。
@@ -114,6 +115,7 @@ export class LearningStore {
     this.storage = safeStorage(storage);
     this.words = new Map();
     this.everLearned = new Set();
+    this.introduced = new Map(); // 学習日 → 初回出題した単語ID（未回答でも保持）
     this.daily = new Map(); // 学習の日付 → { answered, correct }
     this.read = new Set(); // 資料室で読み解いたルーン
     this.awakened = {}; // 旧版の覚醒履歴。能力・出題条件には使わず、互換のため保存する。
@@ -127,6 +129,7 @@ export class LearningStore {
     this.words.clear();
     this.everLearned = new Set();
     this.daily.clear();
+    this.introduced.clear();
     this.read = new Set();
     this.awakened = {};
     this.exams = {};
@@ -155,6 +158,9 @@ export class LearningStore {
     for (const id of obj.everLearned ?? []) this.everLearned.add(id);
     for (const [id, rec] of this.words) if (rec.stage === 'learned') this.everLearned.add(id);
     for (const [day, a] of Object.entries(obj.daily ?? {})) this.daily.set(Number(day), { answered: a[0], correct: a[1] });
+    for (const [day, ids] of Object.entries(obj.introduced ?? {})) {
+      this.introduced.set(Number(day), new Set(ids));
+    }
     for (const id of obj.read ?? []) this.read.add(id);
     Object.assign(this.awakened, obj.awakened ?? {});
     Object.assign(this.exams, obj.exams ?? {});
@@ -182,6 +188,7 @@ export class LearningStore {
       // 別の画面で学習記録が消された。この画面でまだ保存していない記録だけを残す。
       const words = [...this.pending.words].map(id => [id, this.words.get(id)]).filter(([, rec]) => rec);
       const daily = [...this.pending.daily];
+      const introduced = [...this.pending.introduced];
       const read = [...this.pending.read].filter(id => this.read.has(id));
       const awakened = [...this.pending.awakened].map(id => [id, this.awakened[id]]).filter(([, value]) => value);
       const exams = [...this.pending.exams].map(key => [key, this.exams[key]]).filter(([, value]) => value);
@@ -191,6 +198,11 @@ export class LearningStore {
       for (const [day, delta] of daily) {
         const t = this.daily.get(day) ?? { answered: 0, correct: 0 };
         this.daily.set(day, { answered: t.answered + delta.answered, correct: t.correct + delta.correct });
+      }
+      for (const [day, ids] of introduced) {
+        const merged = this.introduced.get(day) ?? new Set();
+        for (const id of ids) merged.add(id);
+        this.introduced.set(day, merged);
       }
       for (const id of read) this.read.add(id);
       for (const [id, value] of awakened) this.awakened[id] = value;
@@ -216,6 +228,11 @@ export class LearningStore {
       const correct = Math.max(stored?.[1] ?? 0, mine.correct - delta.correct) + delta.correct;
       this.daily.set(day, { answered, correct });
     }
+    for (const [day, ids] of Object.entries(latest.introduced ?? {})) {
+      const merged = this.introduced.get(Number(day)) ?? new Set();
+      for (const id of ids) merged.add(id);
+      this.introduced.set(Number(day), merged);
+    }
     for (const id of latest.read ?? []) this.read.add(id);
     for (const [id, value] of Object.entries(latest.awakened ?? {})) if (!this.pending.awakened.has(id)) this.awakened[id] = value;
     for (const [key, value] of Object.entries(latest.exams ?? {})) if (!this.pending.exams.has(key)) this.exams[key] = value;
@@ -226,7 +243,7 @@ export class LearningStore {
     const daily = {};
     for (const [day, t] of this.daily) daily[day] = [t.answered, t.correct];
     return JSON.stringify({
-      v: 2, words, everLearned: [...this.everLearned], daily, read: [...this.read], awakened: this.awakened, exams: this.exams,
+      v: 2, words, introduced: Object.fromEntries([...this.introduced].map(([day, ids]) => [day, [...ids]])), everLearned: [...this.everLearned], daily, read: [...this.read], awakened: this.awakened, exams: this.exams,
       ...(this.resetAt ? { resetAt: this.resetAt } : {}),
     });
   }
@@ -251,8 +268,10 @@ export class LearningStore {
     this.save();
   }
   /** 1問答えたことを記録する：単語の記録を置きかえ、その日の合計（解いた数・正解数）を足して保存 */
-  recordAnswer(id, rec, day, correct) {
-    this.words.set(id, rec);
+  recordAnswer(id, rec, day, correct, { retryGap = 3 } = {}) {
+    if (!this.words.has(id) && !this.wasIntroduced(id)) this.markIntroduced(id, day, false);
+    const answered = this.dailyTotal(day).answered + 1;
+    this.words.set(id, correct ? rec : { ...rec, retryAfter: answered + retryGap, retryDay: day });
     this.pending.words.add(id);
     if (rec?.stage === 'learned') this.everLearned.add(id);
     const t = this.daily.get(day) ?? { answered: 0, correct: 0 };
@@ -260,6 +279,25 @@ export class LearningStore {
     const delta = this.pending.daily.get(day) ?? { answered: 0, correct: 0 };
     this.pending.daily.set(day, { answered: delta.answered + 1, correct: delta.correct + (correct ? 1 : 0) });
     this.save();
+  }
+  /** 初回表示を記録する。帰還・再読込・教材変更でも日次枠を戻さない。 */
+  markIntroduced(id, day, save = true) {
+    if (this.words.has(id) || this.wasIntroduced(id)) return;
+    const ids = this.introduced.get(day) ?? new Set();
+    ids.add(id);
+    this.introduced.set(day, ids);
+    const pending = this.pending.introduced.get(day) ?? new Set();
+    pending.add(id);
+    this.pending.introduced.set(day, pending);
+    if (save) this.save();
+  }
+  wasIntroduced(id) { return [...this.introduced.values()].some(ids => ids.has(id)); }
+  introducedCount(day) { return this.introduced.get(day)?.size ?? 0; }
+  introducedIds() { return new Set([...this.introduced.values()].flatMap(ids => [...ids])); }
+  /** 他の画面の変更を取り込み、未保存データは保持する。 */
+  refresh() {
+    const latest = this.#readStored();
+    if (latest) this.#merge(latest);
   }
   /** その日の合計 */
   dailyTotal(day) { return this.daily.get(day) ?? { answered: 0, correct: 0 }; }

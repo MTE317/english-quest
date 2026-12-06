@@ -20,7 +20,7 @@ const fresh = () => createNewGame(data, party);
 const d0 = sch.dayOf(T0);
 
 function learnedRec() {
-  return sch.reviewGrade(sch.reviewGrade(null, 4, T0), 4, T0 + 16 * DAY);
+  return sch.reviewGrade(sch.reviewGrade(sch.reviewGrade(null, 4, T0 - 32 * DAY), 4, T0 - 16 * DAY), 4, T0);
 }
 
 test('瞬間英作文の通常とチャンク集中が、画面選択と出題表示で一致する', () => {
@@ -244,8 +244,9 @@ test('単語と英作文の習得履歴は、忘れても累積達成として�
   const stats = learningStatistics(catalog, store, g, sch, d0 + 21);
   assert.equal(stats.words.masteredEver, 1);
   assert.equal(stats.words.masteredNow, 0);
-  assert.equal(stats.phrases.masteredEver, 1);
-  assert.equal(stats.days.length >= 3, true);
+  assert.equal(stats.phrases, undefined);
+  assert.equal(stats.days.length, 0); // 英作文履歴はゲーム内の統計に混ぜない。
+  assert.ok(g.chants.masteredIds.includes(phrase.id));
 });
 
 test('英語学習統計は重複を除いたカテゴリー別の習得を表示できる', () => {
@@ -256,7 +257,7 @@ test('英語学習統計は重複を除いたカテゴリー別の習得を表�
   const stats = learningStatistics(catalog, store, g, sch, d0);
   assert.equal(stats.words.masteredEver, 1);
   assert.ok(stats.main.some((category) => category.wordLearned > 0));
-  assert.equal(stats.chunks.total, 215);
+  assert.equal(stats.chunks, undefined);
   assert.ok(stats.main.length === 7);
   assert.deepEqual(arenaReviewWords(lex, store).map((w) => w.id), [w.id]);
 });

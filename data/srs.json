@@ -1,30 +1,34 @@
 {
- "_note": "出題と復習の設定（仮）。FSRSを参考にする",
- "desired_retention": 0.9,
- "learned_rule": "記憶の安定度が30日以上で直近のSRS評価が成功なら習得（仮）",
- "new_per_run": [
-  10,
-  15
- ],
- "review_first": true,
- "reduce_new_when_due_over": 50,
- "reduced_new_per_run": 5,
- "training_advances_day": false,
- "distractors": {
-  "early": "他の石から",
-  "late": "同じ石の似た単語から"
- },
- "wipe_keeps_learning_record": true,
- "storage": "単語ごとに段階・次の復習日・連続正解数などを保存（15,000語で1MB未満）",
- "fsrs_w": "FSRS-5 の公開されている初期値（ゲーム側の FALLBACK を正とする）",
- "maximum_interval_days": 36500,
- "learned_stability_days": 30,
- "familiar_streak": 1,
- "retry_gap": 3,
- "new_per_run_rule": "普段は15語。かすれたルーンが増えるにつれて10語まで減らし、reduce_new_when_due_over を超えたら reduced_new_per_run（5語）",
- "day_boundary_hour": 4,
- "_day_note": "復習の日数は現実の日付で数える。日付の切り替わりは午前4時",
- "learned_wrong": "習得した単語を間違えたら学習中に戻し、連続正解数を0にする",
- "wrong_next": "間違えた単語は次の日に復習",
- "history": "1回ごとの記録は残さない。単語ごとの正解数・不正解数と、日ごとの合計（解いた数・正解数）を残す"
+  "_note": "出題と復習の設定（仮）。FSRSを参考にする",
+  "desired_retention": 0.9,
+  "learned_rule": "安定度30日以上・異なる学習日で3日以上連続正解・直近評価が成功。誤答で連続正解日数をリセット。",
+  "distractors": {
+    "early": "他の石から",
+    "late": "同じ石の似た単語から"
+  },
+  "wipe_keeps_learning_record": true,
+  "storage": "単語ごとに段階・次の復習日・連続正解数などを保存（15,000語で1MB未満）",
+  "fsrs_w": "FSRS-5 の公開されている初期値（ゲーム側の FALLBACK を正とする）",
+  "maximum_interval_days": 36500,
+  "learned_stability_days": 30,
+  "familiar_streak": 1,
+  "retry_gap": 3,
+  "day_boundary_hour": 4,
+  "_day_note": "復習の日数は現実の日付で数える。日付の切り替わりは午前4時",
+  "learned_wrong": "習得した単語を間違えたら学習中に戻し、連続正解数を0にする",
+  "wrong_next": "間違えた単語は次の日に復習",
+  "history": "1回ごとの記録は残さない。単語ごとの正解数・不正解数と、日ごとの合計（解いた数・正解数）を残す",
+  "new_daily_options": [
+    50,
+    100,
+    150
+  ],
+  "new_daily_default": 100,
+  "review_backlog_threshold": 50,
+  "new_question_ratio": 0.3,
+  "backlog_new_question_ratio": 0.1,
+  "learned_success_days": 3,
+  "same_day_rule": "同日の正答と期限前の正答で安定度・復習日を延長しない。同日中に誤答が続いても安定度の減少を重ねない。誤答後の再正答でも翌日復習を維持。",
+  "new_daily_rule": "午前4時区切り。初回出題したIDを全教材・全遠征で共有し50/100/150語まで。上限後も復習・練習を継続。",
+  "question_mix": "通常は新規30%、未消化の期限到来復習が50語超なら10%。誤答は3問挟んで優先再出題。"
 }

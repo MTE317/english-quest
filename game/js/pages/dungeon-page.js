@@ -1,10 +1,10 @@
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
-import { Scheduler } from '../srs.js?v=skill-growth-2';
-import { LearningStore, now, loadSettings } from '../storage.js?v=save-slot-r8-1';
-import { QuestionPicker } from '../picker.js?v=total-test-1';
+import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
+import { Scheduler } from '../srs.js?v=adventure-learning-1';
+import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
+import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=study-journal-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import {
@@ -38,7 +38,7 @@ session.installAutoSave(window);
 let data; let lex; let scheduler; let store; let srs;
 let advancing = false;
 let recoveryReport = null; // 直前の「おまかせ回復」の結果。画面を描き直しても続けて表示する。
-const journeySelection = { stoneId: null, dungeonId: null, lessonId: '00' };
+const journeySelection = { stoneId: null, dungeonId: null, lessonId: loadSettings().lessonId ?? '00' };
 
 const gearName = (g) => `${data.equipment.get(g.id).name}${g.rarity && g.rarity !== 'common' ? `（${data.rarityTable.find((r) => r.id === g.rarity)?.name ?? '固有'}）` : ''}`;
 
@@ -80,7 +80,7 @@ function showDeparture(message = null) {
   const nextIntro = Object.keys(data.balance.dungeon?.intro_routes ?? {})
     .map(id => dungeons.find(d => d.id === id)).find(d => d && !(g.cleared?.[d.id] > 0));
   const suggested = nextIntro ?? dungeons.find(d => d.rank === rank.maxDungeonRank && d.kind === '標準') ?? dungeons[0];
-  const st = { dungeonId: suggested.id, stoneId: null };
+  const st = { dungeonId: suggested.id, stoneId: loadSettings().lessonId ?? null };
   // 地域の接続線とノードは再設計中。公開ルートだけを一覧で表示する。
   const dungeonLabel = (dungeon) => stars(dungeon.rank) + ' ' + dungeon.name
     + (g.cleared?.[dungeon.id] ? '（踏破済み）' : '');
@@ -89,7 +89,7 @@ function showDeparture(message = null) {
   const discoveries = newDiscoveries(world.dungeons, seen);
   const destinationHeading = el('h3', { tabindex: '-1' });
   const lure = el('input', { type: 'checkbox' });
-  const stoneSel = el('select', { class: 'select', 'aria-describedby': 'expedition-study-help', onchange: (e) => { st.stoneId = e.target.value; } });
+  const stoneSel = el('select', { class: 'select', 'aria-describedby': 'expedition-study-help', onchange: (e) => { st.stoneId = e.target.value; saveSettings({ ...loadSettings(), lessonId: st.stoneId }); } });
   const info = el('div', { class: 'route-info', 'aria-live': 'polite' });
   const fill = () => {
     const dg = data.dungeons.get(st.dungeonId);
@@ -177,7 +177,7 @@ function showJourneyDeparture(message) {
   if (!entries.some(n => n.id === state.dungeonId)) state.dungeonId = entries[0]?.id ?? null;
   const lessons = allowedStones(lex);
   if (!lessons.some(s => s.id === state.lessonId)) state.lessonId = lessons[0]?.id ?? null;
-  const lessonSelect = el('select', { class: 'select', onchange: event => { state.lessonId = event.target.value; } },
+  const lessonSelect = el('select', { class: 'select', onchange: event => { state.lessonId = event.target.value; saveSettings({ ...loadSettings(), lessonId: state.lessonId }); } },
     lessons.map(s => el('option', { value: s.id, selected: s.id === state.lessonId }, s.name)));
   const node = worldNode(data, state.dungeonId);
   const incenseChoice = (slot, label) => {

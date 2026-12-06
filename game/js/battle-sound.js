@@ -1,4 +1,4 @@
-import { loadSettings } from './storage.js?v=save-slot-r8-1';
+import { loadSettings } from './storage.js?v=adventure-learning-1';
 
 let context;
 let resume;

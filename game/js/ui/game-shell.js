@@ -1,7 +1,7 @@
 import { el } from '../dom.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { installErrorBanner } from './error-banner.js?v=total-test-1';
-import { requestPersistentStorage } from '../storage.js?v=save-slot-r8-1';
+import { requestPersistentStorage } from '../storage.js?v=adventure-learning-1';
 
 const destinations = [
   ['town', '町', 'temple', 'index.html'],

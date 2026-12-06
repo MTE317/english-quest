@@ -2,7 +2,7 @@
 // 設定は data/srs.json を読む。srs.json にない項目（数ではなく説明の文だけが入っている項目も）は下の FALLBACK を使う
 // （どれを使ったかは scheduler.usedFallbacks で分かる）。fsrs_w は FALLBACK の値を正とする（docs/checklist.md の回答）。
 //
-// 試験・ダンジョンは正誤で評価し、訓練場の単語は自己評価で記憶を更新する。
+// 冒険の単語4択は正誤で評価する。reviewGrade は旧学習記録との互換用にも残す。
 // 日数は「現実の日付」で数える（記憶は現実の時間で薄れるため。ゲーム内の日数とは別）。
 // 日付の切り替わりは srs.json の day_boundary_hour（午前4時）。
 
@@ -18,9 +18,12 @@ export const FALLBACK = Object.freeze({
   familiar_streak: 1,
   // 1回の遠征の中で、間違えた単語をもう一度出すまでにはさむ問題数
   retry_gap: 3,
-  new_per_run: [10, 15],
-  reduce_new_when_due_over: 50,
-  reduced_new_per_run: 5,
+  new_daily_options: [50, 100, 150],
+  new_daily_default: 100,
+  review_backlog_threshold: 50,
+  new_question_ratio: 0.3,
+  backlog_new_question_ratio: 0.1,
+  learned_success_days: 3,
   day_boundary_hour: 4,
 });
 
@@ -62,11 +65,13 @@ export class Scheduler {
     this.learnedStability = pick('learned_stability_days');
     this.familiarStreak = pick('familiar_streak');
     this.retryGap = pick('retry_gap');
-    this.newPerRun = pick('new_per_run');
-    this.reduceNewWhenDueOver = pick('reduce_new_when_due_over');
-    this.reducedNewPerRun = pick('reduced_new_per_run');
+    this.newDailyOptions = pick('new_daily_options');
+    this.newDailyDefault = pick('new_daily_default');
+    this.backlogThreshold = pick('review_backlog_threshold');
+    this.newRatio = pick('new_question_ratio');
+    this.backlogNewRatio = pick('backlog_new_question_ratio');
+    this.learnedSuccessDays = pick('learned_success_days');
     this.dayBoundaryHour = pick('day_boundary_hour');
-    this.reviewFirst = srsJson.review_first !== false;
     if (!Array.isArray(this.w) || this.w.length < 19) throw new Error('srs.json の fsrs_w は19個の数が必要');
   }
 
@@ -124,8 +129,10 @@ export class Scheduler {
     } else {
       const elapsed = Math.max(0, today - rec.last);
       d = this.nextDifficulty(rec.d, g);
-      if (elapsed === 0) {
-        s = this.shortTermStability(rec.s, g);
+      if (elapsed === 0 || (correct && rec.due > today)) {
+        // 同日正答と期限前の練習では間隔を延ばさない。連続する誤答で同じ減点を重ねない。
+        s = correct || rec.grade === 1 ? rec.s : Math.min(rec.s, this.shortTermStability(rec.s, 1));
+        d = correct || rec.grade === 1 ? rec.d : d;
       } else {
         const r = this.retrievability(elapsed, rec.s);
         const gradeMultiplier = g === 2 ? this.w[15] : g === 4 ? this.w[16] : 1;
@@ -151,13 +158,14 @@ export class Scheduler {
       d: round2(d),
       last: today,
       // 間違えた単語は、安定度に関係なく次の日にもう一度出す（FSRS の「再学習」にあたる）
-      due: today + (correct ? this.intervalDays(s) : 1),
+      due: correct && rec && (rec.last === today || rec.due > today)
+        ? rec.due : today + (correct ? this.intervalDays(s) : 1),
       correct: prev.correct + Number(answerCorrect),
       wrong: prev.wrong + Number(!answerCorrect),
       streak,
       streakDay,
       grade: g,
-      stage: this.stageOf({ s: stability, grade: g }),
+      stage: this.stageOf({ s: stability, grade: g, streak }),
     };
   }
 
@@ -165,7 +173,8 @@ export class Scheduler {
   stageOf(rec) {
     if (!rec) return STAGE.NEW;
     const lastSuccess = rec.grade == null ? rec.streak > 0 : rec.grade >= 2;
-    return lastSuccess && rec.s >= this.learnedStability ? STAGE.LEARNED : STAGE.LEARNING;
+    return lastSuccess && rec.s >= this.learnedStability && rec.streak >= this.learnedSuccessDays
+      ? STAGE.LEARNED : STAGE.LEARNING;
   }
   /** 復習の時期が来たか（＝かすれたルーン） */
   isDue(rec, today) { return !!rec && rec.due <= today; }
@@ -176,16 +185,12 @@ export class Scheduler {
   }
   /** 慣れたか（誤答の選択肢を同じ石の似た単語にするか） */
   isFamiliar(rec) { return !!rec && rec.streak >= this.familiarStreak; }
-  /**
-   * かすれたルーンの数に応じた、1回の遠征で初めて出してよい単語の数（srs.json の new_per_run_rule）
-   * 普段は new_per_run の上限。かすれたルーンが増えるにつれて下限まで減らし、
-   * reduce_new_when_due_over を超えたら reduced_new_per_run。
-   */
-  newLimitFor(dueCount) {
-    if (dueCount > this.reduceNewWhenDueOver) return this.reducedNewPerRun;
-    const lo = this.newPerRun[0];
-    const hi = this.newPerRun[this.newPerRun.length - 1];
-    const ratio = this.reduceNewWhenDueOver > 0 ? dueCount / this.reduceNewWhenDueOver : 1;
-    return Math.round(hi - (hi - lo) * ratio);
+  /** 新規上限は全教材・全遠征に共通。復習量では上限を変更しない。 */
+  dailyNewLimit(value) {
+    const limit = Number(value);
+    return this.newDailyOptions.includes(limit) ? limit : this.newDailyDefault;
+  }
+  newQuestionRatio(dueCount) {
+    return dueCount > this.backlogThreshold ? this.backlogNewRatio : this.newRatio;
   }
 }
