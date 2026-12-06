@@ -14,11 +14,11 @@ const specs = ['warrior', 'knight', 'monk', 'hunter', 'black_mage', 'white_mage'
   .map((job) => ({ job, name: job, icon: 'x' }));
 const fresh = () => createNewGame(data, specs);
 
-test('新しい冒険は全員無装備・自動修得なし。初期APを用意し、装備は配給しない', () => {
+test('新しい冒険で装備4部位を装着し、自動修得はせずに初期APを用意する', () => {
   const game = fresh();
   assert.equal(game.party.length, 6);
   for (const member of game.party) {
-    assert.ok(Object.values(member.equip).every((gear) => gear === null));
+    assert.equal(Object.values(member.equip).filter(Boolean).length, 4);
     assert.deepEqual(member.learned, []);
     assert.equal(member.ap, data.basicJobRules.starting_ap);
     assert.equal(member.ultimateGauge, 0);
@@ -102,6 +102,7 @@ test('武器条件は現職でなく現在の主武器を見て判定する', ()
   const game = fresh();
   const member = game.party[1];
   const skill = data.skills.get('warrior_A01');
+  member.equip.weapon = null;
   assert.ok(skillWeaponBlock(data, member, skill));
   member.equip.weapon = makeGear(game, 'sword_t1');
   assert.equal(skillWeaponBlock(data, member, skill), '');

@@ -1005,6 +1005,13 @@
     "rule": "jobs.csv/jobs_mid.csvのdmg_mulは互換用の1.0に統一。実ゲームの役割差は能力・武器適性・スキル・装備効果で表す。",
     "_note": "旧Pythonモデルの職別倍率は実JSへ接続されていなかった。旧到達年数は今回の実測値ではない。"
   },
+  "equipment_transition": {
+    "_note": "初期装備は職マスターの start_weapon / start_armor_weight の t1 基本品。旧武器・防具屋の補償は設備投資表の廃止時点の価格（ゲーム内G、再換算なし）。",
+    "starter_star": 1,
+    "starter_rarity": "common",
+    "starter_enhance": 0,
+    "retired_shop_investment_gold": [0, 3000, 6000, 11000, 20000, 34000, 70000, 100000, 300000, 500000, 1000000]
+  },
   "new_game": {
     "gold": 1000,
     "day": 1,

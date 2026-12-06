@@ -77,16 +77,16 @@ test('売却候補には所持中の素材・道具をすべて含め、0個は�
   assert.ok(entries.every(entry => entry.count > 0 && entry.price > 0));
 });
 
-test('武器・防具屋の売却に素材・道具のカテゴリと1個・5個・全部の確認操作を用意する', () => {
+test('道具屋の売却に素材・道具のカテゴリと1個・5個・全部の確認操作を用意する', () => {
   const source = readFileSync(new URL('../js/ui/town-shops.js', import.meta.url), 'utf8');
   const game = fresh(), uiData = { ...data, weaponTypes: new Map(), armorWeights: new Map(), rarityTable: [] };
   const context = vm.createContext({
-    stackSellStock, sellStack, gearShopStock: () => [], shopView: (_state, catalogs) => catalogs,
+    stackSellStock, sellStack, itemShopStock: () => [], shopView: (_state, catalogs) => catalogs,
     uiIcon: id => id, stars: rank => '★' + rank, goldText: amount => amount + ' G',
-    gearCategories: [{ id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' }],
+    itemCategories: [], gearCategories: [{ id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' }],
   });
-  vm.runInContext(source.slice(source.indexOf('export function gearShopView')).replace('export function', 'function'), context);
-  const catalogs = context.gearShopView(uiData, game, {}, fn => fn(game));
+  vm.runInContext(source.slice(source.indexOf('export function itemShopView')).replaceAll('export function', 'function'), context);
+  const catalogs = context.itemShopView(uiData, game, {}, fn => fn(game));
   const selling = catalogs.find(catalog => catalog.id === 'sell');
   assert.ok(selling.categories.some(category => category.id === 'items'));
   assert.ok(selling.categories.some(category => category.id === 'materials'));

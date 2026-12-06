@@ -1,10 +1,11 @@
 import { roundGold } from '../js/gold.js';
 import test from 'node:test';
+import { makeGear } from '../js/character.js';
 import assert from 'node:assert/strict';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
 import {
   advanceDays, calendarOf, makeBoard, fillBoard, refreshBoard, acceptQuest, countKills, canReport, reportQuest, boardSize, nextRankStatus,
-  stayInn, revive, reviveCost, itemShopStock, buyItem, gearShopStock, buyGear, sellGear, sellPrice, canExpandBackpack, expandBackpack,
+  stayInn, revive, reviveCost, itemShopStock, buyItem, sellGear, sellPrice, canExpandBackpack, expandBackpack,
   parseMaterialNeed, matchesNeed, questRankPoints, questBoardAreas, selectQuestBoardArea, TOWN_FORMULAS,
 } from '../js/town.js';
 import { makeEnemy } from '../js/battle.js';
@@ -172,20 +173,20 @@ test('道具屋：ランク1の品ぞろえ・割引・10個まで', () => {
   assert.equal(buyItem(data, g, 'potion', 15), 10);
 });
 
-test('武器・防具屋：★1は装備Lv下限+3の段階。買うと倉庫へ、売るとお金', () => {
-  const g = fresh();
-  g.gold = 10000;
-  const stock = gearShopStock(data, g);
-  assert.ok(stock.length > 0 && stock.every((x) => x.def.star === 1 && x.star === 1));
-  const sword = stock.find((x) => x.def.id === 'sword_t1');
-  assert.equal(sword.price, 10 * Math.round(Math.round(data.equipmentTiers.get(1).weaponBase * 4.5) * (1 - Number(readCsv('adventurer_ranks.csv').rows[0].shop_discount))));
-  const beforeCount = g.storage.gear.length;
-  const gear = buyGear(data, g, 'sword_t1');
-  assert.equal(g.storage.gear.length, beforeCount + 1);
+test('装備は倉庫からだけ売却でき、装備中のUIDと売却済みのUIDは拒否する', () => {
+  const g = fresh(), before = g.gold;
+  const equipped = g.party[0].equip.weapon;
+  assert.ok(equipped);
+  const copy = structuredClone(g);
+  assert.throws(() => sellGear(data, g, equipped.uid), /装備中/);
+  assert.deepEqual(g, copy);
+  const gear = makeGear(g, 'sword_t1');
+  g.storage.gear.push(gear);
   const p = sellPrice(data, gear);
-  sellGear(data, g, gear.uid);
-  assert.equal(g.storage.gear.length, beforeCount);
-  assert.equal(g.gold, 10000 - sword.price + p);
+  assert.equal(sellGear(data, g, gear.uid), p);
+  assert.equal(g.gold, before + p);
+  assert.throws(() => sellGear(data, g, gear.uid), /所持品/);
+  assert.equal(g.gold, before + p);
 });
 
 test('バックパックを広げる：お金と素材の条件（backpack.csv の文を読む）', () => {

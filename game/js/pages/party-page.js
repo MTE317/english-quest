@@ -2,7 +2,7 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=map2-completion-1';
 import { GameSession } from '../save.js?v=battle-checkpoints-1';
-import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=map2-completion-1';
+import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=starter-equipment-1';
 import {
   computeStats, SLOTS, SLOT_LABEL, STAT_LABEL, canEquip, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
@@ -103,7 +103,7 @@ function showCreate() {
     el('section', { class: 'recruit-screen' },
       el('h2', { class: 'chapter-title' }, `${specs.length}人のパーティーを作る`),
       el('p', { class: 'muted' }, '仲間を選ぶと、名前・ジョブ・見た目を変更できます。この編成のまま出発もできます。'),
-      el('p', { class: 'small muted' }, `仲間は無装備・技能未修得で出発します。各自のAP ${data.basicJobRules?.starting_ap ?? 30}で技能を覚え、支度金 ${data.balance.new_game?.gold ?? 0} G で装備を整えましょう。`),
+      el('p', { class: 'small muted' }, `仲間はジョブごとの武器・頭・体・腕の初期装備を身につけて出発します。技能は未修得です。各自のAP ${data.basicJobRules?.starting_ap ?? 30}で技能を覚え、支度金 ${data.balance.new_game?.gold ?? 0} G は道具や鍛冶などに使えます。`),
       roster, editor,
       el('button', { class: 'primary', onclick: () => {
         if (session.hasSave && !confirm('いまのセーブを上書きして、はじめから始めます。よろしいですか？（学習記録は消えません）')) return;

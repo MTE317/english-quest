@@ -8,7 +8,6 @@ import { createBattle, makeEnemy, setPending, resolvePending } from '../js/battl
 import { masterBuff } from '../js/job-combat.js';
 import { rollBattleLoot } from '../js/loot.js';
 import { craft } from '../js/workshop.js';
-import { gearShopStock } from '../js/town.js';
 import { readCsv, readJson } from './helpers.js';
 
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
@@ -63,12 +62,11 @@ test('16武器種・通常装備384本・★1〜★12の各24段階・全公開�
   assert.equal(data.weaponTypes.get('fan').attackStat, 'mag');
 });
 
-test('鎌と扇は店・工房・ドロップの通常武器リストに含まれる', () => {
+test('鎌と扇は工房・ドロップの通常武器リストに含まれる', () => {
   const g = fresh();
   g.storage.gear = [];
-  const stock = gearShopStock(data, g);
-  assert.ok(stock.some(({ def }) => def.id === 'scythe_t1'));
-  assert.ok(stock.some(({ def }) => def.id === 'fan_t1'));
+  assert.equal(data.equipment.get('scythe_t1').source, '制作');
+  assert.equal(data.equipment.get('fan_t1').source, '制作');
   assert.ok(data.equipment.get('scythe_t2').source.includes('ドロップ'));
   assert.ok(data.equipment.get('fan_t2').source.includes('ドロップ'));
   g.gold = 1000000;

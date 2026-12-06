@@ -50,16 +50,39 @@ export function canBrew(data, game, recipe) {
   } catch { return false; }
 }
 
-export function canCraft(data, game, def) {
-  if (!def) return false;
-  const recipe = data.recipes.find((r) => r.id === def.id);
-  if ((game.facilities[facilityFor(def)] ?? 1) < Number(recipe?.workshop_rank ?? def.star) ||
-      (!recipe && (!def.source?.includes('制作') || def.unique))) return false;
+/** 汎用装備は工房の制作可能★、専用装備はレシピ固有の必要Lvで解放する。 */
+export function craftAccess(data, def, workshopLevel) {
+  if (!def || def.unique) return null;
+  const recipe = data.recipes.find(r => r.id === def.id);
+  if (!recipe && !def.source?.includes('制作')) return null;
+  const requiredLevel = recipe ? Number(recipe.workshop_rank) : Math.min(Infinity,
+    ...data.facilityRanks.filter(r => Number(r.craft_star_cap) >= def.star).map(r => Number(r.rank)));
+  if (!Number.isInteger(requiredLevel) || requiredLevel < 1) return null;
+  const activeCap = recipe ? 0 : Number(data.facilityRanks.find(r => Number(r.rank) === workshopLevel)?.craft_star_cap);
+  return { recipe, requiredLevel, unlocked: recipe ? workshopLevel >= requiredLevel : activeCap >= def.star };
+}
+
+function craftPayment(data, game, def) {
+  const access = craftAccess(data, def, game.facilities.workshop ?? 1);
+  if (!access) throw new Error('制作できない装備です。');
+  if (!access.unlocked) throw new Error('工房ランクが足りません。');
+  const { recipe } = access;
   const price = Number(recipe?.gold ?? data.economy.get(def.star)?.craft_gold);
-  if (!Number.isFinite(price) || game.gold < price) return false;
-  if (recipe) return parseAmounts(recipe.materials).every(({ id, count }) => (game.storage.materials[id] ?? 0) >= count);
+  if (!Number.isFinite(price) || price < 0) throw new Error('制作費が未設定です。');
+  if (game.gold < price) throw new Error(`お金が足りません（${price} G必要）。`);
+  const materials = recipe
+    ? parseAmounts(recipe.materials).reduce((amounts, { id, count }) =>
+      ({ ...amounts, [id]: (amounts[id] ?? 0) + count }), {})
+    : typeMaterials(data, game, [genericCraftNeed(data, def.star)]);
+  if (Object.entries(materials).some(([id, count]) => (game.storage.materials[id] ?? 0) < count)) {
+    throw new Error('素材が足りません。');
+  }
+  return { price, materials };
+}
+
+export function canCraft(data, game, def) {
   try {
-    typeMaterials(data, game, [genericCraftNeed(data, def.star)]);
+    craftPayment(data, game, def);
     return true;
   } catch { return false; }
 }
@@ -72,12 +95,10 @@ export function facilityMaxRank(data, id) {
 
 /** 次の投資で実際に増える内容。空の段階への支払いは許可しない。 */
 export function facilityUnlocks(data, id, rank) {
-  const stars = rank === 11 ? [11, 12] : [rank];
-  if (id === 'equipment_shop') return [...data.equipment.values()]
-    .filter(e => stars.includes(e.star) && !e.unique && e.source?.includes('店')
-      && ['weapon', 'head', 'body', 'arm'].includes(e.slot)).map(e => e.name);
   if (id === 'workshop') {
-    const recipes = data.recipes.filter(r => Number(r.workshop_rank) === rank).map(r => r.name);
+    const recipes = [...data.equipment.values()]
+      .filter(def => craftAccess(data, def, rank)?.unlocked && !craftAccess(data, def, rank - 1)?.unlocked)
+      .map(def => def.name);
     const grade = data.enchantGrades.find(r => Number(r.workshop_rank) === rank);
     return [...recipes, ...(grade ? [`エンチャント倍率 ${grade.value_mul}倍`] : [])];
   }
@@ -96,7 +117,7 @@ export function facilityUnlocks(data, id, rank) {
 export function facilityUpgrade(data, game, id) {
   const rank = (game.facilities[id] ?? 1) + 1;
   const row = data.facilityRanks.find((r) => Number(r.rank) === rank);
-  if (!row || !data.facilities.some((f) => f.id === id) || rank > facilityMaxRank(data, id)) throw new Error('施設をこれ以上強化できません。');
+  if (id === 'equipment_shop' || !row || !data.facilities.some((f) => f.id === id) || rank > facilityMaxRank(data, id)) throw new Error('施設をこれ以上強化できません。');
   if (rank > currentRank(data, game).facilityCap) throw new Error('冒険者ランクによる施設投資の上限です。');
   if (!facilityUnlocks(data, id, rank).length) throw new Error('このLvの解放内容はまだ実装されていません。');
   const cost = Number(row.invest_cost);
@@ -118,17 +139,10 @@ export function brew(data, game, recipe) {
 }
 
 export function craft(data, game, def, rng = Math.random) {
-  const recipe = data.recipes.find((r) => r.id === def.id);
-  const level = game.facilities[facilityFor(def)] ?? 1;
-  const rank = Number(recipe?.workshop_rank ?? def.star);
-  if (level < rank) throw new Error('工房ランクが足りません。');
-  if (!recipe && (!def.source?.includes('制作') || def.unique)) throw new Error('制作できない装備です。');
-  const materials = recipe
-    ? Object.fromEntries(parseAmounts(recipe.materials).map(({ id, count }) => [id, count]))
-    : typeMaterials(data, game, [genericCraftNeed(data, def.star)]);
+  const { price, materials } = craftPayment(data, game, def);
   const rolled = rollSet(data, def, 'unique', rng,
     { forceUnique: true, mul: facilityValueMul(data, game) });
-  pay(game, Number(recipe?.gold ?? data.economy.get(def.star).craft_gold), materials);
+  pay(game, price, materials);
   const gear = makeGear(game, def.id, {
     rarity: 'unique', affixes: rolled.affixes, affixOrigins: rolled.origins,
   });
