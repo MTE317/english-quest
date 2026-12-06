@@ -2,27 +2,50 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { inflateSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
 import { ITEM_SPRITES, spriteIcon, itemIconKey, materialIconKey } from '../js/ui/item-icons.js';
 import { equipmentIconKey } from '../js/ui/equipment-icons.js';
 
-test('atlas has 45 distinct mapped cells, 32px each and transparent palette index', () => {
+test('atlas has 45 native 32px cells with clean binary transparency', () => {
   assert.equal(ITEM_SPRITES.length, 45);
   assert.equal(new Set(ITEM_SPRITES).size, 45);
   const png = readFileSync(new URL('../art/items/item-icons.png', import.meta.url));
   assert.equal(png.readUInt32BE(16), 256);
   assert.equal(png.readUInt32BE(20), 192);
   assert.equal(png[24], 8);
-  assert.equal(png[25], 3);
+  assert.equal(png[25], 6); // RGBA
   const chunks = [];
-  let transparent = false;
   for (let pos = 8; pos < png.length;) {
     const length = png.readUInt32BE(pos), type = png.toString('ascii', pos + 4, pos + 8);
-    if (type === 'tRNS') transparent = png[pos + 8] === 0;
     if (type === 'IDAT') chunks.push(png.subarray(pos + 8, pos + 8 + length));
     pos += 12 + length;
   }
-  assert.ok(transparent);
-  assert.equal(inflateSync(Buffer.concat(chunks)).length, 192 * 257);
+  const scanlines = inflateSync(Buffer.concat(chunks));
+  assert.equal(scanlines.length, 192 * 1025);
+  const rgba = Buffer.alloc(256 * 192 * 4);
+  for (let y = 0; y < 192; y++) {
+    assert.equal(scanlines[y * 1025], 0);
+    scanlines.copy(rgba, y * 1024, y * 1025 + 1, (y + 1) * 1025);
+  }
+  assert.equal(createHash('sha256').update(rgba).digest('hex'),
+    '5df76a184b95c0ea5c501a5b4330668d8c8a6c7a27d026757ca9db7d4e2fb579');
+  for (let cell = 0; cell < 48; cell++) {
+    const colors = new Set();
+    let opaque = 0;
+    for (let y = 0; y < 32; y++) for (let x = 0; x < 32; x++) {
+      const pos = (((cell >> 3) * 32 + y) * 256 + (cell % 8) * 32 + x) * 4;
+      const alpha = rgba[pos + 3];
+      assert.ok(alpha === 0 || alpha === 255, 'semi-transparent edge in cell ' + cell);
+      if (alpha === 255) {
+        opaque++;
+        colors.add(rgba.readUInt32BE(pos));
+      } else assert.equal(rgba.readUInt32BE(pos), 0, 'residual RGB in transparent cell');
+    }
+    if (cell < 45) {
+      assert.ok(opaque > 0 && opaque < 1024);
+      assert.ok(colors.size <= 13, 'too many colors in cell ' + cell);
+    } else assert.equal(opaque, 0);
+  }
 });
 test('weapon hand variants use the current equipment rules, not color or name', () => {
   for (const kind of ['katana','axe','spear','hammer','staff','instrument']) {
