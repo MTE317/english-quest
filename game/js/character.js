@@ -44,6 +44,7 @@ export function makeGear(game, equipId, opts = {}) {
     rarity: opts.rarity ?? 'common', affixes: opts.affixes ?? {},
     affixOrigins: opts.affixOrigins ?? {},
   };
+  if (opts.affixGeneration != null) gear.affixGeneration = opts.affixGeneration;
   return gear;
 }
 
@@ -85,7 +86,7 @@ export function canEquip(data, member, slot, gear) {
     const main = data.equipment.get(member.equip?.weapon?.id);
     const wt = main?.slot === 'weapon' && data.weaponTypes.get(main.kind);
     if (!wt) return { ok: false, reason: '先に武器の枠に装備する' };
-    if (def.slot === 'shield' && weaponHands(data, main) !== 1) return { ok: false, reason: '盾は片手武器とだけ併用できる' };
+    if (def.slot === 'shield' && weaponHands(data, main, member.equipmentRulesGeneration) !== 1) return { ok: false, reason: '盾は片手武器とだけ併用できる' };
     if (def.slot === 'weapon') return dualWieldCheck(data, member, main, def);
   }
   return { ok: true, reason: '' };

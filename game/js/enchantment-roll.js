@@ -1,3 +1,4 @@
+import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=crafted-redesign-1';
 
@@ -72,7 +73,7 @@ function baseValue(data, def, row, rarity, mul, rng) {
 }
 
 export function rollCommon(data, def, rarity, count, rng, { exclude = [], preferred = [], mul = 1, preferenceWeight = 4, weightedOnly = false } = {}) {
-  const out = {}, chosen = new Set(exclude);
+  const out = {}, chosen = new Set([...(def.excludedCommonIds ?? []), ...exclude]);
   let pool = candidates(data, def.slot).filter(row => !chosen.has(row.id));
   const favored = new Set(preferred);
   for (let index = 0; index < count && pool.length; index++) {
@@ -101,6 +102,14 @@ const extraEffects = def => {
 };
 
 export function uniqueCandidates(data, def) {
+  if (def.uniquePool) {
+    if (Object.keys(def.uniquePool).length !== 4 ||
+      Object.keys(def.uniquePool).some(key => Object.hasOwn(def.intrinsicEffects ?? {}, key)
+        || (def.excludedCommonIds ?? []).includes(key) || !Number.isFinite(def.uniquePool[key]))) {
+      throw new Error(`${def.id} の固有抽選表が不正です。`);
+    }
+    return { ...def.uniquePool };
+  }
   const intrinsic = def.intrinsicEffects ?? {};
   const original = Object.fromEntries(Object.entries(def.fixedEffects ?? {}).filter(([key]) => !Object.hasOwn(intrinsic, key)));
   const pool = new Map(candidates(data, def.slot).map(row => [row.id, row]));
@@ -144,15 +153,40 @@ export function rollSet(data, def, rarity, rng, options = {}) {
   return selected;
 }
 
-export function rerollValue(data, def, gear, key, rng, mul) {
+// 旧世代は固定の出典から値幅を復元する。出典がない効果だけ再抽選不可にし、値は消さない。
+function rerollBasis(data, def, gear, key) {
   if (!numericEffect(key)) throw new Error('この効果には数値がありません。');
   if (!(key in (gear.affixes ?? {}))) throw new Error('この効果は付いていません。');
-  if (gear.affixOrigins?.[key] === 'unique') {
-    const value = Number(uniqueCandidates(data, def)[key]);
-    if (!Number.isFinite(value)) throw new Error('固有効果の数値が不正です。');
-    return round(value * (0.8 + rng() * 0.4) * mul);
+  const generation = gear.affixGeneration ?? 0;
+  const current = activeAffixGeneration(data);
+  if (generation !== current && generation !== 0) throw new Error('この効果の旧抽選表は参照できません。');
+  const previous = generation !== current;
+  const archive = data.legacyEquipmentAffixes;
+  if (gear.affixOrigins?.[key] === 'unique' || (previous && !gear.affixOrigins
+    && (gear.crafted || def.unique) && Object.hasOwn(archive?.unique?.[def.id] ?? {}, key))) {
+    const value = previous ? archive?.unique?.[def.id]?.[key] : uniqueCandidates(data, def)[key];
+    if (!Number.isFinite(value)) throw new Error('この固有効果の元の数値が見つかりません。');
+    return { unique: value };
   }
-  const row = candidates(data, def.slot).find(entry => entry.id === key);
-  if (!row) throw new Error('この効果は再抽選できません。');
-  return baseValue(data, def, row, gear.rarity, mul, rng);
+  const old = previous ? archive?.common?.[def.slot]?.[key] : null;
+  const row = previous ? (old ? { min:old[0], max:old[1], scales:old[2] } : null)
+    : candidates(data, def.slot).find(entry => entry.id === key);
+  if (!row) throw new Error('この効果の元の抽選表が見つかりません。');
+  const tier = previous ? archive?.tierScale?.[def.star] : equipmentTier(data, def.star).affixScale;
+  const rarity = previous ? archive?.rarityScale?.[gear.rarity] ?? 1 : rarityBonus(data,gear.rarity).effect;
+  const scale = row.scales ? tier : 1;
+  const lower = row.min === row.max ? row.min * .8 : row.min;
+  if (![lower,row.max,scale,rarity].every(Number.isFinite)) throw new Error('抽選の数値が不正です。');
+  return { min:lower, max:row.max, scale, rarity };
+}
+
+export function rerollBlockReason(data, def, gear, key) {
+  try { rerollBasis(data, def, gear, key); return ''; }
+  catch (error) { return error.message; }
+}
+
+export function rerollValue(data, def, gear, key, rng, mul) {
+  const basis = rerollBasis(data, def, gear, key);
+  if (basis.unique != null) return round(basis.unique * (0.8 + rng() * 0.4) * mul);
+  return round((basis.min + (basis.max - basis.min) * rng()) * basis.scale * basis.rarity * mul);
 }

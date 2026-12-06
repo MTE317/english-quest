@@ -1,3 +1,4 @@
+import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
@@ -133,17 +134,17 @@ export function rollAffixes(data, slot, n, star, rarityIndex, rng) {
 /** 落ちた通常装備を1つ作る（地域の★と装備種別で選ぶ）。 */
 export function rollGearDrop(data, game, dungeonId, floor, rng, { commonOnly = false, strong = false, pool = null } = {}) {
   const dg = data.dungeons.get(dungeonId);
-  const def = pickGearDefinition(data, pool ?? gearDropPool(data, dg.rank), gearDropProfile(dungeonId), rng);
+  const def = pickGearDefinition(data, pool ?? gearDropPool(data, dg.rank), gearDropProfile(dungeonId), rng, game.equipmentRulesGeneration ?? 0);
   if (!def) return null;
   const rar = commonOnly ? { id: 'common' } : rollRarity(data, rng, strong);
   const rolled = rollSet(data, def, rar.id, rng);
-  return makeGear(game, def.id, { rarity: rar.id, affixes: rolled.affixes, affixOrigins: rolled.origins });
+  return makeGear(game, def.id, { rarity: rar.id, affixes: rolled.affixes, affixOrigins: rolled.origins, affixGeneration: activeAffixGeneration(data) || undefined });
 }
 
 function rollUniqueGear(data,game,def,chance,rng) {
   if (!def?.unique || rng() >= chance) return null;
   const rolled = rollSet(data,def,'unique',rng);
-  return makeGear(game,def.id,{rarity:'unique',affixes:rolled.affixes,affixOrigins:rolled.origins});
+  return makeGear(game,def.id,{rarity:'unique',affixes:rolled.affixes,affixOrigins:rolled.origins,affixGeneration:activeAffixGeneration(data)||undefined});
 }
 
 /** ボスの固有装備（uniques.csv の drop_rate） */

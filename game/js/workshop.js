@@ -1,3 +1,4 @@
+import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
@@ -146,6 +147,7 @@ export function craft(data, game, def, rng = Math.random) {
   pay(game, price, materials);
   const gear = makeGear(game, def.id, {
     rarity: 'unique', affixes: rolled.affixes, affixOrigins: rolled.origins,
+    affixGeneration: activeAffixGeneration(data) || undefined,
   });
   gear.crafted = true;
   game.storage.gear.push(gear);
@@ -392,6 +394,9 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
   });
   gear.affixes = rolled.affixes;
   gear.affixOrigins = rolled.origins;
+  const generation = activeAffixGeneration(data);
+  if (generation) gear.affixGeneration = generation;
+  else delete gear.affixGeneration;
   delete gear.enchants;
   return `効果を${Object.keys(rolled.affixes).length}個に再抽選した。`;
 }

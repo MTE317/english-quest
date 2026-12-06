@@ -1,3 +1,4 @@
+import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
 import { installEssenceData } from './essences.js?v=renown-only-1';
 import { installWorldData } from './world-journey.js?v=map2-completion-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
@@ -33,6 +34,8 @@ const FILES = {
   weaponTypes: 'weapon_types.csv',
   armorWeights: 'armor_weights.csv',
   equipment: 'equipment.csv',
+  equipmentRules: 'equipment_rules.json',
+  legacyEquipmentAffixes: 'equipment_affix_legacy.json',
   shields: 'shields.json',
   equipmentTiers: 'equipment_tiers.csv',
   icons: 'appearance_icons.csv',
@@ -203,6 +206,8 @@ export function buildGameData(raw) {
     kokuinSlots: raw.kokuinSlots ?? [],
     ...buildBattleData(raw),
   }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1, laterMaps), raw.monsterStats, raw.monsterElites), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
+  installEquipmentRulebook(data, raw.equipmentRules);
+  data.legacyEquipmentAffixes = raw.legacyEquipmentAffixes;
   const profiles = raw.rewardProfiles && raw.worldMap1 ? {
     ...raw.rewardProfiles.map1,
     ...Object.assign({}, ...laterMaps.map(map => raw.rewardProfiles['map' + map.entryStone.match(/\d+$/)?.[0]])),

@@ -97,7 +97,7 @@ export function gearDropPool(data, star) {
   }
   return pool;
 }
-export function pickGearDefinition(data, pool, profile, rng) {
+export function pickGearDefinition(data, pool, profile, rng, equipmentGeneration) {
   // 旧マスターなどで部位が未定義なら利用できる部位だけで正規化する。
   const kind = pickWeighted(Object.keys(profile).filter(k => pool[k]?.length), rng, k => profile[k]);
   if (!kind) return null;
@@ -109,8 +109,8 @@ export function pickGearDefinition(data, pool, profile, rng) {
     rows = pick(groups(rows, def => def.kind), rng);
     if (kind === 'weapon') {
       // 個別の持ち方が実装されたときは共通の参照口から取得する。
-      const one = rows.filter(def => weaponHands(data, def) === 1);
-      const two = rows.filter(def => weaponHands(data, def) === 2);
+      const one = rows.filter(def => weaponHands(data, def, equipmentGeneration) === 1);
+      const two = rows.filter(def => weaponHands(data, def, equipmentGeneration) === 2);
       if (one.length && two.length) rows = rng() < .7 ? one : two;
     }
   }
