@@ -1,4 +1,4 @@
-import { roundGold, goldScale, goldLimit } from './gold.js?v=skill-growth-2';
+import { roundGold, goldScale, goldLimit, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 // 町の基本：暦と銀行融資・ギルドのクエストと冒険者ランク・各施設。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
@@ -456,6 +456,12 @@ export function buyItem(data, game, itemId, count = 1) {
 /** 所持装備を売る値段 */
 export function sellPrice(data, gear) {
   const def = gearDef(data, gear);
+  const sale = data.balance?.equipment_economy?.sale;
+  if (sale) {
+    const star = Math.min(sale.baseByStar.length, Math.max(1, def.star));
+    const raw = sale.baseByStar[star - 1] * (sale.rarityMultipliers[gear.rarity] ?? sale.rarityMultipliers.common);
+    return roundEquipmentGold(raw);
+  }
   const star = Math.min(data.economy.size, Math.max(1, def.star));
   const ri = Math.max(0, data.rarityTable.findIndex((r) => r.id === gear.rarity));
   return roundGold(data, evaluate(TOWN_FORMULAS.sell_price, { run_income: data.economy.get(star).run_income, rarity_index: ri }));
@@ -466,9 +472,14 @@ export function sellGear(data, game, uid) {
   }
   const i = game.storage.gear.findIndex((g) => g.uid === uid);
   if (i < 0) throw new Error('所持品にない');
-  const p = sellPrice(data, game.storage.gear[i]);
+  const gear = game.storage.gear[i];
+  if (gear.locked) throw new Error('保護された装備は売却できません。');
+  if (game.storage.gear.filter(item => item.uid === uid).length !== 1) throw new Error('装備の識別情報が不正です。');
+  const p = sellPrice(data, gear);
+  const gold = game.gold + p;
+  if (!Number.isSafeInteger(p) || p < 0 || !Number.isSafeInteger(gold)) throw new Error('売却金額が正しくない。');
   game.storage.gear.splice(i, 1);
-  game.gold += p;
+  game.gold = gold;
   return p;
 }
 

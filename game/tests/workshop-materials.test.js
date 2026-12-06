@@ -39,7 +39,7 @@ test('分解はレアリティ別の欠片と効果数に応じた粉0～3個を
 
 test('強化石の種類・必要数は装備★ではなく強化先+1～+10で決まる', () => {
   const ids = [1,1,1,2,2,3,3,4,4,5];
-  const counts = [3,3,3,5,5,5,5,10,10,10];
+  const counts = [1,1,1,2,2,3,3,5,5,8];
   for (let from = 0; from < 10; from++) {
     const req = stoneRequirement(data, from);
     assert.equal(req.id, `enhancement_stone_${ids[from]}`);
@@ -55,17 +55,17 @@ test('強化石の種類・必要数は装備★ではなく強化先+1～+10で
   const starTwelve = makeGear(game, [...data.equipment.values()].find((e) => e.star === 12 && e.slot === 'weapon').id);
   for (const gear of [starOne, starTwelve]) {
     gear.enh = 8;
-    game.storage.materials.enhancement_stone_4 = 10;
+    game.storage.materials.enhancement_stone_4 = 5;
     enhance(data, game, gear, () => 0);
     assert.equal(gear.enh, 9);
     assert.equal(game.storage.materials.enhancement_stone_4, undefined);
   }
 });
 
-test('失敗でも当該段階の石10個を消費し、強化値を維持する', () => {
+test('失敗でも当該段階の石8個を消費し、強化値を維持する', () => {
   const game = fresh(); game.gold = 1e9; game.facilities.workshop = 5;
   const gear = makeGear(game, 'sword_t1'); gear.enh = 9;
-  game.storage.materials.enhancement_stone_5 = 10;
+  game.storage.materials.enhancement_stone_5 = 8;
   const message = enhance(data, game, gear, () => 0.99);
   assert.match(message, /失敗/);
   assert.equal(gear.enh, 9);
@@ -118,7 +118,7 @@ test('全再付与は★別ゴールドと粉10個を消費し、追加素材は
   const gear = makeGear(game, weapon.id);
   const before = game.gold;
   enchant(data, game, gear, material.id, () => 0.9);
-  assert.equal(game.gold, before - 2 * data.economy.get(weapon.star).craft_gold);
+  assert.equal(game.gold, before - 90);
   assert.equal(game.storage.materials.enchant_powder ?? 0, 0);
   assert.equal(game.storage.materials[material.id] ?? 0, 0);
   assert.ok(Object.keys(gear.affixes).length <= 2);

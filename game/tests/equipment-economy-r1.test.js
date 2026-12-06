@@ -1,0 +1,137 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { MemoryStorage, realGameData } from './helpers.js';
+import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
+import { makeGear } from '../js/character.js';
+import { GameSession } from '../js/save.js';
+import { sellPrice, sellGear } from '../js/town.js';
+import { bulkSellQuote, bulkSellTargets, sellGearMany } from '../js/bulk-gear-selling.js';
+import { stackSellPrice, sellStack } from '../js/shop-selling.js';
+import { dismantle, dismantleMany, bulkDismantleYield, enhance, enhanceQuote } from '../js/workshop.js';
+import { enchantCost } from '../js/enchantment-roll.js';
+import { enchantPowderCost, stoneFragmentId } from '../js/workshop-materials.js';
+
+const data = realGameData({ world: 'map2' });
+const uidSet = game => game.storage.gear.map(g => g.uid);
+const gearDefId = (star, slot = 'weapon') =>
+  [...data.equipment.values()].find(d => d.star === star && d.slot === slot && !d.unique && !d.recipeId).id;
+const setup = () => {
+  const g = createNewGame(data, defaultPartySpecs(data));
+  g.gold = 1e6;
+  g.facilities.workshop = 11;
+  g.storage = { gear: [], materials: {} };
+  return g;
+};
+const addGear = (g, star, rarity, enh = 0) => {
+  const gear = makeGear(g, gearDefId(star), { rarity, enh });
+  g.storage.gear.push(gear);
+  return gear;
+};
+const round5 = n => Math.max(5, Math.round(n / 5) * 5);
+
+test('旧セーブの単品とまとめ売りは個体・強化値を保った同じ5G単価。素材は1/1/3Gを超えない', () => {
+  const g = setup();
+  addGear(g, 1, 'common', 8);
+  addGear(g, 3, 'rare');
+  addGear(g, 5, 'artifact');
+  addGear(g, 8, 'unique');
+  const storage = new MemoryStorage();
+  const session = new GameSession({ storage });
+  session.startNew(g);
+  const loaded = new GameSession({ storage }).game;
+  assert.deepEqual(uidSet(loaded), uidSet(g));
+  assert.deepEqual(loaded.storage.gear.map(gear => sellPrice(data, gear)), [5, 20, 60, 130]);
+  const split = structuredClone(loaded);
+  const filter = { stars: [1, 3, 5, 8], rarities: ['common','rare','artifact','unique'], includeEnhanced: true };
+  const quote = bulkSellQuote(data, bulkSellTargets(data, loaded, filter));
+  assert.equal(quote.total, 215);
+  sellGearMany(data, loaded, filter, quote);
+  for (const uid of quote.uids) sellGear(data, split, uid);
+  assert.deepEqual(loaded, split);
+  const before = structuredClone(loaded);
+  assert.throws(() => sellGearMany(data, loaded, filter, quote));
+  assert.deepEqual(loaded, before);
+  for (const [id, price] of [['enchant_powder',1],['enhancement_stone_fragment_5',1],['enhancement_stone_5',3]]) {
+    assert.equal(stackSellPrice(data,'material',id),price);
+    loaded.storage.materials[id]=2;
+    assert.equal(sellStack(data,loaded,'material',id,2),price*2);
+  }
+});
+
+test('D2: ★1→II/★2→III/★3→IV/★4→Vが上限。旧+10に推定還元なし、粉は抽選効果だけ', () => {
+  for (let star=1;star<=4;star++) {
+    const g=setup();
+    const origin=addGear(g,star,'origin',10);
+    origin.affixes={DEF:1,STR:1,SPD:1};
+    origin.enchants=[{stat:'EVA',value:1}];
+    const stage=star+1;
+    assert.equal(origin.enhancePaidFragments,undefined);
+    assert.equal(Object.values(bulkDismantleYield(data,[origin]).fragments)[0],3);
+    dismantle(data,g,origin);
+    assert.deepEqual(g.storage.materials,{[stoneFragmentId(stage)]:3,enchant_powder:2});
+    assert.throws(()=>dismantle(data,g,origin));
+  }
+});
+
+test('成功・失敗の実支払を段階別に記録。ロード後の分解で半分を欠片にして一回だけ還元', () => {
+  const g=setup();
+  const gear=addGear(g,1,'common',9);
+  g.storage.materials.enhancement_stone_5=8;
+  assert.equal(enhanceQuote(data,g,gear).price,975);
+  assert.match(enhance(data,g,gear,()=>.9),/失敗/);
+  assert.equal(gear.enh,9);
+  assert.ok(Math.abs(enhanceQuote(data,g,gear).odds-.60)<1e-10);
+  assert.deepEqual(gear.enhancePaidFragments,{5:24});
+  const broke=structuredClone(g);
+  assert.throws(()=>enhance(data,g,gear,()=>0));
+  assert.deepEqual(g,broke);
+  g.storage.materials[stoneFragmentId(5)]=24;
+  assert.match(enhance(data,g,gear,()=>.58),/強化した/);
+  assert.equal(gear.enh,10);
+  assert.equal(g.storage.materials[stoneFragmentId(5)],undefined);
+  const storage=new MemoryStorage(), session=new GameSession({storage});session.startNew(g);
+  const restored = new GameSession({storage});
+  const exact=restored.game.storage.gear[0];
+  normalizeGame(data,restored.game); normalizeGame(data,restored.game);
+  assert.deepEqual(exact.enhancePaidFragments,{5:48});
+  assert.equal(exact.uid,gear.uid);
+  restored.update(game=>dismantle(data,game,exact));
+  const afterwards=new GameSession({storage}).game;
+  assert.equal(afterwards.storage.materials[stoneFragmentId(1)],1);
+  assert.equal(afterwards.storage.materials[stoneFragmentId(5)],24);
+  assert.deepEqual(afterwards.storage.gear,[]);
+});
+
+test('分解のまとめ処理は重複UIDや在庫上限で全件を取り消す。成功時は単品の合計と同一',()=>{
+  const g=setup(),a=addGear(g,1,'origin'),b=addGear(g,1,'artifact');
+  const fork=structuredClone(g),f={stars:[1],rarities:['origin','artifact']};
+  const before=structuredClone(g);
+  b.uid=a.uid;
+  const duplicated=structuredClone(g);
+  assert.throws(()=>dismantleMany(data,g,f));
+  assert.deepEqual(g,duplicated);
+  b.uid=before.storage.gear[1].uid;
+  g.storage.materials[stoneFragmentId(2)]=Number.MAX_SAFE_INTEGER;
+  const tooMany=structuredClone(g);
+  assert.throws(()=>dismantleMany(data,g,f));
+  assert.deepEqual(g,tooMany);
+  delete g.storage.materials[stoneFragmentId(2)];
+  dismantleMany(data,g,f);
+  for(const gear of [...fork.storage.gear])dismantle(data,fork,gear);
+  assert.deepEqual(g,fork);
+});
+
+test('全12★の強化、全再付与と数値再抽選の表示Gが旧10倍換算を重ねない',()=>{
+  const g=setup();
+  for (let star=1;star<=12;star++) {
+    const weapon=makeGear(g,gearDefId(star),{enh:2});
+    const armor=makeGear(g,gearDefId(star,'head'),{enh:2});
+    const def=data.equipment.get(weapon.id), income=data.economy.get(star).run_income;
+    assert.equal(enhanceQuote(data,g,weapon).price,round5(income*.05));
+    assert.equal(enhanceQuote(data,g,armor).price,round5(income*.05*.5));
+    assert.equal(enchantCost(data,def),round5(income*.06));
+    assert.equal(enchantCost(data,def,'value'),round5(income*.025));
+  }
+  assert.equal(enchantPowderCost(data),10);
+  assert.equal(enchantPowderCost(data,'value'),5);
+});

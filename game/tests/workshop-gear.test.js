@@ -5,8 +5,8 @@ import vm from 'node:vm';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { makeGear } from '../js/character.js';
-import { craftAccess, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, reroll } from '../js/workshop.js';
-import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST } from '../js/workshop-materials.js';
+import { craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, reroll } from '../js/workshop.js';
+import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST, enchantPowderCost } from '../js/workshop-materials.js';
 import { numericEffect, enchantCost, facilityValueMul } from '../js/enchantment-roll.js';
 import { readCsv, readJson } from './helpers.js';
 
@@ -24,7 +24,7 @@ function view(game, selection = { tab: 'gear' }) {
     btn: (label, onclick, disabled = false) => el('button', { onclick, disabled }, label),
     equipmentIcon: () => null, uiIcon: () => null,
     describeIntrinsicEffects: () => '', describeEffect: () => '',
-    craftAccess, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, reroll, stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST, numericEffect, enchantCost,
+    craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, reroll, stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST, enchantPowderCost, numericEffect, enchantCost,
     panel: (...children) => el('details', {}, ...children), option: (label, value) => el('option', { value }, label),
     enchantFamilies: () => [], facilityValueMul, uniqueCandidates: () => [],
     confirm: () => true,
@@ -133,15 +133,15 @@ for (const slot of ['weapon', 'head', 'accessory1']) {
     numeric.attrs.onclick();
     assert.deepEqual(Object.keys(item.affixes), [stat]);
     assert.notEqual(item.affixes[stat], 999);
-    assert.equal(game.gold, gold - price * 2);
-    assert.equal(game.storage.materials[ENCHANT_POWDER_ID], 30 - ENCHANT_POWDER_COST * 2);
+    assert.equal(game.gold, gold - price - enchantCost(data, data.equipment.get(item.id), 'value'));
+    assert.equal(game.storage.materials[ENCHANT_POWDER_ID], 30 - ENCHANT_POWDER_COST - enchantPowderCost(data, 'value'));
     assert.equal(member.equip[slot], item);
     assert.equal(button(rerollRoot, '分解する'), undefined);
     assert.deepEqual(otherGear, savedOther);
   });
 }
 
-test('装備中でも資金・粉不足では再付与と数値再抽選を無効にする', () => {
+test('再付与と数値再抽選は個別の粉必要数で有効・無効を分ける', () => {
   for (const missing of ['gold', 'powder']) {
     const game = fresh(), item = game.party[0].equip.weapon;
     item.affixes = { STR: 2 };
@@ -150,7 +150,7 @@ test('装備中でも資金・粉不足では再付与と数値再抽選を無�
     const root = view(game, { tab: 'gear', gear: item.uid });
     assert.equal(button(root, 'すべて再抽選する').attrs.disabled, true);
     const numeric = nodes(root).find(n => n.tag === 'button' && text(n).includes('の数値を引き直す'));
-    assert.equal(numeric.attrs.disabled, true);
+    assert.equal(numeric.attrs.disabled, missing === 'gold');
     const before = structuredClone(game);
     assert.throws(() => button(root, 'すべて再抽選する').attrs.onclick());
     assert.deepEqual(game, before);
@@ -159,37 +159,39 @@ test('装備中でも資金・粉不足では再付与と数値再抽選を無�
 
 test('レアリティに応じた欠片だけを分解で得る（粉は効果がある場合のみ）', () => {
   const game = fresh();
-  for (const [rarity, stage] of Object.entries({
-    common: 1, uncommon: 2, rare: 3, epic: 4, legendary: 5, artifact: 5, origin: 5,
+  for (const [rarity, [stage, quantity]] of Object.entries({
+    common: [1, 1], uncommon: [2, 1], rare: [2, 1], epic: [2, 1], legendary: [2, 1], artifact: [2, 2], origin: [2, 3], unique: [1, 2],
   })) {
     const gear = makeGear(game, game.party[0].equip.weapon.id, { rarity, affixes: {} });
     game.storage.gear.push(gear);
     const before = game.storage.materials[stoneFragmentId(stage)] ?? 0;
     dismantle(data, game, gear);
-    assert.equal(game.storage.materials[stoneFragmentId(stage)], before + 1, rarity);
+    assert.equal(game.storage.materials[stoneFragmentId(stage)], before + quantity, rarity);
   }
   assert.equal(game.storage.materials.enhancement_stone_1, 10);
   assert.equal(game.storage.materials.enchant_powder ?? 0, 0);
   assert.equal(Object.keys(game.storage.materials).some(id => id.startsWith('fragment_')), false);
 });
 
-test('欠片3個を石1個分として強化し、石と欠片も併用できる', () => {
+test('欠片3個を石1個として使用。石を優先し、不足なら状態を変えない', () => {
   const game = fresh();
   const gear = game.party[0].equip.weapon;
-  game.storage.materials = { [stoneFragmentId(1)]: 9 };
-  assert.equal(availableStones(game, stoneRequirement(data, 0)), 3);
+  game.storage.materials = { [stoneFragmentId(1)]: 3 };
+  assert.equal(availableStones(game, stoneRequirement(data, 0)), 1);
   assert.equal(button(view(game, { tab: 'gear', gear: gear.uid }), '強化する').attrs.disabled, false);
   enhance(data, game, gear, () => 0);
   assert.equal(gear.enh, 1);
   assert.equal(game.storage.materials[stoneFragmentId(1)], undefined);
-  game.storage.materials = { enhancement_stone_1: 1, [stoneFragmentId(1)]: 7 };
+  game.storage.materials = { enhancement_stone_1: 1, [stoneFragmentId(1)]: 3 };
   enhance(data, game, gear, () => 0);
   assert.equal(gear.enh, 2);
   assert.equal(game.storage.materials.enhancement_stone_1, undefined);
-  assert.equal(game.storage.materials[stoneFragmentId(1)], 1);
+  assert.equal(game.storage.materials[stoneFragmentId(1)], 3);
+  enhance(data, game, gear, () => 0);
   const snapshot = structuredClone(game);
-  assert.throws(() => enhance(data, game, gear, () => 0), /足りません/);
+  assert.throws(() => enhance(data, game, gear, () => 0), /強化上限/);
   assert.deepEqual(game, snapshot);
+  assert.deepEqual(gear.enhancePaidFragments, {1:9});
 });
 
 test('旧欠片を新しい段階へ一度だけ移し、既存の完成石を維持する', () => {

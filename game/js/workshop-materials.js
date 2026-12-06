@@ -18,7 +18,14 @@ export function dismantleFragment(data, gear) {
   const stage = gear.rarity === 'unique'
     ? (star <= 3 ? 1 : star <= 5 ? 2 : star <= 7 ? 3 : star <= 9 ? 4 : 5)
     : (STONE_FRAGMENT_BY_RARITY[gear.rarity ?? 'common'] ?? 1);
-  return STONE_STAGES[stage - 1];
+  const cap = data.balance?.equipment_economy?.dismantle?.maxStageByStar;
+  const max = cap?.[Math.min(cap.length, Math.max(1, star)) - 1] ?? 5;
+  return STONE_STAGES[Math.min(stage, max) - 1];
+}
+
+export function dismantleFragmentCount(data, gear) {
+  const counts = data.balance?.equipment_economy?.dismantle?.fragmentCounts;
+  return counts?.[gear.rarity ?? 'common'] ?? 1;
 }
 
 // 石を優先し、不足分だけ同種の欠片を3個ずつ消費する。
@@ -38,7 +45,9 @@ export function availableStones(game, stone) {
     Math.floor((game.storage.materials[stoneFragmentId(stage)] ?? 0) / 3);
 }
 export const ENCHANT_POWDER_ID = 'enchant_powder';
-export const ENCHANT_POWDER_COST = 10;
+export const ENCHANT_POWDER_COST = 10; // 旧データ・全再付与の既定値。
+export const enchantPowderCost = (data, mode = 'full') =>
+  data.balance?.equipment_economy?.enchant?.[mode]?.powder ?? ENCHANT_POWDER_COST;
 
 export function stoneRequirement(data, enhancement) {
   const row = data.enhanceRates?.find((entry) => Number(entry.from_level) === Number(enhancement));

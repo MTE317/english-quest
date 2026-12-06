@@ -15,6 +15,12 @@ export function stackSellPrice(data, kind, id) {
   if (kind !== 'material') throw new Error('売却できない種類');
   const material = data.materials.get(id);
   if (!material) throw new Error('素材が見つからない');
+  const rates = data.balance?.equipment_economy?.sale?.workshopResale;
+  if (rates && material.kind === 'workshop') {
+    if (/^enhancement_stone_fragment_[1-5]$/.test(id)) return rates.fragment;
+    if (/^enhancement_stone_[1-5]$/.test(id)) return rates.wholeStone;
+    if (id === 'enchant_powder') return rates.powder;
+  }
   const rank = Math.min(data.economy.size, Math.max(1, material.rank));
   const income = data.economy.get(rank)?.run_income ?? 0;
   return roundGold(data, income * (STACK_SELL_RULES.materialRates[material.kind] ?? STACK_SELL_RULES.materialRates.common));
@@ -28,7 +34,7 @@ export function sellStack(data, game, kind, id, count = 1) {
   const owned = stock?.[id] ?? 0;
   if (owned < count) throw new Error('売却する個数を持っていない');
   const total = price * count;
-  if (!Number.isSafeInteger(total) || total < 0) throw new Error('売却金額が正しくない');
+  if (!Number.isSafeInteger(total) || total < 0 || !Number.isSafeInteger(game.gold + total)) throw new Error('売却金額が正しくない');
   const left = owned - count;
   if (left) stock[id] = left;
   else delete stock[id];
