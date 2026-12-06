@@ -172,16 +172,16 @@ test('指定した氷属性の攻撃強化は氷魔法だけに働く', () => {
   assert.equal(unrelated, base);
 });
 
-test('毒・猛毒・出血の重ね掛けは割合上限内で、継続ダメージの撃破にも熟練が付く', () => {
+test('毒・猛毒・出血の重ね掛けは割合上限内で、継続ダメージの撃破で旧熟練度を加算しない', () => {
   const ctx = prepare({ job: 'warrior', weapon: 'scythe_t1', boss: true });
   ctx.enemy.statuses = Object.fromEntries(['poison', 'toxic', 'bleed', 'burn'].map((id) => [id, { turns: 3, n: 3, potency: 2, actor: 0 }]));
   enemyAct(ctx);
   assert.equal(100000 - ctx.enemy.hp, Math.round(100000 * (data.balance.battle_formulas?.dot_tick_cap ?? .12)));
   ctx.enemy.hp = 1;
-  const before = ctx.member.mastery?.scythe ?? 0;
+  ctx.member.mastery = { scythe: 90 };
   enemyAct(ctx);
   assert.equal(ctx.enemy.hp, 0);
-  assert.ok((ctx.member.mastery?.scythe ?? 0) > before, '継続ダメージの撃破が熟練になる');
+  assert.deepEqual(ctx.member.mastery, { scythe: 90 });
 });
 
 test('ボスの行動封じには再拘束の猶予があり、毒・出血はその影響を受けない', () => {

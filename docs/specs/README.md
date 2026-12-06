@@ -36,6 +36,7 @@
 | 教材の中身 | [教材基本版v1.0](../../data/learning/v1/README.md) |
 | 職業・技能 | [50職の設計基準v2](../jobs-baseline-v2.md)。基本8職・追加36職の44職が実装済み。各追加職の実装記録は `docs/additional-jobs-*-implementation.md`、伝説6職は技能実装済み・通常解放条件未定 |
 | 装備の★・レアリティ・強化値（実装） | [装備・素材・制作](equipment-crafting.md)。装備Lvの表示・計算と製作品質+15%を廃止 |
+| 武器熟練度の廃止 | [威力補正・表示の削除と旧セーブ互換](weapon-mastery-retirement.md) |
 | 二刀流パッシブ | [7職の追加技能・成立条件・移行](dual-wield.md)。習得とセットが必須。同職全技能は対象7職のみ16種類 |
 | 盾とサブ装備 | [装備の互換・属性相性・素材入手先](shield-offhand.md) |
 | 統合DEX・個別装備・付与 | [採用の優先関係、セーブ互換、公開手順](integrated-rules-release.md) |

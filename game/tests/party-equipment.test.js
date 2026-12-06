@@ -63,6 +63,9 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
       data, session, view, window, structuredClone,
       pct: value => String(value),
       memberNavigation: index => el('nav', {}, game.party[index].name),
+      jobAptitudeChart: () => el('div', {}, '適性グラフ'),
+      statusSusceptibilityPanel: () => el('div', {}, '状態異常耐性'),
+      elementResistancePanel: () => el('div', {}, '属性耐性'),
     });
     vm.runInContext(code, context);
     context.showMember(0, 'equipment');
@@ -106,6 +109,13 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     context.showMember(0, 'equipment');
     one(view, hasClass('equipment-slots')).children[0].children[0].click();
     assert.equal(one(view, hasClass('equipment-picker')).hidden, true, '冒険中の装備変更禁止を維持する');
+    member.mastery = { sword: 300 };
+    context.showMember(0, 'stats');
+    assert.ok(view.textContent.includes('能力適性'));
+    assert.ok(view.textContent.includes('状態異常耐性'));
+    assert.ok(view.textContent.includes('属性耐性'));
+    assert.ok(!view.textContent.includes('熟練'), '旧熟練度が残っていても能力画面には表示しない');
+    assert.ok(one(view, hasClass('stat-table')).textContent.includes('HP'));
   } finally {
     globalThis.document = oldDocument; globalThis.Node = oldNode;
   }

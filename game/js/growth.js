@@ -1,14 +1,13 @@
 import { retuneSkill } from './skill-rulebook.js?v=skill-retuning-1';
 import { skillEquipmentBlock, applyShieldBonus } from './skill-equipment.js?v=shield-skills-1';
 import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skill-growth-2';
-// 成長：共通AP・技能の修得と強化・装備枠・武器熟練度・ジョブチェンジ。
+// 成長：共通AP・技能の修得と強化・装備枠・ジョブチェンジ。
 // data に数として書かれていないものは GROWTH_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand } from './character.js?v=individual-weapon-rules-1';
 
 export const GROWTH_FORMULAS = Object.freeze({
   action_capacity: 10, // 通常スキルの枠（スキルの cost の合計。sim の cap_a）
   passive_capacity: 10, // パッシブの枠（sim の cap_p）
-  mastery_kills_per_level: 30, // 武器の熟練度：その種類の武器で30体倒すごとに1つ上がる（sim と同じ）
 });
 
 // ---------------- 文で書かれた効果を読む（common_tree.csv の effect、job_mastery.csv の bonus_all_jobs） ----------------
@@ -350,23 +349,6 @@ export function memberMods(data, member) {
   if (affixSum(member, 'ENDURE', data, {includeFixed:false}) > 0) out.endure = 1;
   // マスター状態は実績用。装着枠の外から常時能力を加算しない。
   return out;
-}
-
-// ---------------- 武器の熟練度 ----------------
-export function masteryLevel(data, member, weaponType) {
-  const max = Math.round(data.balance.battle.mastery_max / data.balance.battle.mastery_per_level);
-  return Math.min(max, Math.floor((member.mastery?.[weaponType] ?? 0) / GROWTH_FORMULAS.mastery_kills_per_level));
-}
-/** 熟練度による攻撃力の倍率 */
-export function masteryMul(data, member, weaponType) {
-  return 1 + data.balance.battle.mastery_per_level * masteryLevel(data, member, weaponType);
-}
-/** 倒したときに熟練度を数える（今の武器の種類） */
-export function addMasteryKill(data, member) {
-  if (!member.equip.weapon) return;
-  const t = gearDef(data, member.equip.weapon).kind;
-  member.mastery = member.mastery ?? {};
-  member.mastery[t] = (member.mastery[t] ?? 0) + 1;
 }
 
 // ---------------- ジョブチェンジ（神殿） ----------------

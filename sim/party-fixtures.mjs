@@ -433,10 +433,6 @@ export function prepareParty(data, dungeon, profileId = 'balanced', preparation 
       fixture.gear.push({ member: i, slot, id: def.id, pairedBaseId: recipeRow?.base_equipment_id ?? normal.id,
         itemLv: def.itemLv, star: def.star, quality: gear.quality, enhancement: gear.enh });
     }
-    for (const slot of ['weapon', 'offhand']) if (m.equip[slot]) {
-      const kind = data.equipment.get(m.equip[slot].id).kind;
-      m.mastery[kind] = Math.min(10, dungeon.rank - 1) * 30;
-    }
     m.hp = maxHp(data, m); m.mp = maxMp(data, m);
   }
   const heal = dungeon.rank >= 6 ? 'x_potion' : dungeon.rank >= 3 ? 'hi_potion' : 'potion';

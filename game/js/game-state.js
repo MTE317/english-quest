@@ -155,7 +155,8 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   const retiredMembers = retireRuneBonuses(data, game);
   for (const m of game.party ?? []) {
     m.persist = m.persist ?? []; m.room = m.room ?? null; normalizeAp(data, m);
-    m.learned = m.learned ?? []; m.common = m.common ?? []; m.mastery = m.mastery ?? {};
+    m.learned = m.learned ?? []; m.common = m.common ?? [];
+    // 廃止した武器熟練度は初期化・加算しない。旧セーブの mastery は未参照のまま保持する。
     m.masteredJobs ??= [];
     if (data.skills) { normalizeSkillLevels(data, m); ensureLoadout(data, m); }
     for (const gear of Object.values(m.equip ?? {})) alignCraftedEffects(data, gear);

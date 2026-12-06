@@ -7,7 +7,7 @@ import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-
 // シミュレーター（sim/core.py）と同じ式を下の SIM_FORMULAS に置いて使う。docs/requests.md で balance.json への追加を依頼済み。
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v=crafted-redesign-1';
-import { memberMods, masteryMul, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=playtest-bag-equip-1';
+import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=playtest-bag-equip-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = LEGACY_STATS;
@@ -214,8 +214,7 @@ export function weaponPower(data, member, gear, generation = memberCombatGenerat
   const wt = data.weaponTypes.get(def.kind);
   const rules = stagedWeaponBalance(data, def.kind, generation);
   return equipmentTier(data, def.star).weaponBase * equipmentBaseMultiplier(data, def, gear)
-    * enhanceMul(data, gear) * (rules?.power ?? wt.powerMul) * twoHandBase(data, member, def, generation) * (aptitudeMul(data, member.job, def) ?? 0)
-    * masteryMul(data, member, def.kind); // 武器の熟練度
+    * enhanceMul(data, gear) * (rules?.power ?? wt.powerMul) * twoHandBase(data, member, def, generation) * (aptitudeMul(data, member.job, def) ?? 0);
 }
 
 export function dexWeaponReference(data, member, gear, stats, { magicMultiplier = 1, hybridMagRate = 0, mods } = {}) {
@@ -463,7 +462,7 @@ function recommendationScore(data, member, profile, skills) {
   const offense = memberCombatGeneration(data, member) === DEX_COMBAT
     ? stagedRecommendationOffense(data, member, st, skills)
     : (1 - profile.magic) * (physical + offhand) + profile.magic * magical;
-  // HPとMPは他の能力より桁が大きいため重みを下げる。適性・熟練・追加効果は実能力へ反映済み。
+  // HPとMPは他の能力より桁が大きいため重みを下げる。適性・追加効果は実能力へ反映済み。
   return offense + (st.def + st.res + st.hp / 8) * (profile.tank ? 0.65 : 0.3)
     + st.mp * (profile.magic ? 0.12 : 0.04) + st.spd * 0.5 + st.luk * 0.1
     + st.evasion * 30 + st.statusResist * 15
@@ -576,7 +575,7 @@ export function createMember(data, game, spec, index) {
   const member = {
     ...(data.combatRulebook?.activeGeneration === DEX_COMBAT ? { combatRulesGeneration: DEX_COMBAT } : {}),
     id: `m${index + 1}`, name: spec.name, icon: spec.icon, job: spec.job,
-    lv: 1, xp: 0, hp: 0, mp: 0, ap: data.basicJobRules?.starting_ap ?? 30, apVersion: 1, skillAcquisitionVersion: 1, visitedJobs: [spec.job], persist: [], learned: [], common: [], mastery: {}, loadout: null,
+    lv: 1, xp: 0, hp: 0, mp: 0, ap: data.basicJobRules?.starting_ap ?? 30, apVersion: 1, skillAcquisitionVersion: 1, visitedJobs: [spec.job], persist: [], learned: [], common: [], loadout: null,
     equip: Object.fromEntries(SLOTS.map((s) => [s, null])),
   };
   if (data.skills) ensureLoadout(data, member);

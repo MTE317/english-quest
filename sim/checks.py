@@ -22,7 +22,6 @@ def make_party(jobs, did, lvoff=0, ap=None):
         c.ap = {c.job: ap if ap is not None else {1: 0, 2: 80, 3: 150, 4: 180, 5: 200}[r]}
         c.weapon = dict(t=JOBS[c.job]["start_weapon"], ilvl=il, q=1.0, enh=0, aff={}, el=None, src="x", rar=0)
         for p in c.parts: c.parts[p] = dict(w=JOBS[c.job]["arm"], ilvl=il, q=1.0, enh=0, aff={}, src="x", rar=0)
-        c.mastery = {c.weapon["t"]: 300}
         c._key = None; c.refresh(); c.hp = c.maxhp(); c.mp = c.maxmp()
     g.fac = {k: r for k in g.fac}
     for k, n in __import__("world").STOCK[r].items(): g.items[k] = n
