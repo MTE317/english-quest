@@ -120,3 +120,6 @@ u_arena_champion_10,竜刃の皇帝の証,weapon,greatsword,,101,10,arena_champi
 u_arena_champion_11,光冠の天獣の証,weapon,fan,,111,11,arena_champion_11,0,STR:22|MAG:22|DEF:14|RES:14
 u_arena_champion_12,虚無の終焉竜の証,weapon,tome,,121,12,arena_champion_12,0,STR:24|MAG:24|DEF:16|RES:16
 u_arena_champion_13,闘技場の覇王の証,weapon,sword,,125,12,arena_champion_13,0,STR:26|MAG:26|DEF:17|RES:17
+u_map1_thorn_crown,荊冠王の面甲,head,,heavy,43,5,map1_castle_lord,0.15,DEF:10|ELEM_RES:dark:14|VS_STATUS:curse:12|HP:45
+u_map2_nox_lantern,冥燭の提灯,accessory,,,14,2,map2_catacombs_nox,0.15,MAG:4|RES:3|ELEM_RES:dark:10|MP_SAVE:5
+u_map2_sylvan_branch,森王の若枝弓,weapon,bow,,23,3,map2_gate_sylvan,0.15,SPD:5|WEAK_DMG:8|TYPE_BONUS:plant:12|CRT:5

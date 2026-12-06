@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { loadData } from '../../sim/balance.mjs';
 import { readCsv, realGameData } from './helpers.js';
 import { monsterPool, makeEncounter } from '../js/encounter.js';
 import { catalogMonsters, monsterUnlocks } from '../js/monster-catalog.js';
@@ -49,7 +50,7 @@ test('13階級・65戦と固有装備・交換リストの参照が有効',()=>{
   for(const row of shop)assert.ok(data.equipment.has(row.gear_id));
 });
 test('新素材の参照元が有効',()=>{
-  const data=realGameData(),rows=readCsv('materials.csv').rows;
+  const data=loadData({worldLayout:'map2'}),rows=readCsv('materials.csv').rows;
   assert.ok(rows.length>=768);
   for(const row of rows)if(row.source_monster)assert.ok(data.monsters.has(row.source_monster),row.id+' -> '+row.source_monster);
 });

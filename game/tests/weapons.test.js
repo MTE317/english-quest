@@ -70,7 +70,7 @@ test('鎌と扇は工房・ドロップの通常武器リストに含まれる',
   assert.ok(data.equipment.get('scythe_t2').source.includes('ドロップ'));
   assert.ok(data.equipment.get('fan_t2').source.includes('ドロップ'));
   g.gold = 1000000;
-  g.storage.materials = { wolf_pup_rare: 1, cave_bat_rare: 1, m01_006_rare: 1, essence_wind_1: 1 };
+  g.storage.materials = { wolf_pup_rare: 1, essence_beast_dragon_1: 1, m01_006_rare: 1, essence_wind_1: 1 };
   craft(data, g, data.equipment.get('cr1_scythe'));
   craft(data, g, data.equipment.get('cr1_fan'));
   assert.deepEqual(g.storage.gear.map((it) => it.id), ['cr1_scythe', 'cr1_fan']);

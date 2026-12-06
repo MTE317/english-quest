@@ -3,9 +3,9 @@ import { roundGold, goldScale, goldLimit } from './gold.js?v=skill-growth-2';
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { maxHp, maxMp, gearDef } from './character.js?v=enhance-10pct-1';
-import { addItem } from './loot.js?v=gold-enhance-cost-1';
-import { currentRank, allowedDungeons } from './dungeon.js?v=map2-completion-1';
-import { monsterPool } from './encounter.js?v=map2-completion-1';
+import { addItem } from './loot.js?v=authored-rewards-1';
+import { currentRank, allowedDungeons } from './dungeon.js?v=authored-rewards-1';
+import { monsterPool } from './encounter.js?v=authored-rewards-1';
 import { unlockReportedHuntJobs } from './temple.js?v=skill-growth-2';
 
 export const TOWN_FORMULAS = Object.freeze({

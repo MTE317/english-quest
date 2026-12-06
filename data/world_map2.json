@@ -111,7 +111,21 @@
       "source": "ruined_fort",
       "rank": 2,
       "level": 6,
-      "bounties": [],
+      "bounties": [
+        {
+          "id": "map2_bounty_morvan",
+          "floors": [
+            2,
+            5
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardStar": 2,
+          "rewardGold": 3000,
+          "material": "skeleton_mat"
+        }
+      ],
       "fixedBattles": {
         "3": {
           "id": "05-boss-3",
@@ -198,7 +212,22 @@
       "rank": 2,
       "source": "ruined_fort",
       "level": 5,
-      "bounties": [],
+      "bounties": [
+        {
+          "id": "map2_bounty_gald",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 2,
+          "rewardGold": 3000,
+          "material": "stone_statue_mat"
+        }
+      ],
       "fixedBattles": {},
       "sections": [
         {
@@ -500,7 +529,22 @@
       "exits": [],
       "source": "ruined_fort",
       "level": 8,
-      "bounties": [],
+      "bounties": [
+        {
+          "id": "map2_bounty_gald",
+          "floors": [
+            1,
+            2
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 2,
+          "rewardGold": 3000,
+          "material": "stone_statue_mat"
+        }
+      ],
       "fixedBattles": {},
       "sections": [
         {
@@ -695,7 +739,21 @@
       "rank": 4,
       "source": "moonlit_lake",
       "level": 16,
-      "bounties": [],
+      "bounties": [
+        {
+          "id": "map2_bounty_naglas",
+          "floors": [
+            5,
+            7
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardStar": 4,
+          "rewardGold": 12000,
+          "material": "map2_reservoir_varnaga_mat"
+        }
+      ],
       "fixedBattles": {},
       "sections": [
         {
@@ -945,7 +1003,22 @@
       "source": "howling_canyon",
       "rank": 3,
       "level": 9,
-      "bounties": [],
+      "bounties": [
+        {
+          "id": "map2_bounty_aerok",
+          "floors": [
+            1,
+            2
+          ],
+          "escortCounts": {
+            "0": 35,
+            "1": 65
+          },
+          "rewardStar": 3,
+          "rewardGold": 8000,
+          "material": "owl_sage_mat"
+        }
+      ],
       "fixedBattles": {
         "4": {
           "id": "11-boss-4",
@@ -1539,7 +1612,8 @@
         "role": "normal",
         "base_exp": 64,
         "base_ap": 10,
-        "attack_element": "water"
+        "attack_element": "water",
+        "material_common": "map2_reservoir_varnaga_mat"
       },
       "stats": {
         "monster_id": "map2_reservoir_varnaga",
@@ -1594,7 +1668,8 @@
         "is_boss": "0",
         "role": "normal",
         "base_exp": 67,
-        "base_ap": 10
+        "base_ap": 10,
+        "material_common": "map2_reservoir_aquaguard_mat"
       },
       "stats": {
         "monster_id": "map2_reservoir_aquaguard",
@@ -1650,7 +1725,8 @@
         "role": "normal",
         "base_exp": 70,
         "base_ap": 10,
-        "attack_element": "dark"
+        "attack_element": "dark",
+        "material_common": "map2_reservoir_mirage_wraith_mat"
       },
       "stats": {
         "monster_id": "map2_reservoir_mirage_wraith",
@@ -1689,6 +1765,261 @@
             "cooldown": 1,
             "power": 1.12,
             "element": "dark"
+          }
+        ]
+      }
+    }
+  },
+  "bountyMonsters": {
+    "map2_bounty_morvan": {
+      "monster": {
+        "id": "map2_bounty_morvan",
+        "name": "墓灯のモルヴァン",
+        "icon": "⚰️",
+        "dungeon_rank": 2,
+        "types": "undead",
+        "weak": "light|fire",
+        "resist": "dark",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty"
+      },
+      "stats": {
+        "monster_id": "map2_bounty_morvan",
+        "review": "map2-bounty-first-pass",
+        "level": 10,
+        "hp": 1430,
+        "mp": 18,
+        "str": 154,
+        "mag": 174,
+        "def": 39,
+        "res": 38,
+        "spd": 38
+      },
+      "skills": {
+        "level": 10,
+        "role": "賞金首・墓灯の呪い",
+        "skills": [
+          {
+            "id": "map2_bounty_morvan_basic",
+            "name": "骨灯の一撃",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map2_bounty_morvan_curse",
+            "name": "墓灯の呪火",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 30,
+            "cooldown": 1,
+            "power": 1.12,
+            "element": "dark"
+          }
+        ]
+      }
+    },
+    "map2_bounty_gald": {
+      "monster": {
+        "id": "map2_bounty_gald",
+        "name": "晶殻のガルド",
+        "icon": "🗿",
+        "dungeon_rank": 2,
+        "types": "golem",
+        "weak": "thunder|blunt",
+        "resist": "pierce",
+        "attack_element": "blunt",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty"
+      },
+      "stats": {
+        "monster_id": "map2_bounty_gald",
+        "review": "map2-bounty-first-pass",
+        "level": 11,
+        "hp": 1480,
+        "mp": 16,
+        "str": 163,
+        "mag": 128,
+        "def": 62,
+        "res": 30,
+        "spd": 25
+      },
+      "skills": {
+        "level": 11,
+        "role": "賞金首・晶殻の防御",
+        "skills": [
+          {
+            "id": "map2_bounty_gald_basic",
+            "name": "石拳",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map2_bounty_gald_guard",
+            "name": "晶殻固め",
+            "kind": "buff",
+            "magic": false,
+            "mp": 2,
+            "weight": 18,
+            "cooldown": 2,
+            "stat": "def",
+            "rate": 0.2
+          },
+          {
+            "id": "map2_bounty_gald_crush",
+            "name": "地晶の突き上げ",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 24,
+            "cooldown": 1,
+            "power": 1.15,
+            "element": "earth"
+          }
+        ]
+      }
+    },
+    "map2_bounty_aerok": {
+      "monster": {
+        "id": "map2_bounty_aerok",
+        "name": "裂風のアエロク",
+        "icon": "🦅",
+        "dungeon_rank": 3,
+        "types": "bird",
+        "weak": "pierce|thunder",
+        "resist": "wind",
+        "attack_element": "pierce",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty"
+      },
+      "stats": {
+        "monster_id": "map2_bounty_aerok",
+        "review": "map2-bounty-first-pass",
+        "level": 15,
+        "hp": 1690,
+        "mp": 20,
+        "str": 187,
+        "mag": 211,
+        "def": 43,
+        "res": 48,
+        "spd": 77
+      },
+      "skills": {
+        "level": 15,
+        "role": "賞金首・速攻と風圧",
+        "skills": [
+          {
+            "id": "map2_bounty_aerok_basic",
+            "name": "裂風の爪",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map2_bounty_aerok_gust",
+            "name": "空裂の風刃",
+            "kind": "attack",
+            "magic": true,
+            "mp": 3,
+            "weight": 32,
+            "cooldown": 1,
+            "power": 1.17,
+            "element": "wind"
+          },
+          {
+            "id": "map2_bounty_aerok_dive",
+            "name": "急襲のくちばし",
+            "kind": "attack",
+            "magic": false,
+            "mp": 2,
+            "weight": 22,
+            "cooldown": 2,
+            "power": 1.2,
+            "element": "pierce"
+          }
+        ]
+      }
+    },
+    "map2_bounty_naglas": {
+      "monster": {
+        "id": "map2_bounty_naglas",
+        "name": "底渦のナグラス",
+        "icon": "🐍",
+        "dungeon_rank": 4,
+        "types": "aquatic",
+        "weak": "thunder|ice",
+        "resist": "water",
+        "attack_element": "water",
+        "season": "all",
+        "is_boss": "0",
+        "role": "bounty"
+      },
+      "stats": {
+        "monster_id": "map2_bounty_naglas",
+        "review": "map2-bounty-first-pass",
+        "level": 23,
+        "hp": 2340,
+        "mp": 24,
+        "str": 288,
+        "mag": 320,
+        "def": 67,
+        "res": 77,
+        "spd": 71
+      },
+      "skills": {
+        "level": 23,
+        "role": "賞金首・水圧と消耗",
+        "skills": [
+          {
+            "id": "map2_bounty_naglas_basic",
+            "name": "うず潮の牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 0,
+            "weight": 60,
+            "cooldown": 0,
+            "power": 1,
+            "basic": true
+          },
+          {
+            "id": "map2_bounty_naglas_vortex",
+            "name": "底渦の水弾",
+            "kind": "attack",
+            "magic": true,
+            "mp": 4,
+            "weight": 36,
+            "cooldown": 1,
+            "power": 1.2,
+            "element": "water"
+          },
+          {
+            "id": "map2_bounty_naglas_bite",
+            "name": "押し流す牙",
+            "kind": "attack",
+            "magic": false,
+            "mp": 2,
+            "weight": 20,
+            "cooldown": 2,
+            "power": 1.16,
+            "element": "water"
           }
         ]
       }

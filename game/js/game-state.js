@@ -7,7 +7,7 @@ import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateIniti
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { retireLegacyQuestChains } from './retired-quests.js?v=skill-growth-2';
-import { ensureGuildRecords } from './guild-points.js?v=guild-points-1';
+import { ensureGuildRecords } from './guild-points.js?v=authored-rewards-1';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
 import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=starter-equipment-1';
