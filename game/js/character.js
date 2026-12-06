@@ -1,4 +1,4 @@
-import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { ARMOR_DEFINITION_V1, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, derivedAffixV2Value } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { DEX_COMBAT, LEGACY_STATS, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-1';
@@ -47,10 +47,11 @@ export function makeGear(game, equipId, opts = {}) {
     rarity: opts.rarity ?? 'common', affixes: opts.affixes ?? {},
     affixOrigins: opts.affixOrigins ?? {},
   };
+  if (opts.armorRulesGeneration === ARMOR_DEFINITION_V1) gear.armorRulesGeneration = ARMOR_DEFINITION_V1;
   if (opts.affixGeneration != null) gear.affixGeneration = opts.affixGeneration;
   if (opts.effectSchema === AFFIX_V2) {
     gear.effectSchema = AFFIX_V2;
-    gear.affixContext = opts.affixContext;
+    if (opts.affixContext != null) gear.affixContext = opts.affixContext;
   }
   return gear;
 }
@@ -178,19 +179,38 @@ function persistHpFactor(data, member) {
 
 export function maxHp(data, member, generation = memberCombatGeneration(data, member)) {
   const mods = memberMods(data, member);
-  return Math.max(1, Math.round((baseStat(data, member, 'hp', generation) + affixSum(member, 'HP', data, { includeFixed:false })) * persistHpFactor(data, member) * (1 + (member.room?.hp ?? 0) + (mods.hp ?? 0))));
+  return Math.max(1, Math.round((baseStat(data, member, 'hp', generation) + (memberArmorStats(data, member).hp ?? 0) + affixSum(member, 'HP', data, { includeFixed:false })) * persistHpFactor(data, member) * (1 + (member.room?.hp ?? 0) + (mods.hp ?? 0))));
 }
 export function maxMp(data, member, generation = memberCombatGeneration(data, member)) {
   const mods = memberMods(data, member);
   const gear = member.equip?.weapon;
   const rules = stagedWeaponBalance(data, data.equipment.get(gear?.id)?.kind, generation, individualWeaponRules(data,member));
   const bonus = rules?.mpFromSpell ? spellPower(data, member, gear, generation) * rules.mpFromSpell : 0;
-  return Math.max(0, Math.round((baseStat(data, member, 'mp', generation) + affixSum(member, 'MP', data, { includeFixed:false }) + bonus) * (1 + (member.room?.mp ?? 0) + (mods.mp ?? 0))));
+  return Math.max(0, Math.round((baseStat(data, member, 'mp', generation) + (memberArmorStats(data, member).mp ?? 0) + affixSum(member, 'MP', data, { includeFixed:false }) + bonus) * (1 + (member.room?.mp ?? 0) + (mods.mp ?? 0))));
 }
 
 /** 強化値による装備の値の倍率（1段階ごとの割合は balance.json の enhance_value_per_level） */
 export function enhanceMul(data, gear) {
   return 1 + Number(data.balance.enhance_value_per_level ?? 0.05) * (gear?.enh ?? 0);
+}
+
+/** 個別防具定義の基礎性能。比較画面は適性を掛ける前の値を使う。 */
+export function individualArmorBaseStats(data, gear, member = null) {
+  if (gear?.armorRulesGeneration !== ARMOR_DEFINITION_V1) return null;
+  const def = gearDef(data, gear);
+  const scale = equipmentBaseMultiplier(data, def, gear) * (1 + 0.10 * (gear.enh ?? 0))
+    * (member ? aptitudeMul(data, member.job, def) ?? 0 : 1);
+  return Object.fromEntries(Object.entries(def.armorBaseStatsV1)
+    .map(([key, value]) => [key.toLowerCase(), value * scale]));
+}
+
+function memberArmorStats(data, member) {
+  const total = {};
+  for (const gear of Object.values(member.equip ?? {})) {
+    const values = individualArmorBaseStats(data, gear, member);
+    if (values) for (const [key, value] of Object.entries(values)) total[key] = (total[key] ?? 0) + value;
+  }
+  return total;
 }
 
 /** 防具（頭・体・腕）1つぶんの防御の値 */
@@ -253,8 +273,9 @@ export function scytheSpellPower(data, member) {
 export function computeStats(data, member, generation = memberCombatGeneration(data, member)) {
   const out = {};
   const stats = playerStatKeys(generation);
+  const armorBase = memberArmorStats(data, member);
   for (const s of stats) {
-    out[s] = baseStat(data, member, s, generation) + affixSum(member, s.toUpperCase(), data, { includeFixed:s==='dex' });
+    out[s] = baseStat(data, member, s, generation) + (armorBase[s] ?? 0) + affixSum(member, s.toUpperCase(), data, { includeFixed:s==='dex' });
   }
   out.hp = maxHp(data, member, generation);
 
@@ -265,7 +286,7 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   for (const slot of ARMOR_SLOTS) {
     const gear = member.equip[slot];
     if (!gear) continue;
-    armor += armorPieceValue(data, member, gear);
+    if (gear.armorRulesGeneration !== ARMOR_DEFINITION_V1) armor += armorPieceValue(data, member, gear);
     const weight = gearDef(data, gear).armorWeight;
     const w = data.armorWeights.get(weight);
     armorSpd += balance ? balance.speed.armorRates[weight] ?? 0 : w.spdMod;
@@ -284,7 +305,7 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   }
   out.def += armor;
   out.res += armor;
-  if (member.equip.cloak) out.res += (equipmentTier(data, gearDef(data, member.equip.cloak).star).armorBase * 0.3) * equipmentBaseMultiplier(data, gearDef(data, member.equip.cloak), member.equip.cloak) * enhanceMul(data, member.equip.cloak);
+  if (member.equip.cloak && member.equip.cloak.armorRulesGeneration !== ARMOR_DEFINITION_V1) out.res += (equipmentTier(data, gearDef(data, member.equip.cloak).star).armorBase * 0.3) * equipmentBaseMultiplier(data, gearDef(data, member.equip.cloak), member.equip.cloak) * enhanceMul(data, member.equip.cloak);
   const mainDef = member.equip.weapon ? gearDef(data, member.equip.weapon) : null;
   const wt = mainDef ? data.weaponTypes.get(mainDef.kind) : null;
   const stagedWeapon = stagedWeaponBalance(data, wt?.id, generation, individualWeaponRules(data,member));
