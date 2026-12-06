@@ -361,3 +361,43 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .scene-map3-ocean-palace,
   .scene-map3-abyssal-trench
 ) .battle-stage { background-position: center 70%; image-rendering: pixelated; }
+
+/* MAP4・MAP5の専用戦闘背景。ランドマークは中央の敵と重ねない。 */
+.scene-map4-ash-foothills { --scene: url('../art/map4-ash-foothills.webp'); }
+.scene-map4-obsidian-crags { --scene: url('../art/map4-obsidian-crags.webp'); }
+.scene-map4-scorching-ascent { --scene: url('../art/map4-scorching-ascent.webp'); }
+.scene-map4-cloudcrest-ridge { --scene: url('../art/map4-cloudcrest-ridge.webp'); }
+.scene-map4-meltcrystal-cavern { --scene: url('../art/map4-meltcrystal-cavern.webp'); }
+.scene-map4-thundercrest { --scene: url('../art/map4-thundercrest.webp'); }
+.scene-map4-starfall-spring { --scene: url('../art/map4-starfall-spring.webp'); }
+.scene-map4-firmament-altar { --scene: url('../art/map4-firmament-altar.webp'); }
+.scene-map4-primeval-dragon-den { --scene: url('../art/map4-primeval-dragon-den.webp'); }
+.scene-map5-transport { --scene: url('../art/map5-transport.webp'); }
+.scene-map5-abandoned-foundry { --scene: url('../art/map5-abandoned-foundry.webp'); }
+.scene-map5-autonomous-district { --scene: url('../art/map5-autonomous-district.webp'); }
+.scene-map5-sealed-corridor { --scene: url('../art/map5-sealed-corridor.webp'); }
+.scene-map5-alloy-vault { --scene: url('../art/map5-alloy-vault.webp'); }
+.scene-map5-central-elevator { --scene: url('../art/map5-central-elevator.webp'); }
+.scene-map5-corrosion-lab { --scene: url('../art/map5-corrosion-lab.webp'); }
+.scene-map5-ancient-city-heart { --scene: url('../art/map5-ancient-city-heart.webp'); }
+.scene-map5-sector-zero { --scene: url('../art/map5-sector-zero.webp'); }
+.battle-screen:is(
+  .scene-map4-ash-foothills,
+  .scene-map4-obsidian-crags,
+  .scene-map4-scorching-ascent,
+  .scene-map4-cloudcrest-ridge,
+  .scene-map4-meltcrystal-cavern,
+  .scene-map4-thundercrest,
+  .scene-map4-starfall-spring,
+  .scene-map4-firmament-altar,
+  .scene-map4-primeval-dragon-den,
+  .scene-map5-transport,
+  .scene-map5-abandoned-foundry,
+  .scene-map5-autonomous-district,
+  .scene-map5-sealed-corridor,
+  .scene-map5-alloy-vault,
+  .scene-map5-central-elevator,
+  .scene-map5-corrosion-lab,
+  .scene-map5-ancient-city-heart,
+  .scene-map5-sector-zero
+) .battle-stage { background-position: center 70%; image-rendering: pixelated; }
