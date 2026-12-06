@@ -7,7 +7,7 @@ import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, craftAccess, canCraft, canBrew, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=comprehensive-audit-1';
 import { borrow, repayLoan, loanLimit } from '../town.js?v=comprehensive-audit-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
-import { effectLabel, describeEffect } from '../equipment-effects.js?v=total-test-1';
+import { effectLabel, describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
 import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST } from '../workshop-materials.js?v=total-test-1';
 import { uniqueCandidates, numericEffect, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=crafted-redesign-1';
 import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
@@ -33,7 +33,7 @@ export function workshopView(data, g, act, rng, selection) {
   const alchemy = data.alchemyRecipes.filter((recipe) => Number(recipe.workshop_rank) <= (g.facilities.alchemy ?? 1));
   const deck = el('section', { class: 'workshop-view' });
   const categoryOf = (def) => ['head', 'body', 'arm'].includes(def.slot) ? 'armor' : def.slot;
-  const craftCategories = [['weapon', '武器'], ['armor', '防具'], ['cloak', 'マント'], ['accessory', 'アクセサリー']];
+  const craftCategories = [['weapon', '武器'], ['armor', '防具'], ['shield', '盾'], ['cloak', 'マント'], ['accessory', 'アクセサリー']];
   function iconCatalog(entries, selectedId, choose, details, empty) {
     if (!entries.length) return el('p', { class: 'shop-detail muted' }, empty);
     return el('div', { class: 'shop-layout workshop-layout' },
@@ -51,7 +51,7 @@ export function workshopView(data, g, act, rng, selection) {
   }
 
   function redraw() {
-    const tabs = [['craft', '制作'], ['gear', '武器強化・分解'], ['alchemy', '調合台'], ['essence', '素材変換']];
+    const tabs = [['craft', '制作'], ['gear', '装備強化・分解'], ['alchemy', '調合台'], ['essence', '素材変換']];
     if (!tabs.some(([id]) => id === selection.tab)) selection.tab = 'craft';
     const switcher = el('div', { class: 'district-switch workshop-tabs', role: 'group', 'aria-label': '工房の窓口' },
       tabs.map(([id, title]) => el('button', { type: 'button', 'data-workshop-tab': id,
@@ -162,7 +162,7 @@ export function workshopView(data, g, act, rng, selection) {
         el('p', { class: 'small' }, `固有候補（この中から2〜4個）：${Object.entries(uniqueCandidates(data, selectedDef))
           .map(([key, value]) => describeEffect(data, key, value)).join('、')}`),
         el('p', { class: 'small muted' }, '共通効果も0〜2個付きます。数値は制作時に抽選します。'),
-        el('p', { class: 'small' }, `製作品の基礎性能：×${Number(data.balance.crafting?.base_multiplier ?? 1).toFixed(2)}（武器・防具・マント）。装飾品は抽選効果で性能が決まります。`),
+        el('p', { class: 'small' }, `製作品の基礎性能：×${Number(data.balance.crafting?.base_multiplier ?? 1).toFixed(2)}（武器・防具・盾・マント）。装飾品は抽選効果で性能が決まります。`),
         el('p', { class: `small ${selected.unlocked ? 'muted' : 'error'}` },
           `解禁：工房Lv${selected.requiredLevel}（現在Lv${workshopLevel}）`),
         el('p', { class: `small ${g.gold < price ? 'error' : ''}` },
@@ -222,12 +222,14 @@ export function workshopView(data, g, act, rng, selection) {
     const inStorage = g.storage.gear.includes(item);
     const definition = data.equipment.get(item.id);
     const icon = equipmentIcon(definition);
+    const affinity = describeIntrinsicEffects(data, definition);
     const stats = Object.entries(item.affixes ?? {});
     const price = enchantCost(data, definition);
     const affordable = g.gold >= price && (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) >= ENCHANT_POWDER_COST;
     return [
       icon ? el('p', { class: 'gear-with-icon' },
         icon, el('span', {}, `${definition.name}${item.enh > 0 ? ` +${item.enh}` : ''}`)) : null,
+      affinity ? el('p', { class: 'small' }, `固定相性：${affinity}`) : null,
       el('p', { class: 'small' }, `エンチャント ${stats.length}個：${stats.length ? stats.map(([key, value]) =>
         `${item.affixOrigins?.[key] === 'unique' ? '固有' : '共通'} ${describeEffect(data, key, value)}`).join('、') : 'なし'}`),
       item.enh < 10 ? el('p', { class: 'small muted' }, (() => {

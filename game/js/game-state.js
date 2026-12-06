@@ -2,7 +2,7 @@ import { ensureWorldJourney } from './world-journey.js?v=map2-completion-1';
 import { normalizeAp } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）
-import { createMember, maxHp, maxMp, levelCap, partyCanAct } from './character.js?v=enhance-10pct-1';
+import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=enhance-10pct-1';
 import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=playtest-bag-equip-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { recordStoredMaterials } from './temple.js?v=skill-growth-2';
@@ -164,6 +164,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   if (expandParty && !run) expandLegacyParty(data, game);
   // 稼いだ装備や負傷・全滅の反映後、一つの町セーブにだけ廃止補償を適用する。
   if (!run && worldMigration) migrateRetiredGearShop(data, game);
+  for (const member of game.party ?? []) reconcileOffhand(data, game, member);
   // 入場時の写しも返還済みにし、全滅で旧能力が復活したり二重返還されたりしないようにする。
   // 戦闘中の能力値は毎回 game.party から算出されるため、行動順や進行の記録は変えない。
   if (run?.snapshot && run.snapshot !== game) normalizeGame(data, run.snapshot, null, { expandParty: false, worldMigration: false });

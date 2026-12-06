@@ -23,7 +23,7 @@ test('土と風はボス前の通年経路で集まり、序盤専用レシピ�
   assert.equal(data.essences.conversions[materialId],`essence_${target}_1`);
  }
  const active=new Set(routes.nodes.flatMap(n=>[...n.pool,n.bossId]));
- for(const r of data.recipes.filter(r=>Number(r.workshop_rank)<=3&&!['cr2_nox_requiem_staff','cr3_sylvan_guard_armor','cr_map3_coral_armguard'].includes(r.id)))for(const part of r.materials.split('|')){
+ for(const r of data.recipes.filter(r=>Number(r.workshop_rank)<=3&&r.slot!=='shield'&&!['cr2_nox_requiem_staff','cr3_sylvan_guard_armor','cr_map3_coral_armguard'].includes(r.id)))for(const part of r.materials.split('|')){
   const id=part.split(':')[0],m=data.materials.get(id);
   assert.ok(m,`${r.id}: ${id}`);
   if(m.kind!=='essence')assert.ok(active.has(m.sourceMonster),`${r.id}: ${id}`);

@@ -3,7 +3,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear } from './character.js?v=enhance-10pct-1';
+import { makeGear, offhandWeapon } from './character.js?v=enhance-10pct-1';
 import { rollSet } from './enchantment-roll.js?v=crafted-redesign-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { splitList } from './csv.js?v=skill-growth-2';
@@ -115,7 +115,7 @@ export function affixVariants(data, family) {
 
 /** ランダム効果を n 個（同じ系統は1回まで） */
 export function rollAffixes(data, slot, n, star, rarityIndex, rng) {
-  const key = ['head', 'body', 'arm'].includes(slot) ? 'armor' : slot;
+  const key = ['head', 'body', 'arm', 'shield'].includes(slot) ? 'armor' : slot;
   const pool = data.affixes.filter((a) => a.slot === key && a.stat !== 'ELEMENT');
   const out = {};
   for (let k = 0; k < n && pool.length; k++) {
@@ -144,9 +144,16 @@ export function rollGearDrop(data, game, dungeonId, floor, rng, { commonOnly = f
   const slots = kind === 'armor' ? ['head', 'body', 'arm'] : [kind];
   const cands = [...data.equipment.values()].filter((e) => !e.unique && slots.includes(e.slot)
     && e.source.includes('ドロップ') && e.star === dg.rank);
-  const pool = cands;
+  // 盾は防具枠の一部。敵ごとの装備抽選率と、それ以外の部位比率は変えない。
+  const shields = kind === 'armor' && data.shieldDropWeight > 0
+    ? [...data.equipment.values()].filter(e => e.slot === 'shield' && !e.unique
+      && e.source.includes('ドロップ') && e.star === dg.rank) : [];
+  // 既存部位のくじと同じ乱数回数にして、盾以外のロールをずらさない。
+  const pool = shields.length ? [...cands, ...shields] : cands;
   if (!pool.length) return null;
-  const def = weighted(rng, pool, () => 1);
+  const shieldWeight = !cands.length ? 1 : shields.length
+    ? cands.length * data.shieldDropWeight / (shields.length * (1 - data.shieldDropWeight)) : 0;
+  const def = weighted(rng, pool, d => d.slot === 'shield' ? shieldWeight : 1);
   const rar = commonOnly ? { id: 'common' } : rollRarity(data, dungeonId, floor, rng, rareWeightMultiplier);
   const rolled = rollSet(data, def, rar.id, rng);
   return makeGear(game, def.id, { rarity: rar.id, affixes: rolled.affixes, affixOrigins: rolled.origins });
@@ -204,7 +211,8 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
   // 短剣の素材ドロップ補正はパーティ内で重複しない。他のドロップ補正とは加算。
   const daggerMul = Math.max(1, ...(game.party ?? []).filter((member) => member.hp > 0).flatMap((member) =>
     ['weapon', 'offhand'].map((slot) => {
-      const def = data.equipment.get(member.equip?.[slot]?.id);
+      const gear = slot === 'offhand' ? offhandWeapon(data, member) : member.equip?.weapon;
+      const def = data.equipment.get(gear?.id);
       return data.weaponTypes.get(def?.kind)?.traits.material_drop_mul ?? 1;
     })));
   const materialBonus = dropBonus + daggerMul - 1;

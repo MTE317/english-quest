@@ -23,7 +23,7 @@ function view(game, selection = { tab: 'gear' }) {
     el, render: (root, ...children) => { root.children = children.flat(Infinity).filter(c => c != null && c !== false); },
     btn: (label, onclick, disabled = false) => el('button', { onclick, disabled }, label),
     equipmentIcon: () => null, uiIcon: () => null,
-    describeFixedEffects: () => '', describeEffect: () => '',
+    describeIntrinsicEffects: () => '', describeEffect: () => '',
     craftAccess, enhance, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, reroll, stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST, numericEffect, enchantCost,
     panel: (...children) => el('details', {}, ...children), option: (label, value) => el('option', { value }, label),
     enchantFamilies: () => [], facilityValueMul, uniqueCandidates: () => [],
@@ -57,7 +57,7 @@ test('工房は全員の装備中アイテムを表示し、外さずに強化�
       if (!item) continue;
       game.storage.materials.enhancement_stone_1 = 10;
       const root = view(game, { tab: 'gear', gear: item.uid });
-      assert.ok(button(root, '武器強化・分解'));
+      assert.ok(button(root, '装備強化・分解'));
       assert.ok(text(root).includes(`${member.name}：装備中`));
       assert.equal(button(root, '分解する'), undefined);
       const before = item.enh, gold = game.gold;

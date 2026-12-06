@@ -42,7 +42,8 @@ function canFill(data, member, slot, gear) {
   const def = data.equipment.get(gear?.id);
   if (!def || !canEquip(data, member, slot, gear).ok) return false;
   // 不完全な旧装備でも、既存のサブ武器を勝手に外さない。
-  return slot !== 'weapon' || !member.equip.offhand || data.weaponTypes.get(def.kind)?.dualWield === true;
+  return slot !== 'weapon' || !member.equip.offhand || canEquip(data,
+    { ...member, equip: { ...member.equip, weapon: gear } }, 'offhand', member.equip.offhand).ok;
 }
 
 function restoreMissingEquipment(data, game) {

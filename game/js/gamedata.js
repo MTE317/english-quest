@@ -33,6 +33,7 @@ const FILES = {
   weaponTypes: 'weapon_types.csv',
   armorWeights: 'armor_weights.csv',
   equipment: 'equipment.csv',
+  shields: 'shields.json',
   equipmentTiers: 'equipment_tiers.csv',
   icons: 'appearance_icons.csv',
   rarities: 'rarities.csv',
@@ -162,6 +163,7 @@ export function buildGameData(raw) {
     equipment.set(r.id, {
       ...base, id: r.id, name: r.name, source: '専用制作', unique: false,
       addedElement: r.added_element || null, fixedEffects: parseEffects(r.fixed_effects),
+      intrinsicEffects: raw.shields?.intrinsicEffects?.[r.id],
       recipeDescription: r.description || '', recipeId: r.id,
     });
   }
@@ -179,6 +181,9 @@ export function buildGameData(raw) {
     weaponTypes,
     armorWeights,
     equipment,
+    shieldTypes: new Map(Object.entries(raw.shields?.types ?? {})),
+    jobShieldApt: new Map(Object.entries(raw.shields?.jobAptitudes ?? {})),
+    shieldDropWeight: raw.shields?.dropWeightWithinArmor ?? 0,
     equipmentTiers: new Map((raw.equipmentTiers ?? []).map((r) => [toNumber(r.star, 1), {
       weaponBase: toNumber(r.weapon_base), armorBase: toNumber(r.armor_base),
       spellLevelBase: toNumber(r.spell_level_base), fixedDamageBase: toNumber(r.fixed_damage_base),

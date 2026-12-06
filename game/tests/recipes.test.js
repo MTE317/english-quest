@@ -58,7 +58,7 @@ test('既存専用制作を保持し、すべての専用レシピは素材と�
     assert.equal(def.source, '専用制作');
     assert.ok(data.equipment.has(row.base_equipment_id));
     assert.ok(Number.isFinite(Number(row.gold)) && Number(row.gold) > 0);
-    assert.ok(Object.keys(def.fixedEffects ?? {}).length > 0, row.id);
+    assert.ok(Object.keys(def.fixedEffects ?? {}).length + Object.keys(def.intrinsicEffects ?? {}).length > 0, row.id);
     for (const token of row.materials.split('|')) {
       const [id, qty] = token.split(':');
       assert.ok(data.materials.has(id), id);

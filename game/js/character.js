@@ -8,10 +8,10 @@ import { memberMods, masteryMul, ensureLoadout, effectiveSkill, skillWeaponBlock
 export const STATS = ['hp', 'mp', 'str', 'mag', 'def', 'res', 'spd', 'luk'];
 export const STAT_LABEL = { hp: 'HP', mp: 'MP', str: 'STR', mag: 'MAG', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK' };
 
-/** 装備の8枠（7つは仕様書のとおり。8つ目は二刀流の2本目として仮置き。docs/requests.md 参照） */
+/** 装備の8枠（サブ装備は武器か盾） */
 export const SLOTS = ['weapon', 'offhand', 'head', 'body', 'arm', 'cloak', 'accessory1', 'accessory2'];
 export const SLOT_LABEL = {
-  weapon: '武器', offhand: 'サブ武器', head: '頭', body: '体', arm: '腕', cloak: 'マント', accessory1: 'アクセサリー1', accessory2: 'アクセサリー2',
+  weapon: '武器', offhand: 'サブ装備', head: '頭', body: '体', arm: '腕', cloak: 'マント', accessory1: 'アクセサリー1', accessory2: 'アクセサリー2',
 };
 /** 枠 → equipment.csv の slot */
 const SLOT_KIND = {
@@ -59,6 +59,7 @@ export function aptitudeGrade(data, jobId, def) {
     const value = data.jobWeaponApt.get(jobId)?.[def.kind];
     return value && value !== '×' ? value : 'D';
   }
+  if (def.slot === 'shield') return data.jobShieldApt?.get(jobId)?.[def.kind] ?? 'D';
   if (def.armorWeight) return data.jobArmorApt.get(jobId)?.[def.armorWeight] || '×';
   return null; // マント・アクセサリーは適正なし
 }
@@ -68,24 +69,38 @@ export function aptitudeMul(data, jobId, def) {
   return data.aptitude.get(g) ?? (g === 'D' ? 0.55 : null);
 }
 
-/**
- * その枠にその装備をつけられるか → { ok, reason }
- * member.equip を見て、両手武器と二刀流の組み合わせも確かめる
- */
+/** スロットの種類だけを照合する。手の組み合わせは canEquip で判定。 */
+export function slotAcceptsGear(slot, def) {
+  return SLOT_KIND[slot] === def.slot || (slot === 'offhand' && def.slot === 'shield');
+}
+
+/** 適性と主・サブの手の占有を含む装備判定。 */
 export function canEquip(data, member, slot, gear) {
   const def = gearDef(data, gear);
-  if (SLOT_KIND[slot] !== def.slot) return { ok: false, reason: `${SLOT_LABEL[slot]}の枠にはつけられない` };
+  if (!slotAcceptsGear(slot, def)) return { ok: false, reason: `${SLOT_LABEL[slot]}の枠にはつけられない` };
   if (aptitudeMul(data, member.job, def) == null) return { ok: false, reason: 'このジョブでは装備できない（適正×）' };
-  if (def.slot === 'weapon') {
-    const wt = data.weaponTypes.get(def.kind);
-    if (slot === 'offhand') {
-      if (!wt.dualWield) return { ok: false, reason: `${wt.name}は二刀流できない` };
-      const main = member.equip.weapon && gearDef(data, member.equip.weapon);
-      if (!main) return { ok: false, reason: '先に武器の枠に装備する' };
-      if (!data.weaponTypes.get(main.kind).dualWield) return { ok: false, reason: '今の武器では二刀流できない' };
+  if (slot === 'offhand') {
+    const main = data.equipment.get(member.equip?.weapon?.id);
+    const wt = main?.slot === 'weapon' && data.weaponTypes.get(main.kind);
+    if (!wt) return { ok: false, reason: '先に武器の枠に装備する' };
+    if (def.slot === 'shield' && wt.hands !== 1) return { ok: false, reason: '盾は片手武器とだけ併用できる' };
+    if (def.slot === 'weapon' && (!wt.dualWield || !data.weaponTypes.get(def.kind)?.dualWield || wt.hands !== 1)) {
+      return { ok: false, reason: 'この組み合わせでは二刀流できない' };
     }
   }
   return { ok: true, reason: '' };
+}
+
+export function offhandWeapon(data, member) {
+  const gear = member.equip?.offhand;
+  return gear && data.equipment.get(gear.id)?.slot === 'weapon' && canEquip(data, member, 'offhand', gear).ok ? gear : null;
+}
+
+export function reconcileOffhand(data, game, member) {
+  const gear = member.equip?.offhand;
+  if (!gear || !data.equipment.has(gear.id) || canEquip(data, member, 'offhand', gear).ok) return false;
+  unequip(data, game, member, 'offhand');
+  return true;
 }
 
 // ---------------- 能力値 ----------------
@@ -98,17 +113,18 @@ function grade(data, member, stat) {
   return g;
 }
 
-export function gearEffects(gear) {
+export function gearEffects(gear, def = null) {
   const out = {};
   const scale = gear.enh >= 10 ? 1.1 : gear.enh >= 5 ? 1.05 : 1;
   for (const [key, value] of Object.entries(gear.affixes ?? {})) out[key] = value * scale;
   for (const slot of gear.enchants ?? []) out[slot.stat] = (out[slot.stat] ?? 0) + slot.value;
+  for (const [key, value] of Object.entries(def?.intrinsicEffects ?? {})) out[key] = (out[key] ?? 0) + value;
   return out;
 }
 
-export function affixSum(member, key) {
+export function affixSum(member, key, data) {
   let v = 0;
-  for (const gear of Object.values(member.equip ?? {})) if (gear) v += gearEffects(gear)[key] ?? 0;
+  for (const gear of Object.values(member.equip ?? {})) if (gear) v += gearEffects(gear, data?.equipment.get(gear.id))[key] ?? 0;
   return v;
 }
 
@@ -165,6 +181,7 @@ export function armorPieceValue(data, member, gear) {
 export function weaponPower(data, member, gear) {
   if (!gear) return 0;
   const def = gearDef(data, gear);
+  if (def.slot !== 'weapon') return 0;
   const wt = data.weaponTypes.get(def.kind);
   return equipmentTier(data, def.star).weaponBase * equipmentBaseMultiplier(data, def, gear)
     * enhanceMul(data, gear) * wt.powerMul * (aptitudeMul(data, member.job, def) ?? 0)
@@ -207,6 +224,16 @@ export function computeStats(data, member) {
     armorSpd += w.spdMod;
     armorEva += w.evasionBonus;
   }
+  const sub = member.equip.offhand;
+  const subDef = sub && data.equipment.get(sub.id);
+  const shield = subDef?.slot === 'shield' && canEquip(data, member, 'offhand', sub).ok
+    ? data.shieldTypes?.get(subDef.kind) : null;
+  if (shield) {
+    // H = 同★重装1部位、適性A・強化なし・基礎倍率1。
+    out.def += equipmentTier(data, subDef.star).armorBase * 1.6 / 3 * shield.defFactor
+      * equipmentBaseMultiplier(data, subDef, sub) * enhanceMul(data, sub) * aptitudeMul(data, member.job, subDef);
+    out.spd += shield.spd;
+  }
   out.def += armor;
   out.res += armor;
   if (member.equip.cloak) out.res += (equipmentTier(data, gearDef(data, member.equip.cloak).star).armorBase * 0.3) * equipmentBaseMultiplier(data, gearDef(data, member.equip.cloak), member.equip.cloak) * enhanceMul(data, member.equip.cloak);
@@ -220,7 +247,7 @@ export function computeStats(data, member) {
   for (const s of STATS) if (s !== 'hp') out[s] = Math.round(out[s]);
   out.mp = maxMp(data, member);
   out.attack = Math.round(weaponPower(data, member, member.equip.weapon));
-  out.offhandAttack = Math.round(weaponPower(data, member, member.equip.offhand));
+  out.offhandAttack = Math.round(weaponPower(data, member, offhandWeapon(data, member)));
   const env = { LUK: out.luk, SPD: out.spd, Lv: member.lv, crit_bonus: wt?.critBonus ?? 0, armor_evasion: armorEva / ARMOR_SLOTS.length };
   // 装備の効果（CRT・EVA・STATUS_RES は % の値）
   out.crit = evaluate(formula(data, 'crit'), env) + affixSum(member, 'CRT') / 100 + (mods.crt ?? 0);
@@ -273,11 +300,7 @@ export function equipFromStorage(data, game, member, slot, uid) {
   game.storage.gear.splice(idx, 1);
   member.equip[slot] = gear;
   if (previous) game.storage.gear.push(previous);
-  // 両手武器にしたら、サブ武器は外す。二刀流できない武器にしたときも外す
-  if (slot === 'weapon' && member.equip.offhand) {
-    const wt = data.weaponTypes.get(gearDef(data, gear).kind);
-    if (!wt.dualWield) unequip(data, game, member, 'offhand');
-  }
+  if (slot === 'weapon') reconcileOffhand(data, game, member);
   clampHpMp(data, member);
 }
 
@@ -322,7 +345,8 @@ function recommendationScore(data, member, profile) {
     * (traits.weapon_skill_mul ?? 1) * (1 + st.crit * (0.5 + rate('CRIT_DMG')))
     * (1 + rate('DEF_PIERCE') * 0.25 + rate('EXTRA_HIT') * 0.5);
   // サブ武器は通常攻撃だけに寄与するため、通常攻撃と技能を半々とした汎用評価。
-  const offType = member.equip.offhand && data.weaponTypes.get(gearDef(data, member.equip.offhand).kind);
+  const subWeapon = offhandWeapon(data, member);
+  const offType = subWeapon && data.weaponTypes.get(gearDef(data, subWeapon).kind);
   const offhand = offType
     ? (st.str * (offType.traits?.str_mul ?? 1) + st.offhandAttack)
       * (data.balance.battle.dual_wield_second_hit ?? 0.5) * 0.5 : 0;
@@ -336,7 +360,7 @@ function recommendationScore(data, member, profile) {
     + st.evasion * 30 + st.statusResist * 15
     + (rate('PHYS_CUT') + rate('MAGIC_CUT')) * (profile.tank ? 60 : 30)
     + rate('MP_SAVE') * (profile.magic ? 20 : 10)
-    + otherEffectTotal(member) * OTHER_EFFECT_WEIGHT;
+    + otherEffectTotal(data, member) * OTHER_EFFECT_WEIGHT;
 }
 
 // 上の評価式に入っていない追加効果・エンチャント（弱点ダメージ・状態異常付与・特効など）は、
@@ -344,12 +368,12 @@ function recommendationScore(data, member, profile) {
 const SCORED_EFFECTS = new Set(['STR', 'MAG', 'DEF', 'RES', 'HP', 'MP', 'SPD', 'LUK', 'CRT', 'EVA', 'STATUS_RES',
   'CRIT_DMG', 'DEF_PIERCE', 'EXTRA_HIT', 'HEAL_POWER', 'PHYS_CUT', 'MAGIC_CUT', 'MP_SAVE']);
 const OTHER_EFFECT_WEIGHT = 0.3;
-function otherEffectTotal(member) {
+function otherEffectTotal(data, member) {
   let total = 0;
   for (const gear of Object.values(member.equip ?? {})) {
     if (!gear) continue;
-    for (const [key, value] of Object.entries(gearEffects(gear))) {
-      if (!SCORED_EFFECTS.has(key.split(':')[0]) && Number.isFinite(value)) total += Math.max(0, value);
+    for (const [key, value] of Object.entries(gearEffects(gear, data.equipment.get(gear.id)))) {
+      if (!SCORED_EFFECTS.has(key.split(':')[0]) && Number.isFinite(value)) total += key.startsWith('ELEM_RES:') ? value : Math.max(0, value);
     }
   }
   return total;
@@ -387,8 +411,8 @@ export function equipRecommended(data, game, member) {
     if (next > score + 1e-8) { score = next; best = { ...equip }; }
   };
   const candidates = slot => locks[slot] ? [original[slot]]
-    : [best[slot], null, ...pool.filter(gear => gearDef(data, gear).slot === SLOT_KIND[slot])];
-  // 主副武器とアクセサリーはペア評価。他の枠は改善がなくなるまで反復。
+    : [best[slot], null, ...pool.filter(gear => slotAcceptsGear(slot, gearDef(data, gear)))];
+  // 主武器・サブ装備とアクセサリーはペア評価。他の枠は改善がなくなるまで反復。
   let previous;
   do {
     previous = score;

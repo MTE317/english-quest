@@ -6,7 +6,7 @@ import { el, render } from '../js/dom.js';
 import * as character from '../js/character.js';
 import { equipmentIcon, armorIcon } from '../js/ui/equipment-icons.js';
 import { uiIcon } from '../js/ui/pixel-icons.js';
-import { describeFixedEffects } from '../js/equipment-effects.js';
+import { describeFixedEffects, describeIntrinsicEffects } from '../js/equipment-effects.js';
 import { realGameData } from './helpers.js';
 import { equippedGame } from './combat-fixtures.js';
 
@@ -52,7 +52,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
       section('function equipmentChanges(', '// ---------------- 動作確認用'),
     ].join('\n');
     const context = vm.createContext({
-      ...character, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects,
+      ...character, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
       data, session, view, window, structuredClone,
       pct: value => String(value),
       memberNavigation: index => el('nav', {}, game.party[index].name),
