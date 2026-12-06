@@ -1,12 +1,12 @@
 // 動作確認用：ルーンストーンを選んで10問解く画面
-import { loadCsv, loadJson } from '../data.js?v=skill-growth-2';
-import { buildLexicon } from '../lexicon.js?v=skill-growth-2';
+import { loadJson } from '../data.js?v=skill-growth-2';
+import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler, STAGE_LABEL, dayToString } from '../srs.js?v=skill-growth-2';
 import { LearningStore, now, getDebugDayOffset, setDebugDayOffset } from '../storage.js?v=total-test-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=total-test-1';
 import { makeQuestion, questionSpeech, DIRECTION, DIRECTION_LABEL } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { el, render, stars } from '../dom.js?v=skill-growth-2';
+import { el, render } from '../dom.js?v=skill-growth-2';
 
 // この画面は動作確認用なので、問題数はユーザーの指定（10問）で固定
 const QUESTIONS_PER_TEST = 10;
@@ -58,7 +58,7 @@ function showSelect() {
       el('div', { class: 'muted small' }, `1回で初めて出す単語：${scheduler.newLimitFor(due)}語まで`),
       el('div', { class: 'muted small' }, `今日解いた数：${store.dailyTotal(today).answered}問（正解 ${store.dailyTotal(today).correct}）`),
     ),
-    el('h2', {}, 'ルーンストーンを選ぶ'),
+    el('h2', {}, '教材を選ぶ'),
     el('ul', { class: 'choice-list' },
       lex.stones.map((s) => {
         const c = stoneStats(s.id, today);
@@ -67,7 +67,7 @@ function showSelect() {
             class: selectedStone === s.id ? 'selected' : '',
             onclick: () => { selectedStone = s.id; showSelect(); },
           },
-          el('div', { class: 'choice-title' }, el('span', { class: 'stars' }, stars(s.star)), ' ', s.name),
+          el('div', { class: 'choice-title' }, s.name),
           el('div', { class: 'stats' },
             el('span', {}, `${STAGE_LABEL.new} ${c.new}`),
             el('span', {}, `${STAGE_LABEL.learning} ${c.learning}`),
@@ -83,7 +83,7 @@ function showSelect() {
       dirButton(DIRECTION.JA_EN, DIRECTION_LABEL.ja2en),
     ),
     el('button', { class: 'primary', disabled: !selectedStone, onclick: startTest },
-      selectedStone ? `${QUESTIONS_PER_TEST}問に挑戦` : '石を選んでください'),
+      selectedStone ? `${QUESTIONS_PER_TEST}問に挑戦` : '教材を選んでください'),
     debugPanel(),
   );
 }
@@ -207,19 +207,17 @@ function showResult(results) {
         ),
       )),
     ),
-    el('button', { class: 'primary', onclick: startTest }, 'もう一度（同じ石）'),
-    el('button', { onclick: showSelect }, '石を選び直す'),
+    el('button', { class: 'primary', onclick: startTest }, 'もう一度（同じ教材）'),
+    el('button', { onclick: showSelect }, '教材を選び直す'),
   );
   window.scrollTo(0, 0);
 }
 
 (async () => {
   try {
-    const [srs, stones, lexicon] = await Promise.all([
-      loadJson('srs.json'), loadCsv('rune_stones.csv'), loadCsv('lexicon.csv'),
-    ]);
+    const [srs, catalog] = await Promise.all([loadJson('srs.json'), loadLearningCatalog()]);
     scheduler = new Scheduler(srs.data);
-    lex = buildLexicon(stones.rows, lexicon.rows);
+    lex = catalog.lexicon;
     store = new LearningStore();
     selectedStone = lex.stones[0]?.id ?? null;
     showSelect();

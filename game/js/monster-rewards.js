@@ -15,21 +15,31 @@ function configured(monster) {
     && Number.isSafeInteger(monster.baseAp) && monster.baseAp >= 0;
 }
 
-/** 地域は敵IDと独立。未対応の旧遠征は戦闘全体を従来計算へ戻す。 */
+/** 現行の公開経路では敵ごとに判定。nullの要素だけが旧報酬の対象。 */
 export function fixedBattleRewards(data, enemies, dungeonId) {
-  if ((!data.balance.rewards.fixed_monster_dungeons?.includes(dungeonId) && !data.worldRoutes?.nodes.some(n => n.id === dungeonId)) || !enemies.length) return null;
-  const monsters = enemies.map(e => data.monsters.get(e.monsterId));
+  const routes = data.worldRoutes;
+  const inWorld = routes?.nodes?.some(node => node.id === dungeonId);
+  if ((!data.balance.rewards.fixed_monster_dungeons?.includes(dungeonId) && !inWorld) || !enemies.length) return null;
+  const modern = inWorld && routes.version === 2 && routes.layout === 'map1' && !routes.legacyMap1Encounter;
   const bounties = enemies.map(e => e.bounty && activeRewardProfile(e));
-  if (!monsters.every(configured) && !bounties.some(Boolean)) return null;
-  return monsters.map((monster, i) => bounties[i] ? { exp: bounties[i].exp, ap: bounties[i].ap }
-    : !configured(monster) ? null
-      : { exp: monster.baseExp, ap: monster.baseAp + (enemies[i].eliteId && enemies[i].eliteId !== 'elite' ? 1 : 0) });
+  const payouts = enemies.map((e,i) => {
+    if (bounties[i]) return { exp: bounties[i].exp, ap: bounties[i].ap };
+    const imported = modern && data.publicMonsterFixedRewards?.[e.monsterId];
+    const monster = data.monsters.get(e.monsterId);
+    const base = imported || (configured(monster) ? { exp: monster.baseExp, ap: monster.baseAp } : null);
+    return base ? { exp: base.exp, ap: base.ap + (e.eliteId && e.eliteId !== 'elite' ? 1 : 0) } : null;
+  });
+  // 旧地図では従来の一括フォールバックを残す。
+  if (!payouts.some(Boolean) || (!modern && !bounties.some(Boolean) && !payouts.every(Boolean))) return null;
+  return payouts;
 }
 
 /** 図鑑の値は公開地域での基礎値と明記し、遭遇Lvから再計算しない。 */
 export function publicMonsterReward(data, monster) {
   const profile = monster && snapshotRewardProfile(data, monster.id);
   if (profile?.role === 'bounty') return { exp: profile.exp, ap: profile.ap };
+  const imported = monster && data.publicMonsterFixedRewards?.[monster.id];
+  if (imported) return { exp: imported.exp, ap: imported.ap };
   return configured(monster) ? { exp: monster.baseExp, ap: monster.baseAp } : null;
 }
 

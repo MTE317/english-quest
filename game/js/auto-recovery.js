@@ -15,10 +15,10 @@
 // - 戦闘の外で魔法を唱えても、術者の状態異常の残り回数は減らさない（唱えて異常を消す抜け道を作らない）。
 // - 蘇生・治療の道具は手持ちから安い順に使う。HP・MPの道具は今の道具屋で買える物だけを使い、
 //   効き目の半分以上が無駄になる時は使わない（宝箱などで得た上位品は温存する）。
-import { createBattle, makeEnemy, setPending, resolvePending, finishBattle, actionOptions, targetKind } from './battle.js?v=authored-rewards-1';
+import { createBattle, makeEnemy, setPending, resolvePending, finishBattle, actionOptions, targetKind } from './battle.js?v=comprehensive-audit-1';
 import { maxHp, maxMp } from './character.js?v=enhance-10pct-1';
-import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=authored-rewards-1';
-import { itemShopStock } from './town.js?v=authored-rewards-1';
+import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=comprehensive-audit-1';
+import { itemShopStock } from './town.js?v=comprehensive-audit-1';
 
 export const AUTO_RECOVERY_MAX_STEPS = 200;
 export const PHASES = ['revive', 'cure', 'hp', 'mp'];

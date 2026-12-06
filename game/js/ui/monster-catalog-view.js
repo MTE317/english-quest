@@ -1,4 +1,4 @@
-import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=authored-rewards-1';
+import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=comprehensive-audit-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks } from '../monster-catalog.js?v=guild-points-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';

@@ -1,6 +1,12 @@
 {
   "entryStone": "map_stone_2",
   "entry": "10",
+  "fixedRewardsForImportedMonsters": {
+    "m02_001": { "exp": 32, "ap": 10 },
+    "m03_001": { "exp": 57, "ap": 10 },
+    "m03_002": { "exp": 60, "ap": 10 },
+    "exp_moonlit_lake_2": { "exp": 60, "ap": 10 }
+  },
   "nodes": [
     {
       "key": "10",

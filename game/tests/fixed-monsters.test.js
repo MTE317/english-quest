@@ -6,7 +6,8 @@ import { makeEncounter } from '../js/encounter.js';
 import { installMonsterStats } from '../js/monster-stats.js';
 import { materialsForEnemy, rollGearDrop, rollBattleLoot } from '../js/loot.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
-import { GameSession } from '../js/save.js';
+import { GameSession, SAVE_VERSION } from '../js/save.js';
+import { SAVE_KEY } from '../js/storage.js';
 import { startRun, startNextBattle, afterBattle, resolveLoot, chooseWorldExit } from '../js/dungeon.js';
 import { encounterMonsters } from '../js/monster-knowledge.js';
 
@@ -120,9 +121,32 @@ test('同じ遠征で次のダンジョンへ進んでもエリート上限を�
 test('最初の遭遇がエリートでも図鑑の基礎記録は通常個体。旧戦闘の保存値も上書きしない',()=>{
   const game=fresh(),elite=makeEnemy(data,'slime',{eliteId:'elite'});
   encounterMonsters(game,[elite]);assert.equal(game.catalog.sightings.slime.hp,data.monsters.get('slime').fixedStats.hp);
-  const session=new GameSession({storage:new MemoryStorage()});session.startNew(game);
-  startRun(data,session,{dungeonId:'world_a',stoneId:'00',quizState:{asked:0},seed:4});startNextBattle(data,session);
-  const old=session.run.battle.enemies[0];old.lv=23;old.maxHp=500;old.hp=100;old.name='巨大なスライム';delete old.statsVersion;delete old.baseStats;
-  session.save();const reload=new GameSession({storage:session.store.storage});normalizeGame(data,reload.game,reload.run);
-  assert.deepEqual(reload.run.battle.enemies[0],old);
+  const storage=new MemoryStorage(), setup=new GameSession({storage});setup.startNew(game);
+  startRun(data,setup,{dungeonId:'world_a',stoneId:'00',quizState:{asked:0},seed:4});startNextBattle(data,setup);
+
+  // 旧遠征の進行中は save() で開始時の写しを上書きできない。旧版の保存済み戦闘を直接用意する。
+  const payload=JSON.parse(storage.getItem(SAVE_KEY));
+  payload.version=2;
+  assert.notEqual(payload.run.worldVersion,2);
+  const old={...makeEnemy(data,'slime'),lv:23,maxHp:500,hp:100,name:'巨大なスライム'};
+  delete old.statsVersion;
+  delete old.baseStats;
+  payload.run.battle.enemies[0]=old;
+  const raw=JSON.stringify(payload);
+  storage.setItem(SAVE_KEY,raw);
+  const savedBattle=JSON.parse(raw).run.battle;
+
+  const reload=new GameSession({storage});
+  assert.equal(reload.state.version,SAVE_VERSION);
+  assert.deepEqual(reload.run.battle.enemies[0],savedBattle.enemies[0]);
+  normalizeGame(data,reload.game,reload.run);
+  assert.deepEqual(reload.run.battle,savedBattle);
+  assert.equal(reload.game.catalog.sightings.slime.hp,data.monsters.get('slime').fixedStats.hp);
+
+  reload.run.battle.enemies[0].hp=1;
+  assert.equal(reload.save(),false);
+  assert.equal(storage.getItem(SAVE_KEY),raw);
+  const again=new GameSession({storage});
+  normalizeGame(data,again.game,again.run);
+  assert.deepEqual(again.run.battle,savedBattle);
 });

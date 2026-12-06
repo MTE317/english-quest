@@ -32,7 +32,7 @@ test('不正な片側値・負値・小数を拒否、旧空欄は許容',()=>{
  assert.deepEqual(parseMonsterRewards({id:'old'}),{});
  for(const row of [{base_exp:'2'},{base_exp:'-1',base_ap:'1'},{base_exp:'1',base_ap:'1.2'}])assert.throws(()=>parseMonsterRewards({id:'bad',...row}),/bad/);
 });
-test('ID固定・合算・ボス5倍の重複なし、対象外/不明地域と未対応旧敵は戦闘全体で旧式',()=>{
+test('ID固定・合算・ボス5倍の重複なし、対象外/不明地域と旧地図の混成戦は従来の旧式',()=>{
  const g=fresh();const b=battle(g,[enemy('slime',{lv:10}),enemy('goblin_boss',{lv:10,boss:true})]);
  assert.equal(reward(g,b).xp[0],121);assert.equal(reward(g,b).ap[0],25);
  for(const id of ['sunlit_forest','mossy_cave','goblin_quarry','ruined_fort','misty_marsh'])assert.deepEqual(reward(g,b,id),reward(g,b));
