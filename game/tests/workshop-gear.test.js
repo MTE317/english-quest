@@ -18,7 +18,8 @@ import { readCsv, readJson } from './helpers.js';
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
   [key, name.endsWith('.json') ? readLegacyRulesJson(name) : readCsv(name).rows])));
 const source = readFileSync(new URL('../js/ui/facility-view.js', import.meta.url), 'utf8');
-const workshopSource = source.slice(source.indexOf('export function workshopView'), source.indexOf('export function managementView'))
+const catalogSource = source.slice(source.indexOf('function focusSelectedRecipe'), source.indexOf('function alchemyView'));
+const workshopSource = catalogSource + source.slice(source.indexOf('export function workshopView'), source.indexOf('export function managementView'))
   .replace('export function', 'function');
 const nodes = root => [root, ...(root.children ?? []).flatMap(nodes)];
 const text = root => typeof root === 'object' ? (root.children ?? []).map(text).join('') : String(root);
