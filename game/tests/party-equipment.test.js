@@ -274,3 +274,16 @@ test('盾の装備・能力パネルはセット済みの有効/無効と盾条�
     assert.match(context.shieldSkillStatus(member,true).textContent,/大盾の心得：セット済み・効果無効/);
   }finally{globalThis.document=oldDocument;globalThis.Node=oldNode;}
 });
+
+// 能力画面と装備比較で同じ戦闘能力の名称を使用する。
+test('戦闘能力の表示名は攻撃力・武技力・魔力・回復力に統一する', () => {
+  const files = ['../js/pages/party-page.js', '../js/equipment-picker-model.js'];
+  const labels = { normal: '攻撃力', subNormal: 'サブ攻撃力', weaponBase: '武技力', spell: '魔力', heal: '回復力' };
+  for (const file of files) {
+    const source = readFileSync(new URL(file, import.meta.url), 'utf8');
+    for (const [id, label] of Object.entries(labels)) {
+      assert.match(source, new RegExp("\\['" + id + "',\\s*'" + label + "'\\]"));
+    }
+    assert.doesNotMatch(source, /通常攻撃基礎|サブ通常基礎|武器技基礎|攻撃魔法基礎|回復基礎/);
+  }
+});
