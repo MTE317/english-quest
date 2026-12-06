@@ -11,3 +11,9 @@
 .guild-habitat-selectors { display: grid; gap: .75rem; }
 .guild-habitat-selectors label { display: grid; gap: .25rem; min-width: 0; }
 .guild-habitat-selectors select { width: 100%; min-width: 0; box-sizing: border-box; }
+
+/* ギルドの5窓口は狭い画面で3列＋2列に折り返す。 */
+.quest-ui .guild-view .section-tabs { display: grid; grid-template-columns: 1fr 1.7fr 1fr 1fr 1fr; }
+@media (max-width: 650px) {
+  .quest-ui .guild-view .section-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
