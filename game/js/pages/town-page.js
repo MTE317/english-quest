@@ -43,15 +43,17 @@ const monsterCatalogSelection = {};
 const habitatSelection = {};
 
 const pageParams = new URLSearchParams(window.location.search);
-const requestedFacility = pageParams.get('facility') === 'inn' ? 'guild' : pageParams.get('facility');
-const guildTabs = [['inn', '宿屋'], ['habitat', 'ダンジョンの生息情報'], ['fame', '名声ポイント']];
-let guildTab = pageParams.get('facility') === 'inn' ? 'inn'
-  : guildTabs.some(([id]) => id === pageParams.get('tab')) ? pageParams.get('tab') : 'inn';
+const guildAliases = new Set(['inn', 'catalog', 'achievements']);
+const legacyGuildTab = guildAliases.has(pageParams.get('facility')) ? pageParams.get('facility') : null;
+const requestedFacility = legacyGuildTab ? 'guild' : pageParams.get('facility');
+const guildTabs = [['inn', '宿屋'], ['habitat', 'ダンジョンの生息情報'], ['fame', '名声ポイント'],
+  ['catalog', '図鑑'], ['achievements', '実績・称号']];
+let guildTab = legacyGuildTab ?? (guildTabs.some(([id]) => id === pageParams.get('tab')) ? pageParams.get('tab') : 'inn');
 const rng = () => seededRng({ rng: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0 });
 
 const facilityGroups = [
   { title: '冒険の準備', cards: [
-    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: '宿泊・ダンジョンの生息情報・名声ポイント', show: guild },
+    { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: '宿泊・生息情報・名声・図鑑・実績', show: guild },
     { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
     { id: 'temple', name: '神殿', icon: 'temple', detail: '復活・治療、無料転職・ジョブ解放', show: temple },
   ] },
@@ -65,17 +67,13 @@ const facilityGroups = [
     { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝ち抜き戦とメダル交換' },
     { id: 'manage', name: '銀行・投資', icon: 'bank', detail: '融資・返済、施設の強化',
       show: () => managementView(data, session.game, act) },
-    { id: 'catalog', name: '図鑑', icon: 'catalog', detail: '魔物・装備・収集記録',
-      show: catalog },
-    { id: 'achievements', name: '実績・称号', icon: 'achievements', detail: '達成記録と称号',
-      show: () => el('section', { class: 'panel' }, el('p', { class: 'muted' }, '実績・称号の内容は準備中です。')) },
   ] },
 ];
 const facility = facilityGroups.flatMap(({ cards }) => cards)
   .find((card) => card.id === requestedFacility);
 
 function facilityLink(id) {
-  return id === 'inn' ? 'index.html?facility=guild&tab=inn' : `index.html?facility=${id}`;
+  return guildAliases.has(id) ? `index.html?facility=guild&tab=${id}` : `index.html?facility=${id}`;
 }
 
 /** 進み具合を変えて保存し、結果を出す。失敗したら理由を出す */
@@ -172,13 +170,15 @@ function guild() {
     draw();
     document.getElementById(`guild-tab-${id}`)?.focus({ preventScroll: true });
   };
+  const content = {
+    inn, fame: guildFame, catalog, achievements,
+    habitat: () => guildHabitatView(data, session.game, calendarOf(data, session.game.day).season?.id, habitatSelection,
+      id => act(game => buyGuildHabitat(data, game, id) ? '生息情報を購入しました。' : 'すでに購入済みです。')),
+  }[guildTab];
   return [sectionTabs({ id: 'guild-tab', label: 'ギルドの窓口', tabs: guildTabs, active: guildTab,
     panelId: 'guild-content', onSelect: select }),
     el('section', { id: 'guild-content', class: 'guild-content', role: 'tabpanel', 'aria-labelledby': `guild-tab-${guildTab}` },
-      guildTab === 'inn' ? inn() : guildTab === 'habitat'
-        ? guildHabitatView(data, session.game, calendarOf(data, session.game.day).season?.id, habitatSelection,
-          id => act(game => buyGuildHabitat(data, game, id) ? '生息情報を購入しました。' : 'すでに購入済みです。'))
-        : guildFame())];
+      content())];
 }
 
 function guildFame() {
@@ -331,6 +331,11 @@ function temple() {
   ];
 }
 
+function achievements() {
+  return el('section', { class: 'panel' }, el('h2', {}, '実績・称号'),
+    el('p', { class: 'muted' }, '実績・称号の内容は準備中です。'));
+}
+
 function catalog() {
   const tabs = [
     ['monsters', 'モンスター図鑑', '出会ったモンスターの記録は、ここに表示します。'],
@@ -402,9 +407,9 @@ function refresh() {
       location.replace('party.html?tab=storage');
       return;
     }
-    if (pageParams.get('facility') === 'inn') {
+    if (legacyGuildTab) {
       const url = new URL(location.href);
-      url.searchParams.set('facility', 'guild'); url.searchParams.set('tab', 'inn');
+      url.searchParams.set('facility', 'guild'); url.searchParams.set('tab', legacyGuildTab);
       history.replaceState(null, '', url);
     }
     data = await loadGameData();

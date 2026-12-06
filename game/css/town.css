@@ -112,7 +112,7 @@ body:has(.guild-view) {
   .temple-job-grid { max-height: 20rem; }
 }
 
-/* 施設案内を4列で表示する。宿屋と所持品の統合後は10項目。 */
+/* 施設案内を4列で表示する。宿屋・所持品・図鑑・実績の統合後は8項目。 */
 .quest-ui #facility-list {
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
