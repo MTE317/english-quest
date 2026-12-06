@@ -1,4 +1,4 @@
-import { definitionForInstance } from './individual-equipment.js?v=individual-equipment-1';
+import { definitionForInstance } from './individual-equipment.js?v=recipe-supply-1';
 import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=affix-combat-1';
 import { AFFIX_V2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { DEX_COMBAT, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance } from './combat-rulebook.js?v=dex-foundation-1';

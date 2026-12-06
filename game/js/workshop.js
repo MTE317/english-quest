@@ -1,4 +1,4 @@
-import { definitionForInstance, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=individual-equipment-1';
+import { definitionForInstance, effectiveAlchemyRecipe, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=recipe-supply-1';
 import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
@@ -42,6 +42,7 @@ function typeMaterials(data, game, needs) {
 
 /** 画面のボタン判定。実行処理と同じ素材の選び方を使う。 */
 export function canBrew(data, game, recipe) {
+  recipe = effectiveAlchemyRecipe(data, recipe);
   const item = data.items.get(recipe?.result);
   const qty = Number(recipe?.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0 ||
@@ -139,6 +140,7 @@ export function facilityUpgrade(data, game, id) {
 }
 
 export function brew(data, game, recipe) {
+  recipe = effectiveAlchemyRecipe(data, recipe);
   const item = data.items.get(recipe.result);
   const qty = Number(recipe.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0) throw new Error('調合レシピを使用できません。');

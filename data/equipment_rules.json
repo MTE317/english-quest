@@ -115,5 +115,96 @@
       "cr_map5_drive_spear": 1
     }
   },
-  "activeAffixGeneration": 0
+  "activeAffixGeneration": 0,
+  "recipeMaterialGeneration2": {
+    "_note": "公開MAP1〜5のみ。未配置素材を既存素材へ。単品数・費用・施設Lvは維持、★7は特上の実入手到達が必要。調合は繰返し用なのでボス素材を要求しない。",
+    "craft": {
+      "craft_heavy_head_s7": {
+        "from": "m07_011_rare:1|essence_machine_3:1",
+        "to": "map5_tower_arkon_core:1|essence_soul_3:1"
+      },
+      "craft_heavy_body_s7": {
+        "from": "m07_014_rare:1|essence_machine_3:1",
+        "to": "map5_core_lumegis_core:1|essence_dark_3:1"
+      },
+      "craft_heavy_arm_s7": {
+        "from": "m07_002_rare:1|essence_machine_3:1",
+        "to": "map5_tower_volkrax_rare:1|essence_dark_3:1"
+      },
+      "craft_medium_head_s7": {
+        "from": "m07_005_rare:1|essence_beast_dragon_3:1",
+        "to": "map4_canopy_caeloth_core:1|essence_humanoid_demon_3:1"
+      },
+      "craft_medium_body_s7": {
+        "from": "m07_008_rare:1|essence_beast_dragon_3:1",
+        "to": "map4_den_ryuzan_core:1|essence_humanoid_demon_3:1"
+      },
+      "craft_medium_arm_s7": {
+        "from": "m07_011_rare:1|essence_beast_dragon_3:1",
+        "to": "map5_tower_volkrax_rare:1|essence_light_3:1"
+      },
+      "craft_light_head_s7": {
+        "from": "m07_014_rare:1|essence_spirit_3:1",
+        "to": "map5_core_lumegis_core:1|essence_light_3:1"
+      },
+      "craft_light_body_s7": {
+        "from": "m07_002_rare:1|essence_spirit_3:1",
+        "to": "map5_null_azravel_core:1|essence_soul_3:1"
+      },
+      "craft_light_arm_s7": {
+        "from": "m07_005_rare:1|essence_spirit_3:1",
+        "to": "map4_spring_aster_core:1|essence_light_3:1"
+      },
+      "craft_cloak_4_s6": {
+        "from": "m06_010_rare:1|essence_life_2:1",
+        "to": "map4_obsid_sord_rare:1|essence_life_2:1"
+      },
+      "craft_cloak_5_s6": {
+        "from": "m06_011_rare:1|essence_life_2:1",
+        "to": "map4_canopy_caeloth_core:1|essence_life_2:1"
+      },
+      "craft_cloak_6_s6": {
+        "from": "m06_012_rare:1|essence_life_2:1",
+        "to": "map5_tower_arkon_core:1|essence_life_2:1"
+      },
+      "craft_ring_7_s6": {
+        "from": "m06_007_rare:1|essence_life_2:1",
+        "to": "map4_den_ryuzan_core:1|essence_life_2:1"
+      },
+      "craft_necklace_8_s6": {
+        "from": "m06_008_rare:1|essence_life_2:1",
+        "to": "map5_core_lumegis_core:1|essence_life_2:1"
+      },
+      "craft_charm_9_s6": {
+        "from": "m06_009_rare:1|essence_life_2:1",
+        "to": "map5_tower_volkrax_rare:1|essence_life_2:1"
+      }
+    },
+    "alchemy": {
+      "rc_buff_str_3": {
+        "from": "essence_beast_dragon_3:1|★7以上のまれな素材:2",
+        "to": "essence_humanoid_demon_3:1|★7以上の通常素材:2"
+      },
+      "rc_buff_mag_3": {
+        "from": "essence_spirit_3:1|★7以上のまれな素材:2",
+        "to": "essence_light_3:1|★7以上の通常素材:2"
+      },
+      "rc_buff_def_3": {
+        "from": "essence_machine_3:1|★7以上のまれな素材:2",
+        "to": "essence_dark_3:1|★7以上の通常素材:2"
+      },
+      "rc_buff_res_3": {
+        "from": "essence_soul_3:1|★7以上のまれな素材:2",
+        "to": "essence_soul_3:1|★7以上の通常素材:2"
+      },
+      "rc_buff_spd_3": {
+        "from": "essence_wing_bug_3:1|★7以上のまれな素材:2",
+        "to": "essence_light_3:1|★7以上の通常素材:2"
+      },
+      "rc_buff_crt_3": {
+        "from": "essence_humanoid_demon_3:1|★7以上のまれな素材:2",
+        "to": "essence_humanoid_demon_3:1|★7以上の通常素材:2"
+      }
+    }
+  }
 }

@@ -24,6 +24,31 @@ function overlayEffects(data, base, fixedInput, poolInput, {addedElement, allowA
     ...(Object.keys(uniquePool).length?{uniquePool}:{})};
 }
 
+// Only the materials change. Pin the source clause so a future design edit
+// cannot silently get replaced by an outdated shipping overlay.
+function materialOverrides(data, table, rows, canUse, allowGeneric=false) {
+  const source=new Map(rows.map(row=>[row.id,row]));
+  const count=part=>Number(/:(\d+)$/.exec(part)?.[1]);
+  const validCount=n=>Number.isSafeInteger(n)&&n>0;
+  const materialId=/^([a-z0-9_]+):\d+$/;
+  const generic=/^★[1-9]\d*以上の通常素材:\d+$/;
+  const overrides=new Map();
+  for(const [id,patch] of Object.entries(table??{})){
+    const row=source.get(id);
+    if(!row||!canUse(row)||typeof patch?.to!=='string'||patch.from!==row.materials)
+      throw Error(`制作・調合素材の差分が現行レシピと一致しません：${id}`);
+    const parts=patch.to.split('|'), counts=parts.map(count);
+    const previous=row.materials.split('|').map(count);
+    if(parts.length!==previous.length||counts.some((n,i)=>!validCount(n)||n!==previous[i])||
+       parts.some(part=>{
+         const match=materialId.exec(part);
+         return match?!data.materials.has(match[1]):!(allowGeneric&&generic.test(part));
+       }))throw Error(`制作・調合の差し替え素材が不正：${id}`);
+    overrides.set(id,{...row,materials:patch.to});
+  }
+  return overrides;
+}
+
 export function installIndividualEquipment(data, packed, {fullWorld=false}={}) {
   if(!packed)return;
   if(packed.schema!==1||!data.affixV2)throw Error('個別装備の設定に対応していません。');
@@ -71,7 +96,13 @@ export function installIndividualEquipment(data, packed, {fullWorld=false}={}) {
   if(profiles.size!==packed.tables.length||[...profiles].some(([id,profile])=>!['weapon','armor','other'].includes(profile)||(fullWorld&&!data.dungeons.has(id)))) {
     throw Error('装備ドロップ地域テーブルが不正です。');
   }
-  data.individualEquipment={definitions,additions,archive,recipes,drops,profiles,blocked};
+  const rule=data.equipmentRules?.recipeMaterialGeneration2;
+  const craftMaterials=materialOverrides(data,rule?.craft,data.recipes??[],row=>{
+    const def=definitions.get(row.id);
+    return def?.recipeId===row.id&&Boolean(def.uniquePool)&&!['weapon','shield'].includes(def.slot);
+  });
+  const alchemyMaterials=materialOverrides(data,rule?.alchemy,data.alchemyRecipes??[],row=>data.items.has(row.result),true);
+  data.individualEquipment={definitions,additions,archive,recipes,drops,profiles,blocked,craftMaterials,alchemyMaterials};
   // Old public data and its half-finished expedition remain unchanged at generation 0.
   registerActiveIndividualAdditions(data);
 }
@@ -94,8 +125,12 @@ export function individualRecipe(data,def) {
   if(row)return row.status==='public'?row:null;
   // This work keeps the existing authored non-weapon recipe contracts.
   if(data.individualEquipment.definitions.has(def.id)&&!['weapon','shield'].includes(def.slot)&&def.recipeId)
-    return data.recipes.find(r=>r.id===def.id)??null;
+    return data.individualEquipment.craftMaterials.get(def.id)??data.recipes.find(r=>r.id===def.id)??null;
   return null;
+}
+
+export function effectiveAlchemyRecipe(data, recipe){
+  return usesIndividualEquipment(data)?data.individualEquipment.alchemyMaterials.get(recipe?.id)??recipe:recipe;
 }
 
 export function individualDropProfile(data,dungeonId,generation) {
