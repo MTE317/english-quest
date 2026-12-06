@@ -2,7 +2,7 @@
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler, STAGE_LABEL, dayToString } from '../srs.js?v=skill-growth-2';
-import { LearningStore, now, getDebugDayOffset, setDebugDayOffset } from '../storage.js?v=total-test-1';
+import { LearningStore, now, getDebugDayOffset, setDebugDayOffset } from '../storage.js?v=save-slot-r8-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=total-test-1';
 import { makeQuestion, questionSpeech, DIRECTION, DIRECTION_LABEL } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';

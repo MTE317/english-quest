@@ -42,7 +42,9 @@ export function sourceFingerprint() {
   const files = [...Object.values(GAME_FILES).map(name => `data/${name}`),
     'game/js/battle.js', 'game/js/character.js', 'game/js/growth.js', 'game/js/dungeon.js',
     'game/js/encounter.js', 'game/js/loot.js', 'game/js/workshop.js', 'game/js/game-state.js',
-    'game/js/gamedata.js', 'sim/build-catalog.json', 'sim/party-fixtures.mjs', 'sim/balance.mjs'];
+    'game/js/gamedata.js', 'game/js/combat-rulebook.js', 'game/js/equipment-rulebook.js',
+    'game/js/affix-combat-v2.js', 'game/js/affix-rulebook-v2.js', 'game/js/individual-equipment.js',
+    'game/js/save.js', 'sim/build-catalog.json', 'sim/party-fixtures.mjs', 'sim/balance.mjs'];
   const hash = createHash('sha256');
   for (const file of [...new Set(files)].sort()) hash.update(file + '\0').update(readFileSync(new URL(`../${file}`, import.meta.url)));
   return hash.digest('hex');

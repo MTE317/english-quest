@@ -27,7 +27,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8789';
           localStorage.setItem(key,fixture);sessionStorage.recipeSupply='1';
         }
       },{key,fixture});
-      const saved=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)).game,key);
+      const saved=()=>page.evaluate(k=>JSON.parse(localStorage.getItem('englishQuest.save.v4')??localStorage.getItem(k)).game,key);
       await page.goto(base+'/game/index.html?facility=workshop');
       await page.getByLabel('装備種別').selectOption('armor');
       await page.locator('.workshop-filters select').filter({has:page.locator('option[value="7"]')}).selectOption('7');

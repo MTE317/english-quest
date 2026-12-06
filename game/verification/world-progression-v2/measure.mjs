@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { loadData, rngFor, chooseAction, prepareNextBattle, sourceFingerprint } from '../../../sim/balance.mjs';
-import { readCsv, MemoryStorage } from '../../tests/helpers.js';
+import { readCsv, readJson, MemoryStorage } from '../../tests/helpers.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { GameSession } from '../../js/save.js';
 import { buyItem, itemShopStock, stayInn, revive, reviveCost, sellGear } from '../../js/town.js';
@@ -13,6 +13,7 @@ import { applyTrainingAnswer } from '../../js/training.js';
 import { awardCompositionSet, availableStoneStages } from '../../js/workshop-materials.js';
 import { equipSkill, learnSkill, upgradeSkill, learnBlock, equipBlock, upgradeSkillBlock } from '../../js/growth.js';
 import { maxHp, maxMp, computeStats, canEquip, gearDef, makeGear, equipFromStorage } from '../../js/character.js';
+import { installCombatRulebook } from '../../js/combat-rulebook.js';
 import { worldNode, worldEntries, exitChoices, currentSeasonId } from '../../js/world-journey.js';
 import { afterBattle, startRun, startNextBattle, chooseWorldBounty, surveyWorldExit, chooseWorldExit, returnToTown, flushPendingLoot, useItemOutsideBattle } from '../../js/dungeon.js';
 import { nextTurn, prepareQuizAction, setPending, resolvePending } from '../../js/battle.js';
@@ -20,6 +21,21 @@ import { nextTurn, prepareQuizAction, setPending, resolvePending } from '../../j
 const env=process.env;
 const maxMap=Number(env.EQ_MAPS??5), layout='map'+maxMap;
 const data=loadData({worldLayout:layout}), graph=data.worldRoutes;
+const ruleset=env.EQ_RULESET??'public';
+assert.ok(['public','integrated'].includes(ruleset), 'EQ_RULESET: public or integrated');
+if(ruleset==='integrated'){
+ assert.equal(maxMap,5,'Integrated rules require the complete MAP1–5 data.');
+ data.equipmentRules.activeHandsGeneration=1;
+ data.equipmentRules.activeAffixGeneration=2;
+ installCombatRulebook(data,{...readJson('combat_rules.json'),activeGeneration:1});
+}
+const partyPreset=env.EQ_PARTY??'default';
+const partyJobs={
+ martial:['warrior','knight','monk','thief','hunter','white_mage'],
+ arcane:['knight','white_mage','black_mage','black_mage','bard','hunter'],
+};
+assert.ok(partyPreset==='default'||Object.hasOwn(partyJobs,partyPreset),'EQ_PARTY: default, martial, arcane');
+
 const nodes=graph.nodes.filter(n=>!n.pending);
 for(let i=1;i<=maxMap;i++) assert.equal(nodes.filter(n=>(n.region??1)===i).length,9,`MAP${i} is not complete`);
 const mode=env.EQ_MODE??'legal';
@@ -71,7 +87,9 @@ function state(g) {
   materials:{...g.storage.materials}, storedGear:g.storage.gear.length, stones:[...g.worldJourney.stones], visited:[...g.worldJourney.visited]};
 }
 const initial=(season)=>{
- const g=createNewGame(data,defaultPartySpecs(data));
+ const specs=defaultPartySpecs(data).map((entry,i)=>partyPreset==='default'?entry:{...entry,job:partyJobs[partyPreset][i]});
+ const g=createNewGame(data,specs);
+ if(ruleset==='integrated')assert.deepEqual([g.equipmentRulesGeneration,g.affixRulesGeneration,g.combatRulesGeneration,g.individualWeaponRules],[1,2,1,true]);
  g.day+=data.seasons.indexOf(season)*(data.balance.calendar?.days_per_month??30);
  assert.equal(g.party.length,6);
  assert.ok(g.party.every(m=>['weapon','head','body','arm'].every(s=>m.equip[s])), 'Stage 1 starter equipment required');
@@ -366,6 +384,9 @@ function rates(list){
      .filter(([id])=>/^enhancement_stone_[1-5]$/.test(id)).map(([,n])=>n)))},
  };
 }
+// Freeze provenance before the sampling loop, not after a long run has finished.
+const runSourceFingerprint=sourceFingerprint();
+const runMeasurementFingerprint=createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex');
 const runs=[],standards=[];
 for(const accuracy of accuracies) for(const season of seasons) for(let n=0;n<samples;n++) {
  const seed=217903+data.seasons.indexOf(season)*99109+n*7919;
@@ -409,9 +430,9 @@ const legalTotals=runs.map(r=>{
    apPerMemberPerMinute:((combat?.apPerMember??0)+sum(training.map(t=>t.ap))/6)/minutes,
    carriedMaterialsPerMinute:sum(Object.values(r.final.materials))/minutes}:null};
 });
-const out={sourceFingerprint:sourceFingerprint(),measurementFingerprint:createHash('sha256').update(readFileSync(new URL(import.meta.url))).digest('hex'),mode,layout,seasons:seasons.map(x=>x.id),accuracies,samples,tries,trainingCount,
+const out={ruleset,partyPreset,sourceFingerprint:runSourceFingerprint,measurementFingerprint:runMeasurementFingerprint,mode,layout,seasons:seasons.map(x=>x.id),accuracies,samples,tries,trainingCount,
  timing,equipShields,optionalBountyPolicy:env.EQ_BOUNTIES==='1'?'challenge':'skip',
  standardKit:{level:standardLevel,star:standardStar,ap:standardAp,rarity:'common',enhancement:0},
  aggregate,legalTotals,legal:runs,standard:standards};
 if(process.argv[2])writeFileSync(process.argv[2],JSON.stringify(out,null,2)+'\n');
-else console.log(JSON.stringify({sourceFingerprint:out.sourceFingerprint,layout,mode,aggregate,legalTotals},null,2));
+else console.log(JSON.stringify({sourceFingerprint:out.sourceFingerprint,layout,mode,ruleset,partyPreset,aggregate,legalTotals},null,2));

@@ -1,6 +1,6 @@
 // 予期しない例外や保存の失敗を、画面が止まったように見せずに知らせる。
 // 戦闘は自動保存から再開できるので、再読み込みの手段を必ず出す。
-import { STORAGE_ERROR_EVENT } from '../storage.js?v=total-test-1';
+import { STORAGE_ERROR_EVENT } from '../storage.js?v=save-slot-r8-1';
 
 let banner = null;
 let installed = false;

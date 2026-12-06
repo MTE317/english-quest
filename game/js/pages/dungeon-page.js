@@ -3,9 +3,9 @@ import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=skill-growth-2';
 import { Scheduler } from '../srs.js?v=skill-growth-2';
-import { LearningStore, now, loadSettings } from '../storage.js?v=total-test-1';
+import { LearningStore, now, loadSettings } from '../storage.js?v=save-slot-r8-1';
 import { QuestionPicker } from '../picker.js?v=total-test-1';
-import { GameSession } from '../save.js?v=individual-weapon-rules-1';
+import { GameSession } from '../save.js?v=save-snapshot-r8-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,

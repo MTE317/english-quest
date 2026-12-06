@@ -28,7 +28,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8789';
           localStorage.setItem('englishQuest.learning.v2','{"r7":"same"}');
         }
       },{key,original});
-      const saved=()=>page.evaluate(k=>JSON.parse(localStorage.getItem(k)).game,key);
+      const saved=()=>page.evaluate(k=>JSON.parse(localStorage.getItem('englishQuest.save.v4')??localStorage.getItem(k)).game,key);
       await page.goto(base+'/game/index.html?facility=workshop');
       await page.getByRole('button',{name:/^小鬼狩りの剣/}).click();
       assert.equal(await page.getByLabel('制作方法').count(),generation?0:1);
