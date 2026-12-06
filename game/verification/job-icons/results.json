@@ -1,0 +1,308 @@
+{
+  "jobChangeIcons": 50,
+  "unlockIcons": 36,
+  "mobileWidth": 390,
+  "pageErrors": [],
+  "assets": [
+    {
+      "id": "warrior",
+      "transparent": 1073,
+      "solid": 1046,
+      "border": 0
+    },
+    {
+      "id": "knight",
+      "transparent": 915,
+      "solid": 1189,
+      "border": 0
+    },
+    {
+      "id": "monk",
+      "transparent": 839,
+      "solid": 1261,
+      "border": 0
+    },
+    {
+      "id": "thief",
+      "transparent": 734,
+      "solid": 1356,
+      "border": 0
+    },
+    {
+      "id": "hunter",
+      "transparent": 856,
+      "solid": 1235,
+      "border": 0
+    },
+    {
+      "id": "black_mage",
+      "transparent": 938,
+      "solid": 1191,
+      "border": 0
+    },
+    {
+      "id": "white_mage",
+      "transparent": 758,
+      "solid": 1340,
+      "border": 0
+    },
+    {
+      "id": "bard",
+      "transparent": 837,
+      "solid": 1272,
+      "border": 0
+    },
+    {
+      "id": "paladin",
+      "transparent": 1079,
+      "solid": 1076,
+      "border": 0
+    },
+    {
+      "id": "dark_knight",
+      "transparent": 784,
+      "solid": 1329,
+      "border": 0
+    },
+    {
+      "id": "berserker",
+      "transparent": 1131,
+      "solid": 1062,
+      "border": 0
+    },
+    {
+      "id": "samurai",
+      "transparent": 1078,
+      "solid": 1066,
+      "border": 0
+    },
+    {
+      "id": "gladiator",
+      "transparent": 1022,
+      "solid": 1118,
+      "border": 0
+    },
+    {
+      "id": "warrior_monk",
+      "transparent": 899,
+      "solid": 1233,
+      "border": 0
+    },
+    {
+      "id": "ascetic",
+      "transparent": 1075,
+      "solid": 1133,
+      "border": 0
+    },
+    {
+      "id": "executioner",
+      "transparent": 1101,
+      "solid": 1127,
+      "border": 0
+    },
+    {
+      "id": "ninja",
+      "transparent": 1062,
+      "solid": 1120,
+      "border": 0
+    },
+    {
+      "id": "assassin",
+      "transparent": 1006,
+      "solid": 1194,
+      "border": 0
+    },
+    {
+      "id": "bounty_hunter",
+      "transparent": 793,
+      "solid": 1395,
+      "border": 0
+    },
+    {
+      "id": "dragoon",
+      "transparent": 869,
+      "solid": 1287,
+      "border": 0
+    },
+    {
+      "id": "gunner",
+      "transparent": 1070,
+      "solid": 1118,
+      "border": 0
+    },
+    {
+      "id": "pirate",
+      "transparent": 1001,
+      "solid": 1214,
+      "border": 0
+    },
+    {
+      "id": "spellblade",
+      "transparent": 949,
+      "solid": 1226,
+      "border": 0
+    },
+    {
+      "id": "elementalist",
+      "transparent": 872,
+      "solid": 1296,
+      "border": 0
+    },
+    {
+      "id": "witch",
+      "transparent": 984,
+      "solid": 1247,
+      "border": 0
+    },
+    {
+      "id": "hexer",
+      "transparent": 962,
+      "solid": 1265,
+      "border": 0
+    },
+    {
+      "id": "necromancer",
+      "transparent": 1096,
+      "solid": 1116,
+      "border": 0
+    },
+    {
+      "id": "onmyoji",
+      "transparent": 1053,
+      "solid": 1122,
+      "border": 0
+    },
+    {
+      "id": "shrine_maiden",
+      "transparent": 845,
+      "solid": 1324,
+      "border": 0
+    },
+    {
+      "id": "summoner",
+      "transparent": 952,
+      "solid": 1226,
+      "border": 0
+    },
+    {
+      "id": "druid",
+      "transparent": 780,
+      "solid": 1405,
+      "border": 0
+    },
+    {
+      "id": "astrologer",
+      "transparent": 865,
+      "solid": 1351,
+      "border": 0
+    },
+    {
+      "id": "beastmaster",
+      "transparent": 891,
+      "solid": 1251,
+      "border": 0
+    },
+    {
+      "id": "puppeteer",
+      "transparent": 828,
+      "solid": 1334,
+      "border": 0
+    },
+    {
+      "id": "dancer",
+      "transparent": 1085,
+      "solid": 1124,
+      "border": 0
+    },
+    {
+      "id": "strategist",
+      "transparent": 885,
+      "solid": 1298,
+      "border": 0
+    },
+    {
+      "id": "jester",
+      "transparent": 990,
+      "solid": 1181,
+      "border": 0
+    },
+    {
+      "id": "gambler",
+      "transparent": 1001,
+      "solid": 1166,
+      "border": 0
+    },
+    {
+      "id": "apothecary",
+      "transparent": 930,
+      "solid": 1272,
+      "border": 0
+    },
+    {
+      "id": "alchemist",
+      "transparent": 944,
+      "solid": 1245,
+      "border": 0
+    },
+    {
+      "id": "machinist",
+      "transparent": 1002,
+      "solid": 1205,
+      "border": 0
+    },
+    {
+      "id": "merchant",
+      "transparent": 922,
+      "solid": 1314,
+      "border": 0
+    },
+    {
+      "id": "cook",
+      "transparent": 1032,
+      "solid": 1184,
+      "border": 0
+    },
+    {
+      "id": "archaeologist",
+      "transparent": 956,
+      "solid": 1264,
+      "border": 0
+    },
+    {
+      "id": "hero",
+      "transparent": 1075,
+      "solid": 1099,
+      "border": 0
+    },
+    {
+      "id": "demon_lord",
+      "transparent": 996,
+      "solid": 1188,
+      "border": 0
+    },
+    {
+      "id": "sword_saint",
+      "transparent": 951,
+      "solid": 1193,
+      "border": 0
+    },
+    {
+      "id": "sage",
+      "transparent": 841,
+      "solid": 1326,
+      "border": 0
+    },
+    {
+      "id": "saint",
+      "transparent": 924,
+      "solid": 1178,
+      "border": 0
+    },
+    {
+      "id": "overlord",
+      "transparent": 1087,
+      "solid": 1104,
+      "border": 0
+    }
+  ]
+}

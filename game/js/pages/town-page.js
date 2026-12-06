@@ -13,7 +13,7 @@ import { availableJobs, changeJob } from '../growth.js?v=playtest-bag-equip-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
 import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=individual-weapon-rules-1';
 import { itemShopView } from '../ui/town-shops.js?v=individual-weapon-rules-1';
-import { weaponIcon } from '../ui/weapon-icons.js?v=skill-growth-2';
+import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=comprehensive-audit-1';
@@ -247,12 +247,6 @@ function inn() {
 function items() {
   const g = session.game;
   return [itemShopView(data, g, itemShopSelection, act)];
-}
-
-function templeJobIcon(job) {
-  const kinds = { elementalist: 'staff', gunner: 'gun', dancer: 'whip',
-    spellblade: 'sword', hexer: 'tome', apothecary: 'dagger' };
-  return weaponIcon(job.startWeapon || kinds[job.id] || 'tome');
 }
 
 function temple() {

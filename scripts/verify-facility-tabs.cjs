@@ -93,6 +93,13 @@ fs.mkdirSync(out, { recursive: true });
       await page.getByRole('button', { name: /ふつうの部屋/ }).waitFor();
       assert.match(page.url(), /facility=guild&tab=inn/);
 
+      await page.goto(base + '/game/index.html?facility=temple');
+      await page.getByRole('button', { name: 'ジョブチェンジ', exact: true }).click();
+      await page.waitForFunction(() => {
+        const icons = [...document.querySelectorAll('.job-icon')];
+        return icons.length > 0 && icons.every(icon => icon.complete && icon.naturalWidth === 48);
+      });
+      await noOverflow();
       await page.goto(base + '/game/party.html');
       await page.getByRole('tab', { name: '所持品', exact: true }).click();
       await page.locator('[data-storage-tab="gear"]').click();
@@ -123,7 +130,7 @@ fs.mkdirSync(out, { recursive: true });
       await noOverflow();
       assert.deepEqual(errors, []);
       results.push({ width, guildTabs: 'pass', stayInn: 'pass', habitatDropdowns: 'pass', habitatPurchase: 'pass',
-        partyStorage: 'pass', preservedFiltersAndPage: 'pass', legacyLinks: 'pass', errors });
+        partyStorage: 'pass', preservedFiltersAndPage: 'pass', legacyLinks: 'pass', templeJobIcons: 'pass', errors });
       await context.close();
     }
     fs.writeFileSync(path.join(out, 'results.json'), JSON.stringify(results, null, 2));
