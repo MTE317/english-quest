@@ -6,7 +6,7 @@ import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=compre
 import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=bulk-sell-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=seasonal-materials-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
-import { goldText, shopView } from './shop-view.js?v=bulk-sell-1';
+import { goldText, shopView } from './shop-view.js?v=rarity-card-1';
 import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 
@@ -121,9 +121,10 @@ function sellingCatalog(data, game, act, state) {
     function entry(def, gear, id, price, star) {
       const kind = data.weaponTypes.get(def.kind)?.name ?? data.armorWeights.get(def.armorWeight)?.name
         ?? data.shieldTypes?.get(def.kind)?.name ?? SLOT_LABEL[def.slot] ?? '装飾品';
-      const rarity = data.rarityTable.find((r) => r.id === gear.rarity)?.name ?? gear.rarity;
+      const rarityId = def.unique || gear.crafted ? 'unique' : gear.rarity ?? 'common';
+      const rarity = rarityId === 'unique' ? 'ユニーク' : data.rarityTable.find((r) => r.id === rarityId)?.name ?? rarityId;
       return {
-        id, price, rarity: gear.rarity, name: gearName(def, gear), owned: owned.get(def.id) ?? 0,
+        id, price, rarity: rarityId, rarityName: rarity, name: gearName(def, gear), owned: owned.get(def.id) ?? 0,
         icon: () => equipmentIcon(def) ?? gearIcons[def.slot],
         category: def.slot === 'weapon' || def.slot === 'accessory' ? def.slot : 'armor',
         description: [stars(star), kind, rarity].filter(Boolean).join(' ／ '),

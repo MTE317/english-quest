@@ -63,10 +63,10 @@ export function storageView(data, game, state) {
       buttons.clear(); selectedId=undefined;
       const selected = p.entries.find(e=>e.id===state.selected[mode]) ?? p.entries[0];
       render(grid,p.entries.map(entry=>{
-        const button=el('button',{type:'button',class:'shop-slot','data-rarity':entry.rarity??'common',
+        const button=el('button',{type:'button',class:'shop-slot','data-rarity':entry.rarity, title:entry.gear?(rarityNames.get(entry.rarity)??entry.rarity):null,
           'aria-pressed':'false','aria-label':entry.name+'、'+entry.description+'、所持'+entry.owned+'個',
           onclick:()=>select(entry)},icon(entry),el('span',{class:'shop-slot-name'},entry.name),
-          el('span',{class:'shop-slot-count'},entry.gear ? '★'+entry.rank+' ／ '+(rarityNames.get(entry.rarity)??entry.rarity)
+          el('span',{class:entry.gear?'shop-slot-count rarity-star':'shop-slot-count'},entry.gear ? '★'+entry.rank
             : mode==='materials'?'★'+entry.rank:''),
           entry.gear?null:el('span',{class:'shop-slot-count'},'×'+entry.owned));
         buttons.set(entry.id,button);return button;
