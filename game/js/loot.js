@@ -8,7 +8,7 @@ import { makeGear, offhandWeapon } from './character.js?v=individual-weapon-rule
 import { rollSet } from './enchantment-roll.js?v=crafted-redesign-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { splitList } from './csv.js?v=skill-growth-2';
-import { GEAR_SLOT_PROFILES, gearDropCount, isStrongGearEnemy, gearDropPool, gearDropProfile, pickGearDefinition, pickWeighted, STRONG_RARITY_WEIGHTS } from './gear-drop-rules.js?v=mass-drops-1';
+import { GEAR_SLOT_PROFILES, gearDropCount, isStrongGearEnemy, gearDropPool, gearDropProfile, pickGearDefinition, pickWeighted, STRONG_RARITY_WEIGHTS } from './gear-drop-rules.js?v=compact-drops-2';
 
 export const LOOT_FORMULAS = Object.freeze({
   gold_per_enemy: 'run_income * income_mul * gold_share / reward_budget', // 実際の遠征経路へ一周の基準収入を分配

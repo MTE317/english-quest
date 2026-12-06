@@ -10,15 +10,15 @@ const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const normal = (d = data) => makeEnemy(d, 'slime');
 const count = (d, game, enemies, rng) => rollBattleLoot(d, game, 'world_a', 1, enemies, rng).gear.length;
 
-test('通常ドロップは敵1体ごとに2〜3個。2体戦では組合せを過不足なく再現する', () => {
+test('通常ドロップは敵1体ごとに0〜1個。2体戦の分布を再現する', () => {
   const rng = seededRng(11), game = fresh();
-  const seen = new Map([[4, 0], [5, 0], [6, 0]]);
+  const seen = new Map([[0, 0], [1, 0], [2, 0]]);
   for (let i = 0; i < 1600; i++) {
     const n = count(data, game, [normal(), normal()], rng);
     assert.ok(seen.has(n), n);
     seen.set(n, seen.get(n) + 1);
   }
-  for (const [n, expected] of [[4, .25], [5, .5], [6, .25]]) {
+  for (const [n, expected] of [[0, 1/36], [1, 10/36], [2, 25/36]]) {
     assert.ok(Math.abs(seen.get(n) / 1600 - expected) < .055, JSON.stringify([...seen]));
   }
 });
@@ -29,8 +29,8 @@ test('旧地図でも将来の抽選に旧確率列を使わず、通常敵ご�
   const enemies = [normal(d), normal(d)];
   for (const [gearPerBattle, gearRate] of [[null, 0], [null, 1], [10, 0]]) {
     Object.assign(dt, { gearPerBattle, gearRate });
-    assert.equal(count(d, fresh(), enemies, () => 0), 4);
-    assert.equal(count(d, fresh(), enemies, () => .999999), 6);
+    assert.equal(count(d, fresh(), enemies, () => 0), 0);
+    assert.equal(count(d, fresh(), enemies, () => .999999), 2);
   }
 });
 
@@ -39,7 +39,7 @@ test('通常敵の御供と各種強敵を区別し、固有装備を汎用品�
   const boss = makeEnemy(data, bossId, { boss: true });
   const fixedUnique = [...data.equipment.values()].find(x => x.unique && x.source === bossId);
   assert.ok(fixedUnique && fixedUnique.dropRate > 0 && fixedUnique.dropRate < 1);
-  for (const [roll, normalCount, strongCount] of [[0, 2, 5], [.999999, 3, 8]]) {
+  for (const [roll, normalCount, strongCount] of [[0, 0, 1], [.999999, 1, 3]]) {
     for (const strong of [boss, { ...normal(), bounty: true }, { ...normal(), eliteId: 'elite' },
       { ...normal(), rewardProfile: { role: 'midboss' } }]) {
       const { gear } = rollBattleLoot(data, fresh(), id, 1, [normal(), strong, normal()], () => roll);

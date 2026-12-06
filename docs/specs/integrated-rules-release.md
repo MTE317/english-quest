@@ -9,7 +9,7 @@
 | 領域 | 新しい規則 | 正本・確認 |
 | --- | --- | --- |
 | 能力値・戦闘 | DEXを追加。能力値の成長、武器の依存率、両手補正と武器種の基礎属性・速度を適用。旧来の武器種一律の特殊効果は置かず、個別装備・技能で発動する。盾はサブ枠のままで、盾の追加通常攻撃は発生しない。 | [戦闘設定](../../data/combat_rules.json) · [DEX動作](../../game/verification/dex-r4/README.md) · [技能調整](../../game/verification/skills-r5/README.md) |
-| 装備・入手 | 武器・盾749定義、うち旧ID620件保持／追加129件。通常敵と強敵から通常装備は従来の個数で落ちる。固有枠は対応する強敵ごとに1回判定し最大1個。現行の初期装備・売却・既存報酬を消さない。 | [武器・盾定義](../../data/individual_equipment_v2.json) · [検証](../../game/verification/individual-r7/README.md) |
+| 装備・入手 | 武器・盾749定義、うち旧ID620件保持／追加129件。通常装備は通常敵0～1個／強敵1～3個（[個数の現行仕様](equipment-crafting.md)）。固有枠は対応する強敵ごとに1回判定し最大1個。現行の初期装備・売却・既存報酬を消さない。 | [武器・盾定義](../../data/individual_equipment_v2.json) · [検証](../../game/verification/individual-r7/README.md) |
 | 固定性能と付与 | 固定相性・追加属性と、固有候補・共通付与は別管理。個体の抽選済み生値や由来を保存し、全再付与するまでは旧個体の値を強制変更しない。設定にあっても実装していない効果は候補に入れない。 | [付与台帳](../../game/verification/affixes-r6/README.md) · [上限と戦闘](../../game/verification/affix-combat-r6/README.md) |
 | 制作・調合・経済 | この世代では武器・盾を専用制作の候補として表示。店売り装備購入は廃止済み。MAP1〜5の対象253件に素材の入手元がある。数・費用・施設Lvは維持。装備を使う場合と施設投資を除いた資金余力は区別し、この切り替えではG・報酬を一律変更していない。 | [素材対応表](../../game/verification/individual-r7/material-coverage.json) · [進行比較](../../game/verification/world-progression-v2/README.md) |
 | 進行と学習 | MAP1〜5の45地点、敵ごとのEXP/APと学習の独立記録は維持。章の番号順や任意高難度地点・闘技場を必須にしない。50職の成長定義はあるが、伝説6職の通常解放を新設しない。 | [現行MAP1〜5](equipment-and-world-progression-20261206.md) |

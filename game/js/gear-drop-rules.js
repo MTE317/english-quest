@@ -2,7 +2,11 @@ import { usesIndividualEquipment } from './individual-equipment.js?v=individual-
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 // 通常装備の個数・品質と部位抽選を独立して管理する。
-export const GEAR_DROP_COUNTS = Object.freeze({ normal: [2, 3], strong: [5, 8] });
+// 旧個数の1/3を端数に応じて確率丸めした分布。平均は通常5/6個、強敵13/6個。
+export const GEAR_DROP_COUNT_WEIGHTS = Object.freeze({
+  normal: Object.freeze([1, 5]),       // 0・1個
+  strong: Object.freeze([0, 1, 8, 3]), // 0・1・2・3個
+});
 export const STRONG_RARITY_WEIGHTS = Object.freeze({ common: 10, uncommon: 20, rare: 35,
   epic: 23, legendary: 9, artifact: 2.5, origin: 0.5 });
 export const GEAR_SLOT_PROFILES = Object.freeze({
@@ -64,8 +68,13 @@ export const gearDropProfile = dungeonId => GEAR_SLOT_PROFILES[DUNGEON_GEAR_PROF
 export const isStrongGearEnemy = enemy => Boolean(enemy.boss || enemy.bounty || enemy.eliteId
   || ['boss','midboss','bounty'].includes(enemy.rewardProfile?.role));
 export function gearDropCount(enemy, rng) {
-  const [min, max] = GEAR_DROP_COUNTS[isStrongGearEnemy(enemy) ? 'strong' : 'normal'];
-  return min + Math.min(max - min, Math.floor(rng() * (max - min + 1)));
+  const weights = GEAR_DROP_COUNT_WEIGHTS[isStrongGearEnemy(enemy) ? 'strong' : 'normal'];
+  let roll = rng() * weights.reduce((sum, weight) => sum + weight, 0);
+  for (let count = 0; count < weights.length; count++) {
+    roll -= weights[count];
+    if (roll < 0) return count;
+  }
+  return weights.length - 1;
 }
 export function pickWeighted(rows, rng, weight) {
   const available = rows.filter(row => weight(row) > 0);
