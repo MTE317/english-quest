@@ -3,7 +3,7 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
 import { GameSession } from '../save.js?v=study-journal-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
-import { currentRank, seededRng } from '../dungeon.js?v=individual-weapon-rules-1';
+import { currentRank, seededRng } from '../dungeon.js?v=dungeon-flow-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, stayInn, revive, reviveCost,
   feeTier,

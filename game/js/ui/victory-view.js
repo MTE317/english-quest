@@ -1,9 +1,12 @@
 import { maxHp, maxMp } from '../character.js?v=individual-weapon-rules-1';
 import { expeditionScene } from './scenery.js?v=map2-battle-backgrounds-1';
-import { el } from '../dom.js?v=skill-growth-2';
+import { el, render } from '../dom.js?v=skill-growth-2';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=skill-growth-2';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
+
+import { describeEffect, describeFixedEffects } from '../equipment-effects.js?v=total-test-1';
+import { equipmentDetails } from './town-shops.js?v=individual-weapon-rules-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
@@ -35,7 +38,6 @@ function memberCard(data, member, growth) {
 }
 
 const QUALITY_ORDER = ['unique','origin','artifact','legendary','epic','rare','uncommon','common'];
-const LOW_QUALITY = new Set(['common','uncommon','rare']);
 export function lootGearGroups(gear = []) {
   const groups = new Map();
   for (const item of gear) {
@@ -44,7 +46,7 @@ export function lootGearGroups(gear = []) {
     groups.get(rarity).push(item);
   }
   return QUALITY_ORDER.filter(rarity => groups.has(rarity)).map(rarity => ({
-    rarity, items: groups.get(rarity), collapsed: LOW_QUALITY.has(rarity),
+    rarity, items: groups.get(rarity),
   }));
 }
 function rarityName(data, rarity) {
@@ -57,41 +59,50 @@ function iconGrid(entries, label) {
       el('span', { class: 'result-item-name' }, entry.name),
       el('span', { class: 'result-item-count' }, entry.countLabel ?? ('×' + entry.count)))));
 }
-export function createLootIcons(data, loot, gearName) {
+export function createLootIcons(data, loot, gearName, game) {
   const gear = loot.gear ?? [], materials = loot.materials ?? [];
   if (!gear.length && !materials.length) return el('p', { class: 'victory-empty' }, 'なし');
-  const makeGearGrid = (items, rarity) => iconGrid(items.map(item => ({
-    name: gearName(item), count: 1, rarity,
-    countLabel: '★' + (data.equipment.get(item.id)?.star ?? '?'),
-    icon: () => equipmentIcon(data.equipment.get(item.id)) ?? uiIcon('gear'),
-  })), rarityName(data, rarity) + '装備');
-  const groups = lootGearGroups(gear);
+  const detail = el('section', { class: 'victory-loot-detail', 'aria-label': '獲得装備の性能', 'aria-live': 'polite' },
+    el('p', { class: 'muted small' }, '装備のアイコンを選ぶと性能を表示します。'));
+  const buttons = [];
+  const gearTiles = lootGearGroups(gear).flatMap(({ rarity, items }) => items.map(item => {
+    const def = data.equipment.get(item.id);
+    const name = gearName(item);
+    const button = el('button', { type: 'button', class: 'result-icon-tile', 'data-rarity': rarity,
+      'aria-label': `${name}の性能`, 'aria-pressed': 'false', onclick: () => {
+        for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+        const fixed = describeFixedEffects(data, def);
+        render(detail, el('h4', {}, name),
+          el('p', {}, `${rarityName(data, rarity)} ／ ★${def.star}${item.enh ? ` ／ 強化 +${item.enh}` : ''}`),
+          fixed ? el('p', {}, `専用効果：${fixed}`) : null,
+          Object.entries(item.affixes ?? {}).map(([key, value]) => el('p', { class: 'small' },
+            `${item.affixOrigins?.[key] === 'unique' ? '固有' : '共通'}：${describeEffect(data, key, value)}`)),
+          game ? equipmentDetails(data, game, def, item) : null);
+        // 最初に装備可能な仲間の実能力値を表示。他の仲間との比較は必要時に開く。
+        const firstComparison = detail.querySelector('details');
+        if (firstComparison) firstComparison.open = true;
+      } },
+      el('span', { class: 'result-item-icon', 'aria-hidden': 'true' }, equipmentIcon(def) ?? uiIcon('gear')),
+      el('span', { class: 'result-item-name' }, name),
+      el('span', { class: 'result-item-count' }, '★' + (def?.star ?? '?')));
+    buttons.push(button);
+    return el('li', {}, button);
+  }));
   return el('div', { class: 'victory-loot-groups' },
-    gear.length ? el('p', { class: 'victory-loot-total' }, '装備 ' + gear.length + '個') : null,
-    groups.map(({ rarity, items, collapsed }) => {
-      const label = rarityName(data, rarity) + ' ' + items.length + '個';
-      if (!collapsed) return el('section', { class: 'victory-loot-group', 'data-rarity': rarity },
-        el('h4', {}, label), makeGearGrid(items, rarity));
-      // 大量の低レア品は最初からDOMを生成せず、開いた時だけ一覧を描画する。
-      const content = el('div');
-      const details = el('details', { class: 'victory-loot-group', 'data-rarity': rarity,
-        ontoggle: e => {
-          if (e.target.open && !content.firstChild) content.append(makeGearGrid(items, rarity));
-        } }, el('summary', {}, label), content);
-      return details;
-    }),
-    materials.length ? el('section', { class: 'victory-loot-group' },
-      el('h4', {}, '素材・道具 ' + materials.reduce((sum,row) => sum + row.count, 0) + '個'),
-      iconGrid(materials.map(({ id, count }) => ({
+    gear.length ? el('p', { class: 'victory-loot-total' }, `装備 ${gear.length}個（レアリティが高い順）`) : null,
+    el('div', { class: 'victory-loot-box' },
+      gear.length ? el('ul', { class: 'result-icon-grid', 'aria-label': '獲得装備一覧' }, gearTiles) : null,
+      materials.length ? iconGrid(materials.map(({ id, count }) => ({
         name: data.materials.get(id)?.name ?? id, count, icon: () => uiIcon('storage'),
-      })), '獲得素材一覧')) : null);
+      })), '獲得素材一覧') : null),
+    gear.length ? detail : null);
 }
 
 /**
- * 勝利画面。次の行動（次の戦闘へ・道具を使う・おまかせ回復）は報酬とパーティーの成長の間に置き、
+ * 勝利画面。次の行動（次の戦闘へ・道具を使う・おまかせ回復）は報酬より上に置き、
  * 探索の知らせや地図など補足は最後に置く。
  */
-export function createVictoryView({ data, dungeon, party, result, backpack, totalGold, gearName, actions, primaryActions = [], extras = [] }) {
+export function createVictoryView({ data, game, dungeon, party, result, backpack, totalGold, gearName, actions, primaryActions = [], extras = [] }) {
   const { loot, growth, floor, battleNumber, battleCount } = result;
 
 
@@ -100,13 +111,13 @@ export function createVictoryView({ data, dungeon, party, result, backpack, tota
       el('p', {}, `${dungeon.name} ・ ${floor} / ${dungeon.floors}階 ・ ${battleNumber} / ${battleCount}戦目`),
       el('h2', { tabindex: '-1' }, '勝利！')),
     primaryActions.length ? el('div', { class: 'victory-primary-actions' }, primaryActions) : null,
+    el('div', { class: 'victory-actions' }, actions),
     el('section', { class: 'victory-rewards', 'aria-labelledby': 'victory-rewards-title' },
       el('div', { class: 'victory-rewards-head' },
         el('h3', { id: 'victory-rewards-title' }, '戦闘報酬'),
         el('div', { class: 'victory-gold' }, el('span', {}, 'ゴールド'), el('strong', {}, `+${loot.gold}`))),
       el('div', { class: 'victory-drops-title' }, 'ドロップ品'),
-      createLootIcons(data, loot, gearName)),
-    el('div', { class: 'victory-actions' }, actions),
+      createLootIcons(data, loot, gearName, game)),
     el('section', { 'aria-labelledby': 'victory-party-title' },
       el('h3', { id: 'victory-party-title' }, 'パーティーの成長'),
       el('ul', { class: 'victory-party' }, party.map((member, index) =>
