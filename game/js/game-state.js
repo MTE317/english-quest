@@ -1,4 +1,4 @@
-import { registerActiveIndividualAdditions } from './individual-equipment.js?v=individual-equipment-1';
+import { registerActiveIndividualAdditions } from './individual-equipment.js?v=recipe-supply-1';
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { DEX_COMBAT } from './combat-rulebook.js?v=dex-foundation-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';

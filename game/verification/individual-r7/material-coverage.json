@@ -1,5 +1,5 @@
 {
-  "scope": "MAP1–5 monster reward sources only; any season, no time/route/sustainability guarantee",
+  "scope": "MAP1–5 runtime monster loot at a zero random roll; any season, no time/route/sustainability guarantee",
   "monsters": 202,
   "materials": 243,
   "authoredWeaponsAndShields": {
@@ -8,284 +8,1481 @@
   },
   "otherPublicCrafts": {
     "total": 68,
-    "missing": [
+    "missing": []
+  },
+  "publicAlchemy": {
+    "total": 62,
+    "missing": []
+  },
+  "beforeOverlay": {
+    "otherPublicCrafts": {
+      "total": 68,
+      "missing": [
+        {
+          "id": "craft_heavy_head_s7",
+          "missing": [
+            {
+              "id": "m07_011_rare",
+              "text": "聖なる鹿の神気の結晶",
+              "count": 1
+            },
+            {
+              "id": "essence_machine_3",
+              "text": "機巧の特上エッセンス",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_heavy_body_s7",
+          "missing": [
+            {
+              "id": "m07_014_rare",
+              "text": "まだらの目玉の怪の異形の目",
+              "count": 1
+            },
+            {
+              "id": "essence_machine_3",
+              "text": "機巧の特上エッセンス",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_heavy_arm_s7",
+          "missing": [
+            {
+              "id": "m07_002_rare",
+              "text": "大クラゲの真珠",
+              "count": 1
+            },
+            {
+              "id": "essence_machine_3",
+              "text": "機巧の特上エッセンス",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_medium_head_s7",
+          "missing": [
+            {
+              "id": "m07_005_rare",
+              "text": "黒い目玉の怪の異形の目",
+              "count": 1
+            },
+            {
+              "id": "essence_beast_dragon_3",
+              "text": "獣竜の特上エッセンス",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_medium_body_s7",
+          "missing": [
+            {
+              "id": "m07_008_rare",
+              "text": "岩の巨人の魔力核",
+              "count": 1
+            },
+            {
+              "id": "essence_beast_dragon_3",
+              "text": "獣竜の特上エッセンス",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_medium_arm_s7",
+          "missing": [
+            {
+              "id": "m07_011_rare",
+              "text": "聖なる鹿の神気の結晶",
+              "count": 1
+            },
+            {
+              "id": "essence_beast_dragon_3",
+              "text": "獣竜の特上エッセンス",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_light_head_s7",
+          "missing": [
+            {
+              "id": "m07_014_rare",
+              "text": "まだらの目玉の怪の異形の目",
+              "count": 1
+            },
+            {
+              "id": "essence_spirit_3",
+              "text": "精霊の特上エッセンス",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_light_body_s7",
+          "missing": [
+            {
+              "id": "m07_002_rare",
+              "text": "大クラゲの真珠",
+              "count": 1
+            },
+            {
+              "id": "essence_spirit_3",
+              "text": "精霊の特上エッセンス",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_light_arm_s7",
+          "missing": [
+            {
+              "id": "m07_005_rare",
+              "text": "黒い目玉の怪の異形の目",
+              "count": 1
+            },
+            {
+              "id": "essence_spirit_3",
+              "text": "精霊の特上エッセンス",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_cloak_4_s6",
+          "missing": [
+            {
+              "id": "m06_010_rare",
+              "text": "風の胞子茸の種",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_cloak_5_s6",
+          "missing": [
+            {
+              "id": "m06_011_rare",
+              "text": "青い腐れ人の呪われた骨",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_cloak_6_s6",
+          "missing": [
+            {
+              "id": "m06_012_rare",
+              "text": "大マンドラの種",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_ring_7_s6",
+          "missing": [
+            {
+              "id": "m06_007_rare",
+              "text": "樹人の種",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_necklace_8_s6",
+          "missing": [
+            {
+              "id": "m06_008_rare",
+              "text": "黒い雷鷹の風切り羽",
+              "count": 1
+            }
+          ]
+        },
+        {
+          "id": "craft_charm_9_s6",
+          "missing": [
+            {
+              "id": "m06_009_rare",
+              "text": "黒い精霊の精霊石",
+              "count": 1
+            }
+          ]
+        }
+      ]
+    },
+    "publicAlchemy": {
+      "total": 62,
+      "missing": [
+        {
+          "id": "rc_buff_str_3",
+          "missing": [
+            {
+              "id": "essence_beast_dragon_3",
+              "text": "獣竜の特上エッセンス",
+              "count": 1
+            },
+            {
+              "id": null,
+              "text": "★7以上のまれな素材",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "id": "rc_buff_mag_3",
+          "missing": [
+            {
+              "id": "essence_spirit_3",
+              "text": "精霊の特上エッセンス",
+              "count": 1
+            },
+            {
+              "id": null,
+              "text": "★7以上のまれな素材",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "id": "rc_buff_def_3",
+          "missing": [
+            {
+              "id": "essence_machine_3",
+              "text": "機巧の特上エッセンス",
+              "count": 1
+            },
+            {
+              "id": null,
+              "text": "★7以上のまれな素材",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "id": "rc_buff_res_3",
+          "missing": [
+            {
+              "id": null,
+              "text": "★7以上のまれな素材",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "id": "rc_buff_spd_3",
+          "missing": [
+            {
+              "id": "essence_wing_bug_3",
+              "text": "翼虫の特上エッセンス",
+              "count": 1
+            },
+            {
+              "id": null,
+              "text": "★7以上のまれな素材",
+              "count": 2
+            }
+          ]
+        },
+        {
+          "id": "rc_buff_crt_3",
+          "missing": [
+            {
+              "id": null,
+              "text": "★7以上のまれな素材",
+              "count": 2
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "updatedSources": {
+    "craft": [
       {
         "id": "craft_heavy_head_s7",
-        "missing": [
+        "materials": [
           {
-            "id": "m07_011_rare",
-            "text": "聖なる鹿の神気の結晶",
-            "count": 1
+            "id": "map5_tower_arkon_core",
+            "count": 1,
+            "text": "駆動核",
+            "sources": [
+              {
+                "mat": "map5_tower_arkon_core",
+                "dungeon": "map5_central_elevator",
+                "season": "all",
+                "monster": "map5_tower_arkon",
+                "via": null
+              }
+            ]
           },
           {
-            "id": "essence_machine_3",
-            "text": "機巧の特上エッセンス",
-            "count": 1
+            "id": "essence_soul_3",
+            "count": 1,
+            "text": "霊魂の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_soul_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_lyssa",
+                "via": "map5_null_lyssa_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_heavy_body_s7",
-        "missing": [
+        "materials": [
           {
-            "id": "m07_014_rare",
-            "text": "まだらの目玉の怪の異形の目",
-            "count": 1
+            "id": "map5_core_lumegis_core",
+            "count": 1,
+            "text": "中枢の記録板",
+            "sources": [
+              {
+                "mat": "map5_core_lumegis_core",
+                "dungeon": "map5_ancient_city_heart",
+                "season": "all",
+                "monster": "map5_core_lumegis",
+                "via": null
+              }
+            ]
           },
           {
-            "id": "essence_machine_3",
-            "text": "機巧の特上エッセンス",
-            "count": 1
+            "id": "essence_dark_3",
+            "count": 1,
+            "text": "闇の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_dark_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_rheza",
+                "via": "map5_null_rheza_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_heavy_arm_s7",
-        "missing": [
+        "materials": [
           {
-            "id": "m07_002_rare",
-            "text": "大クラゲの真珠",
-            "count": 1
+            "id": "map5_tower_volkrax_rare",
+            "count": 1,
+            "text": "中枢雷の蓄片",
+            "sources": [
+              {
+                "mat": "map5_tower_volkrax_rare",
+                "dungeon": "map5_central_elevator",
+                "season": "all",
+                "monster": "map5_tower_volkrax",
+                "via": null
+              }
+            ]
           },
           {
-            "id": "essence_machine_3",
-            "text": "機巧の特上エッセンス",
-            "count": 1
+            "id": "essence_dark_3",
+            "count": 1,
+            "text": "闇の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_dark_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_rheza",
+                "via": "map5_null_rheza_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_medium_head_s7",
-        "missing": [
+        "materials": [
           {
-            "id": "m07_005_rare",
-            "text": "黒い目玉の怪の異形の目",
-            "count": 1
+            "id": "map4_canopy_caeloth_core",
+            "count": 1,
+            "text": "天蓋の羽核",
+            "sources": [
+              {
+                "mat": "map4_canopy_caeloth_core",
+                "dungeon": "map4_firmament_altar",
+                "season": "all",
+                "monster": "map4_canopy_caeloth",
+                "via": null
+              }
+            ]
           },
           {
-            "id": "essence_beast_dragon_3",
-            "text": "獣竜の特上エッセンス",
-            "count": 1
+            "id": "essence_humanoid_demon_3",
+            "count": 1,
+            "text": "人魔の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_humanoid_demon_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_eyris",
+                "via": "map5_null_eyris_mat"
+              },
+              {
+                "mat": "essence_humanoid_demon_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map4_future_berio",
+                "via": "map4_future_berio_mat"
+              },
+              {
+                "mat": "essence_humanoid_demon_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_bounty_nullox",
+                "via": "map5_null_eyris_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_medium_body_s7",
-        "missing": [
+        "materials": [
           {
-            "id": "m07_008_rare",
-            "text": "岩の巨人の魔力核",
-            "count": 1
+            "id": "map4_den_ryuzan_core",
+            "count": 1,
+            "text": "原初の竜鱗",
+            "sources": [
+              {
+                "mat": "map4_den_ryuzan_core",
+                "dungeon": "map4_primeval_dragon_den",
+                "season": "all",
+                "monster": "map4_den_ryuzan",
+                "via": null
+              }
+            ]
           },
           {
-            "id": "essence_beast_dragon_3",
-            "text": "獣竜の特上エッセンス",
-            "count": 1
+            "id": "essence_humanoid_demon_3",
+            "count": 1,
+            "text": "人魔の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_humanoid_demon_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_eyris",
+                "via": "map5_null_eyris_mat"
+              },
+              {
+                "mat": "essence_humanoid_demon_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map4_future_berio",
+                "via": "map4_future_berio_mat"
+              },
+              {
+                "mat": "essence_humanoid_demon_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_bounty_nullox",
+                "via": "map5_null_eyris_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_medium_arm_s7",
-        "missing": [
+        "materials": [
           {
-            "id": "m07_011_rare",
-            "text": "聖なる鹿の神気の結晶",
-            "count": 1
+            "id": "map5_tower_volkrax_rare",
+            "count": 1,
+            "text": "中枢雷の蓄片",
+            "sources": [
+              {
+                "mat": "map5_tower_volkrax_rare",
+                "dungeon": "map5_central_elevator",
+                "season": "all",
+                "monster": "map5_tower_volkrax",
+                "via": null
+              }
+            ]
           },
           {
-            "id": "essence_beast_dragon_3",
-            "text": "獣竜の特上エッセンス",
-            "count": 1
+            "id": "essence_light_3",
+            "count": 1,
+            "text": "光の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_light_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_zenrak",
+                "via": "map5_null_zenrak_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_light_head_s7",
-        "missing": [
+        "materials": [
           {
-            "id": "m07_014_rare",
-            "text": "まだらの目玉の怪の異形の目",
-            "count": 1
+            "id": "map5_core_lumegis_core",
+            "count": 1,
+            "text": "中枢の記録板",
+            "sources": [
+              {
+                "mat": "map5_core_lumegis_core",
+                "dungeon": "map5_ancient_city_heart",
+                "season": "all",
+                "monster": "map5_core_lumegis",
+                "via": null
+              }
+            ]
           },
           {
-            "id": "essence_spirit_3",
-            "text": "精霊の特上エッセンス",
-            "count": 1
+            "id": "essence_light_3",
+            "count": 1,
+            "text": "光の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_light_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_zenrak",
+                "via": "map5_null_zenrak_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_light_body_s7",
-        "missing": [
+        "materials": [
           {
-            "id": "m07_002_rare",
-            "text": "大クラゲの真珠",
-            "count": 1
+            "id": "map5_null_azravel_core",
+            "count": 1,
+            "text": "零号の封印片",
+            "sources": [
+              {
+                "mat": "map5_null_azravel_core",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_azravel",
+                "via": null
+              }
+            ]
           },
           {
-            "id": "essence_spirit_3",
-            "text": "精霊の特上エッセンス",
-            "count": 1
+            "id": "essence_soul_3",
+            "count": 1,
+            "text": "霊魂の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_soul_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_lyssa",
+                "via": "map5_null_lyssa_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_light_arm_s7",
-        "missing": [
+        "materials": [
           {
-            "id": "m07_005_rare",
-            "text": "黒い目玉の怪の異形の目",
-            "count": 1
+            "id": "map4_spring_aster_core",
+            "count": 1,
+            "text": "星泉のしずく",
+            "sources": [
+              {
+                "mat": "map4_spring_aster_core",
+                "dungeon": "map4_starfall_spring",
+                "season": "all",
+                "monster": "map4_spring_aster",
+                "via": null
+              }
+            ]
           },
           {
-            "id": "essence_spirit_3",
-            "text": "精霊の特上エッセンス",
-            "count": 1
+            "id": "essence_light_3",
+            "count": 1,
+            "text": "光の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_light_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_zenrak",
+                "via": "map5_null_zenrak_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_cloak_4_s6",
-        "missing": [
+        "materials": [
           {
-            "id": "m06_010_rare",
-            "text": "風の胞子茸の種",
-            "count": 1
+            "id": "map4_obsid_sord_rare",
+            "count": 1,
+            "text": "黒晶の鍛片",
+            "sources": [
+              {
+                "mat": "map4_obsid_sord_rare",
+                "dungeon": "map4_obsidian_crags",
+                "season": "all",
+                "monster": "map4_obsid_sord",
+                "via": null
+              }
+            ]
+          },
+          {
+            "id": "essence_life_2",
+            "count": 1,
+            "text": "生命の上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map2_sealed_reservoir",
+                "season": "all",
+                "monster": "map2_reservoir_varnaga",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map2_sealed_reservoir",
+                "season": "all",
+                "monster": "map2_bounty_naglas",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map3_ocean_palace",
+                "season": "all",
+                "monster": "map2_reservoir_varnaga",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map3_abyssal_trench",
+                "season": "all",
+                "monster": "map3_trench_moray",
+                "via": "map3_trench_moray_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map4_starfall_spring",
+                "season": "all",
+                "monster": "map4_spring_lumi",
+                "via": "map4_spring_lumi_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map5_abandoned_foundry",
+                "season": "all",
+                "monster": "map5_foundry_riol",
+                "via": "map5_foundry_riol_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_cloak_5_s6",
-        "missing": [
+        "materials": [
           {
-            "id": "m06_011_rare",
-            "text": "青い腐れ人の呪われた骨",
-            "count": 1
+            "id": "map4_canopy_caeloth_core",
+            "count": 1,
+            "text": "天蓋の羽核",
+            "sources": [
+              {
+                "mat": "map4_canopy_caeloth_core",
+                "dungeon": "map4_firmament_altar",
+                "season": "all",
+                "monster": "map4_canopy_caeloth",
+                "via": null
+              }
+            ]
+          },
+          {
+            "id": "essence_life_2",
+            "count": 1,
+            "text": "生命の上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map2_sealed_reservoir",
+                "season": "all",
+                "monster": "map2_reservoir_varnaga",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map2_sealed_reservoir",
+                "season": "all",
+                "monster": "map2_bounty_naglas",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map3_ocean_palace",
+                "season": "all",
+                "monster": "map2_reservoir_varnaga",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map3_abyssal_trench",
+                "season": "all",
+                "monster": "map3_trench_moray",
+                "via": "map3_trench_moray_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map4_starfall_spring",
+                "season": "all",
+                "monster": "map4_spring_lumi",
+                "via": "map4_spring_lumi_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map5_abandoned_foundry",
+                "season": "all",
+                "monster": "map5_foundry_riol",
+                "via": "map5_foundry_riol_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_cloak_6_s6",
-        "missing": [
+        "materials": [
           {
-            "id": "m06_012_rare",
-            "text": "大マンドラの種",
-            "count": 1
+            "id": "map5_tower_arkon_core",
+            "count": 1,
+            "text": "駆動核",
+            "sources": [
+              {
+                "mat": "map5_tower_arkon_core",
+                "dungeon": "map5_central_elevator",
+                "season": "all",
+                "monster": "map5_tower_arkon",
+                "via": null
+              }
+            ]
+          },
+          {
+            "id": "essence_life_2",
+            "count": 1,
+            "text": "生命の上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map2_sealed_reservoir",
+                "season": "all",
+                "monster": "map2_reservoir_varnaga",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map2_sealed_reservoir",
+                "season": "all",
+                "monster": "map2_bounty_naglas",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map3_ocean_palace",
+                "season": "all",
+                "monster": "map2_reservoir_varnaga",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map3_abyssal_trench",
+                "season": "all",
+                "monster": "map3_trench_moray",
+                "via": "map3_trench_moray_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map4_starfall_spring",
+                "season": "all",
+                "monster": "map4_spring_lumi",
+                "via": "map4_spring_lumi_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map5_abandoned_foundry",
+                "season": "all",
+                "monster": "map5_foundry_riol",
+                "via": "map5_foundry_riol_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_ring_7_s6",
-        "missing": [
+        "materials": [
           {
-            "id": "m06_007_rare",
-            "text": "樹人の種",
-            "count": 1
+            "id": "map4_den_ryuzan_core",
+            "count": 1,
+            "text": "原初の竜鱗",
+            "sources": [
+              {
+                "mat": "map4_den_ryuzan_core",
+                "dungeon": "map4_primeval_dragon_den",
+                "season": "all",
+                "monster": "map4_den_ryuzan",
+                "via": null
+              }
+            ]
+          },
+          {
+            "id": "essence_life_2",
+            "count": 1,
+            "text": "生命の上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map2_sealed_reservoir",
+                "season": "all",
+                "monster": "map2_reservoir_varnaga",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map2_sealed_reservoir",
+                "season": "all",
+                "monster": "map2_bounty_naglas",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map3_ocean_palace",
+                "season": "all",
+                "monster": "map2_reservoir_varnaga",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map3_abyssal_trench",
+                "season": "all",
+                "monster": "map3_trench_moray",
+                "via": "map3_trench_moray_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map4_starfall_spring",
+                "season": "all",
+                "monster": "map4_spring_lumi",
+                "via": "map4_spring_lumi_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map5_abandoned_foundry",
+                "season": "all",
+                "monster": "map5_foundry_riol",
+                "via": "map5_foundry_riol_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_necklace_8_s6",
-        "missing": [
+        "materials": [
           {
-            "id": "m06_008_rare",
-            "text": "黒い雷鷹の風切り羽",
-            "count": 1
+            "id": "map5_core_lumegis_core",
+            "count": 1,
+            "text": "中枢の記録板",
+            "sources": [
+              {
+                "mat": "map5_core_lumegis_core",
+                "dungeon": "map5_ancient_city_heart",
+                "season": "all",
+                "monster": "map5_core_lumegis",
+                "via": null
+              }
+            ]
+          },
+          {
+            "id": "essence_life_2",
+            "count": 1,
+            "text": "生命の上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map2_sealed_reservoir",
+                "season": "all",
+                "monster": "map2_reservoir_varnaga",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map2_sealed_reservoir",
+                "season": "all",
+                "monster": "map2_bounty_naglas",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map3_ocean_palace",
+                "season": "all",
+                "monster": "map2_reservoir_varnaga",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map3_abyssal_trench",
+                "season": "all",
+                "monster": "map3_trench_moray",
+                "via": "map3_trench_moray_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map4_starfall_spring",
+                "season": "all",
+                "monster": "map4_spring_lumi",
+                "via": "map4_spring_lumi_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map5_abandoned_foundry",
+                "season": "all",
+                "monster": "map5_foundry_riol",
+                "via": "map5_foundry_riol_mat"
+              }
+            ]
           }
         ]
       },
       {
         "id": "craft_charm_9_s6",
-        "missing": [
+        "materials": [
           {
-            "id": "m06_009_rare",
-            "text": "黒い精霊の精霊石",
-            "count": 1
+            "id": "map5_tower_volkrax_rare",
+            "count": 1,
+            "text": "中枢雷の蓄片",
+            "sources": [
+              {
+                "mat": "map5_tower_volkrax_rare",
+                "dungeon": "map5_central_elevator",
+                "season": "all",
+                "monster": "map5_tower_volkrax",
+                "via": null
+              }
+            ]
+          },
+          {
+            "id": "essence_life_2",
+            "count": 1,
+            "text": "生命の上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map2_sealed_reservoir",
+                "season": "all",
+                "monster": "map2_reservoir_varnaga",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map2_sealed_reservoir",
+                "season": "all",
+                "monster": "map2_bounty_naglas",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map3_ocean_palace",
+                "season": "all",
+                "monster": "map2_reservoir_varnaga",
+                "via": "map2_reservoir_varnaga_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map3_abyssal_trench",
+                "season": "all",
+                "monster": "map3_trench_moray",
+                "via": "map3_trench_moray_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map4_starfall_spring",
+                "season": "all",
+                "monster": "map4_spring_lumi",
+                "via": "map4_spring_lumi_mat"
+              },
+              {
+                "mat": "essence_life_2",
+                "dungeon": "map5_abandoned_foundry",
+                "season": "all",
+                "monster": "map5_foundry_riol",
+                "via": "map5_foundry_riol_mat"
+              }
+            ]
           }
         ]
       }
-    ]
-  },
-  "publicAlchemy": {
-    "total": 62,
-    "missing": [
+    ],
+    "alchemy": [
       {
         "id": "rc_buff_str_3",
-        "missing": [
+        "materials": [
           {
-            "id": "essence_beast_dragon_3",
-            "text": "獣竜の特上エッセンス",
-            "count": 1
+            "id": "essence_humanoid_demon_3",
+            "count": 1,
+            "text": "人魔の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_humanoid_demon_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_eyris",
+                "via": "map5_null_eyris_mat"
+              },
+              {
+                "mat": "essence_humanoid_demon_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map4_future_berio",
+                "via": "map4_future_berio_mat"
+              },
+              {
+                "mat": "essence_humanoid_demon_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_bounty_nullox",
+                "via": "map5_null_eyris_mat"
+              }
+            ]
           },
           {
-            "id": null,
-            "text": "★7以上のまれな素材",
-            "count": 2
+            "text": "★7以上の通常素材",
+            "minRank": 7,
+            "kind": "common",
+            "types": null,
+            "count": 2,
+            "sources": [
+              {
+                "mat": "map5_null_rheza_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_rheza",
+                "via": null
+              },
+              {
+                "mat": "map5_null_eyris_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_eyris",
+                "via": null
+              },
+              {
+                "mat": "map5_null_eyris_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_bounty_nullox",
+                "via": null
+              },
+              {
+                "mat": "map4_future_berio_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map4_future_berio",
+                "via": null
+              },
+              {
+                "mat": "map5_null_lyssa_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_lyssa",
+                "via": null
+              },
+              {
+                "mat": "map5_null_zenrak_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_zenrak",
+                "via": null
+              }
+            ]
           }
         ]
       },
       {
         "id": "rc_buff_mag_3",
-        "missing": [
+        "materials": [
           {
-            "id": "essence_spirit_3",
-            "text": "精霊の特上エッセンス",
-            "count": 1
+            "id": "essence_light_3",
+            "count": 1,
+            "text": "光の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_light_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_zenrak",
+                "via": "map5_null_zenrak_mat"
+              }
+            ]
           },
           {
-            "id": null,
-            "text": "★7以上のまれな素材",
-            "count": 2
+            "text": "★7以上の通常素材",
+            "minRank": 7,
+            "kind": "common",
+            "types": null,
+            "count": 2,
+            "sources": [
+              {
+                "mat": "map5_null_rheza_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_rheza",
+                "via": null
+              },
+              {
+                "mat": "map5_null_eyris_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_eyris",
+                "via": null
+              },
+              {
+                "mat": "map5_null_eyris_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_bounty_nullox",
+                "via": null
+              },
+              {
+                "mat": "map4_future_berio_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map4_future_berio",
+                "via": null
+              },
+              {
+                "mat": "map5_null_lyssa_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_lyssa",
+                "via": null
+              },
+              {
+                "mat": "map5_null_zenrak_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_zenrak",
+                "via": null
+              }
+            ]
           }
         ]
       },
       {
         "id": "rc_buff_def_3",
-        "missing": [
+        "materials": [
           {
-            "id": "essence_machine_3",
-            "text": "機巧の特上エッセンス",
-            "count": 1
+            "id": "essence_dark_3",
+            "count": 1,
+            "text": "闇の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_dark_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_rheza",
+                "via": "map5_null_rheza_mat"
+              }
+            ]
           },
           {
-            "id": null,
-            "text": "★7以上のまれな素材",
-            "count": 2
+            "text": "★7以上の通常素材",
+            "minRank": 7,
+            "kind": "common",
+            "types": null,
+            "count": 2,
+            "sources": [
+              {
+                "mat": "map5_null_rheza_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_rheza",
+                "via": null
+              },
+              {
+                "mat": "map5_null_eyris_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_eyris",
+                "via": null
+              },
+              {
+                "mat": "map5_null_eyris_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_bounty_nullox",
+                "via": null
+              },
+              {
+                "mat": "map4_future_berio_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map4_future_berio",
+                "via": null
+              },
+              {
+                "mat": "map5_null_lyssa_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_lyssa",
+                "via": null
+              },
+              {
+                "mat": "map5_null_zenrak_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_zenrak",
+                "via": null
+              }
+            ]
           }
         ]
       },
       {
         "id": "rc_buff_res_3",
-        "missing": [
+        "materials": [
           {
-            "id": null,
-            "text": "★7以上のまれな素材",
-            "count": 2
+            "id": "essence_soul_3",
+            "count": 1,
+            "text": "霊魂の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_soul_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_lyssa",
+                "via": "map5_null_lyssa_mat"
+              }
+            ]
+          },
+          {
+            "text": "★7以上の通常素材",
+            "minRank": 7,
+            "kind": "common",
+            "types": null,
+            "count": 2,
+            "sources": [
+              {
+                "mat": "map5_null_rheza_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_rheza",
+                "via": null
+              },
+              {
+                "mat": "map5_null_eyris_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_eyris",
+                "via": null
+              },
+              {
+                "mat": "map5_null_eyris_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_bounty_nullox",
+                "via": null
+              },
+              {
+                "mat": "map4_future_berio_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map4_future_berio",
+                "via": null
+              },
+              {
+                "mat": "map5_null_lyssa_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_lyssa",
+                "via": null
+              },
+              {
+                "mat": "map5_null_zenrak_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_zenrak",
+                "via": null
+              }
+            ]
           }
         ]
       },
       {
         "id": "rc_buff_spd_3",
-        "missing": [
+        "materials": [
           {
-            "id": "essence_wing_bug_3",
-            "text": "翼虫の特上エッセンス",
-            "count": 1
+            "id": "essence_light_3",
+            "count": 1,
+            "text": "光の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_light_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_zenrak",
+                "via": "map5_null_zenrak_mat"
+              }
+            ]
           },
           {
-            "id": null,
-            "text": "★7以上のまれな素材",
-            "count": 2
+            "text": "★7以上の通常素材",
+            "minRank": 7,
+            "kind": "common",
+            "types": null,
+            "count": 2,
+            "sources": [
+              {
+                "mat": "map5_null_rheza_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_rheza",
+                "via": null
+              },
+              {
+                "mat": "map5_null_eyris_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_eyris",
+                "via": null
+              },
+              {
+                "mat": "map5_null_eyris_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_bounty_nullox",
+                "via": null
+              },
+              {
+                "mat": "map4_future_berio_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map4_future_berio",
+                "via": null
+              },
+              {
+                "mat": "map5_null_lyssa_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_lyssa",
+                "via": null
+              },
+              {
+                "mat": "map5_null_zenrak_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_zenrak",
+                "via": null
+              }
+            ]
           }
         ]
       },
       {
         "id": "rc_buff_crt_3",
-        "missing": [
+        "materials": [
           {
-            "id": null,
-            "text": "★7以上のまれな素材",
-            "count": 2
+            "id": "essence_humanoid_demon_3",
+            "count": 1,
+            "text": "人魔の特上エッセンス",
+            "sources": [
+              {
+                "mat": "essence_humanoid_demon_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_eyris",
+                "via": "map5_null_eyris_mat"
+              },
+              {
+                "mat": "essence_humanoid_demon_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map4_future_berio",
+                "via": "map4_future_berio_mat"
+              },
+              {
+                "mat": "essence_humanoid_demon_3",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_bounty_nullox",
+                "via": "map5_null_eyris_mat"
+              }
+            ]
+          },
+          {
+            "text": "★7以上の通常素材",
+            "minRank": 7,
+            "kind": "common",
+            "types": null,
+            "count": 2,
+            "sources": [
+              {
+                "mat": "map5_null_rheza_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_rheza",
+                "via": null
+              },
+              {
+                "mat": "map5_null_eyris_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_eyris",
+                "via": null
+              },
+              {
+                "mat": "map5_null_eyris_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_bounty_nullox",
+                "via": null
+              },
+              {
+                "mat": "map4_future_berio_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map4_future_berio",
+                "via": null
+              },
+              {
+                "mat": "map5_null_lyssa_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_lyssa",
+                "via": null
+              },
+              {
+                "mat": "map5_null_zenrak_mat",
+                "dungeon": "map5_sector_zero",
+                "season": "all",
+                "monster": "map5_null_zenrak",
+                "via": null
+              }
+            ]
           }
         ]
       }

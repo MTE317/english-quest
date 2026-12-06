@@ -1,4 +1,4 @@
-import { definitionForInstance } from './individual-equipment.js?v=individual-equipment-1';
+import { definitionForInstance } from './individual-equipment.js?v=recipe-supply-1';
 import { AFFIX_V2, derivedAffixV2Value } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { DEX_COMBAT, LEGACY_STATS, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=dex-foundation-1';
 import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-1';

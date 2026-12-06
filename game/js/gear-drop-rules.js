@@ -1,4 +1,4 @@
-import { usesIndividualEquipment } from './individual-equipment.js?v=individual-equipment-1';
+import { usesIndividualEquipment } from './individual-equipment.js?v=recipe-supply-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 // 通常装備の個数・品質と部位抽選を独立して管理する。

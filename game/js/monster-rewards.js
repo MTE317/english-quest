@@ -1,4 +1,4 @@
-import { usesIndividualEquipment } from './individual-equipment.js?v=individual-equipment-1';
+import { usesIndividualEquipment } from './individual-equipment.js?v=recipe-supply-1';
 /** 空欄は旧報酬を使う。片方だけ・不正値はマスターの入力ミス。 */
 export function parseMonsterRewards(row) {
   const exp = String(row.base_exp ?? '').trim();

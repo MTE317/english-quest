@@ -1,4 +1,4 @@
-import { definitionForInstance, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=individual-equipment-1';
+import { definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=recipe-supply-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=affix-registry-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=storage-pages-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
@@ -8,7 +8,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { makeGear } from '../character.js?v=enhance-10pct-1';
 import { equipmentDetails } from './town-shops.js?v=bulk-sell-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=comprehensive-audit-1';
+import { craft, brew, craftAccess, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=recipe-supply-1';
 import { borrow, repayLoan, loanLimit } from '../town.js?v=comprehensive-audit-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
@@ -127,7 +127,7 @@ export function workshopView(data, g, act, rng, selection) {
       return;
     }
     if (selection.tab === 'alchemy') {
-      const recipe = alchemy.find(r => r.id === selection.brew) ?? alchemy[0];
+      const recipe = effectiveAlchemyRecipe(data, alchemy.find(r => r.id === selection.brew) ?? alchemy[0]);
       selection.brew = recipe?.id;
       const item = recipe ? data.items.get(recipe.result) : null;
       render(deck, switcher, iconCatalog(alchemy.map(r => ({

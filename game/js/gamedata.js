@@ -1,4 +1,4 @@
-import { installIndividualEquipment } from './individual-equipment.js?v=individual-equipment-1';
+import { installIndividualEquipment } from './individual-equipment.js?v=recipe-supply-1';
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=skill-retuning-1';
 import { installCombatRulebook } from './combat-rulebook.js?v=dex-foundation-1';
