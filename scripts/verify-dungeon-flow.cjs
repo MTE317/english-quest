@@ -34,9 +34,10 @@ fs.mkdirSync(out, { recursive: true });
           const game = createNewGame(data, defaultPartySpecs(data));
           game.items.potion = 20;
           game.worldJourney.stones.push('map_stone_2');
+          if (mode === 'departure-visited') game.worldJourney.visited.push('08');
           session.startNew(game);
           window.fixture = { data, session, flow };
-          if (mode === 'departure') return;
+          if (mode.startsWith('departure')) return;
           flow.startRun(data, session, { dungeonId: 'map1_grassland', stoneId: '00', seed: mode === 'bounty' ? 1980 : 48312, quizState: null });
           function win(final = false) {
             if (!session.run.battle) flow.startNextBattle(data, session);
@@ -73,6 +74,19 @@ fs.mkdirSync(out, { recursive: true });
       await page.getByRole('combobox', { name: 'ワールドマップ', exact: true }).selectOption('map_stone_2');
       await page.getByRole('heading', { name: 'ワールドマップ 2', exact: true }).waitFor();
       await page.screenshot({ path: path.join(out, `departure-${width}.png`), fullPage: true });
+
+      await fixture('departure-visited');
+      await page.goto(base + '/game/dungeon.html');
+      const destinations = page.getByRole('group', { name: '地域の入口' });
+      const firstEntrance = destinations.getByRole('button', { name: /川沿いの草原/ });
+      const discoveredEntrance = destinations.getByRole('button', { name: /古い街道/ });
+      await discoveredEntrance.waitFor();
+      assert.equal((await firstEntrance.boundingBox()).y, (await discoveredEntrance.boundingBox()).y);
+      assert.equal(await page.getByRole('heading', { name: '到達ワープ' }).count(), 0);
+      assert.equal(await page.getByText('町から冒険に出発する。', { exact: true }).count(), 0);
+      assert.equal(await page.getByText('到達したダンジョンの入口へ、町から直接出発できる。', { exact: true }).count(), 0);
+      await discoveredEntrance.click();
+      assert.equal(await discoveredEntrance.getAttribute('aria-pressed'), 'true');
 
       await fixture('cleared');
       await page.goto(base + '/game/dungeon.html');
