@@ -62,6 +62,8 @@ test('実際の所持品ビューは48カードだけを生成し、ページ移
     const cards=()=>nodes(root).filter(n=>n.attrs.class==='shop-slot');
     const find=(key,val)=>nodes(root).find(n=>n.attrs[key]===val);
     assert.equal(cards().length,48);
+    assert.ok(cards().every(n=>n.attrs['data-rarity'] && !/コモン|レア|ユニーク/.test(n.textContent)));
+    assert.ok(cards().every(n=>n.attrs.title));
     find('data-storage-page','next').click();assert.equal(state.pages.gear,1);assert.equal(cards().length,48);
     find('aria-label','装備部位').change('shield');
     assert.equal(state.pages.gear,0);assert.ok(cards().every(n=>n.attrs['aria-label'].includes('鉄の盾')));

@@ -57,9 +57,9 @@ export function workshopView(data, g, act, rng, selection) {
       el('div', { class: 'shop-grid workshop-grid', role: 'group', 'aria-label': '選択する一覧' },
         entries.map(entry => el('button', {
           type: 'button', class: 'shop-slot', 'data-workshop-item': entry.id,
-          'data-rarity': entry.rarity ?? 'common',
+          'data-rarity': entry.rarity, title: entry.rarityName,
           'aria-pressed': String(entry.id === selectedId),
-          'aria-label': [entry.name, entry.caption].filter(Boolean).join('、'),
+          'aria-label': [entry.name, entry.rarityName, entry.caption].filter(Boolean).join('、'),
           onclick: () => { choose(entry.id); redraw(); deck.querySelector('.workshop-grid [aria-pressed="true"]')?.focus({ preventScroll: true }); },
         }, el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, entry.icon()),
         el('span', { class: 'shop-slot-name' }, entry.name),
@@ -114,10 +114,10 @@ export function workshopView(data, g, act, rng, selection) {
         catalogPagination(page, '工房の装備ページ', (n, focus) => { selection.gearPage = n; redraw(focus); }),
         iconCatalog(page.entries.map(({ item, location }) => {
           const def = data.equipment.get(item.id);
-          const rarity = item.rarity === 'unique' ? 'ユニーク'
-            : data.rarityTable.find(r => r.id === item.rarity)?.name ?? 'コモン';
+          const rarity = def?.unique || item.crafted ? 'unique' : item.rarity ?? 'common';
+          const rarityName = rarity === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === rarity)?.name ?? rarity;
           return { id: String(item.uid), name: `${def?.name ?? item.id}${item.enh > 0 ? ' +' + item.enh : ''}`,
-            rarity: item.rarity, caption: `${rarity} ／ ${location}`, icon: () => equipmentIcon(def) ?? uiIcon('gear') };
+            rarity, rarityName, caption: `★${def?.star ?? '?'} ／ ${location}`, icon: () => equipmentIcon(def) ?? uiIcon('gear') };
         }), gear ? String(gear.uid) : '', id => { selection.gear = page.entries.find(({ item }) => String(item.uid) === id)?.item.uid; },
         gear ? gearOptions(gear) : [], '強化・分解できる装備がありません。'));
       if (focusPage) (deck.querySelector(`[data-catalog-page="${focusPage}"]:not([disabled])`)
@@ -185,7 +185,7 @@ export function workshopView(data, g, act, rng, selection) {
               onchange: () => { selection.craftableOnly = only; redraw(); },
             }), label))),
       el('p', { class: 'muted small' }, `条件に合う制作候補：${filtered.length}件（解禁済み：${filtered.filter(entry => entry.unlocked).length}件）`),
-      iconCatalog(filtered.map(({ def, requiredLevel, unlocked }) => ({ id: def.id, name: usesIndividualEquipment(data)?individualDefinition(data,def.id).name:def.name, rarity: 'unique', caption: `★${def.star}・${unlocked ? 'ユニーク' : `工房Lv${requiredLevel}`}`,
+      iconCatalog(filtered.map(({ def, requiredLevel, unlocked }) => ({ id: def.id, name: usesIndividualEquipment(data)?individualDefinition(data,def.id).name:def.name, rarity: 'unique', rarityName: 'ユニーク', caption: `★${def.star}${unlocked ? '' : `・工房Lv${requiredLevel}`}`,
         icon: () => equipmentIcon(def) ?? uiIcon('gear') })),
       selectedDef?.id, id => { selection.recipe = id; }, selectedDef ? [
         el('header', {}, equipmentIcon(selectedDef) ?? uiIcon('gear'), heading(selectedDef.name)),
@@ -274,6 +274,7 @@ export function workshopView(data, g, act, rng, selection) {
     return [
       icon ? el('p', { class: 'gear-with-icon' },
         icon, el('span', {}, `${definition.name}${item.enh > 0 ? ` +${item.enh}` : ''}`)) : null,
+      el('p', { class: 'small muted' }, (definition.unique || item.crafted || item.rarity === 'unique') ? 'ユニーク' : data.rarityTable.find(r => r.id === (item.rarity ?? 'common'))?.name ?? item.rarity ?? 'コモン'),
       affinity ? el('p', { class: 'small' }, `固定相性：${affinity}`) : null,
       el('p', { class: 'small' }, `エンチャント ${stats.length}個：${stats.length ? stats.map(([key, value]) =>
         `${item.affixOrigins?.[key] === 'unique' ? '固有' : item.affixOrigins?.[key] === 'common' ? '共通' : '旧方式'} ${describeRoll(key,value)}`).join('、') : 'なし'}`),

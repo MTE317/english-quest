@@ -11,8 +11,8 @@ import {
 import { maxHp, maxMp, gearDef } from '../character.js?v=individual-weapon-rules-1';
 import { availableJobs, changeJob } from '../growth.js?v=playtest-bag-equip-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=essence-bulk-1';
-import { itemShopView } from '../ui/town-shops.js?v=individual-weapon-rules-1';
+import { workshopView, managementView, templeExtras } from '../ui/facility-view.js?v=rarity-card-1';
+import { itemShopView } from '../ui/town-shops.js?v=rarity-card-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=skill-growth-2';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';

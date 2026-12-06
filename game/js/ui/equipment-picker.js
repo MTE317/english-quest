@@ -131,10 +131,12 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
     render(grid,p.entries.map(entry=>{
       const base=equipmentBaseRows(data,member,entry.gear);
       const button=el('button',{type:'button',class:'shop-slot','data-rarity':entry.rarity,'data-gear-uid':entry.gear.uid,
-        'aria-pressed':String(state.selected===entry.gear.uid),'aria-haspopup':'dialog',onclick:()=>openComparison(entry,button)},
+        'aria-pressed':String(state.selected===entry.gear.uid),'aria-haspopup':'dialog',
+        'aria-label':`${title(data,entry.gear)}、${rarityLabel(data,entry.rarity)}、★${entry.def.star}`,
+        title:rarityLabel(data,entry.rarity),onclick:()=>openComparison(entry,button)},
         el('span',{class:'shop-item-icon','aria-hidden':'true'},icon(data,entry.gear)),
         el('span',{class:'shop-slot-name'},title(data,entry.gear)),
-        el('span',{class:'shop-slot-count'},`${rarityLabel(data,entry.rarity)}・★${entry.def.star}`),
+        el('span',{class:'shop-slot-count rarity-star'},`★${entry.def.star}`),
         el('span',{class:'shop-slot-count'},base.map(row=>`${row.label} ${row.value}`).join(' ／ ')||`付与効果 ${equipmentEffectRows(data,member,entry.gear).length}件`),
         !entry.check.ok?el('span',{class:'equipment-unavailable'},entry.check.reason):null);
       return button;

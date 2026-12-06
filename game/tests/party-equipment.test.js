@@ -93,6 +93,9 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     assert.doesNotMatch(one(picker, hasClass('equipment-current')).textContent, /装備性能は強化込み|武器特性：/,
       '削除済みの補足を復活させず、装備中の詳細を描画できる');
     const grid = one(picker, hasClass('storage-grid'));
+    assert.ok(grid.children[0].getAttribute('data-rarity'));
+    assert.match(one(grid, hasClass('rarity-star')).textContent, /^★\d+$/);
+    assert.doesNotMatch(grid.children[0].textContent, /コモン|アンコモン|レジェンダリー|オリジン/);
     assert.ok(grid.children[0].className.includes('shop-slot'));
     assert.ok(all(grid, node => node.tag === 'img').length > 0, '所持品と同じ装備アイコンを表示する');
     assert.equal(all(document.body, node=>node.tag==='dialog').length, 0);

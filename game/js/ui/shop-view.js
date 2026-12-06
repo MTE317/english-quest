@@ -84,8 +84,8 @@ export function shopView(state, catalogs) {
     }
 
     render(grid, entries.map((entry) => el('button', {
-      type: 'button', class: 'shop-slot', 'data-item': entry.id, 'data-rarity': entry.rarity,
-      'aria-label': `${entry.name}、所持${entry.owned}個${entry.equipped ? '、装備中あり' : ''}${entry.notice ? `、${entry.notice}` : ''}`,
+      type: 'button', class: 'shop-slot', 'data-item': entry.id, 'data-rarity': entry.rarity, title: entry.rarityName,
+      'aria-label': `${entry.name}${entry.rarityName ? '、'+entry.rarityName : ''}、所持${entry.owned}個${entry.equipped ? '、装備中あり' : ''}${entry.notice ? `、${entry.notice}` : ''}`,
       onclick: () => select(entry),
     }, itemIcon(entry),
     el('span', { class: 'shop-slot-name' }, entry.name),

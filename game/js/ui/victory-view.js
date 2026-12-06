@@ -54,7 +54,7 @@ function rarityName(data, rarity) {
 }
 function iconGrid(entries, label) {
   return el('ul', { class: 'result-icon-grid', 'aria-label': label },
-    entries.map(entry => el('li', { class: 'result-icon-tile', 'data-rarity': entry.rarity ?? 'common' },
+    entries.map(entry => el('li', { class: 'result-icon-tile', 'data-rarity': entry.rarity },
       el('span', { class: 'result-item-icon', 'aria-hidden': 'true' }, entry.icon()),
       el('span', { class: 'result-item-name' }, entry.name),
       el('span', { class: 'result-item-count' }, entry.countLabel ?? ('×' + entry.count)))));
@@ -67,9 +67,9 @@ export function createLootIcons(data, loot, gearName, game) {
   const buttons = [];
   const gearTiles = lootGearGroups(gear).flatMap(({ rarity, items }) => items.map(item => {
     const def = data.equipment.get(item.id);
-    const name = gearName(item);
+    const name = def ? `${def.name}${item.enh > 0 ? ` +${item.enh}` : ''}` : gearName(item);
     const button = el('button', { type: 'button', class: 'result-icon-tile', 'data-rarity': rarity,
-      'aria-label': `${name}の性能`, 'aria-pressed': 'false', onclick: () => {
+      'aria-label': `${name}、${rarityName(data, rarity)}の性能`, title: rarityName(data, rarity), 'aria-pressed': 'false', onclick: () => {
         for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
         const fixed = describeFixedEffects(data, def);
         render(detail, el('h4', {}, name),
@@ -84,7 +84,7 @@ export function createLootIcons(data, loot, gearName, game) {
       } },
       el('span', { class: 'result-item-icon', 'aria-hidden': 'true' }, equipmentIcon(def) ?? uiIcon('gear')),
       el('span', { class: 'result-item-name' }, name),
-      el('span', { class: 'result-item-count' }, '★' + (def?.star ?? '?')));
+      el('span', { class: 'result-item-count rarity-star' }, '★' + (def?.star ?? '?')));
     buttons.push(button);
     return el('li', {}, button);
   }));
