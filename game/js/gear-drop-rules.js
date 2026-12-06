@@ -1,4 +1,4 @@
-import { usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { ARMOR_DEFINITION_V1, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 // 通常装備の個数・品質と部位抽選を独立して管理する。
@@ -98,17 +98,25 @@ const groups = (rows,key) => {
 };
 
 // 1戦で一度だけ作成。装備数が増えてもカテゴリーの比率は変わらない。
-export function gearDropPool(data, star, generation = 0) {
+export function gearDropPool(data, star, generation = 0, armorGeneration = 0) {
   const pool = { weapon: [], armor: [], shield: [], cloak: [], accessory: [] };
   const modern=usesIndividualEquipment(data,generation);
   if(modern)for(const def of data.individualEquipment.definitions.values()) {
     if(def.star===star && def.individualDrop && (def.slot==='weapon'||def.slot==='shield'))pool[def.slot].push(def);
   }
+  // 公開された★だけを新候補で置き換える。未公開★・旧遠征では従来の候補を保持。
+  const newArmor = armorGeneration === ARMOR_DEFINITION_V1
+    ? [...(data.armorEquipment?.definitions.values() ?? [])]
+      .filter(def => def.star === star && def.armorStatus === 'public' && def.armorClassification === 'generic')
+    : [];
+  const slotKind = slot => ['head','body','arm'].includes(slot) ? 'armor' : slot;
+  const replacedKinds = new Set(newArmor.map(def => slotKind(def.slot)));
+  for (const def of newArmor) pool[slotKind(def.slot)].push(def);
   for (const def of data.equipment.values()) {
     if (def.individualStatus || def.unique || def.recipeId || def.star !== star || !def.source?.includes('ドロップ')
         || modern && ['weapon','shield'].includes(def.slot)) continue;
-    const kind = ['head','body','arm'].includes(def.slot) ? 'armor' : def.slot;
-    pool[kind]?.push(def);
+    const kind = slotKind(def.slot);
+    if (!replacedKinds.has(kind)) pool[kind]?.push(def);
   }
   return pool;
 }

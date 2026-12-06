@@ -7,6 +7,8 @@ import { expeditionBattleScene, expeditionScene } from '../js/ui/scenery.js';
 const sources = JSON.parse(readFileSync(new URL('../../data/world_map1.json', import.meta.url)));
 const map2 = JSON.parse(readFileSync(new URL('../../data/world_map2.json', import.meta.url)));
 const map3 = JSON.parse(readFileSync(new URL('../../data/world_map3.json', import.meta.url)));
+const map4 = JSON.parse(readFileSync(new URL('../../data/world_map4.json', import.meta.url)));
+const map5 = JSON.parse(readFileSync(new URL('../../data/world_map5.json', import.meta.url)));
 const css = readFileSync(new URL('../css/adventure.css', import.meta.url), 'utf8');
 function webpSize(buf) {
   assert.equal(buf.toString('ascii',0,4),'RIFF');
@@ -56,11 +58,11 @@ test('MAP2の全9地点に専用の320×180戦闘背景があり、既存MAP1と
   }
 });
 
-test('MAP3の全9地点で専用の320×180戦闘背景を選び、戦闘以外は変更しない', () => {
-  assert.equal(map3.nodes.length,9);
+test('MAP3〜5の全27地点で専用の320×180戦闘背景を選び、戦闘以外は変更しない', () => {
+  for (const map of [map3,map4,map5]) assert.equal(map.nodes.length,9);
   const hashes = new Set([...sources.nodes,...map2.nodes].map(({id}) =>
     createHash('sha256').update(readFileSync(new URL('../art/'+id.replaceAll('_','-')+'.webp', import.meta.url))).digest('hex')));
-  for (const {id} of map3.nodes) {
+  for (const {id} of [...map3.nodes,...map4.nodes,...map5.nodes]) {
     const scene=id.replaceAll('_','-');
     assert.equal(expeditionBattleScene(id),scene);
     assert.equal(expeditionBattleScene(id,true),'arena');

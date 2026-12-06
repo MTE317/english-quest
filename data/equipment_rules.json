@@ -1,6 +1,7 @@
 {
   "_note": "統合公開候補。持ち方1・付与2は combat_rules のDEX1と同時に採用。旧遠征は保存した世代を維持。",
   "activeHandsGeneration": 1,
+  "activeArmorGeneration": 0,
   "handsGenerations": {
     "1": {
       "spear_t1": 1,

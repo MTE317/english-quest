@@ -1,9 +1,9 @@
-import { definitionForInstance, effectiveAlchemyRecipe, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { makeGear } from './character.js?v=individual-weapon-rules-1';
+import { makeGear, maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=crafted-redesign-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=comprehensive-audit-1';
 import { currentRank } from './dungeon.js?v=dungeon-flow-1';
@@ -57,6 +57,13 @@ export function canBrew(data, game, recipe) {
 /** 汎用装備は工房の制作可能★、専用装備はレシピ固有の必要Lvで解放する。 */
 export function craftAccess(data, def, workshopLevel) {
   if (!def || def.unique) return null;
+  const armor = armorAcquisitionDefinition(data, def.id);
+  if (armor) {
+    const recipe = data.armorEquipment.recipes.get(armor.recipeId);
+    if (recipe?.status !== 'public' || !armor.uniquePool) return null;
+    return { recipe, requiredLevel: recipe.workshop_rank, unlocked: workshopLevel >= recipe.workshop_rank };
+  }
+  if (def.armorV1Addition) return null;
   if(usesIndividualEquipment(data)){
     const actual=individualDefinition(data,def.id);
     const recipe=individualRecipe(data,actual);
@@ -152,7 +159,9 @@ export function brew(data, game, recipe) {
 }
 
 export function craft(data, game, def, rng = Math.random) {
-  if(usesIndividualEquipment(data))def=individualDefinition(data,def.id);
+  const armor = armorAcquisitionDefinition(data, def.id);
+  if (armor) def = armor;
+  else if (usesIndividualEquipment(data)) def = individualDefinition(data, def.id);
   const { price, materials } = craftPayment(data, game, def);
   const rolled = rollSet(data, def, 'unique', rng,
     { forceUnique: true, mul: facilityValueMul(data, game), source:'craft' });
@@ -160,6 +169,7 @@ export function craft(data, game, def, rng = Math.random) {
   const gear = makeGear(game, def.id, {
     rarity: 'unique', affixes: rolled.affixes, affixOrigins: rolled.origins,
     affixGeneration:rolled.generation, effectSchema:rolled.effectSchema, affixContext:rolled.context,
+    ...(armor ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}),
   });
   gear.crafted = true;
   game.storage.gear.push(gear);
@@ -392,8 +402,15 @@ export function enchantFamilies(data, def, material) {
 }
 
 
+export function enchantDefinition(data, gear) {
+  if (gear.armorRulesGeneration === ARMOR_DEFINITION_V1) return definitionForInstance(data, gear);
+  const armor = armorAcquisitionDefinition(data, gear.id);
+  return armor && ['public','starter_only'].includes(armor.armorStatus)
+    ? armor : individualDefinition(data, gear.id, usesIndividualEquipment(data) ? AFFIX_V2 : 0);
+}
+
 export function enchant(data, game, gear, materialId, rng = Math.random) {
-  const def = individualDefinition(data,gear.id,usesIndividualEquipment(data)?AFFIX_V2:0);
+  const def = enchantDefinition(data, gear);
   const material = materialId ? data.materials.get(materialId) : null;
   if (!def) throw new Error('装備がありません。');
   if(def.affixV2Unavailable)throw new Error('旧装備の固有候補を保持するため全再付与できません。');
@@ -419,6 +436,14 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
   }
   delete gear.affixValueContext;
   delete gear.enchants;
+  if (def.armorBaseStatsV1) {
+    gear.armorRulesGeneration = ARMOR_DEFINITION_V1;
+    for (const member of game.party ?? []) {
+      if (!Object.values(member.equip ?? {}).some(e => e === gear)) continue;
+      member.hp = Math.min(member.hp, maxHp(data, member));
+      member.mp = Math.min(member.mp, maxMp(data, member));
+    }
+  }
   return `効果を${Object.keys(rolled.affixes).length}個に再抽選した。`;
 }
 
