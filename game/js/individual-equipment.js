@@ -128,10 +128,12 @@ export function individualDefinition(data,id,generation) {
 }
 
 export const ARMOR_DEFINITION_V1 = 1;
+export const armorDefinitionActive = data => data.equipmentRules?.activeArmorGeneration === ARMOR_DEFINITION_V1 &&
+  Boolean(data.armorEquipment) && usesIndividualEquipment(data);
 const armorSlots = new Set(['head', 'body', 'arm', 'cloak', 'accessory']);
 const armorBaseStats = new Set(['DEF', 'RES', 'HP', 'MP', 'STR', 'DEX', 'MAG', 'SPD']);
 
-export function installArmorEquipment(data, packed) {
+export function installArmorEquipment(data, packed, { fullWorld = false } = {}) {
   if (!packed) return;
   if (packed.schema !== ARMOR_DEFINITION_V1 || !data.individualEquipment)
     throw Error('防具・マント・装飾品の設定に対応していません。');
@@ -154,9 +156,47 @@ export function installArmorEquipment(data, packed) {
       unique: classification === 'unique' };
     definitions.set(id, overlayEffects(data, base, intrinsicEffects, uniquePool));
   }
-  // Separate from R7a: do not overwrite current non-weapon overlays or register
-  // new acquisition sources until the explicit opt-in and save checks land.
-  data.armorEquipment = { definitions };
+  const recipes = new Map();
+  for (const row of packed.recipes) {
+    const { id, itemId, workshop_rank, gold, materials, status } = row;
+    if (recipes.has(id) || definitions.get(itemId)?.recipeId !== id || !Number.isSafeInteger(workshop_rank) ||
+      workshop_rank < 1 || workshop_rank > 11 || !Number.isSafeInteger(gold) || gold < 0 ||
+      !['public', 'deferred', 'legacy_only'].includes(status) || typeof materials !== 'string' ||
+      (status === 'public' && fullWorld && materials.split('|').some(part => {
+        const m = /^(.*):(\d+)$/.exec(part);
+        return !m || Number(m[2]) < 1 || !data.materials.has(m[1]);
+      }))) throw Error(`防具レシピが不正：${id}`);
+    recipes.set(id, row);
+  }
+  const drops = new Map();
+  for (const [id, total, candidates] of packed.drops) {
+    if (drops.has(id) || (fullWorld && !data.monsters.has(id)) || !Number.isFinite(total) ||
+      total <= 0 || total > 1 || !candidates.length ||
+      new Set(candidates.map(([key]) => key)).size !== candidates.length ||
+      candidates.some(([key, weight]) => !(definitions.get(key) ?? data.individualEquipment.definitions.get(key) ?? data.equipment.get(key))?.unique ||
+        !Number.isSafeInteger(weight) || weight <= 0)) throw Error(`防具の強敵報酬が不正：${id}`);
+    drops.set(id, { total, candidates });
+  }
+  // Separate table; never replace existing definitions in the base registry.
+  data.armorEquipment = { definitions, recipes, drops };
+  if (armorDefinitionActive(data)) registerArmorAdditions(data);
+}
+
+export function registerArmorAdditions(data) {
+  for (const [id, def] of data.armorEquipment?.definitions ?? []) {
+    if (def.armorStatus !== 'public' || data.equipment.has(id)) continue;
+    // Presence permits sale and save recovery, but no old drop source is inferred.
+    data.equipment.set(id, { ...def, source: null, armorV1Addition: true });
+  }
+}
+
+export function gearArmorOptions(data, id, generation) {
+  return generation === ARMOR_DEFINITION_V1 && data.armorEquipment?.definitions.has(id)
+    ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {};
+}
+
+export function armorAcquisitionDefinition(data, id) {
+  return armorDefinitionActive(data) ? data.armorEquipment.definitions.get(id) : undefined;
 }
 
 export function definitionForInstance(data, gear) {

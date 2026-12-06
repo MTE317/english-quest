@@ -6,6 +6,7 @@ export function installEquipmentRulebook(data, config) {
   if (!config) return data;
   const handsActive = config.activeHandsGeneration;
   const affixActive = config.activeAffixGeneration;
+  if (![0, 1].includes(config.activeArmorGeneration ?? 0)) throw Error('防具の世代設定が不正です。');
   if (![handsActive, affixActive].every(n => Number.isInteger(n) && n >= 0)) {
     throw new Error('装備ルールの世代は非負整数で指定してください。');
   }

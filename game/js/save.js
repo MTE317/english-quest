@@ -22,7 +22,7 @@ export const SAVE_VERSION = 4;
 export const LEGACY_SAVE_VERSION = 3;
 // v4 is the compatibility barrier for the integrated individual gear + affix schema.
 // Partial previews (hands or combat alone) still use the legacy envelope.
-const requiresV4 = (game) => (game?.affixRulesGeneration ?? 0) >= 2;
+const requiresV4 = (game) => (game?.affixRulesGeneration ?? 0) >= 2 || game?.armorRulesGeneration === 1;
 const CHANT_BACKUP_KEY = 'englishQuest.chantBackup.v2';
 const COMBAT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeCombatGeneration`;
 const EQUIPMENT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeEquipmentGeneration`;
@@ -349,6 +349,7 @@ export class GameSession {
       goldVersion: this.game.goldVersion,
       ...(this.game.equipmentRulesGeneration == null ? {} : { equipmentRulesGeneration: this.game.equipmentRulesGeneration }),
       ...(this.game.affixRulesGeneration == null ? {} : { affixRulesGeneration: this.game.affixRulesGeneration }),
+      ...(this.game.armorRulesGeneration == null ? {} : { armorRulesGeneration: this.game.armorRulesGeneration }),
       ...(this.game.individualWeaponRules === true ? { individualWeaponRules: true } : {}),
       ...(this.game.combatRulesGeneration == null ? {} : { combatRulesGeneration: this.game.combatRulesGeneration }),
       stoneId,

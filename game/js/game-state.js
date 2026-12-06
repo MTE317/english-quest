@@ -1,4 +1,4 @@
-import { registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
@@ -45,6 +45,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     gold: start.gold ?? 0,
     goldVersion: goldVersion(data),
     nextUid: 1,
+    ...(armorDefinitionActive(data) ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}),
     party: [],
     storage: { gear: [], materials: {} },
     items: { ...(start.items ?? {}) },
@@ -95,6 +96,14 @@ function retireGuildQuests(data, game) {
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true } = {}) {
   if (!game) return game;
   registerActiveIndividualAdditions(data);
+  if (!run && worldMigration) {
+    if (armorDefinitionActive(data)) game.armorRulesGeneration = ARMOR_DEFINITION_V1;
+    else if (game.armorRulesGeneration === ARMOR_DEFINITION_V1) delete game.armorRulesGeneration;
+  }
+  const hasArmorV1 = (game.storage?.gear ?? []).some(g => g.armorRulesGeneration === ARMOR_DEFINITION_V1) ||
+    (game.party ?? []).some(m => Object.values(m.equip ?? {}).some(g => g?.armorRulesGeneration === ARMOR_DEFINITION_V1));
+  if (hasArmorV1 || game.armorRulesGeneration === ARMOR_DEFINITION_V1 || run?.armorRulesGeneration === ARMOR_DEFINITION_V1)
+    registerArmorAdditions(data);
   const equipmentMigrated = syncEquipmentGeneration(data, game, run, { town: !run && worldMigration });
   migrateGold(data, game, run);
   // 更新前は全員が森・洞窟・石切り場へ進めた。既得の行き先だけを保持する。

@@ -10,7 +10,7 @@ import vm from 'node:vm';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { makeGear } from '../js/character.js';
-import { craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, reroll } from '../js/workshop.js';
+import { craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll } from '../js/workshop.js';
 import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST, enchantPowderCost } from '../js/workshop-materials.js';
 import { numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../js/enchantment-roll.js';
 import { readCsv, readJson } from './helpers.js';
@@ -30,7 +30,7 @@ function view(game, selection = { tab: 'gear' }) {
     btn: (label, onclick, disabled = false) => el('button', { onclick, disabled }, label),
     equipmentIcon: () => null, uiIcon: () => null,
     describeIntrinsicEffects: () => '', describeEffect: () => '',
-    craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, reroll, stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST, enchantPowderCost, numericEffect, rerollBlockReason, enchantCost,
+    craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll, stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST, enchantPowderCost, numericEffect, rerollBlockReason, enchantCost,
     panel: (...children) => el('details', {}, ...children), option: (label, value) => el('option', { value }, label),
     enchantFamilies: () => [], facilityValueMul, uniqueCandidates: () => [],
     confirm: () => true,

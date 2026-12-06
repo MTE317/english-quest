@@ -1,3 +1,4 @@
+import { gearArmorOptions } from './individual-equipment.js?v=individual-weapon-rules-1';
 // 初期装備の配布と、武器・防具屋の廃止に伴う一度限りの引継ぎ。
 import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
 
@@ -31,7 +32,7 @@ export function issueStartingEquipment(data, game) {
       }
       return [slot, def.id];
     });
-    for (const [slot, id] of pieces) member.equip[slot] = makeGear(game, id, options);
+    for (const [slot, id] of pieces) member.equip[slot] = makeGear(game, id, { ...options, ...gearArmorOptions(data, id, game.armorRulesGeneration) });
     member.hp = maxHp(data, member);
     member.mp = maxMp(data, member);
   }
