@@ -11,7 +11,7 @@ import { GameSession } from '../save.js?v=study-journal-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
-  isBossBattle, runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
+  runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
 } from '../dungeon.js?v=dungeon-flow-1';
 import { backpackSummary, addItem } from '../loot.js?v=individual-weapon-rules-1';
@@ -462,10 +462,9 @@ function showRun(result = null, { recovered = false } = {}) {
   let actions = [];
   let primaryActions = [];
   if (run.state === 'ready') {
-    const boss = isBossBattle(data, run);
     actions = [
       run.worldEntryNotice ? el('p', { class: 'panel', role: 'status' }, run.worldEntryNotice) : null,
-      el('button', { class: 'primary', onclick: moveToNextBattle }, run.worldEntryNotice ? '先に進む' : result?.result === 'fled' ? '再挑戦する' : boss ? '👑 ボスに挑む' : '次の戦闘へ'),
+      el('button', { class: 'primary', onclick: moveToNextBattle }, result?.result === 'fled' ? '再挑戦する' : '先へ進む'),
       recoveryButtons(result),
       recoveryPanel(),
       ...returnItems(data, g, run).map((id) => el('button', {

@@ -68,10 +68,10 @@ fs.mkdirSync(out,{recursive:true});
   await page.screenshot({path:path.join(out,`exits-${width}.png`),fullPage:true});
   const before=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
   await page.locator('.journey-exits button').first().click();
-  await page.getByRole('button',{name:'次の戦闘へ',exact:true}).waitFor();
+  await page.getByRole('button',{name:'先へ進む',exact:true}).waitFor();
   const after=await page.evaluate(k=>JSON.parse(localStorage.getItem(k)),key);
   assert.equal(after.run.dungeonId,'world_b');assert.deepEqual(after.run.backpack,before.run.backpack);
-  await page.reload();await page.getByRole('button',{name:'次の戦闘へ',exact:true}).waitFor();
+  await page.reload();await page.getByRole('button',{name:'先へ進む',exact:true}).waitFor();
   // BからAに戻って再踏破。到達済みの町であっても、未選択の方向は伏せる。
   await page.goto(base+'/_world-test.html');
   await page.evaluate(async()=>{

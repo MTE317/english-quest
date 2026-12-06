@@ -64,6 +64,11 @@ test('every consumable effect and material routes to the shared icon classes', (
   const csv = readFileSync(new URL('../../data/items.csv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1);
   const seen=new Set(csv.map(row=>itemIconKey({effect:row.split(',')[4]})));
   assert.deepEqual([...seen].sort(),['cure','hp','mp','other','revive']);
+  const brewedMedicines = csv.map(row => row.split(',')[4])
+    .filter(effect => effect.startsWith('buff_') || effect === 'receive_heal');
+  assert.ok(brewedMedicines.length > 0);
+  for (const effect of brewedMedicines) assert.equal(itemIconKey({ effect }), 'cure');
+  assert.equal(itemIconKey({ effect: 'return_town' }), 'other');
   assert.equal(materialIconKey({kind:'boss',id:'boss_mat'}),'material');
   assert.equal(materialIconKey({kind:'essence',id:'essence_fire_1'}),'essence');
   assert.equal(materialIconKey('enhancement_stone_5'),'stone');

@@ -284,13 +284,13 @@ export function knownWorldDungeons(data, game) {
 }
 
 export function worldDestinationInfo(data, node) {
-  // 賞金首は入場前の敵Lv帯・ボス表示の対象に含めない。
+  // 賞金首は入場前の敵Lv帯に含めない。
   if (node.pending) return '未公開';
   const ids = [...node.pool, ...Object.values(node.fixedBattles ?? {}).flatMap(x=>x.enemies), node.bossId].filter(Boolean);
   const levels = ids.map(id => data.monsters.get(id)?.fixedStats?.level).filter(Number.isInteger);
   const low = Math.min(...levels), high = Math.max(...levels);
   const level = levels.length ? `敵Lv${low === high ? low : `${low}〜${high}`}` : '';
-  return [`★${node.rank}`, level, `${node.battles}戦`, node.bossId ? node.bossKind ?? 'ボスあり' : 'ボスなし'].filter(Boolean).join('・');
+  return [`★${node.rank}`, level, `${node.battles}戦`].filter(Boolean).join('・');
 }
 
 export function exitChoices(data, game, run, season) {

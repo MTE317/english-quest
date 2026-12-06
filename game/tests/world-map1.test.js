@@ -95,7 +95,7 @@ test('古城を調査してから見送れる。入場ワープは入るまで�
   const { session:s } = fixture();
   start(s); clear(s); step(s,'forward'); clear(s);
   const castle = worldNode(data,'15');
-  assert.equal(worldDestinationInfo(data,castle),'★5・敵Lv20〜30・9戦・任意ボス');
+  assert.equal(worldDestinationInfo(data,castle),'★5・敵Lv20〜30・9戦');
   assert.equal(worldGraph(data,s.game,'spring').nodes.some(n=>n.key==='15'),false);
   survey(s,'right');
   cancelWorldSurvey(data,s,s.run.worldVisit);
@@ -195,7 +195,7 @@ test('見送って発見した道は、別の地点で全滅しても記録さ�
 
 test('育成後の谷は★3・8戦、12種の固定敵を3区間で入れ替える。8戦目の後にだけMAP3へ', () => {
   const valley=worldNode(data,'14');
-  assert.equal(worldDestinationInfo(data,valley),'★3・敵Lv5〜9・8戦・ボスなし');
+  assert.equal(worldDestinationInfo(data,valley),'★3・敵Lv5〜9・8戦');
   assert.equal(valley.pool.length,12);
   assert.deepEqual(valley.sections.map(({battles,counts})=>[battles,counts]), [[3,[3,5]],[3,[3,5]],[2,[3,5]]]);
   for (const id of valley.pool) {
