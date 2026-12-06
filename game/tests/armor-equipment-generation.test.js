@@ -69,3 +69,97 @@ test('装飾品は二枠でそれぞれ加算し、同じIDでもUID・旧新の
     session.save();
   }
 });
+
+test('試験モードだけで初期配布と工房を有効にし、町で全再付与した1個だけ世代を切り替える', async () => {
+  const active = loadData({ worldLayout: 'map5', armorPreview: true });
+  const { canCraft, craft, craftAccess, enchant } = await import('../js/workshop.js');
+  const { seededRng } = await import('./helpers.js');
+  const game = createNewGame(active, defaultPartySpecs(active));
+  assert.equal(game.armorRulesGeneration, 1);
+  assert.equal(fit(game).equip.head.armorRulesGeneration, 1);
+  assert.equal(fit(game).equip.weapon.armorRulesGeneration, undefined);
+  const recipe = active.armorEquipment.recipes.get('cr_rook_mantle');
+  assert.equal(recipe.status, 'public');
+  const def = active.equipment.get(recipe.itemId);
+  game.facilities.workshop = recipe.workshop_rank;
+  game.gold = recipe.gold + 100000;
+  for (const entry of recipe.materials.split('|')) {
+    const [id, count] = entry.split(':');
+    game.storage.materials[id] = Number(count);
+  }
+  const before = game.gold;
+  assert.ok(canCraft(active, game, def));
+  craft(active, game, def, seededRng(2));
+  assert.equal(game.storage.gear.at(-1).armorRulesGeneration, 1);
+  assert.equal(game.gold, before - recipe.gold);
+  assert.ok(!canCraft(active, game, def));
+  assert.equal(craftAccess(active, active.equipment.get('heavy_head_t1'), 11), null);
+  const old = makeGear(game, 'heavy_head_t1', { enh: 2 });
+  const oldTwin = makeGear(game, 'heavy_head_t1');
+  const twin = structuredClone(oldTwin);
+  game.storage.materials.enchant_powder = 20;
+  enchant(active, game, old, '', seededRng(9));
+  assert.equal(old.armorRulesGeneration, 1);
+  assert.equal(old.enh, 2);
+  assert.deepEqual(oldTwin, twin);
+});
+
+test('旧遠征の開始世代・残HPと既存装備は再開/全滅で不変、新規遠征だけ世代1を保存', () => {
+  const active = loadData({ worldLayout: 'map5', armorPreview: true });
+  const storage = new MemoryStorage();
+  const old = new GameSession({ storage });
+  const initial = fresh();
+  old.startNew(initial);
+  old.enterDungeon({ dungeonId: 'world_a', stoneId: '00' });
+  const resumed = new GameSession({ storage });
+  normalizeGame(active, resumed.game, resumed.run);
+  assert.equal(resumed.run.armorRulesGeneration, undefined);
+  assert.equal(resumed.game.armorRulesGeneration, undefined);
+  assert.equal(fit(resumed.game).equip.head.armorRulesGeneration, undefined);
+  assert.equal(fit(resumed.game).hp, fit(initial).hp);
+  resumed.wipe();
+  normalizeGame(active, resumed.game);
+  assert.equal(resumed.game.armorRulesGeneration, 1);
+  assert.deepEqual(fit(resumed.game).equip.head, fit(initial).equip.head);
+  resumed.enterDungeon({ dungeonId: 'world_a', stoneId: '00' });
+  const rerun = new GameSession({ storage });
+  assert.equal(rerun.run.armorRulesGeneration, 1);
+  assert.equal(rerun.run.snapshot.armorRulesGeneration, 1);
+});
+
+test('全再付与の保存失敗は旧装備・G・粉を保持し、再試行後は旧刻印を含まない上限だけを適用する', async () => {
+  const active = loadData({ worldLayout: 'map5', armorPreview: true });
+  const { enchant, enchantDefinition } = await import('../js/workshop.js');
+  const { enchantCost } = await import('../js/enchantment-roll.js');
+  const { enchantPowderCost } = await import('../js/workshop-materials.js');
+  const { seededRng } = await import('./helpers.js');
+  const storage = new MemoryStorage(), setItem = storage.setItem.bind(storage);
+  let deny = false;
+  storage.setItem = (key, value) => {
+    if (deny) throw new Error('quota fixture');
+    return setItem(key, value);
+  };
+  const session = new GameSession({ storage });
+  const game = fresh(), m = fit(game), gear = m.equip.head;
+  gear.enchants = [{ stat: 'HP', value: 120 }];
+  m.hp = maxHp(active, m);
+  game.storage.materials.enchant_powder = 20;
+  game.gold = 10000;
+  session.startNew(game);
+  const snapshot = structuredClone(session.game);
+  const work = g => enchant(active, g, fit(g).equip.head, '', seededRng(9));
+  deny = true;
+  assert.throws(() => session.transactTown(work), /保存できなかった/);
+  assert.deepEqual(session.game, snapshot);
+  deny = false;
+  session.transactTown(work);
+  const checked = new GameSession({ storage }).game;
+  const loaded = fit(checked);
+  assert.equal(loaded.equip.head.uid, gear.uid);
+  assert.equal(loaded.equip.head.armorRulesGeneration, 1);
+  assert.equal(loaded.equip.head.enchants, undefined);
+  assert.equal(loaded.hp, maxHp(active, loaded));
+  assert.ok(loaded.hp < m.hp);
+  assert.equal(checked.gold, snapshot.gold - enchantCost(active, enchantDefinition(active, gear)));
+  assert.equal(checked.storage.materials.enchant_powder, snapshot.storage.materials.enchant_powder - enchantPowderCost(active));
+});

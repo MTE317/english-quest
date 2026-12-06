@@ -1,5 +1,5 @@
 import { itemIcon, materialIcon } from './item-icons.js?v=item-pixel-1';
-import { definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
+import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=affix-registry-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=storage-pages-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
@@ -9,7 +9,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { makeGear } from '../character.js?v=individual-weapon-rules-1';
 import { equipmentDetails } from './town-shops.js?v=rarity-card-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=recipe-supply-1';
+import { craft, brew, craftAccess, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=recipe-supply-1';
 import { borrow, repayLoan, loanLimit } from '../town.js?v=comprehensive-audit-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
@@ -114,7 +114,7 @@ export function workshopView(data, g, act, rng, selection) {
           `全${entries.length}件 ／ ${page.start + 1}〜${page.end}件`) : null,
         catalogPagination(page, '工房の装備ページ', (n, focus) => { selection.gearPage = n; redraw(focus); }),
         iconCatalog(page.entries.map(({ item, location }) => {
-          const def = data.equipment.get(item.id);
+          const def = definitionForInstance(data, item);
           const rarity = def?.unique || item.crafted ? 'unique' : item.rarity ?? 'common';
           const rarityName = rarity === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === rarity)?.name ?? rarity;
           return { id: String(item.uid), name: `${def?.name ?? item.id}${item.enh > 0 ? ' +' + item.enh : ''}`,
@@ -154,7 +154,8 @@ export function workshopView(data, g, act, rng, selection) {
       .sort((a, b) => Number(b.unlocked) - Number(a.unlocked)
         || a.def.star - b.def.star || a.def.name.localeCompare(b.def.name, 'ja'));
     const selected = filtered.find(({ def }) => def.id === selection.recipe) ?? filtered[0];
-    const selectedDef = selected?.def && (usesIndividualEquipment(data)?individualDefinition(data,selected.def.id):selected.def);
+    const forCraft = def => armorAcquisitionDefinition(data, def.id) ?? (usesIndividualEquipment(data) ? individualDefinition(data, def.id) : def);
+    const selectedDef = selected?.def && forCraft(selected.def);
     selection.recipe = selectedDef?.id;
     const recipe = selected?.recipe;
     const needs = !selectedDef ? [] : recipe
@@ -167,7 +168,7 @@ export function workshopView(data, g, act, rng, selection) {
         have: Object.entries(g.storage.materials).filter(([id]) => matchesNeed(data, id, need))
           .reduce((n, [, count]) => n + count, 0),
       }));
-    const preview = selectedDef ? { ...makeGear({}, selectedDef.id, { rarity: 'unique' }), crafted: true } : null;
+    const preview = selectedDef ? { ...makeGear({}, selectedDef.id, { rarity: 'unique', ...(selectedDef.armorBaseStatsV1 ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}) }), crafted: true } : null;
     const price = selectedDef ? Number(recipe?.gold ?? data.economy.get(selectedDef.star).craft_gold) : 0;
     const canMake = canCraft(data, g, selectedDef);
     render(deck, switcher,
@@ -186,8 +187,8 @@ export function workshopView(data, g, act, rng, selection) {
               onchange: () => { selection.craftableOnly = only; redraw(); },
             }), label))),
       el('p', { class: 'muted small' }, `条件に合う制作候補：${filtered.length}件（解禁済み：${filtered.filter(entry => entry.unlocked).length}件）`),
-      iconCatalog(filtered.map(({ def, requiredLevel, unlocked }) => ({ id: def.id, name: usesIndividualEquipment(data)?individualDefinition(data,def.id).name:def.name, rarity: 'unique', rarityName: 'ユニーク', caption: `★${def.star}${unlocked ? '' : `・工房Lv${requiredLevel}`}`,
-        icon: () => equipmentIcon(def, data) ?? uiIcon('gear') })),
+      iconCatalog(filtered.map(({ def, requiredLevel, unlocked }) => ({ id: def.id, name: forCraft(def).name, rarity: 'unique', rarityName: 'ユニーク', caption: `★${def.star}${unlocked ? '' : `・工房Lv${requiredLevel}`}`,
+        icon: () => equipmentIcon(forCraft(def), data) ?? uiIcon('gear') })),
       selectedDef?.id, id => { selection.recipe = id; }, selectedDef ? [
         el('header', {}, equipmentIcon(selectedDef, data) ?? uiIcon('gear'), heading(selectedDef.name)),
         selectedDef.recipeDescription ? el('p', { class: 'shop-description' }, selectedDef.recipeDescription) : null,
@@ -289,7 +290,7 @@ export function workshopView(data, g, act, rng, selection) {
         if (confirm(`${definition.name}を分解しますか？ ${salvage}を得ます。`))
           act((game) => dismantle(data, game, currentGear(game, item.uid)));
       }) : el('p', { class: 'small muted' }, '装備中のアイテムは分解できません。分解する場合は装備を外してください。'),
-      enchantForm(item, usesIndividualEquipment(data)?individualDefinition(data,item.id):definition),
+      enchantForm(item, enchantDefinition(data, item) ?? definition),
       stats.some(([key]) => hasNumber(key)) ? panel('② 数値だけ再抽選',
         el('p', { class: 'small muted' }, `選んだ効果の種類は変わりません。${price} G・粉${powder}個。数値が下がることもあります。`),
         stats.filter(([key]) => hasNumber(key)).map(([key, value]) => {

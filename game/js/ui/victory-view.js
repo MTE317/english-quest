@@ -1,4 +1,5 @@
 import { materialIcon } from './item-icons.js?v=item-pixel-1';
+import { ARMOR_DEFINITION_V1, definitionForInstance } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { maxHp, maxMp } from '../character.js?v=individual-weapon-rules-1';
 import { expeditionScene } from './scenery.js?v=map3-battle-backgrounds-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -67,7 +68,7 @@ export function createLootIcons(data, loot, gearName, game) {
     el('p', { class: 'muted small' }, '装備のアイコンを選ぶと性能を表示します。'));
   const buttons = [];
   const gearTiles = lootGearGroups(gear).flatMap(({ rarity, items }) => items.map(item => {
-    const def = data.equipment.get(item.id);
+    const def = item.armorRulesGeneration === ARMOR_DEFINITION_V1 ? definitionForInstance(data, item) : data.equipment.get(item.id);
     const name = def ? `${def.name}${item.enh > 0 ? ` +${item.enh}` : ''}` : gearName(item);
     const button = el('button', { type: 'button', class: 'result-icon-tile', 'data-rarity': rarity,
       'aria-label': `${name}、${rarityName(data, rarity)}の性能`, title: rarityName(data, rarity), 'aria-pressed': 'false', onclick: () => {
