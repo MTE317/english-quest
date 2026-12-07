@@ -1057,6 +1057,9 @@
   "new_game": {
     "gold": 1000,
     "day": 1,
+    "starting_equipment": {
+      "knight": { "weapon": "spear_t1", "offhand": "shield_t1" }
+    },
     "party_names": [
       "アルス",
       "ミーナ",

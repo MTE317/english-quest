@@ -44,7 +44,7 @@ test('749 authored weapons and shields / 129 additions coexist with originals wi
   assert.ok(craftAccess(zero,zero.equipment.get('sword_t1'),1));
 });
 
-test('new common pool uses #289 availability with generation-specific gear and unchanged starter allocations',()=>{
+test('new common pool uses #289 availability with generation-specific gear and starter allocations',()=>{
   const d=stage(), game=fresh(d);
   const ids=[];
   for(let star=1;star<=12;star++){
@@ -56,7 +56,8 @@ test('new common pool uses #289 availability with generation-specific gear and u
   }
   assert.equal(new Set(ids).size,300);
   for(const m of game.party)assert.match(m.equip.weapon.id,/_t1$/);
-  assert.deepEqual(game.party.map(m=>m.equip.weapon.id),fresh(zero).party.map(m=>m.equip.weapon.id));
+  const legacyParty=fresh(zero).party;
+  assert.deepEqual(game.party.map(m=>m.equip.weapon.id),legacyParty.map(m=>m.job==='knight'?'spear_t1':m.equip.weapon.id));
   assert.equal(rollGearDrop(d,game,'map1_grassland',1,rngFor(40)).effectSchema,2);
   assert.equal(rollGearDrop(d,game,'map1_grassland',1,rngFor(40),{affixGeneration:0}).effectSchema,undefined);
   assert.equal(gearDropCount({},()=>0),0);assert.equal(gearDropCount({boss:true},()=>.99),3);

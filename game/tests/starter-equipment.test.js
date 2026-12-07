@@ -1,12 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { loadData } from '../../sim/balance.mjs';
 import { MemoryStorage, realGameData } from './helpers.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { aptitudeGrade, makeGear, maxHp, maxMp, unequip } from '../js/character.js';
-import { changeJob } from '../js/growth.js';
+import { changeJob, learnAndEquipSkill } from '../js/growth.js';
 import { goldScale } from '../js/gold.js';
 import { GameSession } from '../js/save.js';
-import { createBattle, makeEnemy, nextTurn, setPending } from '../js/battle.js';
+import { actionOptions, createBattle, makeEnemy, nextTurn, setPending } from '../js/battle.js';
 import { returnAfterDefeat, returnToTown, startRun } from '../js/dungeon.js';
 
 const data = realGameData({ world: 'map2' });
@@ -73,6 +74,33 @@ test('新規は読み込み・転職・全滅復元後も追給なし。元の�
   assert.deepEqual(allGear(resumed.game).map(g => g.uid).sort((a,b) => a-b), present);
   assert.ok(resumed.game.party.every(m => m.hp === 0));
   assertUnique(resumed.game);
+});
+
+test('公開ルールの新規騎士は銅の槍と盾で盾打ちを使え、既存の騎士は読み込み後も元の装備を持つ', () => {
+  const live = loadData({ worldLayout: 'map5' });
+  const game = createNewGame(live, defaultPartySpecs(live));
+  const knightIndex = game.party.findIndex(m => m.job === 'knight');
+  const knight = game.party[knightIndex];
+  assert.equal(knight.equip.weapon.id, 'spear_t1');
+  assert.equal(knight.equip.offhand.id, 'shield_t1');
+  assert.equal(knight.equip.offhand.enh, 0);
+  assert.equal(knight.equip.offhand.rarity, 'common');
+  assert.equal(allGear(game).length, 25);
+  assert.equal(game.storage.gear.length, 0);
+  assertUnique(game);
+
+  assert.equal(knight.ap, 20);
+  learnAndEquipSkill(live, knight, 'knight_A01');
+  learnAndEquipSkill(live, knight, 'knight_A03');
+  assert.equal(knight.ap, 0);
+  const battle = createBattle(live, game, { enemies: [makeEnemy(live, 'slime')], seed: 918 });
+  assert.equal(actionOptions(live, game, battle, knightIndex).skills.find(x => x.skill.id === 'knight_A03')?.reason, '');
+
+  const existing = fresh();
+  const oldKnight = existing.party.find(m => m.job === 'knight');
+  const originalEquipment = structuredClone(oldKnight.equip);
+  normalizeGame(live, existing);
+  assert.deepEqual(oldKnight.equip, originalEquipment);
 });
 
 test('旧町セーブは装着済み品と強化・エンチャント・素材・道具を保持。倉庫を優先し、旧単位を換算後に補償する', () => {
