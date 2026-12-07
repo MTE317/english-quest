@@ -1,3 +1,4 @@
+import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { skillRestRecovery } from './skill-rulebook.js?v=skill-retuning-1';
 // Remaining legendary jobs: battle-only memory, miracles and command resources.
 import {passiveRules,grantMasterEffect,masterShieldRoom} from './job-combat.js?v=playtest-bag-equip-1';
@@ -10,6 +11,10 @@ const down=(g,b)=>g.party.map((m,i)=>m.hp<=0&&!b.allies[i].statuses?.petrify?i:-
 const enemies=b=>b.enemies.map((e,i)=>e.hp>0?i:-1).filter(i=>i>=0);
 const spent={overlord_A03:1,overlord_A05:1,overlord_A07:2,overlord_A09:3,saint_A06:1,saint_A07:2,saint_A08:1,saint_A09:3};
 export const finalTarget=s=>s.effect?.rules?.legendary_final?.target;
+const marchValue=(skill,clock)=>({rate:skill.isFinal?.08:at([.05,.07,.09],skill.effect.rules.legendary_final.level),
+  remaining:2,uses:skill.isFinal?2:1,grantedClock:clock});
+const raisesMarch=(next,old)=>!old||next.rate>old.rate
+  ||next.rate===old.rate&&(next.uses>old.uses||next.uses===old.uses&&next.remaining>=old.remaining);
 export function finalBlock(data,g,b,i,s){
  if(!finalTarget(s))return '';
  const a=b.allies[i],id=s.id,need=spent[id]??0;
@@ -17,6 +22,9 @@ export function finalBlock(data,g,b,i,s){
  if(['sage_A04','sage_A05','sage_A08','sage_A09'].includes(id)&&!a.sageMemory)return '術式記憶がない';
  if(['saint_A06','saint_A09'].includes(id)&&!down(g,b).length)return '蘇生できる味方がいない';
  if(id==='saint_A07'&&alive(g,b).every(t=>b.allies[t].saintWardApplied))return '護符を付けられる味方がいない';
+ if(id==='overlord_A02'&&battleCombatGeneration(data,b)===DEX_COMBAT
+     &&!alive(g,b).some(t=>raisesMarch(marchValue(s,b.actionClock),b.allies[t].overlordMarch)))
+   return 'すでに強い進軍の支援がかかっている';
  return '';
 }
 export function finalTargetBlock(g,b,i,s,target,action){
@@ -30,7 +38,7 @@ export function finalTargetBlock(g,b,i,s,target,action){
  if(kind==='ko_ally'&&!down(g,b).includes(target))return '蘇生できる味方を選ぶ';
  if(kind==='ko_allies'){
    const ts=action.targets??[];
-   if(!ts.length||ts.length>2||new Set(ts).size!==ts.length||ts.some(t=>!down(g,b).includes(t)))return '蘇生する味方を1〜2人選ぶ';
+   if(!Array.isArray(ts)||!ts.length||ts.length>2||new Set(ts).size!==ts.length||ts.some(t=>!down(g,b).includes(t)))return '蘇生する味方を1〜2人選ぶ';
  }
  if(s.id==='saint_A07'&&b.allies[target]?.saintWardApplied)return 'この味方には既に護符を付けた';
  if(s.id==='overlord_A04'&&i===target)return '自分以外を選ぶ';
@@ -163,7 +171,11 @@ export function runFinal(data,g,b,i,s,target,cm,action,ctx){
    if(cost){a.overlordHaki-=cost;if(cost>=2)a.overlordHealPending=true;}
    if(id==='overlord_A02'||id==='overlord_U01'){
      if(id==='overlord_U01')for(const t of foes)hit(t,1.45+.15*cost,undefined,'weapon');
-     for(const t of party)b.allies[t].overlordMarch={rate:id==='overlord_U01'?.08:at([.05,.07,.09],L),remaining:2,uses:id==='overlord_U01'?2:1,grantedClock:b.actionClock};
+     for(const t of party){
+       const next=marchValue(s,b.actionClock);
+       if(battleCombatGeneration(data,b)!==DEX_COMBAT||raisesMarch(next,b.allies[t].overlordMarch))
+         b.allies[t].overlordMarch=next;
+     }
    }else if(id==='overlord_A04'){
      a.overlordCover={target};a.masterCover={target:'selected',targetIndex:target,rate:1,cut:at([.10,.15,.20],L)+(s.effect.rules?.shield_cover_bonus??0),physical_only:false};
    }else if(id==='overlord_A05'){for(const t of party)if(t!==i){

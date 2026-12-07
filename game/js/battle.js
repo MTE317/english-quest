@@ -404,7 +404,7 @@ function endRound(data, game, b, onEnemyAction) {
       finishTrioOpportunity(b,i);
       finishCivicOpportunity(data,game,b,i);
       finishNature(data,game,b,i,natureContext(data,game,b,i));
-      finishLegendaryOpportunity(b,i);
+      finishLegendaryOpportunity(b,i,null,false,data);
       finishFinalOpportunity(data,game,b,i);
     }
   }
@@ -504,7 +504,7 @@ export function nextTurn(data, game, b, { onEnemyAction } = {}) {
     finishTrioOpportunity(b,u.i);
     finishCivicOpportunity(data,game,b,u.i);
     finishNature(data,game,b,u.i,natureContext(data,game,b,u.i));
-    finishLegendaryOpportunity(b,u.i);
+    finishLegendaryOpportunity(b,u.i,null,false,data);
     finishFinalOpportunity(data,game,b,u.i);
   }
   throw new Error('戦闘が進まない');
@@ -594,7 +594,7 @@ export function prepareQuizAction(data, game, b) {
   finishTrioOpportunity(b,i);
   finishCivicOpportunity(data,game,b,i);
   finishNature(data,game,b,i,natureContext(data,game,b,i));
-  finishLegendaryOpportunity(b,i);
+  finishLegendaryOpportunity(b,i,null,false,data);
   finishFinalOpportunity(data,game,b,i);
   b.turn = null;
   return false;
@@ -1010,6 +1010,50 @@ function temple7SupportPending(data,game,b,i,skill,action) {
     || advancedSkillBlock(data,game,b,i,skill) || advancedTargetBlock(data,game,b,i,skill,action.target,action);
 }
 
+const legendaryAllyChecks=new Set(['hero_A02','hero_A03','hero_A05','sage_A05','saint_A01','saint_A02','saint_A04','saint_A07','overlord_A04']);
+const legendaryEnemyChecks=new Set(['hero','demon_lord','sword_saint','sage','saint','overlord']);
+function legendaryUsefulAlly(data,game,b,i,skill,target){
+  if(battleCombatGeneration(data,b)!==DEX_COMBAT||!legendaryAllyChecks.has(skill.id))return '';
+  const m=game.party[target],a=b.allies[target];
+  if(!m?.hp||isPetrified(b,target))return '生存中の味方を選ぶ';
+  if(['hero_A02','overlord_A04'].includes(skill.id)&&i===target)return '自分以外を選ぶ';
+  if(skill.id==='saint_A07'&&a.saintWardApplied)return 'この味方には既に護符を付けた';
+  if(['hero_A05','saint_A02'].includes(skill.id))
+    return masterShieldRoom(data,game,b,target,skill.id)>0?'':'防護が上限に達している';
+  if(['hero_A03','saint_A01','saint_A04'].includes(skill.id)){
+    if(skill.id==='saint_A04'&&legendaryCurable(data,a))return '';
+    return legendaryCanHeal(data,game,b,target)?'':'HPを回復できない';
+  }
+  return '';
+}
+function legendaryCurable(data,a) {
+  return Object.keys(a.statuses??{}).some(id=>id!=='petrify'&&data.statusEffects.get(id)?.cure?.includes('万能薬'));
+}
+function legendaryCanHeal(data,game,b,target) {
+  const m=game.party[target];
+  return m?.hp>0&&!isPetrified(b,target)&&m.hp<maxHp(data,m)&&!has(b.allies[target],'noheal',data);
+}
+function legendaryNoEffectBlock(data,game,b,i,skill){
+  if(battleCombatGeneration(data,b)!==DEX_COMBAT)return '';
+  if(legendaryAllyChecks.has(skill.id)&&game.party.every((_,target)=>legendaryUsefulAlly(data,game,b,i,skill,target)))
+    return '効果を受けられる味方がいない';
+  if(['hero_A07','saint_A05','saint_A08'].includes(skill.id)
+      && !game.party.some((m,target)=>legendaryCanHeal(data,game,b,target)
+         ||skill.id==='saint_A08'&&m.hp>0&&!isPetrified(b,target)&&legendaryCurable(data,b.allies[target])))
+    return '回復・治療できる味方がいない';
+  if(skill.id==='sage_A06'&&game.party[i].mp>=maxMp(data,game.party[i])) return 'MPが満タン';
+  if(skill.id==='overlord_A05'&&!game.party.some((m,target)=>target!==i&&m.hp>0&&!isPetrified(b,target)))
+    return '支援できる味方がいない';
+  return '';
+}
+function legendaryPending(data,game,b,i,skill,action){
+  if(battleCombatGeneration(data,b)!==DEX_COMBAT||!legendaryEnemyChecks.has(skill.job))return '';
+  return legendaryBlock(data,game,b,i,skill)||finalBlock(data,game,b,i,skill)
+    ||legendaryNoEffectBlock(data,game,b,i,skill)
+    ||legendaryUsefulAlly(data,game,b,i,skill,action.target)
+    ||legendaryTargetBlock(game,b,i,skill,action.target)||finalTargetBlock(game,b,i,skill,action.target,action);
+}
+
 function skillBlock(data, game, b, i, s) {
   const m = game.party[i];
   const a = b.allies[i];
@@ -1033,7 +1077,7 @@ function skillBlock(data, game, b, i, s) {
   if (civicReason) return civicReason;
   const natureReason = natureBlock(data,game,b,i,s);
   if (natureReason) return natureReason;
-  const legendaryReason = legendaryBlock(data,game,b,i,s);
+  const legendaryReason = legendaryBlock(data,game,b,i,s) || legendaryNoEffectBlock(data,game,b,i,s);
   if (legendaryReason) return legendaryReason;
   const finalReason=finalBlock(data,game,b,i,s);
   if(finalReason)return finalReason;
@@ -1113,6 +1157,11 @@ export function actionOptions(data, game, b, i) {
     }
     if (s.id==='jester_A09' && battleCombatGeneration(data,b)===DEX_COMBAT)
       Object.assign(targetReasons,Object.fromEntries(b.enemies.map((_,index)=>[index,jesterLureBlock(data,b,s,index)])));
+    const legendaryAlly=legendaryAllyChecks.has(s.id)&&battleCombatGeneration(data,b)===DEX_COMBAT;
+    if(legendaryAlly) for(let t=0;t<game.party.length;t++) allyTargetReasons[t]=legendaryUsefulAlly(data,game,b,i,s,t);
+    if(battleCombatGeneration(data,b)===DEX_COMBAT&&legendaryEnemyChecks.has(s.job)
+        && (legendaryTarget(s)==='enemy'||finalTarget(s)==='enemy'))
+      for(let t=0;t<b.enemies.length;t++) targetReasons[t]=b.enemies[t]?.hp>0?'':'生存中の敵を選ぶ';
     const noTarget = Object.keys(targetReasons).length && b.enemies.every((enemy, index) => enemy.hp <= 0 || targetReasons[index]);
     const noAlly = Object.keys(allyTargetReasons).length && game.party.every((member, index) => member.hp <= 0 || b.allies[index].statuses?.petrify || allyTargetReasons[index]);
     const steal = s.kind === 'utility' && s.effect.rules?.steal;
@@ -1124,10 +1173,12 @@ export function actionOptions(data, game, b, i) {
     if (s.id === 'cook_A06') elements = elements.filter(taste => taste !== b.allies[i].dish?.taste);
     // 錬金術師：中和障壁は反応槽にある属性だけ、反応組み替えは先頭と別の属性だけ選べる。
     if (s.id === 'alchemist_A07') elements = elements.filter(element => (b.allies[i].reagents ?? []).some(x => x.element === element));
+    if (battleCombatGeneration(data,b)===DEX_COMBAT && ['sage_A04','sage_A07','sage_A08','sage_A09'].includes(s.id))
+      elements=elements.filter(element=>element!==b.allies[i].sageMemory?.element);
     if (s.id === 'alchemist_A08') elements = elements.filter(element => b.allies[i].reagents?.[0]?.element !== element);
     const noMode = elements.length === 0 && (s.effect.rules?.choose_element ?? s.effect.rules?.choose_mode ?? s.effect.choose_element ?? []).length > 0;
     return { skill: s, reason: skillBlock(data, game, b, i, s) || (noTarget ? (steal ? '盗める物を持つ敵がいない' : Object.values(targetReasons).find(Boolean) ?? '選べる敵がいない') : '')
-      || (noAlly && !tacticsTarget && !temple5Heal && !merchantTarget ? 'MPを渡せる味方がいない' : '') || (noMode ? '選べる型がない' : ''), targetReasons, allyTargetReasons, boost: boost ? { mp: boost.mp, bonus: boost.damage } : null,
+      || (noAlly && !tacticsTarget && !temple5Heal && !merchantTarget && !legendaryAlly ? 'MPを渡せる味方がいない' : '') || (noMode ? '選べる型がない' : ''), targetReasons, allyTargetReasons, boost: boost ? { mp: boost.mp, bonus: boost.damage } : null,
       hpCost: hpPayment(data,game,b,i,s), optionalBlessing: Boolean(s.effect.rules?.optional_blessing && ownedBlessing(b,i)),
       optionalClone: Boolean(s.effect.rules?.optional_clone && cloneCount(b.allies[i])),
       optionalCourage: s.id==='hero_A05' && (b.allies[i].heroCourage??0)>0,
@@ -1224,6 +1275,7 @@ export function resolvePending(data, game, b, correct) {
       || temple6Pending(data,game,b,i,skill,p.action)
       || temple7Pending(data,game,b,i,skill,p.action)
       || temple7SupportPending(data,game,b,i,skill,p.action)
+      || legendaryPending(data,game,b,i,skill,p.action)
       || (battleCombatGeneration(data,b) === DEX_COMBAT && skill.job==='strategist'
         ? (skill.id==='strategist_A08' && !(b.enemies[p.action.target]?.hp>0) ? '生存している敵を選んでください'
           : advancedSkillBlock(data,game,b,i,skill) || advancedTargetBlock(data,game,b,i,skill,p.action.target,p.action)) : '')
@@ -1246,7 +1298,7 @@ export function resolvePending(data, game, b, correct) {
     finishTrioOpportunity(b,i);
     finishCivicOpportunity(data,game,b,i);
     finishNature(data,game,b,i,natureContext(data,game,b,i));
-    finishLegendaryOpportunity(b,i);
+    finishLegendaryOpportunity(b,i,null,false,data);
     finishFinalOpportunity(data,game,b,i);
     if (b.queue.length) checkEnd(game, b);
     else checkDefeat(game, b);
@@ -1292,7 +1344,7 @@ export function resolvePending(data, game, b, correct) {
   finishTrioOpportunity(b,i);
   finishCivicOpportunity(data,game,b,i);
   finishNature(data,game,b,i,natureContext(data,game,b,i));
-  finishLegendaryOpportunity(b,i,chosenSkill,performed);
+  finishLegendaryOpportunity(b,i,chosenSkill,performed,data);
   finishFinalOpportunity(data,game,b,i,chosenSkill,performed);
   if (performed && correct && act.type !== 'flee' && !chosenSkill?.isFinal) gainUltimate(data, m, ultimateRules(data).gain_correct ?? 20);
   if (b.queue.length) checkEnd(game, b);
@@ -1358,7 +1410,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   let kind; let els; let hits;
   let imb = 1;
   if (base === 'weapon') {
-    kind = wt?.attackStat === 'mag' ? 'mag' : 'phys';
+    kind = wt?.attackStat === 'mag' && !skill?.effect.rules?.force_physical_weapon ? 'mag' : 'phys';
     els = wt?.elements ?? ['blunt'];
     if (wdef?.addedElement) els = [...new Set([...els, wdef.addedElement])];
     if (weapon) els = [...new Set([...els, ...Object.keys(battleGearEffects(data,m,weapon)).filter((key) => key.startsWith('ELEMENT:')).map((key) => key.slice(8))])];
@@ -1378,6 +1430,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   if (a.weaponEnchant?.remaining>0 && kind==='phys' && (!skill || skill.effect?.rules?.adaptive_enchant))
     els=[a.weaponEnchant.element];
   if(skill?.effect.rules?.secondary_element) els=[...new Set([...els,skill.effect.rules.secondary_element])];
+  if(skill?.effect.rules?.choose_best_weapon_element && els.length>1)
+    els=[els.reduce((best,element)=>elementMul(data,enemy,element)>elementMul(data,enemy,best)?element:best,els[0])];
   if (!els.length && kind === 'mag') els = ['none'];
   if (skill?.effect.hits) hits = skill.effect.hits;
   const mult = ((skill?.effect.m ?? 1) + (skill?.effect.rules?.rhythm_power ?? 0)*(a.advancedAction?.rhythmSpent ?? 0))
@@ -3441,26 +3495,36 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     const orderCut=!intent.sweep&&t===original?Math.max(ta.strategistOrder?.type==='guard'?ta.strategistOrder.rate:0,
       ta.strategistUltimate?.guard??0):0;
     for (const effect of Object.values(ta.masterEffects ?? {})) if (effect.consumeDirect) effect.consumedClock = b.enemyActionClock;
-    const cut = 1 - Math.min(f(data, 'damage_cut_cap'), bval(b.partyBuffs, 'cut') + bval(ta.buffs, 'cut')
+    const accumulatedCut = bval(b.partyBuffs, 'cut') + bval(ta.buffs, 'cut')
       + (memberMods(data, target).damage_cut ?? 0) + gearCut + (magic ? 0 : bval(ta.buffs, 'pcut'))
       + masterBuff(data, game, b, t, 'cut') + masterBuff(data, game, b, t, magic ? 'mcut' : 'pcut')
       + masterCutBonus(data, game, b, t, magic, e) + mysticCut(data, game, b, t, magic, incomingElements)
       + (counterStance?.cut ?? 0) + readGuardCut(b, t, magic, incomingElements)
       + (masterCover && t !== original ? masterCover.cover.cut ?? 0 : 0)+orderCut+civicIncomingCut(data,game,b,t,e)+natureIncomingCut(data,game,b,t)
-      +legendaryIncomingCut(data,game,b,t,incomingElements[0])+finalIncomingCut(data,game,b,t,incomingElements));
+      +legendaryIncomingCut(data,game,b,t,incomingElements[0])+finalIncomingCut(data,game,b,t,incomingElements);
+    const cut = 1 - Math.min(f(data,'damage_cut_cap'),accumulatedCut);
     const ecut = allyElementMultiplier(data, game, b, t, attackElement, magic);
     const dmg = evaluate(f(data, 'enemy_damage'), { atk, df, r: between(b, f(data, 'enemy_rand')) })
       * Math.max(f(data, 'minimum_damage_share'), cover * cut * ecut)
       * (charge&&ta.redesignGuard?.through>=b.round?1-ta.redesignGuard.cut:1)
       * (activeField(game,b) && incomingElements.includes(b.field.element)?1+b.field.rate:1);
     const beforeHp = target.hp;
+    if(battleCombatGeneration(data,b)===DEX_COMBAT && ta.swordGuardApplied){
+      const plainCut=1-Math.min(f(data,'damage_cut_cap'),accumulatedCut-ta.swordGuardApplied);
+      if(Math.max(f(data,'minimum_damage_share'),cover*plainCut*ecut)
+          <=Math.max(f(data,'minimum_damage_share'),cover*cut*ecut))delete ta.swordGuardApplied;
+    }
     if(orderCut>0){if(ta.strategistOrder?.type==='guard')delete ta.strategistOrder;
       if(ta.strategistUltimate)delete ta.strategistUltimate.guard;}
     const remaining=!intent.sweep&&t===original ? absorbCompanionGuard(data,game,b,t,dmg) : dmg;
     if(remaining>0)damageAlly(data, game, b, t, remaining, `${enemy.name}の${skill?.name ?? magicName ?? '攻撃'}！ ${target.name}に`, { side: 'enemy', i: e, direct:true });
     if (target.hp < beforeHp) noteDuelHit(game, b, t, e);
     legendaryAfterDamage(data,game,b,t,beforeHp);
-    if (masterCover && t !== original && target.hp < beforeHp) {onMasterCover(data, game, b, t, true);legendaryOnCover(data,game,b,t,true);}
+    if (masterCover && t !== original) {
+      if(target.hp<beforeHp)onMasterCover(data,game,b,t,true);
+      if(target.hp<beforeHp || battleCombatGeneration(data,b)===DEX_COMBAT&&remaining>0&&ta.heroCover)
+        legendaryOnCover(data,game,b,t,true);
+    }
     for (const id of Object.keys(ta.statuses)) if (data.statusEffects.get(id)?.kind === 'skip_until_hit') delete ta.statuses[id];
     if (target.hp <= 0) continue;
     const counter = Math.min(1, bval(ta.buffs, 'counter') + Math.min(f(data, 'counter_affix_cap'), battleAffix(data,target, 'COUNTER') / 100));
