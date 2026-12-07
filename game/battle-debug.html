@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>敵の編成テスト - English Quest</title>
+  <link rel="stylesheet" href="css/style.css?v=return-rank-1">
+  <link rel="stylesheet" href="css/battle.css?v=enemy-action-names-1">
+  <link rel="stylesheet" href="css/adventure.css?v=map5-battle-backgrounds-1">
+  <link rel="stylesheet" href="css/pixel-ui.css?v=skill-growth-2">
+</head>
+<body>
+  <main class="app">
+    <header class="bar"><h1>敵の編成テスト</h1></header>
+    <div id="view"><p class="muted" role="status">読み込み中…</p></div>
+    <nav aria-label="戦闘テスト">
+      <div class="row">
+        <a class="btn" href="?enemies=5">敵5体で開始</a>
+        <a class="btn" href="?enemies=8">敵8体で開始</a>
+      </div>
+      <a class="btn" href="debug.html">開発用メニューに戻る</a>
+    </nav>
+  </main>
+  <script type="module" src="js/pages/battle-debug-page.js?v=enemy-count-debug-1"></script>
+</body>
+</html>
