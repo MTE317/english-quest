@@ -600,7 +600,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
   function command(icon, label, onclick, detail = null, disabled = false) {
     return el('button', { class: 'battle-command', onclick, disabled },
-      el('span', { class: 'battle-command-icon', 'aria-hidden': 'true' }, icon),
+      el('span', { class: 'battle-command-icon', 'data-command-icon': icon, 'aria-hidden': 'true' }),
       el('span', { class: 'battle-command-copy' }, label, detail ? el('small', {}, detail) : null));
   }
 
@@ -616,7 +616,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const notice = message ? el('p', { class: 'battle-notice', role: 'status' }, message) : null;
     if (opts.landing) {
       showPanel(`${member.name}の番`,[notice,el('p',{class:'battle-notice'},'跳躍から着地して攻撃する。追加のMP消費なし。'),
-        el('div',{class:'battle-commands'},command('✦','着地攻撃',()=>ask(opts.landing),b.enemies[opts.landing.target].name))]);
+        el('div',{class:'battle-commands battle-commands-single'},command('skill','着地攻撃',()=>ask(opts.landing),b.enemies[opts.landing.target].name))]);
       return;
     }
 
@@ -646,13 +646,12 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     }
 
     showPanel(`${member.name}の番`, [notice, el('div', { class: 'battle-commands' },
-      command('⚔', '攻撃', () => choose({ type: 'attack' })),
-      command('🛡', '防御', () => choose({ type: 'redesignGuard' }), '次の巡まで被害を軽減'),
-      command('✦', 'スキル', () => showCommand('skill')),
-      command('★', '奥義', () => showCommand('ultimate')),
-      command('✚', '道具', () => showCommand('item')),
-      command('↪', '逃亡', () => choose({ type: 'flee' }),
-        opts.flee.reason || `成功率 ${Math.round(opts.flee.rate * 100)}%`, !!opts.flee.reason))]);
+      command('attack', '攻撃', () => choose({ type: 'attack' })),
+      command('guard', '防御', () => choose({ type: 'redesignGuard' })),
+      command('skill', 'スキル', () => showCommand('skill')),
+      command('ultimate', '奥義', () => showCommand('ultimate')),
+      command('item', '道具', () => showCommand('item')),
+      command('flee', '逃亡', () => choose({ type: 'flee' }), opts.flee.reason, !!opts.flee.reason))]);
   }
 
   function listChoice(name, amount, detail, onclick, reason, icon = null) {
