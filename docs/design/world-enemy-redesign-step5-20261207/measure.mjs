@@ -15,7 +15,8 @@ export function measure(F,M,N,options={}){
  function rng(seed){let v=seed>>>0;return()=>{v=(v+0x6D2B79F5)>>>0;let t=Math.imul(v^(v>>>15),v|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;}}
  function pick(a,r,w=x=>1){if(!a.length)return null;let z=r()*sum(a.map(w));for(let x of a){z-=w(x);if(z<=0)return x;}return a.at(-1)}
  function quantile(a,q){let b=a.slice().sort((x,y)=>x-y);return b.length?b[Math.floor((b.length-1)*q)]:0}
- function levelFor(n){let range=n.plannedLevels??[n.level,n.level];let b=Object.values(n.fixedBattles??{}).map(x=>M[x.boss].level-1);return Math.max(1,Math.round(mean(range)),...b);}
+ function levelFor(n){let range=n.plannedLevels??[n.level,n.level];return Math.max(1,Math.round(mean(range))+(n.key==='01'?0:1));}
+ function bossLevelFor(n,entry){return Math.max(levelFor(n),M[entry[1].boss].level-1);}
  function kit(n,party,enh,prepared,lvOffset=0){
   let lv=clamp(levelFor(n)+lvOffset,1,99),star=n.rank,t=tiers[star],mult=1+F.enhancePerLevel*enh;
   return parties[party].map((id,i)=>{let j=jobs[id],g=j.grades,s={};for(let k of ['str','dex','mag','def','res','spd','luk'])s[k]=8+6*grade[g[k]]+(lv-1)*1.6*grade[g[k]];s.hp=70+30*grade[g.hp]+(lv-1)*9*grade[g.hp];s.mp=12+6*grade[g.mp]+(lv-1)*2;
@@ -47,7 +48,7 @@ export function measure(F,M,N,options={}){
  function end(u){for(let [k,v] of Object.entries(u.st))if(--v.turns<=0)delete u.st[k];for(let [k,v] of Object.entries(u.buff))if(--v.turns<=0)delete u.buff[k];if(u.controlGuard>0)u.controlGuard--;}
  function blocked(u,r){return ['sleep','freeze','stun','petrify'].some(k=>u.st[k])||!!u.st.paralysis&&r()<.3;}
  function setBuff(u,k,rate,turns){if(!k)return;u.buff[k]={rate:Math.max(rate,u.buff[k]?.rate??0),turns:turns+1};}
- function enemy(id,n,variant,fixedBoss,adjust){let p=M[id],old=variant==='old',boss=!!fixedBoss,base=old?originalStats[id]:p.stats,s={...base},sc=old?(boss?F.worldCombat.bosses[id]??{}:F.worldCombat.ordinary[n.region]??{}):null;if(sc){s.hp*=sc.hp??1;s.str*=sc.power??1;s.mag*=sc.magicPower??sc.power??1;s.mp*=sc.mp??1;}let tune=(!old?adjust?.enemies?.[id]:null)??{};for(let k of ['hp','str','mag','def','res','spd','mp'])if(tune[k]!=null)s[k]*=tune[k];
+ function enemy(id,n,variant,fixedBoss,adjust,fixedFight=false){let p=M[id],old=variant==='old',boss=!!fixedBoss,base=old?originalStats[id]:p.stats,s={...base},sc=old?(boss?F.worldCombat.bosses[id]??{}:fixedFight?{}:F.worldCombat.ordinary[n.region]??{}):null;if(sc){s.hp*=sc.hp??1;s.str*=sc.power??1;s.mag*=sc.magicPower??sc.power??1;s.mp*=sc.mp??1;}let tune=(!old?adjust?.enemies?.[id]:null)??{};for(let k of ['hp','str','mag','def','res','spd','mp'])if(tune[k]!=null)s[k]*=tune[k];
    let m=old?F.monsters[id]??p:p,skills=old?oldSkills[id]:[p.basic,...p.skills];skills=(skills??[p.basic,...p.skills]).map(x=>({...x,power:(x.power??1)*(tune.skillPower?.[x.id]??1),weight:x.weight*(tune.skillWeight?.[x.id]??1)}));
    if(old&&boss){let sweep=skills.find(x=>x.sweep);let every=sc?.sweepEvery??F.bossPatterns.sweep_every??3;if(!sweep&&sc?.sweepEvery)sweep={id:'old-sweep',kind:'attack',targets:'all',power:F.bossPatterns.sweep_power??.65,type:m.magicRate>.5?'magic':'physical',element:m.element??'none',weight:1,mp:4,cooldown:0};if(sweep)sweep={...sweep,every,maxUses:sc?.sweepUses??sweep.maxUses??99};skills=skills.filter(x=>!x.sweep);if(sweep)skills.push({...sweep,sweep:true});}
    return {side:'e',id,p,s,skills,old,boss,grade:p.grade,i:0,hp:Math.round(s.hp),maxHp:Math.round(s.hp),mp:Math.round(s.mp),maxMp:Math.round(s.mp),st:{},buff:{},cool:{},used:{},cover:null,charge:null,statusHits:{},controlGuard:0,weak:m.weak??[],resist:m.resist??[],strongWeak:m.strongWeak??[],immune:m.immune??[],aff:m.statusAffinity??{},sc};
@@ -63,7 +64,7 @@ export function measure(F,M,N,options={}){
  function cure(t,id){let z=F.items[id]?.value;if(z==='all')t.st={};else if(id==='antidote'){delete t.st.poison;delete t.st.toxic;}else for(let st of String(z).split('|'))delete t.st[st];}
  function matchPartyTargets(a,sk){return sk.targets==='all'?living(a):a.filter(active);}
  function battle(A,ids,n,variant,fixedBoss,bg,acc,seed,adjust,metrics){
-  let r=rng(seed),q=rng(seed^0x92a7c321),E=ids.map((id,i)=>({...enemy(id,n,variant,fixedBoss===id,adjust),i}));let round=0,clock=0,playerDamage=0,enemyDamage=0,questions=0,heals=0,skipTurns=0,maxHitShare=0,chargeCount=0,chargeInterrupt=0,chargeReleased=0,poisonPursuits=0,allyDeaths=0;const R=()=>.9+.2*r(),answer=()=>{questions++;return q()<acc?1:.1+.4*q();};
+  let r=rng(seed),q=rng(seed^0x92a7c321),E=ids.map((id,i)=>({...enemy(id,n,variant,fixedBoss===id,adjust,!!fixedBoss),i}));let round=0,clock=0,playerDamage=0,enemyDamage=0,questions=0,heals=0,skipTurns=0,maxHitShare=0,chargeCount=0,chargeInterrupt=0,chargeReleased=0,poisonPursuits=0,allyDeaths=0;const R=()=>.9+.2*r(),answer=()=>{questions++;return q()<acc?1:.1+.4*q();};
   for(let a of A){a.buff={};a.cover=null;a.guard=false;}
   function allyHit(a,t,sk,cm,mul=1){if(!active(t))return;let original=t,cover=E.find(e=>active(e)&&e.cover?.target===t.i&&!blocked(e,()=>1)&&!e.st.confusion&&!e.st.charm);if(cover&&sk.targets!== 'all'&&!(sk.targets>1)){t=cover;cover.cover=null;}
    let magic=sk.base==='mag'||(sk.base==='weapon'||!sk.base)&&['staff','tome','instrument'].includes(jobs[a.id].weapon);let els=sk.element?[sk.element]:a.els;let attack=sk.base==='def'?val(a,'def'):sk.base==='phys'?val(a,'str'):sk.base==='mag'?val(a,'mag')+a.spell: a.ability*(magic?1+(a.buff.mag?.rate??0):1+(a.buff.str?.rate??0))+a.wp;
@@ -80,13 +81,13 @@ export function measure(F,M,N,options={}){
    let alive=living(A),es=living(E),low=alive.slice().sort((x,y)=>ratio(x)-ratio(y))[0];let dead=A.find(x=>x.hp<=0),charged=es.filter(e=>e.charge&&e.charge.round===round);
    let heavyCharge=charged.some(e=>e.charge.sk.targets==='all'||e.charge.target===a.i);
    // A charge always offers a defense opportunity: guard only at release round, no English question.
-   if(heavyCharge&&a.prepared&&!(a.id==='white_mage'&&low&&ratio(low)<.35)&&!a.st.fear){a.guard=true;end(a);return;}
+   if(heavyCharge&&!(a.id==='white_mage'&&low&&ratio(low)<.35)&&!a.st.fear){a.guard=true;end(a);return;}
    let healer=a.id==='white_mage'&&!a.st.silence&&!a.st.fear;
    let cureTarget=alive.filter(x=>x.st.curse||x.st.petrify||x.st.doom||x.st.sleep||x.st.freeze||x.st.silence||x.st.seal||x.st.paralysis||x.st.poison||x.st.bleed||x.st.burn).sort((x,y)=>Number(!!y.st.curse||!!y.st.sleep||!!y.st.freeze)-Number(!!x.st.curse||!!x.st.sleep||!!x.st.freeze))[0];
    let use=false,skill;
    if(dead&&alive.length<=5&&healer&&(skill=skillFor(a,'A04'))&&a.mp>=skill.mp){let cm=answer();a.mp-=skill.mp;dead.hp=Math.max(1,Math.round(dead.maxHp*.3*cm));dead.st={};heals++;use=true;}
    if(!use&&dead&&alive.length<=3&&spend(bg,bg.rev)){let cm=answer();dead.hp=Math.max(1,Math.round(dead.maxHp*.3*cm));dead.st={};heals++;use=true;}
-   if(!use&&cureTarget&&((cureTarget.st.curse||cureTarget.st.doom||cureTarget.st.sleep||cureTarget.st.freeze||cureTarget.st.silence||cureTarget.st.seal)||a.prepared&&es.some(e=>e.skills.some(s=>s.when?.targetHas||s.when?.targetHasAny)))){
+   if(!use&&cureTarget&&((cureTarget.st.curse||cureTarget.st.doom||cureTarget.st.sleep||cureTarget.st.freeze||cureTarget.st.silence||cureTarget.st.seal)||es.some(e=>e.skills.some(s=>s.when?.targetHas||s.when?.targetHasAny)))){
     let c=availableCure(cureTarget,bg);let sk=healer?skillFor(a,'A03'):null;let cures=sk?.rules?.cure_statuses??[];if(sk&&a.mp>=sk.mp&&cures.some(x=>cureTarget.st[x])&&!cureTarget.st.curse){let cm=answer();a.mp-=sk.mp;if(cm===1)for(let st of cures)delete cureTarget.st[st];use=true;}else if(c&&spend(bg,c.id)){if(answer()===1)cure(cureTarget,c.id);use=true;}
    }
    if(!use&&healer&&alive.filter(x=>ratio(x)<.68&&!x.st.curse).length>=3&&(skill=skillFor(a,'A02'))&&a.mp>=skill.mp){let cm=answer();a.mp-=skill.mp;for(let t of alive)heal(t,(val(a,'mag')+a.spell)*skill.m*1.15*cm);heals++;use=true;}
@@ -94,7 +95,7 @@ export function measure(F,M,N,options={}){
    if(!use&&low&&ratio(low)<.30&&!low.st.curse&&spend(bg,bg.pot)){heal(low,+F.items[bg.pot].value*answer());heals++;use=true;}
    if(!use&&a.mp/a.maxMp<.16&&(a.id==='white_mage'||a.id==='black_mage')&&bg.counts[bg.mp]>0){spend(bg,bg.mp);a.mp=Math.min(a.maxMp,a.mp+Math.round(+F.items[bg.mp].value*answer()));use=true;}
    if(!use&&a.id==='bard'&&!a.st.silence&&!a.st.fear&&es.length>=2&&(skill=skillFor(a,'A02'))&&a.mp>=skill.mp&&!alive.some(x=>x.buff.str)){let cm=answer();a.mp-=skill.mp;for(let t of alive)for(let [k,v] of Object.entries(skill.buff??{}))setBuff(t,k,v*cm,skill.turns??3);use=true;}
-   if(!use&&a.id==='knight'&&a.prepared&&a.mp>=3&&es.some(e=>e.charge?.sk.targets===1&&e.charge.round===round)&&!a.st.seal&&!a.st.fear){let threat=charged.find(e=>e.charge.target!==a.i);if(threat){a.cover={target:threat.charge.target};a.mp-=3;answer();use=true}}
+   if(!use&&a.id==='knight'&&a.mp>=3&&es.some(e=>e.charge?.sk.targets===1&&e.charge.round===round)&&!a.st.seal&&!a.st.fear){let threat=charged.find(e=>e.charge.target!==a.i);if(threat){a.cover={target:threat.charge.target};a.mp-=3;answer();use=true}}
    if(!use&&es.length){let normal={id:'normal',m:1,base:'weapon',mp:0,normal:true,targets:1},candidates=[normal];if(!a.st.fear){
      let ids=a.id==='warrior'?['A01','A02']:a.id==='knight'?a.shield?['A03']:[]:a.id==='monk'?['A02']:a.id==='thief'?['A01','A04']:a.id==='hunter'?['A01','A05']:a.id==='black_mage'?['A01','A02','A03','A04','A05','A06']:[];
      for(let id of ids){let s=skillFor(a,id);if(!s||a.mp<s.mp)continue;let mag=s.base==='mag';if(mag&&a.st.silence||!mag&&a.st.seal)continue;let targets=a.id==='black_mage'&&['A04','A05','A06'].includes(id)?'all':a.id==='warrior'&&id==='A02'?(a.lv>=22?'all':a.lv>=12?3:2):1;if(targets==='all'&&es.length<3||targets>1&&es.length<2)continue;candidates.push({...s,targets});}
@@ -120,7 +121,7 @@ export function measure(F,M,N,options={}){
     let status=sk.conditionalPower?.status,conditional=status&&t.st[status]?sk.conditionalPower.multiplier:1;if(!status&&sk.when?.targetHasAny&&sk.when.targetHasAny.some(s=>t.st[s]))conditional=sk.effect?.conditionalMultiplier??1.5;if(conditional>1)poisonPursuits++;
     if((e.st.blind&&!magic&&r()<.5)||(!t.st.bind&&r()<t.eva))continue;
     let base=val(e,magic?'mag':'str')*1.62*power*conditional*100/(100+val(t,magic?'res':'def'))*R();let cut=(t.guard?.6:1)*(1-(t.resist[element]??0))*cover;
-    let damage=Math.min(t.hp,Math.max(0,Math.round(base*Math.max(.08,cut))));maxHitShare=Math.max(maxHitShare,damage/t.maxHp);let before=t.hp;enemyDamage+=hurt(t,damage);if(before>0&&t.hp<=0)allyDeaths++;
+    let damage=Math.min(t.hp,Math.max(0,Math.round(base*Math.max(.08,cut))));maxHitShare=Math.max(maxHitShare,Math.round(base*Math.max(.08,cut))/t.maxHp);let before=t.hp;enemyDamage+=hurt(t,damage);if(before>0&&t.hp<=0)allyDeaths++;
     if(active(t)&&damage>0)for(let s of sk.ailments??[])inflict(t,s.id,s.rate,r,clock,s.turns);
    }
   }
@@ -164,16 +165,16 @@ export function measure(F,M,N,options={}){
  function runRows(spec,accuracy,party,samples,ss=seasons,lvOffset=0){let out=[];for(let n of nodes){let runs=[];for(let s of ss)for(let k=0;k<samples;k++){let seed=(seedBase+Number(n.key)*7727+seasons.indexOf(s)*99109+k*7919)>>>0;runs.push(expedition(n,spec.v,{party,enh:spec.enh,prepared:spec.prepared,lvOffset},s,accuracy,seed,adj));}out.push({node:n.key,name:n.name,map:n.region,star:n.rank,level:clamp(levelFor(n)+lvOffset,1,99),party,accuracy,scenario:spec.key,...aggregate(runs)});}return out;}
  if(mode==='main'||mode==='all'){for(let v of variants.filter(v=>!options.variants||options.variants.includes(v.key)))rows.push(...runRows(v,accuracy,'default',samples));}
  if(mode==='sensitivity'||mode==='all'){for(let party of ['martial','arcane'])for(let acc of [.65,.95])for(let v of variants.filter(v=>['new0','prepared'].includes(v.key)))sens.push(...runRows(v,acc,party,Math.max(2,Math.floor(samples/2)),['spring','autumn']));}
- function bossProbe(n,entry,spec,party,acc,num,tune,lvOffset=0){let rs=[];for(let k=0;k<num;k++){let A=kit(n,party,spec.enh,spec.prepared,lvOffset),bg=bag(n,spec.enh,spec.prepared),seed=(seedBase+Number(n.key)*7727+Number(entry[0])*10709+k*7919)>>>0;let x=battle(A,entry[1].enemies,n,spec.v,entry[1].boss,bg,acc,seed,tune);rs.push(x);}let wins=rs.filter(x=>x.won);return {n:num,wins:wins.length,win:rnd(wins.length/num),questions:rnd(mean(wins.map(x=>x.questions)),1),meanQuestions:rnd(mean(rs.map(x=>x.questions)),1),hp:rnd(mean(wins.map(x=>x.remainingHP))),dead:rnd(mean(rs.map(x=>x.dead))),p95Hit:rnd(quantile(rs.map(x=>x.maxHitShare),.95)),charges:sum(rs.map(x=>x.chargeCount)),released:sum(rs.map(x=>x.chargeReleased))};}
- if(['boss','all','main'].includes(mode)){for(let n of nodes)for(let e of Object.entries(n.fixedBattles??{}))for(let v of variants.filter(v=>!options.variants||options.variants.includes(v.key))){let x=bossProbe(n,e,v,'default',accuracy,options.bossSamples??32,adj);bossRows.push({node:n.key,star:n.rank,level:levelFor(n),floor:+e[0],boss:e[1].boss,name:M[e[1].boss].name,grade:M[e[1].boss].grade,scenario:v.key,...x})}}
+ function bossProbe(n,entry,spec,party,acc,num,tune,lvOffset=0){let rs=[];for(let k=0;k<num;k++){let A=kit(n,party,spec.enh,spec.prepared,bossLevelFor(n,entry)-levelFor(n)+lvOffset),bg=bag(n,spec.enh,spec.prepared),seed=(seedBase+Number(n.key)*7727+Number(entry[0])*10709+k*7919)>>>0;let x=battle(A,entry[1].enemies,n,spec.v,entry[1].boss,bg,acc,seed,tune);rs.push(x);}let wins=rs.filter(x=>x.won);return {n:num,wins:wins.length,win:rnd(wins.length/num),questions:rnd(mean(wins.map(x=>x.questions)),1),meanQuestions:rnd(mean(rs.map(x=>x.questions)),1),hp:rnd(mean(wins.map(x=>x.remainingHP))),dead:rnd(mean(rs.map(x=>x.dead))),p95Hit:rnd(quantile(rs.map(x=>x.maxHitShare),.95)),charges:sum(rs.map(x=>x.chargeCount)),released:sum(rs.map(x=>x.chargeReleased))};}
+ if(['boss','all','main'].includes(mode)){for(let n of nodes)for(let e of Object.entries(n.fixedBattles??{}))for(let v of variants.filter(v=>!options.variants||options.variants.includes(v.key))){let x=bossProbe(n,e,v,'default',accuracy,options.bossSamples??32,adj);bossRows.push({node:n.key,star:n.rank,level:levelFor(n),floor:+e[0],bossLevel:bossLevelFor(n,e),boss:e[1].boss,name:M[e[1].boss].name,grade:M[e[1].boss].grade,scenario:v.key,...x})}}
  if(mode==='tune'){
   // Small predeclared grid; select candidates on a training seed, then verify on independent seeds.
   const prep=variants.find(v=>v.key==='prepared'),bare=variants.find(v=>v.key==='new0');
-  const candidates=options.bossGrid??[[1,1],[1.15,1.12],[1.3,1.25],[.88,.90],[.75,.8],[1.15,.9],[.85,1.12],[1.45,1.35]];
+  const candidates=options.bossGrid??[[1,1],[1.15,1.25],[1.3,1.45],[1.0,1.5],[1.2,1.65],[1.0,1.9],[1.1,2.15],[.9,2.4],[1.25,2.0],[1.35,2.4],[.88,.90],[.75,.8],[.8,1.15],[1.5,1.5]];
   for(let n of nodes)for(let e of Object.entries(n.fixedBattles??{})){let id=e[1].boss,grade=M[id].grade;if(grade==='midboss'&&n.rank===1)continue;let best=null,grid=[];for(let [h,p] of candidates){let tune={...adj,enemies:{...adj.enemies,[id]:{hp:h,str:p,mag:p}}},a=bossProbe(n,e,bare,'default',.8,options.tuneSamples??16,tune),b=bossProbe(n,e,prep,'default',.8,options.tuneSamples??16,tune);
    let target=grade==='midboss'?.35:grade==='optionalBoss'?.10:.20,targetP=grade==='optionalBoss'?.70:.85;
    // No automatic hidden difficulty; choose an explicit candidate to review. Favor reaching prepared target, then low unprepared, moderate length and smallest change.
-   let score=5*Math.max(0,targetP-b.win)+3*Math.max(0,a.win-target)+.012*Math.max(0,b.questions-55)+.008*Math.max(0,18-b.questions)+.16*(Math.abs(Math.log(h))+Math.abs(Math.log(p)));
+   let score=5*Math.max(0,targetP-b.win)+3*Math.max(0,a.win-target)+.012*Math.max(0,b.questions-55)+.008*Math.max(0,18-b.questions)+.20*Math.max(0,b.p95Hit-1.10)+.16*(Math.abs(Math.log(h))+Math.abs(Math.log(p)));
    grid.push({h,p,unprepared:a,prepared:b,score:rnd(score,4)});if(!best||score<best.score)best={h,p,score,unprepared:a,prepared:b};}
    bossDetail.push({node:n.key,star:n.rank,boss:id,grade,selected:best,grid});
   }
