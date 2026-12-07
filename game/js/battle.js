@@ -2680,14 +2680,20 @@ export const ENEMY_TACTIC_NAMES = Object.freeze({ heal: '回復術', ward: '自�
 /** ボスの大技は固定周期。画面も同じ関数から次の行動を予告できる。 */
 export function enemyIntent(data, enemy, round) {
   const rule = data.balance.boss_patterns ?? {};
-  const every = Math.max(2, Number(rule.sweep_every ?? 3));
+  const every = Math.max(2, Number(enemy.sweepEvery ?? rule.sweep_every ?? 3));
   if (enemy.skillProfile) {
     const skill = enemy.skillProfile.skills.find(s => s.sweep);
     const enabled = rule.enabled !== false && (enemy.boss || enemy.bounty) && skill && enemySkillAllowed(enemy,skill,round);
-    const sweep = Boolean(enabled && round > 0 && round % every === 0);
-    const warning = Boolean(enabled && round > 0 && (round+1) % every === 0);
-    return {sweep,warning,mp:sweep?skill.mp:0,power:sweep?skill.power:1,
-      skill:sweep?skill:null,label:sweep?skill.name:warning?`次の巡に${skill.name}（全体攻撃）`:'通常攻撃'};
+    const enraged = enemy.enragedSweep;
+    const interval = current => current >= (enraged?.round ?? Infinity) ? enraged.every ?? every : every;
+    const sweep = Boolean(enabled && round > 0 && round % interval(round) === 0);
+    const warning = Boolean(!sweep && enabled && round > 0 && (round + 1) % interval(round + 1) === 0);
+    const strengthened = (sweep || warning) && enraged && (warning ? round + 1 : round) >= enraged.round;
+    const name = strengthened ? `強化・${skill.name}` : skill?.name;
+    const startsNext = sweep && enraged?.round === round + 1 && enemy.mp >= skill.mp * 2;
+    const sweepLabel = startsNext ? `${name}（次の巡から全体攻撃が強化）` : name;
+    return {sweep,warning,mp:sweep?skill.mp:0,power:sweep?skill.power*(strengthened?enraged.power:1):1,
+      skill:sweep?skill:null,label:sweep?sweepLabel:warning?`次の巡に${name}（全体攻撃）`:'通常攻撃'};
   }
   const sweepMp = Number(rule.sweep_mp ?? 4);
   const enabled = rule.enabled !== false && enemy.boss && (enemy.mp ?? Infinity) >= sweepMp;
@@ -2913,7 +2919,7 @@ function enemyTurn(data, game, b, e, onEnemyAction) {
       finish({performed:true,magic:skill.magic,physical:!skill.magic});
       return;
     }
-    intent.power = skill.power;
+    if (!intent.sweep) intent.power = skill.power;
   }
   if (!enemy.skillProfile && !intent.sweep && enemy.tactics && (enemy.mp ?? 0) >= 3 && !enemy.statuses.silence && !enemy.statuses.fear) {
     const friend = enemy.tactics === 'heal' && b.enemies.find((unit) => enemyCanAct(unit) && !unit.statuses.curse && unit.hp <= unit.maxHp * 0.55);
