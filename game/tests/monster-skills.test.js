@@ -13,9 +13,9 @@ function setup(id,others=[]){
  const b=createBattle(data,game,{enemies,seed:123});
  return {game,b,enemy:enemies[0]};
 }
-function act(c,round=1){
+function act(c,round=1,onEnemyAction){
  c.b.turn=null;c.b.pending=null;c.b.round=round;c.b.queue=[{side:'enemy',i:0},{side:'ally',i:0}];
- return collectBattleHits(c.b,()=>nextTurn(data,c.game,c.b));
+ return collectBattleHits(c.b,()=>nextTurn(data,c.game,c.b,{onEnemyAction}));
 }
 function onlySpecial(c,kind='attack'){
  const skill=c.enemy.skillProfile.skills.find(s=>!s.basic&&s.kind===kind&&!s.sweep);
@@ -103,5 +103,32 @@ test('ボスの専用全体攻撃は前巡に予告し、MPを一度だけ消費
 
 test('旧セーブの敵は技定義を自動で書き換えず、従来の通常攻撃を使う',()=>{
  const c=setup('slime');delete c.enemy.skillProfile;c.enemy.magicRate=0;
- act(c);assert.equal(c.enemy.lastSkillId,undefined);assert.ok(c.b.log.some(s=>s.includes('スライムの攻撃')));
+ const actions=[];
+ act(c,1,(index,name)=>actions.push([index,name]));
+ assert.deepEqual(actions,[[0,'通常攻撃']]);
+ assert.equal(c.enemy.lastSkillId,undefined);assert.ok(c.b.log.some(s=>s.includes('スライムの攻撃')));
+});
+
+test('敵の技名は、ダメージの有無にかかわらず行動した個体の順に通知する',()=>{
+ const c=setup('owl_sage',['stone_statue','cave_bat','slime','storm_eagle']);
+ const [healer,guard,attacker,sleeping,boss]=c.b.enemies;
+ const onlySkill=(enemy,match)=>{
+  const skill=enemy.skillProfile.skills.find(match);
+  enemy.skillProfile.skills=[skill];
+  return skill.name;
+ };
+ attacker.hp=Math.floor(attacker.maxHp/3);
+ sleeping.statuses.sleep={turns:2};
+ const heal=onlySkill(healer,s=>s.kind==='heal');
+ const buff=onlySkill(guard,s=>s.kind==='buff');
+ const attack=onlySkill(attacker,s=>s.kind==='attack'&&!s.basic);
+ const sweep=onlySkill(boss,s=>s.sweep);
+ c.b.round=3;
+ c.b.queue=[...c.b.enemies.map((_,i)=>({side:'enemy',i})),{side:'ally',i:0}];
+ const actions=[];
+ const hits=collectBattleHits(c.b,()=>nextTurn(data,c.game,c.b,{
+  onEnemyAction:(index,name)=>actions.push([index,name]),
+ }));
+ assert.deepEqual(actions,[[0,heal],[1,buff],[2,attack],[4,sweep]]);
+ assert.ok(hits.filter(h=>h.source?.i===4).length>1);
 });

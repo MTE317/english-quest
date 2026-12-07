@@ -7,7 +7,7 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits as collectHits, enemyIntent, enemyCanAct } from '../battle.js?v=individual-weapon-rules-1';
+import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-action-names-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=first-job-fee-1';
 import { maxHp, maxMp } from '../character.js?v=individual-weapon-rules-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -334,16 +334,19 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
   async function loop(previousHits = []) {
     stopSpeech();
+    const enemyActions = [];
     const nextHits = !b.pending && !b.turn && !b.result
-      ? collectBattleHits(b, () => nextTurn(data, g, b))
+      ? collectBattleHits(b, () => nextTurn(data, g, b, {
+        onEnemyAction: (index, name) => enemyActions.push({ index, name }),
+      }))
       : [];
     const hits = Array.isArray(previousHits) ? [...previousHits, ...nextHits] : nextHits;
     saveProgress();
     if (b.result) {
-      if (hits.length) {
+      if (hits.length || enemyActions.length) {
         drawField(null);
         panel.inert = true;
-        const popups = playHits(hits);
+        const popups = [...playHits(hits), ...playEnemyActions(enemyActions)];
         await Promise.allSettled(popups.flatMap((popup) =>
           popup.getAnimations().map((animation) => animation.finished)));
       }
@@ -353,6 +356,23 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (b.pending) return showQuestion();
     showCommand();
     playHits(hits);
+    playEnemyActions(enemyActions);
+  }
+
+  function playEnemyActions(actions) {
+    const orderByEnemy = new Map();
+    return actions.map(({ index, name }) => {
+      const order = orderByEnemy.get(index) ?? 0;
+      orderByEnemy.set(index, order + 1);
+      const label = el('span', {
+        class: 'battle-enemy-action',
+        'aria-hidden': 'true',
+        style: `--battle-action-order: ${order}`,
+        onanimationend: () => label.remove(),
+      }, name);
+      enemies.children[index].append(label);
+      return label;
+    });
   }
 
   function playHits(hits) {
@@ -517,7 +537,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         enemy.boss || enemy.eliteId ? el('span', { class: 'battle-enemy-marks', 'aria-hidden': 'true', title: enemy.eliteId ? 'エリート：能力が高く、レアドロップ率が上昇' : 'ボス' }, [enemy.boss ? '👑' : '', enemy.eliteId ? '◆' : ''].filter(Boolean).join(' ')) : null,
         visible.hp ? resource('HP', enemy.hp, enemy.maxHp, 'hp') : null,
         visible.mp && enemy.maxMp != null ? resource('MP', enemy.mp, enemy.maxMp, 'mp') : null,
-        enemy.tactics ? el('span', { class: 'battle-intent' }, { heal: '回復術', ward: '自己強化', disrupt: '弱体化' }[enemy.tactics]) : null,
+        enemy.tactics ? el('span', { class: 'battle-intent' }, ENEMY_TACTIC_NAMES[enemy.tactics]) : null,
         intentLabel ? el('span', { class: `battle-intent${imminent ? ' imminent' : ''}` }, intentLabel) : null,
         conditions(battleConditionLabels(data, enemy)),
         known.weak.length ? el('span', { class: 'battle-known-weak' }, '弱点 ' + known.weak.join('・')) : null);
