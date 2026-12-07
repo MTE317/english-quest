@@ -70,7 +70,7 @@
       "skillPatch": {
         "basic": {
           "targets": 3,
-          "power": 1.167,
+          "power": 0.98,
           "weight": 65,
           "mp": 0,
           "cooldown": 0
@@ -82,7 +82,7 @@
         },
         "sweep": {
           "targets": "all",
-          "power": 0.896,
+          "power": 0.753,
           "weight": 60,
           "mp": 3,
           "cooldown": 1
@@ -95,7 +95,7 @@
       "skillPatch": {
         "basic": {
           "targets": 3,
-          "power": 0.644,
+          "power": 0.541,
           "weight": 65,
           "mp": 0,
           "cooldown": 0
@@ -107,13 +107,13 @@
         },
         "sweep": {
           "targets": "all",
-          "power": 0.464,
+          "power": 0.39,
           "weight": 60,
           "mp": 3,
           "cooldown": 1
         },
         "finisher": {
-          "power": 0.724,
+          "power": 0.608,
           "weight": 30,
           "cooldown": 2
         }
@@ -727,7 +727,7 @@
       "skillPatch": {
         "basic": {
           "targets": "all",
-          "power": 0.944,
+          "power": 0.868,
           "weight": 65,
           "mp": 0,
           "cooldown": 0
@@ -739,7 +739,7 @@
         },
         "sweep": {
           "targets": "all",
-          "power": 1,
+          "power": 0.92,
           "weight": 60,
           "mp": 3,
           "cooldown": 1
@@ -752,7 +752,7 @@
       "skillPatch": {
         "basic": {
           "targets": "all",
-          "power": 0.944,
+          "power": 0.868,
           "weight": 65,
           "mp": 0,
           "cooldown": 0
@@ -764,13 +764,13 @@
         },
         "sweep": {
           "targets": "all",
-          "power": 1,
+          "power": 0.92,
           "weight": 60,
           "mp": 3,
           "cooldown": 1
         },
         "finisher": {
-          "power": 1,
+          "power": 0.92,
           "weight": 30,
           "cooldown": 2
         }
@@ -1646,7 +1646,14 @@
       "selectionSeed": 20261707,
       "trainingUnprepared": 0.3,
       "trainingPrepared": 1,
-      "p95Hit": 0.992
+      "p95Hit": 0.992,
+      "routeTuning": {
+        "node": "05",
+        "unwarnedAttackPowerFactor": 0.84,
+        "preparedClear": 0.938,
+        "unpreparedClear": 0.042,
+        "seed": 20262307
+      }
     },
     "map2_catacombs_nox": {
       "class": "boss",
@@ -1654,7 +1661,14 @@
       "selectionSeed": 20261707,
       "trainingUnprepared": 0.15,
       "trainingPrepared": 1,
-      "p95Hit": 0.644
+      "p95Hit": 0.644,
+      "routeTuning": {
+        "node": "05",
+        "unwarnedAttackPowerFactor": 0.84,
+        "preparedClear": 0.938,
+        "unpreparedClear": 0.042,
+        "seed": 20262307
+      }
     },
     "map2_pass_grondel": {
       "class": "boss",
@@ -1830,7 +1844,14 @@
       "selectionSeed": 20261707,
       "trainingUnprepared": 0.5,
       "trainingPrepared": 1,
-      "p95Hit": 1.052
+      "p95Hit": 1.052,
+      "routeTuning": {
+        "node": "45",
+        "unwarnedAttackPowerFactor": 0.92,
+        "preparedClear": 0.813,
+        "unpreparedClear": 0.063,
+        "seed": 20262307
+      }
     },
     "map5_null_azravel": {
       "class": "boss",
@@ -1838,7 +1859,14 @@
       "selectionSeed": 20261707,
       "trainingUnprepared": 0.2,
       "trainingPrepared": 0.7,
-      "p95Hit": 1.131
+      "p95Hit": 1.131,
+      "routeTuning": {
+        "node": "45",
+        "unwarnedAttackPowerFactor": 0.92,
+        "preparedClear": 0.813,
+        "unpreparedClear": 0.063,
+        "seed": 20262307
+      }
     },
     "map1_valley_frog": {
       "class": "ordinary",
