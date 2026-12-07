@@ -233,7 +233,8 @@ export function weaponPower(data, member, gear, generation = memberCombatGenerat
   if (def.slot !== 'weapon') return 0;
   const wt = data.weaponTypes.get(def.kind);
   const rules = stagedWeaponBalance(data, def.kind, generation);
-  return equipmentTier(data, def.star).weaponBase * equipmentBaseMultiplier(data, def, gear)
+  const weaponBase = def.weaponBase ?? equipmentTier(data, def.star).weaponBase;
+  return weaponBase * equipmentBaseMultiplier(data, def, gear)
     * enhanceMul(data, gear) * (rules?.power ?? wt.powerMul) * twoHandBase(data, member, def, generation) * (aptitudeMul(data, member.job, def) ?? 0);
 }
 

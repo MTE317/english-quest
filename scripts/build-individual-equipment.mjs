@@ -8,9 +8,10 @@ const source=read(oldPath+'equipment.json');
 const ids=new Set(source.map(x=>x.id));
 const data={
   schema:1, source:'#289 weapons/shields, #288 other slots',
-  columns:['id','name','slot','kind','star','hands','class','status','newDrop','recipeId','addedElement','fixedEffects','uniquePool','description','itemLevel'],
+  columns:['id','name','slot','kind','star','hands','class','status','newDrop','recipeId','addedElement','fixedEffects','uniquePool','description','itemLevel','weaponBase'],
   equipment:source.map(r=>[r.id,r.name,r.slot,r.kind,r.star,r.hands,r.class,r.status,Boolean(r.newDrop),r.recipeId??null,r.addedElement??null,
-    r.fixedEffects??{},r.uniquePool??{},r.description??'',r.itemLevel??r.star]),
+    r.fixedEffects??{},r.uniquePool??{},r.description??'',r.itemLevel??r.star,
+    ...(r.weaponBase != null ? [r.weaponBase] : [])]),
   recipes:read(oldPath+'recipes.json').map(r=>[r.id,r.equipmentId,r.workshopLevel,r.gold,r.status,r.materials.map(m=>[m.id,m.count])]),
   drops:read(oldPath+'unique-drops.json').map(r=>[r.monsterId,r.totalProbability,r.candidates.map(c=>[c.equipmentId,c.weight])]),
   tables:read(oldPath+'dungeon-tables.json').map(r=>[r.id,r.table]),

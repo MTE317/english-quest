@@ -5,10 +5,11 @@ import {GameSession} from '../js/save.js';
 import {MemoryStorage, readJson} from './helpers.js';
 import {createNewGame, defaultPartySpecs, normalizeGame} from '../js/game-state.js';
 import {installCombatRulebook, stagedWeaponBalance} from '../js/combat-rulebook.js';
-import {individualWeaponRules, weaponCategoryFeature, weaponCategoryTraits} from '../js/individual-equipment.js';
-import {computeStats, equipmentAttackPreview, makeGear, maxHp, maxMp, weaponPower, spellPower} from '../js/character.js';
+import {individualWeaponRules, installIndividualEquipment, weaponCategoryFeature, weaponCategoryTraits} from '../js/individual-equipment.js';
+import {computeStats, equipmentAttackPreview, gearDef, makeGear, maxHp, maxMp, weaponPower, spellPower} from '../js/character.js';
 import {createBattle, makeEnemy, resolvePending, setPending, skillMp} from '../js/battle.js';
 import {rollBattleLoot} from '../js/loot.js';
+import {craft} from '../js/workshop.js';
 
 const raw=loadData({worldLayout:'map5'});
 function fixture(job,weapon,affixes={},normal=true) {
@@ -48,6 +49,103 @@ test('all 16 categories keep physical/spell/velocity basis and original archived
     assert.equal(weaponCategoryFeature(data,type,{}),type.feature);
     assert.match(weaponCategoryFeature(data,type,game),/系統共通の追加効果なし/);
   }
+});
+
+test('通常の全武器種と既存製作品が、入手時点によらず同★の基礎値を得る', () => {
+  const {data, game, m} = fixture('warrior', 'sword');
+  const bases = [16.8, 53, 88, 125, 175, 237, 316, 413, 530, 674, 850, 1075];
+  assert.deepEqual([...data.equipmentTiers.values()].map(row => row.weaponBase), bases);
+  for (const kind of data.weaponTypes.keys()) {
+    const gear = makeGear(game, kind + '_t4', {affixGeneration: 2, effectSchema: 2});
+    const legacyGear = makeGear(game, gear.id);
+    assert.equal(gearDef(data, gear).star, 2);
+    const power = weaponPower(data, m, gear);
+    assert.ok(power > 0, kind);
+    assert.equal(weaponPower(data, m, legacyGear), power, kind);
+    data.equipmentTiers.get(2).weaponBase = 106;
+    assert.equal(weaponPower(data, m, gear), power * 2, kind);
+    data.equipmentTiers.get(2).weaponBase = 53;
+  }
+  const crafted = makeGear(game, 'cr2_sword', {affixGeneration: 2, effectSchema: 2});
+  const dropped = makeGear(game, 'sword_t4', {affixGeneration: 2, effectSchema: 2});
+  assert.ok(Math.abs(weaponPower(data, m, crafted) - weaponPower(data, m, dropped) * 1.1) < 1e-9);
+});
+
+test('両手補正と二刀流のサブ攻撃が新しい武器基礎値を参照する', () => {
+  const twoHanded = fixture('warrior', 'greatsword');
+  const greatsword = makeGear(twoHanded.game, 'greatsword_t4', {effectSchema: 2});
+  twoHanded.m.equip.weapon = greatsword;
+  const twoHandPower = weaponPower(twoHanded.data, twoHanded.m, greatsword);
+  twoHanded.data.combatRulebook.weaponBalance.twoHandBase = 1;
+  assert.ok(Math.abs(twoHandPower / weaponPower(twoHanded.data, twoHanded.m, greatsword) - 1.6) < 1e-9);
+
+  const dualStrike = (offhand) => {
+    const scene = fixture('thief', 'dagger');
+    const {data, game, m} = scene;
+    m.learned = ['thief_P06'];
+    m.loadout.passives = ['thief_P06'];
+    if (offhand) m.equip.offhand = makeGear(game, offhand, {effectSchema: 2});
+    return {preview: equipmentAttackPreview(data, m), damage: hit(scene)[0]};
+  };
+  const mainOnly = dualStrike();
+  for (const offhand of ['dagger_t2', 'dagger_t4']) {
+    const {preview, damage} = dualStrike(offhand);
+    // 戦闘はサブ武器の一撃を丸めてから二刀目補正を適用する。
+    assert.ok(Math.abs(damage - mainOnly.damage - Math.round(preview.subNormal)) <= 1);
+  }
+  assert.ok(dualStrike('dagger_t4').damage > dualStrike('dagger_t2').damage);
+});
+
+test('個別武器基礎値が制作・強化・戦闘と装備比較に反映され、通常武器と魔法補助値は独立する', () => {
+  const {data, game, m} = fixture('black_mage', 'staff');
+  const packed = readJson('individual_equipment_v2.json');
+  const staff = packed.equipment.find(row => row[0] === 'cr2_staff');
+  const shield = packed.equipment.find(row => row[2] === 'shield');
+  const staffGear = makeGear(game, staff[0], {affixGeneration: 2, effectSchema: 2});
+  m.equip.weapon = staffGear;
+  const standardPower = weaponPower(data, m, staffGear);
+  const standardSpellPower = spellPower(data, m);
+  for (const invalid of [0, -1, '147', Infinity]) {
+    staff[15] = invalid;
+    assert.throws(() => installIndividualEquipment(data, packed), /個別武器の基礎値が不正：cr2_staff/);
+  }
+  staff[15] = 147;
+  shield[15] = 147;
+  assert.throws(() => installIndividualEquipment(data, packed), /個別武器の基礎値が不正/);
+  delete shield[15];
+  installIndividualEquipment(data, packed);
+  game.facilities.workshop = 2;
+  game.gold = 10000;
+  const recipe = packed.recipes.find(row => row[1] === staff[0]);
+  game.storage.materials = Object.fromEntries(recipe[5]);
+  craft(data, game, data.equipment.get(staff[0]), () => 0.5);
+  const crafted = game.storage.gear.at(-1);
+  assert.equal(gearDef(data, crafted).weaponBase, 147);
+  assert.ok(Math.abs(weaponPower(data, m, crafted) - standardPower * 147 / 53) < 1e-9);
+  assert.equal(gearDef(data, makeGear(game, 'staff_t4', {effectSchema: 2})).weaponBase, undefined);
+
+  // 固有効果の抽選は検証対象から外し、同じ個体の基礎値だけを比較する。
+  crafted.affixes = {};
+  m.equip.weapon = crafted;
+  assert.equal(spellPower(data, m), standardSpellPower);
+  const improved = equipmentAttackPreview(data, m);
+  crafted.enh = 5;
+  assert.ok(equipmentAttackPreview(data, m).normal > improved.normal);
+  crafted.enh = 0;
+  const target = () => ({...makeEnemy(data, 'goblin', {lv: 3}), hp: 10000, maxHp: 10000,
+    def: 0, res: 0, evasion: 0, weak: [], resist: [], immune: [], strongWeak: [], skillProfile: null});
+  m.learned = ['black_mage_A01'];
+  m.loadout.actions = ['black_mage_A01'];
+  const damage = skill => {
+    const enemies = [target()];
+    const battle = createBattle(data, game, {enemies, seed: 12});
+    return hit({data, game, battle, enemies}, skill)[0];
+  };
+  const improvedNormal = damage(null);
+  const improvedMagic = damage('black_mage_A01');
+  delete data.individualEquipment.definitions.get(staff[0]).weaponBase;
+  assert.ok(improvedNormal > damage(null));
+  assert.equal(improvedMagic, damage('black_mage_A01'));
 });
 
 test('saved old whip still hits all; new whip needs individual AoE, and explicit weapon skills remain',()=>{

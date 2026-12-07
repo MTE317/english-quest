@@ -64,16 +64,19 @@ export function installIndividualEquipment(data, packed, {fullWorld=false}={}) {
   if(packed.schema!==1||!data.affixV2)throw Error('個別装備の設定に対応していません。');
   const definitions=new Map(), additions=new Map(), archive=new Map(), blocked=new Set();
   for(const row of packed.equipment){
-    const [id,name,slot,kind,star,hands,classification,status,newDrop,recipeId,element,fixed,pool,description,itemLevel]=row;
+    const [id,name,slot,kind,star,hands,classification,status,newDrop,recipeId,element,fixed,pool,description,itemLevel,weaponBase]=row;
     const old=data.equipment.get(id);
     if(!id||!name||definitions.has(id)||!publicStatuses.has(status)||!['generic','craft','unique'].includes(classification)
       ||!Number.isInteger(star)||star<1||star>12||![1,2].includes(hands)
       ||!(slot==='weapon'?data.weaponTypes.has(kind):slot==='shield'&&hands===1&&data.shieldTypes.has(kind))
       ||old&&[old.slot,old.kind,old.star].some((v,i)=>v!==[slot,kind,star][i]))throw Error(`個別装備の基本情報が不正：${id}`);
+    if (weaponBase != null && (slot !== 'weapon' || !Number.isFinite(weaponBase) || weaponBase <= 0))
+      throw Error(`個別武器の基礎値が不正：${id}`);
     if(old)archive.set(id,old);
     const source=old?.source??(newDrop?'ドロップ':recipeId?'専用制作':null);
     const base={...old,id,name,slot,kind,star,itemLv:old?.itemLv??itemLevel,source,unique:classification==='unique',
-      recipeId:recipeId??undefined,recipeDescription:description,individualHands:hands,individualStatus:status,individualDrop:newDrop};
+      recipeId:recipeId??undefined,recipeDescription:description,individualHands:hands,individualStatus:status,individualDrop:newDrop,
+      ...(weaponBase != null ? { weaponBase } : {})};
     const def=overlayEffects(data,base,fixed,pool,{addedElement:element});
     if(classification!=='generic'&&!def.uniquePool)throw Error(`固有候補が不足：${id}`);
     definitions.set(id,def);
