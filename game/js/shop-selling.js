@@ -15,13 +15,17 @@ export function stackSellPrice(data, kind, id) {
   if (kind !== 'material') throw new Error('売却できない種類');
   const material = data.materials.get(id);
   if (!material) throw new Error('素材が見つからない');
-  const rates = data.balance?.equipment_economy?.sale?.workshopResale;
+  const sale = data.balance?.equipment_economy?.sale;
+  const rates = sale?.workshopResale;
   if (rates && material.kind === 'workshop') {
     if (/^enhancement_stone_fragment_[1-5]$/.test(id)) return rates.fragment;
     if (/^enhancement_stone_[1-5]$/.test(id)) return rates.wholeStone;
     if (id === 'enchant_powder') return rates.powder;
   }
   const rank = Math.min(data.economy.size, Math.max(1, material.rank));
+  const kindForPrice = material.kind === 'season_rare' ? 'rare' : material.kind;
+  const listedPrice = sale?.materialByStar?.[kindForPrice]?.[rank - 1];
+  if (listedPrice != null) return listedPrice;
   const income = data.economy.get(rank)?.run_income ?? 0;
   return roundGold(data, income * (STACK_SELL_RULES.materialRates[material.kind] ?? STACK_SELL_RULES.materialRates.common));
 }

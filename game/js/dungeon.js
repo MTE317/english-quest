@@ -16,7 +16,7 @@ import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOf
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=comprehensive-audit-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=individual-weapon-rules-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=individual-weapon-rules-1';
-import { advanceDays, calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=return-rank-1';
+import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=return-rank-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
 import { memberMods } from './growth.js?v=first-job-fee-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=comprehensive-audit-1';
@@ -109,7 +109,7 @@ export function startRun(data, session, { dungeonId, stoneId, quizState, seed, b
     run.pendingLoot = [];
     run.quiz = quizState;
     run.rng = seed >>> 0;
-    run.notices = advanceDays(data, game, dg.days);
+    game.day += dg.days;
     run.bounty = intro ? null : planBounty(data, game, dungeonId, seededRng(run), { lure: bountyLure });
   });
 }
@@ -177,7 +177,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       worldEncounterRevision: data.worldRoutes.encounterRevision, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       layoutVersion: 2, introRouteVersion: 1, backpack: { gear: [], materials: {} },
       earned: { gold: 0, xp: 0 }, pendingLoot: [], quiz: quizState, rng: seed >>> 0, elitesSeen: 0 });
-    run.notices = advanceDays(data, game, data.worldRoutes.expeditionDays);
+    game.day += data.worldRoutes.expeditionDays;
     run.worldSeason = calendarOf(data, game.day).season?.id;
     const edge = `${worldStoneId}:${node.key}`;
     if (!map.paths.includes(edge)) map.paths.push(edge);

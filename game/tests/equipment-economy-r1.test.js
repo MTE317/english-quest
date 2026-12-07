@@ -40,11 +40,11 @@ test('旧セーブの単品とまとめ売りは個体・強化値を保った�
   session.startNew(g);
   const loaded = new GameSession({ storage }).game;
   assert.deepEqual(uidSet(loaded), uidSet(g));
-  assert.deepEqual(loaded.storage.gear.map(gear => sellPrice(data, gear)), [5, 20, 60, 130]);
+  assert.deepEqual(loaded.storage.gear.map(gear => sellPrice(data, gear)), [120, 455, 1125, 2700]);
   const split = structuredClone(loaded);
   const filter = { stars: [1, 3, 5, 8], rarities: ['common','rare','artifact','unique'], includeEnhanced: true };
   const quote = bulkSellQuote(data, bulkSellTargets(data, loaded, filter));
-  assert.equal(quote.total, 215);
+  assert.equal(quote.total, 4400);
   sellGearMany(data, loaded, filter, quote);
   for (const uid of quote.uids) sellGear(data, split, uid);
   assert.deepEqual(loaded, split);
@@ -56,6 +56,23 @@ test('旧セーブの単品とまとめ売りは個体・強化値を保った�
     loaded.storage.materials[id]=2;
     assert.equal(sellStack(data,loaded,'material',id,2),price*2);
   }
+});
+
+test('通常・レア・季節限定レア素材は★別の新単価、ボス素材とエッセンスは従来単価で売れる', () => {
+  const cases = [
+    ['slime_mat', 30],
+    ['skeleton_rare', 150],
+    ['fire_lizard_rare', 150],
+    ['essence_beast_dragon_1', 20],
+  ];
+  for (const [id, expected] of cases) assert.equal(stackSellPrice(data, 'material', id), expected, id);
+  const boss = [...data.materials.values()].find(material => material.rank === 1 && material.kind === 'boss');
+  assert.equal(stackSellPrice(data, 'material', boss.id), 150);
+  const game = setup();
+  game.storage.materials.slime_mat = 5;
+  assert.equal(sellStack(data, game, 'material', 'slime_mat', 5), 150);
+  assert.equal(game.gold, 1000150);
+  assert.equal(game.storage.materials.slime_mat, undefined);
 });
 
 test('D2: ★1→II/★2→III/★3→IV/★4→Vが上限。旧+10に推定還元なし、粉は抽選効果だけ', () => {

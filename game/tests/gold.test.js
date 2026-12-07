@@ -5,7 +5,7 @@ import { createNewGame, normalizeGame, defaultPartySpecs } from '../js/game-stat
 import { roundGold } from '../js/gold.js';
 import { GameSession, LEGACY_SAVE_VERSION } from '../js/save.js';
 import { MemoryStorage, readCsv } from './helpers.js';
-import { fillBoard, acceptQuest, reportQuest, questAbandonRefund, itemShopStock, buyItem, loanLimit, repayLoan } from '../js/town.js';
+import { fillBoard, acceptQuest, reportQuest, questAbandonRefund, itemShopStock, buyItem } from '../js/town.js';
 const data=loadData({rules:'legacy'}),fresh=()=>createNewGame(data,defaultPartySpecs(data));
 delete data.worldRoutes; // 旧契約の通貨移行を旧地図の掲示で検証する。
 
@@ -15,13 +15,13 @@ test('Gの丸めは小額10・5桁100・6桁1000単位、正の見積は0にな�
  assert.equal(a.items.get('potion').price,200);assert.equal(data.monsters.size,1032+readCsv('map1_monsters.csv').rows.length);assert.equal(loadData({worldLayout:'region1'}).monsters.size,1032);
 });
 
-test('旧所持金・借入・全契約・返還マーカーを正確に10倍、再正規化で不変',()=>{
+test('旧所持金・全契約・返還マーカーを正確に10倍、旧借入を解消し再正規化で不変',()=>{
  const g=fresh();delete g.goldVersion;g.gold=12345;g.loan=111;
  const q={uid:77,rewardGold:12345,depositGold:53,depositPaid:53};
  g.board=[{...q}];g.quests=[{...q}];g.specialQuest={...q};g.questBoardByArea={old:[{...q}]};
  g.runeRetirement={version:1,gold:7000};g.retiredQuestChains={old:{settlement:{gold:17,points:3}}};
  const party=structuredClone(g.party);normalizeGame(data,g);
- assert.equal(g.gold,123450);assert.equal(g.loan,1110);
+ assert.equal(g.gold,123450);assert.equal(g.loan,undefined);
  for(const q of [g.board[0],g.quests[0],g.specialQuest,g.questBoardByArea.old[0]]){
   assert.equal(q.rewardGold,123450);assert.equal(q.depositPaid,530);assert.equal(q.goldLegacyContract,true);
  }
@@ -35,10 +35,9 @@ test('遠征中の現在・復元元・獲得額を独立換算し、保存・�
  session=new GameSession({storage:mem});assert.equal(session.state.version,LEGACY_SAVE_VERSION);
  normalizeGame(data,session.game,session.run);session.save();
  const s=new GameSession({storage:mem});normalizeGame(data,s.game,s.run);
- assert.equal(s.game.gold,10370);assert.equal(s.game.loan,1110);assert.equal(s.run.snapshot.loan,1110);assert.equal(s.run.snapshot.gold,10000);assert.deepEqual(s.run.earned,{gold:370,xp:80});assert.equal(s.run.expeditionFee,120);assert.equal(s.run.explorationNotices[0].gold,230);
- s.wipe();normalizeGame(data,s.game);assert.equal(s.game.gold,10000);assert.equal(s.game.loan,1110);
- repayLoan(s.game,80);assert.equal(s.game.gold,9920);assert.equal(s.game.loan,1030);
- normalizeGame(data,s.game);assert.equal(s.game.gold,9920);assert.equal(s.game.loan,1030);
+ assert.equal(s.game.gold,10370);assert.equal(s.game.loan,undefined);assert.equal(s.run.snapshot.loan,undefined);assert.equal(s.run.snapshot.gold,10000);assert.deepEqual(s.run.earned,{gold:370,xp:80});assert.equal(s.run.expeditionFee,120);assert.equal(s.run.explorationNotices[0].gold,230);
+ s.wipe();normalizeGame(data,s.game);assert.equal(s.game.gold,10000);assert.equal(s.game.loan,undefined);
+ assert.equal(s.game.notices.filter(note => note.includes('銀行の廃止')).length, 1);
  const modern=new GameSession({storage:new MemoryStorage()});modern.startNew(fresh());modern.enterDungeon({dungeonId:'mossy_cave'},r=>r.earned={gold:370,xp:8});normalizeGame(data,modern.game,modern.run);assert.equal(modern.run.earned.gold,370);
 });
 
@@ -63,16 +62,3 @@ test('既存未受注53Gは530G、新規掲示も同じ単位。換算済みの�
  const n=fresh();n.cleared.sunlit_forest=1;fillBoard(data,n,()=>.3);assert.ok(n.board.every(q=>q.rewardGold>=0&&q.rewardGold%10===0));
  const q=n.board.find(q=>q.type==='bounty');const start=n.gold;acceptQuest(data,n,q.uid,()=>.3);assert.equal(start-n.gold,q.depositPaid);
 });
-
-
-test('全ランクの旧最大合法借入を換算しても新融資上限を超えない',()=>{
- const rows=readCsv('economy_by_rank.csv').rows;
- for(const [index,rank]of data.ranks.entries()){
-  const oldFee=Number(rows.find(r=>Number(r.dungeon_rank)===rank.maxDungeonRank).guild_fee);
-  const oldLimit=Math.floor(3*oldFee*(1+.25*index/2));
-  const g=fresh();delete g.goldVersion;g.gold=17;g.loan=oldLimit;g.rank=rank.id;
-  normalizeGame(data,g);assert.equal(g.loan,oldLimit*10);assert.ok(g.loan<=loanLimit(data,g),rank.id);
-  const once=g.loan;normalizeGame(data,g);assert.equal(g.loan,once);
- }
-});
-

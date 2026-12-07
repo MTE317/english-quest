@@ -30,8 +30,8 @@ test('町の容量不足では装備・素材・Gを保存済みと画面の両�
   assert.equal(mem.getItem(SAVE_KEY),raw);
   assert.equal(mem.getItem(LEARNING_KEY),'unrelated-record');
   mem.setItem=writer;
-  assert.equal(s.transactTown(buyBack),5);
-  assert.equal(s.game.gold,before.gold+5);
+  assert.equal(s.transactTown(buyBack),120);
+  assert.equal(s.game.gold,before.gold+120);
   const after=new GameSession({storage:mem}).game;
   assert.equal(after.storage.gear.length,1);
   assert.throws(()=>s.transactTown(buyBack),/所持品にない/);

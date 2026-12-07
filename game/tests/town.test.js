@@ -4,7 +4,7 @@ import { makeGear } from '../js/character.js';
 import assert from 'node:assert/strict';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
 import {
-  advanceDays, calendarOf, makeBoard, fillBoard, refreshBoard, acceptQuest, countKills, canReport, reportQuest, boardSize, nextRankStatus,
+  calendarOf, makeBoard, fillBoard, refreshBoard, acceptQuest, countKills, canReport, reportQuest, boardSize, nextRankStatus,
   stayInn, revive, reviveCost, itemShopStock, buyItem, sellGear, sellPrice, canExpandBackpack, expandBackpack,
   parseMaterialNeed, matchesNeed, questRankPoints, questBoardAreas, selectQuestBoardArea, TOWN_FORMULAS,
 } from '../js/town.js';
@@ -12,25 +12,24 @@ import { makeEnemy } from '../js/battle.js';
 import { monsterPool } from '../js/encounter.js';
 import { seededRng } from '../js/dungeon.js';
 import { maxHp, maxMp, computeStats, gearDef } from '../js/character.js';
-import { realGameData, readCsv, readJson } from './helpers.js';
+import { realGameData, readCsv } from './helpers.js';
 
 const data = realGameData();
 const party = ['warrior', 'knight', 'black_mage', 'white_mage', 'thief', 'bard'].map((job) => ({ name: job, job, icon: 'x' }));
 const fresh = () => { const game = createNewGame(data, party); game.cleared = { windward_plain: 1, sunlit_forest: 1 }; return game; };
 const rng = () => seededRng({ rng: 9 });
 
-test('旧会費の滞納だけを清算し、月末は銀行融資の利息だけが増える', () => {
+test('銀行廃止で旧融資と会費滞納を所持金から引かずに清算する', () => {
   const g = fresh();
   g.gold = 5;
   g.overdue = 300;
   g.loan = 111;
   normalizeGame(data, g);
   assert.equal(g.overdue, undefined);
-  assert.equal(g.loan, 111);
-  const notes = advanceDays(data, g, TOWN_FORMULAS.days_per_month);
+  assert.equal(g.loan, undefined);
   assert.equal(g.gold, 5);
-  assert.equal(g.loan, 111 + roundGold(data, 111 * readJson('balance.json').bank.loan_interest_monthly, 'ceil'));
-  assert.ok(notes.some(n => n.includes('融資')));
+  normalizeGame(data, g);
+  assert.equal(g.notices.filter(note => note.includes('銀行の廃止')).length, 1);
   assert.equal(calendarOf(data, 31).month, 2);
   assert.equal(calendarOf(data, 1).season.id, 'spring');
 });
@@ -224,7 +223,7 @@ test('掲示板：受注とは別に6候補を保ち、月末だけでは入れ�
   fillBoard(data, g, rng());
   assert.equal(g.board.length, n); // 未受注の候補は受注枠と別に6件
   const offers = g.board.map((q) => q.uid);
-  advanceDays(data, g, TOWN_FORMULAS.days_per_month);
+  g.day += TOWN_FORMULAS.days_per_month;
   assert.deepEqual(g.board.map((q) => q.uid), offers);
   // 報告後も未受注の6候補を維持
   first.type = 'hunt'; first.progress = first.count;

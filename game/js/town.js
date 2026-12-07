@@ -1,5 +1,5 @@
-import { roundGold, goldScale, goldLimit, roundEquipmentGold } from './gold.js?v=skill-growth-2';
-// 町の基本：暦と銀行融資・ギルドのクエストと冒険者ランク・各施設。
+import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
+// 町の基本：暦・ギルドのクエストと冒険者ランク・各施設。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { maxHp, maxMp, gearDef } from './character.js?v=individual-weapon-rules-1';
@@ -35,29 +35,6 @@ export function feeTier(data, game) {
   const ranks = Object.keys(game.cleared ?? {}).map((id) => data.dungeons.get(id)?.rank ?? 1);
   return Math.max(1, ...ranks);
 }
-/**
- * 日数を進め、月末に銀行融資の利息を加える。
- * @returns 月末の知らせ（文の配列）
- */
-export function advanceDays(data, game, n) {
-  const notes = [];
-  const dpm = daysPerMonth(data);
-  for (let k = 0; k < n; k++) {
-    game.day += 1;
-    if ((game.day - 1) % dpm === 0) notes.push(...monthEnd(data, game));
-  }
-  game.notices = [...(game.notices ?? []), ...notes].slice(-10);
-  return notes;
-}
-
-function monthEnd(data, game) {
-  const bank = data.balance.bank ?? {};
-  const interest = game.loan > 0 ? roundGold(data, game.loan * (bank.loan_interest_monthly ?? 0), 'ceil') : 0;
-  if (!interest) return [];
-  game.loan += interest;
-  return [`月末：銀行融資の利息 ${interest} G`];
-}
-
 // ---------------- ギルド：クエスト ----------------
 const questRules = (data) => data.balance.quest_board ?? {};
 const finiteMoney = (n) => Number.isFinite(Number(n)) ? Math.max(0, Math.floor(Number(n))) : 0;
@@ -466,7 +443,8 @@ export function sellPrice(data, gear) {
   const sale = data.balance?.equipment_economy?.sale;
   if (sale) {
     const star = Math.min(sale.baseByStar.length, Math.max(1, def.star));
-    const raw = sale.baseByStar[star - 1] * (sale.rarityMultipliers[gear.rarity] ?? sale.rarityMultipliers.common);
+    const rarity = def.unique || gear.crafted ? 'unique' : gear.rarity;
+    const raw = sale.baseByStar[star - 1] * (sale.rarityMultipliers[rarity] ?? sale.rarityMultipliers.common);
     return roundEquipmentGold(raw);
   }
   const star = Math.min(data.economy.size, Math.max(1, def.star));
@@ -569,27 +547,3 @@ export function expandBackpack(data, game) {
   game.backpackTier = c.tier.tier;
   return c.tier.slots;
 }
-
-export function loanLimit(data, game) {
-  const rank = currentRank(data, game).maxDungeonRank;
-  const index = Math.max(0, data.ranks.findIndex((r) => r.id === game.rank));
-  return goldLimit(data, 3 * data.economy.get(rank).guild_fee * (1 + 0.25 * index / 2));
-}
-
-export function borrow(data, game, amount) {
-  if (!Number.isSafeInteger(amount) || amount <= 0) throw new Error('借りる金額を1 G以上で入力してください。');
-  if ((game.loan ?? 0) + amount > loanLimit(data, game)) throw new Error('融資の上限を超えています。');
-  game.loan = (game.loan ?? 0) + amount;
-  game.gold += amount;
-  return `${amount} G 借りた。`;
-}
-
-export function repayLoan(game, amount) {
-  if (!Number.isSafeInteger(amount) || amount <= 0) throw new Error('返す金額を1 G以上で入力してください。');
-  const paid = Math.min(amount, game.gold, game.loan ?? 0);
-  if (paid <= 0) throw new Error('返済できる金額がありません。');
-  game.gold -= paid;
-  game.loan -= paid;
-  return `${paid} G 返済した。`;
-}
-

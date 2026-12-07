@@ -147,9 +147,11 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   game.quests = game.quests ?? [];
   game.board = game.board ?? null;
   game.cleared = game.cleared ?? {};
-  // 旧会費の滞納だけを清算する。銀行からの融資残高は保持する。
+  game.notices ??= [];
+  // 銀行の廃止に伴い、既存の融資残高は所持金から引かずに解消する。
+  if (game.loan > 0) game.notices.push('銀行の廃止により、融資の返済は不要になりました。');
+  delete game.loan;
   delete game.overdue;
-  game.notices = game.notices ?? [];
   retireLegacyQuestChains(data, game);
   retireGuildQuests(data, game);
   // 転職でのJP消費は廃止済み。旧セーブにある残高は保持する。

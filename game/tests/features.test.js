@@ -9,7 +9,6 @@ import { Scheduler } from '../js/srs.js';
 import { recordChant, nextChant } from '../js/chant.js';
 import { changeJob } from '../js/growth.js';
 import { craft, enhance, brew, dismantle, facilityUpgrade } from '../js/workshop.js';
-import { borrow, repayLoan } from '../js/town.js';
 import { unlockJob } from '../js/temple.js';
 import { makeEncounter, monsterPool } from '../js/encounter.js';
 import { makePracticeQuestion, DIRECTION } from '../js/quiz.js';
@@ -89,11 +88,6 @@ test('制作、分解、強化、調合と施設投資が在庫や資金に反�
   const recipe = data.alchemyRecipes.find((r) => r.result === 'buff_str_1');
   brew(data, g, recipe);
   assert.equal(g.items[recipe.result], Number(recipe.qty));
-  const money = g.gold;
-  borrow(data, g, 30);
-  repayLoan(g, 20);
-  assert.equal(g.loan, 10);
-  assert.equal(g.gold, money + 10);
 });
 
 test('伝説職は神殿を最大Lvにしても転職できず、解放済みなら選べる', () => {
