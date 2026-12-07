@@ -5,6 +5,7 @@ import { MemoryStorage } from './helpers.js';
 import { loadData } from '../../sim/balance.mjs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { conversionPreview, convertMaterials, essenceStage, essenceWeight } from '../js/essences.js';
+import { essenceExchangeLimit, exchangeEssences } from '../js/essence-exchange.js';
 import { parseMaterialNeed } from '../js/town.js';
 import { canCraft, craft, brew, enchant } from '../js/workshop.js';
 import { makeGear } from '../js/character.js';
@@ -86,6 +87,40 @@ test('不正な個数・不足時は在庫を変更しない',()=>{
  const old=structuredClone(g);
  for(const count of [0,-1,1.5,NaN,Infinity,3])assert.throws(()=>convertMaterials(data,g,{essenceId:'essence_life_1',count}));
  assert.deepEqual(g,old);
+});
+test('エッセンス交換は同じ段階の別種に2対1で行い、在庫のみを更新して保存する', () => {
+  const g = fresh();
+  const sourceId = 'essence_life_2', targetId = 'essence_beast_dragon_2';
+  g.storage.materials = { [sourceId]: 5, essence_life_1: 7, slime_mat: 4 };
+  const storage = new MemoryStorage(), session = new GameSession({ storage });
+  session.startNew(g);
+  assert.equal(essenceExchangeLimit(data, session.game, sourceId), 2);
+  session.transactTown(game => exchangeEssences(data, game, { sourceId, targetId, count: 2 }));
+  const restored = new GameSession({ storage }).game;
+  assert.deepEqual(restored.storage.materials, { [sourceId]: 1, [targetId]: 2, essence_life_1: 7, slime_mat: 4 });
+  assert.equal(restored.gold, g.gold);
+  assert.equal(essenceExchangeLimit(data, restored, sourceId), 0);
+
+  exchangeEssences(data, restored, { sourceId: 'essence_life_1', targetId: 'essence_spirit_1', count: 1 });
+  exchangeEssences(data, restored, { sourceId: 'essence_life_1', targetId: 'essence_spirit_1', count: 2 });
+  assert.equal(restored.storage.materials.essence_spirit_1, 3);
+  exchangeEssences(data, restored, { sourceId: targetId, targetId: sourceId, count: 1 });
+  assert.equal(Object.hasOwn(restored.storage.materials, targetId), false);
+  assert.equal(restored.storage.materials[sourceId], 2);
+});
+test('エッセンス交換では在庫不足、不正な個数、同種・段階違い・通常素材を拒否する', () => {
+  const g = fresh();
+  const sourceId = 'essence_life_1', targetId = 'essence_spirit_1';
+  g.storage.materials = { [sourceId]: 3, essence_spirit_2: 2, slime_mat: 10 };
+  const before = structuredClone(g);
+  for (const count of [0, -1, 1.5, Infinity, 2]) {
+    assert.throws(() => exchangeEssences(data, g, { sourceId, targetId, count }));
+  }
+  for (const rejected of [sourceId, 'essence_spirit_2', 'slime_mat', 'unknown']) {
+    assert.throws(() => exchangeEssences(data, g, { sourceId, targetId: rejected, count: 1 }));
+  }
+  assert.throws(() => exchangeEssences(data, g, { sourceId: 'slime_mat', targetId, count: 1 }));
+  assert.deepEqual(g, before);
 });
 test('既存素材はロードで変換せず、変換後も保存・再ロードで同じ在庫になる',()=>{
  const g=fresh();g.storage.materials={slime_mat:7,goblin_rare:3};

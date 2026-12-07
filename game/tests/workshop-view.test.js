@@ -53,15 +53,17 @@ test('道具屋では一括ボタンで素材を変換し、端数と対象外�
   game.rank = 'E+';
   game.quests = [{type:'gather',rank:1,count:3,materialIds:['goblin_mat']}];
   const root=shop({mode:'essence'});
-  assert.ok(root.textContent.includes('人魔のエッセンス'));
-  assert.ok(root.textContent.includes('生命のエッセンス'));
+  assert.doesNotMatch(root.textContent, /変換可能|個使用可能/);
   assert.equal(nodes(root).filter(n => n.tag === 'button' && !n.attrs['data-shop-option']).length, 1);
   button(root,'一括変換').click();
   assert.deepEqual(game.storage.materials,{essence_humanoid_demon_1:2, essence_life_1:1, slime_mat:2,
     goblin_rare:2, pollen_bug_rare:3, goblin_boss_mat:4, enchant_powder:10, enhancement_stone_1:2});
   assert.deepEqual(reload(game).storage.materials,game.storage.materials);
   const after=structuredClone(game);
-  const disabled = button(shop({mode:'essence'}),'一括変換');
+  const converted = shop({mode:'essence'});
+  assert.match(converted.textContent, /人魔のエッセンス ×2/);
+  assert.match(converted.textContent, /生命のエッセンス ×1/);
+  const disabled = button(converted,'一括変換');
   assert.ok('disabled' in disabled.attrs);
   disabled.click();
   assert.deepEqual(game,after);

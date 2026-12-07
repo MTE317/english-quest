@@ -1,6 +1,7 @@
 {
   "version": 1,
   "conversionCount": 5,
+  "exchangeCost": 2,
   "stages": [
     {
       "id": 1,
