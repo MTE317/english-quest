@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {makeGear} from '../../js/character.js';
+import {makeGear,maxHp} from '../../js/character.js';
 import {data,fixture,teach,act,chooseGear} from './legendary-magic.mjs';
 import {actionOptions,skillMp} from '../../js/battle.js';
 import test from 'node:test';
@@ -17,10 +17,15 @@ test('生命収奪 uses actual target HP lost in Gen1, with legacy overkill unch
   gen(c,g);teach(c,'demon_lord_A05',3);
   c.member.hp=Math.floor(c.member.hp/2);const before=c.member.hp;
   act(c,'demon_lord_A05',{seed:2829});
-  return c.member.hp-before;
+  return {heal:c.member.hp-before,damage:hp-c.b.enemies[0].hp,cap:Math.floor(maxHp(data,c.member)*.1)};
  }
- assert.equal(see(1,1),0);assert.equal(see(1,150),15);assert.equal(see(1,1e5),39);
- assert.equal(see(1,150,1),0);assert.equal(see(0,1),33);
+ assert.equal(see(1,1).heal,0);assert.equal(see(1,150).heal,15);
+ const full=see(1,1e5);
+ assert.equal(full.heal,Math.min(Math.floor(full.damage*.1),full.cap));
+ assert.equal(see(1,150,1).heal,0);
+ const legacy=see(0,1e5);
+ assert.ok(legacy.heal>0);
+ assert.equal(see(0,1).heal,legacy.heal);
 });
 test('高位詠唱 increases qualifying base-MP authority spells only, including final paid-to-zero MP',()=>{
  function effect(g,id,enabled,tome=false){

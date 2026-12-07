@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "source": "#289 weapons/shields, #288 other slots",
-  "columns": ["id","name","slot","kind","star","hands","class","status","newDrop","recipeId","addedElement","fixedEffects","uniquePool","description","itemLevel"],
+  "columns": ["id","name","slot","kind","star","hands","class","status","newDrop","recipeId","addedElement","fixedEffects","uniquePool","description","itemLevel","weaponBase"],
   "equipment": [
     ["sword_t1","銅の剣","weapon","sword",1,1,"generic","starter_only",false,null,null,{},{},"抽選効果で使い分ける標準装備。片手で扱う。",3],
     ["greatsword_t1","銅の大剣","weapon","greatsword",1,2,"generic","starter_only",false,null,null,{},{},"抽選効果で使い分ける標準装備。両手で扱う。",3],
