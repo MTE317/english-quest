@@ -1,0 +1,521 @@
+{
+  "schemaVersion": 1,
+  "monsters": {
+    "slime": {
+      "name": "スライム",
+      "level": 1,
+      "category": "normal",
+      "role": "基本敵。低威力の攻撃を重ねる",
+      "basic": {"id":"basic","name":"体当たり","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.9,"weight":100,"mp":0,"cooldown":0},
+      "skills": []
+    },
+    "nut_squirrel": {
+      "name": "スクル",
+      "level": 2,
+      "category": "normal",
+      "role": "小型の散らし役。複数体で手数を出す",
+      "basic": {"id":"basic","name":"ひっかき","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.85,"weight":72,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"nuts","name":"木の実投げ","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.46,"weight":28,"mp":1,"cooldown":1}
+      ]
+    },
+    "map1_carabus": {
+      "name": "カラブス",
+      "level": 1,
+      "category": "normal",
+      "role": "護衛。弱った仲間を単体攻撃から守る",
+      "basic": {"id":"basic","name":"小角突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.9,"weight":65,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"cover","name":"殻かばい","kind":"cover","type":"physical","targets":"otherEnemy","weight":35,"mp":1,"cooldown":1,"selector":"lowestHpRatio","when":{"excludeEnemyIds":["map1_carabus"],"uncoveredTarget":true},"effect":{"intercepts":1}}
+      ]
+    },
+    "map1_lepus": {
+      "name": "レプス",
+      "level": 2,
+      "category": "normal",
+      "role": "すばしこい小型敵。蹴りの通常攻撃のみ",
+      "basic": {"id":"basic","name":"跳ね蹴り","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1,"weight":100,"mp":0,"cooldown":0},
+      "skills": []
+    },
+    "pollen_bug": {
+      "name": "ポルニル",
+      "level": 1,
+      "category": "normal",
+      "role": "春の妨害役。単体の麻痺を時々狙う",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"花羽の風","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.75,"weight":72,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"pollen","name":"しびれ花粉","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.52,"weight":28,"mp":2,"cooldown":2,"ailments":[{"id":"paralysis","rate":0.24}]}
+      ]
+    },
+    "snow_hare": {
+      "name": "ネヴェル",
+      "level": 2,
+      "category": "normal",
+      "role": "冬の魔法敵。氷の攻撃が二人に散る",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"冷たい息","kind":"attack","type":"magic","element":"ice","targets":2,"power":0.49,"weight":72,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"snowball","name":"雪玉蹴り","kind":"attack","type":"physical","element":"ice","targets":1,"power":1.02,"weight":28,"mp":2,"cooldown":1}
+      ]
+    },
+    "map1_bounty_almiraj": {
+      "name": "アルミラージ",
+      "level": 3,
+      "category": "bounty",
+      "role": "単独賞金首。角の一撃と自己防御を使い分ける",
+      "basic": {"id":"basic","name":"角で突く","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1,"weight":55,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"horn","name":"鋭角突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.27,"weight":30,"mp":2,"cooldown":1},
+        {"id":"defend","name":"身構え","kind":"buff","type":"physical","targets":"self","weight":15,"mp":2,"cooldown":2,"selector":"self","when":{"unbuffedStat":"def"},"effect":{"stat":"def","rate":0.22,"duration":2}}
+      ]
+    },
+    "cave_rat": {
+      "name": "ラットル",
+      "level": 3,
+      "category": "normal",
+      "role": "速攻役。HP60%以下の相手を狙う",
+      "basic": {"id":"basic","name":"かみつき","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1,"weight":70,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"pounce","name":"飛びかかり","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.15,"weight":30,"mp":2,"cooldown":1,"selector":"lowestHpRatio","when":{"targetHpAtMost":60}}
+      ]
+    },
+    "cave_bat": {
+      "name": "ヴェスパー",
+      "level": 1,
+      "category": "normal",
+      "role": "回復と暗闇で支援する風の二人攻撃役",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"反響波","kind":"attack","type":"magic","element":"wind","targets":2,"power":0.52,"weight":65,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"blind","name":"目くらましの羽音","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.6,"weight":20,"mp":2,"cooldown":1,"ailments":[{"id":"blind","rate":0.3}],"when":{"targetLacks":"blind"}},
+        {"id":"heal","name":"洞鳴きの癒し","kind":"heal","type":"magic","element":"wind","targets":"otherEnemy","weight":25,"mp":3,"cooldown":2,"selector":"lowestHpRatio","when":{"targetHpAtMost":55},"effect":{"maxHpRate":0.2}}
+      ]
+    },
+    "m01_001": {
+      "name": "アラネア",
+      "level": 4,
+      "category": "normal",
+      "role": "毒・睡眠・束縛を使い分け、毒が残った相手に追撃する",
+      "basic": {"id":"basic","name":"毒牙","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.92,"weight":55,"mp":0,"cooldown":0,"ailments":[{"id":"poison","rate":0.32}]},
+      "skills": [
+        {"id":"sleep","name":"眠り糸","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.45,"weight":20,"mp":2,"cooldown":2,"ailments":[{"id":"sleep","rate":0.2}],"when":{"targetLacks":"sleep"}},
+        {"id":"web","name":"張り糸","kind":"attack","type":"physical","element":"blunt","targets":3,"power":0.38,"weight":25,"mp":2,"cooldown":1,"ailments":[{"id":"bind","rate":0.2}],"when":{"minPlayerTargets":2}},
+        {"id":"follow","name":"追毒の牙","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1,"weight":40,"mp":2,"cooldown":1,"selector":"lowestHpRatio","when":{"targetHasAny":["poison","toxic"],"afterPlayerCommandSinceAilment":true},"effect":{"powerIfHitTargetHasAny":{"ailments":["poison","toxic"],"multiplier":1.4}}}
+      ]
+    },
+    "map1_well_keeper": {
+      "name": "井守のグラム",
+      "level": 4,
+      "category": "boss",
+      "role": "井戸の中ボス。名指し打撃と水の全体魔法をためる",
+      "basic": {"id":"basic","name":"石盾打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.9,"weight":55,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"splash","name":"井戸水はね","kind":"attack","type":"magic","element":"water","targets":2,"power":0.58,"weight":25,"mp":2,"cooldown":1},
+        {"id":"strike","name":"井戸底の一撃","kind":"charge","type":"physical","element":"blunt","targets":1,"power":1.6,"weight":25,"mp":4,"cooldown":2,"selector":"lowestHpRatio","when":{"fromRound":2},"release":"endOfNextRound","chargeGroup":"charge"},
+        {"id":"torrent","name":"水脈の奔流","kind":"charge","type":"magic","element":"water","targets":"all","power":0.5,"weight":20,"mp":4,"cooldown":2,"when":{"fromRound":3,"selfHpAtMost":50},"release":"endOfNextRound","chargeGroup":"charge","maxUses":1}
+      ]
+    },
+    "poison_cap": {
+      "name": "モルキノ",
+      "level": 3,
+      "category": "normal",
+      "role": "二人に毒をまく低速の状態異常役",
+      "basic": {"id":"basic","name":"胞子ぶつけ","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.82,"weight":66,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"spores","name":"毒胞子","kind":"attack","type":"magic","element":"earth","targets":2,"power":0.49,"weight":34,"mp":2,"cooldown":1,"ailments":[{"id":"poison","rate":0.3}]}
+      ]
+    },
+    "prank_pixie": {
+      "name": "ピクシー",
+      "level": 3,
+      "category": "normal",
+      "role": "風の魔法で一人ずつかき乱す",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"そよ風弾","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.83,"weight":65,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"trick","name":"いたずらの風","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.57,"weight":35,"mp":3,"cooldown":2,"ailments":[{"id":"confusion","rate":0.25}],"when":{"targetLacks":"confusion"}}
+      ]
+    },
+    "map1_phalena": {
+      "name": "ファレナ",
+      "level": 2,
+      "category": "normal",
+      "role": "風の鱗粉が二人に当たる小型の魔法敵",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"風の鱗粉","kind":"attack","type":"magic","element":"wind","targets":2,"power":0.49,"weight":100,"mp":0,"cooldown":0},
+      "skills": []
+    },
+    "glowmoss_sprite": {
+      "name": "リュミエル",
+      "level": 4,
+      "category": "normal",
+      "role": "夏の回復役。明滅する光で攻撃する",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"苔明かり","kind":"attack","type":"magic","element":"light","targets":1,"power":0.82,"weight":60,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"heal","name":"癒やしの光","kind":"heal","type":"magic","element":"light","targets":"otherEnemy","weight":40,"mp":3,"cooldown":2,"selector":"lowestHpRatio","when":{"targetHpAtMost":55},"effect":{"maxHpRate":0.22}}
+      ]
+    },
+    "mushroom_soldier": {
+      "name": "マイコニド",
+      "level": 2,
+      "category": "normal",
+      "role": "秋の妨害役。眠りは一人ずつ",
+      "basic": {"id":"basic","name":"傘たたき","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.89,"weight":68,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"sleep","name":"眠り胞子","kind":"attack","type":"magic","element":"earth","targets":1,"power":0.5,"weight":32,"mp":2,"cooldown":2,"ailments":[{"id":"sleep","rate":0.25}],"when":{"targetLacks":"sleep"}}
+      ]
+    },
+    "wolf_pup": {
+      "name": "ワーグ",
+      "level": 4,
+      "category": "normal",
+      "role": "出血で回復を急がせる獣の主力",
+      "basic": {"id":"basic","name":"爪裂き","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.94,"weight":64,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"fang","name":"牙の一撃","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.1,"weight":36,"mp":2,"cooldown":1,"ailments":[{"id":"bleed","rate":0.3}],"when":{"targetLacks":"bleed"}}
+      ]
+    },
+    "map1_aper": {
+      "name": "アペル",
+      "level": 3,
+      "category": "normal",
+      "role": "通常攻撃が全体の低速な重量役",
+      "basic": {"id":"basic","name":"腕振り","kind":"attack","type":"physical","element":"blunt","targets":"all","power":0.44,"weight":100,"mp":0,"cooldown":0},
+      "skills": []
+    },
+    "map1_kobold": {
+      "name": "コボルト",
+      "level": 3,
+      "category": "normal",
+      "role": "仲間がいると連携突きで圧力をかける",
+      "basic": {"id":"basic","name":"小槍突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.95,"weight":70,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"lunge","name":"連携突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.18,"weight":30,"mp":2,"cooldown":1,"when":{"minOtherEnemies":1}}
+      ]
+    },
+    "goblin": {
+      "name": "ゴブリン",
+      "level": 5,
+      "category": "normal",
+      "role": "自分の攻撃力を上げて重量のある一撃を使う",
+      "basic": {"id":"basic","name":"棍棒打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.9,"weight":55,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"crush","name":"力まかせの一撃","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1.18,"weight":25,"mp":2,"cooldown":1},
+        {"id":"focus","name":"気合い","kind":"buff","type":"physical","targets":"self","weight":20,"mp":2,"cooldown":3,"selector":"self","when":{"unbuffedStat":"str"},"effect":{"stat":"str","rate":0.2,"duration":2}}
+      ]
+    },
+    "m01_002": {
+      "name": "アルブレイド",
+      "level": 5,
+      "category": "normal",
+      "role": "斬撃で削り、物理役を暗闇で妨害する",
+      "basic": {"id":"basic","name":"古剣斬り","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.88,"weight":55,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"sand","name":"砂かけ斬り","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.7,"weight":25,"mp":2,"cooldown":1,"ailments":[{"id":"blind","rate":0.35}],"when":{"targetLacks":"blind"}},
+        {"id":"sweep","name":"払う刃","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.58,"weight":20,"mp":3,"cooldown":2,"when":{"minPlayerTargets":2}}
+      ]
+    },
+    "m01_006": {
+      "name": "リュネット",
+      "level": 5,
+      "category": "normal",
+      "role": "丘の主力回復役。風の二人攻撃も使う",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"月風","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.85,"weight":54,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"arc","name":"月輪の風","kind":"attack","type":"magic","element":"wind","targets":2,"power":0.55,"weight":16,"mp":2,"cooldown":1},
+        {"id":"heal","name":"月のしずく","kind":"heal","type":"magic","element":"light","targets":"otherEnemy","weight":30,"mp":3,"cooldown":2,"selector":"lowestHpRatio","when":{"targetHpAtMost":55},"effect":{"maxHpRate":0.22}}
+      ]
+    },
+    "map1_florula": {
+      "name": "フロルラ",
+      "level": 2,
+      "category": "normal",
+      "role": "小型の魔法敵。土属性の種弾のみ",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"種弾","kind":"attack","type":"magic","element":"earth","targets":1,"power":0.95,"weight":100,"mp":0,"cooldown":0},
+      "skills": []
+    },
+    "map1_bounty_oberon": {
+      "name": "オベロン",
+      "level": 7,
+      "category": "bounty",
+      "role": "群れ型賞金首。御供を回復してから風で複数人を狙う",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"花風","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.88,"weight":55,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"wind","name":"花園の旋風","kind":"attack","type":"magic","element":"wind","targets":3,"power":0.43,"weight":25,"mp":4,"cooldown":2,"when":{"minPlayerTargets":2}},
+        {"id":"heal","name":"花の祝福","kind":"heal","type":"magic","element":"light","targets":"otherEnemy","weight":35,"mp":4,"cooldown":2,"selector":"lowestHpRatio","when":{"targetHpAtMost":55},"effect":{"maxHpRate":0.24},"maxUses":2}
+      ]
+    },
+    "map1_rascal": {
+      "name": "ラスカル",
+      "level": 2,
+      "category": "normal",
+      "role": "投石で削り、急に二人へ牽制を入れる",
+      "basic": {"id":"basic","name":"投石","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.94,"weight":74,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"stones","name":"石つぶて","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.46,"weight":26,"mp":1,"cooldown":1}
+      ]
+    },
+    "map1_malgin": {
+      "name": "マルジン",
+      "level": 4,
+      "category": "normal",
+      "role": "物理役を鼓舞する炎の術者",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"火花","kind":"attack","type":"magic","element":"fire","targets":1,"power":0.85,"weight":56,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"flare","name":"火の粉","kind":"attack","type":"magic","element":"fire","targets":2,"power":0.49,"weight":20,"mp":2,"cooldown":1},
+        {"id":"buff","name":"鼓舞","kind":"buff","type":"magic","targets":"otherEnemy","weight":24,"mp":2,"cooldown":2,"selector":"highestAttack","when":{"unbuffedStat":"str"},"effect":{"stat":"str","rate":0.2,"duration":2}}
+      ]
+    },
+    "map1_valley_frog": {
+      "name": "谷跳びのグルネ",
+      "level": 5,
+      "category": "normal",
+      "role": "水と打撃を使い分ける先陣役",
+      "basic": {"id":"basic","name":"跳び頭突き","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.92,"weight":65,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"splash","name":"水玉はね","kind":"attack","type":"magic","element":"water","targets":2,"power":0.55,"weight":35,"mp":2,"cooldown":1}
+      ]
+    },
+    "map1_valley_wisp": {
+      "name": "谷翅のウィスパ",
+      "level": 6,
+      "category": "normal",
+      "role": "風の二人攻撃と味方回復を受け持つ",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"羽風","kind":"attack","type":"magic","element":"wind","targets":2,"power":0.48,"weight":66,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"heal","name":"風を縫う羽","kind":"heal","type":"magic","element":"wind","targets":"otherEnemy","weight":34,"mp":3,"cooldown":2,"selector":"lowestHpRatio","when":{"targetHpAtMost":55},"effect":{"maxHpRate":0.18}}
+      ]
+    },
+    "map1_valley_burrower": {
+      "name": "土潜りのネブラ",
+      "level": 5,
+      "category": "normal",
+      "role": "土属性の物理攻撃役。群れでも妨害を増やさない",
+      "basic": {"id":"basic","name":"土潜りの爪","kind":"attack","type":"physical","element":"earth","targets":1,"power":0.93,"weight":73,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"gravel","name":"礫はじき","kind":"attack","type":"physical","element":"earth","targets":2,"power":0.52,"weight":27,"mp":2,"cooldown":1}
+      ]
+    },
+    "map1_valley_needlewing": {
+      "name": "針翅のノクシア",
+      "level": 5,
+      "category": "normal",
+      "role": "同種の群れを組む刺突役。通常攻撃のみ",
+      "basic": {"id":"basic","name":"飛針","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.88,"weight":100,"mp":0,"cooldown":0},
+      "skills": []
+    },
+    "map1_valley_mossstag": {
+      "name": "苔角のフェルン",
+      "level": 6,
+      "category": "normal",
+      "role": "弱った仲間を守る大型の草食獣",
+      "basic": {"id":"basic","name":"角払い","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.91,"weight":65,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"cover","name":"苔角の庇い","kind":"cover","type":"physical","targets":"otherEnemy","weight":35,"mp":2,"cooldown":1,"selector":"lowestHpRatio","when":{"excludeEnemyIds":["map1_valley_mossstag","map1_valley_hornbeetle"],"uncoveredTarget":true},"effect":{"intercepts":1}}
+      ]
+    },
+    "map1_valley_weaver": {
+      "name": "裂糸のヴェノラ",
+      "level": 6,
+      "category": "normal",
+      "role": "毒と束縛で崩す。束縛は三人まで",
+      "basic": {"id":"basic","name":"裂糸","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.88,"weight":60,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"venom","name":"毒糸巻き","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.68,"weight":21,"mp":2,"cooldown":1,"ailments":[{"id":"poison","rate":0.32}]},
+        {"id":"web","name":"絡め糸","kind":"attack","type":"physical","element":"blunt","targets":3,"power":0.37,"weight":19,"mp":3,"cooldown":2,"ailments":[{"id":"bind","rate":0.25}],"when":{"minPlayerTargets":2}}
+      ]
+    },
+    "map1_valley_hornbeetle": {
+      "name": "角殻のカルド",
+      "level": 6,
+      "category": "normal",
+      "role": "殻で仲間を守り、二人を弾き飛ばす",
+      "basic": {"id":"basic","name":"硬角突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.91,"weight":57,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"cover","name":"硬殻の護り","kind":"cover","type":"physical","targets":"otherEnemy","weight":25,"mp":2,"cooldown":2,"selector":"lowestHpRatio","when":{"excludeEnemyIds":["map1_valley_mossstag","map1_valley_hornbeetle"],"uncoveredTarget":true},"effect":{"intercepts":1}},
+        {"id":"sweep","name":"二連押し","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.58,"weight":18,"mp":2,"cooldown":1}
+      ]
+    },
+    "map1_valley_greymane": {
+      "name": "灰牙のヴォルク",
+      "level": 7,
+      "category": "normal",
+      "role": "出血を作り、傷ついた相手を追い込む",
+      "basic": {"id":"basic","name":"灰牙","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.92,"weight":56,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"rend","name":"裂き牙","kind":"attack","type":"physical","element":"slash","targets":1,"power":1,"weight":24,"mp":2,"cooldown":1,"ailments":[{"id":"bleed","rate":0.34}]},
+        {"id":"finish","name":"追い咬み","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.25,"weight":20,"mp":3,"cooldown":2,"selector":"lowestHpRatio","when":{"targetHpAtMost":55}}
+      ]
+    },
+    "map1_valley_hawk": {
+      "name": "谷風のルクス",
+      "level": 7,
+      "category": "normal",
+      "role": "素早い風属性役。予告後に全体へ風圧を放つ",
+      "basic": {"id":"basic","name":"翼刃","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.91,"weight":58,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"wind","name":"谷渡りの風","kind":"attack","type":"magic","element":"wind","targets":2,"power":0.57,"weight":25,"mp":2,"cooldown":1},
+        {"id":"gust","name":"吹き下ろし","kind":"charge","type":"magic","element":"wind","targets":"all","power":0.48,"weight":17,"mp":4,"cooldown":3,"when":{"fromRound":2},"release":"endOfNextRound","chargeGroup":"charge","maxUses":1}
+      ]
+    },
+    "map1_valley_rockscorpion": {
+      "name": "岩針のグラニス",
+      "level": 7,
+      "category": "normal",
+      "role": "単体に毒と暗闇を別判定で狙う",
+      "basic": {"id":"basic","name":"岩尾針","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.93,"weight":65,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"venom","name":"毒砂針","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.96,"weight":35,"mp":3,"cooldown":2,"ailments":[{"id":"poison","rate":0.35},{"id":"blind","rate":0.22}]}
+      ]
+    },
+    "map1_valley_ridgecat": {
+      "name": "崖駆けのラズカ",
+      "level": 8,
+      "category": "normal",
+      "role": "単体と二人への鋭い斬撃を切り替える",
+      "basic": {"id":"basic","name":"鉤爪","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.02,"weight":65,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"sweep","name":"崖駆け裂き","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.68,"weight":35,"mp":3,"cooldown":1,"when":{"minPlayerTargets":2}}
+      ]
+    },
+    "map1_valley_ironboar": {
+      "name": "鉄牙のボルガ",
+      "level": 9,
+      "category": "normal",
+      "role": "強敵枠。高威力の全体通常攻撃が唯一の行動",
+      "basic": {"id":"basic","name":"鉄牙の突進","kind":"attack","type":"physical","element":"blunt","targets":"all","power":0.57,"weight":100,"mp":0,"cooldown":0},
+      "skills": []
+    },
+    "map1_bounty_grimgar": {
+      "name": "グリムガル",
+      "level": 12,
+      "category": "bounty",
+      "role": "可変型賞金首。出血・全体打撃・自己強化で単独でも戦う",
+      "basic": {"id":"basic","name":"巨牙","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.87,"weight":50,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"rend","name":"裂牙","kind":"attack","type":"physical","element":"slash","targets":1,"power":1.16,"weight":25,"mp":3,"cooldown":1,"ailments":[{"id":"bleed","rate":0.36}]},
+        {"id":"sweep","name":"谷砕きの薙ぎ払い","kind":"charge","type":"physical","element":"blunt","targets":"all","power":0.52,"weight":22,"mp":5,"cooldown":3,"when":{"fromRound":2},"release":"endOfNextRound","chargeGroup":"charge"},
+        {"id":"howl","name":"咆哮","kind":"buff","type":"physical","targets":"self","weight":18,"mp":3,"cooldown":3,"selector":"self","when":{"unbuffedStat":"str"},"effect":{"stat":"str","rate":0.22,"duration":2}}
+      ]
+    },
+    "map1_nycter": {
+      "name": "ニクテル",
+      "level": 20,
+      "category": "normal",
+      "role": "古城の小型敵。ひとりを狙う翼の通常攻撃のみ",
+      "basic": {"id":"basic","name":"翼撃","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.84,"weight":100,"mp":0,"cooldown":0},
+      "skills": []
+    },
+    "map1_vesti": {
+      "name": "ヴェスティ",
+      "level": 21,
+      "category": "normal",
+      "role": "炎の小型術者。二人への炎で圧力を散らす",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"灯火","kind":"attack","type":"magic","element":"fire","targets":1,"power":0.8,"weight":73,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"flare","name":"揺らめく灯火","kind":"attack","type":"magic","element":"fire","targets":2,"power":0.47,"weight":27,"mp":3,"cooldown":1}
+      ]
+    },
+    "iron_worm": {
+      "name": "鉄喰いワーム",
+      "level": 23,
+      "category": "normal",
+      "role": "高耐久の敵。潜ってから単体に大打撃を出す",
+      "basic": {"id":"basic","name":"鉄喰い体当たり","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.73,"weight":58,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"dust","name":"鉄屑巻き","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.44,"weight":24,"mp":3,"cooldown":1},
+        {"id":"strike","name":"地中からの噛み砕き","kind":"charge","type":"physical","element":"pierce","targets":1,"power":1.24,"weight":18,"mp":5,"cooldown":3,"selector":"highestHpRatio","when":{"fromRound":2},"release":"endOfNextRound","chargeGroup":"charge"}
+      ]
+    },
+    "map1_castle_weaver": {
+      "name": "荊糸のヴェルナ",
+      "level": 23,
+      "category": "normal",
+      "role": "高速で毒と束縛を使い分ける",
+      "basic": {"id":"basic","name":"荊糸切り","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.7,"weight":55,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"poison","name":"毒糸","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.61,"weight":25,"mp":3,"cooldown":1,"ailments":[{"id":"poison","rate":0.35}],"when":{"targetLacks":"poison"}},
+        {"id":"bind","name":"荊糸の枷","kind":"attack","type":"physical","element":"blunt","targets":3,"power":0.32,"weight":20,"mp":4,"cooldown":2,"ailments":[{"id":"bind","rate":0.22}],"when":{"minPlayerTargets":2}}
+      ]
+    },
+    "map1_castle_wraith": {
+      "name": "嘆きのレイス",
+      "level": 24,
+      "category": "normal",
+      "role": "闇で攻撃し、単体に恐怖を狙う",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"影弾","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.73,"weight":64,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"moan","name":"嘆き声","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.53,"weight":22,"mp":4,"cooldown":2,"ailments":[{"id":"fear","rate":0.28}],"when":{"targetLacks":"fear"}},
+        {"id":"shade","name":"流れる影","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.43,"weight":14,"mp":3,"cooldown":1}
+      ]
+    },
+    "cursed_idol": {
+      "name": "呪いの像",
+      "level": 24,
+      "category": "normal",
+      "role": "回復を妨げ、傷んだ相手を見つけて呪う",
+      "basicWhileSilenced": "wait",
+      "basic": {"id":"basic","name":"呪石弾","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.71,"weight":69,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"curse","name":"刻み呪い","kind":"attack","type":"magic","element":"dark","targets":1,"power":0.5,"weight":20,"mp":4,"cooldown":3,"ailments":[{"id":"curse","rate":0.22}],"selector":"lowestHpRatio","when":{"targetHpAtMost":70,"targetLacks":"curse"},"maxUses":2},
+        {"id":"ward","name":"闇鏡","kind":"buff","type":"magic","targets":"otherEnemy","weight":11,"mp":3,"cooldown":2,"selector":"highestAttack","when":{"unbuffedStat":"res"},"effect":{"stat":"res","rate":0.2,"duration":2}}
+      ]
+    },
+    "m04_007": {
+      "name": "骨の騎士",
+      "level": 24,
+      "category": "normal",
+      "role": "軽い護衛。城の取り巻きを単体攻撃から守る",
+      "basic": {"id":"basic","name":"骨剣","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.73,"weight":67,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"cover","name":"骨盾の構え","kind":"cover","type":"physical","targets":"otherEnemy","weight":33,"mp":2,"cooldown":2,"selector":"lowestHpRatio","when":{"excludeEnemyIds":["m04_007","map1_castle_knight"],"uncoveredTarget":true,"targetHpAtMost":70},"effect":{"intercepts":1}}
+      ]
+    },
+    "map1_castle_knight": {
+      "name": "荊冠の黒騎士",
+      "level": 27,
+      "category": "normal",
+      "role": "単体の大斬りと護衛を切り替える騎士",
+      "basic": {"id":"basic","name":"荊冠斬り","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.82,"weight":52,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"cover","name":"黒騎士の護り","kind":"cover","type":"physical","targets":"otherEnemy","weight":20,"mp":2,"cooldown":2,"selector":"lowestHpRatio","when":{"excludeEnemyIds":["m04_007","map1_castle_knight"],"uncoveredTarget":true},"effect":{"intercepts":1}},
+        {"id":"sweep","name":"黒盾薙ぎ","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.51,"weight":16,"mp":3,"cooldown":1},
+        {"id":"strike","name":"荊冠の大斬り","kind":"charge","type":"physical","element":"slash","targets":1,"power":1.26,"weight":12,"mp":5,"cooldown":3,"selector":"lowestHpRatio","when":{"fromRound":2},"release":"endOfNextRound","chargeGroup":"charge","maxUses":1}
+      ]
+    },
+    "map1_castle_mordred": {
+      "name": "モルドレッド",
+      "level": 26,
+      "category": "boss",
+      "role": "城の中ボス。斬撃を多用し、盾の構えと全体ためを織り交ぜる",
+      "basic": {"id":"basic","name":"重斬","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.83,"weight":55,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"sweep","name":"横薙ぎ","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.62,"weight":25,"mp":3,"cooldown":1},
+        {"id":"guard","name":"重甲の構え","kind":"buff","type":"physical","targets":"self","weight":16,"mp":3,"cooldown":3,"selector":"self","when":{"unbuffedStat":"def"},"effect":{"stat":"def","rate":0.23,"duration":2}},
+        {"id":"charge","name":"城門の断撃","kind":"charge","type":"physical","element":"slash","targets":"all","power":0.54,"weight":24,"mp":5,"cooldown":3,"when":{"fromRound":2},"release":"endOfNextRound","chargeGroup":"charge"}
+      ]
+    },
+    "map1_castle_lord": {
+      "name": "荊冠王（仮）",
+      "level": 30,
+      "category": "boss",
+      "role": "任意最終ボス。出血を散らし、単体と全体の予告で異なる対処を迫る",
+      "basic": {"id":"basic","name":"荊冠の一閃","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.4,"weight":61,"mp":0,"cooldown":0},
+      "skills": [
+        {"id":"briar","name":"荊鎖","kind":"attack","type":"physical","element":"slash","targets":3,"power":0.23,"weight":20,"mp":4,"cooldown":2,"ailments":[{"id":"bleed","rate":0.21}],"when":{"minPlayerTargets":2}},
+        {"id":"edict","name":"黒冠の勅令","kind":"attack","type":"magic","element":"dark","targets":2,"power":0.32,"weight":19,"mp":4,"cooldown":1},
+        {"id":"strike","name":"王墓砕き","kind":"charge","type":"physical","element":"blunt","targets":1,"power":0.92,"weight":22,"mp":6,"cooldown":3,"selector":"lowestHpRatio","when":{"fromRound":2},"release":"endOfNextRound","chargeGroup":"charge"},
+        {"id":"torrent","name":"夜冠の奔流","kind":"charge","type":"magic","element":"dark","targets":"all","power":0.34,"weight":21,"mp":7,"cooldown":3,"when":{"fromRound":3,"selfHpAtMost":55},"release":"endOfNextRound","chargeGroup":"charge","maxUses":2}
+      ]
+    }
+  }
+}

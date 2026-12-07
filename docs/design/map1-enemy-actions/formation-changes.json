@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "replacements": {
+    "01a-3C": {
+      "swap": [{"slot":1,"from":"map1_carabus","to":"map1_lepus"}],
+      "reason": "草原の3体戦で同じ護衛が2体続けて構えられる組み合わせを減らす。2体のカラブスだけが出る群れは残す。"
+    },
+    "02a-3B": {
+      "swap": [{"slot":1,"from":"map1_carabus","to":"slime"}],
+      "reason": "ヴェスパーを守る護衛を1体にし、回復と護衛そのものは体験できるようにする。"
+    },
+    "02a-4C": {
+      "swap": [{"slot":1,"from":"cave_bat","to":"slime"}],
+      "reason": "ヴェスパーの回復技追加後も編成内の回復役を1体にする。"
+    },
+    "04b-4A": {
+      "swap": [{"slot":2,"from":"cave_rat","to":"map1_kobold"}],
+      "reason": "ゴブリンの強打と同じ低HPの相手を狙えるラットル2体の連続攻撃が重なる頻度を抑える。"
+    },
+    "13a-4B": {
+      "swap": [{"slot":1,"from":"cave_rat","to":"map1_lepus"}],
+      "reason": "アペルの全体通常攻撃で削られた相手にラットルが連続で飛びかかる組み合わせを緩和する。"
+    },
+    "13a-5B": {
+      "swap": [{"slot":2,"from":"cave_rat","to":"nut_squirrel"}],
+      "type": "混成",
+      "reason": "5体戦でのラットルの集中攻撃を3体から2体に抑える。スクル3体を含む群れは別枠に残す。"
+    },
+    "14c-4B": {
+      "swap": [{"slot":2,"from":"map1_valley_weaver","to":"map1_valley_burrower"}],
+      "reason": "ボルガの全体通常攻撃とヴェノラの複数人への束縛を同時に受ける枠を外す。ヴェノラは他の編成で出現する。"
+    },
+    "15b-4C": {
+      "swap": [{"slot":3,"from":"map1_castle_weaver","to":"map1_nycter"}],
+      "reason": "高速のヴェルナ2体による毒と束縛の連続使用を抑える。この体数ではレイス・呪いの像・ヴェルナが別パターンの主役になる。"
+    },
+    "15c-3C": {
+      "swap": [{"slot":1,"from":"m04_007","to":"map1_nycter"}],
+      "reason": "同種の骨の騎士が連続で護衛を取り直す展開を減らす。"
+    },
+    "15c-4A": {
+      "swap": [{"slot":1,"from":"m04_007","to":"map1_nycter"}],
+      "reason": "4体戦でも護衛を1体に絞り、黒騎士が主役のB枠、ヴェスティ2体のC枠と攻め方を変える。"
+    }
+  }
+}
