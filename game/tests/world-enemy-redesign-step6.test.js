@@ -88,6 +88,45 @@ test('STEP6: 予告・防御・発動を実際の戦闘ターンで処理する'
   assert.equal(enemy.mp,97);
   assert.ok(actions.some(name=>name==='試験予告技'));
 });
+
+test('予告がなくても防御で敵の物理・魔法ダメージを次の巡まで軽減する', () => {
+  function damageTaken({ magic, guard, round }) {
+    const game = createNewGame(data, defaultPartySpecs(data));
+    const [member] = game.party;
+    for (const ally of game.party.slice(1)) ally.hp = 0;
+    const enemy = makeEnemy(data, 'iron_worm');
+    Object.assign(enemy, { str: 40, mag: 40, sureHit: true, skillProfile: { version: 2, skills: [
+      { id: 'test_hit', name: '試験攻撃', kind: 'attack', targets: 1, element: magic ? 'fire' : 'slash',
+        magic, power: 1, weight: 1, mp: 0, cooldown: 0 },
+    ] } });
+    const b = createBattle(data, game, { enemies: [enemy], seed: 917 });
+    const allyTurn = { side: 'ally', i: 0 };
+    b.round = 1;
+    b.queue = [allyTurn];
+    assert.equal(enemyIntent(data, enemy, b.round).warning, false);
+    if (guard) {
+      nextTurn(data, game, b);
+      setPending(b, { type: 'redesignGuard' }, {});
+      resolvePending(data, game, b, true);
+      assert.deepEqual(b.allies[0].redesignGuard, { through: 2, cut: .4 });
+    }
+    b.round = round;
+    b.queue = [{ side: 'enemy', i: 0 }, allyTurn];
+    const before = member.hp;
+    nextTurn(data, game, b);
+    return before - member.hp;
+  }
+  for (const magic of [false, true]) {
+    for (const round of [1, 2, 3]) {
+      const normal = damageTaken({ magic, round, guard: false });
+      const guarded = damageTaken({ magic, round, guard: true });
+      assert.ok(normal > 0);
+      if (round <= 2) assert.ok(Math.abs(guarded - normal * .6) <= 1);
+      else assert.equal(guarded, normal);
+    }
+  }
+});
+
 test('鉄喰いワームは地中に潜る描写を表示する', () => {
   const enemy = makeEnemy(data, 'iron_worm');
   const skill = enemy.skillProfile.skills.find(candidate => candidate.kind === 'charge');

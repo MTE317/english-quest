@@ -53,8 +53,8 @@ function harness({ timed = false, review = false } = {}) {
     answers: () => currentPanel.content.find(node => node?.attrs.class === 'battle-answers').children };
 }
 
-test('攻撃・スキル・奥義・逃走・道具の未回答選択を取り消しても行動順と戦闘状態は変わらない', () => {
-  for (const action of [{ type: 'attack' }, { type: 'skill', skillId: 'ordinary' }, { type: 'skill', skillId: 'ultimate' }, { type: 'flee' }, { type: 'item' }]) {
+test('6コマンドの未回答選択を取り消しても行動順と戦闘状態は変わらない', () => {
+  for (const action of [{ type: 'attack' }, { type: 'redesignGuard' }, { type: 'skill', skillId: 'ordinary' }, { type: 'skill', skillId: 'ultimate' }, { type: 'flee' }, { type: 'item' }]) {
     const question = { wordId: 'one', deadline: 123, choices: [1, 2, 3, 4] };
     const battle = { turn: { side: 'ally', i: 0, bleedProcessed: true }, queue: [{ side: 'enemy', i: 0 }],
       allies: [{ buffs: { barrier: [12, 3] } }], pending: { actor: 0, action, question } };

@@ -7,7 +7,7 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-action-names-1';
+import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=battle-commands-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=first-job-fee-1';
 import { maxHp, maxMp } from '../character.js?v=individual-weapon-rules-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -620,30 +620,38 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       return;
     }
 
-    if (sub === 'skill' || sub === 'item') {
-      const isSkill = sub === 'skill';
-      const skillEntries = [...new Map([...opts.skills, ...(opts.ultimate?.skill ? [opts.ultimate] : [])].map(entry => [entry.skill.id, entry])).values()];
-      const choices = isSkill
-        ? skillEntries.map(entry => listChoice(`${entry.skill.isFinal ? '★ ' : ''}${entry.skill.name}${skillMaxLevel(entry.skill) > 1 ? ` Lv${learnedSkillLevel(member, entry.skill)}` : ''}`, `${entry.skill.isFinal ? `EX ${opts.ultimate?.gauge ?? member.ultimateGauge ?? 0}/${opts.ultimate?.max ?? 100}・` : ''}消費MP ${battleMp(entry.skill)}${entry.hpCost ? `・HP ${entry.hpCost}` : ''}`,
-          [describeSkillForUI(data, effectiveSkill(data, member, entry.skill)), entry.reason].filter(Boolean).join(' ／ '),
-          () => chooseSkill(entry), entry.reason, skillIcon(data, effectiveSkill(data, member, entry.skill), member)))
-        : opts.items.map(({ item, count, reason }) => listChoice(item.name, `×${count}`, reason || item.description,
-          () => choose({ type: 'item', itemId: item.id }), reason, itemIcon(item)));
-      showPanel(isSkill ? 'スキル' : 'アイテム', [
+    if (sub === 'skill' || sub === 'ultimate' || sub === 'item') {
+      const isItem = sub === 'item';
+      const isUltimate = sub === 'ultimate';
+      const skillEntries = isUltimate ? [opts.ultimate].filter(Boolean) : opts.skills;
+      const choices = isItem
+        ? opts.items.map(({ item, count, reason }) => listChoice(item.name, `×${count}`, reason || item.description,
+          () => choose({ type: 'item', itemId: item.id }), reason, itemIcon(item)))
+        : skillEntries.map(entry => {
+          const skill = effectiveSkill(data, member, entry.skill);
+          const level = skillMaxLevel(entry.skill) > 1 ? ` Lv${learnedSkillLevel(member, entry.skill)}` : '';
+          const costs = [isUltimate ? `EX ${entry.gauge}/${entry.max}` : '', `消費MP ${battleMp(entry.skill)}`,
+            entry.hpCost ? `HP ${entry.hpCost}` : ''].filter(Boolean).join('・');
+          const detail = [describeSkillForUI(data, skill), entry.reason].filter(Boolean).join(' ／ ');
+          return listChoice(skill.name + level, costs, detail, () => chooseSkill(entry), entry.reason, skillIcon(data, skill, member));
+        });
+      const empty = isItem ? '道具を持っていません。' : isUltimate ? '奥義を装備していません。' : '使えるスキルがありません。';
+      showPanel(isItem ? '道具' : isUltimate ? '奥義' : 'スキル', [
         notice,
         choices.length
           ? el('div', { class: 'battle-action-list' }, choices)
-          : el('p', { class: 'battle-notice' }, isSkill ? '使えるスキルがありません。' : 'アイテムを持っていません。'),
-      ], { back, detail: isSkill ? el('span', { class: 'battle-panel-detail' }, `MP ${member.mp}`) : null });
+          : el('p', { class: 'battle-notice' }, empty),
+      ], { back, detail: isItem ? null : el('span', { class: 'battle-panel-detail' }, `MP ${member.mp}`) });
       return;
     }
 
     showPanel(`${member.name}の番`, [notice, el('div', { class: 'battle-commands' },
-      command('⚔', '通常攻撃', () => choose({ type: 'attack' })),
-      b.enemies.some(e=>e.hp>0&&e.redesignCharge)?command('🛡','防御',()=>choose({type:'redesignGuard'}),'予告技の被害を軽減'):null,
+      command('⚔', '攻撃', () => choose({ type: 'attack' })),
+      command('🛡', '防御', () => choose({ type: 'redesignGuard' }), '次の巡まで被害を軽減'),
       command('✦', 'スキル', () => showCommand('skill')),
-      command('✚', 'アイテム', () => showCommand('item')),
-      command('↪', '逃げる', () => choose({ type: 'flee' }),
+      command('★', '奥義', () => showCommand('ultimate')),
+      command('✚', '道具', () => showCommand('item')),
+      command('↪', '逃亡', () => choose({ type: 'flee' }),
         opts.flee.reason || `成功率 ${Math.round(opts.flee.rate * 100)}%`, !!opts.flee.reason))]);
   }
 
@@ -659,7 +667,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const skill = entry.skill;
     const action = { type: 'skill', skillId: skill.id };
     const elements = entry.elements ?? skill.effect.rules?.choose_element ?? skill.effect.rules?.choose_mode ?? [];
-    const back = () => showCommand('skill');
+    const sub = skill.isFinal ? 'ultimate' : 'skill';
+    const back = () => showCommand(sub);
     const chooseBoost = (selected, resourceTargets) => {
       const reasons = { ...entry.targetReasons, ...resourceTargets, ally: entry.allyTargetReasons };
       if ((skill.effect.rules?.trio_items||skill.effect.rules?.civic_items) && !selected.itemId) return showPanel(`${skill.name}の品物`,[
@@ -688,15 +697,15 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           listChoice('覇気を残す',`MP ${battleMp(skill)}`,null,()=>chooseBoost({...selected,spendHaki:false})),
           listChoice('覇気を1消費',`MP ${battleMp(skill)}`,'防護量 +20%',()=>chooseBoost({...selected,spendHaki:true}))),
       ],{back});
-      if (!entry.boost) return chooseTarget(selected, 'skill', reasons);
+      if (!entry.boost) return chooseTarget(selected, sub, reasons);
       const baseMp = battleMp(skill);
       const extraMp = entry.boost.mp;
       showPanel(`${skill.name}のMP投入`, [
         el('p', { class: 'battle-notice' }, skill.effect?.ui_description ? describeSkillForUI(data, skill) : describeSkillEffect(data, skill)),
         el('div', { class: 'battle-action-list' },
-          listChoice('通常の威力', `MP ${baseMp}`, null, () => chooseTarget(selected, 'skill', reasons)),
+          listChoice('通常の威力', `MP ${baseMp}`, null, () => chooseTarget(selected, sub, reasons)),
           listChoice('追加MPを投入', `MP ${baseMp + extraMp}`, `直接ダメージ +${Math.round(entry.boost.bonus * 100)}%`,
-            () => chooseTarget({ ...selected, boost: true }, 'skill', reasons), g.party[b.turn.i].mp < baseMp + extraMp ? 'MPが足りない' : '')),
+            () => chooseTarget({ ...selected, boost: true }, sub, reasons), g.party[b.turn.i].mp < baseMp + extraMp ? 'MPが足りない' : '')),
       ], { back });
     };
     const chooseResource = selected => {
@@ -843,8 +852,11 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
   function ask(action) {
     if (action.type === 'skill' && action.skillId) {
-      const reason = skillEquipmentBlock(data,g.party[b.turn.i],data.skills.get(action.skillId));
-      if (reason) return showPanel('装備条件', [el('p', {}, `現在の装備では使用できません：${reason}`)], {back:()=>showCommand('skill')});
+      const skill = data.skills.get(action.skillId);
+      const reason = skillEquipmentBlock(data, g.party[b.turn.i], skill);
+      if (reason) return showPanel('装備条件', [el('p', {}, `現在の装備では使用できません：${reason}`)], {
+        back: () => showCommand(skill.isFinal ? 'ultimate' : 'skill'),
+      });
     }
     let ready;
     const hits = collectBattleHits(b, () => { ready = prepareQuizAction(data, g, b); });
@@ -873,10 +885,10 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   }
 
   function actionLabel(action) {
-    if (action.type === 'attack') return '通常攻撃';
+    if (action.type === 'attack') return '攻撃';
     if (action.type === 'landing') return '跳躍槍・着地攻撃';
     if (action.type === 'redesignGuard') return '防御';
-    if (action.type === 'flee') return '逃げる';
+    if (action.type === 'flee') return '逃亡';
     if (action.type === 'skill') return [data.skills.get(action.skillId).name,
       action.element ? `（${data.elements.get(action.element)?.name ?? action.element}）` : '', action.boost ? '・MP投入' : ''].join('');
     return data.items.get(action.itemId).name;
