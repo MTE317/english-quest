@@ -725,9 +725,9 @@
    ],
    "season": "all",
    "stats": {
-    "hp": 859,
+    "hp": 1450,
     "str": 80,
-    "mag": 80,
+    "mag": 120,
     "def": 21,
     "res": 19,
     "spd": 25,
@@ -760,9 +760,9 @@
      "kind": "attack",
      "type": "magic",
      "element": "water",
-     "targets": 2,
-     "power": 0.58,
-     "weight": 25,
+     "targets": 3,
+     "power": 0.85,
+     "weight": 40,
      "mp": 2,
      "cooldown": 1
     },
@@ -791,13 +791,13 @@
      "type": "magic",
      "element": "water",
      "targets": "all",
-     "power": 0.5,
-     "weight": 20,
+     "power": 1.05,
+     "weight": 80,
      "mp": 4,
      "cooldown": 2,
      "when": {
-      "fromRound": 3,
-      "selfHpAtMost": 50
+      "fromRound": 2,
+      "selfHpAtMost": 70
      },
      "release": "endOfNextRound",
      "chargeGroup": "charge",
