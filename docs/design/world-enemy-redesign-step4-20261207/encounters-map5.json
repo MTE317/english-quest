@@ -1,0 +1,5401 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b82c0f3dedcf1347a52c4eae426dc54efe788542",
+  "designOnly": true,
+  "region": 5,
+  "nodes": [
+    {
+      "key": "37",
+      "id": "map5_transport",
+      "name": "地下搬送路",
+      "previousName": "地下搬送路",
+      "region": 5,
+      "rank": 5,
+      "level": 25,
+      "plannedLevels": [
+        25,
+        30
+      ],
+      "battles": 4,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "38"
+        },
+        {
+          "direction": "forward",
+          "to": "39"
+        },
+        {
+          "direction": "right",
+          "to": "40"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map5_bounty_gearwulf",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map5_trans_orx_mat"
+        }
+      ],
+      "theme": {
+        "types": [
+          "machine",
+          "giant"
+        ],
+        "elements": [
+          "blunt",
+          "earth",
+          "thunder"
+        ]
+      },
+      "sections": [
+        {
+          "id": "37a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map5_trans_orx",
+            "map4_obsid_quarn",
+            "map5_trans_mill",
+            "eq3_fan_giant"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 60,
+              "2": 40
+            },
+            "patterns": [
+              {
+                "id": "37a-1A",
+                "count": 1,
+                "weight": 30,
+                "probability": 0.3,
+                "enemies": [
+                  "map5_trans_orx"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A30",
+                "pressure": {
+                  "hp": 3010,
+                  "attackStatSum": 335,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "37a-1B",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map4_obsid_quarn"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B15",
+                "pressure": {
+                  "hp": 2982,
+                  "attackStatSum": 254,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "37a-1C",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_trans_mill"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "C15",
+                "pressure": {
+                  "hp": 2638,
+                  "attackStatSum": 348,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "37a-2A",
+                "count": 2,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map5_trans_orx",
+                  "eq3_fan_giant"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AD10",
+                "pressure": {
+                  "hp": 5674,
+                  "attackStatSum": 704,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "37a-2B",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map4_obsid_quarn",
+                  "map5_trans_mill"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BC15",
+                "pressure": {
+                  "hp": 5620,
+                  "attackStatSum": 602,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "37a-2C",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map4_obsid_quarn",
+                  "eq3_fan_giant"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BD15",
+                "pressure": {
+                  "hp": 5646,
+                  "attackStatSum": 623,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              }
+            ],
+            "lowSupport": [
+              "map5_trans_mill",
+              "eq3_fan_giant"
+            ],
+            "strong": [
+              "map5_trans_orx"
+            ]
+          },
+          "themeNote": "搬送機・巨兵・打撃",
+          "sourcePool": [
+            "map5_trans_orx",
+            "map4_obsid_quarn",
+            "map5_trans_mill"
+          ],
+          "addedPool": [
+            "eq3_fan_giant"
+          ]
+        },
+        {
+          "id": "37b",
+          "battles": 2,
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "map5_trans_voltis",
+            "map5_trans_mill",
+            "map5_trans_orx",
+            "eq3_fan_giant"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 60,
+              "2": 40
+            },
+            "patterns": [
+              {
+                "id": "37b-1A",
+                "count": 1,
+                "weight": 25,
+                "probability": 0.25,
+                "enemies": [
+                  "map5_trans_orx"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "C25",
+                "pressure": {
+                  "hp": 3010,
+                  "attackStatSum": 335,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "37b-1B",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A20",
+                "pressure": {
+                  "hp": 2134,
+                  "attackStatSum": 394,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "37b-1C",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_trans_mill"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B15",
+                "pressure": {
+                  "hp": 2638,
+                  "attackStatSum": 348,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "37b-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_trans_voltis",
+                  "map5_trans_mill"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AB20",
+                "pressure": {
+                  "hp": 4772,
+                  "attackStatSum": 742,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "37b-2B",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_trans_voltis",
+                  "eq3_fan_giant"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AD15",
+                "pressure": {
+                  "hp": 4798,
+                  "attackStatSum": 763,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "37b-2C",
+                "count": 2,
+                "weight": 5,
+                "probability": 0.05,
+                "enemies": [
+                  "map5_trans_orx",
+                  "eq3_fan_giant"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CD5",
+                "pressure": {
+                  "hp": 5674,
+                  "attackStatSum": 704,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              }
+            ],
+            "lowSupport": [
+              "map5_trans_voltis",
+              "map5_trans_mill",
+              "eq3_fan_giant"
+            ],
+            "strong": [
+              "map5_trans_orx"
+            ]
+          },
+          "themeNote": "重機と狙撃",
+          "sourcePool": [
+            "map5_trans_voltis",
+            "map5_trans_mill",
+            "map5_trans_orx"
+          ],
+          "addedPool": [
+            "eq3_fan_giant"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 5.6,
+            "primarySpeciesShare": 0.6071,
+            "speciesTags": {
+              "machine": 2.5,
+              "golem": 2.2,
+              "giant": 0.9
+            },
+            "basicAttributes": {
+              "blunt": 3.2,
+              "slash": 1.3,
+              "pierce": 1.1
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 2.851,
+              "slash": 1.3,
+              "wind": 0.349,
+              "pierce": 0.7271,
+              "thunder": 0.3729
+            },
+            "expectedCommonMaterialsByEssence": {
+              "machine_2": 1.54,
+              "earth_2": 0.99,
+              "wind_2": 1.54,
+              "thunder_2": 0.77
+            },
+            "expectedCommonMaterialsById": {
+              "map5_trans_orx_mat": 1.54,
+              "map4_obsid_quarn_mat": 0.99,
+              "map5_trans_mill_mat": 0.91,
+              "eq3_fan_giant_mat": 0.63,
+              "map5_trans_voltis_mat": 0.77
+            },
+            "expectedEnemyOccurrences": {
+              "map5_trans_orx": 1.4,
+              "map4_obsid_quarn": 0.9,
+              "map5_trans_mill": 1.3,
+              "eq3_fan_giant": 0.9,
+              "map5_trans_voltis": 1.1
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 5.6,
+            "primarySpeciesShare": 0.6071,
+            "speciesTags": {
+              "machine": 2.5,
+              "golem": 2.2,
+              "giant": 0.9
+            },
+            "basicAttributes": {
+              "blunt": 3.2,
+              "slash": 1.3,
+              "pierce": 1.1
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 2.851,
+              "slash": 1.3,
+              "wind": 0.349,
+              "pierce": 0.7271,
+              "thunder": 0.3729
+            },
+            "expectedCommonMaterialsByEssence": {
+              "machine_2": 1.54,
+              "earth_2": 0.99,
+              "wind_2": 1.54,
+              "thunder_2": 0.77
+            },
+            "expectedCommonMaterialsById": {
+              "map5_trans_orx_mat": 1.54,
+              "map4_obsid_quarn_mat": 0.99,
+              "map5_trans_mill_mat": 0.91,
+              "eq3_fan_giant_mat": 0.63,
+              "map5_trans_voltis_mat": 0.77
+            },
+            "expectedEnemyOccurrences": {
+              "map5_trans_orx": 1.4,
+              "map4_obsid_quarn": 0.9,
+              "map5_trans_mill": 1.3,
+              "eq3_fan_giant": 0.9,
+              "map5_trans_voltis": 1.1
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 5.6,
+            "primarySpeciesShare": 0.6071,
+            "speciesTags": {
+              "machine": 2.5,
+              "golem": 2.2,
+              "giant": 0.9
+            },
+            "basicAttributes": {
+              "blunt": 3.2,
+              "slash": 1.3,
+              "pierce": 1.1
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 2.851,
+              "slash": 1.3,
+              "wind": 0.349,
+              "pierce": 0.7271,
+              "thunder": 0.3729
+            },
+            "expectedCommonMaterialsByEssence": {
+              "machine_2": 1.54,
+              "earth_2": 0.99,
+              "wind_2": 1.54,
+              "thunder_2": 0.77
+            },
+            "expectedCommonMaterialsById": {
+              "map5_trans_orx_mat": 1.54,
+              "map4_obsid_quarn_mat": 0.99,
+              "map5_trans_mill_mat": 0.91,
+              "eq3_fan_giant_mat": 0.63,
+              "map5_trans_voltis_mat": 0.77
+            },
+            "expectedEnemyOccurrences": {
+              "map5_trans_orx": 1.4,
+              "map4_obsid_quarn": 0.9,
+              "map5_trans_mill": 1.3,
+              "eq3_fan_giant": 0.9,
+              "map5_trans_voltis": 1.1
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 5.6,
+            "primarySpeciesShare": 0.6071,
+            "speciesTags": {
+              "machine": 2.5,
+              "golem": 2.2,
+              "giant": 0.9
+            },
+            "basicAttributes": {
+              "blunt": 3.2,
+              "slash": 1.3,
+              "pierce": 1.1
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 2.851,
+              "slash": 1.3,
+              "wind": 0.349,
+              "pierce": 0.7271,
+              "thunder": 0.3729
+            },
+            "expectedCommonMaterialsByEssence": {
+              "machine_2": 1.54,
+              "earth_2": 0.99,
+              "wind_2": 1.54,
+              "thunder_2": 0.77
+            },
+            "expectedCommonMaterialsById": {
+              "map5_trans_orx_mat": 1.54,
+              "map4_obsid_quarn_mat": 0.99,
+              "map5_trans_mill_mat": 0.91,
+              "eq3_fan_giant_mat": 0.63,
+              "map5_trans_voltis_mat": 0.77
+            },
+            "expectedEnemyOccurrences": {
+              "map5_trans_orx": 1.4,
+              "map4_obsid_quarn": 0.9,
+              "map5_trans_mill": 1.3,
+              "eq3_fan_giant": 0.9,
+              "map5_trans_voltis": 1.1
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.6071,
+        "meanCharacteristicAttributeProxy": 0.5757,
+        "meanNormalEnemiesPerFullClear": 5.6
+      }
+    },
+    {
+      "key": "38",
+      "id": "map5_abandoned_foundry",
+      "name": "廃棄された工廠",
+      "previousName": "廃棄された工廠",
+      "region": 5,
+      "rank": 5,
+      "level": 26,
+      "plannedLevels": [
+        26,
+        31
+      ],
+      "battles": 4,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_15",
+          "requiresFinalBoss": true
+        },
+        {
+          "direction": "forward",
+          "to": "41"
+        }
+      ],
+      "fixedBattles": {
+        "4": {
+          "id": "38-boss-4",
+          "boss": "map5_foundry_bastion",
+          "label": "地域ボス",
+          "enemies": [
+            "map5_foundry_bastion"
+          ],
+          "displayOrder": [
+            "map5_foundry_bastion"
+          ]
+        }
+      },
+      "bounties": [],
+      "bossId": "map5_foundry_bastion",
+      "theme": {
+        "types": [
+          "machine",
+          "amorphous"
+        ],
+        "elements": [
+          "slash",
+          "fire",
+          "ice"
+        ]
+      },
+      "sections": [
+        {
+          "id": "38a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map5_foundry_vulk",
+            "map5_foundry_riol",
+            "map4_melt_shara"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 60
+            },
+            "patterns": [
+              {
+                "id": "38a-1A",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_foundry_vulk"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A20",
+                "pressure": {
+                  "hp": 2334,
+                  "attackStatSum": 329,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "38a-1B",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_foundry_riol"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B20",
+                "pressure": {
+                  "hp": 2145,
+                  "attackStatSum": 280,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "38a-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_foundry_vulk",
+                  "map4_melt_shara"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AC20",
+                "pressure": {
+                  "hp": 4155,
+                  "attackStatSum": 704,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 2,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "38a-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_foundry_vulk",
+                  "map5_foundry_riol"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AB20",
+                "pressure": {
+                  "hp": 4479,
+                  "attackStatSum": 609,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "38a-2C",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_foundry_riol",
+                  "map4_melt_shara"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BC20",
+                "pressure": {
+                  "hp": 3966,
+                  "attackStatSum": 655,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 2
+                }
+              }
+            ],
+            "lowSupport": [
+              "map5_foundry_riol",
+              "map4_melt_shara"
+            ],
+            "strong": []
+          },
+          "themeNote": "切断・熔液・炎",
+          "sourcePool": [
+            "map5_foundry_vulk",
+            "map5_foundry_riol",
+            "map4_melt_shara"
+          ],
+          "addedPool": []
+        },
+        {
+          "id": "38b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "map5_foundry_castor",
+            "map5_foundry_riol",
+            "map5_foundry_vulk",
+            "map4_melt_shara"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 40,
+              "2": 60
+            },
+            "patterns": [
+              {
+                "id": "38b-1A",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_foundry_castor"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A20",
+                "pressure": {
+                  "hp": 3555,
+                  "attackStatSum": 297,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "38b-1B",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_foundry_riol"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B20",
+                "pressure": {
+                  "hp": 2145,
+                  "attackStatSum": 280,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "38b-2A",
+                "count": 2,
+                "weight": 25,
+                "probability": 0.25,
+                "enemies": [
+                  "map5_foundry_castor",
+                  "map5_foundry_riol"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AB25",
+                "pressure": {
+                  "hp": 5700,
+                  "attackStatSum": 577,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "38b-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_foundry_castor",
+                  "map5_foundry_vulk"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AC20",
+                "pressure": {
+                  "hp": 5889,
+                  "attackStatSum": 626,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "38b-2C",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_foundry_riol",
+                  "map4_melt_shara"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BD15",
+                "pressure": {
+                  "hp": 3966,
+                  "attackStatSum": 655,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 2
+                }
+              }
+            ],
+            "lowSupport": [
+              "map5_foundry_riol",
+              "map5_foundry_vulk",
+              "map4_melt_shara"
+            ],
+            "strong": []
+          },
+          "themeNote": "鋳型護衛と熔液",
+          "sourcePool": [
+            "map5_foundry_castor",
+            "map5_foundry_riol"
+          ],
+          "addedPool": [
+            "map5_foundry_vulk",
+            "map4_melt_shara"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 4.8,
+            "primarySpeciesShare": 0.8021,
+            "speciesTags": {
+              "machine": 2.05,
+              "amorphous": 1.8,
+              "spirit": 0.95
+            },
+            "basicAttributes": {
+              "slash": 1.4,
+              "fire": 2.75,
+              "blunt": 0.65
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 0.8571,
+              "fire": 3.2929,
+              "blunt": 0.65
+            },
+            "expectedCommonMaterialsByEssence": {
+              "fire_2": 3.1725,
+              "life_2": 1.71,
+              "machine_2": 0.6175
+            },
+            "expectedCommonMaterialsById": {
+              "map5_foundry_vulk_mat": 1.89,
+              "map5_foundry_riol_mat": 1.71,
+              "map4_melt_shara_mat": 1.2825,
+              "map5_foundry_castor_mat": 0.6175
+            },
+            "expectedEnemyOccurrences": {
+              "map5_foundry_vulk": 1.4,
+              "map5_foundry_riol": 1.8,
+              "map4_melt_shara": 0.95,
+              "map5_foundry_castor": 0.65
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 4.8,
+            "primarySpeciesShare": 0.8021,
+            "speciesTags": {
+              "machine": 2.05,
+              "amorphous": 1.8,
+              "spirit": 0.95
+            },
+            "basicAttributes": {
+              "slash": 1.4,
+              "fire": 2.75,
+              "blunt": 0.65
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 0.8571,
+              "fire": 3.2929,
+              "blunt": 0.65
+            },
+            "expectedCommonMaterialsByEssence": {
+              "fire_2": 3.1725,
+              "life_2": 1.71,
+              "machine_2": 0.6175
+            },
+            "expectedCommonMaterialsById": {
+              "map5_foundry_vulk_mat": 1.89,
+              "map5_foundry_riol_mat": 1.71,
+              "map4_melt_shara_mat": 1.2825,
+              "map5_foundry_castor_mat": 0.6175
+            },
+            "expectedEnemyOccurrences": {
+              "map5_foundry_vulk": 1.4,
+              "map5_foundry_riol": 1.8,
+              "map4_melt_shara": 0.95,
+              "map5_foundry_castor": 0.65
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 4.8,
+            "primarySpeciesShare": 0.8021,
+            "speciesTags": {
+              "machine": 2.05,
+              "amorphous": 1.8,
+              "spirit": 0.95
+            },
+            "basicAttributes": {
+              "slash": 1.4,
+              "fire": 2.75,
+              "blunt": 0.65
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 0.8571,
+              "fire": 3.2929,
+              "blunt": 0.65
+            },
+            "expectedCommonMaterialsByEssence": {
+              "fire_2": 3.1725,
+              "life_2": 1.71,
+              "machine_2": 0.6175
+            },
+            "expectedCommonMaterialsById": {
+              "map5_foundry_vulk_mat": 1.89,
+              "map5_foundry_riol_mat": 1.71,
+              "map4_melt_shara_mat": 1.2825,
+              "map5_foundry_castor_mat": 0.6175
+            },
+            "expectedEnemyOccurrences": {
+              "map5_foundry_vulk": 1.4,
+              "map5_foundry_riol": 1.8,
+              "map4_melt_shara": 0.95,
+              "map5_foundry_castor": 0.65
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 4.8,
+            "primarySpeciesShare": 0.8021,
+            "speciesTags": {
+              "machine": 2.05,
+              "amorphous": 1.8,
+              "spirit": 0.95
+            },
+            "basicAttributes": {
+              "slash": 1.4,
+              "fire": 2.75,
+              "blunt": 0.65
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 0.8571,
+              "fire": 3.2929,
+              "blunt": 0.65
+            },
+            "expectedCommonMaterialsByEssence": {
+              "fire_2": 3.1725,
+              "life_2": 1.71,
+              "machine_2": 0.6175
+            },
+            "expectedCommonMaterialsById": {
+              "map5_foundry_vulk_mat": 1.89,
+              "map5_foundry_riol_mat": 1.71,
+              "map4_melt_shara_mat": 1.2825,
+              "map5_foundry_castor_mat": 0.6175
+            },
+            "expectedEnemyOccurrences": {
+              "map5_foundry_vulk": 1.4,
+              "map5_foundry_riol": 1.8,
+              "map4_melt_shara": 0.95,
+              "map5_foundry_castor": 0.65
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.8021,
+        "meanCharacteristicAttributeProxy": 0.8646,
+        "meanNormalEnemiesPerFullClear": 4.8
+      }
+    },
+    {
+      "key": "39",
+      "id": "map5_autonomous_district",
+      "name": "自律機関区",
+      "previousName": "自律機関区",
+      "region": 5,
+      "rank": 5,
+      "level": 27,
+      "plannedLevels": [
+        27,
+        32
+      ],
+      "battles": 5,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "42"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map5_bounty_voldrant",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 65,
+            "1": 35
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map5_auto_veklon_mat"
+        }
+      ],
+      "theme": {
+        "types": [
+          "machine",
+          "humanoid"
+        ],
+        "elements": [
+          "pierce",
+          "thunder",
+          "slash"
+        ]
+      },
+      "sections": [
+        {
+          "id": "39a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map5_auto_trixel",
+            "map5_auto_plating",
+            "eq3_auto_ranger"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 60,
+              "2": 40
+            },
+            "patterns": [
+              {
+                "id": "39a-1A",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_auto_trixel"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A20",
+                "pressure": {
+                  "hp": 2020,
+                  "attackStatSum": 367,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "39a-1B",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_auto_plating"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B20",
+                "pressure": {
+                  "hp": 3330,
+                  "attackStatSum": 285,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "39a-1C",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "eq3_auto_ranger"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "C20",
+                "pressure": {
+                  "hp": 1797,
+                  "attackStatSum": 439,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "39a-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_auto_trixel",
+                  "map5_auto_plating"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AB20",
+                "pressure": {
+                  "hp": 5350,
+                  "attackStatSum": 652,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "39a-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_auto_plating",
+                  "eq3_auto_ranger"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BC20",
+                "pressure": {
+                  "hp": 5127,
+                  "attackStatSum": 724,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              }
+            ],
+            "lowSupport": [
+              "map5_auto_trixel",
+              "eq3_auto_ranger"
+            ],
+            "strong": []
+          },
+          "themeNote": "狙撃手と機械護衛",
+          "sourcePool": [
+            "map5_auto_trixel",
+            "map5_auto_plating"
+          ],
+          "addedPool": [
+            "eq3_auto_ranger"
+          ]
+        },
+        {
+          "id": "39b",
+          "battles": 3,
+          "floorNumbers": [
+            3,
+            4,
+            5
+          ],
+          "pool": [
+            "map5_auto_veklon",
+            "map5_auto_plating",
+            "map5_trans_voltis",
+            "eq3_auto_ranger"
+          ],
+          "counts": [
+            1,
+            3
+          ],
+          "formation": {
+            "counts": {
+              "1": 35,
+              "2": 55,
+              "3": 10
+            },
+            "patterns": [
+              {
+                "id": "39b-1A",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "C20",
+                "pressure": {
+                  "hp": 2134,
+                  "attackStatSum": 394,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "39b-1B",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "eq3_auto_ranger"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "D15",
+                "pressure": {
+                  "hp": 1797,
+                  "attackStatSum": 439,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "39b-2A",
+                "count": 2,
+                "weight": 25,
+                "probability": 0.25,
+                "enemies": [
+                  "map5_auto_veklon",
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AC25",
+                "pressure": {
+                  "hp": 4833,
+                  "attackStatSum": 733,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "39b-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_auto_plating",
+                  "eq3_auto_ranger"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BD20",
+                "pressure": {
+                  "hp": 5127,
+                  "attackStatSum": 724,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "39b-2C",
+                "count": 2,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map5_auto_plating",
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BC10",
+                "pressure": {
+                  "hp": 5464,
+                  "attackStatSum": 679,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "39b-3A",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map5_auto_veklon",
+                  "map5_trans_voltis",
+                  "eq3_auto_ranger"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "ACD10",
+                "pressure": {
+                  "hp": 6630,
+                  "attackStatSum": 1172,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              }
+            ],
+            "lowSupport": [
+              "map5_auto_veklon",
+              "map5_trans_voltis",
+              "eq3_auto_ranger"
+            ],
+            "strong": []
+          },
+          "themeNote": "攻撃同期・狙撃",
+          "sourcePool": [
+            "map5_auto_veklon",
+            "map5_auto_plating",
+            "map5_trans_voltis"
+          ],
+          "addedPool": [
+            "eq3_auto_ranger"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 8.05,
+            "primarySpeciesShare": 0.7391,
+            "speciesTags": {
+              "machine": 3.8,
+              "golem": 2.1,
+              "humanoid": 2.15
+            },
+            "basicAttributes": {
+              "pierce": 4.9,
+              "blunt": 2.1,
+              "thunder": 1.05
+            },
+            "attackAttributeWeightProxy": {
+              "pierce": 3.5102,
+              "blunt": 2.1,
+              "thunder": 2.4398
+            },
+            "expectedCommonMaterialsByEssence": {
+              "thunder_2": 1.925,
+              "machine_2": 2.625,
+              "humanoid_demon_2": 1.505
+            },
+            "expectedCommonMaterialsById": {
+              "map5_auto_trixel_mat": 0.56,
+              "map5_auto_plating_mat": 1.47,
+              "eq3_auto_ranger_mat": 1.505,
+              "map5_trans_voltis_mat": 1.365,
+              "map5_auto_veklon_mat": 1.155
+            },
+            "expectedEnemyOccurrences": {
+              "map5_auto_trixel": 0.8,
+              "map5_auto_plating": 2.1,
+              "eq3_auto_ranger": 2.15,
+              "map5_trans_voltis": 1.95,
+              "map5_auto_veklon": 1.05
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 8.05,
+            "primarySpeciesShare": 0.7391,
+            "speciesTags": {
+              "machine": 3.8,
+              "golem": 2.1,
+              "humanoid": 2.15
+            },
+            "basicAttributes": {
+              "pierce": 4.9,
+              "blunt": 2.1,
+              "thunder": 1.05
+            },
+            "attackAttributeWeightProxy": {
+              "pierce": 3.5102,
+              "blunt": 2.1,
+              "thunder": 2.4398
+            },
+            "expectedCommonMaterialsByEssence": {
+              "thunder_2": 1.925,
+              "machine_2": 2.625,
+              "humanoid_demon_2": 1.505
+            },
+            "expectedCommonMaterialsById": {
+              "map5_auto_trixel_mat": 0.56,
+              "map5_auto_plating_mat": 1.47,
+              "eq3_auto_ranger_mat": 1.505,
+              "map5_trans_voltis_mat": 1.365,
+              "map5_auto_veklon_mat": 1.155
+            },
+            "expectedEnemyOccurrences": {
+              "map5_auto_trixel": 0.8,
+              "map5_auto_plating": 2.1,
+              "eq3_auto_ranger": 2.15,
+              "map5_trans_voltis": 1.95,
+              "map5_auto_veklon": 1.05
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 8.05,
+            "primarySpeciesShare": 0.7391,
+            "speciesTags": {
+              "machine": 3.8,
+              "golem": 2.1,
+              "humanoid": 2.15
+            },
+            "basicAttributes": {
+              "pierce": 4.9,
+              "blunt": 2.1,
+              "thunder": 1.05
+            },
+            "attackAttributeWeightProxy": {
+              "pierce": 3.5102,
+              "blunt": 2.1,
+              "thunder": 2.4398
+            },
+            "expectedCommonMaterialsByEssence": {
+              "thunder_2": 1.925,
+              "machine_2": 2.625,
+              "humanoid_demon_2": 1.505
+            },
+            "expectedCommonMaterialsById": {
+              "map5_auto_trixel_mat": 0.56,
+              "map5_auto_plating_mat": 1.47,
+              "eq3_auto_ranger_mat": 1.505,
+              "map5_trans_voltis_mat": 1.365,
+              "map5_auto_veklon_mat": 1.155
+            },
+            "expectedEnemyOccurrences": {
+              "map5_auto_trixel": 0.8,
+              "map5_auto_plating": 2.1,
+              "eq3_auto_ranger": 2.15,
+              "map5_trans_voltis": 1.95,
+              "map5_auto_veklon": 1.05
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 8.05,
+            "primarySpeciesShare": 0.7391,
+            "speciesTags": {
+              "machine": 3.8,
+              "golem": 2.1,
+              "humanoid": 2.15
+            },
+            "basicAttributes": {
+              "pierce": 4.9,
+              "blunt": 2.1,
+              "thunder": 1.05
+            },
+            "attackAttributeWeightProxy": {
+              "pierce": 3.5102,
+              "blunt": 2.1,
+              "thunder": 2.4398
+            },
+            "expectedCommonMaterialsByEssence": {
+              "thunder_2": 1.925,
+              "machine_2": 2.625,
+              "humanoid_demon_2": 1.505
+            },
+            "expectedCommonMaterialsById": {
+              "map5_auto_trixel_mat": 0.56,
+              "map5_auto_plating_mat": 1.47,
+              "eq3_auto_ranger_mat": 1.505,
+              "map5_trans_voltis_mat": 1.365,
+              "map5_auto_veklon_mat": 1.155
+            },
+            "expectedEnemyOccurrences": {
+              "map5_auto_trixel": 0.8,
+              "map5_auto_plating": 2.1,
+              "eq3_auto_ranger": 2.15,
+              "map5_trans_voltis": 1.95,
+              "map5_auto_veklon": 1.05
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.7391,
+        "meanCharacteristicAttributeProxy": 0.7391,
+        "meanNormalEnemiesPerFullClear": 8.05
+      }
+    },
+    {
+      "key": "40",
+      "id": "map5_sealed_corridor",
+      "name": "封印回廊",
+      "previousName": "封印回廊",
+      "region": 5,
+      "rank": 5,
+      "level": 27,
+      "plannedLevels": [
+        27,
+        33
+      ],
+      "battles": 4,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "43"
+        }
+      ],
+      "fixedBattles": {
+        "4": {
+          "id": "40-boss-4",
+          "boss": "map5_seal_gramus",
+          "label": "中ボス",
+          "enemies": [
+            "map5_seal_gramus"
+          ],
+          "displayOrder": [
+            "map5_seal_gramus"
+          ]
+        }
+      },
+      "bounties": [
+        {
+          "id": "map5_bounty_asmod",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map5_seal_velgra_mat"
+        }
+      ],
+      "theme": {
+        "types": [
+          "undead",
+          "demon"
+        ],
+        "elements": [
+          "dark",
+          "slash",
+          "light"
+        ]
+      },
+      "sections": [
+        {
+          "id": "40a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map1_castle_knight",
+            "map5_seal_velgra",
+            "map5_seal_shivra",
+            "eq3_seal_ghost"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 70,
+              "2": 30
+            },
+            "patterns": [
+              {
+                "id": "40a-1A",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_castle_knight"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A20",
+                "pressure": {
+                  "hp": 3114,
+                  "attackStatSum": 353,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "40a-1B",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_seal_velgra"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B20",
+                "pressure": {
+                  "hp": 1990,
+                  "attackStatSum": 380,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "40a-1C",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_seal_shivra"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "C15",
+                "pressure": {
+                  "hp": 2165,
+                  "attackStatSum": 331,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "40a-1D",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "eq3_seal_ghost"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "D15",
+                "pressure": {
+                  "hp": 1916,
+                  "attackStatSum": 359,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "40a-2A",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_castle_knight",
+                  "map5_seal_velgra"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AB15",
+                "pressure": {
+                  "hp": 5104,
+                  "attackStatSum": 733,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "40a-2B",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_castle_knight",
+                  "eq3_seal_ghost"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AD15",
+                "pressure": {
+                  "hp": 5030,
+                  "attackStatSum": 712,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              }
+            ],
+            "lowSupport": [
+              "map5_seal_velgra"
+            ],
+            "strong": []
+          },
+          "themeNote": "アンデッド・悪魔・封印",
+          "sourcePool": [
+            "map1_castle_knight",
+            "map5_seal_velgra",
+            "map5_seal_shivra"
+          ],
+          "addedPool": [
+            "eq3_seal_ghost"
+          ]
+        },
+        {
+          "id": "40b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "map5_seal_malvora",
+            "map5_seal_shivra",
+            "eq3_seal_ghost",
+            "map1_castle_knight",
+            "map5_seal_velgra"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 50,
+              "2": 50
+            },
+            "patterns": [
+              {
+                "id": "40b-1A",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_seal_malvora"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A20",
+                "pressure": {
+                  "hp": 2551,
+                  "attackStatSum": 439,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "40b-1B",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_seal_shivra"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B15",
+                "pressure": {
+                  "hp": 2165,
+                  "attackStatSum": 331,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "40b-1C",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "eq3_seal_ghost"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "C15",
+                "pressure": {
+                  "hp": 1916,
+                  "attackStatSum": 359,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "40b-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_seal_malvora",
+                  "map1_castle_knight"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AD20",
+                "pressure": {
+                  "hp": 5665,
+                  "attackStatSum": 792,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 1,
+                  "area": 1,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "40b-2B",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_seal_malvora",
+                  "eq3_seal_ghost"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AC15",
+                "pressure": {
+                  "hp": 4467,
+                  "attackStatSum": 798,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "40b-2C",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_castle_knight",
+                  "map5_seal_velgra"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DE15",
+                "pressure": {
+                  "hp": 5104,
+                  "attackStatSum": 733,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              }
+            ],
+            "lowSupport": [
+              "map5_seal_velgra"
+            ],
+            "strong": []
+          },
+          "themeNote": "呪い・沈黙・黒騎士",
+          "sourcePool": [
+            "map5_seal_malvora",
+            "map5_seal_shivra"
+          ],
+          "addedPool": [
+            "eq3_seal_ghost",
+            "map1_castle_knight",
+            "map5_seal_velgra"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 4.1,
+            "primarySpeciesShare": 0.6707,
+            "speciesTags": {
+              "undead": 1.35,
+              "demon": 1.4,
+              "aberration": 0.45,
+              "ghost": 0.9
+            },
+            "basicAttributes": {
+              "slash": 2.2,
+              "dark": 1,
+              "light": 0.9
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 1.93,
+              "blunt": 0.27,
+              "dark": 1.4424,
+              "light": 0.4576
+            },
+            "expectedCommonMaterialsByEssence": {
+              "dark_2": 1.26,
+              "humanoid_demon_2": 1.54,
+              "light_2": 0.63
+            },
+            "expectedCommonMaterialsById": {
+              "m04_007_mat": 0.945,
+              "map5_seal_velgra_mat": 0.935,
+              "map5_seal_shivra_mat": 0.315,
+              "eq3_seal_ghost_mat": 0.63,
+              "map5_seal_malvora_mat": 0.605
+            },
+            "expectedEnemyOccurrences": {
+              "map1_castle_knight": 1.35,
+              "map5_seal_velgra": 0.85,
+              "map5_seal_shivra": 0.45,
+              "eq3_seal_ghost": 0.9,
+              "map5_seal_malvora": 0.55
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 4.1,
+            "primarySpeciesShare": 0.6707,
+            "speciesTags": {
+              "undead": 1.35,
+              "demon": 1.4,
+              "aberration": 0.45,
+              "ghost": 0.9
+            },
+            "basicAttributes": {
+              "slash": 2.2,
+              "dark": 1,
+              "light": 0.9
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 1.93,
+              "blunt": 0.27,
+              "dark": 1.4424,
+              "light": 0.4576
+            },
+            "expectedCommonMaterialsByEssence": {
+              "dark_2": 1.26,
+              "humanoid_demon_2": 1.54,
+              "light_2": 0.63
+            },
+            "expectedCommonMaterialsById": {
+              "m04_007_mat": 0.945,
+              "map5_seal_velgra_mat": 0.935,
+              "map5_seal_shivra_mat": 0.315,
+              "eq3_seal_ghost_mat": 0.63,
+              "map5_seal_malvora_mat": 0.605
+            },
+            "expectedEnemyOccurrences": {
+              "map1_castle_knight": 1.35,
+              "map5_seal_velgra": 0.85,
+              "map5_seal_shivra": 0.45,
+              "eq3_seal_ghost": 0.9,
+              "map5_seal_malvora": 0.55
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 4.1,
+            "primarySpeciesShare": 0.6707,
+            "speciesTags": {
+              "undead": 1.35,
+              "demon": 1.4,
+              "aberration": 0.45,
+              "ghost": 0.9
+            },
+            "basicAttributes": {
+              "slash": 2.2,
+              "dark": 1,
+              "light": 0.9
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 1.93,
+              "blunt": 0.27,
+              "dark": 1.4424,
+              "light": 0.4576
+            },
+            "expectedCommonMaterialsByEssence": {
+              "dark_2": 1.26,
+              "humanoid_demon_2": 1.54,
+              "light_2": 0.63
+            },
+            "expectedCommonMaterialsById": {
+              "m04_007_mat": 0.945,
+              "map5_seal_velgra_mat": 0.935,
+              "map5_seal_shivra_mat": 0.315,
+              "eq3_seal_ghost_mat": 0.63,
+              "map5_seal_malvora_mat": 0.605
+            },
+            "expectedEnemyOccurrences": {
+              "map1_castle_knight": 1.35,
+              "map5_seal_velgra": 0.85,
+              "map5_seal_shivra": 0.45,
+              "eq3_seal_ghost": 0.9,
+              "map5_seal_malvora": 0.55
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 4.1,
+            "primarySpeciesShare": 0.6707,
+            "speciesTags": {
+              "undead": 1.35,
+              "demon": 1.4,
+              "aberration": 0.45,
+              "ghost": 0.9
+            },
+            "basicAttributes": {
+              "slash": 2.2,
+              "dark": 1,
+              "light": 0.9
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 1.93,
+              "blunt": 0.27,
+              "dark": 1.4424,
+              "light": 0.4576
+            },
+            "expectedCommonMaterialsByEssence": {
+              "dark_2": 1.26,
+              "humanoid_demon_2": 1.54,
+              "light_2": 0.63
+            },
+            "expectedCommonMaterialsById": {
+              "m04_007_mat": 0.945,
+              "map5_seal_velgra_mat": 0.935,
+              "map5_seal_shivra_mat": 0.315,
+              "eq3_seal_ghost_mat": 0.63,
+              "map5_seal_malvora_mat": 0.605
+            },
+            "expectedEnemyOccurrences": {
+              "map1_castle_knight": 1.35,
+              "map5_seal_velgra": 0.85,
+              "map5_seal_shivra": 0.45,
+              "eq3_seal_ghost": 0.9,
+              "map5_seal_malvora": 0.55
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.6707,
+        "meanCharacteristicAttributeProxy": 0.9341,
+        "meanNormalEnemiesPerFullClear": 4.1
+      }
+    },
+    {
+      "key": "41",
+      "id": "map5_alloy_vault",
+      "name": "合金の貯蔵庫",
+      "previousName": "合金の貯蔵庫",
+      "region": 5,
+      "rank": 5,
+      "level": 28,
+      "plannedLevels": [
+        28,
+        33
+      ],
+      "battles": 4,
+      "exits": [],
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map5_bounty_gearwulf",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map5_trans_orx_mat"
+        }
+      ],
+      "theme": {
+        "types": [
+          "golem",
+          "giant"
+        ],
+        "elements": [
+          "blunt",
+          "earth",
+          "ice"
+        ]
+      },
+      "sections": [
+        {
+          "id": "41a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map4_melt_volk",
+            "map5_alloy_bruk",
+            "eq3_fan_giant"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 85,
+              "2": 15
+            },
+            "patterns": [
+              {
+                "id": "41a-1A",
+                "count": 1,
+                "weight": 35,
+                "probability": 0.35,
+                "enemies": [
+                  "map4_melt_volk"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A35",
+                "pressure": {
+                  "hp": 3536,
+                  "attackStatSum": 381,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "41a-1B",
+                "count": 1,
+                "weight": 30,
+                "probability": 0.3,
+                "enemies": [
+                  "map5_alloy_bruk"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B30",
+                "pressure": {
+                  "hp": 3468,
+                  "attackStatSum": 386,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "41a-1C",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "eq3_fan_giant"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "C20",
+                "pressure": {
+                  "hp": 2664,
+                  "attackStatSum": 369,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "41a-2A",
+                "count": 2,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map4_melt_volk",
+                  "eq3_fan_giant"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AC10",
+                "pressure": {
+                  "hp": 6200,
+                  "attackStatSum": 750,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "41a-2B",
+                "count": 2,
+                "weight": 5,
+                "probability": 0.05,
+                "enemies": [
+                  "map5_alloy_bruk",
+                  "eq3_fan_giant"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BC5",
+                "pressure": {
+                  "hp": 6132,
+                  "attackStatSum": 755,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              }
+            ],
+            "lowSupport": [
+              "eq3_fan_giant"
+            ],
+            "strong": [
+              "map4_melt_volk",
+              "map5_alloy_bruk"
+            ]
+          },
+          "themeNote": "重量敵の単独戦",
+          "sourcePool": [
+            "map4_melt_volk",
+            "map5_alloy_bruk"
+          ],
+          "addedPool": [
+            "eq3_fan_giant"
+          ]
+        },
+        {
+          "id": "41b",
+          "battles": 2,
+          "floorNumbers": [
+            3,
+            4
+          ],
+          "pool": [
+            "map5_alloy_jargo",
+            "map5_alloy_bruk",
+            "map4_melt_volk",
+            "eq3_fan_giant"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 75,
+              "2": 25
+            },
+            "patterns": [
+              {
+                "id": "41b-1A",
+                "count": 1,
+                "weight": 30,
+                "probability": 0.3,
+                "enemies": [
+                  "map5_alloy_bruk"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B30",
+                "pressure": {
+                  "hp": 3468,
+                  "attackStatSum": 386,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "41b-1B",
+                "count": 1,
+                "weight": 25,
+                "probability": 0.25,
+                "enemies": [
+                  "map4_melt_volk"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "C25",
+                "pressure": {
+                  "hp": 3536,
+                  "attackStatSum": 381,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "41b-1C",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_alloy_jargo"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A20",
+                "pressure": {
+                  "hp": 3949,
+                  "attackStatSum": 322,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "41b-2A",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_alloy_jargo",
+                  "eq3_fan_giant"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AD15",
+                "pressure": {
+                  "hp": 6613,
+                  "attackStatSum": 691,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "41b-2B",
+                "count": 2,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map5_alloy_jargo",
+                  "map5_alloy_bruk"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AB10",
+                "pressure": {
+                  "hp": 7417,
+                  "attackStatSum": 708,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              }
+            ],
+            "lowSupport": [
+              "eq3_fan_giant"
+            ],
+            "strong": [
+              "map5_alloy_bruk",
+              "map4_melt_volk"
+            ]
+          },
+          "themeNote": "合金装甲と巨人",
+          "sourcePool": [
+            "map5_alloy_jargo",
+            "map5_alloy_bruk",
+            "map4_melt_volk"
+          ],
+          "addedPool": [
+            "eq3_fan_giant"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 4.8,
+            "primarySpeciesShare": 0.5,
+            "speciesTags": {
+              "golem": 1.4,
+              "humanoid": 1.5,
+              "giant": 1,
+              "machine": 0.9
+            },
+            "basicAttributes": {
+              "blunt": 4.8
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 3.9059,
+              "earth": 0.5064,
+              "wind": 0.3878
+            },
+            "expectedCommonMaterialsByEssence": {
+              "earth_2": 1.89,
+              "humanoid_demon_2": 2.025,
+              "wind_2": 0.95,
+              "ice_2": 1.215
+            },
+            "expectedCommonMaterialsById": {
+              "map4_melt_volk_mat": 1.89,
+              "map5_alloy_bruk_mat": 2.025,
+              "eq3_fan_giant_mat": 0.95,
+              "map5_alloy_jargo_mat": 1.215
+            },
+            "expectedEnemyOccurrences": {
+              "map4_melt_volk": 1.4,
+              "map5_alloy_bruk": 1.5,
+              "eq3_fan_giant": 1,
+              "map5_alloy_jargo": 0.9
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 4.8,
+            "primarySpeciesShare": 0.5,
+            "speciesTags": {
+              "golem": 1.4,
+              "humanoid": 1.5,
+              "giant": 1,
+              "machine": 0.9
+            },
+            "basicAttributes": {
+              "blunt": 4.8
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 3.9059,
+              "earth": 0.5064,
+              "wind": 0.3878
+            },
+            "expectedCommonMaterialsByEssence": {
+              "earth_2": 1.89,
+              "humanoid_demon_2": 2.025,
+              "wind_2": 0.95,
+              "ice_2": 1.215
+            },
+            "expectedCommonMaterialsById": {
+              "map4_melt_volk_mat": 1.89,
+              "map5_alloy_bruk_mat": 2.025,
+              "eq3_fan_giant_mat": 0.95,
+              "map5_alloy_jargo_mat": 1.215
+            },
+            "expectedEnemyOccurrences": {
+              "map4_melt_volk": 1.4,
+              "map5_alloy_bruk": 1.5,
+              "eq3_fan_giant": 1,
+              "map5_alloy_jargo": 0.9
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 4.8,
+            "primarySpeciesShare": 0.5,
+            "speciesTags": {
+              "golem": 1.4,
+              "humanoid": 1.5,
+              "giant": 1,
+              "machine": 0.9
+            },
+            "basicAttributes": {
+              "blunt": 4.8
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 3.9059,
+              "earth": 0.5064,
+              "wind": 0.3878
+            },
+            "expectedCommonMaterialsByEssence": {
+              "earth_2": 1.89,
+              "humanoid_demon_2": 2.025,
+              "wind_2": 0.95,
+              "ice_2": 1.215
+            },
+            "expectedCommonMaterialsById": {
+              "map4_melt_volk_mat": 1.89,
+              "map5_alloy_bruk_mat": 2.025,
+              "eq3_fan_giant_mat": 0.95,
+              "map5_alloy_jargo_mat": 1.215
+            },
+            "expectedEnemyOccurrences": {
+              "map4_melt_volk": 1.4,
+              "map5_alloy_bruk": 1.5,
+              "eq3_fan_giant": 1,
+              "map5_alloy_jargo": 0.9
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 4.8,
+            "primarySpeciesShare": 0.5,
+            "speciesTags": {
+              "golem": 1.4,
+              "humanoid": 1.5,
+              "giant": 1,
+              "machine": 0.9
+            },
+            "basicAttributes": {
+              "blunt": 4.8
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 3.9059,
+              "earth": 0.5064,
+              "wind": 0.3878
+            },
+            "expectedCommonMaterialsByEssence": {
+              "earth_2": 1.89,
+              "humanoid_demon_2": 2.025,
+              "wind_2": 0.95,
+              "ice_2": 1.215
+            },
+            "expectedCommonMaterialsById": {
+              "map4_melt_volk_mat": 1.89,
+              "map5_alloy_bruk_mat": 2.025,
+              "eq3_fan_giant_mat": 0.95,
+              "map5_alloy_jargo_mat": 1.215
+            },
+            "expectedEnemyOccurrences": {
+              "map4_melt_volk": 1.4,
+              "map5_alloy_bruk": 1.5,
+              "eq3_fan_giant": 1,
+              "map5_alloy_jargo": 0.9
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.5,
+        "meanCharacteristicAttributeProxy": 0.9192,
+        "meanNormalEnemiesPerFullClear": 4.8
+      }
+    },
+    {
+      "key": "42",
+      "id": "map5_central_elevator",
+      "name": "中枢昇降塔",
+      "previousName": "中枢昇降塔",
+      "region": 5,
+      "rank": 6,
+      "level": 30,
+      "plannedLevels": [
+        30,
+        35
+      ],
+      "battles": 4,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "44"
+        }
+      ],
+      "fixedBattles": {
+        "4": {
+          "id": "42-boss-4",
+          "boss": "map5_tower_arkon",
+          "label": "地域ボス",
+          "enemies": [
+            "map5_tower_arkon"
+          ],
+          "displayOrder": [
+            "map5_tower_arkon"
+          ]
+        }
+      },
+      "bounties": [
+        {
+          "id": "map5_bounty_voldrant",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 65,
+            "1": 35
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map5_auto_veklon_mat"
+        }
+      ],
+      "bossId": "map5_tower_arkon",
+      "theme": {
+        "types": [
+          "machine",
+          "bird"
+        ],
+        "elements": [
+          "wind",
+          "thunder",
+          "pierce"
+        ]
+      },
+      "sections": [
+        {
+          "id": "42a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map5_trans_voltis",
+            "map5_tower_taldor",
+            "eq3_tower_falcon"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 60,
+              "2": 40
+            },
+            "patterns": [
+              {
+                "id": "42a-1A",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A20",
+                "pressure": {
+                  "hp": 2134,
+                  "attackStatSum": 394,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "42a-1B",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_tower_taldor"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B20",
+                "pressure": {
+                  "hp": 3933,
+                  "attackStatSum": 317,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "42a-1C",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "eq3_tower_falcon"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "C20",
+                "pressure": {
+                  "hp": 2178,
+                  "attackStatSum": 493,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "42a-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_trans_voltis",
+                  "map5_tower_taldor"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AB20",
+                "pressure": {
+                  "hp": 6067,
+                  "attackStatSum": 711,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "42a-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_tower_taldor",
+                  "eq3_tower_falcon"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BC20",
+                "pressure": {
+                  "hp": 6111,
+                  "attackStatSum": 810,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              }
+            ],
+            "lowSupport": [
+              "map5_trans_voltis",
+              "eq3_tower_falcon"
+            ],
+            "strong": []
+          },
+          "themeNote": "機械と塔の猛禽",
+          "sourcePool": [
+            "map5_trans_voltis",
+            "map5_tower_taldor"
+          ],
+          "addedPool": [
+            "eq3_tower_falcon"
+          ]
+        },
+        {
+          "id": "42b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "map5_tower_volkrax",
+            "map5_trans_voltis",
+            "eq3_tower_falcon",
+            "map5_tower_taldor"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 60,
+              "2": 40
+            },
+            "patterns": [
+              {
+                "id": "42b-1A",
+                "count": 1,
+                "weight": 25,
+                "probability": 0.25,
+                "enemies": [
+                  "map5_tower_volkrax"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A25",
+                "pressure": {
+                  "hp": 2592,
+                  "attackStatSum": 453,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "42b-1B",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B20",
+                "pressure": {
+                  "hp": 2134,
+                  "attackStatSum": 394,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "42b-1C",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "eq3_tower_falcon"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "C15",
+                "pressure": {
+                  "hp": 2178,
+                  "attackStatSum": 493,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "42b-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_tower_volkrax",
+                  "eq3_tower_falcon"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AC20",
+                "pressure": {
+                  "hp": 4770,
+                  "attackStatSum": 946,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "42b-2B",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_trans_voltis",
+                  "map5_tower_taldor"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BD15",
+                "pressure": {
+                  "hp": 6067,
+                  "attackStatSum": 711,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "42b-2C",
+                "count": 2,
+                "weight": 5,
+                "probability": 0.05,
+                "enemies": [
+                  "map5_tower_volkrax",
+                  "map5_trans_voltis"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AB5",
+                "pressure": {
+                  "hp": 4726,
+                  "attackStatSum": 847,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              }
+            ],
+            "lowSupport": [
+              "map5_tower_volkrax",
+              "map5_trans_voltis",
+              "eq3_tower_falcon"
+            ],
+            "strong": []
+          },
+          "themeNote": "狙撃と高速翼",
+          "sourcePool": [
+            "map5_tower_volkrax",
+            "map5_trans_voltis"
+          ],
+          "addedPool": [
+            "eq3_tower_falcon",
+            "map5_tower_taldor"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 4.2,
+            "primarySpeciesShare": 0.6786,
+            "speciesTags": {
+              "machine": 1.7,
+              "golem": 1.35,
+              "bird": 1.15
+            },
+            "basicAttributes": {
+              "pierce": 1.7,
+              "blunt": 1.35,
+              "slash": 1.15
+            },
+            "attackAttributeWeightProxy": {
+              "pierce": 1.1237,
+              "thunder": 0.5763,
+              "blunt": 1.35,
+              "slash": 0.7041,
+              "wind": 0.4459
+            },
+            "expectedCommonMaterialsByEssence": {
+              "thunder_2": 1.19,
+              "machine_2": 1.485,
+              "wind_2": 0.805
+            },
+            "expectedCommonMaterialsById": {
+              "map5_trans_voltis_mat": 0.84,
+              "map5_tower_taldor_mat": 1.485,
+              "eq3_tower_falcon_mat": 0.805,
+              "map5_tower_volkrax_mat": 0.35
+            },
+            "expectedEnemyOccurrences": {
+              "map5_trans_voltis": 1.2,
+              "map5_tower_taldor": 1.35,
+              "eq3_tower_falcon": 1.15,
+              "map5_tower_volkrax": 0.5
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 4.2,
+            "primarySpeciesShare": 0.6786,
+            "speciesTags": {
+              "machine": 1.7,
+              "golem": 1.35,
+              "bird": 1.15
+            },
+            "basicAttributes": {
+              "pierce": 1.7,
+              "blunt": 1.35,
+              "slash": 1.15
+            },
+            "attackAttributeWeightProxy": {
+              "pierce": 1.1237,
+              "thunder": 0.5763,
+              "blunt": 1.35,
+              "slash": 0.7041,
+              "wind": 0.4459
+            },
+            "expectedCommonMaterialsByEssence": {
+              "thunder_2": 1.19,
+              "machine_2": 1.485,
+              "wind_2": 0.805
+            },
+            "expectedCommonMaterialsById": {
+              "map5_trans_voltis_mat": 0.84,
+              "map5_tower_taldor_mat": 1.485,
+              "eq3_tower_falcon_mat": 0.805,
+              "map5_tower_volkrax_mat": 0.35
+            },
+            "expectedEnemyOccurrences": {
+              "map5_trans_voltis": 1.2,
+              "map5_tower_taldor": 1.35,
+              "eq3_tower_falcon": 1.15,
+              "map5_tower_volkrax": 0.5
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 4.2,
+            "primarySpeciesShare": 0.6786,
+            "speciesTags": {
+              "machine": 1.7,
+              "golem": 1.35,
+              "bird": 1.15
+            },
+            "basicAttributes": {
+              "pierce": 1.7,
+              "blunt": 1.35,
+              "slash": 1.15
+            },
+            "attackAttributeWeightProxy": {
+              "pierce": 1.1237,
+              "thunder": 0.5763,
+              "blunt": 1.35,
+              "slash": 0.7041,
+              "wind": 0.4459
+            },
+            "expectedCommonMaterialsByEssence": {
+              "thunder_2": 1.19,
+              "machine_2": 1.485,
+              "wind_2": 0.805
+            },
+            "expectedCommonMaterialsById": {
+              "map5_trans_voltis_mat": 0.84,
+              "map5_tower_taldor_mat": 1.485,
+              "eq3_tower_falcon_mat": 0.805,
+              "map5_tower_volkrax_mat": 0.35
+            },
+            "expectedEnemyOccurrences": {
+              "map5_trans_voltis": 1.2,
+              "map5_tower_taldor": 1.35,
+              "eq3_tower_falcon": 1.15,
+              "map5_tower_volkrax": 0.5
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 4.2,
+            "primarySpeciesShare": 0.6786,
+            "speciesTags": {
+              "machine": 1.7,
+              "golem": 1.35,
+              "bird": 1.15
+            },
+            "basicAttributes": {
+              "pierce": 1.7,
+              "blunt": 1.35,
+              "slash": 1.15
+            },
+            "attackAttributeWeightProxy": {
+              "pierce": 1.1237,
+              "thunder": 0.5763,
+              "blunt": 1.35,
+              "slash": 0.7041,
+              "wind": 0.4459
+            },
+            "expectedCommonMaterialsByEssence": {
+              "thunder_2": 1.19,
+              "machine_2": 1.485,
+              "wind_2": 0.805
+            },
+            "expectedCommonMaterialsById": {
+              "map5_trans_voltis_mat": 0.84,
+              "map5_tower_taldor_mat": 1.485,
+              "eq3_tower_falcon_mat": 0.805,
+              "map5_tower_volkrax_mat": 0.35
+            },
+            "expectedEnemyOccurrences": {
+              "map5_trans_voltis": 1.2,
+              "map5_tower_taldor": 1.35,
+              "eq3_tower_falcon": 1.15,
+              "map5_tower_volkrax": 0.5
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.6786,
+        "meanCharacteristicAttributeProxy": 0.5109,
+        "meanNormalEnemiesPerFullClear": 4.2
+      }
+    },
+    {
+      "key": "43",
+      "id": "map5_corrosion_lab",
+      "name": "侵蝕実験棟",
+      "previousName": "侵蝕実験棟",
+      "region": 5,
+      "rank": 6,
+      "level": 30,
+      "plannedLevels": [
+        30,
+        36
+      ],
+      "battles": 5,
+      "exits": [
+        {
+          "direction": "right",
+          "to": "45"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map5_bounty_asmod",
+          "floors": [
+            3,
+            5
+          ],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map5_seal_velgra_mat"
+        }
+      ],
+      "theme": {
+        "types": [
+          "aberration",
+          "plant"
+        ],
+        "elements": [
+          "dark",
+          "none",
+          "pierce"
+        ]
+      },
+      "sections": [
+        {
+          "id": "43a",
+          "battles": 3,
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "pool": [
+            "map5_seal_shivra",
+            "map5_lab_frith",
+            "map5_lab_noedra",
+            "eq3_lab_vine",
+            "eq3_lab_moth"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 30,
+              "2": 70
+            },
+            "patterns": [
+              {
+                "id": "43a-1A",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_seal_shivra"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A15",
+                "pressure": {
+                  "hp": 2165,
+                  "attackStatSum": 331,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "43a-1B",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_lab_frith"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B15",
+                "pressure": {
+                  "hp": 2341,
+                  "attackStatSum": 361,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "43a-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_lab_noedra",
+                  "eq3_lab_vine"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CD20",
+                "pressure": {
+                  "hp": 5119,
+                  "attackStatSum": 668,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "43a-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "eq3_lab_vine",
+                  "eq3_lab_moth"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DE20",
+                "pressure": {
+                  "hp": 4815,
+                  "attackStatSum": 730,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "43a-2C",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_seal_shivra",
+                  "map5_lab_noedra"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AC15",
+                "pressure": {
+                  "hp": 4792,
+                  "attackStatSum": 679,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "43a-2D",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_lab_frith",
+                  "eq3_lab_moth"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BE15",
+                "pressure": {
+                  "hp": 4664,
+                  "attackStatSum": 771,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              }
+            ],
+            "lowSupport": [
+              "eq3_lab_moth"
+            ],
+            "strong": []
+          },
+          "themeNote": "植物・虫・異形の妨害",
+          "sourcePool": [
+            "map5_seal_shivra",
+            "map5_lab_frith",
+            "map5_lab_noedra"
+          ],
+          "addedPool": [
+            "eq3_lab_vine",
+            "eq3_lab_moth"
+          ]
+        },
+        {
+          "id": "43b",
+          "battles": 2,
+          "floorNumbers": [
+            4,
+            5
+          ],
+          "pool": [
+            "map5_lab_zemorg",
+            "map5_lab_noedra",
+            "map5_seal_shivra",
+            "eq3_lab_vine",
+            "eq3_lab_moth"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 25,
+              "2": 75
+            },
+            "patterns": [
+              {
+                "id": "43b-1A",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_lab_zemorg"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A15",
+                "pressure": {
+                  "hp": 2965,
+                  "attackStatSum": 403,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "43b-1B",
+                "count": 1,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map5_lab_noedra"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B10",
+                "pressure": {
+                  "hp": 2627,
+                  "attackStatSum": 348,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "43b-2A",
+                "count": 2,
+                "weight": 25,
+                "probability": 0.25,
+                "enemies": [
+                  "map5_lab_zemorg",
+                  "eq3_lab_vine"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AD25",
+                "pressure": {
+                  "hp": 5457,
+                  "attackStatSum": 723,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "43b-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_lab_zemorg",
+                  "map5_lab_noedra"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AB20",
+                "pressure": {
+                  "hp": 5592,
+                  "attackStatSum": 751,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "43b-2C",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_seal_shivra",
+                  "eq3_lab_moth"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CE15",
+                "pressure": {
+                  "hp": 4488,
+                  "attackStatSum": 741,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "43b-2D",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "eq3_lab_vine",
+                  "eq3_lab_moth"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DE15",
+                "pressure": {
+                  "hp": 4815,
+                  "attackStatSum": 730,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              }
+            ],
+            "lowSupport": [
+              "eq3_lab_vine",
+              "eq3_lab_moth"
+            ],
+            "strong": []
+          },
+          "themeNote": "毒付与と追撃",
+          "sourcePool": [
+            "map5_lab_zemorg",
+            "map5_lab_noedra",
+            "map5_seal_shivra"
+          ],
+          "addedPool": [
+            "eq3_lab_vine",
+            "eq3_lab_moth"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 8.6,
+            "primarySpeciesShare": 0.564,
+            "speciesTags": {
+              "aberration": 2.85,
+              "ghost": 0.9,
+              "plant": 2,
+              "insect": 1.65,
+              "demon": 1.2
+            },
+            "basicAttributes": {
+              "dark": 3.75,
+              "pierce": 3.65,
+              "slash": 1.2
+            },
+            "attackAttributeWeightProxy": {
+              "dark": 3.75,
+              "pierce": 3.65,
+              "slash": 1.2
+            },
+            "expectedCommonMaterialsByEssence": {
+              "dark_2": 2.655,
+              "soul_2": 0.63,
+              "life_2": 1.4,
+              "wing_bug_2": 1.155,
+              "humanoid_demon_2": 0.84
+            },
+            "expectedCommonMaterialsById": {
+              "map5_seal_shivra_mat": 0.84,
+              "map5_lab_frith_mat": 0.63,
+              "map5_lab_noedra_mat": 1.815,
+              "eq3_lab_vine_mat": 1.4,
+              "eq3_lab_moth_mat": 1.155,
+              "map5_lab_zemorg_mat": 0.84
+            },
+            "expectedEnemyOccurrences": {
+              "map5_seal_shivra": 1.2,
+              "map5_lab_frith": 0.9,
+              "map5_lab_noedra": 1.65,
+              "eq3_lab_vine": 2,
+              "eq3_lab_moth": 1.65,
+              "map5_lab_zemorg": 1.2
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 8.6,
+            "primarySpeciesShare": 0.564,
+            "speciesTags": {
+              "aberration": 2.85,
+              "ghost": 0.9,
+              "plant": 2,
+              "insect": 1.65,
+              "demon": 1.2
+            },
+            "basicAttributes": {
+              "dark": 3.75,
+              "pierce": 3.65,
+              "slash": 1.2
+            },
+            "attackAttributeWeightProxy": {
+              "dark": 3.75,
+              "pierce": 3.65,
+              "slash": 1.2
+            },
+            "expectedCommonMaterialsByEssence": {
+              "dark_2": 2.655,
+              "soul_2": 0.63,
+              "life_2": 1.4,
+              "wing_bug_2": 1.155,
+              "humanoid_demon_2": 0.84
+            },
+            "expectedCommonMaterialsById": {
+              "map5_seal_shivra_mat": 0.84,
+              "map5_lab_frith_mat": 0.63,
+              "map5_lab_noedra_mat": 1.815,
+              "eq3_lab_vine_mat": 1.4,
+              "eq3_lab_moth_mat": 1.155,
+              "map5_lab_zemorg_mat": 0.84
+            },
+            "expectedEnemyOccurrences": {
+              "map5_seal_shivra": 1.2,
+              "map5_lab_frith": 0.9,
+              "map5_lab_noedra": 1.65,
+              "eq3_lab_vine": 2,
+              "eq3_lab_moth": 1.65,
+              "map5_lab_zemorg": 1.2
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 8.6,
+            "primarySpeciesShare": 0.564,
+            "speciesTags": {
+              "aberration": 2.85,
+              "ghost": 0.9,
+              "plant": 2,
+              "insect": 1.65,
+              "demon": 1.2
+            },
+            "basicAttributes": {
+              "dark": 3.75,
+              "pierce": 3.65,
+              "slash": 1.2
+            },
+            "attackAttributeWeightProxy": {
+              "dark": 3.75,
+              "pierce": 3.65,
+              "slash": 1.2
+            },
+            "expectedCommonMaterialsByEssence": {
+              "dark_2": 2.655,
+              "soul_2": 0.63,
+              "life_2": 1.4,
+              "wing_bug_2": 1.155,
+              "humanoid_demon_2": 0.84
+            },
+            "expectedCommonMaterialsById": {
+              "map5_seal_shivra_mat": 0.84,
+              "map5_lab_frith_mat": 0.63,
+              "map5_lab_noedra_mat": 1.815,
+              "eq3_lab_vine_mat": 1.4,
+              "eq3_lab_moth_mat": 1.155,
+              "map5_lab_zemorg_mat": 0.84
+            },
+            "expectedEnemyOccurrences": {
+              "map5_seal_shivra": 1.2,
+              "map5_lab_frith": 0.9,
+              "map5_lab_noedra": 1.65,
+              "eq3_lab_vine": 2,
+              "eq3_lab_moth": 1.65,
+              "map5_lab_zemorg": 1.2
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 8.6,
+            "primarySpeciesShare": 0.564,
+            "speciesTags": {
+              "aberration": 2.85,
+              "ghost": 0.9,
+              "plant": 2,
+              "insect": 1.65,
+              "demon": 1.2
+            },
+            "basicAttributes": {
+              "dark": 3.75,
+              "pierce": 3.65,
+              "slash": 1.2
+            },
+            "attackAttributeWeightProxy": {
+              "dark": 3.75,
+              "pierce": 3.65,
+              "slash": 1.2
+            },
+            "expectedCommonMaterialsByEssence": {
+              "dark_2": 2.655,
+              "soul_2": 0.63,
+              "life_2": 1.4,
+              "wing_bug_2": 1.155,
+              "humanoid_demon_2": 0.84
+            },
+            "expectedCommonMaterialsById": {
+              "map5_seal_shivra_mat": 0.84,
+              "map5_lab_frith_mat": 0.63,
+              "map5_lab_noedra_mat": 1.815,
+              "eq3_lab_vine_mat": 1.4,
+              "eq3_lab_moth_mat": 1.155,
+              "map5_lab_zemorg_mat": 0.84
+            },
+            "expectedEnemyOccurrences": {
+              "map5_seal_shivra": 1.2,
+              "map5_lab_frith": 0.9,
+              "map5_lab_noedra": 1.65,
+              "eq3_lab_vine": 2,
+              "eq3_lab_moth": 1.65,
+              "map5_lab_zemorg": 1.2
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.564,
+        "meanCharacteristicAttributeProxy": 0.8605,
+        "meanNormalEnemiesPerFullClear": 8.6
+      }
+    },
+    {
+      "key": "44",
+      "id": "map5_ancient_city_heart",
+      "name": "古代都市の心臓",
+      "previousName": "古代都市の心臓",
+      "region": 5,
+      "rank": 6,
+      "level": 33,
+      "plannedLevels": [
+        33,
+        38
+      ],
+      "battles": 7,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_16",
+          "requiresFinalBoss": true
+        }
+      ],
+      "fixedBattles": {
+        "3": {
+          "id": "44-boss-3",
+          "boss": "map5_core_vertig",
+          "label": "中ボス",
+          "enemies": [
+            "map5_core_vertig"
+          ],
+          "displayOrder": [
+            "map5_core_vertig"
+          ]
+        },
+        "7": {
+          "id": "44-boss-7",
+          "boss": "map5_core_lumegis",
+          "label": "地域ボス",
+          "enemies": [
+            "map5_core_lumegis"
+          ],
+          "displayOrder": [
+            "map5_core_lumegis"
+          ]
+        }
+      },
+      "bounties": [],
+      "bossId": "map5_core_lumegis",
+      "theme": {
+        "types": [
+          "machine",
+          "spirit"
+        ],
+        "elements": [
+          "thunder",
+          "light",
+          "none",
+          "blunt"
+        ]
+      },
+      "sections": [
+        {
+          "id": "44a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "map5_alloy_jargo",
+            "map5_core_naxel",
+            "eq3_core_spirit",
+            "map5_core_vohld"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 35,
+              "2": 65
+            },
+            "patterns": [
+              {
+                "id": "44a-1A",
+                "count": 1,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_alloy_jargo"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A20",
+                "pressure": {
+                  "hp": 3949,
+                  "attackStatSum": 322,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "44a-1B",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_core_naxel"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B15",
+                "pressure": {
+                  "hp": 2753,
+                  "attackStatSum": 413,
+                  "healers": 1,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "44a-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_alloy_jargo",
+                  "eq3_core_spirit"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AC20",
+                "pressure": {
+                  "hp": 6583,
+                  "attackStatSum": 711,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "44a-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_alloy_jargo",
+                  "map5_core_naxel"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AB20",
+                "pressure": {
+                  "hp": 6702,
+                  "attackStatSum": 735,
+                  "healers": 1,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "44a-2C",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_core_naxel",
+                  "map5_core_vohld"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BD15",
+                "pressure": {
+                  "hp": 5632,
+                  "attackStatSum": 804,
+                  "healers": 1,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "44a-2D",
+                "count": 2,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "eq3_core_spirit",
+                  "map5_core_vohld"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CD10",
+                "pressure": {
+                  "hp": 5513,
+                  "attackStatSum": 780,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              }
+            ],
+            "lowSupport": [
+              "eq3_core_spirit",
+              "map5_core_vohld"
+            ],
+            "strong": []
+          },
+          "themeNote": "機構の護衛・修復",
+          "sourcePool": [
+            "map5_alloy_jargo",
+            "map5_core_naxel"
+          ],
+          "addedPool": [
+            "eq3_core_spirit",
+            "map5_core_vohld"
+          ]
+        },
+        {
+          "id": "44b",
+          "battles": 3,
+          "floorNumbers": [
+            4,
+            5,
+            6
+          ],
+          "pool": [
+            "map5_core_vohld",
+            "map5_core_zenith",
+            "map5_alloy_jargo",
+            "eq3_core_spirit",
+            "map5_core_naxel"
+          ],
+          "counts": [
+            1,
+            3
+          ],
+          "formation": {
+            "counts": {
+              "1": 30,
+              "2": 55,
+              "3": 15
+            },
+            "patterns": [
+              {
+                "id": "44b-1A",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_core_vohld"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A15",
+                "pressure": {
+                  "hp": 2879,
+                  "attackStatSum": 391,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "44b-1B",
+                "count": 1,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_alloy_jargo"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "C15",
+                "pressure": {
+                  "hp": 3949,
+                  "attackStatSum": 322,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "44b-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_core_vohld",
+                  "eq3_core_spirit"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AD20",
+                "pressure": {
+                  "hp": 5513,
+                  "attackStatSum": 780,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "44b-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map5_core_zenith",
+                  "map5_alloy_jargo"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BC20",
+                "pressure": {
+                  "hp": 7053,
+                  "attackStatSum": 728,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "44b-2C",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_alloy_jargo",
+                  "map5_core_naxel"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CE15",
+                "pressure": {
+                  "hp": 6702,
+                  "attackStatSum": 735,
+                  "healers": 1,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "44b-3A",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map5_core_vohld",
+                  "map5_core_zenith",
+                  "map5_core_naxel"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "ABE15",
+                "pressure": {
+                  "hp": 8736,
+                  "attackStatSum": 1210,
+                  "healers": 1,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              }
+            ],
+            "lowSupport": [
+              "map5_core_vohld",
+              "eq3_core_spirit"
+            ],
+            "strong": []
+          },
+          "themeNote": "機核の強化と修復",
+          "sourcePool": [
+            "map5_core_vohld",
+            "map5_core_zenith",
+            "map5_alloy_jargo"
+          ],
+          "addedPool": [
+            "eq3_core_spirit",
+            "map5_core_naxel"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 8.85,
+            "primarySpeciesShare": 0.774,
+            "speciesTags": {
+              "machine": 5.65,
+              "spirit": 1.2,
+              "aberration": 2
+            },
+            "basicAttributes": {
+              "blunt": 2.7,
+              "thunder": 4.15,
+              "none": 2
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 2.7,
+              "thunder": 4.15,
+              "none": 1,
+              "dark": 1
+            },
+            "expectedCommonMaterialsByEssence": {
+              "ice_2": 2.97,
+              "thunder_2": 1.33,
+              "spirit_2": 1.995,
+              "dark_2": 1.4
+            },
+            "expectedCommonMaterialsById": {
+              "map5_alloy_jargo_mat": 2.97,
+              "map5_core_naxel_mat": 1.33,
+              "eq3_core_spirit_mat": 0.84,
+              "map5_core_vohld_mat": 1.4,
+              "map5_core_zenith_mat": 1.155
+            },
+            "expectedEnemyOccurrences": {
+              "map5_alloy_jargo": 2.7,
+              "map5_core_naxel": 1.9,
+              "eq3_core_spirit": 1.2,
+              "map5_core_vohld": 2,
+              "map5_core_zenith": 1.05
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 8.85,
+            "primarySpeciesShare": 0.774,
+            "speciesTags": {
+              "machine": 5.65,
+              "spirit": 1.2,
+              "aberration": 2
+            },
+            "basicAttributes": {
+              "blunt": 2.7,
+              "thunder": 4.15,
+              "none": 2
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 2.7,
+              "thunder": 4.15,
+              "none": 1,
+              "dark": 1
+            },
+            "expectedCommonMaterialsByEssence": {
+              "ice_2": 2.97,
+              "thunder_2": 1.33,
+              "spirit_2": 1.995,
+              "dark_2": 1.4
+            },
+            "expectedCommonMaterialsById": {
+              "map5_alloy_jargo_mat": 2.97,
+              "map5_core_naxel_mat": 1.33,
+              "eq3_core_spirit_mat": 0.84,
+              "map5_core_vohld_mat": 1.4,
+              "map5_core_zenith_mat": 1.155
+            },
+            "expectedEnemyOccurrences": {
+              "map5_alloy_jargo": 2.7,
+              "map5_core_naxel": 1.9,
+              "eq3_core_spirit": 1.2,
+              "map5_core_vohld": 2,
+              "map5_core_zenith": 1.05
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 8.85,
+            "primarySpeciesShare": 0.774,
+            "speciesTags": {
+              "machine": 5.65,
+              "spirit": 1.2,
+              "aberration": 2
+            },
+            "basicAttributes": {
+              "blunt": 2.7,
+              "thunder": 4.15,
+              "none": 2
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 2.7,
+              "thunder": 4.15,
+              "none": 1,
+              "dark": 1
+            },
+            "expectedCommonMaterialsByEssence": {
+              "ice_2": 2.97,
+              "thunder_2": 1.33,
+              "spirit_2": 1.995,
+              "dark_2": 1.4
+            },
+            "expectedCommonMaterialsById": {
+              "map5_alloy_jargo_mat": 2.97,
+              "map5_core_naxel_mat": 1.33,
+              "eq3_core_spirit_mat": 0.84,
+              "map5_core_vohld_mat": 1.4,
+              "map5_core_zenith_mat": 1.155
+            },
+            "expectedEnemyOccurrences": {
+              "map5_alloy_jargo": 2.7,
+              "map5_core_naxel": 1.9,
+              "eq3_core_spirit": 1.2,
+              "map5_core_vohld": 2,
+              "map5_core_zenith": 1.05
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 8.85,
+            "primarySpeciesShare": 0.774,
+            "speciesTags": {
+              "machine": 5.65,
+              "spirit": 1.2,
+              "aberration": 2
+            },
+            "basicAttributes": {
+              "blunt": 2.7,
+              "thunder": 4.15,
+              "none": 2
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 2.7,
+              "thunder": 4.15,
+              "none": 1,
+              "dark": 1
+            },
+            "expectedCommonMaterialsByEssence": {
+              "ice_2": 2.97,
+              "thunder_2": 1.33,
+              "spirit_2": 1.995,
+              "dark_2": 1.4
+            },
+            "expectedCommonMaterialsById": {
+              "map5_alloy_jargo_mat": 2.97,
+              "map5_core_naxel_mat": 1.33,
+              "eq3_core_spirit_mat": 0.84,
+              "map5_core_vohld_mat": 1.4,
+              "map5_core_zenith_mat": 1.155
+            },
+            "expectedEnemyOccurrences": {
+              "map5_alloy_jargo": 2.7,
+              "map5_core_naxel": 1.9,
+              "eq3_core_spirit": 1.2,
+              "map5_core_vohld": 2,
+              "map5_core_zenith": 1.05
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.774,
+        "meanCharacteristicAttributeProxy": 0.887,
+        "meanNormalEnemiesPerFullClear": 8.85
+      }
+    },
+    {
+      "key": "45",
+      "id": "map5_sector_zero",
+      "name": "零号封印区",
+      "previousName": "零号封印区",
+      "region": 5,
+      "rank": 7,
+      "level": 40,
+      "plannedLevels": [
+        40,
+        45
+      ],
+      "battles": 10,
+      "exits": [],
+      "fixedBattles": {
+        "5": {
+          "id": "45-boss-5",
+          "boss": "map5_null_orthez",
+          "label": "中ボス",
+          "enemies": [
+            "map5_null_orthez"
+          ],
+          "displayOrder": [
+            "map5_null_orthez"
+          ]
+        },
+        "10": {
+          "id": "45-boss-10",
+          "boss": "map5_null_azravel",
+          "label": "任意ボス",
+          "enemies": [
+            "map5_null_azravel"
+          ],
+          "displayOrder": [
+            "map5_null_azravel"
+          ]
+        }
+      },
+      "bounties": [
+        {
+          "id": "map5_bounty_nullox",
+          "floors": [
+            8,
+            9
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardStar": 7,
+          "rewardGold": 36000,
+          "material": "map5_null_eyris_mat"
+        }
+      ],
+      "bossId": "map5_null_azravel",
+      "theme": {
+        "types": [
+          "demon",
+          "aberration"
+        ],
+        "elements": [
+          "dark",
+          "light",
+          "none",
+          "slash",
+          "pierce",
+          "blunt"
+        ]
+      },
+      "sections": [
+        {
+          "id": "45a",
+          "battles": 4,
+          "floorNumbers": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "pool": [
+            "map5_null_rheza",
+            "map5_null_eyris",
+            "map4_future_berio",
+            "eq3_sealed_dragon",
+            "eq3_sealed_golem",
+            "eq3_sealed_spirit"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 82,
+              "2": 18
+            },
+            "patterns": [
+              {
+                "id": "45a-1A",
+                "count": 1,
+                "weight": 12,
+                "probability": 0.12,
+                "enemies": [
+                  "map5_null_rheza"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A12",
+                "pressure": {
+                  "hp": 3066,
+                  "attackStatSum": 512,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "45a-1B",
+                "count": 1,
+                "weight": 12,
+                "probability": 0.12,
+                "enemies": [
+                  "map5_null_eyris"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B12",
+                "pressure": {
+                  "hp": 3216,
+                  "attackStatSum": 478,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "45a-1C",
+                "count": 1,
+                "weight": 16,
+                "probability": 0.16,
+                "enemies": [
+                  "map4_future_berio"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "C16",
+                "pressure": {
+                  "hp": 3380,
+                  "attackStatSum": 586,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 1,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "45a-1D",
+                "count": 1,
+                "weight": 18,
+                "probability": 0.18,
+                "enemies": [
+                  "eq3_sealed_dragon"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "D18",
+                "pressure": {
+                  "hp": 5897,
+                  "attackStatSum": 540,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "45a-1E",
+                "count": 1,
+                "weight": 12,
+                "probability": 0.12,
+                "enemies": [
+                  "eq3_sealed_golem"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "E12",
+                "pressure": {
+                  "hp": 5551,
+                  "attackStatSum": 340,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "45a-1F",
+                "count": 1,
+                "weight": 12,
+                "probability": 0.12,
+                "enemies": [
+                  "eq3_sealed_spirit"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "F12",
+                "pressure": {
+                  "hp": 2775,
+                  "attackStatSum": 611,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "45a-2A",
+                "count": 2,
+                "weight": 8,
+                "probability": 0.08,
+                "enemies": [
+                  "map5_null_rheza",
+                  "eq3_sealed_spirit"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AF8",
+                "pressure": {
+                  "hp": 5841,
+                  "attackStatSum": 1123,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 1,
+                  "area": 1,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "45a-2B",
+                "count": 2,
+                "weight": 5,
+                "probability": 0.05,
+                "enemies": [
+                  "map5_null_eyris",
+                  "eq3_sealed_golem"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BE5",
+                "pressure": {
+                  "hp": 8767,
+                  "attackStatSum": 818,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "45a-2C",
+                "count": 2,
+                "weight": 5,
+                "probability": 0.05,
+                "enemies": [
+                  "eq3_sealed_dragon",
+                  "eq3_sealed_golem"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DE5",
+                "pressure": {
+                  "hp": 11448,
+                  "attackStatSum": 880,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              }
+            ],
+            "lowSupport": [
+              "map5_null_rheza",
+              "eq3_sealed_spirit"
+            ],
+            "strong": [
+              "map4_future_berio"
+            ]
+          },
+          "themeNote": "封印前半・竜・巨兵・大精霊",
+          "sourcePool": [
+            "map5_null_rheza",
+            "map5_null_eyris",
+            "map4_future_berio"
+          ],
+          "addedPool": [
+            "eq3_sealed_dragon",
+            "eq3_sealed_golem",
+            "eq3_sealed_spirit"
+          ]
+        },
+        {
+          "id": "45b",
+          "battles": 4,
+          "floorNumbers": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "pool": [
+            "map5_null_lyssa",
+            "map5_null_zenrak",
+            "map4_future_berio",
+            "map5_null_eyris",
+            "eq3_sealed_moth",
+            "eq3_sealed_tree"
+          ],
+          "counts": [
+            1,
+            2
+          ],
+          "formation": {
+            "counts": {
+              "1": 74,
+              "2": 26
+            },
+            "patterns": [
+              {
+                "id": "45b-1A",
+                "count": 1,
+                "weight": 12,
+                "probability": 0.12,
+                "enemies": [
+                  "map5_null_lyssa"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "A12",
+                "pressure": {
+                  "hp": 3513,
+                  "attackStatSum": 449,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "45b-1B",
+                "count": 1,
+                "weight": 12,
+                "probability": 0.12,
+                "enemies": [
+                  "map5_null_zenrak"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "B12",
+                "pressure": {
+                  "hp": 3301,
+                  "attackStatSum": 528,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "45b-1C",
+                "count": 1,
+                "weight": 12,
+                "probability": 0.12,
+                "enemies": [
+                  "map4_future_berio"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "C12",
+                "pressure": {
+                  "hp": 3380,
+                  "attackStatSum": 586,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 1,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "45b-1D",
+                "count": 1,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map5_null_eyris"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "D10",
+                "pressure": {
+                  "hp": 3216,
+                  "attackStatSum": 478,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "45b-1E",
+                "count": 1,
+                "weight": 16,
+                "probability": 0.16,
+                "enemies": [
+                  "eq3_sealed_moth"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "E16",
+                "pressure": {
+                  "hp": 3122,
+                  "attackStatSum": 401,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "45b-1F",
+                "count": 1,
+                "weight": 12,
+                "probability": 0.12,
+                "enemies": [
+                  "eq3_sealed_tree"
+                ],
+                "seasonal_variants": {},
+                "type": "同種の群れ",
+                "sourceToken": "F12",
+                "pressure": {
+                  "hp": 2949,
+                  "attackStatSum": 464,
+                  "healers": 1,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "45b-2A",
+                "count": 2,
+                "weight": 8,
+                "probability": 0.08,
+                "enemies": [
+                  "map5_null_zenrak",
+                  "eq3_sealed_moth"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BE8",
+                "pressure": {
+                  "hp": 6423,
+                  "attackStatSum": 929,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "45b-2B",
+                "count": 2,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map5_null_lyssa",
+                  "eq3_sealed_tree"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AF10",
+                "pressure": {
+                  "hp": 6462,
+                  "attackStatSum": 913,
+                  "healers": 1,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "45b-2C",
+                "count": 2,
+                "weight": 8,
+                "probability": 0.08,
+                "enemies": [
+                  "eq3_sealed_moth",
+                  "eq3_sealed_tree"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "EF8",
+                "pressure": {
+                  "hp": 6071,
+                  "attackStatSum": 865,
+                  "healers": 1,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              }
+            ],
+            "lowSupport": [
+              "map5_null_zenrak"
+            ],
+            "strong": [
+              "map4_future_berio"
+            ]
+          },
+          "themeNote": "封印後半・魔翅虫・魔樹・悪魔",
+          "sourcePool": [
+            "map5_null_lyssa",
+            "map5_null_zenrak",
+            "map4_future_berio",
+            "map5_null_eyris"
+          ],
+          "addedPool": [
+            "eq3_sealed_moth",
+            "eq3_sealed_tree"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 9.76,
+            "primarySpeciesShare": 0.4795,
+            "speciesTags": {
+              "demon": 2.8,
+              "aberration": 1.88,
+              "dragon": 0.92,
+              "golem": 0.88,
+              "spirit": 0.8,
+              "ghost": 0.88,
+              "insect": 1.28,
+              "plant": 1.2
+            },
+            "basicAttributes": {
+              "slash": 1.72,
+              "none": 1.08,
+              "fire": 1.12,
+              "blunt": 0.88,
+              "light": 1.6,
+              "dark": 0.88,
+              "pierce": 1.28,
+              "earth": 1.2
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 1.3872,
+              "none": 0.5492,
+              "dark": 2.0508,
+              "fire": 1.4528,
+              "blunt": 0.88,
+              "light": 1.3655,
+              "ice": 0.2345,
+              "pierce": 0.64,
+              "earth": 1.2
+            },
+            "expectedCommonMaterialsByEssence": {
+              "dark_3": 0.56,
+              "humanoid_demon_3": 2.42,
+              "beast_dragon_3": 0.644,
+              "machine_3": 0.616,
+              "spirit_3": 0.56,
+              "soul_3": 0.616,
+              "light_3": 0.56,
+              "wing_bug_3": 0.896,
+              "life_3": 0.84
+            },
+            "expectedCommonMaterialsById": {
+              "map5_null_rheza_mat": 0.56,
+              "map5_null_eyris_mat": 1.188,
+              "map4_future_berio_mat": 1.232,
+              "eq3_sealed_dragon_mat": 0.644,
+              "eq3_sealed_golem_mat": 0.616,
+              "eq3_sealed_spirit_mat": 0.56,
+              "map5_null_lyssa_mat": 0.616,
+              "map5_null_zenrak_mat": 0.56,
+              "eq3_sealed_moth_mat": 0.896,
+              "eq3_sealed_tree_mat": 0.84
+            },
+            "expectedEnemyOccurrences": {
+              "map5_null_rheza": 0.8,
+              "map5_null_eyris": 1.08,
+              "map4_future_berio": 1.12,
+              "eq3_sealed_dragon": 0.92,
+              "eq3_sealed_golem": 0.88,
+              "eq3_sealed_spirit": 0.8,
+              "map5_null_lyssa": 0.88,
+              "map5_null_zenrak": 0.8,
+              "eq3_sealed_moth": 1.28,
+              "eq3_sealed_tree": 1.2
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 9.76,
+            "primarySpeciesShare": 0.4795,
+            "speciesTags": {
+              "demon": 2.8,
+              "aberration": 1.88,
+              "dragon": 0.92,
+              "golem": 0.88,
+              "spirit": 0.8,
+              "ghost": 0.88,
+              "insect": 1.28,
+              "plant": 1.2
+            },
+            "basicAttributes": {
+              "slash": 1.72,
+              "none": 1.08,
+              "fire": 1.12,
+              "blunt": 0.88,
+              "light": 1.6,
+              "dark": 0.88,
+              "pierce": 1.28,
+              "earth": 1.2
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 1.3872,
+              "none": 0.5492,
+              "dark": 2.0508,
+              "fire": 1.4528,
+              "blunt": 0.88,
+              "light": 1.3655,
+              "ice": 0.2345,
+              "pierce": 0.64,
+              "earth": 1.2
+            },
+            "expectedCommonMaterialsByEssence": {
+              "dark_3": 0.56,
+              "humanoid_demon_3": 2.42,
+              "beast_dragon_3": 0.644,
+              "machine_3": 0.616,
+              "spirit_3": 0.56,
+              "soul_3": 0.616,
+              "light_3": 0.56,
+              "wing_bug_3": 0.896,
+              "life_3": 0.84
+            },
+            "expectedCommonMaterialsById": {
+              "map5_null_rheza_mat": 0.56,
+              "map5_null_eyris_mat": 1.188,
+              "map4_future_berio_mat": 1.232,
+              "eq3_sealed_dragon_mat": 0.644,
+              "eq3_sealed_golem_mat": 0.616,
+              "eq3_sealed_spirit_mat": 0.56,
+              "map5_null_lyssa_mat": 0.616,
+              "map5_null_zenrak_mat": 0.56,
+              "eq3_sealed_moth_mat": 0.896,
+              "eq3_sealed_tree_mat": 0.84
+            },
+            "expectedEnemyOccurrences": {
+              "map5_null_rheza": 0.8,
+              "map5_null_eyris": 1.08,
+              "map4_future_berio": 1.12,
+              "eq3_sealed_dragon": 0.92,
+              "eq3_sealed_golem": 0.88,
+              "eq3_sealed_spirit": 0.8,
+              "map5_null_lyssa": 0.88,
+              "map5_null_zenrak": 0.8,
+              "eq3_sealed_moth": 1.28,
+              "eq3_sealed_tree": 1.2
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 9.76,
+            "primarySpeciesShare": 0.4795,
+            "speciesTags": {
+              "demon": 2.8,
+              "aberration": 1.88,
+              "dragon": 0.92,
+              "golem": 0.88,
+              "spirit": 0.8,
+              "ghost": 0.88,
+              "insect": 1.28,
+              "plant": 1.2
+            },
+            "basicAttributes": {
+              "slash": 1.72,
+              "none": 1.08,
+              "fire": 1.12,
+              "blunt": 0.88,
+              "light": 1.6,
+              "dark": 0.88,
+              "pierce": 1.28,
+              "earth": 1.2
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 1.3872,
+              "none": 0.5492,
+              "dark": 2.0508,
+              "fire": 1.4528,
+              "blunt": 0.88,
+              "light": 1.3655,
+              "ice": 0.2345,
+              "pierce": 0.64,
+              "earth": 1.2
+            },
+            "expectedCommonMaterialsByEssence": {
+              "dark_3": 0.56,
+              "humanoid_demon_3": 2.42,
+              "beast_dragon_3": 0.644,
+              "machine_3": 0.616,
+              "spirit_3": 0.56,
+              "soul_3": 0.616,
+              "light_3": 0.56,
+              "wing_bug_3": 0.896,
+              "life_3": 0.84
+            },
+            "expectedCommonMaterialsById": {
+              "map5_null_rheza_mat": 0.56,
+              "map5_null_eyris_mat": 1.188,
+              "map4_future_berio_mat": 1.232,
+              "eq3_sealed_dragon_mat": 0.644,
+              "eq3_sealed_golem_mat": 0.616,
+              "eq3_sealed_spirit_mat": 0.56,
+              "map5_null_lyssa_mat": 0.616,
+              "map5_null_zenrak_mat": 0.56,
+              "eq3_sealed_moth_mat": 0.896,
+              "eq3_sealed_tree_mat": 0.84
+            },
+            "expectedEnemyOccurrences": {
+              "map5_null_rheza": 0.8,
+              "map5_null_eyris": 1.08,
+              "map4_future_berio": 1.12,
+              "eq3_sealed_dragon": 0.92,
+              "eq3_sealed_golem": 0.88,
+              "eq3_sealed_spirit": 0.8,
+              "map5_null_lyssa": 0.88,
+              "map5_null_zenrak": 0.8,
+              "eq3_sealed_moth": 1.28,
+              "eq3_sealed_tree": 1.2
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 9.76,
+            "primarySpeciesShare": 0.4795,
+            "speciesTags": {
+              "demon": 2.8,
+              "aberration": 1.88,
+              "dragon": 0.92,
+              "golem": 0.88,
+              "spirit": 0.8,
+              "ghost": 0.88,
+              "insect": 1.28,
+              "plant": 1.2
+            },
+            "basicAttributes": {
+              "slash": 1.72,
+              "none": 1.08,
+              "fire": 1.12,
+              "blunt": 0.88,
+              "light": 1.6,
+              "dark": 0.88,
+              "pierce": 1.28,
+              "earth": 1.2
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 1.3872,
+              "none": 0.5492,
+              "dark": 2.0508,
+              "fire": 1.4528,
+              "blunt": 0.88,
+              "light": 1.3655,
+              "ice": 0.2345,
+              "pierce": 0.64,
+              "earth": 1.2
+            },
+            "expectedCommonMaterialsByEssence": {
+              "dark_3": 0.56,
+              "humanoid_demon_3": 2.42,
+              "beast_dragon_3": 0.644,
+              "machine_3": 0.616,
+              "spirit_3": 0.56,
+              "soul_3": 0.616,
+              "light_3": 0.56,
+              "wing_bug_3": 0.896,
+              "life_3": 0.84
+            },
+            "expectedCommonMaterialsById": {
+              "map5_null_rheza_mat": 0.56,
+              "map5_null_eyris_mat": 1.188,
+              "map4_future_berio_mat": 1.232,
+              "eq3_sealed_dragon_mat": 0.644,
+              "eq3_sealed_golem_mat": 0.616,
+              "eq3_sealed_spirit_mat": 0.56,
+              "map5_null_lyssa_mat": 0.616,
+              "map5_null_zenrak_mat": 0.56,
+              "eq3_sealed_moth_mat": 0.896,
+              "eq3_sealed_tree_mat": 0.84
+            },
+            "expectedEnemyOccurrences": {
+              "map5_null_rheza": 0.8,
+              "map5_null_eyris": 1.08,
+              "map4_future_berio": 1.12,
+              "eq3_sealed_dragon": 0.92,
+              "eq3_sealed_golem": 0.88,
+              "eq3_sealed_spirit": 0.8,
+              "map5_null_lyssa": 0.88,
+              "map5_null_zenrak": 0.8,
+              "eq3_sealed_moth": 1.28,
+              "eq3_sealed_tree": 1.2
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.4795,
+        "meanCharacteristicAttributeProxy": 0.7042,
+        "meanNormalEnemiesPerFullClear": 9.76
+      }
+    }
+  ]
+}

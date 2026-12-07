@@ -1,0 +1,85 @@
+{
+  "sourceCommit": "b82c0f3dedcf1347a52c4eae426dc54efe788542",
+  "designOnly": true,
+  "nodes": 45,
+  "sections": 86,
+  "normalBattles": 186,
+  "fixedBattles": 28,
+  "patterns": 510,
+  "seasonVariants": 76,
+  "seasonChecks": 344,
+  "bountyConditions": 484,
+  "bountyEscortCandidateSets": 3482,
+  "existingIDs": 202,
+  "newIDs": 34,
+  "coveredIDs": 236,
+  "oldMeanNormalEnemyCount": 1.662,
+  "newMeanNormalEnemyCount": 1.788,
+  "maxEnemies": 8,
+  "byMap": [
+    {
+      "map": 1,
+      "nodes": 9,
+      "sections": 14,
+      "patterns": 98,
+      "normalBattles": 36,
+      "oldMeanCount": 3.19,
+      "newMeanCount": 2.76,
+      "mainSpeciesMean": 0.672
+    },
+    {
+      "map": 2,
+      "nodes": 9,
+      "sections": 20,
+      "patterns": 110,
+      "normalBattles": 37,
+      "oldMeanCount": 1.2,
+      "newMeanCount": 1.65,
+      "mainSpeciesMean": 0.669
+    },
+    {
+      "map": 3,
+      "nodes": 9,
+      "sections": 17,
+      "patterns": 104,
+      "normalBattles": 35,
+      "oldMeanCount": 1.34,
+      "newMeanCount": 1.65,
+      "mainSpeciesMean": 0.715
+    },
+    {
+      "map": 4,
+      "nodes": 9,
+      "sections": 17,
+      "patterns": 90,
+      "normalBattles": 38,
+      "oldMeanCount": 1.32,
+      "newMeanCount": 1.46,
+      "mainSpeciesMean": 0.769
+    },
+    {
+      "map": 5,
+      "nodes": 9,
+      "sections": 18,
+      "patterns": 108,
+      "normalBattles": 40,
+      "oldMeanCount": 1.32,
+      "newMeanCount": 1.47,
+      "mainSpeciesMean": 0.646
+    }
+  ],
+  "errors": [],
+  "warnings": [
+    "06: characteristic attack weighted proxy 0.301",
+    "13: characteristic attack weighted proxy 0.3286",
+    "14: primary species expected share 0.4794",
+    "15: primary species expected share 0.3383",
+    "07: primary species expected share 0.4842",
+    "17: characteristic attack weighted proxy 0.3676",
+    "18: primary species expected share 0.4826",
+    "19: characteristic attack weighted proxy 0.3929",
+    "22: primary species expected share 0.4058",
+    "45: primary species expected share 0.4795"
+  ],
+  "limits": "固定戦・賞金首・エリート・盗み・道具補正・敗退は通常素材期待値に含まない。旧未定義編成は均等/季節重み近似。攻撃属性は技重みだけの代理指標。"
+}

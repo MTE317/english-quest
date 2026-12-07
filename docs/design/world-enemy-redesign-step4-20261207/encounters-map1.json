@@ -1,0 +1,5598 @@
+{
+  "schemaVersion": 1,
+  "sourceCommit": "b82c0f3dedcf1347a52c4eae426dc54efe788542",
+  "designOnly": true,
+  "region": 1,
+  "nodes": [
+    {
+      "key": "01",
+      "id": "map1_grassland",
+      "name": "川沿いの草原",
+      "previousName": "川沿いの草原",
+      "region": 1,
+      "rank": 1,
+      "level": 1,
+      "battles": 3,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "02"
+        },
+        {
+          "direction": "forward",
+          "to": "08"
+        },
+        {
+          "direction": "right",
+          "to": "13"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map1_bounty_almiraj",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardGold": 1000,
+          "material": "map1_almiraj_horn"
+        }
+      ],
+      "theme": {
+        "types": [
+          "beast",
+          "amorphous"
+        ],
+        "elements": [
+          "blunt",
+          "pierce"
+        ]
+      },
+      "sections": [
+        {
+          "id": "01a",
+          "battles": 3,
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "pool": [
+            "slime",
+            "nut_squirrel",
+            "map1_carabus",
+            "map1_lepus",
+            "pollen_bug",
+            "snow_hare"
+          ],
+          "counts": [
+            2,
+            3
+          ],
+          "formation": {
+            "counts": {
+              "2": 65,
+              "3": 35
+            },
+            "patterns": [
+              {
+                "id": "01a-2A",
+                "count": 2,
+                "weight": 30,
+                "probability": 0.3,
+                "enemies": [
+                  "slime",
+                  "nut_squirrel"
+                ],
+                "seasonal_variants": {
+                  "spring": {
+                    "slot": 0,
+                    "from": "slime",
+                    "to": "pollen_bug",
+                    "chance": 0.5
+                  },
+                  "winter": {
+                    "slot": 1,
+                    "from": "nut_squirrel",
+                    "to": "snow_hare",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "AB30",
+                "pressure": {
+                  "hp": 550,
+                  "attackStatSum": 47,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "01a-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_carabus",
+                  "map1_lepus"
+                ],
+                "seasonal_variants": {
+                  "spring": {
+                    "slot": 1,
+                    "from": "map1_lepus",
+                    "to": "pollen_bug",
+                    "chance": 0.5
+                  },
+                  "winter": {
+                    "slot": 1,
+                    "from": "map1_lepus",
+                    "to": "snow_hare",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "CD20",
+                "pressure": {
+                  "hp": 616,
+                  "attackStatSum": 37,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "01a-2C",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "nut_squirrel",
+                  "map1_lepus"
+                ],
+                "seasonal_variants": {
+                  "spring": {
+                    "slot": 0,
+                    "from": "nut_squirrel",
+                    "to": "pollen_bug",
+                    "chance": 0.5
+                  },
+                  "winter": {
+                    "slot": 0,
+                    "from": "nut_squirrel",
+                    "to": "snow_hare",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "BD15",
+                "pressure": {
+                  "hp": 429,
+                  "attackStatSum": 39,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "01a-3A",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "slime",
+                  "nut_squirrel",
+                  "map1_carabus"
+                ],
+                "seasonal_variants": {
+                  "spring": {
+                    "slot": 0,
+                    "from": "slime",
+                    "to": "pollen_bug",
+                    "chance": 0.5
+                  },
+                  "winter": {
+                    "slot": 1,
+                    "from": "nut_squirrel",
+                    "to": "snow_hare",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "ABC15",
+                "pressure": {
+                  "hp": 963,
+                  "attackStatSum": 68,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "01a-3B",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "slime",
+                  "map1_lepus",
+                  "map1_lepus"
+                ],
+                "seasonal_variants": {
+                  "spring": {
+                    "slot": 0,
+                    "from": "slime",
+                    "to": "pollen_bug",
+                    "chance": 0.5
+                  },
+                  "winter": {
+                    "slot": 1,
+                    "from": "map1_lepus",
+                    "to": "snow_hare",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "ADD10",
+                "pressure": {
+                  "hp": 730,
+                  "attackStatSum": 56,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "01a-3C",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "nut_squirrel",
+                  "nut_squirrel",
+                  "map1_lepus"
+                ],
+                "seasonal_variants": {
+                  "spring": {
+                    "slot": 0,
+                    "from": "nut_squirrel",
+                    "to": "pollen_bug",
+                    "chance": 0.5
+                  },
+                  "winter": {
+                    "slot": 0,
+                    "from": "nut_squirrel",
+                    "to": "snow_hare",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "BBD10",
+                "pressure": {
+                  "hp": 655,
+                  "attackStatSum": 62,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              }
+            ],
+            "lowSupport": [
+              "slime",
+              "nut_squirrel",
+              "map1_lepus",
+              "snow_hare"
+            ],
+            "strong": []
+          },
+          "themeNote": "草原の基礎・群れ・単体",
+          "sourcePool": [
+            "slime",
+            "nut_squirrel",
+            "map1_carabus",
+            "map1_lepus",
+            "pollen_bug",
+            "snow_hare"
+          ],
+          "addedPool": []
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 7.05,
+            "primarySpeciesShare": 0.6383,
+            "speciesTags": {
+              "amorphous": 0.825,
+              "beast": 3.675,
+              "insect": 2.55
+            },
+            "basicAttributes": {
+              "blunt": 2.475,
+              "slash": 2.025,
+              "wind": 1.5,
+              "pierce": 1.05
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 3.042,
+              "slash": 1.458,
+              "wind": 1.5,
+              "pierce": 1.05
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 0.5775,
+              "beast_dragon_1": 1.4175,
+              "wind_1": 1.05,
+              "thunder_1": 0.735,
+              "ice_1": 1.815
+            },
+            "expectedCommonMaterialsById": {
+              "slime_mat": 0.5775,
+              "nut_squirrel_mat": 1.4175,
+              "pollen_bug_mat": 1.05,
+              "map1_carabus_mat": 0.735,
+              "map1_lepus_mat": 1.815
+            },
+            "expectedEnemyOccurrences": {
+              "slime": 0.825,
+              "nut_squirrel": 2.025,
+              "pollen_bug": 1.5,
+              "map1_carabus": 1.05,
+              "map1_lepus": 1.65
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 7.05,
+            "primarySpeciesShare": 0.8511,
+            "speciesTags": {
+              "amorphous": 1.65,
+              "beast": 4.35,
+              "insect": 1.05
+            },
+            "basicAttributes": {
+              "blunt": 3.6,
+              "slash": 2.4,
+              "pierce": 1.05
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 4.272,
+              "slash": 1.728,
+              "pierce": 1.05
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.155,
+              "beast_dragon_1": 1.68,
+              "thunder_1": 0.735,
+              "ice_1": 2.145
+            },
+            "expectedCommonMaterialsById": {
+              "slime_mat": 1.155,
+              "nut_squirrel_mat": 1.68,
+              "map1_carabus_mat": 0.735,
+              "map1_lepus_mat": 2.145
+            },
+            "expectedEnemyOccurrences": {
+              "slime": 1.65,
+              "nut_squirrel": 2.4,
+              "map1_carabus": 1.05,
+              "map1_lepus": 1.95
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 7.05,
+            "primarySpeciesShare": 0.8511,
+            "speciesTags": {
+              "amorphous": 1.65,
+              "beast": 4.35,
+              "insect": 1.05
+            },
+            "basicAttributes": {
+              "blunt": 3.6,
+              "slash": 2.4,
+              "pierce": 1.05
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 4.272,
+              "slash": 1.728,
+              "pierce": 1.05
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.155,
+              "beast_dragon_1": 1.68,
+              "thunder_1": 0.735,
+              "ice_1": 2.145
+            },
+            "expectedCommonMaterialsById": {
+              "slime_mat": 1.155,
+              "nut_squirrel_mat": 1.68,
+              "map1_carabus_mat": 0.735,
+              "map1_lepus_mat": 2.145
+            },
+            "expectedEnemyOccurrences": {
+              "slime": 1.65,
+              "nut_squirrel": 2.4,
+              "map1_carabus": 1.05,
+              "map1_lepus": 1.95
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 7.05,
+            "primarySpeciesShare": 0.8511,
+            "speciesTags": {
+              "amorphous": 1.65,
+              "beast": 4.35,
+              "insect": 1.05
+            },
+            "basicAttributes": {
+              "blunt": 3.15,
+              "slash": 1.35,
+              "ice": 1.5,
+              "pierce": 1.05
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 3.528,
+              "slash": 0.972,
+              "ice": 1.5,
+              "pierce": 1.05
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.155,
+              "beast_dragon_1": 0.945,
+              "ice_1": 3.3,
+              "thunder_1": 0.735
+            },
+            "expectedCommonMaterialsById": {
+              "slime_mat": 1.155,
+              "nut_squirrel_mat": 0.945,
+              "snow_hare_mat": 1.65,
+              "map1_carabus_mat": 0.735,
+              "map1_lepus_mat": 1.65
+            },
+            "expectedEnemyOccurrences": {
+              "slime": 1.65,
+              "nut_squirrel": 1.35,
+              "snow_hare": 1.5,
+              "map1_carabus": 1.05,
+              "map1_lepus": 1.5
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.7979,
+        "meanCharacteristicAttributeProxy": 0.6849,
+        "meanNormalEnemiesPerFullClear": 7.05
+      }
+    },
+    {
+      "key": "02",
+      "id": "map1_well",
+      "name": "街道の井戸",
+      "previousName": "街道の井戸",
+      "region": 1,
+      "rank": 1,
+      "level": 1,
+      "battles": 3,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_5"
+        },
+        {
+          "direction": "forward",
+          "to": "04"
+        },
+        {
+          "direction": "right",
+          "to": "03"
+        }
+      ],
+      "fixedBattles": {
+        "3": {
+          "id": "02-boss",
+          "boss": "map1_well_keeper",
+          "label": "中ボス",
+          "enemies": [
+            "map1_well_keeper",
+            "slime",
+            "cave_bat"
+          ],
+          "displayOrder": [
+            "slime",
+            "map1_well_keeper",
+            "cave_bat"
+          ]
+        }
+      },
+      "bounties": [],
+      "bossId": "map1_well_keeper",
+      "bossKind": "中ボス",
+      "theme": {
+        "types": [
+          "insect",
+          "beast"
+        ],
+        "elements": [
+          "pierce",
+          "blunt",
+          "earth"
+        ]
+      },
+      "sections": [
+        {
+          "id": "02a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "slime",
+            "cave_rat",
+            "cave_bat",
+            "map1_carabus",
+            "m01_001",
+            "eq3_lamp_bug"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 60,
+              "3": 30,
+              "4": 10
+            },
+            "patterns": [
+              {
+                "id": "02a-2A",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "slime",
+                  "cave_rat"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AB15",
+                "pressure": {
+                  "hp": 629,
+                  "attackStatSum": 71,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "02a-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "slime",
+                  "eq3_lamp_bug"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AF20",
+                "pressure": {
+                  "hp": 480,
+                  "attackStatSum": 40,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "02a-2C",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_carabus",
+                  "cave_bat"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DC15",
+                "pressure": {
+                  "hp": 696,
+                  "attackStatSum": 51,
+                  "healers": 1,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "02a-2D",
+                "count": 2,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "slime",
+                  "map1_carabus"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AD10",
+                "pressure": {
+                  "hp": 737,
+                  "attackStatSum": 45,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "02a-3A",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "m01_001",
+                  "slime",
+                  "eq3_lamp_bug"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "EAF15",
+                "pressure": {
+                  "hp": 912,
+                  "attackStatSum": 97,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "02a-3B",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_carabus",
+                  "cave_bat",
+                  "slime"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DCA15",
+                "pressure": {
+                  "hp": 1020,
+                  "attackStatSum": 75,
+                  "healers": 1,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "02a-4A",
+                "count": 4,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "slime",
+                  "map1_carabus",
+                  "cave_bat",
+                  "eq3_lamp_bug"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "ADCF10",
+                "pressure": {
+                  "hp": 1176,
+                  "attackStatSum": 91,
+                  "healers": 1,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              }
+            ],
+            "lowSupport": [
+              "slime",
+              "cave_rat",
+              "eq3_lamp_bug"
+            ],
+            "strong": []
+          },
+          "themeNote": "井戸の虫・毒・回復・護衛",
+          "sourcePool": [
+            "slime",
+            "cave_rat",
+            "cave_bat",
+            "map1_carabus",
+            "m01_001"
+          ],
+          "addedPool": [
+            "eq3_lamp_bug"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 5,
+            "primarySpeciesShare": 0.5,
+            "speciesTags": {
+              "amorphous": 1.7,
+              "beast": 0.3,
+              "insect": 2.2,
+              "bird": 0.8
+            },
+            "basicAttributes": {
+              "blunt": 1.7,
+              "pierce": 1.6,
+              "fire": 0.9,
+              "wind": 0.8
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 1.7964,
+              "pierce": 1.5036,
+              "fire": 0.9,
+              "wind": 0.8
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.19,
+              "beast_dragon_1": 0.21,
+              "fire_1": 0.63,
+              "thunder_1": 0.7,
+              "wing_bug_1": 0.56,
+              "earth_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "slime_mat": 1.19,
+              "cave_rat_mat": 0.21,
+              "eq3_lamp_bug_mat": 0.63,
+              "map1_carabus_mat": 0.7,
+              "cave_bat_mat": 0.56,
+              "m01_001_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "slime": 1.7,
+              "cave_rat": 0.3,
+              "eq3_lamp_bug": 0.9,
+              "map1_carabus": 1,
+              "cave_bat": 0.8,
+              "m01_001": 0.3
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 5,
+            "primarySpeciesShare": 0.5,
+            "speciesTags": {
+              "amorphous": 1.7,
+              "beast": 0.3,
+              "insect": 2.2,
+              "bird": 0.8
+            },
+            "basicAttributes": {
+              "blunt": 1.7,
+              "pierce": 1.6,
+              "fire": 0.9,
+              "wind": 0.8
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 1.7964,
+              "pierce": 1.5036,
+              "fire": 0.9,
+              "wind": 0.8
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.19,
+              "beast_dragon_1": 0.21,
+              "fire_1": 0.63,
+              "thunder_1": 0.7,
+              "wing_bug_1": 0.56,
+              "earth_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "slime_mat": 1.19,
+              "cave_rat_mat": 0.21,
+              "eq3_lamp_bug_mat": 0.63,
+              "map1_carabus_mat": 0.7,
+              "cave_bat_mat": 0.56,
+              "m01_001_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "slime": 1.7,
+              "cave_rat": 0.3,
+              "eq3_lamp_bug": 0.9,
+              "map1_carabus": 1,
+              "cave_bat": 0.8,
+              "m01_001": 0.3
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 5,
+            "primarySpeciesShare": 0.5,
+            "speciesTags": {
+              "amorphous": 1.7,
+              "beast": 0.3,
+              "insect": 2.2,
+              "bird": 0.8
+            },
+            "basicAttributes": {
+              "blunt": 1.7,
+              "pierce": 1.6,
+              "fire": 0.9,
+              "wind": 0.8
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 1.7964,
+              "pierce": 1.5036,
+              "fire": 0.9,
+              "wind": 0.8
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.19,
+              "beast_dragon_1": 0.21,
+              "fire_1": 0.63,
+              "thunder_1": 0.7,
+              "wing_bug_1": 0.56,
+              "earth_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "slime_mat": 1.19,
+              "cave_rat_mat": 0.21,
+              "eq3_lamp_bug_mat": 0.63,
+              "map1_carabus_mat": 0.7,
+              "cave_bat_mat": 0.56,
+              "m01_001_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "slime": 1.7,
+              "cave_rat": 0.3,
+              "eq3_lamp_bug": 0.9,
+              "map1_carabus": 1,
+              "cave_bat": 0.8,
+              "m01_001": 0.3
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 5,
+            "primarySpeciesShare": 0.5,
+            "speciesTags": {
+              "amorphous": 1.7,
+              "beast": 0.3,
+              "insect": 2.2,
+              "bird": 0.8
+            },
+            "basicAttributes": {
+              "blunt": 1.7,
+              "pierce": 1.6,
+              "fire": 0.9,
+              "wind": 0.8
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 1.7964,
+              "pierce": 1.5036,
+              "fire": 0.9,
+              "wind": 0.8
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.19,
+              "beast_dragon_1": 0.21,
+              "fire_1": 0.63,
+              "thunder_1": 0.7,
+              "wing_bug_1": 0.56,
+              "earth_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "slime_mat": 1.19,
+              "cave_rat_mat": 0.21,
+              "eq3_lamp_bug_mat": 0.63,
+              "map1_carabus_mat": 0.7,
+              "cave_bat_mat": 0.56,
+              "m01_001_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "slime": 1.7,
+              "cave_rat": 0.3,
+              "eq3_lamp_bug": 0.9,
+              "map1_carabus": 1,
+              "cave_bat": 0.8,
+              "m01_001": 0.3
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.5,
+        "meanCharacteristicAttributeProxy": 0.66,
+        "meanNormalEnemiesPerFullClear": 5
+      }
+    },
+    {
+      "key": "03",
+      "id": "map1_woods",
+      "name": "木漏れ日の小道",
+      "previousName": "木漏れ日の小道",
+      "region": 1,
+      "rank": 1,
+      "level": 1,
+      "battles": 3,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "04"
+        },
+        {
+          "direction": "right",
+          "to": "06"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map1_bounty_almiraj",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardGold": 1000,
+          "material": "map1_almiraj_horn"
+        }
+      ],
+      "theme": {
+        "types": [
+          "plant",
+          "fairy"
+        ],
+        "elements": [
+          "earth",
+          "wind",
+          "light"
+        ]
+      },
+      "sections": [
+        {
+          "id": "03a",
+          "battles": 3,
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "pool": [
+            "slime",
+            "nut_squirrel",
+            "poison_cap",
+            "prank_pixie",
+            "m01_001",
+            "map1_phalena",
+            "glowmoss_sprite",
+            "mushroom_soldier",
+            "eq3_lantern_fairy"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 55,
+              "3": 35,
+              "4": 10
+            },
+            "patterns": [
+              {
+                "id": "03a-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "poison_cap",
+                  "map1_phalena"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 1,
+                    "from": "map1_phalena",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 1,
+                    "from": "map1_phalena",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "CF20",
+                "pressure": {
+                  "hp": 623,
+                  "attackStatSum": 68,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "03a-2B",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "prank_pixie",
+                  "eq3_lantern_fairy"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 1,
+                    "from": "eq3_lantern_fairy",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 0,
+                    "from": "prank_pixie",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "DI15",
+                "pressure": {
+                  "hp": 624,
+                  "attackStatSum": 78,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "03a-2C",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "poison_cap",
+                  "eq3_lantern_fairy"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 0,
+                    "from": "poison_cap",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 0,
+                    "from": "poison_cap",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "CI20",
+                "pressure": {
+                  "hp": 710,
+                  "attackStatSum": 73,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "03a-3A",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "nut_squirrel",
+                  "map1_phalena",
+                  "eq3_lantern_fairy"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 0,
+                    "from": "nut_squirrel",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 0,
+                    "from": "nut_squirrel",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "BFI15",
+                "pressure": {
+                  "hp": 751,
+                  "attackStatSum": 88,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "03a-3B",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "slime",
+                  "poison_cap",
+                  "prank_pixie"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 0,
+                    "from": "slime",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 2,
+                    "from": "prank_pixie",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "ACD10",
+                "pressure": {
+                  "hp": 1046,
+                  "attackStatSum": 105,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "03a-3C",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "slime",
+                  "m01_001",
+                  "nut_squirrel"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 2,
+                    "from": "nut_squirrel",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 1,
+                    "from": "m01_001",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "AEB10",
+                "pressure": {
+                  "hp": 982,
+                  "attackStatSum": 104,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "03a-4A",
+                "count": 4,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "nut_squirrel",
+                  "map1_phalena",
+                  "eq3_lantern_fairy",
+                  "slime"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 0,
+                    "from": "nut_squirrel",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 0,
+                    "from": "nut_squirrel",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "BFIA10",
+                "pressure": {
+                  "hp": 1075,
+                  "attackStatSum": 112,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 4
+                }
+              }
+            ],
+            "lowSupport": [
+              "slime",
+              "nut_squirrel",
+              "map1_phalena",
+              "eq3_lantern_fairy"
+            ],
+            "strong": []
+          },
+          "themeNote": "妖精・植物の支援と軽い妨害",
+          "sourcePool": [
+            "slime",
+            "nut_squirrel",
+            "poison_cap",
+            "prank_pixie",
+            "m01_001",
+            "map1_phalena",
+            "glowmoss_sprite",
+            "mushroom_soldier"
+          ],
+          "addedPool": [
+            "eq3_lantern_fairy"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 7.65,
+            "primarySpeciesShare": 0.5294,
+            "speciesTags": {
+              "plant": 1.5,
+              "insect": 1.65,
+              "fairy": 2.55,
+              "beast": 1.05,
+              "amorphous": 0.9
+            },
+            "basicAttributes": {
+              "blunt": 2.4,
+              "wind": 2.1,
+              "light": 1.8,
+              "slash": 1.05,
+              "pierce": 0.3
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 2.2804,
+              "earth": 0.51,
+              "wind": 2.1,
+              "light": 1.8,
+              "slash": 0.756,
+              "pierce": 0.2036
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.68,
+              "light_1": 0.945,
+              "spirit_1": 1.785,
+              "beast_dragon_1": 0.735,
+              "earth_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "poison_cap_mat": 1.05,
+              "map1_phalena_mat": 0.945,
+              "prank_pixie_mat": 0.525,
+              "eq3_lantern_fairy_mat": 1.26,
+              "nut_squirrel_mat": 0.735,
+              "slime_mat": 0.63,
+              "m01_001_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "poison_cap": 1.5,
+              "map1_phalena": 1.35,
+              "prank_pixie": 0.75,
+              "eq3_lantern_fairy": 1.8,
+              "nut_squirrel": 1.05,
+              "slime": 0.9,
+              "m01_001": 0.3
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 7.65,
+            "primarySpeciesShare": 0.4608,
+            "speciesTags": {
+              "plant": 1.2,
+              "insect": 1.35,
+              "spirit": 1.5,
+              "fairy": 2.325,
+              "beast": 0.525,
+              "amorphous": 0.75
+            },
+            "basicAttributes": {
+              "blunt": 1.95,
+              "wind": 1.8,
+              "light": 3.075,
+              "slash": 0.525,
+              "pierce": 0.3
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 1.7854,
+              "earth": 0.408,
+              "wind": 1.8,
+              "light": 3.075,
+              "slash": 0.378,
+              "pierce": 0.2036
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.365,
+              "light_1": 1.785,
+              "spirit_1": 1.6275,
+              "beast_dragon_1": 0.3675,
+              "earth_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "poison_cap_mat": 0.84,
+              "map1_phalena_mat": 0.735,
+              "glowmoss_sprite_mat": 1.05,
+              "prank_pixie_mat": 0.525,
+              "eq3_lantern_fairy_mat": 1.1025,
+              "nut_squirrel_mat": 0.3675,
+              "slime_mat": 0.525,
+              "m01_001_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "poison_cap": 1.2,
+              "map1_phalena": 1.05,
+              "glowmoss_sprite": 1.5,
+              "prank_pixie": 0.75,
+              "eq3_lantern_fairy": 1.575,
+              "nut_squirrel": 0.525,
+              "slime": 0.75,
+              "m01_001": 0.3
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 7.65,
+            "primarySpeciesShare": 0.6373,
+            "speciesTags": {
+              "plant": 2.7,
+              "insect": 1.2,
+              "fairy": 2.175,
+              "beast": 0.675,
+              "amorphous": 0.9
+            },
+            "basicAttributes": {
+              "blunt": 3.6,
+              "wind": 1.425,
+              "light": 1.8,
+              "slash": 0.675,
+              "pierce": 0.15
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 2.9492,
+              "earth": 0.888,
+              "wind": 1.425,
+              "light": 1.8,
+              "slash": 0.486,
+              "pierce": 0.1018
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.47,
+              "light_1": 0.735,
+              "earth_1": 1.755,
+              "spirit_1": 1.5225,
+              "beast_dragon_1": 0.4725
+            },
+            "expectedCommonMaterialsById": {
+              "poison_cap_mat": 0.84,
+              "map1_phalena_mat": 0.735,
+              "mushroom_soldier_mat": 1.65,
+              "prank_pixie_mat": 0.2625,
+              "eq3_lantern_fairy_mat": 1.26,
+              "nut_squirrel_mat": 0.4725,
+              "slime_mat": 0.63,
+              "m01_001_mat": 0.105
+            },
+            "expectedEnemyOccurrences": {
+              "poison_cap": 1.2,
+              "map1_phalena": 1.05,
+              "mushroom_soldier": 1.5,
+              "prank_pixie": 0.375,
+              "eq3_lantern_fairy": 1.8,
+              "nut_squirrel": 0.675,
+              "slime": 0.9,
+              "m01_001": 0.15
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 7.65,
+            "primarySpeciesShare": 0.5294,
+            "speciesTags": {
+              "plant": 1.5,
+              "insect": 1.65,
+              "fairy": 2.55,
+              "beast": 1.05,
+              "amorphous": 0.9
+            },
+            "basicAttributes": {
+              "blunt": 2.4,
+              "wind": 2.1,
+              "light": 1.8,
+              "slash": 1.05,
+              "pierce": 0.3
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 2.2804,
+              "earth": 0.51,
+              "wind": 2.1,
+              "light": 1.8,
+              "slash": 0.756,
+              "pierce": 0.2036
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.68,
+              "light_1": 0.945,
+              "spirit_1": 1.785,
+              "beast_dragon_1": 0.735,
+              "earth_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "poison_cap_mat": 1.05,
+              "map1_phalena_mat": 0.945,
+              "prank_pixie_mat": 0.525,
+              "eq3_lantern_fairy_mat": 1.26,
+              "nut_squirrel_mat": 0.735,
+              "slime_mat": 0.63,
+              "m01_001_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "poison_cap": 1.5,
+              "map1_phalena": 1.35,
+              "prank_pixie": 0.75,
+              "eq3_lantern_fairy": 1.8,
+              "nut_squirrel": 1.05,
+              "slime": 0.9,
+              "m01_001": 0.3
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.5392,
+        "meanCharacteristicAttributeProxy": 0.5953,
+        "meanNormalEnemiesPerFullClear": 7.65
+      }
+    },
+    {
+      "key": "04",
+      "id": "map1_old_road",
+      "name": "森境の旧道",
+      "previousName": "森境の旧道",
+      "region": 1,
+      "rank": 1,
+      "level": 3,
+      "battles": 3,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_2"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [],
+      "theme": {
+        "types": [
+          "humanoid",
+          "beast"
+        ],
+        "elements": [
+          "slash",
+          "pierce",
+          "dark"
+        ]
+      },
+      "sections": [
+        {
+          "id": "04a",
+          "battles": 2,
+          "floorNumbers": [
+            1,
+            2
+          ],
+          "pool": [
+            "cave_rat",
+            "wolf_pup",
+            "map1_aper",
+            "map1_kobold",
+            "eq3_shadow_scout"
+          ],
+          "counts": [
+            2,
+            3
+          ],
+          "formation": {
+            "counts": {
+              "2": 80,
+              "3": 20
+            },
+            "patterns": [
+              {
+                "id": "04a-2A",
+                "count": 2,
+                "weight": 25,
+                "probability": 0.25,
+                "enemies": [
+                  "map1_aper",
+                  "map1_kobold"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CD25",
+                "pressure": {
+                  "hp": 689,
+                  "attackStatSum": 72,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "04a-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "cave_rat",
+                  "map1_kobold"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AD20",
+                "pressure": {
+                  "hp": 624,
+                  "attackStatSum": 82,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "04a-2C",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "wolf_pup",
+                  "map1_kobold"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BD20",
+                "pressure": {
+                  "hp": 631,
+                  "attackStatSum": 94,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "04a-2D",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_aper",
+                  "eq3_shadow_scout"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CE15",
+                "pressure": {
+                  "hp": 638,
+                  "attackStatSum": 100,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "04a-3A",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "cave_rat",
+                  "wolf_pup",
+                  "map1_kobold"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "ABD10",
+                "pressure": {
+                  "hp": 936,
+                  "attackStatSum": 141,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "04a-3B",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_aper",
+                  "map1_kobold",
+                  "map1_kobold"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CDD10",
+                "pressure": {
+                  "hp": 1008,
+                  "attackStatSum": 107,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 0
+                }
+              }
+            ],
+            "lowSupport": [
+              "cave_rat",
+              "wolf_pup",
+              "eq3_shadow_scout"
+            ],
+            "strong": []
+          },
+          "themeNote": "獣と人型の攻撃分担",
+          "sourcePool": [
+            "cave_rat",
+            "wolf_pup",
+            "map1_aper",
+            "map1_kobold"
+          ],
+          "addedPool": [
+            "eq3_shadow_scout"
+          ]
+        },
+        {
+          "id": "04b",
+          "battles": 1,
+          "floorNumbers": [
+            3
+          ],
+          "pool": [
+            "cave_rat",
+            "wolf_pup",
+            "map1_aper",
+            "map1_kobold",
+            "goblin",
+            "m01_002",
+            "eq3_shadow_scout"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 60,
+              "3": 30,
+              "4": 10
+            },
+            "patterns": [
+              {
+                "id": "04b-2A",
+                "count": 2,
+                "weight": 25,
+                "probability": 0.25,
+                "enemies": [
+                  "goblin",
+                  "map1_kobold"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "ED25",
+                "pressure": {
+                  "hp": 948,
+                  "attackStatSum": 115,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "04b-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "m01_002",
+                  "wolf_pup"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "FB20",
+                "pressure": {
+                  "hp": 735,
+                  "attackStatSum": 134,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "04b-2C",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_aper",
+                  "eq3_shadow_scout"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CG15",
+                "pressure": {
+                  "hp": 638,
+                  "attackStatSum": 100,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "04b-3A",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "goblin",
+                  "map1_kobold",
+                  "cave_rat"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "EDA15",
+                "pressure": {
+                  "hp": 1253,
+                  "attackStatSum": 162,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "04b-3B",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "m01_002",
+                  "map1_kobold",
+                  "map1_kobold"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "FDD15",
+                "pressure": {
+                  "hp": 1061,
+                  "attackStatSum": 145,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "04b-4A",
+                "count": 4,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_kobold",
+                  "map1_kobold",
+                  "wolf_pup",
+                  "cave_rat"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DDBA10",
+                "pressure": {
+                  "hp": 1255,
+                  "attackStatSum": 176,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 4
+                }
+              }
+            ],
+            "lowSupport": [
+              "cave_rat",
+              "wolf_pup",
+              "map1_kobold",
+              "eq3_shadow_scout"
+            ],
+            "strong": []
+          },
+          "themeNote": "人型戦士・術者・狙撃",
+          "sourcePool": [
+            "cave_rat",
+            "wolf_pup",
+            "map1_aper",
+            "map1_kobold",
+            "goblin",
+            "m01_002"
+          ],
+          "addedPool": [
+            "eq3_shadow_scout"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 6.9,
+            "primarySpeciesShare": 1,
+            "speciesTags": {
+              "beast": 2.9,
+              "humanoid": 4
+            },
+            "basicAttributes": {
+              "blunt": 1.55,
+              "pierce": 4.1,
+              "slash": 1.25
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 1.55,
+              "pierce": 4.424,
+              "slash": 0.926
+            },
+            "expectedCommonMaterialsByEssence": {
+              "beast_dragon_1": 1.225,
+              "dark_1": 0.315,
+              "humanoid_demon_1": 0.525
+            },
+            "expectedCommonMaterialsById": {
+              "cave_rat_mat": 0.595,
+              "wolf_pup_mat": 0.63,
+              "eq3_shadow_scout_mat": 0.315,
+              "goblin_mat": 0.28,
+              "m01_002_mat": 0.245
+            },
+            "expectedEnemyOccurrences": {
+              "map1_aper": 1.15,
+              "map1_kobold": 2.8,
+              "cave_rat": 0.85,
+              "wolf_pup": 0.9,
+              "eq3_shadow_scout": 0.45,
+              "goblin": 0.4,
+              "m01_002": 0.35
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 6.9,
+            "primarySpeciesShare": 1,
+            "speciesTags": {
+              "beast": 2.9,
+              "humanoid": 4
+            },
+            "basicAttributes": {
+              "blunt": 1.55,
+              "pierce": 4.1,
+              "slash": 1.25
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 1.55,
+              "pierce": 4.424,
+              "slash": 0.926
+            },
+            "expectedCommonMaterialsByEssence": {
+              "beast_dragon_1": 1.225,
+              "dark_1": 0.315,
+              "humanoid_demon_1": 0.525
+            },
+            "expectedCommonMaterialsById": {
+              "cave_rat_mat": 0.595,
+              "wolf_pup_mat": 0.63,
+              "eq3_shadow_scout_mat": 0.315,
+              "goblin_mat": 0.28,
+              "m01_002_mat": 0.245
+            },
+            "expectedEnemyOccurrences": {
+              "map1_aper": 1.15,
+              "map1_kobold": 2.8,
+              "cave_rat": 0.85,
+              "wolf_pup": 0.9,
+              "eq3_shadow_scout": 0.45,
+              "goblin": 0.4,
+              "m01_002": 0.35
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 6.9,
+            "primarySpeciesShare": 1,
+            "speciesTags": {
+              "beast": 2.9,
+              "humanoid": 4
+            },
+            "basicAttributes": {
+              "blunt": 1.55,
+              "pierce": 4.1,
+              "slash": 1.25
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 1.55,
+              "pierce": 4.424,
+              "slash": 0.926
+            },
+            "expectedCommonMaterialsByEssence": {
+              "beast_dragon_1": 1.225,
+              "dark_1": 0.315,
+              "humanoid_demon_1": 0.525
+            },
+            "expectedCommonMaterialsById": {
+              "cave_rat_mat": 0.595,
+              "wolf_pup_mat": 0.63,
+              "eq3_shadow_scout_mat": 0.315,
+              "goblin_mat": 0.28,
+              "m01_002_mat": 0.245
+            },
+            "expectedEnemyOccurrences": {
+              "map1_aper": 1.15,
+              "map1_kobold": 2.8,
+              "cave_rat": 0.85,
+              "wolf_pup": 0.9,
+              "eq3_shadow_scout": 0.45,
+              "goblin": 0.4,
+              "m01_002": 0.35
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 6.9,
+            "primarySpeciesShare": 1,
+            "speciesTags": {
+              "beast": 2.9,
+              "humanoid": 4
+            },
+            "basicAttributes": {
+              "blunt": 1.55,
+              "pierce": 4.1,
+              "slash": 1.25
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 1.55,
+              "pierce": 4.424,
+              "slash": 0.926
+            },
+            "expectedCommonMaterialsByEssence": {
+              "beast_dragon_1": 1.225,
+              "dark_1": 0.315,
+              "humanoid_demon_1": 0.525
+            },
+            "expectedCommonMaterialsById": {
+              "cave_rat_mat": 0.595,
+              "wolf_pup_mat": 0.63,
+              "eq3_shadow_scout_mat": 0.315,
+              "goblin_mat": 0.28,
+              "m01_002_mat": 0.245
+            },
+            "expectedEnemyOccurrences": {
+              "map1_aper": 1.15,
+              "map1_kobold": 2.8,
+              "cave_rat": 0.85,
+              "wolf_pup": 0.9,
+              "eq3_shadow_scout": 0.45,
+              "goblin": 0.4,
+              "m01_002": 0.35
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 1,
+        "meanCharacteristicAttributeProxy": 0.7754,
+        "meanNormalEnemiesPerFullClear": 6.9
+      }
+    },
+    {
+      "key": "06",
+      "id": "map1_hill",
+      "name": "花咲く丘",
+      "previousName": "花咲く丘",
+      "region": 1,
+      "rank": 1,
+      "level": 2,
+      "battles": 3,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_2"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map1_bounty_oberon",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "1": 30,
+            "2": 50,
+            "3": 20
+          },
+          "rewardGold": 3000,
+          "material": "map1_oberon_crystal"
+        }
+      ],
+      "theme": {
+        "types": [
+          "fairy",
+          "plant"
+        ],
+        "elements": [
+          "light",
+          "wind",
+          "water"
+        ]
+      },
+      "sections": [
+        {
+          "id": "06a",
+          "battles": 3,
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "pool": [
+            "nut_squirrel",
+            "poison_cap",
+            "prank_pixie",
+            "m01_006",
+            "map1_lepus",
+            "map1_florula",
+            "glowmoss_sprite",
+            "mushroom_soldier",
+            "eq3_sun_bloom"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 65,
+              "3": 25,
+              "4": 10
+            },
+            "patterns": [
+              {
+                "id": "06a-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "poison_cap",
+                  "map1_florula"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 0,
+                    "from": "poison_cap",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 1,
+                    "from": "map1_florula",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "BF20",
+                "pressure": {
+                  "hp": 630,
+                  "attackStatSum": 68,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "06a-2B",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "prank_pixie",
+                  "map1_florula"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 1,
+                    "from": "map1_florula",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 0,
+                    "from": "prank_pixie",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "CF15",
+                "pressure": {
+                  "hp": 544,
+                  "attackStatSum": 73,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "06a-2C",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_lepus",
+                  "eq3_sun_bloom"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 1,
+                    "from": "eq3_sun_bloom",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 0,
+                    "from": "map1_lepus",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "EI15",
+                "pressure": {
+                  "hp": 492,
+                  "attackStatSum": 55,
+                  "healers": 1,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "06a-2D",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "m01_006",
+                  "map1_florula"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 0,
+                    "from": "m01_006",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 1,
+                    "from": "map1_florula",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "DF15",
+                "pressure": {
+                  "hp": 660,
+                  "attackStatSum": 103,
+                  "healers": 1,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "06a-3A",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "poison_cap",
+                  "map1_florula",
+                  "eq3_sun_bloom"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 2,
+                    "from": "eq3_sun_bloom",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 1,
+                    "from": "map1_florula",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "BFI15",
+                "pressure": {
+                  "hp": 919,
+                  "attackStatSum": 107,
+                  "healers": 1,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "06a-3B",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "prank_pixie",
+                  "poison_cap",
+                  "map1_lepus"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 2,
+                    "from": "map1_lepus",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 0,
+                    "from": "prank_pixie",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "CBE10",
+                "pressure": {
+                  "hp": 925,
+                  "attackStatSum": 97,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "06a-4A",
+                "count": 4,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "poison_cap",
+                  "map1_florula",
+                  "map1_lepus",
+                  "nut_squirrel"
+                ],
+                "seasonal_variants": {
+                  "summer": {
+                    "slot": 2,
+                    "from": "map1_lepus",
+                    "to": "glowmoss_sprite",
+                    "chance": 0.5
+                  },
+                  "autumn": {
+                    "slot": 1,
+                    "from": "map1_florula",
+                    "to": "mushroom_soldier",
+                    "chance": 0.5
+                  }
+                },
+                "type": "混成",
+                "sourceToken": "BFEA10",
+                "pressure": {
+                  "hp": 1059,
+                  "attackStatSum": 107,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              }
+            ],
+            "lowSupport": [
+              "nut_squirrel",
+              "map1_lepus",
+              "map1_florula"
+            ],
+            "strong": []
+          },
+          "themeNote": "植物・妖精の回復・毒・支援",
+          "sourcePool": [
+            "nut_squirrel",
+            "poison_cap",
+            "prank_pixie",
+            "m01_006",
+            "map1_lepus",
+            "map1_florula",
+            "glowmoss_sprite",
+            "mushroom_soldier"
+          ],
+          "addedPool": [
+            "eq3_sun_bloom"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 7.35,
+            "primarySpeciesShare": 0.8163,
+            "speciesTags": {
+              "plant": 4.8,
+              "fairy": 1.2,
+              "beast": 1.35
+            },
+            "basicAttributes": {
+              "blunt": 2.7,
+              "earth": 2.25,
+              "wind": 1.2,
+              "light": 0.9,
+              "slash": 0.3
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 2.223,
+              "earth": 2.811,
+              "wind": 1.2,
+              "light": 0.9,
+              "slash": 0.216
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.155,
+              "spirit_1": 0.525,
+              "ice_1": 1.155,
+              "light_1": 0.63,
+              "wind_1": 0.315,
+              "beast_dragon_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "poison_cap_mat": 1.155,
+              "prank_pixie_mat": 0.525,
+              "map1_lepus_mat": 1.155,
+              "eq3_sun_bloom_mat": 0.63,
+              "m01_006_mat": 0.315,
+              "nut_squirrel_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "poison_cap": 1.65,
+              "map1_florula": 2.25,
+              "prank_pixie": 0.75,
+              "map1_lepus": 1.05,
+              "eq3_sun_bloom": 0.9,
+              "m01_006": 0.45,
+              "nut_squirrel": 0.3
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 7.35,
+            "primarySpeciesShare": 0.6531,
+            "speciesTags": {
+              "plant": 3.825,
+              "spirit": 1.5,
+              "fairy": 0.975,
+              "beast": 1.05
+            },
+            "basicAttributes": {
+              "blunt": 2.1,
+              "earth": 2.025,
+              "light": 1.95,
+              "wind": 0.975,
+              "slash": 0.3
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 1.725,
+              "earth": 2.484,
+              "light": 1.95,
+              "wind": 0.975,
+              "slash": 0.216
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 0.945,
+              "light_1": 1.365,
+              "spirit_1": 0.525,
+              "ice_1": 0.825,
+              "wind_1": 0.1575,
+              "beast_dragon_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "poison_cap_mat": 0.945,
+              "glowmoss_sprite_mat": 1.05,
+              "prank_pixie_mat": 0.525,
+              "map1_lepus_mat": 0.825,
+              "eq3_sun_bloom_mat": 0.315,
+              "m01_006_mat": 0.1575,
+              "nut_squirrel_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "poison_cap": 1.35,
+              "map1_florula": 2.025,
+              "glowmoss_sprite": 1.5,
+              "prank_pixie": 0.75,
+              "map1_lepus": 0.75,
+              "eq3_sun_bloom": 0.45,
+              "m01_006": 0.225,
+              "nut_squirrel": 0.3
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 7.35,
+            "primarySpeciesShare": 0.8469,
+            "speciesTags": {
+              "plant": 5.4,
+              "fairy": 0.825,
+              "beast": 1.125
+            },
+            "basicAttributes": {
+              "blunt": 3.975,
+              "earth": 1.35,
+              "wind": 0.825,
+              "light": 0.9,
+              "slash": 0.3
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 3.018,
+              "earth": 2.391,
+              "wind": 0.825,
+              "light": 0.9,
+              "slash": 0.216
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.155,
+              "earth_1": 1.65,
+              "spirit_1": 0.2625,
+              "ice_1": 0.9075,
+              "light_1": 0.63,
+              "wind_1": 0.315,
+              "beast_dragon_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "poison_cap_mat": 1.155,
+              "mushroom_soldier_mat": 1.65,
+              "prank_pixie_mat": 0.2625,
+              "map1_lepus_mat": 0.9075,
+              "eq3_sun_bloom_mat": 0.63,
+              "m01_006_mat": 0.315,
+              "nut_squirrel_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "poison_cap": 1.65,
+              "map1_florula": 1.35,
+              "mushroom_soldier": 1.5,
+              "prank_pixie": 0.375,
+              "map1_lepus": 0.825,
+              "eq3_sun_bloom": 0.9,
+              "m01_006": 0.45,
+              "nut_squirrel": 0.3
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 7.35,
+            "primarySpeciesShare": 0.8163,
+            "speciesTags": {
+              "plant": 4.8,
+              "fairy": 1.2,
+              "beast": 1.35
+            },
+            "basicAttributes": {
+              "blunt": 2.7,
+              "earth": 2.25,
+              "wind": 1.2,
+              "light": 0.9,
+              "slash": 0.3
+            },
+            "attackAttributeWeightProxy": {
+              "blunt": 2.223,
+              "earth": 2.811,
+              "wind": 1.2,
+              "light": 0.9,
+              "slash": 0.216
+            },
+            "expectedCommonMaterialsByEssence": {
+              "life_1": 1.155,
+              "spirit_1": 0.525,
+              "ice_1": 1.155,
+              "light_1": 0.63,
+              "wind_1": 0.315,
+              "beast_dragon_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "poison_cap_mat": 1.155,
+              "prank_pixie_mat": 0.525,
+              "map1_lepus_mat": 1.155,
+              "eq3_sun_bloom_mat": 0.63,
+              "m01_006_mat": 0.315,
+              "nut_squirrel_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "poison_cap": 1.65,
+              "map1_florula": 2.25,
+              "prank_pixie": 0.75,
+              "map1_lepus": 1.05,
+              "eq3_sun_bloom": 0.9,
+              "m01_006": 0.45,
+              "nut_squirrel": 0.3
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.7832,
+        "meanCharacteristicAttributeProxy": 0.301,
+        "meanNormalEnemiesPerFullClear": 7.35
+      }
+    },
+    {
+      "key": "08",
+      "id": "map1_highway",
+      "name": "古い街道",
+      "previousName": "古い街道",
+      "region": 1,
+      "rank": 1,
+      "level": 3,
+      "battles": 3,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "map_stone_2"
+        },
+        {
+          "direction": "right",
+          "to": "15"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [],
+      "theme": {
+        "types": [
+          "humanoid",
+          "ghost"
+        ],
+        "elements": [
+          "slash",
+          "fire",
+          "dark"
+        ]
+      },
+      "sections": [
+        {
+          "id": "08a",
+          "battles": 3,
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "pool": [
+            "goblin",
+            "m01_002",
+            "cave_rat",
+            "map1_kobold",
+            "map1_rascal",
+            "map1_malgin",
+            "eq3_road_wisp",
+            "eq3_ember_imp"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 60,
+              "3": 30,
+              "4": 10
+            },
+            "patterns": [
+              {
+                "id": "08a-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_malgin",
+                  "eq3_road_wisp"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "FG20",
+                "pressure": {
+                  "hp": 610,
+                  "attackStatSum": 81,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "08a-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_rascal",
+                  "eq3_ember_imp"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "EH20",
+                "pressure": {
+                  "hp": 576,
+                  "attackStatSum": 86,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "08a-2C",
+                "count": 2,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "goblin",
+                  "m01_002"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AB10",
+                "pressure": {
+                  "hp": 1052,
+                  "attackStatSum": 155,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "08a-2D",
+                "count": 2,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "cave_rat",
+                  "map1_kobold"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CD10",
+                "pressure": {
+                  "hp": 624,
+                  "attackStatSum": 82,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "08a-3A",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "eq3_ember_imp",
+                  "eq3_road_wisp",
+                  "map1_rascal"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "HGE15",
+                "pressure": {
+                  "hp": 848,
+                  "attackStatSum": 125,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "08a-3B",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "goblin",
+                  "map1_malgin",
+                  "map1_kobold"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AFD15",
+                "pressure": {
+                  "hp": 1286,
+                  "attackStatSum": 157,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "08a-4A",
+                "count": 4,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_rascal",
+                  "map1_kobold",
+                  "eq3_road_wisp",
+                  "eq3_ember_imp"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "EDGH10",
+                "pressure": {
+                  "hp": 1167,
+                  "attackStatSum": 160,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 4
+                }
+              }
+            ],
+            "lowSupport": [
+              "cave_rat",
+              "map1_kobold",
+              "map1_rascal",
+              "eq3_road_wisp",
+              "eq3_ember_imp"
+            ],
+            "strong": []
+          },
+          "themeNote": "人型・鬼火・火術と連携",
+          "sourcePool": [
+            "goblin",
+            "m01_002",
+            "cave_rat",
+            "map1_kobold",
+            "map1_rascal",
+            "map1_malgin"
+          ],
+          "addedPool": [
+            "eq3_road_wisp",
+            "eq3_ember_imp"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 7.5,
+            "primarySpeciesShare": 0.78,
+            "speciesTags": {
+              "humanoid": 4.5,
+              "ghost": 1.35,
+              "demon": 1.35,
+              "beast": 0.3
+            },
+            "basicAttributes": {
+              "fire": 2.4,
+              "dark": 1.35,
+              "blunt": 2.1,
+              "slash": 0.3,
+              "pierce": 1.35
+            },
+            "attackAttributeWeightProxy": {
+              "fire": 2.4,
+              "dark": 1.35,
+              "blunt": 2.1,
+              "slash": 0.3,
+              "pierce": 1.35
+            },
+            "expectedCommonMaterialsByEssence": {
+              "fire_1": 1.68,
+              "soul_1": 0.945,
+              "dark_1": 1.485,
+              "humanoid_demon_1": 0.735,
+              "beast_dragon_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "map1_malgin_mat": 0.735,
+              "eq3_road_wisp_mat": 0.945,
+              "map1_rascal_mat": 1.485,
+              "eq3_ember_imp_mat": 0.945,
+              "goblin_mat": 0.525,
+              "m01_002_mat": 0.21,
+              "cave_rat_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "map1_malgin": 1.05,
+              "eq3_road_wisp": 1.35,
+              "map1_rascal": 1.35,
+              "eq3_ember_imp": 1.35,
+              "goblin": 0.75,
+              "m01_002": 0.3,
+              "cave_rat": 0.3,
+              "map1_kobold": 1.05
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 7.5,
+            "primarySpeciesShare": 0.78,
+            "speciesTags": {
+              "humanoid": 4.5,
+              "ghost": 1.35,
+              "demon": 1.35,
+              "beast": 0.3
+            },
+            "basicAttributes": {
+              "fire": 2.4,
+              "dark": 1.35,
+              "blunt": 2.1,
+              "slash": 0.3,
+              "pierce": 1.35
+            },
+            "attackAttributeWeightProxy": {
+              "fire": 2.4,
+              "dark": 1.35,
+              "blunt": 2.1,
+              "slash": 0.3,
+              "pierce": 1.35
+            },
+            "expectedCommonMaterialsByEssence": {
+              "fire_1": 1.68,
+              "soul_1": 0.945,
+              "dark_1": 1.485,
+              "humanoid_demon_1": 0.735,
+              "beast_dragon_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "map1_malgin_mat": 0.735,
+              "eq3_road_wisp_mat": 0.945,
+              "map1_rascal_mat": 1.485,
+              "eq3_ember_imp_mat": 0.945,
+              "goblin_mat": 0.525,
+              "m01_002_mat": 0.21,
+              "cave_rat_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "map1_malgin": 1.05,
+              "eq3_road_wisp": 1.35,
+              "map1_rascal": 1.35,
+              "eq3_ember_imp": 1.35,
+              "goblin": 0.75,
+              "m01_002": 0.3,
+              "cave_rat": 0.3,
+              "map1_kobold": 1.05
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 7.5,
+            "primarySpeciesShare": 0.78,
+            "speciesTags": {
+              "humanoid": 4.5,
+              "ghost": 1.35,
+              "demon": 1.35,
+              "beast": 0.3
+            },
+            "basicAttributes": {
+              "fire": 2.4,
+              "dark": 1.35,
+              "blunt": 2.1,
+              "slash": 0.3,
+              "pierce": 1.35
+            },
+            "attackAttributeWeightProxy": {
+              "fire": 2.4,
+              "dark": 1.35,
+              "blunt": 2.1,
+              "slash": 0.3,
+              "pierce": 1.35
+            },
+            "expectedCommonMaterialsByEssence": {
+              "fire_1": 1.68,
+              "soul_1": 0.945,
+              "dark_1": 1.485,
+              "humanoid_demon_1": 0.735,
+              "beast_dragon_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "map1_malgin_mat": 0.735,
+              "eq3_road_wisp_mat": 0.945,
+              "map1_rascal_mat": 1.485,
+              "eq3_ember_imp_mat": 0.945,
+              "goblin_mat": 0.525,
+              "m01_002_mat": 0.21,
+              "cave_rat_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "map1_malgin": 1.05,
+              "eq3_road_wisp": 1.35,
+              "map1_rascal": 1.35,
+              "eq3_ember_imp": 1.35,
+              "goblin": 0.75,
+              "m01_002": 0.3,
+              "cave_rat": 0.3,
+              "map1_kobold": 1.05
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 7.5,
+            "primarySpeciesShare": 0.78,
+            "speciesTags": {
+              "humanoid": 4.5,
+              "ghost": 1.35,
+              "demon": 1.35,
+              "beast": 0.3
+            },
+            "basicAttributes": {
+              "fire": 2.4,
+              "dark": 1.35,
+              "blunt": 2.1,
+              "slash": 0.3,
+              "pierce": 1.35
+            },
+            "attackAttributeWeightProxy": {
+              "fire": 2.4,
+              "dark": 1.35,
+              "blunt": 2.1,
+              "slash": 0.3,
+              "pierce": 1.35
+            },
+            "expectedCommonMaterialsByEssence": {
+              "fire_1": 1.68,
+              "soul_1": 0.945,
+              "dark_1": 1.485,
+              "humanoid_demon_1": 0.735,
+              "beast_dragon_1": 0.21
+            },
+            "expectedCommonMaterialsById": {
+              "map1_malgin_mat": 0.735,
+              "eq3_road_wisp_mat": 0.945,
+              "map1_rascal_mat": 1.485,
+              "eq3_ember_imp_mat": 0.945,
+              "goblin_mat": 0.525,
+              "m01_002_mat": 0.21,
+              "cave_rat_mat": 0.21
+            },
+            "expectedEnemyOccurrences": {
+              "map1_malgin": 1.05,
+              "eq3_road_wisp": 1.35,
+              "map1_rascal": 1.35,
+              "eq3_ember_imp": 1.35,
+              "goblin": 0.75,
+              "m01_002": 0.3,
+              "cave_rat": 0.3,
+              "map1_kobold": 1.05
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.78,
+        "meanCharacteristicAttributeProxy": 0.54,
+        "meanNormalEnemiesPerFullClear": 7.5
+      }
+    },
+    {
+      "key": "13",
+      "id": "map1_field",
+      "name": "羽音の野原",
+      "previousName": "群生の野原",
+      "region": 1,
+      "rank": 1,
+      "level": 2,
+      "battles": 4,
+      "exits": [
+        {
+          "direction": "forward",
+          "to": "14"
+        },
+        {
+          "direction": "right",
+          "to": "map_stone_4"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map1_bounty_oberon",
+          "floors": [
+            2,
+            3,
+            4
+          ],
+          "escortCounts": {
+            "1": 30,
+            "2": 50,
+            "3": 20
+          },
+          "rewardGold": 3000,
+          "material": "map1_oberon_crystal"
+        }
+      ],
+      "theme": {
+        "types": [
+          "insect",
+          "plant"
+        ],
+        "elements": [
+          "pierce",
+          "thunder",
+          "wind"
+        ]
+      },
+      "sections": [
+        {
+          "id": "13a",
+          "battles": 4,
+          "floorNumbers": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "pool": [
+            "nut_squirrel",
+            "cave_rat",
+            "wolf_pup",
+            "map1_carabus",
+            "map1_lepus",
+            "map1_aper",
+            "eq3_mantis",
+            "eq3_stingbee",
+            "eq3_bloom"
+          ],
+          "counts": [
+            3,
+            8
+          ],
+          "formation": {
+            "counts": {
+              "3": 60,
+              "4": 24,
+              "5": 10,
+              "6": 5,
+              "8": 1
+            },
+            "patterns": [
+              {
+                "id": "13a-3A",
+                "count": 3,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_carabus",
+                  "eq3_stingbee",
+                  "eq3_bloom"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DHI20",
+                "pressure": {
+                  "hp": 803,
+                  "attackStatSum": 59,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "13a-3B",
+                "count": 3,
+                "weight": 18,
+                "probability": 0.18,
+                "enemies": [
+                  "eq3_mantis",
+                  "eq3_bloom",
+                  "eq3_bloom"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "GII18",
+                "pressure": {
+                  "hp": 567,
+                  "attackStatSum": 81,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "13a-3C",
+                "count": 3,
+                "weight": 12,
+                "probability": 0.12,
+                "enemies": [
+                  "eq3_stingbee",
+                  "eq3_stingbee",
+                  "nut_squirrel"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "HHA12",
+                "pressure": {
+                  "hp": 694,
+                  "attackStatSum": 67,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "13a-4A",
+                "count": 4,
+                "weight": 14,
+                "probability": 0.14,
+                "enemies": [
+                  "map1_carabus",
+                  "eq3_mantis",
+                  "eq3_bloom",
+                  "eq3_bloom"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DGII14",
+                "pressure": {
+                  "hp": 980,
+                  "attackStatSum": 102,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "13a-3D",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_aper",
+                  "nut_squirrel",
+                  "eq3_stingbee"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "FAH10",
+                "pressure": {
+                  "hp": 830,
+                  "attackStatSum": 82,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "13a-4B",
+                "count": 4,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "cave_rat",
+                  "wolf_pup",
+                  "eq3_bloom",
+                  "eq3_bloom"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BCII10",
+                "pressure": {
+                  "hp": 929,
+                  "attackStatSum": 138,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "13a-5A",
+                "count": 5,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_lepus",
+                  "eq3_stingbee",
+                  "eq3_bloom",
+                  "eq3_bloom",
+                  "eq3_bloom"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "EHIII10",
+                "pressure": {
+                  "hp": 905,
+                  "attackStatSum": 86,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 5
+                }
+              },
+              {
+                "id": "13a-6A",
+                "count": 6,
+                "weight": 5,
+                "probability": 0.05,
+                "enemies": [
+                  "eq3_mantis",
+                  "eq3_stingbee",
+                  "eq3_bloom",
+                  "eq3_bloom",
+                  "eq3_bloom",
+                  "eq3_bloom"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "GHIIII5",
+                "pressure": {
+                  "hp": 1113,
+                  "attackStatSum": 135,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 6
+                }
+              },
+              {
+                "id": "13a-8A",
+                "count": 8,
+                "weight": 1,
+                "probability": 0.01,
+                "enemies": [
+                  "map1_carabus",
+                  "eq3_bloom",
+                  "eq3_bloom",
+                  "eq3_bloom",
+                  "eq3_bloom",
+                  "eq3_bloom",
+                  "eq3_stingbee",
+                  "eq3_stingbee"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DIIIIIHH1",
+                "pressure": {
+                  "hp": 1661,
+                  "attackStatSum": 145,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 7
+                }
+              }
+            ],
+            "lowSupport": [
+              "nut_squirrel",
+              "map1_lepus",
+              "eq3_mantis",
+              "eq3_stingbee",
+              "eq3_bloom"
+            ],
+            "strong": []
+          },
+          "themeNote": "虫と花の群れ・最大8体の稀少戦",
+          "sourcePool": [
+            "nut_squirrel",
+            "cave_rat",
+            "wolf_pup",
+            "map1_carabus",
+            "map1_lepus",
+            "map1_aper"
+          ],
+          "addedPool": [
+            "eq3_mantis",
+            "eq3_stingbee",
+            "eq3_bloom"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 14.56,
+            "primarySpeciesShare": 0.8297,
+            "speciesTags": {
+              "insect": 5.72,
+              "plant": 6.36,
+              "beast": 2.48
+            },
+            "basicAttributes": {
+              "pierce": 4.64,
+              "blunt": 7.16,
+              "slash": 2.76
+            },
+            "attackAttributeWeightProxy": {
+              "pierce": 4.784,
+              "blunt": 4.9403,
+              "earth": 2.4661,
+              "slash": 2.3696
+            },
+            "expectedCommonMaterialsByEssence": {
+              "thunder_1": 2.968,
+              "life_1": 4.452,
+              "wing_bug_1": 1.036,
+              "beast_dragon_1": 1.176,
+              "ice_1": 0.44
+            },
+            "expectedCommonMaterialsById": {
+              "map1_carabus_mat": 0.98,
+              "eq3_stingbee_mat": 1.988,
+              "eq3_bloom_mat": 4.452,
+              "eq3_mantis_mat": 1.036,
+              "nut_squirrel_mat": 0.616,
+              "cave_rat_mat": 0.28,
+              "wolf_pup_mat": 0.28,
+              "map1_lepus_mat": 0.44
+            },
+            "expectedEnemyOccurrences": {
+              "map1_carabus": 1.4,
+              "eq3_stingbee": 2.84,
+              "eq3_bloom": 6.36,
+              "eq3_mantis": 1.48,
+              "nut_squirrel": 0.88,
+              "map1_aper": 0.4,
+              "cave_rat": 0.4,
+              "wolf_pup": 0.4,
+              "map1_lepus": 0.4
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 14.56,
+            "primarySpeciesShare": 0.8297,
+            "speciesTags": {
+              "insect": 5.72,
+              "plant": 6.36,
+              "beast": 2.48
+            },
+            "basicAttributes": {
+              "pierce": 4.64,
+              "blunt": 7.16,
+              "slash": 2.76
+            },
+            "attackAttributeWeightProxy": {
+              "pierce": 4.784,
+              "blunt": 4.9403,
+              "earth": 2.4661,
+              "slash": 2.3696
+            },
+            "expectedCommonMaterialsByEssence": {
+              "thunder_1": 2.968,
+              "life_1": 4.452,
+              "wing_bug_1": 1.036,
+              "beast_dragon_1": 1.176,
+              "ice_1": 0.44
+            },
+            "expectedCommonMaterialsById": {
+              "map1_carabus_mat": 0.98,
+              "eq3_stingbee_mat": 1.988,
+              "eq3_bloom_mat": 4.452,
+              "eq3_mantis_mat": 1.036,
+              "nut_squirrel_mat": 0.616,
+              "cave_rat_mat": 0.28,
+              "wolf_pup_mat": 0.28,
+              "map1_lepus_mat": 0.44
+            },
+            "expectedEnemyOccurrences": {
+              "map1_carabus": 1.4,
+              "eq3_stingbee": 2.84,
+              "eq3_bloom": 6.36,
+              "eq3_mantis": 1.48,
+              "nut_squirrel": 0.88,
+              "map1_aper": 0.4,
+              "cave_rat": 0.4,
+              "wolf_pup": 0.4,
+              "map1_lepus": 0.4
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 14.56,
+            "primarySpeciesShare": 0.8297,
+            "speciesTags": {
+              "insect": 5.72,
+              "plant": 6.36,
+              "beast": 2.48
+            },
+            "basicAttributes": {
+              "pierce": 4.64,
+              "blunt": 7.16,
+              "slash": 2.76
+            },
+            "attackAttributeWeightProxy": {
+              "pierce": 4.784,
+              "blunt": 4.9403,
+              "earth": 2.4661,
+              "slash": 2.3696
+            },
+            "expectedCommonMaterialsByEssence": {
+              "thunder_1": 2.968,
+              "life_1": 4.452,
+              "wing_bug_1": 1.036,
+              "beast_dragon_1": 1.176,
+              "ice_1": 0.44
+            },
+            "expectedCommonMaterialsById": {
+              "map1_carabus_mat": 0.98,
+              "eq3_stingbee_mat": 1.988,
+              "eq3_bloom_mat": 4.452,
+              "eq3_mantis_mat": 1.036,
+              "nut_squirrel_mat": 0.616,
+              "cave_rat_mat": 0.28,
+              "wolf_pup_mat": 0.28,
+              "map1_lepus_mat": 0.44
+            },
+            "expectedEnemyOccurrences": {
+              "map1_carabus": 1.4,
+              "eq3_stingbee": 2.84,
+              "eq3_bloom": 6.36,
+              "eq3_mantis": 1.48,
+              "nut_squirrel": 0.88,
+              "map1_aper": 0.4,
+              "cave_rat": 0.4,
+              "wolf_pup": 0.4,
+              "map1_lepus": 0.4
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 14.56,
+            "primarySpeciesShare": 0.8297,
+            "speciesTags": {
+              "insect": 5.72,
+              "plant": 6.36,
+              "beast": 2.48
+            },
+            "basicAttributes": {
+              "pierce": 4.64,
+              "blunt": 7.16,
+              "slash": 2.76
+            },
+            "attackAttributeWeightProxy": {
+              "pierce": 4.784,
+              "blunt": 4.9403,
+              "earth": 2.4661,
+              "slash": 2.3696
+            },
+            "expectedCommonMaterialsByEssence": {
+              "thunder_1": 2.968,
+              "life_1": 4.452,
+              "wing_bug_1": 1.036,
+              "beast_dragon_1": 1.176,
+              "ice_1": 0.44
+            },
+            "expectedCommonMaterialsById": {
+              "map1_carabus_mat": 0.98,
+              "eq3_stingbee_mat": 1.988,
+              "eq3_bloom_mat": 4.452,
+              "eq3_mantis_mat": 1.036,
+              "nut_squirrel_mat": 0.616,
+              "cave_rat_mat": 0.28,
+              "wolf_pup_mat": 0.28,
+              "map1_lepus_mat": 0.44
+            },
+            "expectedEnemyOccurrences": {
+              "map1_carabus": 1.4,
+              "eq3_stingbee": 2.84,
+              "eq3_bloom": 6.36,
+              "eq3_mantis": 1.48,
+              "nut_squirrel": 0.88,
+              "map1_aper": 0.4,
+              "cave_rat": 0.4,
+              "wolf_pup": 0.4,
+              "map1_lepus": 0.4
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.8297,
+        "meanCharacteristicAttributeProxy": 0.3286,
+        "meanNormalEnemiesPerFullClear": 14.56
+      }
+    },
+    {
+      "key": "14",
+      "id": "map1_valley",
+      "name": "獣群の谷",
+      "previousName": "獣群の谷",
+      "region": 1,
+      "rank": 3,
+      "level": 5,
+      "battles": 8,
+      "exits": [
+        {
+          "direction": "left",
+          "to": "map_stone_3"
+        }
+      ],
+      "fixedBattles": {},
+      "bounties": [
+        {
+          "id": "map1_bounty_grimgar",
+          "floors": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "escortCounts": {
+            "0": 70,
+            "2": 30
+          },
+          "rewardGold": 8000,
+          "material": "map1_grimgar_fang"
+        }
+      ],
+      "theme": {
+        "types": [
+          "beast",
+          "bird"
+        ],
+        "elements": [
+          "slash",
+          "pierce",
+          "blunt"
+        ]
+      },
+      "sections": [
+        {
+          "id": "14a",
+          "battles": 3,
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "pool": [
+            "map1_valley_frog",
+            "map1_valley_wisp",
+            "map1_valley_burrower",
+            "map1_valley_needlewing",
+            "map1_valley_mossstag"
+          ],
+          "counts": [
+            3,
+            5
+          ],
+          "formation": {
+            "counts": {
+              "3": 75,
+              "4": 10,
+              "5": 15
+            },
+            "patterns": [
+              {
+                "id": "14a-3A",
+                "count": 3,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_mossstag"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CCE20",
+                "pressure": {
+                  "hp": 1395,
+                  "attackStatSum": 135,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "14a-3B",
+                "count": 3,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing",
+                  "map1_valley_frog"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DDA20",
+                "pressure": {
+                  "hp": 1204,
+                  "attackStatSum": 138,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "14a-3C",
+                "count": 3,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_valley_wisp",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BCD20",
+                "pressure": {
+                  "hp": 1171,
+                  "attackStatSum": 143,
+                  "healers": 1,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "14a-3D",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_valley_frog",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "ACD15",
+                "pressure": {
+                  "hp": 1202,
+                  "attackStatSum": 137,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "14a-4A",
+                "count": 4,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_valley_mossstag",
+                  "map1_valley_wisp",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "EBCD10",
+                "pressure": {
+                  "hp": 1852,
+                  "attackStatSum": 192,
+                  "healers": 1,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "14a-5A",
+                "count": 5,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_valley_frog",
+                  "map1_valley_frog",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AACDD15",
+                "pressure": {
+                  "hp": 2047,
+                  "attackStatSum": 231,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 5
+                }
+              }
+            ],
+            "lowSupport": [
+              "map1_valley_frog",
+              "map1_valley_burrower",
+              "map1_valley_needlewing"
+            ],
+            "strong": []
+          },
+          "themeNote": "谷前半・獣の群れと支援",
+          "sourcePool": [
+            "map1_valley_frog",
+            "map1_valley_wisp",
+            "map1_valley_burrower",
+            "map1_valley_needlewing",
+            "map1_valley_mossstag"
+          ],
+          "addedPool": []
+        },
+        {
+          "id": "14b",
+          "battles": 3,
+          "floorNumbers": [
+            4,
+            5,
+            6
+          ],
+          "pool": [
+            "map1_valley_frog",
+            "map1_valley_wisp",
+            "map1_valley_weaver",
+            "map1_valley_hornbeetle",
+            "map1_valley_mossstag",
+            "map1_valley_greymane",
+            "map1_valley_hawk",
+            "map1_valley_burrower",
+            "map1_valley_needlewing"
+          ],
+          "counts": [
+            3,
+            5
+          ],
+          "formation": {
+            "counts": {
+              "3": 80,
+              "4": 10,
+              "5": 10
+            },
+            "patterns": [
+              {
+                "id": "14b-3A",
+                "count": 3,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_valley_greymane",
+                  "map1_valley_burrower",
+                  "map1_valley_burrower"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "FHH20",
+                "pressure": {
+                  "hp": 1279,
+                  "attackStatSum": 153,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "14b-3B",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_valley_hawk",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "GHI15",
+                "pressure": {
+                  "hp": 1406,
+                  "attackStatSum": 157,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "14b-3C",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_valley_hornbeetle",
+                  "map1_valley_frog",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DAI15",
+                "pressure": {
+                  "hp": 1550,
+                  "attackStatSum": 142,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "14b-3D",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_valley_mossstag",
+                  "map1_valley_wisp",
+                  "map1_valley_burrower"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "EBH15",
+                "pressure": {
+                  "hp": 1493,
+                  "attackStatSum": 148,
+                  "healers": 1,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "14b-3E",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_valley_weaver",
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CII15",
+                "pressure": {
+                  "hp": 1189,
+                  "attackStatSum": 140,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "14b-4A",
+                "count": 4,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_valley_greymane",
+                  "map1_valley_weaver",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "FCHI10",
+                "pressure": {
+                  "hp": 1752,
+                  "attackStatSum": 206,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "14b-5A",
+                "count": 5,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_valley_wisp",
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BHHII10",
+                "pressure": {
+                  "hp": 1887,
+                  "attackStatSum": 230,
+                  "healers": 1,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 4
+                }
+              }
+            ],
+            "lowSupport": [
+              "map1_valley_frog",
+              "map1_valley_weaver",
+              "map1_valley_burrower",
+              "map1_valley_needlewing"
+            ],
+            "strong": []
+          },
+          "themeNote": "谷中盤・毒・出血・護衛",
+          "sourcePool": [
+            "map1_valley_frog",
+            "map1_valley_wisp",
+            "map1_valley_weaver",
+            "map1_valley_hornbeetle",
+            "map1_valley_mossstag",
+            "map1_valley_greymane",
+            "map1_valley_hawk",
+            "map1_valley_burrower",
+            "map1_valley_needlewing"
+          ],
+          "addedPool": []
+        },
+        {
+          "id": "14c",
+          "battles": 2,
+          "floorNumbers": [
+            7,
+            8
+          ],
+          "pool": [
+            "map1_valley_wisp",
+            "map1_valley_weaver",
+            "map1_valley_hornbeetle",
+            "map1_valley_mossstag",
+            "map1_valley_greymane",
+            "map1_valley_rockscorpion",
+            "map1_valley_hawk",
+            "map1_valley_ridgecat",
+            "map1_valley_ironboar",
+            "map1_valley_burrower",
+            "map1_valley_needlewing"
+          ],
+          "counts": [
+            3,
+            5
+          ],
+          "formation": {
+            "counts": {
+              "3": 75,
+              "4": 20,
+              "5": 5
+            },
+            "patterns": [
+              {
+                "id": "14c-3A",
+                "count": 3,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_valley_ridgecat",
+                  "map1_valley_burrower",
+                  "map1_valley_burrower"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "HJJ20",
+                "pressure": {
+                  "hp": 1282,
+                  "attackStatSum": 173,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "14c-3B",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_valley_greymane",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "EJK15",
+                "pressure": {
+                  "hp": 1281,
+                  "attackStatSum": 154,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "14c-3C",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_valley_weaver",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BJK10",
+                "pressure": {
+                  "hp": 1187,
+                  "attackStatSum": 139,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "14c-3D",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_valley_rockscorpion",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "FJK10",
+                "pressure": {
+                  "hp": 1270,
+                  "attackStatSum": 146,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "14c-3E",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_valley_hawk",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "GJK10",
+                "pressure": {
+                  "hp": 1406,
+                  "attackStatSum": 157,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "14c-4A",
+                "count": 4,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_valley_wisp",
+                  "map1_valley_mossstag",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "ADJK10",
+                "pressure": {
+                  "hp": 1852,
+                  "attackStatSum": 192,
+                  "healers": 1,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "14c-4B",
+                "count": 4,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_valley_hornbeetle",
+                  "map1_valley_ridgecat",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CHJK10",
+                "pressure": {
+                  "hp": 1989,
+                  "attackStatSum": 222,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "14c-3F",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_valley_ironboar",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "IJK10",
+                "pressure": {
+                  "hp": 1722,
+                  "attackStatSum": 214,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "14c-5A",
+                "count": 5,
+                "weight": 5,
+                "probability": 0.05,
+                "enemies": [
+                  "map1_valley_ironboar",
+                  "map1_valley_burrower",
+                  "map1_valley_burrower",
+                  "map1_valley_needlewing",
+                  "map1_valley_needlewing"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "IJJKK5",
+                "pressure": {
+                  "hp": 2438,
+                  "attackStatSum": 301,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 4
+                }
+              }
+            ],
+            "lowSupport": [
+              "map1_valley_weaver",
+              "map1_valley_greymane",
+              "map1_valley_rockscorpion",
+              "map1_valley_burrower",
+              "map1_valley_needlewing"
+            ],
+            "strong": [
+              "map1_valley_ironboar"
+            ]
+          },
+          "themeNote": "谷終盤・ボルガの範囲攻撃",
+          "sourcePool": [
+            "map1_valley_wisp",
+            "map1_valley_weaver",
+            "map1_valley_hornbeetle",
+            "map1_valley_mossstag",
+            "map1_valley_greymane",
+            "map1_valley_rockscorpion",
+            "map1_valley_hawk",
+            "map1_valley_ridgecat",
+            "map1_valley_ironboar",
+            "map1_valley_burrower",
+            "map1_valley_needlewing"
+          ],
+          "addedPool": []
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 26.7,
+            "primarySpeciesShare": 0.4794,
+            "speciesTags": {
+              "beast": 12.15,
+              "insect": 11.5,
+              "aquatic": 2.4,
+              "bird": 0.65,
+              "machine": 0.3
+            },
+            "basicAttributes": {
+              "earth": 8.5,
+              "blunt": 4.25,
+              "pierce": 9.9,
+              "wind": 1.85,
+              "slash": 2.2
+            },
+            "attackAttributeWeightProxy": {
+              "earth": 8.5,
+              "blunt": 3.7465,
+              "pierce": 9.456,
+              "water": 0.84,
+              "wind": 2.123,
+              "slash": 2.0345
+            },
+            "expectedCommonMaterialsByEssence": {
+              "beast_dragon_1": 11.5425,
+              "wind_1": 11.5425,
+              "life_1": 2.28
+            },
+            "expectedCommonMaterialsById": {
+              "nut_squirrel_mat": 11.5425,
+              "wisp_dragonfly_mat": 10.925,
+              "marsh_frog_mat": 2.28,
+              "m02_006_mat": 0.6175
+            },
+            "expectedEnemyOccurrences": {
+              "map1_valley_burrower": 8.5,
+              "map1_valley_mossstag": 1.55,
+              "map1_valley_needlewing": 7.85,
+              "map1_valley_frog": 2.4,
+              "map1_valley_wisp": 1.85,
+              "map1_valley_greymane": 1.2,
+              "map1_valley_hawk": 0.65,
+              "map1_valley_hornbeetle": 0.65,
+              "map1_valley_weaver": 0.95,
+              "map1_valley_ridgecat": 0.6,
+              "map1_valley_rockscorpion": 0.2,
+              "map1_valley_ironboar": 0.3
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 26.7,
+            "primarySpeciesShare": 0.4794,
+            "speciesTags": {
+              "beast": 12.15,
+              "insect": 11.5,
+              "aquatic": 2.4,
+              "bird": 0.65,
+              "machine": 0.3
+            },
+            "basicAttributes": {
+              "earth": 8.5,
+              "blunt": 4.25,
+              "pierce": 9.9,
+              "wind": 1.85,
+              "slash": 2.2
+            },
+            "attackAttributeWeightProxy": {
+              "earth": 8.5,
+              "blunt": 3.7465,
+              "pierce": 9.456,
+              "water": 0.84,
+              "wind": 2.123,
+              "slash": 2.0345
+            },
+            "expectedCommonMaterialsByEssence": {
+              "beast_dragon_1": 11.5425,
+              "wind_1": 11.5425,
+              "life_1": 2.28
+            },
+            "expectedCommonMaterialsById": {
+              "nut_squirrel_mat": 11.5425,
+              "wisp_dragonfly_mat": 10.925,
+              "marsh_frog_mat": 2.28,
+              "m02_006_mat": 0.6175
+            },
+            "expectedEnemyOccurrences": {
+              "map1_valley_burrower": 8.5,
+              "map1_valley_mossstag": 1.55,
+              "map1_valley_needlewing": 7.85,
+              "map1_valley_frog": 2.4,
+              "map1_valley_wisp": 1.85,
+              "map1_valley_greymane": 1.2,
+              "map1_valley_hawk": 0.65,
+              "map1_valley_hornbeetle": 0.65,
+              "map1_valley_weaver": 0.95,
+              "map1_valley_ridgecat": 0.6,
+              "map1_valley_rockscorpion": 0.2,
+              "map1_valley_ironboar": 0.3
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 26.7,
+            "primarySpeciesShare": 0.4794,
+            "speciesTags": {
+              "beast": 12.15,
+              "insect": 11.5,
+              "aquatic": 2.4,
+              "bird": 0.65,
+              "machine": 0.3
+            },
+            "basicAttributes": {
+              "earth": 8.5,
+              "blunt": 4.25,
+              "pierce": 9.9,
+              "wind": 1.85,
+              "slash": 2.2
+            },
+            "attackAttributeWeightProxy": {
+              "earth": 8.5,
+              "blunt": 3.7465,
+              "pierce": 9.456,
+              "water": 0.84,
+              "wind": 2.123,
+              "slash": 2.0345
+            },
+            "expectedCommonMaterialsByEssence": {
+              "beast_dragon_1": 11.5425,
+              "wind_1": 11.5425,
+              "life_1": 2.28
+            },
+            "expectedCommonMaterialsById": {
+              "nut_squirrel_mat": 11.5425,
+              "wisp_dragonfly_mat": 10.925,
+              "marsh_frog_mat": 2.28,
+              "m02_006_mat": 0.6175
+            },
+            "expectedEnemyOccurrences": {
+              "map1_valley_burrower": 8.5,
+              "map1_valley_mossstag": 1.55,
+              "map1_valley_needlewing": 7.85,
+              "map1_valley_frog": 2.4,
+              "map1_valley_wisp": 1.85,
+              "map1_valley_greymane": 1.2,
+              "map1_valley_hawk": 0.65,
+              "map1_valley_hornbeetle": 0.65,
+              "map1_valley_weaver": 0.95,
+              "map1_valley_ridgecat": 0.6,
+              "map1_valley_rockscorpion": 0.2,
+              "map1_valley_ironboar": 0.3
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 26.7,
+            "primarySpeciesShare": 0.4794,
+            "speciesTags": {
+              "beast": 12.15,
+              "insect": 11.5,
+              "aquatic": 2.4,
+              "bird": 0.65,
+              "machine": 0.3
+            },
+            "basicAttributes": {
+              "earth": 8.5,
+              "blunt": 4.25,
+              "pierce": 9.9,
+              "wind": 1.85,
+              "slash": 2.2
+            },
+            "attackAttributeWeightProxy": {
+              "earth": 8.5,
+              "blunt": 3.7465,
+              "pierce": 9.456,
+              "water": 0.84,
+              "wind": 2.123,
+              "slash": 2.0345
+            },
+            "expectedCommonMaterialsByEssence": {
+              "beast_dragon_1": 11.5425,
+              "wind_1": 11.5425,
+              "life_1": 2.28
+            },
+            "expectedCommonMaterialsById": {
+              "nut_squirrel_mat": 11.5425,
+              "wisp_dragonfly_mat": 10.925,
+              "marsh_frog_mat": 2.28,
+              "m02_006_mat": 0.6175
+            },
+            "expectedEnemyOccurrences": {
+              "map1_valley_burrower": 8.5,
+              "map1_valley_mossstag": 1.55,
+              "map1_valley_needlewing": 7.85,
+              "map1_valley_frog": 2.4,
+              "map1_valley_wisp": 1.85,
+              "map1_valley_greymane": 1.2,
+              "map1_valley_hawk": 0.65,
+              "map1_valley_hornbeetle": 0.65,
+              "map1_valley_weaver": 0.95,
+              "map1_valley_ridgecat": 0.6,
+              "map1_valley_rockscorpion": 0.2,
+              "map1_valley_ironboar": 0.3
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.4794,
+        "meanCharacteristicAttributeProxy": 0.5707,
+        "meanNormalEnemiesPerFullClear": 26.7
+      }
+    },
+    {
+      "key": "15",
+      "id": "map1_castle",
+      "name": "荊冠の古城",
+      "previousName": "荊冠の古城",
+      "region": 1,
+      "rank": 5,
+      "level": 23,
+      "battles": 9,
+      "exits": [],
+      "fixedBattles": {
+        "5": {
+          "id": "15-midboss",
+          "boss": "map1_castle_mordred",
+          "label": "中ボス",
+          "enemies": [
+            "map1_castle_mordred",
+            "map1_nycter",
+            "map1_vesti"
+          ],
+          "displayOrder": [
+            "map1_nycter",
+            "map1_castle_mordred",
+            "map1_vesti"
+          ]
+        },
+        "9": {
+          "id": "15-boss",
+          "boss": "map1_castle_lord",
+          "label": "任意ボス",
+          "enemies": [
+            "map1_castle_lord",
+            "m04_007",
+            "cursed_idol",
+            "map1_nycter",
+            "map1_vesti"
+          ],
+          "displayOrder": [
+            "map1_nycter",
+            "m04_007",
+            "map1_castle_lord",
+            "cursed_idol",
+            "map1_vesti"
+          ]
+        }
+      },
+      "bounties": [],
+      "bossId": "map1_castle_lord",
+      "bossKind": "任意ボス",
+      "theme": {
+        "types": [
+          "undead",
+          "ghost"
+        ],
+        "elements": [
+          "slash",
+          "blunt",
+          "dark"
+        ]
+      },
+      "sections": [
+        {
+          "id": "15a",
+          "battles": 3,
+          "floorNumbers": [
+            1,
+            2,
+            3
+          ],
+          "pool": [
+            "map1_nycter",
+            "map1_vesti",
+            "iron_worm",
+            "map1_castle_weaver",
+            "m04_007",
+            "map1_castle_wraith"
+          ],
+          "counts": [
+            2,
+            3
+          ],
+          "formation": {
+            "counts": {
+              "2": 70,
+              "3": 30
+            },
+            "patterns": [
+              {
+                "id": "15a-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_nycter",
+                  "iron_worm"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AC20",
+                "pressure": {
+                  "hp": 4078,
+                  "attackStatSum": 710,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "15a-2B",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_castle_weaver"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AD15",
+                "pressure": {
+                  "hp": 2859,
+                  "attackStatSum": 597,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "15a-2C",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_vesti",
+                  "m04_007"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BE20",
+                "pressure": {
+                  "hp": 3974,
+                  "attackStatSum": 734,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "15a-2D",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_castle_wraith"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AF15",
+                "pressure": {
+                  "hp": 2663,
+                  "attackStatSum": 643,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "15a-3A",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_nycter",
+                  "map1_vesti"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AAB10",
+                "pressure": {
+                  "hp": 3444,
+                  "attackStatSum": 719,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 3
+                }
+              },
+              {
+                "id": "15a-3B",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_nycter",
+                  "m04_007",
+                  "map1_vesti"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AEB10",
+                "pressure": {
+                  "hp": 5039,
+                  "attackStatSum": 923,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "15a-3C",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_vesti",
+                  "map1_castle_weaver"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "ABD10",
+                "pressure": {
+                  "hp": 4173,
+                  "attackStatSum": 938,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 3
+                }
+              }
+            ],
+            "lowSupport": [
+              "map1_nycter",
+              "map1_vesti",
+              "map1_castle_weaver"
+            ],
+            "strong": []
+          },
+          "themeNote": "古城外郭・古い守衛と亡霊",
+          "sourcePool": [
+            "map1_nycter",
+            "map1_vesti",
+            "iron_worm",
+            "map1_castle_weaver"
+          ],
+          "addedPool": [
+            "m04_007",
+            "map1_castle_wraith"
+          ]
+        },
+        {
+          "id": "15b",
+          "battles": 2,
+          "floorNumbers": [
+            4,
+            6
+          ],
+          "pool": [
+            "map1_nycter",
+            "map1_vesti",
+            "map1_castle_weaver",
+            "map1_castle_wraith",
+            "cursed_idol",
+            "m04_007"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 65,
+              "3": 25,
+              "4": 10
+            },
+            "patterns": [
+              {
+                "id": "15b-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_castle_wraith"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AD20",
+                "pressure": {
+                  "hp": 2663,
+                  "attackStatSum": 643,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "15b-2B",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_nycter",
+                  "cursed_idol"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AE15",
+                "pressure": {
+                  "hp": 3104,
+                  "attackStatSum": 607,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "15b-2C",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_castle_weaver"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AC15",
+                "pressure": {
+                  "hp": 2859,
+                  "attackStatSum": 597,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "15b-2D",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_vesti",
+                  "m04_007"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "BF15",
+                "pressure": {
+                  "hp": 3974,
+                  "attackStatSum": 734,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "15b-3A",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_castle_wraith",
+                  "cursed_idol",
+                  "map1_nycter"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DEA15",
+                "pressure": {
+                  "hp": 4702,
+                  "attackStatSum": 1061,
+                  "healers": 0,
+                  "guards": 0,
+                  "control": 1,
+                  "status": 2,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "15b-3B",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_castle_wraith",
+                  "m04_007",
+                  "map1_nycter"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DFA10",
+                "pressure": {
+                  "hp": 5323,
+                  "attackStatSum": 1036,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "15b-4A",
+                "count": 4,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_vesti",
+                  "map1_castle_weaver",
+                  "m04_007"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "ABCF10",
+                "pressure": {
+                  "hp": 6833,
+                  "attackStatSum": 1331,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 1,
+                  "lowSupport": 3
+                }
+              }
+            ],
+            "lowSupport": [
+              "map1_nycter",
+              "map1_vesti",
+              "map1_castle_weaver"
+            ],
+            "strong": []
+          },
+          "themeNote": "古城中盤・呪いと護衛",
+          "sourcePool": [
+            "map1_nycter",
+            "map1_vesti",
+            "map1_castle_weaver",
+            "map1_castle_wraith",
+            "cursed_idol"
+          ],
+          "addedPool": [
+            "m04_007"
+          ]
+        },
+        {
+          "id": "15c",
+          "battles": 2,
+          "floorNumbers": [
+            7,
+            8
+          ],
+          "pool": [
+            "map1_nycter",
+            "map1_vesti",
+            "m04_007",
+            "map1_castle_knight",
+            "map1_castle_wraith"
+          ],
+          "counts": [
+            2,
+            4
+          ],
+          "formation": {
+            "counts": {
+              "2": 65,
+              "3": 25,
+              "4": 10
+            },
+            "patterns": [
+              {
+                "id": "15c-2A",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_nycter",
+                  "m04_007"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AC20",
+                "pressure": {
+                  "hp": 3725,
+                  "attackStatSum": 582,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "15c-2B",
+                "count": 2,
+                "weight": 20,
+                "probability": 0.2,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_castle_knight"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "AD20",
+                "pressure": {
+                  "hp": 4179,
+                  "attackStatSum": 542,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 1
+                }
+              },
+              {
+                "id": "15c-2C",
+                "count": 2,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "m04_007",
+                  "map1_castle_wraith"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "CE15",
+                "pressure": {
+                  "hp": 4258,
+                  "attackStatSum": 847,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "15c-2D",
+                "count": 2,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_castle_knight",
+                  "map1_castle_wraith"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "DE10",
+                "pressure": {
+                  "hp": 4712,
+                  "attackStatSum": 807,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 0
+                }
+              },
+              {
+                "id": "15c-3A",
+                "count": 3,
+                "weight": 15,
+                "probability": 0.15,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_vesti",
+                  "m04_007"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "ABC15",
+                "pressure": {
+                  "hp": 5039,
+                  "attackStatSum": 923,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "15c-3B",
+                "count": 3,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_vesti",
+                  "map1_castle_knight"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "ABD10",
+                "pressure": {
+                  "hp": 5493,
+                  "attackStatSum": 883,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 0,
+                  "status": 0,
+                  "charge": 1,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              },
+              {
+                "id": "15c-4A",
+                "count": 4,
+                "weight": 10,
+                "probability": 0.1,
+                "enemies": [
+                  "map1_nycter",
+                  "map1_vesti",
+                  "m04_007",
+                  "map1_castle_wraith"
+                ],
+                "seasonal_variants": {},
+                "type": "混成",
+                "sourceToken": "ABCE10",
+                "pressure": {
+                  "hp": 6637,
+                  "attackStatSum": 1377,
+                  "healers": 0,
+                  "guards": 1,
+                  "control": 1,
+                  "status": 1,
+                  "charge": 0,
+                  "area": 0,
+                  "lowSupport": 2
+                }
+              }
+            ],
+            "lowSupport": [
+              "map1_nycter",
+              "map1_vesti"
+            ],
+            "strong": []
+          },
+          "themeNote": "古城終盤・騎士と亡霊",
+          "sourcePool": [
+            "map1_nycter",
+            "map1_vesti",
+            "m04_007",
+            "map1_castle_knight"
+          ],
+          "addedPool": [
+            "map1_castle_wraith"
+          ]
+        }
+      ],
+      "audit": {
+        "seasons": {
+          "spring": {
+            "expectedNormalEnemyCount": 16.7,
+            "primarySpeciesShare": 0.3383,
+            "speciesTags": {
+              "bird": 5.9,
+              "beast": 0.6,
+              "insect": 1.25,
+              "spirit": 2.7,
+              "undead": 3.6,
+              "ghost": 2.05,
+              "golem": 0.6,
+              "demon": 0.6
+            },
+            "basicAttributes": {
+              "slash": 10.75,
+              "blunt": 0.6,
+              "fire": 2.7,
+              "dark": 2.65
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 10.34,
+              "blunt": 0.902,
+              "pierce": 0.108,
+              "fire": 2.7,
+              "dark": 2.65
+            },
+            "expectedCommonMaterialsByEssence": {
+              "wing_bug_2": 7.365,
+              "beast_dragon_2": 0.42,
+              "dark_2": 3.955,
+              "machine_2": 0.42
+            },
+            "expectedCommonMaterialsById": {
+              "map1_nycter_mat": 6.49,
+              "iron_worm_mat": 0.42,
+              "mine_spider_mat": 0.875,
+              "m04_007_mat": 2.52,
+              "m04_004_mat": 1.435,
+              "cursed_idol_mat": 0.42
+            },
+            "expectedEnemyOccurrences": {
+              "map1_nycter": 5.9,
+              "iron_worm": 0.6,
+              "map1_castle_weaver": 1.25,
+              "map1_vesti": 2.7,
+              "m04_007": 2.8,
+              "map1_castle_wraith": 2.05,
+              "cursed_idol": 0.6,
+              "map1_castle_knight": 0.8
+            }
+          },
+          "summer": {
+            "expectedNormalEnemyCount": 16.7,
+            "primarySpeciesShare": 0.3383,
+            "speciesTags": {
+              "bird": 5.9,
+              "beast": 0.6,
+              "insect": 1.25,
+              "spirit": 2.7,
+              "undead": 3.6,
+              "ghost": 2.05,
+              "golem": 0.6,
+              "demon": 0.6
+            },
+            "basicAttributes": {
+              "slash": 10.75,
+              "blunt": 0.6,
+              "fire": 2.7,
+              "dark": 2.65
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 10.34,
+              "blunt": 0.902,
+              "pierce": 0.108,
+              "fire": 2.7,
+              "dark": 2.65
+            },
+            "expectedCommonMaterialsByEssence": {
+              "wing_bug_2": 7.365,
+              "beast_dragon_2": 0.42,
+              "dark_2": 3.955,
+              "machine_2": 0.42
+            },
+            "expectedCommonMaterialsById": {
+              "map1_nycter_mat": 6.49,
+              "iron_worm_mat": 0.42,
+              "mine_spider_mat": 0.875,
+              "m04_007_mat": 2.52,
+              "m04_004_mat": 1.435,
+              "cursed_idol_mat": 0.42
+            },
+            "expectedEnemyOccurrences": {
+              "map1_nycter": 5.9,
+              "iron_worm": 0.6,
+              "map1_castle_weaver": 1.25,
+              "map1_vesti": 2.7,
+              "m04_007": 2.8,
+              "map1_castle_wraith": 2.05,
+              "cursed_idol": 0.6,
+              "map1_castle_knight": 0.8
+            }
+          },
+          "autumn": {
+            "expectedNormalEnemyCount": 16.7,
+            "primarySpeciesShare": 0.3383,
+            "speciesTags": {
+              "bird": 5.9,
+              "beast": 0.6,
+              "insect": 1.25,
+              "spirit": 2.7,
+              "undead": 3.6,
+              "ghost": 2.05,
+              "golem": 0.6,
+              "demon": 0.6
+            },
+            "basicAttributes": {
+              "slash": 10.75,
+              "blunt": 0.6,
+              "fire": 2.7,
+              "dark": 2.65
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 10.34,
+              "blunt": 0.902,
+              "pierce": 0.108,
+              "fire": 2.7,
+              "dark": 2.65
+            },
+            "expectedCommonMaterialsByEssence": {
+              "wing_bug_2": 7.365,
+              "beast_dragon_2": 0.42,
+              "dark_2": 3.955,
+              "machine_2": 0.42
+            },
+            "expectedCommonMaterialsById": {
+              "map1_nycter_mat": 6.49,
+              "iron_worm_mat": 0.42,
+              "mine_spider_mat": 0.875,
+              "m04_007_mat": 2.52,
+              "m04_004_mat": 1.435,
+              "cursed_idol_mat": 0.42
+            },
+            "expectedEnemyOccurrences": {
+              "map1_nycter": 5.9,
+              "iron_worm": 0.6,
+              "map1_castle_weaver": 1.25,
+              "map1_vesti": 2.7,
+              "m04_007": 2.8,
+              "map1_castle_wraith": 2.05,
+              "cursed_idol": 0.6,
+              "map1_castle_knight": 0.8
+            }
+          },
+          "winter": {
+            "expectedNormalEnemyCount": 16.7,
+            "primarySpeciesShare": 0.3383,
+            "speciesTags": {
+              "bird": 5.9,
+              "beast": 0.6,
+              "insect": 1.25,
+              "spirit": 2.7,
+              "undead": 3.6,
+              "ghost": 2.05,
+              "golem": 0.6,
+              "demon": 0.6
+            },
+            "basicAttributes": {
+              "slash": 10.75,
+              "blunt": 0.6,
+              "fire": 2.7,
+              "dark": 2.65
+            },
+            "attackAttributeWeightProxy": {
+              "slash": 10.34,
+              "blunt": 0.902,
+              "pierce": 0.108,
+              "fire": 2.7,
+              "dark": 2.65
+            },
+            "expectedCommonMaterialsByEssence": {
+              "wing_bug_2": 7.365,
+              "beast_dragon_2": 0.42,
+              "dark_2": 3.955,
+              "machine_2": 0.42
+            },
+            "expectedCommonMaterialsById": {
+              "map1_nycter_mat": 6.49,
+              "iron_worm_mat": 0.42,
+              "mine_spider_mat": 0.875,
+              "m04_007_mat": 2.52,
+              "m04_004_mat": 1.435,
+              "cursed_idol_mat": 0.42
+            },
+            "expectedEnemyOccurrences": {
+              "map1_nycter": 5.9,
+              "iron_worm": 0.6,
+              "map1_castle_weaver": 1.25,
+              "map1_vesti": 2.7,
+              "m04_007": 2.8,
+              "map1_castle_wraith": 2.05,
+              "cursed_idol": 0.6,
+              "map1_castle_knight": 0.8
+            }
+          }
+        },
+        "meanPrimarySpeciesShare": 0.3383,
+        "meanCharacteristicAttributeProxy": 0.8319,
+        "meanNormalEnemiesPerFullClear": 16.7
+      }
+    }
+  ]
+}

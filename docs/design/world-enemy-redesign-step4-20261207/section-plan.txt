@@ -19,7 +19,7 @@
 10a|wisp_dragonfly|B25 A25 AB20 AC20 AAC10|水辺と泥の耐久
 10b|marsh_frog|B20 C15 AD25 AB20 CD15 ABD5|遺構の護衛と水棲
 05a|eq3_road_wisp|A30 B15 AB30 AC15 AAC10|地下墓地・骨兵と毒
-05b|skeleton,poison_spider,eq3_road_wisp|A20 F20 AF25 AH15 FH10 AGH10|季節の亡霊と腐兵
+05b|skeleton,poison_spider,eq3_road_wisp|A20 F20 AF25 AH15 FH10 FGH10|季節の亡霊と腐兵
 09a|eq3_spark_golem|A25 B25 AB20 BC20 C10|採掘者と帯電ゴーレム
 09b|eq3_spark_golem,goblin|A30 B20 AC25 AB15 C10|重い打撃と石の護衛
 16a|marsh_frog,poison_cap|AB25 BC20 BD20 CE15 ABE10 BBD10|湿原の刺突・毒・植物
@@ -30,7 +30,7 @@
 17b|eq3_crystal_fae,stone_statue|A20 B20 AC20 BC20 AD20|沈黙・暗闇を重ねすぎない
 17c|eq3_crystal_fae,paper_golem|A20 B20 C15 AC15 BC20 ACD10|複数属性魔法
 18a|eq3_reservoir_jelly|A20 B15 C15 AD20 BD20 CD10|水圧・亡霊・鉄塊
-18b|eq3_reservoir_jelly,exp_moonlit_lake_2|A20 B20 AC20 BC20 AB15 ACC5|水棲と護衛・水素材
+18b|eq3_reservoir_jelly,exp_moonlit_lake_2|A20 B20 AC20 BC20 AB15 ACD5|水棲と護衛・水素材
 18c|eq3_reservoir_jelly|A15 C15 AD20 BD20 BC15 ABD15|凍結・毒・水圧
 11a|wind_spirit|A25 B20 AB20 BC20 AC15|高速獣と鳥・風
 11b|harpy,canyon_wolf|A25 B15 AC25 BC20 BD15|回復役と風の攻撃

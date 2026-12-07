@@ -1,0 +1,2066 @@
+[
+  {
+    "section": "01a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 12
+  },
+  {
+    "section": "01a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "01a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "01a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 12
+  },
+  {
+    "section": "02a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "02a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "02a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "02a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "03a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "03a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 14
+  },
+  {
+    "section": "03a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 14
+  },
+  {
+    "section": "03a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "04a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "04a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "04a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "04a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "04b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "04b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "04b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "04b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "06a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "06a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 14
+  },
+  {
+    "section": "06a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 14
+  },
+  {
+    "section": "06a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "08a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "08a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "08a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "08a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "13a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "13a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "13a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "13a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "14a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "14a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "14a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "14a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "14b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "14b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "14b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "14b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "14c",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "14c",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "14c",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "14c",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "15a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "15a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "15a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "15a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "15b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "15b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "15b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "15b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "15c",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "15c",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "15c",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "15c",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "10a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "10a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "10a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "10a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "10b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "10b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "10b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "10b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "05a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "05a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "05a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "05a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "05b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 12
+  },
+  {
+    "section": "05b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 12
+  },
+  {
+    "section": "05b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 12
+  },
+  {
+    "section": "05b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 12
+  },
+  {
+    "section": "09a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "09a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "09a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "09a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "09b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "09b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "09b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "09b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "16a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "16a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "16a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "16a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "16b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "16b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "16b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "16b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "07a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "07a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "07a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "07a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "07b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "07b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "07b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "07b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "17a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "17a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "17a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "17a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "17b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "17b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "17b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "17b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "17c",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "17c",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "17c",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "17c",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "18a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "18a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "18a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "18a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "18b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "18b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "18b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "18b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "18c",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "18c",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "18c",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "18c",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "11a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "11a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "11a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "11a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "11b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "11b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "11b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "11b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "12a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "12a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "12a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "12a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "12b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 12
+  },
+  {
+    "section": "12b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 12
+  },
+  {
+    "section": "12b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "12b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "19a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "19a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "19a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "19a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "19b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "19b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "19b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "19b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "20a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "20a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "20a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "20a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "21a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "21a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "21a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "21a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "21b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "21b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "21b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "21b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "22a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "22a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "22a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "22a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "22b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "22b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "22b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "22b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "23a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "23a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "23a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "23a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "23b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "23b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "23b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "23b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "24a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "24a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "24a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "24a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "24b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 8
+  },
+  {
+    "section": "24b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 8
+  },
+  {
+    "section": "24b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 8
+  },
+  {
+    "section": "24b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 8
+  },
+  {
+    "section": "25a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "25a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "25a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "25a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "25b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "25b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "25b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "25b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "26a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "26a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "26a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "26a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "26b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "26b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "26b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "26b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 7
+  },
+  {
+    "section": "27a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "27a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "27a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "27a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "27b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "27b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "27b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "27b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "28a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "28a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "28a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "28a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "28b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "28b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "28b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "28b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "29a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "29a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "29a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "29a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "29b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "29b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "29b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "29b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "30a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "30a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "30a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "30a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "30b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "30b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "30b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "30b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "31a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "31a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "31a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "31a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "31b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "31b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "31b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "31b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "32a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "32a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "32a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "32a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "32b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "32b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "32b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "32b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "33a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "33a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "33a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "33a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "33b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "33b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "33b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "33b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "34a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "34a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "34a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "34a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "35a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "35a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "35a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "35a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "35b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "35b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "35b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "35b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "36a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "36a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "36a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "36a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "36b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "36b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "36b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "36b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "37a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "37a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "37a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "37a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "37b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "37b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "37b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "37b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "38a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "38a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "38a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "38a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "38b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "38b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "38b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "38b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "39a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "39a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "39a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "39a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "39b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "39b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "39b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "39b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "40a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "40a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "40a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "40a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "40b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "40b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "40b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "40b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "41a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "41a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "41a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "41a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "41b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "41b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "41b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "41b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "42a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "42a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "42a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "42a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 5
+  },
+  {
+    "section": "42b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "42b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "42b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "42b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "43a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "43a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "43a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "43a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "43b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "43b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "43b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "43b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "44a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "44a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "44a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "44a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "44b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "44b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "44b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "44b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 6
+  },
+  {
+    "section": "45a",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "45a",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "45a",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "45a",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "45b",
+    "season": "spring",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "45b",
+    "season": "summer",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "45b",
+    "season": "autumn",
+    "probability": 1,
+    "patterns": 9
+  },
+  {
+    "section": "45b",
+    "season": "winter",
+    "probability": 1,
+    "patterns": 9
+  }
+]

@@ -1,0 +1,1820 @@
+{
+  "fire_1": {
+    "family": "炎",
+    "stage": 1,
+    "materialIds": [
+      "map1_malgin_mat",
+      "eq3_ember_imp_mat",
+      "eq3_lamp_bug_mat",
+      "fire_lizard_mat",
+      "m03_001_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map1_malgin_mat",
+      "eq3_ember_imp_mat",
+      "eq3_lamp_bug_mat",
+      "m03_001_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "08",
+        "mean": 1.68,
+        "minimum": 1.68
+      },
+      {
+        "node": "18",
+        "mean": 0.84,
+        "minimum": 0.84
+      },
+      {
+        "node": "02",
+        "mean": 0.63,
+        "minimum": 0.63
+      },
+      {
+        "node": "05",
+        "mean": 0.175,
+        "minimum": 0
+      }
+    ],
+    "allSeasonNodes": [
+      "08",
+      "18",
+      "02"
+    ],
+    "longRunClearsAtBest": 2.98
+  },
+  "fire_2": {
+    "family": "炎",
+    "stage": 2,
+    "materialIds": [
+      "map3_palace_pyra_mat",
+      "map4_ash_ignis_mat",
+      "map4_flame_flit_mat",
+      "map4_flame_ignel_mat",
+      "map4_melt_shara_mat",
+      "eq3_flame_demon_mat",
+      "map5_foundry_vulk_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map3_palace_pyra_mat",
+      "map4_ash_ignis_mat",
+      "map4_flame_flit_mat",
+      "map4_flame_ignel_mat",
+      "map4_melt_shara_mat",
+      "eq3_flame_demon_mat",
+      "map5_foundry_vulk_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "30",
+        "mean": 6.81,
+        "minimum": 6.81
+      },
+      {
+        "node": "38",
+        "mean": 3.1725,
+        "minimum": 3.1725
+      },
+      {
+        "node": "32",
+        "mean": 1.4175,
+        "minimum": 1.4175
+      },
+      {
+        "node": "28",
+        "mean": 0.99,
+        "minimum": 0.99
+      },
+      {
+        "node": "26",
+        "mean": 0.35,
+        "minimum": 0.35
+      }
+    ],
+    "allSeasonNodes": [
+      "30",
+      "38",
+      "32",
+      "28",
+      "26"
+    ],
+    "longRunClearsAtBest": 0.73
+  },
+  "fire_3": {
+    "family": "炎",
+    "stage": 3,
+    "materialIds": [],
+    "yearRoundMaterialIds": [],
+    "bestNodes": [],
+    "allSeasonNodes": [],
+    "longRunClearsAtBest": null
+  },
+  "ice_1": {
+    "family": "氷",
+    "stage": 1,
+    "materialIds": [
+      "map1_lepus_mat",
+      "snow_hare_mat",
+      "ice_ghost_mat",
+      "map3_rime_syl_mat",
+      "eq3_tide_ghost_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map1_lepus_mat",
+      "map3_rime_syl_mat",
+      "eq3_tide_ghost_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "01",
+        "mean": 2.3513,
+        "minimum": 1.815
+      },
+      {
+        "node": "22",
+        "mean": 1.9,
+        "minimum": 1.9
+      },
+      {
+        "node": "06",
+        "mean": 1.0106,
+        "minimum": 0.825
+      },
+      {
+        "node": "13",
+        "mean": 0.44,
+        "minimum": 0.44
+      },
+      {
+        "node": "24",
+        "mean": 0.28,
+        "minimum": 0.28
+      }
+    ],
+    "allSeasonNodes": [
+      "01",
+      "22",
+      "06",
+      "13",
+      "24"
+    ],
+    "longRunClearsAtBest": 2.13
+  },
+  "ice_2": {
+    "family": "氷",
+    "stage": 2,
+    "materialIds": [
+      "map3_palace_glacien_mat",
+      "eq3_frost_bird_mat",
+      "eq3_frost_dragon_mat",
+      "map5_alloy_jargo_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map3_palace_glacien_mat",
+      "eq3_frost_bird_mat",
+      "eq3_frost_dragon_mat",
+      "map5_alloy_jargo_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "44",
+        "mean": 2.97,
+        "minimum": 2.97
+      },
+      {
+        "node": "36",
+        "mean": 2.0425,
+        "minimum": 2.0425
+      },
+      {
+        "node": "41",
+        "mean": 1.215,
+        "minimum": 1.215
+      },
+      {
+        "node": "31",
+        "mean": 0.91,
+        "minimum": 0.91
+      },
+      {
+        "node": "26",
+        "mean": 0.63,
+        "minimum": 0.63
+      }
+    ],
+    "allSeasonNodes": [
+      "44",
+      "36",
+      "41",
+      "31",
+      "26"
+    ],
+    "longRunClearsAtBest": 1.68
+  },
+  "ice_3": {
+    "family": "氷",
+    "stage": 3,
+    "materialIds": [],
+    "yearRoundMaterialIds": [],
+    "bestNodes": [],
+    "allSeasonNodes": [],
+    "longRunClearsAtBest": null
+  },
+  "wind_1": {
+    "family": "風",
+    "stage": 1,
+    "materialIds": [
+      "pollen_bug_mat",
+      "m01_006_mat",
+      "wisp_dragonfly_mat",
+      "m02_006_mat",
+      "dark_crow_mat",
+      "kamaitachi_mat",
+      "map3_glint_lira_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "m01_006_mat",
+      "wisp_dragonfly_mat",
+      "m02_006_mat",
+      "map3_glint_lira_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "14",
+        "mean": 11.5425,
+        "minimum": 11.5425
+      },
+      {
+        "node": "16",
+        "mean": 2.3275,
+        "minimum": 2.3275
+      },
+      {
+        "node": "10",
+        "mean": 1.995,
+        "minimum": 1.995
+      },
+      {
+        "node": "21",
+        "mean": 0.7,
+        "minimum": 0.7
+      },
+      {
+        "node": "06",
+        "mean": 0.2756,
+        "minimum": 0.1575
+      }
+    ],
+    "allSeasonNodes": [
+      "14",
+      "16",
+      "10",
+      "21",
+      "06"
+    ],
+    "longRunClearsAtBest": 0.43
+  },
+  "wind_2": {
+    "family": "風",
+    "stage": 2,
+    "materialIds": [
+      "map3_moon_zephyr_mat",
+      "map4_cloud_safir_mat",
+      "map5_trans_mill_mat",
+      "eq3_fan_giant_mat",
+      "eq3_tower_falcon_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map3_moon_zephyr_mat",
+      "map4_cloud_safir_mat",
+      "map5_trans_mill_mat",
+      "eq3_fan_giant_mat",
+      "eq3_tower_falcon_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "25",
+        "mean": 1.98,
+        "minimum": 1.98
+      },
+      {
+        "node": "37",
+        "mean": 1.54,
+        "minimum": 1.54
+      },
+      {
+        "node": "31",
+        "mean": 0.99,
+        "minimum": 0.99
+      },
+      {
+        "node": "41",
+        "mean": 0.95,
+        "minimum": 0.95
+      },
+      {
+        "node": "42",
+        "mean": 0.805,
+        "minimum": 0.805
+      }
+    ],
+    "allSeasonNodes": [
+      "25",
+      "37",
+      "31",
+      "41",
+      "42"
+    ],
+    "longRunClearsAtBest": 2.53
+  },
+  "wind_3": {
+    "family": "風",
+    "stage": 3,
+    "materialIds": [],
+    "yearRoundMaterialIds": [],
+    "bestNodes": [],
+    "allSeasonNodes": [],
+    "longRunClearsAtBest": null
+  },
+  "earth_1": {
+    "family": "土",
+    "stage": 1,
+    "materialIds": [
+      "m01_001_mat",
+      "mushroom_soldier_mat",
+      "mud_slime_mat",
+      "m03_002_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "m01_001_mat",
+      "mud_slime_mat",
+      "m03_002_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "10",
+        "mean": 0.855,
+        "minimum": 0.855
+      },
+      {
+        "node": "18",
+        "mean": 0.825,
+        "minimum": 0.825
+      },
+      {
+        "node": "16",
+        "mean": 0.8075,
+        "minimum": 0.8075
+      },
+      {
+        "node": "03",
+        "mean": 0.5962,
+        "minimum": 0.21
+      },
+      {
+        "node": "06",
+        "mean": 0.4125,
+        "minimum": 0
+      }
+    ],
+    "allSeasonNodes": [
+      "10",
+      "18",
+      "16",
+      "03",
+      "02"
+    ],
+    "longRunClearsAtBest": 5.85
+  },
+  "earth_2": {
+    "family": "土",
+    "stage": 2,
+    "materialIds": [
+      "map3_palace_silex_mat",
+      "map4_obsid_quarn_mat",
+      "map4_melt_volk_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map3_palace_silex_mat",
+      "map4_obsid_quarn_mat",
+      "map4_melt_volk_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "41",
+        "mean": 1.89,
+        "minimum": 1.89
+      },
+      {
+        "node": "29",
+        "mean": 1.62,
+        "minimum": 1.62
+      },
+      {
+        "node": "32",
+        "mean": 1.62,
+        "minimum": 1.62
+      },
+      {
+        "node": "26",
+        "mean": 1.33,
+        "minimum": 1.33
+      },
+      {
+        "node": "37",
+        "mean": 0.99,
+        "minimum": 0.99
+      }
+    ],
+    "allSeasonNodes": [
+      "41",
+      "29",
+      "32",
+      "26",
+      "37"
+    ],
+    "longRunClearsAtBest": 2.65
+  },
+  "earth_3": {
+    "family": "土",
+    "stage": 3,
+    "materialIds": [],
+    "yearRoundMaterialIds": [],
+    "bestNodes": [],
+    "allSeasonNodes": [],
+    "longRunClearsAtBest": null
+  },
+  "thunder_1": {
+    "family": "雷",
+    "stage": 1,
+    "materialIds": [
+      "map1_carabus_mat",
+      "eq3_stingbee_mat",
+      "thunderbird_mat",
+      "eq3_spark_golem_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map1_carabus_mat",
+      "eq3_stingbee_mat",
+      "eq3_spark_golem_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "13",
+        "mean": 2.968,
+        "minimum": 2.968
+      },
+      {
+        "node": "09",
+        "mean": 0.91,
+        "minimum": 0.91
+      },
+      {
+        "node": "01",
+        "mean": 0.735,
+        "minimum": 0.735
+      },
+      {
+        "node": "02",
+        "mean": 0.7,
+        "minimum": 0.7
+      },
+      {
+        "node": "12",
+        "mean": 0.175,
+        "minimum": 0
+      }
+    ],
+    "allSeasonNodes": [
+      "13",
+      "09",
+      "01",
+      "02"
+    ],
+    "longRunClearsAtBest": 1.68
+  },
+  "thunder_2": {
+    "family": "雷",
+    "stage": 2,
+    "materialIds": [
+      "map3_moon_nimbis_mat",
+      "map4_ridge_volten_mat",
+      "map4_ridge_throm_mat",
+      "map5_trans_voltis_mat",
+      "map5_auto_trixel_mat",
+      "map5_tower_volkrax_mat",
+      "map5_core_naxel_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map3_moon_nimbis_mat",
+      "map4_ridge_volten_mat",
+      "map4_ridge_throm_mat",
+      "map5_trans_voltis_mat",
+      "map5_auto_trixel_mat",
+      "map5_tower_volkrax_mat",
+      "map5_core_naxel_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "39",
+        "mean": 1.925,
+        "minimum": 1.925
+      },
+      {
+        "node": "33",
+        "mean": 1.415,
+        "minimum": 1.415
+      },
+      {
+        "node": "44",
+        "mean": 1.33,
+        "minimum": 1.33
+      },
+      {
+        "node": "42",
+        "mean": 1.19,
+        "minimum": 1.19
+      },
+      {
+        "node": "37",
+        "mean": 0.77,
+        "minimum": 0.77
+      }
+    ],
+    "allSeasonNodes": [
+      "39",
+      "33",
+      "44",
+      "42",
+      "37",
+      "25"
+    ],
+    "longRunClearsAtBest": 2.6
+  },
+  "thunder_3": {
+    "family": "雷",
+    "stage": 3,
+    "materialIds": [],
+    "yearRoundMaterialIds": [],
+    "bestNodes": [],
+    "allSeasonNodes": [],
+    "longRunClearsAtBest": null
+  },
+  "water_1": {
+    "family": "水",
+    "stage": 1,
+    "materialIds": [
+      "m02_001_mat",
+      "m03_006_mat",
+      "map3_coral_cerula_mat",
+      "map3_tide_nera_mat",
+      "map3_pearl_niad_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "m02_001_mat",
+      "m03_006_mat",
+      "map3_coral_cerula_mat",
+      "map3_tide_nera_mat",
+      "map3_pearl_niad_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "23",
+        "mean": 1.485,
+        "minimum": 1.485
+      },
+      {
+        "node": "22",
+        "mean": 1.4,
+        "minimum": 1.4
+      },
+      {
+        "node": "18",
+        "mean": 1.265,
+        "minimum": 1.265
+      },
+      {
+        "node": "20",
+        "mean": 1.1,
+        "minimum": 1.1
+      },
+      {
+        "node": "16",
+        "mean": 0.7425,
+        "minimum": 0.7425
+      }
+    ],
+    "allSeasonNodes": [
+      "23",
+      "22",
+      "18",
+      "20",
+      "16",
+      "24"
+    ],
+    "longRunClearsAtBest": 3.37
+  },
+  "water_2": {
+    "family": "水",
+    "stage": 2,
+    "materialIds": [
+      "eq3_reservoir_jelly_mat",
+      "map3_drowned_neval_mat",
+      "map4_melt_kryot_mat",
+      "eq3_coolant_slime_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "eq3_reservoir_jelly_mat",
+      "map3_drowned_neval_mat",
+      "map4_melt_kryot_mat",
+      "eq3_coolant_slime_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "32",
+        "mean": 3.4675,
+        "minimum": 3.4675
+      },
+      {
+        "node": "18",
+        "mean": 2.45,
+        "minimum": 2.45
+      },
+      {
+        "node": "24",
+        "mean": 0.14,
+        "minimum": 0.14
+      }
+    ],
+    "allSeasonNodes": [
+      "32",
+      "18",
+      "24"
+    ],
+    "longRunClearsAtBest": 1.44
+  },
+  "water_3": {
+    "family": "水",
+    "stage": 3,
+    "materialIds": [],
+    "yearRoundMaterialIds": [],
+    "bestNodes": [],
+    "allSeasonNodes": [],
+    "longRunClearsAtBest": null
+  },
+  "light_1": {
+    "family": "光",
+    "stage": 1,
+    "materialIds": [
+      "map1_phalena_mat",
+      "glowmoss_sprite_mat",
+      "eq3_sun_bloom_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map1_phalena_mat",
+      "eq3_sun_bloom_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "03",
+        "mean": 1.1025,
+        "minimum": 0.735
+      },
+      {
+        "node": "06",
+        "mean": 0.8138,
+        "minimum": 0.63
+      }
+    ],
+    "allSeasonNodes": [
+      "03",
+      "06"
+    ],
+    "longRunClearsAtBest": 4.54
+  },
+  "light_2": {
+    "family": "光",
+    "stage": 2,
+    "materialIds": [
+      "map3_moon_aurea_mat",
+      "eq3_moon_guard_mat",
+      "map4_obsid_sord_mat",
+      "map4_cloud_zeon_mat",
+      "map4_sky_solfer_mat",
+      "eq3_seal_ghost_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map3_moon_aurea_mat",
+      "eq3_moon_guard_mat",
+      "map4_obsid_sord_mat",
+      "map4_cloud_zeon_mat",
+      "map4_sky_solfer_mat",
+      "eq3_seal_ghost_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "29",
+        "mean": 1.9,
+        "minimum": 1.9
+      },
+      {
+        "node": "35",
+        "mean": 1.33,
+        "minimum": 1.33
+      },
+      {
+        "node": "25",
+        "mean": 1.085,
+        "minimum": 1.085
+      },
+      {
+        "node": "34",
+        "mean": 0.98,
+        "minimum": 0.98
+      },
+      {
+        "node": "31",
+        "mean": 0.91,
+        "minimum": 0.91
+      }
+    ],
+    "allSeasonNodes": [
+      "29",
+      "35",
+      "25",
+      "34",
+      "31",
+      "40"
+    ],
+    "longRunClearsAtBest": 2.63
+  },
+  "light_3": {
+    "family": "光",
+    "stage": 3,
+    "materialIds": [
+      "map5_null_zenrak_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map5_null_zenrak_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "45",
+        "mean": 0.56,
+        "minimum": 0.56
+      }
+    ],
+    "allSeasonNodes": [
+      "45"
+    ],
+    "longRunClearsAtBest": 8.93
+  },
+  "dark_1": {
+    "family": "闇",
+    "stage": 1,
+    "materialIds": [
+      "map1_rascal_mat",
+      "eq3_shadow_scout_mat",
+      "wandering_armor_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map1_rascal_mat",
+      "eq3_shadow_scout_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "08",
+        "mean": 1.485,
+        "minimum": 1.485
+      },
+      {
+        "node": "04",
+        "mean": 0.315,
+        "minimum": 0.315
+      },
+      {
+        "node": "05",
+        "mean": 0.175,
+        "minimum": 0
+      }
+    ],
+    "allSeasonNodes": [
+      "08",
+      "04"
+    ],
+    "longRunClearsAtBest": 3.37
+  },
+  "dark_2": {
+    "family": "闇",
+    "stage": 2,
+    "materialIds": [
+      "m04_004_mat",
+      "m04_007_mat",
+      "map3_drowned_velis_mat",
+      "map3_trench_nevra_mat",
+      "map4_den_ohrun_mat",
+      "map5_seal_shivra_mat",
+      "map5_lab_noedra_mat",
+      "map5_core_vohld_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "m04_004_mat",
+      "m04_007_mat",
+      "map3_drowned_velis_mat",
+      "map3_trench_nevra_mat",
+      "map4_den_ohrun_mat",
+      "map5_seal_shivra_mat",
+      "map5_lab_noedra_mat",
+      "map5_core_vohld_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "15",
+        "mean": 3.955,
+        "minimum": 3.955
+      },
+      {
+        "node": "43",
+        "mean": 2.655,
+        "minimum": 2.655
+      },
+      {
+        "node": "36",
+        "mean": 2.3275,
+        "minimum": 2.3275
+      },
+      {
+        "node": "27",
+        "mean": 2.205,
+        "minimum": 2.205
+      },
+      {
+        "node": "24",
+        "mean": 2.09,
+        "minimum": 2.09
+      }
+    ],
+    "allSeasonNodes": [
+      "15",
+      "43",
+      "36",
+      "27",
+      "24",
+      "44",
+      "40"
+    ],
+    "longRunClearsAtBest": 1.26
+  },
+  "dark_3": {
+    "family": "闇",
+    "stage": 3,
+    "materialIds": [
+      "map5_null_rheza_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map5_null_rheza_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "45",
+        "mean": 0.56,
+        "minimum": 0.56
+      }
+    ],
+    "allSeasonNodes": [
+      "45"
+    ],
+    "longRunClearsAtBest": 8.93
+  },
+  "beast_dragon_1": {
+    "family": "獣竜",
+    "stage": 1,
+    "materialIds": [
+      "nut_squirrel_mat",
+      "cave_rat_mat",
+      "wolf_pup_mat",
+      "canyon_wolf_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "nut_squirrel_mat",
+      "cave_rat_mat",
+      "wolf_pup_mat",
+      "canyon_wolf_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "14",
+        "mean": 11.5425,
+        "minimum": 11.5425
+      },
+      {
+        "node": "01",
+        "mean": 1.4306,
+        "minimum": 0.945
+      },
+      {
+        "node": "04",
+        "mean": 1.225,
+        "minimum": 1.225
+      },
+      {
+        "node": "13",
+        "mean": 1.176,
+        "minimum": 1.176
+      },
+      {
+        "node": "12",
+        "mean": 1.155,
+        "minimum": 1.05
+      }
+    ],
+    "allSeasonNodes": [
+      "14",
+      "01",
+      "04",
+      "13",
+      "12",
+      "11",
+      "03",
+      "02",
+      "06",
+      "08"
+    ],
+    "longRunClearsAtBest": 0.43
+  },
+  "beast_dragon_2": {
+    "family": "獣竜",
+    "stage": 2,
+    "materialIds": [
+      "iron_worm_mat",
+      "map3_palace_vespa_mat",
+      "map4_ash_drake_mat",
+      "map4_ash_hound_mat",
+      "map4_flame_kardra_mat",
+      "map4_ridge_ravok_mat",
+      "map4_sky_draen_mat",
+      "map4_den_rhodra_mat",
+      "map4_den_rugath_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "iron_worm_mat",
+      "map3_palace_vespa_mat",
+      "map4_ash_drake_mat",
+      "map4_ash_hound_mat",
+      "map4_flame_kardra_mat",
+      "map4_ridge_ravok_mat",
+      "map4_sky_draen_mat",
+      "map4_den_rhodra_mat",
+      "map4_den_rugath_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "36",
+        "mean": 4.56,
+        "minimum": 4.56
+      },
+      {
+        "node": "28",
+        "mean": 3.63,
+        "minimum": 3.63
+      },
+      {
+        "node": "35",
+        "mean": 2.53,
+        "minimum": 2.53
+      },
+      {
+        "node": "33",
+        "mean": 1.76,
+        "minimum": 1.76
+      },
+      {
+        "node": "26",
+        "mean": 1.43,
+        "minimum": 1.43
+      }
+    ],
+    "allSeasonNodes": [
+      "36",
+      "28",
+      "35",
+      "33",
+      "26",
+      "29",
+      "30",
+      "15"
+    ],
+    "longRunClearsAtBest": 1.1
+  },
+  "beast_dragon_3": {
+    "family": "獣竜",
+    "stage": 3,
+    "materialIds": [
+      "eq3_sealed_dragon_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "eq3_sealed_dragon_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "45",
+        "mean": 0.644,
+        "minimum": 0.644
+      }
+    ],
+    "allSeasonNodes": [
+      "45"
+    ],
+    "longRunClearsAtBest": 7.76
+  },
+  "spirit_1": {
+    "family": "精霊",
+    "stage": 1,
+    "materialIds": [
+      "prank_pixie_mat",
+      "eq3_lantern_fairy_mat",
+      "wind_spirit_mat",
+      "eq3_crystal_fae_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "prank_pixie_mat",
+      "eq3_lantern_fairy_mat",
+      "wind_spirit_mat",
+      "eq3_crystal_fae_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "17",
+        "mean": 2.03,
+        "minimum": 2.03
+      },
+      {
+        "node": "21",
+        "mean": 1.89,
+        "minimum": 1.89
+      },
+      {
+        "node": "03",
+        "mean": 1.68,
+        "minimum": 1.5225
+      },
+      {
+        "node": "12",
+        "mean": 1.26,
+        "minimum": 1.26
+      },
+      {
+        "node": "11",
+        "mean": 0.84,
+        "minimum": 0.84
+      }
+    ],
+    "allSeasonNodes": [
+      "17",
+      "21",
+      "03",
+      "12",
+      "11",
+      "06",
+      "22"
+    ],
+    "longRunClearsAtBest": 2.46
+  },
+  "spirit_2": {
+    "family": "精霊",
+    "stage": 2,
+    "materialIds": [
+      "map3_moon_selun_mat",
+      "map3_trench_reference_mola_mat",
+      "eq3_star_fairy_mat",
+      "map5_core_zenith_mat",
+      "eq3_core_spirit_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map3_moon_selun_mat",
+      "map3_trench_reference_mola_mat",
+      "eq3_star_fairy_mat",
+      "map5_core_zenith_mat",
+      "eq3_core_spirit_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "44",
+        "mean": 1.995,
+        "minimum": 1.995
+      },
+      {
+        "node": "34",
+        "mean": 0.91,
+        "minimum": 0.91
+      },
+      {
+        "node": "25",
+        "mean": 0.56,
+        "minimum": 0.56
+      },
+      {
+        "node": "35",
+        "mean": 0.28,
+        "minimum": 0.28
+      }
+    ],
+    "allSeasonNodes": [
+      "44",
+      "34",
+      "25",
+      "35"
+    ],
+    "longRunClearsAtBest": 2.51
+  },
+  "spirit_3": {
+    "family": "精霊",
+    "stage": 3,
+    "materialIds": [
+      "eq3_sealed_spirit_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "eq3_sealed_spirit_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "45",
+        "mean": 0.56,
+        "minimum": 0.56
+      }
+    ],
+    "allSeasonNodes": [
+      "45"
+    ],
+    "longRunClearsAtBest": 8.93
+  },
+  "machine_1": {
+    "family": "機巧",
+    "stage": 1,
+    "materialIds": [
+      "stone_statue_mat",
+      "paper_golem_mat",
+      "rock_troll_mat",
+      "eq3_stone_young_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "stone_statue_mat",
+      "paper_golem_mat",
+      "rock_troll_mat",
+      "eq3_stone_young_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "10",
+        "mean": 2.1375,
+        "minimum": 2.1375
+      },
+      {
+        "node": "17",
+        "mean": 1.68,
+        "minimum": 1.68
+      },
+      {
+        "node": "07",
+        "mean": 1.61,
+        "minimum": 1.61
+      },
+      {
+        "node": "12",
+        "mean": 1.26,
+        "minimum": 0.98
+      },
+      {
+        "node": "09",
+        "mean": 0.98,
+        "minimum": 0.98
+      }
+    ],
+    "allSeasonNodes": [
+      "10",
+      "17",
+      "07",
+      "12",
+      "09"
+    ],
+    "longRunClearsAtBest": 2.34
+  },
+  "machine_2": {
+    "family": "機巧",
+    "stage": 2,
+    "materialIds": [
+      "cursed_idol_mat",
+      "map2_reservoir_aquaguard_mat",
+      "map3_palace_brass_mat",
+      "map4_ridge_olarn_mat",
+      "map5_trans_orx_mat",
+      "map5_foundry_castor_mat",
+      "map5_auto_plating_mat",
+      "map5_auto_veklon_mat",
+      "map5_tower_taldor_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "cursed_idol_mat",
+      "map2_reservoir_aquaguard_mat",
+      "map3_palace_brass_mat",
+      "map4_ridge_olarn_mat",
+      "map5_trans_orx_mat",
+      "map5_foundry_castor_mat",
+      "map5_auto_plating_mat",
+      "map5_auto_veklon_mat",
+      "map5_tower_taldor_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "39",
+        "mean": 2.625,
+        "minimum": 2.625
+      },
+      {
+        "node": "37",
+        "mean": 1.54,
+        "minimum": 1.54
+      },
+      {
+        "node": "42",
+        "mean": 1.485,
+        "minimum": 1.485
+      },
+      {
+        "node": "29",
+        "mean": 1.33,
+        "minimum": 1.33
+      },
+      {
+        "node": "18",
+        "mean": 1.19,
+        "minimum": 1.19
+      }
+    ],
+    "allSeasonNodes": [
+      "39",
+      "37",
+      "42",
+      "29",
+      "18",
+      "33",
+      "38",
+      "15",
+      "26"
+    ],
+    "longRunClearsAtBest": 1.9
+  },
+  "machine_3": {
+    "family": "機巧",
+    "stage": 3,
+    "materialIds": [
+      "eq3_sealed_golem_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "eq3_sealed_golem_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "45",
+        "mean": 0.616,
+        "minimum": 0.616
+      }
+    ],
+    "allSeasonNodes": [
+      "45"
+    ],
+    "longRunClearsAtBest": 8.12
+  },
+  "soul_1": {
+    "family": "霊魂",
+    "stage": 1,
+    "materialIds": [
+      "eq3_road_wisp_mat",
+      "skeleton_mat",
+      "bog_zombie_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "eq3_road_wisp_mat",
+      "skeleton_mat",
+      "bog_zombie_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "05",
+        "mean": 3.2725,
+        "minimum": 3.22
+      },
+      {
+        "node": "08",
+        "mean": 0.945,
+        "minimum": 0.945
+      },
+      {
+        "node": "07",
+        "mean": 0.945,
+        "minimum": 0.945
+      }
+    ],
+    "allSeasonNodes": [
+      "05",
+      "08",
+      "07"
+    ],
+    "longRunClearsAtBest": 1.53
+  },
+  "soul_2": {
+    "family": "霊魂",
+    "stage": 2,
+    "materialIds": [
+      "map2_reservoir_mirage_wraith_mat",
+      "map3_drowned_ossia_mat",
+      "map3_moon_wisp_mat",
+      "eq3_drowned_marshal_mat",
+      "map4_cloud_lumiel_mat",
+      "map4_sky_aurion_mat",
+      "map5_lab_frith_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map2_reservoir_mirage_wraith_mat",
+      "map3_drowned_ossia_mat",
+      "map3_moon_wisp_mat",
+      "eq3_drowned_marshal_mat",
+      "map4_cloud_lumiel_mat",
+      "map4_sky_aurion_mat",
+      "map5_lab_frith_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "35",
+        "mean": 2.09,
+        "minimum": 2.09
+      },
+      {
+        "node": "24",
+        "mean": 1.54,
+        "minimum": 1.54
+      },
+      {
+        "node": "31",
+        "mean": 1.21,
+        "minimum": 1.21
+      },
+      {
+        "node": "18",
+        "mean": 0.7,
+        "minimum": 0.7
+      },
+      {
+        "node": "43",
+        "mean": 0.63,
+        "minimum": 0.63
+      }
+    ],
+    "allSeasonNodes": [
+      "35",
+      "24",
+      "31",
+      "18",
+      "43",
+      "34",
+      "25"
+    ],
+    "longRunClearsAtBest": 2.39
+  },
+  "soul_3": {
+    "family": "霊魂",
+    "stage": 3,
+    "materialIds": [
+      "map5_null_lyssa_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map5_null_lyssa_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "45",
+        "mean": 0.616,
+        "minimum": 0.616
+      }
+    ],
+    "allSeasonNodes": [
+      "45"
+    ],
+    "longRunClearsAtBest": 8.12
+  },
+  "wing_bug_1": {
+    "family": "翼虫",
+    "stage": 1,
+    "materialIds": [
+      "cave_bat_mat",
+      "eq3_mantis_mat",
+      "poison_spider_mat",
+      "harpy_mat",
+      "owl_sage_mat",
+      "map3_pearl_klav_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "cave_bat_mat",
+      "eq3_mantis_mat",
+      "poison_spider_mat",
+      "harpy_mat",
+      "owl_sage_mat",
+      "map3_pearl_klav_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "23",
+        "mean": 2.97,
+        "minimum": 2.97
+      },
+      {
+        "node": "21",
+        "mean": 2.1,
+        "minimum": 2.1
+      },
+      {
+        "node": "11",
+        "mean": 1.505,
+        "minimum": 1.505
+      },
+      {
+        "node": "13",
+        "mean": 1.036,
+        "minimum": 1.036
+      },
+      {
+        "node": "16",
+        "mean": 0.95,
+        "minimum": 0.95
+      }
+    ],
+    "allSeasonNodes": [
+      "23",
+      "21",
+      "11",
+      "13",
+      "16",
+      "19",
+      "05",
+      "02",
+      "12"
+    ],
+    "longRunClearsAtBest": 1.68
+  },
+  "wing_bug_2": {
+    "family": "翼虫",
+    "stage": 2,
+    "materialIds": [
+      "map1_nycter_mat",
+      "mine_spider_mat",
+      "map3_drowned_krall_mat",
+      "map4_cloud_nival_mat",
+      "eq3_ash_beetle_mat",
+      "eq3_lab_moth_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map1_nycter_mat",
+      "mine_spider_mat",
+      "map3_drowned_krall_mat",
+      "map4_cloud_nival_mat",
+      "eq3_ash_beetle_mat",
+      "eq3_lab_moth_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "15",
+        "mean": 7.365,
+        "minimum": 7.365
+      },
+      {
+        "node": "43",
+        "mean": 1.155,
+        "minimum": 1.155
+      },
+      {
+        "node": "32",
+        "mean": 1.045,
+        "minimum": 1.045
+      },
+      {
+        "node": "31",
+        "mean": 0.98,
+        "minimum": 0.98
+      },
+      {
+        "node": "28",
+        "mean": 0.77,
+        "minimum": 0.77
+      }
+    ],
+    "allSeasonNodes": [
+      "15",
+      "43",
+      "32",
+      "31",
+      "28",
+      "24",
+      "34"
+    ],
+    "longRunClearsAtBest": 0.68
+  },
+  "wing_bug_3": {
+    "family": "翼虫",
+    "stage": 3,
+    "materialIds": [
+      "eq3_sealed_moth_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "eq3_sealed_moth_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "45",
+        "mean": 0.896,
+        "minimum": 0.896
+      }
+    ],
+    "allSeasonNodes": [
+      "45"
+    ],
+    "longRunClearsAtBest": 5.58
+  },
+  "humanoid_demon_1": {
+    "family": "人魔",
+    "stage": 1,
+    "materialIds": [
+      "goblin_mat",
+      "m01_002_mat",
+      "fort_bandit_mat",
+      "living_tome_mat",
+      "rogue_mage_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "goblin_mat",
+      "m01_002_mat",
+      "fort_bandit_mat",
+      "living_tome_mat",
+      "rogue_mage_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "09",
+        "mean": 2.03,
+        "minimum": 2.03
+      },
+      {
+        "node": "07",
+        "mean": 0.77,
+        "minimum": 0.77
+      },
+      {
+        "node": "17",
+        "mean": 0.735,
+        "minimum": 0.735
+      },
+      {
+        "node": "08",
+        "mean": 0.735,
+        "minimum": 0.735
+      },
+      {
+        "node": "04",
+        "mean": 0.525,
+        "minimum": 0.525
+      }
+    ],
+    "allSeasonNodes": [
+      "09",
+      "07",
+      "17",
+      "08",
+      "04"
+    ],
+    "longRunClearsAtBest": 2.46
+  },
+  "humanoid_demon_2": {
+    "family": "人魔",
+    "stage": 2,
+    "materialIds": [
+      "map3_drowned_serag_mat",
+      "map3_trench_meruk_mat",
+      "map4_ash_mont_mat",
+      "map5_seal_velgra_mat",
+      "map5_seal_malvora_mat",
+      "map5_alloy_bruk_mat",
+      "map5_lab_zemorg_mat",
+      "eq3_auto_ranger_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map3_drowned_serag_mat",
+      "map3_trench_meruk_mat",
+      "map4_ash_mont_mat",
+      "map5_seal_velgra_mat",
+      "map5_seal_malvora_mat",
+      "map5_alloy_bruk_mat",
+      "map5_lab_zemorg_mat",
+      "eq3_auto_ranger_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "27",
+        "mean": 3.41,
+        "minimum": 3.41
+      },
+      {
+        "node": "41",
+        "mean": 2.025,
+        "minimum": 2.025
+      },
+      {
+        "node": "40",
+        "mean": 1.54,
+        "minimum": 1.54
+      },
+      {
+        "node": "39",
+        "mean": 1.505,
+        "minimum": 1.505
+      },
+      {
+        "node": "24",
+        "mean": 0.99,
+        "minimum": 0.99
+      }
+    ],
+    "allSeasonNodes": [
+      "27",
+      "41",
+      "40",
+      "39",
+      "24",
+      "43",
+      "28"
+    ],
+    "longRunClearsAtBest": 1.47
+  },
+  "humanoid_demon_3": {
+    "family": "人魔",
+    "stage": 3,
+    "materialIds": [
+      "map5_null_eyris_mat",
+      "map4_future_berio_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map5_null_eyris_mat",
+      "map4_future_berio_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "45",
+        "mean": 2.42,
+        "minimum": 2.42
+      }
+    ],
+    "allSeasonNodes": [
+      "45"
+    ],
+    "longRunClearsAtBest": 2.07
+  },
+  "life_1": {
+    "family": "生命",
+    "stage": 1,
+    "materialIds": [
+      "slime_mat",
+      "poison_cap_mat",
+      "marsh_frog_mat",
+      "eq3_bloom_mat",
+      "map3_coral_momu_mat",
+      "map3_shore_kail_mat",
+      "map3_pearl_lamella_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "slime_mat",
+      "poison_cap_mat",
+      "marsh_frog_mat",
+      "eq3_bloom_mat",
+      "map3_coral_momu_mat",
+      "map3_shore_kail_mat",
+      "map3_pearl_lamella_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "13",
+        "mean": 4.452,
+        "minimum": 4.452
+      },
+      {
+        "node": "23",
+        "mean": 3.98,
+        "minimum": 3.98
+      },
+      {
+        "node": "19",
+        "mean": 3.52,
+        "minimum": 3.52
+      },
+      {
+        "node": "10",
+        "mean": 2.8975,
+        "minimum": 2.8975
+      },
+      {
+        "node": "14",
+        "mean": 2.28,
+        "minimum": 2.28
+      }
+    ],
+    "allSeasonNodes": [
+      "13",
+      "23",
+      "19",
+      "10",
+      "14",
+      "20",
+      "03",
+      "16",
+      "22",
+      "02",
+      "06",
+      "01",
+      "12"
+    ],
+    "longRunClearsAtBest": 1.12
+  },
+  "life_2": {
+    "family": "生命",
+    "stage": 2,
+    "materialIds": [
+      "map2_reservoir_varnaga_mat",
+      "map3_trench_moray_mat",
+      "map4_spring_lumi_mat",
+      "map5_foundry_riol_mat",
+      "eq3_lab_vine_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "map2_reservoir_varnaga_mat",
+      "map3_trench_moray_mat",
+      "map4_spring_lumi_mat",
+      "map5_foundry_riol_mat",
+      "eq3_lab_vine_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "27",
+        "mean": 4.785,
+        "minimum": 4.785
+      },
+      {
+        "node": "18",
+        "mean": 2.42,
+        "minimum": 2.42
+      },
+      {
+        "node": "38",
+        "mean": 1.71,
+        "minimum": 1.71
+      },
+      {
+        "node": "26",
+        "mean": 1.43,
+        "minimum": 1.43
+      },
+      {
+        "node": "43",
+        "mean": 1.4,
+        "minimum": 1.4
+      }
+    ],
+    "allSeasonNodes": [
+      "27",
+      "18",
+      "38",
+      "26",
+      "43",
+      "34"
+    ],
+    "longRunClearsAtBest": 1.04
+  },
+  "life_3": {
+    "family": "生命",
+    "stage": 3,
+    "materialIds": [
+      "eq3_sealed_tree_mat"
+    ],
+    "yearRoundMaterialIds": [
+      "eq3_sealed_tree_mat"
+    ],
+    "bestNodes": [
+      {
+        "node": "45",
+        "mean": 0.84,
+        "minimum": 0.84
+      }
+    ],
+    "allSeasonNodes": [
+      "45"
+    ],
+    "longRunClearsAtBest": 5.95
+  }
+}
