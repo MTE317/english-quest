@@ -660,7 +660,18 @@ body:has(.battle-screen) { background: #10171e; }
 .battle-list-icon .skill-shop-icon { display: flex; line-height: 0; }
 .battle-list-icon .skill-pixel-icon { display: block; width: 32px; height: 32px; image-rendering: pixelated; }
 
-/* 1〜5体は1列。過去の6体以上の戦闘は折り返して全員表示する。 */
+/* 8体は画面幅に合わせて4列を縮め、2段に並べる。 */
+.battle-screen .battle-enemies[data-count="8"] {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 100px));
+  align-items: stretch;
+}
+.battle-enemies[data-count="8"] .battle-enemy-icon {
+  min-height: 58px;
+  font-size: min(3rem, 11vw);
+}
+
+/* 1〜5体は1列に並べる。 */
 .battle-screen .battle-enemies.single-row {
   flex-wrap: nowrap;
   gap: 4px;
