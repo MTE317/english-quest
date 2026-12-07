@@ -1,3 +1,4 @@
+import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { skillRestRecovery } from './skill-rulebook.js?v=skill-retuning-1';
 // Battle-local state for the first three legendary jobs. All effects are resolved on a real action.
 import { passiveRules, grantMasterEffect } from './job-combat.js?v=playtest-bag-equip-1';
@@ -40,7 +41,11 @@ export function legendaryAttackBonus(data,g,b,i,skill,target,elements,kind){
  if(chainIds.has(id)&&a.swordChainId===id&&a.swordChainStage>0)bonus+=(a.swordChainStage)*([0,.03,.04,.05][rank(data,m,'sword_saint_P01')]??0);
  if(a.demonForm?.remaining){if(!skill)bonus+=.15;else if(id.startsWith('demon_lord_'))bonus+=a.demonForm.bonus;}
  if(!skill&&m.job==='hero'&&rank(data,m,'hero_P01')&&elements?.some(el=>b.enemies[target]?.weak?.includes(el)))bonus+=[0,.05,.08,.10][rank(data,m,'hero_P01')];
- if(!skill&&kind==='mag'&&a.demonForm?.remaining&&m.mp>=12&&rank(data,m,'demon_lord_P04'))bonus+=[0,.05,.08,.10][rank(data,m,'demon_lord_P04')];
+ const highAuthority=battleCombatGeneration(data,b)===DEX_COMBAT
+   ? skill?.job==='demon_lord'&&skill.kind==='attack'&&!skill.isFinal&&skill.effect.base==='mag'
+       &&(data.skills.get(id)?.mp??0)>=12
+   : !skill&&kind==='mag'&&a.demonForm?.remaining&&m.mp>=12;
+ if(highAuthority)bonus+=[0,.05,.08,.10][rank(data,m,'demon_lord_P04')]??0;
  return bonus;
 }
 export function legendaryAccuracy(data,g,b,i,skill){
@@ -54,7 +59,11 @@ export function legendaryIncomingCut(data,g,b,i,element){
  const a=b.allies[i],m=g.party[i];let cut=0;
  if(a.demonForm?.remaining)cut+=.05+([0,.04,.06,.08][rank(data,m,'demon_lord_P03')]??0);
  if(['dark','fire'].includes(element))cut+=[0,.05,.08,.10][rank(data,m,'demon_lord_P05')]??0;
- if(a.swordGuard){cut+=a.swordGuard;a.swordGuardApplied=a.swordGuard;delete a.swordGuard;}
+ if(a.swordGuard){
+  cut+=a.swordGuard;
+  if(battleCombatGeneration(data,b)!==DEX_COMBAT||a.swordGuard>.05)a.swordGuardApplied=a.swordGuard;
+  delete a.swordGuard;
+ }
  if(a.heroGuard){cut+=a.heroGuard;delete a.heroGuard;}
  return cut;
 }
@@ -76,15 +85,19 @@ export function gainCourage(b,i){
 export function legendaryOnHit(data,g,b,i,target,result,skill,actual){
  if(!actual||!result?.landed)return;
  const id=skill?.id??'';
- if(g.party[i].job==='hero'&&!['hero_A04','hero_A08','hero_U01'].includes(id)&&result.em>1&&(!skill||id==='hero_A01'))gainCourage(b,i);
+ const qualifies=battleCombatGeneration(data,b)===DEX_COMBAT
+   ? (!skill&&g.party[i].job==='hero')||['hero_A01','hero_A06'].includes(id)
+   : g.party[i].job==='hero'&&(!skill||id==='hero_A01');
+ if(qualifies&&result.em>1)gainCourage(b,i);
 }
 export function clearLegendary(b,i,finished=false){
  const a=b.allies[i];for(const k of ['heroCourage','heroEarnedClock','heroCover','heroGuard','demonForm','swordChainId','swordChainStage','swordGuard','swordGuardApplied','swordFocus'])delete a[k];
  delete a.masterCover;
  if(finished){delete a.heroEarnedTotal;delete a.demonTransformedOnce;}
 }
-export function finishLegendaryOpportunity(b,i,skill=null,performed=false){
+export function finishLegendaryOpportunity(b,i,skill=null,performed=false,data=null){
  const a=b.allies[i];
+ if(data&&battleCombatGeneration(data,b)===DEX_COMBAT&&a.swordGuard===.05)delete a.swordGuard;
  if(a.demonForm?.remaining&&a.demonForm.grantedClock!==b.actionClock&&--a.demonForm.remaining<=0)delete a.demonForm;
  if(a.swordFocus?.grantedClock!==b.actionClock)delete a.swordFocus;
  if(performed&&chainIds.has(skill?.id)){
@@ -94,10 +107,10 @@ export function finishLegendaryOpportunity(b,i,skill=null,performed=false){
 }
 export function runLegendary(data,g,b,i,s,target,cm,action,ctx){
  const id=s.id,L=s.effect.rules.legendary.level,m=g.party[i],a=b.allies[i],p=suffix=>rank(data,m,`${s.job}_${suffix}`);
- const power=s.effect.m??1;
+ const modern=battleCombatGeneration(data,b)===DEX_COMBAT, power=s.effect.m??1;
  const shield=(t,scale)=>ctx.shield(t,Math.floor((10+.5*m.lv+ctx.stats().res)*scale),id);
  const heal=(t,scale)=>{const low=g.party[t].hp<=maxHp(data,g.party[t])*.3;const got=ctx.heal(t,scale);if(got>0&&id==='hero_A03'&&low)gainCourage(b,i);
-   if(got>0&&low&&id.startsWith('hero_')&&p('P04'))ctx.shield(t,maxHp(data,g.party[t])*[0,.03,.05,.07][p('P04')],`${id}_P04`);return got;};
+   if(got>0&&low&&id.startsWith('hero_')&&(!modern||!s.isFinal)&&p('P04'))ctx.shield(t,maxHp(data,g.party[t])*[0,.03,.05,.07][p('P04')],`${id}_P04`);return got;};
  const hit=(t,amount,element,base='weapon',factor=1,status)=>ctx.attack(t,amount,element,base,status,factor);
  const best=(t,choices)=>choices.reduce((a,c)=>ctx.elementMultiplier(b.enemies[t],c)>ctx.elementMultiplier(b.enemies[t],a)?c:a);
  const all=enemies(b),party=alive(g,b);
@@ -106,8 +119,13 @@ export function runLegendary(data,g,b,i,s,target,cm,action,ctx){
    else if(id==='hero_A03')heal(target,power);
    else if(id==='hero_A05'){const spent=action.spendCourage&&a.heroCourage>0?1:0;a.heroCourage=(a.heroCourage??0)-spent;shield(target,power*(1+spent*.2));}
    else if(id==='hero_A07'){a.heroCourage--;for(const t of party)heal(t,power);}
-   else if(id==='hero_A09'){a.heroCourage-=2;for(const t of party){shield(t,power);b.allies[t].heroGuard=.05;}}
-   else if(id==='hero_U01'){const spent=Math.min(3,a.heroCourage??0);a.heroCourage=0;for(const t of all)hit(t,1.55+.2*spent,best(t,['light','slash']),'weapon');for(const t of party){heal(t,.35);shield(t,.40);}}
+   else if(id==='hero_A09'){a.heroCourage-=2;for(const t of party){shield(t,power);
+     if(modern){
+       delete b.allies[t].heroGuard;
+       grantMasterEffect(b,t,'hero_A09:cut',{values:{cut:.05},remaining:1,source:i,skillId:id});
+     }else b.allies[t].heroGuard=.05;
+   }}
+   else if(id==='hero_U01'){const spent=Math.min(3,a.heroCourage??0);a.heroCourage=0;for(const t of all)hit(t,1.55+.2*spent,modern?undefined:best(t,['light','slash']),'weapon');for(const t of party){heal(t,.35);shield(t,.40);}}
    else {if(id==='hero_A04')a.heroCourage--;if(id==='hero_A08')a.heroCourage-=2;
      const factor=id==='hero_A08'&&m.hp<=maxHp(data,m)*.5?1.1:1;
      hit(target,power,id==='hero_A06'?best(target,['light','thunder']):undefined,id==='hero_A06'?'mag':'weapon',factor);}
@@ -118,14 +136,21 @@ export function runLegendary(data,g,b,i,s,target,cm,action,ctx){
      a.demonForm={remaining:id.endsWith('U01')?3:value([2,3,4],L),bonus:id.endsWith('U01')?.20:.10,grantedClock:b.actionClock};
      if(id==='demon_lord_A07')a.demonTransformedOnce=true;
    }else if(id==='demon_lord_A08'){for(const t of all)hit(t,power,'fire','mag');}
-   else {const result=hit(target,power,id==='demon_lord_A01'?best(target,['dark','fire']):['demon_lord_A04','demon_lord_A06'].includes(id)?'dark':undefined,['demon_lord_A01','demon_lord_A04','demon_lord_A06'].includes(id)?'mag':'weapon',1,
+   else {const before=b.enemies[target]?.hp??0;const result=hit(target,power,id==='demon_lord_A01'?best(target,['dark','fire']):['demon_lord_A04','demon_lord_A06'].includes(id)?'dark':undefined,['demon_lord_A01','demon_lord_A04','demon_lord_A06'].includes(id)?'mag':'weapon',1,
       id==='demon_lord_A06'?['fear',.35]:undefined);
-     if(id==='demon_lord_A05'&&result.damage>0)ctx.healRaw(i,Math.min(Math.floor(result.damage*.1),Math.floor(maxHp(data,m)*.1)));
+     if(id==='demon_lord_A05'){
+       const dealt=modern?Math.max(0,before-(b.enemies[target]?.hp??0)):result.damage;
+       if(dealt>0)ctx.healRaw(i,Math.min(Math.floor(dealt*.1),Math.floor(maxHp(data,m)*.1)));
+     }
      if(id==='demon_lord_A09'&&a.demonForm&&--a.demonForm.remaining<=0)delete a.demonForm;
    }
  }else if(id.startsWith('sword_saint_')){
    const stage=a.swordChainId===id?a.swordChainStage??0:0;
-   if(id==='sword_saint_A04'){ctx.healRaw(i,Math.floor(maxHp(data,m)*value([.08,.10,.12],L)));a.swordGuard=.05;}
+   if(id==='sword_saint_A04'){
+     ctx.healRaw(i,Math.floor(maxHp(data,m)*value([.08,.10,.12],L)));
+     if(modern)grantMasterEffect(b,i,id,{values:{cut:.05},remaining:1,source:i,skillId:id});
+     else a.swordGuard=.05;
+   }
    else if(id==='sword_saint_A06'){const maximum=maxMp(data,m);
      if(s.effect.rules.correct_mp_recovery != null)m.mp+=skillRestRecovery(m,maximum,s,ctx.correct);
      else m.mp=Math.min(maximum,m.mp+value([2,3,4],L));
