@@ -1,3 +1,4 @@
+import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { passiveRules } from './job-combat.js?v=playtest-bag-equip-1';
 import { maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
 
@@ -22,6 +23,8 @@ export function natureBlock(data,game,b,actor,skill){
   if(a.beast&&!['druid_A07','druid_A08','druid_A09','druid_U01'].includes(id))return '獣化中は使えない';
   if(!a.beast&&['druid_A08','druid_A09'].includes(id))return '獣化中のみ使える';
   if(r.requiresContract&&(!c||c.charges<(r.contractChargeCost??1)||r.requiresContract!=='any'&&c.element!==r.requiresContract))return '契約の属性または残回数が足りない';
+  if(r.switchRequiresNext&&c?.remaining<=1)return '切り替え後に使える行動がない';
+  if(r.switchRequiresNext&&c?.charges<=1)return '切り替え後の契約の残回数が足りない';
   if(r.requiresSeed&&!a.seeds?.length||r.requiresSeedGrowth&&!grown(a)||r.chooseSeed&&!natureResources(b,actor,skill).length)return '使える種がない';
   if(r.requiresForecast&&!natureResources(b,actor,skill).length)return '使える予兆がない';
   if(r.forecast&&!skill.isFinal&&(a.forecasts??[]).filter(f=>!f.ultimate).length>=2)return '予兆の通常枠が満杯';
@@ -29,7 +32,9 @@ export function natureBlock(data,game,b,actor,skill){
 }
 export function natureTargetBlock(data,game,b,actor,skill,target,action){
   const r=skill.effect?.rules?.nature;if(!r)return '';
-  const kind=skill.effect.rules.nature_target;
+  const supportRelease=skill.id==='summoner_A09'&&battleCombatGeneration(data,b)===DEX_COMBAT
+    && ['earth','water'].includes(b.allies[actor]?.contract?.element);
+  const kind=supportRelease?'self':skill.effect.rules.nature_target;
   if(kind==='enemy'&&!(b.enemies[target]?.hp>0))return '敵がいない';
   if(kind==='enemies'&&!foes(b).length)return '敵がいない';
   if(kind==='ally'&&(!game.party[target]||game.party[target].hp<=0||b.allies[target].statuses?.petrify))return '対象の味方が行動できない';

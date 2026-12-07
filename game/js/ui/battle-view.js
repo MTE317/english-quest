@@ -506,7 +506,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
   function drawField(actor, { kind, indices = [], select } = {}, action = null) {
     if (encyclopedia.open) encyclopedia.close();
-    const selectedKind = action ? targetKind(data, action, g.party[actor]) : null;
+    const selectedKind = action ? targetKind(data, action, g.party[actor], b) : null;
     const displayOrders = enemyDisplayOrders(b.enemies);
     const fixed = run.route?.find(row=>row.floor===run.floor)?.worldFixedEncounter;
     const midbossId = fixed ? (fixed.label==='中ボス' ? fixed.boss : null)
@@ -709,8 +709,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const skill = action.type === 'skill' ? effectiveSkill(data, member, data.skills.get(action.skillId)) : null;
     const magicPrimary=skill && !skill.isFinal && skill.kind==='attack' && skill.effect.base==='mag'
       && Object.values(b.allies[b.turn.i].masterEffects??{}).some(effect=>effect.nextMagicEcho)
-      && targetKind(data,action,member)==='enemies' && !skill.effect.select_targets;
-    const kind = magicPrimary?'enemy':targetKind(data, action, member);
+      && targetKind(data,action,member,b)==='enemies' && !skill.effect.select_targets;
+    const kind = magicPrimary?'enemy':targetKind(data, action, member, b);
     const rule=skill?.effect.rules??{};
     if(rule.civic_transfer && action.sourceTarget==null){
       const indices=g.party.flatMap((m,index)=>m.hp>0&&!b.allies[index].statuses.petrify?[index]:[]);
