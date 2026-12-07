@@ -147,7 +147,7 @@ export function measure(F,M,N,options={}){
   let won=!living(E).length&&living(A).length>0;let turns=Math.min(30,round-1);return {won,questions,turns,enemyDamage,playerDamage,heals,skipTurns,maxHitShare,chargeCount,chargeInterrupt,chargeReleased,poisonPursuits,allyDeaths,enemyCount:ids.length,ids,remainingHP:sum(A.map(a=>a.hp))/sum(A.map(a=>a.maxHp)),remainingMP:sum(A.map(a=>a.mp))/sum(A.map(a=>a.maxMp)),dead:A.filter(a=>!active(a)).length};
  }
  function rewards(ids,n,variant,fixedBoss,adjust){let old=variant==='old',source=oldNodes[n.key].source,rate=F.drops[source].materialRate,out={exp:0,ap:0,materials:0,gear:0,weightedGold:0};
-  for(let id of ids){let p=M[id],m=F.monsters[id],boss=fixedBoss===id;out.exp+=m?.baseExp??Math.round(6+3.2*p.level)*(boss?5:1);out.ap+=m?.baseAp??(boss?4:2);let r=Object.values(p.material.existingRewardProfiles??{}).filter(r=>r.role==='normal').at(-1)?.rare;let bonus=r?.type==='common'?r.chance*(r.min+r.max)/2:0;if(p.material.commonId)out.materials+=boss?1.5:rate+bonus;out.gear+=boss?13/6:5/6;out.weightedGold+=boss?F.drops[source].bossGoldMul:1;}
+  for(let id of ids){let p=M[id],m=F.monsters[id],boss=fixedBoss===id;out.exp+=(!old?adjust?.rewards?.[id]?.exp:null)??m?.baseExp??Math.round(6+3.2*p.level)*(boss?5:1);out.ap+=(!old?adjust?.rewards?.[id]?.ap:null)??m?.baseAp??(boss?4:2);let r=Object.values(p.material.existingRewardProfiles??{}).filter(r=>r.role==='normal').at(-1)?.rare;let bonus=r?.type==='common'?r.chance*(r.min+r.max)/2:0;if(p.material.commonId)out.materials+=boss?1.5:rate+bonus;out.gear+=boss?13/6:5/6;out.weightedGold+=boss?F.drops[source].bossGoldMul:1;}
   return out;
  }
  function rest(A,bg){for(let a of A){a.buff={};a.guard=false;a.cover=null;for(let id of Object.keys(a.st))if(id!=='curse'&&id!=='petrify')delete a.st[id];}let dead=A.filter(x=>x.hp<=0);for(let a of dead){if(!spend(bg,bg.rev))break;a.hp=Math.round(a.maxHp*.3);a.st={};}for(let a of A.filter(active).sort((a,b)=>ratio(a)-ratio(b))){if(a.st.curse&&bg.counts.panacea>0){spend(bg,'panacea');cure(a,'panacea')}if(ratio(a)<.48&&!a.st.curse&&spend(bg,bg.pot))heal(a,+F.items[bg.pot].value);if(a.mp/a.maxMp<.2&&spend(bg,bg.mp))a.mp=Math.min(a.maxMp,a.mp+(+F.items[bg.mp].value));}}
@@ -180,12 +180,13 @@ export function measure(F,M,N,options={}){
  if(mode==='bounty'){
   for(let n of nodes)for(let b of n.bounties??[]){let out={node:n.key,bounty:b.id,name:M[b.id].name,star:n.rank};for(let spec of variants.filter(v=>['new0','prepared'].includes(v.key))){let rs=[];for(let k=0;k<(options.bountySamples??16);k++){let seed=(seedBase+Number(n.key)*7727+k*7919)>>>0,r=rng(seed^0x72812),season=seasons[k%4],floor=+pick(b.floors,r),ct=+pick(Object.keys(b.escortCounts),r,c=>b.escortCounts[c]),eligible=options.bountyCandidates?.filter(c=>c.node===n.key&&c.bountyId===b.id&&c.floor===floor&&c.season===season&&c.escortCount===ct)??[],set=pick(eligible[0]?.candidates??[],r,c=>c.weight),ids=[b.id,...(set?.escorts??[])];if(ids.length!==ct+1)throw Error('missing bounty escort '+b.id);let A=kit(n,'default',spec.enh,spec.prepared),bg=bag(n,spec.enh,spec.prepared);rs.push(battle(A,ids,n,'new',null,bg,.8,seed,adj));}out[spec.key]={n:rs.length,win:rnd(mean(rs.map(x=>+x.won))),questions:rnd(mean(rs.filter(x=>x.won).map(x=>x.questions)),1),hp:rnd(mean(rs.map(x=>x.remainingHP))),deaths:rnd(mean(rs.map(x=>x.allyDeaths))),p95Hit:rnd(quantile(rs.map(x=>x.maxHitShare),.95))};}bossDetail.push(out);}
  }
- if(mode==='tune3'){
+ if(mode==='tune3'||mode==='tune4'){
   // Design-time attack budget, based on a transparent fixed kit. No adaptive damage or in-game scaling.
   const prep=variants.find(v=>v.key==='prepared'),bare=variants.find(v=>v.key==='new0');
   const candidates=[];
   for(let style of ['single','mixed','wide'])for(let hit of [.40,.50,.60,.70,.80])candidates.push({style,hit,h:1});
   for(let style of ['mixed','wide'])for(let hit of [.50,.65,.80])candidates.push({style,hit,h:1.2});
+  if(mode==='tune4'){candidates.length=0;for(let style of ['signature','mixed','wide','wave'])for(let hit of [.85,.98,1.12,1.25])candidates.push({style,hit,h:1});for(let style of ['mixed','wide','wave'])for(let hit of [.90,1.10,1.25])candidates.push({style,hit,h:1.25});}
   for(let n of nodes)for(let e of Object.entries(n.fixedBattles??{})){
    let id=e[1].boss,p=M[id],g=p.grade;if(n.rank===1)continue;
    let grid=[],best=null;let ref=kit(n,'default',0,false,bossLevelFor(n,e)-levelFor(n)),refPrep=kit(n,'default',5,true,bossLevelFor(n,e)-levelFor(n));let primary=p.role,ss=[p.basic,...p.skills],area=ss.find(s=>s.id!==p.basic.id&&s.kind==='attack'&&(s.targets==='all'||s.targets>1)),charge=ss.find(s=>s.kind==='charge');
@@ -194,7 +195,7 @@ export function measure(F,M,N,options={}){
    for(let c of candidates){
     let skillPatch={},stat={};
     // Normalize one unit of attack power to roughly 65% of reference HP (before target mitigation).
-    for(let [key,df] of [['str',defRef],['mag',resRef]])stat[key]=Math.min(6,Math.max(.75,(hpRef*.65*(100+df)/100/1.62)/p.stats[key]));
+    for(let [key,df] of [['str',defRef],['mag',resRef]])stat[key]=Math.min(6,Math.max(.75,(hpRef*(mode==='tune4'?.90:.65)*(100+df)/100/1.62)/p.stats[key]));
     let powers={physical:p.stats.str*stat.str*1.62*100/(100+defRef)/hpRef,magic:p.stats.mag*stat.mag*1.62*100/(100+resRef)/hpRef};
     const powerFor=(a,f)=>Math.round(clamp(f/powers[a.type??'physical'],.18,1.65)*1000)/1000;
     let sks=ss.filter(x=>x.kind==='attack'||x.kind==='charge');
@@ -203,11 +204,11 @@ export function measure(F,M,N,options={}){
         let frac=a.targets==='all'?Math.min(.95,c.hit+.26):Math.min(1.35,c.hit+.55);
         skillPatch[a.id]={power:powerFor(a,frac),weight:Math.max(24,Math.min(a.weight,42)),cooldown:Math.max(2,a.cooldown??3)};
       }else if(a.id===p.basic.id){
-        let t=c.style==='single'?2:c.style==='mixed'?3:(primary==='heavy'||primary==='guard'?3: 'all');
-        let frac=t==='all'?c.hit*.68:t===2?Math.min(.78,c.hit+.08):c.hit;
+        let t=c.style==='signature'?(a.targets==='all'?'all':Math.max(1,a.targets??1)):c.style==='single'?2:c.style==='mixed'?3:c.style==='wave'?'all':(primary==='heavy'||primary==='guard'?3:'all');
+        let frac=t==='all'?Math.min(.91,c.hit*.68):t===1?Math.min(1.05,c.hit+.08):t===2?Math.min(.97,c.hit+.08):Math.min(1.05,c.hit);
         skillPatch[a.id]={targets:t,power:powerFor(a,frac),weight:65,mp:0,cooldown:0};
       }else if(a===area){
-        let t=c.style==='single'?3:'all',frac=t==='all'?c.hit*.72:Math.min(.78,c.hit+.05);
+        let t=c.style==='single'?3:'all',frac=t==='all'?Math.min(.95,c.hit*.72):Math.min(1.05,c.hit+.05);
         skillPatch[a.id]={targets:t,power:powerFor(a,frac),weight:60,mp:Math.min(a.mp??3,4),cooldown:1};
       }else{
         let t=a.targets==='all'?'all':a.targets>1?a.targets:1,frac=t==='all'?c.hit*.68:t>1?c.hit:Math.min(.9,c.hit+.12);
@@ -218,10 +219,21 @@ export function measure(F,M,N,options={}){
     let delta={hp:c.h,str:stat.str,mag:stat.mag,skillPatch};
     let tune={...adj,enemies:{...adj.enemies,[id]:delta}},a=bossProbe(n,e,bare,'default',.8,options.tuneSamples??12,tune),b=bossProbe(n,e,prep,'default',.8,options.tuneSamples??12,tune);
     let target=g==='midboss'?.35:g==='optionalBoss'?.10:.20,targetP=g==='optionalBoss'?.70:.85;
-    let score=7*Math.max(0,targetP-b.win)+3.5*Math.max(0,a.win-target)+.014*Math.max(0,b.questions-55)+.007*Math.max(0,18-b.questions)+1.2*Math.max(0,b.p95Hit-1.05)+.035*Math.abs(Math.log(c.h))+(c.style==='wide'?.09:c.style==='mixed'?.04:0);
+    let score=7*Math.max(0,targetP-b.win)+3.5*Math.max(0,a.win-target)+.014*Math.max(0,b.questions-55)+.007*Math.max(0,18-b.questions)+1.2*Math.max(0,b.p95Hit-1.05)+.035*Math.abs(Math.log(c.h))+(c.style==='wave'?.18:c.style==='wide'?.09:c.style==='mixed'?.04:0);
     let row={...c,delta,unprepared:a,prepared:b,score:rnd(score,4)};grid.push(row);if(!best||score<best.score)best={...row,score};
    }
    bossDetail.push({node:n.key,star:n.rank,boss:id,grade:g,reference:{hp:hpRef,def:defRef,res:resRef,baseLevel:bossLevelFor(n,e),preparedHp:quantile(refPrep.map(x=>x.maxHp),.5)},selected:best,grid});
+  }
+ }
+ if(mode==='select'){
+  const bare=variants.find(x=>x.key==='new0'),prep=variants.find(x=>x.key==='prepared');
+  for(let n of nodes)for(let e of Object.entries(n.fixedBattles??{})){let id=e[1].boss,p=M[id],g=p.grade;if(n.rank===1)continue;
+   const shortlist=options.shortlist?.[id]??[{label:'unchanged',delta:{}}];let grid=[],best=null;
+   for(let c of shortlist){let tune={...adj,enemies:{...adj.enemies,[id]:c.delta}},a=bossProbe(n,e,bare,'default',.8,options.tuneSamples??20,tune),b=bossProbe(n,e,prep,'default',.8,options.tuneSamples??20,tune);
+    let target=g==='midboss'?.35:g==='optionalBoss'?.10:.20,targetP=g==='optionalBoss'?.70:.85;
+    let score=9*Math.max(0,targetP-b.win)+3.5*Math.max(0,a.win-target)+.018*Math.max(0,b.questions-60)+.010*Math.max(0,18-b.questions)+2.0*Math.max(0,b.p95Hit-1.10)+(c.label==='unchanged'?0:.025);
+    let row={...c,unprepared:a,prepared:b,score:rnd(score,4)};grid.push(row);if(!best||score<best.score)best={...row,score};
+   }bossDetail.push({node:n.key,star:n.rank,boss:id,grade:g,selected:best,grid});
   }
  }
  if(mode==='tune2'){
