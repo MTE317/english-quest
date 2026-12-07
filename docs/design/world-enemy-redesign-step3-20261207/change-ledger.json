@@ -1,0 +1,717 @@
+{
+  "sourceCommit": "f3428b1667d714b1092a9dafdfdd3012d8565e28",
+  "dungeonChanges": {
+    "13": {
+      "oldName": "群生の野原",
+      "proposedName": "羽音の野原",
+      "art": "new-background",
+      "note": "虫・植物を主役、獣を副次枠へ"
+    },
+    "24": {
+      "note": "アンデッド・幽霊を主役に、水棲は副次枠に"
+    },
+    "43": {
+      "note": "変異植物・虫を追加候補に"
+    },
+    "45": {
+      "note": "封印された異種族5体を候補に。戦数・固定ボス位置は維持"
+    }
+  },
+  "newMonsters": [
+    {
+      "id": "eq3_mantis",
+      "name": "カマバネ",
+      "location": "13",
+      "art": "刃のような前脚の緑のカマキリ",
+      "material": "eq3_mantis_mat",
+      "essence": "wing_bug_1"
+    },
+    {
+      "id": "eq3_stingbee",
+      "name": "ハリベル",
+      "location": "13",
+      "art": "金黒の蜂、細い針",
+      "material": "eq3_stingbee_mat",
+      "essence": "thunder_1"
+    },
+    {
+      "id": "eq3_bloom",
+      "name": "ヒナバナ",
+      "location": "13",
+      "art": "小型の花の群生",
+      "material": "eq3_bloom_mat",
+      "essence": "life_1"
+    },
+    {
+      "id": "eq3_lantern_fairy",
+      "name": "ルーチェ",
+      "location": "03",
+      "art": "小さな光を抱く花妖精",
+      "material": "eq3_lantern_fairy_mat",
+      "essence": "spirit_1"
+    },
+    {
+      "id": "eq3_road_wisp",
+      "name": "ヨルビ",
+      "location": "08",
+      "art": "青紫の鬼火",
+      "material": "eq3_road_wisp_mat",
+      "essence": "soul_1"
+    },
+    {
+      "id": "eq3_ember_imp",
+      "name": "コルツ",
+      "location": "08",
+      "art": "小さな角と火を持つ小悪魔",
+      "material": "eq3_ember_imp_mat",
+      "essence": "fire_1"
+    },
+    {
+      "id": "eq3_lamp_bug",
+      "name": "アカホタル",
+      "location": "02",
+      "art": "赤い発光虫",
+      "material": "eq3_lamp_bug_mat",
+      "essence": "fire_1"
+    },
+    {
+      "id": "eq3_shadow_scout",
+      "name": "ノクスル",
+      "location": "04",
+      "art": "黒い頭巾の斥候",
+      "material": "eq3_shadow_scout_mat",
+      "essence": "dark_1"
+    },
+    {
+      "id": "eq3_sun_bloom",
+      "name": "ソレイユ",
+      "location": "06",
+      "art": "光を放つ花の生物",
+      "material": "eq3_sun_bloom_mat",
+      "essence": "light_1"
+    },
+    {
+      "id": "eq3_spark_golem",
+      "name": "スパル",
+      "location": "09",
+      "art": "小さな帯電鉱石ゴーレム",
+      "material": "eq3_spark_golem_mat",
+      "essence": "thunder_1"
+    },
+    {
+      "id": "eq3_stone_young",
+      "name": "バルド",
+      "location": "07",
+      "art": "石棒を持つ小柄な巨人",
+      "material": "eq3_stone_young_mat",
+      "essence": "machine_1"
+    },
+    {
+      "id": "eq3_crystal_fae",
+      "name": "イリシア",
+      "location": "17",
+      "art": "青い結晶の妖精",
+      "material": "eq3_crystal_fae_mat",
+      "essence": "spirit_1"
+    },
+    {
+      "id": "eq3_reservoir_jelly",
+      "name": "ミズクラ",
+      "location": "18",
+      "art": "水槽に棲む半透明の粘体",
+      "material": "eq3_reservoir_jelly_mat",
+      "essence": "water_2"
+    },
+    {
+      "id": "eq3_drowned_marshal",
+      "name": "沈衛のラグナ",
+      "location": "24",
+      "art": "朽ちた海兵の骸骨と盾",
+      "material": "eq3_drowned_marshal_mat",
+      "essence": "soul_2"
+    },
+    {
+      "id": "eq3_tide_ghost",
+      "name": "ナミレイ",
+      "location": "22",
+      "art": "青白い海辺の幽霊",
+      "material": "eq3_tide_ghost_mat",
+      "essence": "ice_1"
+    },
+    {
+      "id": "eq3_moon_guard",
+      "name": "セラフィ",
+      "location": "25",
+      "art": "三日月の角を持つ神獣",
+      "material": "eq3_moon_guard_mat",
+      "essence": "light_2"
+    },
+    {
+      "id": "eq3_ash_beetle",
+      "name": "カンバル",
+      "location": "28",
+      "art": "火山灰の赤褐色の甲虫",
+      "material": "eq3_ash_beetle_mat",
+      "essence": "wing_bug_2"
+    },
+    {
+      "id": "eq3_flame_demon",
+      "name": "フラム",
+      "location": "30",
+      "art": "炎の角を持つ悪魔",
+      "material": "eq3_flame_demon_mat",
+      "essence": "fire_2"
+    },
+    {
+      "id": "eq3_frost_bird",
+      "name": "シロハネ",
+      "location": "31",
+      "art": "氷をまとう白い猛禽",
+      "material": "eq3_frost_bird_mat",
+      "essence": "ice_2"
+    },
+    {
+      "id": "eq3_coolant_slime",
+      "name": "クリュム",
+      "location": "32",
+      "art": "冷却水の粘体、蒼白",
+      "material": "eq3_coolant_slime_mat",
+      "essence": "water_2"
+    },
+    {
+      "id": "eq3_star_fairy",
+      "name": "ステリア",
+      "location": "34",
+      "art": "星形の翼を持つ妖精",
+      "material": "eq3_star_fairy_mat",
+      "essence": "spirit_2"
+    },
+    {
+      "id": "eq3_frost_dragon",
+      "name": "白霜竜フリュー",
+      "location": "36",
+      "art": "白銀の鱗と氷角の竜",
+      "material": "eq3_frost_dragon_mat",
+      "essence": "ice_2"
+    },
+    {
+      "id": "eq3_fan_giant",
+      "name": "送風巨兵ダン",
+      "location": "37",
+      "art": "巨大な送風翼と重い腕",
+      "material": "eq3_fan_giant_mat",
+      "essence": "wind_2"
+    },
+    {
+      "id": "eq3_auto_ranger",
+      "name": "機構猟兵レクト",
+      "location": "39",
+      "art": "古代機械装備の人型兵",
+      "material": "eq3_auto_ranger_mat",
+      "essence": "humanoid_demon_2"
+    },
+    {
+      "id": "eq3_seal_ghost",
+      "name": "封灯のエルム",
+      "location": "40",
+      "art": "封印灯を持つ幽霊",
+      "material": "eq3_seal_ghost_mat",
+      "essence": "light_2"
+    },
+    {
+      "id": "eq3_tower_falcon",
+      "name": "塔翔のフェル",
+      "location": "42",
+      "art": "塔に棲む風の猛禽",
+      "material": "eq3_tower_falcon_mat",
+      "essence": "wind_2"
+    },
+    {
+      "id": "eq3_lab_vine",
+      "name": "侵蝕蔓ヴェルド",
+      "location": "43",
+      "art": "発光する変異蔓",
+      "material": "eq3_lab_vine_mat",
+      "essence": "life_2"
+    },
+    {
+      "id": "eq3_lab_moth",
+      "name": "実験翅モルファ",
+      "location": "43",
+      "art": "紫色の変異蛾",
+      "material": "eq3_lab_moth_mat",
+      "essence": "wing_bug_2"
+    },
+    {
+      "id": "eq3_core_spirit",
+      "name": "機核霊アニマ",
+      "location": "44",
+      "art": "古代回路に宿る光の霊",
+      "material": "eq3_core_spirit_mat",
+      "essence": "spirit_2"
+    },
+    {
+      "id": "eq3_sealed_dragon",
+      "name": "封竜ヴァルザ",
+      "location": "45",
+      "art": "鎖と封印紋のある古竜",
+      "material": "eq3_sealed_dragon_mat",
+      "essence": "beast_dragon_3"
+    },
+    {
+      "id": "eq3_sealed_golem",
+      "name": "禁衛ゴルヴァ",
+      "location": "45",
+      "art": "封印石の巨兵",
+      "material": "eq3_sealed_golem_mat",
+      "essence": "machine_3"
+    },
+    {
+      "id": "eq3_sealed_spirit",
+      "name": "封霊ルクシア",
+      "location": "45",
+      "art": "封印環に拘束された大精霊",
+      "material": "eq3_sealed_spirit_mat",
+      "essence": "spirit_3"
+    },
+    {
+      "id": "eq3_sealed_moth",
+      "name": "禁翅ヴェルム",
+      "location": "45",
+      "art": "古代の魔翅虫",
+      "material": "eq3_sealed_moth_mat",
+      "essence": "wing_bug_3"
+    },
+    {
+      "id": "eq3_sealed_tree",
+      "name": "封樹アルラ",
+      "location": "45",
+      "art": "封印鎖に覆われた魔樹",
+      "material": "eq3_sealed_tree_mat",
+      "essence": "life_3"
+    }
+  ],
+  "renamed": [
+    {
+      "id": "map1_castle_lord",
+      "before": "荊冠王（仮）",
+      "after": "荊冠王",
+      "art": {
+        "action": "name-only-review",
+        "note": "仮表記を外す。既存画像維持。"
+      }
+    }
+  ],
+  "essenceConversionCandidates": {
+    "wind_spirit_mat": "spirit_1",
+    "map5_alloy_jargo_mat": "ice_2",
+    "map4_melt_kryot_mat": "water_2",
+    "map5_core_zenith_mat": "spirit_2",
+    "m03_001_mat": "fire_1",
+    "map5_trans_mill_mat": "wind_2",
+    "map4_obsid_sord_mat": "light_2"
+  },
+  "sharedMonsters": [
+    {
+      "id": "slime",
+      "locations": [
+        "01",
+        "02",
+        "03"
+      ]
+    },
+    {
+      "id": "nut_squirrel",
+      "locations": [
+        "13",
+        "01",
+        "03",
+        "06"
+      ]
+    },
+    {
+      "id": "map1_carabus",
+      "locations": [
+        "13",
+        "01",
+        "02"
+      ]
+    },
+    {
+      "id": "map1_lepus",
+      "locations": [
+        "13",
+        "01",
+        "06"
+      ]
+    },
+    {
+      "id": "map1_bounty_almiraj",
+      "locations": [
+        "01",
+        "03"
+      ]
+    },
+    {
+      "id": "cave_rat",
+      "locations": [
+        "13",
+        "02",
+        "04",
+        "08"
+      ]
+    },
+    {
+      "id": "m01_001",
+      "locations": [
+        "02",
+        "03"
+      ]
+    },
+    {
+      "id": "poison_cap",
+      "locations": [
+        "03",
+        "06"
+      ]
+    },
+    {
+      "id": "prank_pixie",
+      "locations": [
+        "03",
+        "06"
+      ]
+    },
+    {
+      "id": "glowmoss_sprite",
+      "locations": [
+        "03",
+        "06"
+      ]
+    },
+    {
+      "id": "mushroom_soldier",
+      "locations": [
+        "03",
+        "06"
+      ]
+    },
+    {
+      "id": "wolf_pup",
+      "locations": [
+        "13",
+        "04"
+      ]
+    },
+    {
+      "id": "map1_aper",
+      "locations": [
+        "13",
+        "04"
+      ]
+    },
+    {
+      "id": "map1_kobold",
+      "locations": [
+        "04",
+        "08"
+      ]
+    },
+    {
+      "id": "goblin",
+      "locations": [
+        "04",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "id": "m01_002",
+      "locations": [
+        "04",
+        "08",
+        "09"
+      ]
+    },
+    {
+      "id": "map1_bounty_oberon",
+      "locations": [
+        "13",
+        "06"
+      ]
+    },
+    {
+      "id": "iron_worm",
+      "locations": [
+        "15",
+        "28",
+        "29"
+      ]
+    },
+    {
+      "id": "map1_castle_weaver",
+      "locations": [
+        "15",
+        "32"
+      ]
+    },
+    {
+      "id": "cursed_idol",
+      "locations": [
+        "15",
+        "29"
+      ]
+    },
+    {
+      "id": "map1_castle_knight",
+      "locations": [
+        "15",
+        "40"
+      ]
+    },
+    {
+      "id": "mud_slime",
+      "locations": [
+        "10",
+        "16"
+      ]
+    },
+    {
+      "id": "wisp_dragonfly",
+      "locations": [
+        "10",
+        "16"
+      ]
+    },
+    {
+      "id": "stone_statue",
+      "locations": [
+        "10",
+        "17",
+        "09",
+        "07"
+      ]
+    },
+    {
+      "id": "paper_golem",
+      "locations": [
+        "10",
+        "17",
+        "07"
+      ]
+    },
+    {
+      "id": "skeleton",
+      "locations": [
+        "05",
+        "07"
+      ]
+    },
+    {
+      "id": "poison_spider",
+      "locations": [
+        "16",
+        "05"
+      ]
+    },
+    {
+      "id": "map2_bounty_gald",
+      "locations": [
+        "17",
+        "09"
+      ]
+    },
+    {
+      "id": "wind_spirit",
+      "locations": [
+        "11",
+        "12",
+        "17",
+        "21",
+        "22"
+      ]
+    },
+    {
+      "id": "map2_reservoir_varnaga",
+      "locations": [
+        "18",
+        "26"
+      ]
+    },
+    {
+      "id": "canyon_wolf",
+      "locations": [
+        "11",
+        "12"
+      ]
+    },
+    {
+      "id": "harpy",
+      "locations": [
+        "11",
+        "19",
+        "21"
+      ]
+    },
+    {
+      "id": "owl_sage",
+      "locations": [
+        "11",
+        "12",
+        "21"
+      ]
+    },
+    {
+      "id": "map3_coral_momu",
+      "locations": [
+        "19",
+        "20"
+      ]
+    },
+    {
+      "id": "map3_shore_kail",
+      "locations": [
+        "19",
+        "20",
+        "22",
+        "23"
+      ]
+    },
+    {
+      "id": "map3_bounty_barl",
+      "locations": [
+        "19",
+        "23"
+      ]
+    },
+    {
+      "id": "map3_coral_cerula",
+      "locations": [
+        "20",
+        "24"
+      ]
+    },
+    {
+      "id": "map3_bounty_caelum",
+      "locations": [
+        "21",
+        "22"
+      ]
+    },
+    {
+      "id": "map3_bounty_delgis",
+      "locations": [
+        "24",
+        "25"
+      ]
+    },
+    {
+      "id": "map4_ash_ignis",
+      "locations": [
+        "28",
+        "30"
+      ]
+    },
+    {
+      "id": "map4_bounty_ashkarn",
+      "locations": [
+        "28",
+        "30"
+      ]
+    },
+    {
+      "id": "map4_obsid_quarn",
+      "locations": [
+        "29",
+        "37"
+      ]
+    },
+    {
+      "id": "map4_bounty_obsidurn",
+      "locations": [
+        "29",
+        "32"
+      ]
+    },
+    {
+      "id": "map4_cloud_lumiel",
+      "locations": [
+        "31",
+        "34"
+      ]
+    },
+    {
+      "id": "map4_bounty_stellar",
+      "locations": [
+        "31",
+        "34"
+      ]
+    },
+    {
+      "id": "map4_melt_volk",
+      "locations": [
+        "32",
+        "41"
+      ]
+    },
+    {
+      "id": "map4_melt_shara",
+      "locations": [
+        "32",
+        "38"
+      ]
+    },
+    {
+      "id": "map3_trench_reference_mola",
+      "locations": [
+        "34",
+        "35"
+      ]
+    },
+    {
+      "id": "map5_trans_voltis",
+      "locations": [
+        "37",
+        "39",
+        "42"
+      ]
+    },
+    {
+      "id": "map5_bounty_gearwulf",
+      "locations": [
+        "37",
+        "41"
+      ]
+    },
+    {
+      "id": "map5_bounty_voldrant",
+      "locations": [
+        "39",
+        "42"
+      ]
+    },
+    {
+      "id": "map5_seal_shivra",
+      "locations": [
+        "40",
+        "43"
+      ]
+    },
+    {
+      "id": "map5_bounty_asmod",
+      "locations": [
+        "40",
+        "43"
+      ]
+    },
+    {
+      "id": "map5_alloy_jargo",
+      "locations": [
+        "41",
+        "44"
+      ]
+    }
+  ],
+  "removed": [],
+  "preserveExistingMaterialAndRewardIds": true
+}

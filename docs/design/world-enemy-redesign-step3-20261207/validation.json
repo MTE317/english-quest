@@ -1,0 +1,93 @@
+{
+  "sourceCommit": "f3428b1667d714b1092a9dafdfdd3012d8565e28",
+  "existing": 202,
+  "newCandidates": 34,
+  "total": 236,
+  "actions": 651,
+  "gradeCounts": {
+    "normal": 168,
+    "seasonal": 10,
+    "bounty": 19,
+    "midboss": 11,
+    "strong": 11,
+    "optionalBoss": 3,
+    "regionalBoss": 14
+  },
+  "roleCounts": {
+    "standard": 5,
+    "swarm": 11,
+    "guard": 24,
+    "control": 21,
+    "mage": 30,
+    "heavy": 25,
+    "sniper": 13,
+    "heal": 14,
+    "combo": 11,
+    "special": 25,
+    "ailment": 19,
+    "assault": 15,
+    "area": 10,
+    "support": 13
+  },
+  "typeCounts": {
+    "amorphous": 8,
+    "beast": 19,
+    "insect": 20,
+    "bird": 13,
+    "humanoid": 14,
+    "plant": 9,
+    "fairy": 9,
+    "spirit": 19,
+    "aquatic": 20,
+    "machine": 17,
+    "ghost": 15,
+    "golem": 18,
+    "demon": 13,
+    "undead": 14,
+    "giant": 10,
+    "aberration": 13,
+    "dragon": 18,
+    "divine_beast": 9
+  },
+  "attrCounts": {
+    "blunt": 121,
+    "slash": 94,
+    "pierce": 86,
+    "wind": 36,
+    "ice": 27,
+    "water": 16,
+    "earth": 13,
+    "light": 38,
+    "fire": 40,
+    "dark": 63,
+    "thunder": 30,
+    "none": 13
+  },
+  "mapCounts": {
+    "1": 58,
+    "2": 43,
+    "3": 41,
+    "4": 44,
+    "5": 50
+  },
+  "sourceCount": {
+    "reuse-map1-v2": 49,
+    "individual-proposal": 187
+  },
+  "thirdStageDemand": [
+    "beast_dragon_3",
+    "dark_3",
+    "humanoid_demon_3",
+    "life_3",
+    "light_3",
+    "machine_3",
+    "soul_3",
+    "spirit_3",
+    "wing_bug_3"
+  ],
+  "thirdStageMissing": [],
+  "firstSecondStageBelow2YearRound": [],
+  "staticErrors": [],
+  "warnings": [],
+  "notes": "出現候補と素材ID数のみ。戦闘、期待供給、実装は未検証。"
+}
