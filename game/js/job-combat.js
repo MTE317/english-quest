@@ -462,6 +462,7 @@ export function advancedSkillBlock(data, game, b, actor, skill) {
   if (rules.release_field && activeField(game,b)?.source!==actor)return '自分の属性の場が必要';
   if ((rules.familiar_mode||rules.familiar_shield||rules.release_familiar) && !(ally.familiar?.uses>0&&ally.familiar?.remaining>0))
     return '使い魔の残回数が必要';
+  if (rules.familiar_switch_requires_next && ally.familiar?.remaining === 1) return '切り替え後に使える行動がない';
   if (rules.release_curse && !b.enemies.some((enemy,index)=>enemy.hp>0&&ownCurseMark(b,actor,index)))
     return '自分の呪印が必要';
   if (rules.ammo && (ally.loaded??0)<rules.ammo) return '装填数が足りない';

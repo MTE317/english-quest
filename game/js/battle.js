@@ -17,7 +17,7 @@ import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill,
 //
 // 式・効果の上限は data/balance.json から読む。BATTLE_FORMULAS は旧データ向けの既定値。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { trioItems, trioBlock, trioTargetBlock, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=playtest-bag-equip-1';
+import { trioItems, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=playtest-bag-equip-1';
 import { natureResources, natureBlock, natureTargetBlock, natureMpSave, natureEvasion, natureIncomingCut,
   natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=playtest-bag-equip-1';
 import { legendaryTarget, legendaryBlock, legendaryTargetBlock, legendaryMpSave, legendaryAttackBonus, legendaryAccuracy,
@@ -797,6 +797,29 @@ function berserkerNoEffectBlock(data, b, actor, skill) {
   return '';
 }
 
+// 準備だけの技は、戦闘中に使える対象技能が装着されていることを確認する。
+function preparationTargetBlock(data, game, b, i, skill) {
+  if (battleCombatGeneration(data,b) !== DEX_COMBAT) return '';
+  const hpPreparation = skill.id === 'dark_knight_A06';
+  if (!hpPreparation && skill.id !== 'dragoon_A06') return '';
+  const member = game.party[i];
+  const supported = knownSkills(data,member).some(candidate => !skillEquipmentBlock(data,member,candidate)
+    && (hpPreparation ? candidate.effect.rules?.hp_cost > 0 : candidate.kind === 'jump' && candidate.effect.rules?.jump));
+  return supported ? '' : hpPreparation ? 'HPを消費する技能を装着してください' : '跳躍技能を装着してください';
+}
+
+const preciseAdvancedActions = new Set(['ninja_A02','ninja_A08','ninja_A09','witch_A05','witch_A07','witch_A09']);
+function temple3PendingBlock(data, game, b, i, skill, action) {
+  if (battleCombatGeneration(data,b) !== DEX_COMBAT) return '';
+  if (skill.job === 'dark_knight' && skill.effect.rules?.hp_cost && game.party[i].hp <= hpPayment(data,game,b,i,skill))
+    return 'HPの支払い後に1以上残す必要がある';
+  if (preciseAdvancedActions.has(skill.id))
+    return advancedSkillBlock(data,game,b,i,skill) || advancedTargetBlock(data,game,b,i,skill,action.target,action);
+  if (skill.job === 'apothecary')
+    return trioBlock(data,game,b,i,skill) || trioTargetBlock(data,game,b,i,skill,action.target,action);
+  return '';
+}
+
 function skillBlock(data, game, b, i, s) {
   const m = game.party[i];
   const a = b.allies[i];
@@ -806,7 +829,7 @@ function skillBlock(data, game, b, i, s) {
   if (finaleReason) return finaleReason;
   const shrineReason = shrineNoEffectBlock(data, game, b, i, s) || berserkerNoEffectBlock(data, b, i, s);
   if (shrineReason) return shrineReason;
-  const advancedBlock = advancedSkillBlock(data, game, b, i, s);
+  const advancedBlock = preparationTargetBlock(data, game, b, i, s) || advancedSkillBlock(data, game, b, i, s);
   if (advancedBlock) return advancedBlock;
   const mysticBlock = mysticSkillBlock(b, i, s);
   if (mysticBlock) return mysticBlock;
@@ -877,6 +900,7 @@ export function actionOptions(data, game, b, i) {
     if (s.id === 'shrine_maiden_A02' && battleCombatGeneration(data, b) === DEX_COMBAT)
       Object.assign(allyTargetReasons, Object.fromEntries(game.party.map((_, index) => [index,
         shrineCureTargetBlock(data, game, b, index, s)])));
+    if (s.kind !== 'revive') Object.assign(allyTargetReasons, apothecaryEffectTargets(data, game, b, s));
     const noTarget = Object.keys(targetReasons).length && b.enemies.every((enemy, index) => enemy.hp <= 0 || targetReasons[index]);
     const noAlly = Object.keys(allyTargetReasons).length && game.party.every((member, index) => member.hp <= 0 || b.allies[index].statuses?.petrify || allyTargetReasons[index]);
     const steal = s.kind === 'utility' && s.effect.rules?.steal;
@@ -975,6 +999,8 @@ export function resolvePending(data, game, b, correct) {
         ? advancedSkillBlock(data,game,b,i,skill) : '')
       || (skill.id === 'shrine_maiden_A02' && battleCombatGeneration(data, b) === DEX_COMBAT
         ? shrineCureTargetBlock(data, game, b, p.action.target, skill) : '')
+      || apothecaryEffectTargetBlock(data, game, b, skill, p.action.target)
+      || preparationTargetBlock(data, game, b, i, skill) || temple3PendingBlock(data, game, b, i, skill, p.action)
       || (isMpTransfer(skill) ? mpTransferTargetBlock(data, game, b, i, p.action.target) : '');
     if (reason) { b.pending = null; return { blocked: reason }; }
   }
@@ -1743,7 +1769,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   if (s.effect.tgt === 'self') target = i;
   const targetBlock = advancedTargetBlock(data,game,b,i,s,target,action);
   if (targetBlock) { log(b, `${s.name}は使えなかった（${targetBlock}）`); return; }
-  const trioReason = trioTargetBlock(data,game,b,i,s,target,action);
+  const trioReason = apothecaryEffectTargetBlock(data,game,b,s,target) || trioTargetBlock(data,game,b,i,s,target,action);
   if (trioReason) { log(b, `${s.name}は使えなかった（${trioReason}）`); return; }
   const civicReason = civicTargetBlock(data,game,b,i,s,target,action);
   if (civicReason) { log(b, `${s.name}は使えなかった（${civicReason}）`); return; }

@@ -1,0 +1,348 @@
+{
+  "before": {
+    "samples": 64,
+    "live": {
+      "count": 236,
+      "evade": [],
+      "bindIneffective": 0,
+      "windAffected": 9,
+      "iceAffected": 45,
+      "statusMoves": {
+        "fear": 3,
+        "silence": 3,
+        "seal": 2,
+        "bind": 3
+      }
+    },
+    "resources": {
+      "ninja": {
+        "霞×3": {
+          "damage": 323.08,
+          "mp": 15,
+          "actions": 3
+        },
+        "風×3": {
+          "damage": 209.08,
+          "mp": 15,
+          "actions": 3
+        },
+        "分身→影写し→風": {
+          "damage": 95.63,
+          "mp": 23,
+          "actions": 3
+        },
+        "分身→影刃×2": {
+          "damage": 349.02,
+          "mp": 43,
+          "actions": 3
+        }
+      },
+      "witch": {
+        "宵闇×4": {
+          "damage": 373.61,
+          "mp": 20,
+          "actions": 4
+        },
+        "契約→宵闇×3": {
+          "damage": 352.61,
+          "mp": 24,
+          "actions": 4
+        },
+        "契約→黒鎌×3": {
+          "damage": 562.75,
+          "mp": 36,
+          "actions": 4
+        },
+        "契約→解放→宵闇×2": {
+          "damage": 215.58,
+          "mp": 24,
+          "actions": 4
+        },
+        "先に二巡使い最後を解放": {
+          "damage": 337.7,
+          "mp": 29,
+          "actions": 5
+        }
+      }
+    },
+    "support": {
+      "spd": [
+        {
+          "condition": "neutral",
+          "landed": 64,
+          "slow": 0,
+          "bind": 23,
+          "moved": 0
+        },
+        {
+          "condition": "weaken-resist",
+          "landed": 64,
+          "slow": 0,
+          "bind": 23,
+          "moved": 0
+        },
+        {
+          "condition": "weaken-immune",
+          "landed": 64,
+          "slow": 0,
+          "bind": 23,
+          "moved": 0
+        },
+        {
+          "condition": "ice-immune",
+          "landed": 0,
+          "slow": 0,
+          "bind": 0,
+          "moved": 0
+        },
+        {
+          "condition": "bind-immune",
+          "landed": 64,
+          "slow": 0,
+          "bind": 0,
+          "moved": 0
+        }
+      ],
+      "bind": {
+        "m01_001": {
+          "present": 64,
+          "nameChanges": 0,
+          "actionStops": 0
+        },
+        "fire_lizard": {
+          "present": 64,
+          "nameChanges": 0,
+          "actionStops": 0
+        },
+        "map1_well_keeper": {
+          "present": 64,
+          "nameChanges": 0,
+          "actionStops": 0
+        },
+        "map5_null_azravel": {
+          "present": 64,
+          "nameChanges": 0,
+          "actionStops": 0
+        }
+      }
+    },
+    "gates": {
+      "checks": [
+        {
+          "id": "ninja_A02",
+          "option": "分身が1体必要",
+          "result": null,
+          "spent": 0,
+          "turnRetained": false
+        },
+        {
+          "id": "ninja_A09",
+          "option": "分身が1体必要",
+          "result": null,
+          "spent": 0,
+          "turnRetained": false
+        },
+        {
+          "id": "witch_A05",
+          "option": "使い魔の残回数が必要",
+          "result": null,
+          "spent": 0,
+          "turnRetained": false
+        },
+        {
+          "id": "witch_A07",
+          "option": "使い魔の残回数が必要",
+          "result": null,
+          "spent": 0,
+          "turnRetained": false
+        },
+        {
+          "id": "witch_A09",
+          "option": "使い魔の残回数が必要",
+          "result": null,
+          "spent": 0,
+          "turnRetained": false
+        }
+      ],
+      "cloneCount": [
+        3,
+        2,
+        2
+      ],
+      "shieldHpLoss": 0
+    }
+  },
+  "candidate": {
+    "samples": 64,
+    "live": {
+      "count": 236,
+      "evade": [],
+      "bindIneffective": 0,
+      "windAffected": 9,
+      "iceAffected": 45,
+      "statusMoves": {
+        "fear": 3,
+        "silence": 3,
+        "seal": 2,
+        "bind": 3
+      }
+    },
+    "resources": {
+      "ninja": {
+        "霞×3": {
+          "damage": 323.08,
+          "mp": 15,
+          "actions": 3
+        },
+        "風×3": {
+          "damage": 209.08,
+          "mp": 15,
+          "actions": 3
+        },
+        "分身→影写し→風": {
+          "damage": 95.63,
+          "mp": 23,
+          "actions": 3
+        },
+        "分身→影刃×2": {
+          "damage": 349.02,
+          "mp": 31,
+          "actions": 3
+        }
+      },
+      "witch": {
+        "宵闇×4": {
+          "damage": 373.61,
+          "mp": 20,
+          "actions": 4
+        },
+        "契約→宵闇×3": {
+          "damage": 352.61,
+          "mp": 24,
+          "actions": 4
+        },
+        "契約→黒鎌×3": {
+          "damage": 562.75,
+          "mp": 36,
+          "actions": 4
+        },
+        "契約→解放→宵闇×2": {
+          "damage": 215.58,
+          "mp": 24,
+          "actions": 4
+        },
+        "先に二巡使い最後を解放": {
+          "damage": 337.7,
+          "mp": 29,
+          "actions": 5
+        }
+      }
+    },
+    "support": {
+      "spd": [
+        {
+          "condition": "neutral",
+          "landed": 64,
+          "slow": 46,
+          "bind": 23,
+          "moved": 23
+        },
+        {
+          "condition": "weaken-resist",
+          "landed": 64,
+          "slow": 21,
+          "bind": 23,
+          "moved": 12
+        },
+        {
+          "condition": "weaken-immune",
+          "landed": 64,
+          "slow": 0,
+          "bind": 23,
+          "moved": 0
+        },
+        {
+          "condition": "ice-immune",
+          "landed": 0,
+          "slow": 0,
+          "bind": 0,
+          "moved": 0
+        },
+        {
+          "condition": "bind-immune",
+          "landed": 64,
+          "slow": 46,
+          "bind": 0,
+          "moved": 23
+        }
+      ],
+      "bind": {
+        "m01_001": {
+          "present": 64,
+          "nameChanges": 0,
+          "actionStops": 0
+        },
+        "fire_lizard": {
+          "present": 64,
+          "nameChanges": 0,
+          "actionStops": 0
+        },
+        "map1_well_keeper": {
+          "present": 64,
+          "nameChanges": 0,
+          "actionStops": 0
+        },
+        "map5_null_azravel": {
+          "present": 64,
+          "nameChanges": 0,
+          "actionStops": 0
+        }
+      }
+    },
+    "gates": {
+      "checks": [
+        {
+          "id": "ninja_A02",
+          "option": "分身が1体必要",
+          "result": null,
+          "spent": 0,
+          "turnRetained": false
+        },
+        {
+          "id": "ninja_A09",
+          "option": "分身が1体必要",
+          "result": null,
+          "spent": 0,
+          "turnRetained": false
+        },
+        {
+          "id": "witch_A05",
+          "option": "使い魔の残回数が必要",
+          "result": null,
+          "spent": 0,
+          "turnRetained": false
+        },
+        {
+          "id": "witch_A07",
+          "option": "使い魔の残回数が必要",
+          "result": null,
+          "spent": 0,
+          "turnRetained": false
+        },
+        {
+          "id": "witch_A09",
+          "option": "使い魔の残回数が必要",
+          "result": null,
+          "spent": 0,
+          "turnRetained": false
+        }
+      ],
+      "cloneCount": [
+        3,
+        2,
+        2
+      ],
+      "shieldHpLoss": 0
+    }
+  }
+}
