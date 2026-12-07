@@ -93,7 +93,13 @@ test('技の追加状態異常を通常攻撃へ漏らさず、戦闘の保存�
 test('ボスの専用全体攻撃は前巡に予告し、MPを一度だけ消費、封印や沈黙で阻止できる',()=>{
  for(const [id,status] of [['stone_giant','seal'],['storm_eagle','silence']]){
   const c=setup(id),s=c.enemy.skillProfile.skills.find(s=>s.sweep),mp=c.enemy.mp;
-  assert.ok(enemyIntent(data,c.enemy,2).label.includes(s.name));
+  const warning = enemyIntent(data, c.enemy, 2);
+  assert.equal(warning.cue, s.magic ? '魔力を集めている' : '力をためている');
+  assert.equal(warning.label, '通常攻撃');
+  const preview = setup(id);
+  act(preview, 2);
+  assert.ok(preview.b.log.includes(`${c.enemy.name}は${warning.cue}`));
+  assert.ok(preview.b.log.every(line => !line.includes(s.name)));
   assert.equal(enemyIntent(data,c.enemy,2).warning,true);
   const hits=act(c,3);assert.ok(new Set(hits.filter(h=>h.target.side==='ally').map(h=>h.target.i)).size>=2);
   assert.equal(c.enemy.mp,mp-s.mp);assert.ok(c.b.log.some(line=>line.includes(s.name)));

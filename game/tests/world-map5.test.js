@@ -142,13 +142,13 @@ test('38/44の地域出口、41/45の町帰還・再訪、旧43→44合流は使
   assert.equal(s.game.worldJourney.visited.includes('44'),false);
 });
 
-test('零号の終盤の大技は前の巡に予告し、次から連続して威力が上がる', () => {
+test('零号の終盤の大技は技名を表示し、次から連続して威力が上がる', () => {
   const [boss] = makeEncounter(data, node('45').id, 10, () => 0, { boss: true });
   const normal = enemyIntent(data, boss, 2);
   const precedingSweep = enemyIntent(data, boss, 6);
   assert.equal(normal.sweep, true);
   assert.equal(precedingSweep.power, normal.power);
-  assert.match(precedingSweep.label, /次の巡から全体攻撃が強化/);
+  assert.equal(precedingSweep.label, normal.skill.name);
   for (const round of [7, 8]) {
     const intent = enemyIntent(data, boss, round);
     assert.equal(intent.sweep, true);
