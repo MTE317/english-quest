@@ -1,3 +1,4 @@
+import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { generatedShieldAmount } from './affix-combat-v2.js?v=affix-combat-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 // 職業の技能効果。数値は技能マスタ、蓄積は戦闘オブジェクトへ保存する。
@@ -79,7 +80,9 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
   let rate = 0;
   if (skill?.effect?.rules?.companion_attack) {
     rate += ruleNumber(data,member,'companion_command_damage');
-    if (b.enemies[target]?.statuses?.fear) rate += ruleNumber(data,member,'companion_fear_damage');
+    const fear=b.enemies[target]?.statuses?.fear;
+    if (fear && (battleCombatGeneration(data,b)!==DEX_COMBAT || fear.actor===actor))
+      rate += ruleNumber(data,member,'companion_fear_damage');
     if (skill.effect.rules.companion_high_damage && a.companion?.hp >= a.companion.maxHp*.5)
       rate += skill.effect.rules.companion_high_damage;
   }
@@ -453,15 +456,24 @@ export function advancedSkillBlock(data, game, b, actor, skill) {
   if (rules.requires_companion && !(ally.companion?.hp>0&&ally.companion.remaining>0)) return '相棒が必要';
   if ((rules.companion_guard||rules.companion_repair) && !(ally.companion?.hp>0&&ally.companion.remaining>0)) return '相棒が必要';
   if (rules.companion_repair && (ally.companionRepairs??0)>=rules.companion_repair.limit) return 'この戦闘ではもう手当てできない';
+  if (skill.id==='beastmaster_A06' && battleCombatGeneration(data,b)===DEX_COMBAT
+      && ally.companion.hp>=ally.companion.maxHp) return '相棒の耐久が満タン';
   if ((rules.requires_puppet||rules.puppet_stance||rules.puppet_guard||rules.puppet_repair||rules.puppet_shield||rules.puppet_quick_stance)
       && !(ally.puppet?.hp>0&&ally.puppet.remaining>0)) return '人形が必要';
   if ((rules.requires_puppet==='attack'||rules.puppet_attack) && ally.puppet?.stance!=='attack') return '攻撃型の人形が必要';
   if ((rules.puppet_guard||rules.puppet_shield) && ally.puppet?.stance!=='guard') return '防御型の人形が必要';
   if (rules.puppet_repair && (ally.puppetRepairs??0)>=rules.puppet_repair.limit) return 'この戦闘ではもう修復できない';
+  if (battleCombatGeneration(data,b)===DEX_COMBAT && skill.job==='puppeteer') {
+    if (skill.id==='puppeteer_A03'&&ally.puppet?.stance==='guard') return 'すでに防御型です';
+    if (skill.id==='puppeteer_A05'&&ally.puppet?.hp>=ally.puppet?.maxHp) return '人形の耐久が満タン';
+    if (['puppeteer_A03','puppeteer_A04','puppeteer_A05','puppeteer_A09'].includes(skill.id)
+        && ally.puppet?.remaining<=1) return 'この行動のあと人形が消える';
+  }
   if (rules.field_guard && !activeField(game,b))return '属性の場が必要';
   if (rules.release_field && activeField(game,b)?.source!==actor)return '自分の属性の場が必要';
   if ((rules.familiar_mode||rules.familiar_shield||rules.release_familiar) && !(ally.familiar?.uses>0&&ally.familiar?.remaining>0))
     return '使い魔の残回数が必要';
+  if (rules.familiar_switch_requires_next && ally.familiar?.remaining === 1) return '切り替え後に使える行動がない';
   if (rules.release_curse && !b.enemies.some((enemy,index)=>enemy.hp>0&&ownCurseMark(b,actor,index)))
     return '自分の呪印が必要';
   if (rules.ammo && (ally.loaded??0)<rules.ammo) return '装填数が足りない';

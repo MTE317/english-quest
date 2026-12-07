@@ -1,3 +1,4 @@
+import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
 // 追加34〜36職の一時資源。保存対象は battle の JSON だけに置く。
 import { passiveRules, grantMasterEffect } from './job-combat.js?v=playtest-bag-equip-1';
 import { maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
@@ -34,6 +35,8 @@ export function civicBlock(data,game,b,actor,skill){
   if(energy && (!relic||relic.energy<energy))return '遺物のエネルギーが足りない';
   if(id==='archaeologist_A03'&&relic?.mode!=='attack'||id==='archaeologist_A04'&&relic?.mode!=='guard')return '遺物の型が違う';
   if(id==='archaeologist_A06'&&!relic)return '遺物がない';
+  if(id==='archaeologist_A06'&&battleCombatGeneration(data,b)===DEX_COMBAT
+      && (!(relic.energy>0)||!(relic.remaining>1)))return '切り替えた遺物を使える行動がない';
   if(['merchant_A05','merchant_A08'].includes(id)&&!civicItems(data,game,skill).length)return '使える品物がない';
   return '';
 }
@@ -76,7 +79,9 @@ export function finishCivicEnemy(b,index){
 }
 export function civicIncomingCut(data,game,b,target,enemy){
   let rate=0;const source=b.enemies[enemy];
-  for(const effect of Object.values(source?.civicDebuffs??{}))rate+=effect.rate;
+  const rates=Object.values(source?.civicDebuffs??{}).map(effect=>effect.rate);
+  // 考古学者の同名鑑定は、発動者ごとに残り時間は保持しつつ最も強い一件だけ効く。
+  rate+=battleCombatGeneration(data,b)===DEX_COMBAT?Math.max(0,...rates):rates.reduce((sum,value)=>sum+value,0);
   const ownMark=mark(b,enemy,target),p04=passive(data,game.party[target],'archaeologist_P04');
   if(ownMark&&p04)rate+=at([.04,.06,.08],p04);
   for(let owner=0;owner<game.party.length;owner++){
@@ -116,11 +121,16 @@ export function runCivic(data,game,b,actor,skill,target,cm,action,ctx){
   if(id.startsWith('merchant_')){
     const supplyCost=id==='merchant_A09'?3:/^merchant_A0[2346]$/.test(id)?1:0;
     if(supplyCost){a.supply-=supplyCost;if(supplyCost>=2&&passiveLevel('P04')&&!a.supplyRefunded){a.supplyRefunded=true;a.supply=Math.min(3,a.supply+1);}}
-    if(id==='merchant_A01'){if(a.supplyGained<3){a.supply=Math.min(3,a.supply+1);a.supplyGained++;}shield(target,R()*at([.40,.50,.60,.70,.80],L));}
+    if(id==='merchant_A01'){
+      if(a.supplyGained<3&&(battleCombatGeneration(data,b)!==DEX_COMBAT||a.supply<3)){
+        a.supply=Math.min(3,a.supply+1);a.supplyGained++;
+      }
+      shield(target,R()*at([.40,.50,.60,.70,.80],L));
+    }
     if(id==='merchant_A02')heal(target,at([.45,.55,.65,.75,.85],L),true);
     if(id==='merchant_A03')game.party[target].mp=Math.min(maxMp(data,game.party[target]),game.party[target].mp+at([4,6,8],L)+(passiveLevel('P03')?at([1,2,3],passiveLevel('P03')):0));
     if(id==='merchant_A04')shield(target,R()*at([.80,1,1.20],L),true);
-    if(id==='merchant_A05'){const item=spendItem();ctx.healRaw(target,Number(item.value)*(1+at([.05,.08,.10],L))*cm,.5);}
+    if(id==='merchant_A05'){const item=spendItem();ctx.healRaw(target,Number(item.value)*(1+(skill.effect.rules.civic.itemHealBonus??at([.05,.08,.10],L)))*cm,.5);}
     if(id==='merchant_A06')markEffect(target,id,{def:at([.06,.09,.12],L)*cm,res:at([.06,.09,.12],L)*cm});
     if(id==='merchant_A07'){attack(target,at([.85,1,1.15,1.30,1.45],L),null,'weapon');if(b.enemies[target]?.statuses?.taunt?.actor===actor)markEffect(actor,id,{cut:.05},{remaining:1});}
     if(id==='merchant_A08'){const item=spendItem();game.party[target].hp=Math.max(1,Math.round(maxHp(data,game.party[target])*Number(item.value)/100*cm));shield(target,R()*at([.30,.45,.60],L));}
@@ -152,7 +162,11 @@ export function runCivic(data,game,b,actor,skill,target,cm,action,ctx){
         if(taste==='soup')game.party[t].mp=Math.min(maxMp(data,game.party[t]),game.party[t].mp+2);
       }
     }
-    if(id==='cook_A09'){const power=at([.25,.35,.45],L)*dish.portions;delete a.dish;for(const t of foes())attack(t,power,'fire');}
+    if(id==='cook_A09'){
+      const portions=battleCombatGeneration(data,b)===DEX_COMBAT ? Math.min(3,dish.portions) : dish.portions;
+      const power=at([.25,.35,.45],L)*portions;
+      delete a.dish;for(const t of foes())attack(t,power,'fire');
+    }
     if(id==='cook_U01'){
       if(dish)delete a.dish;
       for(const t of all()){heal(t,.80);markEffect(t,id,{...strBoost(.08*cm),def:.08*cm,res:.08*cm});}

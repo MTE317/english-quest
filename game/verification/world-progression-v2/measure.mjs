@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { loadData, rngFor, chooseAction, prepareNextBattle, sourceFingerprint } from '../../../sim/balance.mjs';
+import { GAME_FILES, buildGameData } from '../../js/gamedata.js';
 import { readCsv, readJson, MemoryStorage } from '../../tests/helpers.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { GameSession } from '../../js/save.js';
@@ -12,7 +13,7 @@ import { conversionPreview, convertMaterials } from '../../js/essences.js';
 import { drawStudyReward, recordStudy } from '../../js/study-journal.js';
 import { applyTrainingAnswer } from '../../js/training.js';
 import { awardCompositionSet, availableStoneStages } from '../../js/workshop-materials.js';
-import { equipSkill, learnSkill, upgradeSkill, learnBlock, equipBlock, upgradeSkillBlock } from '../../js/growth.js';
+import { equipSkill, learnSkill, upgradeSkill, learnBlock, equipBlock, upgradeSkillBlock, jobChangeFee, changeJob } from '../../js/growth.js';
 import { maxHp, maxMp, computeStats, canEquip, gearDef, makeGear, equipFromStorage } from '../../js/character.js';
 import { installCombatRulebook } from '../../js/combat-rulebook.js';
 import { worldNode, worldEntries, exitChoices, currentSeasonId } from '../../js/world-journey.js';
@@ -26,7 +27,17 @@ const ruleset=env.EQ_RULESET??'public';
 assert.ok(['public','legacy','integrated'].includes(ruleset), 'EQ_RULESET: public, legacy or integrated');
 assert.ok(env.EQ_ARMOR_PREVIEW == null || ['0','1'].includes(env.EQ_ARMOR_PREVIEW), 'EQ_ARMOR_PREVIEW must be 0 or 1');
 const armorOverride=env.EQ_ARMOR_PREVIEW == null ? null : env.EQ_ARMOR_PREVIEW === '1';
-const data=loadData({worldLayout:layout,rules:ruleset==='legacy'?'legacy':'configured',armorPreview:armorOverride}), graph=data.worldRoutes;
+const apPolicy=env.EQ_AUDIT_AP??null;
+const auditFarmBudget=Number(env.EQ_AUDIT_FARM??0);
+assert.ok([null,'reserve','spent'].includes(apPolicy));
+assert.ok(Number.isInteger(auditFarmBudget)&&auditFarmBudget>=0&&auditFarmBudget<=20);
+if(apPolicy)assert.ok(maxMap===5&&ruleset==='public'&&armorOverride===null,'AP監査用: 公開ルールの全5地域');
+const data=apPolicy
+ ? buildGameData({...Object.fromEntries(Object.entries(GAME_FILES).map(([k,p])=>[k,p.endsWith('.json')?readJson(p):readCsv(p).rows])),
+     worldEnemyRedesign:readJson('world_enemy_redesign.json')})
+ : loadData({worldLayout:layout,rules:ruleset==='legacy'?'legacy':'configured',armorPreview:armorOverride});
+const graph=data.worldRoutes;
+const rankOrder=['E','E+','D','D+','C','C+','B','B+','A','A+','S'];
 if(ruleset==='integrated'){
  assert.equal(maxMap,5,'Integrated rules require the complete MAP1–5 data.');
  data.equipmentRules.activeHandsGeneration=1;
@@ -140,6 +151,7 @@ const initial=(season)=>{
 const available=(g)=>graph.stones.flatMap(s=>worldEntries(data,g,s.id).map(n=>({stone:s.id,key:n.key})));
 const skillsByJob=Object.fromEntries(data.jobs.map(j=>[j.id,[...data.skills.values()].filter(s=>s.job===j.id&&!s.isFinal)]));
 function spendAP(m) {
+ if(apPolicy==='reserve' && m.learned.length>0) return;
  const skillList=skillsByJob[m.job]??[];
  for(const sk of skillList) {
   if(!learnBlock(data,m,sk)) learnSkill(data,m,sk.id);
@@ -367,7 +379,25 @@ function traverse(s,target,qualification,rand,answers,accuracy) {
 function legal(season,seed,accuracy){
  const s=new GameSession({storage:new MemoryStorage()});s.startNew(initial(season));
  if(maxMap===5 && !env.EQ_NODE) assert.equal(targets.length,45);
- const runs=[],town=[], reached=new Set(), clear=new Set();
+ const runs=[],town=[], reached=new Set(), clear=new Set(), snapshots={};
+ const nativeJob=['ascetic','puppeteer'];
+ function recordMilestones() {
+   if(!apPolicy)return;
+   for(const [index, requiredRank] of ['C+','B'].entries()) {
+     const level=6+index, job=nativeJob[index], g=s.game;
+     if(rankOrder.indexOf(g.rank)<rankOrder.indexOf(requiredRank)||snapshots[requiredRank]?.available)continue;
+     const prior={rank:g.rank,level:g.party[0].lv,ap:g.party.map(m=>m.ap),gold:g.gold,temple:g.facilities.temple,visits:town.length,battles:runs.reduce((a,r)=>a+r.battles.length,0)};
+     const clone=structuredClone(g);
+     try{
+       while(clone.facilities.temple<level) facilityUpgrade(data,clone,'temple');
+       const fee=jobChangeFee(data,clone.party[0],job);
+       changeJob(data,clone,0,job);
+       snapshots[requiredRank]={...prior,available:true,fee,remaining:clone.gold,apAfter:clone.party[0].ap};
+     } catch(e){
+       snapshots[requiredRank]??={...prior,available:false,reason:e.message};
+     }
+   }
+ }
  const tracker={phrase:0,accuracy,completed:0,journalDraws:0,journalRng:rngFor(seed^0x1e36ab4c),trainRng:rngFor(seed^0x35294845),
    seenReforges:new Set(),spendRng:rngFor(seed^0x3a15915b)};
  const rand=rngFor(seed^0x819aff6f), answers=rngFor(seed^0xaff69eca), rng=rngFor(seed^0x1544401e);
@@ -379,6 +409,21 @@ function legal(season,seed,accuracy){
   if(result.status==='clear'){tracker.completed++;result.cleared.forEach(k=>clear.add(k));}
   return result;
  };
+ let farmLeft=auditFarmBudget;
+ function earlyFarm() {
+   if(farmLeft<=0)return;
+   const choices=runs.filter(r=>r.status==='clear'&&r.target.length===2
+     && r.target!=='15'&&r.target!=='18'&&r.target!=='27'&&r.target!=='36'&&r.target!=='45'
+     && r.netGold>0 && r.battles.length>0);
+   const farm=choices.filter(r=>worldNode(data,r.target)?.rank<=4)
+     .sort((a,b)=>b.netGold/Math.max(1,b.battles.length)-a.netGold/Math.max(1,a.battles.length))[0];
+   if(!farm)return;
+   const q=prep(s.game,rng,tracker);town.push({target:farm.target,...q});
+   if(q.block)return;
+   farmLeft--;
+   attempt(farm.target,'budget-repeat');
+   recordMilestones();
+ }
  for(const node of targets) {
   if(clear.has(node.key))continue;
   const stone=graph.stones.find(a=>a.entries.includes(node.key)&&a.id!==graph.startStone)?.id;
@@ -387,6 +432,7 @@ function legal(season,seed,accuracy){
   const target=missing?stone:null;
   if(missing&&!target){runs.push({target:node.key,status:'unreached',battles:[],reason:'未到達地域の内部'});continue;}
   for(let n=1;n<=tries;n++){
+   recordMilestones();
    const p=prep(s.game,rng,tracker,{train:n>1||!town.length});town.push({target:node.key,attempt:n,...p});
    if(p.block){runs.push({target:node.key,status:'blocked',battles:[],reason:p.block});break;}
    if(target&&!reachedRegion()){
@@ -398,6 +444,7 @@ function legal(season,seed,accuracy){
    const r=attempt(node.key,'progress');
    if(r.status==='clear'||r.status==='unreached')break;
    if(n<tries && clear.size && !highOptional.has(node.key)){
+    if(apPolicy)earlyFarm();
     const farm=[...clear].reverse().find(k=>worldNode(data,k).rank<=node.rank&&!highOptional.has(k));
     if(farm){
      const q=prep(s.game,rng,tracker);town.push({target:node.key,attempt:n,...q});
@@ -406,6 +453,7 @@ function legal(season,seed,accuracy){
    }
   }
  }
+ recordMilestones();
  const final=state(s.game);
  const farmStart=fameFarmKeys.length?structuredClone(s.game):null;
  let sectorRepeat=null;
@@ -441,7 +489,7 @@ function legal(season,seed,accuracy){
   }
   return {key,laps};
  });
- return {kind:'legal',policy,season:season.id,seed,accuracy,runs,town,reached:[...reached],clear:[...clear],final,sectorRepeat,fameFarms};
+ return {kind:'legal',policy,season:season.id,seed,accuracy,runs,town,reached:[...reached],clear:[...clear],final,sectorRepeat,fameFarms,...(apPolicy?{skillAuditAccess:snapshots}:{})};
 }
 
 const standardLevel=Number(env.EQ_STANDARD_LEVEL??15);
@@ -561,7 +609,7 @@ const legalTotals=runs.map(r=>{
    apPerMemberPerMinute:((combat?.apPerMember??0)+sum(training.map(t=>t.ap))/6)/minutes,
    carriedMaterialsPerMinute:sum(Object.values(r.final.materials))/minutes}:null};
 });
-const out={ruleset,armorPreview:data.equipmentRules.activeArmorGeneration === 1,partyPreset,economyPolicy,trainingPolicy,extraSectorRuns,sectorPriority,sourceFingerprint:runSourceFingerprint,measurementFingerprint:runMeasurementFingerprint,mode,layout,seasons:seasons.map(x=>x.id),accuracies,samples,tries,trainingCount,
+const out={...(apPolicy?{skillAuditPolicy:{apPolicy,auditFarmBudget,step6:true,step6Fingerprint:createHash('sha256').update(JSON.stringify(readJson('world_enemy_redesign.json'))).digest('hex')}}:{}),ruleset,armorPreview:data.equipmentRules.activeArmorGeneration === 1,partyPreset,economyPolicy,trainingPolicy,extraSectorRuns,sectorPriority,sourceFingerprint:runSourceFingerprint,measurementFingerprint:runMeasurementFingerprint,mode,layout,seasons:seasons.map(x=>x.id),accuracies,samples,tries,trainingCount,
  timing,equipShields,fameFarmKeys,fameFarmLaps,fameFarmUntilS,optionalBountyPolicy:bountyChoice,journalEvery,recoveryReserve,salvagePolicy,earlyStoneRates,excludedSkills:[...excludedSkills],
  standardKit:{level:standardLevel,star:standardStar,ap:standardAp,legacyMasteryKills:standardMastery,rarity:'common',enhancement:0},
  aggregate,legalTotals,legal:runs,standard:standards};

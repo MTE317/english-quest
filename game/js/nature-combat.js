@@ -1,3 +1,4 @@
+import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { passiveRules } from './job-combat.js?v=playtest-bag-equip-1';
 import { maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
 
@@ -10,32 +11,65 @@ const contract=a=>a.contract?.charges>0?a.contract:null;
 const forecast=a=>a.forecasts?.length>0?a.forecasts:null;
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 
-export function natureResources(b,actor,skill){
+export function natureResources(b,actor,skill,data=null){
   const a=b.allies[actor],id=skill.id;
-  if(['druid_A04','druid_A05','druid_A06'].includes(id))return (a.seeds??[]).map((s,i)=>({index:i,label:`種${i+1}：成長${s.growth}/3・残り${s.remaining}行動`})).filter(x=>id==='druid_A04'?a.seeds[x.index].growth<3:a.seeds[x.index].growth>0);
-  if(['astrologer_A06','astrologer_A07','astrologer_A08'].includes(id))return (a.forecasts??[]).map((s,i)=>({index:i,label:`${s.name}：残り${s.remaining}行動`})).filter(x=>id!=='astrologer_A07'||a.forecasts[x.index].type==='attack');
+  if(['druid_A04','druid_A05','druid_A06'].includes(id)){
+    const modern=data && battleCombatGeneration(data,b)===DEX_COMBAT;
+    return (a.seeds??[]).map((s,i)=>({index:i,label:`種${i+1}：成長${s.growth}/3・残り${s.remaining}行動`}))
+      .filter(({index})=>{
+        const seed=a.seeds[index];
+        // 成長2なら今回の自然成長だけで上限、残り1なら行動終了時に消える。
+        return id==='druid_A04' ? (modern ? seed.growth<2 && seed.remaining>1 : seed.growth<3) : seed.growth>0;
+      });
+  }
+  if(['astrologer_A06','astrologer_A07','astrologer_A08'].includes(id)){
+    const modern=data && battleCombatGeneration(data,b)===DEX_COMBAT;
+    const needsWindow=modern && skill.effect.rules?.nature?.requiresAccelerationWindow;
+    return (a.forecasts??[]).flatMap((s,index)=>{
+      if(id==='astrologer_A07'&&s.type!=='attack' || needsWindow&&s.remaining<=1
+          || modern&&id==='astrologer_A08'&&s.type==='party_shield') return [];
+      const choice={index,label:`${s.name}：残り${s.remaining}行動`};
+      if(modern&&id==='astrologer_A07'){
+        const targetReasons=Object.fromEntries(b.enemies.map((enemy,i)=>[i,enemy.hp<=0?'生存している敵を選んでください':i===s.target?'現在の予兆と別の敵を選んでください':'']));
+        if(!Object.values(targetReasons).some(reason=>!reason)) return [];
+        choice.targetReasons=targetReasons;
+      }
+      return [choice];
+    });
+  }
   return [];
 }
 export function natureBlock(data,game,b,actor,skill){
+  const a=b.allies[actor],id=skill.id;
+  if (a.beast && battleCombatGeneration(data,b)===DEX_COMBAT
+      && !['druid_A07','druid_A08','druid_A09','druid_U01'].includes(id)) return '獣化中は使えない';
   const r=skill.effect?.rules?.nature;if(!r)return '';
-  const a=b.allies[actor],id=skill.id,c=contract(a);
+  const c=contract(a);
   if(a.beast&&!['druid_A07','druid_A08','druid_A09','druid_U01'].includes(id))return '獣化中は使えない';
   if(!a.beast&&['druid_A08','druid_A09'].includes(id))return '獣化中のみ使える';
   if(r.requiresContract&&(!c||c.charges<(r.contractChargeCost??1)||r.requiresContract!=='any'&&c.element!==r.requiresContract))return '契約の属性または残回数が足りない';
-  if(r.requiresSeed&&!a.seeds?.length||r.requiresSeedGrowth&&!grown(a)||r.chooseSeed&&!natureResources(b,actor,skill).length)return '使える種がない';
-  if(r.requiresForecast&&!natureResources(b,actor,skill).length)return '使える予兆がない';
+  if(r.switchRequiresNext&&c?.remaining<=1)return '切り替え後に使える行動がない';
+  if(r.switchRequiresNext&&c?.charges<=1)return '切り替え後の契約の残回数が足りない';
+  if(r.requiresSeed&&!a.seeds?.length||r.requiresSeedGrowth&&!grown(a)||r.chooseSeed&&!natureResources(b,actor,skill,data).length)return '使える種がない';
+  if(r.requiresForecast&&!natureResources(b,actor,skill,data).length)return '使える予兆がない';
   if(r.forecast&&!skill.isFinal&&(a.forecasts??[]).filter(f=>!f.ultimate).length>=2)return '予兆の通常枠が満杯';
   return '';
 }
 export function natureTargetBlock(data,game,b,actor,skill,target,action){
   const r=skill.effect?.rules?.nature;if(!r)return '';
-  const kind=skill.effect.rules.nature_target;
+  const supportRelease=skill.id==='summoner_A09'&&battleCombatGeneration(data,b)===DEX_COMBAT
+    && ['earth','water'].includes(b.allies[actor]?.contract?.element);
+  const kind=supportRelease?'self':skill.effect.rules.nature_target;
   if(kind==='enemy'&&!(b.enemies[target]?.hp>0))return '敵がいない';
   if(kind==='enemies'&&!foes(b).length)return '敵がいない';
   if(kind==='ally'&&(!game.party[target]||game.party[target].hp<=0||b.allies[target].statuses?.petrify))return '対象の味方が行動できない';
   if(r.chooseContract&&skill.id==='summoner_A07'&&action.element===b.allies[actor].contract?.element)return '別の契約を選んでください';
   if(r.chooseContract&&!r.chooseContract.includes(action.element)||r.chooseElement&&!r.chooseElement.includes(action.element))return '属性を選んでください';
-  if(r.chooseSeed||r.requiresSeedGrowth||r.requiresForecast)if(!natureResources(b,actor,skill).some(x=>x.index===(action.resourceIndex??0)))return '対象の資源を選んでください';
+  if(r.chooseSeed||r.requiresSeedGrowth||r.requiresForecast){
+    const choice=natureResources(b,actor,skill,data).find(x=>x.index===(action.resourceIndex??0));
+    if(!choice)return '対象の資源を選んでください';
+    if(choice.targetReasons?.[target])return choice.targetReasons[target];
+  }
   return '';
 }
 export function natureMpSave(data,member,skill,b,actor){
@@ -74,7 +108,13 @@ export function finishNature(data,game,b,actor,ctx){
     let resolved=false;
     const targets=f.type==='attack_all'?f.targets.filter(t=>b.enemies[t]?.hp>0):f.type==='party_shield'?alive(game,b):[f.target];
     if(f.type==='attack'||f.type==='attack_all')for(const t of targets)if(b.enemies[t]?.hp>0){const hit=ctx.attack(t,f.power,f.element,'mag',f.id,f.snapshot);resolved ||=hit.landed&&hit.damage>0;}
-    if(f.type==='shield'||f.type==='party_shield')for(const t of targets)if(maybeAlly(game,b,t)){resolved ||=ctx.shield(t,f.power,f.id)>0;}
+    if(f.type==='shield'||f.type==='party_shield')for(const t of targets)if(maybeAlly(game,b,t)){
+      if(f.id==='astrologer_U01'&&f.type==='party_shield'&&battleCombatGeneration(data,b)===DEX_COMBAT){
+        // 効果の有無はMP回復などに用いるが、先頭に付与した後も全員へ防護を適用する。
+        const shielded=ctx.shield(t,f.power,f.id)>0;
+        resolved ||=shielded;
+      }else resolved ||=ctx.shield(t,f.power,f.id)>0;
+    }
     if(f.type==='heal')for(const t of targets)if(maybeAlly(game,b,t)){resolved ||=ctx.heal(t,f.power,f.snapshot)>0;}
     effective ||=resolved;
     if(f.guide&&targets.length&&f.type!=='party_shield'){
