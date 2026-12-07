@@ -684,7 +684,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const baseMp = battleMp(skill);
       const extraMp = entry.boost.mp;
       showPanel(`${skill.name}のMP投入`, [
-        el('p', { class: 'battle-notice' }, describeSkillEffect(data, skill)),
+        el('p', { class: 'battle-notice' }, skill.effect?.ui_description ? describeSkillForUI(data, skill) : describeSkillEffect(data, skill)),
         el('div', { class: 'battle-action-list' },
           listChoice('通常の威力', `MP ${baseMp}`, null, () => chooseTarget(selected, 'skill', reasons)),
           listChoice('追加MPを投入', `MP ${baseMp + extraMp}`, `直接ダメージ +${Math.round(entry.boost.bonus * 100)}%`,
@@ -698,7 +698,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     };
     if (!elements.length) return chooseResource(action);
     showPanel(`${skill.name}の${skill.effect.rules?.gamble?'勝負':skill.effect.rules?.puppet_quick_stance?'構え':'属性'}`, [
-      el('p', { class: 'battle-notice' }, describeSkillEffect(data, skill)),
+      el('p', { class: 'battle-notice' }, skill.effect?.ui_description ? describeSkillForUI(data, skill) : describeSkillEffect(data, skill)),
       el('div', { class: 'battle-action-list' }, elements.map(element => listChoice(
          ({pursuit:'追撃型',mischief:'悪戯型',attack:'攻撃型',guard:'防御型',safe:'堅実',risk:'大勝負',meat:'肉料理',vegetable:'野菜料理',soup:'スープ'}[element] ?? data.elements.get(element)?.name ?? element), `MP ${battleMp(skill)}`, null,
         () => chooseResource({ ...action, element })))),

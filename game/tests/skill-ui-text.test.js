@@ -53,3 +53,42 @@ test('文面のない共通技能などは既存説明を表示する', () => {
   assert.equal(skillUIMessage(skill), null);
   assert.equal(describeSkillForUI({}, skill), describeSkillEffect({}, skill));
 });
+
+test('前回調整した追加・伝説職は全Lvで短い文を表示し、旧世代の説明は維持する', async () => {
+  const { loadAuditData } = await import('../verification/advanced-skill-audit/audit-data.mjs');
+  const data = loadAuditData();
+  const ids = [...data.skillRulebook].filter(([, rule]) => rule.additional).map(([id]) => id);
+  let skillsWithCopy = 0;
+  for (const id of ids) {
+    const base = data.skills.get(id);
+    const ranks = [];
+    for (let level = 1; level <= 1 + (base.effect.levels?.length ?? 0); level++) {
+      const member = { learned: [id], skillLevels: { [id]: level } };
+      const current = effectiveSkill(data, member, base, { generation: 1 });
+      const legacy = effectiveSkill(data, member, base, { generation: 0 });
+      ranks.push(Boolean(current.effect.ui_description));
+      if (!current.effect.ui_description) continue; // future balance-only changes need not set copy
+      assert.equal(describeSkillForUI(data, current, level), current.effect.ui_description);
+      assert.ok(current.effect.ui_description.length <= 80, id + ' Lv' + level);
+      assert.equal(legacy.effect.ui_description, undefined);
+      assert.equal(describeSkillEffect(data, current), current.effect.description);
+    }
+    if (ranks.some(Boolean)) {
+      assert.ok(ranks.every(Boolean), id);
+      skillsWithCopy++;
+    }
+  }
+  assert.ok(skillsWithCopy >= 61);
+});
+
+test('強化プレビューは対象数・引き継ぐ段階・戦闘中の使用上限を次のLvの表示に反映する', async () => {
+  const { loadAuditData } = await import('../verification/advanced-skill-audit/audit-data.mjs');
+  const data = loadAuditData();
+  const render = (id, level) => describeSkillForUI(data,
+    effectiveSkill(data, { learned: [id] }, data.skills.get(id), { level, generation: 1 }), level);
+  assert.match(render('ninja_A06', 1), /2体まで/);
+  assert.match(render('ninja_A06', 3), /8体まで/);
+  assert.match(render('bounty_hunter_A06', 3), /3段階まで/);
+  assert.match(render('machinist_P03', 2), /1戦に2回まで/);
+  assert.match(render('merchant_A05', 3), /25%増やす.*50%まで/);
+});

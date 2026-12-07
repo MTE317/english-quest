@@ -158,7 +158,9 @@ export function describeSkillEffect(data, skill) {
 
 /** ゲーム画面用の簡素説明。文面未定義の技能は既存の説明を利用する。 */
 export function describeSkillForUI(data, skill, level = skill.level ?? 1) {
-  const text = (skill.effect?.retuned ? null : skillUIMessage(skill, level)) ?? describeSkillEffect(data, skill);
+  const text = skill.effect?.ui_description
+    ?? (skill.effect?.retuned ? null : skillUIMessage(skill, level))
+    ?? describeSkillEffect(data, skill);
   const condition = shieldConditionText(skill);
   const bonuses = Object.keys(skill.effect?.shield_bonus ?? {}).map(path => {
     const value = path.split('.').reduce((obj,key)=>obj?.[key],skill.effect) ?? 0;
