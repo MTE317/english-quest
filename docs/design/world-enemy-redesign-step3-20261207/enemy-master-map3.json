@@ -673,7 +673,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "珊瑚鋏",
+        "name": "珊瑚鋏の突き",
         "kind": "attack",
         "type": "physical",
         "element": "pierce",
@@ -1687,7 +1687,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "つや殻の刃",
+        "name": "真珠殻の一撃",
         "kind": "attack",
         "type": "physical",
         "element": "blunt",
@@ -2155,7 +2155,7 @@
       },
       "basic": {
         "id": "basic",
-        "name": "手枷打ち",
+        "name": "沈骨の剣",
         "kind": "attack",
         "type": "physical",
         "element": "slash",
@@ -2795,7 +2795,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "深貝の鋏",
+        "name": "深貝の鋏突き",
         "kind": "attack",
         "type": "physical",
         "element": "pierce",
@@ -2953,7 +2953,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "沈都騎槍",
+        "name": "沈都騎兵の斬撃",
         "kind": "attack",
         "type": "physical",
         "element": "slash",
@@ -4891,7 +4891,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "礁石の頭突き",
+        "name": "礁石の角突き",
         "kind": "attack",
         "type": "physical",
         "element": "pierce",
@@ -5558,7 +5558,7 @@
       },
       "basic": {
         "id": "basic",
-        "name": "潮門の柄打ち",
+        "name": "潮門の槍突き",
         "kind": "attack",
         "type": "physical",
         "element": "pierce",

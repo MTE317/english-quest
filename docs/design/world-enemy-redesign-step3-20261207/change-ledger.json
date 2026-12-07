@@ -713,5 +713,107 @@
     }
   ],
   "removed": [],
-  "preserveExistingMaterialAndRewardIds": true
+  "preserveExistingMaterialAndRewardIds": true,
+  "basicActionNameAdjustments": [
+    {
+      "id": "wisp_dragonfly",
+      "proposedName": "尾針突き",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "fort_bandit",
+      "proposedName": "短剣突き",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map2_bounty_naglas",
+      "proposedName": "渦潮の頭突き",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "canyon_wolf",
+      "proposedName": "裂爪",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map2_bounty_aerok",
+      "proposedName": "裂風の爪突き",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map3_coral_cerula",
+      "proposedName": "珊瑚鋏の突き",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map3_pearl_klav",
+      "proposedName": "真珠殻の一撃",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map3_drowned_ossia",
+      "proposedName": "沈骨の剣",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map3_drowned_krall",
+      "proposedName": "深貝の鋏突き",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map3_drowned_serag",
+      "proposedName": "沈都騎兵の斬撃",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map3_palace_silex",
+      "proposedName": "礁石の角突き",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map3_palace_triton",
+      "proposedName": "潮門の槍突き",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map4_cloud_nival",
+      "proposedName": "雲翼の羽刃",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map4_cloud_zeon",
+      "proposedName": "天獅子の角突き",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map4_ridge_ravok",
+      "proposedName": "稜翼の双角突き",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map4_den_rhodra",
+      "proposedName": "原竜の裂爪",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map4_bounty_kaized",
+      "proposedName": "炉喰いの頭突き",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map5_trans_mill",
+      "proposedName": "軌条の切断",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map5_bounty_gearwulf",
+      "proposedName": "歯輪の切刃",
+      "note": "攻撃属性と技名を整合させる"
+    },
+    {
+      "id": "map5_auto_trixel",
+      "proposedName": "自律精密突き",
+      "note": "攻撃属性と技名を整合させる"
+    }
+  ]
 }

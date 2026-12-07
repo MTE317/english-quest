@@ -1945,7 +1945,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "雲翼の嘴",
+        "name": "雲翼の羽刃",
         "kind": "attack",
         "type": "physical",
         "element": "slash",
@@ -2424,7 +2424,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "天獅子の爪",
+        "name": "天獅子の角突き",
         "kind": "attack",
         "type": "physical",
         "element": "pierce",
@@ -3449,7 +3449,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "稜翼の切り返し",
+        "name": "稜翼の双角突き",
         "kind": "attack",
         "type": "physical",
         "element": "pierce",
@@ -5499,7 +5499,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "原竜の牙",
+        "name": "原竜の裂爪",
         "kind": "attack",
         "type": "physical",
         "element": "slash",
@@ -6347,7 +6347,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "炉噛み",
+        "name": "炉喰いの頭突き",
         "kind": "attack",
         "type": "physical",
         "element": "blunt",

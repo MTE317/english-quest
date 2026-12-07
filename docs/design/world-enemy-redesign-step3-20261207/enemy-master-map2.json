@@ -438,7 +438,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "尾で打つ",
+        "name": "尾針突き",
         "kind": "attack",
         "type": "physical",
         "element": "pierce",
@@ -3027,7 +3027,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "短剣斬り",
+        "name": "短剣突き",
         "kind": "attack",
         "type": "physical",
         "element": "pierce",
@@ -4930,7 +4930,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "うず潮の牙",
+        "name": "渦潮の頭突き",
         "kind": "attack",
         "type": "physical",
         "element": "blunt",
@@ -5120,7 +5120,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "かみつき",
+        "name": "裂爪",
         "kind": "attack",
         "type": "physical",
         "element": "slash",
@@ -5823,7 +5823,7 @@
       "statusAffinity": {},
       "basic": {
         "id": "basic",
-        "name": "裂風の爪",
+        "name": "裂風の爪突き",
         "kind": "attack",
         "type": "physical",
         "element": "pierce",

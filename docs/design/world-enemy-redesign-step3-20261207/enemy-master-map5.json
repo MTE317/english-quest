@@ -266,7 +266,7 @@
       },
       "basic": {
         "id": "basic",
-        "name": "軌条叩き",
+        "name": "軌条の切断",
         "kind": "attack",
         "type": "physical",
         "element": "slash",
@@ -617,7 +617,7 @@
       },
       "basic": {
         "id": "basic",
-        "name": "歯輪の牙",
+        "name": "歯輪の切刃",
         "kind": "attack",
         "type": "physical",
         "element": "slash",
@@ -1516,7 +1516,7 @@
       },
       "basic": {
         "id": "basic",
-        "name": "差刃",
+        "name": "自律精密突き",
         "kind": "attack",
         "type": "physical",
         "element": "pierce",

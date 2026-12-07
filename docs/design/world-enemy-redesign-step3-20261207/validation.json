@@ -89,5 +89,93 @@
   "firstSecondStageBelow2YearRound": [],
   "staticErrors": [],
   "warnings": [],
-  "notes": "出現候補と素材ID数のみ。戦闘、期待供給、実装は未検証。"
+  "notes": "出現候補と素材ID数のみ。戦闘、期待供給、実装は未検証。",
+  "basicNameAlignmentReviewed": [
+    {
+      "id": "wisp_dragonfly",
+      "name": "尾針突き"
+    },
+    {
+      "id": "fort_bandit",
+      "name": "短剣突き"
+    },
+    {
+      "id": "map2_bounty_naglas",
+      "name": "渦潮の頭突き"
+    },
+    {
+      "id": "canyon_wolf",
+      "name": "裂爪"
+    },
+    {
+      "id": "map2_bounty_aerok",
+      "name": "裂風の爪突き"
+    },
+    {
+      "id": "map3_coral_cerula",
+      "name": "珊瑚鋏の突き"
+    },
+    {
+      "id": "map3_pearl_klav",
+      "name": "真珠殻の一撃"
+    },
+    {
+      "id": "map3_drowned_ossia",
+      "name": "沈骨の剣"
+    },
+    {
+      "id": "map3_drowned_krall",
+      "name": "深貝の鋏突き"
+    },
+    {
+      "id": "map3_drowned_serag",
+      "name": "沈都騎兵の斬撃"
+    },
+    {
+      "id": "map3_palace_silex",
+      "name": "礁石の角突き"
+    },
+    {
+      "id": "map3_palace_triton",
+      "name": "潮門の槍突き"
+    },
+    {
+      "id": "map4_cloud_nival",
+      "name": "雲翼の羽刃"
+    },
+    {
+      "id": "map4_cloud_zeon",
+      "name": "天獅子の角突き"
+    },
+    {
+      "id": "map4_ridge_ravok",
+      "name": "稜翼の双角突き"
+    },
+    {
+      "id": "map4_den_rhodra",
+      "name": "原竜の裂爪"
+    },
+    {
+      "id": "map4_bounty_kaized",
+      "name": "炉喰いの頭突き"
+    },
+    {
+      "id": "map5_trans_mill",
+      "name": "軌条の切断"
+    },
+    {
+      "id": "map5_bounty_gearwulf",
+      "name": "歯輪の切刃"
+    },
+    {
+      "id": "map5_auto_trixel",
+      "name": "自律精密突き"
+    }
+  ],
+  "hpComparison": {
+    "existingNormalSeasonStrong": 155,
+    "increaseOrEqual": 69,
+    "decrease": 86,
+    "scope": "現行の実効参考値とのHP単体比較。役割による再配分で低下する個体あり。戦闘強度・勝率の判定ではない。"
+  }
 }
