@@ -1,4 +1,5 @@
 import { gearArmorOptions } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { activeHandsGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 // 初期装備の配布と、武器・防具屋の廃止に伴う一度限りの引継ぎ。
 import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
 
@@ -22,17 +23,20 @@ function gearOptions(data) {
 export function issueStartingEquipment(data, game) {
   if (!rule(data)) return;
   const options = gearOptions(data);
+  // 片手槍と盾の組み合わせは個別の持ち方ルールで使う。
+  const startingEquipment = activeHandsGeneration(data) > 0 ? data.balance.new_game?.starting_equipment : null;
   for (const member of game.party) {
     if (data.jobsById.get(member.job)?.tier !== 'base') continue;
     // 作成画面が確定し、新しいキャラになった時だけ付ける。
-    const pieces = SLOTS.map(slot => {
-      const def = preferredGear(data, member, slot);
-      if (!def || !canEquip(data, member, slot, def).ok) {
+    const overrides = startingEquipment?.[member.job];
+    const slots = overrides?.offhand ? [...SLOTS, 'offhand'] : SLOTS;
+    for (const slot of slots) {
+      const def = overrides?.[slot] ? data.equipment.get(overrides[slot]) : preferredGear(data, member, slot);
+      if (!def || def.star !== rule(data).starter_star || def.unique || def.recipeId || !canEquip(data, member, slot, def).ok) {
         throw new Error(`${member.job} の初期装備（${slot}）がデータにありません`);
       }
-      return [slot, def.id];
-    });
-    for (const [slot, id] of pieces) member.equip[slot] = makeGear(game, id, { ...options, ...gearArmorOptions(data, id, game.armorRulesGeneration) });
+      member.equip[slot] = makeGear(game, def.id, { ...options, ...gearArmorOptions(data, def.id, game.armorRulesGeneration) });
+    }
     member.hp = maxHp(data, member);
     member.mp = maxMp(data, member);
   }
