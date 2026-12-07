@@ -29,7 +29,7 @@ export function createDebugBattleSession(data, sourceGame, { dungeonId, stoneId,
   return session;
 }
 
-const TEST_DUNGEON = 'sunlit_forest';
+const TEST_DUNGEON = 'map1_woods';
 const TEST_ENEMIES = [
   'slime', 'nut_squirrel', 'wolf_pup', 'poison_cap', 'prank_pixie',
   'glowmoss_sprite', 'mushroom_soldier', 'pollen_bug',
