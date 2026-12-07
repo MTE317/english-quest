@@ -35,6 +35,8 @@ export function civicBlock(data,game,b,actor,skill){
   if(energy && (!relic||relic.energy<energy))return '遺物のエネルギーが足りない';
   if(id==='archaeologist_A03'&&relic?.mode!=='attack'||id==='archaeologist_A04'&&relic?.mode!=='guard')return '遺物の型が違う';
   if(id==='archaeologist_A06'&&!relic)return '遺物がない';
+  if(id==='archaeologist_A06'&&battleCombatGeneration(data,b)===DEX_COMBAT
+      && (!(relic.energy>0)||!(relic.remaining>1)))return '切り替えた遺物を使える行動がない';
   if(['merchant_A05','merchant_A08'].includes(id)&&!civicItems(data,game,skill).length)return '使える品物がない';
   return '';
 }
@@ -77,7 +79,9 @@ export function finishCivicEnemy(b,index){
 }
 export function civicIncomingCut(data,game,b,target,enemy){
   let rate=0;const source=b.enemies[enemy];
-  for(const effect of Object.values(source?.civicDebuffs??{}))rate+=effect.rate;
+  const rates=Object.values(source?.civicDebuffs??{}).map(effect=>effect.rate);
+  // 考古学者の同名鑑定は、発動者ごとに残り時間は保持しつつ最も強い一件だけ効く。
+  rate+=battleCombatGeneration(data,b)===DEX_COMBAT?Math.max(0,...rates):rates.reduce((sum,value)=>sum+value,0);
   const ownMark=mark(b,enemy,target),p04=passive(data,game.party[target],'archaeologist_P04');
   if(ownMark&&p04)rate+=at([.04,.06,.08],p04);
   for(let owner=0;owner<game.party.length;owner++){

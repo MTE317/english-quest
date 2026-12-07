@@ -463,6 +463,12 @@ export function advancedSkillBlock(data, game, b, actor, skill) {
   if ((rules.requires_puppet==='attack'||rules.puppet_attack) && ally.puppet?.stance!=='attack') return '攻撃型の人形が必要';
   if ((rules.puppet_guard||rules.puppet_shield) && ally.puppet?.stance!=='guard') return '防御型の人形が必要';
   if (rules.puppet_repair && (ally.puppetRepairs??0)>=rules.puppet_repair.limit) return 'この戦闘ではもう修復できない';
+  if (battleCombatGeneration(data,b)===DEX_COMBAT && skill.job==='puppeteer') {
+    if (skill.id==='puppeteer_A03'&&ally.puppet?.stance==='guard') return 'すでに防御型です';
+    if (skill.id==='puppeteer_A05'&&ally.puppet?.hp>=ally.puppet?.maxHp) return '人形の耐久が満タン';
+    if (['puppeteer_A03','puppeteer_A04','puppeteer_A05','puppeteer_A09'].includes(skill.id)
+        && ally.puppet?.remaining<=1) return 'この行動のあと人形が消える';
+  }
   if (rules.field_guard && !activeField(game,b))return '属性の場が必要';
   if (rules.release_field && activeField(game,b)?.source!==actor)return '自分の属性の場が必要';
   if ((rules.familiar_mode||rules.familiar_shield||rules.release_familiar) && !(ally.familiar?.uses>0&&ally.familiar?.remaining>0))

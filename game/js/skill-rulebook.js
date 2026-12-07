@@ -16,7 +16,7 @@ export function installSkillRulebook(data, config) {
     const max = 1 + (base?.effect.levels?.length ?? 0);
     if (!base || !definition) throw Error(`調整先の技能が存在しません: ${id}`);
     const { mods_by_level: mods, weapons, effect_merge: patch, recovery_max_mp_rates: recovery,
-      effects_by_level: levels, base_mp: mp } = definition;
+      effects_by_level: levels, base_mp: mp, mp_by_level: mpLevels } = definition;
     if ((group === 'ultimate_changes' && (!base.isFinal || !patch))
       || ((group === 'passive_changes' || group === 'dex_passive_changes') &&
         (base.kind !== 'passive' || !Array.isArray(mods) || mods.length !== max || mods.some(m => !m || !Object.values(m).every(rate))))
@@ -38,7 +38,8 @@ export function installSkillRulebook(data, config) {
         || (mp != null && (!Number.isInteger(mp) || mp < 0))
         || (patch != null && !record(patch))
         || (levels != null && (!Array.isArray(levels) || levels.length !== max || levels.some(effect => !record(effect))))
-        || (mp == null && patch == null && levels == null)) throw Error(`追加職の技能調整値が不正です: ${id}`);
+        || (mpLevels != null && (!Array.isArray(mpLevels) || mpLevels.length !== max || mpLevels.some(value=>!Number.isInteger(value)||value<0)))
+        || (mp == null && mpLevels == null && patch == null && levels == null)) throw Error(`追加職の技能調整値が不正です: ${id}`);
       table.set(id, { ...table.get(id), additional: definition });
     } else table.set(id, { ...table.get(id), ...definition });
   }
@@ -103,9 +104,9 @@ export function retuneSkill(data, member, skill, level, generation = memberComba
   if (!change) return skill;
   const retuned = tunedSkill(skill, level, change);
   if (!change.additional) return retuned;
-  const { effect_merge: common, effects_by_level: levels, base_mp: mp } = change.additional;
+  const { effect_merge: common, effects_by_level: levels, base_mp: mp, mp_by_level: mpLevels } = change.additional;
   const resolved = mergePatch(retuned.effect, common ?? {});
-  return { ...retuned, mp: mp ?? retuned.mp,
+  return { ...retuned, mp: mpLevels?.[level - 1] ?? mp ?? retuned.mp,
     effect: { ...mergePatch(resolved, levels?.[level - 1] ?? {}), retuned: true } };
 }
 
