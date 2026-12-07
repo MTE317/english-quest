@@ -1,0 +1,853 @@
+{
+ "resolved": {
+  "count": 114,
+  "statChanges": 114,
+  "skillChanges": 27,
+  "rewards": 34,
+  "errors": []
+ },
+ "main": [
+  {
+   "scenario": "old0",
+   "routeSamples": 1080,
+   "routeWins": 1005,
+   "clear": 0.931,
+   "normalFights": 4464,
+   "normalWin": 1,
+   "normalQ": 12.04,
+   "bossSamples": 1344,
+   "bossWins": 1250,
+   "bossRate": 0.93,
+   "bossQ": 23.268,
+   "hp": 0.814,
+   "mp": 0.543,
+   "itemCost": 453.769,
+   "netGold": 12505.391,
+   "grossGold": 12959.156,
+   "exp": 645.876,
+   "ap": 133.187,
+   "materials": 5.692,
+   "gear": 6.535
+  },
+  {
+   "scenario": "new0",
+   "routeSamples": 1080,
+   "routeWins": 667,
+   "clear": 0.618,
+   "normalFights": 4087,
+   "normalWin": 0.996,
+   "normalQ": 14.718,
+   "bossSamples": 1344,
+   "bossWins": 413,
+   "bossRate": 0.307,
+   "bossQ": 39.882,
+   "hp": 0.597,
+   "mp": 0.399,
+   "itemCost": 1265.411,
+   "netGold": 4801.533,
+   "grossGold": 6066.933,
+   "exp": 432.456,
+   "ap": 106.371,
+   "materials": 4.164,
+   "gear": 4.176
+  },
+  {
+   "scenario": "new3",
+   "routeSamples": 1080,
+   "routeWins": 697,
+   "clear": 0.645,
+   "normalFights": 4252,
+   "normalWin": 0.995,
+   "normalQ": 13.016,
+   "bossSamples": 1344,
+   "bossWins": 800,
+   "bossRate": 0.595,
+   "bossQ": 36.175,
+   "hp": 0.622,
+   "mp": 0.463,
+   "itemCost": 1264.256,
+   "netGold": 5374.098,
+   "grossGold": 6638.333,
+   "exp": 480.838,
+   "ap": 115.204,
+   "materials": 4.292,
+   "gear": 4.355
+  },
+  {
+   "scenario": "new5",
+   "routeSamples": 1080,
+   "routeWins": 770,
+   "clear": 0.713,
+   "normalFights": 4346,
+   "normalWin": 0.996,
+   "normalQ": 12.116,
+   "bossSamples": 1344,
+   "bossWins": 988,
+   "bossRate": 0.735,
+   "bossQ": 33.879,
+   "hp": 0.695,
+   "mp": 0.521,
+   "itemCost": 1250.642,
+   "netGold": 6609.611,
+   "grossGold": 7860.244,
+   "exp": 534.22,
+   "ap": 122.949,
+   "materials": 4.612,
+   "gear": 4.845
+  },
+  {
+   "scenario": "prepared",
+   "routeSamples": 1080,
+   "routeWins": 966,
+   "clear": 0.894,
+   "normalFights": 4433,
+   "normalWin": 0.999,
+   "normalQ": 12.04,
+   "bossSamples": 1344,
+   "bossWins": 1286,
+   "bossRate": 0.957,
+   "bossQ": 31.793,
+   "hp": 0.776,
+   "mp": 0.537,
+   "itemCost": 1119.267,
+   "netGold": 10010.9,
+   "grossGold": 11130.156,
+   "exp": 636.542,
+   "ap": 135.769,
+   "materials": 5.581,
+   "gear": 6.339
+  }
+ ],
+ "arrival": [
+  {
+   "scenario": "sameLvPreparedFullBag",
+   "routeSamples": 912,
+   "wins": 792,
+   "clear": 0.869,
+   "meanQuestions": 96.642,
+   "itemCost": 4531.253,
+   "grossGold": 14983.053,
+   "netGold": 10451.811,
+   "materials": 4.618,
+   "gear": 7.017,
+   "weak": [
+    [
+     "15",
+     "荊冠の古城",
+     24,
+     0.479,
+     0.923
+    ],
+    [
+     "24",
+     "水没街区",
+     14,
+     0.563,
+     1.113
+    ],
+    [
+     "26",
+     "海王の宮殿",
+     17,
+     0.708,
+     1.134
+    ],
+    [
+     "36",
+     "原初の竜窟",
+     37,
+     0.792,
+     1.054
+    ],
+    [
+     "45",
+     "零号封印区",
+     44,
+     0.688,
+     0.95
+    ]
+   ]
+  },
+  {
+   "scenario": "arrivalUnenhancedFullBag",
+   "routeSamples": 912,
+   "wins": 136,
+   "clear": 0.149,
+   "meanQuestions": 105.853,
+   "itemCost": 5309.621,
+   "grossGold": 2029.789,
+   "netGold": -3279.832,
+   "materials": 0.796,
+   "gear": 1.112,
+   "weak": [
+    [
+     "15",
+     "荊冠の古城",
+     29,
+     0.042,
+     1.207
+    ],
+    [
+     "05",
+     "古い地下墓地",
+     8,
+     0.042,
+     1.156
+    ],
+    [
+     "07",
+     "石守りの峠",
+     9,
+     0.083,
+     1.394
+    ],
+    [
+     "11",
+     "風鳴りの山道",
+     11,
+     0.271,
+     1.27
+    ],
+    [
+     "12",
+     "森王の門",
+     13,
+     0.042,
+     1.338
+    ],
+    [
+     "20",
+     "珊瑚の浅瀬",
+     11,
+     0.104,
+     1.5
+    ],
+    [
+     "24",
+     "水没街区",
+     16,
+     0.021,
+     1.212
+    ],
+    [
+     "25",
+     "月潮の祭壇",
+     17,
+     0.167,
+     1.325
+    ],
+    [
+     "26",
+     "海王の宮殿",
+     19,
+     0,
+     1.335
+    ],
+    [
+     "33",
+     "雷鳴の稜線",
+     31,
+     0.063,
+     1.382
+    ],
+    [
+     "34",
+     "星降る泉",
+     30,
+     0.125,
+     1.186
+    ],
+    [
+     "35",
+     "天蓋の祭壇",
+     34,
+     0.146,
+     1.278
+    ],
+    [
+     "36",
+     "原初の竜窟",
+     39,
+     0.021,
+     1.319
+    ],
+    [
+     "38",
+     "廃棄された工廠",
+     31,
+     0.104,
+     1.536
+    ],
+    [
+     "40",
+     "封印回廊",
+     33,
+     0.167,
+     1.398
+    ],
+    [
+     "42",
+     "中枢昇降塔",
+     36,
+     0.271,
+     1.461
+    ],
+    [
+     "44",
+     "古代都市の心臓",
+     39,
+     0.063,
+     1.387
+    ],
+    [
+     "45",
+     "零号封印区",
+     47,
+     0.104,
+     1.176
+    ]
+   ]
+  },
+  {
+   "scenario": "arrivalPreparedFullBag",
+   "routeSamples": 912,
+   "wins": 864,
+   "clear": 0.947,
+   "meanQuestions": 91.805,
+   "itemCost": 3956.911,
+   "grossGold": 16690.395,
+   "netGold": 12733.489,
+   "materials": 5.302,
+   "gear": 8.041,
+   "weak": [
+    [
+     "36",
+     "原初の竜窟",
+     39,
+     0.792,
+     0.994
+    ],
+    [
+     "45",
+     "零号封印区",
+     47,
+     0.833,
+     0.902
+    ]
+   ]
+  }
+ ],
+ "arrivalPairs": [
+  {
+   "node": "02",
+   "name": "街道の井戸",
+   "lv": 3,
+   "unprepared": 1,
+   "prepared": 1,
+   "unwarned": 0.404,
+   "telegraphed": 0.125
+  },
+  {
+   "node": "15",
+   "name": "荊冠の古城",
+   "lv": 29,
+   "unprepared": 0.042,
+   "prepared": 0.958,
+   "unwarned": 0.803,
+   "telegraphed": 0.311
+  },
+  {
+   "node": "05",
+   "name": "古い地下墓地",
+   "lv": 8,
+   "unprepared": 0.042,
+   "prepared": 0.938,
+   "unwarned": 1.031,
+   "telegraphed": 0.429
+  },
+  {
+   "node": "07",
+   "name": "石守りの峠",
+   "lv": 9,
+   "unprepared": 0.083,
+   "prepared": 0.938,
+   "unwarned": 0.982,
+   "telegraphed": 0.291
+  },
+  {
+   "node": "11",
+   "name": "風鳴りの山道",
+   "lv": 11,
+   "unprepared": 0.271,
+   "prepared": 1,
+   "unwarned": 0.804,
+   "telegraphed": 0.401
+  },
+  {
+   "node": "12",
+   "name": "森王の門",
+   "lv": 13,
+   "unprepared": 0.042,
+   "prepared": 0.979,
+   "unwarned": 0.983,
+   "telegraphed": 0.691
+  },
+  {
+   "node": "20",
+   "name": "珊瑚の浅瀬",
+   "lv": 11,
+   "unprepared": 0.104,
+   "prepared": 1,
+   "unwarned": 1.035,
+   "telegraphed": 0.249
+  },
+  {
+   "node": "24",
+   "name": "水没街区",
+   "lv": 16,
+   "unprepared": 0.021,
+   "prepared": 0.875,
+   "unwarned": 0.993,
+   "telegraphed": 0.43
+  },
+  {
+   "node": "25",
+   "name": "月潮の祭壇",
+   "lv": 17,
+   "unprepared": 0.167,
+   "prepared": 1,
+   "unwarned": 0.831,
+   "telegraphed": 0.433
+  },
+  {
+   "node": "26",
+   "name": "海王の宮殿",
+   "lv": 19,
+   "unprepared": 0,
+   "prepared": 0.917,
+   "unwarned": 1.011,
+   "telegraphed": 0.598
+  },
+  {
+   "node": "33",
+   "name": "雷鳴の稜線",
+   "lv": 31,
+   "unprepared": 0.063,
+   "prepared": 0.958,
+   "unwarned": 0.957,
+   "telegraphed": 0.567
+  },
+  {
+   "node": "34",
+   "name": "星降る泉",
+   "lv": 30,
+   "unprepared": 0.125,
+   "prepared": 1,
+   "unwarned": 0.757,
+   "telegraphed": 0.437
+  },
+  {
+   "node": "35",
+   "name": "天蓋の祭壇",
+   "lv": 34,
+   "unprepared": 0.146,
+   "prepared": 0.958,
+   "unwarned": 1.008,
+   "telegraphed": 0.531
+  },
+  {
+   "node": "36",
+   "name": "原初の竜窟",
+   "lv": 39,
+   "unprepared": 0.021,
+   "prepared": 0.792,
+   "unwarned": 0.994,
+   "telegraphed": 0.579
+  },
+  {
+   "node": "38",
+   "name": "廃棄された工廠",
+   "lv": 31,
+   "unprepared": 0.104,
+   "prepared": 1,
+   "unwarned": 1.033,
+   "telegraphed": 0.592
+  },
+  {
+   "node": "40",
+   "name": "封印回廊",
+   "lv": 33,
+   "unprepared": 0.167,
+   "prepared": 0.917,
+   "unwarned": 0.956,
+   "telegraphed": 0.583
+  },
+  {
+   "node": "42",
+   "name": "中枢昇降塔",
+   "lv": 36,
+   "unprepared": 0.271,
+   "prepared": 1,
+   "unwarned": 0.978,
+   "telegraphed": 0.618
+  },
+  {
+   "node": "44",
+   "name": "古代都市の心臓",
+   "lv": 39,
+   "unprepared": 0.063,
+   "prepared": 0.938,
+   "unwarned": 1.097,
+   "telegraphed": 0.589
+  },
+  {
+   "node": "45",
+   "name": "零号封印区",
+   "lv": 47,
+   "unprepared": 0.104,
+   "prepared": 0.833,
+   "unwarned": 0.902,
+   "telegraphed": 0.425
+  }
+ ],
+ "boss": [
+  {
+   "node": "02",
+   "id": "map1_well_keeper",
+   "name": "井守のグラム",
+   "grade": "midboss",
+   "unprepared": 1,
+   "prepared": 1,
+   "q": 18.8,
+   "unwarned": 0.41,
+   "telegraphed": 0.232,
+   "fullHpLethal": 0
+  },
+  {
+   "node": "15",
+   "id": "map1_castle_mordred",
+   "name": "モルドレッド",
+   "grade": "midboss",
+   "unprepared": 0.271,
+   "prepared": 1,
+   "q": 28.4,
+   "unwarned": 1.011,
+   "telegraphed": 0.577,
+   "fullHpLethal": 4
+  },
+  {
+   "node": "15",
+   "id": "map1_castle_lord",
+   "name": "荊冠王",
+   "grade": "optionalBoss",
+   "unprepared": 0.188,
+   "prepared": 0.979,
+   "q": 54.7,
+   "unwarned": 0.65,
+   "telegraphed": 0.453,
+   "fullHpLethal": 0
+  },
+  {
+   "node": "05",
+   "id": "map2_catacombs_verm",
+   "name": "骨鐘のヴェルム",
+   "grade": "midboss",
+   "unprepared": 0.688,
+   "prepared": 1,
+   "q": 25.4,
+   "unwarned": 0.867,
+   "telegraphed": 0.286,
+   "fullHpLethal": 1
+  },
+  {
+   "node": "05",
+   "id": "map2_catacombs_nox",
+   "name": "冥燭のノクス",
+   "grade": "regionalBoss",
+   "unprepared": 0.521,
+   "prepared": 1,
+   "q": 40.3,
+   "unwarned": 0.571,
+   "telegraphed": 0.464,
+   "fullHpLethal": 0
+  },
+  {
+   "node": "07",
+   "id": "map2_pass_grondel",
+   "name": "グランドル",
+   "grade": "regionalBoss",
+   "unprepared": 0.063,
+   "prepared": 0.833,
+   "q": 36,
+   "unwarned": 1.175,
+   "telegraphed": 0.297,
+   "fullHpLethal": 9
+  },
+  {
+   "node": "11",
+   "id": "map2_trail_valstorm",
+   "name": "ヴァルストーム",
+   "grade": "regionalBoss",
+   "unprepared": 0.396,
+   "prepared": 1,
+   "q": 23.3,
+   "unwarned": 0.833,
+   "telegraphed": 0.429,
+   "fullHpLethal": 0
+  },
+  {
+   "node": "12",
+   "id": "map2_gate_bulk",
+   "name": "樹門のバルク",
+   "grade": "midboss",
+   "unprepared": 0.271,
+   "prepared": 0.979,
+   "q": 26.1,
+   "unwarned": 0.884,
+   "telegraphed": 0.242,
+   "fullHpLethal": 0
+  },
+  {
+   "node": "12",
+   "id": "map2_gate_sylvan",
+   "name": "森王シルヴァン",
+   "grade": "regionalBoss",
+   "unprepared": 0.063,
+   "prepared": 0.833,
+   "q": 29.5,
+   "unwarned": 1.223,
+   "telegraphed": 0.844,
+   "fullHpLethal": 55
+  },
+  {
+   "node": "20",
+   "id": "map3_coral_shelka",
+   "name": "珊瑚甲のシェルカ",
+   "grade": "regionalBoss",
+   "unprepared": 0.146,
+   "prepared": 0.979,
+   "q": 36.7,
+   "unwarned": 1.194,
+   "telegraphed": 0.263,
+   "fullHpLethal": 14
+  },
+  {
+   "node": "24",
+   "id": "map3_city_zalk",
+   "name": "沈門のザルク",
+   "grade": "midboss",
+   "unprepared": 0.25,
+   "prepared": 1,
+   "q": 25.8,
+   "unwarned": 0.984,
+   "telegraphed": 0.232,
+   "fullHpLethal": 3
+  },
+  {
+   "node": "24",
+   "id": "map3_city_neris",
+   "name": "沈都のネリス",
+   "grade": "regionalBoss",
+   "unprepared": 0.042,
+   "prepared": 1,
+   "q": 38.2,
+   "unwarned": 0.87,
+   "telegraphed": 0.447,
+   "fullHpLethal": 0
+  },
+  {
+   "node": "25",
+   "id": "map3_altar_selene",
+   "name": "月潮のセレーネ",
+   "grade": "regionalBoss",
+   "unprepared": 0.146,
+   "prepared": 1,
+   "q": 34.3,
+   "unwarned": 0.855,
+   "telegraphed": 0.457,
+   "fullHpLethal": 0
+  },
+  {
+   "node": "26",
+   "id": "map3_palace_triton",
+   "name": "潮門のトリトン",
+   "grade": "midboss",
+   "unprepared": 0.125,
+   "prepared": 1,
+   "q": 25.5,
+   "unwarned": 0.919,
+   "telegraphed": 0.234,
+   "fullHpLethal": 1
+  },
+  {
+   "node": "26",
+   "id": "map3_palace_neptos",
+   "name": "海王ネプトス",
+   "grade": "regionalBoss",
+   "unprepared": 0.083,
+   "prepared": 0.813,
+   "q": 37.3,
+   "unwarned": 1.163,
+   "telegraphed": 0.471,
+   "fullHpLethal": 44
+  },
+  {
+   "node": "33",
+   "id": "map4_ridge_zaig",
+   "name": "雷角のザイグ",
+   "grade": "regionalBoss",
+   "unprepared": 0.146,
+   "prepared": 0.875,
+   "q": 25.8,
+   "unwarned": 1.279,
+   "telegraphed": 0.47,
+   "fullHpLethal": 33
+  },
+  {
+   "node": "34",
+   "id": "map4_spring_aster",
+   "name": "星泉のアステル",
+   "grade": "regionalBoss",
+   "unprepared": 0.208,
+   "prepared": 1,
+   "q": 24.8,
+   "unwarned": 0.875,
+   "telegraphed": 0.463,
+   "fullHpLethal": 0
+  },
+  {
+   "node": "35",
+   "id": "map4_canopy_orion",
+   "name": "星門のオリオン",
+   "grade": "midboss",
+   "unprepared": 0.438,
+   "prepared": 0.979,
+   "q": 29.3,
+   "unwarned": 0.937,
+   "telegraphed": 0.217,
+   "fullHpLethal": 0
+  },
+  {
+   "node": "35",
+   "id": "map4_canopy_caeloth",
+   "name": "天蓋主カエロス",
+   "grade": "regionalBoss",
+   "unprepared": 0.292,
+   "prepared": 1,
+   "q": 27.9,
+   "unwarned": 0.805,
+   "telegraphed": 0.467,
+   "fullHpLethal": 0
+  },
+  {
+   "node": "36",
+   "id": "map4_den_baruk",
+   "name": "灰竜バルーク",
+   "grade": "midboss",
+   "unprepared": 0.688,
+   "prepared": 0.958,
+   "q": 22.2,
+   "unwarned": 1.093,
+   "telegraphed": 0.47,
+   "fullHpLethal": 37
+  },
+  {
+   "node": "36",
+   "id": "map4_den_ryuzan",
+   "name": "原竜リュザン",
+   "grade": "optionalBoss",
+   "unprepared": 0.125,
+   "prepared": 0.792,
+   "q": 37.9,
+   "unwarned": 1.488,
+   "telegraphed": 0.481,
+   "fullHpLethal": 76
+  },
+  {
+   "node": "38",
+   "id": "map5_foundry_bastion",
+   "name": "炉心機バスティオン",
+   "grade": "regionalBoss",
+   "unprepared": 0.271,
+   "prepared": 0.979,
+   "q": 33.1,
+   "unwarned": 1.204,
+   "telegraphed": 0.484,
+   "fullHpLethal": 18
+  },
+  {
+   "node": "40",
+   "id": "map5_seal_gramus",
+   "name": "封門のグラムス",
+   "grade": "midboss",
+   "unprepared": 0.208,
+   "prepared": 0.854,
+   "q": 23.5,
+   "unwarned": 1.235,
+   "telegraphed": 0.477,
+   "fullHpLethal": 35
+  },
+  {
+   "node": "42",
+   "id": "map5_tower_arkon",
+   "name": "昇降機アーコン",
+   "grade": "regionalBoss",
+   "unprepared": 0.25,
+   "prepared": 1,
+   "q": 47.8,
+   "unwarned": 1.092,
+   "telegraphed": 0.469,
+   "fullHpLethal": 10
+  },
+  {
+   "node": "44",
+   "id": "map5_core_vertig",
+   "name": "城核のヴェルティグ",
+   "grade": "midboss",
+   "unprepared": 0.479,
+   "prepared": 1,
+   "q": 28.6,
+   "unwarned": 0.973,
+   "telegraphed": 0.221,
+   "fullHpLethal": 0
+  },
+  {
+   "node": "44",
+   "id": "map5_core_lumegis",
+   "name": "都心核ルメギス",
+   "grade": "regionalBoss",
+   "unprepared": 0.104,
+   "prepared": 1,
+   "q": 47.7,
+   "unwarned": 0.996,
+   "telegraphed": 0.645,
+   "fullHpLethal": 3
+  },
+  {
+   "node": "45",
+   "id": "map5_null_orthez",
+   "name": "封骸オルテス",
+   "grade": "midboss",
+   "unprepared": 0.917,
+   "prepared": 1,
+   "q": 22,
+   "unwarned": 0.993,
+   "telegraphed": 0.2,
+   "fullHpLethal": 2
+  },
+  {
+   "node": "45",
+   "id": "map5_null_azravel",
+   "name": "零号アズラヴェル",
+   "grade": "optionalBoss",
+   "unprepared": 0.229,
+   "prepared": 0.938,
+   "q": 39.3,
+   "unwarned": 0.957,
+   "telegraphed": 0.551,
+   "fullHpLethal": 1
+  }
+ ],
+ "matched": 10,
+ "limits": "Prototype fixed kits; no live engine or legal progression. Rates are empirical at the specified seed/conditions."
+}
