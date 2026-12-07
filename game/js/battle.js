@@ -762,6 +762,41 @@ function mpTransferTargetBlock(data, game, b, actor, target) {
   return member.mp >= maxMp(data, member) ? 'MPが満タン' : '';
 }
 
+// 巫女の回復・治療は、戦闘メニューと回答直前で同じ対象条件を確認する。
+function shrineCureTargetBlock(data, game, b, target, skill) {
+  const member = game.party[target];
+  if (!member || member.hp <= 0 || isPetrified(b, target)) return '生存している対象を選んでください';
+  return mysticCureIds(data, b, target, skill.effect.rules.mystic).length ? '' : '治せる状態異常がない';
+}
+
+function shrineOfferingRecovery(data, member, rule) {
+  const maximum = maxMp(data, member);
+  return Math.min(rule.restore, Math.floor(maximum * rule.mpRestoreCapMaxMp), maximum - member.mp);
+}
+
+function shrineNoEffectBlock(data, game, b, actor, skill) {
+  if (battleCombatGeneration(data, b) !== DEX_COMBAT) return '';
+  if (skill.id === 'shrine_maiden_A02' && !game.party.some((_, target) => !shrineCureTargetBlock(data, game, b, target, skill))) {
+    return '治せる状態異常のある味方がいない';
+  }
+  if (skill.id === 'shrine_maiden_A09' && !game.party.some((member, target) =>
+    target !== actor && member.hp > 0 && !isPetrified(b, target) &&
+    shrineOfferingRecovery(data, member, skill.effect.rules.mystic) > 0
+  )) return 'MPを回復できる味方がいない';
+  return '';
+}
+
+// 現行世代で、怒気がない鎮心や、治療対象がない強行突破では手番を消費しない。
+function berserkerNoEffectBlock(data, b, actor, skill) {
+  if (battleCombatGeneration(data, b) !== DEX_COMBAT) return '';
+  const a = b.allies[actor];
+  if (skill.id === 'berserker_A05' && !(a.anger > 0) && !a.masterEffects?.berserker_A03)
+    return '怒気も「吼える」の効果もない';
+  if (skill.id === 'berserker_A07' && !skill.effect.rules?.cure_statuses?.some(id => a.statuses?.[id]))
+    return '解除できる状態異常がない';
+  return '';
+}
+
 function skillBlock(data, game, b, i, s) {
   const m = game.party[i];
   const a = b.allies[i];
@@ -769,6 +804,8 @@ function skillBlock(data, game, b, i, s) {
   if (equipmentReason) return equipmentReason;
   const finaleReason = songEndBlock(game, b, i, s);
   if (finaleReason) return finaleReason;
+  const shrineReason = shrineNoEffectBlock(data, game, b, i, s) || berserkerNoEffectBlock(data, b, i, s);
+  if (shrineReason) return shrineReason;
   const advancedBlock = advancedSkillBlock(data, game, b, i, s);
   if (advancedBlock) return advancedBlock;
   const mysticBlock = mysticSkillBlock(b, i, s);
@@ -837,6 +874,9 @@ export function actionOptions(data, game, b, i) {
     if (['archaeologist_A05', 'archaeologist_A08'].includes(s.id)) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((enemy, index) => [index, enemy.civicMarks?.[i] ? '' : '鑑定印がない'])));
     const allyTargetReasons = s.id === 'merchant_A03' || isMpTransfer(s) ? Object.fromEntries(game.party.map((_, index) => [index,
       mpTransferTargetBlock(data, game, b, i, index)])) : {};
+    if (s.id === 'shrine_maiden_A02' && battleCombatGeneration(data, b) === DEX_COMBAT)
+      Object.assign(allyTargetReasons, Object.fromEntries(game.party.map((_, index) => [index,
+        shrineCureTargetBlock(data, game, b, index, s)])));
     const noTarget = Object.keys(targetReasons).length && b.enemies.every((enemy, index) => enemy.hp <= 0 || targetReasons[index]);
     const noAlly = Object.keys(allyTargetReasons).length && game.party.every((member, index) => member.hp <= 0 || b.allies[index].statuses?.petrify || allyTargetReasons[index]);
     const steal = s.kind === 'utility' && s.effect.rules?.steal;
@@ -930,6 +970,11 @@ export function resolvePending(data, game, b, correct) {
   if (p.action.type === 'skill') {
     const skill = effectiveSkill(data, m, data.skills.get(p.action.skillId), { generation:battleCombatGeneration(data, b) });
     const reason = skillEquipmentBlock(data, m, skill) || songEndBlock(game, b, i, skill)
+      || shrineNoEffectBlock(data, game, b, i, skill) || berserkerNoEffectBlock(data, b, i, skill)
+      || ((skill.id === 'elementalist_A07' || skill.id === 'elementalist_A08') && battleCombatGeneration(data,b) === DEX_COMBAT
+        ? advancedSkillBlock(data,game,b,i,skill) : '')
+      || (skill.id === 'shrine_maiden_A02' && battleCombatGeneration(data, b) === DEX_COMBAT
+        ? shrineCureTargetBlock(data, game, b, p.action.target, skill) : '')
       || (isMpTransfer(skill) ? mpTransferTargetBlock(data, game, b, i, p.action.target) : '');
     if (reason) { b.pending = null; return { blocked: reason }; }
   }
@@ -2411,13 +2456,17 @@ function applyMysticAttackAfter(data, game, b, actor, target, skill, cm, result)
     }
   }
 }
-function mysticCure(data, game, b, actor, target, rule, cm) {
+function mysticCureIds(data, b, target, rule) {
   const status = b.allies[target].statuses;
   const allowed = Array.isArray(rule.cure) ? rule.cure : null;
-  const ids = Object.keys(status).filter(id => id !== 'petrify' && (
+  return Object.keys(status).filter(id => id !== 'petrify' && (
     allowed ? allowed.includes(id) : Boolean(data.statusEffects.get(id)?.cure?.length)))
     .sort((left,right) => (status[left].turns ?? 0) - (status[right].turns ?? 0) || left.localeCompare(right));
-  const removed = ids.slice(0, Math.max(1, Math.floor((rule.cureCount ?? rule.count ?? 1) * cm)));
+}
+
+function mysticCure(data, game, b, actor, target, rule, cm) {
+  const status = b.allies[target].statuses;
+  const removed = mysticCureIds(data, b, target, rule).slice(0, Math.max(1, Math.floor((rule.cureCount ?? rule.count ?? 1) * cm)));
   for (const id of removed) {
     delete status[id];
     game.party[target].persist = (game.party[target].persist ?? []).filter(value => value !== id);
@@ -2474,8 +2523,7 @@ function applyMysticSkillRules(data,game,b,actor,skill,target,cm,living) {
   }
   if (skill.id === 'shrine_maiden_A09') for (const t of living.filter(t=>t!==actor)) {
     const targetMember=game.party[t];
-    targetMember.mp+=Math.min(r.restore,Math.floor(maxMp(data,targetMember)*r.mpRestoreCapMaxMp),
-      maxMp(data,targetMember)-targetMember.mp);
+    targetMember.mp+=shrineOfferingRecovery(data,targetMember,r);
   }
   if (skill.id === 'shrine_maiden_U01') for (const t of living)
     grantMasterEffect(b,t,skill.id,{source:actor,remaining:r.preventNextStatus.turns,preventCharges:1});
@@ -2541,11 +2589,11 @@ function applyCompanionSkillRules(data,game,b,actor,skill,target,cm,action,livin
   }
   const step=1+ruleNumber(data,member,'step_bonus');
   if(rule.dance_spd)for(const t of living)grantMasterEffect(b,t,skill.id,{values:{spd:rule.dance_spd*step*cm},
-    source:actor,remaining:1});
+    source:actor,remaining:rule.dance_spd_turns??1});
   if(rule.dance_evasion)grantMasterEffect(b,target,skill.id,{values:{eva:rule.dance_evasion*step*cm},
     source:actor,remaining:1});
   if(rule.dance_next_damage)for(const t of living)grantMasterEffect(b,t,`${skill.id}:damage`,{
-    nextDamage:{tag:'',rate:(rule.dance_next_damage+(ally.advancedAction?.rhythmSpent??0)*(rule.rhythm_bonus??0))*cm},
+    nextDamage:{tag:'',direct:rule.dance_direct_followup === true,rate:(rule.dance_next_damage+(ally.advancedAction?.rhythmSpent??0)*(rule.rhythm_bonus??0))*cm},
     source:actor,remaining:2});
   if(rule.dance_ultimate){
     const cureable=new Set(['poison','toxic','burn','bleed','curse','bind','fear','silence','blind','confusion','charm','weaken']);
@@ -2553,7 +2601,7 @@ function applyCompanionSkillRules(data,game,b,actor,skill,target,cm,action,livin
       const id=Object.keys(b.allies[t].statuses).filter(key=>cureable.has(key))
         .sort((a,c)=>(b.allies[t].statuses[a].turns??0)-(b.allies[t].statuses[c].turns??0)||a.localeCompare(c))[0];
       if(id)cureAlly(data,game,b,t,status=>status.id===id);
-      grantMasterEffect(b,t,`${skill.id}:damage`,{nextDamage:{tag:'',rate:.10*cm},source:actor,remaining:2});
+      grantMasterEffect(b,t,`${skill.id}:damage`,{nextDamage:{tag:'',direct:rule.dance_direct_followup === true,rate:.10*cm},source:actor,remaining:2});
     }
     for(const e of livingEnemies(b))inflictByActor(data,game,b,actor,e,['charm',.35],cm);
   }

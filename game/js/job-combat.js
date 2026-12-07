@@ -30,6 +30,11 @@ export function matchesTag(skill, tag) {
   if (tag === 'healing') return healingSkill(skill);
   return masterTags(skill).includes(tag);
 }
+function nextDamageMatches(skill, effect) {
+  // A positional dance buff covers both the normal attack and a direct attack skill,
+  // but not recovery, support or subordinate effects. Leave other tags unchanged.
+  return effect.direct ? !skill || skill.kind === 'attack' && !reactionSkill(skill) : matchesTag(skill, effect.tag);
+}
 export function masterCondition(data, game, b, actor, target, condition = {}, skill = null) {
   const a = b.allies[actor], member = game.party[actor], enemy = b.enemies[target];
   const testStatus = unit => Boolean(unit && (condition.statuses?.length
@@ -123,7 +128,7 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
   if (skill?.effect?.base === 'mag' && a.advancedAction?.executed && !reactionSkill(skill)) rate += a.advancedAction.cloneFocus ?? 0;
   if (skill?.effect?.rules?.covered_attack_bonus && a.lastCoverClock != null && a.lastCoverClock >= (a.previousActionClock ?? -1)) rate += skill.effect.rules.covered_attack_bonus / (skill.effect.m || 1);
   for (const effect of Object.values(a.masterEffects ?? {})) {
-    if (effect.nextDamage && matchesTag(skill, effect.nextDamage.tag)) rate += effect.nextDamage.rate;
+    if (effect.nextDamage && nextDamageMatches(skill, effect.nextDamage)) rate += effect.nextDamage.rate;
     if (masterTags(skill).includes('qigong')) rate += effect.qigongDamage ?? 0;
     if (skill?.effect?.base === 'mag' && effect.magicDamage && (!effect.magicDamage.normalOnly || directMagic(skill))
       && effect.magicDamage.elements.some(element => elements.includes(element))) rate += effect.magicDamage.rate;
@@ -402,7 +407,7 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
   for (const [key, effect] of Object.entries(a.masterEffects ?? {})) {
     if (effect.grantedClock === b.actionClock) continue;
     if (effect.nextMpSave && matchesTag(skill, effect.nextMpSave.tag) && ((effect.nextMpSave.uses ??= 1), --effect.nextMpSave.uses <= 0)) delete a.masterEffects[key];
-    if (effect.nextDamage && matchesTag(skill, effect.nextDamage.tag)) delete a.masterEffects[key];
+    if (effect.nextDamage && nextDamageMatches(skill, effect.nextDamage)) delete a.masterEffects[key];
   }
   a.previousWeaponSkill = weaponSkill(skill) ? skill.id : null;
   if (skill && !skill.isFinal && skill.kind !== 'passive') a.firstActiveUsed = true;
