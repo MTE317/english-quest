@@ -1,8 +1,5 @@
 // 専用のテスト戦闘だけで使う。保存先はメモリ内に限定する。
-import { GameSession } from './save.js?v=study-journal-1';
-import { createBattle } from './battle.js?v=enemy-action-names-1';
-import { makeEncounter } from './encounter.js?v=comprehensive-audit-1';
-import { maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
+import { createDebugBattleSession } from './debug-battle.js?v=enemy-count-debug-1';
 
 export function applyPartyDebugStatus(data, game, battle, statusId) {
   const status = statusId ? data.statusEffects.get(statusId) : null;
@@ -21,27 +18,9 @@ export function createStatusDebugSession(data, sourceGame, { dungeonId, stoneId,
   if (!sourceGame?.party?.length) throw new Error('先にパーティーを作ってください。');
   if (!data.dungeons.has(dungeonId)) throw new Error('ダンジョンが見つかりません。');
   if (statusId && !data.statusEffects.has(statusId)) throw new Error('状態異常が見つかりません。');
-  const entries = new Map();
-  const memory = {
-    getItem: key => entries.get(key) ?? null,
-    setItem: (key, value) => entries.set(key, String(value)),
-    removeItem: key => entries.delete(key),
-  };
-  const session = new GameSession({ storage: memory });
-  session.startNew(sourceGame);
-  for (const member of session.game.party) {
-    member.persist = [];
-    delete member.persistState;
-    member.hp = maxHp(data, member);
-    member.mp = maxMp(data, member);
-  }
-  session.enterDungeon({ dungeonId, stoneId });
-  let rngState = seed >>> 0;
-  const rng = () => { rngState = (Math.imul(rngState, 1664525) + 1013904223) >>> 0; return rngState / 2 ** 32; };
-  const enemies = makeEncounter(data, dungeonId, 1, rng, { elites: false });
-  const battle = createBattle(data, session.game, { enemies, seed, firstBattle: true });
-  applyPartyDebugStatus(data, session.game, battle, statusId);
-  session.setBattle(battle);
+  const session = createDebugBattleSession(data, sourceGame, { dungeonId, stoneId, seed });
+  applyPartyDebugStatus(data, session.game, session.run.battle, statusId);
+  session.save();
   return session;
 }
 
