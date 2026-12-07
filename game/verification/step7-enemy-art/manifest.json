@@ -1,0 +1,95 @@
+{
+  "02": [
+    "eq3_lamp_bug"
+  ],
+  "03": [
+    "eq3_lantern_fairy"
+  ],
+  "04": [
+    "eq3_shadow_scout"
+  ],
+  "06": [
+    "eq3_sun_bloom"
+  ],
+  "08": [
+    "eq3_road_wisp",
+    "eq3_ember_imp"
+  ],
+  "13": [
+    "eq3_mantis",
+    "eq3_stingbee",
+    "eq3_bloom"
+  ],
+  "05": [
+    "eq3_road_wisp"
+  ],
+  "09": [
+    "eq3_spark_golem"
+  ],
+  "07": [
+    "eq3_stone_young"
+  ],
+  "17": [
+    "eq3_crystal_fae"
+  ],
+  "18": [
+    "eq3_reservoir_jelly"
+  ],
+  "22": [
+    "eq3_tide_ghost"
+  ],
+  "24": [
+    "eq3_drowned_marshal",
+    "eq3_tide_ghost"
+  ],
+  "25": [
+    "eq3_moon_guard"
+  ],
+  "28": [
+    "eq3_ash_beetle"
+  ],
+  "30": [
+    "eq3_flame_demon"
+  ],
+  "31": [
+    "eq3_frost_bird"
+  ],
+  "32": [
+    "eq3_coolant_slime"
+  ],
+  "34": [
+    "eq3_star_fairy"
+  ],
+  "36": [
+    "eq3_frost_dragon"
+  ],
+  "37": [
+    "eq3_fan_giant"
+  ],
+  "39": [
+    "eq3_auto_ranger"
+  ],
+  "40": [
+    "eq3_seal_ghost"
+  ],
+  "41": [
+    "eq3_fan_giant"
+  ],
+  "42": [
+    "eq3_tower_falcon"
+  ],
+  "43": [
+    "eq3_lab_vine",
+    "eq3_lab_moth"
+  ],
+  "44": [
+    "eq3_core_spirit"
+  ],
+  "45": [
+    "eq3_sealed_dragon",
+    "eq3_sealed_golem",
+    "eq3_sealed_spirit",
+    "eq3_sealed_moth",
+    "eq3_sealed_tree"
+  ]
+}
