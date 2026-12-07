@@ -1,0 +1,116 @@
+{
+  "sourceCommit": "b82c0f3dedcf1347a52c4eae426dc54efe788542",
+  "changeFromStep3": {
+    "dungeonRenames": [
+      {
+        "key": "13",
+        "id": "map1_field",
+        "before": "群生の野原",
+        "after": "羽音の野原",
+        "art": "背景差し替え。既存ID・接続を維持。"
+      }
+    ],
+    "themeAttributeRevisions": [
+      {
+        "node": "13",
+        "attrs": [
+          "pierce",
+          "slash",
+          "earth"
+        ],
+        "reason": "STEP3の個別技と期待出現数に合う代表属性に調整。排他的制限なし。"
+      },
+      {
+        "node": "17",
+        "attrs": [
+          "ice",
+          "thunder",
+          "none",
+          "wind"
+        ],
+        "reason": "STEP3の個別技と期待出現数に合う代表属性に調整。排他的制限なし。"
+      },
+      {
+        "node": "19",
+        "attrs": [
+          "slash",
+          "wind",
+          "water"
+        ],
+        "reason": "STEP3の個別技と期待出現数に合う代表属性に調整。排他的制限なし。"
+      },
+      {
+        "node": "06",
+        "attrs": [
+          "light",
+          "wind",
+          "earth"
+        ],
+        "reason": "STEP3の個別技と期待出現数に合う代表属性に調整。排他的制限なし。"
+      }
+    ],
+    "newEnemyArt": 34,
+    "additionalLocations": [
+      {
+        "id": "poison_cap",
+        "name": "モルキノ",
+        "added": [
+          "16"
+        ]
+      },
+      {
+        "id": "eq3_road_wisp",
+        "name": "ヨルビ",
+        "added": [
+          "05"
+        ]
+      },
+      {
+        "id": "marsh_frog",
+        "name": "グルヌ",
+        "added": [
+          "16"
+        ]
+      },
+      {
+        "id": "map3_pearl_lamella",
+        "name": "ラメラ",
+        "added": [
+          "12"
+        ]
+      },
+      {
+        "id": "eq3_tide_ghost",
+        "name": "ナミレイ",
+        "added": [
+          "24"
+        ]
+      },
+      {
+        "id": "map4_cloud_nival",
+        "name": "ニヴァル",
+        "added": [
+          "34"
+        ]
+      },
+      {
+        "id": "map4_cloud_zeon",
+        "name": "ゼオン",
+        "added": [
+          "34"
+        ]
+      },
+      {
+        "id": "eq3_fan_giant",
+        "name": "送風巨兵ダン",
+        "added": [
+          "41"
+        ]
+      }
+    ],
+    "removedExistingLocations": [],
+    "preservedFixedBattles": true,
+    "preservedBounties": true,
+    "preservedSeasonAvailability": true
+  }
+}

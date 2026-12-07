@@ -1,0 +1,137 @@
+# 設計入力（手動編成）
+# 各行の追加候補は記載順。A=旧pool先頭、B=次、旧季節IDも文字を消費する。
+# 数字は区間内の全通常戦に対する重み（合計100）。既存の季節敵は別途置換。
+# section|additional candidate IDs in alphabetical slot order AFTER original pool|explicit unconditional pattern weights (letters index pool incl seasonal slots)|theme
+01a||AB30 CD20 BD15 ABC15 ADD10 BBD10|草原の基礎・群れ・単体
+02a|eq3_lamp_bug|AB15 AF20 DC15 AD10 EAF15 DCA15 ADCF10|井戸の虫・毒・回復・護衛
+03a|eq3_lantern_fairy|CF20 DI15 CI20 BFI15 ACD10 AEB10 BFIA10|妖精・植物の支援と軽い妨害
+04a|eq3_shadow_scout|CD25 AD20 BD20 CE15 ABD10 CDD10|獣と人型の攻撃分担
+04b|eq3_shadow_scout|ED25 FB20 CG15 EDA15 FDD15 DDBA10|人型戦士・術者・狙撃
+06a|eq3_sun_bloom|BF20 CF15 EI15 DF15 BFI15 CBE10 BFEA10|植物・妖精の回復・毒・支援
+08a|eq3_road_wisp,eq3_ember_imp|FG20 EH20 AB10 CD10 HGE15 AFD15 EDGH10|人型・鬼火・火術と連携
+13a|eq3_mantis,eq3_stingbee,eq3_bloom|DHI20 GHI18 HHA12 DGII14 FAH10 BCII10 EHIII10 GHIIII5 DIIIIIHH1|虫と花の群れ・最大8体の稀少戦
+14a||CCE35 DDA10 BCD15 ACD15 EBCD10 ACCDD15|谷前半・獣の群れと支援
+14b||FHH25 GHI20 DAI10 EBH20 CII10 FCHI10 BHHII5|谷中盤・毒・出血・護衛
+14c||HJJ20 EJK15 BJK10 FJK10 GJK10 ADJK10 CHJK10 IJK10 IJJKK5|谷終盤・ボルガの範囲攻撃
+15a|m04_007,map1_castle_wraith|AC10 AD10 BE15 AF15 F5 EF30 E5 ABD10|古城外郭・古い守衛と亡霊
+15b|m04_007|D10 F10 AD10 AE10 AC10 BF10 DF25 DE15|古城中盤・呪いと護衛
+15c|map1_castle_wraith|C20 D15 E15 CE20 DE10 AC10 ABD5 ABCE5|古城終盤・騎士と亡霊
+10a|wisp_dragonfly|B25 A25 AB20 AC20 AAC10|水辺と泥の耐久
+10b|marsh_frog|B20 C15 AD25 AB20 CD15 ABD5|遺構の護衛と水棲
+05a|eq3_road_wisp|A30 B15 AB30 AC15 AAC10|地下墓地・骨兵と毒
+05b|skeleton,poison_spider,eq3_road_wisp|A25 F25 AF10 AH10 FH15 FGH5 G10|季節の亡霊と腐兵
+09a|eq3_spark_golem|A30 B25 AB15 BC10 C20|採掘者と帯電ゴーレム
+09b|eq3_spark_golem,goblin|A45 B20 AC15 AB5 C15|重い打撃と石の護衛
+16a|marsh_frog,poison_cap|AB25 BC20 BD20 CE15 ABE10 BBD10|湿原の刺突・毒・植物
+16b|marsh_frog,poison_cap|A20 AB25 BD20 CE15 ADE10 BEF10|クラゲの麻痺と湿原混成
+07a|eq3_stone_young,stone_statue|A15 B15 AC10 BD10 BC10 AB5 C25 D10|山道の巨人と護衛
+07b|eq3_stone_young,skeleton|A30 C25 AB10 CD10 B25|関門の打撃と妨害
+17a|eq3_crystal_fae,wind_spirit|A25 B15 AC25 BD20 CD15|結晶の護衛と魔法
+17b|eq3_crystal_fae,stone_statue|A20 B20 AC20 BC20 AD20|沈黙・暗闇を重ねすぎない
+17c|eq3_crystal_fae,paper_golem|A20 B20 C15 AC15 BC20 ACD10|複数属性魔法
+18a|eq3_reservoir_jelly|A30 B20 C10 AD15 BD20 CD5|水圧・亡霊・鉄塊
+18b|eq3_reservoir_jelly,exp_moonlit_lake_2|A30 B15 AC20 BC10 AB15 ACD5 D5|水棲と護衛・水素材
+18c|eq3_reservoir_jelly|A25 C10 AD20 BD20 BC10 ABD15|凍結・毒・水圧
+11a|wind_spirit|A25 B20 AB20 BC20 AC15|高速獣と鳥・風
+11b|harpy,canyon_wolf|A25 B15 AC25 BC20 BD15|回復役と風の攻撃
+12a|rock_troll|A25 B20 AB20 AC20 BC15|森王前哨・巨人と精霊
+12b|wind_spirit,map3_pearl_lamella,canyon_wolf|A30 AE15 BF10 AG10 EF10 AB5 E20|巨人・精霊と季節鳥獣
+19a||A20 C15 AB25 AC20 BC15 AAB5|浜辺・鳥と水棲
+19b||A15 B15 AC25 AB25 BC15 BBC5|水棲と群れ
+20a||A15 B15 AC25 BC25 AB15 AAB5|珊瑚の護衛と刺突
+21a|map3_glint_lira|A20 B20 AB30 AC20 BB10|高速鳥・妖精と風魔法
+21b|harpy|A15 C20 BD20 AC20 CD15 BCD10|術者・支援・鳥
+22a|eq3_tide_ghost|A15 B10 AB10 CD30 BD15 AC20|水・氷・幽霊
+22b|eq3_tide_ghost|A25 D25 BC10 AC15 DB20 ABC5|凍結の分散・魔法混成
+23a|map3_pearl_lamella|A25 C15 AC20 BC20 BD10 ACD10|殻の強敵と回復
+23b|map3_shore_kail|B20 D15 AB20 BC15 AD20 ACD10|植物支援・素材集め
+24a|eq3_drowned_marshal,eq3_tide_ghost|B20 C15 D15 AC10 BC20 DE10 CE10|沈没都市の骸骨と幽霊
+24b|map3_drowned_ossia,map3_drowned_velis,eq3_drowned_marshal|E15 F10 D15 FD20 GC10 EA10 BF10 CDE10|呪い連携・沈衛・水棲
+25a|eq3_moon_guard|A15 B20 AB25 BC20 BD10 BCD10|月の精霊・妖精・神獣
+25b|eq3_moon_guard,map3_moon_zephyr|A20 C15 AB20 CD20 AD15 ACE10|雷妨害・呪い・支援
+26a|map3_palace_vespa|A20 B20 AB20 BC20 BD15 ACD5|王宮の槍盾・魔法
+26b|map3_palace_silex|A15 B20 C15 AC15 BC15 CD10 BCD10|護衛と狙撃・毒追撃
+27a|map3_trench_nevra|A25 B25 AB25 BC15 C10|深淵の異形・毒
+27b||B20 A15 AB25 AC20 BC15 C5|呪毒・妨害を最大2体に抑制
+28a|eq3_ash_beetle|A20 C20 AB25 BD20 AD15|火傷からの追撃
+28b|eq3_ash_beetle,map4_ash_drake|C20 A15 BE20 AD20 AC15 BCE10|竜・獣・号令
+29a|map4_obsid_quarn,cursed_idol|A40 B25 AD15 BC15 C5|岩の巨体・打撃
+29b||C30 A15 B15 AB25 AC15|重装甲と呪い
+30a|eq3_flame_demon|B25 A15 AB25 AC25 AA10|炎・尾刃・火粉
+30b|eq3_flame_demon|A30 C20 AB20 BD20 CD10|火竜と悪魔・炎の範囲
+31a|eq3_frost_bird|A25 B20 C20 AB15 BC20|鳥・神獣・回復
+31b|eq3_frost_bird|B25 C15 AB25 AD20 BC10 BCD5|高速支援と狙撃
+32a|eq3_coolant_slime|A25 B20 C15 AB20 AC20|冷却・護衛・束縛
+32b|eq3_coolant_slime,map1_castle_weaver|A30 B15 C15 BD20 CE10 AD10|熔晶の大技と氷妨害
+33a||A25 B25 C15 AB15 BC20|雷竜と巨人の護衛
+33b|map4_ridge_ravok,map4_ridge_volten|A35 B15 AB10 BC20 CD20|雷鎚の大技・関門
+34a|eq3_star_fairy,map4_cloud_zeon,map4_cloud_nival|AE20 BE20 CD15 CE20 DF15 E10|神獣・植物・回復と攻撃役
+35a|map4_sky_draen,map4_sky_solfer|C25 A15 BC20 AD25 CD15|聖域の支援と攻撃
+35b||A25 B20 AC20 BC25 ABC10|神獣と竜の連携
+36a|eq3_frost_dragon|A35 B30 C20 AC10 BC5|竜は単独主体・氷竜混成
+36b|eq3_frost_dragon|A25 B15 C25 D15 AB10 CD10|古竜の範囲と大技
+37a|eq3_fan_giant|A30 B15 C15 AD10 BC15 BD15|搬送機・巨兵・打撃
+37b|eq3_fan_giant|C25 A20 B15 AB20 AD15 CD5|重機と狙撃
+38a||A20 B20 AC20 AB20 BC20|切断・熔液・炎
+38b|map5_foundry_vulk,map4_melt_shara|A20 B20 AB25 AC20 BD15|鋳型護衛と熔液
+39a|eq3_auto_ranger|A20 B20 C20 AB20 BC20|狙撃手と機械護衛
+39b|eq3_auto_ranger|C20 D15 AC25 BD20 BC10 ACD10|攻撃同期・狙撃
+40a|eq3_seal_ghost|A20 B20 C15 D15 AB15 AD15|アンデッド・悪魔・封印
+40b|eq3_seal_ghost,map1_castle_knight,map5_seal_velgra|A20 B15 C15 AD20 AC15 DE15|呪い・沈黙・黒騎士
+41a|eq3_fan_giant|A35 B30 C20 AC10 BC5|重量敵の単独戦
+41b|eq3_fan_giant|B30 C25 A20 AD15 AB10|合金装甲と巨人
+42a|eq3_tower_falcon|A20 B20 C20 AB20 BC20|機械と塔の猛禽
+42b|eq3_tower_falcon,map5_tower_taldor|A25 B20 C15 AC20 BD15 AB5|狙撃と高速翼
+43a|eq3_lab_vine,eq3_lab_moth|A15 B15 CD20 DE20 AC15 BE15|植物・虫・異形の妨害
+43b|eq3_lab_vine,eq3_lab_moth|A15 B10 AD25 AB20 CE15 DE15|毒付与と追撃
+44a|eq3_core_spirit,map5_core_vohld|A20 B15 AC20 AB20 BD15 CD10|機構の護衛・修復
+44b|eq3_core_spirit,map5_core_naxel|A15 C15 AD20 BC20 CE15 ABE15|機核の強化と修復
+45a|eq3_sealed_dragon,eq3_sealed_golem,eq3_sealed_spirit|A14 B12 C8 D19 E14 F15 AF8 BE5 DE5|封印前半・竜・巨兵・大精霊
+45b|eq3_sealed_moth,eq3_sealed_tree|A15 B15 C7 D9 E16 F12 BE8 AF10 EF8|封印後半・魔翅虫・魔樹・悪魔
+
+# THEME: node|primary types|characteristic elements (nonexclusive)
+01|beast amorphous|blunt pierce
+02|insect beast|pierce blunt earth
+03|plant fairy|earth wind light
+04|humanoid beast|slash pierce dark
+06|fairy plant|light wind earth
+08|humanoid ghost|slash fire dark
+13|insect plant|pierce slash earth
+14|beast bird|slash pierce blunt
+15|undead ghost|slash blunt dark
+10|aquatic golem|blunt water earth
+05|undead ghost|slash dark ice
+09|golem humanoid|blunt earth
+16|aquatic insect|pierce water earth
+07|golem giant|blunt slash earth
+17|spirit golem|ice thunder none wind
+18|aquatic ghost|water blunt ice
+11|bird beast|wind slash pierce
+12|giant spirit|blunt earth wind
+19|bird aquatic|slash wind water
+20|aquatic amorphous|pierce water blunt
+21|bird fairy|slash wind thunder
+22|spirit ghost|water ice dark
+23|aquatic plant|blunt water light
+24|undead ghost|slash dark water
+25|spirit fairy|light dark thunder
+26|aquatic humanoid|pierce water ice
+27|aberration aquatic|dark none water
+28|beast dragon|slash fire blunt
+29|giant golem|blunt earth dark
+30|dragon demon|fire slash pierce
+31|bird divine_beast|wind slash ice
+32|golem insect|blunt pierce fire ice
+33|giant dragon|thunder blunt pierce
+34|divine_beast plant|light water ice
+35|divine_beast spirit|light thunder wind
+36|dragon|slash pierce fire ice
+37|machine giant|blunt earth thunder
+38|machine amorphous|slash fire ice
+39|machine humanoid|pierce thunder slash
+40|undead demon|dark slash light
+41|golem giant|blunt earth ice
+42|machine bird|wind thunder pierce
+43|aberration plant|dark none pierce
+44|machine spirit|thunder light none blunt
+45|demon aberration|dark light none slash pierce blunt
