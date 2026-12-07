@@ -146,6 +146,15 @@ export function makeWorldBountyOffer(data, dungeonId, row, option, season, rng) 
   const authored=profile?.formation;
   if (!profile?.pool?.length) throw new Error('賞金首の出現区間が不正です');
   const size=Number(drawWeighted(Object.entries(option.escortCounts),rng,([,weight])=>weight)[0]);
+  if(data.worldEnemyRedesign){
+    const key=data.worldRoutes.nodes.find(n=>n.id===dungeonId)?.key;
+    const candidates=data.worldEnemyRedesign.bountyEscorts[[key,option.id,row.floor,season,size].join('|')];
+    if(!candidates?.length)throw Error('賞金首の御供編成がありません: '+key);
+    const escorts=[...drawWeighted(candidates,rng,x=>x[1])[0]];
+    const main={...makeEnemy(data,option.id,{dungeonId}),bounty:true,boss:false,bountyUniqueMaterial:option.material};
+    const displayOrder=escorts.map((_,i)=>i+1);displayOrder.splice(Math.floor(escorts.length/2),0,0);
+    return {escortCount:escorts.length,escortMonsterIds:escorts,displayOrder,season,escortRuleVersion:'world-enemy-v2',enemies:distinguishNames([main,...escorts.map(id=>makeEnemy(data,id,{dungeonId}))])};
+  }
   const strong=new Set(authored?.strong);
   const low=new Set(authored?.lowSupport ?? profile.pool);
   const own=enemyTags(data,option.id);
@@ -227,11 +236,12 @@ export function makeEncounter(data, dungeonId, floor, rng, {
   const row = rowOverride ?? floorRow(data, dungeonId, floor);
   const world = data.worldRoutes?.nodes.find(node => node.id === dungeonId);
   if (world) {
-    const tuning = world.fixedBattles ? data.balance.world_combat : null;
+    const redesigned=Boolean(data.worldEnemyRedesign);
+    const tuning = world.fixedBattles && !redesigned ? data.balance.world_combat : null;
     const ordinaryScale = tuning?.ordinary?.[world.region ?? 1];
     if (boss && row.worldFixedEncounter) {
       const fixed = row.worldFixedEncounter;
-      const scale = tuning?.bosses?.[fixed.boss] ?? row.worldCombatScale;
+      const scale = redesigned ? null : tuning?.bosses?.[fixed.boss] ?? row.worldCombatScale;
       return distinguishNames(fixed.enemies.map(id => {
         const enemy = makeEnemy(data, id, { dungeonId, boss: id === fixed.boss });
         enemy.formationDisplayOrder = fixed.displayOrder?.indexOf(id);
@@ -239,7 +249,7 @@ export function makeEncounter(data, dungeonId, floor, rng, {
       }));
     }
     if (!boss && row.worldEncounter?.formation) {
-      return authoredEncounter(data, dungeonId, row.worldEncounter.formation, rng, {season, elites, maxElites, scale: ordinaryScale ?? row.worldCombatScale});
+      return authoredEncounter(data, dungeonId, row.worldEncounter.formation, rng, {season, elites, maxElites, scale: redesigned ? null : ordinaryScale ?? row.worldCombatScale});
     }
     const profile = row.worldEncounter ?? world;
     const count = boss ? 1 : Math.min(5, profile.counts[0] + Math.floor(rng() * (profile.counts[1] - profile.counts[0] + 1)));

@@ -88,6 +88,8 @@ const FILES = {
   kokuinSlots: 'kokuin_slots.csv', // 旧セーブの刻印枠費用を返還するためだけに読む。
 };
 
+import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=enemy-redesign-step6';
+
 const byId = (rows, key = 'id') => new Map(rows.map((r) => [r[key], r]));
 
 /**
@@ -239,7 +241,7 @@ export function buildGameData(raw) {
   installAffixRulebookV2(data, raw.affixRulesV2, raw.affixMaterialsV2, { fullWorld: Boolean(raw.worldMap1 && laterMaps.length === 4) });
   installIndividualEquipment(data, raw.individualEquipment, { fullWorld:Boolean(raw.worldMap1 && laterMaps.length===4) });
   installArmorEquipment(data, raw.armorEquipment, { fullWorld:Boolean(raw.worldMap1 && laterMaps.length===4) });
-  return installMonsterRewardProfiles(data, profiles);
+  return installWorldEnemyRedesign(installMonsterRewardProfiles(data, profiles), raw.worldEnemyRedesign);
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
@@ -436,6 +438,7 @@ export function loadGameData() {
       }));
       const raw = Object.fromEntries(entries);
       const expansion = (await loadOptional('extra_game_data.json'))?.data;
+      if(raw.worldMap5) raw.worldEnemyRedesign=(await loadOptional('world_enemy_redesign.json'))?.data;
       const retiredJobTables = new Set(['jobsAdvanced', 'jobUnlocks', 'jobWeaponApt', 'jobArmorApt', 'skills', 'jobMastery']);
       for (const key of ['jobsAdvanced', 'jobUnlocks', 'jobWeaponApt', 'jobArmorApt', 'skills', 'uniques', 'monsters', 'dungeons', 'dungeonFloors', 'dropTables', 'materials', 'jobMastery']) {
         // 今回の職業マスターへ旧拡張ファイルの職・技能を再混入させない。

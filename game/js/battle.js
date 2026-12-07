@@ -5,6 +5,7 @@ import { DEX_COMBAT, battleCombatGeneration, memberCombatGeneration, normalizedF
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
 import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
+import { redesignChoices, redesignCoverFor, chargeForbidden, conditionalPower } from './enemy-actions-v2.js?v=enemy-redesign-step6';
 import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill, enemyBuffTarget } from './monster-skills.js?v=enemy-skills-1';
 // 戦闘：行動順・通常攻撃とスキル・1行動ごとに1問・属性・状態異常・道具・逃げる。
 //
@@ -386,7 +387,7 @@ function startRound(data, game, b) {
   b.queue = units.map(({ side, i, spd }) => ({ side, i, spd }));
 }
 
-function endRound(data, game, b) {
+function endRound(data, game, b, onEnemyAction) {
   // 時間差の攻撃
   for (const d of b.delayed) {
     d.turns -= 1;
@@ -409,6 +410,14 @@ function endRound(data, game, b) {
   }
   for (const enemy of b.enemies) {
     if (enemy.hp > 0 && expireDoom(data, b, enemy, enemy.name)) enemy.hp = 0;
+  }
+  for(const [i,enemy] of b.enemies.entries()){
+    const charge=enemy.redesignCharge;
+    if(!charge||charge.round>b.round)continue;
+    delete enemy.redesignCharge;
+    if(checkEnd(game,b))break;
+    if(!enemyCanAct(enemy)||chargeForbidden(enemy,charge.skill)) {log(b,enemy.name+'の'+charge.skill.name+'は中断された');continue;}
+    enemyTurn(data,game,b,i,onEnemyAction,charge);
   }
   tick(b.partyBuffs);
   for (const a of b.allies) tick(a.buffs);
@@ -456,7 +465,7 @@ export function nextTurn(data, game, b, { onEnemyAction } = {}) {
     if (b.result) return null;
     if (b.queue.length === 0) {
       if (checkDefeat(game, b)) return null;
-      if (b.round > 0) endRound(data, game, b);
+      if (b.round > 0) endRound(data, game, b, onEnemyAction);
       if (checkEnd(game, b)) return null;
       if (b.round >= f(data, 'max_rounds')) { b.result = 'lose'; log(b, '戦いが長引き、力尽きた…'); return null; }
       startRound(data, game, b);
@@ -834,7 +843,7 @@ export function targetKind(data, action, member = null) {
   if (action.type === 'item' && data.items.get(action.itemId)?.effect === 'escape') return 'none';
   if (action.type === 'attack') return 'enemy';
   if (action.type === 'landing') return 'enemy';
-  if (action.type === 'flee') return 'none';
+  if (action.type === 'flee' || action.type === 'redesignGuard') return 'none';
   if (action.type === 'item') {
     const it = data.items.get(action.itemId);
     if (it.effect === 'revive_pct') return 'ko_ally';
@@ -917,7 +926,9 @@ export function resolvePending(data, game, b, correct) {
   const chosenSkill = reserved && act.type==='landing' ? reserved.skill
     : act.type === 'skill' ? effectiveSkill(data, m, data.skills.get(act.skillId), { generation:battleCombatGeneration(data, b) }) : null;
   beginMasterAction(data, game, b, i, chosenSkill);
-  if (act.type === 'attack') {
+  if (act.type === 'redesignGuard') {
+    a.redesignGuard={through:b.round+1,cut:.4*cm};a.advancedAction.executed=true;log(b,m.name+'は防御した');
+  } else if (act.type === 'attack') {
     const beast=a.beast?{id:'druid_beast_attack',kind:'attack',elements:['blunt'],effect:{master:true,base:'phys',element:'blunt',m:.75,rules:{nature_beast:true,nature_normal_attack:true}}}:null;
     doAttack(data, game, b, i, beast, act.target, cm);
     if (correct) {
@@ -937,6 +948,7 @@ export function resolvePending(data, game, b, correct) {
   }
   else if (act.type === 'item') { a.advancedAction.executed = true; doItem(data, game, b, i, data.items.get(act.itemId), act.target, cm); }
   else if (act.type === 'flee'&&!a.beast) { a.advancedAction.executed = true; doFlee(data, game, b, correct, i); }
+  if(b.enemies.some(e=>e.skillProfile?.version===2)) b.redesignPlayerActions=(b.redesignPlayerActions??0)+1;
   const performed = a.advancedAction?.executed;
   if (performed && chosenSkill && mysticSingleElement(chosenSkill) && !chosenSkill.isFinal) {
     const element = act.element ?? chosenSkill.effect.element;
@@ -1228,7 +1240,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   let absorbedHp = 0;
   let actualDamage = 0;
   let weakMpGranted = false;
-  const primaryTarget=b.enemies[target]?.hp>0?target:livingEnemies(b)[0], primaryHits=[];
+  let primaryTarget=b.enemies[target]?.hp>0?target:livingEnemies(b)[0];const primaryHits=[];
   // 基礎の通常正解MP回復とは別の装備・追加効果枠。
   const modernAffixes=affixBattleV2(data,b);
   const extraRoom=Math.ceil(maxMp(data,m)*(modernAffixes ? affixBattleLimit(data,'bonusMpPct') : f(data,'bonus_mp_action_cap')));
@@ -1338,6 +1350,8 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     return;
   }
   const targets = (allMul ? livingEnemies(b) : selectedTargets ?? attackTargets(b, kind, target)).slice(0,skill?.effect.target_limit??b.enemies.length);
+  if(kind==='enemy'&&!allMul&&targets.length===1){const requested=targets[0],protector=redesignCoverFor(b,requested);
+    if(protector>=0){delete b.enemies[protector].redesignCover;targets[0]=primaryTarget=protector;log(b,b.enemies[protector].name+'が'+b.enemies[requested].name+'をかばった！');}}
   if (a.advancedAction?.executed) preparePursuitAttack(data,game,b,i,targets);
   if (weaponSkill(skill) && a.advancedAction?.executed) a.advancedAction.weaponTargets=targets;
   if (a.advancedAction?.executed) prepareDuelAttack(game, b, i, targets);
@@ -2679,6 +2693,8 @@ export const ENEMY_TACTIC_NAMES = Object.freeze({ heal: '回復術', ward: '自�
 
 /** ボスの大技は固定周期。画面も同じ関数から次の行動を予告できる。 */
 export function enemyIntent(data, enemy, round) {
+  if(enemy.skillProfile?.version===2){const c=enemy.redesignCharge;
+    return {sweep:false,warning:Boolean(c),power:1,mp:0,label:c?('予告：'+c.skill.name+'（'+(c.skill.targets==='all'?'全体':c.names.join('・'))+'／次の巡の終わり）'):'通常攻撃'};}
   const rule = data.balance.boss_patterns ?? {};
   const every = Math.max(2, Number(enemy.sweepEvery ?? rule.sweep_every ?? 3));
   if (enemy.skillProfile) {
@@ -2793,9 +2809,13 @@ function finishCompanionEnemyAction(b){
   }
   for(const ally of b.allies)if(ally.decoy&&--ally.decoy.remaining<=0)delete ally.decoy;
 }
-function enemyTurn(data, game, b, e, onEnemyAction) {
+function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   const enemy = b.enemies[e];
   const announce = name => onEnemyAction?.(e, name);
+  if(enemy.redesignCharge&&!charge)return;
+  delete enemy.redesignCover;
+  const redesigned=enemy.skillProfile?.version===2;
+  const cancelCharge=()=>{if(charge)log(b,enemy.name+'の'+charge.skill.name+'は中断された');};
   const trapBlocked = ['sleep','freeze','stun','petrify'].some(id=>enemy.statuses[id]);
   b.enemyActionClock = (b.enemyActionClock ?? 0) + 1;
   const finish=(intent={})=>{finishCompanionEnemyAction(b);finishArcaneEnemy(data,game,b,e,intent);finishCivicEnemy(b,e);};
@@ -2809,7 +2829,7 @@ function enemyTurn(data, game, b, e, onEnemyAction) {
     hitEnemy(data, game, b, trap.actor, e, result.damage, { ...result, prefix: '仕掛け罠！' });
     if (result.landed && result.damage > 0) applyAttackStatuses(data, game, b, trap.actor, e, trap.skill.effect, trap.cm);
   }
-  if(enemy.hp<=0)return;
+  if(enemy.hp<=0){cancelCharge();return;}
   enemy.maxMp ??= enemyMpCapacity(enemy.lv, enemy.boss);
   enemy.mp ??= enemy.maxMp;
   // 複数の継続ダメージを合わせた上限。特化は強いが割合ダメージだけの即殺を防ぐ。
@@ -2843,6 +2863,7 @@ function enemyTurn(data, game, b, e, onEnemyAction) {
   }
   const skip = enemy.hp > 0 && (blockedAction(data, b, enemy) || (trapBlocked ? {name:'行動不能'} : null));
   if (enemy.hp <= 0 || skip) {
+    cancelCharge();
     if (skip && enemy.boss) enemy.controlGuardUntil = b.round + 1;
     log(b, skip ? enemy.name + 'は' + skip.name + 'で動けない' : enemy.name + 'を倒した！');
     finish();
@@ -2891,35 +2912,65 @@ function enemyTurn(data, game, b, e, onEnemyAction) {
     if (enemy.boss) enemy.controlGuardUntil = b.round + 1;
   }
   if (forced || enemy.hp <= 0) {
+    cancelCharge();
     finish({performed:enemy.hp>0,magic:forcedMagic,physical:!forcedMagic});
     return;
   }
 
   const alive = game.party.map((x, j) => j).filter((j) => game.party[j].hp > 0);
   if (!alive.length) { finish(); return; }
-  const intent = enemyIntent(data, enemy, b.round);
-  const choices = !intent.sweep ? enemySkillChoices(data,enemy,b.enemies,b.round) : [];
-  const skill = intent.skill ?? (choices.length ? weighted(b,choices,s=>s.weight) : null);
+  const intent = redesigned ? {sweep:false,power:1} : enemyIntent(data, enemy, b.round);
+  const eligibleV2=alive.filter(i=>(enemy.sureHit||!isAirborne(b,i))&&!b.allies[i].statuses?.petrify);
+  const options=redesigned&&!charge?redesignChoices(data,game,b,e,eligibleV2,maxHp):[];
+  const selected=options.length?weighted(b,options,x=>x.skill.weight):null;
+  const choices = !redesigned&&!intent.sweep ? enemySkillChoices(data,enemy,b.enemies,b.round) : [];
+  const skill = redesigned?(charge?.skill??selected?.skill):intent.skill ?? (choices.length ? weighted(b,choices,s=>s.weight) : null);
+  if(redesigned&&!skill){announce('待機');log(b,enemy.name+'は様子を見ている');finish();return;}
+  function v2Targets(option){
+    const count=skill.targets==='all'?eligibleV2.length:skill.targets;
+    const pool=[...(option?.targets??eligibleV2)];
+    if(skill.selector==='highestAttack')pool.sort((a,c)=>{const x=battleStats(data,game,b,a),y=battleStats(data,game,b,c);return Math.max(y.str,y.mag)-Math.max(x.str,x.mag)||a-c;});
+    const targets=[];
+    const taunter=enemy.statuses.taunt?.actor;
+    if(count===1&&pool.includes(taunter)&&!['sleep','freeze','petrify','stun','paralysis'].some(id=>b.allies[taunter].statuses[id]))targets.push(taunter);
+    while(targets.length<count&&pool.some(i=>!targets.includes(i))){
+      const available=pool.filter(i=>!targets.includes(i));
+      targets.push(skill.selector?available[0]:weighted(b,available,i=>1+bval(b.allies[i].buffs,'taunt')*f(data,'taunt_weight')));
+    }
+    return targets;
+  }
+  if(redesigned&&skill.kind==='charge'&&!charge){
+    const targets=v2Targets(selected);
+    spendEnemySkill(enemy,skill,b.round);enemy.redesignChargeReadyRound=b.round+skill.cooldown+1;
+    enemy.redesignCharge={round:b.round+1,skill,targets,names:targets.map(i=>game.party[i].name)};
+    announce(skill.name+'の準備');log(b,enemy.name+'は'+skill.name+'をため始めた（次の巡の終わり）');finish();return;
+  }
+  if(redesigned&&skill.kind==='cover'){
+    spendEnemySkill(enemy,skill,b.round);enemy.lastSkillId=skill.id;
+    enemy.redesignCover={target:selected.friend,expiresRound:b.round+1};
+    announce(skill.name);log(b,enemy.name+'は'+b.enemies[selected.friend].name+'を守る構えを取った');finish({performed:true,physical:true});return;
+  }
+  if(redesigned)intent.sweep=skill.targets==='all'||Number(skill.targets)>1;
   if (skill) {
-    spendEnemySkill(enemy,skill,b.round);
+    if(!charge)spendEnemySkill(enemy,skill,b.round);
     enemy.lastSkillId = skill.id;
     if (skill.kind === 'heal') {
-      const friend = enemyHealTarget(data,b.enemies);
+      const friend = redesigned?b.enemies[selected.friend]:enemyHealTarget(data,b.enemies);
       const amount = Math.min(friend.maxHp-friend.hp,Math.max(1,Math.round(friend.maxHp*skill.rate)));
       friend.hp += amount;
       recordRecovery(b, 'enemy', b.enemies.indexOf(friend), amount);
       log(b,`${enemy.name}の${skill.name}！ ${friend.name}のHPが${amount}回復した`);
     } else if (skill.kind === 'buff') {
-      const ally=enemyBuffTarget(enemy,skill,b.enemies);
-      putBuff(ally.buffs ??= {},skill.stat,skill.rate,3);
+      const ally=redesigned?b.enemies[selected.friend]:enemyBuffTarget(enemy,skill,b.enemies);
+      putBuff(ally.buffs ??= {},skill.stat,skill.rate,redesigned?(skill.turns??3)+Number(ally===enemy):3);
       log(b,`${enemy.name}の${skill.name}！ ${ally.name}の${ {str:'攻撃力',mag:'魔力',def:'防御力',res:'魔法防御'}[skill.stat]}が上がった`);
     }
-    if (skill.kind !== 'attack') {
+    if (skill.kind !== 'attack' && skill.kind !== 'charge') {
       announce(skill.name);
       finish({performed:true,magic:skill.magic,physical:!skill.magic});
       return;
     }
-    if (!intent.sweep) intent.power = skill.power;
+    if (redesigned||!intent.sweep) intent.power = skill.power;
   }
   if (!enemy.skillProfile && !intent.sweep && enemy.tactics && (enemy.mp ?? 0) >= 3 && !enemy.statuses.silence && !enemy.statuses.fear) {
     const friend = enemy.tactics === 'heal' && b.enemies.find((unit) => enemyCanAct(unit) && !unit.statuses.curse && unit.hp <= unit.maxHp * 0.55);
@@ -2952,7 +3003,7 @@ function enemyTurn(data, game, b, e, onEnemyAction) {
   }
   if (intent.warning) log(b, `${enemy.name}が力をためている！ ${intent.label}`);
   if (!skill && intent.sweep && Number.isFinite(enemy.mp)) enemy.mp -= intent.mp;
-  if (intent.sweep) log(b, `${enemy.name}の${intent.label}！`);
+  if (intent.sweep&&!redesigned) log(b, `${enemy.name}の${intent.label}！`);
   const tauntedBy = enemy.statuses.taunt?.actor;
   const eligible=alive.filter(index=>enemy.sureHit || !isAirborne(b,index));
   const tauntValid = eligible.includes(tauntedBy) && !['sleep', 'freeze', 'petrify', 'stun', 'paralysis'].some(id => b.allies[tauntedBy].statuses[id]);
@@ -2960,8 +3011,9 @@ function enemyTurn(data, game, b, e, onEnemyAction) {
   const lured=!intent.sweep&&!intent.targetFixed&&decoy?.hp>0&&eligible.includes(decoy.target)
     &&chance(b,Math.min(.90,enemyStatusChance(data,enemy,b.round,'taunt',lure.rate,true)))?decoy.target:null;
   if(lure)delete enemy.decoyLure;
-  const targets = intent.sweep ? alive : eligible.length ? [lured??(tauntValid ? tauntedBy : weighted(b, eligible, (j) => 1 + bval(b.allies[j].buffs, 'taunt') * f(data, 'taunt_weight')))] : [];
-  const namedAttack = intent.sweep ? intent.label : skill?.name;
+  const targets = redesigned?(charge?(skill.targets==='all'?eligibleV2:charge.targets.filter(i=>eligibleV2.includes(i))):v2Targets(selected)):intent.sweep ? alive : eligible.length ? [lured??(tauntValid ? tauntedBy : weighted(b, eligible, (j) => 1 + bval(b.allies[j].buffs, 'taunt') * f(data, 'taunt_weight')))] : [];
+  if(redesigned&&!charge&&targets.length===1&&lured!=null&&selected.targets.includes(lured))targets[0]=lured;
+  const namedAttack = redesigned?skill.name:intent.sweep ? intent.label : skill?.name;
   if (!targets.length) {
     announce(namedAttack ?? '通常攻撃');
     log(b,`${enemy.name}の攻撃は届かなかった`);
@@ -2973,8 +3025,7 @@ function enemyTurn(data, game, b, e, onEnemyAction) {
   const attackElement = skill ? skill.element : enemy.attackElement;
   const magicName = actionMagic ? `${data.elements.get(attackElement)?.name ?? ''}魔法` : null;
   announce(namedAttack ?? magicName ?? '通常攻撃');
-  const attackStatus = skill ? skill.status : enemy.status;
-  const attackStatusRate = skill ? skill.statusRate : enemy.statusRate;
+  const attackStatuses=redesigned?(skill.ailments??[]):[{id:skill?skill.status:enemy.status,rate:skill?skill.statusRate:enemy.statusRate}].filter(x=>x.id);
   const stanceReactions = [], gearReactions = [];
   for (const original of targets) {
     if (!enemy.sureHit && isAirborne(b,original)) {log(b,`${game.party[original].name}は空中で攻撃を避けた`);continue;}
@@ -3025,7 +3076,7 @@ function enemyTurn(data, game, b, e, onEnemyAction) {
       continue;
     }
     const burn = !magic && enemy.statuses.burn ? 1 - OLD_DOWN_RATE : 1;
-    const atk = (magic ? enemy.mag : enemy.str) * intent.power
+    const atk = (magic ? enemy.mag : enemy.str) * intent.power * (redesigned?conditionalPower(skill,ta):1)
       * statModifier(data, bval(enemy.buffs ?? {}, magic ? 'mag' : 'str'),
         enemyStatDebuff(data, enemy, magic ? 'mag' : 'str') + (1 - burn), enemy.boss)
       * (enemy.statuses.fear ? 0.8 : 1);
@@ -3047,6 +3098,7 @@ function enemyTurn(data, game, b, e, onEnemyAction) {
     const ecut = allyElementMultiplier(data, game, b, t, attackElement, magic);
     const dmg = evaluate(f(data, 'enemy_damage'), { atk, df, r: between(b, f(data, 'enemy_rand')) })
       * Math.max(f(data, 'minimum_damage_share'), cover * cut * ecut)
+      * (charge&&ta.redesignGuard?.through>=b.round?1-ta.redesignGuard.cut:1)
       * (activeField(game,b) && incomingElements.includes(b.field.element)?1+b.field.rate:1);
     const beforeHp = target.hp;
     if(orderCut>0){if(ta.strategistOrder?.type==='guard')delete ta.strategistOrder;
@@ -3060,7 +3112,7 @@ function enemyTurn(data, game, b, e, onEnemyAction) {
     if (target.hp <= 0) continue;
     const counter = Math.min(1, bval(ta.buffs, 'counter') + Math.min(f(data, 'counter_affix_cap'), battleAffix(data,target, 'COUNTER') / 100));
     // 反撃から追撃・吸収・追加状態異常は発生しない。
-    if (attackStatus) {
+    for(const {id:attackStatus,rate:attackStatusRate} of attackStatuses) {
       const st = data.statusEffects.get(attackStatus);
       if (attackStatus === 'statdown' && chance(b, allyStatusChance(data, game, b, t, 'statdown', attackStatusRate, ts))) {
         for (const key of playerAbilityKeys(data, b)) putBuff(ta.buffs, 'down:' + key, OLD_DOWN_RATE, 3);
@@ -3075,6 +3127,7 @@ function enemyTurn(data, game, b, e, onEnemyAction) {
          } else if (inflicted) {
           const cur = ta.statuses[st.id];
           if (cur && st.kind === 'dot') { cur.n = Math.min(3, cur.n + 1); cur.turns = st.turns; } else ta.statuses[st.id] = { turns: st.turns, n: 1 };
+          if(redesigned)(ta.redesignStatusClock??={})[st.id]=b.redesignPlayerActions??0;
           if (st.persists && !target.persist.includes(st.id)) {
             target.persist.push(st.id);
             if (st.kind === 'maxhp_down') target.hp = Math.min(target.hp, maxHp(data, target));
