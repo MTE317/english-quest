@@ -1306,6 +1306,117 @@
           }
         }
       ]
+    },
+    "machinist_A03": {
+      "mp_by_level": [
+        6,
+        5,
+        4
+      ],
+      "reason": "同じ護衛効果のまま、上位LvではMP負担が下がる。"
+    },
+    "machinist_A04": {
+      "effects_by_level": [
+        {
+          "rules": {
+            "trio": {
+              "guardModeBonus": 0.1
+            }
+          }
+        },
+        {
+          "rules": {
+            "trio": {
+              "guardModeBonus": 0.15
+            }
+          }
+        },
+        {
+          "rules": {
+            "trio": {
+              "guardModeBonus": 0.2
+            }
+          }
+        }
+      ],
+      "reason": "防御型改造の耐久軽減を、攻撃型と区別し説明の10/15/20%に合わせる。"
+    },
+    "machinist_A05": {
+      "effect_merge": {
+        "element": "blunt"
+      },
+      "reason": "使用武器の計算は維持し、攻撃属性を説明どおりの打撃に統一する。"
+    },
+    "alchemist_A09": {
+      "base_mp": 8,
+      "effects_by_level": [
+        {
+          "description": "槽の2印を消費し敵全体へ各M1.35倍の1回攻撃。異属性なら相性が高い方1つ、同属性ならM倍率+0.15。異常付与なし。A06の強化は1行動で1回のみ。",
+          "rules": {
+            "trio": {
+              "chainBasePower": 1.35
+            }
+          }
+        },
+        {
+          "description": "槽の2印を消費し敵全体へ各M1.60倍の1回攻撃。異属性なら相性が高い方1つ、同属性ならM倍率+0.15。異常付与なし。A06の強化は1行動で1回のみ。",
+          "rules": {
+            "trio": {
+              "chainBasePower": 1.6
+            }
+          }
+        },
+        {
+          "description": "槽の2印を消費し敵全体へ各M1.85倍の1回攻撃。異属性なら相性が高い方1つ、同属性ならM倍率+0.15。異常付与なし。A06の強化は1行動で1回のみ。",
+          "rules": {
+            "trio": {
+              "chainBasePower": 1.85
+            }
+          }
+        }
+      ],
+      "reason": "印2つと準備2手に見合う中盤以降の一斉反応にし、単独のばらまきは短期戦で優位。"
+    },
+    "archaeologist_A02": {
+      "base_mp": 4,
+      "reason": "遺物を起動するだけの準備費を軽減。"
+    },
+    "archaeologist_A03": {
+      "base_mp": 4,
+      "reason": "遺物とエネルギーを使う光単体を、光弱点の場面で選びやすくする。"
+    },
+    "jester_A07": {
+      "base_mp": 2,
+      "reason": "耐久だけを戻す補修を、期限ごと回復する設置より低MPにする。"
+    },
+    "machinist_P03": {
+      "effects_by_level": [
+        {
+          "rules": {
+            "trio": {
+              "refundLimit": 1
+            }
+          },
+          "description": "1戦1回まで、本人が装置燃料2を消費した攻撃行動の終了時、燃料1を返す。装置を消すA09には適用しない。"
+        },
+        {
+          "rules": {
+            "trio": {
+              "refundLimit": 2
+            }
+          },
+          "description": "1戦2回まで、本人が装置燃料2を消費した攻撃行動の終了時、燃料1を返す。装置を消すA09には適用しない。"
+        },
+        {
+          "rules": {
+            "trio": {
+              "refundLimit": 3
+            }
+          },
+          "description": "1戦3回まで、本人が装置燃料2を消費した攻撃行動の終了時、燃料1を返す。装置を消すA09には適用しない。"
+        }
+      ],
+      "reason": "長期戦で設置と補給を繰り返す場合のみ、上位Lvの燃料返還回数が増える。"
     }
   }
 }

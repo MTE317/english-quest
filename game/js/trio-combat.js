@@ -53,6 +53,19 @@ export function initialTrio(data,game,b,actor) {
   a.reagents=[];
   a.machineDeploys=0;a.machineRepairs=0;
 }
+const machineModeBonus=(skill,mode)=>mode==='guard' && skill.effect.rules.trio.guardModeBonus!=null
+  ? skill.effect.rules.trio.guardModeBonus : at([.08,.12,.16],skill.effect.rules.trio.level);
+export function trioModeChoices(data,b,actor,skill){
+  const modes=skill.effect.rules?.choose_mode??[];
+  const machine=b.allies[actor].machine;
+  if(skill.id!=='machinist_A04'||battleCombatGeneration(data,b)!==DEX_COMBAT||!machine)return modes;
+  return modes.filter(mode=>mode!==machine.mode||(machine.modeBonus??0)<machineModeBonus(skill,mode));
+}
+export function trioResourceChoices(data,b,actor,skill){
+  if(skill.id!=='alchemist_A02'||battleCombatGeneration(data,b)!==DEX_COMBAT)return [];
+  return (b.allies[actor].reagents??[]).flatMap((r,index)=>r.remaining>0
+    ? [{index,label:`印${index+1}：${data.elements.get(r.element)?.name??r.element}・残り${r.remaining}行動${r.enhanced?'・強化':''}`}] : []);
+}
 export function trioBlock(data,game,b,actor,skill) {
   if(!skill.effect?.rules?.trio)return '';
   initialTrio(data,game,b,actor);
@@ -64,6 +77,10 @@ export function trioBlock(data,game,b,actor,skill) {
   const n=id.match(/^alchemist_(A03|A09)$/)?2:
     id.match(/^alchemist_(A02|A05|A07|A08)$/)?1:0;
   if(n && (a.reagents?.length??0)<n)return '反応槽の印が足りない';
+  if(battleCombatGeneration(data,b)===DEX_COMBAT && id==='alchemist_A08' && a.reagents[0]?.remaining<=1)
+    return '組み替える印はこの行動で消える';
+  if(id==='alchemist_A02'&&battleCombatGeneration(data,b)===DEX_COMBAT&&!trioResourceChoices(data,b,actor,skill).length)
+    return '使える印がない';
   if(['alchemist_A01','alchemist_A06'].includes(id) && a.reagents.length>=2)return '反応槽が満杯';
   if(id==='alchemist_A06' && a.once.includes(id))return 'この戦闘ではもう使えない';
   if(id==='alchemist_A06' && !trioItems(data,game,skill).length)return '使える実素材がない';
@@ -78,6 +95,9 @@ export function trioBlock(data,game,b,actor,skill) {
   const fuel=id.match(/^machinist_(A02|A03|A08)$/)?1:id==='machinist_A06'?2:id==='machinist_A09'?1:0;
   if(fuel && a.machine?.fuel<fuel)return '装置の燃料が足りない';
   if(id==='machinist_A07' && (a.machineRepairs??0)>=2)return 'この戦闘ではもう整備できない';
+  if(battleCombatGeneration(data,b)===DEX_COMBAT
+      && ['machinist_A03','machinist_A04','machinist_A07','machinist_A08'].includes(id)
+      && a.machine?.remaining<=1)return 'この行動のあと装置が消える';
   if(id==='machinist_A07' && a.machine?.fuel>=3 && a.machine?.hp>=a.machine?.maxHp)return '整備は不要';
   return '';
 }
@@ -90,13 +110,17 @@ export function trioTargetBlock(data,game,b,actor,skill,target,action) {
   if(targetKind==='ko_ally' && (game.party[target].hp>0||b.allies[target].statuses?.petrify))return '戦闘不能の味方を選んでください';
   if(['apothecary_A06','alchemist_A06'].includes(id) &&
     !trioItems(data,game,skill).some(item=>item.id===action.itemId))return '使用する品を選んでください';
+  if(id==='alchemist_A02' && battleCombatGeneration(data,b)===DEX_COMBAT
+      && !trioResourceChoices(data,b,actor,skill).some(choice=>choice.index===(action.resourceIndex??0)))return '使える印を選んでください';
   if(id==='alchemist_A08' && a.reagents[0]?.element===action.element)return '別の属性を選んでください';
   if(id==='alchemist_A07' && !a.reagents.some(x=>x.element===action.element))return 'その属性の印がない';
+  if(id==='machinist_A04' && battleCombatGeneration(data,b)===DEX_COMBAT
+      && !trioModeChoices(data,b,actor,skill).includes(action.element))return '有効な別の改造を選んでください';
   return '';
 }
 export function clearTrio(b,actor) {
   const a=b.allies[actor];
-  for(const key of ['trioInitialized','medicine','medicineRefunded','supply','reagents','reagentRefunded','machine','machineDeploys','machineRepairs','machineFuelRefunded'])delete a[key];
+  for(const key of ['trioInitialized','medicine','medicineRefunded','supply','reagents','reagentRefunded','machine','machineDeploys','machineRepairs','machineFuelRefunded','machineFuelRefundCount'])delete a[key];
 }
 export function finishTrioOpportunity(b,actor) {
   const a=b.allies[actor],clock=b.actionClock;
@@ -165,7 +189,7 @@ export function runTrio(data,game,b,actor,skill,target,cm,action,ctx) {
     const take=()=>a.reagents.shift(),place=(element,enhanced=false,remaining=at([2,2,3,3,4],L))=>
       a.reagents.push({element,enhanced,remaining:remaining+(p('alchemist_P01')?at([1,1,2],p('alchemist_P01')):0),grantedClock:b.actionClock});
     if(id==='alchemist_A01')place(action.element);
-    if(id==='alchemist_A02'){const q=take();hit(target,at([1.15,1.30,1.45,1.60,1.75],L),q.element,'mag',null,q.enhanced?1+at([.08,.12,.16],q.level):1);}
+    if(id==='alchemist_A02'){const q=battleCombatGeneration(data,b)===DEX_COMBAT?a.reagents.splice(action.resourceIndex??0,1)[0]:take();hit(target,at([1.15,1.30,1.45,1.60,1.75],L),q.element,'mag',null,q.enhanced?1+at([.08,.12,.16],q.level):1);}
     if(id==='alchemist_A03'){
       const x=take(),y=take(),key=[x.element,y.element].sort().join('+');
       const element=x.element===y.element?x.element:key==='fire+ice'?'water':[x.element,y.element];
@@ -192,7 +216,7 @@ export function runTrio(data,game,b,actor,skill,target,cm,action,ctx) {
     if(id==='alchemist_A09'){
       const x=take(),y=take(),element=x.element===y.element?x.element:[x.element,y.element];
       const enhanced=Math.max(x.enhanced?at([.08,.12,.16],x.level):0,y.enhanced?at([.08,.12,.16],y.level):0);
-      for(const t of all())hit(t,at([.90,1.10,1.30],L)+(x.element===y.element?.15:0),element,'mag',null,(1+enhanced)*(1+(p('alchemist_P03')?at([.06,.09,.12],p('alchemist_P03')):0)));
+      for(const t of all())hit(t,(skill.effect.rules.trio.chainBasePower??at([.90,1.10,1.30],L))+(x.element===y.element?.15:0),element,'mag',null,(1+enhanced)*(1+(p('alchemist_P03')?at([.06,.09,.12],p('alchemist_P03')):0)));
       if(p('alchemist_P04')&&!a.reagentRefunded){a.reagentRefunded=true;a.reagents.push({element:y.element,enhanced:false,remaining:at([1,2,2],p('alchemist_P04')),grantedClock:b.actionClock});}
     }
     if(id==='alchemist_U01'){
@@ -214,12 +238,19 @@ export function runTrio(data,game,b,actor,skill,target,cm,action,ctx) {
       delete machine().overdrive;
     }
     if(id==='machinist_A03'){machine().fuel--;machine().guard={target,remaining:1,placedClock:b.actionClock};}
-    if(id==='machinist_A04'){machine().mode=action.element;machine().modeBonus=at([.08,.12,.16],L);}
-    if(id==='machinist_A05'){hit(target,at([.90,1.05,1.20,1.35,1.50],L),null,'weapon');if(machine())machine().fuel=Math.min(3,machine().fuel+1);}
+    if(id==='machinist_A04'){machine().mode=action.element;machine().modeBonus=machineModeBonus(skill,action.element);}
+    if(id==='machinist_A05'){hit(target,at([.90,1.05,1.20,1.35,1.50],L),skill.effect.element??null,'weapon');if(machine())machine().fuel=Math.min(3,machine().fuel+1);}
     if(id==='machinist_A06'){
       machine().fuel-=2;for(const t of all())hit(t,at([.75,.95,1.15],L)*(machine().mode==='attack'?1+(machine().modeBonus??0):1),'blunt','weapon');
       delete machine().overdrive;
-      if(p('machinist_P03')&&!a.machineFuelRefunded){a.machineFuelRefunded=true;machine().fuel=Math.min(3,machine().fuel+1);}
+      const refundPassive=passiveRules(data,m).find(rule=>rule.skill.id==='machinist_P03')?.trio;
+      const modern=battleCombatGeneration(data,b)===DEX_COMBAT;
+      const used=modern?(a.machineFuelRefundCount??Number(Boolean(a.machineFuelRefunded))):Number(Boolean(a.machineFuelRefunded));
+      if(refundPassive && used<(modern?(refundPassive.refundLimit??1):1)){
+        if(modern)a.machineFuelRefundCount=used+1;
+        a.machineFuelRefunded=true;
+        machine().fuel=Math.min(3,machine().fuel+1);
+      }
     }
     if(id==='machinist_A07'){a.machineRepairs++;machine().fuel=Math.min(3,machine().fuel+1);machine().hp=Math.min(machine().maxHp,machine().hp+Math.floor(maxHp(data,m)*at([.10,.15,.20],L)));}
     if(id==='machinist_A08'){machine().fuel--;machine().overdrive={rate:at([.20,.25,.30],L),remaining:2,grantedClock:b.actionClock};}

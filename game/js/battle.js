@@ -17,7 +17,7 @@ import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill,
 //
 // 式・効果の上限は data/balance.json から読む。BATTLE_FORMULAS は旧データ向けの既定値。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { trioItems, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=playtest-bag-equip-1';
+import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=playtest-bag-equip-1';
 import { natureResources, natureBlock, natureTargetBlock, natureMpSave, natureEvasion, natureIncomingCut,
   natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=playtest-bag-equip-1';
 import { legendaryTarget, legendaryBlock, legendaryTargetBlock, legendaryMpSave, legendaryAttackBonus, legendaryAccuracy,
@@ -820,7 +820,7 @@ function temple3PendingBlock(data, game, b, i, skill, action) {
   return '';
 }
 
-const temple4EnemyTargets = new Set(['gladiator_A01','gladiator_A03','gladiator_A08','assassin_A03','executioner_A03','bounty_hunter_A01','bounty_hunter_A06']);
+const temple4EnemyTargets = new Set(['gladiator_A01','gladiator_A03','gladiator_A08','assassin_A03','executioner_A03','bounty_hunter_A01','bounty_hunter_A06','puppeteer_A07']);
 function temple4SelectedEnemyBlock(data, b, skill, index) {
   if (battleCombatGeneration(data,b) === DEX_COMBAT && temple4EnemyTargets.has(skill.id)
       && !(b.enemies[index]?.hp > 0)) return '生存している敵を選んでください';
@@ -961,6 +961,55 @@ function necromancerTargetBlock(data,b,skill,target) {
   return '';
 }
 
+function temple7Pending(data,game,b,i,skill,action) {
+  if (battleCombatGeneration(data,b)!==DEX_COMBAT) return '';
+  if (['alchemist','machinist'].includes(skill.job))
+    return trioBlock(data,game,b,i,skill) || trioTargetBlock(data,game,b,i,skill,action.target,action);
+  if (skill.job==='puppeteer')
+    return advancedSkillBlock(data,game,b,i,skill) || advancedTargetBlock(data,game,b,i,skill,action.target,action);
+  if (skill.job==='archaeologist')
+    return civicBlock(data,game,b,i,skill) || civicTargetBlock(data,game,b,i,skill,action.target,action);
+  return '';
+}
+
+function jesterLureBlock(data,b,skill,target) {
+  if (skill.id!=='jester_A09' || battleCombatGeneration(data,b)!==DEX_COMBAT) return '';
+  const enemy=b.enemies[target];
+  if (!enemyCanAct(enemy??{hp:0})) return '生存している敵を選んでください';
+  if (enemy.statusAffinity?.taunt==='×'||enemy.boss&&f(data,'boss_status_immune').includes('taunt'))
+    return '囮の誘導が効かない敵';
+  return '';
+}
+function temple7SupportBlock(data,game,b,i,skill) {
+  if (battleCombatGeneration(data,b)!==DEX_COMBAT) return '';
+  const a=b.allies[i],m=game.party[i];
+  if (skill.id==='jester_A07' && a.decoy?.hp>0 && a.decoy.hp>=a.decoy.maxHp) return '囮の耐久が満タン';
+  if (skill.id==='gambler_A07' && a.comebackTickets>0) {
+    const barrier = battleAffix(data,m,'OVERHEAL_SHIELD')>0 && masterShieldRoom(data,game,b,i)+bval(a.buffs,'barrier')>0;
+    if (has(a,'noheal',data) || m.hp>=maxHp(data,m)&&!barrier) return 'HPを回復できない';
+  }
+  if (skill.id==='gambler_A03') {
+    const ultimate=ultimateSkill(data,m);
+    const eligible=ultimate && !(ultimateRules(data).once_per_battle && a.once.includes(ultimate.id))
+      ? [...knownSkills(data,m),ultimate]:knownSkills(data,m);
+    if (!eligible.some(s=>s.kind==='attack' && s.effect.rules?.gamble && !skillEquipmentBlock(data,m,s)))
+      return '大勝負できる攻撃を装着してください';
+  }
+  if (skill.id==='jester_A09' && b.enemies.every((_,t)=>jesterLureBlock(data,b,skill,t)))
+    return '囮へ誘導できる敵がいない';
+  return '';
+}
+function temple7SupportPending(data,game,b,i,skill,action) {
+  if (battleCombatGeneration(data,b)!==DEX_COMBAT || !['jester','gambler'].includes(skill.job)) return '';
+  if (skill.id==='jester_A04') {
+    const targets=action.targets??[action.target],limit=skill.effect.target_limit??1;
+    if (!Array.isArray(targets)||targets.length===0||targets.length>limit||new Set(targets).size!==targets.length
+        || targets.some(t=>!enemyCanAct(b.enemies[t]??{hp:0}))) return '生存している敵を選んでください';
+  }
+  return temple7SupportBlock(data,game,b,i,skill) || jesterLureBlock(data,b,skill,action.target)
+    || advancedSkillBlock(data,game,b,i,skill) || advancedTargetBlock(data,game,b,i,skill,action.target,action);
+}
+
 function skillBlock(data, game, b, i, s) {
   const m = game.party[i];
   const a = b.allies[i];
@@ -972,6 +1021,8 @@ function skillBlock(data, game, b, i, s) {
   if (shrineReason) return shrineReason;
   const tacticsReason=temple4NoEffectBlock(data,game,b,s) || weaponSetupBlock(data,game,b,i,s) || temple5NoEffectBlock(data,game,b,s) || asceticNoEffectBlock(data,game,b,i,s);
   if (tacticsReason) return tacticsReason;
+  const supportReason=temple7SupportBlock(data,game,b,i,s);
+  if (supportReason) return supportReason;
   const advancedBlock = preparationTargetBlock(data, game, b, i, s) || advancedSkillBlock(data, game, b, i, s);
   if (advancedBlock) return advancedBlock;
   const mysticBlock = mysticSkillBlock(b, i, s);
@@ -1060,6 +1111,8 @@ export function actionOptions(data, game, b, i) {
       Object.assign(allyTargetReasons,Object.fromEntries(game.party.map((_,target)=>
         [target,merchantEffectTarget(data,game,b,i,s,target)])));
     }
+    if (s.id==='jester_A09' && battleCombatGeneration(data,b)===DEX_COMBAT)
+      Object.assign(targetReasons,Object.fromEntries(b.enemies.map((_,index)=>[index,jesterLureBlock(data,b,s,index)])));
     const noTarget = Object.keys(targetReasons).length && b.enemies.every((enemy, index) => enemy.hp <= 0 || targetReasons[index]);
     const noAlly = Object.keys(allyTargetReasons).length && game.party.every((member, index) => member.hp <= 0 || b.allies[index].statuses?.petrify || allyTargetReasons[index]);
     const steal = s.kind === 'utility' && s.effect.rules?.steal;
@@ -1067,6 +1120,7 @@ export function actionOptions(data, game, b, i) {
     // 今と同じ使い魔の型・皿の味は選べない（選ぶと実行時に失敗する）。
     if (s.effect.rules?.familiar_mode) elements = elements.filter(mode => mode !== b.allies[i].familiar?.mode);
     if (s.id==='summoner_A07' && battleCombatGeneration(data,b) === DEX_COMBAT) elements = elements.filter(mode=>mode!==b.allies[i].contract?.element);
+    if (s.id === 'machinist_A04') elements = trioModeChoices(data,b,i,s);
     if (s.id === 'cook_A06') elements = elements.filter(taste => taste !== b.allies[i].dish?.taste);
     // 錬金術師：中和障壁は反応槽にある属性だけ、反応組み替えは先頭と別の属性だけ選べる。
     if (s.id === 'alchemist_A07') elements = elements.filter(element => (b.allies[i].reagents ?? []).some(x => x.element === element));
@@ -1080,7 +1134,7 @@ export function actionOptions(data, game, b, i) {
       optionalHaki: s.id==='overlord_A08' && (b.allies[i].overlordHaki??0)>0,
       itemChoices: trioItems(data, game, s),
       civicItems: civicItems(data, game, s),
-      natureChoices: natureResources(b,i,s,data),
+      natureChoices: [...natureResources(b,i,s,data),...trioResourceChoices(data,b,i,s)],
       elements };
   };
   const skills = knownSkills(data, game.party[i]).map(entry);
@@ -1168,6 +1222,8 @@ export function resolvePending(data, game, b, correct) {
       || temple4PendingBlock(data,game,b,i,skill,p.action)
       || temple5PendingBlock(data,game,b,i,skill,p.action)
       || temple6Pending(data,game,b,i,skill,p.action)
+      || temple7Pending(data,game,b,i,skill,p.action)
+      || temple7SupportPending(data,game,b,i,skill,p.action)
       || (battleCombatGeneration(data,b) === DEX_COMBAT && skill.job==='strategist'
         ? (skill.id==='strategist_A08' && !(b.enemies[p.action.target]?.hp>0) ? '生存している敵を選んでください'
           : advancedSkillBlock(data,game,b,i,skill) || advancedTargetBlock(data,game,b,i,skill,p.action.target,p.action)) : '')
@@ -3086,8 +3142,13 @@ function absorbCompanionGuard(data,game,b,target,damage){
   if(chosen.kind==='decoy'){
     chosen.unit.usedClock=b.enemyActionClock;chosen.unit.uses--;
     const owner=game.party[chosen.owner],record=b.allies[chosen.owner];
-    if(absorbed>0&&(record.decoyMpTriggers??0)<3){record.decoyMpTriggers=(record.decoyMpTriggers??0)+1;
-      owner.mp=Math.min(maxMp(data,owner),owner.mp+ruleNumber(data,owner,'decoy_mp_gain'));}
+    if(absorbed>0&&(record.decoyMpTriggers??0)<3){
+      const recovered=Math.max(0,Math.min(maxMp(data,owner)-owner.mp,ruleNumber(data,owner,'decoy_mp_gain')));
+      if(battleCombatGeneration(data,b)!==DEX_COMBAT||recovered>0){
+        record.decoyMpTriggers=(record.decoyMpTriggers??0)+1;
+        owner.mp=Math.min(maxMp(data,owner),owner.mp+recovered);
+      }
+    }
   }else chosen.guard.usedClock=b.enemyActionClock;
   log(b,`${game.party[chosen.owner].name}の${chosen.kind==='companion'?'相棒':chosen.kind==='puppet'?'人形':chosen.kind==='machine'?'装置':'囮'}が${game.party[target].name}への${absorbed}ダメージを引き受けた`);
   if(chosen.unit.hp<=0)delete b.allies[chosen.owner][chosen.kind];
