@@ -1,6 +1,124 @@
 {
   "version": 1,
   "source": "#283（27件）と#281（旧STR→DEX対応）。旧技能マスターは互換用に維持。",
+  "basic_changes": {
+    "warrior_A06": {
+      "effects_by_level": [
+        {"m": 1.3, "description": "敵1体に武器で2連撃。合計威力1.30倍。各打撃の命中率に15ポイントを加える。"},
+        {"m": 1.45, "description": "敵1体に武器で2連撃。合計威力1.45倍。各打撃の命中率に15ポイントを加える。"},
+        {"m": 1.6, "description": "敵1体に武器で2連撃。合計威力1.60倍。各打撃の命中率に15ポイントを加える。"},
+        {"m": 1.75, "description": "敵1体に武器で2連撃。合計威力1.75倍。各打撃の命中率に15ポイントを加える。"},
+        {"m": 1.9, "description": "敵1体に武器で2連撃。合計威力1.90倍。各打撃の命中率に15ポイントを加える。"}
+      ],
+      "base_mp": 4,
+      "effect_merge": {"rules": {"accuracy": 0.15}}
+    },
+    "knight_A08": {
+      "effects_by_level": [
+        {"turns": 2, "rules": {"status_resist": {"rate": 0.3, "turns": 2}}, "description": "自分の次の2行動まで、スタン・恐怖・睡眠・凍結・麻痺にかかる確率を30%減らす。"},
+        {"turns": 2, "rules": {"status_resist": {"rate": 0.5, "turns": 2}}, "description": "自分の次の2行動まで、スタン・恐怖・睡眠・凍結・麻痺にかかる確率を50%減らす。"},
+        {"turns": 3, "rules": {"status_resist": {"rate": 0.5, "turns": 3}}, "description": "自分の次の3行動まで、スタン・恐怖・睡眠・凍結・麻痺にかかる確率を50%減らす。"}
+      ],
+      "base_mp": 3,
+      "effect_merge": {"rules": {"status_resist": {"statuses": ["stun", "fear", "sleep", "freeze", "paralysis"]}}}
+    },
+    "monk_A03": {
+      "effects_by_level": [
+        {"m": 1.85, "description": "敵1体にSTR依存の無属性気功（威力1.85倍）。相手のDEFで軽減する。"},
+        {"m": 1.95, "description": "敵1体にSTR依存の無属性気功（威力1.95倍）。相手のDEFで軽減する。"},
+        {"m": 2.05, "description": "敵1体にSTR依存の無属性気功（威力2.05倍）。相手のDEFで軽減する。"},
+        {"m": 2.15, "description": "敵1体にSTR依存の無属性気功（威力2.15倍）。相手のDEFで軽減する。"},
+        {"m": 2.25, "description": "敵1体にSTR依存の無属性気功（威力2.25倍）。相手のDEFで軽減する。"}
+      ],
+      "base_mp": 4
+    },
+    "thief_A01": {
+      "effects_by_level": [
+        {"m": 1.2, "description": "敵1体に武器攻撃（威力1.20倍）。自分の最初の手番に使うと与ダメージが35%上がる。"},
+        {"m": 1.29, "description": "敵1体に武器攻撃（威力1.29倍）。自分の最初の手番に使うと与ダメージが35%上がる。"},
+        {"m": 1.38, "description": "敵1体に武器攻撃（威力1.38倍）。自分の最初の手番に使うと与ダメージが35%上がる。"},
+        {"m": 1.47, "description": "敵1体に武器攻撃（威力1.47倍）。自分の最初の手番に使うと与ダメージが35%上がる。"},
+        {"m": 1.56, "description": "敵1体に武器攻撃（威力1.56倍）。自分の最初の手番に使うと与ダメージが35%上がる。"}
+      ],
+      "base_mp": 2,
+      "effect_merge": {"rules": {"condition_damage": [{"when": "first_opportunity", "scope": "weapon", "rate": 0.35}]}}
+    },
+    "thief_A07": {
+      "effects_by_level": [
+        {"m": 1.6, "description": "敵1体に武器攻撃（威力1.60倍）。この攻撃の会心率に10ポイントを加える。"},
+        {"m": 1.7, "description": "敵1体に武器攻撃（威力1.70倍）。この攻撃の会心率に20ポイントを加える。"},
+        {"m": 1.8, "description": "敵1体に武器攻撃（威力1.80倍）。この攻撃の会心率に30ポイントを加える。"}
+      ]
+    },
+    "hunter_A06": {
+      "effects_by_level": [
+        {"m": 0.38, "hits": [1, 1, 1], "description": "生存している敵へ武器で3連射（1射0.38倍）。まだ狙っていない敵を優先し、全員を狙った後は再び射撃する。"},
+        {"m": 0.42, "hits": [1, 1, 1], "description": "生存している敵へ武器で3連射（1射0.42倍）。まだ狙っていない敵を優先し、全員を狙った後は再び射撃する。"},
+        {"m": 0.35, "hits": [1, 1, 1, 1], "description": "生存している敵へ武器で4連射（1射0.35倍）。まだ狙っていない敵を優先し、全員を狙った後は再び射撃する。"},
+        {"m": 0.39, "hits": [1, 1, 1, 1], "description": "生存している敵へ武器で4連射（1射0.39倍）。まだ狙っていない敵を優先し、全員を狙った後は再び射撃する。"},
+        {"m": 0.34, "hits": [1, 1, 1, 1, 1], "description": "生存している敵へ武器で5連射（1射0.34倍）。まだ狙っていない敵を優先し、全員を狙った後は再び射撃する。"}
+      ],
+      "base_mp": 6,
+      "effect_merge": {"rules": {"spread_random_hits": true}}
+    },
+    "white_mage_A05": {
+      "effects_by_level": [
+        {"rules": {"regen": {"m": 0.42}}, "description": "味方1人に再生を付与する。次の3回の行動開始時に、回復の基礎値の42%ずつHPを回復する。"},
+        {"rules": {"regen": {"m": 0.47}}, "description": "味方1人に再生を付与する。次の3回の行動開始時に、回復の基礎値の47%ずつHPを回復する。"},
+        {"rules": {"regen": {"m": 0.52}}, "description": "味方1人に再生を付与する。次の3回の行動開始時に、回復の基礎値の52%ずつHPを回復する。"},
+        {"rules": {"regen": {"m": 0.57}}, "description": "味方1人に再生を付与する。次の3回の行動開始時に、回復の基礎値の57%ずつHPを回復する。"},
+        {"rules": {"regen": {"m": 0.6}}, "description": "味方1人に再生を付与する。次の3回の行動開始時に、回復の基礎値の60%ずつHPを回復する。"}
+      ],
+      "base_mp": 3
+    },
+    "white_mage_A07": {
+      "effects_by_level": [
+        {"m": 1.1, "description": "敵1体に光魔法（威力1.10倍）。"},
+        {"m": 1.2, "description": "敵1体に光魔法（威力1.20倍）。"},
+        {"m": 1.3, "description": "敵1体に光魔法（威力1.30倍）。"},
+        {"m": 1.4, "description": "敵1体に光魔法（威力1.40倍）。"},
+        {"m": 1.5, "description": "敵1体に光魔法（威力1.50倍）。"}
+      ]
+    },
+    "bard_A05": {
+      "base_mp": 1,
+      "effect_merge": {"frac": 0.25, "description": "味方1人へ、その味方の最大MPの25%までを自分のMPから渡す。対象の不足分と、技能分を支払った後の自分の残MPが上限。"}
+    },
+    "bard_A09": {
+      "base_mp": 2,
+      "effect_merge": {"rules": {"song_end": {"max_songs": 1}}, "description": "味方ごとに、自分の有効な通常歌のうち残り時間が最も短い1曲を終了する。その味方が次の2行動以内に使う通常スキル1回の消費MPを30%減らす。自分の歌が誰にも残っていない場合は使用できない。"}
+    },
+    "bard_P02": {
+      "effects_by_level": [
+        {"rules": {"song_combo": {"count": 1, "rate": 0.08}}, "description": "自分が別の通常歌を1曲以上受けている時、新たに歌う通常歌の効果量を8%強化する。"},
+        {"rules": {"song_combo": {"count": 1, "rate": 0.12}}, "description": "自分が別の通常歌を1曲以上受けている時、新たに歌う通常歌の効果量を12%強化する。"},
+        {"rules": {"song_combo": {"count": 1, "rate": 0.15}}, "description": "自分が別の通常歌を1曲以上受けている時、新たに歌う通常歌の効果量を15%強化する。"}
+      ]
+    },
+    "warrior_P01": {
+      "effects_by_level": [
+        {"rules": {"mp_save": [{"tag": "weapon", "rate": 0.08, "minimum": 1}]}, "description": "通常の武器スキルの消費MPを8%軽減する。端数で消える場合も、上限内で1MP分の軽減を確保する。"},
+        {"rules": {"mp_save": [{"tag": "weapon", "rate": 0.12, "minimum": 1}]}, "description": "通常の武器スキルの消費MPを12%軽減する。端数で消える場合も、上限内で1MP分の軽減を確保する。"},
+        {"rules": {"mp_save": [{"tag": "weapon", "rate": 0.16, "minimum": 1}]}, "description": "通常の武器スキルの消費MPを16%軽減する。端数で消える場合も、上限内で1MP分の軽減を確保する。"},
+        {"rules": {"mp_save": [{"tag": "weapon", "rate": 0.2, "minimum": 1}]}, "description": "通常の武器スキルの消費MPを20%軽減する。端数で消える場合も、上限内で1MP分の軽減を確保する。"},
+        {"rules": {"mp_save": [{"tag": "weapon", "rate": 0.25, "minimum": 1}]}, "description": "通常の武器スキルの消費MPを25%軽減する。端数で消える場合も、上限内で1MP分の軽減を確保する。"}
+      ]
+    },
+    "monk_P04": {
+      "effects_by_level": [
+        {"rules": {"mp_save": [{"tag": "qigong", "rate": 0.15, "minimum": 1}]}, "description": "気功スキルの消費MPを15%軽減する。端数で消える場合も、上限内で1MP分の軽減を確保する。"},
+        {"rules": {"mp_save": [{"tag": "qigong", "rate": 0.22, "minimum": 1}]}, "description": "気功スキルの消費MPを22%軽減する。端数で消える場合も、上限内で1MP分の軽減を確保する。"},
+        {"rules": {"mp_save": [{"tag": "qigong", "rate": 0.3, "minimum": 2}]}, "description": "気功スキルの消費MPを30%軽減する。端数で消える場合も、上限内で2MP分の軽減を確保する。"}
+      ]
+    },
+    "white_mage_P05": {
+      "effects_by_level": [
+        {"rules": {"mp_save": [{"tag": "heal", "rate": 0.15, "minimum": 1}]}, "description": "通常のHP回復スキルの消費MPを15%軽減する。端数で消える場合も、上限内で1MP分の軽減を確保する。"},
+        {"rules": {"mp_save": [{"tag": "heal", "rate": 0.18, "minimum": 1}, {"tag": "cure", "rate": 0.18, "minimum": 1}]}, "description": "通常のHP回復・状態異常治療スキルの消費MPを18%軽減する。端数で消える場合も、上限内で1MP分の軽減を確保する。"},
+        {"rules": {"mp_save": [{"tag": "heal", "rate": 0.22, "minimum": 1}, {"tag": "cure", "rate": 0.22, "minimum": 1}, {"tag": "revive", "rate": 0.22, "minimum": 1}]}, "description": "通常のHP回復・状態異常治療・蘇生スキルの消費MPを22%軽減する。端数で消える場合も、上限内で1MP分の軽減を確保する。"}
+      ]
+    }
+  },
   "ultimate_changes": {
     "warrior_U01": {
       "effect_merge": {

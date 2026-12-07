@@ -249,13 +249,14 @@ test('基本8職の前提なしアクティブをAPで習得・装着して実�
       const e = makeEnemy(data, 'slime', { lv: 1 }); e.spd = 0; e.hp = e.maxHp = 99999;
       const b = createBattle(data, game, { enemies: [e], seed: 1 });
       member.mp = 999;
+      if (skill.effect.transfer) game.party[1].mp = 0;
       b.turn = { side: 'ally', i: 0 };
       const option = actionOptions(data, game, b, 0).skills.find(entry => entry.skill.id === skill.id);
       assert.ok(option, skill.id);
       assert.equal(option.reason, '', skill.id);
       const kind = targetKind(data, { type: 'skill', skillId: skill.id }, member);
       setPending(b, { type: 'skill', skillId: skill.id, target: kind === 'ally' ? 1 : 0 }, Q);
-      assert.doesNotThrow(() => resolvePending(data, game, b, true), skill.id);
+      assert.equal(resolvePending(data, game, b, true).blocked, undefined, skill.id);
       assert.equal(b.pending, null, skill.id);
     }
   }
