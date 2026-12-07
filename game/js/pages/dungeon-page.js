@@ -11,16 +11,16 @@ import { GameSession } from '../save.js?v=study-journal-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
-  runFloorRow, runFloorCount, returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
+  returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
 } from '../dungeon.js?v=return-rank-1';
 import { backpackSummary, addItem } from '../loot.js?v=individual-weapon-rules-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=individual-weapon-rules-1';
-import { createBattleView } from '../ui/battle-view.js?v=step7-enemy-art-1';
+import { createBattleView } from '../ui/battle-view.js?v=dungeon-display-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=module-consistency-1';
-import { el, render, stars } from '../dom.js?v=skill-growth-2';
+import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
-import { createWorldMapView } from '../ui/world-map-view.js?v=map5-battle-backgrounds-1';
+import { createWorldMapView } from '../ui/world-map-view.js?v=dungeon-display-1';
 import { showRankUpNotice } from '../ui/rank-up-notice.js';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=comprehensive-audit-1';
@@ -85,7 +85,7 @@ function showDeparture(message = null) {
   const suggested = nextIntro ?? dungeons.find(d => d.rank === rank.maxDungeonRank && d.kind === '標準') ?? dungeons[0];
   const st = { dungeonId: suggested.id, stoneId: loadSettings().lessonId ?? null };
   // 地域の接続線とノードは再設計中。公開ルートだけを一覧で表示する。
-  const dungeonLabel = (dungeon) => stars(dungeon.rank) + ' ' + dungeon.name
+  const dungeonLabel = (dungeon) => dungeon.name
     + (g.cleared?.[dungeon.id] ? '（踏破済み）' : '');
   const world = buildWorldMap(data.dungeons, dungeons, g);
   const seen = Array.isArray(g.worldMapSeen) ? g.worldMapSeen : [];
@@ -115,7 +115,7 @@ function showDeparture(message = null) {
     const fee = expeditionFee(data, dg);
     departure.disabled = !canDepart || !st.stoneId || g.gold < fee;
     render(info, el('div', { class: 'route-facts' },
-      [['階層', `${dg.floors}階`], ['所要日数', `${dg.days}日`], ['遠征費', fee ? `${fee} G` : '無料']]
+      [['所要日数', `${dg.days}日`], ['遠征費', fee ? `${fee} G` : '無料']]
         .map(([key, value]) => el('div', {}, el('small', {}, key), el('strong', {}, value)))),
       !stones.length ? el('p', { class: 'error' }, '持ち込めるルーンストーンがありません。') : null,
       g.gold < fee ? el('p', { class: 'error' }, '遠征費が足りません。') : null);
@@ -455,10 +455,8 @@ function showRun(result = null, { recovered = false } = {}) {
   const frontier = run.worldFrontier && worldDataForRun(data,run).worldRoutes.stones.find(stone=>stone.id===run.worldFrontier);
   const head = [
     frontier?.region ? el('h2', { class: 'choice-title' }, `ワールドマップ ${frontier.region}`)
-      : el('div', { class: 'choice-title' }, `${stars(dg.rank)} ${dg.name}`),
-    el('div', { class: 'muted small' },
-      frontier?.region ? '' : `${run.floor} / ${runFloorCount(data, run)}階${run.state === 'ready' ? `・${run.battleIndex + 1} / ${runFloorRow(data, run).battles}戦目` : ''}`,
-      `・拾った物 ${backpack}・稼いだお金 ${run.earned.gold}`),
+      : el('div', { class: 'choice-title' }, dg.name),
+    el('div', { class: 'muted small' }, `拾った物 ${backpack}・稼いだお金 ${run.earned.gold}`),
   ];
   let actions = [];
   let primaryActions = [];
@@ -590,7 +588,7 @@ async function moveToNextBattle() {
   if (advancing || !run || run.battle || !['ready', 'return_point'].includes(run.state)) return;
   advancing = true;
   try {
-    const name = `${data.dungeons.get(run.dungeonId).name}　${run.floor}階`;
+    const name = data.dungeons.get(run.dungeonId).name;
     await playDungeonEntrance(name, () => {
       if (run.state === 'return_point') continueRun(session);
       beginBattle();
@@ -628,10 +626,7 @@ function battleView() {
         showRankUpNotice(view, data, session);
         return;
       }
-      const { dungeonId, floor, battleIndex } = session.run;
-      const r = afterBattle(data, session);
-      const battleCount = runFloorRow(data, { ...session.run, dungeonId, floor }).battles;
-      showRun({ ...r, floor, battleNumber: battleIndex + 1, battleCount });
+      showRun(afterBattle(data, session));
     },
   });
 }

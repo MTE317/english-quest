@@ -16,7 +16,7 @@ function setup(state = 'ready') {
   const scope = { session: { run }, data: { dungeons: new Map([['forest', { name: '森' }]]) },
     playDungeonEntrance(name, callback) {
       transitions++;
-      assert.equal(name, '森　3階');
+      assert.equal(name, '森');
       enter = callback;
       return new Promise(resolve => { finish = resolve; });
     },
