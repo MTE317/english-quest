@@ -1,0 +1,7205 @@
+{
+  "sourceCommit": "f3428b1667d714b1092a9dafdfdd3012d8565e28",
+  "schemaVersion": 1,
+  "designOnly": true,
+  "homeMap": 4,
+  "monsters": {
+    "map4_ash_drake": {
+      "id": "map4_ash_drake",
+      "name": "アッシュル",
+      "previousName": "アッシュル",
+      "types": [
+        "dragon"
+      ],
+      "grade": "normal",
+      "role": "assault",
+      "roleName": "強襲",
+      "secondaryRole": null,
+      "level": 20,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "28",
+          "map": 4,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "28"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1451,
+        "str": 305,
+        "mag": 179,
+        "def": 44,
+        "res": 40,
+        "spd": 80,
+        "mp": 16
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1510,
+          "str": 215,
+          "mag": 206,
+          "def": 52,
+          "res": 47,
+          "spd": 55,
+          "mp": 18
+        },
+        "currentEffectiveApprox": {
+          "hp": 1691.2,
+          "str": 232.2,
+          "mag": 222.48,
+          "def": 52,
+          "res": 47,
+          "spd": 55,
+          "mp": 18
+        },
+        "referenceEnemyIds": [
+          "map2_reservoir_mirage_wraith",
+          "map4_ash_drake",
+          "map2_reservoir_aquaguard",
+          "map4_obsid_sord",
+          "map1_nycter",
+          "map2_reservoir_varnaga",
+          "map4_ash_hound",
+          "map1_vesti",
+          "exp_moonlit_lake_2"
+        ],
+        "standardReference": {
+          "hp": 1380,
+          "str": 226.8,
+          "mag": 206,
+          "def": 55,
+          "res": 51,
+          "spd": 64,
+          "mp": 18
+        },
+        "roleMultipliers": {
+          "hp": 0.75,
+          "str": 1.4,
+          "mag": 0.65,
+          "def": 0.7,
+          "res": 0.7,
+          "spd": 1.5,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "ice",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "灰竜の爪",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "灰爪",
+          "kind": "attack",
+          "type": "physical",
+          "element": "fire",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "burn",
+              "rate": 0.6
+            }
+          ],
+          "when": {
+            "targetLacks": "burn"
+          }
+        }
+      ],
+      "actionNote": "強襲：灰爪を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_ash_drake_mat",
+        "commonName": "灰竜の鱗",
+        "star": 5,
+        "currentEssence": "beast_dragon_2",
+        "proposedEssence": "beast_dragon_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "none"
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_ash_hound": {
+      "id": "map4_ash_hound",
+      "name": "ヴォルネ",
+      "previousName": "ヴォルネ",
+      "types": [
+        "beast"
+      ],
+      "grade": "normal",
+      "role": "combo",
+      "roleName": "連携",
+      "secondaryRole": "ailment",
+      "level": 22,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "28",
+          "map": 4,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "28"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1731,
+        "str": 266,
+        "mag": 222,
+        "def": 45,
+        "res": 44,
+        "spd": 71,
+        "mp": 21
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1510,
+          "str": 232,
+          "mag": 178,
+          "def": 48,
+          "res": 43,
+          "spd": 67,
+          "mp": 19
+        },
+        "currentEffectiveApprox": {
+          "hp": 1691.2,
+          "str": 250.56,
+          "mag": 192.24,
+          "def": 48,
+          "res": 43,
+          "spd": 67,
+          "mp": 19
+        },
+        "referenceEnemyIds": [
+          "map4_ash_hound",
+          "map4_obsid_sord",
+          "map3_trench_meruk",
+          "map4_flame_flit",
+          "map4_cloud_nival",
+          "map2_reservoir_mirage_wraith",
+          "map4_ash_drake",
+          "map4_ash_mont",
+          "map1_vesti"
+        ],
+        "standardReference": {
+          "hp": 1510,
+          "str": 215,
+          "mag": 217,
+          "def": 48,
+          "res": 49,
+          "spd": 64,
+          "mp": 19
+        },
+        "roleMultipliers": {
+          "hp": 0.95,
+          "str": 1.15,
+          "mag": 1,
+          "def": 0.9,
+          "res": 0.9,
+          "spd": 1.15,
+          "mp": 1.2
+        }
+      },
+      "weak": [
+        "ice",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "灰噛み",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "setup",
+          "name": "焦痕噛み・前兆",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.78,
+          "weight": 28,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "burn",
+              "rate": 0.6
+            }
+          ],
+          "when": {
+            "targetLacks": "burn"
+          }
+        },
+        {
+          "id": "signature",
+          "name": "焦痕噛み",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 42,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHas": "burn",
+            "afterPlayerActionSinceStatus": "burn"
+          },
+          "conditionalPower": {
+            "status": "burn",
+            "multiplier": 1.55
+          },
+          "designNote": "付与後にプレイヤーが1手使えること。実被弾者で倍率を判定。"
+        },
+        {
+          "id": "groupSetup",
+          "name": "牽制の突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.54,
+          "weight": 18,
+          "mp": 2,
+          "cooldown": 2
+        }
+      ],
+      "actionNote": "連携：焦痕噛みを主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_ash_hound_mat",
+        "commonName": "熾火犬の毛皮",
+        "star": 5,
+        "currentEssence": "beast_dragon_2",
+        "proposedEssence": "beast_dragon_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_ash_mont": {
+      "id": "map4_ash_mont",
+      "name": "灰渡りモント",
+      "previousName": "灰渡りモント",
+      "types": [
+        "humanoid"
+      ],
+      "grade": "normal",
+      "role": "support",
+      "roleName": "支援",
+      "secondaryRole": null,
+      "level": 24,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "28",
+          "map": 4,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "28"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1881,
+        "str": 232,
+        "mag": 254,
+        "def": 51,
+        "res": 57,
+        "spd": 78,
+        "mp": 26
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1630,
+          "str": 242,
+          "mag": 211,
+          "def": 53,
+          "res": 49,
+          "spd": 64,
+          "mp": 20
+        },
+        "currentEffectiveApprox": {
+          "hp": 1825.6,
+          "str": 261.36,
+          "mag": 227.88,
+          "def": 53,
+          "res": 49,
+          "spd": 64,
+          "mp": 20
+        },
+        "referenceEnemyIds": [
+          "map4_ash_mont",
+          "map4_ash_ignis",
+          "map4_obsid_quarn",
+          "map1_castle_wraith",
+          "cursed_idol",
+          "m04_007",
+          "map4_flame_kardra",
+          "map4_cloud_lumiel",
+          "map4_ash_hound"
+        ],
+        "standardReference": {
+          "hp": 1740,
+          "str": 253,
+          "mag": 243,
+          "def": 59,
+          "res": 56,
+          "spd": 67,
+          "mp": 20
+        },
+        "roleMultipliers": {
+          "hp": 0.9,
+          "str": 0.75,
+          "mag": 1,
+          "def": 0.85,
+          "res": 1.1,
+          "spd": 1.3,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "slash",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "煤色の斬り払い",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "灰渡りの号令",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "targetNotBuffed": "str"
+          }
+        }
+      ],
+      "actionNote": "支援：灰渡りの号令を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_ash_mont_mat",
+        "commonName": "灰渡りの手綱",
+        "star": 5,
+        "currentEssence": "humanoid_demon_2",
+        "proposedEssence": "humanoid_demon_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_ash_ignis": {
+      "id": "map4_ash_ignis",
+      "name": "イグニス",
+      "previousName": "イグニス",
+      "types": [
+        "dragon"
+      ],
+      "grade": "normal",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 25,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "28",
+          "map": 4,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        },
+        {
+          "key": "30",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "28",
+        "30"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1933,
+        "str": 212,
+        "mag": 340,
+        "def": 48,
+        "res": 68,
+        "spd": 65,
+        "mp": 28
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1870,
+          "str": 253,
+          "mag": 243,
+          "def": 59,
+          "res": 56,
+          "spd": 61,
+          "mp": 21
+        },
+        "currentEffectiveApprox": {
+          "hp": 2094.4,
+          "str": 273.24,
+          "mag": 262.44,
+          "def": 59,
+          "res": 56,
+          "spd": 61,
+          "mp": 21
+        },
+        "referenceEnemyIds": [
+          "map4_ash_ignis",
+          "map4_obsid_quarn",
+          "map4_ash_mont",
+          "map3_trench_moray",
+          "map4_cloud_safir",
+          "map4_ridge_volten",
+          "map5_trans_orx",
+          "map1_castle_wraith",
+          "cursed_idol"
+        ],
+        "standardReference": {
+          "hp": 1845,
+          "str": 253,
+          "mag": 243,
+          "def": 63,
+          "res": 56,
+          "spd": 64,
+          "mp": 21
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "water",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "火弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "fire",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "灼灰息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 2,
+          "power": 0.72,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：灼灰息を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_ash_ignis_mat",
+        "commonName": "燃灰の粒",
+        "star": 5,
+        "currentEssence": "fire_2",
+        "proposedEssence": "fire_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_bounty_ashkarn": {
+      "id": "map4_bounty_ashkarn",
+      "name": "灰翼のアシュカン",
+      "previousName": "灰翼のアシュカン",
+      "types": [
+        "dragon"
+      ],
+      "grade": "bounty",
+      "role": "special",
+      "roleName": "特殊",
+      "secondaryRole": null,
+      "level": 28,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "28",
+          "map": 4,
+          "rank": 4,
+          "kinds": [
+            "bounty"
+          ]
+        },
+        {
+          "key": "30",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "bounty"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "28",
+        "30"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 4243,
+        "str": 308,
+        "mag": 286,
+        "def": 65,
+        "res": 59,
+        "spd": 59,
+        "mp": 42
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2220,
+          "str": 285,
+          "mag": 262,
+          "def": 60,
+          "res": 55,
+          "spd": 66,
+          "mp": 24
+        },
+        "currentEffectiveApprox": {
+          "hp": 2220,
+          "str": 285,
+          "mag": 262,
+          "def": 60,
+          "res": 55,
+          "spd": 66,
+          "mp": 24
+        },
+        "referenceEnemyIds": [
+          "map4_melt_volk",
+          "map4_ridge_ravok",
+          "map5_foundry_riol",
+          "map5_seal_velgra",
+          "map1_castle_knight",
+          "map4_flame_ignel",
+          "map4_cloud_zeon",
+          "map4_ridge_olarn",
+          "map3_trench_reference_mola"
+        ],
+        "standardReference": {
+          "hp": 2040,
+          "str": 281,
+          "mag": 262,
+          "def": 65,
+          "res": 58,
+          "spd": 57,
+          "mp": 23
+        },
+        "roleMultipliers": {
+          "hp": 1.3,
+          "str": 1.2,
+          "mag": 1.2,
+          "def": 1.1,
+          "res": 1.1,
+          "spd": 0.9,
+          "mp": 1.4
+        }
+      },
+      "weak": [
+        "ice",
+        "water"
+      ],
+      "resist": [
+        "fire"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "灰翼の爪",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "灰翼炎嵐",
+          "kind": "charge",
+          "type": "magic",
+          "element": "fire",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "特殊：灰翼炎嵐を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": "map4_ash_drake_mat",
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "bounty",
+            "referenceId": "map4_ridge_ravok",
+            "experienceMultiplier": 3,
+            "apMultiplier": 3,
+            "gold": 12000,
+            "fame": 350,
+            "common": {
+              "id": "map4_ash_drake_mat",
+              "min": 5,
+              "max": 10
+            },
+            "extras": [
+              {
+                "id": "enchant_powder",
+                "min": 2,
+                "max": 2,
+                "chance": 0.3
+              },
+              {
+                "id": "enhancement_stone_2",
+                "min": 1,
+                "max": 1,
+                "chance": 0.2
+              }
+            ]
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_obsid_sord": {
+      "id": "map4_obsid_sord",
+      "name": "ソルド",
+      "previousName": "ソルド",
+      "types": [
+        "giant"
+      ],
+      "grade": "strong",
+      "role": "heavy",
+      "roleName": "重戦士",
+      "secondaryRole": null,
+      "level": 21,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "29",
+          "map": 4,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "29"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2671,
+        "str": 293,
+        "mag": 152,
+        "def": 74,
+        "res": 42,
+        "spd": 37,
+        "mp": 17
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1815,
+          "str": 228,
+          "mag": 159,
+          "def": 73,
+          "res": 44,
+          "spd": 38,
+          "mp": 19
+        },
+        "currentEffectiveApprox": {
+          "hp": 2032.8,
+          "str": 246.24,
+          "mag": 171.72,
+          "def": 73,
+          "res": 44,
+          "spd": 38,
+          "mp": 19
+        },
+        "referenceEnemyIds": [
+          "map4_obsid_sord",
+          "map2_reservoir_mirage_wraith",
+          "map4_ash_drake",
+          "map4_ash_hound",
+          "map1_vesti",
+          "map2_reservoir_aquaguard",
+          "map1_nycter",
+          "map3_trench_meruk",
+          "map4_flame_flit"
+        ],
+        "standardReference": {
+          "hp": 1510,
+          "str": 215,
+          "mag": 206,
+          "def": 52,
+          "res": 51,
+          "spd": 57,
+          "mp": 19
+        },
+        "roleMultipliers": {
+          "hp": 1.7,
+          "str": 1.35,
+          "mag": 0.6,
+          "def": 1.45,
+          "res": 0.8,
+          "spd": 0.65,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "thunder",
+        "blunt",
+        "pierce"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "石鎚",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 1,
+        "power": 1.04,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "黒晶の巨拳",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.82,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        }
+      ],
+      "actionNote": "重戦士：黒晶の巨拳を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_obsid_sord_mat",
+        "commonName": "黒晶の関節片",
+        "star": 5,
+        "currentEssence": "machine_2",
+        "proposedEssence": "light_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "material",
+              "id": "map4_obsid_sord_rare",
+              "min": 1,
+              "max": 1,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_obsid_quarn": {
+      "id": "map4_obsid_quarn",
+      "name": "クァーン",
+      "previousName": "クァーン",
+      "types": [
+        "golem"
+      ],
+      "grade": "normal",
+      "role": "guard",
+      "roleName": "護衛",
+      "secondaryRole": "heavy",
+      "level": 25,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "29",
+          "map": 4,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        },
+        {
+          "key": "37",
+          "map": 5,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "29",
+        "37"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2982,
+        "str": 254,
+        "mag": 187,
+        "def": 98,
+        "res": 61,
+        "spd": 47,
+        "mp": 22
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1900,
+          "str": 253,
+          "mag": 187,
+          "def": 78,
+          "res": 52,
+          "spd": 41,
+          "mp": 21
+        },
+        "currentEffectiveApprox": {
+          "hp": 2128,
+          "str": 273.24,
+          "mag": 201.96,
+          "def": 78,
+          "res": 52,
+          "spd": 41,
+          "mp": 21
+        },
+        "referenceEnemyIds": [
+          "map4_ash_ignis",
+          "map4_obsid_quarn",
+          "map4_ash_mont",
+          "map3_trench_moray",
+          "map4_cloud_safir",
+          "map4_ridge_volten",
+          "map5_trans_orx",
+          "map1_castle_wraith",
+          "cursed_idol"
+        ],
+        "standardReference": {
+          "hp": 1845,
+          "str": 253,
+          "mag": 243,
+          "def": 63,
+          "res": 56,
+          "spd": 64,
+          "mp": 21
+        },
+        "roleMultipliers": {
+          "hp": 1.6,
+          "str": 0.85,
+          "mag": 0.65,
+          "def": 1.75,
+          "res": 1.2,
+          "spd": 0.8,
+          "mp": 1.1
+        }
+      },
+      "weak": [
+        "thunder",
+        "blunt"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "黒曜拳",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "黒曜盾",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 38,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "guardBash",
+          "name": "盾返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 22,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "護衛：黒曜盾を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_obsid_quarn_mat",
+        "commonName": "黒曜の角片",
+        "star": 5,
+        "currentEssence": "earth_2",
+        "proposedEssence": "earth_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_bounty_obsidurn": {
+      "id": "map4_bounty_obsidurn",
+      "name": "黒晶のオブシルン",
+      "previousName": "黒晶のオブシルン",
+      "types": [
+        "giant"
+      ],
+      "grade": "bounty",
+      "role": "heavy",
+      "roleName": "重戦士",
+      "secondaryRole": null,
+      "level": 31,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "29",
+          "map": 4,
+          "rank": 4,
+          "kinds": [
+            "bounty"
+          ]
+        },
+        {
+          "key": "32",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "bounty"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "29",
+        "32"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 5766,
+        "str": 347,
+        "mag": 214,
+        "def": 89,
+        "res": 56,
+        "spd": 42,
+        "mp": 27
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2710,
+          "str": 321,
+          "mag": 239,
+          "def": 84,
+          "res": 60,
+          "spd": 43,
+          "mp": 27
+        },
+        "currentEffectiveApprox": {
+          "hp": 2710,
+          "str": 321,
+          "mag": 239,
+          "def": 84,
+          "res": 60,
+          "spd": 43,
+          "mp": 27
+        },
+        "referenceEnemyIds": [
+          "map5_foundry_castor",
+          "map4_ridge_throm",
+          "map5_trans_voltis",
+          "map5_auto_veklon",
+          "map5_seal_shivra",
+          "map5_alloy_bruk",
+          "map4_sky_draen",
+          "map5_lab_frith",
+          "map3_trench_reference_mola"
+        ],
+        "standardReference": {
+          "hp": 2120,
+          "str": 281,
+          "mag": 305,
+          "def": 65,
+          "res": 63,
+          "spd": 64,
+          "mp": 24
+        },
+        "roleMultipliers": {
+          "hp": 1.7,
+          "str": 1.35,
+          "mag": 0.6,
+          "def": 1.45,
+          "res": 0.8,
+          "spd": 0.65,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "thunder",
+        "blunt",
+        "pierce"
+      ],
+      "resist": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "黒晶鎚",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 1,
+        "power": 1.04,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "黒晶地震",
+          "kind": "charge",
+          "type": "physical",
+          "element": "earth",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "heavy",
+          "name": "打撃の重撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.42,
+          "weight": 25,
+          "mp": 2,
+          "cooldown": 1
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "重戦士：黒晶地震を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": "map4_obsid_sord_mat",
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "bounty",
+            "referenceId": "map4_sky_draen",
+            "experienceMultiplier": 3,
+            "apMultiplier": 3,
+            "gold": 18000,
+            "fame": 500,
+            "common": {
+              "id": "map4_obsid_sord_mat",
+              "min": 5,
+              "max": 10
+            },
+            "extras": [
+              {
+                "id": "enchant_powder",
+                "min": 2,
+                "max": 2,
+                "chance": 0.3
+              },
+              {
+                "id": "enhancement_stone_3",
+                "min": 1,
+                "max": 1,
+                "chance": 0.2
+              }
+            ]
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_flame_flit": {
+      "id": "map4_flame_flit",
+      "name": "フリット",
+      "previousName": "フリット",
+      "types": [
+        "spirit"
+      ],
+      "grade": "normal",
+      "role": "swarm",
+      "roleName": "群体",
+      "secondaryRole": null,
+      "level": 22,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "30",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "30"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1351,
+        "str": 190,
+        "mag": 224,
+        "def": 42,
+        "res": 43,
+        "spd": 69,
+        "mp": 14
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1490,
+          "str": 170,
+          "mag": 249,
+          "def": 48,
+          "res": 53,
+          "spd": 55,
+          "mp": 19
+        },
+        "currentEffectiveApprox": {
+          "hp": 1668.8,
+          "str": 183.6,
+          "mag": 268.92,
+          "def": 48,
+          "res": 53,
+          "spd": 55,
+          "mp": 19
+        },
+        "referenceEnemyIds": [
+          "map3_trench_meruk",
+          "map4_flame_flit",
+          "map4_cloud_nival",
+          "map1_vesti",
+          "iron_worm",
+          "map1_castle_weaver",
+          "map4_melt_kryot",
+          "map4_ash_hound",
+          "map1_nycter"
+        ],
+        "standardReference": {
+          "hp": 1510,
+          "str": 232,
+          "mag": 246,
+          "def": 54,
+          "res": 53,
+          "spd": 64.96,
+          "mp": 19
+        },
+        "roleMultipliers": {
+          "hp": 0.6,
+          "str": 0.75,
+          "mag": 0.7,
+          "def": 0.7,
+          "res": 0.7,
+          "spd": 1.2,
+          "mp": 0.6
+        }
+      },
+      "weak": [
+        "water",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "火弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "fire",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "火粉",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 3,
+          "power": 0.64,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "群体：火粉を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_flame_flit_mat",
+        "commonName": "火翼の火粉",
+        "star": 5,
+        "currentEssence": "fire_2",
+        "proposedEssence": "fire_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_flame_kardra": {
+      "id": "map4_flame_kardra",
+      "name": "カルドラ",
+      "previousName": "カルドラ",
+      "types": [
+        "dragon"
+      ],
+      "grade": "normal",
+      "role": "area",
+      "roleName": "物理範囲",
+      "secondaryRole": "heavy",
+      "level": 24,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "30",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "30"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2282,
+        "str": 432,
+        "mag": 273,
+        "def": 68,
+        "res": 58,
+        "spd": 62,
+        "mp": 22
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1830,
+          "str": 252,
+          "mag": 241,
+          "def": 59,
+          "res": 54,
+          "spd": 52,
+          "mp": 20
+        },
+        "currentEffectiveApprox": {
+          "hp": 2049.6,
+          "str": 272.16,
+          "mag": 260.28,
+          "def": 59,
+          "res": 54,
+          "spd": 52,
+          "mp": 20
+        },
+        "referenceEnemyIds": [
+          "map1_castle_wraith",
+          "cursed_idol",
+          "m04_007",
+          "map4_flame_kardra",
+          "map4_cloud_lumiel",
+          "iron_worm",
+          "map1_castle_weaver",
+          "map3_trench_moray",
+          "map4_cloud_safir"
+        ],
+        "standardReference": {
+          "hp": 1740,
+          "str": 387.55,
+          "mag": 387.55,
+          "def": 72.86,
+          "res": 71.64,
+          "spd": 75,
+          "mp": 20
+        },
+        "roleMultipliers": {
+          "hp": 1.15,
+          "str": 1.25,
+          "mag": 0.65,
+          "def": 1,
+          "res": 0.85,
+          "spd": 0.9,
+          "mp": 1.2
+        }
+      },
+      "weak": [
+        "water",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "火竜尾",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 2,
+        "power": 0.6,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "灼熱尾刃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 3,
+          "power": 0.64,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "物理範囲：灼熱尾刃を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_flame_kardra_mat",
+        "commonName": "熱鱗の片",
+        "star": 5,
+        "currentEssence": "beast_dragon_2",
+        "proposedEssence": "beast_dragon_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "none"
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_flame_ignel": {
+      "id": "map4_flame_ignel",
+      "name": "イグネル",
+      "previousName": "イグネル",
+      "types": [
+        "dragon"
+      ],
+      "grade": "strong",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 27,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "30",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "30"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2135,
+        "str": 233,
+        "mag": 377,
+        "def": 52,
+        "res": 71,
+        "spd": 60,
+        "mp": 29
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2050,
+          "str": 281,
+          "mag": 269,
+          "def": 66,
+          "res": 58,
+          "spd": 57,
+          "mp": 22
+        },
+        "currentEffectiveApprox": {
+          "hp": 2296,
+          "str": 303.48,
+          "mag": 290.52,
+          "def": 66,
+          "res": 58,
+          "spd": 57,
+          "mp": 22
+        },
+        "referenceEnemyIds": [
+          "map1_castle_knight",
+          "map4_flame_ignel",
+          "map4_cloud_zeon",
+          "map4_ridge_olarn",
+          "map5_trans_mill",
+          "map5_auto_trixel",
+          "map3_trench_nevra",
+          "map4_melt_volk",
+          "map4_melt_shara"
+        ],
+        "standardReference": {
+          "hp": 2050,
+          "str": 276,
+          "mag": 269,
+          "def": 66,
+          "res": 58,
+          "spd": 59,
+          "mp": 22
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "water",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "火弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "fire",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "火竜の焔",
+          "kind": "charge",
+          "type": "magic",
+          "element": "fire",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "spellFan",
+          "name": "火弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 3,
+          "power": 0.57,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：火竜の焔を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_flame_ignel_mat",
+        "commonName": "灼熱の火晶",
+        "star": 5,
+        "currentEssence": "fire_2",
+        "proposedEssence": "fire_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_cloud_nival": {
+      "id": "map4_cloud_nival",
+      "name": "ニヴァル",
+      "previousName": "ニヴァル",
+      "types": [
+        "bird"
+      ],
+      "grade": "normal",
+      "role": "assault",
+      "roleName": "強襲",
+      "secondaryRole": null,
+      "level": 22,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "31",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "31"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1503,
+        "str": 304,
+        "mag": 201,
+        "def": 41,
+        "res": 40,
+        "spd": 91,
+        "mp": 17
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1475,
+          "str": 202,
+          "mag": 217,
+          "def": 45,
+          "res": 46,
+          "spd": 80,
+          "mp": 19
+        },
+        "currentEffectiveApprox": {
+          "hp": 1652,
+          "str": 218.16,
+          "mag": 234.36,
+          "def": 45,
+          "res": 46,
+          "spd": 80,
+          "mp": 19
+        },
+        "referenceEnemyIds": [
+          "map3_trench_meruk",
+          "map4_flame_flit",
+          "map4_cloud_nival",
+          "map1_vesti",
+          "iron_worm",
+          "map1_castle_weaver",
+          "map4_melt_kryot",
+          "map4_ash_hound",
+          "map1_nycter"
+        ],
+        "standardReference": {
+          "hp": 1510,
+          "str": 232,
+          "mag": 246,
+          "def": 54,
+          "res": 53,
+          "spd": 64.96,
+          "mp": 19
+        },
+        "roleMultipliers": {
+          "hp": 0.75,
+          "str": 1.4,
+          "mag": 0.65,
+          "def": 0.7,
+          "res": 0.7,
+          "spd": 1.5,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "pierce",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "雲翼の羽刃",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "霜翼",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.32
+            }
+          ],
+          "when": {
+            "targetLacks": "freeze"
+          }
+        }
+      ],
+      "actionNote": "強襲：霜翼を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_cloud_nival_mat",
+        "commonName": "雲鳥の羽毛",
+        "star": 5,
+        "currentEssence": "wing_bug_2",
+        "proposedEssence": "wing_bug_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "none"
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_cloud_lumiel": {
+      "id": "map4_cloud_lumiel",
+      "name": "ルミエル",
+      "previousName": "ルミエル",
+      "types": [
+        "divine_beast"
+      ],
+      "grade": "normal",
+      "role": "heal",
+      "roleName": "回復",
+      "secondaryRole": "support",
+      "level": 24,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "31",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        },
+        {
+          "key": "34",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "31",
+        "34"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1873,
+        "str": 255,
+        "mag": 393,
+        "def": 54,
+        "res": 81,
+        "spd": 79,
+        "mp": 27
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1740,
+          "str": 230,
+          "mag": 251,
+          "def": 52,
+          "res": 61,
+          "spd": 67,
+          "mp": 20
+        },
+        "currentEffectiveApprox": {
+          "hp": 1948.8,
+          "str": 248.4,
+          "mag": 271.08,
+          "def": 52,
+          "res": 61,
+          "spd": 67,
+          "mp": 20
+        },
+        "referenceEnemyIds": [
+          "map1_castle_wraith",
+          "cursed_idol",
+          "m04_007",
+          "map4_flame_kardra",
+          "map4_cloud_lumiel",
+          "iron_worm",
+          "map1_castle_weaver",
+          "map3_trench_moray",
+          "map4_cloud_safir"
+        ],
+        "standardReference": {
+          "hp": 1740,
+          "str": 387.55,
+          "mag": 387.55,
+          "def": 72.86,
+          "res": 71.64,
+          "spd": 75,
+          "mp": 20
+        },
+        "roleMultipliers": {
+          "hp": 0.85,
+          "str": 0.6,
+          "mag": 1.1,
+          "def": 0.75,
+          "res": 1.3,
+          "spd": 1.15,
+          "mp": 1.6
+        }
+      },
+      "weak": [
+        "dark",
+        "pierce"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "光弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "light",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "雲上の癒光",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 55,
+          "mp": 3,
+          "cooldown": 2,
+          "rate": 0.25,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 55
+          }
+        },
+        {
+          "id": "defend",
+          "name": "光弾の波",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 2,
+          "power": 0.52,
+          "weight": 20,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "回復：雲上の癒光を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_cloud_lumiel_mat",
+        "commonName": "神獣の毛束",
+        "star": 5,
+        "currentEssence": "soul_2",
+        "proposedEssence": "soul_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_cloud_safir": {
+      "id": "map4_cloud_safir",
+      "name": "サフィール",
+      "previousName": "サフィール",
+      "types": [
+        "fairy"
+      ],
+      "grade": "normal",
+      "role": "support",
+      "roleName": "支援",
+      "secondaryRole": null,
+      "level": 25,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "31",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "31"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1919,
+        "str": 209,
+        "mag": 286,
+        "def": 51,
+        "res": 63,
+        "spd": 85,
+        "mp": 28
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1630,
+          "str": 191,
+          "mag": 252,
+          "def": 46,
+          "res": 59,
+          "spd": 75,
+          "mp": 21
+        },
+        "currentEffectiveApprox": {
+          "hp": 1825.6,
+          "str": 206.28,
+          "mag": 272.16,
+          "def": 46,
+          "res": 59,
+          "spd": 75,
+          "mp": 21
+        },
+        "referenceEnemyIds": [
+          "map3_trench_moray",
+          "map4_cloud_safir",
+          "map4_ridge_volten",
+          "map5_trans_orx",
+          "map1_castle_wraith",
+          "cursed_idol",
+          "m04_007",
+          "map3_trench_nevra",
+          "map4_flame_kardra"
+        ],
+        "standardReference": {
+          "hp": 1800,
+          "str": 252,
+          "mag": 265,
+          "def": 63,
+          "res": 59,
+          "spd": 70,
+          "mp": 21
+        },
+        "roleMultipliers": {
+          "hp": 0.9,
+          "str": 0.75,
+          "mag": 1,
+          "def": 0.85,
+          "res": 1.1,
+          "spd": 1.3,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "dark",
+        "slash"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "風刃",
+        "kind": "attack",
+        "type": "magic",
+        "element": "wind",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "蒼空の舞",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "stat": "spd",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "targetNotBuffed": "spd"
+          }
+        }
+      ],
+      "actionNote": "支援：蒼空の舞を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_cloud_safir_mat",
+        "commonName": "尾根の風晶",
+        "star": 5,
+        "currentEssence": "wind_2",
+        "proposedEssence": "wind_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_cloud_zeon": {
+      "id": "map4_cloud_zeon",
+      "name": "ゼオン",
+      "previousName": "ゼオン",
+      "types": [
+        "divine_beast"
+      ],
+      "grade": "normal",
+      "role": "sniper",
+      "roleName": "狙撃",
+      "secondaryRole": "assault",
+      "level": 27,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "31",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "31"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2063,
+        "str": 378,
+        "mag": 240,
+        "def": 52,
+        "res": 55,
+        "spd": 73,
+        "mp": 23
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2050,
+          "str": 276,
+          "mag": 261,
+          "def": 57,
+          "res": 64,
+          "spd": 71,
+          "mp": 22
+        },
+        "currentEffectiveApprox": {
+          "hp": 2296,
+          "str": 298.08,
+          "mag": 281.88,
+          "def": 57,
+          "res": 64,
+          "spd": 71,
+          "mp": 22
+        },
+        "referenceEnemyIds": [
+          "map1_castle_knight",
+          "map4_flame_ignel",
+          "map4_cloud_zeon",
+          "map4_ridge_olarn",
+          "map5_trans_mill",
+          "map5_auto_trixel",
+          "map3_trench_nevra",
+          "map4_melt_volk",
+          "map4_melt_shara"
+        ],
+        "standardReference": {
+          "hp": 2050,
+          "str": 276,
+          "mag": 269,
+          "def": 66,
+          "res": 58,
+          "spd": 59,
+          "mp": 22
+        },
+        "roleMultipliers": {
+          "hp": 0.75,
+          "str": 1.4,
+          "mag": 0.7,
+          "def": 0.75,
+          "res": 0.85,
+          "spd": 1.25,
+          "mp": 1.1
+        }
+      },
+      "weak": [
+        "dark",
+        "pierce"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "天獅子の角突き",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "星角の狙撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "light",
+          "targets": 1,
+          "power": 1.4,
+          "weight": 40,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 65
+          }
+        },
+        {
+          "id": "suppress",
+          "name": "牽制射",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.56,
+          "weight": 18,
+          "mp": 2,
+          "cooldown": 2
+        }
+      ],
+      "actionNote": "狙撃：星角の狙撃を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_cloud_zeon_mat",
+        "commonName": "雲光の羽片",
+        "star": 5,
+        "currentEssence": "light_2",
+        "proposedEssence": "light_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "powder",
+              "id": "enchant_powder",
+              "min": 1,
+              "max": 2,
+              "chance": 0.08
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_bounty_stellar": {
+      "id": "map4_bounty_stellar",
+      "name": "星爪のステラヴ",
+      "previousName": "星爪のステラヴ",
+      "types": [
+        "divine_beast"
+      ],
+      "grade": "bounty",
+      "role": "special",
+      "roleName": "特殊",
+      "secondaryRole": null,
+      "level": 34,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "31",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "bounty"
+          ]
+        },
+        {
+          "key": "34",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "bounty"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "31",
+        "34"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 5096,
+        "str": 359,
+        "mag": 368,
+        "def": 73,
+        "res": 74,
+        "spd": 62,
+        "mp": 46
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2850,
+          "str": 335,
+          "mag": 352,
+          "def": 67,
+          "res": 74,
+          "spd": 69,
+          "mp": 29
+        },
+        "currentEffectiveApprox": {
+          "hp": 2850,
+          "str": 335,
+          "mag": 352,
+          "def": 67,
+          "res": 74,
+          "spd": 69,
+          "mp": 29
+        },
+        "referenceEnemyIds": [
+          "map5_seal_malvora",
+          "map5_alloy_jargo",
+          "map4_den_rhodra",
+          "map5_auto_veklon",
+          "map5_tower_volkrax",
+          "map5_lab_noedra",
+          "map5_core_naxel",
+          "map5_foundry_castor",
+          "map4_sky_solfer"
+        ],
+        "standardReference": {
+          "hp": 2450,
+          "str": 324,
+          "mag": 323,
+          "def": 73,
+          "res": 67,
+          "spd": 59,
+          "mp": 25
+        },
+        "roleMultipliers": {
+          "hp": 1.3,
+          "str": 1.2,
+          "mag": 1.2,
+          "def": 1.1,
+          "res": 1.1,
+          "spd": 0.9,
+          "mp": 1.4
+        }
+      },
+      "weak": [
+        "dark",
+        "pierce"
+      ],
+      "resist": [
+        "light"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "星爪",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "星爪の光陣",
+          "kind": "charge",
+          "type": "magic",
+          "element": "light",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "特殊：星爪の光陣を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": "map4_cloud_lumiel_mat",
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "bounty",
+            "referenceId": "map4_den_rhodra",
+            "experienceMultiplier": 3,
+            "apMultiplier": 3,
+            "gold": 18000,
+            "fame": 500,
+            "common": {
+              "id": "map4_cloud_lumiel_mat",
+              "min": 5,
+              "max": 10
+            },
+            "extras": [
+              {
+                "id": "enchant_powder",
+                "min": 2,
+                "max": 2,
+                "chance": 0.3
+              },
+              {
+                "id": "enhancement_stone_3",
+                "min": 1,
+                "max": 1,
+                "chance": 0.2
+              }
+            ]
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_melt_kryot": {
+      "id": "map4_melt_kryot",
+      "name": "クリオット",
+      "previousName": "クリオット",
+      "types": [
+        "golem"
+      ],
+      "grade": "normal",
+      "role": "guard",
+      "roleName": "護衛",
+      "secondaryRole": "heavy",
+      "level": 23,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "32",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "32"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2755,
+        "str": 323,
+        "mag": 242,
+        "def": 106,
+        "res": 71,
+        "spd": 47,
+        "mp": 21
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1720,
+          "str": 238,
+          "mag": 171,
+          "def": 72,
+          "res": 47,
+          "spd": 38,
+          "mp": 20
+        },
+        "currentEffectiveApprox": {
+          "hp": 1926.4,
+          "str": 257.04,
+          "mag": 184.68,
+          "def": 72,
+          "res": 47,
+          "spd": 38,
+          "mp": 20
+        },
+        "referenceEnemyIds": [
+          "iron_worm",
+          "map1_castle_weaver",
+          "map4_melt_kryot",
+          "map1_castle_wraith",
+          "cursed_idol",
+          "m04_007",
+          "map3_trench_meruk",
+          "map4_flame_flit",
+          "map4_flame_kardra"
+        ],
+        "standardReference": {
+          "hp": 1720,
+          "str": 387.55,
+          "mag": 387.55,
+          "def": 72.86,
+          "res": 71.64,
+          "spd": 64.96,
+          "mp": 20
+        },
+        "roleMultipliers": {
+          "hp": 1.6,
+          "str": 0.85,
+          "mag": 0.65,
+          "def": 1.75,
+          "res": 1.2,
+          "spd": 0.8,
+          "mp": 1.1
+        }
+      },
+      "weak": [
+        "water",
+        "blunt",
+        "thunder"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "熔晶拳",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "冷却晶の壁",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 38,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "guardBash",
+          "name": "盾返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 22,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "護衛：冷却晶の壁を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_melt_kryot_mat",
+        "commonName": "熔晶の歯車",
+        "star": 5,
+        "currentEssence": "machine_2",
+        "proposedEssence": "water_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "stone",
+              "id": "enhancement_stone_3",
+              "min": 1,
+              "max": 1,
+              "chance": 0.03
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_melt_volk": {
+      "id": "map4_melt_volk",
+      "name": "ヴォルク",
+      "previousName": "ヴォルク",
+      "types": [
+        "golem"
+      ],
+      "grade": "strong",
+      "role": "heavy",
+      "roleName": "重戦士",
+      "secondaryRole": null,
+      "level": 28,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "32",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        },
+        {
+          "key": "41",
+          "map": 5,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "32",
+        "41"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 3536,
+        "str": 381,
+        "mag": 200,
+        "def": 91,
+        "res": 50,
+        "spd": 39,
+        "mp": 20
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2300,
+          "str": 294,
+          "mag": 219,
+          "def": 86,
+          "res": 57,
+          "spd": 42,
+          "mp": 23
+        },
+        "currentEffectiveApprox": {
+          "hp": 2576,
+          "str": 317.52,
+          "mag": 236.52,
+          "def": 86,
+          "res": 57,
+          "spd": 42,
+          "mp": 23
+        },
+        "referenceEnemyIds": [
+          "map4_melt_volk",
+          "map4_ridge_ravok",
+          "map5_foundry_riol",
+          "map5_seal_velgra",
+          "map1_castle_knight",
+          "map4_flame_ignel",
+          "map4_cloud_zeon",
+          "map4_ridge_olarn",
+          "map3_trench_reference_mola"
+        ],
+        "standardReference": {
+          "hp": 2040,
+          "str": 281,
+          "mag": 262,
+          "def": 65,
+          "res": 58,
+          "spd": 57,
+          "mp": 23
+        },
+        "roleMultipliers": {
+          "hp": 1.7,
+          "str": 1.35,
+          "mag": 0.6,
+          "def": 1.45,
+          "res": 0.8,
+          "spd": 0.65,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "water",
+        "blunt",
+        "thunder"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "鉱柱の一撃",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 1,
+        "power": 1.04,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "熔晶落とし",
+          "kind": "charge",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 1.82,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        }
+      ],
+      "actionNote": "重戦士：熔晶落としを主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_melt_volk_mat",
+        "commonName": "赤礫の殻",
+        "star": 5,
+        "currentEssence": "earth_2",
+        "proposedEssence": "earth_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_melt_shara": {
+      "id": "map4_melt_shara",
+      "name": "シャーラ",
+      "previousName": "シャーラ",
+      "types": [
+        "spirit"
+      ],
+      "grade": "normal",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 26,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "32",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        },
+        {
+          "key": "38",
+          "map": 5,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "32",
+        "38"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1821,
+        "str": 187,
+        "mag": 375,
+        "def": 43,
+        "res": 75,
+        "spd": 63,
+        "mp": 28
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1700,
+          "str": 190,
+          "mag": 282,
+          "def": 50,
+          "res": 62,
+          "spd": 59,
+          "mp": 21
+        },
+        "currentEffectiveApprox": {
+          "hp": 1904,
+          "str": 205.2,
+          "mag": 304.56,
+          "def": 50,
+          "res": 62,
+          "spd": 59,
+          "mp": 21
+        },
+        "referenceEnemyIds": [
+          "map3_trench_nevra",
+          "map4_melt_shara",
+          "map4_spring_lumi",
+          "map5_foundry_vulk",
+          "map1_castle_knight",
+          "map3_trench_moray",
+          "map4_flame_ignel",
+          "map4_cloud_safir",
+          "map4_cloud_zeon"
+        ],
+        "standardReference": {
+          "hp": 1790,
+          "str": 259,
+          "mag": 261,
+          "def": 59,
+          "res": 62,
+          "spd": 63,
+          "mp": 21
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "water",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "火弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "fire",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "熔光輪",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 3,
+          "power": 0.64,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：熔光輪を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_melt_shara_mat",
+        "commonName": "熔晶の火核",
+        "star": 5,
+        "currentEssence": "fire_2",
+        "proposedEssence": "fire_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_ridge_volten": {
+      "id": "map4_ridge_volten",
+      "name": "ヴォルテン",
+      "previousName": "ヴォルテン",
+      "types": [
+        "dragon"
+      ],
+      "grade": "normal",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 25,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "33",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "33"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1896,
+        "str": 210,
+        "mag": 371,
+        "def": 48,
+        "res": 71,
+        "spd": 68,
+        "mp": 28
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1845,
+          "str": 249,
+          "mag": 265,
+          "def": 59,
+          "res": 57,
+          "spd": 59,
+          "mp": 21
+        },
+        "currentEffectiveApprox": {
+          "hp": 2066.4,
+          "str": 268.92,
+          "mag": 286.2,
+          "def": 59,
+          "res": 57,
+          "spd": 59,
+          "mp": 21
+        },
+        "referenceEnemyIds": [
+          "map3_trench_moray",
+          "map4_cloud_safir",
+          "map4_ridge_volten",
+          "map5_trans_orx",
+          "map1_castle_wraith",
+          "cursed_idol",
+          "m04_007",
+          "map3_trench_nevra",
+          "map4_flame_kardra"
+        ],
+        "standardReference": {
+          "hp": 1800,
+          "str": 252,
+          "mag": 265,
+          "def": 63,
+          "res": 59,
+          "spd": 70,
+          "mp": 21
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "earth",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "雷弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "thunder",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "雷鱗の息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "paralysis",
+              "rate": 0.38
+            }
+          ],
+          "when": {
+            "targetLacks": "paralysis"
+          }
+        },
+        {
+          "id": "spellFan",
+          "name": "雷弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 3,
+          "power": 0.57,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：雷鱗の息を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_ridge_volten_mat",
+        "commonName": "雷竜の雷片",
+        "star": 5,
+        "currentEssence": "thunder_2",
+        "proposedEssence": "thunder_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_ridge_ravok": {
+      "id": "map4_ridge_ravok",
+      "name": "ラヴォク",
+      "previousName": "ラヴォク",
+      "types": [
+        "dragon"
+      ],
+      "grade": "normal",
+      "role": "assault",
+      "roleName": "強襲",
+      "secondaryRole": null,
+      "level": 28,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "33",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "33"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2053,
+        "str": 391,
+        "mag": 231,
+        "def": 53,
+        "res": 46,
+        "spd": 78,
+        "mp": 20
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2040,
+          "str": 297,
+          "mag": 268,
+          "def": 64,
+          "res": 55,
+          "spd": 65,
+          "mp": 23
+        },
+        "currentEffectiveApprox": {
+          "hp": 2284.8,
+          "str": 320.76,
+          "mag": 289.44,
+          "def": 64,
+          "res": 55,
+          "spd": 65,
+          "mp": 23
+        },
+        "referenceEnemyIds": [
+          "map4_melt_volk",
+          "map4_ridge_ravok",
+          "map5_foundry_riol",
+          "map5_seal_velgra",
+          "map1_castle_knight",
+          "map4_flame_ignel",
+          "map4_cloud_zeon",
+          "map4_ridge_olarn",
+          "map3_trench_reference_mola"
+        ],
+        "standardReference": {
+          "hp": 2040,
+          "str": 281,
+          "mag": 262,
+          "def": 65,
+          "res": 58,
+          "spd": 57,
+          "mp": 23
+        },
+        "roleMultipliers": {
+          "hp": 0.75,
+          "str": 1.4,
+          "mag": 0.65,
+          "def": 0.7,
+          "res": 0.7,
+          "spd": 1.5,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "ice",
+        "earth"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "稜翼の双角突き",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "双角裂き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1.35,
+          "weight": 38,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "強襲：双角裂きを主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_ridge_ravok_mat",
+        "commonName": "稜線の硬鱗",
+        "star": 5,
+        "currentEssence": "beast_dragon_2",
+        "proposedEssence": "beast_dragon_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_ridge_olarn": {
+      "id": "map4_ridge_olarn",
+      "name": "オラーン",
+      "previousName": "オラーン",
+      "types": [
+        "giant"
+      ],
+      "grade": "normal",
+      "role": "guard",
+      "roleName": "護衛",
+      "secondaryRole": "heavy",
+      "level": 27,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "33",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "33"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 3327,
+        "str": 282,
+        "mag": 203,
+        "def": 99,
+        "res": 63,
+        "spd": 44,
+        "mp": 23
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2140,
+          "str": 287,
+          "mag": 197,
+          "def": 73,
+          "res": 53,
+          "spd": 39,
+          "mp": 22
+        },
+        "currentEffectiveApprox": {
+          "hp": 2396.8,
+          "str": 309.96,
+          "mag": 212.76,
+          "def": 73,
+          "res": 53,
+          "spd": 39,
+          "mp": 22
+        },
+        "referenceEnemyIds": [
+          "map1_castle_knight",
+          "map4_flame_ignel",
+          "map4_cloud_zeon",
+          "map4_ridge_olarn",
+          "map5_trans_mill",
+          "map5_auto_trixel",
+          "map3_trench_nevra",
+          "map4_melt_volk",
+          "map4_melt_shara"
+        ],
+        "standardReference": {
+          "hp": 2050,
+          "str": 276,
+          "mag": 269,
+          "def": 66,
+          "res": 58,
+          "spd": 59,
+          "mp": 22
+        },
+        "roleMultipliers": {
+          "hp": 1.6,
+          "str": 0.85,
+          "mag": 0.65,
+          "def": 1.75,
+          "res": 1.2,
+          "spd": 0.8,
+          "mp": 1.1
+        }
+      },
+      "weak": [
+        "earth",
+        "blunt",
+        "pierce"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "雷打鎚",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "雷嶺の盾",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 38,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "guardBash",
+          "name": "盾返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 22,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "護衛：雷嶺の盾を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_ridge_olarn_mat",
+        "commonName": "鉄肌の晶片",
+        "star": 5,
+        "currentEssence": "machine_2",
+        "proposedEssence": "machine_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "none"
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_ridge_throm": {
+      "id": "map4_ridge_throm",
+      "name": "スロム",
+      "previousName": "スロム",
+      "types": [
+        "giant"
+      ],
+      "grade": "strong",
+      "role": "heavy",
+      "roleName": "重戦士",
+      "secondaryRole": null,
+      "level": 30,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "33",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "33"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 3771,
+        "str": 401,
+        "mag": 226,
+        "def": 89,
+        "res": 51,
+        "spd": 41,
+        "mp": 21
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2590,
+          "str": 315,
+          "mag": 270,
+          "def": 81,
+          "res": 63,
+          "spd": 43,
+          "mp": 24
+        },
+        "currentEffectiveApprox": {
+          "hp": 2900.8,
+          "str": 340.2,
+          "mag": 291.6,
+          "def": 81,
+          "res": 63,
+          "spd": 43,
+          "mp": 24
+        },
+        "referenceEnemyIds": [
+          "map4_ridge_throm",
+          "map5_trans_voltis",
+          "map5_seal_shivra",
+          "map5_alloy_bruk",
+          "map3_trench_reference_mola",
+          "map5_foundry_castor",
+          "map5_auto_plating",
+          "map4_melt_volk",
+          "map4_ridge_ravok"
+        ],
+        "standardReference": {
+          "hp": 2120,
+          "str": 293,
+          "mag": 269,
+          "def": 65,
+          "res": 55,
+          "spd": 62,
+          "mp": 24
+        },
+        "roleMultipliers": {
+          "hp": 1.7,
+          "str": 1.35,
+          "mag": 0.6,
+          "def": 1.45,
+          "res": 0.8,
+          "spd": 0.65,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "earth",
+        "ice",
+        "pierce"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "雷稜の大鎚",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 1,
+        "power": 1.04,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "雷鎚落とし",
+          "kind": "charge",
+          "type": "physical",
+          "element": "thunder",
+          "targets": 1,
+          "power": 1.82,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        }
+      ],
+      "actionNote": "重戦士：雷鎚落としを主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_ridge_throm_mat",
+        "commonName": "鳴雷の小核",
+        "star": 5,
+        "currentEssence": "thunder_2",
+        "proposedEssence": "thunder_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "stone",
+              "id": "enhancement_stone_3",
+              "min": 1,
+              "max": 1,
+              "chance": 0.03
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_ridge_zaig": {
+      "id": "map4_ridge_zaig",
+      "name": "雷角のザイグ",
+      "previousName": "雷角のザイグ",
+      "types": [
+        "dragon",
+        "giant"
+      ],
+      "grade": "regionalBoss",
+      "role": "special",
+      "roleName": "特殊",
+      "secondaryRole": null,
+      "level": 32,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "33",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "fixedBoss"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "33"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 7753,
+        "str": 509,
+        "mag": 759,
+        "def": 66,
+        "res": 62,
+        "spd": 63,
+        "mp": 60
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2840,
+          "str": 351,
+          "mag": 345,
+          "def": 61,
+          "res": 60,
+          "spd": 66,
+          "mp": 28
+        },
+        "currentEffectiveApprox": {
+          "hp": 5964,
+          "str": 508.95,
+          "mag": 759,
+          "def": 61,
+          "res": 60,
+          "spd": 66,
+          "mp": 44.8
+        },
+        "referenceEnemyIds": [
+          "map5_auto_veklon",
+          "map5_foundry_castor",
+          "map5_seal_malvora",
+          "map5_alloy_jargo",
+          "map4_sky_solfer",
+          "map5_tower_taldor",
+          "map4_ridge_throm",
+          "map5_trans_voltis",
+          "map5_seal_shivra"
+        ],
+        "standardReference": {
+          "hp": 2450,
+          "str": 315,
+          "mag": 300,
+          "def": 73,
+          "res": 62,
+          "spd": 58,
+          "mp": 25
+        },
+        "roleMultipliers": {
+          "hp": 1.3,
+          "str": 1.2,
+          "mag": 1.2,
+          "def": 1.1,
+          "res": 1.1,
+          "spd": 0.9,
+          "mp": 1.4
+        }
+      },
+      "weak": [
+        "earth",
+        "pierce"
+      ],
+      "resist": [
+        "thunder",
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "雷角突き",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "雷角の震天",
+          "kind": "charge",
+          "type": "magic",
+          "element": "thunder",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "雷角の震天・決戦",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ],
+      "actionNote": "特殊：雷角の震天を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "boss",
+            "guaranteed": {
+              "id": "map4_ridge_zaig_core",
+              "count": 2
+            },
+            "unique": {
+              "id": "u_map4_zaig_drop",
+              "chance": 0.15
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_spring_lumi": {
+      "id": "map4_spring_lumi",
+      "name": "ルミナリ",
+      "previousName": "ルミナリ",
+      "types": [
+        "plant"
+      ],
+      "grade": "normal",
+      "role": "heal",
+      "roleName": "回復",
+      "secondaryRole": "support",
+      "level": 26,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "34",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "34"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1912,
+        "str": 200,
+        "mag": 302,
+        "def": 47,
+        "res": 75,
+        "spd": 64,
+        "mp": 29
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1760,
+          "str": 221,
+          "mag": 254,
+          "def": 51,
+          "res": 66,
+          "spd": 51,
+          "mp": 21
+        },
+        "currentEffectiveApprox": {
+          "hp": 1971.2,
+          "str": 238.68,
+          "mag": 274.32,
+          "def": 51,
+          "res": 66,
+          "spd": 51,
+          "mp": 21
+        },
+        "referenceEnemyIds": [
+          "map3_trench_nevra",
+          "map4_melt_shara",
+          "map4_spring_lumi",
+          "map5_foundry_vulk",
+          "map1_castle_knight",
+          "map3_trench_moray",
+          "map4_flame_ignel",
+          "map4_cloud_safir",
+          "map4_cloud_zeon"
+        ],
+        "standardReference": {
+          "hp": 1790,
+          "str": 259,
+          "mag": 261,
+          "def": 59,
+          "res": 62,
+          "spd": 63,
+          "mp": 21
+        },
+        "roleMultipliers": {
+          "hp": 0.85,
+          "str": 0.6,
+          "mag": 1.1,
+          "def": 0.75,
+          "res": 1.3,
+          "spd": 1.15,
+          "mp": 1.6
+        }
+      },
+      "weak": [
+        "fire",
+        "slash"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "bind": "△"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "光弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "light",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "星花の露",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 55,
+          "mp": 3,
+          "cooldown": 2,
+          "rate": 0.25,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 55
+          }
+        },
+        {
+          "id": "defend",
+          "name": "光弾の波",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 2,
+          "power": 0.52,
+          "weight": 20,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "回復：星花の露を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_spring_lumi_mat",
+        "commonName": "星泉の若葉",
+        "star": 5,
+        "currentEssence": "life_2",
+        "proposedEssence": "life_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "powder",
+              "id": "enchant_powder",
+              "min": 1,
+              "max": 2,
+              "chance": 0.08
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_trench_reference_mola": {
+      "id": "map3_trench_reference_mola",
+      "name": "星泉晶モーラ",
+      "previousName": "星泉晶モーラ",
+      "types": [
+        "spirit"
+      ],
+      "grade": "normal",
+      "role": "support",
+      "roleName": "支援",
+      "secondaryRole": null,
+      "level": 29,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "34",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        },
+        {
+          "key": "35",
+          "map": 4,
+          "rank": 6,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "34",
+        "35"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2263,
+        "str": 259,
+        "mag": 322,
+        "def": 59,
+        "res": 73,
+        "spd": 70,
+        "mp": 31
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2030,
+          "str": 276,
+          "mag": 329,
+          "def": 65,
+          "res": 87,
+          "spd": 68,
+          "mp": 24
+        },
+        "currentEffectiveApprox": {
+          "hp": 2273.6,
+          "str": 298.08,
+          "mag": 355.32,
+          "def": 65,
+          "res": 87,
+          "spd": 68,
+          "mp": 24
+        },
+        "referenceEnemyIds": [
+          "map3_trench_reference_mola",
+          "map5_auto_plating",
+          "map4_melt_volk",
+          "map4_ridge_ravok",
+          "map4_ridge_throm",
+          "map5_trans_voltis",
+          "map5_foundry_riol",
+          "map5_seal_velgra",
+          "map5_seal_shivra"
+        ],
+        "standardReference": {
+          "hp": 2040,
+          "str": 277,
+          "mag": 268,
+          "def": 65,
+          "res": 58,
+          "spd": 55,
+          "mp": 23
+        },
+        "roleMultipliers": {
+          "hp": 0.9,
+          "str": 0.75,
+          "mag": 1,
+          "def": 0.85,
+          "res": 1.1,
+          "spd": 1.3,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "light",
+        "slash"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "氷弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "ice",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "星泉晶の加護",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "stat": "res",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "targetNotBuffed": "res"
+          }
+        }
+      ],
+      "actionNote": "支援：星泉晶の加護を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_trench_reference_mola_mat",
+        "commonName": "星泉晶の薄片",
+        "star": 5,
+        "currentEssence": "spirit_2",
+        "proposedEssence": "spirit_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "powder",
+              "id": "enchant_powder",
+              "min": 1,
+              "max": 2,
+              "chance": 0.08
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_spring_aster": {
+      "id": "map4_spring_aster",
+      "name": "星泉のアステル",
+      "previousName": "星泉のアステル",
+      "types": [
+        "divine_beast"
+      ],
+      "grade": "regionalBoss",
+      "role": "special",
+      "roleName": "特殊",
+      "secondaryRole": null,
+      "level": 31,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "34",
+          "map": 4,
+          "rank": 5,
+          "kinds": [
+            "fixedBoss"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "34"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 7316,
+        "str": 439,
+        "mag": 770,
+        "def": 59,
+        "res": 70,
+        "spd": 65,
+        "mp": 57
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2680,
+          "str": 303,
+          "mag": 350,
+          "def": 55,
+          "res": 70,
+          "spd": 68,
+          "mp": 29
+        },
+        "currentEffectiveApprox": {
+          "hp": 5628,
+          "str": 439.35,
+          "mag": 770,
+          "def": 55,
+          "res": 70,
+          "spd": 68,
+          "mp": 46.4
+        },
+        "referenceEnemyIds": [
+          "map5_foundry_castor",
+          "map4_ridge_throm",
+          "map5_trans_voltis",
+          "map5_auto_veklon",
+          "map5_seal_shivra",
+          "map5_alloy_bruk",
+          "map4_sky_draen",
+          "map5_lab_frith",
+          "map3_trench_reference_mola"
+        ],
+        "standardReference": {
+          "hp": 2120,
+          "str": 281,
+          "mag": 305,
+          "def": 65,
+          "res": 63,
+          "spd": 64,
+          "mp": 24
+        },
+        "roleMultipliers": {
+          "hp": 1.3,
+          "str": 1.2,
+          "mag": 1.2,
+          "def": 1.1,
+          "res": 1.1,
+          "spd": 0.9,
+          "mp": 1.4
+        }
+      },
+      "weak": [
+        "dark"
+      ],
+      "resist": [
+        "light"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "光弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "light",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "星泉の光雨",
+          "kind": "charge",
+          "type": "magic",
+          "element": "light",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "self",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "星泉の光雨・決戦",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ],
+      "actionNote": "特殊：星泉の光雨を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "boss",
+            "guaranteed": {
+              "id": "map4_spring_aster_core",
+              "count": 2
+            },
+            "unique": {
+              "id": "u_map4_aster_drop",
+              "chance": 0.15
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_sky_aurion": {
+      "id": "map4_sky_aurion",
+      "name": "アウリオン",
+      "previousName": "アウリオン",
+      "types": [
+        "divine_beast"
+      ],
+      "grade": "normal",
+      "role": "support",
+      "roleName": "支援",
+      "secondaryRole": null,
+      "level": 28,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "35",
+          "map": 4,
+          "rank": 6,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "35"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2336,
+        "str": 262,
+        "mag": 298,
+        "def": 57,
+        "res": 65,
+        "spd": 68,
+        "mp": 30
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2170,
+          "str": 279,
+          "mag": 283,
+          "def": 62,
+          "res": 68,
+          "spd": 59,
+          "mp": 23
+        },
+        "currentEffectiveApprox": {
+          "hp": 2430.4,
+          "str": 301.32,
+          "mag": 305.64,
+          "def": 62,
+          "res": 68,
+          "spd": 59,
+          "mp": 23
+        },
+        "referenceEnemyIds": [
+          "map4_sky_aurion",
+          "map4_melt_volk",
+          "map4_ridge_ravok",
+          "map5_foundry_riol",
+          "map5_seal_velgra",
+          "map1_castle_knight",
+          "map4_flame_ignel",
+          "map4_cloud_zeon",
+          "map4_ridge_olarn"
+        ],
+        "standardReference": {
+          "hp": 2050,
+          "str": 281,
+          "mag": 262,
+          "def": 64,
+          "res": 58,
+          "spd": 57,
+          "mp": 23
+        },
+        "roleMultipliers": {
+          "hp": 0.9,
+          "str": 0.75,
+          "mag": 1,
+          "def": 0.85,
+          "res": 1.1,
+          "spd": 1.3,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "dark",
+        "pierce"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "光弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "light",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "天獣の祝福",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "targetNotBuffed": "str"
+          }
+        }
+      ],
+      "actionNote": "支援：天獣の祝福を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_sky_aurion_mat",
+        "commonName": "天蓋獣の尾房",
+        "star": 5,
+        "currentEssence": "soul_2",
+        "proposedEssence": "soul_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_sky_draen": {
+      "id": "map4_sky_draen",
+      "name": "ドライエン",
+      "previousName": "ドライエン",
+      "types": [
+        "dragon"
+      ],
+      "grade": "normal",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 31,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "35",
+          "map": 4,
+          "rank": 6,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "35"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2490,
+        "str": 267,
+        "mag": 427,
+        "def": 53,
+        "res": 77,
+        "spd": 66,
+        "mp": 31
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2380,
+          "str": 323,
+          "mag": 305,
+          "def": 68,
+          "res": 64,
+          "spd": 64,
+          "mp": 24
+        },
+        "currentEffectiveApprox": {
+          "hp": 2665.6,
+          "str": 348.84,
+          "mag": 329.4,
+          "def": 68,
+          "res": 64,
+          "spd": 64,
+          "mp": 24
+        },
+        "referenceEnemyIds": [
+          "map4_sky_draen",
+          "map5_lab_frith",
+          "map4_sky_solfer",
+          "map5_tower_taldor",
+          "map5_foundry_castor",
+          "map5_lab_noedra",
+          "map4_ridge_throm",
+          "map5_trans_voltis",
+          "map5_auto_veklon"
+        ],
+        "standardReference": {
+          "hp": 2400,
+          "str": 315,
+          "mag": 305,
+          "def": 68,
+          "res": 63,
+          "spd": 64,
+          "mp": 24
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "dark",
+        "earth",
+        "pierce"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "風刃",
+        "kind": "attack",
+        "type": "magic",
+        "element": "wind",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "天竜の雷息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 3,
+          "power": 0.64,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：天竜の雷息を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_sky_draen_mat",
+        "commonName": "天翔竜の鱗",
+        "star": 5,
+        "currentEssence": "beast_dragon_2",
+        "proposedEssence": "beast_dragon_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_sky_solfer": {
+      "id": "map4_sky_solfer",
+      "name": "ソルフェ",
+      "previousName": "ソルフェ",
+      "types": [
+        "divine_beast"
+      ],
+      "grade": "normal",
+      "role": "sniper",
+      "roleName": "狙撃",
+      "secondaryRole": "assault",
+      "level": 32,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "35",
+          "map": 4,
+          "rank": 6,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "35"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2456,
+        "str": 436,
+        "mag": 288,
+        "def": 57,
+        "res": 65,
+        "spd": 71,
+        "mp": 27
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2440,
+          "str": 324,
+          "mag": 323,
+          "def": 67,
+          "res": 78,
+          "spd": 66,
+          "mp": 25
+        },
+        "currentEffectiveApprox": {
+          "hp": 2732.8,
+          "str": 349.92,
+          "mag": 348.84,
+          "def": 67,
+          "res": 78,
+          "spd": 66,
+          "mp": 25
+        },
+        "referenceEnemyIds": [
+          "map4_sky_solfer",
+          "map5_tower_taldor",
+          "map4_sky_draen",
+          "map5_lab_frith",
+          "map5_lab_noedra",
+          "map5_auto_veklon",
+          "map4_den_rhodra",
+          "map5_foundry_castor",
+          "map5_seal_malvora"
+        ],
+        "standardReference": {
+          "hp": 2440,
+          "str": 316,
+          "mag": 315,
+          "def": 68,
+          "res": 67,
+          "spd": 59,
+          "mp": 25
+        },
+        "roleMultipliers": {
+          "hp": 0.75,
+          "str": 1.4,
+          "mag": 0.7,
+          "def": 0.75,
+          "res": 0.85,
+          "spd": 1.25,
+          "mp": 1.1
+        }
+      },
+      "weak": [
+        "dark",
+        "pierce"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "日の爪",
+        "kind": "attack",
+        "type": "physical",
+        "element": "light",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "日輪の一閃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "light",
+          "targets": 1,
+          "power": 1.4,
+          "weight": 40,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 65
+          }
+        },
+        {
+          "id": "suppress",
+          "name": "牽制射",
+          "kind": "attack",
+          "type": "physical",
+          "element": "light",
+          "targets": 2,
+          "power": 0.56,
+          "weight": 18,
+          "mp": 2,
+          "cooldown": 2
+        }
+      ],
+      "actionNote": "狙撃：日輪の一閃を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_sky_solfer_mat",
+        "commonName": "祭壇の光晶",
+        "star": 5,
+        "currentEssence": "light_2",
+        "proposedEssence": "light_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "powder",
+              "id": "enchant_powder",
+              "min": 1,
+              "max": 2,
+              "chance": 0.08
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_canopy_orion": {
+      "id": "map4_canopy_orion",
+      "name": "星門のオリオン",
+      "previousName": "星門のオリオン",
+      "types": [
+        "divine_beast",
+        "golem"
+      ],
+      "grade": "midboss",
+      "role": "guard",
+      "roleName": "護衛",
+      "secondaryRole": "heavy",
+      "level": 32,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "35",
+          "map": 4,
+          "rank": 6,
+          "kinds": [
+            "fixedBoss"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "35"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 6637,
+        "str": 494,
+        "mag": 457,
+        "def": 84,
+        "res": 67,
+        "spd": 46,
+        "mp": 47
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2510,
+          "str": 341,
+          "mag": 315,
+          "def": 72,
+          "res": 63,
+          "spd": 45,
+          "mp": 28
+        },
+        "currentEffectiveApprox": {
+          "hp": 3890.5,
+          "str": 494.45,
+          "mag": 456.75,
+          "def": 72,
+          "res": 63,
+          "spd": 45,
+          "mp": 28
+        },
+        "referenceEnemyIds": [
+          "map4_sky_solfer",
+          "map5_tower_taldor",
+          "map4_sky_draen",
+          "map5_lab_frith",
+          "map5_lab_noedra",
+          "map5_auto_veklon",
+          "map4_den_rhodra",
+          "map5_foundry_castor",
+          "map5_seal_malvora"
+        ],
+        "standardReference": {
+          "hp": 2440,
+          "str": 316,
+          "mag": 315,
+          "def": 68,
+          "res": 67,
+          "spd": 59,
+          "mp": 25
+        },
+        "roleMultipliers": {
+          "hp": 1.6,
+          "str": 0.85,
+          "mag": 0.65,
+          "def": 1.75,
+          "res": 1.2,
+          "spd": 0.8,
+          "mp": 1.1
+        }
+      },
+      "weak": [
+        "blunt",
+        "thunder"
+      ],
+      "resist": [
+        "light",
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "星門槌",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "星門の障壁",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "def",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "targetNotBuffed": "def"
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "major",
+          "name": "星門の障壁・大技",
+          "kind": "charge",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1.82,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        }
+      ],
+      "actionNote": "護衛：星門の障壁を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "midboss"
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_canopy_caeloth": {
+      "id": "map4_canopy_caeloth",
+      "name": "天蓋主カエロス",
+      "previousName": "天蓋主カエロス",
+      "types": [
+        "divine_beast",
+        "dragon"
+      ],
+      "grade": "regionalBoss",
+      "role": "special",
+      "roleName": "特殊",
+      "secondaryRole": null,
+      "level": 35,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "35",
+          "map": 4,
+          "rank": 6,
+          "kinds": [
+            "fixedBoss"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "35"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 9610,
+        "str": 551,
+        "mag": 909,
+        "def": 73,
+        "res": 77,
+        "spd": 65,
+        "mp": 65
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 3360,
+          "str": 380,
+          "mag": 395,
+          "def": 70,
+          "res": 76,
+          "spd": 68,
+          "mp": 34
+        },
+        "currentEffectiveApprox": {
+          "hp": 7392,
+          "str": 551,
+          "mag": 908.5,
+          "def": 70,
+          "res": 76,
+          "spd": 68,
+          "mp": 64.6
+        },
+        "referenceEnemyIds": [
+          "map5_tower_volkrax",
+          "map5_core_naxel",
+          "map4_den_rhodra",
+          "map4_den_ohrun",
+          "map5_lab_zemorg",
+          "map5_core_vohld",
+          "map5_lab_noedra",
+          "map4_sky_solfer",
+          "map4_den_rugath"
+        ],
+        "standardReference": {
+          "hp": 2580,
+          "str": 332,
+          "mag": 356,
+          "def": 73,
+          "res": 73,
+          "spd": 62,
+          "mp": 26
+        },
+        "roleMultipliers": {
+          "hp": 1.3,
+          "str": 1.2,
+          "mag": 1.2,
+          "def": 1.1,
+          "res": 1.1,
+          "spd": 0.9,
+          "mp": 1.4
+        }
+      },
+      "weak": [
+        "pierce"
+      ],
+      "resist": [
+        "light",
+        "thunder"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "光弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "light",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "天蓋の星嵐",
+          "kind": "charge",
+          "type": "magic",
+          "element": "wind",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "self",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "天蓋の星嵐・決戦",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ],
+      "actionNote": "特殊：天蓋の星嵐を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "boss",
+            "guaranteed": {
+              "id": "map4_canopy_caeloth_core",
+              "count": 2
+            },
+            "unique": {
+              "id": "u_map4_caeloth_drop",
+              "chance": 0.15
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_den_rhodra": {
+      "id": "map4_den_rhodra",
+      "name": "ロドラ",
+      "previousName": "ロドラ",
+      "types": [
+        "dragon"
+      ],
+      "grade": "strong",
+      "role": "heavy",
+      "roleName": "重戦士",
+      "secondaryRole": null,
+      "level": 34,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "36",
+          "map": 4,
+          "rank": 6,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "36"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 4335,
+        "str": 449,
+        "mag": 290,
+        "def": 95,
+        "res": 62,
+        "spd": 47,
+        "mp": 23
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2650,
+          "str": 352,
+          "mag": 345,
+          "def": 76,
+          "res": 68,
+          "spd": 59,
+          "mp": 26
+        },
+        "currentEffectiveApprox": {
+          "hp": 2968,
+          "str": 380.16,
+          "mag": 372.6,
+          "def": 76,
+          "res": 68,
+          "spd": 59,
+          "mp": 26
+        },
+        "referenceEnemyIds": [
+          "map4_den_rhodra",
+          "map5_tower_volkrax",
+          "map5_lab_noedra",
+          "map5_core_naxel",
+          "map4_sky_solfer",
+          "map4_den_ohrun",
+          "map5_tower_taldor",
+          "map5_lab_zemorg",
+          "map5_core_vohld"
+        ],
+        "standardReference": {
+          "hp": 2570,
+          "str": 329,
+          "mag": 348,
+          "def": 73,
+          "res": 72,
+          "spd": 62,
+          "mp": 26
+        },
+        "roleMultipliers": {
+          "hp": 1.7,
+          "str": 1.35,
+          "mag": 0.6,
+          "def": 1.45,
+          "res": 0.8,
+          "spd": 0.65,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "ice",
+        "water",
+        "pierce"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "原竜の裂爪",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 1.04,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "原岩の尾撃",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.82,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        }
+      ],
+      "actionNote": "重戦士：原岩の尾撃を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_den_rhodra_mat",
+        "commonName": "原竜の外皮",
+        "star": 5,
+        "currentEssence": "beast_dragon_2",
+        "proposedEssence": "beast_dragon_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_den_ohrun": {
+      "id": "map4_den_ohrun",
+      "name": "オールン",
+      "previousName": "オールン",
+      "types": [
+        "dragon"
+      ],
+      "grade": "strong",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 36,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "36",
+          "map": 4,
+          "rank": 6,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "36"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2793,
+        "str": 298,
+        "mag": 510,
+        "def": 61,
+        "res": 88,
+        "spd": 64,
+        "mp": 35
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2790,
+          "str": 374,
+          "mag": 364,
+          "def": 79,
+          "res": 74,
+          "spd": 65,
+          "mp": 27
+        },
+        "currentEffectiveApprox": {
+          "hp": 3124.8,
+          "str": 403.92,
+          "mag": 393.12,
+          "def": 79,
+          "res": 74,
+          "spd": 65,
+          "mp": 27
+        },
+        "referenceEnemyIds": [
+          "map4_den_ohrun",
+          "map5_lab_zemorg",
+          "map5_core_vohld",
+          "map5_tower_volkrax",
+          "map5_core_naxel",
+          "map4_den_rhodra",
+          "map4_den_rugath",
+          "map5_core_zenith",
+          "map5_lab_noedra"
+        ],
+        "standardReference": {
+          "hp": 2590,
+          "str": 337,
+          "mag": 364,
+          "def": 76,
+          "res": 72,
+          "spd": 61,
+          "mp": 27
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "water",
+        "pierce"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "闇弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "dark",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "暗竜の咆哮",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "fear",
+              "rate": 0.4
+            }
+          ],
+          "when": {
+            "targetLacks": "fear"
+          }
+        },
+        {
+          "id": "spellFan",
+          "name": "闇弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 3,
+          "power": 0.57,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：暗竜の咆哮を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_den_ohrun_mat",
+        "commonName": "竜窟の暗鱗",
+        "star": 5,
+        "currentEssence": "dark_2",
+        "proposedEssence": "dark_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "stone",
+              "id": "enhancement_stone_3",
+              "min": 1,
+              "max": 1,
+              "chance": 0.03
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_den_rugath": {
+      "id": "map4_den_rugath",
+      "name": "ルガス",
+      "previousName": "ルガス",
+      "types": [
+        "dragon"
+      ],
+      "grade": "normal",
+      "role": "area",
+      "roleName": "物理範囲",
+      "secondaryRole": "heavy",
+      "level": 38,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "36",
+          "map": 4,
+          "rank": 6,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "36"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 3612,
+        "str": 468,
+        "mag": 330,
+        "def": 80,
+        "res": 68,
+        "spd": 56,
+        "mp": 31
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 3070,
+          "str": 400,
+          "mag": 393,
+          "def": 86,
+          "res": 77,
+          "spd": 58,
+          "mp": 28
+        },
+        "currentEffectiveApprox": {
+          "hp": 3438.4,
+          "str": 432,
+          "mag": 424.44,
+          "def": 86,
+          "res": 77,
+          "spd": 58,
+          "mp": 28
+        },
+        "referenceEnemyIds": [
+          "map4_den_rugath",
+          "map5_core_zenith",
+          "map4_den_ohrun",
+          "map5_lab_zemorg",
+          "map5_core_vohld",
+          "map5_tower_volkrax",
+          "map5_core_naxel",
+          "map5_null_rheza",
+          "map4_den_rhodra"
+        ],
+        "standardReference": {
+          "hp": 2650,
+          "str": 352,
+          "mag": 364,
+          "def": 76,
+          "res": 73,
+          "spd": 61,
+          "mp": 27
+        },
+        "roleMultipliers": {
+          "hp": 1.15,
+          "str": 1.25,
+          "mag": 0.65,
+          "def": 1,
+          "res": 0.85,
+          "spd": 0.9,
+          "mp": 1.2
+        }
+      },
+      "weak": [
+        "ice",
+        "pierce"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "原窟巻き返し",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 2,
+        "power": 0.6,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "古竜の裂翼",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 3,
+          "power": 0.64,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "物理範囲：古竜の裂翼を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map4_den_rugath_mat",
+        "commonName": "竜窟の牙片",
+        "star": 5,
+        "currentEssence": "beast_dragon_2",
+        "proposedEssence": "beast_dragon_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "normal",
+            "rare": {
+              "type": "none"
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_den_baruk": {
+      "id": "map4_den_baruk",
+      "name": "灰竜バルーク",
+      "previousName": "灰竜バルーク",
+      "types": [
+        "dragon"
+      ],
+      "grade": "midboss",
+      "role": "special",
+      "roleName": "特殊",
+      "secondaryRole": null,
+      "level": 36,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "36",
+          "map": 4,
+          "rank": 6,
+          "kinds": [
+            "fixedBoss"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "36"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 5724,
+        "str": 566,
+        "mag": 546,
+        "def": 78,
+        "res": 72,
+        "spd": 58,
+        "mp": 64
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2930,
+          "str": 390,
+          "mag": 363,
+          "def": 76,
+          "res": 70,
+          "spd": 59,
+          "mp": 30
+        },
+        "currentEffectiveApprox": {
+          "hp": 4834.5,
+          "str": 565.5,
+          "mag": 526.35,
+          "def": 76,
+          "res": 70,
+          "spd": 59,
+          "mp": 30
+        },
+        "referenceEnemyIds": [
+          "map4_den_ohrun",
+          "map5_lab_zemorg",
+          "map5_core_vohld",
+          "map5_tower_volkrax",
+          "map5_core_naxel",
+          "map4_den_rhodra",
+          "map4_den_rugath",
+          "map5_core_zenith",
+          "map5_lab_noedra"
+        ],
+        "standardReference": {
+          "hp": 2590,
+          "str": 337,
+          "mag": 364,
+          "def": 76,
+          "res": 72,
+          "spd": 61,
+          "mp": 27
+        },
+        "roleMultipliers": {
+          "hp": 1.3,
+          "str": 1.2,
+          "mag": 1.2,
+          "def": 1.1,
+          "res": 1.1,
+          "spd": 0.9,
+          "mp": 1.4
+        }
+      },
+      "weak": [
+        "ice"
+      ],
+      "resist": [
+        "fire"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "灰竜の爪",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "灰竜の紅蓮",
+          "kind": "charge",
+          "type": "magic",
+          "element": "fire",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        }
+      ],
+      "actionNote": "特殊：灰竜の紅蓮を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "midboss"
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_den_ryuzan": {
+      "id": "map4_den_ryuzan",
+      "name": "原竜リュザン",
+      "previousName": "原竜リュザン",
+      "types": [
+        "dragon"
+      ],
+      "grade": "optionalBoss",
+      "role": "special",
+      "roleName": "特殊",
+      "secondaryRole": null,
+      "level": 40,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "36",
+          "map": 4,
+          "rank": 6,
+          "kinds": [
+            "fixedBoss"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "36"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 13072,
+        "str": 658,
+        "mag": 1128,
+        "def": 84,
+        "res": 81,
+        "spd": 60,
+        "mp": 68
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 4210,
+          "str": 454,
+          "mag": 470,
+          "def": 84,
+          "res": 81,
+          "spd": 61,
+          "mp": 36
+        },
+        "currentEffectiveApprox": {
+          "hp": 9683,
+          "str": 658.3,
+          "mag": 1128,
+          "def": 84,
+          "res": 81,
+          "spd": 61,
+          "mp": 68.4
+        },
+        "referenceEnemyIds": [
+          "map5_null_rheza",
+          "map4_den_rugath",
+          "map5_core_zenith",
+          "map5_null_eyris",
+          "map4_den_ohrun",
+          "map5_lab_zemorg",
+          "map5_core_vohld",
+          "map4_future_berio",
+          "map5_tower_volkrax"
+        ],
+        "standardReference": {
+          "hp": 2980,
+          "str": 374,
+          "mag": 375,
+          "def": 76,
+          "res": 75,
+          "spd": 62,
+          "mp": 28
+        },
+        "roleMultipliers": {
+          "hp": 1.3,
+          "str": 1.2,
+          "mag": 1.2,
+          "def": 1.1,
+          "res": 1.1,
+          "spd": 0.9,
+          "mp": 1.4
+        }
+      },
+      "weak": [
+        "water"
+      ],
+      "resist": [
+        "fire",
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "原鱗の牙",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "原竜の天変",
+          "kind": "charge",
+          "type": "magic",
+          "element": "thunder",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "原竜の天変・決戦",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ],
+      "actionNote": "特殊：原竜の天変を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "boss",
+            "guaranteed": {
+              "id": "map4_den_ryuzan_core",
+              "count": 2
+            },
+            "unique": {
+              "id": "u_map4_ryuzan_drop",
+              "chance": 0.15
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map4_bounty_kaized": {
+      "id": "map4_bounty_kaized",
+      "name": "炉喰いのカイゼド",
+      "previousName": "炉喰いのカイゼド",
+      "types": [
+        "dragon"
+      ],
+      "grade": "bounty",
+      "role": "heavy",
+      "roleName": "重戦士",
+      "secondaryRole": null,
+      "level": 43,
+      "homeMap": 4,
+      "currentLocations": [
+        {
+          "key": "36",
+          "map": 4,
+          "rank": 6,
+          "kinds": [
+            "bounty"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "36"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 8350,
+        "str": 461,
+        "mag": 356,
+        "def": 98,
+        "res": 76,
+        "spd": 54,
+        "mp": 36
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 4450,
+          "str": 425,
+          "mag": 453,
+          "def": 85,
+          "res": 83,
+          "spd": 64,
+          "mp": 36
+        },
+        "currentEffectiveApprox": {
+          "hp": 4450,
+          "str": 425,
+          "mag": 453,
+          "def": 85,
+          "res": 83,
+          "spd": 64,
+          "mp": 36
+        },
+        "referenceEnemyIds": [
+          "map4_future_berio",
+          "map5_null_lyssa",
+          "map5_null_eyris",
+          "map5_null_zenrak",
+          "map5_null_rheza",
+          "map4_den_rugath",
+          "map5_core_zenith",
+          "map4_den_ohrun",
+          "map5_lab_zemorg"
+        ],
+        "standardReference": {
+          "hp": 3070,
+          "str": 374,
+          "mag": 394,
+          "def": 79,
+          "res": 85,
+          "spd": 64,
+          "mp": 29
+        },
+        "roleMultipliers": {
+          "hp": 1.7,
+          "str": 1.35,
+          "mag": 0.6,
+          "def": 1.45,
+          "res": 0.8,
+          "spd": 0.65,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "ice",
+        "water"
+      ],
+      "resist": [
+        "fire",
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "炉喰いの頭突き",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 1,
+        "power": 1.04,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "炉喰いの大炎",
+          "kind": "charge",
+          "type": "magic",
+          "element": "fire",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "heavy",
+          "name": "打撃の重撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.42,
+          "weight": 25,
+          "mp": 2,
+          "cooldown": 1
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "重戦士：炉喰いの大炎を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": "map4_den_rhodra_mat",
+        "existingRewardProfiles": {
+          "map4": {
+            "role": "bounty",
+            "referenceId": "map4_future_berio",
+            "experienceMultiplier": 3,
+            "apMultiplier": 3,
+            "gold": 26000,
+            "fame": 650,
+            "common": {
+              "id": "map4_den_rhodra_mat",
+              "min": 5,
+              "max": 10
+            },
+            "extras": [
+              {
+                "id": "enchant_powder",
+                "min": 2,
+                "max": 2,
+                "chance": 0.3
+              },
+              {
+                "id": "enhancement_stone_3",
+                "min": 1,
+                "max": 1,
+                "chance": 0.2
+              }
+            ]
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "eq3_ash_beetle": {
+      "id": "eq3_ash_beetle",
+      "name": "カンバル",
+      "previousName": null,
+      "types": [
+        "insect"
+      ],
+      "grade": "normal",
+      "role": "ailment",
+      "roleName": "状態異常",
+      "secondaryRole": null,
+      "level": 23,
+      "homeMap": 4,
+      "currentLocations": [],
+      "candidateLocations": [
+        "28"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1749,
+        "str": 244,
+        "mag": 214,
+        "def": 66,
+        "res": 52,
+        "spd": 77,
+        "mp": 24
+      },
+      "statsBasis": {
+        "currentFixed": null,
+        "currentEffectiveApprox": null,
+        "referenceEnemyIds": [
+          "map4_ash_hound",
+          "map4_ash_mont",
+          "iron_worm",
+          "map1_castle_weaver",
+          "map4_melt_kryot",
+          "map4_ash_ignis",
+          "map4_obsid_sord",
+          "map4_obsid_quarn",
+          "map1_castle_wraith"
+        ],
+        "standardReference": {
+          "hp": 1720,
+          "str": 253,
+          "mag": 211,
+          "def": 72.86,
+          "res": 52,
+          "spd": 64,
+          "mp": 20
+        },
+        "roleMultipliers": {
+          "hp": 0.9,
+          "str": 0.9,
+          "mag": 0.95,
+          "def": 0.9,
+          "res": 1,
+          "spd": 1.2,
+          "mp": 1.2
+        }
+      },
+      "weak": [
+        "blunt"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "突き",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "火針",
+          "kind": "attack",
+          "type": "physical",
+          "element": "fire",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "burn",
+              "rate": 0.6
+            }
+          ],
+          "when": {
+            "targetLacks": "burn"
+          }
+        }
+      ],
+      "actionNote": "状態異常：火針を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "eq3_ash_beetle_mat",
+        "commonName": "灰甲片",
+        "star": 4,
+        "currentEssence": null,
+        "proposedEssence": "wing_bug_2",
+        "rareId": null,
+        "existingRewardProfiles": {},
+        "dropRule": "STEP4で通常素材ルールに接続。STEP5で期待値検証。"
+      },
+      "art": {
+        "action": "new",
+        "note": "火山灰の赤褐色の甲虫。既存の16bit風ドット絵と同じスケール、背景透過。"
+      },
+      "change": "new-candidate"
+    },
+    "eq3_flame_demon": {
+      "id": "eq3_flame_demon",
+      "name": "フラム",
+      "previousName": null,
+      "types": [
+        "demon"
+      ],
+      "grade": "normal",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 25,
+      "homeMap": 4,
+      "currentLocations": [],
+      "candidateLocations": [
+        "30"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1627,
+        "str": 162,
+        "mag": 411,
+        "def": 41,
+        "res": 80,
+        "spd": 74,
+        "mp": 32
+      },
+      "statsBasis": {
+        "currentFixed": null,
+        "currentEffectiveApprox": null,
+        "referenceEnemyIds": [
+          "map3_trench_moray",
+          "map4_cloud_safir",
+          "map4_ridge_volten",
+          "map5_trans_orx",
+          "map1_castle_wraith",
+          "cursed_idol",
+          "m04_007",
+          "map3_trench_nevra",
+          "map4_flame_kardra"
+        ],
+        "standardReference": {
+          "hp": 1800,
+          "str": 252,
+          "mag": 265,
+          "def": 63,
+          "res": 59,
+          "spd": 70,
+          "mp": 21
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "火弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "fire",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "灼熱の舌",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "burn",
+              "rate": 0.6
+            }
+          ],
+          "when": {
+            "targetLacks": "burn"
+          }
+        },
+        {
+          "id": "spellFan",
+          "name": "火弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 3,
+          "power": 0.57,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：灼熱の舌を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "eq3_flame_demon_mat",
+        "commonName": "炎魔の角片",
+        "star": 5,
+        "currentEssence": null,
+        "proposedEssence": "fire_2",
+        "rareId": null,
+        "existingRewardProfiles": {},
+        "dropRule": "STEP4で通常素材ルールに接続。STEP5で期待値検証。"
+      },
+      "art": {
+        "action": "new",
+        "note": "炎の角を持つ悪魔。既存の16bit風ドット絵と同じスケール、背景透過。"
+      },
+      "change": "new-candidate"
+    },
+    "eq3_frost_bird": {
+      "id": "eq3_frost_bird",
+      "name": "シロハネ",
+      "previousName": null,
+      "types": [
+        "bird"
+      ],
+      "grade": "normal",
+      "role": "assault",
+      "roleName": "強襲",
+      "secondaryRole": null,
+      "level": 25,
+      "homeMap": 4,
+      "currentLocations": [],
+      "candidateLocations": [
+        "31"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1525,
+        "str": 377,
+        "mag": 184,
+        "def": 44,
+        "res": 41,
+        "spd": 105,
+        "mp": 17
+      },
+      "statsBasis": {
+        "currentFixed": null,
+        "currentEffectiveApprox": null,
+        "referenceEnemyIds": [
+          "map3_trench_moray",
+          "map4_cloud_safir",
+          "map4_ridge_volten",
+          "map5_trans_orx",
+          "map1_castle_wraith",
+          "cursed_idol",
+          "m04_007",
+          "map3_trench_nevra",
+          "map4_flame_kardra"
+        ],
+        "standardReference": {
+          "hp": 1800,
+          "str": 252,
+          "mag": 265,
+          "def": 63,
+          "res": 59,
+          "spd": 70,
+          "mp": 21
+        },
+        "roleMultipliers": {
+          "hp": 0.75,
+          "str": 1.4,
+          "mag": 0.65,
+          "def": 0.7,
+          "res": 0.7,
+          "spd": 1.5,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "pierce"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "斬撃",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "凍羽",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 3,
+          "power": 0.64,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "強襲：凍羽を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "eq3_frost_bird_mat",
+        "commonName": "白霜羽",
+        "star": 5,
+        "currentEssence": null,
+        "proposedEssence": "ice_2",
+        "rareId": null,
+        "existingRewardProfiles": {},
+        "dropRule": "STEP4で通常素材ルールに接続。STEP5で期待値検証。"
+      },
+      "art": {
+        "action": "new",
+        "note": "氷をまとう白い猛禽。既存の16bit風ドット絵と同じスケール、背景透過。"
+      },
+      "change": "new-candidate"
+    },
+    "eq3_coolant_slime": {
+      "id": "eq3_coolant_slime",
+      "name": "クリュム",
+      "previousName": null,
+      "types": [
+        "amorphous"
+      ],
+      "grade": "normal",
+      "role": "control",
+      "roleName": "妨害",
+      "secondaryRole": null,
+      "level": 25,
+      "homeMap": 4,
+      "currentLocations": [],
+      "candidateLocations": [
+        "32"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1627,
+        "str": 216,
+        "mag": 312,
+        "def": 50,
+        "res": 65,
+        "spd": 95,
+        "mp": 27
+      },
+      "statsBasis": {
+        "currentFixed": null,
+        "currentEffectiveApprox": null,
+        "referenceEnemyIds": [
+          "map3_trench_moray",
+          "map4_cloud_safir",
+          "map4_ridge_volten",
+          "map5_trans_orx",
+          "map1_castle_wraith",
+          "cursed_idol",
+          "m04_007",
+          "map3_trench_nevra",
+          "map4_flame_kardra"
+        ],
+        "standardReference": {
+          "hp": 1800,
+          "str": 252,
+          "mag": 265,
+          "def": 63,
+          "res": 59,
+          "spd": 70,
+          "mp": 21
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.8,
+          "mag": 1.1,
+          "def": 0.8,
+          "res": 1.1,
+          "spd": 1.35,
+          "mp": 1.3
+        }
+      },
+      "weak": [
+        "ice"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "氷弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "ice",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "冷却霧",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.32
+            }
+          ],
+          "when": {
+            "targetLacks": "freeze"
+          }
+        },
+        {
+          "id": "disrupt",
+          "name": "冷却霧・拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.42,
+          "weight": 18,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.2
+            }
+          ]
+        }
+      ],
+      "actionNote": "妨害：冷却霧を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "eq3_coolant_slime_mat",
+        "commonName": "冷却液核",
+        "star": 5,
+        "currentEssence": null,
+        "proposedEssence": "water_2",
+        "rareId": null,
+        "existingRewardProfiles": {},
+        "dropRule": "STEP4で通常素材ルールに接続。STEP5で期待値検証。"
+      },
+      "art": {
+        "action": "new",
+        "note": "冷却水の粘体、蒼白。既存の16bit風ドット絵と同じスケール、背景透過。"
+      },
+      "change": "new-candidate"
+    },
+    "eq3_star_fairy": {
+      "id": "eq3_star_fairy",
+      "name": "ステリア",
+      "previousName": null,
+      "types": [
+        "fairy"
+      ],
+      "grade": "normal",
+      "role": "heal",
+      "roleName": "回復",
+      "secondaryRole": "support",
+      "level": 27,
+      "homeMap": 4,
+      "currentLocations": [],
+      "candidateLocations": [
+        "34"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1969,
+        "str": 177,
+        "mag": 317,
+        "def": 50,
+        "res": 75,
+        "spd": 68,
+        "mp": 35
+      },
+      "statsBasis": {
+        "currentFixed": null,
+        "currentEffectiveApprox": null,
+        "referenceEnemyIds": [
+          "map1_castle_knight",
+          "map4_flame_ignel",
+          "map4_cloud_zeon",
+          "map4_ridge_olarn",
+          "map5_trans_mill",
+          "map5_auto_trixel",
+          "map3_trench_nevra",
+          "map4_melt_volk",
+          "map4_melt_shara"
+        ],
+        "standardReference": {
+          "hp": 2050,
+          "str": 276,
+          "mag": 269,
+          "def": 66,
+          "res": 58,
+          "spd": 59,
+          "mp": 22
+        },
+        "roleMultipliers": {
+          "hp": 0.85,
+          "str": 0.6,
+          "mag": 1.1,
+          "def": 0.75,
+          "res": 1.3,
+          "spd": 1.15,
+          "mp": 1.6
+        }
+      },
+      "weak": [],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "光弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "light",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "星の雫",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 55,
+          "mp": 3,
+          "cooldown": 2,
+          "rate": 0.25,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 55
+          }
+        },
+        {
+          "id": "defend",
+          "name": "光弾の波",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 2,
+          "power": 0.52,
+          "weight": 20,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "回復：星の雫を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "eq3_star_fairy_mat",
+        "commonName": "星妖の鱗粉",
+        "star": 5,
+        "currentEssence": null,
+        "proposedEssence": "spirit_2",
+        "rareId": null,
+        "existingRewardProfiles": {},
+        "dropRule": "STEP4で通常素材ルールに接続。STEP5で期待値検証。"
+      },
+      "art": {
+        "action": "new",
+        "note": "星形の翼を持つ妖精。既存の16bit風ドット絵と同じスケール、背景透過。"
+      },
+      "change": "new-candidate"
+    },
+    "eq3_frost_dragon": {
+      "id": "eq3_frost_dragon",
+      "name": "白霜竜フリュー",
+      "previousName": null,
+      "types": [
+        "dragon"
+      ],
+      "grade": "normal",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 37,
+      "homeMap": 4,
+      "currentLocations": [],
+      "candidateLocations": [
+        "36"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2341,
+        "str": 216,
+        "mag": 565,
+        "def": 49,
+        "res": 97,
+        "spd": 64,
+        "mp": 41
+      },
+      "statsBasis": {
+        "currentFixed": null,
+        "currentEffectiveApprox": null,
+        "referenceEnemyIds": [
+          "map4_den_ohrun",
+          "map4_den_rugath",
+          "map5_lab_zemorg",
+          "map5_core_vohld",
+          "map5_core_zenith",
+          "map5_tower_volkrax",
+          "map5_core_naxel",
+          "map4_den_rhodra",
+          "map5_lab_noedra"
+        ],
+        "standardReference": {
+          "hp": 2590,
+          "str": 337,
+          "mag": 364,
+          "def": 76,
+          "res": 72,
+          "spd": 61,
+          "mp": 27
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "氷弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "ice",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "白霜の竜息",
+          "kind": "charge",
+          "type": "magic",
+          "element": "ice",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "spellFan",
+          "name": "氷弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 3,
+          "power": 0.57,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：白霜の竜息を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "eq3_frost_dragon_mat",
+        "commonName": "白竜の氷鱗",
+        "star": 6,
+        "currentEssence": null,
+        "proposedEssence": "ice_2",
+        "rareId": null,
+        "existingRewardProfiles": {},
+        "dropRule": "STEP4で通常素材ルールに接続。STEP5で期待値検証。"
+      },
+      "art": {
+        "action": "new",
+        "note": "白銀の鱗と氷角の竜。既存の16bit風ドット絵と同じスケール、背景透過。"
+      },
+      "change": "new-candidate"
+    }
+  }
+}

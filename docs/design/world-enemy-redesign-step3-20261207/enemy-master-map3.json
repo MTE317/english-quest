@@ -1,0 +1,6950 @@
+{
+  "sourceCommit": "f3428b1667d714b1092a9dafdfdd3012d8565e28",
+  "schemaVersion": 1,
+  "designOnly": true,
+  "homeMap": 3,
+  "monsters": {
+    "map3_coral_momu": {
+      "id": "map3_coral_momu",
+      "name": "モム",
+      "previousName": "モム",
+      "types": [
+        "amorphous"
+      ],
+      "grade": "normal",
+      "role": "swarm",
+      "roleName": "群体",
+      "secondaryRole": null,
+      "level": 8,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "19",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        },
+        {
+          "key": "20",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "19",
+        "20"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 680,
+        "str": 79,
+        "mag": 78,
+        "def": 24,
+        "res": 23,
+        "spd": 42,
+        "mp": 8
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 870,
+          "str": 106,
+          "mag": 108,
+          "def": 29,
+          "res": 29,
+          "spd": 33,
+          "mp": 11
+        },
+        "currentEffectiveApprox": {
+          "hp": 991.8,
+          "str": 114.48,
+          "mag": 116.64,
+          "def": 29,
+          "res": 29,
+          "spd": 33,
+          "mp": 11
+        },
+        "referenceEnemyIds": [
+          "map1_valley_ridgecat",
+          "map3_coral_momu",
+          "map1_valley_greymane",
+          "map1_valley_hawk",
+          "map1_valley_rockscorpion",
+          "map1_valley_ironboar",
+          "canyon_wolf",
+          "harpy",
+          "map3_tide_nera"
+        ],
+        "standardReference": {
+          "hp": 605,
+          "str": 65,
+          "mag": 65,
+          "def": 29,
+          "res": 27.55,
+          "spd": 39,
+          "mp": 11
+        },
+        "roleMultipliers": {
+          "hp": 0.6,
+          "str": 0.75,
+          "mag": 0.7,
+          "def": 0.7,
+          "res": 0.7,
+          "spd": 1.2,
+          "mp": 0.6
+        }
+      },
+      "weak": [
+        "ice",
+        "thunder"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "波の体当たり",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "泡弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "blind",
+              "rate": 0.48
+            }
+          ],
+          "when": {
+            "targetLacks": "blind"
+          }
+        }
+      ],
+      "actionNote": "群体：泡弾を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_coral_momu_mat",
+        "commonName": "珊瑚ゼリー",
+        "star": 3,
+        "currentEssence": "life_1",
+        "proposedEssence": "life_1",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_shore_kail": {
+      "id": "map3_shore_kail",
+      "name": "カイル",
+      "previousName": "カイル",
+      "types": [
+        "aquatic"
+      ],
+      "grade": "normal",
+      "role": "standard",
+      "roleName": "標準",
+      "secondaryRole": null,
+      "level": 10,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "19",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        },
+        {
+          "key": "20",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        },
+        {
+          "key": "22",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        },
+        {
+          "key": "23",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "19",
+        "20",
+        "22",
+        "23"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1167,
+        "str": 144,
+        "mag": 135,
+        "def": 35,
+        "res": 34,
+        "spd": 43,
+        "mp": 12
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1000,
+          "str": 131,
+          "mag": 122,
+          "def": 35,
+          "res": 34,
+          "spd": 43,
+          "mp": 12
+        },
+        "currentEffectiveApprox": {
+          "hp": 1140,
+          "str": 141.48,
+          "mag": 131.76,
+          "def": 35,
+          "res": 34,
+          "spd": 43,
+          "mp": 12
+        },
+        "referenceEnemyIds": [
+          "wind_spirit",
+          "map3_shore_kail",
+          "map3_pearl_klav",
+          "map1_valley_ironboar",
+          "canyon_wolf",
+          "harpy",
+          "owl_sage",
+          "rock_troll",
+          "map3_coral_cerula"
+        ],
+        "standardReference": {
+          "hp": 967,
+          "str": 131,
+          "mag": 122,
+          "def": 35,
+          "res": 34.8,
+          "spd": 43,
+          "mp": 12
+        },
+        "roleMultipliers": {
+          "hp": 1,
+          "str": 1,
+          "mag": 1,
+          "def": 1,
+          "res": 1,
+          "spd": 1,
+          "mp": 1
+        }
+      },
+      "weak": [
+        "thunder",
+        "blunt"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "斬撃",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "潮爪",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 1,
+          "power": 1.35,
+          "weight": 38,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "標準：潮爪を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_shore_kail_mat",
+        "commonName": "砂潮の鰭",
+        "star": 3,
+        "currentEssence": "life_1",
+        "proposedEssence": "life_1",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "none"
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_bounty_barl": {
+      "id": "map3_bounty_barl",
+      "name": "潮牙のバルル",
+      "previousName": "潮牙のバルル",
+      "types": [
+        "aquatic"
+      ],
+      "grade": "bounty",
+      "role": "combo",
+      "roleName": "連携",
+      "secondaryRole": "ailment",
+      "level": 12,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "19",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "bounty"
+          ]
+        },
+        {
+          "key": "23",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "bounty"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "19",
+        "23"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1803,
+        "str": 174,
+        "mag": 158,
+        "def": 38,
+        "res": 38,
+        "spd": 50,
+        "mp": 20
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1610,
+          "str": 177,
+          "mag": 153,
+          "def": 38,
+          "res": 38,
+          "spd": 51,
+          "mp": 18
+        },
+        "currentEffectiveApprox": {
+          "hp": 1610,
+          "str": 177,
+          "mag": 153,
+          "def": 38,
+          "res": 38,
+          "spd": 51,
+          "mp": 18
+        },
+        "referenceEnemyIds": [
+          "kamaitachi",
+          "thunderbird",
+          "map3_glint_lira",
+          "map3_rime_syl",
+          "map3_pearl_niad",
+          "owl_sage",
+          "rock_troll",
+          "map3_coral_cerula",
+          "map3_pearl_lamella"
+        ],
+        "standardReference": {
+          "hp": 1050,
+          "str": 149,
+          "mag": 164,
+          "def": 41.2,
+          "res": 42,
+          "spd": 42,
+          "mp": 13
+        },
+        "roleMultipliers": {
+          "hp": 0.95,
+          "str": 1.15,
+          "mag": 1,
+          "def": 0.9,
+          "res": 0.9,
+          "spd": 1.15,
+          "mp": 1.2
+        }
+      },
+      "weak": [
+        "thunder",
+        "slash"
+      ],
+      "resist": [
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "潮牙の連撃",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "setup",
+          "name": "血潮の追牙・前兆",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.78,
+          "weight": 28,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "bleed",
+              "rate": 0.62
+            }
+          ],
+          "when": {
+            "targetLacks": "bleed"
+          }
+        },
+        {
+          "id": "signature",
+          "name": "血潮の追牙",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 42,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHas": "bleed",
+            "afterPlayerActionSinceStatus": "bleed"
+          },
+          "conditionalPower": {
+            "status": "bleed",
+            "multiplier": 1.55
+          },
+          "designNote": "付与後にプレイヤーが1手使えること。実被弾者で倍率を判定。"
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "連携：血潮の追牙を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": "map3_shore_kail_mat",
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "bounty",
+            "referenceId": "map3_pearl_niad",
+            "experienceMultiplier": 3,
+            "apMultiplier": 3,
+            "gold": 8000,
+            "fame": 250,
+            "common": {
+              "id": "map3_shore_kail_mat",
+              "min": 5,
+              "max": 10
+            },
+            "extras": [
+              {
+                "id": "enchant_powder",
+                "min": 2,
+                "max": 2,
+                "chance": 0.3
+              },
+              {
+                "id": "enhancement_stone_2",
+                "min": 1,
+                "max": 1,
+                "chance": 0.2
+              }
+            ]
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_coral_cerula": {
+      "id": "map3_coral_cerula",
+      "name": "セルラ",
+      "previousName": "セルラ",
+      "types": [
+        "aquatic"
+      ],
+      "grade": "normal",
+      "role": "guard",
+      "roleName": "護衛",
+      "secondaryRole": "heavy",
+      "level": 11,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "20",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        },
+        {
+          "key": "24",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "20",
+        "24"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1685,
+        "str": 149,
+        "mag": 123,
+        "def": 62,
+        "res": 45,
+        "spd": 36,
+        "mp": 14
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1140,
+          "str": 149,
+          "mag": 118,
+          "def": 46,
+          "res": 31,
+          "spd": 34,
+          "mp": 13
+        },
+        "currentEffectiveApprox": {
+          "hp": 1299.6,
+          "str": 160.92,
+          "mag": 127.44,
+          "def": 46,
+          "res": 31,
+          "spd": 34,
+          "mp": 13
+        },
+        "referenceEnemyIds": [
+          "owl_sage",
+          "rock_troll",
+          "map3_coral_cerula",
+          "wind_spirit",
+          "kamaitachi",
+          "thunderbird",
+          "map3_shore_kail",
+          "map3_glint_lira",
+          "map3_rime_syl"
+        ],
+        "standardReference": {
+          "hp": 1005,
+          "str": 149,
+          "mag": 164,
+          "def": 41.2,
+          "res": 44,
+          "spd": 46,
+          "mp": 13
+        },
+        "roleMultipliers": {
+          "hp": 1.6,
+          "str": 0.85,
+          "mag": 0.65,
+          "def": 1.75,
+          "res": 1.2,
+          "spd": 0.8,
+          "mp": 1.1
+        }
+      },
+      "weak": [
+        "thunder",
+        "blunt"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "珊瑚鋏の突き",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "珊瑚の盾",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 38,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "guardBash",
+          "name": "盾返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 22,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "護衛：珊瑚の盾を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_coral_cerula_mat",
+        "commonName": "海青の殻",
+        "star": 3,
+        "currentEssence": "water_1",
+        "proposedEssence": "water_1",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_coral_shelka": {
+      "id": "map3_coral_shelka",
+      "name": "珊瑚甲のシェルカ",
+      "previousName": "珊瑚甲のシェルカ",
+      "types": [
+        "aquatic",
+        "amorphous"
+      ],
+      "grade": "regionalBoss",
+      "role": "heavy",
+      "roleName": "重戦士",
+      "secondaryRole": null,
+      "level": 12,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "20",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "fixedBoss"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "20"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 4106,
+        "str": 381,
+        "mag": 305,
+        "def": 53,
+        "res": 37,
+        "spd": 34,
+        "mp": 23
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1575,
+          "str": 246,
+          "mag": 185,
+          "def": 51,
+          "res": 38,
+          "spd": 36,
+          "mp": 23
+        },
+        "currentEffectiveApprox": {
+          "hp": 2835,
+          "str": 381.3,
+          "mag": 305.25,
+          "def": 51,
+          "res": 38,
+          "spd": 36,
+          "mp": 23
+        },
+        "referenceEnemyIds": [
+          "kamaitachi",
+          "thunderbird",
+          "map3_glint_lira",
+          "map3_rime_syl",
+          "map3_pearl_niad",
+          "owl_sage",
+          "rock_troll",
+          "map3_coral_cerula",
+          "map3_pearl_lamella"
+        ],
+        "standardReference": {
+          "hp": 1050,
+          "str": 149,
+          "mag": 164,
+          "def": 41.2,
+          "res": 42,
+          "spd": 42,
+          "mp": 13
+        },
+        "roleMultipliers": {
+          "hp": 1.7,
+          "str": 1.35,
+          "mag": 0.6,
+          "def": 1.45,
+          "res": 0.8,
+          "spd": 0.65,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "thunder",
+        "ice"
+      ],
+      "resist": [
+        "water",
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "珊瑚槌",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 1,
+        "power": 1.04,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "珊瑚槌崩し",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.82,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "珊瑚槌崩し・決戦",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ],
+      "actionNote": "重戦士：珊瑚槌崩しを主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "boss",
+            "guaranteed": {
+              "id": "map3_coral_shelka_core",
+              "count": 2
+            },
+            "unique": {
+              "id": "u_map3_coral_drop",
+              "chance": 0.15
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_glint_lira": {
+      "id": "map3_glint_lira",
+      "name": "リラ",
+      "previousName": "リラ",
+      "types": [
+        "fairy"
+      ],
+      "grade": "normal",
+      "role": "support",
+      "roleName": "支援",
+      "secondaryRole": null,
+      "level": 12,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "21",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "21"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1152,
+        "str": 123,
+        "mag": 178,
+        "def": 35,
+        "res": 45,
+        "spd": 54,
+        "mp": 17
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1000,
+          "str": 111,
+          "mag": 157,
+          "def": 34,
+          "res": 42,
+          "spd": 54,
+          "mp": 13
+        },
+        "currentEffectiveApprox": {
+          "hp": 1140,
+          "str": 119.88,
+          "mag": 169.56,
+          "def": 34,
+          "res": 42,
+          "spd": 54,
+          "mp": 13
+        },
+        "referenceEnemyIds": [
+          "kamaitachi",
+          "thunderbird",
+          "map3_glint_lira",
+          "map3_rime_syl",
+          "map3_pearl_niad",
+          "owl_sage",
+          "rock_troll",
+          "map3_coral_cerula",
+          "map3_pearl_lamella"
+        ],
+        "standardReference": {
+          "hp": 1050,
+          "str": 149,
+          "mag": 164,
+          "def": 41.2,
+          "res": 42,
+          "spd": 42,
+          "mp": 13
+        },
+        "roleMultipliers": {
+          "hp": 0.9,
+          "str": 0.75,
+          "mag": 1,
+          "def": 0.85,
+          "res": 1.1,
+          "spd": 1.3,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "earth",
+        "pierce"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "風刃",
+        "kind": "attack",
+        "type": "magic",
+        "element": "wind",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "潮風の舞",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "stat": "spd",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "targetNotBuffed": "spd"
+          }
+        }
+      ],
+      "actionNote": "支援：潮風の舞を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_glint_lira_mat",
+        "commonName": "潮風の燐片",
+        "star": 3,
+        "currentEssence": "wind_1",
+        "proposedEssence": "wind_1",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "powder",
+              "id": "enchant_powder",
+              "min": 1,
+              "max": 2,
+              "chance": 0.08
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_bounty_caelum": {
+      "id": "map3_bounty_caelum",
+      "name": "潮翼のカエルム",
+      "previousName": "潮翼のカエルム",
+      "types": [
+        "bird"
+      ],
+      "grade": "bounty",
+      "role": "assault",
+      "roleName": "強襲",
+      "secondaryRole": null,
+      "level": 15,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "21",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "bounty"
+          ]
+        },
+        {
+          "key": "22",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "bounty"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "21",
+        "22"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1994,
+        "str": 195,
+        "mag": 168,
+        "def": 38,
+        "res": 43,
+        "spd": 76,
+        "mp": 21
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1780,
+          "str": 177,
+          "mag": 217,
+          "def": 43,
+          "res": 52,
+          "spd": 79,
+          "mp": 21
+        },
+        "currentEffectiveApprox": {
+          "hp": 1780,
+          "str": 177,
+          "mag": 217,
+          "def": 43,
+          "res": 52,
+          "spd": 79,
+          "mp": 21
+        },
+        "referenceEnemyIds": [
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_moon_nimbis",
+          "map3_pearl_lamella",
+          "m03_001",
+          "map3_drowned_neval",
+          "map3_moon_selun",
+          "map3_moon_wisp"
+        ],
+        "standardReference": {
+          "hp": 1230,
+          "str": 155,
+          "mag": 167,
+          "def": 44,
+          "res": 47,
+          "spd": 48,
+          "mp": 15
+        },
+        "roleMultipliers": {
+          "hp": 0.75,
+          "str": 1.4,
+          "mag": 0.65,
+          "def": 0.7,
+          "res": 0.7,
+          "spd": 1.5,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "pierce",
+        "thunder"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "潮翼の切り返し",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "潮翼の暴風",
+          "kind": "charge",
+          "type": "magic",
+          "element": "wind",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "強襲：潮翼の暴風を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": "owl_sage_mat",
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "bounty",
+            "referenceId": "m03_006",
+            "experienceMultiplier": 3,
+            "apMultiplier": 3,
+            "gold": 8000,
+            "fame": 250,
+            "common": {
+              "id": "owl_sage_mat",
+              "min": 5,
+              "max": 10
+            },
+            "extras": [
+              {
+                "id": "enchant_powder",
+                "min": 2,
+                "max": 2,
+                "chance": 0.3
+              },
+              {
+                "id": "enhancement_stone_2",
+                "min": 1,
+                "max": 1,
+                "chance": 0.2
+              }
+            ]
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_tide_nera": {
+      "id": "map3_tide_nera",
+      "name": "ネーラ",
+      "previousName": "ネーラ",
+      "types": [
+        "aquatic"
+      ],
+      "grade": "normal",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 9,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "22",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "22"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 974,
+        "str": 100,
+        "mag": 169,
+        "def": 25,
+        "res": 42,
+        "spd": 43,
+        "mp": 16
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 960,
+          "str": 120,
+          "mag": 128,
+          "def": 30,
+          "res": 35,
+          "spd": 39,
+          "mp": 12
+        },
+        "currentEffectiveApprox": {
+          "hp": 1094.4,
+          "str": 129.6,
+          "mag": 138.24,
+          "def": 30,
+          "res": 35,
+          "spd": 39,
+          "mp": 12
+        },
+        "referenceEnemyIds": [
+          "map1_valley_ironboar",
+          "canyon_wolf",
+          "harpy",
+          "map3_tide_nera",
+          "map1_valley_ridgecat",
+          "wind_spirit",
+          "map3_coral_momu",
+          "map3_shore_kail",
+          "map3_pearl_klav"
+        ],
+        "standardReference": {
+          "hp": 900,
+          "str": 120,
+          "mag": 117.39,
+          "def": 34,
+          "res": 34,
+          "spd": 43,
+          "mp": 12
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "水弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "water",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "反響水弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 2,
+          "power": 0.72,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：反響水弾を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_tide_nera_mat",
+        "commonName": "潮騒のしずく",
+        "star": 3,
+        "currentEssence": "water_1",
+        "proposedEssence": "water_1",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "none"
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_rime_syl": {
+      "id": "map3_rime_syl",
+      "name": "シル・リム",
+      "previousName": "シル・リム",
+      "types": [
+        "spirit"
+      ],
+      "grade": "normal",
+      "role": "control",
+      "roleName": "妨害",
+      "secondaryRole": null,
+      "level": 12,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "22",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "22"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1102,
+        "str": 127,
+        "mag": 192,
+        "def": 33,
+        "res": 45,
+        "spd": 51,
+        "mp": 15
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1050,
+          "str": 108,
+          "mag": 164,
+          "def": 33,
+          "res": 44,
+          "spd": 42,
+          "mp": 13
+        },
+        "currentEffectiveApprox": {
+          "hp": 1197,
+          "str": 116.64,
+          "mag": 177.12,
+          "def": 33,
+          "res": 44,
+          "spd": 42,
+          "mp": 13
+        },
+        "referenceEnemyIds": [
+          "kamaitachi",
+          "thunderbird",
+          "map3_glint_lira",
+          "map3_rime_syl",
+          "map3_pearl_niad",
+          "owl_sage",
+          "rock_troll",
+          "map3_coral_cerula",
+          "map3_pearl_lamella"
+        ],
+        "standardReference": {
+          "hp": 1050,
+          "str": 149,
+          "mag": 164,
+          "def": 41.2,
+          "res": 42,
+          "spd": 42,
+          "mp": 13
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.8,
+          "mag": 1.1,
+          "def": 0.8,
+          "res": 1.1,
+          "spd": 1.35,
+          "mp": 1.3
+        }
+      },
+      "weak": [
+        "fire",
+        "blunt"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "氷弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "ice",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "洞氷の鎖",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.32
+            }
+          ],
+          "when": {
+            "targetLacks": "freeze"
+          }
+        }
+      ],
+      "actionNote": "妨害：洞氷の鎖を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_rime_syl_mat",
+        "commonName": "霜波の結晶",
+        "star": 3,
+        "currentEssence": "ice_1",
+        "proposedEssence": "ice_1",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_pearl_klav": {
+      "id": "map3_pearl_klav",
+      "name": "クラーヴ",
+      "previousName": "クラーヴ",
+      "types": [
+        "insect"
+      ],
+      "grade": "strong",
+      "role": "heavy",
+      "roleName": "重戦士",
+      "secondaryRole": null,
+      "level": 10,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "23",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "23"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1592,
+        "str": 172,
+        "mag": 90,
+        "def": 44,
+        "res": 28,
+        "spd": 34,
+        "mp": 11
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 900,
+          "str": 125,
+          "mag": 95,
+          "def": 34,
+          "res": 28,
+          "spd": 43,
+          "mp": 12
+        },
+        "currentEffectiveApprox": {
+          "hp": 1026,
+          "str": 135,
+          "mag": 102.6,
+          "def": 34,
+          "res": 28,
+          "spd": 43,
+          "mp": 12
+        },
+        "referenceEnemyIds": [
+          "wind_spirit",
+          "map3_shore_kail",
+          "map3_pearl_klav",
+          "map1_valley_ironboar",
+          "canyon_wolf",
+          "harpy",
+          "owl_sage",
+          "rock_troll",
+          "map3_coral_cerula"
+        ],
+        "standardReference": {
+          "hp": 967,
+          "str": 131,
+          "mag": 122,
+          "def": 35,
+          "res": 34.8,
+          "spd": 43,
+          "mp": 12
+        },
+        "roleMultipliers": {
+          "hp": 1.7,
+          "str": 1.35,
+          "mag": 0.6,
+          "def": 1.45,
+          "res": 0.8,
+          "spd": 0.65,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "fire",
+        "blunt"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "真珠殻の一撃",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 1,
+        "power": 1.04,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "真珠殻割り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.35,
+          "weight": 38,
+          "mp": 2,
+          "cooldown": 1
+        },
+        {
+          "id": "heavy",
+          "name": "打撃の重撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.42,
+          "weight": 25,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "重戦士：真珠殻割りを主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_pearl_klav_mat",
+        "commonName": "真珠甲片",
+        "star": 3,
+        "currentEssence": "wing_bug_1",
+        "proposedEssence": "wing_bug_1",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_pearl_niad": {
+      "id": "map3_pearl_niad",
+      "name": "ニアド",
+      "previousName": "ニアド",
+      "types": [
+        "aquatic"
+      ],
+      "grade": "normal",
+      "role": "heal",
+      "roleName": "回復",
+      "secondaryRole": "support",
+      "level": 12,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "23",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "23"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1174,
+        "str": 120,
+        "mag": 188,
+        "def": 33,
+        "res": 48,
+        "spd": 46,
+        "mp": 18
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1120,
+          "str": 139,
+          "mag": 156,
+          "def": 37,
+          "res": 38,
+          "spd": 41,
+          "mp": 13
+        },
+        "currentEffectiveApprox": {
+          "hp": 1276.8,
+          "str": 150.12,
+          "mag": 168.48,
+          "def": 37,
+          "res": 38,
+          "spd": 41,
+          "mp": 13
+        },
+        "referenceEnemyIds": [
+          "kamaitachi",
+          "thunderbird",
+          "map3_glint_lira",
+          "map3_rime_syl",
+          "map3_pearl_niad",
+          "owl_sage",
+          "rock_troll",
+          "map3_coral_cerula",
+          "map3_pearl_lamella"
+        ],
+        "standardReference": {
+          "hp": 1050,
+          "str": 149,
+          "mag": 164,
+          "def": 41.2,
+          "res": 42,
+          "spd": 42,
+          "mp": 13
+        },
+        "roleMultipliers": {
+          "hp": 0.85,
+          "str": 0.6,
+          "mag": 1.1,
+          "def": 0.75,
+          "res": 1.3,
+          "spd": 1.15,
+          "mp": 1.6
+        }
+      },
+      "weak": [
+        "thunder",
+        "slash"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "水弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "water",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "真珠の水輪",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 55,
+          "mp": 3,
+          "cooldown": 2,
+          "rate": 0.25,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 55
+          }
+        }
+      ],
+      "actionNote": "回復：真珠の水輪を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_pearl_niad_mat",
+        "commonName": "真珠貝の殻",
+        "star": 3,
+        "currentEssence": "water_1",
+        "proposedEssence": "water_1",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_pearl_lamella": {
+      "id": "map3_pearl_lamella",
+      "name": "ラメラ",
+      "previousName": "ラメラ",
+      "types": [
+        "plant"
+      ],
+      "grade": "normal",
+      "role": "support",
+      "roleName": "支援",
+      "secondaryRole": null,
+      "level": 13,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "23",
+          "map": 3,
+          "rank": 3,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "23"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1176,
+        "str": 125,
+        "mag": 155,
+        "def": 30,
+        "res": 42,
+        "spd": 54,
+        "mp": 17
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1050,
+          "str": 133,
+          "mag": 106,
+          "def": 31,
+          "res": 32,
+          "spd": 27,
+          "mp": 14
+        },
+        "currentEffectiveApprox": {
+          "hp": 1197,
+          "str": 143.64,
+          "mag": 114.48,
+          "def": 31,
+          "res": 32,
+          "spd": 27,
+          "mp": 14
+        },
+        "referenceEnemyIds": [
+          "map3_pearl_lamella",
+          "kamaitachi",
+          "thunderbird",
+          "map3_glint_lira",
+          "map3_rime_syl",
+          "map3_pearl_niad",
+          "map3_drowned_velis",
+          "map3_moon_zephyr",
+          "owl_sage"
+        ],
+        "standardReference": {
+          "hp": 1050,
+          "str": 133,
+          "mag": 164,
+          "def": 34,
+          "res": 44,
+          "spd": 54,
+          "mp": 13
+        },
+        "roleMultipliers": {
+          "hp": 0.9,
+          "str": 0.75,
+          "mag": 1,
+          "def": 0.85,
+          "res": 1.1,
+          "spd": 1.3,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "fire",
+        "slash"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "burn": "◎",
+        "bind": "△"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "石弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "earth",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "潮藻の膜",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "stat": "res",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "targetNotBuffed": "res"
+          }
+        }
+      ],
+      "actionNote": "支援：潮藻の膜を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_pearl_lamella_mat",
+        "commonName": "海藻の葉脈",
+        "star": 3,
+        "currentEssence": "life_1",
+        "proposedEssence": "life_1",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_drowned_ossia": {
+      "id": "map3_drowned_ossia",
+      "name": "オッシア",
+      "previousName": "オッシア",
+      "types": [
+        "undead"
+      ],
+      "grade": "normal",
+      "role": "guard",
+      "roleName": "護衛",
+      "secondaryRole": "heavy",
+      "level": 12,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "24",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "24"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1740,
+        "str": 131,
+        "mag": 118,
+        "def": 52,
+        "res": 43,
+        "spd": 38,
+        "mp": 14
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1150,
+          "str": 151,
+          "mag": 114,
+          "def": 41,
+          "res": 31,
+          "spd": 39,
+          "mp": 13
+        },
+        "currentEffectiveApprox": {
+          "hp": 1311,
+          "str": 163.08,
+          "mag": 123.12,
+          "def": 41,
+          "res": 31,
+          "spd": 39,
+          "mp": 13
+        },
+        "referenceEnemyIds": [
+          "map3_drowned_ossia",
+          "map3_moon_aurea",
+          "map3_drowned_velis",
+          "map3_moon_zephyr",
+          "kamaitachi",
+          "thunderbird",
+          "map3_glint_lira",
+          "map3_rime_syl",
+          "map3_pearl_niad"
+        ],
+        "standardReference": {
+          "hp": 1050,
+          "str": 114,
+          "mag": 157,
+          "def": 34,
+          "res": 42,
+          "spd": 47,
+          "mp": 13
+        },
+        "roleMultipliers": {
+          "hp": 1.6,
+          "str": 0.85,
+          "mag": 0.65,
+          "def": 1.75,
+          "res": 1.2,
+          "spd": 0.8,
+          "mp": 1.1
+        }
+      },
+      "weak": [
+        "light",
+        "blunt"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "△"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "沈骨の剣",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "沈骨の守り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 38,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "guardBash",
+          "name": "盾返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 22,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "護衛：沈骨の守りを主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_drowned_ossia_mat",
+        "commonName": "沈骨片",
+        "star": 4,
+        "currentEssence": "soul_2",
+        "proposedEssence": "soul_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "none"
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_drowned_velis": {
+      "id": "map3_drowned_velis",
+      "name": "ヴェリス",
+      "previousName": "ヴェリス",
+      "types": [
+        "ghost"
+      ],
+      "grade": "normal",
+      "role": "control",
+      "roleName": "妨害",
+      "secondaryRole": null,
+      "level": 13,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "24",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "24"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1193,
+        "str": 108,
+        "mag": 194,
+        "def": 28,
+        "res": 46,
+        "spd": 56,
+        "mp": 17
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1120,
+          "str": 108,
+          "mag": 167,
+          "def": 31,
+          "res": 47,
+          "spd": 47,
+          "mp": 14
+        },
+        "currentEffectiveApprox": {
+          "hp": 1276.8,
+          "str": 116.64,
+          "mag": 180.36,
+          "def": 31,
+          "res": 47,
+          "spd": 47,
+          "mp": 14
+        },
+        "referenceEnemyIds": [
+          "map3_drowned_velis",
+          "map3_moon_zephyr",
+          "map3_drowned_ossia",
+          "map3_drowned_neval",
+          "map3_moon_aurea",
+          "map3_moon_selun",
+          "map3_palace_glacien",
+          "map3_pearl_lamella",
+          "m03_006"
+        ],
+        "standardReference": {
+          "hp": 1150,
+          "str": 114,
+          "mag": 166,
+          "def": 33,
+          "res": 41,
+          "spd": 45,
+          "mp": 14
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.8,
+          "mag": 1.1,
+          "def": 0.8,
+          "res": 1.1,
+          "spd": 1.35,
+          "mp": 1.3
+        }
+      },
+      "weak": [
+        "light",
+        "blunt"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bleed": "×",
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "闇弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "dark",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "沈没の呪詛",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "curse",
+              "rate": 0.3
+            }
+          ],
+          "when": {
+            "targetLacks": "curse"
+          }
+        },
+        {
+          "id": "disrupt",
+          "name": "沈没の呪詛・拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 0.42,
+          "weight": 18,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "curse",
+              "rate": 0.12
+            }
+          ]
+        }
+      ],
+      "actionNote": "妨害：沈没の呪詛を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_drowned_velis_mat",
+        "commonName": "水底の影絲",
+        "star": 4,
+        "currentEssence": "dark_2",
+        "proposedEssence": "dark_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_drowned_neval": {
+      "id": "map3_drowned_neval",
+      "name": "ネヴァル",
+      "previousName": "ネヴァル",
+      "types": [
+        "aquatic"
+      ],
+      "grade": "normal",
+      "role": "sniper",
+      "roleName": "狙撃",
+      "secondaryRole": "assault",
+      "level": 14,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "24",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "24"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1237,
+        "str": 182,
+        "mag": 150,
+        "def": 34,
+        "res": 40,
+        "spd": 54,
+        "mp": 15
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1260,
+          "str": 155,
+          "mag": 166,
+          "def": 44,
+          "res": 41,
+          "spd": 45,
+          "mp": 14
+        },
+        "currentEffectiveApprox": {
+          "hp": 1436.4,
+          "str": 167.4,
+          "mag": 179.28,
+          "def": 44,
+          "res": 41,
+          "spd": 45,
+          "mp": 14
+        },
+        "referenceEnemyIds": [
+          "map3_drowned_neval",
+          "map3_moon_selun",
+          "map3_palace_glacien",
+          "map3_drowned_velis",
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_moon_zephyr",
+          "map3_moon_nimbis"
+        ],
+        "standardReference": {
+          "hp": 1180,
+          "str": 123,
+          "mag": 167,
+          "def": 37,
+          "res": 47,
+          "spd": 47,
+          "mp": 14
+        },
+        "roleMultipliers": {
+          "hp": 0.75,
+          "str": 1.4,
+          "mag": 0.7,
+          "def": 0.75,
+          "res": 0.85,
+          "spd": 1.25,
+          "mp": 1.1
+        }
+      },
+      "weak": [
+        "thunder",
+        "pierce"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "沈潮の牙",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "沈街の槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.4,
+          "weight": 40,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 65
+          }
+        },
+        {
+          "id": "suppress",
+          "name": "牽制射",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.56,
+          "weight": 18,
+          "mp": 2,
+          "cooldown": 2
+        }
+      ],
+      "actionNote": "狙撃：沈街の槍を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_drowned_neval_mat",
+        "commonName": "古潮の鱗",
+        "star": 4,
+        "currentEssence": "water_2",
+        "proposedEssence": "water_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "material",
+              "id": "map3_drowned_neval_rare",
+              "min": 1,
+              "max": 1,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "m03_006": {
+      "id": "m03_006",
+      "name": "水の大海蛇",
+      "previousName": "水の大海蛇",
+      "types": [
+        "aquatic"
+      ],
+      "grade": "normal",
+      "role": "area",
+      "roleName": "物理範囲",
+      "secondaryRole": "heavy",
+      "level": 15,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "24",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "24"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1613,
+        "str": 220,
+        "mag": 165,
+        "def": 49,
+        "res": 44,
+        "spd": 49,
+        "mp": 17
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1270,
+          "str": 207.9,
+          "mag": 207.9,
+          "def": 56.16,
+          "res": 51.84,
+          "spd": 57.6,
+          "mp": 15
+        },
+        "currentEffectiveApprox": {
+          "hp": 1447.8,
+          "str": 224.53,
+          "mag": 224.53,
+          "def": 56.16,
+          "res": 51.84,
+          "spd": 57.6,
+          "mp": 15
+        },
+        "referenceEnemyIds": [
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_moon_nimbis",
+          "m03_001",
+          "map3_drowned_neval",
+          "map3_moon_selun",
+          "map3_moon_wisp",
+          "map3_palace_glacien"
+        ],
+        "standardReference": {
+          "hp": 1230,
+          "str": 155,
+          "mag": 171,
+          "def": 44,
+          "res": 47,
+          "spd": 48,
+          "mp": 15
+        },
+        "roleMultipliers": {
+          "hp": 1.15,
+          "str": 1.25,
+          "mag": 0.65,
+          "def": 1,
+          "res": 0.85,
+          "spd": 0.9,
+          "mp": 1.2
+        }
+      },
+      "weak": [
+        "thunder"
+      ],
+      "resist": [
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "打撃",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 2,
+        "power": 0.6,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "海蛇の渦",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 2,
+          "power": 0.72,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "物理範囲：海蛇の渦を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "m03_006_mat",
+        "commonName": "水の大海蛇の鱗",
+        "star": 3,
+        "currentEssence": "water_1",
+        "proposedEssence": "water_1",
+        "rareId": "m03_006_rare",
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {}
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_drowned_krall": {
+      "id": "map3_drowned_krall",
+      "name": "クラル",
+      "previousName": "クラル",
+      "types": [
+        "insect"
+      ],
+      "grade": "normal",
+      "role": "ailment",
+      "roleName": "状態異常",
+      "secondaryRole": null,
+      "level": 15,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "24",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "24"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1378,
+        "str": 165,
+        "mag": 157,
+        "def": 44,
+        "res": 42,
+        "spd": 51,
+        "mp": 17
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1230,
+          "str": 166,
+          "mag": 111,
+          "def": 51,
+          "res": 34,
+          "spd": 41,
+          "mp": 15
+        },
+        "currentEffectiveApprox": {
+          "hp": 1402.2,
+          "str": 179.28,
+          "mag": 119.88,
+          "def": 51,
+          "res": 34,
+          "spd": 41,
+          "mp": 15
+        },
+        "referenceEnemyIds": [
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_moon_nimbis",
+          "m03_001",
+          "map3_drowned_neval",
+          "map3_moon_selun",
+          "map3_moon_wisp",
+          "map3_palace_glacien"
+        ],
+        "standardReference": {
+          "hp": 1230,
+          "str": 155,
+          "mag": 171,
+          "def": 44,
+          "res": 47,
+          "spd": 48,
+          "mp": 15
+        },
+        "roleMultipliers": {
+          "hp": 0.9,
+          "str": 0.9,
+          "mag": 0.95,
+          "def": 0.9,
+          "res": 1,
+          "spd": 1.2,
+          "mp": 1.2
+        }
+      },
+      "weak": [
+        "ice",
+        "blunt"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "深貝の鋏突き",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "錆殻の毒針",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "poison",
+              "rate": 0.68
+            }
+          ],
+          "when": {
+            "targetLacks": "poison"
+          }
+        }
+      ],
+      "actionNote": "状態異常：錆殻の毒針を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_drowned_krall_mat",
+        "commonName": "海墓の甲殻",
+        "star": 4,
+        "currentEssence": "wing_bug_2",
+        "proposedEssence": "wing_bug_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_drowned_serag": {
+      "id": "map3_drowned_serag",
+      "name": "セラグ",
+      "previousName": "セラグ",
+      "types": [
+        "humanoid",
+        "aquatic"
+      ],
+      "grade": "normal",
+      "role": "combo",
+      "roleName": "連携",
+      "secondaryRole": "ailment",
+      "level": 15,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "24",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "24"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1475,
+        "str": 193,
+        "mag": 179,
+        "def": 42,
+        "res": 44,
+        "spd": 51,
+        "mp": 17
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1340,
+          "str": 171,
+          "mag": 149,
+          "def": 46,
+          "res": 47,
+          "spd": 44,
+          "mp": 15
+        },
+        "currentEffectiveApprox": {
+          "hp": 1527.6,
+          "str": 184.68,
+          "mag": 160.92,
+          "def": 46,
+          "res": 47,
+          "spd": 44,
+          "mp": 15
+        },
+        "referenceEnemyIds": [
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_moon_nimbis",
+          "m03_001",
+          "map3_drowned_neval",
+          "map3_moon_selun",
+          "map3_moon_wisp",
+          "map3_palace_glacien"
+        ],
+        "standardReference": {
+          "hp": 1230,
+          "str": 155,
+          "mag": 171,
+          "def": 44,
+          "res": 47,
+          "spd": 48,
+          "mp": 15
+        },
+        "roleMultipliers": {
+          "hp": 0.95,
+          "str": 1.15,
+          "mag": 1,
+          "def": 0.9,
+          "res": 0.9,
+          "spd": 1.15,
+          "mp": 1.2
+        }
+      },
+      "weak": [
+        "thunder",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "沈都騎兵の斬撃",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "setup",
+          "name": "呪痕の刃・前兆",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.78,
+          "weight": 28,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "curse",
+              "rate": 0.3
+            }
+          ],
+          "when": {
+            "targetLacks": "curse"
+          }
+        },
+        {
+          "id": "signature",
+          "name": "呪痕の刃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1,
+          "weight": 42,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHas": "curse",
+            "afterPlayerActionSinceStatus": "curse"
+          },
+          "conditionalPower": {
+            "status": "curse",
+            "multiplier": 1.55
+          },
+          "designNote": "付与後にプレイヤーが1手使えること。実被弾者で倍率を判定。"
+        },
+        {
+          "id": "groupSetup",
+          "name": "牽制の斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 2,
+          "power": 0.54,
+          "weight": 18,
+          "mp": 2,
+          "cooldown": 2
+        }
+      ],
+      "actionNote": "連携：呪痕の刃を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_drowned_serag_mat",
+        "commonName": "沈街の革帯",
+        "star": 4,
+        "currentEssence": "humanoid_demon_2",
+        "proposedEssence": "humanoid_demon_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_city_zalk": {
+      "id": "map3_city_zalk",
+      "name": "沈門のザルク",
+      "previousName": "沈門のザルク",
+      "types": [
+        "undead"
+      ],
+      "grade": "midboss",
+      "role": "heavy",
+      "roleName": "重戦士",
+      "secondaryRole": null,
+      "level": 14,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "24",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "fixedBoss"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "24"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 3410,
+        "str": 335,
+        "mag": 246,
+        "def": 57,
+        "res": 36,
+        "spd": 38,
+        "mp": 22
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1520,
+          "str": 239,
+          "mag": 176,
+          "def": 58,
+          "res": 36,
+          "spd": 40,
+          "mp": 22
+        },
+        "currentEffectiveApprox": {
+          "hp": 2508,
+          "str": 334.6,
+          "mag": 246.4,
+          "def": 58,
+          "res": 36,
+          "spd": 40,
+          "mp": 22
+        },
+        "referenceEnemyIds": [
+          "map3_drowned_neval",
+          "map3_moon_selun",
+          "map3_palace_glacien",
+          "map3_drowned_velis",
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_moon_zephyr",
+          "map3_moon_nimbis"
+        ],
+        "standardReference": {
+          "hp": 1180,
+          "str": 123,
+          "mag": 167,
+          "def": 37,
+          "res": 47,
+          "spd": 47,
+          "mp": 14
+        },
+        "roleMultipliers": {
+          "hp": 1.7,
+          "str": 1.35,
+          "mag": 0.6,
+          "def": 1.45,
+          "res": 0.8,
+          "spd": 0.65,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "blunt",
+        "light"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "△"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "沈門剣",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 1.04,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "沈門の破砕",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.82,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        }
+      ],
+      "actionNote": "重戦士：沈門の破砕を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "midboss"
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_city_neris": {
+      "id": "map3_city_neris",
+      "name": "沈都のネリス",
+      "previousName": "沈都のネリス",
+      "types": [
+        "undead",
+        "ghost"
+      ],
+      "grade": "regionalBoss",
+      "role": "special",
+      "roleName": "特殊",
+      "secondaryRole": null,
+      "level": 17,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "24",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "fixedBoss"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "24"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 5463,
+        "str": 313,
+        "mag": 576,
+        "def": 50,
+        "res": 58,
+        "spd": 53,
+        "mp": 43
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1910,
+          "str": 216,
+          "mag": 288,
+          "def": 47,
+          "res": 59,
+          "spd": 54,
+          "mp": 27
+        },
+        "currentEffectiveApprox": {
+          "hp": 4202,
+          "str": 313.2,
+          "mag": 576,
+          "def": 47,
+          "res": 59,
+          "spd": 54,
+          "mp": 43.2
+        },
+        "referenceEnemyIds": [
+          "exp_moonlit_lake_2",
+          "m03_002",
+          "map3_palace_brass",
+          "map3_palace_vespa",
+          "m03_001",
+          "map2_reservoir_varnaga",
+          "map3_moon_wisp",
+          "map3_palace_silex",
+          "map3_palace_pyra"
+        ],
+        "standardReference": {
+          "hp": 1350,
+          "str": 197,
+          "mag": 191,
+          "def": 55,
+          "res": 49,
+          "spd": 54.82,
+          "mp": 16
+        },
+        "roleMultipliers": {
+          "hp": 1.3,
+          "str": 1.2,
+          "mag": 1.2,
+          "def": 1.1,
+          "res": 1.1,
+          "spd": 0.9,
+          "mp": 1.4
+        }
+      },
+      "weak": [
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "water",
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "△",
+        "bleed": "×",
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "闇弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "dark",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "沈都の鎮魂",
+          "kind": "charge",
+          "type": "magic",
+          "element": "dark",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い闇弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "self",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "沈都の鎮魂・決戦",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ],
+      "actionNote": "特殊：沈都の鎮魂を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "boss",
+            "guaranteed": {
+              "id": "map3_city_neris_core",
+              "count": 2
+            },
+            "unique": {
+              "id": "u_map3_neris_drop",
+              "chance": 0.15
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_bounty_delgis": {
+      "id": "map3_bounty_delgis",
+      "name": "沈鐘のデルギス",
+      "previousName": "沈鐘のデルギス",
+      "types": [
+        "ghost"
+      ],
+      "grade": "bounty",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 20,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "24",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "bounty"
+          ]
+        },
+        {
+          "key": "25",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "bounty"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "24",
+        "25"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2419,
+        "str": 187,
+        "mag": 288,
+        "def": 43,
+        "res": 65,
+        "spd": 60,
+        "mp": 35
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2160,
+          "str": 228,
+          "mag": 279,
+          "def": 49,
+          "res": 62,
+          "spd": 55,
+          "mp": 25
+        },
+        "currentEffectiveApprox": {
+          "hp": 2160,
+          "str": 228,
+          "mag": 279,
+          "def": 49,
+          "res": 62,
+          "spd": 55,
+          "mp": 25
+        },
+        "referenceEnemyIds": [
+          "map2_reservoir_mirage_wraith",
+          "map4_ash_drake",
+          "map2_reservoir_aquaguard",
+          "map4_obsid_sord",
+          "map1_nycter",
+          "map2_reservoir_varnaga",
+          "map4_ash_hound",
+          "map1_vesti",
+          "exp_moonlit_lake_2"
+        ],
+        "standardReference": {
+          "hp": 1380,
+          "str": 226.8,
+          "mag": 206,
+          "def": 55,
+          "res": 51,
+          "spd": 64,
+          "mp": 18
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "light",
+        "blunt"
+      ],
+      "resist": [
+        "dark",
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bleed": "×",
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "闇弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "dark",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "沈鐘の氷葬",
+          "kind": "charge",
+          "type": "magic",
+          "element": "ice",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "spellFan",
+          "name": "闇弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 0.57,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：沈鐘の氷葬を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": "map3_moon_wisp_mat",
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "bounty",
+            "referenceId": "map2_reservoir_mirage_wraith",
+            "experienceMultiplier": 3,
+            "apMultiplier": 3,
+            "gold": 12000,
+            "fame": 350,
+            "common": {
+              "id": "map3_moon_wisp_mat",
+              "min": 5,
+              "max": 10
+            },
+            "extras": [
+              {
+                "id": "enchant_powder",
+                "min": 2,
+                "max": 2,
+                "chance": 0.3
+              },
+              {
+                "id": "enhancement_stone_2",
+                "min": 1,
+                "max": 1,
+                "chance": 0.2
+              }
+            ]
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_moon_aurea": {
+      "id": "map3_moon_aurea",
+      "name": "アウレア",
+      "previousName": "アウレア",
+      "types": [
+        "spirit"
+      ],
+      "grade": "normal",
+      "role": "heal",
+      "roleName": "回復",
+      "secondaryRole": "support",
+      "level": 12,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "25",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "25"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1139,
+        "str": 89,
+        "mag": 183,
+        "def": 28,
+        "res": 49,
+        "spd": 50,
+        "mp": 18
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1050,
+          "str": 99,
+          "mag": 155,
+          "def": 31,
+          "res": 41,
+          "spd": 43,
+          "mp": 13
+        },
+        "currentEffectiveApprox": {
+          "hp": 1197,
+          "str": 106.92,
+          "mag": 167.4,
+          "def": 31,
+          "res": 41,
+          "spd": 43,
+          "mp": 13
+        },
+        "referenceEnemyIds": [
+          "map3_drowned_ossia",
+          "map3_moon_aurea",
+          "map3_drowned_velis",
+          "map3_moon_zephyr",
+          "kamaitachi",
+          "thunderbird",
+          "map3_glint_lira",
+          "map3_rime_syl",
+          "map3_pearl_niad"
+        ],
+        "standardReference": {
+          "hp": 1050,
+          "str": 114,
+          "mag": 157,
+          "def": 34,
+          "res": 42,
+          "spd": 47,
+          "mp": 13
+        },
+        "roleMultipliers": {
+          "hp": 0.85,
+          "str": 0.6,
+          "mag": 1.1,
+          "def": 0.75,
+          "res": 1.3,
+          "spd": 1.15,
+          "mp": 1.6
+        }
+      },
+      "weak": [
+        "dark",
+        "slash"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "光弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "light",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "月光の祝福",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 55,
+          "mp": 3,
+          "cooldown": 2,
+          "rate": 0.25,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 55
+          }
+        },
+        {
+          "id": "defend",
+          "name": "光弾の波",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 2,
+          "power": 0.52,
+          "weight": 20,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "回復：月光の祝福を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_moon_aurea_mat",
+        "commonName": "月光の粉片",
+        "star": 4,
+        "currentEssence": "light_2",
+        "proposedEssence": "light_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "material",
+              "id": "map3_moon_aurea_rare",
+              "min": 1,
+              "max": 1,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_moon_zephyr": {
+      "id": "map3_moon_zephyr",
+      "name": "ゼフィール",
+      "previousName": "ゼフィール",
+      "types": [
+        "spirit"
+      ],
+      "grade": "normal",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 13,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "25",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "25"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1173,
+        "str": 95,
+        "mag": 227,
+        "def": 26,
+        "res": 49,
+        "spd": 52,
+        "mp": 18
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1080,
+          "str": 114,
+          "mag": 154,
+          "def": 33,
+          "res": 38,
+          "spd": 61,
+          "mp": 14
+        },
+        "currentEffectiveApprox": {
+          "hp": 1231.2,
+          "str": 123.12,
+          "mag": 166.32,
+          "def": 33,
+          "res": 38,
+          "spd": 61,
+          "mp": 14
+        },
+        "referenceEnemyIds": [
+          "map3_drowned_velis",
+          "map3_moon_zephyr",
+          "map3_drowned_ossia",
+          "map3_drowned_neval",
+          "map3_moon_aurea",
+          "map3_moon_selun",
+          "map3_palace_glacien",
+          "map3_pearl_lamella",
+          "m03_006"
+        ],
+        "standardReference": {
+          "hp": 1150,
+          "str": 114,
+          "mag": 166,
+          "def": 33,
+          "res": 41,
+          "spd": 45,
+          "mp": 14
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "earth",
+        "slash"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "風刃",
+        "kind": "attack",
+        "type": "magic",
+        "element": "wind",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "月風の輪",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.72,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：月風の輪を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_moon_zephyr_mat",
+        "commonName": "月風の薄羽",
+        "star": 4,
+        "currentEssence": "wind_2",
+        "proposedEssence": "wind_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_moon_selun": {
+      "id": "map3_moon_selun",
+      "name": "セルーン",
+      "previousName": "セルーン",
+      "types": [
+        "fairy"
+      ],
+      "grade": "normal",
+      "role": "support",
+      "roleName": "支援",
+      "secondaryRole": null,
+      "level": 14,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "25",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "25"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1307,
+        "str": 111,
+        "mag": 184,
+        "def": 32,
+        "res": 50,
+        "spd": 59,
+        "mp": 18
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1150,
+          "str": 114,
+          "mag": 167,
+          "def": 32,
+          "res": 47,
+          "spd": 55,
+          "mp": 14
+        },
+        "currentEffectiveApprox": {
+          "hp": 1311,
+          "str": 123.12,
+          "mag": 180.36,
+          "def": 32,
+          "res": 47,
+          "spd": 55,
+          "mp": 14
+        },
+        "referenceEnemyIds": [
+          "map3_drowned_neval",
+          "map3_moon_selun",
+          "map3_palace_glacien",
+          "map3_drowned_velis",
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_moon_zephyr",
+          "map3_moon_nimbis"
+        ],
+        "standardReference": {
+          "hp": 1180,
+          "str": 123,
+          "mag": 167,
+          "def": 37,
+          "res": 47,
+          "spd": 47,
+          "mp": 14
+        },
+        "roleMultipliers": {
+          "hp": 0.9,
+          "str": 0.75,
+          "mag": 1,
+          "def": 0.85,
+          "res": 1.1,
+          "spd": 1.3,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "dark",
+        "slash"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "光弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "light",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "潮月の加護",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "targetNotBuffed": "mag"
+          }
+        }
+      ],
+      "actionNote": "支援：潮月の加護を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_moon_selun_mat",
+        "commonName": "月樹の花蜜",
+        "star": 4,
+        "currentEssence": "spirit_2",
+        "proposedEssence": "spirit_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "powder",
+              "id": "enchant_powder",
+              "min": 1,
+              "max": 2,
+              "chance": 0.08
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_moon_nimbis": {
+      "id": "map3_moon_nimbis",
+      "name": "ニンビス",
+      "previousName": "ニンビス",
+      "types": [
+        "spirit"
+      ],
+      "grade": "normal",
+      "role": "control",
+      "roleName": "妨害",
+      "secondaryRole": null,
+      "level": 15,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "25",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "25"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1267,
+        "str": 136,
+        "mag": 203,
+        "def": 36,
+        "res": 48,
+        "spd": 60,
+        "mp": 18
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1180,
+          "str": 123,
+          "mag": 178,
+          "def": 37,
+          "res": 43,
+          "spd": 53,
+          "mp": 15
+        },
+        "currentEffectiveApprox": {
+          "hp": 1345.2,
+          "str": 132.84,
+          "mag": 192.24,
+          "def": 37,
+          "res": 43,
+          "spd": 53,
+          "mp": 15
+        },
+        "referenceEnemyIds": [
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_moon_nimbis",
+          "m03_001",
+          "map3_drowned_neval",
+          "map3_moon_selun",
+          "map3_moon_wisp",
+          "map3_palace_glacien"
+        ],
+        "standardReference": {
+          "hp": 1230,
+          "str": 155,
+          "mag": 171,
+          "def": 44,
+          "res": 47,
+          "spd": 48,
+          "mp": 15
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.8,
+          "mag": 1.1,
+          "def": 0.8,
+          "res": 1.1,
+          "spd": 1.35,
+          "mp": 1.3
+        }
+      },
+      "weak": [
+        "earth",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "雷弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "thunder",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "月雷の拘束",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "paralysis",
+              "rate": 0.38
+            }
+          ],
+          "when": {
+            "targetLacks": "paralysis"
+          }
+        },
+        {
+          "id": "disrupt",
+          "name": "月雷の拘束・拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 2,
+          "power": 0.42,
+          "weight": 18,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "paralysis",
+              "rate": 0.2
+            }
+          ]
+        }
+      ],
+      "actionNote": "妨害：月雷の拘束を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_moon_nimbis_mat",
+        "commonName": "雷雲の雫",
+        "star": 4,
+        "currentEssence": "thunder_2",
+        "proposedEssence": "thunder_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "material",
+              "id": "map3_moon_nimbis_rare",
+              "min": 1,
+              "max": 1,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_moon_wisp": {
+      "id": "map3_moon_wisp",
+      "name": "オルファ",
+      "previousName": "オルファ",
+      "types": [
+        "ghost"
+      ],
+      "grade": "normal",
+      "role": "ailment",
+      "roleName": "状態異常",
+      "secondaryRole": null,
+      "level": 16,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "25",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "25"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1422,
+        "str": 163,
+        "mag": 204,
+        "def": 42,
+        "res": 52,
+        "spd": 54,
+        "mp": 18
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1270,
+          "str": 121,
+          "mag": 191,
+          "def": 35,
+          "res": 57,
+          "spd": 48,
+          "mp": 16
+        },
+        "currentEffectiveApprox": {
+          "hp": 1447.8,
+          "str": 130.68,
+          "mag": 206.28,
+          "def": 35,
+          "res": 57,
+          "spd": 48,
+          "mp": 16
+        },
+        "referenceEnemyIds": [
+          "m03_001",
+          "map3_moon_wisp",
+          "map3_palace_silex",
+          "map3_palace_pyra",
+          "exp_moonlit_lake_2",
+          "m03_002",
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag"
+        ],
+        "standardReference": {
+          "hp": 1270,
+          "str": 184,
+          "mag": 191,
+          "def": 51,
+          "res": 49,
+          "spd": 48,
+          "mp": 16
+        },
+        "roleMultipliers": {
+          "hp": 0.9,
+          "str": 0.9,
+          "mag": 0.95,
+          "def": 0.9,
+          "res": 1,
+          "spd": 1.2,
+          "mp": 1.2
+        }
+      },
+      "weak": [
+        "light",
+        "blunt"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bleed": "×",
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "闇弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "dark",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "月影の呪印",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "curse",
+              "rate": 0.3
+            }
+          ],
+          "when": {
+            "targetLacks": "curse"
+          }
+        }
+      ],
+      "actionNote": "状態異常：月影の呪印を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_moon_wisp_mat",
+        "commonName": "灯魂のかけら",
+        "star": 4,
+        "currentEssence": "soul_2",
+        "proposedEssence": "soul_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "powder",
+              "id": "enchant_powder",
+              "min": 1,
+              "max": 2,
+              "chance": 0.08
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_altar_selene": {
+      "id": "map3_altar_selene",
+      "name": "月潮のセレーネ",
+      "previousName": "月潮のセレーネ",
+      "types": [
+        "spirit"
+      ],
+      "grade": "regionalBoss",
+      "role": "special",
+      "roleName": "特殊",
+      "secondaryRole": null,
+      "level": 18,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "25",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "fixedBoss"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "25"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 5377,
+        "str": 329,
+        "mag": 576,
+        "def": 48,
+        "res": 62,
+        "spd": 60,
+        "mp": 45
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1880,
+          "str": 200,
+          "mag": 288,
+          "def": 44,
+          "res": 64,
+          "spd": 62,
+          "mp": 28
+        },
+        "currentEffectiveApprox": {
+          "hp": 4136,
+          "str": 290,
+          "mag": 576,
+          "def": 44,
+          "res": 64,
+          "spd": 62,
+          "mp": 44.8
+        },
+        "referenceEnemyIds": [
+          "map2_reservoir_varnaga",
+          "exp_moonlit_lake_2",
+          "m03_002",
+          "map2_reservoir_aquaguard",
+          "map3_palace_brass",
+          "map3_palace_vespa",
+          "m03_001",
+          "map2_reservoir_mirage_wraith",
+          "map3_moon_wisp"
+        ],
+        "standardReference": {
+          "hp": 1370,
+          "str": 219.28,
+          "mag": 206,
+          "def": 55,
+          "res": 51,
+          "spd": 62,
+          "mp": 17
+        },
+        "roleMultipliers": {
+          "hp": 1.3,
+          "str": 1.2,
+          "mag": 1.2,
+          "def": 1.1,
+          "res": 1.1,
+          "spd": 0.9,
+          "mp": 1.4
+        }
+      },
+      "weak": [
+        "dark"
+      ],
+      "resist": [
+        "light"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "光弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "light",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "月潮の天雷",
+          "kind": "charge",
+          "type": "magic",
+          "element": "thunder",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "self",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "月潮の天雷・決戦",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ],
+      "actionNote": "特殊：月潮の天雷を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "boss",
+            "guaranteed": {
+              "id": "map3_altar_selene_core",
+              "count": 2
+            },
+            "unique": {
+              "id": "u_map3_selene_drop",
+              "chance": 0.15
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_palace_glacien": {
+      "id": "map3_palace_glacien",
+      "name": "グラシエン",
+      "previousName": "グラシエン",
+      "types": [
+        "spirit"
+      ],
+      "grade": "normal",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 14,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "26",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "26"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1229,
+        "str": 99,
+        "mag": 236,
+        "def": 29,
+        "res": 59,
+        "spd": 47,
+        "mp": 18
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1160,
+          "str": 113,
+          "mag": 171,
+          "def": 37,
+          "res": 51,
+          "spd": 42,
+          "mp": 14
+        },
+        "currentEffectiveApprox": {
+          "hp": 1322.4,
+          "str": 122.04,
+          "mag": 184.68,
+          "def": 37,
+          "res": 51,
+          "spd": 42,
+          "mp": 14
+        },
+        "referenceEnemyIds": [
+          "map3_drowned_neval",
+          "map3_moon_selun",
+          "map3_palace_glacien",
+          "map3_drowned_velis",
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_moon_zephyr",
+          "map3_moon_nimbis"
+        ],
+        "standardReference": {
+          "hp": 1180,
+          "str": 123,
+          "mag": 167,
+          "def": 37,
+          "res": 47,
+          "spd": 47,
+          "mp": 14
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "fire",
+        "blunt"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "氷弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "ice",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "氷華散弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.72,
+          "weight": 38,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：氷華散弾を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_palace_glacien_mat",
+        "commonName": "氷宮の霜晶",
+        "star": 4,
+        "currentEssence": "ice_2",
+        "proposedEssence": "ice_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "material",
+              "id": "map3_palace_glacien_rare",
+              "min": 1,
+              "max": 1,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_palace_silex": {
+      "id": "map3_palace_silex",
+      "name": "シレクス",
+      "previousName": "シレクス",
+      "types": [
+        "aquatic"
+      ],
+      "grade": "normal",
+      "role": "guard",
+      "roleName": "護衛",
+      "secondaryRole": "heavy",
+      "level": 16,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "26",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "26"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2124,
+        "str": 185,
+        "mag": 139,
+        "def": 76,
+        "res": 52,
+        "spd": 37,
+        "mp": 17
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1430,
+          "str": 184,
+          "mag": 128,
+          "def": 55,
+          "res": 41,
+          "spd": 36,
+          "mp": 16
+        },
+        "currentEffectiveApprox": {
+          "hp": 1630.2,
+          "str": 198.72,
+          "mag": 138.24,
+          "def": 55,
+          "res": 41,
+          "spd": 36,
+          "mp": 16
+        },
+        "referenceEnemyIds": [
+          "m03_001",
+          "map3_moon_wisp",
+          "map3_palace_silex",
+          "map3_palace_pyra",
+          "exp_moonlit_lake_2",
+          "m03_002",
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag"
+        ],
+        "standardReference": {
+          "hp": 1270,
+          "str": 184,
+          "mag": 191,
+          "def": 51,
+          "res": 49,
+          "spd": 48,
+          "mp": 16
+        },
+        "roleMultipliers": {
+          "hp": 1.6,
+          "str": 0.85,
+          "mag": 0.65,
+          "def": 1.75,
+          "res": 1.2,
+          "spd": 0.8,
+          "mp": 1.1
+        }
+      },
+      "weak": [
+        "thunder",
+        "blunt"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "礁石の角突き",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "王宮の槍盾",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 38,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "guardBash",
+          "name": "盾返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 22,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "護衛：王宮の槍盾を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_palace_silex_mat",
+        "commonName": "珪岩の鱗",
+        "star": 4,
+        "currentEssence": "earth_2",
+        "proposedEssence": "earth_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "stone",
+              "id": "enhancement_stone_2",
+              "min": 1,
+              "max": 1,
+              "chance": 0.03
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_palace_pyra": {
+      "id": "map3_palace_pyra",
+      "name": "ピュラ",
+      "previousName": "ピュラ",
+      "types": [
+        "spirit"
+      ],
+      "grade": "normal",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 16,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "26",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "26"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1294,
+        "str": 122,
+        "mag": 265,
+        "def": 34,
+        "res": 60,
+        "spd": 49,
+        "mp": 21
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1190,
+          "str": 110,
+          "mag": 184,
+          "def": 36,
+          "res": 49,
+          "spd": 47,
+          "mp": 16
+        },
+        "currentEffectiveApprox": {
+          "hp": 1356.6,
+          "str": 118.8,
+          "mag": 198.72,
+          "def": 36,
+          "res": 49,
+          "spd": 47,
+          "mp": 16
+        },
+        "referenceEnemyIds": [
+          "m03_001",
+          "map3_moon_wisp",
+          "map3_palace_silex",
+          "map3_palace_pyra",
+          "exp_moonlit_lake_2",
+          "m03_002",
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag"
+        ],
+        "standardReference": {
+          "hp": 1270,
+          "str": 184,
+          "mag": 191,
+          "def": 51,
+          "res": 49,
+          "spd": 48,
+          "mp": 16
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "water",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "火弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "fire",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "蒼炎の輪",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "burn",
+              "rate": 0.6
+            }
+          ],
+          "when": {
+            "targetLacks": "burn"
+          }
+        },
+        {
+          "id": "spellFan",
+          "name": "火弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 2,
+          "power": 0.57,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：蒼炎の輪を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_palace_pyra_mat",
+        "commonName": "潮炎の火屑",
+        "star": 4,
+        "currentEssence": "fire_2",
+        "proposedEssence": "fire_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "material",
+              "id": "map3_palace_pyra_rare",
+              "min": 1,
+              "max": 1,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_palace_brass": {
+      "id": "map3_palace_brass",
+      "name": "ブラス",
+      "previousName": "ブラス",
+      "types": [
+        "golem"
+      ],
+      "grade": "normal",
+      "role": "guard",
+      "roleName": "護衛",
+      "secondaryRole": "heavy",
+      "level": 17,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "26",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "26"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2223,
+        "str": 193,
+        "mag": 147,
+        "def": 83,
+        "res": 51,
+        "spd": 39,
+        "mp": 17
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1450,
+          "str": 186,
+          "mag": 147,
+          "def": 61,
+          "res": 37,
+          "spd": 32,
+          "mp": 17
+        },
+        "currentEffectiveApprox": {
+          "hp": 1653,
+          "str": 200.88,
+          "mag": 158.76,
+          "def": 61,
+          "res": 37,
+          "spd": 32,
+          "mp": 17
+        },
+        "referenceEnemyIds": [
+          "exp_moonlit_lake_2",
+          "m03_002",
+          "map3_palace_brass",
+          "map3_palace_vespa",
+          "m03_001",
+          "map2_reservoir_varnaga",
+          "map3_moon_wisp",
+          "map3_palace_silex",
+          "map3_palace_pyra"
+        ],
+        "standardReference": {
+          "hp": 1350,
+          "str": 197,
+          "mag": 191,
+          "def": 55,
+          "res": 49,
+          "spd": 54.82,
+          "mp": 16
+        },
+        "roleMultipliers": {
+          "hp": 1.6,
+          "str": 0.85,
+          "mag": 0.65,
+          "def": 1.75,
+          "res": 1.2,
+          "spd": 0.8,
+          "mp": 1.1
+        }
+      },
+      "weak": [
+        "blunt",
+        "thunder"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "床の槌",
+        "kind": "attack",
+        "type": "physical",
+        "element": "blunt",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "青銅の守護",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 38,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "guardBash",
+          "name": "盾返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 22,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "護衛：青銅の守護を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_palace_brass_mat",
+        "commonName": "真鍮の古片",
+        "star": 4,
+        "currentEssence": "machine_2",
+        "proposedEssence": "machine_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "material",
+              "id": "map3_palace_brass_rare",
+              "min": 1,
+              "max": 1,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_palace_vespa": {
+      "id": "map3_palace_vespa",
+      "name": "ヴェスパ",
+      "previousName": "ヴェスパ",
+      "types": [
+        "beast",
+        "aquatic"
+      ],
+      "grade": "normal",
+      "role": "sniper",
+      "roleName": "狙撃",
+      "secondaryRole": "assault",
+      "level": 17,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "26",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "26"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1380,
+        "str": 269,
+        "mag": 155,
+        "def": 42,
+        "res": 43,
+        "spd": 66,
+        "mp": 17
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1370,
+          "str": 197,
+          "mag": 151,
+          "def": 43,
+          "res": 44,
+          "spd": 62,
+          "mp": 17
+        },
+        "currentEffectiveApprox": {
+          "hp": 1561.8,
+          "str": 212.76,
+          "mag": 163.08,
+          "def": 43,
+          "res": 44,
+          "spd": 62,
+          "mp": 17
+        },
+        "referenceEnemyIds": [
+          "exp_moonlit_lake_2",
+          "m03_002",
+          "map3_palace_brass",
+          "map3_palace_vespa",
+          "m03_001",
+          "map2_reservoir_varnaga",
+          "map3_moon_wisp",
+          "map3_palace_silex",
+          "map3_palace_pyra"
+        ],
+        "standardReference": {
+          "hp": 1350,
+          "str": 197,
+          "mag": 191,
+          "def": 55,
+          "res": 49,
+          "spd": 54.82,
+          "mp": 16
+        },
+        "roleMultipliers": {
+          "hp": 0.75,
+          "str": 1.4,
+          "mag": 0.7,
+          "def": 0.75,
+          "res": 0.85,
+          "spd": 1.25,
+          "mp": 1.1
+        }
+      },
+      "weak": [
+        "thunder",
+        "slash"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "潮牙",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "護王の突進",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.4,
+          "weight": 40,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 65
+          }
+        },
+        {
+          "id": "suppress",
+          "name": "牽制射",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.56,
+          "weight": 18,
+          "mp": 2,
+          "cooldown": 2
+        }
+      ],
+      "actionNote": "狙撃：護王の突進を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_palace_vespa_mat",
+        "commonName": "潮獣の硬革",
+        "star": 4,
+        "currentEssence": "beast_dragon_2",
+        "proposedEssence": "beast_dragon_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_palace_triton": {
+      "id": "map3_palace_triton",
+      "name": "潮門のトリトン",
+      "previousName": "潮門のトリトン",
+      "types": [
+        "aquatic",
+        "spirit"
+      ],
+      "grade": "midboss",
+      "role": "heavy",
+      "roleName": "重戦士",
+      "secondaryRole": null,
+      "level": 18,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "26",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "fixedBoss"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "26"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 3959,
+        "str": 377,
+        "mag": 291,
+        "def": 63,
+        "res": 45,
+        "spd": 48,
+        "mp": 25
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1805,
+          "str": 269,
+          "mag": 208,
+          "def": 58,
+          "res": 46,
+          "spd": 50,
+          "mp": 25
+        },
+        "currentEffectiveApprox": {
+          "hp": 3068.5,
+          "str": 376.6,
+          "mag": 291.2,
+          "def": 58,
+          "res": 46,
+          "spd": 50,
+          "mp": 25
+        },
+        "referenceEnemyIds": [
+          "map2_reservoir_varnaga",
+          "exp_moonlit_lake_2",
+          "m03_002",
+          "map2_reservoir_aquaguard",
+          "map3_palace_brass",
+          "map3_palace_vespa",
+          "m03_001",
+          "map2_reservoir_mirage_wraith",
+          "map3_moon_wisp"
+        ],
+        "standardReference": {
+          "hp": 1370,
+          "str": 219.28,
+          "mag": 206,
+          "def": 55,
+          "res": 51,
+          "spd": 62,
+          "mp": 17
+        },
+        "roleMultipliers": {
+          "hp": 1.7,
+          "str": 1.35,
+          "mag": 0.6,
+          "def": 1.45,
+          "res": 0.8,
+          "spd": 0.65,
+          "mp": 0.8
+        }
+      },
+      "weak": [
+        "ice",
+        "thunder"
+      ],
+      "resist": [
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "潮門の槍突き",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1.04,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "潮門三叉槍",
+          "kind": "charge",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.82,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        }
+      ],
+      "actionNote": "重戦士：潮門三叉槍を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "midboss"
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_palace_neptos": {
+      "id": "map3_palace_neptos",
+      "name": "海王ネプトス",
+      "previousName": "海王ネプトス",
+      "types": [
+        "aquatic",
+        "spirit"
+      ],
+      "grade": "regionalBoss",
+      "role": "special",
+      "roleName": "特殊",
+      "secondaryRole": null,
+      "level": 20,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "26",
+          "map": 3,
+          "rank": 4,
+          "kinds": [
+            "fixedBoss"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "26"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 6877,
+        "str": 432,
+        "mag": 713,
+        "def": 59,
+        "res": 58,
+        "spd": 59,
+        "mp": 57
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2300,
+          "str": 298,
+          "mag": 324,
+          "def": 59,
+          "res": 59,
+          "spd": 59,
+          "mp": 30
+        },
+        "currentEffectiveApprox": {
+          "hp": 5290,
+          "str": 432.1,
+          "mag": 712.8,
+          "def": 59,
+          "res": 59,
+          "spd": 59,
+          "mp": 57
+        },
+        "referenceEnemyIds": [
+          "map2_reservoir_mirage_wraith",
+          "map4_ash_drake",
+          "map2_reservoir_aquaguard",
+          "map4_obsid_sord",
+          "map1_nycter",
+          "map2_reservoir_varnaga",
+          "map4_ash_hound",
+          "map1_vesti",
+          "exp_moonlit_lake_2"
+        ],
+        "standardReference": {
+          "hp": 1380,
+          "str": 226.8,
+          "mag": 206,
+          "def": 55,
+          "res": 51,
+          "spd": 64,
+          "mp": 18
+        },
+        "roleMultipliers": {
+          "hp": 1.3,
+          "str": 1.2,
+          "mag": 1.2,
+          "def": 1.1,
+          "res": 1.1,
+          "spd": 0.9,
+          "mp": 1.4
+        }
+      },
+      "weak": [
+        "pierce",
+        "thunder"
+      ],
+      "resist": [
+        "water",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "海王の三叉槍",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "海王の大津波",
+          "kind": "charge",
+          "type": "magic",
+          "element": "water",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "海王の大津波・決戦",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ],
+      "actionNote": "特殊：海王の大津波を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "boss",
+            "guaranteed": {
+              "id": "map3_palace_neptos_core",
+              "count": 2
+            },
+            "unique": {
+              "id": "u_map3_neptos_drop",
+              "chance": 0.15
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_trench_meruk": {
+      "id": "map3_trench_meruk",
+      "name": "メルク",
+      "previousName": "メルク",
+      "types": [
+        "aberration"
+      ],
+      "grade": "normal",
+      "role": "control",
+      "roleName": "妨害",
+      "secondaryRole": null,
+      "level": 22,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "27",
+          "map": 3,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "27"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1698,
+        "str": 225,
+        "mag": 288,
+        "def": 47,
+        "res": 62,
+        "spd": 76,
+        "mp": 23
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1740,
+          "str": 232,
+          "mag": 246,
+          "def": 54,
+          "res": 67,
+          "spd": 57,
+          "mp": 19
+        },
+        "currentEffectiveApprox": {
+          "hp": 1983.6,
+          "str": 250.56,
+          "mag": 265.68,
+          "def": 54,
+          "res": 67,
+          "spd": 57,
+          "mp": 19
+        },
+        "referenceEnemyIds": [
+          "map3_trench_meruk",
+          "map4_flame_flit",
+          "map4_cloud_nival",
+          "map1_vesti",
+          "iron_worm",
+          "map1_castle_weaver",
+          "map4_melt_kryot",
+          "map4_ash_hound",
+          "map1_nycter"
+        ],
+        "standardReference": {
+          "hp": 1510,
+          "str": 232,
+          "mag": 246,
+          "def": 54,
+          "res": 53,
+          "spd": 64.96,
+          "mp": 19
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.8,
+          "mag": 1.1,
+          "def": 0.8,
+          "res": 1.1,
+          "spd": 1.35,
+          "mp": 1.3
+        }
+      },
+      "weak": [
+        "light",
+        "slash"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "闇弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "dark",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "深淵の囁き",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "silence",
+              "rate": 0.4
+            }
+          ],
+          "when": {
+            "targetLacks": "silence"
+          }
+        },
+        {
+          "id": "disrupt",
+          "name": "深淵の囁き・拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 0.42,
+          "weight": 18,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "silence",
+              "rate": 0.2
+            }
+          ]
+        }
+      ],
+      "actionNote": "妨害：深淵の囁きを主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_trench_meruk_mat",
+        "commonName": "冥潮の殻",
+        "star": 4,
+        "currentEssence": "humanoid_demon_2",
+        "proposedEssence": "humanoid_demon_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_trench_moray": {
+      "id": "map3_trench_moray",
+      "name": "モレイ",
+      "previousName": "モレイ",
+      "types": [
+        "aquatic",
+        "aberration"
+      ],
+      "grade": "normal",
+      "role": "combo",
+      "roleName": "連携",
+      "secondaryRole": "ailment",
+      "level": 25,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "27",
+          "map": 3,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "27"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2123,
+        "str": 318,
+        "mag": 275,
+        "def": 60,
+        "res": 54,
+        "spd": 77,
+        "mp": 24
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1890,
+          "str": 287,
+          "mag": 227,
+          "def": 65,
+          "res": 56,
+          "spd": 70,
+          "mp": 21
+        },
+        "currentEffectiveApprox": {
+          "hp": 2154.6,
+          "str": 309.96,
+          "mag": 245.16,
+          "def": 65,
+          "res": 56,
+          "spd": 70,
+          "mp": 21
+        },
+        "referenceEnemyIds": [
+          "map3_trench_moray",
+          "map4_cloud_safir",
+          "map4_ridge_volten",
+          "map5_trans_orx",
+          "map1_castle_wraith",
+          "cursed_idol",
+          "m04_007",
+          "map3_trench_nevra",
+          "map4_flame_kardra"
+        ],
+        "standardReference": {
+          "hp": 1800,
+          "str": 252,
+          "mag": 265,
+          "def": 63,
+          "res": 59,
+          "spd": 70,
+          "mp": 21
+        },
+        "roleMultipliers": {
+          "hp": 0.95,
+          "str": 1.15,
+          "mag": 1,
+          "def": 0.9,
+          "res": 0.9,
+          "spd": 1.15,
+          "mp": 1.2
+        }
+      },
+      "weak": [
+        "thunder",
+        "slash"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "深溝の牙",
+        "kind": "attack",
+        "type": "physical",
+        "element": "pierce",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "setup",
+          "name": "深海の追牙・前兆",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.78,
+          "weight": 28,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "poison",
+              "rate": 0.68
+            }
+          ],
+          "when": {
+            "targetLacks": "poison"
+          }
+        },
+        {
+          "id": "signature",
+          "name": "深海の追牙",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 42,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHas": "poison",
+            "afterPlayerActionSinceStatus": "poison"
+          },
+          "conditionalPower": {
+            "status": "poison",
+            "multiplier": 1.55
+          },
+          "designNote": "付与後にプレイヤーが1手使えること。実被弾者で倍率を判定。"
+        },
+        {
+          "id": "groupSetup",
+          "name": "牽制の突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.54,
+          "weight": 18,
+          "mp": 2,
+          "cooldown": 2
+        }
+      ],
+      "actionNote": "連携：深海の追牙を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_trench_moray_mat",
+        "commonName": "海溝の白鱗",
+        "star": 4,
+        "currentEssence": "life_2",
+        "proposedEssence": "life_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "common",
+              "min": 3,
+              "max": 5,
+              "chance": 0.1
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_trench_nevra": {
+      "id": "map3_trench_nevra",
+      "name": "ネブラ",
+      "previousName": "ネブラ",
+      "types": [
+        "aberration"
+      ],
+      "grade": "normal",
+      "role": "ailment",
+      "roleName": "状態異常",
+      "secondaryRole": null,
+      "level": 26,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "27",
+          "map": 3,
+          "rank": 5,
+          "kinds": [
+            "pool",
+            "formation"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "27"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2005,
+        "str": 255,
+        "mag": 294,
+        "def": 55,
+        "res": 68,
+        "spd": 71,
+        "mp": 24
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 1790,
+          "str": 228,
+          "mag": 294,
+          "def": 59,
+          "res": 78,
+          "spd": 63,
+          "mp": 22
+        },
+        "currentEffectiveApprox": {
+          "hp": 2040.6,
+          "str": 246.24,
+          "mag": 317.52,
+          "def": 59,
+          "res": 78,
+          "spd": 63,
+          "mp": 22
+        },
+        "referenceEnemyIds": [
+          "map3_trench_nevra",
+          "map4_melt_shara",
+          "map4_spring_lumi",
+          "map5_foundry_vulk",
+          "map1_castle_knight",
+          "map3_trench_moray",
+          "map4_flame_ignel",
+          "map4_cloud_safir",
+          "map4_cloud_zeon"
+        ],
+        "standardReference": {
+          "hp": 1790,
+          "str": 259,
+          "mag": 261,
+          "def": 59,
+          "res": 62,
+          "spd": 63,
+          "mp": 21
+        },
+        "roleMultipliers": {
+          "hp": 0.9,
+          "str": 0.9,
+          "mag": 0.95,
+          "def": 0.9,
+          "res": 1,
+          "spd": 1.2,
+          "mp": 1.2
+        }
+      },
+      "weak": [
+        "light",
+        "slash"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "魔弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "none",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "深淵の瘴触手",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "poison",
+              "rate": 0.68
+            }
+          ],
+          "when": {
+            "targetLacks": "poison"
+          }
+        },
+        {
+          "id": "residue",
+          "name": "深淵の瘴触手・残滓",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.65,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "poison",
+              "rate": 0.4
+            },
+            {
+              "id": "blind",
+              "rate": 0.22
+            }
+          ]
+        }
+      ],
+      "actionNote": "状態異常：深淵の瘴触手を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "map3_trench_nevra_mat",
+        "commonName": "深影の裂片",
+        "star": 4,
+        "currentEssence": "dark_2",
+        "proposedEssence": "dark_2",
+        "rareId": null,
+        "bountyUniqueMaterial": null,
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "normal",
+            "rare": {
+              "type": "none"
+            }
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "map3_bounty_morla": {
+      "id": "map3_bounty_morla",
+      "name": "深淵のモルラ",
+      "previousName": "深淵のモルラ",
+      "types": [
+        "aberration"
+      ],
+      "grade": "bounty",
+      "role": "special",
+      "roleName": "特殊",
+      "secondaryRole": null,
+      "level": 29,
+      "homeMap": 3,
+      "currentLocations": [
+        {
+          "key": "27",
+          "map": 3,
+          "rank": 5,
+          "kinds": [
+            "bounty"
+          ]
+        }
+      ],
+      "candidateLocations": [
+        "27"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 4243,
+        "str": 303,
+        "mag": 337,
+        "def": 68,
+        "res": 74,
+        "spd": 60,
+        "mp": 42
+      },
+      "statsBasis": {
+        "currentFixed": {
+          "hp": 2620,
+          "str": 279,
+          "mag": 350,
+          "def": 65,
+          "res": 82,
+          "spd": 69,
+          "mp": 29
+        },
+        "currentEffectiveApprox": {
+          "hp": 2620,
+          "str": 279,
+          "mag": 350,
+          "def": 65,
+          "res": 82,
+          "spd": 69,
+          "mp": 29
+        },
+        "referenceEnemyIds": [
+          "map3_trench_reference_mola",
+          "map5_auto_plating",
+          "map4_melt_volk",
+          "map4_ridge_ravok",
+          "map4_ridge_throm",
+          "map5_trans_voltis",
+          "map5_foundry_riol",
+          "map5_seal_velgra",
+          "map5_seal_shivra"
+        ],
+        "standardReference": {
+          "hp": 2040,
+          "str": 277,
+          "mag": 268,
+          "def": 65,
+          "res": 58,
+          "spd": 55,
+          "mp": 23
+        },
+        "roleMultipliers": {
+          "hp": 1.3,
+          "str": 1.2,
+          "mag": 1.2,
+          "def": 1.1,
+          "res": 1.1,
+          "spd": 0.9,
+          "mp": 1.4
+        }
+      },
+      "weak": [
+        "light",
+        "slash"
+      ],
+      "resist": [
+        "dark",
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "魔弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "none",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "暗海の圧潰",
+          "kind": "charge",
+          "type": "magic",
+          "element": "dark",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い魔弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "特殊：暗海の圧潰を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": null,
+        "commonName": null,
+        "star": null,
+        "currentEssence": null,
+        "proposedEssence": null,
+        "rareId": null,
+        "bountyUniqueMaterial": "map3_trench_meruk_mat",
+        "existingRewardProfiles": {
+          "map3": {
+            "role": "bounty",
+            "referenceId": "map3_trench_reference_mola",
+            "experienceMultiplier": 3,
+            "apMultiplier": 3,
+            "gold": 18000,
+            "fame": 500,
+            "common": {
+              "id": "map3_trench_meruk_mat",
+              "min": 5,
+              "max": 10
+            },
+            "extras": [
+              {
+                "id": "enchant_powder",
+                "min": 2,
+                "max": 2,
+                "chance": 0.3
+              },
+              {
+                "id": "enhancement_stone_3",
+                "min": 1,
+                "max": 1,
+                "chance": 0.2
+              }
+            ]
+          }
+        }
+      },
+      "art": {
+        "action": "reuse-review",
+        "note": "既存画像を原則維持、STEP6で技との整合を確認。"
+      },
+      "change": "redesign"
+    },
+    "eq3_drowned_marshal": {
+      "id": "eq3_drowned_marshal",
+      "name": "沈衛のラグナ",
+      "previousName": null,
+      "types": [
+        "undead"
+      ],
+      "grade": "normal",
+      "role": "guard",
+      "roleName": "護衛",
+      "secondaryRole": "heavy",
+      "level": 14,
+      "homeMap": 3,
+      "currentLocations": [],
+      "candidateLocations": [
+        "24"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 2133,
+        "str": 112,
+        "mag": 116,
+        "def": 65,
+        "res": 56,
+        "spd": 38,
+        "mp": 15
+      },
+      "statsBasis": {
+        "currentFixed": null,
+        "currentEffectiveApprox": null,
+        "referenceEnemyIds": [
+          "map3_drowned_neval",
+          "map3_moon_selun",
+          "map3_palace_glacien",
+          "map3_drowned_velis",
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_moon_zephyr",
+          "map3_moon_nimbis"
+        ],
+        "standardReference": {
+          "hp": 1180,
+          "str": 123,
+          "mag": 167,
+          "def": 37,
+          "res": 47,
+          "spd": 47,
+          "mp": 14
+        },
+        "roleMultipliers": {
+          "hp": 1.6,
+          "str": 0.85,
+          "mag": 0.65,
+          "def": 1.75,
+          "res": 1.2,
+          "spd": 0.8,
+          "mp": 1.1
+        }
+      },
+      "weak": [
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "poison": "△"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "斬撃",
+        "kind": "attack",
+        "type": "physical",
+        "element": "slash",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "水葬の盾",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 38,
+          "mp": 1,
+          "cooldown": 1,
+          "selector": "lowestHpRatio"
+        },
+        {
+          "id": "guardBash",
+          "name": "盾返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.62,
+          "weight": 22,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "護衛：水葬の盾を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "eq3_drowned_marshal_mat",
+        "commonName": "沈衛の骨片",
+        "star": 4,
+        "currentEssence": null,
+        "proposedEssence": "soul_2",
+        "rareId": null,
+        "existingRewardProfiles": {},
+        "dropRule": "STEP4で通常素材ルールに接続。STEP5で期待値検証。"
+      },
+      "art": {
+        "action": "new",
+        "note": "朽ちた海兵の骸骨と盾。既存の16bit風ドット絵と同じスケール、背景透過。"
+      },
+      "change": "new-candidate"
+    },
+    "eq3_tide_ghost": {
+      "id": "eq3_tide_ghost",
+      "name": "ナミレイ",
+      "previousName": null,
+      "types": [
+        "ghost"
+      ],
+      "grade": "normal",
+      "role": "mage",
+      "roleName": "魔法",
+      "secondaryRole": null,
+      "level": 11,
+      "homeMap": 3,
+      "currentLocations": [],
+      "candidateLocations": [
+        "22"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 909,
+        "str": 96,
+        "mag": 254,
+        "def": 27,
+        "res": 59,
+        "spd": 48,
+        "mp": 20
+      },
+      "statsBasis": {
+        "currentFixed": null,
+        "currentEffectiveApprox": null,
+        "referenceEnemyIds": [
+          "owl_sage",
+          "rock_troll",
+          "map3_coral_cerula",
+          "wind_spirit",
+          "kamaitachi",
+          "thunderbird",
+          "map3_shore_kail",
+          "map3_glint_lira",
+          "map3_rime_syl"
+        ],
+        "standardReference": {
+          "hp": 1005,
+          "str": 149,
+          "mag": 164,
+          "def": 41.2,
+          "res": 44,
+          "spd": 46,
+          "mp": 13
+        },
+        "roleMultipliers": {
+          "hp": 0.8,
+          "str": 0.6,
+          "mag": 1.45,
+          "def": 0.65,
+          "res": 1.35,
+          "spd": 1.05,
+          "mp": 1.5
+        }
+      },
+      "weak": [
+        "light"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {
+        "bleed": "×",
+        "silence": "◎"
+      },
+      "basic": {
+        "id": "basic",
+        "name": "氷弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "ice",
+        "targets": 1,
+        "power": 1,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "波間の霜",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.32
+            }
+          ],
+          "when": {
+            "targetLacks": "freeze"
+          }
+        },
+        {
+          "id": "spellFan",
+          "name": "氷弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.57,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actionNote": "魔法：波間の霜を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "eq3_tide_ghost_mat",
+        "commonName": "潮霜",
+        "star": 3,
+        "currentEssence": null,
+        "proposedEssence": "ice_1",
+        "rareId": null,
+        "existingRewardProfiles": {},
+        "dropRule": "STEP4で通常素材ルールに接続。STEP5で期待値検証。"
+      },
+      "art": {
+        "action": "new",
+        "note": "青白い海辺の幽霊。既存の16bit風ドット絵と同じスケール、背景透過。"
+      },
+      "change": "new-candidate"
+    },
+    "eq3_moon_guard": {
+      "id": "eq3_moon_guard",
+      "name": "セラフィ",
+      "previousName": null,
+      "types": [
+        "divine_beast"
+      ],
+      "grade": "normal",
+      "role": "support",
+      "roleName": "支援",
+      "secondaryRole": null,
+      "level": 15,
+      "homeMap": 3,
+      "currentLocations": [],
+      "candidateLocations": [
+        "25"
+      ],
+      "season": "all",
+      "stats": {
+        "hp": 1251,
+        "str": 124,
+        "mag": 183,
+        "def": 37,
+        "res": 52,
+        "spd": 62,
+        "mp": 23
+      },
+      "statsBasis": {
+        "currentFixed": null,
+        "currentEffectiveApprox": null,
+        "referenceEnemyIds": [
+          "m03_006",
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_moon_nimbis",
+          "m03_001",
+          "map3_drowned_neval",
+          "map3_moon_selun",
+          "map3_moon_wisp",
+          "map3_palace_glacien"
+        ],
+        "standardReference": {
+          "hp": 1230,
+          "str": 155,
+          "mag": 171,
+          "def": 44,
+          "res": 47,
+          "spd": 48,
+          "mp": 15
+        },
+        "roleMultipliers": {
+          "hp": 0.9,
+          "str": 0.75,
+          "mag": 1,
+          "def": 0.85,
+          "res": 1.1,
+          "spd": 1.3,
+          "mp": 1.5
+        }
+      },
+      "weak": [],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "statusAffinity": {},
+      "basic": {
+        "id": "basic",
+        "name": "光弾",
+        "kind": "attack",
+        "type": "magic",
+        "element": "light",
+        "targets": 1,
+        "power": 0.82,
+        "weight": 60,
+        "mp": 0,
+        "cooldown": 0
+      },
+      "skills": [
+        {
+          "id": "signature",
+          "name": "月獣の加護",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "targetNotBuffed": "mag"
+          }
+        }
+      ],
+      "actionNote": "支援：月獣の加護を主軸に戦う。",
+      "sourceActionDesign": "individual-proposal",
+      "material": {
+        "commonId": "eq3_moon_guard_mat",
+        "commonName": "月獣の角片",
+        "star": 4,
+        "currentEssence": null,
+        "proposedEssence": "light_2",
+        "rareId": null,
+        "existingRewardProfiles": {},
+        "dropRule": "STEP4で通常素材ルールに接続。STEP5で期待値検証。"
+      },
+      "art": {
+        "action": "new",
+        "note": "三日月の角を持つ神獣。既存の16bit風ドット絵と同じスケール、背景透過。"
+      },
+      "change": "new-candidate"
+    }
+  }
+}

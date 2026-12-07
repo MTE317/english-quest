@@ -1,0 +1,671 @@
+{
+  "beast_dragon_1": {
+    "materialIds": [
+      "canyon_wolf_mat",
+      "cave_rat_mat",
+      "nut_squirrel_mat",
+      "wolf_pup_mat"
+    ],
+    "count": 4,
+    "yearRound": 4,
+    "candidateNodes": [
+      "01",
+      "02",
+      "03",
+      "04",
+      "06",
+      "08",
+      "11",
+      "12",
+      "13",
+      "14"
+    ]
+  },
+  "beast_dragon_2": {
+    "materialIds": [
+      "iron_worm_mat",
+      "map3_palace_vespa_mat",
+      "map4_ash_drake_mat",
+      "map4_ash_hound_mat",
+      "map4_den_rhodra_mat",
+      "map4_den_rugath_mat",
+      "map4_flame_kardra_mat",
+      "map4_ridge_ravok_mat",
+      "map4_sky_draen_mat"
+    ],
+    "count": 9,
+    "yearRound": 9,
+    "candidateNodes": [
+      "15",
+      "26",
+      "28",
+      "29",
+      "30",
+      "33",
+      "35",
+      "36"
+    ]
+  },
+  "beast_dragon_3": {
+    "materialIds": [
+      "eq3_sealed_dragon_mat"
+    ],
+    "count": 1,
+    "yearRound": 1,
+    "candidateNodes": [
+      "45"
+    ]
+  },
+  "dark_1": {
+    "materialIds": [
+      "eq3_shadow_scout_mat",
+      "map1_rascal_mat",
+      "wandering_armor_mat"
+    ],
+    "count": 3,
+    "yearRound": 2,
+    "candidateNodes": [
+      "04",
+      "05",
+      "08"
+    ]
+  },
+  "dark_2": {
+    "materialIds": [
+      "m04_004_mat",
+      "m04_007_mat",
+      "map3_drowned_velis_mat",
+      "map3_trench_nevra_mat",
+      "map4_den_ohrun_mat",
+      "map5_core_vohld_mat",
+      "map5_lab_noedra_mat",
+      "map5_seal_shivra_mat"
+    ],
+    "count": 8,
+    "yearRound": 8,
+    "candidateNodes": [
+      "15",
+      "24",
+      "27",
+      "36",
+      "40",
+      "43",
+      "44"
+    ]
+  },
+  "dark_3": {
+    "materialIds": [
+      "map5_null_rheza_mat"
+    ],
+    "count": 1,
+    "yearRound": 1,
+    "candidateNodes": [
+      "45"
+    ]
+  },
+  "earth_1": {
+    "materialIds": [
+      "m01_001_mat",
+      "m03_002_mat",
+      "mud_slime_mat",
+      "mushroom_soldier_mat"
+    ],
+    "count": 4,
+    "yearRound": 3,
+    "candidateNodes": [
+      "02",
+      "03",
+      "06",
+      "10",
+      "16",
+      "18"
+    ]
+  },
+  "earth_2": {
+    "materialIds": [
+      "map3_palace_silex_mat",
+      "map4_melt_volk_mat",
+      "map4_obsid_quarn_mat"
+    ],
+    "count": 3,
+    "yearRound": 3,
+    "candidateNodes": [
+      "26",
+      "29",
+      "32",
+      "37",
+      "41"
+    ]
+  },
+  "fire_1": {
+    "materialIds": [
+      "eq3_ember_imp_mat",
+      "eq3_lamp_bug_mat",
+      "fire_lizard_mat",
+      "m03_001_mat",
+      "map1_malgin_mat"
+    ],
+    "count": 5,
+    "yearRound": 4,
+    "candidateNodes": [
+      "02",
+      "05",
+      "08",
+      "18"
+    ]
+  },
+  "fire_2": {
+    "materialIds": [
+      "eq3_flame_demon_mat",
+      "map3_palace_pyra_mat",
+      "map4_ash_ignis_mat",
+      "map4_flame_flit_mat",
+      "map4_flame_ignel_mat",
+      "map4_melt_shara_mat",
+      "map5_foundry_vulk_mat"
+    ],
+    "count": 7,
+    "yearRound": 7,
+    "candidateNodes": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "38"
+    ]
+  },
+  "humanoid_demon_1": {
+    "materialIds": [
+      "fort_bandit_mat",
+      "goblin_mat",
+      "living_tome_mat",
+      "m01_002_mat",
+      "rogue_mage_mat"
+    ],
+    "count": 5,
+    "yearRound": 5,
+    "candidateNodes": [
+      "04",
+      "07",
+      "08",
+      "09",
+      "17"
+    ]
+  },
+  "humanoid_demon_2": {
+    "materialIds": [
+      "eq3_auto_ranger_mat",
+      "map3_drowned_serag_mat",
+      "map3_trench_meruk_mat",
+      "map4_ash_mont_mat",
+      "map5_alloy_bruk_mat",
+      "map5_lab_zemorg_mat",
+      "map5_seal_malvora_mat",
+      "map5_seal_velgra_mat"
+    ],
+    "count": 8,
+    "yearRound": 8,
+    "candidateNodes": [
+      "24",
+      "27",
+      "28",
+      "39",
+      "40",
+      "41",
+      "43"
+    ]
+  },
+  "humanoid_demon_3": {
+    "materialIds": [
+      "map4_future_berio_mat",
+      "map5_null_eyris_mat"
+    ],
+    "count": 2,
+    "yearRound": 2,
+    "candidateNodes": [
+      "45"
+    ]
+  },
+  "ice_1": {
+    "materialIds": [
+      "eq3_tide_ghost_mat",
+      "ice_ghost_mat",
+      "map1_lepus_mat",
+      "map3_rime_syl_mat",
+      "snow_hare_mat"
+    ],
+    "count": 5,
+    "yearRound": 3,
+    "candidateNodes": [
+      "01",
+      "05",
+      "06",
+      "13",
+      "22"
+    ]
+  },
+  "ice_2": {
+    "materialIds": [
+      "eq3_frost_bird_mat",
+      "eq3_frost_dragon_mat",
+      "map3_palace_glacien_mat",
+      "map5_alloy_jargo_mat"
+    ],
+    "count": 4,
+    "yearRound": 4,
+    "candidateNodes": [
+      "26",
+      "31",
+      "36",
+      "41",
+      "44"
+    ]
+  },
+  "life_1": {
+    "materialIds": [
+      "eq3_bloom_mat",
+      "map3_coral_momu_mat",
+      "map3_pearl_lamella_mat",
+      "map3_shore_kail_mat",
+      "marsh_frog_mat",
+      "poison_cap_mat",
+      "slime_mat"
+    ],
+    "count": 7,
+    "yearRound": 7,
+    "candidateNodes": [
+      "01",
+      "02",
+      "03",
+      "06",
+      "10",
+      "13",
+      "14",
+      "19",
+      "20",
+      "22",
+      "23"
+    ]
+  },
+  "life_2": {
+    "materialIds": [
+      "eq3_lab_vine_mat",
+      "map2_reservoir_varnaga_mat",
+      "map3_trench_moray_mat",
+      "map4_spring_lumi_mat",
+      "map5_foundry_riol_mat"
+    ],
+    "count": 5,
+    "yearRound": 5,
+    "candidateNodes": [
+      "18",
+      "26",
+      "27",
+      "34",
+      "38",
+      "43"
+    ]
+  },
+  "life_3": {
+    "materialIds": [
+      "eq3_sealed_tree_mat"
+    ],
+    "count": 1,
+    "yearRound": 1,
+    "candidateNodes": [
+      "45"
+    ]
+  },
+  "light_1": {
+    "materialIds": [
+      "eq3_sun_bloom_mat",
+      "glowmoss_sprite_mat",
+      "map1_phalena_mat"
+    ],
+    "count": 3,
+    "yearRound": 2,
+    "candidateNodes": [
+      "03",
+      "06"
+    ]
+  },
+  "light_2": {
+    "materialIds": [
+      "eq3_moon_guard_mat",
+      "eq3_seal_ghost_mat",
+      "map3_moon_aurea_mat",
+      "map4_cloud_zeon_mat",
+      "map4_obsid_sord_mat",
+      "map4_sky_solfer_mat"
+    ],
+    "count": 6,
+    "yearRound": 6,
+    "candidateNodes": [
+      "25",
+      "29",
+      "31",
+      "35",
+      "40"
+    ]
+  },
+  "light_3": {
+    "materialIds": [
+      "map5_null_zenrak_mat"
+    ],
+    "count": 1,
+    "yearRound": 1,
+    "candidateNodes": [
+      "45"
+    ]
+  },
+  "machine_1": {
+    "materialIds": [
+      "eq3_stone_young_mat",
+      "paper_golem_mat",
+      "rock_troll_mat",
+      "stone_statue_mat"
+    ],
+    "count": 4,
+    "yearRound": 4,
+    "candidateNodes": [
+      "07",
+      "09",
+      "10",
+      "12",
+      "17"
+    ]
+  },
+  "machine_2": {
+    "materialIds": [
+      "cursed_idol_mat",
+      "map2_reservoir_aquaguard_mat",
+      "map3_palace_brass_mat",
+      "map4_ridge_olarn_mat",
+      "map5_auto_plating_mat",
+      "map5_auto_veklon_mat",
+      "map5_foundry_castor_mat",
+      "map5_tower_taldor_mat",
+      "map5_trans_orx_mat"
+    ],
+    "count": 9,
+    "yearRound": 9,
+    "candidateNodes": [
+      "15",
+      "18",
+      "26",
+      "29",
+      "33",
+      "37",
+      "38",
+      "39",
+      "42"
+    ]
+  },
+  "machine_3": {
+    "materialIds": [
+      "eq3_sealed_golem_mat"
+    ],
+    "count": 1,
+    "yearRound": 1,
+    "candidateNodes": [
+      "45"
+    ]
+  },
+  "soul_1": {
+    "materialIds": [
+      "bog_zombie_mat",
+      "eq3_road_wisp_mat",
+      "skeleton_mat"
+    ],
+    "count": 3,
+    "yearRound": 3,
+    "candidateNodes": [
+      "05",
+      "07",
+      "08"
+    ]
+  },
+  "soul_2": {
+    "materialIds": [
+      "eq3_drowned_marshal_mat",
+      "map2_reservoir_mirage_wraith_mat",
+      "map3_drowned_ossia_mat",
+      "map3_moon_wisp_mat",
+      "map4_cloud_lumiel_mat",
+      "map4_sky_aurion_mat",
+      "map5_lab_frith_mat"
+    ],
+    "count": 7,
+    "yearRound": 7,
+    "candidateNodes": [
+      "18",
+      "24",
+      "25",
+      "31",
+      "34",
+      "35",
+      "43"
+    ]
+  },
+  "soul_3": {
+    "materialIds": [
+      "map5_null_lyssa_mat"
+    ],
+    "count": 1,
+    "yearRound": 1,
+    "candidateNodes": [
+      "45"
+    ]
+  },
+  "spirit_1": {
+    "materialIds": [
+      "eq3_crystal_fae_mat",
+      "eq3_lantern_fairy_mat",
+      "prank_pixie_mat",
+      "wind_spirit_mat"
+    ],
+    "count": 4,
+    "yearRound": 4,
+    "candidateNodes": [
+      "03",
+      "06",
+      "11",
+      "12",
+      "17",
+      "21",
+      "22"
+    ]
+  },
+  "spirit_2": {
+    "materialIds": [
+      "eq3_core_spirit_mat",
+      "eq3_star_fairy_mat",
+      "map3_moon_selun_mat",
+      "map3_trench_reference_mola_mat",
+      "map5_core_zenith_mat"
+    ],
+    "count": 5,
+    "yearRound": 5,
+    "candidateNodes": [
+      "25",
+      "34",
+      "35",
+      "44"
+    ]
+  },
+  "spirit_3": {
+    "materialIds": [
+      "eq3_sealed_spirit_mat"
+    ],
+    "count": 1,
+    "yearRound": 1,
+    "candidateNodes": [
+      "45"
+    ]
+  },
+  "thunder_1": {
+    "materialIds": [
+      "eq3_spark_golem_mat",
+      "eq3_stingbee_mat",
+      "map1_carabus_mat",
+      "thunderbird_mat"
+    ],
+    "count": 4,
+    "yearRound": 3,
+    "candidateNodes": [
+      "01",
+      "02",
+      "09",
+      "12",
+      "13"
+    ]
+  },
+  "thunder_2": {
+    "materialIds": [
+      "map3_moon_nimbis_mat",
+      "map4_ridge_throm_mat",
+      "map4_ridge_volten_mat",
+      "map5_auto_trixel_mat",
+      "map5_core_naxel_mat",
+      "map5_tower_volkrax_mat",
+      "map5_trans_voltis_mat"
+    ],
+    "count": 7,
+    "yearRound": 7,
+    "candidateNodes": [
+      "25",
+      "33",
+      "37",
+      "39",
+      "42",
+      "44"
+    ]
+  },
+  "water_1": {
+    "materialIds": [
+      "m02_001_mat",
+      "m03_006_mat",
+      "map3_coral_cerula_mat",
+      "map3_pearl_niad_mat",
+      "map3_tide_nera_mat"
+    ],
+    "count": 5,
+    "yearRound": 5,
+    "candidateNodes": [
+      "16",
+      "18",
+      "20",
+      "22",
+      "23",
+      "24"
+    ]
+  },
+  "water_2": {
+    "materialIds": [
+      "eq3_coolant_slime_mat",
+      "eq3_reservoir_jelly_mat",
+      "map3_drowned_neval_mat",
+      "map4_melt_kryot_mat"
+    ],
+    "count": 4,
+    "yearRound": 4,
+    "candidateNodes": [
+      "18",
+      "24",
+      "32"
+    ]
+  },
+  "wind_1": {
+    "materialIds": [
+      "dark_crow_mat",
+      "kamaitachi_mat",
+      "m01_006_mat",
+      "m02_006_mat",
+      "map3_glint_lira_mat",
+      "pollen_bug_mat",
+      "wisp_dragonfly_mat"
+    ],
+    "count": 7,
+    "yearRound": 4,
+    "candidateNodes": [
+      "01",
+      "05",
+      "06",
+      "10",
+      "12",
+      "14",
+      "16",
+      "21"
+    ]
+  },
+  "wind_2": {
+    "materialIds": [
+      "eq3_fan_giant_mat",
+      "eq3_tower_falcon_mat",
+      "map3_moon_zephyr_mat",
+      "map4_cloud_safir_mat",
+      "map5_trans_mill_mat"
+    ],
+    "count": 5,
+    "yearRound": 5,
+    "candidateNodes": [
+      "25",
+      "31",
+      "37",
+      "42"
+    ]
+  },
+  "wing_bug_1": {
+    "materialIds": [
+      "cave_bat_mat",
+      "eq3_mantis_mat",
+      "harpy_mat",
+      "map3_pearl_klav_mat",
+      "owl_sage_mat",
+      "poison_spider_mat"
+    ],
+    "count": 6,
+    "yearRound": 6,
+    "candidateNodes": [
+      "02",
+      "05",
+      "11",
+      "12",
+      "13",
+      "16",
+      "19",
+      "21",
+      "23"
+    ]
+  },
+  "wing_bug_2": {
+    "materialIds": [
+      "eq3_ash_beetle_mat",
+      "eq3_lab_moth_mat",
+      "map1_nycter_mat",
+      "map3_drowned_krall_mat",
+      "map4_cloud_nival_mat",
+      "mine_spider_mat"
+    ],
+    "count": 6,
+    "yearRound": 6,
+    "candidateNodes": [
+      "15",
+      "24",
+      "28",
+      "31",
+      "32",
+      "43"
+    ]
+  },
+  "wing_bug_3": {
+    "materialIds": [
+      "eq3_sealed_moth_mat"
+    ],
+    "count": 1,
+    "yearRound": 1,
+    "candidateNodes": [
+      "45"
+    ]
+  }
+}
