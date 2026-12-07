@@ -1,0 +1,3585 @@
+{
+ "sourceCommit": "b82c0f3dedcf1347a52c4eae426dc54efe788542",
+ "step4Commit": "dfb9338af6ecdabd742dcc5983c9d990cafb40f4",
+ "status": "design-candidate-not-live",
+ "enemies": {
+  "map1_castle_mordred": {
+   "stats": {
+    "hp": 3956,
+    "str": 900,
+    "mag": 392,
+    "def": 107,
+    "res": 87,
+    "spd": 73,
+    "mp": 50
+   },
+   "basic": {
+    "id": "basic",
+    "name": "重斬",
+    "kind": "attack",
+    "type": "physical",
+    "element": "slash",
+    "targets": 3,
+    "power": 1.089,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "sweep",
+     "name": "横薙ぎ",
+     "kind": "attack",
+     "type": "physical",
+     "element": "slash",
+     "targets": "all",
+     "power": 0.784,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "guard",
+     "name": "重甲の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "weight": 16,
+     "mp": 3,
+     "cooldown": 3,
+     "selector": "self",
+     "when": {
+      "unbuffedStat": "def"
+     },
+     "effect": {
+      "stat": "def",
+      "rate": 0.23,
+      "duration": 2
+     }
+    },
+    {
+     "id": "charge",
+     "name": "城門の断撃",
+     "kind": "charge",
+     "type": "physical",
+     "element": "slash",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 24,
+     "mp": 5,
+     "cooldown": 3,
+     "when": {
+      "fromRound": 2
+     },
+     "release": "endOfNextRound",
+     "chargeGroup": "charge"
+    }
+   ]
+  },
+  "map1_castle_lord": {
+   "stats": {
+    "hp": 7607,
+    "str": 1022,
+    "mag": 1022,
+    "def": 100,
+    "res": 84,
+    "spd": 100,
+    "mp": 57
+   },
+   "basic": {
+    "id": "basic",
+    "name": "荊冠の一閃",
+    "kind": "attack",
+    "type": "physical",
+    "element": "slash",
+    "targets": "all",
+    "power": 0.627,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "briar",
+     "name": "荊鎖",
+     "kind": "attack",
+     "type": "physical",
+     "element": "slash",
+     "targets": "all",
+     "power": 0.664,
+     "weight": 60,
+     "mp": 4,
+     "cooldown": 1,
+     "ailments": [
+      {
+       "id": "bleed",
+       "rate": 0.21
+      }
+     ],
+     "when": {
+      "minPlayerTargets": 2
+     }
+    },
+    {
+     "id": "edict",
+     "name": "黒冠の勅令",
+     "kind": "attack",
+     "type": "magic",
+     "element": "dark",
+     "targets": 2,
+     "power": 0.906,
+     "weight": 19,
+     "mp": 4,
+     "cooldown": 1
+    },
+    {
+     "id": "strike",
+     "name": "王墓砕き",
+     "kind": "charge",
+     "type": "physical",
+     "element": "blunt",
+     "targets": 1,
+     "power": 1.555,
+     "weight": 24,
+     "mp": 6,
+     "cooldown": 3,
+     "selector": "lowestHpRatio",
+     "when": {
+      "fromRound": 2
+     },
+     "release": "endOfNextRound",
+     "chargeGroup": "charge"
+    },
+    {
+     "id": "torrent",
+     "name": "夜冠の奔流",
+     "kind": "charge",
+     "type": "magic",
+     "element": "dark",
+     "targets": "all",
+     "power": 1.076,
+     "weight": 24,
+     "mp": 7,
+     "cooldown": 3,
+     "when": {
+      "fromRound": 3,
+      "selfHpAtMost": 55
+     },
+     "release": "endOfNextRound",
+     "chargeGroup": "charge",
+     "maxUses": 2
+    }
+   ]
+  },
+  "map2_catacombs_verm": {
+   "stats": {
+    "hp": 2618,
+    "str": 255,
+    "mag": 108,
+    "def": 40,
+    "res": 22,
+    "spd": 27,
+    "mp": 22
+   },
+   "basic": {
+    "id": "basic",
+    "name": "鐘盾の打撃",
+    "kind": "attack",
+    "type": "physical",
+    "element": "blunt",
+    "targets": 3,
+    "power": 0.98,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "骨鐘の重槌",
+     "kind": "charge",
+     "type": "physical",
+     "element": "blunt",
+     "targets": 1,
+     "power": 1.5,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "selector": "lowestHpRatio",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い斬撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "slash",
+     "targets": "all",
+     "power": 0.753,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    }
+   ]
+  },
+  "map2_catacombs_nox": {
+   "stats": {
+    "hp": 4456,
+    "str": 167,
+    "mag": 349,
+    "def": 30,
+    "res": 44,
+    "spd": 39,
+    "mp": 38
+   },
+   "basic": {
+    "id": "basic",
+    "name": "闇弾",
+    "kind": "attack",
+    "type": "magic",
+    "element": "dark",
+    "targets": 3,
+    "power": 0.541,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "冥燭の夜",
+     "kind": "charge",
+     "type": "magic",
+     "element": "dark",
+     "targets": "all",
+     "power": 0.764,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い闇弾",
+     "kind": "attack",
+     "type": "magic",
+     "element": "dark",
+     "targets": "all",
+     "power": 0.39,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "magic",
+     "targets": "self",
+     "stat": "mag",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "冥燭の夜・決戦",
+     "kind": "attack",
+     "type": "magic",
+     "element": "dark",
+     "targets": 1,
+     "power": 0.608,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map2_pass_grondel": {
+   "stats": {
+    "hp": 3781,
+    "str": 320,
+    "mag": 426,
+    "def": 52,
+    "res": 35,
+    "spd": 28,
+    "mp": 38
+   },
+   "basic": {
+    "id": "basic",
+    "name": "岩拳",
+    "kind": "attack",
+    "type": "physical",
+    "element": "blunt",
+    "targets": 3,
+    "power": 1.016,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "岩砕きの大拳",
+     "kind": "charge",
+     "type": "physical",
+     "element": "blunt",
+     "targets": 1,
+     "power": 1.306,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "selector": "lowestHpRatio",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い斬撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "slash",
+     "targets": "all",
+     "power": 0.871,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "岩砕きの大拳・決戦",
+     "kind": "attack",
+     "type": "physical",
+     "element": "blunt",
+     "targets": 1,
+     "power": 0.871,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map2_trail_valstorm": {
+   "stats": {
+    "hp": 3601,
+    "str": 589,
+    "mag": 482,
+    "def": 40,
+    "res": 47,
+    "spd": 63,
+    "mp": 42
+   },
+   "basic": {
+    "id": "basic",
+    "name": "風刃",
+    "kind": "attack",
+    "type": "magic",
+    "element": "wind",
+    "targets": 3,
+    "power": 0.855,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "嵐の翼",
+     "kind": "charge",
+     "type": "magic",
+     "element": "wind",
+     "targets": "all",
+     "power": 0.773,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "spellFan",
+     "name": "風刃の拡散",
+     "kind": "attack",
+     "type": "magic",
+     "element": "wind",
+     "targets": "all",
+     "power": 0.733,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "magic",
+     "targets": "self",
+     "stat": "mag",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "嵐の翼・決戦",
+     "kind": "attack",
+     "type": "magic",
+     "element": "wind",
+     "targets": 1,
+     "power": 0.733,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map2_gate_bulk": {
+   "stats": {
+    "hp": 3418,
+    "str": 384,
+    "mag": 133,
+    "def": 54,
+    "res": 39,
+    "spd": 29,
+    "mp": 24
+   },
+   "basic": {
+    "id": "basic",
+    "name": "根の拳",
+    "kind": "attack",
+    "type": "physical",
+    "element": "blunt",
+    "targets": "all",
+    "power": 0.944,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "樹皮の鎧",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "def",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 35,
+     "mp": 3,
+     "cooldown": 2,
+     "when": {
+      "targetNotBuffed": "def"
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い斬撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "slash",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "major",
+     "name": "樹皮の鎧・大技",
+     "kind": "charge",
+     "type": "physical",
+     "element": "slash",
+     "targets": 1,
+     "power": 1.5,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "selector": "lowestHpRatio",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    }
+   ]
+  },
+  "map2_gate_sylvan": {
+   "stats": {
+    "hp": 5242,
+    "str": 411,
+    "mag": 392,
+    "def": 48,
+    "res": 48,
+    "spd": 36,
+    "mp": 40
+   },
+   "basic": {
+    "id": "basic",
+    "name": "森王の拳",
+    "kind": "attack",
+    "type": "physical",
+    "element": "blunt",
+    "targets": 3,
+    "power": 1.167,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "森王の震撃",
+     "kind": "charge",
+     "type": "physical",
+     "element": "earth",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い斬撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "slash",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "森王の震撃・決戦",
+     "kind": "attack",
+     "type": "physical",
+     "element": "blunt",
+     "targets": 1,
+     "power": 1,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map3_coral_shelka": {
+   "stats": {
+    "hp": 5133,
+    "str": 358,
+    "mag": 305,
+    "def": 53,
+    "res": 37,
+    "spd": 34,
+    "mp": 23
+   },
+   "basic": {
+    "id": "basic",
+    "name": "珊瑚槌",
+    "kind": "attack",
+    "type": "physical",
+    "element": "blunt",
+    "targets": 3,
+    "power": 1.167,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "珊瑚槌崩し",
+     "kind": "charge",
+     "type": "physical",
+     "element": "blunt",
+     "targets": 1,
+     "power": 1.5,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "selector": "lowestHpRatio",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い斬撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "slash",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "珊瑚槌崩し・決戦",
+     "kind": "attack",
+     "type": "physical",
+     "element": "blunt",
+     "targets": 1,
+     "power": 1,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map3_city_zalk": {
+   "stats": {
+    "hp": 4263,
+    "str": 476,
+    "mag": 246,
+    "def": 57,
+    "res": 36,
+    "spd": 38,
+    "mp": 22
+   },
+   "basic": {
+    "id": "basic",
+    "name": "沈門剣",
+    "kind": "attack",
+    "type": "physical",
+    "element": "slash",
+    "targets": "all",
+    "power": 0.944,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "沈門の破砕",
+     "kind": "charge",
+     "type": "physical",
+     "element": "blunt",
+     "targets": 1,
+     "power": 1.5,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "selector": "lowestHpRatio",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い打撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "blunt",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    }
+   ]
+  },
+  "map3_city_neris": {
+   "stats": {
+    "hp": 6829,
+    "str": 313,
+    "mag": 528,
+    "def": 50,
+    "res": 58,
+    "spd": 53,
+    "mp": 43
+   },
+   "basic": {
+    "id": "basic",
+    "name": "闇弾",
+    "kind": "attack",
+    "type": "magic",
+    "element": "dark",
+    "targets": 3,
+    "power": 1.167,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "沈都の鎮魂",
+     "kind": "charge",
+     "type": "magic",
+     "element": "dark",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い闇弾",
+     "kind": "attack",
+     "type": "magic",
+     "element": "dark",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "magic",
+     "targets": "self",
+     "stat": "mag",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "沈都の鎮魂・決戦",
+     "kind": "attack",
+     "type": "magic",
+     "element": "dark",
+     "targets": 1,
+     "power": 1,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map3_altar_selene": {
+   "stats": {
+    "hp": 6721,
+    "str": 329,
+    "mag": 559,
+    "def": 48,
+    "res": 62,
+    "spd": 60,
+    "mp": 45
+   },
+   "basic": {
+    "id": "basic",
+    "name": "光弾",
+    "kind": "attack",
+    "type": "magic",
+    "element": "light",
+    "targets": 3,
+    "power": 1.167,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "月潮の天雷",
+     "kind": "charge",
+     "type": "magic",
+     "element": "thunder",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い光弾",
+     "kind": "attack",
+     "type": "magic",
+     "element": "light",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "magic",
+     "targets": "self",
+     "stat": "mag",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "月潮の天雷・決戦",
+     "kind": "attack",
+     "type": "magic",
+     "element": "light",
+     "targets": 1,
+     "power": 1,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map3_palace_triton": {
+   "stats": {
+    "hp": 4949,
+    "str": 568,
+    "mag": 291,
+    "def": 63,
+    "res": 45,
+    "spd": 48,
+    "mp": 25
+   },
+   "basic": {
+    "id": "basic",
+    "name": "潮門の槍突き",
+    "kind": "attack",
+    "type": "physical",
+    "element": "pierce",
+    "targets": "all",
+    "power": 0.944,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "潮門三叉槍",
+     "kind": "charge",
+     "type": "physical",
+     "element": "pierce",
+     "targets": 1,
+     "power": 1.5,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "selector": "lowestHpRatio",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い打撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "blunt",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    }
+   ]
+  },
+  "map3_palace_neptos": {
+   "stats": {
+    "hp": 8596,
+    "str": 633,
+    "mag": 623,
+    "def": 59,
+    "res": 58,
+    "spd": 59,
+    "mp": 57
+   },
+   "basic": {
+    "id": "basic",
+    "name": "海王の三叉槍",
+    "kind": "attack",
+    "type": "physical",
+    "element": "pierce",
+    "targets": 3,
+    "power": 1.167,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "海王の大津波",
+     "kind": "charge",
+     "type": "magic",
+     "element": "water",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い打撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "blunt",
+     "targets": "all",
+     "power": 0.88,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "海王の大津波・決戦",
+     "kind": "attack",
+     "type": "physical",
+     "element": "pierce",
+     "targets": 1,
+     "power": 1,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map4_ridge_zaig": {
+   "stats": {
+    "hp": 7753,
+    "str": 1143,
+    "mag": 1125,
+    "def": 66,
+    "res": 62,
+    "spd": 63,
+    "mp": 60
+   },
+   "basic": {
+    "id": "basic",
+    "name": "雷角突き",
+    "kind": "attack",
+    "type": "physical",
+    "element": "pierce",
+    "targets": "all",
+    "power": 0.944,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "雷角の震天",
+     "kind": "charge",
+     "type": "magic",
+     "element": "thunder",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い打撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "blunt",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "雷角の震天・決戦",
+     "kind": "attack",
+     "type": "physical",
+     "element": "pierce",
+     "targets": 1,
+     "power": 1,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map4_spring_aster": {
+   "stats": {
+    "hp": 7316,
+    "str": 439,
+    "mag": 1083,
+    "def": 59,
+    "res": 70,
+    "spd": 65,
+    "mp": 57
+   },
+   "basic": {
+    "id": "basic",
+    "name": "光弾",
+    "kind": "attack",
+    "type": "magic",
+    "element": "light",
+    "targets": "all",
+    "power": 0.944,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "星泉の光雨",
+     "kind": "charge",
+     "type": "magic",
+     "element": "light",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い光弾",
+     "kind": "attack",
+     "type": "magic",
+     "element": "light",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "magic",
+     "targets": "self",
+     "stat": "mag",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "星泉の光雨・決戦",
+     "kind": "attack",
+     "type": "magic",
+     "element": "light",
+     "targets": 1,
+     "power": 1,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map4_canopy_orion": {
+   "stats": {
+    "hp": 8296,
+    "str": 1211,
+    "mag": 457,
+    "def": 84,
+    "res": 67,
+    "spd": 46,
+    "mp": 47
+   },
+   "basic": {
+    "id": "basic",
+    "name": "星門槌",
+    "kind": "attack",
+    "type": "physical",
+    "element": "blunt",
+    "targets": "all",
+    "power": 0.944,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "星門の障壁",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "def",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 35,
+     "mp": 3,
+     "cooldown": 2,
+     "when": {
+      "targetNotBuffed": "def"
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い斬撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "slash",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "major",
+     "name": "星門の障壁・大技",
+     "kind": "charge",
+     "type": "physical",
+     "element": "slash",
+     "targets": 1,
+     "power": 1.5,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "selector": "lowestHpRatio",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    }
+   ]
+  },
+  "map4_canopy_caeloth": {
+   "stats": {
+    "hp": 12013,
+    "str": 551,
+    "mag": 1322,
+    "def": 73,
+    "res": 77,
+    "spd": 65,
+    "mp": 65
+   },
+   "basic": {
+    "id": "basic",
+    "name": "光弾",
+    "kind": "attack",
+    "type": "magic",
+    "element": "light",
+    "targets": "all",
+    "power": 0.944,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "天蓋の星嵐",
+     "kind": "charge",
+     "type": "magic",
+     "element": "wind",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い光弾",
+     "kind": "attack",
+     "type": "magic",
+     "element": "light",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "magic",
+     "targets": "self",
+     "stat": "mag",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "天蓋の星嵐・決戦",
+     "kind": "attack",
+     "type": "magic",
+     "element": "light",
+     "targets": 1,
+     "power": 1,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map4_den_baruk": {
+   "stats": {
+    "hp": 7155,
+    "str": 1488,
+    "mag": 1461,
+    "def": 78,
+    "res": 72,
+    "spd": 58,
+    "mp": 64
+   },
+   "basic": {
+    "id": "basic",
+    "name": "灰竜の爪",
+    "kind": "attack",
+    "type": "physical",
+    "element": "slash",
+    "targets": "all",
+    "power": 0.831,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "灰竜の紅蓮",
+     "kind": "charge",
+     "type": "magic",
+     "element": "fire",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い打撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "blunt",
+     "targets": "all",
+     "power": 0.88,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    }
+   ]
+  },
+  "map4_den_ryuzan": {
+   "stats": {
+    "hp": 13072,
+    "str": 1585,
+    "mag": 1557,
+    "def": 84,
+    "res": 81,
+    "spd": 60,
+    "mp": 68
+   },
+   "basic": {
+    "id": "basic",
+    "name": "原鱗の牙",
+    "kind": "attack",
+    "type": "physical",
+    "element": "pierce",
+    "targets": "all",
+    "power": 0.944,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "原竜の天変",
+     "kind": "charge",
+     "type": "magic",
+     "element": "thunder",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い打撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "blunt",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "原竜の天変・決戦",
+     "kind": "attack",
+     "type": "physical",
+     "element": "pierce",
+     "targets": 1,
+     "power": 1,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map5_foundry_bastion": {
+   "stats": {
+    "hp": 8155,
+    "str": 1143,
+    "mag": 1125,
+    "def": 77,
+    "res": 61,
+    "spd": 49,
+    "mp": 60
+   },
+   "basic": {
+    "id": "basic",
+    "name": "炉心の臂鎚",
+    "kind": "attack",
+    "type": "physical",
+    "element": "blunt",
+    "targets": 3,
+    "power": 1.089,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "炉心暴走",
+     "kind": "charge",
+     "type": "magic",
+     "element": "fire",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い斬撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "slash",
+     "targets": "all",
+     "power": 0.784,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "炉心暴走・決戦",
+     "kind": "attack",
+     "type": "physical",
+     "element": "blunt",
+     "targets": 1,
+     "power": 1,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map5_seal_gramus": {
+   "stats": {
+    "hp": 5664,
+    "str": 1230,
+    "mag": 1210,
+    "def": 70,
+    "res": 73,
+    "spd": 52,
+    "mp": 60
+   },
+   "basic": {
+    "id": "basic",
+    "name": "封門の大刃",
+    "kind": "attack",
+    "type": "physical",
+    "element": "slash",
+    "targets": "all",
+    "power": 0.944,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "封門の黒波",
+     "kind": "charge",
+     "type": "magic",
+     "element": "dark",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い打撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "blunt",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    }
+   ]
+  },
+  "map5_tower_arkon": {
+   "stats": {
+    "hp": 13031,
+    "str": 1440,
+    "mag": 1414,
+    "def": 84,
+    "res": 70,
+    "spd": 55,
+    "mp": 64
+   },
+   "basic": {
+    "id": "basic",
+    "name": "昇降塔の押槍",
+    "kind": "attack",
+    "type": "physical",
+    "element": "blunt",
+    "targets": 3,
+    "power": 1,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "昇降機の重力波",
+     "kind": "charge",
+     "type": "magic",
+     "element": "thunder",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い斬撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "slash",
+     "targets": "all",
+     "power": 0.72,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "昇降機の重力波・決戦",
+     "kind": "attack",
+     "type": "physical",
+     "element": "blunt",
+     "targets": 1,
+     "power": 1,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map5_core_vertig": {
+   "stats": {
+    "hp": 8806,
+    "str": 1488,
+    "mag": 512,
+    "def": 99,
+    "res": 67,
+    "spd": 48,
+    "mp": 50
+   },
+   "basic": {
+    "id": "basic",
+    "name": "城核の穿針",
+    "kind": "attack",
+    "type": "physical",
+    "element": "blunt",
+    "targets": "all",
+    "power": 0.944,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "城核障壁",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "def",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 35,
+     "mp": 3,
+     "cooldown": 2,
+     "when": {
+      "targetNotBuffed": "def"
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い斬撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "slash",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "major",
+     "name": "城核障壁・大技",
+     "kind": "charge",
+     "type": "physical",
+     "element": "slash",
+     "targets": 1,
+     "power": 1.5,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "selector": "lowestHpRatio",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    }
+   ]
+  },
+  "map5_core_lumegis": {
+   "stats": {
+    "hp": 15730,
+    "str": 609,
+    "mag": 1557,
+    "def": 83,
+    "res": 84,
+    "spd": 58,
+    "mp": 72
+   },
+   "basic": {
+    "id": "basic",
+    "name": "雷弾",
+    "kind": "attack",
+    "type": "magic",
+    "element": "thunder",
+    "targets": 3,
+    "power": 1.167,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "都市核の崩壊波",
+     "kind": "charge",
+     "type": "magic",
+     "element": "none",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い雷弾",
+     "kind": "attack",
+     "type": "magic",
+     "element": "thunder",
+     "targets": "all",
+     "power": 1,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "magic",
+     "targets": "self",
+     "stat": "mag",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "都市核の崩壊波・決戦",
+     "kind": "attack",
+     "type": "magic",
+     "element": "thunder",
+     "targets": 1,
+     "power": 1,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map5_null_orthez": {
+   "stats": {
+    "hp": 9180,
+    "str": 1932,
+    "mag": 642,
+    "def": 84,
+    "res": 93,
+    "spd": 54,
+    "mp": 69
+   },
+   "basic": {
+    "id": "basic",
+    "name": "封骸の黒腕",
+    "kind": "attack",
+    "type": "physical",
+    "element": "blunt",
+    "targets": "all",
+    "power": 0.868,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "封骸の破壊拳",
+     "kind": "charge",
+     "type": "physical",
+     "element": "blunt",
+     "targets": 1,
+     "power": 1.5,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "selector": "lowestHpRatio",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い斬撃",
+     "kind": "attack",
+     "type": "physical",
+     "element": "slash",
+     "targets": "all",
+     "power": 0.92,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "physical",
+     "targets": "self",
+     "stat": "str",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    }
+   ]
+  },
+  "map5_null_azravel": {
+   "stats": {
+    "hp": 17626,
+    "str": 601,
+    "mag": 2060,
+    "def": 94,
+    "res": 108,
+    "spd": 61,
+    "mp": 82
+   },
+   "basic": {
+    "id": "basic",
+    "name": "魔弾",
+    "kind": "attack",
+    "type": "magic",
+    "element": "none",
+    "targets": "all",
+    "power": 0.868,
+    "weight": 65,
+    "mp": 0,
+    "cooldown": 0
+   },
+   "skills": [
+    {
+     "id": "signature",
+     "name": "零界の終焉",
+     "kind": "charge",
+     "type": "magic",
+     "element": "dark",
+     "targets": "all",
+     "power": 1.056,
+     "weight": 34,
+     "mp": 4,
+     "cooldown": 3,
+     "chargeGroup": "charge",
+     "release": "endOfNextRound",
+     "when": {
+      "fromRound": 2
+     }
+    },
+    {
+     "id": "sweep",
+     "name": "薙ぎ払い魔弾",
+     "kind": "attack",
+     "type": "magic",
+     "element": "none",
+     "targets": "all",
+     "power": 0.92,
+     "weight": 60,
+     "mp": 3,
+     "cooldown": 1
+    },
+    {
+     "id": "resolve",
+     "name": "決戦の構え",
+     "kind": "buff",
+     "type": "magic",
+     "targets": "self",
+     "stat": "mag",
+     "rate": 0.22,
+     "turns": 3,
+     "weight": 22,
+     "mp": 3,
+     "cooldown": 3,
+     "when": {
+      "selfHpAtMost": 55
+     },
+     "maxUses": 1
+    },
+    {
+     "id": "finisher",
+     "name": "零界の終焉・決戦",
+     "kind": "attack",
+     "type": "magic",
+     "element": "none",
+     "targets": 1,
+     "power": 0.92,
+     "weight": 30,
+     "mp": 3,
+     "cooldown": 2,
+     "selector": "lowestHpRatio",
+     "when": {
+      "selfHpAtMost": 40
+     }
+    }
+   ]
+  },
+  "map1_valley_frog": {
+   "stats": {
+    "hp": 573,
+    "str": 57,
+    "mag": 57,
+    "def": 21,
+    "res": 22,
+    "spd": 31,
+    "mp": 10
+   }
+  },
+  "map1_valley_wisp": {
+   "stats": {
+    "hp": 501,
+    "str": 46,
+    "mag": 64,
+    "def": 17,
+    "res": 27,
+    "spd": 37,
+    "mp": 14
+   }
+  },
+  "map1_valley_burrower": {
+   "stats": {
+    "hp": 421,
+    "str": 49,
+    "mag": 47,
+    "def": 17,
+    "res": 16,
+    "spd": 36,
+    "mp": 8
+   }
+  },
+  "map1_valley_needlewing": {
+   "stats": {
+    "hp": 424,
+    "str": 51,
+    "mag": 48,
+    "def": 16,
+    "res": 18,
+    "spd": 37,
+    "mp": 8
+   }
+  },
+  "map1_valley_mossstag": {
+   "stats": {
+    "hp": 749,
+    "str": 56,
+    "mag": 48,
+    "def": 30,
+    "res": 25,
+    "spd": 29,
+    "mp": 11
+   }
+  },
+  "map1_valley_weaver": {
+   "stats": {
+    "hp": 556,
+    "str": 53,
+    "mag": 55,
+    "def": 20,
+    "res": 22,
+    "spd": 36,
+    "mp": 12
+   }
+  },
+  "map1_valley_hornbeetle": {
+   "stats": {
+    "hp": 776,
+    "str": 55,
+    "mag": 47,
+    "def": 33,
+    "res": 24,
+    "spd": 27,
+    "mp": 11
+   }
+  },
+  "map1_valley_greymane": {
+   "stats": {
+    "hp": 667,
+    "str": 77,
+    "mag": 70,
+    "def": 23,
+    "res": 21,
+    "spd": 38,
+    "mp": 12
+   }
+  },
+  "map1_valley_hawk": {
+   "stats": {
+    "hp": 814,
+    "str": 74,
+    "mag": 74,
+    "def": 27,
+    "res": 26,
+    "spd": 37,
+    "mp": 13
+   }
+  },
+  "map1_valley_rockscorpion": {
+   "stats": {
+    "hp": 654,
+    "str": 66,
+    "mag": 68,
+    "def": 24,
+    "res": 23,
+    "spd": 36,
+    "mp": 12
+   }
+  },
+  "map1_valley_ridgecat": {
+   "stats": {
+    "hp": 670,
+    "str": 100,
+    "mag": 62,
+    "def": 22,
+    "res": 21,
+    "spd": 51,
+    "mp": 10
+   }
+  },
+  "map1_valley_ironboar": {
+   "stats": {
+    "hp": 1187,
+    "str": 133,
+    "mag": 82,
+    "def": 32,
+    "res": 27,
+    "spd": 36,
+    "mp": 13
+   }
+  },
+  "m03_001": {
+   "stats": {
+    "hp": 1328,
+    "str": 210,
+    "mag": 255,
+    "def": 44,
+    "res": 61,
+    "spd": 67,
+    "mp": 19
+   }
+  },
+  "exp_moonlit_lake_2": {
+   "stats": {
+    "hp": 1572,
+    "str": 217,
+    "mag": 220,
+    "def": 54,
+    "res": 58,
+    "spd": 74,
+    "mp": 18
+   }
+  },
+  "m03_002": {
+   "stats": {
+    "hp": 2598,
+    "str": 276,
+    "mag": 175,
+    "def": 77,
+    "res": 41,
+    "spd": 43,
+    "mp": 14
+   }
+  },
+  "map2_reservoir_varnaga": {
+   "stats": {
+    "hp": 1730,
+    "str": 291,
+    "mag": 245,
+    "def": 52,
+    "res": 48,
+    "spd": 69,
+    "mp": 19
+   }
+  },
+  "map2_reservoir_aquaguard": {
+   "stats": {
+    "hp": 2628,
+    "str": 258,
+    "mag": 179,
+    "def": 92,
+    "res": 53,
+    "spd": 46,
+    "mp": 19
+   }
+  },
+  "map2_reservoir_mirage_wraith": {
+   "stats": {
+    "hp": 1594,
+    "str": 211,
+    "mag": 268,
+    "def": 45,
+    "res": 63,
+    "spd": 79,
+    "mp": 22
+   }
+  },
+  "canyon_wolf": {
+   "stats": {
+    "hp": 964,
+    "str": 176,
+    "mag": 110,
+    "def": 28,
+    "res": 28,
+    "spd": 63,
+    "mp": 10
+   }
+  },
+  "harpy": {
+   "stats": {
+    "hp": 1089,
+    "str": 192,
+    "mag": 122,
+    "def": 28,
+    "res": 28,
+    "spd": 63,
+    "mp": 10
+   }
+  },
+  "owl_sage": {
+   "stats": {
+    "hp": 1254,
+    "str": 146,
+    "mag": 212,
+    "def": 35,
+    "res": 53,
+    "spd": 57,
+    "mp": 18
+   }
+  },
+  "kamaitachi": {
+   "stats": {
+    "hp": 978,
+    "str": 231,
+    "mag": 158,
+    "def": 35,
+    "res": 35,
+    "spd": 71,
+    "mp": 11
+   }
+  },
+  "eq3_reservoir_jelly": {
+   "stats": {
+    "hp": 1022,
+    "str": 190,
+    "mag": 166,
+    "def": 39,
+    "res": 36,
+    "spd": 74,
+    "mp": 10
+   }
+  },
+  "map3_coral_momu": {
+   "stats": {
+    "hp": 748,
+    "str": 85,
+    "mag": 84,
+    "def": 24,
+    "res": 23,
+    "spd": 42,
+    "mp": 8
+   }
+  },
+  "map3_shore_kail": {
+   "stats": {
+    "hp": 1284,
+    "str": 156,
+    "mag": 146,
+    "def": 35,
+    "res": 34,
+    "spd": 43,
+    "mp": 12
+   }
+  },
+  "map3_glint_lira": {
+   "stats": {
+    "hp": 1267,
+    "str": 133,
+    "mag": 192,
+    "def": 35,
+    "res": 45,
+    "spd": 54,
+    "mp": 17
+   }
+  },
+  "map3_tide_nera": {
+   "stats": {
+    "hp": 1071,
+    "str": 108,
+    "mag": 183,
+    "def": 25,
+    "res": 42,
+    "spd": 43,
+    "mp": 16
+   }
+  },
+  "map3_rime_syl": {
+   "stats": {
+    "hp": 1212,
+    "str": 127,
+    "mag": 192,
+    "def": 33,
+    "res": 45,
+    "spd": 51,
+    "mp": 15
+   }
+  },
+  "map3_moon_aurea": {
+   "stats": {
+    "hp": 1253,
+    "str": 96,
+    "mag": 198,
+    "def": 28,
+    "res": 49,
+    "spd": 50,
+    "mp": 18
+   }
+  },
+  "map3_moon_zephyr": {
+   "stats": {
+    "hp": 1290,
+    "str": 103,
+    "mag": 245,
+    "def": 26,
+    "res": 49,
+    "spd": 52,
+    "mp": 18
+   }
+  },
+  "map3_moon_selun": {
+   "stats": {
+    "hp": 1438,
+    "str": 120,
+    "mag": 199,
+    "def": 32,
+    "res": 50,
+    "spd": 59,
+    "mp": 18
+   }
+  },
+  "map3_moon_nimbis": {
+   "stats": {
+    "hp": 1394,
+    "str": 136,
+    "mag": 203,
+    "def": 36,
+    "res": 48,
+    "spd": 60,
+    "mp": 18
+   }
+  },
+  "map3_moon_wisp": {
+   "stats": {
+    "hp": 1564,
+    "str": 176,
+    "mag": 220,
+    "def": 42,
+    "res": 52,
+    "spd": 54,
+    "mp": 18
+   }
+  },
+  "map3_palace_vespa": {
+   "stats": {
+    "hp": 1380,
+    "str": 291,
+    "mag": 167,
+    "def": 42,
+    "res": 43,
+    "spd": 66,
+    "mp": 17
+   }
+  },
+  "map3_trench_meruk": {
+   "stats": {
+    "hp": 2004,
+    "str": 236,
+    "mag": 302,
+    "def": 47,
+    "res": 62,
+    "spd": 76,
+    "mp": 23
+   }
+  },
+  "map3_trench_moray": {
+   "stats": {
+    "hp": 2505,
+    "str": 366,
+    "mag": 316,
+    "def": 60,
+    "res": 54,
+    "spd": 77,
+    "mp": 24
+   }
+  },
+  "map3_trench_nevra": {
+   "stats": {
+    "hp": 2506,
+    "str": 293,
+    "mag": 338,
+    "def": 55,
+    "res": 68,
+    "spd": 71,
+    "mp": 24
+   }
+  },
+  "eq3_tide_ghost": {
+   "stats": {
+    "hp": 1000,
+    "str": 96,
+    "mag": 254,
+    "def": 27,
+    "res": 59,
+    "spd": 48,
+    "mp": 20
+   }
+  },
+  "eq3_moon_guard": {
+   "stats": {
+    "hp": 1376,
+    "str": 134,
+    "mag": 198,
+    "def": 37,
+    "res": 52,
+    "spd": 62,
+    "mp": 23
+   }
+  },
+  "map4_ash_drake": {
+   "stats": {
+    "hp": 1596,
+    "str": 329,
+    "mag": 193,
+    "def": 44,
+    "res": 40,
+    "spd": 80,
+    "mp": 16
+   }
+  },
+  "map4_ash_hound": {
+   "stats": {
+    "hp": 1904,
+    "str": 287,
+    "mag": 240,
+    "def": 45,
+    "res": 44,
+    "spd": 71,
+    "mp": 21
+   }
+  },
+  "map4_ash_mont": {
+   "stats": {
+    "hp": 2069,
+    "str": 251,
+    "mag": 274,
+    "def": 51,
+    "res": 57,
+    "spd": 78,
+    "mp": 26
+   }
+  },
+  "map4_ash_ignis": {
+   "stats": {
+    "hp": 2281,
+    "str": 244,
+    "mag": 391,
+    "def": 48,
+    "res": 68,
+    "spd": 65,
+    "mp": 28
+   }
+  },
+  "map4_flame_flit": {
+   "stats": {
+    "hp": 1594,
+    "str": 200,
+    "mag": 235,
+    "def": 42,
+    "res": 43,
+    "spd": 69,
+    "mp": 14
+   }
+  },
+  "map4_flame_kardra": {
+   "stats": {
+    "hp": 2693,
+    "str": 454,
+    "mag": 287,
+    "def": 68,
+    "res": 58,
+    "spd": 62,
+    "mp": 22
+   }
+  },
+  "map4_flame_ignel": {
+   "stats": {
+    "hp": 2519,
+    "str": 245,
+    "mag": 396,
+    "def": 52,
+    "res": 71,
+    "spd": 60,
+    "mp": 29
+   }
+  },
+  "map4_cloud_nival": {
+   "stats": {
+    "hp": 1879,
+    "str": 319,
+    "mag": 211,
+    "def": 41,
+    "res": 40,
+    "spd": 91,
+    "mp": 17
+   }
+  },
+  "map4_cloud_lumiel": {
+   "stats": {
+    "hp": 2060,
+    "str": 293,
+    "mag": 452,
+    "def": 54,
+    "res": 81,
+    "spd": 79,
+    "mp": 27
+   }
+  },
+  "map4_cloud_safir": {
+   "stats": {
+    "hp": 2399,
+    "str": 240,
+    "mag": 329,
+    "def": 51,
+    "res": 63,
+    "spd": 85,
+    "mp": 28
+   }
+  },
+  "map4_cloud_zeon": {
+   "stats": {
+    "hp": 2434,
+    "str": 435,
+    "mag": 276,
+    "def": 52,
+    "res": 55,
+    "spd": 73,
+    "mp": 23
+   }
+  },
+  "map4_ridge_volten": {
+   "stats": {
+    "hp": 2086,
+    "str": 210,
+    "mag": 371,
+    "def": 48,
+    "res": 71,
+    "spd": 68,
+    "mp": 28
+   }
+  },
+  "map4_ridge_ravok": {
+   "stats": {
+    "hp": 2258,
+    "str": 422,
+    "mag": 249,
+    "def": 53,
+    "res": 46,
+    "spd": 78,
+    "mp": 20
+   }
+  },
+  "map4_ridge_olarn": {
+   "stats": {
+    "hp": 3660,
+    "str": 305,
+    "mag": 219,
+    "def": 99,
+    "res": 63,
+    "spd": 44,
+    "mp": 23
+   }
+  },
+  "map4_ridge_throm": {
+   "stats": {
+    "hp": 4148,
+    "str": 401,
+    "mag": 226,
+    "def": 89,
+    "res": 51,
+    "spd": 41,
+    "mp": 21
+   }
+  },
+  "map4_spring_lumi": {
+   "stats": {
+    "hp": 2103,
+    "str": 216,
+    "mag": 326,
+    "def": 47,
+    "res": 75,
+    "spd": 64,
+    "mp": 29
+   }
+  },
+  "map3_trench_reference_mola": {
+   "stats": {
+    "hp": 2489,
+    "str": 280,
+    "mag": 348,
+    "def": 59,
+    "res": 73,
+    "spd": 70,
+    "mp": 31
+   }
+  },
+  "map4_sky_aurion": {
+   "stats": {
+    "hp": 2756,
+    "str": 301,
+    "mag": 343,
+    "def": 57,
+    "res": 65,
+    "spd": 68,
+    "mp": 30
+   }
+  },
+  "map4_sky_draen": {
+   "stats": {
+    "hp": 2938,
+    "str": 280,
+    "mag": 448,
+    "def": 53,
+    "res": 77,
+    "spd": 66,
+    "mp": 31
+   }
+  },
+  "map4_sky_solfer": {
+   "stats": {
+    "hp": 2898,
+    "str": 501,
+    "mag": 331,
+    "def": 57,
+    "res": 65,
+    "spd": 71,
+    "mp": 27
+   }
+  },
+  "map4_den_rhodra": {
+   "stats": {
+    "hp": 5419,
+    "str": 471,
+    "mag": 305,
+    "def": 95,
+    "res": 62,
+    "spd": 47,
+    "mp": 23
+   }
+  },
+  "map4_den_ohrun": {
+   "stats": {
+    "hp": 3491,
+    "str": 313,
+    "mag": 536,
+    "def": 61,
+    "res": 88,
+    "spd": 64,
+    "mp": 35
+   }
+  },
+  "map4_den_rugath": {
+   "stats": {
+    "hp": 4515,
+    "str": 491,
+    "mag": 347,
+    "def": 80,
+    "res": 68,
+    "spd": 56,
+    "mp": 31
+   }
+  },
+  "eq3_ash_beetle": {
+   "stats": {
+    "hp": 1924,
+    "str": 264,
+    "mag": 231,
+    "def": 66,
+    "res": 52,
+    "spd": 77,
+    "mp": 24
+   }
+  },
+  "eq3_flame_demon": {
+   "stats": {
+    "hp": 1920,
+    "str": 170,
+    "mag": 432,
+    "def": 41,
+    "res": 80,
+    "spd": 74,
+    "mp": 32
+   }
+  },
+  "eq3_frost_bird": {
+   "stats": {
+    "hp": 1906,
+    "str": 396,
+    "mag": 193,
+    "def": 44,
+    "res": 41,
+    "spd": 105,
+    "mp": 17
+   }
+  },
+  "eq3_star_fairy": {
+   "stats": {
+    "hp": 2166,
+    "str": 191,
+    "mag": 342,
+    "def": 50,
+    "res": 75,
+    "spd": 68,
+    "mp": 35
+   }
+  },
+  "eq3_frost_dragon": {
+   "stats": {
+    "hp": 2926,
+    "str": 227,
+    "mag": 593,
+    "def": 49,
+    "res": 97,
+    "spd": 64,
+    "mp": 41
+   }
+  },
+  "map5_foundry_castor": {
+   "stats": {
+    "hp": 3555,
+    "str": 321,
+    "mag": 270,
+    "def": 103,
+    "res": 67,
+    "spd": 47,
+    "mp": 25
+   }
+  },
+  "map5_seal_velgra": {
+   "stats": {
+    "hp": 2348,
+    "str": 437,
+    "mag": 260,
+    "def": 50,
+    "res": 48,
+    "spd": 74,
+    "mp": 20
+   }
+  },
+  "map5_seal_shivra": {
+   "stats": {
+    "hp": 2382,
+    "str": 265,
+    "mag": 331,
+    "def": 52,
+    "res": 63,
+    "spd": 76,
+    "mp": 28
+   }
+  },
+  "map5_seal_malvora": {
+   "stats": {
+    "hp": 3010,
+    "str": 281,
+    "mag": 461,
+    "def": 54,
+    "res": 78,
+    "spd": 60,
+    "mp": 33
+   }
+  },
+  "map5_lab_frith": {
+   "stats": {
+    "hp": 2575,
+    "str": 273,
+    "mag": 361,
+    "def": 54,
+    "res": 70,
+    "spd": 79,
+    "mp": 28
+   }
+  },
+  "map5_lab_noedra": {
+   "stats": {
+    "hp": 2890,
+    "str": 334,
+    "mag": 376,
+    "def": 58,
+    "res": 69,
+    "spd": 71,
+    "mp": 28
+   }
+  },
+  "map5_lab_zemorg": {
+   "stats": {
+    "hp": 3262,
+    "str": 435,
+    "mag": 433,
+    "def": 66,
+    "res": 68,
+    "spd": 67,
+    "mp": 30
+   }
+  },
+  "map5_null_rheza": {
+   "stats": {
+    "hp": 3618,
+    "str": 589,
+    "mag": 394,
+    "def": 63,
+    "res": 69,
+    "spd": 83,
+    "mp": 25
+   }
+  },
+  "map5_null_eyris": {
+   "stats": {
+    "hp": 3795,
+    "str": 372,
+    "mag": 502,
+    "def": 67,
+    "res": 92,
+    "spd": 78,
+    "mp": 35
+   }
+  },
+  "map4_future_berio": {
+   "stats": {
+    "hp": 3988,
+    "str": 343,
+    "mag": 615,
+    "def": 67,
+    "res": 113,
+    "spd": 66,
+    "mp": 39
+   }
+  },
+  "map5_null_lyssa": {
+   "stats": {
+    "hp": 4145,
+    "str": 443,
+    "mag": 516,
+    "def": 73,
+    "res": 90,
+    "spd": 73,
+    "mp": 34
+   }
+  },
+  "map5_null_zenrak": {
+   "stats": {
+    "hp": 3895,
+    "str": 607,
+    "mag": 448,
+    "def": 68,
+    "res": 85,
+    "spd": 74,
+    "mp": 32
+   }
+  },
+  "eq3_seal_ghost": {
+   "stats": {
+    "hp": 2261,
+    "str": 253,
+    "mag": 377,
+    "def": 52,
+    "res": 69,
+    "spd": 86,
+    "mp": 31
+   }
+  },
+  "eq3_lab_vine": {
+   "stats": {
+    "hp": 2741,
+    "str": 336,
+    "mag": 346,
+    "def": 61,
+    "res": 67,
+    "spd": 74,
+    "mp": 30
+   }
+  },
+  "eq3_lab_moth": {
+   "stats": {
+    "hp": 2555,
+    "str": 305,
+    "mag": 443,
+    "def": 58,
+    "res": 79,
+    "spd": 84,
+    "mp": 34
+   }
+  },
+  "eq3_sealed_dragon": {
+   "stats": {
+    "hp": 6958,
+    "str": 567,
+    "mag": 266,
+    "def": 115,
+    "res": 68,
+    "spd": 42,
+    "mp": 23
+   }
+  },
+  "eq3_sealed_golem": {
+   "stats": {
+    "hp": 6106,
+    "str": 391,
+    "mag": 315,
+    "def": 138,
+    "res": 102,
+    "spd": 51,
+    "mp": 32
+   }
+  },
+  "eq3_sealed_spirit": {
+   "stats": {
+    "hp": 3275,
+    "str": 252,
+    "mag": 642,
+    "def": 51,
+    "res": 115,
+    "spd": 67,
+    "mp": 44
+   }
+  },
+  "eq3_sealed_moth": {
+   "stats": {
+    "hp": 3684,
+    "str": 378,
+    "mag": 421,
+    "def": 71,
+    "res": 85,
+    "spd": 77,
+    "mp": 35
+   }
+  },
+  "eq3_sealed_tree": {
+   "stats": {
+    "hp": 3244,
+    "str": 276,
+    "mag": 534,
+    "def": 59,
+    "res": 111,
+    "spd": 74,
+    "mp": 46
+   }
+  }
+ },
+ "newRewards": {
+  "eq3_mantis": {
+   "exp": 15,
+   "ap": 5,
+   "references": [
+    "cave_rat",
+    "poison_cap",
+    "prank_pixie",
+    "map1_aper",
+    "map1_kobold"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_stingbee": {
+   "exp": 14,
+   "ap": 5,
+   "references": [
+    "nut_squirrel",
+    "map1_lepus",
+    "snow_hare",
+    "map1_phalena",
+    "mushroom_soldier"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_bloom": {
+   "exp": 14,
+   "ap": 5,
+   "references": [
+    "nut_squirrel",
+    "map1_lepus",
+    "snow_hare",
+    "map1_phalena",
+    "mushroom_soldier"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_lantern_fairy": {
+   "exp": 15,
+   "ap": 5,
+   "references": [
+    "cave_rat",
+    "poison_cap",
+    "prank_pixie",
+    "map1_aper",
+    "map1_kobold"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_road_wisp": {
+   "exp": 15,
+   "ap": 5,
+   "references": [
+    "cave_rat",
+    "poison_cap",
+    "prank_pixie",
+    "map1_aper",
+    "map1_kobold"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_ember_imp": {
+   "exp": 15,
+   "ap": 5,
+   "references": [
+    "m01_001",
+    "glowmoss_sprite",
+    "wolf_pup",
+    "map1_malgin",
+    "cave_rat"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_lamp_bug": {
+   "exp": 14,
+   "ap": 5,
+   "references": [
+    "nut_squirrel",
+    "map1_lepus",
+    "snow_hare",
+    "map1_phalena",
+    "mushroom_soldier"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_shadow_scout": {
+   "exp": 15,
+   "ap": 5,
+   "references": [
+    "m01_001",
+    "glowmoss_sprite",
+    "wolf_pup",
+    "map1_malgin",
+    "cave_rat"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_sun_bloom": {
+   "exp": 15,
+   "ap": 5,
+   "references": [
+    "cave_rat",
+    "poison_cap",
+    "prank_pixie",
+    "map1_aper",
+    "map1_kobold"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_spark_golem": {
+   "exp": 35,
+   "ap": 10,
+   "references": [
+    "bog_zombie",
+    "fire_lizard",
+    "fort_bandit",
+    "mud_slime",
+    "wisp_dragonfly"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_stone_young": {
+   "exp": 32,
+   "ap": 10,
+   "references": [
+    "stone_statue",
+    "wandering_armor",
+    "dark_crow",
+    "ice_ghost",
+    "m02_001"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_crystal_fae": {
+   "exp": 33,
+   "ap": 10,
+   "references": [
+    "paper_golem",
+    "stone_statue",
+    "wandering_armor",
+    "dark_crow",
+    "ice_ghost"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_reservoir_jelly": {
+   "exp": 60,
+   "ap": 10,
+   "references": [
+    "map2_reservoir_varnaga",
+    "exp_moonlit_lake_2",
+    "m03_002",
+    "map2_reservoir_aquaguard",
+    "m03_001"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_drowned_marshal": {
+   "exp": 53,
+   "ap": 12,
+   "references": [
+    "map3_drowned_neval",
+    "map3_moon_selun",
+    "map3_palace_glacien",
+    "map3_drowned_velis",
+    "m03_006"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_tide_ghost": {
+   "exp": 44,
+   "ap": 10,
+   "references": [
+    "map3_coral_cerula",
+    "owl_sage",
+    "rock_troll",
+    "map3_shore_kail",
+    "map3_glint_lira"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_moon_guard": {
+   "exp": 56,
+   "ap": 12,
+   "references": [
+    "m03_006",
+    "map3_drowned_krall",
+    "map3_drowned_serag",
+    "map3_moon_nimbis",
+    "map3_drowned_neval"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_ash_beetle": {
+   "exp": 86,
+   "ap": 20,
+   "references": [
+    "iron_worm",
+    "map4_ash_hound",
+    "map4_ash_mont",
+    "cursed_idol",
+    "map4_ash_ignis"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_flame_demon": {
+   "exp": 92,
+   "ap": 22,
+   "references": [
+    "map4_ash_ignis",
+    "map4_obsid_quarn",
+    "map4_cloud_safir",
+    "map4_ridge_volten",
+    "map3_trench_moray"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_frost_bird": {
+   "exp": 92,
+   "ap": 22,
+   "references": [
+    "map4_ash_ignis",
+    "map4_obsid_quarn",
+    "map4_cloud_safir",
+    "map4_ridge_volten",
+    "map3_trench_moray"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_coolant_slime": {
+   "exp": 92,
+   "ap": 22,
+   "references": [
+    "map4_ash_ignis",
+    "map4_obsid_quarn",
+    "map4_cloud_safir",
+    "map4_ridge_volten",
+    "map3_trench_moray"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_star_fairy": {
+   "exp": 101,
+   "ap": 25,
+   "references": [
+    "map4_flame_ignel",
+    "map4_cloud_zeon",
+    "map4_ridge_olarn",
+    "map1_castle_knight",
+    "map4_melt_volk"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_frost_dragon": {
+   "exp": 138,
+   "ap": 33,
+   "references": [
+    "map4_den_ohrun",
+    "map4_den_rugath",
+    "map5_lab_zemorg",
+    "map5_core_vohld",
+    "map5_core_zenith"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_fan_giant": {
+   "exp": 101,
+   "ap": 25,
+   "references": [
+    "map5_trans_mill",
+    "map5_auto_trixel",
+    "map1_castle_knight",
+    "map4_flame_ignel",
+    "map4_cloud_zeon"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_auto_ranger": {
+   "exp": 111,
+   "ap": 27,
+   "references": [
+    "map5_trans_voltis",
+    "map5_seal_shivra",
+    "map5_alloy_bruk",
+    "map4_ridge_throm",
+    "map5_foundry_castor"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_seal_ghost": {
+   "exp": 112,
+   "ap": 27,
+   "references": [
+    "map5_foundry_castor",
+    "map5_trans_voltis",
+    "map5_auto_veklon",
+    "map5_seal_shivra",
+    "map5_alloy_bruk"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_tower_falcon": {
+   "exp": 124,
+   "ap": 30,
+   "references": [
+    "map4_den_rhodra",
+    "map5_alloy_jargo",
+    "map5_tower_volkrax",
+    "map5_lab_noedra",
+    "map5_core_naxel"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_lab_vine": {
+   "exp": 121,
+   "ap": 30,
+   "references": [
+    "map5_alloy_jargo",
+    "map5_lab_noedra",
+    "map5_tower_taldor",
+    "map4_sky_solfer",
+    "map4_den_rhodra"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_lab_moth": {
+   "exp": 124,
+   "ap": 30,
+   "references": [
+    "map4_den_rhodra",
+    "map5_alloy_jargo",
+    "map5_tower_volkrax",
+    "map5_lab_noedra",
+    "map5_core_naxel"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_core_spirit": {
+   "exp": 132,
+   "ap": 32,
+   "references": [
+    "map5_lab_zemorg",
+    "map5_core_vohld",
+    "map4_den_ohrun",
+    "map5_tower_volkrax",
+    "map5_core_naxel"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_sealed_dragon": {
+   "exp": 162,
+   "ap": 40,
+   "references": [
+    "map4_future_berio",
+    "map5_null_lyssa",
+    "map5_null_eyris",
+    "map5_null_zenrak",
+    "map5_null_rheza"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_sealed_golem": {
+   "exp": 162,
+   "ap": 40,
+   "references": [
+    "map5_null_eyris",
+    "map4_future_berio",
+    "map5_null_rheza",
+    "map5_null_lyssa",
+    "map5_null_zenrak"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_sealed_spirit": {
+   "exp": 162,
+   "ap": 40,
+   "references": [
+    "map4_future_berio",
+    "map5_null_lyssa",
+    "map5_null_eyris",
+    "map5_null_zenrak",
+    "map5_null_rheza"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_sealed_moth": {
+   "exp": 162,
+   "ap": 40,
+   "references": [
+    "map5_null_lyssa",
+    "map4_future_berio",
+    "map5_null_zenrak",
+    "map5_null_eyris",
+    "map5_null_rheza"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  },
+  "eq3_sealed_tree": {
+   "exp": 162,
+   "ap": 40,
+   "references": [
+    "map5_null_lyssa",
+    "map4_future_berio",
+    "map5_null_zenrak",
+    "map5_null_eyris",
+    "map5_null_rheza"
+   ],
+   "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+  }
+ },
+ "unchanged": [
+  "dungeon rank and layout",
+  "existing EXP/AP and loot definitions",
+  "essence conversion proposal and formation weights",
+  "enemy attributes, resistances and role unless specified"
+ ]
+}
