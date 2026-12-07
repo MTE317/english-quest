@@ -176,7 +176,22 @@ export function makeWorldBountyOffer(data, dungeonId, row, option, season, rng) 
     enemies:distinguishNames([main,...escorts.map(id=>makeEnemy(data,id,{dungeonId}))])};
 }
 
-function authoredEncounter(data,dungeonId,formation,rng,{season,elites,maxElites}) {
+function scaleEnemy(enemy, scale) {
+  if (!scale) return enemy;
+  enemy.hp = enemy.maxHp = Math.max(1, Math.round(enemy.maxHp * (scale.hp ?? 1)));
+  enemy.str = Math.round(enemy.str * (scale.power ?? 1) * 100) / 100;
+  enemy.mag = Math.round(enemy.mag * (scale.magicPower ?? scale.power ?? 1) * 100) / 100;
+  if (scale.mp != null) enemy.mp = enemy.maxMp = Math.round(enemy.maxMp * scale.mp);
+  if (scale.sweepEvery != null) enemy.sweepEvery = scale.sweepEvery;
+  if (scale.enragedSweep) enemy.enragedSweep = { ...scale.enragedSweep };
+  if (scale.sweepUses != null) {
+    const sweep = enemy.skillProfile?.skills.find(skill => skill.sweep);
+    if (sweep) sweep.maxUses = scale.sweepUses;
+  }
+  return enemy;
+}
+
+function authoredEncounter(data,dungeonId,formation,rng,{season,elites,maxElites,scale}) {
   const count=Number(drawWeighted(Object.entries(formation.counts),rng,([,weight])=>weight)[0]);
   const chosen=drawWeighted(formation.patterns.filter(p=>p.count===count),rng,p=>p.weight);
   const ids=[...chosen.enemies];
@@ -199,7 +214,8 @@ function authoredEncounter(data,dungeonId,formation,rng,{season,elites,maxElites
       break;
     }
   }
-  const enemies=distinguishNames(ids.map((id,i)=>makeEnemy(data,id,{dungeonId,eliteId:i===eliteIndex?'elite':null})));
+  const enemies=distinguishNames(ids.map((id,i)=>scaleEnemy(
+    makeEnemy(data,id,{dungeonId,eliteId:i===eliteIndex?'elite':null}), scale)));
   enemies[0].formationId=chosen.id;
   if (seasonalVariant) enemies[0].seasonalVariant=seasonalVariant;
   return enemies;
@@ -211,11 +227,20 @@ export function makeEncounter(data, dungeonId, floor, rng, {
   const row = rowOverride ?? floorRow(data, dungeonId, floor);
   const world = data.worldRoutes?.nodes.find(node => node.id === dungeonId);
   if (world) {
+    const tuning = world.fixedBattles ? data.balance.world_combat : null;
+    const ordinaryScale = tuning?.ordinary?.[world.region ?? 1];
     if (boss && row.worldFixedEncounter) {
-      const fixed=row.worldFixedEncounter;
-      return distinguishNames(fixed.enemies.map(id=>({...makeEnemy(data,id,{dungeonId,boss:id===fixed.boss}), formationDisplayOrder:fixed.displayOrder?.indexOf(id)})));
+      const fixed = row.worldFixedEncounter;
+      const scale = tuning?.bosses?.[fixed.boss] ?? row.worldCombatScale;
+      return distinguishNames(fixed.enemies.map(id => {
+        const enemy = makeEnemy(data, id, { dungeonId, boss: id === fixed.boss });
+        enemy.formationDisplayOrder = fixed.displayOrder?.indexOf(id);
+        return id === fixed.boss ? scaleEnemy(enemy, scale) : enemy;
+      }));
     }
-    if (!boss && row.worldEncounter?.formation) return authoredEncounter(data,dungeonId,row.worldEncounter.formation,rng,{season,elites,maxElites});
+    if (!boss && row.worldEncounter?.formation) {
+      return authoredEncounter(data, dungeonId, row.worldEncounter.formation, rng, {season, elites, maxElites, scale: ordinaryScale ?? row.worldCombatScale});
+    }
     const profile = row.worldEncounter ?? world;
     const count = boss ? 1 : Math.min(5, profile.counts[0] + Math.floor(rng() * (profile.counts[1] - profile.counts[0] + 1)));
     const choices = encounterWeights(data,dungeonId,season).filter(choice => profile.pool.includes(choice.monster.id)
@@ -242,15 +267,8 @@ export function makeEncounter(data, dungeonId, floor, rng, {
     const enemies = ids.map(id => {
       const eliteId = elites && !boss && eliteCount < eliteLimit ? rollMonsterElite(data, id, rng) : null;
       const enemy = makeEnemy(data, id, { dungeonId, boss, eliteId });
-      // 初期地域の配置ごとの調整。モンスターの標準値・他の地域・報酬は変えない。
-      if (row.worldCombatScale) {
-        const { hp, power } = row.worldCombatScale;
-        enemy.hp = enemy.maxHp = Math.max(1, Math.round(enemy.maxHp * hp));
-        enemy.str = Math.round(enemy.str * power * 100) / 100;
-        enemy.mag = Math.round(enemy.mag * power * 100) / 100;
-      }
       if (enemy.eliteId) eliteCount++;
-      return enemy;
+      return scaleEnemy(enemy, row.worldCombatScale ?? (!boss ? ordinaryScale : null));
     });
     return distinguishNames(enemies);
   }

@@ -5,7 +5,7 @@ import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { startRun, startNextBattle, chooseWorldBounty, afterBattle, flushPendingLoot, returnToTown, chooseWorldExit, surveyWorldExit, enterWorldFrontier } from '../js/dungeon.js';
 import { worldEntries, worldNode, worldGraph, knownWorldDungeons, exitChoices } from '../js/world-journey.js';
-import { battleRewards, createBattle, enemyIntent } from '../js/battle.js';
+import { battleRewards, createBattle, enemyIntent, makeEnemy } from '../js/battle.js';
 import { makeEncounter } from '../js/encounter.js';
 import { materialsForEnemy } from '../js/loot.js';
 import { fixedBattleRewards } from '../js/monster-rewards.js';
@@ -113,13 +113,15 @@ function fight(s,k) {
       assert.equal(b.enemies.length,1);
       const e=actual[0];
       assert.deepEqual([e.monsterId,e.lv,e.weak,e.immune],[id,lv,[weak],[]]);
-      if(id==='map2_catacombs_nox'||id==='map2_gate_sylvan') {
-        assert.equal(enemyIntent(d,e,2).warning,true);
-        const intent=enemyIntent(d,e,3);
-        assert.equal(intent.sweep,true);
-        assert.equal(intent.skill.element,id.endsWith('nox')?'dark':'wind');
-        spendEnemySkill(e,intent.skill,3);
-        assert.equal(enemyIntent(d,e,6).sweep,false);
+      if (id === 'map2_catacombs_nox' || id === 'map2_gate_sylvan') {
+        for (const round of [2, 4, 6, 8]) {
+          assert.equal(enemyIntent(d, e, round - 1).warning, true);
+          const intent = enemyIntent(d, e, round);
+          assert.equal(intent.sweep, true);
+          assert.equal(intent.skill.element, id.endsWith('nox') ? 'dark' : 'wind');
+          spendEnemySkill(e, intent.skill, round);
+        }
+        assert.equal(enemyIntent(d, e, 10).sweep, false);
       }
     });
     if(floor<node(k).battles) {
@@ -150,6 +152,24 @@ for(const [target,stone] of [['05','map_stone_8'],['11','map_stone_6'],['12','ma
   assert.throws(()=>enter10(s),/公開された入口/);
   returnToTown(d,s);
   assert.ok(s.game.worldJourney.stones.includes(stone));
+});
+
+test('公開MAPの能力補正は戦闘個体のみに適用され、固定報酬と基礎データは維持', () => {
+  const dungeonId = node('05').id;
+  const [ordinary] = makeEncounter(d, dungeonId, 1, () => 0, { season: 'spring' });
+  const [boss] = makeEncounter(d, dungeonId, 6, () => 0, { boss: true, season: 'spring' });
+  for (const [enemy, scale] of [
+    [ordinary, d.balance.world_combat.ordinary[2]],
+    [boss, d.balance.world_combat.bosses[boss.monsterId]],
+  ]) {
+    const base = makeEnemy(d, enemy.monsterId, { dungeonId });
+    assert.equal(enemy.maxHp, Math.round(base.maxHp * scale.hp));
+    assert.equal(enemy.hp, enemy.maxHp);
+    assert.equal(enemy.str, Math.round(base.str * scale.power * 100) / 100);
+    assert.equal(enemy.mag, Math.round(base.mag * (scale.magicPower ?? scale.power) * 100) / 100);
+    assert.deepEqual(enemy.baseStats, base.baseStats);
+    assert.deepEqual(fixedBattleRewards(d, [enemy], dungeonId), fixedBattleRewards(d, [base], dungeonId));
+  }
 });
 
 test('MAP2中ボスから逃走して再読込しても、同じ戦闘番号・全回復の同一個体',()=>{

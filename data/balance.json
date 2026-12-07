@@ -1121,6 +1121,45 @@
     ],
     "note": "目標。実測結果はdocs/balance-report.mdとsim/resultsを参照。各条件で70%になる確率補正は行わない。"
   },
+  "world_combat": {
+    "ordinary": {
+      "1": { "hp": 1.08, "power": 1.04 },
+      "2": { "hp": 1.14, "power": 1.08 },
+      "3": { "hp": 1.14, "power": 1.08 },
+      "4": { "hp": 1.12, "power": 1.08 },
+      "5": { "hp": 1.12, "power": 1.08 }
+    },
+    "bosses": {
+      "map1_well_keeper": { "hp": 1.35, "power": 1.12 },
+      "map1_castle_mordred": { "hp": 1.55, "power": 1.18 },
+      "map1_castle_lord": { "hp": 1.08, "power": 1 },
+      "map2_catacombs_verm": { "hp": 1.65, "power": 1.35 },
+      "map2_catacombs_nox": { "hp": 2.4, "power": 1.45, "magicPower": 2.3, "mp": 1.6, "sweepEvery": 2, "sweepUses": 4, "enragedSweep": { "round": 4, "power": 1.8 } },
+      "map2_pass_grondel": { "hp": 2.35, "power": 1.55, "mp": 1.6, "sweepEvery": 2, "sweepUses": 4, "enragedSweep": { "round": 4, "power": 1.45 } },
+      "map2_trail_valstorm": { "hp": 1.9, "power": 1.1, "magicPower": 1.2, "mp": 1.6, "sweepEvery": 2, "sweepUses": 4 },
+      "map2_gate_bulk": { "hp": 1.65, "power": 1.25 },
+      "map2_gate_sylvan": { "hp": 2.4, "power": 1.45, "magicPower": 1.45, "mp": 1.6, "sweepEvery": 2, "sweepUses": 4, "enragedSweep": { "round": 4, "power": 1.6 } },
+      "map3_coral_shelka": { "hp": 1.8, "power": 1.55, "magicPower": 1.65 },
+      "map3_city_zalk": { "hp": 1.65, "power": 1.4 },
+      "map3_city_neris": { "hp": 2.2, "power": 1.45, "magicPower": 2, "mp": 1.6, "sweepEvery": 2, "sweepUses": 4 },
+      "map3_altar_selene": { "hp": 2.2, "power": 1.45, "magicPower": 2, "mp": 1.6, "sweepEvery": 2, "sweepUses": 4 },
+      "map3_palace_triton": { "hp": 1.7, "power": 1.4 },
+      "map3_palace_neptos": { "hp": 2.3, "power": 1.45, "magicPower": 2.2, "mp": 1.9, "sweepEvery": 2, "sweepUses": 8, "enragedSweep": { "round": 5, "power": 1.7, "every": 1 } },
+      "map4_ridge_zaig": { "hp": 2.1, "power": 1.45, "magicPower": 2.2, "mp": 1.6, "sweepEvery": 2, "sweepUses": 4 },
+      "map4_spring_aster": { "hp": 2.1, "power": 1.45, "magicPower": 2.2, "mp": 1.6, "sweepEvery": 2, "sweepUses": 4 },
+      "map4_canopy_orion": { "hp": 1.55, "power": 1.45 },
+      "map4_canopy_caeloth": { "hp": 2.2, "power": 1.45, "magicPower": 2.3, "mp": 1.9, "sweepEvery": 2, "sweepUses": 8, "enragedSweep": { "round": 5, "power": 2.05, "every": 1 } },
+      "map4_den_baruk": { "hp": 1.65, "power": 1.45 },
+      "map4_den_ryuzan": { "hp": 2.3, "power": 1.45, "magicPower": 2.4, "mp": 1.9, "sweepEvery": 2, "sweepUses": 8, "enragedSweep": { "round": 6, "power": 1.85, "every": 1 } },
+      "map5_foundry_bastion": { "hp": 2.05, "power": 1.45, "magicPower": 2.3, "mp": 1.6, "sweepEvery": 2, "sweepUses": 4 },
+      "map5_seal_gramus": { "hp": 1.6, "power": 1.45 },
+      "map5_tower_arkon": { "hp": 2.15, "power": 1.45, "magicPower": 2.4, "mp": 1.6, "sweepEvery": 2, "sweepUses": 4 },
+      "map5_core_vertig": { "hp": 1.6, "power": 1.45 },
+      "map5_core_lumegis": { "hp": 2.2, "power": 1.45, "magicPower": 2.5, "mp": 1.9, "sweepEvery": 2, "sweepUses": 8, "enragedSweep": { "round": 6, "power": 1.95, "every": 1 } },
+      "map5_null_orthez": { "hp": 1.6, "power": 1.45 },
+      "map5_null_azravel": { "hp": 2.4, "power": 1.18, "magicPower": 2.5, "mp": 1.9, "sweepEvery": 2, "sweepUses": 8, "enragedSweep": { "round": 7, "power": 2.1, "every": 1 } }
+    }
+  },
   "boss_patterns": {
     "enabled": true,
     "sweep_every": 3,

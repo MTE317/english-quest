@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadData, rngFor } from '../../sim/balance.mjs';
+import { enemyIntent } from '../js/battle.js';
 import { MemoryStorage } from './helpers.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
@@ -139,6 +140,21 @@ test('38/44の地域出口、41/45の町帰還・再訪、旧43→44合流は使
   assert.equal(forward.town,true);
   assert.equal(forward.target,undefined);
   assert.equal(s.game.worldJourney.visited.includes('44'),false);
+});
+
+test('零号の終盤の大技は前の巡に予告し、次から連続して威力が上がる', () => {
+  const [boss] = makeEncounter(data, node('45').id, 10, () => 0, { boss: true });
+  const normal = enemyIntent(data, boss, 2);
+  const precedingSweep = enemyIntent(data, boss, 6);
+  assert.equal(normal.sweep, true);
+  assert.equal(precedingSweep.power, normal.power);
+  assert.match(precedingSweep.label, /次の巡から全体攻撃が強化/);
+  for (const round of [7, 8]) {
+    const intent = enemyIntent(data, boss, round);
+    assert.equal(intent.sweep, true);
+    assert.equal(intent.power, normal.power * boss.enragedSweep.power);
+    assert.equal(intent.skill.element, normal.skill.element);
+  }
 });
 
 test('40/44/45固定ボスから逃げても戦闘を飛ばせない。40中ボスは地域ボス名声を追加しない',()=>{

@@ -8,6 +8,15 @@
  import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill, enemyBuffTarget } from './monster-skills.js?v=enemy-skills-1';
  // 戦闘：行動順・通常攻撃とスキル・1行動ごとに1問・属性・状態異常・道具・逃げる。
  //
+@@ -386,7 +387,7 @@
+   b.queue = units.map(({ side, i, spd }) => ({ side, i, spd }));
+ }
+
+-function endRound(data, game, b) {
++function endRound(data, game, b, onEnemyAction) {
+   // 時間差の攻撃
+   for (const d of b.delayed) {
+     d.turns -= 1;
 @@ -410,6 +411,16 @@
    for (const enemy of b.enemies) {
      if (enemy.hp > 0 && expireDoom(data, b, enemy, enemy.name)) enemy.hp = 0;
@@ -20,7 +29,7 @@
 +      markPreview(b, 'chargeCancel', { enemy: i, reason: 'unavailable' });
 +      continue;
 +    }
-+    enemyTurn(data, game, b, i, charge);
++    enemyTurn(data, game, b, i, onEnemyAction, charge);
 +  }
    tick(b.partyBuffs);
    for (const a of b.allies) tick(a.buffs);
@@ -37,7 +46,16 @@
    }
    return !!b.result;
  }
-@@ -916,7 +932,12 @@
+@@ -456,7 +472,7 @@
+     if (b.result) return null;
+     if (b.queue.length === 0) {
+       if (checkDefeat(game, b)) return null;
+-      if (b.round > 0) endRound(data, game, b);
++      if (b.round > 0) endRound(data, game, b, onEnemyAction);
+       if (checkEnd(game, b)) return null;
+       if (b.round >= f(data, 'max_rounds')) { b.result = 'lose'; log(b, '戦いが長引き、力尽きた…'); return null; }
+       startRound(data, game, b);
+@@ -917,7 +933,12 @@
    const chosenSkill = reserved && act.type==='landing' ? reserved.skill
      : act.type === 'skill' ? effectiveSkill(data, m, data.skills.get(act.skillId), { generation:battleCombatGeneration(data, b) }) : null;
    beginMasterAction(data, game, b, i, chosenSkill);
@@ -51,7 +69,7 @@
      const beast=a.beast?{id:'druid_beast_attack',kind:'attack',elements:['blunt'],effect:{master:true,base:'phys',element:'blunt',m:.75,rules:{nature_beast:true,nature_normal_attack:true}}}:null;
      doAttack(data, game, b, i, beast, act.target, cm);
      if (correct) {
-@@ -1227,7 +1248,8 @@
+@@ -1228,7 +1249,8 @@
    let absorbedHp = 0;
    let actualDamage = 0;
    let weakMpGranted = false;
@@ -61,7 +79,7 @@
    // 基礎の通常正解MP回復とは別の装備・追加効果枠。
    const modernAffixes=affixBattleV2(data,b);
    const extraRoom=Math.ceil(maxMp(data,m)*(modernAffixes ? affixBattleLimit(data,'bonusMpPct') : f(data,'bonus_mp_action_cap')));
-@@ -1337,6 +1359,17 @@
+@@ -1338,6 +1360,17 @@
      return;
    }
    const targets = (allMul ? livingEnemies(b) : selectedTargets ?? attackTargets(b, kind, target)).slice(0,skill?.effect.target_limit??b.enemies.length);
@@ -79,22 +97,23 @@
    if (a.advancedAction?.executed) preparePursuitAttack(data,game,b,i,targets);
    if (weaponSkill(skill) && a.advancedAction?.executed) a.advancedAction.weaponTargets=targets;
    if (a.advancedAction?.executed) prepareDuelAttack(game, b, i, targets);
-@@ -2679,7 +2712,7 @@
+@@ -2682,7 +2715,7 @@
    const rule = data.balance.boss_patterns ?? {};
-   const every = Math.max(2, Number(rule.sweep_every ?? 3));
+   const every = Math.max(2, Number(enemy.sweepEvery ?? rule.sweep_every ?? 3));
    if (enemy.skillProfile) {
 -    const skill = enemy.skillProfile.skills.find(s => s.sweep);
 +    const skill = enemy.skillProfile.skills.find(s => s.sweep && !s.preview);
      const enabled = rule.enabled !== false && (enemy.boss || enemy.bounty) && skill && enemySkillAllowed(enemy,skill,round);
-     const sweep = Boolean(enabled && round > 0 && round % every === 0);
-     const warning = Boolean(enabled && round > 0 && (round+1) % every === 0);
-@@ -2784,8 +2817,15 @@
+     const enraged = enemy.enragedSweep;
+     const interval = current => current >= (enraged?.round ?? Infinity) ? enraged.every ?? every : every;
+@@ -2793,9 +2826,16 @@
    }
    for(const ally of b.allies)if(ally.decoy&&--ally.decoy.remaining<=0)delete ally.decoy;
  }
--function enemyTurn(data, game, b, e) {
-+function enemyTurn(data, game, b, e, charge = null) {
+-function enemyTurn(data, game, b, e, onEnemyAction) {
++function enemyTurn(data, game, b, e, onEnemyAction, charge = null) {
    const enemy = b.enemies[e];
+   const announce = name => onEnemyAction?.(e, name);
 +  if (!charge && enemy.previewCharge) return;
 +  delete enemy.previewCover;
 +  const cancel = reason => {
@@ -105,7 +124,7 @@
    const trapBlocked = ['sleep','freeze','stun','petrify'].some(id=>enemy.statuses[id]);
    b.enemyActionClock = (b.enemyActionClock ?? 0) + 1;
    const finish=(intent={})=>{finishCompanionEnemyAction(b);finishArcaneEnemy(data,game,b,e,intent);finishCivicEnemy(b,e);};
-@@ -2799,7 +2839,7 @@
+@@ -2809,7 +2849,7 @@
      hitEnemy(data, game, b, trap.actor, e, result.damage, { ...result, prefix: '仕掛け罠！' });
      if (result.landed && result.damage > 0) applyAttackStatuses(data, game, b, trap.actor, e, trap.skill.effect, trap.cm);
    }
@@ -114,7 +133,7 @@
    enemy.maxMp ??= enemyMpCapacity(enemy.lv, enemy.boss);
    enemy.mp ??= enemy.maxMp;
    // 複数の継続ダメージを合わせた上限。特化は強いが割合ダメージだけの即殺を防ぐ。
-@@ -2833,6 +2873,7 @@
+@@ -2843,6 +2883,7 @@
    }
    const skip = enemy.hp > 0 && (blockedAction(data, b, enemy) || (trapBlocked ? {name:'行動不能'} : null));
    if (enemy.hp <= 0 || skip) {
@@ -122,7 +141,7 @@
      if (skip && enemy.boss) enemy.controlGuardUntil = b.round + 1;
      log(b, skip ? enemy.name + 'は' + skip.name + 'で動けない' : enemy.name + 'を倒した！');
      finish();
-@@ -2842,6 +2883,7 @@
+@@ -2852,6 +2893,7 @@
    const forced = forcedAction(data, b, enemy);
    const forcedTargets = forced ? livingEnemies(b).filter((i) => i !== e || forced.kind === 'random_target')
      .map((i) => ({ side: 'enemy', i })) : null;
@@ -130,7 +149,7 @@
    if (forced?.kind === 'random_target') {
      game.party.forEach((_, i) => { if (canAct(game, b, i) && (enemy.sureHit || !isAirborne(b,i))) forcedTargets.push({ side: 'ally', i }); });
    }
-@@ -2885,16 +2927,55 @@
+@@ -2897,16 +2939,57 @@
 
    const alive = game.party.map((x, j) => j).filter((j) => game.party[j].hp > 0);
    if (!alive.length) { finish(); return; }
@@ -166,6 +185,7 @@
 +    if (preview?.skill.preview === 'charge') {
 +      enemy.previewCharge = { round: b.round + 1, skill, target: preview.target };
 +      markPreview(b, 'chargeStart', { enemy: e, target: preview.target, skill: skill.id, mp: enemy.mp });
++      announce(skill.name + 'の準備');
 +      const scope = preview.target === -1 ? '全体' : game.party[preview.target].name;
 +      log(b, `${enemy.name}は${skill.name}をため始めた（次の巡の終わり・${skill.magic ? '魔法' : '物理'}・${data.elements.get(skill.element).name}・${scope}）`);
 +      finish();
@@ -174,6 +194,7 @@
 +    if (preview?.skill.preview === 'cover') {
 +      enemy.previewCover = { target: preview.target, expiresRound: b.round + 1 };
 +      markPreview(b, 'coverStart', { enemy: e, target: preview.target });
++      announce(skill.name);
 +      log(b, `${enemy.name}が${b.enemies[preview.target].name}を守る構えを取った`);
 +      finish({performed:true, physical:true});
 +      return;
@@ -191,7 +212,7 @@
        recordRecovery(b, 'enemy', b.enemies.indexOf(friend), amount);
        log(b,`${enemy.name}の${skill.name}！ ${friend.name}のHPが${amount}回復した`);
      } else if (skill.kind === 'buff') {
-@@ -2936,14 +3017,14 @@
+@@ -2953,14 +3036,14 @@
    if (intent.warning) log(b, `${enemy.name}が力をためている！ ${intent.label}`);
    if (!skill && intent.sweep && Number.isFinite(enemy.mp)) enemy.mp -= intent.mp;
    if (intent.sweep) log(b, `${enemy.name}の${intent.label}！`);
@@ -208,10 +229,10 @@
 +  const targets = intent.sweep ? (charge ? alive.filter(i => canAct(game,b,i)) : alive)
 +    : fixedTarget != null ? [fixedTarget] : oldEligible.length
 +      ? [lured ?? (tauntValid ? tauntedBy : weighted(b, oldEligible, j => 1 + bval(b.allies[j].buffs, 'taunt') * f(data, 'taunt_weight')))] : [];
-   if (!targets.length) {log(b,`${enemy.name}の攻撃は届かなかった`);finish();return;}
-   const actionMagic = skill ? skill.magic : chance(b, enemy.magicRate) && !enemy.statuses.silence && (intent.sweep || (enemy.mp ?? Infinity) >= 2);
-   if (!skill && actionMagic && !intent.sweep && Number.isFinite(enemy.mp)) enemy.mp -= 2;
-@@ -3000,7 +3081,12 @@
+   const namedAttack = intent.sweep ? intent.label : skill?.name;
+   if (!targets.length) {
+     announce(namedAttack ?? '通常攻撃');
+@@ -3025,7 +3108,12 @@
        continue;
      }
      const burn = !magic && enemy.statuses.burn ? 1 - OLD_DOWN_RATE : 1;
@@ -225,24 +246,23 @@
        * statModifier(data, bval(enemy.buffs ?? {}, magic ? 'mag' : 'str'),
          enemyStatDebuff(data, enemy, magic ? 'mag' : 'str') + (1 - burn), enemy.boss)
        * (enemy.statuses.fear ? 0.8 : 1);
-@@ -3022,6 +3108,7 @@
+@@ -3047,12 +3135,15 @@
      const ecut = allyElementMultiplier(data, game, b, t, attackElement, magic);
      const dmg = evaluate(f(data, 'enemy_damage'), { atk, df, r: between(b, f(data, 'enemy_rand')) })
        * Math.max(f(data, 'minimum_damage_share'), cover * cut * ecut)
 +      * (ta.previewGuardRound === b.round ? .60 : 1)
        * (activeField(game,b) && incomingElements.includes(b.field.element)?1+b.field.rate:1);
-     const elName = attackElement ? data.elements.get(attackElement)?.name : null;
      const beforeHp = target.hp;
-@@ -3029,6 +3116,8 @@
+     if(orderCut>0){if(ta.strategistOrder?.type==='guard')delete ta.strategistOrder;
        if(ta.strategistUltimate)delete ta.strategistUltimate.guard;}
      const remaining=!intent.sweep&&t===original ? absorbCompanionGuard(data,game,b,t,dmg) : dmg;
-     if(remaining>0)damageAlly(data, game, b, t, remaining, `${enemy.name}の${skill?.name ?? (magic ? `${elName ?? ''}魔法` : '攻撃')}！ ${target.name}に`, { side: 'enemy', i: e, direct:true });
+     if(remaining>0)damageAlly(data, game, b, t, remaining, `${enemy.name}の${skill?.name ?? magicName ?? '攻撃'}！ ${target.name}に`, { side: 'enemy', i: e, direct:true });
 +    if (charge || skill?.preview === 'poisonCombo')
 +      markPreview(b, 'previewDamage', { enemy: e, target: t, actual: beforeHp - target.hp, calculated: Math.round(remaining), boosted: combo, charged: Boolean(charge) });
      if (target.hp < beforeHp) noteDuelHit(game, b, t, e);
      legendaryAfterDamage(data,game,b,t,beforeHp);
      if (masterCover && t !== original && target.hp < beforeHp) {onMasterCover(data, game, b, t, true);legendaryOnCover(data,game,b,t,true);}
-@@ -3051,6 +3140,10 @@
+@@ -3075,6 +3166,10 @@
           } else if (inflicted) {
            const cur = ta.statuses[st.id];
            if (cur && st.kind === 'dot') { cur.n = Math.min(3, cur.n + 1); cur.turns = st.turns; } else ta.statuses[st.id] = { turns: st.turns, n: 1 };
