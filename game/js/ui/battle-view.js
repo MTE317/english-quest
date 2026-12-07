@@ -305,7 +305,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     el('section', { class: 'battle-stage', 'aria-label': '戦場' },
       el('div', { class: 'battle-location' },
         el('h2', {}, run.label ?? data.dungeons.get(run.dungeonId).name),
-        el('span', { class: 'battle-floor' }, run.challenge ? `${(run.battlesDone ?? 0) + 1}戦目` : `${run.floor}階`)),
+        run.challenge ? el('span', { class: 'battle-floor' }, `${(run.battlesDone ?? 0) + 1}戦目`) : null),
       enemies),
     log,
     panel,

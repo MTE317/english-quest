@@ -11,7 +11,7 @@ import {
 import { maxHp, maxMp, gearDef } from '../character.js?v=individual-weapon-rules-1';
 import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=first-job-fee-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, itemShopWithWorkbench, managementView, templeExtras } from '../ui/facility-view.js?v=essence-exchange-1';
+import { workshopView, itemShopWithWorkbench, managementView, templeExtras } from '../ui/facility-view.js?v=dungeon-display-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -149,7 +149,7 @@ function facilityDirectory() {
 function showHome(g) {
   if (session.inDungeon) {
     const run = session.run;
-    const detail = [run.label ?? data.dungeons.get(run.dungeonId)?.name, run.floor && `${run.floor}階`].filter(Boolean).join('・');
+    const detail = run.label ?? data.dungeons.get(run.dungeonId)?.name;
     render(view, sceneHeader(run.challenge ? '挑戦の途中' : '遠征の途中', 'wilds',
       { detail, action: heroAction(run.challenge ? 'challenge.html' : 'dungeon.html', '冒険を続ける') }));
     return;
@@ -185,15 +185,12 @@ function guildFame() {
   const g = session.game;
   const st = nextRankStatus(data, g);
   const rec = g.guildRecords ?? {};
-  const rule = data.balance.guild_points ?? {};
-  const base = rule.base_by_star ?? [];
-  const sample = star => base[star - 1] ?? 0;
   const ways = [
-    ['地点を初めて踏破する', rule.first_clear_multiplier, '1か所につき1回'],
-    ['図鑑の項目を完成させる（ドロップまで判明）', rule.bestiary_multiplier, '1種類につき1回'],
-    ['ボスを初めて倒す', rule.boss_first_multiplier, 'ボスごとに1回'],
-    ['ボスを倒す（2回目から）', rule.boss_repeat_multiplier, '何度でも'],
-    ['賞金首を倒す', rule.bounty_kill_multiplier, '何度でも'],
+    ['地点を初めて踏破する', '1か所につき1回'],
+    ['図鑑の項目を完成させる（ドロップまで判明）', '1種類につき1回'],
+    ['ボスを初めて倒す', 'ボスごとに1回'],
+    ['ボスを倒す（2回目から）', '何度でも'],
+    ['賞金首を倒す', '何度でも'],
   ];
   return [
     el('h2', {}, '冒険者ランク'),
@@ -203,9 +200,8 @@ function guildFame() {
     el('p', { class: 'small muted' }, '名声ポイントが必要数に達すると自動で昇格します。施設の強化には別途投資が必要です。'),
     el('section', { class: 'panel small', 'aria-labelledby': 'guild-points-title' },
       el('h3', { id: 'guild-points-title' }, '名声ポイントの入り方'),
-      el('p', { class: 'small muted' }, '遠征で次のことをすると、その場で名声ポイントが入ります。★が高いほど多く入ります。'),
-      el('ul', {}, ways.map(([label, m, note]) => el('li', {},
-        `${label}：★1 ${sample(1) * (m ?? 0)}・★2 ${sample(2) * (m ?? 0)}・★3 ${sample(3) * (m ?? 0)}（${note}）`))),
+      el('p', { class: 'small muted' }, '遠征で次のことをすると、その場で名声ポイントが入ります。'),
+      el('ul', {}, ways.map(([label, note]) => el('li', {}, `${label}（${note}）`))),
       el('p', { class: 'small' }, `これまで：初踏破 ${rec.clears?.length ?? 0}か所・図鑑の完成 ${rec.bestiary?.length ?? 0}種・討伐したボス ${rec.bosses?.length ?? 0}体`)),
     el('a', { class: 'btn', href: 'study.html' }, 'ギルドの学び舎'),
   ];

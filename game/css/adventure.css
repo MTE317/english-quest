@@ -163,6 +163,7 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
   .expedition-party { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }
 .route-facts { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); border: 1px solid #485971; background: #0d1a2c; border-radius: 5px; }
+.route-info .route-facts { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .route-facts > div { padding: 8px 10px; min-width: 0; overflow-wrap: anywhere; }
 .route-facts > div + div { border-left: 1px solid var(--line); }
 .route-facts :is(small,strong) { display: block; }
