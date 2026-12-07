@@ -1240,7 +1240,7 @@ export function targetKind(data, action, member = null, battle = null) {
 
 /**
  * 行動と問題を保存する（答える前に閉じても、同じ問題・同じ行動で再開する）
- * @param action { type: 'attack'|'skill'|'item'|'flee', skillId?, itemId?, target?: number }
+ * @param action { type: 'attack'|'redesignGuard'|'skill'|'item'|'flee'|'landing', skillId?, itemId?, target?: number }
  * @param question quiz.js の makeQuestion の結果（と出題の理由）
  */
 export function setPending(b, action, question) {
@@ -3522,9 +3522,10 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       +legendaryIncomingCut(data,game,b,t,incomingElements[0])+finalIncomingCut(data,game,b,t,incomingElements);
     const cut = 1 - Math.min(f(data,'damage_cut_cap'),accumulatedCut);
     const ecut = allyElementMultiplier(data, game, b, t, attackElement, magic);
+    const guardCut = ta.redesignGuard?.through >= b.round ? ta.redesignGuard.cut : 0;
     const dmg = evaluate(f(data, 'enemy_damage'), { atk, df, r: between(b, f(data, 'enemy_rand')) })
       * Math.max(f(data, 'minimum_damage_share'), cover * cut * ecut)
-      * (charge&&ta.redesignGuard?.through>=b.round?1-ta.redesignGuard.cut:1)
+      * (1 - guardCut)
       * (activeField(game,b) && incomingElements.includes(b.field.element)?1+b.field.rate:1);
     const beforeHp = target.hp;
     if(battleCombatGeneration(data,b)===DEX_COMBAT && ta.swordGuardApplied){
