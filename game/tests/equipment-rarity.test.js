@@ -45,12 +45,12 @@ test('店売りは効果0で、通常ドロップと全再付与はレアリテ�
   const drop = rollGearDrop(data, game, dungeon.id, 1, () => 0.4);
   assert.ok(Object.keys(drop.affixes).length >= 0 && Object.keys(drop.affixes).length <= 7);
   const gear = makeGear(game, 'sword_t2', { rarity: 'rare', affixes: { STR: 3 } });
-  const price = 90; // ★1の基準収入1500Gの6%。
-  game.gold = price + 40; // 数値再抽選は2.5%を5G刻みに丸める。
+  const price = 70;
+  game.gold = price + 25;
   game.storage.materials.enchant_powder = 20;
   enchant(data, game, gear, null, () => 0.6);
   assert.ok(Object.keys(gear.affixes).length >= 2 && Object.keys(gear.affixes).length <= 4);
-  assert.equal(game.gold, 40);
+  assert.equal(game.gold, 25);
   assert.equal(game.storage.materials.enchant_powder, 10);
   const key = Object.keys(gear.affixes).find(name => !name.startsWith('ELEMENT:'));
   if (key) {

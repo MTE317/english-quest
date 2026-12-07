@@ -22,13 +22,12 @@ function use(c, correct = true, target = 0) {
   setPending(c.battle, { type:'item', itemId, target }, {});
   resolvePending(data, c.game, c.battle, correct);
 }
-test('看破の札は初期道具屋で200G、購入して敵単体に使用可能、移動中は不可', () => {
+test('看破の札は初期道具屋で70G、購入して敵単体に使用可能、移動中は不可', () => {
   const c = setup(), stock = itemShopStock(data, c.game).find(x=>x.item.id===itemId);
-  assert.equal(stock.price, 200);
-  assert.equal(stock.price, itemShopStock(data,c.game).find(x=>x.item.id==='potion').price);
+  assert.equal(stock.price, 70);
   c.game.gold = 500; delete c.game.items[itemId];
   assert.equal(buyItem(data,c.game,itemId,2),2);
-  assert.equal(c.game.gold,100); assert.equal(c.game.items[itemId],2);
+  assert.equal(c.game.gold,360); assert.equal(c.game.items[itemId],2);
   assert.equal(targetKind(data,{type:'item',itemId}),'enemy');
   assert.equal(actionOptions(data,c.game,c.battle,0).items.find(x=>x.item.id===itemId).reason,'');
   assert.equal(FIELD_ITEM_EFFECTS.includes(stock.item.effect),false);

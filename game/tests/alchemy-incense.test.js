@@ -59,11 +59,11 @@ test('香は戦闘中の道具に出ない。能力アップの薬と生命の�
   assert.equal(data.items.get('resist_fire_1').turns, null);
 });
 
-test('調合の数値：香は3個（Lv2は800G）、薬は2個で安く、まとめ調合が★3までにそろう', () => {
+test('調合の数値：香は3個（Lv2は360G）、薬は2個で安く、まとめ調合が★3までにそろう', () => {
   const g = id => data.alchemyRecipes.find(r => r.id === id);
-  assert.deepEqual([g('rc_resist_fire_1').qty, g('rc_resist_fire_1').gold], ['3', 800]);
-  assert.deepEqual([g('rc_resist_fire_2').qty, g('rc_resist_fire_2').gold], ['3', 7500]);
-  assert.deepEqual([g('rc_buff_str_1').gold, g('rc_buff_str_2').gold, g('rc_buff_str_3').gold, g('rc_buff_str_4').gold], [500, 3000, 13000, 32000]);
+  assert.deepEqual([g('rc_resist_fire_1').qty, g('rc_resist_fire_1').gold], ['3', 360]);
+  assert.deepEqual([g('rc_resist_fire_2').qty, g('rc_resist_fire_2').gold], ['3', 1200]);
+  assert.deepEqual([g('rc_buff_str_1').gold, g('rc_buff_str_2').gold, g('rc_buff_str_3').gold, g('rc_buff_str_4').gold], [140, 900, 3000, 6600]);
   const lv3 = data.alchemyRecipes.filter(r => Number(r.workshop_rank) === 3).map(r => r.result).sort();
   assert.deepEqual(lv3, ['buff_crt_1', 'buff_def_1', 'buff_mag_1', 'buff_res_1', 'buff_spd_1', 'buff_str_1', 'life_tonic']);
   assert.equal(data.alchemyRecipes.filter(r => Number(r.workshop_rank) === 5).length, 12);

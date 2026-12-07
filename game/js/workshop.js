@@ -182,9 +182,11 @@ export function enhanceQuote(data, game, gear) {
   const stone = stoneRequirement(data, gear.enh);
   if (!def || !row || !stone) return null;
   const cap = Number(capFor(data, game, facilityFor(def))?.enhance_cap ?? 0);
-  const rule = data.balance?.equipment_economy?.enhance;
+  const pricing = data.balance?.equipment_economy;
+  const rule = pricing?.enhance;
+  const income = pricing?.workshopIncomeByStar?.[def.star - 1] ?? data.economy.get(def.star)?.run_income;
   const slotMul = def.slot === 'weapon' ? 1 : rule?.nonWeaponGoldMultiplier ?? 0.5;
-  const base = rule ? data.economy.get(def.star)?.run_income * rule.goldIncomeRatios[gear.enh]
+  const base = rule ? income * rule.goldIncomeRatios[gear.enh]
     : goldScale(data) * equipmentTier(data, def.star).enhanceBase * Number(data.balance.enhance_cost_growth ?? 1.8) ** gear.enh;
   const price = rule ? roundEquipmentGold(base * slotMul) : roundGold(data, base * slotMul, 'ceil');
   const odds = Math.min(1, Number(row.success_rate) + (rule?.pityPerFailure ?? 0.05) * (gear.enhanceFailures ?? 0));

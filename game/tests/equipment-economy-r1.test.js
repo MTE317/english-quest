@@ -94,7 +94,7 @@ test('成功・失敗の実支払を段階別に記録。ロード後の分解�
   const g=setup();
   const gear=addGear(g,1,'common',9);
   g.storage.materials.enhancement_stone_5=8;
-  assert.equal(enhanceQuote(data,g,gear).price,975);
+  assert.equal(enhanceQuote(data,g,gear).price,270);
   assert.match(enhance(data,g,gear,()=>.9),/失敗/);
   assert.equal(gear.enh,9);
   assert.ok(Math.abs(enhanceQuote(data,g,gear).odds-.60)<1e-10);
@@ -143,11 +143,24 @@ test('全12★の強化、全再付与と数値再抽選の表示Gが旧10倍換
   for (let star=1;star<=12;star++) {
     const weapon=makeGear(g,gearDefId(star),{enh:2});
     const armor=makeGear(g,gearDefId(star,'head'),{enh:2});
-    const def=data.equipment.get(weapon.id), income=data.economy.get(star).run_income;
-    assert.equal(enhanceQuote(data,g,weapon).price,round5(income*.05));
-    assert.equal(enhanceQuote(data,g,armor).price,round5(income*.05*.5));
-    assert.equal(enchantCost(data,def),round5(income*.06));
-    assert.equal(enchantCost(data,def,'value'),round5(income*.025));
+    const def=data.equipment.get(weapon.id), income=data.balance.equipment_economy.workshopIncomeByStar[star - 1];
+    assert.equal(enhanceQuote(data,g,weapon).price,round5(income*.04));
+    assert.equal(enhanceQuote(data,g,armor).price,round5(income*.04*.5));
+    assert.equal(enchantCost(data,def),round5(income*.045));
+    assert.equal(enchantCost(data,def,'value'),round5(income*.015));
+    const steps = Array.from({length: 10}, (_, enh) => {
+      const gear = {...weapon, enh};
+      let pending = 1, expected = 0;
+      for (let enhanceFailures = 0; pending > 0; enhanceFailures++) {
+        const quote = enhanceQuote(data, g, {...gear, enhanceFailures});
+        expected += pending * quote.price;
+        pending *= 1 - quote.odds;
+      }
+      return expected;
+    });
+    assert.ok(Math.abs(steps.slice(0, 3).reduce((a,b) => a + b, 0) / income - 0.1) < 0.005);
+    const total = steps.reduce((a,b) => a + b, 0);
+    assert.ok(total >= income && total <= 1.5 * income);
   }
   assert.equal(enchantPowderCost(data),10);
   assert.equal(enchantPowderCost(data,'value'),5);

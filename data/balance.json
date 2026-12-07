@@ -8,50 +8,50 @@
   "guild_habitat": {
     "fees": {
       "map1_grassland": 100,
-      "map1_well": 150,
+      "map1_well": 200,
       "map1_woods": 150,
-      "map1_old_road": 200,
+      "map1_old_road": 150,
       "map1_hill": 200,
-      "map1_highway": 200,
-      "map1_field": 200,
-      "map1_valley": 500,
-      "map1_castle": 1500,
-      "map2_sluice_ruins": 500,
-      "map2_old_catacombs": 500,
-      "map2_white_quarry": 500,
-      "map2_misty_marsh": 500,
-      "map2_stoneguard_pass": 500,
-      "map2_blue_crystal_cave": 500,
-      "map2_sealed_reservoir": 1200,
-      "map2_windward_trail": 800,
-      "map2_forest_king_gate": 800,
-      "map3_wave_shore": 800,
-      "map3_coral_shoals": 800,
-      "map3_seabreeze_cliffs": 800,
+      "map1_highway": 150,
+      "map1_field": 150,
+      "map1_valley": 800,
+      "map1_castle": 2300,
+      "map2_sluice_ruins": 250,
+      "map2_old_catacombs": 350,
+      "map2_white_quarry": 300,
+      "map2_misty_marsh": 300,
+      "map2_stoneguard_pass": 300,
+      "map2_blue_crystal_cave": 300,
+      "map2_sealed_reservoir": 1000,
+      "map2_windward_trail": 500,
+      "map2_forest_king_gate": 600,
+      "map3_wave_shore": 500,
+      "map3_coral_shoals": 500,
+      "map3_seabreeze_cliffs": 500,
       "map3_surfsong_cave": 800,
-      "map3_pearl_cove": 800,
-      "map3_drowned_quarter": 1200,
-      "map3_moontide_altar": 1200,
-      "map3_ocean_palace": 1200,
-      "map3_abyssal_trench": 1500,
-      "map4_ash_foothills": 1200,
-      "map4_obsidian_crags": 1200,
-      "map4_scorching_ascent": 1500,
-      "map4_cloudcrest_ridge": 1500,
-      "map4_meltcrystal_cavern": 1500,
-      "map4_thundercrest": 1500,
-      "map4_starfall_spring": 1500,
-      "map4_firmament_altar": 2000,
-      "map4_primeval_dragon_den": 2000,
-      "map5_transport": 1500,
+      "map3_pearl_cove": 500,
+      "map3_drowned_quarter": 1000,
+      "map3_moontide_altar": 1450,
+      "map3_ocean_palace": 1000,
+      "map3_abyssal_trench": 2650,
+      "map4_ash_foothills": 900,
+      "map4_obsidian_crags": 800,
+      "map4_scorching_ascent": 1600,
+      "map4_cloudcrest_ridge": 2550,
+      "map4_meltcrystal_cavern": 1450,
+      "map4_thundercrest": 1650,
+      "map4_starfall_spring": 2500,
+      "map4_firmament_altar": 1850,
+      "map4_primeval_dragon_den": 2550,
+      "map5_transport": 1550,
       "map5_abandoned_foundry": 1500,
-      "map5_autonomous_district": 1500,
-      "map5_sealed_corridor": 1500,
-      "map5_alloy_vault": 1500,
-      "map5_central_elevator": 2000,
-      "map5_corrosion_lab": 2000,
-      "map5_ancient_city_heart": 2000,
-      "map5_sector_zero": 2500
+      "map5_autonomous_district": 1100,
+      "map5_sealed_corridor": 2550,
+      "map5_alloy_vault": 1450,
+      "map5_central_elevator": 1700,
+      "map5_corrosion_lab": 2500,
+      "map5_ancient_city_heart": 1900,
+      "map5_sector_zero": 6500
     }
   },
   "_note": "実ゲームのJSによる検証用。目標と測定結果はdocs/balance-report.md・sim/results参照。2026-11-23調整。",
@@ -1043,6 +1043,15 @@
     "retired_shop_investment_gold": [0, 3000, 6000, 11000, 20000, 34000, 70000, 100000, 300000, 500000, 1000000]
   },
   "job_change": {
+    "first_fee_by_unlock_rank": {
+      "E": 1600,
+      "E+": 3600,
+      "D": 7800,
+      "D+": 14400,
+      "C": 31400,
+      "C+": 51500,
+      "B": 55000
+    },
     "first_fee": 300
   },
   "new_game": {
@@ -1232,30 +1241,20 @@
     "_battle_gold_note": "戦闘で入るゴールドの倍率。2026-11-29 にクエスト報酬の廃止分と強化費用を補うため1.0から1.2へ"
   },
   "equipment_economy": {
+    "workshopIncomeByStar": [1500, 3500, 6300, 12100, 19600, 22900, 31000, 45000, 60000, 80000, 105000, 135000],
     "enhance": {
-      "goldIncomeRatios": [
-        0.025,
-        0.035,
-        0.05,
-        0.075,
-        0.1,
-        0.15,
-        0.22,
-        0.32,
-        0.45,
-        0.65
-      ],
+      "goldIncomeRatios": [0.025, 0.035, 0.04, 0.055, 0.075, 0.085, 0.1, 0.125, 0.15, 0.18],
       "pityPerFailure": 0.05,
       "nonWeaponGoldMultiplier": 0.5
     },
     "enchant": {
       "full": {
         "powder": 10,
-        "goldIncomeRatio": 0.06
+        "goldIncomeRatio": 0.045
       },
       "value": {
         "powder": 5,
-        "goldIncomeRatio": 0.025
+        "goldIncomeRatio": 0.015
       }
     },
     "dismantle_refund_fraction": 0.5,

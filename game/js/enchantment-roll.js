@@ -16,9 +16,11 @@ export const rarityRange = (data, rarity) => {
   return [base, base + 2];
 };
 export function enchantCost(data, def, mode = 'full') {
-  const rule = data.balance?.equipment_economy?.enchant?.[mode];
+  const pricing = data.balance?.equipment_economy;
+  const rule = pricing?.enchant?.[mode];
   const economy = data.economy.get(def.star);
-  return rule ? roundEquipmentGold(Number(economy?.run_income) * rule.goldIncomeRatio)
+  const income = pricing?.workshopIncomeByStar?.[def.star - 1] ?? economy?.run_income;
+  return rule ? roundEquipmentGold(Number(income) * rule.goldIncomeRatio)
     : Number(economy?.craft_gold ?? 0) * 2;
 }
 export const facilityValueMul = (data, game, generation = activeAffixGeneration(data)) =>
