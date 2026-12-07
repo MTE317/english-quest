@@ -1,0 +1,314 @@
+--- a/game/js/battle.js
++++ b/game/js/battle.js
+@@ -5,6 +5,7 @@
+ import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
+ import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
+ import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
++import { chargeBlocked, previewActionChoices, coverFor, markPreview, poisoned } from './enemy-action-preview.js';
+ import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill, enemyBuffTarget } from './monster-skills.js?v=enemy-skills-1';
+ // 戦闘：行動順・通常攻撃とスキル・1行動ごとに1問・属性・状態異常・道具・逃げる。
+ //
+@@ -410,6 +411,16 @@
+   for (const enemy of b.enemies) {
+     if (enemy.hp > 0 && expireDoom(data, b, enemy, enemy.name)) enemy.hp = 0;
+   }
++  for (const [i, enemy] of b.enemies.entries()) {
++    const charge = enemy.previewCharge;
++    if (!charge || charge.round > b.round) continue;
++    delete enemy.previewCharge;
++    if (checkEnd(game, b) || !enemyCanAct(enemy)) {
++      markPreview(b, 'chargeCancel', { enemy: i, reason: 'unavailable' });
++      continue;
++    }
++    enemyTurn(data, game, b, i, charge);
++  }
+   tick(b.partyBuffs);
+   for (const a of b.allies) tick(a.buffs);
+ }
+@@ -441,6 +452,11 @@
+   if (!b.enemies.some(enemyCanAct)) {
+     b.result = 'win';
+     log(b, b.enemies.some((enemy) => enemy.hp > 0) ? '残りの敵はすべて石化した！' : '敵をすべて倒した！');
++  }
++  if (b.result) for (const [i, enemy] of b.enemies.entries()) {
++    if (!enemy.previewCharge) continue;
++    delete enemy.previewCharge;
++    markPreview(b, 'chargeCancel', { enemy: i, reason: 'battleEnded' });
+   }
+   return !!b.result;
+ }
+@@ -916,7 +932,12 @@
+   const chosenSkill = reserved && act.type==='landing' ? reserved.skill
+     : act.type === 'skill' ? effectiveSkill(data, m, data.skills.get(act.skillId), { generation:battleCombatGeneration(data, b) }) : null;
+   beginMasterAction(data, game, b, i, chosenSkill);
+-  if (act.type === 'attack') {
++  if (act.type === 'previewGuard') {
++    a.previewGuardRound = b.round;
++    markPreview(b, 'guard', { ally: i });
++    log(b, `${m.name}は防御した`);
++  }
++  else if (act.type === 'attack') {
+     const beast=a.beast?{id:'druid_beast_attack',kind:'attack',elements:['blunt'],effect:{master:true,base:'phys',element:'blunt',m:.75,rules:{nature_beast:true,nature_normal_attack:true}}}:null;
+     doAttack(data, game, b, i, beast, act.target, cm);
+     if (correct) {
+@@ -1227,7 +1248,8 @@
+   let absorbedHp = 0;
+   let actualDamage = 0;
+   let weakMpGranted = false;
+-  const primaryTarget=b.enemies[target]?.hp>0?target:livingEnemies(b)[0], primaryHits=[];
++  let primaryTarget=b.enemies[target]?.hp>0?target:livingEnemies(b)[0];
++  const primaryHits=[];
+   // 基礎の通常正解MP回復とは別の装備・追加効果枠。
+   const modernAffixes=affixBattleV2(data,b);
+   const extraRoom=Math.ceil(maxMp(data,m)*(modernAffixes ? affixBattleLimit(data,'bonusMpPct') : f(data,'bonus_mp_action_cap')));
+@@ -1337,6 +1359,17 @@
+     return;
+   }
+   const targets = (allMul ? livingEnemies(b) : selectedTargets ?? attackTargets(b, kind, target)).slice(0,skill?.effect.target_limit??b.enemies.length);
++  if (kind === 'enemy' && !allMul && targets.length === 1) {
++    const requested = targets[0];
++    const protector = coverFor(b, requested);
++    if (protector >= 0) {
++      delete b.enemies[protector].previewCover;
++      targets[0] = protector;
++      primaryTarget = protector;
++      markPreview(b, 'coverIntercept', { enemy: protector, target: requested });
++      log(b, `${b.enemies[protector].name}が${b.enemies[requested].name}をかばった！`);
++    }
++  }
+   if (a.advancedAction?.executed) preparePursuitAttack(data,game,b,i,targets);
+   if (weaponSkill(skill) && a.advancedAction?.executed) a.advancedAction.weaponTargets=targets;
+   if (a.advancedAction?.executed) prepareDuelAttack(game, b, i, targets);
+@@ -2679,7 +2712,7 @@
+   const rule = data.balance.boss_patterns ?? {};
+   const every = Math.max(2, Number(rule.sweep_every ?? 3));
+   if (enemy.skillProfile) {
+-    const skill = enemy.skillProfile.skills.find(s => s.sweep);
++    const skill = enemy.skillProfile.skills.find(s => s.sweep && !s.preview);
+     const enabled = rule.enabled !== false && (enemy.boss || enemy.bounty) && skill && enemySkillAllowed(enemy,skill,round);
+     const sweep = Boolean(enabled && round > 0 && round % every === 0);
+     const warning = Boolean(enabled && round > 0 && (round+1) % every === 0);
+@@ -2784,8 +2817,15 @@
+   }
+   for(const ally of b.allies)if(ally.decoy&&--ally.decoy.remaining<=0)delete ally.decoy;
+ }
+-function enemyTurn(data, game, b, e) {
++function enemyTurn(data, game, b, e, charge = null) {
+   const enemy = b.enemies[e];
++  if (!charge && enemy.previewCharge) return;
++  delete enemy.previewCover;
++  const cancel = reason => {
++    if (!charge) return;
++    markPreview(b, 'chargeCancel', { enemy: e, reason });
++    log(b, `${enemy.name}の${charge.skill.name}は中断された`);
++  };
+   const trapBlocked = ['sleep','freeze','stun','petrify'].some(id=>enemy.statuses[id]);
+   b.enemyActionClock = (b.enemyActionClock ?? 0) + 1;
+   const finish=(intent={})=>{finishCompanionEnemyAction(b);finishArcaneEnemy(data,game,b,e,intent);finishCivicEnemy(b,e);};
+@@ -2799,7 +2839,7 @@
+     hitEnemy(data, game, b, trap.actor, e, result.damage, { ...result, prefix: '仕掛け罠！' });
+     if (result.landed && result.damage > 0) applyAttackStatuses(data, game, b, trap.actor, e, trap.skill.effect, trap.cm);
+   }
+-  if(enemy.hp<=0)return;
++  if (enemy.hp <= 0) { cancel('defeated'); return; }
+   enemy.maxMp ??= enemyMpCapacity(enemy.lv, enemy.boss);
+   enemy.mp ??= enemy.maxMp;
+   // 複数の継続ダメージを合わせた上限。特化は強いが割合ダメージだけの即殺を防ぐ。
+@@ -2833,6 +2873,7 @@
+   }
+   const skip = enemy.hp > 0 && (blockedAction(data, b, enemy) || (trapBlocked ? {name:'行動不能'} : null));
+   if (enemy.hp <= 0 || skip) {
++    cancel(skip ? 'actionBlocked' : 'defeated');
+     if (skip && enemy.boss) enemy.controlGuardUntil = b.round + 1;
+     log(b, skip ? enemy.name + 'は' + skip.name + 'で動けない' : enemy.name + 'を倒した！');
+     finish();
+@@ -2842,6 +2883,7 @@
+   const forced = forcedAction(data, b, enemy);
+   const forcedTargets = forced ? livingEnemies(b).filter((i) => i !== e || forced.kind === 'random_target')
+     .map((i) => ({ side: 'enemy', i })) : null;
++  if (forced) cancel('forcedAction');
+   if (forced?.kind === 'random_target') {
+     game.party.forEach((_, i) => { if (canAct(game, b, i) && (enemy.sureHit || !isAirborne(b,i))) forcedTargets.push({ side: 'ally', i }); });
+   }
+@@ -2885,16 +2927,55 @@
+
+   const alive = game.party.map((x, j) => j).filter((j) => game.party[j].hp > 0);
+   if (!alive.length) { finish(); return; }
+-  const intent = enemyIntent(data, enemy, b.round);
+-  const choices = !intent.sweep ? enemySkillChoices(data,enemy,b.enemies,b.round) : [];
+-  const skill = intent.skill ?? (choices.length ? weighted(b,choices,s=>s.weight) : null);
++  const oldEligible = alive.filter(index => enemy.sureHit || !isAirborne(b, index));
++  const eligible = oldEligible.filter(index => !isPetrified(b, index));
++  const tauntedBy = enemy.statuses.taunt?.actor;
++  const tauntValid = eligible.includes(tauntedBy) && !['sleep', 'freeze', 'petrify', 'stun', 'paralysis'].some(id => b.allies[tauntedBy].statuses[id]);
++  if (charge && (chargeBlocked(enemy, charge.skill)
++    || (charge.target >= 0 && !canAct(game, b, charge.target)))) {
++    cancel(chargeBlocked(enemy, charge.skill) ? 'skillBlocked' : 'targetUnavailable');
++    finish();
++    return;
++  }
++  const intent = charge
++    ? { sweep: !!charge.skill.sweep, warning: false, power: charge.skill.power, skill: charge.skill, label: charge.skill.name }
++    : enemyIntent(data, enemy, b.round);
++  const previewChoices = !intent.skill && enemy.skillProfile?.skills.some(s => s.preview)
++    ? previewActionChoices(data, game, b, e, eligible, tauntValid ? tauntedBy : null, enemySkillAllowed, maxHp) : [];
++  const guaranteed = previewChoices.filter(option => option.skill.guaranteed)
++    .sort((a, b) => (b.skill.priority ?? 0) - (a.skill.priority ?? 0))[0];
++  const choices = !intent.sweep && !guaranteed
++    ? [...enemySkillChoices(data, enemy, b.enemies, b.round).map(skill => ({ skill })), ...previewChoices] : [];
++  const selected = guaranteed ?? (choices.length ? weighted(b, choices, option => option.skill.weight) : null);
++  const preview = selected?.skill.preview ? selected : null;
++  const skill = intent.skill ?? selected?.skill;
+   if (skill) {
+-    spendEnemySkill(enemy,skill,b.round);
++    if (!charge) spendEnemySkill(enemy,skill,b.round);
+     enemy.lastSkillId = skill.id;
++    if (preview?.skill.preview === 'charge') {
++      enemy.previewCharge = { round: b.round + 1, skill, target: preview.target };
++      markPreview(b, 'chargeStart', { enemy: e, target: preview.target, skill: skill.id, mp: enemy.mp });
++      const scope = preview.target === -1 ? '全体' : game.party[preview.target].name;
++      log(b, `${enemy.name}は${skill.name}をため始めた（次の巡の終わり・${skill.magic ? '魔法' : '物理'}・${data.elements.get(skill.element).name}・${scope}）`);
++      finish();
++      return;
++    }
++    if (preview?.skill.preview === 'cover') {
++      enemy.previewCover = { target: preview.target, expiresRound: b.round + 1 };
++      markPreview(b, 'coverStart', { enemy: e, target: preview.target });
++      log(b, `${enemy.name}が${b.enemies[preview.target].name}を守る構えを取った`);
++      finish({performed:true, physical:true});
++      return;
++    }
++    if (charge) {
++      markPreview(b, 'chargeRelease', { enemy: e, target: charge.target, skill: skill.id, mp: enemy.mp });
++      if (!intent.sweep) log(b, `${enemy.name}の${skill.name}！`);
++    }
+     if (skill.kind === 'heal') {
+-      const friend = enemyHealTarget(data,b.enemies);
++      const friend = preview ? b.enemies[preview.target] : enemyHealTarget(data,b.enemies);
+       const amount = Math.min(friend.maxHp-friend.hp,Math.max(1,Math.round(friend.maxHp*skill.rate)));
+       friend.hp += amount;
++      if (preview) markPreview(b, 'heal', { enemy: e, target: preview.target, amount });
+       recordRecovery(b, 'enemy', b.enemies.indexOf(friend), amount);
+       log(b,`${enemy.name}の${skill.name}！ ${friend.name}のHPが${amount}回復した`);
+     } else if (skill.kind === 'buff') {
+@@ -2936,14 +3017,14 @@
+   if (intent.warning) log(b, `${enemy.name}が力をためている！ ${intent.label}`);
+   if (!skill && intent.sweep && Number.isFinite(enemy.mp)) enemy.mp -= intent.mp;
+   if (intent.sweep) log(b, `${enemy.name}の${intent.label}！`);
+-  const tauntedBy = enemy.statuses.taunt?.actor;
+-  const eligible=alive.filter(index=>enemy.sureHit || !isAirborne(b,index));
+-  const tauntValid = eligible.includes(tauntedBy) && !['sleep', 'freeze', 'petrify', 'stun', 'paralysis'].some(id => b.allies[tauntedBy].statuses[id]);
++  const fixedTarget = charge?.target ?? preview?.target;
+   const lure=enemy.decoyLure,decoy=lure&&b.allies[lure.owner]?.decoy;
+-  const lured=!intent.sweep&&!intent.targetFixed&&decoy?.hp>0&&eligible.includes(decoy.target)
++  const lured=!intent.sweep&&fixedTarget==null&&!intent.targetFixed&&decoy?.hp>0&&oldEligible.includes(decoy.target)
+     &&chance(b,Math.min(.90,enemyStatusChance(data,enemy,b.round,'taunt',lure.rate,true)))?decoy.target:null;
+   if(lure)delete enemy.decoyLure;
+-  const targets = intent.sweep ? alive : eligible.length ? [lured??(tauntValid ? tauntedBy : weighted(b, eligible, (j) => 1 + bval(b.allies[j].buffs, 'taunt') * f(data, 'taunt_weight')))] : [];
++  const targets = intent.sweep ? (charge ? alive.filter(i => canAct(game,b,i)) : alive)
++    : fixedTarget != null ? [fixedTarget] : oldEligible.length
++      ? [lured ?? (tauntValid ? tauntedBy : weighted(b, oldEligible, j => 1 + bval(b.allies[j].buffs, 'taunt') * f(data, 'taunt_weight')))] : [];
+   if (!targets.length) {log(b,`${enemy.name}の攻撃は届かなかった`);finish();return;}
+   const actionMagic = skill ? skill.magic : chance(b, enemy.magicRate) && !enemy.statuses.silence && (intent.sweep || (enemy.mp ?? Infinity) >= 2);
+   if (!skill && actionMagic && !intent.sweep && Number.isFinite(enemy.mp)) enemy.mp -= 2;
+@@ -3000,7 +3081,12 @@
+       continue;
+     }
+     const burn = !magic && enemy.statuses.burn ? 1 - OLD_DOWN_RATE : 1;
+-    const atk = (magic ? enemy.mag : enemy.str) * intent.power
++    const combo = skill?.preview === 'poisonCombo' && poisoned(ta);
++    if (skill?.preview === 'poisonCombo') {
++      markPreview(b, 'poisonCombo', { enemy: e, target: t, boosted: combo });
++      if (combo) log(b, `${enemy.name}は${target.name}の毒に追い打ちをかけた！`);
++    }
++    const atk = (magic ? enemy.mag : enemy.str) * intent.power * (combo ? skill.comboPower : 1)
+       * statModifier(data, bval(enemy.buffs ?? {}, magic ? 'mag' : 'str'),
+         enemyStatDebuff(data, enemy, magic ? 'mag' : 'str') + (1 - burn), enemy.boss)
+       * (enemy.statuses.fear ? 0.8 : 1);
+@@ -3022,6 +3108,7 @@
+     const ecut = allyElementMultiplier(data, game, b, t, attackElement, magic);
+     const dmg = evaluate(f(data, 'enemy_damage'), { atk, df, r: between(b, f(data, 'enemy_rand')) })
+       * Math.max(f(data, 'minimum_damage_share'), cover * cut * ecut)
++      * (ta.previewGuardRound === b.round ? .60 : 1)
+       * (activeField(game,b) && incomingElements.includes(b.field.element)?1+b.field.rate:1);
+     const elName = attackElement ? data.elements.get(attackElement)?.name : null;
+     const beforeHp = target.hp;
+@@ -3029,6 +3116,8 @@
+       if(ta.strategistUltimate)delete ta.strategistUltimate.guard;}
+     const remaining=!intent.sweep&&t===original ? absorbCompanionGuard(data,game,b,t,dmg) : dmg;
+     if(remaining>0)damageAlly(data, game, b, t, remaining, `${enemy.name}の${skill?.name ?? (magic ? `${elName ?? ''}魔法` : '攻撃')}！ ${target.name}に`, { side: 'enemy', i: e, direct:true });
++    if (charge || skill?.preview === 'poisonCombo')
++      markPreview(b, 'previewDamage', { enemy: e, target: t, actual: beforeHp - target.hp, calculated: Math.round(remaining), boosted: combo, charged: Boolean(charge) });
+     if (target.hp < beforeHp) noteDuelHit(game, b, t, e);
+     legendaryAfterDamage(data,game,b,t,beforeHp);
+     if (masterCover && t !== original && target.hp < beforeHp) {onMasterCover(data, game, b, t, true);legendaryOnCover(data,game,b,t,true);}
+@@ -3051,6 +3140,10 @@
+          } else if (inflicted) {
+           const cur = ta.statuses[st.id];
+           if (cur && st.kind === 'dot') { cur.n = Math.min(3, cur.n + 1); cur.turns = st.turns; } else ta.statuses[st.id] = { turns: st.turns, n: 1 };
++          if ((st.id === 'poison' || st.id === 'toxic') && b.enemies.some(unit => unit.skillProfile?.skills.some(s => s.preview === 'poisonCombo'))) {
++            ta.poisonAppliedAt = b.actionClock;
++            markPreview(b, 'poisonApplied', { enemy: e, target: t });
++          }
+           if (st.persists && !target.persist.includes(st.id)) {
+             target.persist.push(st.id);
+             if (st.kind === 'maxhp_down') target.hp = Math.min(target.hp, maxHp(data, target));
+--- a/game/js/monster-skills.js
++++ b/game/js/monster-skills.js
+@@ -50,7 +50,7 @@
+ }
+
+ export function enemySkillChoices(data, enemy, enemies, round) {
+-  const allowed = (enemy.skillProfile?.skills ?? []).filter(s => !s.sweep && enemySkillAllowed(enemy,s,round)
++  const allowed = (enemy.skillProfile?.skills ?? []).filter(s => !s.sweep && !s.preview && enemySkillAllowed(enemy,s,round)
+     && (s.kind !== 'heal' || enemyHealTarget(data,enemies))
+     && (s.kind !== 'buff' || enemyBuffTarget(enemy,s,enemies)));
+   const heal = allowed.filter(s => s.kind === 'heal');
+--- /dev/null
++++ b/game/js/enemy-action-preview.js
+@@ -0,0 +1,45 @@
++// Isolated design verifier. Applied to a temporary copy of the battle engine.
++const COVER_BLOCKERS = new Set(['petrify', 'sleep', 'freeze', 'stun', 'paralysis', 'confusion', 'charm']);
++
++const byHealth = (units, health) => (a, b) => health(units[a]) - health(units[b]) || a - b;
++
++export const poisoned = unit => Boolean(unit.statuses.poison || unit.statuses.toxic);
++
++export function chargeBlocked(enemy, skill) {
++  return enemy.statuses.fear || (skill.magic ? enemy.statuses.silence : enemy.statuses.seal);
++}
++
++export function previewActionChoices(data, game, battle, index, eligible, taunter, allowed, maxHp) {
++  const enemy = battle.enemies[index];
++  const sort = byHealth(game.party, member => member.hp / maxHp(data, member));
++  const targets = (taunter === null ? eligible : [taunter]).sort(sort);
++  const friends = battle.enemies.flatMap((unit, i) => i !== index && unit.hp > 0 && !unit.statuses.petrify ? [i] : []);
++  const sortFriends = byHealth(battle.enemies, unit => unit.hp / unit.maxHp);
++  const available = enemy.skillProfile.skills.filter(skill => skill.preview && allowed(enemy, skill, battle.round));
++  return available.flatMap(skill => {
++    const kind = skill.preview;
++    let target;
++    if (kind === 'charge') target = skill.sweep ? (eligible.length ? -1 : undefined) : targets[0];
++    if (kind === 'heal') target = friends.filter(i => {
++      const unit = battle.enemies[i];
++      return unit.hp * 100 <= unit.maxHp * skill.threshold
++        && !Object.keys(unit.statuses).some(id => data.statusEffects.get(id)?.kind === 'noheal');
++    }).sort(sortFriends)[0];
++    if (kind === 'cover') target = friends.sort(sortFriends)[0];
++    if (kind === 'poisonCombo') target = targets.find(i => poisoned(battle.allies[i])
++      && (battle.allies[i].poisonAppliedAt ?? -1) < battle.actionClock);
++    if (kind === 'poisonApply') target = targets.find(i => !poisoned(battle.allies[i]));
++    return target === undefined ? [] : [{ skill, target }];
++  });
++}
++
++export function coverFor(battle, target) {
++  if (!(battle.enemies[target]?.hp > 0)) return -1;
++  return battle.enemies.findIndex((unit, i) => i !== target && unit.hp > 0 && unit.previewCover?.target === target
++    && battle.round <= unit.previewCover.expiresRound
++    && !Object.keys(unit.statuses).some(id => COVER_BLOCKERS.has(id)));
++}
++
++export function markPreview(battle, type, fields) {
++  (battle.previewEvents ??= []).push({ type, round: battle.round, ...fields });
++}
