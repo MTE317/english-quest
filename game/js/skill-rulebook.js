@@ -3,7 +3,7 @@ import { DEX_COMBAT, memberCombatGeneration } from './combat-rulebook.js?v=indiv
 const rate = x => Number.isFinite(x) && x >= 0 && x <= 1;
 const MODES = new Set(['dexTrap', 'dexAttack', 'copyBuff', 'stanceUp', 'stanceDown',
   'dexPassive', 'copyAfterBuff', 'shareDex']);
-const GROUPS = ['ultimate_changes', 'passive_changes', 'dex_passive_changes', 'resource_changes', 'dexChanges', 'basic_changes'];
+const GROUPS = ['ultimate_changes', 'passive_changes', 'dex_passive_changes', 'resource_changes', 'dexChanges', 'basic_changes', 'additional_changes'];
 const percentage = x => `${Math.round(x * 1000) / 10}%`;
 const record = value => value != null && typeof value === 'object' && !Array.isArray(value);
 
@@ -33,6 +33,13 @@ export function installSkillRulebook(data, config) {
         || (levels != null && (!Array.isArray(levels) || levels.length !== max || levels.some(effect => !record(effect))))
         || (patch == null && levels == null)) throw Error(`基本技能の調整値が不正です: ${id}`);
       table.set(id, { ...table.get(id), basic: definition });
+    } else if (group === 'additional_changes') {
+      if (!['additional', 'legendary'].includes(data.jobsById.get(base.job)?.tier)
+        || (mp != null && (!Number.isInteger(mp) || mp < 0))
+        || (patch != null && !record(patch))
+        || (levels != null && (!Array.isArray(levels) || levels.length !== max || levels.some(effect => !record(effect))))
+        || (mp == null && patch == null && levels == null)) throw Error(`追加職の技能調整値が不正です: ${id}`);
+      table.set(id, { ...table.get(id), additional: definition });
     } else table.set(id, { ...table.get(id), ...definition });
   }
   data.skillRulebook = table;
@@ -94,6 +101,15 @@ function withDexMode(effect, mode) {
 export function retuneSkill(data, member, skill, level, generation = memberCombatGeneration(data, member)) {
   const change = generation === DEX_COMBAT ? data.skillRulebook?.get(skill.id) : null;
   if (!change) return skill;
+  const retuned = tunedSkill(skill, level, change);
+  if (!change.additional) return retuned;
+  const { effect_merge: common, effects_by_level: levels, base_mp: mp } = change.additional;
+  const resolved = mergePatch(retuned.effect, common ?? {});
+  return { ...retuned, mp: mp ?? retuned.mp,
+    effect: { ...mergePatch(resolved, levels?.[level - 1] ?? {}), retuned: true } };
+}
+
+function tunedSkill(skill, level, change) {
   if (change.basic) {
     const { effect_merge: common, effects_by_level: levels, base_mp: mp } = change.basic;
     const resolved = mergePatch(skill.effect, common ?? {});
