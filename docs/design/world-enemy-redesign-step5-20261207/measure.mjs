@@ -180,6 +180,50 @@ export function measure(F,M,N,options={}){
  if(mode==='bounty'){
   for(let n of nodes)for(let b of n.bounties??[]){let out={node:n.key,bounty:b.id,name:M[b.id].name,star:n.rank};for(let spec of variants.filter(v=>['new0','prepared'].includes(v.key))){let rs=[];for(let k=0;k<(options.bountySamples??16);k++){let seed=(seedBase+Number(n.key)*7727+k*7919)>>>0,r=rng(seed^0x72812),season=seasons[k%4],floor=+pick(b.floors,r),ct=+pick(Object.keys(b.escortCounts),r,c=>b.escortCounts[c]),eligible=options.bountyCandidates?.filter(c=>c.node===n.key&&c.bountyId===b.id&&c.floor===floor&&c.season===season&&c.escortCount===ct)??[],set=pick(eligible[0]?.candidates??[],r,c=>c.weight),ids=[b.id,...(set?.escorts??[])];if(ids.length!==ct+1)throw Error('missing bounty escort '+b.id);let A=kit(n,'default',spec.enh,spec.prepared),bg=bag(n,spec.enh,spec.prepared);rs.push(battle(A,ids,n,'new',null,bg,.8,seed,adj));}out[spec.key]={n:rs.length,win:rnd(mean(rs.map(x=>+x.won))),questions:rnd(mean(rs.filter(x=>x.won).map(x=>x.questions)),1),hp:rnd(mean(rs.map(x=>x.remainingHP))),deaths:rnd(mean(rs.map(x=>x.allyDeaths))),p95Hit:rnd(quantile(rs.map(x=>x.maxHitShare),.95))};}bossDetail.push(out);}
  }
+ if(mode==='tune3'){
+  // Design-time attack budget, based on a transparent fixed kit. No adaptive damage or in-game scaling.
+  const prep=variants.find(v=>v.key==='prepared'),bare=variants.find(v=>v.key==='new0');
+  const candidates=[];
+  for(let style of ['single','mixed','wide'])for(let hit of [.40,.50,.60,.70,.80])candidates.push({style,hit,h:1});
+  for(let style of ['mixed','wide'])for(let hit of [.50,.65,.80])candidates.push({style,hit,h:1.2});
+  for(let n of nodes)for(let e of Object.entries(n.fixedBattles??{})){
+   let id=e[1].boss,p=M[id],g=p.grade;if(n.rank===1)continue;
+   let grid=[],best=null;let ref=kit(n,'default',0,false,bossLevelFor(n,e)-levelFor(n)),refPrep=kit(n,'default',5,true,bossLevelFor(n,e)-levelFor(n));let primary=p.role,ss=[p.basic,...p.skills],area=ss.find(s=>s.id!==p.basic.id&&s.kind==='attack'&&(s.targets==='all'||s.targets>1)),charge=ss.find(s=>s.kind==='charge');
+   // Calibrate the stats once, from median reference HP/defense. Keep all numbers fixed for all parties/levels.
+   const hpRef=quantile(ref.map(x=>x.maxHp),.5),defRef=quantile(ref.map(x=>x.s.def),.5),resRef=quantile(ref.map(x=>x.s.res),.5);
+   for(let c of candidates){
+    let skillPatch={},stat={};
+    // Normalize one unit of attack power to roughly 65% of reference HP (before target mitigation).
+    for(let [key,df] of [['str',defRef],['mag',resRef]])stat[key]=Math.min(6,Math.max(.75,(hpRef*.65*(100+df)/100/1.62)/p.stats[key]));
+    let powers={physical:p.stats.str*stat.str*1.62*100/(100+defRef)/hpRef,magic:p.stats.mag*stat.mag*1.62*100/(100+resRef)/hpRef};
+    const powerFor=(a,f)=>Math.round(clamp(f/powers[a.type??'physical'],.18,1.65)*1000)/1000;
+    let sks=ss.filter(x=>x.kind==='attack'||x.kind==='charge');
+    for(let a of sks){
+      if(a.kind==='charge'){
+        let frac=a.targets==='all'?Math.min(.95,c.hit+.26):Math.min(1.35,c.hit+.55);
+        skillPatch[a.id]={power:powerFor(a,frac),weight:Math.max(24,Math.min(a.weight,42)),cooldown:Math.max(2,a.cooldown??3)};
+      }else if(a.id===p.basic.id){
+        let t=c.style==='single'?2:c.style==='mixed'?3:(primary==='heavy'||primary==='guard'?3: 'all');
+        let frac=t==='all'?c.hit*.68:t===2?Math.min(.78,c.hit+.08):c.hit;
+        skillPatch[a.id]={targets:t,power:powerFor(a,frac),weight:65,mp:0,cooldown:0};
+      }else if(a===area){
+        let t=c.style==='single'?3:'all',frac=t==='all'?c.hit*.72:Math.min(.78,c.hit+.05);
+        skillPatch[a.id]={targets:t,power:powerFor(a,frac),weight:60,mp:Math.min(a.mp??3,4),cooldown:1};
+      }else{
+        let t=a.targets==='all'?'all':a.targets>1?a.targets:1,frac=t==='all'?c.hit*.68:t>1?c.hit:Math.min(.9,c.hit+.12);
+        skillPatch[a.id]={power:powerFor(a,frac),weight:Math.min(35,a.weight),cooldown:Math.max(1,a.cooldown??1)};
+      }
+    }
+    // Bosses without an area skill get pressure only through their named basic; no invented hidden action or phase.
+    let delta={hp:c.h,str:stat.str,mag:stat.mag,skillPatch};
+    let tune={...adj,enemies:{...adj.enemies,[id]:delta}},a=bossProbe(n,e,bare,'default',.8,options.tuneSamples??12,tune),b=bossProbe(n,e,prep,'default',.8,options.tuneSamples??12,tune);
+    let target=g==='midboss'?.35:g==='optionalBoss'?.10:.20,targetP=g==='optionalBoss'?.70:.85;
+    let score=7*Math.max(0,targetP-b.win)+3.5*Math.max(0,a.win-target)+.014*Math.max(0,b.questions-55)+.007*Math.max(0,18-b.questions)+1.2*Math.max(0,b.p95Hit-1.05)+.035*Math.abs(Math.log(c.h))+(c.style==='wide'?.09:c.style==='mixed'?.04:0);
+    let row={...c,delta,unprepared:a,prepared:b,score:rnd(score,4)};grid.push(row);if(!best||score<best.score)best={...row,score};
+   }
+   bossDetail.push({node:n.key,star:n.rank,boss:id,grade:g,reference:{hp:hpRef,def:defRef,res:resRef,baseLevel:bossLevelFor(n,e),preparedHp:quantile(refPrep.map(x=>x.maxHp),.5)},selected:best,grid});
+  }
+ }
  if(mode==='tune2'){
   const prep=variants.find(v=>v.key==='prepared'),bare=variants.find(v=>v.key==='new0');
   // Pressure changes target the already defined signature, rather than add hidden turns.
