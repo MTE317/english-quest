@@ -447,9 +447,10 @@ function checkEnd(game, b) {
 
 /**
  * 次に行動を選ぶ味方の番まで進める（敵の番・状態異常で動けない番はここで処理する）
+ * onEnemyAction は、敵が使った技を敵の添字と技名で通知する。
  * @returns b.turn（味方の番 { side:'ally', i }）か null（戦闘が終わった）
  */
-export function nextTurn(data, game, b) {
+export function nextTurn(data, game, b, { onEnemyAction } = {}) {
   if (b.turn || b.pending) return b.turn;
   for (let guard = 0; guard < 1000; guard++) {
     if (b.result) return null;
@@ -464,7 +465,7 @@ export function nextTurn(data, game, b) {
     if (checkEnd(game, b)) return null;
     const u = b.queue.shift();
     if (u.side === 'enemy') {
-      if (enemyCanAct(b.enemies[u.i])) enemyTurn(data, game, b, u.i);
+      if (enemyCanAct(b.enemies[u.i])) enemyTurn(data, game, b, u.i, onEnemyAction);
       continue;
     }
     const m = game.party[u.i];
@@ -2674,6 +2675,8 @@ function doFlee(data, game, b, correct, actor) {
 }
 
 // ---------------- 敵の番 ----------------
+export const ENEMY_TACTIC_NAMES = Object.freeze({ heal: '回復術', ward: '自己強化', disrupt: '弱体化' });
+
 /** ボスの大技は固定周期。画面も同じ関数から次の行動を予告できる。 */
 export function enemyIntent(data, enemy, round) {
   const rule = data.balance.boss_patterns ?? {};
@@ -2784,8 +2787,9 @@ function finishCompanionEnemyAction(b){
   }
   for(const ally of b.allies)if(ally.decoy&&--ally.decoy.remaining<=0)delete ally.decoy;
 }
-function enemyTurn(data, game, b, e) {
+function enemyTurn(data, game, b, e, onEnemyAction) {
   const enemy = b.enemies[e];
+  const announce = name => onEnemyAction?.(e, name);
   const trapBlocked = ['sleep','freeze','stun','petrify'].some(id=>enemy.statuses[id]);
   b.enemyActionClock = (b.enemyActionClock ?? 0) + 1;
   const finish=(intent={})=>{finishCompanionEnemyAction(b);finishArcaneEnemy(data,game,b,e,intent);finishCivicEnemy(b,e);};
@@ -2873,7 +2877,9 @@ function enemyTurn(data, game, b, e) {
     if (magic) enemy.mp -= 2;
     const victim = target.side === 'ally' ? battleStats(data, game, b, target.i) : b.enemies[target.i];
     const damage = Math.max(1, Math.round((magic ? enemy.mag : enemy.str) * f(data, 'confused_self_hit') * 100 / (100 + (magic ? victim.res : victim.def))));
-    const prefix = enemy.name + 'の' + forced.name + 'による攻撃！ ';
+    const name = forced.name + 'による攻撃';
+    announce(name);
+    const prefix = enemy.name + 'の' + name + '！ ';
     if (target.side === 'enemy') hitEnemy(data, game, b, null, target.i, damage, { prefix });
     else damageAlly(data, game, b, target.i, damage, prefix + game.party[target.i].name + 'に');
     if (enemy.boss) enemy.controlGuardUntil = b.round + 1;
@@ -2902,7 +2908,11 @@ function enemyTurn(data, game, b, e) {
       putBuff(ally.buffs ??= {},skill.stat,skill.rate,3);
       log(b,`${enemy.name}の${skill.name}！ ${ally.name}の${ {str:'攻撃力',mag:'魔力',def:'防御力',res:'魔法防御'}[skill.stat]}が上がった`);
     }
-    if (skill.kind !== 'attack') { finish({performed:true,magic:skill.magic,physical:!skill.magic}); return; }
+    if (skill.kind !== 'attack') {
+      announce(skill.name);
+      finish({performed:true,magic:skill.magic,physical:!skill.magic});
+      return;
+    }
     intent.power = skill.power;
   }
   if (!enemy.skillProfile && !intent.sweep && enemy.tactics && (enemy.mp ?? 0) >= 3 && !enemy.statuses.silence && !enemy.statuses.fear) {
@@ -2910,6 +2920,7 @@ function enemyTurn(data, game, b, e) {
     const ward = enemy.tactics === 'ward' && !enemy.buffs?.str && b.round % 3 === 1;
     const disrupt = enemy.tactics === 'disrupt' && b.round % 3 === 2;
     if (friend || ward || disrupt) {
+      announce(ENEMY_TACTIC_NAMES[enemy.tactics]);
       enemy.mp -= 3;
       if (ward) {
         putBuff(enemy.buffs ??= {}, 'str', 0.25, 3);
@@ -2944,10 +2955,18 @@ function enemyTurn(data, game, b, e) {
     &&chance(b,Math.min(.90,enemyStatusChance(data,enemy,b.round,'taunt',lure.rate,true)))?decoy.target:null;
   if(lure)delete enemy.decoyLure;
   const targets = intent.sweep ? alive : eligible.length ? [lured??(tauntValid ? tauntedBy : weighted(b, eligible, (j) => 1 + bval(b.allies[j].buffs, 'taunt') * f(data, 'taunt_weight')))] : [];
-  if (!targets.length) {log(b,`${enemy.name}の攻撃は届かなかった`);finish();return;}
+  const namedAttack = intent.sweep ? intent.label : skill?.name;
+  if (!targets.length) {
+    announce(namedAttack ?? '通常攻撃');
+    log(b,`${enemy.name}の攻撃は届かなかった`);
+    finish();
+    return;
+  }
   const actionMagic = skill ? skill.magic : chance(b, enemy.magicRate) && !enemy.statuses.silence && (intent.sweep || (enemy.mp ?? Infinity) >= 2);
   if (!skill && actionMagic && !intent.sweep && Number.isFinite(enemy.mp)) enemy.mp -= 2;
   const attackElement = skill ? skill.element : enemy.attackElement;
+  const magicName = actionMagic ? `${data.elements.get(attackElement)?.name ?? ''}魔法` : null;
+  announce(namedAttack ?? magicName ?? '通常攻撃');
   const attackStatus = skill ? skill.status : enemy.status;
   const attackStatusRate = skill ? skill.statusRate : enemy.statusRate;
   const stanceReactions = [], gearReactions = [];
@@ -3023,12 +3042,11 @@ function enemyTurn(data, game, b, e) {
     const dmg = evaluate(f(data, 'enemy_damage'), { atk, df, r: between(b, f(data, 'enemy_rand')) })
       * Math.max(f(data, 'minimum_damage_share'), cover * cut * ecut)
       * (activeField(game,b) && incomingElements.includes(b.field.element)?1+b.field.rate:1);
-    const elName = attackElement ? data.elements.get(attackElement)?.name : null;
     const beforeHp = target.hp;
     if(orderCut>0){if(ta.strategistOrder?.type==='guard')delete ta.strategistOrder;
       if(ta.strategistUltimate)delete ta.strategistUltimate.guard;}
     const remaining=!intent.sweep&&t===original ? absorbCompanionGuard(data,game,b,t,dmg) : dmg;
-    if(remaining>0)damageAlly(data, game, b, t, remaining, `${enemy.name}の${skill?.name ?? (magic ? `${elName ?? ''}魔法` : '攻撃')}！ ${target.name}に`, { side: 'enemy', i: e, direct:true });
+    if(remaining>0)damageAlly(data, game, b, t, remaining, `${enemy.name}の${skill?.name ?? magicName ?? '攻撃'}！ ${target.name}に`, { side: 'enemy', i: e, direct:true });
     if (target.hp < beforeHp) noteDuelHit(game, b, t, e);
     legendaryAfterDamage(data,game,b,t,beforeHp);
     if (masterCover && t !== original && target.hp < beforeHp) {onMasterCover(data, game, b, t, true);legendaryOnCover(data,game,b,t,true);}
