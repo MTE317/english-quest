@@ -719,17 +719,47 @@ export function skillMp(data, member, skill, { battle = null, actor = null } = {
   const elements = skill.effect?.element ? [skill.effect.element] : skill.elements?.length ? skill.elements : ['none'];
   const neutralMagic = skill.kind === 'attack' && skill.effect?.base === 'mag'
     && elements.length > 0 && elements.every(id => id === 'none');
-  const reduction = Math.min(data.basicJobRules?.caps?.mp_save ?? 0.5, battleAffix(data,member, 'MP_SAVE') / 100
+  const cap = data.basicJobRules?.caps?.mp_save ?? 0.5;
+  const master = masterMpSave(data, member, skill, battle, actor);
+  const reduction = Math.min(cap, battleAffix(data,member, 'MP_SAVE') / 100
     + (neutralMagic ? memberMods(data, member).neutral_magic_mp_save ?? 0 : 0)
-    + masterMpSave(data, member, skill, battle, actor) + natureMpSave(data,member,skill,battle,actor)
+    + master.rate + natureMpSave(data,member,skill,battle,actor)
     + legendaryMpSave(data,member,skill,battle,actor)
     + finalMpSave(data,member,skill,battle,actor));
   if(skill.id==='druid_A07'&&actor!=null&&battle?.allies[actor]?.beast)return 0;
   const weaponSkill = skill.kind === 'attack' && (skill.effect?.base ?? 'weapon') === 'weapon';
   const weaponMul = weaponSkill ? weaponTraits(data, member.equip?.weapon, battle??member).weapon_skill_mp_mul ?? 1 : 1;
-  const multiplier = Math.max(1 - (data.basicJobRules?.caps?.mp_save ?? .5), (1 - reduction) * weaponMul);
-  const value = Math.ceil(skill.mp * (1 + rate * (member.lv - 1)) * multiplier);
+  const multiplier = Math.max(1 - cap, (1 - reduction) * weaponMul);
+  const base = skill.mp * (1 + rate * (member.lv - 1));
+  let value = Math.ceil(base * multiplier);
+  if (master.minimum > 0) {
+    const floor = Math.ceil(base * (1 - cap));
+    const costWithMinimumSaving = Math.max(floor, Math.ceil(base * weaponMul) - master.minimum);
+    value = Math.min(value, costWithMinimumSaving);
+  }
   return skill.mp > 0 && !skill.isFinal ? Math.max(data.basicJobRules?.rounding?.minimum_mp ?? 1, value) : value;
+}
+
+function ownedSongs(b, actor, target) {
+  return Object.entries(b.allies[target].masterEffects ?? {})
+    .filter(([, effect]) => effect.song && effect.source === actor && effect.remaining > 0);
+}
+
+function songEndBlock(game, b, actor, skill) {
+  if (!skill.effect.rules?.song_end) return '';
+  return game.party.some((member, target) => member.hp > 0 && !isPetrified(b, target) && ownedSongs(b, actor, target).length)
+    ? '' : '終了できる自分の歌がない';
+}
+
+function isMpTransfer(skill) {
+  return skill.kind === 'mp_give' && skill.effect.transfer;
+}
+
+function mpTransferTargetBlock(data, game, b, actor, target) {
+  const member = game.party[target];
+  if (target === actor) return '自分には渡せない';
+  if (!member || member.hp <= 0 || isPetrified(b, target)) return 'MPを渡せる味方を選んでください';
+  return member.mp >= maxMp(data, member) ? 'MPが満タン' : '';
 }
 
 function skillBlock(data, game, b, i, s) {
@@ -737,6 +767,8 @@ function skillBlock(data, game, b, i, s) {
   const a = b.allies[i];
   const equipmentReason = skillEquipmentBlock(data, m, s);
   if (equipmentReason) return equipmentReason;
+  const finaleReason = songEndBlock(game, b, i, s);
+  if (finaleReason) return finaleReason;
   const advancedBlock = advancedSkillBlock(data, game, b, i, s);
   if (advancedBlock) return advancedBlock;
   const mysticBlock = mysticSkillBlock(b, i, s);
@@ -756,7 +788,9 @@ function skillBlock(data, game, b, i, s) {
   if (s.effect.require_weapon && (!m.equip.weapon || gearDef(data, m.equip.weapon).kind !== s.effect.require_weapon)) {
     return `${data.weaponTypes.get(s.effect.require_weapon)?.name ?? s.effect.require_weapon}を装備すると使える`;
   }
-  if (m.mp < skillMp(data, m, s, { battle: b, actor: i })) return 'MP が足りない';
+  const mp = skillMp(data, m, s, { battle: b, actor: i });
+  if (m.mp < mp) return 'MP が足りない';
+  if (isMpTransfer(s) && m.mp === mp) return '渡せるMPが残らない';
   if (s.effect.once && a.once.includes(s.id)) return 'この戦闘ではもう使った';
   if ((ATTACK_SKILL_KINDS.includes(s.kind) || masterTags(s).includes('attack_prepare')) && has(a, 'no_attack_skill', data)) return '恐怖で使えない';
   if (isMagicSkill(s) && has(a, 'no_magic', data)) return '沈黙で使えない';
@@ -801,8 +835,8 @@ export function actionOptions(data, game, b, i) {
     // 実行時に対象ごとに確かめる条件は、メニューの段階でも示して押せないようにする（答えた後に失敗させない）。
     if (s.effect.rules?.release_curse) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((_, index) => [index, ownCurseMark(b, i, index) ? '' : '自分の呪印がない'])));
     if (['archaeologist_A05', 'archaeologist_A08'].includes(s.id)) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((enemy, index) => [index, enemy.civicMarks?.[i] ? '' : '鑑定印がない'])));
-    const allyTargetReasons = s.id === 'merchant_A03' ? Object.fromEntries(game.party.map((member, index) => [index,
-      index === i ? '自分には渡せない' : member.mp >= maxMp(data, member) ? 'MPが満タン' : ''])) : {};
+    const allyTargetReasons = s.id === 'merchant_A03' || isMpTransfer(s) ? Object.fromEntries(game.party.map((_, index) => [index,
+      mpTransferTargetBlock(data, game, b, i, index)])) : {};
     const noTarget = Object.keys(targetReasons).length && b.enemies.every((enemy, index) => enemy.hp <= 0 || targetReasons[index]);
     const noAlly = Object.keys(allyTargetReasons).length && game.party.every((member, index) => member.hp <= 0 || b.allies[index].statuses?.petrify || allyTargetReasons[index]);
     const steal = s.kind === 'utility' && s.effect.rules?.steal;
@@ -895,7 +929,8 @@ export function resolvePending(data, game, b, correct) {
   const a = b.allies[i];
   if (p.action.type === 'skill') {
     const skill = effectiveSkill(data, m, data.skills.get(p.action.skillId), { generation:battleCombatGeneration(data, b) });
-    const reason = skillEquipmentBlock(data, m, skill);
+    const reason = skillEquipmentBlock(data, m, skill) || songEndBlock(game, b, i, skill)
+      || (isMpTransfer(skill) ? mpTransferTargetBlock(data, game, b, i, p.action.target) : '');
     if (reason) { b.pending = null; return { blocked: reason }; }
   }
   // 通常攻撃の準備は次の選択行動だけに持ち越す。失敗・道具・回復で温存しない。
@@ -1140,7 +1175,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   if (em > 1) em *= 1 + Math.min(0.6, battleAffix(data,m, 'WEAK_DMG') / 100);
   const critBase = st.crit + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
-  const accuracy = (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0) + specialistAccuracy(b,i,skill)+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
+  const accuracy = (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
+    + (skill?.effect.rules?.accuracy ?? 0) + specialistAccuracy(b,i,skill)+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
   let total = 0;
   let crits = 0;
@@ -1324,15 +1360,25 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   if (skill?.effect.tgt === 'random') {
     if (a.advancedAction?.executed) prepareDuelAttack(game, b, i, livingEnemies(b));
     const randomHits = skill.effect.master && skill.effect.hits?.length ? skill.effect.hits : null;
+    const spread = skill.effect.rules?.spread_random_hits;
+    const struck = new Set();
     // 標的を持つ連撃は打撃先を先に抽選し、別対象を含むなら最初の打撃から追跡0で計算する。
-    const plannedTargets=activeMark(game,b,i) ? Array.from({length:randomHits?.length??skill.effect.n??1},()=>pick(b,livingEnemies(b))) : null;
-    if (a.advancedAction?.executed) preparePursuitAttack(data,game,b,i,plannedTargets??[]);
+    const plannedTargets = !spread && activeMark(game,b,i)
+      ? Array.from({length:randomHits?.length??skill.effect.n??1},()=>pick(b,livingEnemies(b))) : null;
+    if (a.advancedAction?.executed) preparePursuitAttack(data, game, b, i, spread ? livingEnemies(b) : plannedTargets ?? []);
     const statusTargets = new Set();
     for (let n = 0; n < (randomHits?.length ?? skill.effect.n ?? 1); n++) {
       const alive = livingEnemies(b);
       if (!alive.length) break;
       const planned=plannedTargets?.[n];
-      const e = planned!=null && b.enemies[planned]?.hp>0 ? planned : pick(b, alive);
+      let pool = alive;
+      if (spread) {
+        const unstruck = alive.filter(index => !struck.has(index));
+        if (unstruck.length) pool = unstruck;
+        else struck.clear();
+      }
+      const e = planned!=null && b.enemies[planned]?.hp>0 ? planned : pick(b, pool);
+      if (spread) struck.add(e);
       if (weaponSkill(skill) && a.advancedAction?.executed) (a.advancedAction.weaponTargets??=[]).push(e);
       const strike = randomHits ? { ...skill, effect: { ...skill.effect, hits: [randomHits[n]] } } : skill;
       const r = attackDamage(data, game, b, i, e, strike, cm, { actionBonus });
@@ -2208,10 +2254,9 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
     if (count) log(b, '敵の強化を奪い、味方の次の技能を支えた');
   }
   if (rules.song_end) for (const t of living) {
-    const effects = b.allies[t].masterEffects ?? {};
-    const owned = Object.keys(effects).filter(key => effects[key].song && effects[key].source === actor);
+    const owned = ownedSongs(b, actor, t).sort(([, a], [, c]) => a.remaining - c.remaining || a.grantedClock - c.grantedClock);
     if (!owned.length) continue;
-    for (const key of owned) delete effects[key];
+    for (const [key] of owned.slice(0, rules.song_end.max_songs ?? owned.length)) delete b.allies[t].masterEffects[key];
     grantMasterEffect(b, t, `${skill.id}:mp`, { nextMpSave: { tag: 'active', rate: rules.song_end.next_mp_save }, remaining: rules.song_end.turns });
   }
   applyTacticalRules(data, game, b, actor, skill, target, cm, action, battleStats(data, game, b, actor));

@@ -3,8 +3,9 @@ import { DEX_COMBAT, memberCombatGeneration } from './combat-rulebook.js?v=indiv
 const rate = x => Number.isFinite(x) && x >= 0 && x <= 1;
 const MODES = new Set(['dexTrap', 'dexAttack', 'copyBuff', 'stanceUp', 'stanceDown',
   'dexPassive', 'copyAfterBuff', 'shareDex']);
-const GROUPS = ['ultimate_changes', 'passive_changes', 'dex_passive_changes', 'resource_changes', 'dexChanges'];
+const GROUPS = ['ultimate_changes', 'passive_changes', 'dex_passive_changes', 'resource_changes', 'dexChanges', 'basic_changes'];
 const percentage = x => `${Math.round(x * 1000) / 10}%`;
+const record = value => value != null && typeof value === 'object' && !Array.isArray(value);
 
 export function installSkillRulebook(data, config) {
   if (!config) return;
@@ -14,7 +15,8 @@ export function installSkillRulebook(data, config) {
     const base = data.skills.get(id);
     const max = 1 + (base?.effect.levels?.length ?? 0);
     if (!base || !definition) throw Error(`調整先の技能が存在しません: ${id}`);
-    const { mods_by_level: mods, weapons, effect_merge: patch, recovery_max_mp_rates: recovery } = definition;
+    const { mods_by_level: mods, weapons, effect_merge: patch, recovery_max_mp_rates: recovery,
+      effects_by_level: levels, base_mp: mp } = definition;
     if ((group === 'ultimate_changes' && (!base.isFinal || !patch))
       || ((group === 'passive_changes' || group === 'dex_passive_changes') &&
         (base.kind !== 'passive' || !Array.isArray(mods) || mods.length !== max || mods.some(m => !m || !Object.values(m).every(rate))))
@@ -24,7 +26,14 @@ export function installSkillRulebook(data, config) {
       || (group === 'dexChanges' && !MODES.has(definition.mode))) {
       throw Error(`技能調整の値が不正です: ${id}`);
     }
-    table.set(id, { ...table.get(id), ...definition });
+    if (group === 'basic_changes') {
+      if (base.isFinal || data.jobsById.get(base.job)?.tier !== 'base'
+        || (mp != null && (!Number.isInteger(mp) || mp < 0))
+        || (patch != null && !record(patch))
+        || (levels != null && (!Array.isArray(levels) || levels.length !== max || levels.some(effect => !record(effect))))
+        || (patch == null && levels == null)) throw Error(`基本技能の調整値が不正です: ${id}`);
+      table.set(id, { ...table.get(id), basic: definition });
+    } else table.set(id, { ...table.get(id), ...definition });
   }
   data.skillRulebook = table;
 }
@@ -85,6 +94,12 @@ function withDexMode(effect, mode) {
 export function retuneSkill(data, member, skill, level, generation = memberCombatGeneration(data, member)) {
   const change = generation === DEX_COMBAT ? data.skillRulebook?.get(skill.id) : null;
   if (!change) return skill;
+  if (change.basic) {
+    const { effect_merge: common, effects_by_level: levels, base_mp: mp } = change.basic;
+    const resolved = mergePatch(skill.effect, common ?? {});
+    const effect = mergePatch(resolved, levels?.[level - 1] ?? {});
+    return { ...skill, mp: mp ?? skill.mp, effect: { ...effect, retuned: true } };
+  }
   let effect = skill.effect;
   if (change.effect_merge) {
     effect = mergePatch(effect, change.effect_merge);

@@ -35,6 +35,7 @@ export function masterCondition(data, game, b, actor, target, condition = {}, sk
   const testStatus = unit => Boolean(unit && (condition.statuses?.length
     ? condition.statuses.some(id => unit.statuses?.[id]) : Object.keys(unit.statuses ?? {}).some(id => id !== 'taunt')));
   switch (condition.when) {
+    case 'first_opportunity': return (a.jobOpportunities ?? 0) === 0;
     case 'target_stat_down': return targetStatDown(enemy);
     case 'target_def_down': return Boolean(enemy && (enemy.debuffs?.def?.[0] > 0 || Object.values(enemy.masterDebuffs ?? {}).some(e => e.stat === 'def' && e.value > 0)));
     case 'target_hp_below': return Boolean(enemy && enemy.hp <= enemy.maxHp * condition.threshold);
@@ -234,8 +235,9 @@ export function masterBuff(data, game, b, target, key) {
   return Object.values(ally?.masterEffects ?? {}).reduce((sum, effect) => sum + (effect.values?.[key] ?? 0) * (1 + sourceSongBonus(data, game, b, effect)), stance);
 }
 export function masterMpSave(data, member, skill, b = null, actor = null) {
-  if (skill.isFinal) return 0;
+  if (skill.isFinal) return { rate: 0, minimum: 0 };
   let rate = 0;
+  let minimum = 0;
   for (const rule of passiveRules(data, member)) {
     if (skill.effect?.rules?.mystic?.consumeSoul && !skill.isFinal && rule.skill.id === 'necromancer_P01')
       rate += rule.mystic.rate;
@@ -243,7 +245,10 @@ export function masterMpSave(data, member, skill, b = null, actor = null) {
       rate += rule.mystic.rate;
     if (['puppeteer_A03','puppeteer_A05','puppeteer_A09'].includes(skill.id)) rate += rule.puppet_mp_save??0;
     if (skill.effect?.rules?.dance==='finish' && b && actor!=null) rate += (b.allies[actor].rhythm??0)*(rule.finish_mp_save??0);
-    for (const entry of rule.mp_save ?? []) if (matchesTag(skill, entry.tag)) rate += entry.rate;
+    for (const entry of rule.mp_save ?? []) if (matchesTag(skill, entry.tag)) {
+      rate += entry.rate;
+      minimum = Math.max(minimum, entry.minimum ?? 0);
+    }
     if (b && actor != null && !b.allies[actor].firstActiveUsed) rate += rule.first_mp_save ?? 0;
     if (b && actor != null && weaponSkill(skill) && rule.anger_mp_save
       && currentAnger(data, member, b.allies[actor]) >= rule.anger_mp_save.threshold) rate += rule.anger_mp_save.rate;
@@ -261,7 +266,7 @@ export function masterMpSave(data, member, skill, b = null, actor = null) {
       for (const entry of effect.mpSave ?? []) if (matchesTag(skill, entry.tag)) rate += entry.rate;
     }
   }
-  return rate;
+  return { rate, minimum };
 }
 export function masterHealingBonus(data, game, b, actor, skill) {
   let rate = 0;
