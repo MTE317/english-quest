@@ -7,6 +7,9 @@ export function worldNode(data, id) {
 
 /** 旧遠征の定義は帰還まで固定し、帰還後のみ新しい地図を使う。 */
 export function worldDataForRun(data, run) {
+  if(run?.worldLayout==='map1' && data.previousEnemyRedesignWorld && run.worldEncounterRevision!==data.worldRoutes.encounterRevision) {
+    return worldDataForRun(data.previousEnemyRedesignWorld,run);
+  }
   if (run?.worldLayout === 'map1' && !run.worldEncounterRevision && data.previousMap1Encounter) {
     return { ...data, ...data.previousMap1Encounter };
   }
@@ -73,7 +76,7 @@ export function installWorldData(data, config) {
       if (!encounter.pool.length || new Set(encounter.pool).size !== encounter.pool.length
         || encounter.pool.some(id => !data.monsters.has(id) || data.monsters.get(id).isBoss)
         || !Array.isArray(encounter.counts) || encounter.counts.length !== 2
-        || encounter.counts.some(n => !Number.isInteger(n) || n < 1 || n > 5)
+        || encounter.counts.some(n => !Number.isInteger(n) || n < 1 || n > (config.encounterRevision==='world-enemy-v2'&&encounter.formation?8:5))
         || encounter.counts[0] > encounter.counts[1]
         || (encounter.maxCountLevel != null && (!Number.isInteger(encounter.maxCountLevel) || encounter.maxCountLevel < 1))
         || (encounter.weights && (Object.keys(encounter.weights).length !== encounter.pool.length

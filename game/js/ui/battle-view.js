@@ -522,7 +522,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const intent = enemyIntent(data, enemy, b.round);
       const pendingEnemyTurn = b.queue?.some(turn => turn.side === 'enemy' && turn.i === index)
         || (b.turn?.side === 'enemy' && b.turn.i === index);
-      const imminent = intent.sweep && pendingEnemyTurn;
+      const imminent = (intent.sweep && pendingEnemyTurn)||Boolean(enemy.redesignCharge);
       const intentLabel = enemy.hp > 0 && (intent.warning || imminent) ? intent.label : '';
       return el('button', {
         style: `order: ${displayOrders[index]}`,
@@ -632,6 +632,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
     showPanel(`${member.name}の番`, [notice, el('div', { class: 'battle-commands' },
       command('⚔', '通常攻撃', () => choose({ type: 'attack' })),
+      b.enemies.some(e=>e.hp>0&&e.redesignCharge)?command('🛡','防御',()=>choose({type:'redesignGuard'}),'予告技の被害を軽減'):null,
       command('✦', 'スキル', () => showCommand('skill')),
       command('✚', 'アイテム', () => showCommand('item')),
       command('↪', '逃げる', () => choose({ type: 'flee' }),
@@ -865,6 +866,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   function actionLabel(action) {
     if (action.type === 'attack') return '通常攻撃';
     if (action.type === 'landing') return '跳躍槍・着地攻撃';
+    if (action.type === 'redesignGuard') return '防御';
     if (action.type === 'flee') return '逃げる';
     if (action.type === 'skill') return [data.skills.get(action.skillId).name,
       action.element ? `（${data.elements.get(action.element)?.name ?? action.element}）` : '', action.boost ? '・MP投入' : ''].join('');
