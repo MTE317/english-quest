@@ -1,0 +1,990 @@
+{
+  "meta": {
+    "source": "b82c0f3dedcf1347a52c4eae426dc54efe788542",
+    "designOnly": true,
+    "mode": "bounty",
+    "samples": 8,
+    "bossSamples": 32,
+    "seedBase": 20263107,
+    "model": "isolated STEP5 prototype; not live engine",
+    "levels": [
+      {
+        "node": "01",
+        "level": 1,
+        "star": 1
+      },
+      {
+        "node": "02",
+        "level": 2,
+        "star": 1
+      },
+      {
+        "node": "03",
+        "level": 2,
+        "star": 1
+      },
+      {
+        "node": "04",
+        "level": 4,
+        "star": 1
+      },
+      {
+        "node": "06",
+        "level": 3,
+        "star": 1
+      },
+      {
+        "node": "08",
+        "level": 4,
+        "star": 1
+      },
+      {
+        "node": "13",
+        "level": 3,
+        "star": 1
+      },
+      {
+        "node": "14",
+        "level": 6,
+        "star": 3
+      },
+      {
+        "node": "15",
+        "level": 24,
+        "star": 5
+      },
+      {
+        "node": "10",
+        "level": 8,
+        "star": 2
+      },
+      {
+        "node": "05",
+        "level": 8,
+        "star": 2
+      },
+      {
+        "node": "09",
+        "level": 8,
+        "star": 2
+      },
+      {
+        "node": "16",
+        "level": 8,
+        "star": 2
+      },
+      {
+        "node": "07",
+        "level": 9,
+        "star": 2
+      },
+      {
+        "node": "17",
+        "level": 10,
+        "star": 2
+      },
+      {
+        "node": "18",
+        "level": 19,
+        "star": 4
+      },
+      {
+        "node": "11",
+        "level": 11,
+        "star": 3
+      },
+      {
+        "node": "12",
+        "level": 12,
+        "star": 3
+      },
+      {
+        "node": "19",
+        "level": 10,
+        "star": 3
+      },
+      {
+        "node": "20",
+        "level": 11,
+        "star": 3
+      },
+      {
+        "node": "21",
+        "level": 12,
+        "star": 3
+      },
+      {
+        "node": "22",
+        "level": 12,
+        "star": 3
+      },
+      {
+        "node": "23",
+        "level": 13,
+        "star": 3
+      },
+      {
+        "node": "24",
+        "level": 14,
+        "star": 4
+      },
+      {
+        "node": "25",
+        "level": 15,
+        "star": 4
+      },
+      {
+        "node": "26",
+        "level": 17,
+        "star": 4
+      },
+      {
+        "node": "27",
+        "level": 25,
+        "star": 5
+      },
+      {
+        "node": "28",
+        "level": 24,
+        "star": 4
+      },
+      {
+        "node": "29",
+        "level": 24,
+        "star": 4
+      },
+      {
+        "node": "30",
+        "level": 26,
+        "star": 5
+      },
+      {
+        "node": "31",
+        "level": 26,
+        "star": 5
+      },
+      {
+        "node": "32",
+        "level": 27,
+        "star": 5
+      },
+      {
+        "node": "33",
+        "level": 29,
+        "star": 5
+      },
+      {
+        "node": "34",
+        "level": 28,
+        "star": 5
+      },
+      {
+        "node": "35",
+        "level": 31,
+        "star": 6
+      },
+      {
+        "node": "36",
+        "level": 37,
+        "star": 6
+      },
+      {
+        "node": "37",
+        "level": 29,
+        "star": 5
+      },
+      {
+        "node": "38",
+        "level": 30,
+        "star": 5
+      },
+      {
+        "node": "39",
+        "level": 31,
+        "star": 5
+      },
+      {
+        "node": "40",
+        "level": 31,
+        "star": 5
+      },
+      {
+        "node": "41",
+        "level": 32,
+        "star": 5
+      },
+      {
+        "node": "42",
+        "level": 34,
+        "star": 6
+      },
+      {
+        "node": "43",
+        "level": 34,
+        "star": 6
+      },
+      {
+        "node": "44",
+        "level": 37,
+        "star": 6
+      },
+      {
+        "node": "45",
+        "level": 44,
+        "star": 7
+      }
+    ],
+    "variants": [
+      {
+        "key": "old0",
+        "v": "old",
+        "enh": 0,
+        "prepared": false
+      },
+      {
+        "key": "new0",
+        "v": "new",
+        "enh": 0,
+        "prepared": false
+      },
+      {
+        "key": "new3",
+        "v": "new",
+        "enh": 3,
+        "prepared": false
+      },
+      {
+        "key": "new5",
+        "v": "new",
+        "enh": 5,
+        "prepared": false
+      },
+      {
+        "key": "prepared",
+        "v": "new",
+        "enh": 5,
+        "prepared": true
+      }
+    ],
+    "party": {
+      "default": [
+        "warrior",
+        "knight",
+        "white_mage",
+        "thief",
+        "hunter",
+        "black_mage"
+      ],
+      "martial": [
+        "warrior",
+        "knight",
+        "monk",
+        "thief",
+        "hunter",
+        "white_mage"
+      ],
+      "arcane": [
+        "knight",
+        "white_mage",
+        "black_mage",
+        "black_mage",
+        "bard",
+        "hunter"
+      ]
+    },
+    "limitations": [
+      "full live job/ultimate/affix/loot/level-up/elite/bounty/route mechanics not executed",
+      "fixed synthetic level/gear and skill levels; rank assumed sufficient for gear/items",
+      "baseline legacy profile/fallback and old unauthored formations approximated",
+      "basic physical damage and enemy skills/conditions implemented for comparative screening; no real questions or time",
+      "petrification, cure and other status details simplified; no player-side full passives"
+    ]
+  },
+  "rows": [],
+  "bossRows": [],
+  "sensitivity": [],
+  "bossTuning": [
+    {
+      "node": "01",
+      "bounty": "map1_bounty_almiraj",
+      "name": "アルミラージ",
+      "star": 1,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 18,
+        "hp": 0.953,
+        "deaths": 0,
+        "p95Hit": 0.623
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 14.5,
+        "hp": 0.962,
+        "deaths": 0,
+        "p95Hit": 0.431
+      }
+    },
+    {
+      "node": "03",
+      "bounty": "map1_bounty_almiraj",
+      "name": "アルミラージ",
+      "star": 1,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 15.6,
+        "hp": 0.949,
+        "deaths": 0,
+        "p95Hit": 0.547
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 13.2,
+        "hp": 0.954,
+        "deaths": 0,
+        "p95Hit": 0.527
+      }
+    },
+    {
+      "node": "06",
+      "bounty": "map1_bounty_oberon",
+      "name": "オベロン",
+      "star": 1,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 34.5,
+        "hp": 0.828,
+        "deaths": 0.083,
+        "p95Hit": 0.708
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 27.4,
+        "hp": 0.873,
+        "deaths": 0,
+        "p95Hit": 0.506
+      }
+    },
+    {
+      "node": "13",
+      "bounty": "map1_bounty_oberon",
+      "name": "オベロン",
+      "star": 1,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 34.7,
+        "hp": 0.847,
+        "deaths": 0.167,
+        "p95Hit": 0.696
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 29.1,
+        "hp": 0.869,
+        "deaths": 0.042,
+        "p95Hit": 0.673
+      }
+    },
+    {
+      "node": "14",
+      "bounty": "map1_bounty_grimgar",
+      "name": "グリムガル",
+      "star": 3,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 25.6,
+        "hp": 0.887,
+        "deaths": 0.125,
+        "p95Hit": 0.986
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 20.8,
+        "hp": 0.935,
+        "deaths": 0,
+        "p95Hit": 0.618
+      }
+    },
+    {
+      "node": "05",
+      "bounty": "map2_bounty_morvan",
+      "name": "墓灯のモルヴァン",
+      "star": 2,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 16.1,
+        "hp": 0.916,
+        "deaths": 0.042,
+        "p95Hit": 0.602
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 13,
+        "hp": 0.928,
+        "deaths": 0,
+        "p95Hit": 0.465
+      }
+    },
+    {
+      "node": "09",
+      "bounty": "map2_bounty_gald",
+      "name": "晶殻のガルド",
+      "star": 2,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 43,
+        "hp": 0.846,
+        "deaths": 0.292,
+        "p95Hit": 0.957
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 33.3,
+        "hp": 0.903,
+        "deaths": 0.125,
+        "p95Hit": 0.668
+      }
+    },
+    {
+      "node": "17",
+      "bounty": "map2_bounty_gald",
+      "name": "晶殻のガルド",
+      "star": 2,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 41.1,
+        "hp": 0.875,
+        "deaths": 0.208,
+        "p95Hit": 0.784
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 33,
+        "hp": 0.882,
+        "deaths": 0.042,
+        "p95Hit": 0.764
+      }
+    },
+    {
+      "node": "18",
+      "bounty": "map2_bounty_naglas",
+      "name": "底渦のナグラス",
+      "star": 4,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 16.7,
+        "hp": 0.929,
+        "deaths": 0,
+        "p95Hit": 0.379
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 13.4,
+        "hp": 0.944,
+        "deaths": 0,
+        "p95Hit": 0.339
+      }
+    },
+    {
+      "node": "11",
+      "bounty": "map2_bounty_aerok",
+      "name": "裂風のアエロク",
+      "star": 3,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 17,
+        "hp": 0.922,
+        "deaths": 0.042,
+        "p95Hit": 0.703
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 14.4,
+        "hp": 0.918,
+        "deaths": 0.083,
+        "p95Hit": 0.661
+      }
+    },
+    {
+      "node": "19",
+      "bounty": "map3_bounty_barl",
+      "name": "潮牙のバルル",
+      "star": 3,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 15.9,
+        "hp": 0.924,
+        "deaths": 0,
+        "p95Hit": 0.623
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 12.5,
+        "hp": 0.938,
+        "deaths": 0,
+        "p95Hit": 0.545
+      }
+    },
+    {
+      "node": "21",
+      "bounty": "map3_bounty_caelum",
+      "name": "潮翼のカエルム",
+      "star": 3,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 16.1,
+        "hp": 0.935,
+        "deaths": 0,
+        "p95Hit": 0.607
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 12.7,
+        "hp": 0.911,
+        "deaths": 0,
+        "p95Hit": 0.424
+      }
+    },
+    {
+      "node": "22",
+      "bounty": "map3_bounty_caelum",
+      "name": "潮翼のカエルム",
+      "star": 3,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 17,
+        "hp": 0.908,
+        "deaths": 0.042,
+        "p95Hit": 0.625
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 13.7,
+        "hp": 0.927,
+        "deaths": 0,
+        "p95Hit": 0.558
+      }
+    },
+    {
+      "node": "23",
+      "bounty": "map3_bounty_barl",
+      "name": "潮牙のバルル",
+      "star": 3,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 12.7,
+        "hp": 0.93,
+        "deaths": 0,
+        "p95Hit": 0.497
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 10.6,
+        "hp": 0.948,
+        "deaths": 0,
+        "p95Hit": 0.439
+      }
+    },
+    {
+      "node": "24",
+      "bounty": "map3_bounty_delgis",
+      "name": "沈鐘のデルギス",
+      "star": 4,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 16.4,
+        "hp": 0.935,
+        "deaths": 0,
+        "p95Hit": 0.608
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 12.8,
+        "hp": 0.953,
+        "deaths": 0,
+        "p95Hit": 0.28
+      }
+    },
+    {
+      "node": "25",
+      "bounty": "map3_bounty_delgis",
+      "name": "沈鐘のデルギス",
+      "star": 4,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 16.7,
+        "hp": 0.928,
+        "deaths": 0,
+        "p95Hit": 0.59
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 13.3,
+        "hp": 0.939,
+        "deaths": 0,
+        "p95Hit": 0.285
+      }
+    },
+    {
+      "node": "27",
+      "bounty": "map3_bounty_morla",
+      "name": "深淵のモルラ",
+      "star": 5,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 15.5,
+        "hp": 0.933,
+        "deaths": 0,
+        "p95Hit": 0.309
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 12.9,
+        "hp": 0.948,
+        "deaths": 0,
+        "p95Hit": 0.262
+      }
+    },
+    {
+      "node": "28",
+      "bounty": "map4_bounty_ashkarn",
+      "name": "灰翼のアシュカン",
+      "star": 4,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 24.4,
+        "hp": 0.923,
+        "deaths": 0,
+        "p95Hit": 0.517
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 19.8,
+        "hp": 0.93,
+        "deaths": 0,
+        "p95Hit": 0.355
+      }
+    },
+    {
+      "node": "29",
+      "bounty": "map4_bounty_obsidurn",
+      "name": "黒晶のオブシルン",
+      "star": 4,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 27.6,
+        "hp": 0.912,
+        "deaths": 0,
+        "p95Hit": 0.669
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 22.8,
+        "hp": 0.928,
+        "deaths": 0,
+        "p95Hit": 0.463
+      }
+    },
+    {
+      "node": "30",
+      "bounty": "map4_bounty_ashkarn",
+      "name": "灰翼のアシュカン",
+      "star": 5,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 19.8,
+        "hp": 0.93,
+        "deaths": 0,
+        "p95Hit": 0.441
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 16,
+        "hp": 0.945,
+        "deaths": 0,
+        "p95Hit": 0.284
+      }
+    },
+    {
+      "node": "31",
+      "bounty": "map4_bounty_stellar",
+      "name": "星爪のステラヴ",
+      "star": 5,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 21.3,
+        "hp": 0.934,
+        "deaths": 0,
+        "p95Hit": 0.479
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 18,
+        "hp": 0.943,
+        "deaths": 0,
+        "p95Hit": 0.333
+      }
+    },
+    {
+      "node": "32",
+      "bounty": "map4_bounty_obsidurn",
+      "name": "黒晶のオブシルン",
+      "star": 5,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 21.8,
+        "hp": 0.919,
+        "deaths": 0,
+        "p95Hit": 0.482
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 18.4,
+        "hp": 0.947,
+        "deaths": 0,
+        "p95Hit": 0.299
+      }
+    },
+    {
+      "node": "34",
+      "bounty": "map4_bounty_stellar",
+      "name": "星爪のステラヴ",
+      "star": 5,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 23.1,
+        "hp": 0.919,
+        "deaths": 0,
+        "p95Hit": 0.448
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 19.4,
+        "hp": 0.94,
+        "deaths": 0,
+        "p95Hit": 0.381
+      }
+    },
+    {
+      "node": "36",
+      "bounty": "map4_bounty_kaized",
+      "name": "炉喰いのカイゼド",
+      "star": 6,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 23.1,
+        "hp": 0.958,
+        "deaths": 0,
+        "p95Hit": 0.467
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 19.7,
+        "hp": 0.964,
+        "deaths": 0,
+        "p95Hit": 0.409
+      }
+    },
+    {
+      "node": "37",
+      "bounty": "map5_bounty_gearwulf",
+      "name": "歯輪獣ギアヴルフ",
+      "star": 5,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 17.8,
+        "hp": 0.944,
+        "deaths": 0,
+        "p95Hit": 0.487
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 14.9,
+        "hp": 0.96,
+        "deaths": 0,
+        "p95Hit": 0.445
+      }
+    },
+    {
+      "node": "39",
+      "bounty": "map5_bounty_voldrant",
+      "name": "自律王ヴォルドラント",
+      "star": 5,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 27.3,
+        "hp": 0.908,
+        "deaths": 0,
+        "p95Hit": 0.47
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 22.5,
+        "hp": 0.911,
+        "deaths": 0,
+        "p95Hit": 0.316
+      }
+    },
+    {
+      "node": "40",
+      "bounty": "map5_bounty_asmod",
+      "name": "侵蝕のアスモド",
+      "star": 5,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 19.3,
+        "hp": 0.958,
+        "deaths": 0,
+        "p95Hit": 0.464
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 15.5,
+        "hp": 0.963,
+        "deaths": 0,
+        "p95Hit": 0.288
+      }
+    },
+    {
+      "node": "41",
+      "bounty": "map5_bounty_gearwulf",
+      "name": "歯輪獣ギアヴルフ",
+      "star": 5,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 17.8,
+        "hp": 0.948,
+        "deaths": 0,
+        "p95Hit": 0.358
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 14.7,
+        "hp": 0.96,
+        "deaths": 0,
+        "p95Hit": 0.317
+      }
+    },
+    {
+      "node": "42",
+      "bounty": "map5_bounty_voldrant",
+      "name": "自律王ヴォルドラント",
+      "star": 6,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 21.2,
+        "hp": 0.941,
+        "deaths": 0,
+        "p95Hit": 0.416
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 17.4,
+        "hp": 0.956,
+        "deaths": 0,
+        "p95Hit": 0.34
+      }
+    },
+    {
+      "node": "43",
+      "bounty": "map5_bounty_asmod",
+      "name": "侵蝕のアスモド",
+      "star": 6,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 16.2,
+        "hp": 0.965,
+        "deaths": 0,
+        "p95Hit": 0.341
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 13.4,
+        "hp": 0.979,
+        "deaths": 0,
+        "p95Hit": 0.351
+      }
+    },
+    {
+      "node": "45",
+      "bounty": "map5_bounty_nullox",
+      "name": "零界のヌロクス",
+      "star": 7,
+      "new0": {
+        "n": 24,
+        "win": 1,
+        "questions": 14.8,
+        "hp": 0.963,
+        "deaths": 0,
+        "p95Hit": 0.21
+      },
+      "prepared": {
+        "n": 24,
+        "win": 1,
+        "questions": 12.8,
+        "hp": 0.973,
+        "deaths": 0,
+        "p95Hit": 0.171
+      }
+    }
+  ]
+}
