@@ -948,7 +948,7 @@ export function resolvePending(data, game, b, correct) {
   }
   else if (act.type === 'item') { a.advancedAction.executed = true; doItem(data, game, b, i, data.items.get(act.itemId), act.target, cm); }
   else if (act.type === 'flee'&&!a.beast) { a.advancedAction.executed = true; doFlee(data, game, b, correct, i); }
-  b.redesignPlayerActions=(b.redesignPlayerActions??0)+1;
+  if(b.enemies.some(e=>e.skillProfile?.version===2)) b.redesignPlayerActions=(b.redesignPlayerActions??0)+1;
   const performed = a.advancedAction?.executed;
   if (performed && chosenSkill && mysticSingleElement(chosenSkill) && !chosenSkill.isFinal) {
     const element = act.element ?? chosenSkill.effect.element;

@@ -7,7 +7,7 @@ import { makeEnemy,createBattle,nextTurn,setPending,resolvePending,enemyIntent }
 import { createNewGame,defaultPartySpecs } from '../js/game-state.js';
 import { worldDataForRun } from '../js/world-journey.js';
 import { GameSession } from '../js/save.js';
-import { startRun,startNextBattle } from '../js/dungeon.js';
+import { startRun,startNextBattle,afterBattle } from '../js/dungeon.js';
 const config=readJson('world_enemy_redesign.json');
 const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,path])=>[key,path.endsWith('.json')?readJson(path):readCsv(path).rows]));
 const data=buildGameData({...raw,worldEnemyRedesign:config});
@@ -58,4 +58,43 @@ test('STEP6: 新規遠征開始と戦闘開始で新しい編成を使用',()=>{
   assert.equal(session.run.worldEncounterRevision,'world-enemy-v2');startNextBattle(data,session);
   assert.ok(session.run.battle?.enemies.every(e=>e.skillProfile.version===2));
   const b=session.run.battle;const turn=nextTurn(data,session.game,b);if(turn){setPending(b,{type:'attack',target:0},{});resolvePending(data,session.game,b,true);}
+});
+
+test('STEP6: 予告・防御・発動を実際の戦闘ターンで処理する',()=>{
+  const game=createNewGame(data,defaultPartySpecs(data));
+  const enemy=makeEncounter(data,data.worldRoutes.nodes[0].id,1,seededRng(51),{season:'spring'})[0];
+  enemy.hp=enemy.maxHp=100000;enemy.str=enemy.mag=5;enemy.mp=enemy.maxMp=100;
+  const skill={id:'step6_charge_test',name:'試験予告技',kind:'charge',targets:3,element:'slash',magic:false,power:1,weight:1,mp:3,cooldown:3};
+  enemy.skillProfile={version:2,skills:[skill]};
+  const b=createBattle(data,game,{enemies:[enemy],seed:917});
+  const actions=[];const opts={onEnemyAction:(i,name)=>actions.push(name)};
+  b.round=1;b.queue=[{side:'enemy',i:0},{side:'ally',i:0}];
+  assert.ok(nextTurn(data,game,b,opts));assert.equal(enemy.redesignCharge.round,2);
+  assert.equal(enemy.redesignCharge.targets.length,3);
+  assert.equal(enemy.mp,97);assert.equal(enemyIntent(data,enemy,b.round).warning,true);
+  setPending(b,{type:'redesignGuard'},{});resolvePending(data,game,b,true);
+  assert.equal(b.allies[0].redesignGuard.cut,.4);
+  b.round=2;b.queue=[{side:'enemy',i:0}];
+  nextTurn(data,game,b,opts);
+  assert.equal(enemy.redesignCharge,undefined);
+  assert.equal(enemy.mp,97);
+  assert.ok(actions.some(name=>name==='試験予告技'));
+});
+test('STEP6: 実際の初回遠征を通常攻撃で決着させて報酬を処理する',()=>{
+  const session=new GameSession({storage:new MemoryStorage()});
+  session.startNew(createNewGame(data,defaultPartySpecs(data)));
+  const node=data.worldRoutes.nodes.find(n=>n.key==='01');
+  startRun(data,session,{dungeonId:node.id,stoneId:'00',seed:48312,quizState:{asked:0}});
+  startNextBattle(data,session);
+  const b=session.run.battle;
+  for(let turns=0;turns<1000&&!b.result;turns++){
+    const turn=nextTurn(data,session.game,b);
+    if(!turn)break;
+    const target=b.enemies.findIndex(e=>e.hp>0&&!e.statuses.petrify);
+    setPending(b,{type:'attack',target},{});resolvePending(data,session.game,b,true);
+  }
+  assert.equal(b.result,'win','初回の通常戦は初期装備と通常攻撃の正答で勝てること');
+  const outcome=afterBattle(data,session);
+  assert.equal(outcome.result,'win');assert.ok(outcome.growth.some(g=>g.xp>0&&g.ap>0));
+  assert.ok(outcome.loot&&Number.isFinite(outcome.loot.gold));
 });

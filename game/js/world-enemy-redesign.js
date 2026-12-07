@@ -1,5 +1,5 @@
 // STEP3–5 の設計を公開MAPに接続する。旧版の戦闘と遠征は元のデータを保持する。
-import { installWorldData } from './world-journey.js?v=enemy-redesign-step6';
+import { installWorldData } from './world-journey.js?v=expedition-days-1';
 const statKeys=['hp','mp','str','mag','def','res','spd'];
 const icons={beast:'🐾',insect:'🐛',amorphous:'🟢',aquatic:'🐟',plant:'🌿',spirit:'✨',undead:'👻',dragon:'🐉',machine:'⚙️',demon:'👹',humanoid:'🗡️',bird:'🦅'};
 export function installWorldEnemyRedesign(old, config) {
