@@ -117,11 +117,16 @@ export function runCivic(data,game,b,actor,skill,target,cm,action,ctx){
   if(id.startsWith('merchant_')){
     const supplyCost=id==='merchant_A09'?3:/^merchant_A0[2346]$/.test(id)?1:0;
     if(supplyCost){a.supply-=supplyCost;if(supplyCost>=2&&passiveLevel('P04')&&!a.supplyRefunded){a.supplyRefunded=true;a.supply=Math.min(3,a.supply+1);}}
-    if(id==='merchant_A01'){if(a.supplyGained<3){a.supply=Math.min(3,a.supply+1);a.supplyGained++;}shield(target,R()*at([.40,.50,.60,.70,.80],L));}
+    if(id==='merchant_A01'){
+      if(a.supplyGained<3&&(battleCombatGeneration(data,b)!==DEX_COMBAT||a.supply<3)){
+        a.supply=Math.min(3,a.supply+1);a.supplyGained++;
+      }
+      shield(target,R()*at([.40,.50,.60,.70,.80],L));
+    }
     if(id==='merchant_A02')heal(target,at([.45,.55,.65,.75,.85],L),true);
     if(id==='merchant_A03')game.party[target].mp=Math.min(maxMp(data,game.party[target]),game.party[target].mp+at([4,6,8],L)+(passiveLevel('P03')?at([1,2,3],passiveLevel('P03')):0));
     if(id==='merchant_A04')shield(target,R()*at([.80,1,1.20],L),true);
-    if(id==='merchant_A05'){const item=spendItem();ctx.healRaw(target,Number(item.value)*(1+at([.05,.08,.10],L))*cm,.5);}
+    if(id==='merchant_A05'){const item=spendItem();ctx.healRaw(target,Number(item.value)*(1+(skill.effect.rules.civic.itemHealBonus??at([.05,.08,.10],L)))*cm,.5);}
     if(id==='merchant_A06')markEffect(target,id,{def:at([.06,.09,.12],L)*cm,res:at([.06,.09,.12],L)*cm});
     if(id==='merchant_A07'){attack(target,at([.85,1,1.15,1.30,1.45],L),null,'weapon');if(b.enemies[target]?.statuses?.taunt?.actor===actor)markEffect(actor,id,{cut:.05},{remaining:1});}
     if(id==='merchant_A08'){const item=spendItem();game.party[target].hp=Math.max(1,Math.round(maxHp(data,game.party[target])*Number(item.value)/100*cm));shield(target,R()*at([.30,.45,.60],L));}

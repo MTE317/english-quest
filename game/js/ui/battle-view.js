@@ -652,7 +652,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const action = { type: 'skill', skillId: skill.id };
     const elements = entry.elements ?? skill.effect.rules?.choose_element ?? skill.effect.rules?.choose_mode ?? [];
     const back = () => showCommand('skill');
-    const chooseBoost = selected => {
+    const chooseBoost = (selected, resourceTargets) => {
+      const reasons = { ...entry.targetReasons, ...resourceTargets, ally: entry.allyTargetReasons };
       if ((skill.effect.rules?.trio_items||skill.effect.rules?.civic_items) && !selected.itemId) return showPanel(`${skill.name}の品物`,[
         el('div',{class:'battle-action-list'},[...entry.itemChoices,...entry.civicItems].map(item=>listChoice(item.name,`×${item.count}`,null,
           ()=>chooseBoost({...selected,itemId:item.id})))),
@@ -679,21 +680,21 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           listChoice('覇気を残す',`MP ${battleMp(skill)}`,null,()=>chooseBoost({...selected,spendHaki:false})),
           listChoice('覇気を1消費',`MP ${battleMp(skill)}`,'防護量 +20%',()=>chooseBoost({...selected,spendHaki:true}))),
       ],{back});
-      if (!entry.boost) return chooseTarget(selected, 'skill', { ...entry.targetReasons, ally: entry.allyTargetReasons });
+      if (!entry.boost) return chooseTarget(selected, 'skill', reasons);
       const baseMp = battleMp(skill);
       const extraMp = entry.boost.mp;
       showPanel(`${skill.name}のMP投入`, [
         el('p', { class: 'battle-notice' }, describeSkillEffect(data, skill)),
         el('div', { class: 'battle-action-list' },
-          listChoice('通常の威力', `MP ${baseMp}`, null, () => chooseTarget(selected, 'skill', { ...entry.targetReasons, ally: entry.allyTargetReasons })),
+          listChoice('通常の威力', `MP ${baseMp}`, null, () => chooseTarget(selected, 'skill', reasons)),
           listChoice('追加MPを投入', `MP ${baseMp + extraMp}`, `直接ダメージ +${Math.round(entry.boost.bonus * 100)}%`,
-            () => chooseTarget({ ...selected, boost: true }, 'skill', { ...entry.targetReasons, ally: entry.allyTargetReasons }), g.party[b.turn.i].mp < baseMp + extraMp ? 'MPが足りない' : '')),
+            () => chooseTarget({ ...selected, boost: true }, 'skill', reasons), g.party[b.turn.i].mp < baseMp + extraMp ? 'MPが足りない' : '')),
       ], { back });
     };
     const chooseResource = selected => {
       if (!entry.natureChoices?.length) return chooseBoost(selected);
       return showPanel(`${skill.name}の対象`,[el('div',{class:'battle-action-list'},entry.natureChoices.map(resource=>
-        listChoice(resource.label,'',null,()=>chooseBoost({...selected,resourceIndex:resource.index}))))],{back});
+        listChoice(resource.label,'',null,()=>chooseBoost({...selected,resourceIndex:resource.index},resource.targetReasons))))],{back});
     };
     if (!elements.length) return chooseResource(action);
     showPanel(`${skill.name}の${skill.effect.rules?.gamble?'勝負':skill.effect.rules?.puppet_quick_stance?'構え':'属性'}`, [

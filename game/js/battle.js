@@ -820,14 +820,14 @@ function temple3PendingBlock(data, game, b, i, skill, action) {
   return '';
 }
 
-const temple4EnemyTargets = new Set(['gladiator_A01','gladiator_A03','gladiator_A08','assassin_A03','executioner_A03']);
+const temple4EnemyTargets = new Set(['gladiator_A01','gladiator_A03','gladiator_A08','assassin_A03','executioner_A03','bounty_hunter_A01','bounty_hunter_A06']);
 function temple4SelectedEnemyBlock(data, b, skill, index) {
   if (battleCombatGeneration(data,b) === DEX_COMBAT && temple4EnemyTargets.has(skill.id)
       && !(b.enemies[index]?.hp > 0)) return '生存している敵を選んでください';
   return '';
 }
 function weaponSetupBlock(data, game, b, i, skill) {
-  if (battleCombatGeneration(data,b) !== DEX_COMBAT || !['assassin_A03','executioner_A03','executioner_A07'].includes(skill.id)) return '';
+  if (battleCombatGeneration(data,b) !== DEX_COMBAT || !['assassin_A03','executioner_A03','executioner_A07','bounty_hunter_A05'].includes(skill.id)) return '';
   const member = game.party[i];
   return knownSkills(data,member).some(x=>x.kind==='attack' && !x.isFinal && weaponSkill(x) && !skillEquipmentBlock(data,member,x))
     ? '' : '追撃に使える武器技能を装着してください';
@@ -894,6 +894,73 @@ function temple5PendingBlock(data,game,b,i,skill,action) {
   return '';
 }
 
+const merchantPreciseAllies = new Set(['merchant_A01','merchant_A02','merchant_A04','merchant_A05']);
+function merchantEffectTarget(data,game,b,i,skill,target) {
+  if (battleCombatGeneration(data,b)!==DEX_COMBAT || !merchantPreciseAllies.has(skill.id)) return '';
+  const m=game.party[target],a=b.allies[i];
+  if (!m?.hp || isPetrified(b,target)) return '生存している対象を選んでください';
+  if (skill.id==='merchant_A01' && (a.supply??0)<3 && (a.supplyGained??0)<3) return '';
+  if (skill.id==='merchant_A01'||skill.id==='merchant_A04')
+    return masterShieldRoom(data,game,b,target,skill.id)>0 ? '' : '防護が上限に達している';
+  return m.hp<maxHp(data,m) && !has(b.allies[target],'noheal',data) ? '' : 'HPを回復できない';
+}
+function temple6SupportBlock(data,game,b,i,skill) {
+  if (skill.job!=='merchant' || battleCombatGeneration(data,b)!==DEX_COMBAT) return '';
+  if (merchantPreciseAllies.has(skill.id)
+      && game.party.every((_,target)=>merchantEffectTarget(data,game,b,i,skill,target))) return '効果を受けられる味方がいない';
+  if (skill.id==='merchant_A09' && !game.party.some((m,t)=>m.hp>0&&!isPetrified(b,t)
+      && (m.hp<maxHp(data,m)&&!has(b.allies[t],'noheal',data) || t!==i&&m.mp<maxMp(data,m))))
+    return '補給できる味方がいない';
+  return '';
+}
+function temple6SupportPending(data,game,b,i,skill,action) {
+  if (battleCombatGeneration(data,b)!==DEX_COMBAT) return '';
+  if (skill.job==='merchant') return civicBlock(data,game,b,i,skill) || temple6SupportBlock(data,game,b,i,skill)
+    || civicTargetBlock(data,game,b,i,skill,action.target,action) || merchantEffectTarget(data,game,b,i,skill,action.target);
+  if (skill.job==='beastmaster') {
+    if (skill.id==='beastmaster_A08') {
+      const targets=action.targets??[action.target],limit=skill.effect.target_limit??1;
+      if (!Array.isArray(targets)||targets.length===0||targets.length>limit||new Set(targets).size!==targets.length
+          || targets.some(t=>!(b.enemies[t]?.hp>0))) return '生存している敵を選んでください';
+    }
+    return advancedSkillBlock(data,game,b,i,skill) || advancedTargetBlock(data,game,b,i,skill,action.target,action);
+  }
+  return '';
+}
+
+function asceticNoEffectBlock(data,game,b,i,skill) {
+  if (battleCombatGeneration(data,b)!==DEX_COMBAT) return '';
+  const unit=b.allies[i], member=game.party[i];
+  if (skill.id==='ascetic_A01') {
+    if (has(unit,'noheal',data)) return 'HPを回復できない';
+    // HPが満タンでも、満了前の生命障壁を更新できる装備には用途がある。
+    const barrier = battleAffix(data,member,'OVERHEAL_SHIELD')>0
+      && masterShieldRoom(data,game,b,i)+bval(unit.buffs,'barrier')>0;
+    if (member.hp>=maxHp(data,member) && !barrier) return 'HPを回復できない';
+  }
+  if (skill.id==='ascetic_A05' && !skill.effect.rules.cure_statuses.some(id=>unit.statuses?.[id])) return '解除できる状態異常がない';
+  return '';
+}
+function temple6Pending(data,game,b,i,skill,action) {
+  if (battleCombatGeneration(data,b)!==DEX_COMBAT) return '';
+  if (skill.job==='ascetic') return asceticNoEffectBlock(data,game,b,i,skill);
+  if (skill.job==='bounty_hunter')
+    return advancedSkillBlock(data,game,b,i,skill) || advancedTargetBlock(data,game,b,i,skill,action.target,action);
+  if (skill.job==='astrologer')
+    return natureBlock(data,game,b,i,skill) || natureTargetBlock(data,game,b,i,skill,action.target,action);
+  if (skill.job==='necromancer')
+    return mysticSkillBlock(b,i,skill) || necromancerTargetBlock(data,b,skill,action.target)
+      || advancedTargetBlock(data,game,b,i,skill,action.target,action);
+  return temple6SupportPending(data,game,b,i,skill,action);
+}
+function necromancerTargetBlock(data,b,skill,target) {
+  if (battleCombatGeneration(data,b)!==DEX_COMBAT || skill.job!=='necromancer') return '';
+  if (skill.kind==='attack' && skill.effect.tgt==='all')
+    return livingEnemies(b).length ? '' : '生存している敵を選んでください';
+  if (['attack','debuff'].includes(skill.kind) && !enemyCanAct(b.enemies[target]??{hp:0})) return '生存している敵を選んでください';
+  return '';
+}
+
 function skillBlock(data, game, b, i, s) {
   const m = game.party[i];
   const a = b.allies[i];
@@ -903,7 +970,7 @@ function skillBlock(data, game, b, i, s) {
   if (finaleReason) return finaleReason;
   const shrineReason = shrineNoEffectBlock(data, game, b, i, s) || berserkerNoEffectBlock(data, b, i, s);
   if (shrineReason) return shrineReason;
-  const tacticsReason=temple4NoEffectBlock(data,game,b,s) || weaponSetupBlock(data,game,b,i,s) || temple5NoEffectBlock(data,game,b,s);
+  const tacticsReason=temple4NoEffectBlock(data,game,b,s) || weaponSetupBlock(data,game,b,i,s) || temple5NoEffectBlock(data,game,b,s) || asceticNoEffectBlock(data,game,b,i,s);
   if (tacticsReason) return tacticsReason;
   const advancedBlock = preparationTargetBlock(data, game, b, i, s) || advancedSkillBlock(data, game, b, i, s);
   if (advancedBlock) return advancedBlock;
@@ -911,7 +978,7 @@ function skillBlock(data, game, b, i, s) {
   if (mysticBlock) return mysticBlock;
   const trioReason = trioBlock(data, game, b, i, s);
   if (trioReason) return trioReason;
-  const civicReason = civicBlock(data, game, b, i, s);
+  const civicReason = civicBlock(data, game, b, i, s) || temple6SupportBlock(data,game,b,i,s);
   if (civicReason) return civicReason;
   const natureReason = natureBlock(data,game,b,i,s);
   if (natureReason) return natureReason;
@@ -970,7 +1037,9 @@ export function actionOptions(data, game, b, i) {
     })) : {};
     // 実行時に対象ごとに確かめる条件は、メニューの段階でも示して押せないようにする（答えた後に失敗させない）。
     if (battleCombatGeneration(data,b) === DEX_COMBAT && temple4EnemyTargets.has(s.id))
-      Object.assign(targetReasons,Object.fromEntries(b.enemies.map((_,index)=>[index,temple4SelectedEnemyBlock(data,b,s,index)])));
+      for (let index=0;index<b.enemies.length;index++) targetReasons[index] ||= temple4SelectedEnemyBlock(data,b,s,index);
+    if (s.job==='necromancer' && ['attack','debuff'].includes(s.kind) && s.effect.tgt!=='all' && battleCombatGeneration(data,b)===DEX_COMBAT)
+      for (let index=0;index<b.enemies.length;index++) targetReasons[index]=necromancerTargetBlock(data,b,s,index);
     if (s.effect.rules?.release_curse) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((_, index) => [index, ownCurseMark(b, i, index) ? '' : '自分の呪印がない'])));
     if (['archaeologist_A05', 'archaeologist_A08'].includes(s.id)) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((enemy, index) => [index, enemy.civicMarks?.[i] ? '' : '鑑定印がない'])));
     const allyTargetReasons = s.id === 'merchant_A03' || isMpTransfer(s) ? Object.fromEntries(game.party.map((_, index) => [index,
@@ -986,6 +1055,11 @@ export function actionOptions(data, game, b, i) {
       && battleCombatGeneration(data, b) === DEX_COMBAT;
     if (tacticsTarget) Object.assign(allyTargetReasons,Object.fromEntries(game.party.map((_,index)=>
       [index,temple4AllyTargetBlock(data,game,b,index,s)])));
+    const merchantTarget=merchantPreciseAllies.has(s.id) && battleCombatGeneration(data,b)===DEX_COMBAT;
+    if (merchantTarget) {
+      Object.assign(allyTargetReasons,Object.fromEntries(game.party.map((_,target)=>
+        [target,merchantEffectTarget(data,game,b,i,s,target)])));
+    }
     const noTarget = Object.keys(targetReasons).length && b.enemies.every((enemy, index) => enemy.hp <= 0 || targetReasons[index]);
     const noAlly = Object.keys(allyTargetReasons).length && game.party.every((member, index) => member.hp <= 0 || b.allies[index].statuses?.petrify || allyTargetReasons[index]);
     const steal = s.kind === 'utility' && s.effect.rules?.steal;
@@ -999,7 +1073,7 @@ export function actionOptions(data, game, b, i) {
     if (s.id === 'alchemist_A08') elements = elements.filter(element => b.allies[i].reagents?.[0]?.element !== element);
     const noMode = elements.length === 0 && (s.effect.rules?.choose_element ?? s.effect.rules?.choose_mode ?? s.effect.choose_element ?? []).length > 0;
     return { skill: s, reason: skillBlock(data, game, b, i, s) || (noTarget ? (steal ? '盗める物を持つ敵がいない' : Object.values(targetReasons).find(Boolean) ?? '選べる敵がいない') : '')
-      || (noAlly && !tacticsTarget && !temple5Heal ? 'MPを渡せる味方がいない' : '') || (noMode ? '選べる型がない' : ''), targetReasons, allyTargetReasons, boost: boost ? { mp: boost.mp, bonus: boost.damage } : null,
+      || (noAlly && !tacticsTarget && !temple5Heal && !merchantTarget ? 'MPを渡せる味方がいない' : '') || (noMode ? '選べる型がない' : ''), targetReasons, allyTargetReasons, boost: boost ? { mp: boost.mp, bonus: boost.damage } : null,
       hpCost: hpPayment(data,game,b,i,s), optionalBlessing: Boolean(s.effect.rules?.optional_blessing && ownedBlessing(b,i)),
       optionalClone: Boolean(s.effect.rules?.optional_clone && cloneCount(b.allies[i])),
       optionalCourage: s.id==='hero_A05' && (b.allies[i].heroCourage??0)>0,
@@ -1093,6 +1167,7 @@ export function resolvePending(data, game, b, correct) {
       || temple4SelectedEnemyBlock(data,b,skill,p.action.target) || weaponSetupBlock(data,game,b,i,skill)
       || temple4PendingBlock(data,game,b,i,skill,p.action)
       || temple5PendingBlock(data,game,b,i,skill,p.action)
+      || temple6Pending(data,game,b,i,skill,p.action)
       || (battleCombatGeneration(data,b) === DEX_COMBAT && skill.job==='strategist'
         ? (skill.id==='strategist_A08' && !(b.enemies[p.action.target]?.hp>0) ? '生存している敵を選んでください'
           : advancedSkillBlock(data,game,b,i,skill) || advancedTargetBlock(data,game,b,i,skill,p.action.target,p.action)) : '')
