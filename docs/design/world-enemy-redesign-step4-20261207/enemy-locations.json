@@ -281,10 +281,10 @@
       "winter": 0.75
     },
     "09": {
-      "spring": 1.6,
-      "summer": 1.6,
-      "autumn": 1.6,
-      "winter": 1.6
+      "spring": 1.5,
+      "summer": 1.5,
+      "autumn": 1.5,
+      "winter": 1.5
     }
   },
   "m01_002": {
@@ -301,10 +301,10 @@
       "winter": 0.3
     },
     "09": {
-      "spring": 1.3,
-      "summer": 1.3,
-      "autumn": 1.3,
-      "winter": 1.3
+      "spring": 1,
+      "summer": 1,
+      "autumn": 1,
+      "winter": 1
     }
   },
   "map1_florula": {
@@ -347,10 +347,10 @@
       "winter": 1.35
     },
     "05": {
-      "spring": 1.2,
-      "summer": 1.2,
-      "autumn": 1.2,
-      "winter": 1.2
+      "spring": 1.1,
+      "summer": 1.1,
+      "autumn": 1.1,
+      "winter": 1.1
     }
   },
   "map1_rascal": {
@@ -371,18 +371,18 @@
   },
   "eq3_stingbee": {
     "13": {
-      "spring": 2.84,
-      "summer": 2.84,
-      "autumn": 2.84,
-      "winter": 2.84
+      "spring": 3.56,
+      "summer": 3.56,
+      "autumn": 3.56,
+      "winter": 3.56
     }
   },
   "eq3_bloom": {
     "13": {
-      "spring": 6.36,
-      "summer": 6.36,
-      "autumn": 6.36,
-      "winter": 6.36
+      "spring": 5.64,
+      "summer": 5.64,
+      "autumn": 5.64,
+      "winter": 5.64
     }
   },
   "eq3_mantis": {
@@ -395,74 +395,74 @@
   },
   "map1_valley_burrower": {
     "14": {
-      "spring": 8.5,
-      "summer": 8.5,
-      "autumn": 8.5,
-      "winter": 8.5
+      "spring": 10,
+      "summer": 10,
+      "autumn": 10,
+      "winter": 10
     }
   },
   "map1_valley_mossstag": {
     "14": {
-      "spring": 1.55,
-      "summer": 1.55,
-      "autumn": 1.55,
-      "winter": 1.55
+      "spring": 2.15,
+      "summer": 2.15,
+      "autumn": 2.15,
+      "winter": 2.15
     }
   },
   "map1_valley_needlewing": {
     "14": {
-      "spring": 7.85,
-      "summer": 7.85,
-      "autumn": 7.85,
-      "winter": 7.85
+      "spring": 6.5,
+      "summer": 6.5,
+      "autumn": 6.5,
+      "winter": 6.5
     }
   },
   "map1_valley_frog": {
     "14": {
-      "spring": 2.4,
-      "summer": 2.4,
-      "autumn": 2.4,
-      "winter": 2.4
+      "spring": 1.5,
+      "summer": 1.5,
+      "autumn": 1.5,
+      "winter": 1.5
     }
   },
   "map1_valley_wisp": {
     "14": {
-      "spring": 1.85,
-      "summer": 1.85,
-      "autumn": 1.85,
-      "winter": 1.85
+      "spring": 1.7,
+      "summer": 1.7,
+      "autumn": 1.7,
+      "winter": 1.7
     }
   },
   "map1_valley_greymane": {
     "14": {
-      "spring": 1.2,
-      "summer": 1.2,
-      "autumn": 1.2,
-      "winter": 1.2
+      "spring": 1.35,
+      "summer": 1.35,
+      "autumn": 1.35,
+      "winter": 1.35
     }
   },
   "map1_valley_hawk": {
     "14": {
-      "spring": 0.65,
-      "summer": 0.65,
-      "autumn": 0.65,
-      "winter": 0.65
+      "spring": 0.8,
+      "summer": 0.8,
+      "autumn": 0.8,
+      "winter": 0.8
     }
   },
   "map1_valley_hornbeetle": {
     "14": {
-      "spring": 0.65,
-      "summer": 0.65,
-      "autumn": 0.65,
-      "winter": 0.65
+      "spring": 0.5,
+      "summer": 0.5,
+      "autumn": 0.5,
+      "winter": 0.5
     }
   },
   "map1_valley_weaver": {
     "14": {
-      "spring": 0.95,
-      "summer": 0.95,
-      "autumn": 0.95,
-      "winter": 0.95
+      "spring": 0.8,
+      "summer": 0.8,
+      "autumn": 0.8,
+      "winter": 0.8
     }
   },
   "map1_valley_ridgecat": {
@@ -491,18 +491,18 @@
   },
   "map1_nycter": {
     "15": {
-      "spring": 5.9,
-      "summer": 5.9,
-      "autumn": 5.9,
-      "winter": 5.9
+      "spring": 2.35,
+      "summer": 2.35,
+      "autumn": 2.35,
+      "winter": 2.35
     }
   },
   "iron_worm": {
     "15": {
-      "spring": 0.6,
-      "summer": 0.6,
-      "autumn": 0.6,
-      "winter": 0.6
+      "spring": 0.3,
+      "summer": 0.3,
+      "autumn": 0.3,
+      "winter": 0.3
     },
     "28": {
       "spring": 0.4,
@@ -519,10 +519,10 @@
   },
   "map1_castle_weaver": {
     "15": {
-      "spring": 1.25,
-      "summer": 1.25,
-      "autumn": 1.25,
-      "winter": 1.25
+      "spring": 0.8,
+      "summer": 0.8,
+      "autumn": 0.8,
+      "winter": 0.8
     },
     "32": {
       "spring": 1.1,
@@ -533,34 +533,34 @@
   },
   "map1_vesti": {
     "15": {
-      "spring": 2.7,
-      "summer": 2.7,
-      "autumn": 2.7,
-      "winter": 2.7
+      "spring": 1.15,
+      "summer": 1.15,
+      "autumn": 1.15,
+      "winter": 1.15
     }
   },
   "m04_007": {
     "15": {
-      "spring": 2.8,
-      "summer": 2.8,
-      "autumn": 2.8,
-      "winter": 2.8
+      "spring": 3.5,
+      "summer": 3.5,
+      "autumn": 3.5,
+      "winter": 3.5
     }
   },
   "map1_castle_wraith": {
     "15": {
-      "spring": 2.05,
-      "summer": 2.05,
-      "autumn": 2.05,
-      "winter": 2.05
+      "spring": 3.7,
+      "summer": 3.7,
+      "autumn": 3.7,
+      "winter": 3.7
     }
   },
   "cursed_idol": {
     "15": {
-      "spring": 0.6,
-      "summer": 0.6,
-      "autumn": 0.6,
-      "winter": 0.6
+      "spring": 0.5,
+      "summer": 0.5,
+      "autumn": 0.5,
+      "winter": 0.5
     },
     "29": {
       "spring": 1.4,
@@ -571,10 +571,10 @@
   },
   "map1_castle_knight": {
     "15": {
-      "spring": 0.8,
-      "summer": 0.8,
-      "autumn": 0.8,
-      "winter": 0.8
+      "spring": 0.6,
+      "summer": 0.6,
+      "autumn": 0.6,
+      "winter": 0.6
     },
     "40": {
       "spring": 1.35,
@@ -639,16 +639,16 @@
       "winter": 1.2
     },
     "09": {
-      "spring": 1.4,
-      "summer": 1.4,
-      "autumn": 1.4,
-      "winter": 1.4
+      "spring": 1.3,
+      "summer": 1.3,
+      "autumn": 1.3,
+      "winter": 1.3
     },
     "07": {
-      "spring": 0.7,
-      "summer": 0.7,
-      "autumn": 0.7,
-      "winter": 0.7
+      "spring": 0.8,
+      "summer": 0.8,
+      "autumn": 0.8,
+      "winter": 0.8
     }
   },
   "paper_golem": {
@@ -673,16 +673,16 @@
   },
   "skeleton": {
     "05": {
-      "spring": 2.8,
-      "summer": 2.9,
-      "autumn": 2.9,
-      "winter": 2.9
+      "spring": 2.55,
+      "summer": 2.6,
+      "autumn": 2.6,
+      "winter": 2.6
     },
     "07": {
-      "spring": 1.35,
-      "summer": 1.35,
-      "autumn": 1.35,
-      "winter": 1.35
+      "spring": 0.7,
+      "summer": 0.7,
+      "autumn": 0.7,
+      "winter": 0.7
     }
   },
   "poison_spider": {
@@ -694,17 +694,17 @@
     },
     "05": {
       "spring": 1.1,
-      "summer": 1,
-      "autumn": 1,
-      "winter": 1
+      "summer": 1.05,
+      "autumn": 1.05,
+      "winter": 1.05
     }
   },
   "bog_zombie": {
     "05": {
-      "spring": 0.6,
-      "summer": 0.6,
-      "autumn": 0.6,
-      "winter": 0.6
+      "spring": 0.45,
+      "summer": 0.45,
+      "autumn": 0.45,
+      "winter": 0.45
     }
   },
   "wandering_armor": {
@@ -729,10 +729,10 @@
   },
   "eq3_spark_golem": {
     "09": {
-      "spring": 1.3,
-      "summer": 1.3,
-      "autumn": 1.3,
-      "winter": 1.3
+      "spring": 1.1,
+      "summer": 1.1,
+      "autumn": 1.1,
+      "winter": 1.1
     }
   },
   "m02_001": {
@@ -745,10 +745,10 @@
   },
   "fort_bandit": {
     "07": {
-      "spring": 1.1,
-      "summer": 1.1,
-      "autumn": 1.1,
-      "winter": 1.1
+      "spring": 0.8,
+      "summer": 0.8,
+      "autumn": 0.8,
+      "winter": 0.8
     }
   },
   "eq3_stone_young": {
@@ -777,8 +777,8 @@
     "12": {
       "spring": 1.8,
       "summer": 1.8,
-      "autumn": 1.8,
-      "winter": 1.8
+      "autumn": 2,
+      "winter": 2
     },
     "17": {
       "spring": 1.1,
@@ -793,10 +793,10 @@
       "winter": 2.7
     },
     "22": {
-      "spring": 0.6,
-      "summer": 0.6,
-      "autumn": 0.6,
-      "winter": 0.6
+      "spring": 1,
+      "summer": 1,
+      "autumn": 1,
+      "winter": 1
     }
   },
   "living_tome": {
@@ -817,42 +817,42 @@
   },
   "m03_001": {
     "18": {
-      "spring": 1.2,
-      "summer": 1.2,
-      "autumn": 1.2,
-      "winter": 1.2
+      "spring": 1.35,
+      "summer": 1.35,
+      "autumn": 1.35,
+      "winter": 1.35
     }
   },
   "exp_moonlit_lake_2": {
     "18": {
-      "spring": 1.15,
-      "summer": 1.15,
-      "autumn": 1.15,
-      "winter": 1.15
+      "spring": 1.4,
+      "summer": 1.4,
+      "autumn": 1.4,
+      "winter": 1.4
     }
   },
   "m03_002": {
     "18": {
-      "spring": 0.75,
-      "summer": 0.75,
-      "autumn": 0.75,
-      "winter": 0.75
+      "spring": 0.45,
+      "summer": 0.45,
+      "autumn": 0.45,
+      "winter": 0.45
     }
   },
   "eq3_reservoir_jelly": {
     "18": {
-      "spring": 3.5,
-      "summer": 3.5,
-      "autumn": 3.5,
-      "winter": 3.5
+      "spring": 3,
+      "summer": 3,
+      "autumn": 3,
+      "winter": 3
     }
   },
   "map2_reservoir_varnaga": {
     "18": {
-      "spring": 2.2,
-      "summer": 2.2,
-      "autumn": 2.2,
-      "winter": 2.2
+      "spring": 2.3,
+      "summer": 2.3,
+      "autumn": 2.3,
+      "winter": 2.3
     },
     "26": {
       "spring": 1.3,
@@ -863,18 +863,18 @@
   },
   "map2_reservoir_aquaguard": {
     "18": {
-      "spring": 1.7,
-      "summer": 1.7,
-      "autumn": 1.7,
-      "winter": 1.7
+      "spring": 1.2,
+      "summer": 1.2,
+      "autumn": 1.2,
+      "winter": 1.2
     }
   },
   "map2_reservoir_mirage_wraith": {
     "18": {
-      "spring": 1,
-      "summer": 1,
-      "autumn": 1,
-      "winter": 1
+      "spring": 1.2,
+      "summer": 1.2,
+      "autumn": 1.2,
+      "winter": 1.2
     }
   },
   "canyon_wolf": {
@@ -885,10 +885,10 @@
       "winter": 1.35
     },
     "12": {
-      "spring": 1.7,
-      "summer": 1.5,
-      "autumn": 1.7,
-      "winter": 1.7
+      "spring": 1.5,
+      "summer": 1.4,
+      "autumn": 1.5,
+      "winter": 1.5
     }
   },
   "harpy": {
@@ -919,10 +919,10 @@
       "winter": 0.5
     },
     "12": {
-      "spring": 0.5,
-      "summer": 0.5,
-      "autumn": 0.5,
-      "winter": 0.5
+      "spring": 0.3,
+      "summer": 0.3,
+      "autumn": 0.3,
+      "winter": 0.3
     },
     "21": {
       "spring": 0.7,
@@ -933,10 +933,10 @@
   },
   "rock_troll": {
     "12": {
-      "spring": 1.4,
-      "summer": 1.6,
-      "autumn": 2.1,
-      "winter": 2.1
+      "spring": 1.3,
+      "summer": 1.4,
+      "autumn": 1.9,
+      "winter": 1.9
     }
   },
   "kamaitachi": {
@@ -946,10 +946,10 @@
   },
   "map3_pearl_lamella": {
     "12": {
-      "spring": 0.3,
-      "summer": 0.3,
-      "autumn": 0.6,
-      "winter": 0.6
+      "spring": 0.2,
+      "summer": 0.2,
+      "autumn": 0.4,
+      "winter": 0.4
     },
     "23": {
       "spring": 1.4,
@@ -991,10 +991,10 @@
       "winter": 1.2
     },
     "22": {
-      "spring": 2.1,
-      "summer": 2.1,
-      "autumn": 2.1,
-      "winter": 2.1
+      "spring": 1.3,
+      "summer": 1.3,
+      "autumn": 1.3,
+      "winter": 1.3
     },
     "23": {
       "spring": 2.2,
@@ -1027,18 +1027,18 @@
   },
   "map3_tide_nera": {
     "22": {
-      "spring": 2,
-      "summer": 2,
-      "autumn": 2,
-      "winter": 2
+      "spring": 1.6,
+      "summer": 1.6,
+      "autumn": 1.6,
+      "winter": 1.6
     }
   },
   "eq3_tide_ghost": {
     "22": {
-      "spring": 1.3,
-      "summer": 1.3,
-      "autumn": 1.3,
-      "winter": 1.3
+      "spring": 1.8,
+      "summer": 1.8,
+      "autumn": 1.8,
+      "winter": 1.8
     },
     "24": {
       "spring": 0.4,
@@ -1823,29 +1823,45 @@
   },
   "map5_null_rheza": {
     "45": {
-      "spring": 0.8,
-      "summer": 0.8,
-      "autumn": 0.8,
-      "winter": 0.8
+      "spring": 0.88,
+      "summer": 0.88,
+      "autumn": 0.88,
+      "winter": 0.88
     }
   },
   "map5_null_eyris": {
     "45": {
-      "spring": 1.08,
-      "summer": 1.08,
-      "autumn": 1.08,
-      "winter": 1.08
+      "spring": 1.04,
+      "summer": 1.04,
+      "autumn": 1.04,
+      "winter": 1.04
     }
   },
   "map4_future_berio": {
     "45": {
-      "spring": 1.12,
-      "summer": 1.12,
-      "autumn": 1.12,
-      "winter": 1.12
+      "spring": 0.6,
+      "summer": 0.6,
+      "autumn": 0.6,
+      "winter": 0.6
     }
   },
   "eq3_sealed_dragon": {
+    "45": {
+      "spring": 0.96,
+      "summer": 0.96,
+      "autumn": 0.96,
+      "winter": 0.96
+    }
+  },
+  "eq3_sealed_golem": {
+    "45": {
+      "spring": 0.96,
+      "summer": 0.96,
+      "autumn": 0.96,
+      "winter": 0.96
+    }
+  },
+  "eq3_sealed_spirit": {
     "45": {
       "spring": 0.92,
       "summer": 0.92,
@@ -1853,36 +1869,20 @@
       "winter": 0.92
     }
   },
-  "eq3_sealed_golem": {
-    "45": {
-      "spring": 0.88,
-      "summer": 0.88,
-      "autumn": 0.88,
-      "winter": 0.88
-    }
-  },
-  "eq3_sealed_spirit": {
-    "45": {
-      "spring": 0.8,
-      "summer": 0.8,
-      "autumn": 0.8,
-      "winter": 0.8
-    }
-  },
   "map5_null_lyssa": {
     "45": {
-      "spring": 0.88,
-      "summer": 0.88,
-      "autumn": 0.88,
-      "winter": 0.88
+      "spring": 1,
+      "summer": 1,
+      "autumn": 1,
+      "winter": 1
     }
   },
   "map5_null_zenrak": {
     "45": {
-      "spring": 0.8,
-      "summer": 0.8,
-      "autumn": 0.8,
-      "winter": 0.8
+      "spring": 0.92,
+      "summer": 0.92,
+      "autumn": 0.92,
+      "winter": 0.92
     }
   },
   "eq3_sealed_moth": {

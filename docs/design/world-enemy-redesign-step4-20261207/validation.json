@@ -5,8 +5,8 @@
   "sections": 86,
   "normalBattles": 186,
   "fixedBattles": 28,
-  "patterns": 510,
-  "seasonVariants": 76,
+  "patterns": 518,
+  "seasonVariants": 82,
   "seasonChecks": 344,
   "bountyConditions": 484,
   "bountyEscortCandidateSets": 3482,
@@ -14,28 +14,28 @@
   "newIDs": 34,
   "coveredIDs": 236,
   "oldMeanNormalEnemyCount": 1.662,
-  "newMeanNormalEnemyCount": 1.788,
+  "newMeanNormalEnemyCount": 1.747,
   "maxEnemies": 8,
   "byMap": [
     {
       "map": 1,
       "nodes": 9,
       "sections": 14,
-      "patterns": 98,
+      "patterns": 101,
       "normalBattles": 36,
       "oldMeanCount": 3.19,
-      "newMeanCount": 2.76,
-      "mainSpeciesMean": 0.672
+      "newMeanCount": 2.65,
+      "mainSpeciesMean": 0.712
     },
     {
       "map": 2,
       "nodes": 9,
       "sections": 20,
-      "patterns": 110,
+      "patterns": 115,
       "normalBattles": 37,
       "oldMeanCount": 1.2,
-      "newMeanCount": 1.65,
-      "mainSpeciesMean": 0.669
+      "newMeanCount": 1.56,
+      "mainSpeciesMean": 0.696
     },
     {
       "map": 3,
@@ -45,7 +45,7 @@
       "normalBattles": 35,
       "oldMeanCount": 1.34,
       "newMeanCount": 1.65,
-      "mainSpeciesMean": 0.715
+      "mainSpeciesMean": 0.732
     },
     {
       "map": 4,
@@ -65,21 +65,432 @@
       "normalBattles": 40,
       "oldMeanCount": 1.32,
       "newMeanCount": 1.47,
-      "mainSpeciesMean": 0.646
+      "mainSpeciesMean": 0.643
     }
   ],
   "errors": [],
   "warnings": [
-    "06: characteristic attack weighted proxy 0.301",
-    "13: characteristic attack weighted proxy 0.3286",
-    "14: primary species expected share 0.4794",
-    "15: primary species expected share 0.3383",
-    "07: primary species expected share 0.4842",
-    "17: characteristic attack weighted proxy 0.3676",
-    "18: primary species expected share 0.4826",
-    "19: characteristic attack weighted proxy 0.3929",
-    "22: primary species expected share 0.4058",
-    "45: primary species expected share 0.4795"
+    "45: primary species expected share 0.4549"
   ],
-  "limits": "固定戦・賞金首・エリート・盗み・道具補正・敗退は通常素材期待値に含まない。旧未定義編成は均等/季節重み近似。攻撃属性は技重みだけの代理指標。"
+  "limits": "固定戦・賞金首・エリート・盗み・道具補正・敗退は通常素材期待値に含まない。旧未定義編成は均等/季節重み近似。攻撃属性は技重みだけの代理指標。",
+  "preservedRankLevelBattleBossBountyExitAndIds": true,
+  "pressureReview": {
+    "sectionsRatioAtLeast1_5": [
+      {
+        "section": "07a",
+        "node": "07",
+        "rank": 2,
+        "meanOldHP": 1002.63,
+        "meanNewHP": 1824.35,
+        "hpRatio": 1.82,
+        "attackStatRatio": 1.653,
+        "oldApprox": true
+      },
+      {
+        "section": "12a",
+        "node": "12",
+        "rank": 3,
+        "meanOldHP": 1020.3,
+        "meanNewHP": 1782.5,
+        "hpRatio": 1.747,
+        "attackStatRatio": 1.979,
+        "oldApprox": true
+      },
+      {
+        "section": "10a",
+        "node": "10",
+        "rank": 2,
+        "meanOldHP": 1057.35,
+        "meanNewHP": 1738.3,
+        "hpRatio": 1.644,
+        "attackStatRatio": 1.809,
+        "oldApprox": true
+      },
+      {
+        "section": "09b",
+        "node": "09",
+        "rank": 2,
+        "meanOldHP": 992.94,
+        "meanNewHP": 1609.1,
+        "hpRatio": 1.621,
+        "attackStatRatio": 1.286,
+        "oldApprox": true
+      },
+      {
+        "section": "10b",
+        "node": "10",
+        "rank": 2,
+        "meanOldHP": 1171.54,
+        "meanNewHP": 1853.6,
+        "hpRatio": 1.582,
+        "attackStatRatio": 1.501,
+        "oldApprox": true
+      },
+      {
+        "section": "12b",
+        "node": "12",
+        "rank": 3,
+        "meanOldHP": 1311.74,
+        "meanNewHP": 1952.64,
+        "hpRatio": 1.489,
+        "attackStatRatio": 1.534,
+        "oldApprox": true
+      },
+      {
+        "section": "11a",
+        "node": "11",
+        "rank": 3,
+        "meanOldHP": 993.51,
+        "meanNewHP": 1434.65,
+        "hpRatio": 1.444,
+        "attackStatRatio": 1.985,
+        "oldApprox": true
+      },
+      {
+        "section": "34a",
+        "node": "34",
+        "rank": 5,
+        "meanOldHP": 2725.18,
+        "meanNewHP": 3809.3,
+        "hpRatio": 1.398,
+        "attackStatRatio": 1.658,
+        "oldApprox": false
+      },
+      {
+        "section": "11b",
+        "node": "11",
+        "rank": 3,
+        "meanOldHP": 1182.18,
+        "meanNewHP": 1624.25,
+        "hpRatio": 1.374,
+        "attackStatRatio": 1.682,
+        "oldApprox": true
+      },
+      {
+        "section": "25a",
+        "node": "25",
+        "rank": 4,
+        "meanOldHP": 1645.25,
+        "meanNewHP": 2094.95,
+        "hpRatio": 1.273,
+        "attackStatRatio": 1.582,
+        "oldApprox": false
+      },
+      {
+        "section": "39b",
+        "node": "39",
+        "rank": 5,
+        "meanOldHP": 3296.83,
+        "meanNewHP": 4139.4,
+        "hpRatio": 1.256,
+        "attackStatRatio": 1.518,
+        "oldApprox": false
+      },
+      {
+        "section": "17a",
+        "node": "17",
+        "rank": 2,
+        "meanOldHP": 1545.16,
+        "meanNewHP": 1893.25,
+        "hpRatio": 1.225,
+        "attackStatRatio": 1.654,
+        "oldApprox": false
+      },
+      {
+        "section": "22a",
+        "node": "22",
+        "rank": 3,
+        "meanOldHP": 1468.18,
+        "meanNewHP": 1763.3,
+        "hpRatio": 1.201,
+        "attackStatRatio": 1.729,
+        "oldApprox": false
+      },
+      {
+        "section": "31b",
+        "node": "31",
+        "rank": 5,
+        "meanOldHP": 2540.38,
+        "meanNewHP": 3036.65,
+        "hpRatio": 1.195,
+        "attackStatRatio": 1.581,
+        "oldApprox": false
+      },
+      {
+        "section": "22b",
+        "node": "22",
+        "rank": 3,
+        "meanOldHP": 1509.82,
+        "meanNewHP": 1595.95,
+        "hpRatio": 1.057,
+        "attackStatRatio": 1.508,
+        "oldApprox": false
+      }
+    ],
+    "highAreaOrChargeOrLargePatterns": [
+      {
+        "node": "13",
+        "section": "13a",
+        "id": "13a-6A",
+        "probability": 0.05,
+        "enemies": [
+          "eq3_mantis",
+          "eq3_stingbee",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom"
+        ],
+        "pressure": {
+          "hp": 1113,
+          "attackStatSum": 135,
+          "healers": 0,
+          "guards": 0,
+          "control": 0,
+          "status": 2,
+          "charge": 0,
+          "area": 0,
+          "lowSupport": 6
+        }
+      },
+      {
+        "node": "13",
+        "section": "13a",
+        "id": "13a-8A",
+        "probability": 0.01,
+        "enemies": [
+          "map1_carabus",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_bloom",
+          "eq3_stingbee",
+          "eq3_stingbee"
+        ],
+        "pressure": {
+          "hp": 1661,
+          "attackStatSum": 145,
+          "healers": 0,
+          "guards": 1,
+          "control": 0,
+          "status": 2,
+          "charge": 0,
+          "area": 0,
+          "lowSupport": 7
+        }
+      },
+      {
+        "node": "30",
+        "section": "30a",
+        "id": "30a-2A",
+        "probability": 0.25,
+        "enemies": [
+          "map4_flame_flit",
+          "map4_flame_kardra"
+        ],
+        "pressure": {
+          "hp": 3633,
+          "attackStatSum": 656,
+          "healers": 0,
+          "guards": 0,
+          "control": 0,
+          "status": 0,
+          "charge": 0,
+          "area": 2,
+          "lowSupport": 1
+        }
+      },
+      {
+        "node": "30",
+        "section": "30a",
+        "id": "30a-2B",
+        "probability": 0.25,
+        "enemies": [
+          "map4_flame_flit",
+          "eq3_flame_demon"
+        ],
+        "pressure": {
+          "hp": 2978,
+          "attackStatSum": 635,
+          "healers": 0,
+          "guards": 0,
+          "control": 0,
+          "status": 1,
+          "charge": 0,
+          "area": 2,
+          "lowSupport": 2
+        }
+      },
+      {
+        "node": "30",
+        "section": "30a",
+        "id": "30a-2C",
+        "probability": 0.1,
+        "enemies": [
+          "map4_flame_flit",
+          "map4_flame_flit"
+        ],
+        "pressure": {
+          "hp": 2702,
+          "attackStatSum": 448,
+          "healers": 0,
+          "guards": 0,
+          "control": 0,
+          "status": 0,
+          "charge": 0,
+          "area": 2,
+          "lowSupport": 2
+        }
+      },
+      {
+        "node": "30",
+        "section": "30b",
+        "id": "30b-2A",
+        "probability": 0.2,
+        "enemies": [
+          "map4_flame_ignel",
+          "map4_flame_flit"
+        ],
+        "pressure": {
+          "hp": 3486,
+          "attackStatSum": 601,
+          "healers": 0,
+          "guards": 0,
+          "control": 0,
+          "status": 0,
+          "charge": 1,
+          "area": 2,
+          "lowSupport": 1
+        }
+      },
+      {
+        "node": "30",
+        "section": "30b",
+        "id": "30b-2B",
+        "probability": 0.2,
+        "enemies": [
+          "map4_flame_flit",
+          "eq3_flame_demon"
+        ],
+        "pressure": {
+          "hp": 2978,
+          "attackStatSum": 635,
+          "healers": 0,
+          "guards": 0,
+          "control": 0,
+          "status": 1,
+          "charge": 0,
+          "area": 2,
+          "lowSupport": 2
+        }
+      },
+      {
+        "node": "36",
+        "section": "36a",
+        "id": "36a-2A",
+        "probability": 0.1,
+        "enemies": [
+          "map4_den_rhodra",
+          "eq3_frost_dragon"
+        ],
+        "pressure": {
+          "hp": 6676,
+          "attackStatSum": 1014,
+          "healers": 0,
+          "guards": 0,
+          "control": 0,
+          "status": 0,
+          "charge": 2,
+          "area": 1,
+          "lowSupport": 1
+        }
+      },
+      {
+        "node": "36",
+        "section": "36a",
+        "id": "36a-2B",
+        "probability": 0.05,
+        "enemies": [
+          "map4_den_ohrun",
+          "eq3_frost_dragon"
+        ],
+        "pressure": {
+          "hp": 5134,
+          "attackStatSum": 1075,
+          "healers": 0,
+          "guards": 0,
+          "control": 1,
+          "status": 1,
+          "charge": 1,
+          "area": 2,
+          "lowSupport": 1
+        }
+      },
+      {
+        "node": "36",
+        "section": "36b",
+        "id": "36b-2A",
+        "probability": 0.1,
+        "enemies": [
+          "map4_den_ohrun",
+          "map4_den_rugath"
+        ],
+        "pressure": {
+          "hp": 6405,
+          "attackStatSum": 978,
+          "healers": 0,
+          "guards": 0,
+          "control": 1,
+          "status": 1,
+          "charge": 0,
+          "area": 2,
+          "lowSupport": 1
+        }
+      },
+      {
+        "node": "36",
+        "section": "36b",
+        "id": "36b-2B",
+        "probability": 0.1,
+        "enemies": [
+          "map4_den_rhodra",
+          "eq3_frost_dragon"
+        ],
+        "pressure": {
+          "hp": 6676,
+          "attackStatSum": 1014,
+          "healers": 0,
+          "guards": 0,
+          "control": 0,
+          "status": 0,
+          "charge": 2,
+          "area": 1,
+          "lowSupport": 1
+        }
+      },
+      {
+        "node": "38",
+        "section": "38a",
+        "id": "38a-2A",
+        "probability": 0.2,
+        "enemies": [
+          "map5_foundry_vulk",
+          "map4_melt_shara"
+        ],
+        "pressure": {
+          "hp": 4155,
+          "attackStatSum": 704,
+          "healers": 0,
+          "guards": 0,
+          "control": 0,
+          "status": 0,
+          "charge": 0,
+          "area": 2,
+          "lowSupport": 1
+        }
+      }
+    ]
+  },
+  "note": "静的な設計チェック。勝率・学習時間・遠征収支・到達順・実ゲームへの読込は未検証。"
 }

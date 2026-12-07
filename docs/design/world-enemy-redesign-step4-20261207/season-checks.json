@@ -267,73 +267,73 @@
     "section": "15a",
     "season": "spring",
     "probability": 1,
-    "patterns": 7
+    "patterns": 8
   },
   {
     "section": "15a",
     "season": "summer",
     "probability": 1,
-    "patterns": 7
+    "patterns": 8
   },
   {
     "section": "15a",
     "season": "autumn",
     "probability": 1,
-    "patterns": 7
+    "patterns": 8
   },
   {
     "section": "15a",
     "season": "winter",
     "probability": 1,
-    "patterns": 7
+    "patterns": 8
   },
   {
     "section": "15b",
     "season": "spring",
     "probability": 1,
-    "patterns": 7
+    "patterns": 8
   },
   {
     "section": "15b",
     "season": "summer",
     "probability": 1,
-    "patterns": 7
+    "patterns": 8
   },
   {
     "section": "15b",
     "season": "autumn",
     "probability": 1,
-    "patterns": 7
+    "patterns": 8
   },
   {
     "section": "15b",
     "season": "winter",
     "probability": 1,
-    "patterns": 7
+    "patterns": 8
   },
   {
     "section": "15c",
     "season": "spring",
     "probability": 1,
-    "patterns": 7
+    "patterns": 8
   },
   {
     "section": "15c",
     "season": "summer",
     "probability": 1,
-    "patterns": 7
+    "patterns": 8
   },
   {
     "section": "15c",
     "season": "autumn",
     "probability": 1,
-    "patterns": 7
+    "patterns": 8
   },
   {
     "section": "15c",
     "season": "winter",
     "probability": 1,
-    "patterns": 7
+    "patterns": 8
   },
   {
     "section": "10a",
@@ -411,25 +411,25 @@
     "section": "05b",
     "season": "spring",
     "probability": 1,
-    "patterns": 12
+    "patterns": 14
   },
   {
     "section": "05b",
     "season": "summer",
     "probability": 1,
-    "patterns": 12
+    "patterns": 14
   },
   {
     "section": "05b",
     "season": "autumn",
     "probability": 1,
-    "patterns": 12
+    "patterns": 14
   },
   {
     "section": "05b",
     "season": "winter",
     "probability": 1,
-    "patterns": 12
+    "patterns": 14
   },
   {
     "section": "09a",
@@ -531,25 +531,25 @@
     "section": "07a",
     "season": "spring",
     "probability": 1,
-    "patterns": 6
+    "patterns": 8
   },
   {
     "section": "07a",
     "season": "summer",
     "probability": 1,
-    "patterns": 6
+    "patterns": 8
   },
   {
     "section": "07a",
     "season": "autumn",
     "probability": 1,
-    "patterns": 6
+    "patterns": 8
   },
   {
     "section": "07a",
     "season": "winter",
     "probability": 1,
-    "patterns": 6
+    "patterns": 8
   },
   {
     "section": "07b",
@@ -675,25 +675,25 @@
     "section": "18b",
     "season": "spring",
     "probability": 1,
-    "patterns": 6
+    "patterns": 7
   },
   {
     "section": "18b",
     "season": "summer",
     "probability": 1,
-    "patterns": 6
+    "patterns": 7
   },
   {
     "section": "18b",
     "season": "autumn",
     "probability": 1,
-    "patterns": 6
+    "patterns": 7
   },
   {
     "section": "18b",
     "season": "winter",
     "probability": 1,
-    "patterns": 6
+    "patterns": 7
   },
   {
     "section": "18c",
@@ -795,25 +795,25 @@
     "section": "12b",
     "season": "spring",
     "probability": 1,
-    "patterns": 12
+    "patterns": 14
   },
   {
     "section": "12b",
     "season": "summer",
     "probability": 1,
-    "patterns": 12
+    "patterns": 14
   },
   {
     "section": "12b",
     "season": "autumn",
     "probability": 1,
-    "patterns": 6
+    "patterns": 7
   },
   {
     "section": "12b",
     "season": "winter",
     "probability": 1,
-    "patterns": 6
+    "patterns": 7
   },
   {
     "section": "19a",

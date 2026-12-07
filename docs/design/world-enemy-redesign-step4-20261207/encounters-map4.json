@@ -92,7 +92,7 @@
                   "map4_ash_drake"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 1451,
@@ -115,7 +115,7 @@
                   "iron_worm"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C20",
                 "pressure": {
                   "hp": 3013,
@@ -253,7 +253,7 @@
                   "map4_ash_ignis"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C20",
                 "pressure": {
                   "hp": 1933,
@@ -276,7 +276,7 @@
                   "map4_ash_hound"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A15",
                 "pressure": {
                   "hp": 1731,
@@ -671,7 +671,7 @@
                   "map4_obsid_sord"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A40",
                 "pressure": {
                   "hp": 2671,
@@ -694,7 +694,7 @@
                   "iron_worm"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B25",
                 "pressure": {
                   "hp": 3013,
@@ -765,7 +765,7 @@
                   "map4_obsid_quarn"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C5",
                 "pressure": {
                   "hp": 2982,
@@ -828,7 +828,7 @@
                   "map4_obsid_sord"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C30",
                 "pressure": {
                   "hp": 2671,
@@ -851,7 +851,7 @@
                   "cursed_idol"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A15",
                 "pressure": {
                   "hp": 2039,
@@ -874,7 +874,7 @@
                   "map4_obsid_quarn"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B15",
                 "pressure": {
                   "hp": 2982,
@@ -1188,7 +1188,7 @@
                   "map4_flame_kardra"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B25",
                 "pressure": {
                   "hp": 2282,
@@ -1211,7 +1211,7 @@
                   "map4_flame_flit"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A15",
                 "pressure": {
                   "hp": 1351,
@@ -1346,7 +1346,7 @@
                   "map4_flame_ignel"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A30",
                 "pressure": {
                   "hp": 2135,
@@ -1369,7 +1369,7 @@
                   "map4_ash_ignis"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C20",
                 "pressure": {
                   "hp": 1933,
@@ -1703,7 +1703,7 @@
                   "map4_cloud_nival"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A25",
                 "pressure": {
                   "hp": 1503,
@@ -1726,7 +1726,7 @@
                   "map4_cloud_lumiel"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 1873,
@@ -1749,7 +1749,7 @@
                   "eq3_frost_bird"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C20",
                 "pressure": {
                   "hp": 1525,
@@ -1859,7 +1859,7 @@
                   "map4_cloud_zeon"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B25",
                 "pressure": {
                   "hp": 2063,
@@ -1882,7 +1882,7 @@
                   "map4_cloud_nival"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 1503,
@@ -2266,7 +2266,7 @@
                   "map4_melt_kryot"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A25",
                 "pressure": {
                   "hp": 2755,
@@ -2289,7 +2289,7 @@
                   "map1_castle_weaver"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 1794,
@@ -2312,7 +2312,7 @@
                   "eq3_coolant_slime"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 1627,
@@ -2423,7 +2423,7 @@
                   "map4_melt_volk"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A30",
                 "pressure": {
                   "hp": 3536,
@@ -2446,7 +2446,7 @@
                   "map4_melt_shara"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B15",
                 "pressure": {
                   "hp": 1821,
@@ -2469,7 +2469,7 @@
                   "map4_melt_kryot"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 2755,
@@ -2842,7 +2842,7 @@
                   "map4_ridge_volten"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A25",
                 "pressure": {
                   "hp": 1896,
@@ -2865,7 +2865,7 @@
                   "map4_ridge_ravok"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B25",
                 "pressure": {
                   "hp": 2053,
@@ -2888,7 +2888,7 @@
                   "map4_ridge_olarn"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 3327,
@@ -2995,7 +2995,7 @@
                   "map4_ridge_throm"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A35",
                 "pressure": {
                   "hp": 3771,
@@ -3018,7 +3018,7 @@
                   "map4_ridge_olarn"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B15",
                 "pressure": {
                   "hp": 3327,
@@ -3491,7 +3491,7 @@
                   "map4_cloud_zeon"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "E10",
                 "pressure": {
                   "hp": 2063,
@@ -3804,7 +3804,7 @@
                   "map4_sky_draen"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C25",
                 "pressure": {
                   "hp": 2490,
@@ -3827,7 +3827,7 @@
                   "map4_sky_aurion"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A15",
                 "pressure": {
                   "hp": 2336,
@@ -3963,7 +3963,7 @@
                   "map4_sky_draen"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A25",
                 "pressure": {
                   "hp": 2490,
@@ -3986,7 +3986,7 @@
                   "map4_sky_solfer"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 2456,
@@ -4348,7 +4348,7 @@
                   "map4_den_rhodra"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A35",
                 "pressure": {
                   "hp": 4335,
@@ -4371,7 +4371,7 @@
                   "map4_den_ohrun"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B30",
                 "pressure": {
                   "hp": 2793,
@@ -4394,7 +4394,7 @@
                   "eq3_frost_dragon"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C20",
                 "pressure": {
                   "hp": 2341,
@@ -4507,7 +4507,7 @@
                   "map4_den_ohrun"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A25",
                 "pressure": {
                   "hp": 2793,
@@ -4530,7 +4530,7 @@
                   "map4_den_rugath"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B15",
                 "pressure": {
                   "hp": 3612,
@@ -4553,7 +4553,7 @@
                   "map4_den_rhodra"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C25",
                 "pressure": {
                   "hp": 4335,
@@ -4576,7 +4576,7 @@
                   "eq3_frost_dragon"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "D15",
                 "pressure": {
                   "hp": 2341,

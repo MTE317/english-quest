@@ -92,7 +92,7 @@
                   "map5_trans_orx"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A30",
                 "pressure": {
                   "hp": 3010,
@@ -115,7 +115,7 @@
                   "map4_obsid_quarn"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B15",
                 "pressure": {
                   "hp": 2982,
@@ -138,7 +138,7 @@
                   "map5_trans_mill"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 2638,
@@ -275,7 +275,7 @@
                   "map5_trans_orx"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C25",
                 "pressure": {
                   "hp": 3010,
@@ -298,7 +298,7 @@
                   "map5_trans_voltis"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 2134,
@@ -321,7 +321,7 @@
                   "map5_trans_mill"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B15",
                 "pressure": {
                   "hp": 2638,
@@ -682,7 +682,7 @@
                   "map5_foundry_vulk"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 2334,
@@ -705,7 +705,7 @@
                   "map5_foundry_riol"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 2145,
@@ -837,7 +837,7 @@
                   "map5_foundry_castor"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 3555,
@@ -860,7 +860,7 @@
                   "map5_foundry_riol"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 2145,
@@ -1196,7 +1196,7 @@
                   "map5_auto_trixel"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 2020,
@@ -1219,7 +1219,7 @@
                   "map5_auto_plating"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 3330,
@@ -1242,7 +1242,7 @@
                   "eq3_auto_ranger"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C20",
                 "pressure": {
                   "hp": 1797,
@@ -1354,7 +1354,7 @@
                   "map5_trans_voltis"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C20",
                 "pressure": {
                   "hp": 2134,
@@ -1377,7 +1377,7 @@
                   "eq3_auto_ranger"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "D15",
                 "pressure": {
                   "hp": 1797,
@@ -1759,7 +1759,7 @@
                   "map1_castle_knight"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 3114,
@@ -1782,7 +1782,7 @@
                   "map5_seal_velgra"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 1990,
@@ -1805,7 +1805,7 @@
                   "map5_seal_shivra"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 2165,
@@ -1828,7 +1828,7 @@
                   "eq3_seal_ghost"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "D15",
                 "pressure": {
                   "hp": 1916,
@@ -1938,7 +1938,7 @@
                   "map5_seal_malvora"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 2551,
@@ -1961,7 +1961,7 @@
                   "map5_seal_shivra"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B15",
                 "pressure": {
                   "hp": 2165,
@@ -1984,7 +1984,7 @@
                   "eq3_seal_ghost"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 1916,
@@ -2330,7 +2330,7 @@
                   "map4_melt_volk"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A35",
                 "pressure": {
                   "hp": 3536,
@@ -2353,7 +2353,7 @@
                   "map5_alloy_bruk"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B30",
                 "pressure": {
                   "hp": 3468,
@@ -2376,7 +2376,7 @@
                   "eq3_fan_giant"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C20",
                 "pressure": {
                   "hp": 2664,
@@ -2488,7 +2488,7 @@
                   "map5_alloy_bruk"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B30",
                 "pressure": {
                   "hp": 3468,
@@ -2511,7 +2511,7 @@
                   "map4_melt_volk"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C25",
                 "pressure": {
                   "hp": 3536,
@@ -2534,7 +2534,7 @@
                   "map5_alloy_jargo"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 3949,
@@ -2860,7 +2860,7 @@
                   "map5_trans_voltis"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 2134,
@@ -2883,7 +2883,7 @@
                   "map5_tower_taldor"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 3933,
@@ -2906,7 +2906,7 @@
                   "eq3_tower_falcon"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C20",
                 "pressure": {
                   "hp": 2178,
@@ -3015,7 +3015,7 @@
                   "map5_tower_volkrax"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A25",
                 "pressure": {
                   "hp": 2592,
@@ -3038,7 +3038,7 @@
                   "map5_trans_voltis"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 2134,
@@ -3061,7 +3061,7 @@
                   "eq3_tower_falcon"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 2178,
@@ -3408,7 +3408,7 @@
                   "map5_seal_shivra"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A15",
                 "pressure": {
                   "hp": 2165,
@@ -3431,7 +3431,7 @@
                   "map5_lab_frith"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B15",
                 "pressure": {
                   "hp": 2341,
@@ -3591,7 +3591,7 @@
                   "map5_lab_zemorg"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A15",
                 "pressure": {
                   "hp": 2965,
@@ -3614,7 +3614,7 @@
                   "map5_lab_noedra"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B10",
                 "pressure": {
                   "hp": 2627,
@@ -4018,7 +4018,7 @@
                   "map5_alloy_jargo"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 3949,
@@ -4041,7 +4041,7 @@
                   "map5_core_naxel"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B15",
                 "pressure": {
                   "hp": 2753,
@@ -4203,7 +4203,7 @@
                   "map5_core_vohld"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A15",
                 "pressure": {
                   "hp": 2879,
@@ -4226,7 +4226,7 @@
                   "map5_alloy_jargo"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 3949,
@@ -4623,14 +4623,14 @@
               {
                 "id": "45a-1A",
                 "count": 1,
-                "weight": 12,
-                "probability": 0.12,
+                "weight": 14,
+                "probability": 0.14,
                 "enemies": [
                   "map5_null_rheza"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
-                "sourceToken": "A12",
+                "type": "単独",
+                "sourceToken": "A14",
                 "pressure": {
                   "hp": 3066,
                   "attackStatSum": 512,
@@ -4652,7 +4652,7 @@
                   "map5_null_eyris"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B12",
                 "pressure": {
                   "hp": 3216,
@@ -4669,14 +4669,14 @@
               {
                 "id": "45a-1C",
                 "count": 1,
-                "weight": 16,
-                "probability": 0.16,
+                "weight": 8,
+                "probability": 0.08,
                 "enemies": [
                   "map4_future_berio"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
-                "sourceToken": "C16",
+                "type": "単独",
+                "sourceToken": "C8",
                 "pressure": {
                   "hp": 3380,
                   "attackStatSum": 586,
@@ -4692,14 +4692,14 @@
               {
                 "id": "45a-1D",
                 "count": 1,
-                "weight": 18,
-                "probability": 0.18,
+                "weight": 19,
+                "probability": 0.19,
                 "enemies": [
                   "eq3_sealed_dragon"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
-                "sourceToken": "D18",
+                "type": "単独",
+                "sourceToken": "D19",
                 "pressure": {
                   "hp": 5897,
                   "attackStatSum": 540,
@@ -4715,14 +4715,14 @@
               {
                 "id": "45a-1E",
                 "count": 1,
-                "weight": 12,
-                "probability": 0.12,
+                "weight": 14,
+                "probability": 0.14,
                 "enemies": [
                   "eq3_sealed_golem"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
-                "sourceToken": "E12",
+                "type": "単独",
+                "sourceToken": "E14",
                 "pressure": {
                   "hp": 5551,
                   "attackStatSum": 340,
@@ -4738,14 +4738,14 @@
               {
                 "id": "45a-1F",
                 "count": 1,
-                "weight": 12,
-                "probability": 0.12,
+                "weight": 15,
+                "probability": 0.15,
                 "enemies": [
                   "eq3_sealed_spirit"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
-                "sourceToken": "F12",
+                "type": "単独",
+                "sourceToken": "F15",
                 "pressure": {
                   "hp": 2775,
                   "attackStatSum": 611,
@@ -4881,14 +4881,14 @@
               {
                 "id": "45b-1A",
                 "count": 1,
-                "weight": 12,
-                "probability": 0.12,
+                "weight": 15,
+                "probability": 0.15,
                 "enemies": [
                   "map5_null_lyssa"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
-                "sourceToken": "A12",
+                "type": "単独",
+                "sourceToken": "A15",
                 "pressure": {
                   "hp": 3513,
                   "attackStatSum": 449,
@@ -4904,14 +4904,14 @@
               {
                 "id": "45b-1B",
                 "count": 1,
-                "weight": 12,
-                "probability": 0.12,
+                "weight": 15,
+                "probability": 0.15,
                 "enemies": [
                   "map5_null_zenrak"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
-                "sourceToken": "B12",
+                "type": "単独",
+                "sourceToken": "B15",
                 "pressure": {
                   "hp": 3301,
                   "attackStatSum": 528,
@@ -4927,14 +4927,14 @@
               {
                 "id": "45b-1C",
                 "count": 1,
-                "weight": 12,
-                "probability": 0.12,
+                "weight": 7,
+                "probability": 0.07,
                 "enemies": [
                   "map4_future_berio"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
-                "sourceToken": "C12",
+                "type": "単独",
+                "sourceToken": "C7",
                 "pressure": {
                   "hp": 3380,
                   "attackStatSum": 586,
@@ -4950,14 +4950,14 @@
               {
                 "id": "45b-1D",
                 "count": 1,
-                "weight": 10,
-                "probability": 0.1,
+                "weight": 9,
+                "probability": 0.09,
                 "enemies": [
                   "map5_null_eyris"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
-                "sourceToken": "D10",
+                "type": "単独",
+                "sourceToken": "D9",
                 "pressure": {
                   "hp": 3216,
                   "attackStatSum": 478,
@@ -4979,7 +4979,7 @@
                   "eq3_sealed_moth"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "E16",
                 "pressure": {
                   "hp": 3122,
@@ -5002,7 +5002,7 @@
                   "eq3_sealed_tree"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "F12",
                 "pressure": {
                   "hp": 2949,
@@ -5113,287 +5113,287 @@
         "seasons": {
           "spring": {
             "expectedNormalEnemyCount": 9.76,
-            "primarySpeciesShare": 0.4795,
+            "primarySpeciesShare": 0.4549,
             "speciesTags": {
-              "demon": 2.8,
-              "aberration": 1.88,
-              "dragon": 0.92,
-              "golem": 0.88,
-              "spirit": 0.8,
-              "ghost": 0.88,
+              "demon": 2.48,
+              "aberration": 1.96,
+              "dragon": 0.96,
+              "golem": 0.96,
+              "spirit": 0.92,
+              "ghost": 1,
               "insect": 1.28,
               "plant": 1.2
             },
             "basicAttributes": {
-              "slash": 1.72,
-              "none": 1.08,
-              "fire": 1.12,
-              "blunt": 0.88,
-              "light": 1.6,
-              "dark": 0.88,
+              "slash": 1.84,
+              "none": 1.04,
+              "fire": 0.6,
+              "blunt": 0.96,
+              "light": 1.84,
+              "dark": 1,
               "pierce": 1.28,
               "earth": 1.2
             },
             "attackAttributeWeightProxy": {
-              "slash": 1.3872,
-              "none": 0.5492,
-              "dark": 2.0508,
-              "fire": 1.4528,
-              "blunt": 0.88,
-              "light": 1.3655,
-              "ice": 0.2345,
+              "slash": 1.4928,
+              "none": 0.5288,
+              "dark": 2.1512,
+              "fire": 0.9472,
+              "blunt": 0.96,
+              "light": 1.5703,
+              "ice": 0.2697,
               "pierce": 0.64,
               "earth": 1.2
             },
             "expectedCommonMaterialsByEssence": {
-              "dark_3": 0.56,
-              "humanoid_demon_3": 2.42,
-              "beast_dragon_3": 0.644,
-              "machine_3": 0.616,
-              "spirit_3": 0.56,
-              "soul_3": 0.616,
-              "light_3": 0.56,
+              "dark_3": 0.616,
+              "humanoid_demon_3": 1.804,
+              "beast_dragon_3": 0.672,
+              "machine_3": 0.672,
+              "spirit_3": 0.644,
+              "soul_3": 0.7,
+              "light_3": 0.644,
               "wing_bug_3": 0.896,
               "life_3": 0.84
             },
             "expectedCommonMaterialsById": {
-              "map5_null_rheza_mat": 0.56,
-              "map5_null_eyris_mat": 1.188,
-              "map4_future_berio_mat": 1.232,
-              "eq3_sealed_dragon_mat": 0.644,
-              "eq3_sealed_golem_mat": 0.616,
-              "eq3_sealed_spirit_mat": 0.56,
-              "map5_null_lyssa_mat": 0.616,
-              "map5_null_zenrak_mat": 0.56,
+              "map5_null_rheza_mat": 0.616,
+              "map5_null_eyris_mat": 1.144,
+              "map4_future_berio_mat": 0.66,
+              "eq3_sealed_dragon_mat": 0.672,
+              "eq3_sealed_golem_mat": 0.672,
+              "eq3_sealed_spirit_mat": 0.644,
+              "map5_null_lyssa_mat": 0.7,
+              "map5_null_zenrak_mat": 0.644,
               "eq3_sealed_moth_mat": 0.896,
               "eq3_sealed_tree_mat": 0.84
             },
             "expectedEnemyOccurrences": {
-              "map5_null_rheza": 0.8,
-              "map5_null_eyris": 1.08,
-              "map4_future_berio": 1.12,
-              "eq3_sealed_dragon": 0.92,
-              "eq3_sealed_golem": 0.88,
-              "eq3_sealed_spirit": 0.8,
-              "map5_null_lyssa": 0.88,
-              "map5_null_zenrak": 0.8,
+              "map5_null_rheza": 0.88,
+              "map5_null_eyris": 1.04,
+              "map4_future_berio": 0.6,
+              "eq3_sealed_dragon": 0.96,
+              "eq3_sealed_golem": 0.96,
+              "eq3_sealed_spirit": 0.92,
+              "map5_null_lyssa": 1,
+              "map5_null_zenrak": 0.92,
               "eq3_sealed_moth": 1.28,
               "eq3_sealed_tree": 1.2
             }
           },
           "summer": {
             "expectedNormalEnemyCount": 9.76,
-            "primarySpeciesShare": 0.4795,
+            "primarySpeciesShare": 0.4549,
             "speciesTags": {
-              "demon": 2.8,
-              "aberration": 1.88,
-              "dragon": 0.92,
-              "golem": 0.88,
-              "spirit": 0.8,
-              "ghost": 0.88,
+              "demon": 2.48,
+              "aberration": 1.96,
+              "dragon": 0.96,
+              "golem": 0.96,
+              "spirit": 0.92,
+              "ghost": 1,
               "insect": 1.28,
               "plant": 1.2
             },
             "basicAttributes": {
-              "slash": 1.72,
-              "none": 1.08,
-              "fire": 1.12,
-              "blunt": 0.88,
-              "light": 1.6,
-              "dark": 0.88,
+              "slash": 1.84,
+              "none": 1.04,
+              "fire": 0.6,
+              "blunt": 0.96,
+              "light": 1.84,
+              "dark": 1,
               "pierce": 1.28,
               "earth": 1.2
             },
             "attackAttributeWeightProxy": {
-              "slash": 1.3872,
-              "none": 0.5492,
-              "dark": 2.0508,
-              "fire": 1.4528,
-              "blunt": 0.88,
-              "light": 1.3655,
-              "ice": 0.2345,
+              "slash": 1.4928,
+              "none": 0.5288,
+              "dark": 2.1512,
+              "fire": 0.9472,
+              "blunt": 0.96,
+              "light": 1.5703,
+              "ice": 0.2697,
               "pierce": 0.64,
               "earth": 1.2
             },
             "expectedCommonMaterialsByEssence": {
-              "dark_3": 0.56,
-              "humanoid_demon_3": 2.42,
-              "beast_dragon_3": 0.644,
-              "machine_3": 0.616,
-              "spirit_3": 0.56,
-              "soul_3": 0.616,
-              "light_3": 0.56,
+              "dark_3": 0.616,
+              "humanoid_demon_3": 1.804,
+              "beast_dragon_3": 0.672,
+              "machine_3": 0.672,
+              "spirit_3": 0.644,
+              "soul_3": 0.7,
+              "light_3": 0.644,
               "wing_bug_3": 0.896,
               "life_3": 0.84
             },
             "expectedCommonMaterialsById": {
-              "map5_null_rheza_mat": 0.56,
-              "map5_null_eyris_mat": 1.188,
-              "map4_future_berio_mat": 1.232,
-              "eq3_sealed_dragon_mat": 0.644,
-              "eq3_sealed_golem_mat": 0.616,
-              "eq3_sealed_spirit_mat": 0.56,
-              "map5_null_lyssa_mat": 0.616,
-              "map5_null_zenrak_mat": 0.56,
+              "map5_null_rheza_mat": 0.616,
+              "map5_null_eyris_mat": 1.144,
+              "map4_future_berio_mat": 0.66,
+              "eq3_sealed_dragon_mat": 0.672,
+              "eq3_sealed_golem_mat": 0.672,
+              "eq3_sealed_spirit_mat": 0.644,
+              "map5_null_lyssa_mat": 0.7,
+              "map5_null_zenrak_mat": 0.644,
               "eq3_sealed_moth_mat": 0.896,
               "eq3_sealed_tree_mat": 0.84
             },
             "expectedEnemyOccurrences": {
-              "map5_null_rheza": 0.8,
-              "map5_null_eyris": 1.08,
-              "map4_future_berio": 1.12,
-              "eq3_sealed_dragon": 0.92,
-              "eq3_sealed_golem": 0.88,
-              "eq3_sealed_spirit": 0.8,
-              "map5_null_lyssa": 0.88,
-              "map5_null_zenrak": 0.8,
+              "map5_null_rheza": 0.88,
+              "map5_null_eyris": 1.04,
+              "map4_future_berio": 0.6,
+              "eq3_sealed_dragon": 0.96,
+              "eq3_sealed_golem": 0.96,
+              "eq3_sealed_spirit": 0.92,
+              "map5_null_lyssa": 1,
+              "map5_null_zenrak": 0.92,
               "eq3_sealed_moth": 1.28,
               "eq3_sealed_tree": 1.2
             }
           },
           "autumn": {
             "expectedNormalEnemyCount": 9.76,
-            "primarySpeciesShare": 0.4795,
+            "primarySpeciesShare": 0.4549,
             "speciesTags": {
-              "demon": 2.8,
-              "aberration": 1.88,
-              "dragon": 0.92,
-              "golem": 0.88,
-              "spirit": 0.8,
-              "ghost": 0.88,
+              "demon": 2.48,
+              "aberration": 1.96,
+              "dragon": 0.96,
+              "golem": 0.96,
+              "spirit": 0.92,
+              "ghost": 1,
               "insect": 1.28,
               "plant": 1.2
             },
             "basicAttributes": {
-              "slash": 1.72,
-              "none": 1.08,
-              "fire": 1.12,
-              "blunt": 0.88,
-              "light": 1.6,
-              "dark": 0.88,
+              "slash": 1.84,
+              "none": 1.04,
+              "fire": 0.6,
+              "blunt": 0.96,
+              "light": 1.84,
+              "dark": 1,
               "pierce": 1.28,
               "earth": 1.2
             },
             "attackAttributeWeightProxy": {
-              "slash": 1.3872,
-              "none": 0.5492,
-              "dark": 2.0508,
-              "fire": 1.4528,
-              "blunt": 0.88,
-              "light": 1.3655,
-              "ice": 0.2345,
+              "slash": 1.4928,
+              "none": 0.5288,
+              "dark": 2.1512,
+              "fire": 0.9472,
+              "blunt": 0.96,
+              "light": 1.5703,
+              "ice": 0.2697,
               "pierce": 0.64,
               "earth": 1.2
             },
             "expectedCommonMaterialsByEssence": {
-              "dark_3": 0.56,
-              "humanoid_demon_3": 2.42,
-              "beast_dragon_3": 0.644,
-              "machine_3": 0.616,
-              "spirit_3": 0.56,
-              "soul_3": 0.616,
-              "light_3": 0.56,
+              "dark_3": 0.616,
+              "humanoid_demon_3": 1.804,
+              "beast_dragon_3": 0.672,
+              "machine_3": 0.672,
+              "spirit_3": 0.644,
+              "soul_3": 0.7,
+              "light_3": 0.644,
               "wing_bug_3": 0.896,
               "life_3": 0.84
             },
             "expectedCommonMaterialsById": {
-              "map5_null_rheza_mat": 0.56,
-              "map5_null_eyris_mat": 1.188,
-              "map4_future_berio_mat": 1.232,
-              "eq3_sealed_dragon_mat": 0.644,
-              "eq3_sealed_golem_mat": 0.616,
-              "eq3_sealed_spirit_mat": 0.56,
-              "map5_null_lyssa_mat": 0.616,
-              "map5_null_zenrak_mat": 0.56,
+              "map5_null_rheza_mat": 0.616,
+              "map5_null_eyris_mat": 1.144,
+              "map4_future_berio_mat": 0.66,
+              "eq3_sealed_dragon_mat": 0.672,
+              "eq3_sealed_golem_mat": 0.672,
+              "eq3_sealed_spirit_mat": 0.644,
+              "map5_null_lyssa_mat": 0.7,
+              "map5_null_zenrak_mat": 0.644,
               "eq3_sealed_moth_mat": 0.896,
               "eq3_sealed_tree_mat": 0.84
             },
             "expectedEnemyOccurrences": {
-              "map5_null_rheza": 0.8,
-              "map5_null_eyris": 1.08,
-              "map4_future_berio": 1.12,
-              "eq3_sealed_dragon": 0.92,
-              "eq3_sealed_golem": 0.88,
-              "eq3_sealed_spirit": 0.8,
-              "map5_null_lyssa": 0.88,
-              "map5_null_zenrak": 0.8,
+              "map5_null_rheza": 0.88,
+              "map5_null_eyris": 1.04,
+              "map4_future_berio": 0.6,
+              "eq3_sealed_dragon": 0.96,
+              "eq3_sealed_golem": 0.96,
+              "eq3_sealed_spirit": 0.92,
+              "map5_null_lyssa": 1,
+              "map5_null_zenrak": 0.92,
               "eq3_sealed_moth": 1.28,
               "eq3_sealed_tree": 1.2
             }
           },
           "winter": {
             "expectedNormalEnemyCount": 9.76,
-            "primarySpeciesShare": 0.4795,
+            "primarySpeciesShare": 0.4549,
             "speciesTags": {
-              "demon": 2.8,
-              "aberration": 1.88,
-              "dragon": 0.92,
-              "golem": 0.88,
-              "spirit": 0.8,
-              "ghost": 0.88,
+              "demon": 2.48,
+              "aberration": 1.96,
+              "dragon": 0.96,
+              "golem": 0.96,
+              "spirit": 0.92,
+              "ghost": 1,
               "insect": 1.28,
               "plant": 1.2
             },
             "basicAttributes": {
-              "slash": 1.72,
-              "none": 1.08,
-              "fire": 1.12,
-              "blunt": 0.88,
-              "light": 1.6,
-              "dark": 0.88,
+              "slash": 1.84,
+              "none": 1.04,
+              "fire": 0.6,
+              "blunt": 0.96,
+              "light": 1.84,
+              "dark": 1,
               "pierce": 1.28,
               "earth": 1.2
             },
             "attackAttributeWeightProxy": {
-              "slash": 1.3872,
-              "none": 0.5492,
-              "dark": 2.0508,
-              "fire": 1.4528,
-              "blunt": 0.88,
-              "light": 1.3655,
-              "ice": 0.2345,
+              "slash": 1.4928,
+              "none": 0.5288,
+              "dark": 2.1512,
+              "fire": 0.9472,
+              "blunt": 0.96,
+              "light": 1.5703,
+              "ice": 0.2697,
               "pierce": 0.64,
               "earth": 1.2
             },
             "expectedCommonMaterialsByEssence": {
-              "dark_3": 0.56,
-              "humanoid_demon_3": 2.42,
-              "beast_dragon_3": 0.644,
-              "machine_3": 0.616,
-              "spirit_3": 0.56,
-              "soul_3": 0.616,
-              "light_3": 0.56,
+              "dark_3": 0.616,
+              "humanoid_demon_3": 1.804,
+              "beast_dragon_3": 0.672,
+              "machine_3": 0.672,
+              "spirit_3": 0.644,
+              "soul_3": 0.7,
+              "light_3": 0.644,
               "wing_bug_3": 0.896,
               "life_3": 0.84
             },
             "expectedCommonMaterialsById": {
-              "map5_null_rheza_mat": 0.56,
-              "map5_null_eyris_mat": 1.188,
-              "map4_future_berio_mat": 1.232,
-              "eq3_sealed_dragon_mat": 0.644,
-              "eq3_sealed_golem_mat": 0.616,
-              "eq3_sealed_spirit_mat": 0.56,
-              "map5_null_lyssa_mat": 0.616,
-              "map5_null_zenrak_mat": 0.56,
+              "map5_null_rheza_mat": 0.616,
+              "map5_null_eyris_mat": 1.144,
+              "map4_future_berio_mat": 0.66,
+              "eq3_sealed_dragon_mat": 0.672,
+              "eq3_sealed_golem_mat": 0.672,
+              "eq3_sealed_spirit_mat": 0.644,
+              "map5_null_lyssa_mat": 0.7,
+              "map5_null_zenrak_mat": 0.644,
               "eq3_sealed_moth_mat": 0.896,
               "eq3_sealed_tree_mat": 0.84
             },
             "expectedEnemyOccurrences": {
-              "map5_null_rheza": 0.8,
-              "map5_null_eyris": 1.08,
-              "map4_future_berio": 1.12,
-              "eq3_sealed_dragon": 0.92,
-              "eq3_sealed_golem": 0.88,
-              "eq3_sealed_spirit": 0.8,
-              "map5_null_lyssa": 0.88,
-              "map5_null_zenrak": 0.8,
+              "map5_null_rheza": 0.88,
+              "map5_null_eyris": 1.04,
+              "map4_future_berio": 0.6,
+              "eq3_sealed_dragon": 0.96,
+              "eq3_sealed_golem": 0.96,
+              "eq3_sealed_spirit": 0.92,
+              "map5_null_lyssa": 1,
+              "map5_null_zenrak": 0.92,
               "eq3_sealed_moth": 1.28,
               "eq3_sealed_tree": 1.2
             }
           }
         },
-        "meanPrimarySpeciesShare": 0.4795,
-        "meanCharacteristicAttributeProxy": 0.7042,
+        "meanPrimarySpeciesShare": 0.4549,
+        "meanCharacteristicAttributeProxy": 0.7524,
         "meanNormalEnemiesPerFullClear": 9.76
       }
     }

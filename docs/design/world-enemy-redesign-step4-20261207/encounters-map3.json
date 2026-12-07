@@ -54,7 +54,7 @@
           "aquatic"
         ],
         "elements": [
-          "pierce",
+          "slash",
           "wind",
           "water"
         ]
@@ -92,7 +92,7 @@
                   "map3_coral_momu"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 680,
@@ -115,7 +115,7 @@
                   "map3_shore_kail"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 1167,
@@ -273,7 +273,7 @@
                   "map3_shore_kail"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A15",
                 "pressure": {
                   "hp": 1167,
@@ -296,7 +296,7 @@
                   "map3_coral_momu"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B15",
                 "pressure": {
                   "hp": 680,
@@ -560,7 +560,7 @@
           }
         },
         "meanPrimarySpeciesShare": 0.5825,
-        "meanCharacteristicAttributeProxy": 0.3929,
+        "meanCharacteristicAttributeProxy": 0.7495,
         "meanNormalEnemiesPerFullClear": 5.15
       }
     },
@@ -651,7 +651,7 @@
                   "map3_coral_momu"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A15",
                 "pressure": {
                   "hp": 680,
@@ -674,7 +674,7 @@
                   "map3_shore_kail"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B15",
                 "pressure": {
                   "hp": 1167,
@@ -1020,7 +1020,7 @@
                   "harpy"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 923,
@@ -1043,7 +1043,7 @@
                   "wind_spirit"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 1015,
@@ -1178,7 +1178,7 @@
                   "owl_sage"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A15",
                 "pressure": {
                   "hp": 1140,
@@ -1201,7 +1201,7 @@
                   "wind_spirit"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C20",
                 "pressure": {
                   "hp": 1015,
@@ -1541,21 +1541,21 @@
           ],
           "formation": {
             "counts": {
-              "1": 35,
-              "2": 65
+              "1": 25,
+              "2": 75
             },
             "patterns": [
               {
                 "id": "22a-1A",
                 "count": 1,
-                "weight": 20,
-                "probability": 0.2,
+                "weight": 15,
+                "probability": 0.15,
                 "enemies": [
                   "map3_tide_nera"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
-                "sourceToken": "A20",
+                "type": "単独",
+                "sourceToken": "A15",
                 "pressure": {
                   "hp": 974,
                   "attackStatSum": 169,
@@ -1571,14 +1571,14 @@
               {
                 "id": "22a-1B",
                 "count": 1,
-                "weight": 15,
-                "probability": 0.15,
+                "weight": 10,
+                "probability": 0.1,
                 "enemies": [
                   "map3_shore_kail"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
-                "sourceToken": "B15",
+                "type": "単独",
+                "sourceToken": "B10",
                 "pressure": {
                   "hp": 1167,
                   "attackStatSum": 144,
@@ -1594,15 +1594,15 @@
               {
                 "id": "22a-2A",
                 "count": 2,
-                "weight": 20,
-                "probability": 0.2,
+                "weight": 10,
+                "probability": 0.1,
                 "enemies": [
                   "map3_tide_nera",
                   "map3_shore_kail"
                 ],
                 "seasonal_variants": {},
                 "type": "混成",
-                "sourceToken": "AB20",
+                "sourceToken": "AB10",
                 "pressure": {
                   "hp": 2141,
                   "attackStatSum": 313,
@@ -1618,15 +1618,15 @@
               {
                 "id": "22a-2B",
                 "count": 2,
-                "weight": 20,
-                "probability": 0.2,
+                "weight": 30,
+                "probability": 0.3,
                 "enemies": [
                   "wind_spirit",
                   "eq3_tide_ghost"
                 ],
                 "seasonal_variants": {},
                 "type": "混成",
-                "sourceToken": "CD20",
+                "sourceToken": "CD30",
                 "pressure": {
                   "hp": 1924,
                   "attackStatSum": 435,
@@ -1666,15 +1666,15 @@
               {
                 "id": "22a-2D",
                 "count": 2,
-                "weight": 10,
-                "probability": 0.1,
+                "weight": 20,
+                "probability": 0.2,
                 "enemies": [
                   "map3_tide_nera",
                   "wind_spirit"
                 ],
                 "seasonal_variants": {},
                 "type": "混成",
-                "sourceToken": "AC10",
+                "sourceToken": "AC20",
                 "pressure": {
                   "hp": 1989,
                   "attackStatSum": 350,
@@ -1724,22 +1724,22 @@
           ],
           "formation": {
             "counts": {
-              "1": 30,
-              "2": 60,
-              "3": 10
+              "1": 50,
+              "2": 45,
+              "3": 5
             },
             "patterns": [
               {
                 "id": "22b-1A",
                 "count": 1,
-                "weight": 15,
-                "probability": 0.15,
+                "weight": 25,
+                "probability": 0.25,
                 "enemies": [
                   "map3_rime_syl"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
-                "sourceToken": "A15",
+                "type": "単独",
+                "sourceToken": "A25",
                 "pressure": {
                   "hp": 1102,
                   "attackStatSum": 192,
@@ -1755,14 +1755,14 @@
               {
                 "id": "22b-1B",
                 "count": 1,
-                "weight": 15,
-                "probability": 0.15,
+                "weight": 25,
+                "probability": 0.25,
                 "enemies": [
                   "eq3_tide_ghost"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
-                "sourceToken": "D15",
+                "type": "単独",
+                "sourceToken": "D25",
                 "pressure": {
                   "hp": 909,
                   "attackStatSum": 254,
@@ -1778,15 +1778,15 @@
               {
                 "id": "22b-2A",
                 "count": 2,
-                "weight": 25,
-                "probability": 0.25,
+                "weight": 10,
+                "probability": 0.1,
                 "enemies": [
                   "map3_tide_nera",
                   "map3_shore_kail"
                 ],
                 "seasonal_variants": {},
                 "type": "混成",
-                "sourceToken": "BC25",
+                "sourceToken": "BC10",
                 "pressure": {
                   "hp": 2141,
                   "attackStatSum": 313,
@@ -1802,15 +1802,15 @@
               {
                 "id": "22b-2B",
                 "count": 2,
-                "weight": 20,
-                "probability": 0.2,
+                "weight": 15,
+                "probability": 0.15,
                 "enemies": [
                   "map3_rime_syl",
                   "map3_shore_kail"
                 ],
                 "seasonal_variants": {},
                 "type": "混成",
-                "sourceToken": "AC20",
+                "sourceToken": "AC15",
                 "pressure": {
                   "hp": 2269,
                   "attackStatSum": 336,
@@ -1826,15 +1826,15 @@
               {
                 "id": "22b-2C",
                 "count": 2,
-                "weight": 15,
-                "probability": 0.15,
+                "weight": 20,
+                "probability": 0.2,
                 "enemies": [
                   "eq3_tide_ghost",
                   "map3_tide_nera"
                 ],
                 "seasonal_variants": {},
                 "type": "混成",
-                "sourceToken": "DB15",
+                "sourceToken": "DB20",
                 "pressure": {
                   "hp": 1883,
                   "attackStatSum": 423,
@@ -1850,8 +1850,8 @@
               {
                 "id": "22b-3A",
                 "count": 3,
-                "weight": 10,
-                "probability": 0.1,
+                "weight": 5,
+                "probability": 0.05,
                 "enemies": [
                   "map3_rime_syl",
                   "map3_tide_nera",
@@ -1859,7 +1859,7 @@
                 ],
                 "seasonal_variants": {},
                 "type": "混成",
-                "sourceToken": "ABC10",
+                "sourceToken": "ABC5",
                 "pressure": {
                   "hp": 3243,
                   "attackStatSum": 505,
@@ -1893,173 +1893,173 @@
       "audit": {
         "seasons": {
           "spring": {
-            "expectedNormalEnemyCount": 6.9,
-            "primarySpeciesShare": 0.4058,
+            "expectedNormalEnemyCount": 6.6,
+            "primarySpeciesShare": 0.5606,
             "speciesTags": {
-              "aquatic": 4.1,
-              "spirit": 1.5,
-              "ghost": 1.3
+              "aquatic": 2.9,
+              "spirit": 1.9,
+              "ghost": 1.8
             },
             "basicAttributes": {
-              "water": 2,
-              "slash": 2.1,
-              "wind": 0.6,
-              "ice": 2.2
+              "water": 1.6,
+              "slash": 1.3,
+              "wind": 1,
+              "ice": 2.7
             },
             "attackAttributeWeightProxy": {
-              "water": 2.8143,
-              "slash": 1.2857,
-              "wind": 0.6,
-              "ice": 2.2
+              "water": 2.1041,
+              "slash": 0.7959,
+              "wind": 1,
+              "ice": 2.7
             },
             "expectedCommonMaterialsByEssence": {
-              "water_1": 1.4,
-              "life_1": 1.47,
-              "spirit_1": 0.42,
-              "ice_1": 1.9
+              "water_1": 1.12,
+              "life_1": 0.91,
+              "spirit_1": 0.7,
+              "ice_1": 2.25
             },
             "expectedCommonMaterialsById": {
-              "map3_tide_nera_mat": 1.4,
-              "map3_shore_kail_mat": 1.47,
-              "wind_spirit_mat": 0.42,
-              "eq3_tide_ghost_mat": 0.91,
+              "map3_tide_nera_mat": 1.12,
+              "map3_shore_kail_mat": 0.91,
+              "wind_spirit_mat": 0.7,
+              "eq3_tide_ghost_mat": 1.26,
               "map3_rime_syl_mat": 0.99
             },
             "expectedEnemyOccurrences": {
-              "map3_tide_nera": 2,
-              "map3_shore_kail": 2.1,
-              "wind_spirit": 0.6,
-              "eq3_tide_ghost": 1.3,
+              "map3_tide_nera": 1.6,
+              "map3_shore_kail": 1.3,
+              "wind_spirit": 1,
+              "eq3_tide_ghost": 1.8,
               "map3_rime_syl": 0.9
             }
           },
           "summer": {
-            "expectedNormalEnemyCount": 6.9,
-            "primarySpeciesShare": 0.4058,
+            "expectedNormalEnemyCount": 6.6,
+            "primarySpeciesShare": 0.5606,
             "speciesTags": {
-              "aquatic": 4.1,
-              "spirit": 1.5,
-              "ghost": 1.3
+              "aquatic": 2.9,
+              "spirit": 1.9,
+              "ghost": 1.8
             },
             "basicAttributes": {
-              "water": 2,
-              "slash": 2.1,
-              "wind": 0.6,
-              "ice": 2.2
+              "water": 1.6,
+              "slash": 1.3,
+              "wind": 1,
+              "ice": 2.7
             },
             "attackAttributeWeightProxy": {
-              "water": 2.8143,
-              "slash": 1.2857,
-              "wind": 0.6,
-              "ice": 2.2
+              "water": 2.1041,
+              "slash": 0.7959,
+              "wind": 1,
+              "ice": 2.7
             },
             "expectedCommonMaterialsByEssence": {
-              "water_1": 1.4,
-              "life_1": 1.47,
-              "spirit_1": 0.42,
-              "ice_1": 1.9
+              "water_1": 1.12,
+              "life_1": 0.91,
+              "spirit_1": 0.7,
+              "ice_1": 2.25
             },
             "expectedCommonMaterialsById": {
-              "map3_tide_nera_mat": 1.4,
-              "map3_shore_kail_mat": 1.47,
-              "wind_spirit_mat": 0.42,
-              "eq3_tide_ghost_mat": 0.91,
+              "map3_tide_nera_mat": 1.12,
+              "map3_shore_kail_mat": 0.91,
+              "wind_spirit_mat": 0.7,
+              "eq3_tide_ghost_mat": 1.26,
               "map3_rime_syl_mat": 0.99
             },
             "expectedEnemyOccurrences": {
-              "map3_tide_nera": 2,
-              "map3_shore_kail": 2.1,
-              "wind_spirit": 0.6,
-              "eq3_tide_ghost": 1.3,
+              "map3_tide_nera": 1.6,
+              "map3_shore_kail": 1.3,
+              "wind_spirit": 1,
+              "eq3_tide_ghost": 1.8,
               "map3_rime_syl": 0.9
             }
           },
           "autumn": {
-            "expectedNormalEnemyCount": 6.9,
-            "primarySpeciesShare": 0.4058,
+            "expectedNormalEnemyCount": 6.6,
+            "primarySpeciesShare": 0.5606,
             "speciesTags": {
-              "aquatic": 4.1,
-              "spirit": 1.5,
-              "ghost": 1.3
+              "aquatic": 2.9,
+              "spirit": 1.9,
+              "ghost": 1.8
             },
             "basicAttributes": {
-              "water": 2,
-              "slash": 2.1,
-              "wind": 0.6,
-              "ice": 2.2
+              "water": 1.6,
+              "slash": 1.3,
+              "wind": 1,
+              "ice": 2.7
             },
             "attackAttributeWeightProxy": {
-              "water": 2.8143,
-              "slash": 1.2857,
-              "wind": 0.6,
-              "ice": 2.2
+              "water": 2.1041,
+              "slash": 0.7959,
+              "wind": 1,
+              "ice": 2.7
             },
             "expectedCommonMaterialsByEssence": {
-              "water_1": 1.4,
-              "life_1": 1.47,
-              "spirit_1": 0.42,
-              "ice_1": 1.9
+              "water_1": 1.12,
+              "life_1": 0.91,
+              "spirit_1": 0.7,
+              "ice_1": 2.25
             },
             "expectedCommonMaterialsById": {
-              "map3_tide_nera_mat": 1.4,
-              "map3_shore_kail_mat": 1.47,
-              "wind_spirit_mat": 0.42,
-              "eq3_tide_ghost_mat": 0.91,
+              "map3_tide_nera_mat": 1.12,
+              "map3_shore_kail_mat": 0.91,
+              "wind_spirit_mat": 0.7,
+              "eq3_tide_ghost_mat": 1.26,
               "map3_rime_syl_mat": 0.99
             },
             "expectedEnemyOccurrences": {
-              "map3_tide_nera": 2,
-              "map3_shore_kail": 2.1,
-              "wind_spirit": 0.6,
-              "eq3_tide_ghost": 1.3,
+              "map3_tide_nera": 1.6,
+              "map3_shore_kail": 1.3,
+              "wind_spirit": 1,
+              "eq3_tide_ghost": 1.8,
               "map3_rime_syl": 0.9
             }
           },
           "winter": {
-            "expectedNormalEnemyCount": 6.9,
-            "primarySpeciesShare": 0.4058,
+            "expectedNormalEnemyCount": 6.6,
+            "primarySpeciesShare": 0.5606,
             "speciesTags": {
-              "aquatic": 4.1,
-              "spirit": 1.5,
-              "ghost": 1.3
+              "aquatic": 2.9,
+              "spirit": 1.9,
+              "ghost": 1.8
             },
             "basicAttributes": {
-              "water": 2,
-              "slash": 2.1,
-              "wind": 0.6,
-              "ice": 2.2
+              "water": 1.6,
+              "slash": 1.3,
+              "wind": 1,
+              "ice": 2.7
             },
             "attackAttributeWeightProxy": {
-              "water": 2.8143,
-              "slash": 1.2857,
-              "wind": 0.6,
-              "ice": 2.2
+              "water": 2.1041,
+              "slash": 0.7959,
+              "wind": 1,
+              "ice": 2.7
             },
             "expectedCommonMaterialsByEssence": {
-              "water_1": 1.4,
-              "life_1": 1.47,
-              "spirit_1": 0.42,
-              "ice_1": 1.9
+              "water_1": 1.12,
+              "life_1": 0.91,
+              "spirit_1": 0.7,
+              "ice_1": 2.25
             },
             "expectedCommonMaterialsById": {
-              "map3_tide_nera_mat": 1.4,
-              "map3_shore_kail_mat": 1.47,
-              "wind_spirit_mat": 0.42,
-              "eq3_tide_ghost_mat": 0.91,
+              "map3_tide_nera_mat": 1.12,
+              "map3_shore_kail_mat": 0.91,
+              "wind_spirit_mat": 0.7,
+              "eq3_tide_ghost_mat": 1.26,
               "map3_rime_syl_mat": 0.99
             },
             "expectedEnemyOccurrences": {
-              "map3_tide_nera": 2,
-              "map3_shore_kail": 2.1,
-              "wind_spirit": 0.6,
-              "eq3_tide_ghost": 1.3,
+              "map3_tide_nera": 1.6,
+              "map3_shore_kail": 1.3,
+              "wind_spirit": 1,
+              "eq3_tide_ghost": 1.8,
               "map3_rime_syl": 0.9
             }
           }
         },
-        "meanPrimarySpeciesShare": 0.4058,
-        "meanCharacteristicAttributeProxy": 0.7267,
-        "meanNormalEnemiesPerFullClear": 6.9
+        "meanPrimarySpeciesShare": 0.5606,
+        "meanCharacteristicAttributeProxy": 0.7279,
+        "meanNormalEnemiesPerFullClear": 6.6
       }
     },
     {
@@ -2138,7 +2138,7 @@
                   "map3_pearl_klav"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A25",
                 "pressure": {
                   "hp": 1592,
@@ -2161,7 +2161,7 @@
                   "map3_shore_kail"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 1167,
@@ -2324,7 +2324,7 @@
                   "map3_pearl_klav"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 1592,
@@ -2347,7 +2347,7 @@
                   "map3_shore_kail"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "D15",
                 "pressure": {
                   "hp": 1167,
@@ -2747,7 +2747,7 @@
                   "map3_drowned_ossia"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 1740,
@@ -2770,7 +2770,7 @@
                   "map3_drowned_velis"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 1193,
@@ -2793,7 +2793,7 @@
                   "eq3_drowned_marshal"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "D15",
                 "pressure": {
                   "hp": 2133,
@@ -2956,7 +2956,7 @@
                   "map3_drowned_ossia"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "E15",
                 "pressure": {
                   "hp": 1740,
@@ -2979,7 +2979,7 @@
                   "map3_drowned_velis"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "F10",
                 "pressure": {
                   "hp": 1193,
@@ -3002,7 +3002,7 @@
                   "map3_drowned_serag"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "D15",
                 "pressure": {
                   "hp": 1475,
@@ -3495,7 +3495,7 @@
                   "map3_moon_aurea"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A15",
                 "pressure": {
                   "hp": 1139,
@@ -3518,7 +3518,7 @@
                   "map3_moon_zephyr"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 1173,
@@ -3679,7 +3679,7 @@
                   "map3_moon_nimbis"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 1267,
@@ -3702,7 +3702,7 @@
                   "map3_moon_wisp"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 1422,
@@ -4111,7 +4111,7 @@
                   "map3_palace_glacien"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A20",
                 "pressure": {
                   "hp": 1229,
@@ -4134,7 +4134,7 @@
                   "map3_palace_silex"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 2124,
@@ -4296,7 +4296,7 @@
                   "map3_palace_brass"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A15",
                 "pressure": {
                   "hp": 2223,
@@ -4319,7 +4319,7 @@
                   "map3_palace_vespa"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 1380,
@@ -4342,7 +4342,7 @@
                   "map2_reservoir_varnaga"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C15",
                 "pressure": {
                   "hp": 1573,
@@ -4737,7 +4737,7 @@
                   "map3_trench_meruk"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A25",
                 "pressure": {
                   "hp": 1698,
@@ -4760,7 +4760,7 @@
                   "map3_trench_moray"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B25",
                 "pressure": {
                   "hp": 2123,
@@ -4831,7 +4831,7 @@
                   "map3_trench_nevra"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C10",
                 "pressure": {
                   "hp": 2005,
@@ -4893,7 +4893,7 @@
                   "map3_trench_nevra"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "B20",
                 "pressure": {
                   "hp": 2005,
@@ -4916,7 +4916,7 @@
                   "map3_trench_moray"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "A15",
                 "pressure": {
                   "hp": 2123,
@@ -5011,7 +5011,7 @@
                   "map3_trench_meruk"
                 ],
                 "seasonal_variants": {},
-                "type": "同種の群れ",
+                "type": "単独",
                 "sourceToken": "C5",
                 "pressure": {
                   "hp": 1698,
