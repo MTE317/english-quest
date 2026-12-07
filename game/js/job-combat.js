@@ -1,3 +1,4 @@
+import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { generatedShieldAmount } from './affix-combat-v2.js?v=affix-combat-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 // 職業の技能効果。数値は技能マスタ、蓄積は戦闘オブジェクトへ保存する。
@@ -79,7 +80,9 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
   let rate = 0;
   if (skill?.effect?.rules?.companion_attack) {
     rate += ruleNumber(data,member,'companion_command_damage');
-    if (b.enemies[target]?.statuses?.fear) rate += ruleNumber(data,member,'companion_fear_damage');
+    const fear=b.enemies[target]?.statuses?.fear;
+    if (fear && (battleCombatGeneration(data,b)!==DEX_COMBAT || fear.actor===actor))
+      rate += ruleNumber(data,member,'companion_fear_damage');
     if (skill.effect.rules.companion_high_damage && a.companion?.hp >= a.companion.maxHp*.5)
       rate += skill.effect.rules.companion_high_damage;
   }
@@ -453,6 +456,8 @@ export function advancedSkillBlock(data, game, b, actor, skill) {
   if (rules.requires_companion && !(ally.companion?.hp>0&&ally.companion.remaining>0)) return '相棒が必要';
   if ((rules.companion_guard||rules.companion_repair) && !(ally.companion?.hp>0&&ally.companion.remaining>0)) return '相棒が必要';
   if (rules.companion_repair && (ally.companionRepairs??0)>=rules.companion_repair.limit) return 'この戦闘ではもう手当てできない';
+  if (skill.id==='beastmaster_A06' && battleCombatGeneration(data,b)===DEX_COMBAT
+      && ally.companion.hp>=ally.companion.maxHp) return '相棒の耐久が満タン';
   if ((rules.requires_puppet||rules.puppet_stance||rules.puppet_guard||rules.puppet_repair||rules.puppet_shield||rules.puppet_quick_stance)
       && !(ally.puppet?.hp>0&&ally.puppet.remaining>0)) return '人形が必要';
   if ((rules.requires_puppet==='attack'||rules.puppet_attack) && ally.puppet?.stance!=='attack') return '攻撃型の人形が必要';
