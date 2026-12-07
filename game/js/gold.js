@@ -18,14 +18,6 @@ export function roundGold(data, amount, mode = 'round') {
 }
 
 
-/** 融資上限だけは切り上げ、旧単位で合法だった借入枠を縮めない。 */
-export function goldLimit(data, amount) {
-  const rule = data.balance.gold_economy;
-  if (!rule) return Math.floor(amount);
-  const step = Math.max(rule.minimum_step, 10 ** (Math.floor(Math.log10(amount)) - rule.significant_digits + 1));
-  return Math.ceil(amount / step) * step;
-}
-
 /** 生の正式データは旧単位のまま保ち、構築済みGameDataだけ一度変換する。 */
 export function denominateGoldData(data) {
   const scale = goldScale(data);
@@ -54,7 +46,7 @@ export function migrateGold(data, game, run = null) {
     if (object && object[key] != null && Number.isFinite(Number(object[key]))) object[key] = Number(object[key]) * scale;
   };
   if ((game.goldVersion ?? 0) < version) {
-    for (const key of ['gold','loan']) field(game,key);
+    field(game,'gold');
     const contracts = new Set([...(game.board ?? []), ...(game.quests ?? []), game.specialQuest, ...Object.values(game.questBoardByArea ?? {}).flat()].filter(q => q && typeof q === 'object'));
     for (const q of contracts) {
       q.goldLegacyContract = true;
@@ -64,7 +56,7 @@ export function migrateGold(data, game, run = null) {
     for (const record of Object.values(game.retiredQuestChains ?? {})) field(record.settlement,'gold');
     game.goldVersion = version;
     game.notices ??= [];
-    game.notices.push(`ゴールドの単位を変更し、所持金・借入・保存済みの契約額を${scale}倍に換算しました。過去のお知らせの金額は変更前の単位です。`);
+    game.notices.push(`ゴールドの単位を変更し、所持金・保存済みの契約額を${scale}倍に換算しました。過去のお知らせの金額は変更前の単位です。`);
   }
   if (run && (run.goldVersion ?? 0) < version) {
     field(run,'expeditionFee');field(run.earned,'gold');

@@ -5,7 +5,7 @@ import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_
 import { LOOT_FORMULAS } from '../loot.js?v=individual-weapon-rules-1';
 import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=return-rank-1';
 import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=bulk-sell-1';
-import { stackSellStock, sellStack } from '../shop-selling.js?v=seasonal-materials-1';
+import { stackSellStock, sellStack } from '../shop-selling.js?v=facility-investment-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { goldText, shopView } from './shop-view.js?v=item-shop-workbench-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';

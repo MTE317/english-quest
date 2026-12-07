@@ -10,11 +10,11 @@ import {
 } from '../js/dungeon.js';
 import { backpackSummary, addToBackpack, rollBattleLoot, rollGearDrop, addItem } from '../js/loot.js';
 import { makeEnemy } from '../js/battle.js';
-import { maxHp, maxMp, gainXp, computeStats } from '../js/character.js';
+import { maxHp, maxMp, gainXp, computeStats, makeGear } from '../js/character.js';
 import { realGameData, realLexicon, readJson, readCsv, MemoryStorage, T0 } from './helpers.js';
 import { planExploration } from '../js/exploration.js';
 import { buildWorldMap } from '../js/world-map.js';
-import { acceptQuest, borrow, canReport, checkRankUp, makeBoard, reportQuest, revive, reviveCost, stayInn } from '../js/town.js';
+import { acceptQuest, canReport, checkRankUp, makeBoard, reportQuest, revive, sellGear, stayInn } from '../js/town.js';
 import { cureAtTemple } from '../js/temple.js';
 import { QuestionPicker } from '../js/picker.js';
 import { Scheduler } from '../js/srs.js';
@@ -148,10 +148,12 @@ test('全滅して再読込すると、HP0で町に戻り、戦利品を失っ�
   assert.ok(resumed.game.catalog.monsters.length > 0);
 });
 
-test('最終試験で死亡と石化が混在すると全滅。宿屋に泊まっても治療が必要で、融資を受けて再出発できる', () => {
+test('最終試験で死亡と石化が混在して全滅したあと、余り装備を売り1人を復活させて再出発できる', () => {
   const storage = new MemoryStorage();
   const session = newSession(storage);
   session.game.jp = 42;
+  const spareGear = Array.from({ length: 3 }, () => makeGear(session.game, 'sword_t1'));
+  session.game.storage.gear.push(...spareGear);
   session.enterDungeon({ challenge: 'final', label: 'Sランク最終試験' });
   const enemies = [makeEnemy(data, 'slime', { lv: 3 })];
   const battle = createBattle(data, session.game, { enemies, canFlee: false });
@@ -182,9 +184,10 @@ test('最終試験で死亡と石化が混在すると全滅。宿屋に泊ま�
   game.gold = 0;
   assert.throws(() => revive(data, game, 0), /足りない/);
   assert.throws(() => cureAtTemple(data, game, game.party[1]), /必要/);
-  borrow(data, game, reviveCost(data, game.party[0]));
-  revive(data, game, 0);
-  assert.equal(game.gold, 0);
+  for (const gear of spareGear) assert.equal(sellGear(data, game, gear.uid), 120);
+  assert.equal(revive(data, game, 0), 300);
+  assert.equal(game.gold, 60);
+  assert.equal(game.party.filter(member => member.hp > 0 && !member.persist.includes('petrify')).length, 1);
   const gameForCure = { ...structuredClone(game), gold: data.balance.new_game.gold };
   cureAtTemple(data, gameForCure, gameForCure.party[1]);
   assert.ok(!gameForCure.party[1].persist.includes('petrify'));

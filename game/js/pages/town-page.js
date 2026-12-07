@@ -11,7 +11,7 @@ import {
 import { maxHp, maxMp, gearDef } from '../character.js?v=individual-weapon-rules-1';
 import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=first-job-fee-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, itemShopWithWorkbench, managementView, templeExtras } from '../ui/facility-view.js?v=item-shop-workbench-1';
+import { workshopView, itemShopWithWorkbench, managementView, templeExtras } from '../ui/facility-view.js?v=facility-investment-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -65,7 +65,7 @@ const facilityGroups = [
   ] },
   { title: '挑戦・運営', cards: [
     { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝ち抜き戦とメダル交換' },
-    { id: 'manage', name: '銀行・投資', icon: 'bank', detail: '融資・返済、施設の強化',
+    { id: 'manage', name: '施設投資', icon: 'bank', detail: '工房・道具屋・調合所・神殿の強化',
       show: () => managementView(data, session.game, act) },
   ] },
 ];
