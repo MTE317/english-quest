@@ -1078,6 +1078,60 @@
         }
       ],
       "base_mp": 3
+    },
+    "spellblade_A01": {
+      "base_mp": 4,
+      "reason": "属性を変える準備のMP負担を緩和。戦闘のテンポと属性による差を保つため持続・対象は据え置き。"
+    },
+    "spellblade_A02": {
+      "base_mp": 4,
+      "reason": "属性を変える準備のMP負担を緩和。戦闘のテンポと属性による差を保つため持続・対象は据え置き。"
+    },
+    "spellblade_A03": {
+      "base_mp": 4,
+      "reason": "属性を変える準備のMP負担を緩和。戦闘のテンポと属性による差を保つため持続・対象は据え置き。"
+    },
+    "hexer_A05": {
+      "effect_merge": {
+        "rules": {
+          "curse_mark": {
+            "statusCountFutureActions": true,
+            "physicalAttackOnly": true
+          }
+        }
+      },
+      "reason": "非攻撃の支援では消費せず、発動後の次の敵行動から持続を数える。"
+    },
+    "hexer_A06": {
+      "effect_merge": {
+        "rules": {
+          "curse_mark": {
+            "statusCountFutureActions": true
+          }
+        }
+      },
+      "reason": "発動した行動を持続に含めず、次の敵行動から沈黙を適用する。"
+    },
+    "pirate_A05": {
+      "base_mp": 5,
+      "effects_by_level": [
+        {
+          "m": 1.05,
+          "defign": 0.1,
+          "description": "敵単体に斬撃の武器攻撃1.05倍。DEFを10%無視する。防御の薄い相手には低消費の攻撃が向く。"
+        },
+        {
+          "m": 1.2,
+          "defign": 0.3,
+          "description": "敵単体に斬撃の武器攻撃1.20倍。DEFを30%無視する。防御の薄い相手には低消費の攻撃が向く。"
+        },
+        {
+          "m": 1.32,
+          "defign": 0.55,
+          "description": "敵単体に斬撃の武器攻撃1.32倍。DEFを55%無視する。防御の薄い相手には低消費の攻撃が向く。"
+        }
+      ],
+      "reason": "高DEFの敵への役割を明確にし、通常の打点を超えすぎないよう調整。"
     }
   }
 }

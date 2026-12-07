@@ -808,7 +808,7 @@ function preparationTargetBlock(data, game, b, i, skill) {
   return supported ? '' : hpPreparation ? 'HPを消費する技能を装着してください' : '跳躍技能を装着してください';
 }
 
-const preciseAdvancedActions = new Set(['ninja_A02','ninja_A08','ninja_A09','witch_A05','witch_A07','witch_A09']);
+const preciseAdvancedActions = new Set(['ninja_A02','ninja_A08','ninja_A09','witch_A05','witch_A07','witch_A09','spellblade_A06','spellblade_A07','hexer_A07']);
 function temple3PendingBlock(data, game, b, i, skill, action) {
   if (battleCombatGeneration(data,b) !== DEX_COMBAT) return '';
   if (skill.job === 'dark_knight' && skill.effect.rules?.hp_cost && game.party[i].hp <= hpPayment(data,game,b,i,skill))
@@ -820,14 +820,14 @@ function temple3PendingBlock(data, game, b, i, skill, action) {
   return '';
 }
 
-const temple4EnemyTargets = new Set(['gladiator_A01','gladiator_A03','gladiator_A08','assassin_A03']);
+const temple4EnemyTargets = new Set(['gladiator_A01','gladiator_A03','gladiator_A08','assassin_A03','executioner_A03']);
 function temple4SelectedEnemyBlock(data, b, skill, index) {
   if (battleCombatGeneration(data,b) === DEX_COMBAT && temple4EnemyTargets.has(skill.id)
       && !(b.enemies[index]?.hp > 0)) return '生存している敵を選んでください';
   return '';
 }
-function assassinSetupBlock(data, game, b, i, skill) {
-  if (battleCombatGeneration(data,b) !== DEX_COMBAT || skill.id!=='assassin_A03') return '';
+function weaponSetupBlock(data, game, b, i, skill) {
+  if (battleCombatGeneration(data,b) !== DEX_COMBAT || !['assassin_A03','executioner_A03','executioner_A07'].includes(skill.id)) return '';
   const member = game.party[i];
   return knownSkills(data,member).some(x=>x.kind==='attack' && !x.isFinal && weaponSkill(x) && !skillEquipmentBlock(data,member,x))
     ? '' : '追撃に使える武器技能を装着してください';
@@ -864,6 +864,36 @@ function temple4NoEffectBlock(data, game, b, skill) {
   return '';
 }
 
+const temple5HealingActions = new Set(['druid_A06','cook_A02','cook_A05']);
+function temple5AllyTargetBlock(data,game,b,skill,target) {
+  if (battleCombatGeneration(data,b)!==DEX_COMBAT || !temple5HealingActions.has(skill.id)) return '';
+  const member=game.party[target];
+  if (!member?.hp || isPetrified(b,target)) return '生存している対象を選んでください';
+  if (member.hp<maxHp(data,member) && !has(b.allies[target],'noheal',data)) return '';
+  if (skill.id==='cook_A05' && member.mp<maxMp(data,member)) return '';
+  return skill.id==='cook_A05' ? 'HPもMPも回復できない' : 'HPを回復できない';
+}
+function temple5NoEffectBlock(data,game,b,skill) {
+  if (battleCombatGeneration(data,b) === DEX_COMBAT && temple5HealingActions.has(skill.id)
+      && game.party.every((_,target)=>temple5AllyTargetBlock(data,game,b,skill,target)))
+    return '回復できる味方がいない';
+  return '';
+}
+function temple5PendingBlock(data,game,b,i,skill,action) {
+  if (battleCombatGeneration(data,b)!==DEX_COMBAT) return '';
+  const beastBlock=b.allies[i].beast ? natureBlock(data,game,b,i,skill) : '';
+  if (beastBlock) return beastBlock;
+  if (skill.job==='druid') return natureBlock(data,game,b,i,skill)
+    || natureTargetBlock(data,game,b,i,skill,action.target,action) || temple5AllyTargetBlock(data,game,b,skill,action.target);
+  if (skill.job==='cook') {
+    if (['cook_A01','cook_A06'].includes(skill.id)&&!['meat','vegetable','soup'].includes(action.element))
+      return '皿の味を選んでください';
+    return civicBlock(data,game,b,i,skill) || civicTargetBlock(data,game,b,i,skill,action.target,action)
+      || temple5AllyTargetBlock(data,game,b,skill,action.target);
+  }
+  return '';
+}
+
 function skillBlock(data, game, b, i, s) {
   const m = game.party[i];
   const a = b.allies[i];
@@ -873,7 +903,7 @@ function skillBlock(data, game, b, i, s) {
   if (finaleReason) return finaleReason;
   const shrineReason = shrineNoEffectBlock(data, game, b, i, s) || berserkerNoEffectBlock(data, b, i, s);
   if (shrineReason) return shrineReason;
-  const tacticsReason=temple4NoEffectBlock(data,game,b,s) || assassinSetupBlock(data,game,b,i,s);
+  const tacticsReason=temple4NoEffectBlock(data,game,b,s) || weaponSetupBlock(data,game,b,i,s) || temple5NoEffectBlock(data,game,b,s);
   if (tacticsReason) return tacticsReason;
   const advancedBlock = preparationTargetBlock(data, game, b, i, s) || advancedSkillBlock(data, game, b, i, s);
   if (advancedBlock) return advancedBlock;
@@ -949,6 +979,9 @@ export function actionOptions(data, game, b, i) {
       Object.assign(allyTargetReasons, Object.fromEntries(game.party.map((_, index) => [index,
         shrineCureTargetBlock(data, game, b, index, s)])));
     if (s.kind !== 'revive') Object.assign(allyTargetReasons, apothecaryEffectTargets(data, game, b, s));
+    const temple5Heal = temple5HealingActions.has(s.id) && battleCombatGeneration(data,b)===DEX_COMBAT;
+    if (temple5Heal) Object.assign(allyTargetReasons,Object.fromEntries(game.party.map((_,index)=>
+      [index,temple5AllyTargetBlock(data,game,b,s,index)])));
     const tacticsTarget = ['onmyoji_A03','onmyoji_A08','strategist_A03','strategist_A07'].includes(s.id)
       && battleCombatGeneration(data, b) === DEX_COMBAT;
     if (tacticsTarget) Object.assign(allyTargetReasons,Object.fromEntries(game.party.map((_,index)=>
@@ -966,14 +999,14 @@ export function actionOptions(data, game, b, i) {
     if (s.id === 'alchemist_A08') elements = elements.filter(element => b.allies[i].reagents?.[0]?.element !== element);
     const noMode = elements.length === 0 && (s.effect.rules?.choose_element ?? s.effect.rules?.choose_mode ?? s.effect.choose_element ?? []).length > 0;
     return { skill: s, reason: skillBlock(data, game, b, i, s) || (noTarget ? (steal ? '盗める物を持つ敵がいない' : Object.values(targetReasons).find(Boolean) ?? '選べる敵がいない') : '')
-      || (noAlly && !tacticsTarget ? 'MPを渡せる味方がいない' : '') || (noMode ? '選べる型がない' : ''), targetReasons, allyTargetReasons, boost: boost ? { mp: boost.mp, bonus: boost.damage } : null,
+      || (noAlly && !tacticsTarget && !temple5Heal ? 'MPを渡せる味方がいない' : '') || (noMode ? '選べる型がない' : ''), targetReasons, allyTargetReasons, boost: boost ? { mp: boost.mp, bonus: boost.damage } : null,
       hpCost: hpPayment(data,game,b,i,s), optionalBlessing: Boolean(s.effect.rules?.optional_blessing && ownedBlessing(b,i)),
       optionalClone: Boolean(s.effect.rules?.optional_clone && cloneCount(b.allies[i])),
       optionalCourage: s.id==='hero_A05' && (b.allies[i].heroCourage??0)>0,
       optionalHaki: s.id==='overlord_A08' && (b.allies[i].overlordHaki??0)>0,
       itemChoices: trioItems(data, game, s),
       civicItems: civicItems(data, game, s),
-      natureChoices: natureResources(b,i,s),
+      natureChoices: natureResources(b,i,s,data),
       elements };
   };
   const skills = knownSkills(data, game.party[i]).map(entry);
@@ -1057,8 +1090,9 @@ export function resolvePending(data, game, b, correct) {
       || apothecaryEffectTargetBlock(data, game, b, skill, p.action.target)
       || preparationTargetBlock(data, game, b, i, skill) || temple3PendingBlock(data, game, b, i, skill, p.action)
       || temple4AllyTargetBlock(data, game, b, p.action.target, skill)
-      || temple4SelectedEnemyBlock(data,b,skill,p.action.target) || assassinSetupBlock(data,game,b,i,skill)
+      || temple4SelectedEnemyBlock(data,b,skill,p.action.target) || weaponSetupBlock(data,game,b,i,skill)
       || temple4PendingBlock(data,game,b,i,skill,p.action)
+      || temple5PendingBlock(data,game,b,i,skill,p.action)
       || (battleCombatGeneration(data,b) === DEX_COMBAT && skill.job==='strategist'
         ? (skill.id==='strategist_A08' && !(b.enemies[p.action.target]?.hp>0) ? '生存している敵を選んでください'
           : advancedSkillBlock(data,game,b,i,skill) || advancedTargetBlock(data,game,b,i,skill,p.action.target,p.action)) : '')
@@ -2713,6 +2747,8 @@ function arcaneMark(data,game,b,actor,target,skill,rule,cm){
   const next={variant:rule.variant,skillId:skill.id,source:actor,remaining:rule.turns,uses:rule.charges,
     grantedEnemyClock:b.enemyActionClock??0,cm,power:stats.mag+spellPower(data,game.party[actor]),
     m:power+extra,status:rule.status??null,
+    ...(rule.statusCountFutureActions ? { statusCountFutureActions:true } : {}),
+    ...(rule.physicalAttackOnly ? { physicalAttackOnly:true } : {}),
     statRate:(memberMods(data,game.party[actor]).stat_rate??0)+battleAffix(data,game.party[actor],'STATUS_RATE')/100};
   enemy.curseMarks??={};const old=enemy.curseMarks[actor];
   if(old?.variant===next.variant&&old.m*old.cm>next.m*next.cm)return;
@@ -2915,12 +2951,12 @@ function finishEnemyTurn(enemy, data, b) {
   }
 }
 
-function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physical=false}={}){
+function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physical=false,physicalAttack=false}={}){
   const enemy=b.enemies[index];
   for(const [owner,mark] of Object.entries(enemy.curseMarks??{})){
     const actor=Number(owner),ready=performed && enemy.hp>0 && mark.uses>0
       && arcaneReactionAllowed(game,b,actor) && b.allies[actor].counteredEnemyClock!==b.enemyActionClock;
-    const matches=mark.variant==='bitter'||mark.variant==='binding'&&physical||mark.variant==='silencing'&&magic;
+    const matches=mark.variant==='bitter'||mark.variant==='binding'&&(mark.physicalAttackOnly?physicalAttack:physical)||mark.variant==='silencing'&&magic;
     if(ready&&matches){
       mark.uses--;
       let effective=false;
@@ -2937,6 +2973,7 @@ function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physic
         if(applied&&enemy.statuses[id])
           enemy.statuses[id].turns=enemy.boss&&CONTROL_KINDS.has(data.statusEffects.get(id)?.kind)
             ?Math.min(1,mark.status.turns):mark.status.turns;
+        if(applied&&mark.statusCountFutureActions&&enemy.statuses[id])enemy.statuses[id].turns++;
         effective=applied&&!existed;
       }
       if(effective && b.allies[actor].curseBuffRound!==b.round){
@@ -3093,7 +3130,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   }
   if (forced || enemy.hp <= 0) {
     cancelCharge();
-    finish({performed:enemy.hp>0,magic:forcedMagic,physical:!forcedMagic});
+    finish({performed:enemy.hp>0,magic:forcedMagic,physical:!forcedMagic,physicalAttack:!forcedMagic});
     return;
   }
 
@@ -3358,7 +3395,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   for (const ally of b.allies) for (const [key,effect] of Object.entries(ally.masterEffects ?? {}))
     if (effect.consumeDirect && effect.consumedClock === b.enemyActionClock) delete ally.masterEffects[key];
   finishReadGuards(b);
-  finish({performed:true,magic:actionMagic,physical:!actionMagic});
+  finish({performed:true,magic:actionMagic,physical:!actionMagic,physicalAttack:!actionMagic});
 }
 
 // ---------------- 戦闘のあと ----------------

@@ -1,3 +1,4 @@
+import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
 // 追加34〜36職の一時資源。保存対象は battle の JSON だけに置く。
 import { passiveRules, grantMasterEffect } from './job-combat.js?v=playtest-bag-equip-1';
 import { maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
@@ -152,7 +153,11 @@ export function runCivic(data,game,b,actor,skill,target,cm,action,ctx){
         if(taste==='soup')game.party[t].mp=Math.min(maxMp(data,game.party[t]),game.party[t].mp+2);
       }
     }
-    if(id==='cook_A09'){const power=at([.25,.35,.45],L)*dish.portions;delete a.dish;for(const t of foes())attack(t,power,'fire');}
+    if(id==='cook_A09'){
+      const portions=battleCombatGeneration(data,b)===DEX_COMBAT ? Math.min(3,dish.portions) : dish.portions;
+      const power=at([.25,.35,.45],L)*portions;
+      delete a.dish;for(const t of foes())attack(t,power,'fire');
+    }
     if(id==='cook_U01'){
       if(dish)delete a.dish;
       for(const t of all()){heal(t,.80);markEffect(t,id,{...strBoost(.08*cm),def:.08*cm,res:.08*cm});}
