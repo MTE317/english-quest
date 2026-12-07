@@ -400,6 +400,7 @@ body:has(.battle-screen) { background: #10171e; }
   overflow-wrap: anywhere;
 }
 .battle-controls-head h3:focus { outline: none; }
+.battle-controls:has(.battle-commands) { min-height: 0; }
 .battle-panel-detail { color: var(--battle-dim); font-size: .78rem; }
 .battle-screen .battle-back {
   width: auto;
@@ -414,30 +415,40 @@ body:has(.battle-screen) { background: #10171e; }
 }
 .battle-commands {
   flex: 1;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
+.battle-commands-single { grid-template-columns: minmax(0, 1fr); }
 .battle-answers, .battle-targets { grid-template-columns: minmax(0, 1fr); }
 .battle-screen .battle-command {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 7px;
-  min-height: 54px;
-  padding: 6px 8px;
+  justify-content: center;
+  gap: 2px;
+  min-height: 68px;
+  padding: 5px 4px;
   background: linear-gradient(var(--battle-raised), var(--battle-card));
-  text-align: left;
+  text-align: center;
   font-size: .9rem;
   font-weight: 700;
 }
+.battle-commands-single .battle-command { flex-direction: row; gap: 7px; }
 .battle-screen .battle-command:first-child {
   border-color: #a8874f;
   background: linear-gradient(#413725, #332e26);
 }
 .battle-command-icon {
-  flex: 0 0 24px;
-  color: var(--battle-gold);
-  font-size: 1.18rem;
-  text-align: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  background: url('../assets/battle-commands.png') no-repeat 0 0 / 300% 200%;
+  image-rendering: pixelated;
 }
+.battle-command-icon[data-command-icon="guard"] { background-position: 50% 0; }
+.battle-command-icon[data-command-icon="skill"] { background-position: 100% 0; }
+.battle-command-icon[data-command-icon="ultimate"] { background-position: 0 100%; }
+.battle-command-icon[data-command-icon="item"] { background-position: 50% 100%; }
+.battle-command-icon[data-command-icon="flee"] { background-position: 100% 100%; }
 .battle-command-copy small {
   display: block;
   color: var(--battle-dim);
