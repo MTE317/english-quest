@@ -5,14 +5,14 @@ import { createNewGame, normalizeGame, defaultPartySpecs } from '../js/game-stat
 import { roundGold } from '../js/gold.js';
 import { GameSession, LEGACY_SAVE_VERSION } from '../js/save.js';
 import { MemoryStorage, readCsv } from './helpers.js';
-import { fillBoard, acceptQuest, reportQuest, questAbandonRefund, itemShopStock, buyItem } from '../js/town.js';
+import { fillBoard, acceptQuest, reportQuest, questAbandonRefund, itemShopStock, buyItem, stayInn } from '../js/town.js';
 const data=loadData({rules:'legacy'}),fresh=()=>createNewGame(data,defaultPartySpecs(data));
 delete data.worldRoutes; // 旧契約の通貨移行を旧地図の掲示で検証する。
 
 test('Gの丸めは小額10・5桁100・6桁1000単位、正の見積は0にならない',()=>{
  for(const [n,want]of [[0,0],[1,10],[530,530],[12345,12300],[123456,123000],[999999,1000000]])assert.equal(roundGold(data,n),want);
  const a=loadData(),b=loadData();assert.equal(a.balance.new_game.gold,10000);assert.equal(b.balance.new_game.gold,10000);
- assert.equal(a.items.get('potion').price,200);assert.equal(data.monsters.size,1032+readCsv('map1_monsters.csv').rows.length);assert.equal(loadData({worldLayout:'region1'}).monsters.size,1032);
+ assert.equal(a.items.get('potion').price,50);assert.equal(data.monsters.size,1032+readCsv('map1_monsters.csv').rows.length);assert.equal(loadData({worldLayout:'region1'}).monsters.size,1032);
 });
 
 test('旧所持金・全契約・返還マーカーを正確に10倍、旧借入を解消し再正規化で不変',()=>{
@@ -61,4 +61,26 @@ test('既存未受注53Gは530G、新規掲示も同じ単位。換算済みの�
  g.gold=3;normalizeGame(data,g);assert.equal(g.gold,3);
  const n=fresh();n.cleared.sunlit_forest=1;fillBoard(data,n,()=>.3);assert.ok(n.board.every(q=>q.rewardGold>=0&&q.rewardGold%10===0));
  const q=n.board.find(q=>q.type==='bounty');const start=n.gold;acceptQuest(data,n,q.uid,()=>.3);assert.equal(start-n.gold,q.depositPaid);
+});
+
+test('★1・3・6で良い部屋と同時期の回復薬2種・調合1個が地点収入の10〜15%に収まる', () => {
+  const cases = [
+    [1, 1, 1700, 'potion', 'ether', 'rc_buff_str_1', 250],
+    [3, 4, 6950, 'hi_potion', 'hi_ether', 'rc_resist_fire_1', 840],
+    [6, 7, 25460, 'x_potion', 'hi_ether', 'rc_buff_str_3', 3250],
+  ];
+  for (const [star, shopLevel, income, hp, mp, recipeId, expected] of cases) {
+    const g = fresh();
+    const dungeon = [...data.dungeons.values()].find(entry => entry.rank === star);
+    g.cleared = { [dungeon.id]: 1 };
+    g.facilities.item_shop = shopLevel;
+    const before = g.gold;
+    stayInn(data, g, true);
+    buyItem(data, g, hp);
+    buyItem(data, g, mp);
+    const recipe = data.alchemyRecipes.find(row => row.id === recipeId);
+    const total = before - g.gold + Number(recipe.gold) / Number(recipe.qty);
+    assert.equal(total, expected, '★' + star);
+    assert.ok(total >= income * 0.10 && total <= income * 0.15, '★' + star);
+  }
 });

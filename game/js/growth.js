@@ -361,7 +361,13 @@ export function availableJobs(data, game) {
 }
 
 export function jobChangeFee(data, member, jobId) {
-  return hasVisitedJob(member, jobId) ? 0 : (data.balance?.job_change?.first_fee ?? 0);
+  if (hasVisitedJob(member, jobId)) return 0;
+  const prices = data.balance?.job_change;
+  const unlock = data.jobUnlocks?.get(jobId);
+  if (unlock?.method && unlock.method !== '初期') return prices?.first_fee ?? 0;
+  const templeLevel = Number(unlock?.temple_level ?? 1);
+  const unlockRank = data.ranks?.find(rank => rank.facilityCap >= templeLevel)?.id;
+  return prices?.first_fee_by_unlock_rank?.[unlockRank] ?? prices?.first_fee ?? 0;
 }
 
 /**

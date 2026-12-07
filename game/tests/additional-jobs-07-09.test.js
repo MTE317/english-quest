@@ -67,7 +67,7 @@ assert.equal(data.jobs.filter(j=>j.skillsReady).length,50);assert.equal([...data
 });
 
 test('3職は初期選択と既存セーブの転職で使え、自動技能・装備を配らず準備中6職を閉じる',()=>{
-  for(const id of ids){const c=fixture('warrior');c.member.hp=7;c.member.mp=2;
+  for(const id of ids){const c=fixture('warrior');c.game.gold=100000;c.member.hp=7;c.member.mp=2;
     const learned=[...c.member.learned],gear=structuredClone(c.game.storage.gear);
     assert.ok(availableJobs(data,c.game,c.member).some(j=>j.id===id));changeJob(data,c.game,0,id);
     assert.equal(c.member.hp,7);assert.equal(c.member.mp,2);assert.deepEqual(c.member.learned,learned);assert.deepEqual(c.game.storage.gear,gear);

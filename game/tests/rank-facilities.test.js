@@ -71,13 +71,16 @@ test('11段階の投資額とギルド上限、★11・★12の同時解放', ()
   const game = fresh();
   assert.deepEqual(data.ranks.map(row => row.facilityCap), [1,2,3,4,5,6,7,8,9,10,11]);
   assert.ok(!data.facilities.some(f => f.id === 'equipment_shop'));
-  assert.equal(data.facilityRanks[1].invest_cost, 3000);
-  assert.equal(data.facilityRanks[2].invest_cost, 6000);
-  assert.equal(data.facilityRanks.at(-1).invest_cost, 1000000);
+  assert.deepEqual(data.facilityRanks.map(row => row.invest_cost),
+    [0, 22000, 47000, 86000, 190000, 310000, 330000, 420000, 540000, 690000, 900000]);
   game.rank = 'E+';
-  game.gold = 20000;
+  game.gold = 21999;
+  assert.throws(() => facilityUpgrade(data, game, 'workshop'), /22000 G必要/);
+  assert.equal(game.facilities.workshop, 1);
+  assert.equal(game.gold, 21999);
+  game.gold = 22000;
   facilityUpgrade(data, game, 'workshop');
-  assert.equal(game.gold, 17000);
+  assert.equal(game.gold, 0);
   assert.ok(facilityUnlocks(data, 'workshop', 2).includes(data.equipment.get('sword_t3').name));
   assert.throws(() => facilityUpgrade(data, game, 'workshop'), /上限/);
   game.rank = 'S'; game.gold = 2000000;
@@ -112,7 +115,7 @@ test('神殿Lv7で追加職を解放し、旧Lv12と所持装備は失われな�
 test('新規は基本8職、神殿投資で実装済み職が増え、既存セーブの取得職は保持', () => {
   const game = fresh();
   assert.equal(availableJobs(data, game).length, 8);
-  game.rank = 'E+'; game.gold = 10000;
+  game.rank = 'E+'; game.gold = 22000;
   facilityUpgrade(data, game, 'temple');
   assert.equal(availableJobs(data, game).length, 14);
   const legacy = fresh();

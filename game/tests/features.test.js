@@ -62,12 +62,12 @@ test('英作文の○△×はSRSを更新し、転職JPは発生せず、全滅�
   assert.equal(newSession.game.chants, undefined);
   const gold = loaded.gold;
   changeJob(data, loaded, 0, 'black_mage');
-  assert.equal(loaded.gold, gold - data.balance.job_change.first_fee);
+  assert.equal(loaded.gold, gold - 1600);
 });
 
 test('制作、分解、強化、調合と施設投資が在庫や資金に反映される', () => {
   const g = game();
-  g.gold = 10000;
+  g.gold = 30000;
   g.rank = 'D';
   g.storage.materials = { goblin_rare: 1, essence_humanoid_demon_1: 1, essence_beast_dragon_1: 1 };
   facilityUpgrade(data, g, 'workshop');

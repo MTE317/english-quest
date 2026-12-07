@@ -118,7 +118,7 @@ test('全再付与は★別ゴールドと粉10個を消費し、追加素材は
   const gear = makeGear(game, weapon.id);
   const before = game.gold;
   enchant(data, game, gear, material.id, () => 0.9);
-  assert.equal(game.gold, before - 90);
+  assert.equal(game.gold, before - 70);
   assert.equal(game.storage.materials.enchant_powder ?? 0, 0);
   assert.equal(game.storage.materials[material.id] ?? 0, 0);
   assert.ok(Object.keys(gear.affixes).length <= 2);

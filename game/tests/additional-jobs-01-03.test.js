@@ -75,6 +75,7 @@ assert.equal([...data.skills.values()].filter(skill=>skill.effect.master).length
 
 test('新規・既存セーブは3職を初期から選べ、転職で技能・APを配布せず負傷も回復させない',()=>{
   const c=fixture('warrior','sword');
+  c.game.gold=100000;
   c.member.hp=7;c.member.mp=3;const ap=c.member.ap;
   c.game.unlockedJobs=[];
   c.game.facilities.temple=Math.max(...ids.map(id=>Number(data.jobUnlocks.get(id).temple_level)));

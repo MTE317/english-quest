@@ -55,7 +55,7 @@ const facilityGroups = [
   { title: '冒険の準備', cards: [
     { id: 'guild', name: 'ギルド酒場', icon: 'guild', detail: '宿泊・生息情報・名声・図鑑・実績', show: guild },
     { href: 'party.html', name: 'パーティー', icon: 'party', detail: '仲間の装備・スキル・所持品' },
-    { id: 'temple', name: '神殿', icon: 'temple', detail: '復活・治療、無料転職・ジョブ解放', show: temple },
+    { id: 'temple', name: '神殿', icon: 'temple', detail: '復活・治療、ジョブチェンジ・解放', show: temple },
   ] },
   { title: '買い物・強化', cards: [
     { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却・調合・素材変換', show: items },

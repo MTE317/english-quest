@@ -75,7 +75,7 @@ assert.equal(data.jobs.filter(j=>j.skillsReady).length,50);
 });
 test('新規・既存セーブで3職を初期から選べ、転職で技能や装備を自動配布しない',()=>{
   for(const id of ids){
-    const c=fixture('warrior');const available=availableJobs(data,c.game,c.member);
+    const c=fixture('warrior');c.game.gold=100000;const available=availableJobs(data,c.game,c.member);
     assert.ok(available.some(j=>j.id===id));c.member.hp=7;c.member.mp=2;
     const learned=[...c.member.learned],gear=structuredClone(c.game.storage.gear);
     changeJob(data,c.game,0,id);

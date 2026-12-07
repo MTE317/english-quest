@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createNewGame } from '../js/game-state.js';
+import { createNewGame, normalizeGame } from '../js/game-state.js';
 import {
   learnBlock, learnSkill, isLearned, jobSkills, ensureLoadout, equipBlock, equipSkill,
   unequipSkill, capacity, usedCapacity, actionSkills, learnCommon, commonBlock,
@@ -123,7 +123,7 @@ test('武器熟練度は装備条件にせず、旧討伐数があっても威�
   }
 });
 
-test('初回の転職料は仲間ごとに300 Gで再転職は無料。武器を保持し準備中の伝説職は選べない', () => {
+test('初回の転職料は仲間ごとに基本職1,600 Gで再転職は無料。武器を保持し準備中の伝説職は選べない', () => {
   const game = fresh();
   const member = game.party[0];
   member.equip.weapon = makeGear(game, 'sword_t1');
@@ -131,15 +131,15 @@ test('初回の転職料は仲間ごとに300 Gで再転職は無料。武器を
   changeJob(data, game, 0, 'black_mage');
   assert.equal(member.job, 'black_mage');
   assert.equal(member.equip.weapon.id, 'sword_t1');
-  assert.equal(game.gold, gold - 300);
+  assert.equal(game.gold, gold - 1600);
   changeJob(data, game, 0, 'warrior');
   changeJob(data, game, 0, 'black_mage');
-  assert.equal(game.gold, gold - 300);
-  game.gold = 299;
+  assert.equal(game.gold, gold - 1600);
+  game.gold = 1599;
   const before = structuredClone(game);
   assert.throws(() => changeJob(data, game, 1, 'black_mage'), /ゴールドが足りません/);
   assert.deepEqual(game, before);
-  game.gold = 300;
+  game.gold = 1600;
   changeJob(data, game, 1, 'black_mage');
   assert.equal(game.gold, 0);
   assert.deepEqual(member.learned, []);
@@ -150,4 +150,21 @@ test('初回の転職料は仲間ごとに300 Gで再転職は無料。武器を
   assert.ok(!availableJobs(data,game).some(job=>job.id==='sage'));
   game.unlockedJobs.push('sage');
   assert.ok(availableJobs(data,game).some(job=>job.id==='sage'));
+});
+
+test('初回転職の価格は現在ランクでなく解放ランクで固定し、旧セーブの経験職は再転職無料', () => {
+  const game = fresh();
+  game.rank = 'S';
+  game.facilities.temple = 7;
+  game.gold = 7800;
+  assert.equal(changeJob(data, game, 0, 'dark_knight'), 7800);
+  assert.equal(game.gold, 0);
+  assert.equal(changeJob(data, game, 0, 'warrior'), 0);
+  const loaded = normalizeGame(data, JSON.parse(JSON.stringify(game)));
+  assert.equal(changeJob(data, loaded, 0, 'dark_knight'), 0);
+  assert.equal(loaded.gold, 0);
+  assert.throws(() => changeJob(data, game, 1, 'paladin'), /ゴールドが足りません/);
+  game.gold = 3600;
+  assert.equal(changeJob(data, game, 1, 'paladin'), 3600);
+  assert.equal(game.gold, 0);
 });

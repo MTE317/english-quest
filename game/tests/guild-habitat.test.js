@@ -85,7 +85,7 @@ test('MAP1の価格は発見すると固定IDで出る。未設定の将来IDを
   const {data,game}=create();
   game.worldJourney.seen=data.worldRoutes.nodes.map(n=>n.key);
   const fees=Object.fromEntries(guildHabitatOffers(data,game).map(o=>[o.id,o.price]));
-  assert.deepEqual(fees,{map1_grassland:100,map1_well:150,map1_woods:150,map1_old_road:200,map1_hill:200,map1_highway:200,map1_field:200,map1_valley:500,map1_castle:1500});
+  assert.deepEqual(fees,{map1_grassland:100,map1_well:200,map1_woods:150,map1_old_road:150,map1_hill:200,map1_highway:150,map1_field:150,map1_valley:800,map1_castle:2300});
   delete data.balance.guild_habitat.fees[CASTLE];
   assert.throws(()=>buyGuildHabitat(data,game,CASTLE),/準備中/);
 });
@@ -97,13 +97,15 @@ test('MAP2〜5全36地点は発見後だけ承認済みの固定額で買え、�
   const storage=new MemoryStorage(), session=new GameSession({storage});
   session.startNew(game);
   const nodes=data.worldRoutes.nodes.filter(n=>n.region>=2);
-  const fees=[0,200,500,800,1200,1500,2000,2500];
+  const fees=data.balance.guild_habitat.fees;
+  assert.equal(fees.map2_sluice_ruins,250);
+  assert.equal(fees.map5_sector_zero,6500);
   assert.equal(nodes.length,36);
   assert.equal(Object.keys(data.balance.guild_habitat.fees).length,45);
   assert.deepEqual(guildHabitatOffers(data,session.game).map(o=>o.id),[GRASSLAND]);
   assert.throws(()=>buyGuildHabitat(data,session.game,nodes[0].id),/未発見|まだ発見/);
   for(const n of nodes){
-    const fee=fees[n.rank];
+    const fee=fees[n.id];
     session.update(g=>{
       g.worldJourney.seen.push(n.key);
       g.gold=fee-1;
