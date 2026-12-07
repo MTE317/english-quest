@@ -266,6 +266,15 @@ export function enemyDisplayOrders(enemies) {
   return enemies.map((_, i) => order.indexOf(i));
 }
 
+// 保存中の戦闘ログに残っている旧形式の予告も短い描写で表示する。
+function battleLogText(line) {
+  return line
+    .replace(/^(.+?)は地中からの噛み砕きをため始めた（次の巡の終わり）$/, '$1は地中に潜った')
+    .replace(/^(.+?)は.+をため始めた（次の巡の終わり）$/, '$1は力をためている')
+    .replace(/^(.+?)が力をためている！ 次の巡に.+$/, '$1は力をためている')
+    .replace('（次の巡から全体攻撃が強化）', '');
+}
+
 export function createBattleView({ view, data, lex, scheduler, store, session, onDefeat, onEnd: finishBattle, settings = {} }) {
   const run = session.run;
   const b = run.battle;
@@ -293,7 +302,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   logDialog.addEventListener('click', (event) => { if (event.target === logDialog) logDialog.close(); });
   const log = el('button', { class: 'battle-log', 'aria-label': '戦闘ログの履歴を開く',
     'aria-haspopup': 'dialog', onclick: () => {
-      render(history, b.log.map((line) => el('li', {}, line)));
+      render(history, b.log.map(line => el('li', {}, battleLogText(line))));
       logDialog.showModal();
     } }, latest);
   const panel = el('section', { class: 'battle-controls', 'aria-labelledby': 'battle-controls-title' });
@@ -522,12 +531,11 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const intent = enemyIntent(data, enemy, b.round);
       const pendingEnemyTurn = b.queue?.some(turn => turn.side === 'enemy' && turn.i === index)
         || (b.turn?.side === 'enemy' && b.turn.i === index);
-      const imminent = (intent.sweep && pendingEnemyTurn)||Boolean(enemy.redesignCharge);
-      const intentLabel = enemy.hp > 0 && (intent.warning || imminent) ? intent.label : '';
+      const intentCue = enemy.hp > 0 && (intent.warning || (intent.sweep && pendingEnemyTurn)) ? intent.cue : '';
       return el('button', {
         style: `order: ${displayOrders[index]}`,
         class: `battle-enemy${enemy.boss ? (enemy.monsterId === midbossId ? ' boss midboss' : ' boss') : ''}${enemy.hp <= 0 ? ' down' : ''}${targetable ? ' targetable' : ''}${chosen ? ' chosen' : ''}`,
-        'aria-label': `${label}${intentLabel ? `、${intentLabel}` : ''}、${targetable ? '対象に選ぶ' : '図鑑を開く'}`,
+        'aria-label': `${label}${intentCue ? `、${intentCue}` : ''}、${targetable ? '対象に選ぶ' : '図鑑を開く'}`,
         'aria-haspopup': targetable ? null : 'dialog',
         onclick: targetable ? () => select(index) : () => inspectEnemy(b.enemies[index]),
       },
@@ -538,7 +546,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         visible.hp ? resource('HP', enemy.hp, enemy.maxHp, 'hp') : null,
         visible.mp && enemy.maxMp != null ? resource('MP', enemy.mp, enemy.maxMp, 'mp') : null,
         enemy.tactics ? el('span', { class: 'battle-intent' }, ENEMY_TACTIC_NAMES[enemy.tactics]) : null,
-        intentLabel ? el('span', { class: `battle-intent${imminent ? ' imminent' : ''}` }, intentLabel) : null,
+        intentCue ? el('span', { class: 'battle-intent' }, intentCue) : null,
         conditions(battleConditionLabels(data, enemy)),
         known.weak.length ? el('span', { class: 'battle-known-weak' }, '弱点 ' + known.weak.join('・')) : null);
     }));
@@ -562,7 +570,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           resource('EX', gauge.value, gauge.max, `ultimate${gauge.ready ? ' ready' : ''}`),
           conditions(conditionNames)));
     }));
-    render(latest, b.log.slice(-3).map((line) => el('span', { class: 'battle-log-line' }, line)));
+    render(latest, b.log.slice(-3).map(line => el('span', { class: 'battle-log-line' }, battleLogText(line))));
   }
 
   let panelFocusFrame;

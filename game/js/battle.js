@@ -416,7 +416,7 @@ function endRound(data, game, b, onEnemyAction) {
     if(!charge||charge.round>b.round)continue;
     delete enemy.redesignCharge;
     if(checkEnd(game,b))break;
-    if(!enemyCanAct(enemy)||chargeForbidden(enemy,charge.skill)) {log(b,enemy.name+'の'+charge.skill.name+'は中断された');continue;}
+    if(!enemyCanAct(enemy)||chargeForbidden(enemy,charge.skill)) {log(b, `${enemy.name}の構えが崩れた`);continue;}
     enemyTurn(data,game,b,i,onEnemyAction,charge);
   }
   tick(b.partyBuffs);
@@ -2784,10 +2784,21 @@ function doFlee(data, game, b, correct, actor) {
 // ---------------- 敵の番 ----------------
 export const ENEMY_TACTIC_NAMES = Object.freeze({ heal: '回復術', ward: '自己強化', disrupt: '弱体化' });
 
-/** ボスの大技は固定周期。画面も同じ関数から次の行動を予告できる。 */
+const ENEMY_CHARGE_CUES = new Map([
+  ['iron_worm_strike', '地中に潜った'],
+]);
+
+function enemyChargeCue(skill) {
+  return ENEMY_CHARGE_CUES.get(skill?.id) ?? (skill?.magic ? '魔力を集めている' : '力をためている');
+}
+
+/** 行動予告の描写と、発動時に使う技名を返す。 */
 export function enemyIntent(data, enemy, round) {
-  if(enemy.skillProfile?.version===2){const c=enemy.redesignCharge;
-    return {sweep:false,warning:Boolean(c),power:1,mp:0,label:c?('予告：'+c.skill.name+'（'+(c.skill.targets==='all'?'全体':c.names.join('・'))+'／次の巡の終わり）'):'通常攻撃'};}
+  if (enemy.skillProfile?.version === 2) {
+    const charge = enemy.redesignCharge;
+    return { sweep: false, warning: Boolean(charge), power: 1, mp: 0,
+      cue: charge ? enemyChargeCue(charge.skill) : '', label: '通常攻撃' };
+  }
   const rule = data.balance.boss_patterns ?? {};
   const every = Math.max(2, Number(enemy.sweepEvery ?? rule.sweep_every ?? 3));
   if (enemy.skillProfile) {
@@ -2797,12 +2808,14 @@ export function enemyIntent(data, enemy, round) {
     const interval = current => current >= (enraged?.round ?? Infinity) ? enraged.every ?? every : every;
     const sweep = Boolean(enabled && round > 0 && round % interval(round) === 0);
     const warning = Boolean(!sweep && enabled && round > 0 && (round + 1) % interval(round + 1) === 0);
-    const strengthened = (sweep || warning) && enraged && (warning ? round + 1 : round) >= enraged.round;
-    const name = strengthened ? `強化・${skill.name}` : skill?.name;
-    const startsNext = sweep && enraged?.round === round + 1 && enemy.mp >= skill.mp * 2;
-    const sweepLabel = startsNext ? `${name}（次の巡から全体攻撃が強化）` : name;
-    return {sweep,warning,mp:sweep?skill.mp:0,power:sweep?skill.power*(strengthened?enraged.power:1):1,
-      skill:sweep?skill:null,label:sweep?sweepLabel:warning?`次の巡に${name}（全体攻撃）`:'通常攻撃'};
+    const strengthened = sweep && enraged && round >= enraged.round;
+    return {
+      sweep, warning, mp: sweep ? skill.mp : 0,
+      power: sweep ? skill.power * (strengthened ? enraged.power : 1) : 1,
+      skill: sweep ? skill : null,
+      label: sweep ? (strengthened ? `強化・${skill.name}` : skill.name) : '通常攻撃',
+      cue: sweep || warning ? enemyChargeCue(skill) : '',
+    };
   }
   const sweepMp = Number(rule.sweep_mp ?? 4);
   const enabled = rule.enabled !== false && enemy.boss && (enemy.mp ?? Infinity) >= sweepMp;
@@ -2812,7 +2825,8 @@ export function enemyIntent(data, enemy, round) {
   const element = enemy.attackElement;
   const elementName = element ? data.elements.get(element)?.name ?? element : '';
   return { sweep, warning, mp: sweep ? sweepMp : 0, power: sweep ? Number(rule.sweep_power ?? 0.65) : 1,
-    label: sweep ? `全体${elementName || '強'}攻撃` : warning ? `次の巡に全体${elementName || '強'}攻撃` : '通常攻撃' };
+    label: sweep ? `全体${elementName || '強'}攻撃` : '通常攻撃',
+    cue: sweep || warning ? enemyChargeCue() : '' };
 }
 
 function finishEnemyTurn(enemy, data, b) {
@@ -2908,7 +2922,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   if(enemy.redesignCharge&&!charge)return;
   delete enemy.redesignCover;
   const redesigned=enemy.skillProfile?.version===2;
-  const cancelCharge=()=>{if(charge)log(b,enemy.name+'の'+charge.skill.name+'は中断された');};
+  const cancelCharge=()=>{if(charge)log(b, `${enemy.name}の構えが崩れた`);};
   const trapBlocked = ['sleep','freeze','stun','petrify'].some(id=>enemy.statuses[id]);
   b.enemyActionClock = (b.enemyActionClock ?? 0) + 1;
   const finish=(intent={})=>{finishCompanionEnemyAction(b);finishArcaneEnemy(data,game,b,e,intent);finishCivicEnemy(b,e);};
@@ -3035,8 +3049,12 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   if(redesigned&&skill.kind==='charge'&&!charge){
     const targets=v2Targets(selected);
     spendEnemySkill(enemy,skill,b.round);enemy.redesignChargeReadyRound=b.round+skill.cooldown+1;
-    enemy.redesignCharge={round:b.round+1,skill,targets,names:targets.map(i=>game.party[i].name)};
-    announce(skill.name+'の準備');log(b,enemy.name+'は'+skill.name+'をため始めた（次の巡の終わり）');finish();return;
+    enemy.redesignCharge = { round: b.round + 1, skill, targets };
+    const cue = enemyChargeCue(skill);
+    announce(cue);
+    log(b, `${enemy.name}は${cue}`);
+    finish();
+    return;
   }
   if(redesigned&&skill.kind==='cover'){
     spendEnemySkill(enemy,skill,b.round);enemy.lastSkillId=skill.id;
@@ -3094,7 +3112,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       return;
     }
   }
-  if (intent.warning) log(b, `${enemy.name}が力をためている！ ${intent.label}`);
+  if (intent.warning) log(b, `${enemy.name}は${intent.cue}`);
   if (!skill && intent.sweep && Number.isFinite(enemy.mp)) enemy.mp -= intent.mp;
   if (intent.sweep&&!redesigned) log(b, `${enemy.name}の${intent.label}！`);
   const tauntedBy = enemy.statuses.taunt?.actor;

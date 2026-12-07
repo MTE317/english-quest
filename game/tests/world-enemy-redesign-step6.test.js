@@ -71,7 +71,15 @@ test('STEP6: 予告・防御・発動を実際の戦闘ターンで処理する'
   b.round=1;b.queue=[{side:'enemy',i:0},{side:'ally',i:0}];
   assert.ok(nextTurn(data,game,b,opts));assert.equal(enemy.redesignCharge.round,2);
   assert.equal(enemy.redesignCharge.targets.length,3);
-  assert.equal(enemy.mp,97);assert.equal(enemyIntent(data,enemy,b.round).warning,true);
+  assert.equal(enemy.mp,97);
+  const warning = enemyIntent(data, enemy, b.round);
+  assert.equal(warning.warning, true);
+  assert.equal(warning.cue, '力をためている');
+  assert.deepEqual(actions, ['力をためている']);
+  assert.ok(b.log.includes(`${enemy.name}は力をためている`));
+  assert.ok(b.log.every(line => !line.includes(skill.name)));
+  const resumedEnemy = JSON.parse(JSON.stringify(enemy));
+  assert.equal(enemyIntent(data, resumedEnemy, b.round).cue, warning.cue);
   setPending(b,{type:'redesignGuard'},{});resolvePending(data,game,b,true);
   assert.equal(b.allies[0].redesignGuard.cut,.4);
   b.round=2;b.queue=[{side:'enemy',i:0}];
@@ -79,6 +87,14 @@ test('STEP6: 予告・防御・発動を実際の戦闘ターンで処理する'
   assert.equal(enemy.redesignCharge,undefined);
   assert.equal(enemy.mp,97);
   assert.ok(actions.some(name=>name==='試験予告技'));
+});
+test('鉄喰いワームは地中に潜る描写を表示する', () => {
+  const enemy = makeEnemy(data, 'iron_worm');
+  const skill = enemy.skillProfile.skills.find(candidate => candidate.kind === 'charge');
+  enemy.redesignCharge = { skill, targets: [0], names: ['前衛'], round: 3 };
+  const intent = enemyIntent(data, enemy, 2);
+  assert.equal(intent.warning, true);
+  assert.equal(intent.cue, '地中に潜った');
 });
 test('STEP6: 実際の初回遠征を通常攻撃で決着させて報酬を処理する',()=>{
   const session=new GameSession({storage:new MemoryStorage()});
