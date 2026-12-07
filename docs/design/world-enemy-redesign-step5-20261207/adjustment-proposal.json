@@ -1,0 +1,2644 @@
+{
+  "sourceCommit": "b82c0f3dedcf1347a52c4eae426dc54efe788542",
+  "step4Commit": "dfb9338af6ecdabd742dcc5983c9d990cafb40f4",
+  "status": "candidate-not-live",
+  "enemies": {
+    "map1_castle_mordred": {
+      "hp": 1,
+      "str": 1.4069975,
+      "skillPatch": {
+        "basic": {
+          "targets": 3,
+          "power": 1.089,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 0.784,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "charge": {
+          "power": 1.056,
+          "weight": 24,
+          "cooldown": 3
+        }
+      }
+    },
+    "map1_castle_lord": {
+      "hp": 1.2,
+      "str": 0.75,
+      "mag": 0.75,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.627,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "briar": {
+          "targets": "all",
+          "power": 0.664,
+          "weight": 60,
+          "mp": 4,
+          "cooldown": 1
+        },
+        "edict": {
+          "power": 0.906,
+          "weight": 19,
+          "cooldown": 1
+        },
+        "strike": {
+          "power": 1.555,
+          "weight": 24,
+          "cooldown": 3
+        },
+        "torrent": {
+          "power": 1.076,
+          "weight": 24,
+          "cooldown": 3
+        }
+      }
+    },
+    "map2_catacombs_verm": {
+      "hp": 1,
+      "str": 1.222345061137693,
+      "skillPatch": {
+        "basic": {
+          "targets": 3,
+          "power": 1.167,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.5,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 0.896,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        }
+      }
+    },
+    "map2_catacombs_nox": {
+      "hp": 1.2,
+      "mag": 0.75,
+      "skillPatch": {
+        "basic": {
+          "targets": 3,
+          "power": 0.644,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 0.764,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 0.464,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 0.724,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map2_pass_grondel": {
+      "hp": 1,
+      "str": 0.75,
+      "skillPatch": {
+        "basic": {
+          "targets": 3,
+          "power": 1.016,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.306,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 0.871,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 0.871,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map2_trail_valstorm": {
+      "hp": 1,
+      "mag": 0.75,
+      "skillPatch": {
+        "basic": {
+          "targets": 3,
+          "power": 0.855,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 0.773,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "spellFan": {
+          "targets": "all",
+          "power": 0.733,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 0.733,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map2_gate_bulk": {
+      "hp": 1.25,
+      "str": 1.4507937358490564,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "major": {
+          "power": 1.5,
+          "weight": 34,
+          "cooldown": 3
+        }
+      }
+    },
+    "map2_gate_sylvan": {
+      "hp": 1,
+      "str": 0.9773918764845607,
+      "skillPatch": {
+        "basic": {
+          "targets": 3,
+          "power": 1.167,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 1,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map3_coral_shelka": {
+      "hp": 1.25,
+      "str": 0.9398391076115484,
+      "skillPatch": {
+        "basic": {
+          "targets": 3,
+          "power": 1.167,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.5,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 1,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map3_city_zalk": {
+      "hp": 1.25,
+      "str": 1.421644311774461,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.5,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        }
+      }
+    },
+    "map3_city_neris": {
+      "hp": 1.25,
+      "mag": 0.9166530787037037,
+      "skillPatch": {
+        "basic": {
+          "targets": 3,
+          "power": 1.167,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 1,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map3_altar_selene": {
+      "hp": 1.25,
+      "mag": 0.9703792901234569,
+      "skillPatch": {
+        "basic": {
+          "targets": 3,
+          "power": 1.167,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 1,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map3_palace_triton": {
+      "hp": 1.25,
+      "str": 1.5076155378720895,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.5,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        }
+      }
+    },
+    "map3_palace_neptos": {
+      "hp": 1.25,
+      "str": 1.4652419753086416,
+      "mag": 0.8734236559139784,
+      "skillPatch": {
+        "basic": {
+          "targets": 3,
+          "power": 1.167,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 0.88,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 1,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map4_ridge_zaig": {
+      "hp": 1,
+      "str": 2.246395599214145,
+      "mag": 1.4816488537549408,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 1,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map4_spring_aster": {
+      "hp": 1,
+      "mag": 1.4064704761904758,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 1,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map4_canopy_orion": {
+      "hp": 1.25,
+      "str": 2.451437408906882,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "major": {
+          "power": 1.5,
+          "weight": 34,
+          "cooldown": 3
+        }
+      }
+    },
+    "map4_canopy_caeloth": {
+      "hp": 1.25,
+      "mag": 1.4543128566189951,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 1,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map4_den_baruk": {
+      "hp": 1.25,
+      "str": 2.6282277502944638,
+      "mag": 2.676434212454213,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.831,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 0.88,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        }
+      }
+    },
+    "map4_den_ryuzan": {
+      "hp": 1,
+      "str": 2.4086411077338736,
+      "mag": 1.3807105870764385,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 1,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map5_foundry_bastion": {
+      "hp": 1,
+      "str": 2.3193009330628804,
+      "mag": 1.3935210408921934,
+      "skillPatch": {
+        "basic": {
+          "targets": 3,
+          "power": 1.089,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 0.784,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 1,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map5_seal_gramus": {
+      "hp": 1,
+      "str": 2.415548814669286,
+      "mag": 2.4993179889807164,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        }
+      }
+    },
+    "map5_tower_arkon": {
+      "hp": 1.25,
+      "str": 2.4868435847246206,
+      "mag": 1.447532086887297,
+      "skillPatch": {
+        "basic": {
+          "targets": 3,
+          "power": 1,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 0.72,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 1,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map5_core_vertig": {
+      "hp": 1.25,
+      "str": 2.7294989113149843,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "major": {
+          "power": 1.5,
+          "weight": 34,
+          "cooldown": 3
+        }
+      }
+    },
+    "map5_core_lumegis": {
+      "hp": 1.25,
+      "mag": 1.3542969932367153,
+      "skillPatch": {
+        "basic": {
+          "targets": 3,
+          "power": 1.167,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 1,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map5_null_orthez": {
+      "hp": 1.25,
+      "str": 3.091535306666666,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.5,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        }
+      }
+    },
+    "map5_null_azravel": {
+      "hp": 1,
+      "mag": 1.5148731666666666,
+      "skillPatch": {
+        "basic": {
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        "signature": {
+          "power": 1.056,
+          "weight": 34,
+          "cooldown": 3
+        },
+        "sweep": {
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        "finisher": {
+          "power": 1,
+          "weight": 30,
+          "cooldown": 2
+        }
+      }
+    },
+    "map1_valley_frog": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map1_valley_wisp": {
+      "hp": 1.1,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map1_valley_burrower": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map1_valley_needlewing": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map1_valley_mossstag": {
+      "hp": 1.1,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map1_valley_weaver": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map1_valley_hornbeetle": {
+      "hp": 1.1,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map1_valley_greymane": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map1_valley_hawk": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map1_valley_rockscorpion": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map1_valley_ridgecat": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map1_valley_ironboar": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "m03_001": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "exp_moonlit_lake_2": {
+      "hp": 1.1,
+      "str": 1,
+      "mag": 1
+    },
+    "m03_002": {
+      "hp": 1.1,
+      "str": 1,
+      "mag": 1
+    },
+    "map2_reservoir_varnaga": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map2_reservoir_aquaguard": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map2_reservoir_mirage_wraith": {
+      "hp": 1.1,
+      "str": 1,
+      "mag": 1
+    },
+    "canyon_wolf": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "harpy": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "owl_sage": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "kamaitachi": {
+      "hp": 1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "eq3_reservoir_jelly": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map3_coral_momu": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map3_shore_kail": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map3_glint_lira": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map3_tide_nera": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map3_rime_syl": {
+      "hp": 1.1,
+      "str": 1,
+      "mag": 1
+    },
+    "map3_moon_aurea": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map3_moon_zephyr": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map3_moon_selun": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map3_moon_nimbis": {
+      "hp": 1.1,
+      "str": 1,
+      "mag": 1
+    },
+    "map3_moon_wisp": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map3_palace_vespa": {
+      "hp": 1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map3_trench_meruk": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map3_trench_moray": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map3_trench_nevra": {
+      "hp": 1.25,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "eq3_tide_ghost": {
+      "hp": 1.1,
+      "str": 1,
+      "mag": 1
+    },
+    "eq3_moon_guard": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map4_ash_drake": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map4_ash_hound": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map4_ash_mont": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map4_ash_ignis": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map4_flame_flit": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map4_flame_kardra": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map4_flame_ignel": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map4_cloud_nival": {
+      "hp": 1.25,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map4_cloud_lumiel": {
+      "hp": 1.1,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map4_cloud_safir": {
+      "hp": 1.25,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map4_cloud_zeon": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map4_ridge_volten": {
+      "hp": 1.1,
+      "str": 1,
+      "mag": 1
+    },
+    "map4_ridge_ravok": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map4_ridge_olarn": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map4_ridge_throm": {
+      "hp": 1.1,
+      "str": 1,
+      "mag": 1
+    },
+    "map4_spring_lumi": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map3_trench_reference_mola": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map4_sky_aurion": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map4_sky_draen": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map4_sky_solfer": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map4_den_rhodra": {
+      "hp": 1.25,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map4_den_ohrun": {
+      "hp": 1.25,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map4_den_rugath": {
+      "hp": 1.25,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "eq3_ash_beetle": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "eq3_flame_demon": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "eq3_frost_bird": {
+      "hp": 1.25,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "eq3_star_fairy": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "eq3_frost_dragon": {
+      "hp": 1.25,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map5_foundry_castor": {
+      "hp": 1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map5_seal_velgra": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map5_seal_shivra": {
+      "hp": 1.1,
+      "str": 1,
+      "mag": 1
+    },
+    "map5_seal_malvora": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map5_lab_frith": {
+      "hp": 1.1,
+      "str": 1,
+      "mag": 1
+    },
+    "map5_lab_noedra": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map5_lab_zemorg": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "map5_null_rheza": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map5_null_eyris": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map4_future_berio": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "map5_null_lyssa": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "map5_null_zenrak": {
+      "hp": 1.18,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "eq3_seal_ghost": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "eq3_lab_vine": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "eq3_lab_moth": {
+      "hp": 1.1,
+      "str": 1.08,
+      "mag": 1.08
+    },
+    "eq3_sealed_dragon": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "eq3_sealed_golem": {
+      "hp": 1.1,
+      "str": 1.15,
+      "mag": 1.15
+    },
+    "eq3_sealed_spirit": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "eq3_sealed_moth": {
+      "hp": 1.18,
+      "str": 1.05,
+      "mag": 1.05
+    },
+    "eq3_sealed_tree": {
+      "hp": 1.1,
+      "str": 1.15,
+      "mag": 1.15
+    }
+  },
+  "rewards": {
+    "eq3_mantis": {
+      "exp": 15,
+      "ap": 5,
+      "references": [
+        "cave_rat",
+        "poison_cap",
+        "prank_pixie",
+        "map1_aper",
+        "map1_kobold"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_stingbee": {
+      "exp": 14,
+      "ap": 5,
+      "references": [
+        "nut_squirrel",
+        "map1_lepus",
+        "snow_hare",
+        "map1_phalena",
+        "mushroom_soldier"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_bloom": {
+      "exp": 14,
+      "ap": 5,
+      "references": [
+        "nut_squirrel",
+        "map1_lepus",
+        "snow_hare",
+        "map1_phalena",
+        "mushroom_soldier"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_lantern_fairy": {
+      "exp": 15,
+      "ap": 5,
+      "references": [
+        "cave_rat",
+        "poison_cap",
+        "prank_pixie",
+        "map1_aper",
+        "map1_kobold"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_road_wisp": {
+      "exp": 15,
+      "ap": 5,
+      "references": [
+        "cave_rat",
+        "poison_cap",
+        "prank_pixie",
+        "map1_aper",
+        "map1_kobold"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_ember_imp": {
+      "exp": 15,
+      "ap": 5,
+      "references": [
+        "m01_001",
+        "glowmoss_sprite",
+        "wolf_pup",
+        "map1_malgin",
+        "cave_rat"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_lamp_bug": {
+      "exp": 14,
+      "ap": 5,
+      "references": [
+        "nut_squirrel",
+        "map1_lepus",
+        "snow_hare",
+        "map1_phalena",
+        "mushroom_soldier"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_shadow_scout": {
+      "exp": 15,
+      "ap": 5,
+      "references": [
+        "m01_001",
+        "glowmoss_sprite",
+        "wolf_pup",
+        "map1_malgin",
+        "cave_rat"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_sun_bloom": {
+      "exp": 15,
+      "ap": 5,
+      "references": [
+        "cave_rat",
+        "poison_cap",
+        "prank_pixie",
+        "map1_aper",
+        "map1_kobold"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_spark_golem": {
+      "exp": 35,
+      "ap": 10,
+      "references": [
+        "bog_zombie",
+        "fire_lizard",
+        "fort_bandit",
+        "mud_slime",
+        "wisp_dragonfly"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_stone_young": {
+      "exp": 32,
+      "ap": 10,
+      "references": [
+        "stone_statue",
+        "wandering_armor",
+        "dark_crow",
+        "ice_ghost",
+        "m02_001"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_crystal_fae": {
+      "exp": 33,
+      "ap": 10,
+      "references": [
+        "paper_golem",
+        "stone_statue",
+        "wandering_armor",
+        "dark_crow",
+        "ice_ghost"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_reservoir_jelly": {
+      "exp": 60,
+      "ap": 10,
+      "references": [
+        "map2_reservoir_varnaga",
+        "exp_moonlit_lake_2",
+        "m03_002",
+        "map2_reservoir_aquaguard",
+        "m03_001"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_drowned_marshal": {
+      "exp": 53,
+      "ap": 12,
+      "references": [
+        "map3_drowned_neval",
+        "map3_moon_selun",
+        "map3_palace_glacien",
+        "map3_drowned_velis",
+        "m03_006"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_tide_ghost": {
+      "exp": 44,
+      "ap": 10,
+      "references": [
+        "map3_coral_cerula",
+        "owl_sage",
+        "rock_troll",
+        "map3_shore_kail",
+        "map3_glint_lira"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_moon_guard": {
+      "exp": 56,
+      "ap": 12,
+      "references": [
+        "m03_006",
+        "map3_drowned_krall",
+        "map3_drowned_serag",
+        "map3_moon_nimbis",
+        "map3_drowned_neval"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_ash_beetle": {
+      "exp": 86,
+      "ap": 20,
+      "references": [
+        "iron_worm",
+        "map4_ash_hound",
+        "map4_ash_mont",
+        "cursed_idol",
+        "map4_ash_ignis"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_flame_demon": {
+      "exp": 92,
+      "ap": 22,
+      "references": [
+        "map4_ash_ignis",
+        "map4_obsid_quarn",
+        "map4_cloud_safir",
+        "map4_ridge_volten",
+        "map3_trench_moray"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_frost_bird": {
+      "exp": 92,
+      "ap": 22,
+      "references": [
+        "map4_ash_ignis",
+        "map4_obsid_quarn",
+        "map4_cloud_safir",
+        "map4_ridge_volten",
+        "map3_trench_moray"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_coolant_slime": {
+      "exp": 92,
+      "ap": 22,
+      "references": [
+        "map4_ash_ignis",
+        "map4_obsid_quarn",
+        "map4_cloud_safir",
+        "map4_ridge_volten",
+        "map3_trench_moray"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_star_fairy": {
+      "exp": 101,
+      "ap": 25,
+      "references": [
+        "map4_flame_ignel",
+        "map4_cloud_zeon",
+        "map4_ridge_olarn",
+        "map1_castle_knight",
+        "map4_melt_volk"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_frost_dragon": {
+      "exp": 138,
+      "ap": 33,
+      "references": [
+        "map4_den_ohrun",
+        "map4_den_rugath",
+        "map5_lab_zemorg",
+        "map5_core_vohld",
+        "map5_core_zenith"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_fan_giant": {
+      "exp": 101,
+      "ap": 25,
+      "references": [
+        "map5_trans_mill",
+        "map5_auto_trixel",
+        "map1_castle_knight",
+        "map4_flame_ignel",
+        "map4_cloud_zeon"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_auto_ranger": {
+      "exp": 111,
+      "ap": 27,
+      "references": [
+        "map5_trans_voltis",
+        "map5_seal_shivra",
+        "map5_alloy_bruk",
+        "map4_ridge_throm",
+        "map5_foundry_castor"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_seal_ghost": {
+      "exp": 112,
+      "ap": 27,
+      "references": [
+        "map5_foundry_castor",
+        "map5_trans_voltis",
+        "map5_auto_veklon",
+        "map5_seal_shivra",
+        "map5_alloy_bruk"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_tower_falcon": {
+      "exp": 124,
+      "ap": 30,
+      "references": [
+        "map4_den_rhodra",
+        "map5_alloy_jargo",
+        "map5_tower_volkrax",
+        "map5_lab_noedra",
+        "map5_core_naxel"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_lab_vine": {
+      "exp": 121,
+      "ap": 30,
+      "references": [
+        "map5_alloy_jargo",
+        "map5_lab_noedra",
+        "map5_tower_taldor",
+        "map4_sky_solfer",
+        "map4_den_rhodra"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_lab_moth": {
+      "exp": 124,
+      "ap": 30,
+      "references": [
+        "map4_den_rhodra",
+        "map5_alloy_jargo",
+        "map5_tower_volkrax",
+        "map5_lab_noedra",
+        "map5_core_naxel"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_core_spirit": {
+      "exp": 132,
+      "ap": 32,
+      "references": [
+        "map5_lab_zemorg",
+        "map5_core_vohld",
+        "map4_den_ohrun",
+        "map5_tower_volkrax",
+        "map5_core_naxel"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_sealed_dragon": {
+      "exp": 162,
+      "ap": 40,
+      "references": [
+        "map4_future_berio",
+        "map5_null_lyssa",
+        "map5_null_eyris",
+        "map5_null_zenrak",
+        "map5_null_rheza"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_sealed_golem": {
+      "exp": 162,
+      "ap": 40,
+      "references": [
+        "map5_null_eyris",
+        "map4_future_berio",
+        "map5_null_rheza",
+        "map5_null_lyssa",
+        "map5_null_zenrak"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_sealed_spirit": {
+      "exp": 162,
+      "ap": 40,
+      "references": [
+        "map4_future_berio",
+        "map5_null_lyssa",
+        "map5_null_eyris",
+        "map5_null_zenrak",
+        "map5_null_rheza"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_sealed_moth": {
+      "exp": 162,
+      "ap": 40,
+      "references": [
+        "map5_null_lyssa",
+        "map4_future_berio",
+        "map5_null_zenrak",
+        "map5_null_eyris",
+        "map5_null_rheza"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    },
+    "eq3_sealed_tree": {
+      "exp": 162,
+      "ap": 40,
+      "references": [
+        "map5_null_lyssa",
+        "map4_future_berio",
+        "map5_null_zenrak",
+        "map5_null_eyris",
+        "map5_null_rheza"
+      ],
+      "rule": "近い既存通常敵5体の固定EXP/AP中央値。既存報酬変更なし。"
+    }
+  },
+  "formations": {},
+  "notes": {
+    "map1_castle_mordred": {
+      "class": "boss",
+      "selected": "grid4:mixed:1:0.98",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.35,
+      "trainingPrepared": 1,
+      "p95Hit": 1.021
+    },
+    "map1_castle_lord": {
+      "class": "boss",
+      "selected": "grid3:wide:1.2:0.8",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.1,
+      "trainingPrepared": 0.9,
+      "p95Hit": 0.662
+    },
+    "map2_catacombs_verm": {
+      "class": "boss",
+      "selected": "grid4:mixed:1:1.12",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.3,
+      "trainingPrepared": 1,
+      "p95Hit": 0.992
+    },
+    "map2_catacombs_nox": {
+      "class": "boss",
+      "selected": "grid3:mixed:1.2:0.8",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.15,
+      "trainingPrepared": 1,
+      "p95Hit": 0.644
+    },
+    "map2_pass_grondel": {
+      "class": "boss",
+      "selected": "grid4:mixed:1:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.15,
+      "trainingPrepared": 0.95,
+      "p95Hit": 1.029
+    },
+    "map2_trail_valstorm": {
+      "class": "boss",
+      "selected": "grid4:mixed:1:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.1,
+      "trainingPrepared": 1,
+      "p95Hit": 0.836
+    },
+    "map2_gate_bulk": {
+      "class": "boss",
+      "selected": "grid4:wave:1.25:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.4,
+      "trainingPrepared": 1,
+      "p95Hit": 0.893
+    },
+    "map2_gate_sylvan": {
+      "class": "boss",
+      "selected": "grid4:mixed:1:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.05,
+      "trainingPrepared": 0.85,
+      "p95Hit": 1.228
+    },
+    "map3_coral_shelka": {
+      "class": "boss",
+      "selected": "grid4:mixed:1.25:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.15,
+      "trainingPrepared": 1,
+      "p95Hit": 1.09
+    },
+    "map3_city_zalk": {
+      "class": "boss",
+      "selected": "grid4:wave:1.25:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.1,
+      "trainingPrepared": 1,
+      "p95Hit": 0.901
+    },
+    "map3_city_neris": {
+      "class": "boss",
+      "selected": "grid4:mixed:1.25:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.1,
+      "trainingPrepared": 0.95,
+      "p95Hit": 0.844
+    },
+    "map3_altar_selene": {
+      "class": "boss",
+      "selected": "grid4:mixed:1.25:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.1,
+      "trainingPrepared": 1,
+      "p95Hit": 0.845
+    },
+    "map3_palace_triton": {
+      "class": "boss",
+      "selected": "grid4:wave:1.25:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.35,
+      "trainingPrepared": 1,
+      "p95Hit": 0.986
+    },
+    "map3_palace_neptos": {
+      "class": "boss",
+      "selected": "grid4:mixed:1.25:1.1",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.15,
+      "trainingPrepared": 1,
+      "p95Hit": 1.189
+    },
+    "map4_ridge_zaig": {
+      "class": "boss",
+      "selected": "grid4:wide:1:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.15,
+      "trainingPrepared": 0.85,
+      "p95Hit": 1.275
+    },
+    "map4_spring_aster": {
+      "class": "boss",
+      "selected": "grid4:wide:1:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.15,
+      "trainingPrepared": 1,
+      "p95Hit": 0.768
+    },
+    "map4_canopy_orion": {
+      "class": "boss",
+      "selected": "grid4:wave:1.25:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.65,
+      "trainingPrepared": 1,
+      "p95Hit": 0.921
+    },
+    "map4_canopy_caeloth": {
+      "class": "boss",
+      "selected": "grid4:wide:1.25:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.05,
+      "trainingPrepared": 1,
+      "p95Hit": 0.749
+    },
+    "map4_den_baruk": {
+      "class": "boss",
+      "selected": "grid4:wide:1.25:1.1",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.45,
+      "trainingPrepared": 1,
+      "p95Hit": 1.068
+    },
+    "map4_den_ryuzan": {
+      "class": "boss",
+      "selected": "grid4:wide:1:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.05,
+      "trainingPrepared": 0.85,
+      "p95Hit": 1.193
+    },
+    "map5_foundry_bastion": {
+      "class": "boss",
+      "selected": "grid4:mixed:1:0.98",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.15,
+      "trainingPrepared": 1,
+      "p95Hit": 1.058
+    },
+    "map5_seal_gramus": {
+      "class": "boss",
+      "selected": "grid4:wide:1:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.35,
+      "trainingPrepared": 0.85,
+      "p95Hit": 1.235
+    },
+    "map5_tower_arkon": {
+      "class": "boss",
+      "selected": "grid4:mixed:1.25:0.9",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.25,
+      "trainingPrepared": 1,
+      "p95Hit": 0.991
+    },
+    "map5_core_vertig": {
+      "class": "boss",
+      "selected": "grid4:wave:1.25:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.5,
+      "trainingPrepared": 1,
+      "p95Hit": 0.976
+    },
+    "map5_core_lumegis": {
+      "class": "boss",
+      "selected": "grid4:mixed:1.25:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.1,
+      "trainingPrepared": 1,
+      "p95Hit": 0.92
+    },
+    "map5_null_orthez": {
+      "class": "boss",
+      "selected": "grid4:wide:1.25:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.5,
+      "trainingPrepared": 1,
+      "p95Hit": 1.052
+    },
+    "map5_null_azravel": {
+      "class": "boss",
+      "selected": "grid4:wide:1:1.25",
+      "selectionSeed": 20261707,
+      "trainingUnprepared": 0.2,
+      "trainingPrepared": 0.7,
+      "p95Hit": 1.131
+    },
+    "map1_valley_frog": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.1,
+      "locations": [
+        "14"
+      ],
+      "highPressureSkill": false
+    },
+    "map1_valley_wisp": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.1,
+      "locations": [
+        "14"
+      ],
+      "highPressureSkill": false
+    },
+    "map1_valley_burrower": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.1,
+      "locations": [
+        "14"
+      ],
+      "highPressureSkill": false
+    },
+    "map1_valley_needlewing": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.1,
+      "locations": [
+        "14"
+      ],
+      "highPressureSkill": false
+    },
+    "map1_valley_mossstag": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.1,
+      "locations": [
+        "14"
+      ],
+      "highPressureSkill": false
+    },
+    "map1_valley_weaver": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.1,
+      "locations": [
+        "14"
+      ],
+      "highPressureSkill": true
+    },
+    "map1_valley_hornbeetle": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.1,
+      "locations": [
+        "14"
+      ],
+      "highPressureSkill": false
+    },
+    "map1_valley_greymane": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.1,
+      "locations": [
+        "14"
+      ],
+      "highPressureSkill": false
+    },
+    "map1_valley_hawk": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.1,
+      "locations": [
+        "14"
+      ],
+      "highPressureSkill": true
+    },
+    "map1_valley_rockscorpion": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.1,
+      "locations": [
+        "14"
+      ],
+      "highPressureSkill": false
+    },
+    "map1_valley_ridgecat": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.1,
+      "locations": [
+        "14"
+      ],
+      "highPressureSkill": false
+    },
+    "map1_valley_ironboar": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.1,
+      "locations": [
+        "14"
+      ],
+      "highPressureSkill": true
+    },
+    "m03_001": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.5,
+      "locations": [
+        "18"
+      ],
+      "highPressureSkill": false
+    },
+    "exp_moonlit_lake_2": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.5,
+      "locations": [
+        "18"
+      ],
+      "highPressureSkill": true
+    },
+    "m03_002": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.5,
+      "locations": [
+        "18"
+      ],
+      "highPressureSkill": true
+    },
+    "map2_reservoir_varnaga": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 13.04,
+      "locations": [
+        "18",
+        "26"
+      ],
+      "highPressureSkill": false
+    },
+    "map2_reservoir_aquaguard": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.5,
+      "locations": [
+        "18"
+      ],
+      "highPressureSkill": false
+    },
+    "map2_reservoir_mirage_wraith": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.5,
+      "locations": [
+        "18"
+      ],
+      "highPressureSkill": true
+    },
+    "canyon_wolf": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.75,
+      "locations": [
+        "11",
+        "12"
+      ],
+      "highPressureSkill": false
+    },
+    "harpy": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.94,
+      "locations": [
+        "11",
+        "19",
+        "21"
+      ],
+      "highPressureSkill": false
+    },
+    "owl_sage": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.4,
+      "locations": [
+        "11",
+        "12",
+        "21"
+      ],
+      "highPressureSkill": false
+    },
+    "kamaitachi": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 13.9,
+      "locations": [
+        "12"
+      ],
+      "highPressureSkill": false
+    },
+    "eq3_reservoir_jelly": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.5,
+      "locations": [
+        "18"
+      ],
+      "highPressureSkill": false
+    },
+    "map3_coral_momu": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.87,
+      "locations": [
+        "19",
+        "20"
+      ],
+      "highPressureSkill": false
+    },
+    "map3_shore_kail": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 13.28,
+      "locations": [
+        "19",
+        "20",
+        "22",
+        "23"
+      ],
+      "highPressureSkill": false
+    },
+    "map3_glint_lira": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.4,
+      "locations": [
+        "21"
+      ],
+      "highPressureSkill": false
+    },
+    "map3_tide_nera": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12,
+      "locations": [
+        "22"
+      ],
+      "highPressureSkill": false
+    },
+    "map3_rime_syl": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12,
+      "locations": [
+        "22"
+      ],
+      "highPressureSkill": true
+    },
+    "map3_moon_aurea": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 13.3,
+      "locations": [
+        "25"
+      ],
+      "highPressureSkill": false
+    },
+    "map3_moon_zephyr": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 13.3,
+      "locations": [
+        "25"
+      ],
+      "highPressureSkill": false
+    },
+    "map3_moon_selun": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 13.3,
+      "locations": [
+        "25"
+      ],
+      "highPressureSkill": false
+    },
+    "map3_moon_nimbis": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 13.3,
+      "locations": [
+        "25"
+      ],
+      "highPressureSkill": true
+    },
+    "map3_moon_wisp": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 13.3,
+      "locations": [
+        "25"
+      ],
+      "highPressureSkill": false
+    },
+    "map3_palace_vespa": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 14,
+      "locations": [
+        "26"
+      ],
+      "highPressureSkill": false
+    },
+    "map3_trench_meruk": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 10.5,
+      "locations": [
+        "27"
+      ],
+      "highPressureSkill": true
+    },
+    "map3_trench_moray": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 10.5,
+      "locations": [
+        "27"
+      ],
+      "highPressureSkill": false
+    },
+    "map3_trench_nevra": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 10.5,
+      "locations": [
+        "27"
+      ],
+      "highPressureSkill": false
+    },
+    "eq3_tide_ghost": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.51,
+      "locations": [
+        "22",
+        "24"
+      ],
+      "highPressureSkill": true
+    },
+    "eq3_moon_guard": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 13.3,
+      "locations": [
+        "25"
+      ],
+      "highPressureSkill": false
+    },
+    "map4_ash_drake": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.8,
+      "locations": [
+        "28"
+      ],
+      "highPressureSkill": false
+    },
+    "map4_ash_hound": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.8,
+      "locations": [
+        "28"
+      ],
+      "highPressureSkill": false
+    },
+    "map4_ash_mont": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.8,
+      "locations": [
+        "28"
+      ],
+      "highPressureSkill": false
+    },
+    "map4_ash_ignis": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "28",
+        "30"
+      ],
+      "highPressureSkill": false
+    },
+    "map4_flame_flit": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 10.8,
+      "locations": [
+        "30"
+      ],
+      "highPressureSkill": true
+    },
+    "map4_flame_kardra": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 10.8,
+      "locations": [
+        "30"
+      ],
+      "highPressureSkill": true
+    },
+    "map4_flame_ignel": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 10.8,
+      "locations": [
+        "30"
+      ],
+      "highPressureSkill": true
+    },
+    "map4_cloud_nival": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 9.86,
+      "locations": [
+        "31",
+        "34"
+      ],
+      "highPressureSkill": true
+    },
+    "map4_cloud_lumiel": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 10.25,
+      "locations": [
+        "31",
+        "34"
+      ],
+      "highPressureSkill": false
+    },
+    "map4_cloud_safir": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 9.1,
+      "locations": [
+        "31"
+      ],
+      "highPressureSkill": false
+    },
+    "map4_cloud_zeon": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.33,
+      "locations": [
+        "31",
+        "34"
+      ],
+      "highPressureSkill": false
+    },
+    "map4_ridge_volten": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.5,
+      "locations": [
+        "33"
+      ],
+      "highPressureSkill": true
+    },
+    "map4_ridge_ravok": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.5,
+      "locations": [
+        "33"
+      ],
+      "highPressureSkill": false
+    },
+    "map4_ridge_olarn": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.5,
+      "locations": [
+        "33"
+      ],
+      "highPressureSkill": false
+    },
+    "map4_ridge_throm": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.5,
+      "locations": [
+        "33"
+      ],
+      "highPressureSkill": true
+    },
+    "map4_spring_lumi": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 13.4,
+      "locations": [
+        "34"
+      ],
+      "highPressureSkill": false
+    },
+    "map3_trench_reference_mola": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.82,
+      "locations": [
+        "34",
+        "35"
+      ],
+      "highPressureSkill": false
+    },
+    "map4_sky_aurion": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "35"
+      ],
+      "highPressureSkill": false
+    },
+    "map4_sky_draen": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "35"
+      ],
+      "highPressureSkill": true
+    },
+    "map4_sky_solfer": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "35"
+      ],
+      "highPressureSkill": false
+    },
+    "map4_den_rhodra": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 9.8,
+      "locations": [
+        "36"
+      ],
+      "highPressureSkill": true
+    },
+    "map4_den_ohrun": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 9.8,
+      "locations": [
+        "36"
+      ],
+      "highPressureSkill": true
+    },
+    "map4_den_rugath": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 9.8,
+      "locations": [
+        "36"
+      ],
+      "highPressureSkill": true
+    },
+    "eq3_ash_beetle": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.8,
+      "locations": [
+        "28"
+      ],
+      "highPressureSkill": false
+    },
+    "eq3_flame_demon": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 10.8,
+      "locations": [
+        "30"
+      ],
+      "highPressureSkill": true
+    },
+    "eq3_frost_bird": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 9.1,
+      "locations": [
+        "31"
+      ],
+      "highPressureSkill": true
+    },
+    "eq3_star_fairy": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 13.4,
+      "locations": [
+        "34"
+      ],
+      "highPressureSkill": false
+    },
+    "eq3_frost_dragon": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 9.8,
+      "locations": [
+        "36"
+      ],
+      "highPressureSkill": true
+    },
+    "map5_foundry_castor": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 14,
+      "locations": [
+        "38"
+      ],
+      "highPressureSkill": false
+    },
+    "map5_seal_velgra": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.5,
+      "locations": [
+        "40"
+      ],
+      "highPressureSkill": false
+    },
+    "map5_seal_shivra": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.45,
+      "locations": [
+        "40",
+        "43"
+      ],
+      "highPressureSkill": true
+    },
+    "map5_seal_malvora": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.5,
+      "locations": [
+        "40"
+      ],
+      "highPressureSkill": true
+    },
+    "map5_lab_frith": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.8,
+      "locations": [
+        "43"
+      ],
+      "highPressureSkill": true
+    },
+    "map5_lab_noedra": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.8,
+      "locations": [
+        "43"
+      ],
+      "highPressureSkill": false
+    },
+    "map5_lab_zemorg": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.8,
+      "locations": [
+        "43"
+      ],
+      "highPressureSkill": false
+    },
+    "map5_null_rheza": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "45"
+      ],
+      "highPressureSkill": false
+    },
+    "map5_null_eyris": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "45"
+      ],
+      "highPressureSkill": true
+    },
+    "map4_future_berio": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "45"
+      ],
+      "highPressureSkill": true
+    },
+    "map5_null_lyssa": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "45"
+      ],
+      "highPressureSkill": false
+    },
+    "map5_null_zenrak": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "45"
+      ],
+      "highPressureSkill": false
+    },
+    "eq3_seal_ghost": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.5,
+      "locations": [
+        "40"
+      ],
+      "highPressureSkill": true
+    },
+    "eq3_lab_vine": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.8,
+      "locations": [
+        "43"
+      ],
+      "highPressureSkill": false
+    },
+    "eq3_lab_moth": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 12.8,
+      "locations": [
+        "43"
+      ],
+      "highPressureSkill": false
+    },
+    "eq3_sealed_dragon": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "45"
+      ],
+      "highPressureSkill": true
+    },
+    "eq3_sealed_golem": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "45"
+      ],
+      "highPressureSkill": false
+    },
+    "eq3_sealed_spirit": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "45"
+      ],
+      "highPressureSkill": true
+    },
+    "eq3_sealed_moth": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "45"
+      ],
+      "highPressureSkill": true
+    },
+    "eq3_sealed_tree": {
+      "class": "ordinary",
+      "reason": "全出現先の未強化通常戦の問題数が短い; 共有ID単位の固定値のみ調整",
+      "weightedInitialQuestions": 11.8,
+      "locations": [
+        "45"
+      ],
+      "highPressureSkill": false
+    }
+  }
+}
