@@ -4,6 +4,7 @@ import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAf
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=storage-pages-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=renown-only-1';
+import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v=essence-exchange-1';
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=return-rank-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { makeGear } from '../character.js?v=individual-weapon-rules-1';
@@ -75,21 +76,69 @@ function alchemyView(data, g, act, selection) {
 
 function materialConversionView(data, g, act) {
   const groups = conversionPreview(data, g);
-  const owned = [...(data.essenceDefs?.values() ?? [])].filter(m => g.storage.materials[m.id] > 0);
+  const essences = [...(data.essenceDefs?.values() ?? [])];
+  const owned = essences.filter(m => g.storage.materials[m.id] > 0);
   return el('section', {},
     heading('通常素材をエッセンスに変換'),
     el('p', { class: 'small' }, '同じ種類・段階に変わる通常素材を合算し、5個で1個に変換します。無料。端数は素材のまま残ります。'),
-    el('p', { class: 'small muted' }, '季節限定の敵の通常素材も変換できます。レア・季節限定レア・ボス素材は変換しません。エッセンスは調合・制作・付与の方向付けに使います。上位段階への変換はできません。'),
+    el('p', { class: 'small muted' }, '季節限定の敵の通常素材も変換できます。レア・季節限定レア・ボス素材は変換しません。'),
     btn('一括変換', () => act(game => convertMaterials(data, game, {})), !groups.some(row => row.output)),
-    ...groups.map(row => el('section', { class: 'panel small' },
-      el('h3', {}, row.name),
-      el('p', {}, '変換可能：' + row.total + '素材 → ' + row.output + '個 ／ 端数' + row.remainder + '素材'),
-      el('p', { class: 'muted' }, 'エッセンス所持：' + row.owned + '個'),
-      el('p', { class: 'muted' }, row.sources.map(m => m.name + '：' + m.available + '個使用可能').join('・')))),
     !groups.length ? el('p', { class: 'muted' }, '変換できる通常素材をまだ持っていません。冒険で素材を持ち帰ってください。') : null,
+    essences.length && data.essences.exchangeCost ? essenceExchangeView(data, g, act, essences, owned) : null,
     heading('エッセンスの所持数'),
     ...owned.map(m => el('p', { class: 'small' }, m.name + ' ×' + g.storage.materials[m.id])),
     !owned.length ? el('p', { class: 'muted' }, 'まだエッセンスを持っていません。') : null);
+}
+
+function essenceExchangeView(data, g, act, essences, owned) {
+  const cost = data.essences.exchangeCost;
+  const sources = owned.filter(m => essenceExchangeLimit(data, g, m.id) > 0);
+  const fields = el('div');
+  const section = el('section', { class: 'panel' }, heading('エッセンス交換'),
+    el('p', { class: 'small' }, `同じ種類のエッセンス${cost}個を、同じ段階の別のエッセンス1個に交換できます。無料。`),
+    fields);
+  if (!sources.length) {
+    render(fields, el('p', { class: 'small muted' }, `同じ種類のエッセンスが${cost}個以上必要です。`));
+    return section;
+  }
+
+  const sourceChoices = sources.map(m => [m.id, `${m.name}（所持 ${g.storage.materials[m.id]}個）`]);
+  function draw(sourceId, focusSource = false) {
+    const source = data.essenceDefs.get(sourceId);
+    const max = essenceExchangeLimit(data, g, sourceId);
+    const targets = essences.filter(m => m.id !== sourceId && m.essenceStage === source.essenceStage);
+    const targetChoices = [['', '選んでください'], ...targets.map(m =>
+      [m.id, `${m.name}（所持 ${g.storage.materials[m.id] ?? 0}個）`])];
+    const preview = el('p', { class: 'small', 'aria-live': 'polite' });
+    let targetId = '', count = 1;
+    const exchange = btn('交換する', () => {
+      if (confirm(`${preview.textContent}。この内容で交換しますか？`)) {
+        act(game => exchangeEssences(data, game, { sourceId, targetId, count }));
+      }
+    }, true);
+
+    function updatePreview() {
+      const target = data.essenceDefs.get(targetId);
+      const validCount = Number.isSafeInteger(count) && count >= 1 && count <= max;
+      exchange.disabled = !target || !validCount;
+      render(preview, !target ? '交換先を選んでください。'
+        : !validCount ? `獲得数は1〜${max}個で入力してください。`
+          : `消費 ${source.name} ×${count * cost} ／ 獲得 ${target.name} ×${count}`);
+    }
+
+    const sourceField = select('交換元', sourceChoices, id => draw(id, true), sourceId);
+    render(fields, sourceField,
+      select('交換先', targetChoices, id => { targetId = id; updatePreview(); }, targetId),
+      el('label', { class: 'small' }, `獲得数（最大 ${max}個）`,
+        el('input', { class: 'select', type: 'number', min: 1, max, step: 1, value: 1,
+          oninput: e => { count = Number(e.target.value); updatePreview(); } })),
+      preview, exchange);
+    updatePreview();
+    if (focusSource) sourceField.querySelector('select')?.focus({ preventScroll: true });
+  }
+
+  draw(sources[0].id);
+  return section;
 }
 
 export function itemShopWithWorkbench(data, game, selection, act) {
