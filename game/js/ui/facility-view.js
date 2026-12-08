@@ -38,22 +38,39 @@ function focusSelectedRecipe(deck) {
   deck.querySelector('.workshop-grid [aria-pressed="true"]')?.focus({ preventScroll: true });
 }
 
-function workshopCatalog(entries, selectedId, choose, details, empty) {
+function workshopCatalog(entries, selectedId, choose, details, empty, pagination) {
   if (!entries.length) return el('p', { class: 'shop-detail muted' }, empty);
+  const grid = el('div', { class: 'shop-grid workshop-grid', role: 'group', 'aria-label': '選択する一覧' },
+    entries.map(entry => entry === null ? el('button', {
+      type: 'button', class: 'shop-slot', disabled: true, 'aria-label': '未解放のレシピ',
+    }, el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, '？')) : el('button', {
+      type: 'button', class: 'shop-slot', 'data-workshop-item': entry.id,
+      'data-rarity': entry.rarity, title: entry.rarityName,
+      'aria-pressed': String(entry.id === selectedId),
+      'aria-label': [entry.name, entry.rarityName, entry.caption].filter(Boolean).join('、'),
+      onclick: () => choose(entry.id),
+    }, el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, entry.icon()),
+    el('span', { class: 'shop-slot-name' }, entry.name),
+    el('span', { class: 'shop-slot-count' }, entry.caption))));
   return el('div', { class: 'shop-layout workshop-layout' },
-    el('div', { class: 'shop-grid workshop-grid', role: 'group', 'aria-label': '選択する一覧' },
-      entries.map(entry => entry === null ? el('button', {
-        type: 'button', class: 'shop-slot', disabled: true, 'aria-label': '未解放のレシピ',
-      }, el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, '？')) : el('button', {
-        type: 'button', class: 'shop-slot', 'data-workshop-item': entry.id,
-        'data-rarity': entry.rarity, title: entry.rarityName,
-        'aria-pressed': String(entry.id === selectedId),
-        'aria-label': [entry.name, entry.rarityName, entry.caption].filter(Boolean).join('、'),
-        onclick: () => choose(entry.id),
-      }, el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, entry.icon()),
-      el('span', { class: 'shop-slot-name' }, entry.name),
-      el('span', { class: 'shop-slot-count' }, entry.caption)))),
+    pagination ? el('div', {}, grid, pagination) : grid,
     el('section', { class: 'shop-detail workshop-detail', 'aria-label': '選択した内容の詳細' }, details));
+}
+
+function recipePagination(page, goto) {
+  if (!page || page.pages <= 1) return null;
+  const atStart = page.page === 0;
+  const atEnd = page.page === page.pages - 1;
+  const button = (id, icon, label, target, disabled) => el('button', {
+    type: 'button', 'data-catalog-page': id, 'aria-label': label, title: label, disabled,
+    onclick: () => goto(target, id),
+  }, icon);
+  return el('nav', { class: 'workshop-recipe-pagination', 'aria-label': '工房のレシピページ' },
+    button('first', '⇤', '最初のページへ', 0, atStart),
+    button('prev', '←', '前のページへ', page.page - 1, atStart),
+    el('span', { 'aria-live': 'polite' }, `${page.page + 1} / ${page.pages}`),
+    button('next', '→', '次のページへ', page.page + 1, atEnd),
+    button('last', '⇥', '最後のページへ', page.pages - 1, atEnd));
 }
 
 function alchemyView(data, g, act, selection) {
@@ -196,8 +213,8 @@ export function workshopView(data, g, act, rng, selection) {
       .map(({ id, name }) => [armorCategory(slot, id), `${SLOT_LABEL[slot]}・${name}`])),
       of: def => armorCategory(def.slot, def.armorWeight) },
   };
-  const iconCatalog = (entries, selectedId, choose, details, empty) => workshopCatalog(
-    entries, selectedId, id => { choose(id); redraw(); focusSelectedRecipe(deck); }, details, empty);
+  const iconCatalog = (entries, selectedId, choose, details, empty, pagination) => workshopCatalog(
+    entries, selectedId, id => { choose(id); redraw(); focusSelectedRecipe(deck); }, details, empty, pagination);
 
   function resetCraftPage() {
     selection.recipe = null;
@@ -314,7 +331,6 @@ export function workshopView(data, g, act, rng, selection) {
               onchange: () => { selection.craftableOnly = only; resetCraftPage(); redraw(); },
             }), label))),
       el('p', { class: 'muted small' }, `条件に合う制作候補：${filtered.length}件`),
-      page && catalogPagination(page, '工房のレシピページ', (n, focus) => { selection.craftPage = n; redraw(focus); }),
       iconCatalog(listed.map(entry => {
         if (!entry) return null;
         const { def } = entry;
@@ -353,10 +369,11 @@ export function workshopView(data, g, act, rng, selection) {
         essenceChoices.length ? select('使うエッセンス', [['','おまかせ（所持数の多い順）'], ...essenceChoices.map(id=>[id,data.materials.get(id).name])],
           id => { selection.craftEssence = id; redraw(); },essenceId ?? '') : null,
         btn('制作する', () => act(game => craft(data, game, selectedDef, rng(), options)), !canMake),
-      ] : [], 'この条件で作れる装備はありません。絞り込みを確認してください。'));
+      ] : [], 'この条件で作れる装備はありません。絞り込みを確認してください。',
+      recipePagination(page, (n, focus) => { selection.craftPage = n; redraw(focus); })));
     if (focusPage) (deck.querySelector(`[data-catalog-page="${focusPage}"]:not([disabled])`)
-      ?? deck.querySelector('.workshop-grid [aria-pressed="true"]')
-      ?? deck.querySelector('.storage-pagination button:not([disabled])'))?.focus({ preventScroll: true });
+      ?? deck.querySelector('.workshop-recipe-pagination :is([data-catalog-page="prev"], [data-catalog-page="next"]):not([disabled])'))
+      ?.focus({ preventScroll: true });
   }
 
   function bulkDismantlePanel() {
