@@ -154,7 +154,7 @@ test('エッセンスの段階差は重みだけに反映し、粉は毎回必�
  assert.equal(essenceWeight(data,{star:1},data.materials.get('essence_fire_4')),4);
  const gear=makeGear(g,def.id);g.storage.gear.push(gear);g.storage.materials[e.id]=2;
  const old=structuredClone(g);assert.throws(()=>enchant(data,g,gear,e.id));assert.deepEqual(g,old);
- g.storage.materials.enchant_powder=10;enchant(data,g,gear,e.id,()=>.5);
+ g.storage.materials.enchant_powder=3;enchant(data,g,gear,e.id,()=>.5);
  assert.equal(g.storage.materials[e.id],1);assert.equal(g.storage.materials.enchant_powder??0,0);
  // Two equally weighted effects: boosting STR by four gives 80%, by 1.5 gives 60%.
  const tiny={...data,affixes:[{slot:'weapon',stat:'STR',min:10,max:20,weight:1},{slot:'weapon',stat:'MAG',min:10,max:20,weight:1}],enchantOverrides:[]};

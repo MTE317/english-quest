@@ -514,7 +514,7 @@ test('井守の戦鎚の固定特効は新規製作個体に付き、全再付�
   assert.equal(gearRarity(gear), 'origin');
   assert.equal(gear.affixes['TYPE_BONUS:amorphous'], undefined);
   assert.equal(gearDef(data, gear).intrinsicEffects['TYPE_BONUS:amorphous'], 12);
-  assert.equal(game.storage.materials.enchant_powder, 30);
+  assert.equal(game.storage.materials.enchant_powder, 37);
 });
 
 test('工房Lvを上げて数値だけ再抽選すると、再抽選した1枠の引きだけで評価が変わる', () => {
@@ -537,7 +537,7 @@ test('工房Lvを上げて数値だけ再抽選すると、再抽選した1枠�
   assert.equal(gear.affixValueContext[target].workshopMultiplier, data.affixV2.workshop.at(-1));
   assert.ok(gear.affixes[target] > before.affixes[target]);
   for (const id of Object.keys(before.affixes)) if (id !== target) assert.equal(gear.affixes[id], before.affixes[id]);
-  assert.equal(game.storage.materials.enchant_powder, 15);
+  assert.equal(game.storage.materials.enchant_powder, 19);
 });
 
 test('評価ランクは所持品と一括処分の絞り込みに反映し、基礎値と精算単価を変えない', () => {

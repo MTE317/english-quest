@@ -104,7 +104,7 @@ test('全再付与ボタンは一生成器でエピックの個数範囲を満�
   button(view({tab:'gear',gear:gear.uid}), 'すべて再抽選する').click();
   assert.equal(calls(),1);const [min,max]=rarityRange(data,'epic'),count=Object.keys(gear.affixes).length;
   assert.ok(count>=min&&count<=max);finite(gear);assert.equal(gear.rarity,'epic');
-  assert.equal(game.gold,gold-enchantCost(data,data.equipment.get(gear.id)));assert.equal(game.storage.materials.enchant_powder,30);
+  assert.equal(game.gold,gold-enchantCost(data,data.equipment.get(gear.id)));assert.equal(game.storage.materials.enchant_powder,37);
   assert.deepEqual(reload(game).storage.gear[0],gear);
 }));
 
@@ -113,7 +113,7 @@ test('数値再抽選ボタンは選択した数値だけを有限値へ変更�
   button(view({tab:'gear',gear:gear.uid}), /の数値を引き直す$/).click();
   assert.equal(calls(),1);finite(gear);assert.notEqual(gear.affixes.STR,old.affixes.STR);
   assert.deepEqual(Object.keys(gear.affixes),Object.keys(old.affixes));assert.equal(gear.affixes.MAG,old.affixes.MAG);assert.deepEqual(gear.affixOrigins,old.affixOrigins);
-  assert.equal(game.gold,gold-enchantCost(data,data.equipment.get(gear.id),'value'));assert.equal(game.storage.materials.enchant_powder,35);
+  assert.equal(game.gold,gold-enchantCost(data,data.equipment.get(gear.id),'value'));assert.equal(game.storage.materials.enchant_powder,39);
   assert.deepEqual(reload(game).storage.gear[0],gear);
 }));
 
@@ -321,9 +321,10 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     assert.match(gearTab.textContent, /引きの平均/);
     assert.match(gearTab.textContent, /エンチャント\s*3個/);
     assert.match(gearTab.textContent, /現在の3枠の効果をすべて引き直し/);
+    assert.match(gearTab.textContent, /エンチャント粉 40\/3個/);
     game.gold = 100_000;
     button(view({ tab: 'gear', gear: gear.uid }), 'すべて再抽選する').click();
-    assert.equal(game.storage.materials.enchant_powder, 30);
+    assert.equal(game.storage.materials.enchant_powder, 37);
     assert.equal(Object.keys(gear.affixes).length, 3);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
   }, modern);
