@@ -63,7 +63,7 @@ assert.equal(data.jobs.filter(job=>job.skillsReady).length,50);
       assert.equal(skillMaxLevel(skill),source.maxLevel);assert.deepEqual(skill.effect.prerequisites,source.prerequisites);
       for(let level=1;level<=source.maxLevel;level++){
         const used=effectiveSkill(data,{learned:[skill.id],skillLevels:{[skill.id]:level}},skill);
-        const description = used.isFinal ? skillUIMessage(used) : describeSkillForUI(data,used);
+        const description = skillUIMessage(used);
         assert.equal(description,source.simpleDescriptions[level-1]);
         assert.equal(describeSkillEffect(data,used),source.effects[level-1]);
         assert.doesNotMatch(describeSkillForUI(data,used),/\d+(?:\.\d+)?倍|STR|MAG|DEF|RES/);stages++;

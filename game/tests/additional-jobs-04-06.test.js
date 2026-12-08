@@ -9,7 +9,7 @@ import {createBattle,makeEnemy,setPending,resolvePending,nextTurn,actionOptions,
 import {masterDamageBonus,masterCutBonus,prayerStage,startMasterOpportunity,finishMasterOpportunity,prepareDuelAttack,duelVictory} from '../js/job-combat.js';
 import {allyEffectEntries,JOB_EFFECT_SECTIONS} from '../js/ui/battle-view.js';
 import {JOB_EFFECT_ICON} from '../js/ui/effect-icons.js';
-import {describeSkillForUI,describeSkillEffect} from '../js/skill-effects.js';
+import {describeSkillEffect} from '../js/skill-effects.js';
 import { skillUIMessage } from '../js/skill-ui-text.js';
 import {GameSession} from '../js/save.js';
 
@@ -65,7 +65,7 @@ assert.equal(data.jobs.filter(j=>j.skillsReady).length,50);
       for(const [i,effect] of effects.entries()){
         const member={learned:[s.id],skillLevels:{[s.id]:i+1}};
         const used=effectiveSkill(data,member,s);
-        const description = used.isFinal ? skillUIMessage(used) : describeSkillForUI(data,used);
+        const description = skillUIMessage(used);
         assert.equal(description,source.simpleDescriptions[i]);
         assert.equal(describeSkillEffect(data,used),source.effects[i]);
         assert.doesNotMatch(effect.short_description,/\d+(?:\.\d+)?倍|STR|MAG|DEF|RES/);
