@@ -189,6 +189,15 @@ test('公開データの工房でMAP1とMAP2〜5の解禁・制作・評価・�
     game.cleared = { map1_grassland: 1, map1_well: 1, map1_woods: 1 };
     game.worldJourney.visited = ['02'];
     game.catalog = { monsters: ['map1_well_keeper'] };
+    const candidates = nodes(view({ craftCategory: 'weapon', craftStar: '2' }))
+      .filter(node => node.attrs['data-workshop-item']);
+    for (const id of ['cr_granpierce', 'cr2_scythe_spring', 'sword_t4']) {
+      const card = candidates.find(node => node.attrs['data-workshop-item'] === id);
+      assert.ok(card, id);
+      assert.equal(card.attrs['data-rarity'], undefined);
+      assert.equal(card.attrs.title, undefined);
+      assert.doesNotMatch(card.attrs['aria-label'], /ユニーク|コモン/);
+    }
     const selection = { craftCategory: 'weapon', craftSubcategories: { weapon: 'sword' }, craftStar: '2', recipe: 'sword_t4' };
     let root = view(selection);
     assert.match(root.textContent, /人魔のエッセンス ×2（所持：0／不足：2）/);
