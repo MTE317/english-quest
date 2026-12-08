@@ -1,5 +1,6 @@
 import { aptitudeGrade, aptitudeMul, canEquip, computeStats, enhanceMul, equipFromStorage, equipmentAttackPreview,
   gearDef, gearEffects, individualArmorBaseStats, slotAcceptsGear, spellPower, STAT_LABEL, weaponPower } from './character.js?v=individual-weapon-rules-1';
+import { equippedShieldType } from './skill-equipment.js?v=shield-skills-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { effectiveSkill, skillWeaponBlock } from './growth.js?v=first-job-fee-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=individual-weapon-rules-1';
@@ -110,14 +111,18 @@ export function equipmentProjection(data, member, slot, gear) {
     const percent = ['crit','evasion','statusResist'].includes(id), scale=percent?100:1;
     return {id,label,from:round(before[id]*scale),to:round(after[id]*scale),unit:percent?'%':''};
   }).filter(row=>row.from!==row.to);
+  const beforeShield = equippedShieldType(data, beforeMember);
+  const afterShield = equippedShieldType(data, afterMember);
   const skills = [...new Set([...(member.loadout?.actions??[]),...(member.loadout?.passives??[]),member.loadout?.ultimate].filter(Boolean))]
     .flatMap(id=>{
       const base=data.skills.get(id); if(!base) return [];
       const beforeSkill=effectiveSkill(data,beforeMember,base), afterSkill=effectiveSkill(data,afterMember,base);
       const from=skillWeaponBlock(data,beforeMember,beforeSkill);
       const to=skillWeaponBlock(data,afterMember,afterSkill);
-      const effectChanged=JSON.stringify(beforeSkill.effect)!==JSON.stringify(afterSkill.effect);
-      return from===to && !effectChanged ? [] : [{name:base.name,from,to,effectChanged,beforeSkill,afterSkill}];
+      const bonuses = Object.values(base.effect?.shield_bonus ?? {});
+      const shieldBonusChange = bonuses.reduce((total, values) =>
+        total + (values[afterShield] ?? 0) - (values[beforeShield] ?? 0), 0);
+      return from===to && !shieldBonusChange ? [] : [{name:base.name,from,to,shieldBonusChange}];
     });
   return { rows, skills, afterMember, offhandRemoved:!!member.equip.offhand&&!afterMember.equip.offhand };
 }

@@ -196,5 +196,6 @@ test('基本技能調整は習得済みの段階に反映し、旧戦闘世代�
   assert.deepEqual(current.effect.levels.map(({ ap }) => ap), old.effect.levels.map(({ ap }) => ap));
   assert.equal(current.mp, 4);
   assert.equal(old.mp, 6);
-  assert.match(describeSkillForUI(data, current), /2\.15倍/);
+  assert.equal(current.effect.m, 2.15);
+  assert.equal(describeSkillForUI(data, current), '敵1体に強力な無属性の気功攻撃。');
 });

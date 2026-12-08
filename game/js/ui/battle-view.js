@@ -19,7 +19,7 @@ import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { ultimateGauge } from './skill-presentation.js?v=skill-growth-2';
 import { skillIcon } from './skill-icons.js?v=playtest-bag-equip-1';
-import { describeSkillEffect, describeSkillForUI } from '../skill-effects.js?v=tactical-jobs-1';
+import { describeSkillForUI } from '../skill-effects.js?v=compact-skill-copy-1';
 import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=playtest-bag-equip-1';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
 
@@ -684,26 +684,26 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         el('p',{class:'battle-notice'},'自分の加護を消費すると、今回の直接ダメージが増えます。'),
         el('div',{class:'battle-action-list'},
           listChoice('加護を残す',`MP ${battleMp(skill)}`,null,()=>chooseBoost({...selected,consumeBlessing:false})),
-          listChoice('加護を消費する',`MP ${battleMp(skill)}`,`直接ダメージ +${Math.round(skill.effect.rules.optional_blessing*100)}%`,()=>chooseBoost({...selected,consumeBlessing:true}))),
+          listChoice('加護を消費する',`MP ${battleMp(skill)}`,'威力が上がる',()=>chooseBoost({...selected,consumeBlessing:true}))),
       ],{back});
       if (entry.optionalCourage && selected.spendCourage == null) return showPanel(`${skill.name}の勇気`,[
         el('div',{class:'battle-action-list'},
           listChoice('勇気を残す',`MP ${battleMp(skill)}`,null,()=>chooseBoost({...selected,spendCourage:false})),
-          listChoice('勇気を1消費',`MP ${battleMp(skill)}`,'防護量 +20%',()=>chooseBoost({...selected,spendCourage:true}))),
+          listChoice('勇気を1消費',`MP ${battleMp(skill)}`,'防護が強くなる',()=>chooseBoost({...selected,spendCourage:true}))),
       ],{back});
       if (entry.optionalHaki && selected.spendHaki == null) return showPanel(`${skill.name}の覇気`,[
         el('div',{class:'battle-action-list'},
           listChoice('覇気を残す',`MP ${battleMp(skill)}`,null,()=>chooseBoost({...selected,spendHaki:false})),
-          listChoice('覇気を1消費',`MP ${battleMp(skill)}`,'防護量 +20%',()=>chooseBoost({...selected,spendHaki:true}))),
+          listChoice('覇気を1消費',`MP ${battleMp(skill)}`,'防護が強くなる',()=>chooseBoost({...selected,spendHaki:true}))),
       ],{back});
       if (!entry.boost) return chooseTarget(selected, sub, reasons);
       const baseMp = battleMp(skill);
       const extraMp = entry.boost.mp;
       showPanel(`${skill.name}のMP投入`, [
-        el('p', { class: 'battle-notice' }, skill.effect?.ui_description ? describeSkillForUI(data, skill) : describeSkillEffect(data, skill)),
+        el('p', { class: 'battle-notice' }, describeSkillForUI(data, skill)),
         el('div', { class: 'battle-action-list' },
           listChoice('通常の威力', `MP ${baseMp}`, null, () => chooseTarget(selected, sub, reasons)),
-          listChoice('追加MPを投入', `MP ${baseMp + extraMp}`, `直接ダメージ +${Math.round(entry.boost.bonus * 100)}%`,
+          listChoice('追加MPを投入', `MP ${baseMp + extraMp}`, '威力が上がる',
             () => chooseTarget({ ...selected, boost: true }, sub, reasons), g.party[b.turn.i].mp < baseMp + extraMp ? 'MPが足りない' : '')),
       ], { back });
     };
@@ -714,7 +714,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     };
     if (!elements.length) return chooseResource(action);
     showPanel(`${skill.name}の${skill.effect.rules?.gamble?'勝負':skill.effect.rules?.puppet_quick_stance?'構え':'属性'}`, [
-      el('p', { class: 'battle-notice' }, skill.effect?.ui_description ? describeSkillForUI(data, skill) : describeSkillEffect(data, skill)),
+      el('p', { class: 'battle-notice' }, describeSkillForUI(data, skill)),
       el('div', { class: 'battle-action-list' }, elements.map(element => listChoice(
          ({pursuit:'追撃型',mischief:'悪戯型',attack:'攻撃型',guard:'防御型',safe:'堅実',risk:'大勝負',meat:'肉料理',vegetable:'野菜料理',soup:'スープ'}[element] ?? data.elements.get(element)?.name ?? element), `MP ${battleMp(skill)}`, null,
         () => chooseResource({ ...action, element })))),

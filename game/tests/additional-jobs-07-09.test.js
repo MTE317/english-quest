@@ -10,6 +10,7 @@ import {masterDamageBonus,masterCutBonus,cloneCount,cloneDefense,snapshotCloneDe
 import {allyEffectEntries,JOB_EFFECT_SECTIONS} from '../js/ui/battle-view.js';
 import {JOB_EFFECT_ICON} from '../js/ui/effect-icons.js';
 import {describeSkillForUI,describeSkillEffect} from '../js/skill-effects.js';
+import { skillUIMessage } from '../js/skill-ui-text.js';
 import {GameSession} from '../js/save.js';
 
 const data=realGameData(),ids=['ascetic','executioner','ninja'];
@@ -59,7 +60,7 @@ assert.equal(data.jobs.filter(j=>j.skillsReady).length,50);assert.equal([...data
       assert.equal(skillMaxLevel(skill),source.maxLevel);assert.equal(skill.cost,source.cost);assert.deepEqual(skill.effect.prerequisites,source.prerequisites);
       assert.deepEqual(effects.map(e=>e.source_description),source.effects);assert.deepEqual(effects.map(e=>e.short_description),source.simpleDescriptions);
       for(let i=0;i<effects.length;i++){const used=effectiveSkill(data,{learned:[skill.id],skillLevels:{[skill.id]:i+1}},skill);
-        assert.equal(describeSkillEffect(data,used),source.effects[i]);assert.equal(describeSkillForUI(data,used),source.simpleDescriptions[i]);
+        assert.equal(describeSkillEffect(data,used),source.effects[i]);assert.equal(skillUIMessage(used),source.simpleDescriptions[i]);
         assert.doesNotMatch(describeSkillForUI(data,used),/\d+(?:\.\d+)?倍|STR|MAG|DEF|RES/);count++;}
     }
   }
