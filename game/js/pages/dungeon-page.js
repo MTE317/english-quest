@@ -243,7 +243,7 @@ function map1ExitChoices(routes, run) {
       const pack = summary(run);
       const bountyLure = Boolean(lure?.checked && exit.target?.bounties && canUseWorldBountyLure(exit.target, run));
       const arrival = travelWorldExit(data, session, exit.direction, run.worldVisit, { bountyLure });
-      if (!session.run) showReturned(pack, arrival?.message);
+      if (!session.run) showReturned(pack, arrival);
       else {
         if (arrival?.stoneId) journeySelection.stoneId = arrival.stoneId;
         showRun();
@@ -303,7 +303,7 @@ function journeyExitActions(run, result) {
           try {
             const pack = summary(run);
             const arrival = chooseWorldExit(data, session, exit.direction, visit);
-            if (arrival && !session.run) showReturned(pack, arrival.message);
+            if (arrival && !session.run) showReturned(pack, arrival);
             else if (arrival) showRun();
             else await playDungeonEntrance(data.dungeons.get(session.run.dungeonId).name, () => showRun());
           } catch (error) { alert(error.message); session.run ? showRun() : showDeparture(); }
@@ -425,9 +425,9 @@ function showRun(result = null, { recovered = false } = {}) {
   const run = session.run;
   if (!run) return showDeparture();
   if (run.worldArrival) {
-    const pack = summary(run), message = run.worldArrival.message;
+    const pack = summary(run), arrival = run.worldArrival;
     returnToTown(data, session);
-    return showReturned(pack, message);
+    return showReturned(pack, arrival);
   }
   if (run.battle) return battleView().start();
   if (run.state === 'bounty_choice') {
@@ -511,27 +511,26 @@ function showRun(result = null, { recovered = false } = {}) {
 }
 
 function summary(run) {
-  return { gold: run.earned.gold, gear: run.backpack.gear.map(gear => ({ ...gear })),
+  return { gold: run.earned.gold,
     materials: Object.entries(run.backpack.materials).map(([id, count]) => ({ id, count })) };
 }
 
-function showReturned(pack, message = '町に帰還した。') {
+function showReturned(pack, arrival) {
   setSceneMusic('town');
   normalizeGame(data, session.game);
   session.save();
+  const arrivalNotice = arrival?.stoneId ? arrival.message?.replace(/町に(?:到着|帰還)した。$/, '') : '';
   render(view,
-    el('h2', {}, '町に帰った'),
-    el('p', { role: 'status', class: 'panel' }, message),
-    el('div', { class: 'panel small' },
-      el('div', {}, `稼いだお金：${pack.gold}`),
-      el('h3', {}, '持ち帰った装備'),
-      createLootIcons(data, { gear: pack.gear }, gearName, session.game),
-      el('h3', {}, '持ち帰った素材'),
-      createLootIcons(data, { materials: pack.materials }, gearName),
-      el('div', { class: 'muted' }, '拾った物は町の所持品に入った。')),
     el('div', { class: 'row' },
       el('a', { class: 'btn primary', href: 'index.html' }, '町へ'),
-      el('button', { type: 'button', onclick: () => { showDeparture(); window.scrollTo(0, 0); } }, '冒険先一覧へ')));
+      el('button', { type: 'button', onclick: () => { showDeparture(); window.scrollTo(0, 0); } }, '冒険先一覧へ')),
+    arrivalNotice ? el('p', { role: 'status', class: 'panel' }, arrivalNotice) : null,
+    el('div', { class: 'panel small' },
+      el('div', {}, `稼いだお金：${pack.gold}`),
+      el('h3', {}, '持ち帰った素材'),
+      createLootIcons(data, { materials: pack.materials }, gearName),
+      el('div', { class: 'muted' }, '拾った物は町の所持品に入った。')));
+  window.scrollTo(0, 0);
   showRankUpNotice(view, data, session);
 }
 
