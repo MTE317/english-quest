@@ -151,7 +151,7 @@ export function installArmorEquipment(data, packed, { fullWorld = false } = {}) 
       !['generic', 'craft', 'unique'].includes(classification) ||
       (['head', 'body', 'arm'].includes(slot) ? !data.armorWeights.has(armorWeight) : Boolean(armorWeight)) ||
       (old && (old.slot !== slot || old.star !== star || (old.armorWeight || null) !== (armorWeight || null))) ||
-      (fixedResistanceOnly && (slot !== 'accessory' || classification !== 'craft' ||
+      (fixedResistanceOnly && (slot !== 'accessory' || !['craft', 'unique'].includes(classification) ||
         Object.entries(intrinsicEffects ?? {}).length !== 1 ||
         !Object.entries(intrinsicEffects).every(([key, value]) => isResistanceAffix(key) && value > 0) ||
         Object.keys(uniquePool ?? {}).some(isResistanceAffix))) ||

@@ -181,6 +181,98 @@ for (const [effect, name, star, kind, value, profile, replaces] of resistance.it
     status: 'public', materials: star === 1 ? first + ':3|' + second + ':2' : first + ':4|' + second + ':3' });
 }
 assert.equal(expectedResistances.size, 0);
+const armorAffinities = json('data/named_armor_affinities.json');
+const affinityDrops = new Map();
+const elements = new Set(csv('data/elements.csv').map(row => row.id));
+for (const [previousId, affinity] of Object.entries(armorAffinities)) {
+  const previous = byId.get(previousId);
+  const id = 'affinity_' + previousId;
+  assert(previous?.status === 'public' && armor.includes(previous.slot)
+    && ['craft', 'unique'].includes(previous.classification) && !byId.has(id), previousId);
+  const entries = Object.entries(affinity);
+  assert(entries.every(([key, value]) => elements.has(key) && integer(value, -35, 35) && value !== 0), id);
+  const positives = entries.filter(([, value]) => value > 0).length;
+  assert(positives >= 1 && positives <= 2 && entries.length === positives + 1, id);
+  assert(previous.slot !== 'body' || positives === 2, id);
+
+  const resistanceEffects = Object.fromEntries(entries.map(([key, value]) => ['ELEM_RES:' + key, value]));
+  const independentEffects = Object.entries(previous.intrinsicEffects).filter(([key]) => !key.startsWith('ELEM_RES:'));
+  const intrinsicEffects = effects({ ...Object.fromEntries(independentEffects), ...resistanceEffects }, true, id);
+  assert(Object.keys(previous.uniquePool).every(key => !Object.hasOwn(intrinsicEffects, key)), id);
+
+  const row = { ...previous, id, intrinsicEffects };
+  if (previous.classification === 'craft') {
+    const recipe = recipeById.get(previousId);
+    assert(recipe?.status === 'public', id);
+    row.recipeId = id;
+    recipes.push({ ...recipe, id, itemId: id });
+    recipe.status = 'legacy_only';
+  } else {
+    affinityDrops.set(previousId, id);
+  }
+  byId.set(id, row);
+  equipment.push(row);
+}
+const overlaidSources = new Set(drops.map(([id]) => id));
+for (const [source, chance, candidates] of packed.drops) {
+  if (!overlaidSources.has(source) && candidates.some(([id]) => affinityDrops.has(id))) {
+    drops.push([source, chance, candidates]);
+  }
+}
+const placedAffinities = new Set();
+for (const row of drops) {
+  row[2] = row[2].map(([id, weight]) => {
+    const updated = affinityDrops.get(id);
+    if (updated) placedAffinities.add(id);
+    return [updated ?? id, weight];
+  });
+}
+assert.deepEqual(placedAffinities, new Set(affinityDrops.keys()));
+
+const late = json('data/late_resistance_accessories.json');
+const dropBySource = new Map(drops.map(row => [row[0], row]));
+const originalDrops = new Map(packed.drops.map(row => [row[0], row]));
+for (const [star, kind, name, effect, value, profile, source] of late.items) {
+  const id = 'resist_s' + star + '_' + effect.toLowerCase().replace(':', '_');
+  const base = byId.get(kind + '_t' + (star * 2));
+  const classification = source ? 'unique' : 'craft';
+  assert(base?.slot === 'accessory' && base.status === 'public'
+    && integer(star, 3, 7) && !byId.has(id) && effect.includes(':')
+    && isResistanceAffix(effect) && number(value, 1, 35), id);
+  const pool = Object.fromEntries(late.profiles[profile].map(key => [key, late.values[key]?.[star - 3]]));
+  assert(Object.keys(pool).length === 4 && !Object.keys(pool).some(isResistanceAffix), id);
+  const row = { ...base, id, name, classification, recipeId: source ? null : id, fixedResistanceOnly: true,
+    intrinsicEffects: effects({ [effect]: value }, true, id), uniquePool: effects(pool, false, id),
+    description: '固定耐性を持つ対策用の装飾品。' };
+  byId.set(id, row);
+  equipment.push(row);
+  if (source) {
+    const previous = dropBySource.get(source) ?? originalDrops.get(source);
+    assert(previous && number(previous[1] + late.strongChance, 0, 1), id);
+    const totalWeight = previous[2].reduce((sum, [, weight]) => sum + weight, 0) || 1;
+    const oldBasis = Math.round(previous[1] * 10000);
+    const newBasis = Math.round(late.strongChance * 10000);
+    assert.equal(previous[1], oldBasis / 10000, id);
+    assert.equal(late.strongChance, newBasis / 10000, id);
+    const rawWeights = [...previous[2].map(([key, weight]) => [key, weight * oldBasis]),
+      [id, newBasis * totalWeight]];
+    const divisor = rawWeights.reduce((sum, [, weight]) => gcd(sum, weight), 0);
+    const reward = [source, (oldBasis + newBasis) / 10000,
+      rawWeights.map(([key, weight]) => [key, weight / divisor])];
+    if (dropBySource.has(source)) drops[drops.indexOf(previous)] = reward;
+    else drops.push(reward);
+    dropBySource.set(source, reward);
+  } else {
+    const [first, second] = late.materials[star][kind];
+    const [firstCount, secondCount] = late.materialCounts[star];
+    const gold = late.gold[star];
+    assert(validId(first) && validId(second) && first !== second && integer(firstCount, 1, 1000)
+      && integer(secondCount, 1, 1000) && integer(gold, 1, Number.MAX_SAFE_INTEGER), id);
+    recipes.push({ id, itemId: id, workshop_rank: star, gold, status: 'public',
+      materials: first + ':' + firstCount + '|' + second + ':' + secondCount });
+  }
+}
+
 const format = rows => '[\n' + rows.map(r => '    ' + JSON.stringify(r)).join(',\n') + '\n  ]';
 const output = '{\n  "schema": 1,\n  "source": "#301",\n  "equipment": ' + format(equipment) +
   ',\n  "recipes": ' + format(recipes) + ',\n  "drops": ' + format(drops) +

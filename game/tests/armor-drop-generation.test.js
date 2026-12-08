@@ -69,18 +69,22 @@ test('開始時の遠征世代で新規通常ドロップの定義を固定し�
   assert.deepEqual([old.gold, old.materials], [modern.gold, modern.materials]);
 });
 
-test('強敵行は1抽選、既存固有の絶対率を保存し、追加の防具だけ新世代を刻む', () => {
+test('強敵の固有抽選は既存の絶対率を維持し、対応する新防具を生成する', () => {
   const drops = data.armorEquipment.drops;
-  assert.equal(drops.size, 5);
+  assert.equal(drops.size, 11);
   for (const [monsterId, table] of drops) {
     const existing = data.individualEquipment.drops.get(monsterId);
     const sum = table.candidates.reduce((a, row) => a + row[1], 0);
     let cumulative = 0;
     for (const [id, weight] of table.candidates) {
-      const original = existing?.candidates.find(row => row[0] === id);
+      const priorId = id.replace(/^affinity_/, '');
+      const original = existing?.candidates.find(row => row[0] === priorId);
       const added = !original;
-      if (added) assert.ok(Math.abs(table.total * weight / sum - (table.candidates.length === 1 ? .12 : .195)) < 1e-10, id);
-      else {
+      if (added) {
+        const standardResistanceAccessory = definitions.get(id)?.fixedResistanceOnly;
+        const chance = standardResistanceAccessory || !existing?.total ? .12 : .195;
+        assert.ok(Math.abs(table.total * weight / sum - chance) < 1e-10, id);
+      } else {
         const originalSum = existing.candidates.reduce((a, row) => a + row[1], 0);
         assert.ok(Math.abs(table.total * weight / sum - existing.total * original[1] / originalSum) < 1e-10, id);
       }
@@ -91,8 +95,9 @@ test('強敵行は1抽選、既存固有の絶対率を保存し、追加の防�
         assert.equal(loot.length, 1, monsterId);
         assert.equal(loot[0].id, id);
         assert.equal(loot[0].effectSchema, 2);
-        assert.equal(loot[0].armorRulesGeneration, added ? armorGeneration : undefined);
-        if (added) {
+        const namedArmor = definitions.get(id)?.armorStatus === 'public';
+        assert.equal(loot[0].armorRulesGeneration, namedArmor ? armorGeneration : undefined);
+        if (namedArmor) {
           const def = gearDef(data, loot[0]);
           assert.ok(known(def));
           assert.equal(def.armorStatus, 'public');
@@ -108,7 +113,7 @@ test('強敵行は1抽選、既存固有の絶対率を保存し、追加の防�
   }
 });
 
-test('既存の防具固有は同じ確率・IDのまま、開始世代に対応した別個体として落ちる', () => {
+test('同じ確率で開始世代に対応した固有装備を落とす', () => {
   const knownArmor = [...data.individualEquipment.drops].flatMap(([monsterId, table]) =>
     table.candidates.filter(([id]) => definitions.get(id)?.armorStatus === 'public').map(([id]) => [monsterId, id, table.total]));
   assert.equal(knownArmor.length, 7);
@@ -118,15 +123,16 @@ test('既存の防具固有は同じ確率・IDのまま、開始世代に対応
     const old = rollStrongEnemyGear(data, game, e, sequence(chance - .001), affixGeneration, 0);
     const modern = rollStrongEnemyGear(data, game, e, sequence(chance - .001), affixGeneration, armorGeneration);
     assert.deepEqual(old.map(gear => gear.id), [id]);
-    assert.deepEqual(modern.map(gear => gear.id), [id]);
+    const updated = definitions.get('affinity_' + id) ?? definitions.get(id);
+    assert.deepEqual(modern.map(gear => gear.id), [updated.id]);
     assert.notEqual(modern[0].uid, old[0].uid);
     assert.equal(old[0].armorRulesGeneration, undefined);
     assert.equal(modern[0].armorRulesGeneration, armorGeneration);
-    assert.equal(gearDef(data, modern[0]), definitions.get(id));
+    assert.equal(gearDef(data, modern[0]), updated);
     assert.notEqual(gearDef(data, old[0]), definitions.get(id));
-    for (const generation of [0, armorGeneration]) {
-      assert.deepEqual(rollStrongEnemyGear(data, game, e, sequence(chance), affixGeneration, generation), []);
-    }
+    const modernTotal = data.armorEquipment.drops.get(monsterId)?.total ?? chance;
+    assert.deepEqual(rollStrongEnemyGear(data, game, e, sequence(chance), affixGeneration, 0), []);
+    assert.deepEqual(rollStrongEnemyGear(data, game, e, sequence(modernTotal), affixGeneration, armorGeneration), []);
   }
 });
 
@@ -142,6 +148,6 @@ test('中ボスはボスフラグなしでも強敵表を使い、旧遠征の�
       ruleSnapshot: {armorRulesGeneration:generation},
     });
     assert.deepEqual(result.gear.filter(gear => gear.rarity === 'unique').map(gear => [gear.id, gear.armorRulesGeneration]),
-      generation ? [['u_bulk_bark', armorGeneration]] : []);
+      generation ? [['affinity_u_bulk_bark', armorGeneration]] : []);
   }
 });

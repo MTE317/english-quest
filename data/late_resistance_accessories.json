@@ -1,0 +1,61 @@
+{
+  "columns": ["star", "kind", "name", "effect", "value", "profile", "strongSource"],
+  "items": [
+    [3,"ring","刃返しの指輪","ELEM_RES:slash",14,"strike"],
+    [3,"bracelet","貫き除けの腕輪","ELEM_RES:pierce",14,"dodge"],
+    [3,"necklace","衝撃返しの首飾り","ELEM_RES:blunt",14,"vitality"],
+    [3,"necklace","血止め針の首飾り","STATUS_RES:bleed",24,"vitality"],
+    [3,"ring","明灯の指輪","STATUS_RES:blind",22,"aim","map2_gate_bulk"],
+    [3,"bracelet","脈守りの腕輪","STATUS_RES:paralysis",22,"initiative"],
+    [4,"ring","風鎮めの指輪","ELEM_RES:wind",16,"swiftStrike"],
+    [4,"necklace","霜解けの首飾り","ELEM_RES:ice",16,"guard"],
+    [4,"charm","炎返しの護符","ELEM_RES:fire",16,"ward"],
+    [4,"bracelet","暖脈の腕輪","STATUS_RES:freeze",24,"initiative"],
+    [4,"charm","響きの護符","STATUS_RES:silence",22,"focus"],
+    [4,"necklace","毒抜きの首飾り","STATUS_RES:poison",24,"vitality"],
+    [5,"necklace","岩守の首飾り","ELEM_RES:earth",18,"guard"],
+    [5,"bracelet","潮払いの腕輪","ELEM_RES:water",18,"dodge"],
+    [5,"charm","夜明けの護符","ELEM_RES:dark",18,"ward"],
+    [5,"necklace","気付け石の首飾り","STATUS_RES:stun",28,"vitality","map5_foundry_bastion"],
+    [5,"charm","解印の護符","STATUS_RES:seal",27,"focus"],
+    [6,"bracelet","雷よけの銀環","ELEM_RES:thunder",20,"initiative"],
+    [6,"charm","静域の護符","ELEM_RES:none",20,"ward"],
+    [6,"necklace","目覚めの首飾り","STATUS_RES:sleep",30,"heal"],
+    [6,"charm","呪逐の護符","STATUS_RES:curse",32,"ward","map5_bounty_asmod"],
+    [6,"ring","理性の指輪","STATUS_RES:confusion",30,"aim"],
+    [7,"ring","光還しの指輪","ELEM_RES:light",22,"spell"],
+    [7,"ring","命数の指輪","STATUS_RES:doom",35,"luck"]
+  ],
+  "profiles": {
+    "strike": ["STR","CRT","CRIT_DMG","HIT"],
+    "aim": ["HIT","CRT","DEX","LUK"],
+    "swiftStrike": ["STR","CRT","FIRST_SPD","SPD"],
+    "dodge": ["DEX","SPD","EVA","HP"],
+    "initiative": ["DEX","SPD","FIRST_SPD","FIRST_HIT"],
+    "vitality": ["HP","HEAL_RECEIVED","RES","DEF"],
+    "guard": ["HP","RES","DEF","PHYS_CUT"],
+    "ward": ["MP","RES","HP","MAGIC_CUT"],
+    "focus": ["MP","MP_SAVE","RES","MAG"],
+    "heal": ["HP","HEAL_POWER","RES","MP_SAVE"],
+    "spell": ["MAG","CRT","MP_SAVE","RES"],
+    "luck": ["LUK","EVA","HP","FIRST_SPD"]
+  },
+  "values": {
+    "STR": [5.3,6.4,7.5,8.6,9.7], "DEX": [5.3,6.4,7.5,8.6,9.7], "MAG": [5.3,6.4,7.5,8.6,9.7],
+    "DEF": [5.3,6.4,7.5,8.6,9.7], "RES": [5.3,6.4,7.5,8.6,9.7], "SPD": [4,5,6,7,8], "LUK": [4,5,6,7,8],
+    "HP": [20,26,32,38,45], "MP": [8,10,12,14,16], "HEAL_POWER": [8,9,10,11,12], "HEAL_RECEIVED": [7,8,9,10,11],
+    "CRT": [3.5,4,4,4.5,5], "CRIT_DMG": [6,7,8,9,10], "HIT": [4,5,6,7,8], "EVA": [2.5,3,3,3.5,4],
+    "FIRST_SPD": [10,10,11,11,12], "FIRST_HIT": [10,11,12,13,14], "MP_SAVE": [5,6,6,7,8],
+    "PHYS_CUT": [3,4,4,5,5], "MAGIC_CUT": [3,4,4,5,5]
+  },
+  "gold": {"3":1000,"4":2400,"5":4300,"6":6700,"7":10300},
+  "materialCounts": {"3":[5,3],"4":[6,4],"5":[7,4],"6":[8,5],"7":[9,6]},
+  "materials": {
+    "3": {"ring":["stone_statue_mat","marsh_frog_mat"],"necklace":["marsh_frog_mat","mud_slime_mat"],"bracelet":["mud_slime_mat","poison_spider_mat"],"charm":["poison_spider_mat","stone_statue_mat"]},
+    "4": {"ring":["wind_spirit_mat","map3_shore_kail_mat"],"necklace":["map3_shore_kail_mat","harpy_mat"],"bracelet":["harpy_mat","owl_sage_mat"],"charm":["owl_sage_mat","wind_spirit_mat"]},
+    "5": {"ring":["iron_worm_mat","map2_reservoir_varnaga_mat"],"necklace":["map2_reservoir_varnaga_mat","cursed_idol_mat"],"bracelet":["cursed_idol_mat","map2_reservoir_aquaguard_mat"],"charm":["map2_reservoir_aquaguard_mat","iron_worm_mat"]},
+    "6": {"ring":["map4_ash_ignis_mat","map4_cloud_lumiel_mat"],"necklace":["map4_cloud_lumiel_mat","map4_cloud_nival_mat"],"bracelet":["map4_cloud_nival_mat","map4_cloud_zeon_mat"],"charm":["map4_cloud_zeon_mat","map4_ash_ignis_mat"]},
+    "7": {"ring":["map5_core_naxel_mat","map5_core_vohld_mat"],"necklace":["map5_core_vohld_mat","map5_core_zenith_mat"],"bracelet":["map5_core_zenith_mat","map5_tower_taldor_mat"],"charm":["map5_tower_taldor_mat","map5_core_naxel_mat"]}
+  },
+  "strongChance": 0.12
+}

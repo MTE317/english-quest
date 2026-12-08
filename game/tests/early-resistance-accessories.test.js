@@ -13,7 +13,7 @@ import { installWorldEnemyRedesign } from '../js/world-enemy-redesign.js';
 import { MemoryStorage, readJson } from './helpers.js';
 
 const data = installWorldEnemyRedesign(loadData({ worldLayout: 'map5' }), readJson('world_enemy_redesign.json'));
-const accessories = [...data.armorEquipment.definitions.values()].filter(def => def.fixedResistanceOnly);
+const accessories = [...data.armorEquipment.definitions.values()].filter(def => def.fixedResistanceOnly && def.star <= 2);
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 
 function makeFromRecipe(game, def, rng) {
