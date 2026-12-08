@@ -158,7 +158,7 @@ body:has(.battle-screen) { background: #10171e; }
   image-rendering: pixelated;
   pointer-events: none;
 }
-.battle-screen.answering .battle-enemy-sprite { width: min(100%, 30px); }
+.battle-screen.answering-compact .battle-enemy-sprite { width: min(100%, 30px); }
 .battle-unit-name {
   font-size: .83rem;
   font-weight: 700;
@@ -744,11 +744,11 @@ body:has(.battle-screen) { background: #10171e; }
 .battle-screen .battle-enemies.single-row .battle-enemy-sprite {
   width: min(100%, var(--enemy-art-size));
 }
-.battle-screen.answering .battle-enemies.single-row .battle-enemy-icon {
-  min-height: 49px;
+.battle-screen.answering .battle-enemies.single-row .battle-enemy-icon { min-height: 49px; }
+.battle-screen.answering-compact .battle-enemies.single-row .battle-enemy-icon {
   font-size: min(var(--enemy-question-size), 100cqi);
 }
-.battle-screen.answering .battle-enemies.single-row .battle-enemy-sprite {
+.battle-screen.answering-compact .battle-enemies.single-row .battle-enemy-sprite {
   width: min(100%, var(--enemy-question-size));
 }
 

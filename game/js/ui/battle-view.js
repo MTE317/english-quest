@@ -566,13 +566,40 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     render(latest, b.log.slice(-3).map(line => el('span', { class: 'battle-log-line' }, battleLogText(line))));
   }
 
+  let stopQuestionFit;
+  function watchQuestionFit(answers) {
+    const answersBottom = () => answers.getBoundingClientRect().bottom + window.scrollY;
+    function update() {
+      if (!panel.isConnected) {
+        stop();
+        return;
+      }
+      screen.classList.remove('answering-compact');
+      // ページ上端から選択肢までが、スクロールせず収まるかを確認する。
+      const normalBottom = answersBottom();
+      if (normalBottom <= window.innerHeight) return;
+      screen.classList.add('answering-compact');
+      if (answersBottom() >= normalBottom) screen.classList.remove('answering-compact');
+    }
+    const observer = new ResizeObserver(update);
+    function stop() {
+      observer.disconnect();
+      window.removeEventListener('resize', update);
+      screen.classList.remove('answering-compact');
+    }
+    update();
+    observer.observe(panel);
+    window.addEventListener('resize', update);
+    return stop;
+  }
+
   let panelFocusFrame;
-  function focusPanel(node, question = false) {
+  function focusPanel(node, answers = null) {
     cancelAnimationFrame(panelFocusFrame);
     panelFocusFrame = requestAnimationFrame(() => {
       if (!node.isConnected) return;
       node.focus({ preventScroll: true });
-      if (question && panel.getBoundingClientRect().bottom > window.innerHeight) {
+      if (answers && answers.getBoundingClientRect().bottom > window.innerHeight) {
         panel.scrollIntoView({ block: 'nearest' });
       }
     });
@@ -580,13 +607,16 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
   function showPanel(title, content, { back, backLabel = '← 戻る', detail, question = false, focus = true } = {}) {
     cancelAnimationFrame(panelFocusFrame);
+    stopQuestionFit?.();
     screen.classList.toggle('answering', question);
     const heading = el('h3', { id: 'battle-controls-title', tabindex: '-1' }, title);
     render(panel,
       el('div', { class: 'battle-controls-head' }, heading, detail,
         back ? el('button', { class: 'battle-back', onclick: back }, backLabel) : null),
       content);
-    if (focus) focusPanel(heading, question);
+    const answers = question ? panel.querySelector('.battle-answers') : null;
+    stopQuestionFit = answers ? watchQuestionFit(answers) : null;
+    if (focus) focusPanel(heading, answers);
   }
 
   function command(icon, label, onclick, { detail, disabled = false, showLabel = false } = {}) {
