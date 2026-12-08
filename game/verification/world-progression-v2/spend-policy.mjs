@@ -1,6 +1,6 @@
 import { gearDef } from '../../js/character.js';
 import { actionOptions } from '../../js/battle.js';
-import { brew, canBrew, dismantle, enhance, enhanceQuote, enchant, facilityUpgrade } from '../../js/workshop.js';
+import { brew, canBrew, dismantle, enhance, enhanceQuote, enchant, availableAlchemyRecipes } from '../../js/workshop.js';
 import { enchantCost } from '../../js/enchantment-roll.js';
 import { ENCHANT_POWDER_ID, enchantPowderCost, stonePayment, availableStones, dismantleFragment } from '../../js/workshop-materials.js';
 import { conversionPreview, convertMaterials } from '../../js/essences.js';
@@ -72,20 +72,8 @@ export function spendOnBuild(data,game,rng,{reserve,seenReforges,preferRank7Brew
     }
   }else for(const gear of salvage.slice(0,8))apply('salvage',gear.uid,()=>dismantle(data,game,gear));
 
-  // One additional alchemy-facility investment when allowed. It competes for
-  // the same discretionary budget as the actual consumables and reworking.
-  const nextAlchemy=(game.facilities.alchemy??1)+1;
-  const alchemyRank=data.facilityRanks.find(r=>Number(r.rank)===nextAlchemy);
-  if(nextAlchemy<=7&&alchemyRank){
-    if(canPay(Number(alchemyRank.invest_cost))){
-      try {apply('alchemyFacility',nextAlchemy,()=>facilityUpgrade(data,game,'alchemy'));}
-      catch(e){decline('alchemyFacility',e.message);}
-    }else decline('alchemyFacility','budget');
-  }
-
   const brewOne=(rank7Only=false)=>{
-    const buffs=data.alchemyRecipes.filter(row=>boostIds.test(row.result)&&
-    Number(row.workshop_rank)<=(game.facilities.alchemy??1)&&(game.items[row.result]??0)<2&&(!rank7Only||Number(row.workshop_rank)===7))
+    const buffs=availableAlchemyRecipes(data,game).filter(row=>boostIds.test(row.result)&&(game.items[row.result]??0)<2&&(!rank7Only||Number(row.workshop_rank)===7))
     .sort((a,b)=>Number(b.workshop_rank)-Number(a.workshop_rank)||a.id.localeCompare(b.id));
     const offer=buffs.find(row=>canPay(Number(row.gold))&&canBrew(data,game,row));
     if(offer){apply('brew',offer.result,()=>brew(data,game,offer));return true;}

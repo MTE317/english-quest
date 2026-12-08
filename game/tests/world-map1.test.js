@@ -141,7 +141,8 @@ test('遠征中の昇格は次の戦闘を挟んでも帰還時の通知に残�
 
   const returned = new GameSession({ storage });
   assert.equal(returned.game.pendingRankUp, promoted);
-  returned.transactTown(game => { delete game.pendingRankUp; });
+  assert.equal(returned.game.pendingRankUpFrom, initialRank);
+  returned.transactTown(game => { delete game.pendingRankUp; delete game.pendingRankUpFrom; });
   assert.equal(new GameSession({ storage }).game.pendingRankUp, undefined);
 });
 

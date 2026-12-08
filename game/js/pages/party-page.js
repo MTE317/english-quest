@@ -5,7 +5,7 @@ import { storageView } from '../ui/storage-view.js?v=craft-affix-slots-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=recipe-unlocks-1';
+import { loadGameData } from '../gamedata.js?v=rank-facilities-1';
 import { GameSession } from '../save.js?v=recipe-unlocks-1';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=recipe-unlocks-1';
 import {
@@ -16,7 +16,7 @@ import {
   availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
   commonApCost, commonBlock, learnCommon, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
-} from '../growth.js?v=first-job-fee-1';
+} from '../growth.js?v=rank-facilities-1';
 import { skillMp } from '../battle.js?v=battle-commands-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=comprehensive-audit-1';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=comprehensive-audit-1';

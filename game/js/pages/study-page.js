@@ -1,5 +1,5 @@
 import { spriteIcon } from '../ui/item-icons.js?v=item-pixel-1';
-import { loadGameData } from '../gamedata.js?v=recipe-unlocks-1';
+import { loadGameData } from '../gamedata.js?v=rank-facilities-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=recipe-unlocks-1';
 import { normalizeGame } from '../game-state.js?v=recipe-unlocks-1';

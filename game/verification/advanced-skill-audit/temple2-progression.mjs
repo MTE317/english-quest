@@ -5,9 +5,8 @@ import { MemoryStorage } from '../../tests/helpers.js';
 import { startRun,startNextBattle,chooseWorldBounty,afterBattle,flushPendingLoot,returnToTown,currentRank } from '../../js/dungeon.js';
 import { actionOptions,nextTurn,prepareQuizAction,setPending,resolvePending } from '../../js/battle.js';
 import { buyItem,revive,sellGear,stayInn } from '../../js/town.js';
-import { facilityUpgrade } from '../../js/workshop.js';
+import { availableJobs, jobChangeFee, changeJob,jobSkills,learnBlock,learnSkill,upgradeSkillBlock,upgradeSkill,equipBlock,equipSkill } from '../../js/growth.js';
 import { availableAp } from '../../js/ap.js';
-import { changeJob,jobSkills,learnBlock,learnSkill,upgradeSkillBlock,upgradeSkill,equipBlock,equipSkill } from '../../js/growth.js';
 import { chooseAction,prepareNextBattle,rngFor } from '../../../sim/balance.mjs';
 
 const data=loadAuditData();
@@ -29,8 +28,7 @@ function trial(seed,accuracy,policy){
  const s=new GameSession({storage:new MemoryStorage()});s.startNew(createNewGame(data,defaultPartySpecs(data)));
  const rand=rngFor(seed^0x6aa9b); let questions=0,battles=0,wipes=0;
  for(let lap=1;lap<=40;lap++){
-  try { facilityUpgrade(data,s.game,'temple'); } catch {}
-  if(s.game.facilities.temple===2 && s.game.gold>=3600) {
+  if(availableJobs(data,s.game).some(job=>job.id==='paladin') && s.game.gold>=jobChangeFee(data,s.game.party[0],'paladin')) {
     const ap=s.game.party.map(x=>availableAp(data,x));
     const before=s.game.gold, rank=currentRank(data,s.game).id, lv=s.game.party.map(m=>m.lv);
     const fee=changeJob(data,s.game,0,'paladin');

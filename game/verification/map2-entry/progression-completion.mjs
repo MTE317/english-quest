@@ -3,7 +3,7 @@ import { writeFileSync } from 'node:fs';
 import { loadData, rngFor, chooseAction, prepareNextBattle, sourceFingerprint } from '../../../sim/balance.mjs';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { buyGear, buyItem, revive, stayInn, gearShopStock, reviveCost, sellGear } from '../../js/town.js';
-import { canCraft, craft, facilityUpgrade } from '../../js/workshop.js';
+import { canCraft, craft } from '../../js/workshop.js';
 import { learnSkill, equipSkill, learnBlock, equipBlock, upgradeSkillBlock, upgradeSkill } from '../../js/growth.js';
 import { GameSession } from '../../js/save.js';
 import { startRun, startNextBattle, chooseWorldBounty, afterBattle, flushPendingLoot, surveyWorldExit, chooseWorldExit, returnToTown, useItemOutsideBattle } from '../../js/dungeon.js';
@@ -79,13 +79,6 @@ function prepare(g,rng,records){
    const def=gearDef(d,gear);
    if(g.party.some(m=>canEquip(d,m,def.slot,gear).ok&&!m.equip[def.slot])) continue;
    sellGear(d,g,gear.uid); if(g.gold>=reserve) break;
- }
- // Keep enough gold for two revivals. Attempt each meaningful unlock once per visit.
- for(const facility of ['equipment_shop','workshop']) {
-   const row=d.facilityRanks.find(r=>Number(r.rank)===(g.facilities[facility]??1)+1);
-   if(!row||g.gold-reserve<Number(row.invest_cost)) continue;
-   try{expenses.facility+=spent(g,()=>facilityUpgrade(d,g,facility));}
-   catch(e){records.upgradeBlocks[e.message]=(records.upgradeBlocks[e.message]??0)+1;}
  }
  const inventory=gearShopStock(d,g).sort((a,b)=>b.star-a.star||a.price-b.price);
  const order=['weapon','body','arm','head'];

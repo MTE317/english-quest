@@ -1,11 +1,11 @@
-import { loadGameData } from '../gamedata.js?v=recipe-unlocks-1';
+import { loadGameData } from '../gamedata.js?v=rank-facilities-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, loadSettings } from '../storage.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=recipe-unlocks-1';
 import { normalizeGame } from '../game-state.js?v=recipe-unlocks-1';
-import { allowedDungeons } from '../dungeon.js?v=recipe-unlocks-1';
+import { allowedDungeons } from '../dungeon.js?v=rank-facilities-1';
 import { createBattleView } from '../ui/battle-view.js?v=battle-even-rows-1';
 import { createStatusDebugSession } from '../debug-status.js?v=enemy-count-debug-1';
 import { stopSpeech } from '../speech.js?v=total-test-1';

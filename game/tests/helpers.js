@@ -46,7 +46,6 @@ export function realGameData({ world = false } = {}) {
     balance: readJson('balance.json'),
     essences: readJson('essences.json'),
     alchemyRecipes: readCsv('alchemy_recipes.csv').rows,
-    facilityEffects: readCsv('facility_effects.csv').rows,
     worldRoutes: world ? readJson('world_routes.json') : undefined,
     worldRegion1: [2, 'map1', 'map2'].includes(world) ? readJson('world_region1.json') : undefined,
     worldMap1: ['map1', 'map2'].includes(world) ? readJson('world_map1.json') : undefined,

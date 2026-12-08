@@ -1,4 +1,5 @@
 import { readLegacyRulesJson } from './helpers.js';
+import { facilityLevel } from '../js/facilities.js';
 import * as individual from '../js/individual-equipment.js';
 import * as affix from '../js/affix-rulebook-v2.js';
 import { essenceWeight } from '../js/essences.js';
@@ -21,7 +22,7 @@ const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([k
   [key, name.endsWith('.json') ? readLegacyRulesJson(name) : readCsv(name).rows])));
 const source = readFileSync(new URL('../js/ui/facility-view.js', import.meta.url), 'utf8');
 const catalogSource = source.slice(source.indexOf('function focusSelectedRecipe'), source.indexOf('function alchemyView'));
-const workshopSource = catalogSource + source.slice(source.indexOf('export function workshopView'), source.indexOf('export function managementView'))
+const workshopSource = catalogSource + source.slice(source.indexOf('export function workshopView'), source.indexOf('export function templeExtras'))
   .replace('export function', 'function');
 const nodes = root => [root, ...(root.children ?? []).flatMap(nodes)];
 const text = root => typeof root === 'object' ? (root.children ?? []).map(text).join('') : String(root);
@@ -35,7 +36,7 @@ function view(game, selection = { tab: 'gear' }) {
     describeIntrinsicEffects: () => '', describeEffect: () => '',
     craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll, stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost, numericEffect, rerollBlockReason, enchantCost,
     panel: (...children) => el('details', {}, ...children), option: (label, value) => el('option', { value }, label),
-    enchantFamilies: () => [], facilityValueMul, uniqueCandidates: () => [],
+    enchantFamilies: () => [], facilityLevel, facilityValueMul, uniqueCandidates: () => [],
     confirm: () => true,
   });
   vm.runInContext(workshopSource, context);
