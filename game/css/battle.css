@@ -412,6 +412,15 @@ body:has(.battle-screen) { background: #10171e; }
 }
 .battle-controls-head h3:focus { outline: none; }
 .battle-controls:has(.battle-commands, .battle-target-prompt, .battle-result) { min-height: 0; }
+/* 手番は味方カードで示し、コマンドの見出しは読み上げ用に残す。 */
+.battle-controls:has(.battle-commands) > .battle-controls-head {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  min-height: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
 .battle-panel-detail { color: var(--battle-dim); font-size: .78rem; }
 .battle-screen .battle-back {
   width: auto;
@@ -652,9 +661,15 @@ body:has(.battle-screen) { background: #10171e; }
 .battle-effect-section ul { margin: 0 0 8px; padding-left: 20px; font-size: .84rem; overflow-wrap: anywhere; }
 .battle-effect-section li + li { margin-top: 5px; }
 
-/* 味方カードはバーで表示し、詳細画面ではラベルと数値を表示する。 */
-.battle-party .battle-resource :is(.battle-resource-name, .battle-resource-value) { display: none; }
-.battle-party .battle-meter { height: 4px; }
+/* 味方カードはラベルをバーの横に置き、数値は詳細画面に表示する。 */
+.battle-party .battle-resource {
+  grid-template-columns: 1.15rem minmax(0, 1fr);
+  align-items: center;
+  column-gap: 3px;
+}
+.battle-party .battle-resource-name { font-size: .65rem; line-height: 1; }
+.battle-party .battle-resource-value { display: none; }
+.battle-party .battle-meter { grid-column: 2; height: 4px; }
 
 
 .battle-effect-section .battle-effect-list { list-style: none; padding: 0; }
