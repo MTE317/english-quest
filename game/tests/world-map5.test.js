@@ -316,7 +316,8 @@ test('地域ボス固有素材2個確定、15%装備抽選は制作品と別。�
     const fixedMats=materialsForEnemy(data,n.id,main,()=>.99);
     assert.deepEqual(fixedMats.filter(r=>r.id===profile.guaranteed.id),[{id:profile.guaranteed.id,count:2}]);
     const drop=rollBattleLoot(data,game,n.id,floor,[main],()=>0);
-    assert.equal(drop.gear.filter(g=>g.id===profile.unique.id).length,1);
+    const rewardId = data.equipment.get('affinity_' + profile.unique.id)?.id ?? profile.unique.id;
+    assert.equal(drop.gear.filter(g=>g.id===rewardId).length,1);
     const row=data.recipes.find(r=>r.materials.includes(`${profile.guaranteed.id}:3`));
     assert.ok(row);
     const def=data.equipment.get(row.id);

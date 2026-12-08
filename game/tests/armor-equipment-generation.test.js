@@ -1,8 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadData } from '../../sim/balance.mjs';
+import { allyElementMultiplier } from '../js/battle.js';
 import { ARMOR_DEFINITION_V1, definitionForInstance } from '../js/individual-equipment.js';
 import { aptitudeMul, computeStats, gearDef, individualArmorBaseStats, makeGear, maxHp, maxMp } from '../js/character.js';
+import { craftAccess } from '../js/workshop.js';
 import { equipmentBaseRows } from '../js/equipment-picker-model.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
@@ -13,8 +15,8 @@ const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const stage = { armorRulesGeneration: ARMOR_DEFINITION_V1, effectSchema: 2 };
 const fit = game => game.party.find(m => m.equip.head?.id === 'heavy_head_t1');
 
-test('538個別定義を読み込むが、従来の定義・入手先は置換しない', () => {
-  assert.equal(data.armorEquipment.definitions.size, 538);
+test('610個別定義を読み込むが、防具世代の無効時は従来の入手先を使う', () => {
+  assert.equal(data.armorEquipment.definitions.size, 610);
   const game = fresh(), gear = fit(game).equip.head;
   assert.equal(gear.armorRulesGeneration, undefined);
   assert.equal(gearDef(data, gear), data.equipment.get(gear.id));
@@ -23,6 +25,40 @@ test('538個別定義を読み込むが、従来の定義・入手先は置換�
   assert.notEqual(definitionForInstance(data, old), data.armorEquipment.definitions.get(gear.id));
   assert.ok(data.armorEquipment.definitions.has('u_bulk_bark'));
   assert.ok(!data.equipment.has('u_bulk_bark'), '試験世代では新IDの入手先を公開しない');
+});
+
+test('防具9種の専用品は固定相性を持ち、制作レシピを入れ替えても旧品は保存できる', () => {
+  const active = loadData({ worldLayout: 'map5' });
+  const rows = [...active.armorEquipment.definitions.values()].filter(def => def.id.startsWith('affinity_'));
+  assert.equal(rows.length, 48);
+  assert.equal(new Set(rows.map(def => def.slot + ':' + def.armorWeight)).size, 9);
+  const game = createNewGame(active, defaultPartySpecs(active));
+  const storage = new MemoryStorage();
+  for (const def of rows) {
+    const legacyId = def.id.slice('affinity_'.length);
+    const legacy = active.armorEquipment.definitions.get(legacyId);
+    assert.deepEqual(def.armorBaseStatsV1, legacy.armorBaseStatsV1);
+    assert.deepEqual(def.uniquePool, legacy.uniquePool);
+    assert.equal(Object.values(def.intrinsicEffects).filter(value => value < 0).length, 1);
+    if (def.slot === 'body') assert.equal(Object.values(def.intrinsicEffects).filter(value => value > 0).length, 2);
+    assert.deepEqual(gearDef(active, makeGear(game, legacyId, stage)).intrinsicEffects, legacy.intrinsicEffects);
+    const updatedGear = makeGear(game, def.id, stage);
+    assert.equal(gearDef(active, updatedGear), def);
+    game.storage.gear.push(updatedGear);
+    if (def.armorClassification !== 'craft') continue;
+    assert.equal(craftAccess(active, active.equipment.get(legacyId), 11), null);
+    const next = craftAccess(active, active.equipment.get(def.id), 11).recipe;
+    const previous = active.armorEquipment.recipes.get(legacyId);
+    for (const key of ['materials', 'gold', 'workshop_rank']) assert.equal(next[key], previous[key]);
+  }
+  new GameSession({ storage }).startNew(game);
+  const restored = new GameSession({ storage }).game;
+  assert.deepEqual(restored.storage.gear.map(gear => gear.id), game.storage.gear.map(gear => gear.id));
+  restored.party[0].equip.body = restored.storage.gear.find(gear => gear.id === 'affinity_cr2_heavy_body');
+  const battle = { partyBuffs: {}, allies: restored.party.map(() => ({ buffs: {}, statuses: {} })) };
+  assert.equal(allyElementMultiplier(active, restored, battle, 0, 'blunt'), .8);
+  assert.equal(allyElementMultiplier(active, restored, battle, 0, 'slash'), .85);
+  assert.equal(allyElementMultiplier(active, restored, battle, 0, 'thunder', true), 1.17);
 });
 
 test('防具のDEF・RES・HPが別々に強化され、装備比較から実戦まで同じ値を使う', () => {

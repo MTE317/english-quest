@@ -87,6 +87,12 @@
 
 制作データは [early_resistance_accessories.json](../../data/early_resistance_accessories.json) に定義し、`node scripts/build-armor-equipment.mjs` で防具マスターに反映する。
 
+## 専用防具の固定相性
+
+頭・体・腕の専用品48種に固定相性を設定する。体は得意2属性と弱点1属性、頭・腕は得意1〜2属性と弱点1属性を持つ。重装の頭は打撃、重鎧は物理、中装の体は物理と魔法、軽装は魔法を得意にする傾向を持たせる。基礎能力と固有候補は同じ装備の値を使う。通常ドロップと初期装備には専用品の固定相性を付けない。
+
+工房の制作と強敵報酬は固定相性付きの個体を出す。旧品は旧IDと取得時の性能を保持する。相性は [named_armor_affinities.json](../../data/named_armor_affinities.json) に定義する。後半の対策品は [★3〜7の耐性アクセサリー](late-resistance-accessories.md) を参照。
+
 ## 数値の決まり方
 
 ### 武器の基礎値
