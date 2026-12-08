@@ -1,5 +1,6 @@
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { STONE_STAGES, stoneFragmentId, ENCHANT_POWDER_ID } from './workshop-materials.js?v=total-test-1';
+import { installRegionalCrafting } from './regional-crafting.js';
 
 const VERSION = 1;
 const PROGRESSION_GATES = new Set(['start', 'three_star1', 'valley_clear', 'castle_clear']);
@@ -123,6 +124,7 @@ export function installMap1Crafting(data, config, map1Nodes) {
     if (affixQuality && recipe) recipe.fixedEffects = { ...recipe.fixedEffects, ...effects };
   }
   data.map1Crafting = { version: config.version, sites, star1, drops, sources, recipes, regionalMaterials, affixQuality, namedCraftEffects };
+  installRegionalCrafting(data, config.regional);
   return data;
 }
 

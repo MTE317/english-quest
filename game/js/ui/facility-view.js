@@ -244,7 +244,7 @@ export function workshopView(data, g, act, rng, selection) {
     const selectedDef = selected?.def && forCraft(selected.def);
     selection.recipe = selectedDef?.id;
     const recipe = selected?.recipe;
-    const needs = !selectedDef ? [] : recipe
+    const needs = !selectedDef ? [] : recipe && !recipe.genericMaterials
       ? Object.entries(parseAmounts(recipe.materials).reduce((acc, { id, count }) => {
         acc[id] = (acc[id] ?? 0) + count;
         return acc;

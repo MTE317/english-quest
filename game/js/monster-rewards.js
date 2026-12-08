@@ -1,5 +1,6 @@
 import { map1WorkshopDrops } from './map1-crafting.js?v=map1-crafting-1';
 import { usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { regionalCraftMaterial } from './regional-crafting.js';
 /** 空欄は旧報酬を使う。片方だけ・不正値はマスターの入力ミス。 */
 export function parseMonsterRewards(row) {
   const exp = String(row.base_exp ?? '').trim();
@@ -103,6 +104,11 @@ export function monsterLootSummary(data, monster, dungeonId) {
       if (role === 'boss') add(profile.guaranteed?.id,profile.guaranteed?.count);
       if (monster.materialRare !== profile?.guaranteed?.id) add(monster.materialRare,1);
     }
+  }
+  const regional = data.regionalCrafting;
+  if (regional && (!dungeonId || regional.sites.has(dungeonId))) {
+    add(regionalCraftMaterial(data, monster.id, dungeonId), 1);
+    return { materials: mats, unique: [], steal: monsterStealIds(data, monster, profile) };
   }
   const unique = new Set(role === 'boss' && profile.unique?.chance > 0 ? [profile.unique.id] : []);
   const individual=usesIndividualEquipment(data)?data.individualEquipment.drops.get(monster.id):null;

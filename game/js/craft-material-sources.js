@@ -52,7 +52,7 @@ function materialSources(data) {
       const enemy = { monsterId: id, boss: role === 'boss', bounty: role === 'bounty',
         rewardProfile: snapshotRewardProfile(data, id) };
       for (const { id: material } of materialsForEnemy(data, node.id, enemy, () => 0, 0,
-        { map1CraftingVersion: data.map1Crafting?.version })) {
+        { map1CraftingVersion: data.map1Crafting?.version, regionalCraftingVersion: data.regionalCrafting?.version })) {
         const entries = byMaterial.get(material) ?? new Map();
         entries.set(node.key + ':' + id, { node, id });
         byMaterial.set(material, entries);

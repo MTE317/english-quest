@@ -12,9 +12,23 @@ function publishedCraftRecipe(data, recipe) {
   return { ...recipe, ...(materials ? { materials, map1Crafting: true } : {}), affixQuality, ...(fixedEffects ? { fixedEffects } : {}) };
 }
 
-/** MAP1の制作は踏破と討伐、既存の専用レシピは工房Lvで解放する。 */
 export function craftAccess(data, def, workshopLevel, game) {
   if (!def) return null;
+  const regional = data.regionalCrafting;
+  const special = regional?.recipes.get(def.id);
+  if (special) return { recipe: special, requiredLevel: null,
+    unlocked: (game?.catalog?.defeats?.[special.enemy] ?? 0) > 0,
+    requirement: data.monsters.get(special.enemy).name + 'を討伐' };
+
+  const existing = existingCraftAccess(data, def, workshopLevel, game);
+  if (existing) return existing;
+  const generic = regional?.genericRecipes.get(def.id);
+  return generic ? { recipe: generic, requiredLevel: generic.workshop_rank,
+    unlocked: workshopLevel >= generic.workshop_rank } : null;
+}
+
+/** MAP1の制作は踏破と討伐、既存の専用レシピは工房Lvで解放する。 */
+function existingCraftAccess(data, def, workshopLevel, game) {
   const map1Recipe = data.map1Crafting?.recipes.get(def.id);
   if (map1Recipe) {
     return { recipe: map1Recipe, requiredLevel: null, ...map1CraftAccess(data, map1Recipe, game) };

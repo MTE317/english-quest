@@ -15,12 +15,13 @@ import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { materialsForEnemy, rollBattleLoot } from '../js/loot.js';
 import { knownMap1MaterialSources } from '../js/map1-crafting.js';
-import { monsterLootSummary } from '../js/monster-rewards.js';
+import { monsterLootSummary, snapshotRewardProfile } from '../js/monster-rewards.js';
+import { recordMonsterDefeats } from '../js/monster-knowledge.js';
 import { GameSession } from '../js/save.js';
 import { bulkDismantleTargets, bulkDismantleYield, canCraft, craft, craftAccess, dismantle, dismantleMany, enchant, reroll } from '../js/workshop.js';
 import { MemoryStorage, readCsv, readJson, seededRng } from './helpers.js';
 
-import { conversionPreview, convertMaterials, essenceConversionTarget } from '../js/essences.js';
+import { conversionPreview, convertMaterials, essenceConversionTarget, genericCraftNeed } from '../js/essences.js';
 import { knownCraftMaterialSources } from '../js/craft-material-sources.js';
 
 const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) => [
@@ -219,7 +220,7 @@ test('MAP2〜5の公開154レシピは解禁・支払いを保ち、全部位で
   for (const def of data.equipment.values()) {
     if (data.map1Crafting.recipes.has(def.id)) continue;
     const access = craftAccess(data, def, 11, game);
-    if (!access?.recipe) continue;
+    if (!access?.recipe || access.recipe.regionalCrafting) continue;
     const { recipe, requiredLevel } = access;
     const before = craftAccess(previous, def, 11, game);
     const { affixQuality, fixedEffects, ...unchanged } = recipe;
@@ -251,6 +252,85 @@ test('MAP2〜5の公開154レシピは解禁・支払いを保ち、全部位で
   assert.equal([...stars.values()].reduce((total, count) => total + count, 0), 154);
   assert.deepEqual([...stars.keys()].sort((a, b) => a - b), [2, 3, 4, 5, 6, 7]);
   assert.deepEqual([...slots].sort(), ['accessory', 'arm', 'body', 'cloak', 'head', 'shield', 'weapon']);
+});
+
+test('MAP2〜5の強敵装備45種は討伐素材から製作でき、旧個体とは固定効果を区別する', () => {
+  const regional = data.regionalCrafting;
+  assert.equal(regional.recipes.size, 45);
+  const rules = { regionalCraftingVersion: regional.version };
+  for (const [id, recipe] of regional.recipes) {
+    const game = newGame();
+    const def = data.equipment.get(id);
+    const monster = data.monsters.get(recipe.enemy);
+    const profile = snapshotRewardProfile(data, monster.id);
+    const [dungeonId] = regional.sources.get(monster.id);
+    const enemy = { ...makeEnemy(data, monster.id, { dungeonId }), bounty: profile.role === 'bounty' };
+    const materials = rollBattleLoot(data, game, dungeonId, 1, [enemy], () => .999, { ruleSnapshot: rules });
+    assert.deepEqual(materials.gear, [], id);
+    assert.deepEqual(monsterLootSummary(data, monster, dungeonId).unique, [], id);
+    const [{ id: material, count: needed }] = parseAmounts(recipe.materials);
+    assert.ok(count(materials.materials, material) >= needed, id);
+    assert.ok(monsterLootSummary(data, monster, dungeonId).materials.some(row => row.id === material), id);
+    game.storage.materials = { [material]: count(materials.materials, material) };
+    game.gold = recipe.gold;
+    assert.equal(canCraft(data, game, def), false, id);
+    recordMonsterDefeats(game, [{ ...enemy, hp: 0 }]);
+    assert.equal(canCraft(data, game, def), true, id);
+    craft(data, game, def, seededRng(100));
+    const gear = game.storage.gear.at(-1);
+    assert.equal(gear.id, id);
+    assert.equal(Object.keys(gear.affixes).length, 6, id);
+    assert.ok(gear.craftRating, id);
+    assert.deepEqual(gear.craftPaidMaterials, { [material]: needed }, id);
+    for (const [effect, value] of Object.entries(recipe.fixedEffects ?? {})) {
+      assert.equal(gearDef(data, gear).intrinsicEffects[effect], value, id);
+      assert.equal(gear.affixes[effect], undefined, id);
+      assert.equal(gearDef(data, makeGear(game, id, { effectSchema: 2 })).intrinsicEffects[effect], undefined, id);
+    }
+  }
+});
+
+test('新規遠征はMAP2でも通常装備を落とさず、旧遠征は従来の結果で再開する', () => {
+  const storage = new MemoryStorage();
+  const session = new GameSession({ storage });
+  session.startNew(newGame());
+  const dungeonId = 'map2_white_quarry';
+  session.game.worldJourney.visited.push(data.worldRoutes.nodes.find(node => node.id === dungeonId).key);
+  startRun(data, session, { dungeonId, stoneId: '00', seed: 1980 });
+  const resumed = new GameSession({ storage });
+  assert.equal(resumed.load(), 'ok');
+  assert.equal(resumed.run.regionalCraftingVersion, data.regionalCrafting.version);
+  const battle = startNextBattle(data, resumed);
+  assert.ok(battle.enemies.every(enemy => !enemy.boss && !enemy.bounty));
+  for (const enemy of resumed.run.battle.enemies) enemy.hp = 0;
+  resumed.run.battle.result = 'win';
+  const result = afterBattle(data, resumed);
+  assert.deepEqual(result.loot.gear, []);
+  assert.ok(result.loot.gold > 0);
+  const oldRun = { ...resumed.run, regionalCraftingVersion: undefined };
+  const old = rollBattleLoot(data, resumed.game, dungeonId, 1, battle.enemies, () => .2, { ruleSnapshot: oldRun });
+  assert.ok(old.gear.length > 0);
+});
+
+test('★6〜7の標準装備78種は対応工房Lvと種類不問のエッセンスで製作できる', () => {
+  const game = newGame();
+  assert.equal(data.regionalCrafting.genericRecipes.size, 78);
+  for (const [id, recipe] of data.regionalCrafting.genericRecipes) {
+    const def = data.equipment.get(id);
+    const need = genericCraftNeed(data, def.star);
+    const essence = [...data.essenceDefs.values()].filter(row => row.essenceStage === need.exactStage)[def.slot === 'weapon' ? 0 : 1];
+    game.gold = recipe.gold;
+    game.storage.materials = { [essence.id]: need.count };
+    game.facilities.workshop = recipe.workshop_rank - 1;
+    assert.equal(canCraft(data, game, def), false, id);
+    game.facilities.workshop++;
+    assert.equal(canCraft(data, game, def), true, id);
+    craft(data, game, def, seededRng(13));
+    const gear = game.storage.gear.pop();
+    assert.equal(gear.id, id);
+    assert.ok(gear.craftRating && Object.keys(gear.affixes).length === 6, id);
+    assert.deepEqual(game.storage.materials, {}, id);
+  }
 });
 
 test('MAP2〜5の製作装備は再抽選後の評価と固定効果を保存し、旧個体は取得時の抽選方式を使う', () => {
