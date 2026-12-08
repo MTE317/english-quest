@@ -840,8 +840,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (indices.length === 1) return select(indices[0]);
 
     drawField(b.turn.i, { kind, indices, select });
-    const hasBlockedEnemy = b.enemies.some((enemy, index) => enemyCanAct(enemy) && targetReasons[index]);
-    const enemyTargets = kind === 'enemy' ? el('div', { class: `battle-targets${hasBlockedEnemy ? '' : ' battle-targets-redundant'}` }, b.enemies.flatMap((enemy, index) => enemyCanAct(enemy) ? [index] : []).map((index) => {
+    const enemyTargets = kind === 'enemy' ? el('div', { class: 'battle-targets' }, b.enemies.flatMap((enemy, index) => enemyCanAct(enemy) ? [index] : []).map((index) => {
       const enemy = b.enemies[index];
       const reason = targetReasons[index];
       return el('button', { disabled: !!reason, onclick: () => select(index) }, `${enemy.name}${reason ? `・${reason}` : ''}`);
