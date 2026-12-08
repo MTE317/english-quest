@@ -83,29 +83,65 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8767';
         assert.equal(await page.locator('.battle-party .battle-ally').count(), 6);
         assert.equal(await page.locator('.bar .back').isVisible(), false);
         assert.equal(await enemies.locator('.battle-unit-name:visible, .battle-resource-value:visible, .battle-known-weak:visible, .battle-inspect:visible').count(), 0);
-        assert.equal(await enemies.locator('.battle-resource.hp .battle-meter:visible').count(), count);
-        assert.equal(await page.locator('.battle-party .battle-resource-value:visible').count(), 12);
+        assert.equal(await enemies.locator('.battle-resource').count(), 0);
+        assert.equal(await page.locator('.battle-party .battle-resource-name:visible').count(), 18);
         assert.ok(await enemies.evaluateAll(cards => cards.every(card => {
           const r = card.getBoundingClientRect();
           return r.width >= 44 && r.height >= 44 && r.left >= 0 && r.right <= innerWidth;
         })));
         assert.ok(await enemies.nth(2).locator('.battle-enemy-marks').isVisible());
         assert.match(await enemies.nth(2).getAttribute('aria-label'), /ボス/);
-        await page.evaluate(() => {
-          const enemy = window.spritePilotSession.run.battle.enemies[0];
+        const info = page.locator('.battle-encyclopedia:not(.battle-log-dialog)[open]');
+        const undiscovered = await snapshot();
+        await enemies.first().tap();
+        assert.equal(await info.locator('h3').textContent(), 'スライム');
+        assert.equal(await info.locator('.battle-resource').count(), 0);
+        assert.equal(await info.locator('dd').first().textContent(), '未判明');
+        await info.getByRole('button', { name: '閉じる', exact: true }).tap();
+        assert.equal(await snapshot(), undiscovered);
+        assert.equal(await enemies.locator('.battle-resource').count(), 0);
+
+        // 討伐と調査はそれぞれHPだけを開示し、未判明の敵の情報は隠す。
+        await page.evaluate(async () => {
+          const { learnMonsterHp } = await import('/game/js/monster-knowledge.js?v=total-test-1');
+          const { game, run } = window.spritePilotSession;
+          const [enemy, inspected] = run.battle.enemies;
+          (game.catalog.defeats ??= {})[enemy.monsterId] = 1;
+          learnMonsterHp(game, inspected);
           enemy.mp = 0;
           enemy.eliteId = 'synthetic-display-only';
           window.compactRedraw();
         });
+        const hpBars = '.battle-resource.hp .battle-meter:visible';
+        assert.equal(await enemies.first().locator(hpBars).count(), 1);
+        assert.equal(await enemies.nth(1).locator(hpBars).count(), 1);
+        assert.equal(await enemies.nth(2).locator('.battle-resource').count(), 0);
+        assert.equal(await enemies.locator(hpBars).count(), ids.slice(0, count).filter(id => id === ids[0] || id === ids[1]).length);
+        assert.match(await enemies.first().getAttribute('aria-label'), /HP \d+\/\d+/);
+        assert.doesNotMatch(await enemies.nth(2).getAttribute('aria-label'), /HP|MP/);
+        assert.equal(await enemies.locator('.battle-resource.mp').count(), 0);
         assert.ok(await enemies.first().locator('.battle-enemy-marks').isVisible());
         assert.match(await enemies.first().getAttribute('aria-label'), /エリート/);
+        await enemies.nth(1).tap();
+        assert.ok(await info.locator('.battle-resource.hp .battle-resource-value').isVisible());
+        assert.equal(await info.locator('.battle-resource.mp').count(), 0);
+        await info.getByRole('button', { name: '閉じる', exact: true }).tap();
+        await enemies.first().tap();
+        assert.ok(await info.locator('.battle-resource.hp .battle-resource-value').isVisible());
+        assert.equal(await info.locator('.battle-resource.mp').count(), 0);
+        assert.equal(await info.locator('dd').first().textContent(), '未判明');
+        await info.getByRole('button', { name: '閉じる', exact: true }).tap();
+
+        // 通常種のMPが開示される討伐数を設定し、残り0でも数値が出ることを確認する。
+        const maxMp = await page.evaluate(() => {
+          const { game, run } = window.spritePilotSession;
+          const enemy = run.battle.enemies[0];
+          game.catalog.defeats[enemy.monsterId] = 20;
+          window.compactRedraw();
+          return enemy.maxMp;
+        });
         const initial = await snapshot();
         await enemies.first().tap();
-        const info = page.locator('.battle-encyclopedia:not(.battle-log-dialog)[open]');
-        assert.equal(await info.locator('h3').textContent(), 'スライム');
-        assert.ok(await info.locator('.battle-resource-value').first().isVisible());
-        assert.equal(await info.locator('dd').first().textContent(), '未判明');
-        const maxMp = await page.evaluate(() => window.spritePilotSession.run.battle.enemies[0].maxMp);
         assert.equal(await info.locator('.battle-resource.mp .battle-resource-value').textContent(), '0/' + maxMp);
         assert.equal(await snapshot(), initial);
         await info.getByRole('button', { name: '閉じる', exact: true }).tap();
@@ -168,7 +204,7 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8767';
           if (id === 'revive_salts') session.game.party[3].hp = 0;
           window.compactRedraw();
         }, itemId);
-        await page.getByRole('button', { name: 'アイテム', exact: true }).tap();
+        await page.getByRole('button', { name: '道具', exact: true }).tap();
         await page.locator('.battle-list-choice').filter({ hasText: itemId === 'potion' ? '回復薬' : '気付け薬' }).first().tap();
         const target = page.locator('.battle-party .battle-ally').nth(2);
         assert.ok(await target.evaluate(el => el.classList.contains('targetable')));
@@ -195,7 +231,7 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8767';
     assert.ok(await page.locator('.bar .back').isVisible()); // 非戦闘で復帰
     assert.deepEqual(spriteRequests, []);
     assert.deepEqual(errors, []);
-    console.log('PASS 320/390px x 3/8: field label/background, transparent cards, DOM order, 3 logs/history, target/quiz, heal/revive, arena, noncombat header, storage.');
+    console.log('PASS 320/390px x 3/8: field label/background, transparent cards, DOM order, enemy HP/MP visibility, 3 logs/history, target/quiz, heal/revive, arena, noncombat header, storage.');
   } finally {
     await browser.close();
   }
