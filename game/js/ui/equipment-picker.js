@@ -1,3 +1,4 @@
+import { craftRollQuality } from '../equipment-scaling.js?v=legacy-rarity-display-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=individual-weapon-rules-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
@@ -19,6 +20,7 @@ function currentCard(data,member,gear,onUnequip,readOnly) {
     el('h3',{},'装備中'),el('div',{class:'equipment-gear-name'},icon(data,gear),el('strong',{},title(data,gear))),
     gear?[
       el('p',{class:'small'},equipmentMetadata(data,member,gear)),
+      craftRollQuality(gear) ? el('p',{class:'small muted'},craftRollQuality(gear)) : null,
       el('dl',{class:'equipment-base-facts'},rows.map(row=>el('div',{},el('dt',{},row.label),el('dd',{},row.value)))),
       effectsList(equipmentEffectRows(data,member,gear)),
       el('button',{type:'button',disabled:readOnly,onclick:onUnequip},'外して所持品へ'),
@@ -112,7 +114,9 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
             `${skill.name}：${skill.from?'使用・発動不可':'有効'} → ${skill.to?'使用・発動不可（'+skill.to+'）':'有効'}`,
             skill.shieldBonusChange ? el('span',{class:'equipment-delta'},
               skill.shieldBonusChange > 0 ? '盾による軽減効果が上がる' : '盾による軽減効果が下がる') : null)),
-        ]:el('p',{class:'equipment-warning'},check.reason),error),
+        ]:el('p',{class:'equipment-warning'},check.reason),
+        craftRollQuality(current ?? {}) || craftRollQuality(gear) ? comparisonTable([{ label:'製作評価',
+          from:craftRollQuality(current ?? {}) ?? '—', to:craftRollQuality(gear) ?? '—' }]) : null,error),
       el('footer',{class:'equipment-dialog-actions'},
         el('button',{type:'button',class:'primary',disabled:readOnly||!check.ok,onclick:()=>{
           try { onEquip(gear.uid); dialog.close(); restore(); }

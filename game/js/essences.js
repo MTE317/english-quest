@@ -1,3 +1,4 @@
+import { craftMaterialReservations } from './craft-access.js?v=crafting-followup-1';
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 // 通常素材の固定対応表と、町での無料変換。既存セーブの在庫は自動変更しない。
 export const essenceStage = star => Math.ceil(Number(star) / 3);
@@ -43,15 +44,18 @@ export function essenceConversionTarget(data, materialId) {
     ?? data.essences?.conversions[materialId] ?? null;
 }
 
-export function conversionPreview(data, game) {
+export function conversionPreview(data, game, { reserveCraftMaterials = true } = {}) {
   if (!data.essences) return [];
   const groups = new Map();
+  const reservations = reserveCraftMaterials ? craftMaterialReservations(data) : null;
   for (const [id, count] of Object.entries(game.storage?.materials ?? {}).sort(([a], [b]) => a.localeCompare(b))) {
     const target = essenceConversionTarget(data,id);
     if (!target || !Number.isSafeInteger(count) || count <= 0) continue;
     const group = groups.get(target) ?? { id: target, name: data.materials.get(target).name, total: 0, reserved: 0, sources: [] };
-    group.total += count;
-    group.sources.push({ id, name: data.materials.get(id).name, count, available: count, reserved: 0 });
+    const reserved = Math.min(count, reservations?.get(id) ?? 0);
+    group.total += count - reserved;
+    group.reserved += reserved;
+    group.sources.push({ id, name: data.materials.get(id).name, count, available: count - reserved, reserved });
     groups.set(target, group);
   }
   return [...groups.values()].map(group => ({ ...group,
@@ -63,7 +67,9 @@ export function conversionPreview(data, game) {
 
 export function convertMaterials(data, game, { essenceId = null, count = null } = {}) {
   if (count !== null && (!Number.isSafeInteger(count) || count < 1 || !essenceId)) throw new Error('変換個数が不正です。');
-  const groups = conversionPreview(data, game).filter(g => !essenceId || g.id === essenceId);
+  // 個別IDを明示した内部操作と異なり、画面の一括操作では余剰だけを消費する。
+  const groups = conversionPreview(data, game, { reserveCraftMaterials: !essenceId })
+    .filter(g => !essenceId || g.id === essenceId);
   if (essenceId && (!groups.length || (count !== null && count > groups[0].output))) throw new Error('変換できる通常素材が足りません。');
   const plan = groups.filter(g => g.output > 0).map(g => ({ ...g, amount: count ?? g.output }));
   if (!plan.length) throw new Error('変換できる通常素材が足りません。');
@@ -73,6 +79,7 @@ export function convertMaterials(data, game, { essenceId = null, count = null } 
     let needed = group.amount * data.essences.conversionCount;
     for (const source of group.sources) {
       const take = Math.min(needed, source.available);
+      if (!take) continue;
       stock[source.id] -= take;
       if (!stock[source.id]) delete stock[source.id];
       needed -= take;

@@ -7,7 +7,7 @@ import { gearRarity } from '../js/equipment-scaling.js';
 import { storageEntries } from '../js/storage-list.js';
 import { sellPrice } from '../js/town.js';
 import { makeEnemy, stealableIds } from '../js/battle.js';
-import { gearDef, makeGear, weaponPower } from '../js/character.js';
+import { gearDef, gearEffects, makeGear, maxHp, maxMp, weaponPower } from '../js/character.js';
 import { parseAmounts, parseCsv } from '../js/csv.js';
 import { afterBattle, startNextBattle, startRun } from '../js/dungeon.js';
 import { resolveExploration } from '../js/exploration.js';
@@ -19,6 +19,9 @@ import { monsterLootSummary } from '../js/monster-rewards.js';
 import { GameSession } from '../js/save.js';
 import { bulkDismantleTargets, bulkDismantleYield, canCraft, craft, craftAccess, dismantle, dismantleMany, enchant, reroll } from '../js/workshop.js';
 import { MemoryStorage, readCsv, readJson, seededRng } from './helpers.js';
+
+import { conversionPreview, convertMaterials, essenceConversionTarget } from '../js/essences.js';
+import { knownCraftMaterialSources } from '../js/craft-material-sources.js';
 
 const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) => [
   key, name.endsWith('.json') ? readJson(name) : readCsv(name).rows,
@@ -67,10 +70,16 @@ test('全敵・295レシピ・4件の地域横断レシピを#396から取り込
 test('エッセンス・固有レアを別抽選し、固定素材と完成装備を落とさない', () => {
   const slime = makeEnemy(data, 'slime', { dungeonId: grassland });
   const sequence = (...rolls) => () => rolls.shift() ?? 0.99;
-  assert.deepEqual(materialsForEnemy(data, grassland, slime, sequence(.69, .24), 4, newRules),
+  assert.deepEqual(materialsForEnemy(data, grassland, slime, sequence(.69, .24), 0, newRules),
     [{ id: 'essence_life_1', count: 1 }]);
-  assert.deepEqual(materialsForEnemy(data, grassland, slime, sequence(.70, .23), 4, newRules),
+  assert.deepEqual(materialsForEnemy(data, grassland, slime, sequence(.70, .23), 0, newRules),
     [{ id: 'slime_rare', count: 1 }]);
+
+  assert.deepEqual(materialsForEnemy(data, grassland, slime, sequence(.75, .24), .5, newRules),
+    [{ id: 'essence_life_1', count: 1 }]);
+  assert.deepEqual(materialsForEnemy(data, grassland, { ...slime, eliteId: 'elite' }, sequence(.99, .24), .5, newRules),
+    [{ id: 'essence_life_1', count: 1 }]);
+  assert.deepEqual(materialsForEnemy(data, grassland, slime, sequence(.99, .24), 0, newRules), []);
 
   const king = makeEnemy(data, 'map1_castle_lord', { dungeonId: castle, boss: true });
   const reward = (rng) => rollBattleLoot(data, newGame(), castle, 9, [king], rng, { ruleSnapshot: newRules });
@@ -213,8 +222,8 @@ test('MAP2〜5の公開154レシピは解禁・支払いを保ち、全部位で
     if (!access?.recipe) continue;
     const { recipe, requiredLevel } = access;
     const before = craftAccess(previous, def, 11, game);
-    assert.deepEqual({ ...access, recipe: { ...recipe, affixQuality: undefined } },
-      { ...before, recipe: { ...before.recipe, affixQuality: undefined } }, def.id);
+    const { affixQuality, fixedEffects, ...unchanged } = recipe;
+    assert.deepEqual({ ...access, recipe: { ...unchanged, affixQuality: undefined } }, { ...before, recipe: { ...before.recipe, affixQuality: undefined } }, def.id);
     assert.equal(craftAccess(data, def, requiredLevel - 1, game).unlocked, false, def.id);
     assert.equal(recipe.affixQuality.slots, 6, def.id);
 
@@ -414,4 +423,112 @@ test('評価ランクは所持品と一括処分の絞り込みに反映し、�
   assert.equal(weaponPower(data, game.party[0], gear), weaponPower(data, game.party[0], lowerRating));
   assert.equal(sellPrice(data, gear), sellPrice(data, lowerRating));
   assert.deepEqual(bulkDismantleYield(data, [gear]), bulkDismantleYield(data, [lowerRating]));
+});
+
+test('名前付きの固定効果はMAP1〜5の新規製作でだけ付き、保存・再付与で残る', () => {
+  const storage = new MemoryStorage();
+  const session = new GameSession({ storage });
+  const g = newGame();
+  g.facilities.workshop = 11;
+  g.gold = 1_000_000;
+  for (const site of data.map1Crafting.sites.keys()) g.cleared[site] = 1;
+  g.catalog = { gear: [], monsters: [], defeats: Object.fromEntries([...data.monsters.keys()].map(id => [id, 1])) };
+  session.startNew(g);
+  session.transactTown(game => {
+    for (const [id, effects] of data.map1Crafting.namedCraftEffects) {
+      const def = data.equipment.get(id);
+      const { recipe } = craftAccess(data, def, 11, game);
+      assert.deepEqual(recipe.fixedEffects, effects, id);
+      const previous = makeGear(game, id, { rarity: 'unique', effectSchema: 2 });
+      assert.equal(previous.craftFixedEffects, undefined, id);
+      for (const key of Object.keys(effects)) assert.equal(gearDef(data, previous).intrinsicEffects?.[key], undefined, id);
+      game.storage.materials = Object.fromEntries(parseAmounts(recipe.materials).map(({ id, count }) => [id, count]));
+      game.storage.materials.enchant_powder = 15;
+      craft(data, game, def, seededRng(19));
+      const gear = game.storage.gear.at(-1);
+      enchant(data, game, gear, null, seededRng(20));
+      const numeric = Object.keys(gear.affixes).find(key => data.affixV2.registry.get(key).numeric);
+      reroll(data, game, gear, numeric, () => .2);
+      assert.equal(Object.keys(gear.affixes).length, 6, id);
+      assert.deepEqual(gear.craftFixedEffects, effects, id);
+    }
+  });
+  const restored = new GameSession({ storage });
+  assert.equal(restored.load(), 'ok');
+  for (const [id, effects] of data.map1Crafting.namedCraftEffects) {
+    const gear = restored.game.storage.gear.find(item => item.id === id);
+    assert.deepEqual(gear?.craftFixedEffects, effects, id);
+    const def = gearDef(data, gear);
+    assert.deepEqual(Object.fromEntries(Object.keys(effects).map(key => [key, gearEffects(gear, def, data)[key]])), effects, id);
+    assert.deepEqual(storageEntries(data, restored.game, 'gear').find(entry => entry.gear.uid === gear.uid).def, def, id);
+  }
+});
+
+test('装備中の武器の数値再抽選・全再付与は現在HP・MPを上限へ丸め、回復や蘇生はしない', () => {
+  const storage = new MemoryStorage();
+  const session = new GameSession({ storage });
+  session.startNew(newGame());
+  session.transactTown(g => {
+    const def = data.equipment.get('sword_t1'), member = g.party[0];
+    const keys = ['HP', 'MP', 'STR', 'DEX', 'MAG', 'SPD'];
+    const affixes = Object.fromEntries(keys.map(key => [key, 99]));
+    const gear = makeGear(g, def.id, {affixes, rarity: 'common', affixOrigins: Object.fromEntries(keys.map(key => [key, 'common'])),
+      effectSchema: 2, affixGeneration: 2, affixContext: { source: 'craft', workshopMultiplier: .7 }});
+    gear.craftRating = affixV2CraftRating(data, def, affixes, .7);
+    member.equip.weapon = gear;
+    g.storage.materials.enchant_powder = 30;
+    g.gold = 10_000;
+    member.hp = maxHp(data, member); member.mp = maxMp(data, member);
+    const hp = member.hp, mp = member.mp;
+    reroll(data, g, gear, 'HP', () => 0);
+    assert.equal(member.hp, maxHp(data, member));
+    assert.ok(member.hp < hp);
+    assert.equal(member.mp, mp);
+    enchant(data, g, gear, null, () => 0);
+    assert.equal(member.mp, maxMp(data, member));
+    assert.ok(member.mp < mp);
+    assert.ok(member.hp <= maxHp(data, member));
+    member.hp = 0; member.mp = 1;
+    enchant(data, g, gear, null, () => .99);
+    assert.equal(member.hp, 0);
+    assert.equal(member.mp, 1);
+  });
+  const restored = new GameSession({ storage });
+  assert.equal(restored.load(), 'ok');
+  assert.equal(restored.game.party[0].hp, 0);
+  assert.equal(restored.game.party[0].mp, 1);
+});
+
+test('一括変換では貫き除けの腕輪の通常素材を残し、余剰だけを使う', () => {
+  const game = newGame();
+  game.facilities.workshop = 11;
+  game.gold = 100_000;
+  const def = data.equipment.get('resist_s3_elem_res_pierce');
+  game.storage.materials = { mud_slime_mat: 30, poison_spider_mat: 3 };
+  assert.equal(canCraft(data, game, def), true);
+  const before = conversionPreview(data, game).flatMap(row => row.sources).find(row => row.id === 'mud_slime_mat');
+  assert.ok(before.reserved >= 5 && before.available >= 5);
+  convertMaterials(data, game);
+  assert.equal(canCraft(data, game, def), true);
+  assert.ok(game.storage.materials.mud_slime_mat >= before.reserved);
+  assert.ok(game.storage.materials.mud_slime_mat < 30);
+});
+
+test('後続地域の素材と変換元を、訪問済み地域・遭遇済みの敵に限って案内する', () => {
+  const game = newGame();
+  const id = 'map2_reservoir_aquaguard';
+  const node = data.worldRoutes.nodes.find(node => node.bossId === id || node.pool.includes(id));
+  const material = data.monsters.get(id).materialCommon;
+  assert.ok(node && material);
+  game.worldJourney.visited = [node.key];
+  assert.deepEqual(knownCraftMaterialSources(data, game, material), []);
+  game.catalog = { gear: [], monsters: [id, 'snow_hare'] };
+  assert.deepEqual(knownCraftMaterialSources(data, game, material), [
+    { name: node.name, enemies: [data.monsters.get(id).name], via: null },
+  ]);
+  const target = essenceConversionTarget(data, material);
+  assert.ok(target);
+  const routes = knownCraftMaterialSources(data, game, target);
+  assert.ok(routes.some(row => row.name === node.name && row.via === data.materials.get(material).name));
+  assert.ok(routes.every(row => !row.enemies.includes(data.monsters.get('snow_hare').name)));
 });

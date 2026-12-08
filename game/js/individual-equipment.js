@@ -207,7 +207,8 @@ export function armorAcquisitionDefinition(data, id) {
 }
 
 export function withCraftFixedEffects(def, effects) {
-  return def && effects ? { ...def, intrinsicEffects: { ...def.intrinsicEffects, ...effects } } : def;
+  return def && effects ? { ...def, intrinsicEffects: { ...def.intrinsicEffects, ...effects },
+    excludedCommonIds: [...new Set([...(def.excludedCommonIds ?? []), ...Object.keys(effects)])] } : def;
 }
 
 export function definitionForInstance(data, gear) {
