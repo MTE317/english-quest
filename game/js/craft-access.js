@@ -14,6 +14,14 @@ function publishedCraftRecipe(data, recipe) {
 
 export function craftAccess(data, def, workshopLevel, game) {
   if (!def) return null;
+  const access = configuredCraftAccess(data, def, workshopLevel, game);
+  // 武器は公開レシピがあれば最初から制作できる。素材と費用は支払い時に確認する。
+  return def.slot === 'weapon' && access
+    ? { recipe: access.recipe, requiredLevel: null, unlocked: true }
+    : access;
+}
+
+function configuredCraftAccess(data, def, workshopLevel, game) {
   const weapon = data.weaponCrafting?.get(def.id);
   if (weapon) return { recipe: weapon, requiredLevel: null, unlocked: true };
   const regional = data.regionalCrafting;

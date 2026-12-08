@@ -21,12 +21,12 @@ const additions = data.balance.content_updates;
 test('序盤の専用装備は固有候補を持つユニークとして制作・再抽選できる', () => {
   const entries = [...data.equipment.values()].flatMap(def => {
     const access = craftAccess(data, def, 3);
-    return access?.unlocked && access.recipe ? [{ def, ...access }] : [];
+    const rank = Number(access?.recipe?.workshop_rank);
+    return access?.unlocked && [1, 2, 3].includes(rank) ? [{ def, recipe: access.recipe, rank }] : [];
   });
   assert.ok(entries.length >= 92);
-  for (const { def, recipe, requiredLevel: rank } of entries) {
+  for (const { def, recipe, rank } of entries) {
     const id = def.id;
-    assert.ok([1, 2, 3].includes(rank));
     assert.ok(Object.keys(uniqueCandidates(data, armorAcquisitionDefinition(data, id) ?? def)).length >= 4, id);
     const game = fresh(); game.gold = 1e6; game.facilities.workshop = rank;
     for (const { id: materialId, count } of parseAmounts(recipe.materials)) game.storage.materials[materialId] = count;

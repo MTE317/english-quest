@@ -28,7 +28,7 @@ const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) => [
   key, name.endsWith('.json') ? readJson(name) : readCsv(name).rows,
 ]));
 const config = readJson('map1_crafting.json');
-// 武器再設計前のレシピと解禁条件を検証する。
+// 武器再設計前のレシピを使い、MAP1と後続地域の制作経路を検証する。
 const data = buildGameData({ ...raw, weaponCrafting: null, map1Crafting: config, worldEnemyRedesign: readJson('world_enemy_redesign.json') });
 const newGame = () => createNewGame(data, defaultPartySpecs(data));
 const newRules = { map1CraftingVersion: 1 };
@@ -156,7 +156,7 @@ test('探索の完成品枠はMAP1の新規遠征でゴールドになる', () =
   assert.ok(chest(newRules).gold > 0);
 });
 
-test('工房Lv1で基本品と踏破解禁品を制作し、討伐済みの賞金首の品はGなしで作れる', () => {
+test('工房Lv1で踏破前から武器を制作でき、賞金首の装飾品は討伐後にGなしで作れる', () => {
   const game = newGame();
   const iron = data.equipment.get('sword_t2');
   const steel = data.equipment.get('sword_t4');
@@ -167,10 +167,6 @@ test('工房Lv1で基本品と踏破解禁品を制作し、討伐済みの賞�
   assert.equal(game.storage.gear.at(-1).rarity, 'common');
   assert.deepEqual(game.storage.gear.at(-1).craftPaidMaterials, {});
   game.storage.materials.essence_humanoid_demon_1 = 2;
-  game.cleared = { map1_grassland: 10, map1_well: 1 };
-  assert.equal(canCraft(data, game, steel), false);
-  assert.throws(() => craft(data, game, steel), /3か所/);
-  game.cleared.map1_woods = 1;
   assert.equal(canCraft(data, game, steel), true);
   craft(data, game, steel, seededRng(7));
   assert.equal(game.storage.materials.essence_humanoid_demon_1, undefined);
@@ -187,7 +183,7 @@ test('工房Lv1で基本品と踏破解禁品を制作し、討伐済みの賞�
   assert.ok(gearDef(data, finishedCharm).intrinsicEffects['ELEM_RES:pierce'] > 0);
 });
 
-test('295件すべてを進行解禁・複数素材の消費・生成まで通せる', () => {
+test('295件すべてで複数素材の消費と装備生成を確認する', () => {
   const game = newGame();
   game.cleared = Object.fromEntries([...data.map1Crafting.sites.keys()].map(id => [id, 1]));
   game.catalog = { defeats: Object.fromEntries([...data.map1Crafting.drops.keys()].map(id => [id, 1])) };
@@ -213,7 +209,7 @@ test('295件すべてを進行解禁・複数素材の消費・生成まで通�
   assert.deepEqual([...stars], [1, 2, 3, 4, 5]);
 });
 
-test('MAP2〜5の公開154レシピは解禁・支払いを保ち、全部位で異なる6系統を抽選する', () => {
+test('MAP2〜5の公開154レシピは武器のみ初期解放し、全部位で支払いと異なる6系統の抽選を行う', () => {
   const game = newGame();
   const previous = { ...data, map1Crafting: { ...data.map1Crafting, affixQuality: undefined } };
   const stars = new Map();
@@ -226,11 +222,15 @@ test('MAP2〜5の公開154レシピは解禁・支払いを保ち、全部位で
     const before = craftAccess(previous, def, 11, game);
     const { affixQuality, fixedEffects, ...unchanged } = recipe;
     assert.deepEqual({ ...access, recipe: { ...unchanged, affixQuality: undefined } }, { ...before, recipe: { ...before.recipe, affixQuality: undefined } }, def.id);
-    assert.equal(craftAccess(data, def, requiredLevel - 1, game).unlocked, false, def.id);
+    if (def.slot === 'weapon') {
+      assert.deepEqual(craftAccess(data, def, 1, game), { recipe, requiredLevel: null, unlocked: true }, def.id);
+    } else {
+      assert.equal(craftAccess(data, def, requiredLevel - 1, game).unlocked, false, def.id);
+    }
     assert.equal(recipe.affixQuality.slots, 6, def.id);
 
     const stock = Object.fromEntries(parseAmounts(recipe.materials).map(({ id, count }) => [id, count]));
-    game.facilities.workshop = requiredLevel;
+    game.facilities.workshop = requiredLevel ?? 1;
     game.gold = Number(recipe.gold);
     game.storage.materials = { ...stock };
     craft(data, game, def, seededRng(19));
@@ -274,7 +274,7 @@ test('MAP2〜5の強敵装備45種は討伐素材から製作でき、旧個体�
     assert.ok(monsterLootSummary(data, monster, dungeonId).materials.some(row => row.id === material), id);
     game.storage.materials = { [material]: count(materials.materials, material) };
     game.gold = recipe.gold;
-    assert.equal(canCraft(data, game, def), false, id);
+    assert.equal(canCraft(data, game, def), def.slot === 'weapon', id);
     recordMonsterDefeats(game, [{ ...enemy, hp: 0 }]);
     assert.equal(canCraft(data, game, def), true, id);
     craft(data, game, def, seededRng(100));
@@ -313,7 +313,7 @@ test('新規遠征はMAP2でも通常装備を落とさず、旧遠征は従来�
   assert.ok(old.gear.length > 0);
 });
 
-test('★6〜7の標準装備78種は対応工房Lvと種類不問のエッセンスで製作できる', () => {
+test('★6〜7の標準装備78種は種類不問のエッセンスを使い、工房Lv条件は防具に適用する', () => {
   const game = newGame();
   assert.equal(data.regionalCrafting.genericRecipes.size, 78);
   for (const [id, recipe] of data.regionalCrafting.genericRecipes) {
@@ -322,9 +322,12 @@ test('★6〜7の標準装備78種は対応工房Lvと種類不問のエッセ�
     const essence = [...data.essenceDefs.values()].filter(row => row.essenceStage === need.exactStage)[def.slot === 'weapon' ? 0 : 1];
     game.gold = recipe.gold;
     game.storage.materials = { [essence.id]: need.count };
-    game.facilities.workshop = recipe.workshop_rank - 1;
-    assert.equal(canCraft(data, game, def), false, id);
-    game.facilities.workshop++;
+    game.facilities.workshop = 1;
+    if (def.slot !== 'weapon') {
+      game.facilities.workshop = recipe.workshop_rank - 1;
+      assert.equal(canCraft(data, game, def), false, id);
+      game.facilities.workshop++;
+    }
     assert.equal(canCraft(data, game, def), true, id);
     craft(data, game, def, seededRng(13));
     const gear = game.storage.gear.pop();
