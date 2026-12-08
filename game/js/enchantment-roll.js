@@ -1,3 +1,4 @@
+import { facilityLevel } from './facilities.js';
 import { AFFIX_V2, usesAffixV2, rollAffixV2, affixWorkshopMultiplier, affixV2CommonBasis, affixV2UniqueBasis, affixV2Sample } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { roundEquipmentGold } from './gold.js?v=skill-growth-2';
@@ -23,9 +24,11 @@ export function enchantCost(data, def, mode = 'full') {
   return rule ? roundEquipmentGold(Number(income) * rule.goldIncomeRatio)
     : Number(economy?.craft_gold ?? 0) * 2;
 }
-export const facilityValueMul = (data, game, generation = activeAffixGeneration(data)) =>
-  affixWorkshopMultiplier(data, game.facilities?.workshop, generation) ?? Number(data.enchantGrades.find(row =>
-    Number(row.workshop_rank) === Number(game.facilities?.workshop ?? 1))?.value_mul ?? 0.7);
+export function facilityValueMul(data, game, generation = activeAffixGeneration(data)) {
+  const level = facilityLevel(data, game, 'workshop');
+  return affixWorkshopMultiplier(data, level, generation) ?? Number(data.enchantGrades.find(row =>
+    Number(row.workshop_rank) === level)?.value_mul ?? 0.7);
+}
 
 function rulesFor(data, slot) {
   const kind = category(slot);

@@ -1,6 +1,6 @@
 # 装備・制作・エンチャント
 
-[現行仕様索引](README.md) · [素材の入手](monster-materials.md) · [町の費用と投資](town-facilities-11.md)
+[現行仕様索引](README.md) · [素材の入手](monster-materials.md) · [町の費用と施設解放](town-facilities-11.md)
 
 ## 入手・制作
 

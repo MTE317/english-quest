@@ -5,10 +5,9 @@ import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
 import {startRun,startNextBattle,afterBattle,flushPendingLoot,chooseWorldBounty,returnToTown,travelWorldExit} from '../../js/dungeon.js';
 import {nextTurn,prepareQuizAction,setPending,resolvePending} from '../../js/battle.js';
 import {buyItem,revive,stayInn,sellGear} from '../../js/town.js';
-import {jobChangeFee,changeJob,learnSkill,learnBlock,equipSkill,upgradeSkill,upgradeSkillBlock} from '../../js/growth.js';
+import { jobChangeFee,changeJob,learnSkill,learnBlock,equipSkill,upgradeSkill,upgradeSkillBlock, availableJobs } from '../../js/growth.js';
 import {availableAp} from '../../js/ap.js';
 import {canEquip,gearDef,equipFromStorage} from '../../js/character.js';
-import {facilityUpgrade} from '../../js/workshop.js';
 import {chooseAction,prepareNextBattle,rngFor} from '../../../sim/balance.mjs';
 const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([k,p])=>[k,p.endsWith('.json')?readJson(p):readCsv(p).rows]));
 const d=buildGameData({...raw,worldEnemyRedesign:readJson('world_enemy_redesign.json')});
@@ -49,8 +48,6 @@ function battle(s,rng){
 for(const spend of [false,true])for(const seed of [2,7,19,47]){
   const s=new GameSession({storage:new MemoryStorage()});
   s.startNew(createNewGame(d,defaultPartySpecs(d)));spendAP(s,true);
-  const temple2Fee=Number(d.facilityRanks.find(r=>+r.rank===2).invest_cost);
-  const temple3Fee=Number(d.facilityRanks.find(r=>+r.rank===3).invest_cost);
   const jobFee=jobChangeFee(d,s.game.party[0],'dragoon');
   const rand=rngFor(seed^0xaa6655);
   let reached, battles=0,wipes=0;
@@ -58,11 +55,9 @@ for(const spend of [false,true])for(const seed of [2,7,19,47]){
     for(let i=0;i<s.game.party.length;i++)if(s.game.party[i].hp<=0)try{revive(d,s.game,i);}catch{}
     if(s.game.party.filter(m=>m.hp>0).length<3)break;
     if(spend)spendAP(s);
-    if (s.game.facilities.temple===1 && s.game.gold>=temple2Fee+800 && s.game.rank!=='E') facilityUpgrade(d,s.game,'temple');
-    if(s.game.facilities.temple===2 && s.game.gold>=temple3Fee+jobFee && !['E','E+'].includes(s.game.rank)) {
-      facilityUpgrade(d,s.game,'temple');
+    if(s.game.gold>=jobFee && availableJobs(d,s.game).some(job=>job.id==='dragoon')) {
       changeJob(d,s.game,0,'dragoon');
-      reached={seed,spend,completed:attempt-1,battles,wipes,rank:s.game.rank,lv:s.game.party[0].lv,available:availableAp(d,s.game.party[0]),ap:s.game.party[0].ap,gold:s.game.gold,temple2Fee,temple3Fee,jobFee};
+      reached={seed,spend,completed:attempt-1,battles,wipes,rank:s.game.rank,lv:s.game.party[0].lv,available:availableAp(d,s.game.party[0]),ap:s.game.party[0].ap,gold:s.game.gold,jobFee};
       break;
     }
     if(attempt>1)try{stayInn(d,s.game,false);}catch{}

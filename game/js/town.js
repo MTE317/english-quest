@@ -1,10 +1,11 @@
+import { facilityLevel } from './facilities.js';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 // 町の基本：暦・ギルドのクエストと冒険者ランク・各施設。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { maxHp, maxMp, gearDef } from './character.js?v=individual-weapon-rules-1';
 import { addItem } from './loot.js?v=individual-weapon-rules-1';
-import { currentRank, allowedDungeons } from './dungeon.js?v=recipe-unlocks-1';
+import { currentRank, allowedDungeons } from './dungeon.js?v=rank-facilities-1';
 import { monsterPool } from './encounter.js?v=comprehensive-audit-1';
 import { unlockReportedHuntJobs } from './temple.js?v=skill-growth-2';
 
@@ -367,7 +368,7 @@ export function nextRankStatus(data, game) {
   return { next, needs };
 }
 
-/** 名声が足りるランクまで自動昇格。ポイント・素材は消費せず、施設Lvも変えない。 */
+/** 名声が足りるランクまで自動昇格。ポイントは消費せず、町の施設は新しいランクに従って解放される。 */
 export function checkRankUp(data, game) {
   const lines = [];
   for (let st = nextRankStatus(data, game); st && st.needs.length === 0; st = nextRankStatus(data, game)) {
@@ -381,7 +382,9 @@ export function checkRankUp(data, game) {
 export function queueRankUpNotice(data, game, previousRank) {
   const previous = data.ranks.findIndex(rank => rank.id === previousRank);
   const current = data.ranks.findIndex(rank => rank.id === game.rank);
-  if (previous >= 0 && current > previous) game.pendingRankUp = game.rank;
+  if (previous < 0 || current <= previous) return;
+  if (!game.pendingRankUp || !game.pendingRankUpFrom) game.pendingRankUpFrom = previousRank;
+  game.pendingRankUp = game.rank;
 }
 
 // ---------------- 宿屋 ----------------
@@ -420,7 +423,7 @@ const priceWith = (data, game, p) => roundGold(data, p * (1 - discount(data, gam
 
 /** 道具屋の品ぞろえ（items.csv の shop_rank が道具屋のランク以下で、店で売るもの） */
 export function itemShopStock(data, game) {
-  const rank = game.facilities?.item_shop ?? 1;
+  const rank = facilityLevel(data, game, 'item_shop');
   return [...data.items.values()].filter((it) => it.source === '店' && it.price > 0 && it.shopRank <= rank
     && (data.worldRoutes?.version !== 2 || it.effect !== 'return_town'))
     .map((it) => ({ item: it, price: priceWith(data, game, it.price) }));

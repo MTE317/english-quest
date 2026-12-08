@@ -1,11 +1,13 @@
 import { readLegacyRulesJson } from './helpers.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { availableJobs } from '../js/growth.js';
+import { availableJobs, jobChangeFee } from '../js/growth.js';
+import { facilityLevel, workshopEnhanceCap } from '../js/facilities.js';
+import { facilityValueMul } from '../js/enchantment-roll.js';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
-import { checkRankUp, nextRankStatus, questRankPoints } from '../js/town.js';
-import { facilityUpgrade, facilityUnlocks, canBrew } from '../js/workshop.js';
+import { checkRankUp, nextRankStatus, questRankPoints, itemShopStock, buyItem } from '../js/town.js';
+import { availableAlchemyRecipes, brew, canBrew } from '../js/workshop.js';
 import { readCsv, readJson } from './helpers.js';
 
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
@@ -23,27 +25,30 @@ test('依頼ポイントは★と種別に従い、ランクが上がっても�
   assert.equal(questRankPoints(data, game, q), 30);
 });
 
-test('施設Lv上限はランクで決まり、廃止した装備店には投資できない', () => {
+test('累積名声で複数段階を昇格すると4施設が自動解放され、所持金を消費しない', () => {
   const game = fresh();
-  game.gold = 100000;
-  assert.throws(() => facilityUpgrade(data, game, 'workshop'), /上限/);
-  game.rank = 'D';
-  const before = structuredClone(game);
-  assert.throws(() => facilityUpgrade(data, game, 'equipment_shop'), /これ以上/);
-  assert.deepEqual(game, before);
-  assert.deepEqual(facilityUnlocks(data, 'equipment_shop', 2), []);
-  assert.equal(game.facilities.workshop, 1);
-  assert.equal(game.facilities.alchemy, 1);
-  facilityUpgrade(data, game, 'workshop');
-  assert.equal(game.facilities.workshop, 2);
-  const recipe = data.alchemyRecipes.find(row => Number(row.workshop_rank) === 2);
-  assert.ok(recipe);
+  const recipe = data.alchemyRecipes.find(row => row.id === 'rc_resist_fire_1');
+  game.gold = 1000;
+  game.storage.materials = { essence_fire_1: 1 };
+  assert.equal(workshopEnhanceCap(data, game), 3);
+  assert.equal(availableJobs(data, game).length, 8);
+  assert.ok(!itemShopStock(data, game).some(({ item }) => item.id === 'hi_potion'));
   assert.equal(canBrew(data, game, recipe), false);
-  facilityUpgrade(data, game, 'alchemy');
-  assert.equal(game.facilities.alchemy, 2);
-  facilityUpgrade(data, game, 'alchemy');
-  assert.equal(game.facilities.alchemy, 3);
-  assert.throws(() => facilityUpgrade(data, game, 'alchemy'), /上限/);
+  assert.throws(() => brew(data, game, recipe), /調合所Lv/);
+
+  game.rankPoints = data.ranks.find(row => row.id === 'D').pointsRequired;
+  assert.equal(checkRankUp(data, game).length, 2);
+  assert.equal(game.rank, 'D');
+  assert.equal(game.gold, 1000);
+  assert.equal(workshopEnhanceCap(data, game), 7);
+  assert.equal(availableJobs(data, game).length, 20);
+  assert.equal(jobChangeFee(data, game.party[0], 'dragoon'), 7800);
+  assert.ok(availableAlchemyRecipes(data, game).includes(recipe));
+  assert.equal(canBrew(data, game, recipe), true);
+  const potion = itemShopStock(data, game).find(({ item }) => item.id === 'hi_potion');
+  buyItem(data, game, potion.item.id, 1);
+  brew(data, game, recipe);
+  assert.equal(game.gold, 1000 - potion.price - Number(recipe.gold));
 });
 
 test('旧セーブのランク・累積点・工房投資と合格済みの試験を引き継ぐ', () => {
@@ -67,35 +72,24 @@ test('旧セーブのランク・累積点・工房投資と合格済みの試�
   assert.deepEqual(game.facilities, snapshot);
 });
 
-test('工房投資は11段階の費用とギルド上限に従い、エンチャント倍率を上げる', () => {
+test('全ランクで工房の強化上限と現行エンチャント倍率が解放される', () => {
+  const modern = { ...data, equipmentRules: readJson('equipment_rules.json') };
   const game = fresh();
   assert.deepEqual(data.ranks.map(row => row.facilityCap), [1,2,3,4,5,6,7,8,9,10,11]);
-  assert.ok(!data.facilities.some(f => f.id === 'equipment_shop'));
-  assert.deepEqual(data.facilityRanks.map(row => row.invest_cost),
-    [0, 22000, 47000, 86000, 190000, 310000, 330000, 420000, 540000, 690000, 900000]);
-  game.rank = 'E+';
-  game.gold = 21999;
-  assert.throws(() => facilityUpgrade(data, game, 'workshop'), /22000 G必要/);
-  assert.equal(game.facilities.workshop, 1);
-  assert.equal(game.gold, 21999);
-  game.gold = 22000;
-  facilityUpgrade(data, game, 'workshop');
-  assert.equal(game.gold, 0);
-  assert.deepEqual(facilityUnlocks(data, 'workshop', 2), ['エンチャント倍率 0.8倍']);
-  assert.throws(() => facilityUpgrade(data, game, 'workshop'), /上限/);
-  game.rank = 'S'; game.gold = 2000000;
-  game.facilities.workshop = 10;
-  assert.deepEqual(facilityUnlocks(data, 'workshop', 11), ['エンチャント倍率 1.8倍']);
-  facilityUpgrade(data, game, 'workshop');
-  assert.equal(game.facilities.workshop, 11);
+  assert.deepEqual(data.ranks.map(({ id }) => {
+    game.rank = id;
+    return [workshopEnhanceCap(modern, game), facilityValueMul(modern, game)];
+  }), [[3,1],[5,1.03],[7,1.06],[9,1.09],[10,1.12],[10,1.15],[10,1.18],
+    [10,1.21],[10,1.24],[10,1.27],[10,1.3]]);
+  game.rank = 'E';
+  game.facilities.workshop = 4;
+  assert.equal(workshopEnhanceCap(modern, game), 9, '旧セーブの利用可能な段階を保持');
 });
+
 test('神殿Lv7で追加職を解放し、旧Lv12と所持装備は失われない', () => {
   const game = fresh();
-  assert.ok(facilityUnlocks(data, 'temple', 7).length >= 6);
   game.rank = 'S'; game.gold = 2000000;
-  game.facilities.temple = 6;
-  facilityUpgrade(data, game, 'temple');
-  assert.equal(game.facilities.temple, 7);
+  assert.equal(facilityLevel(data, game, 'temple'), 7);
   game.facilities.workshop = 12;
   game.facilities.equipment_shop = 12;
   game.facilities.warehouse = 5;
@@ -110,11 +104,10 @@ test('神殿Lv7で追加職を解放し、旧Lv12と所持装備は失われな�
   assert.equal(game.storage.gear.at(-1).uid, 999);
 });
 
-test('新規は基本8職、神殿投資で実装済み職が増え、既存セーブの取得職は保持', () => {
+test('新規は基本8職、昇格で実装済み職が増え、既存セーブの取得職は保持', () => {
   const game = fresh();
   assert.equal(availableJobs(data, game).length, 8);
-  game.rank = 'E+'; game.gold = 22000;
-  facilityUpgrade(data, game, 'temple');
+  game.rank = 'E+';
   assert.equal(availableJobs(data, game).length, 14);
   const legacy = fresh();
   delete legacy.templeUnlockVersion;
@@ -125,23 +118,22 @@ test('新規は基本8職、神殿投資で実装済み職が増え、既存セ�
   normalizeGame(data, legacy);
   assert.equal(availableJobs(data, legacy).length, count);
 });
-test('調合の新段階には実際に作れるレシピがある', () => {
-  for (const lv of [3, 5, 8, 9, 11]) assert.ok(facilityUnlocks(data, 'alchemy', lv).length, `Lv${lv}`);
-  assert.equal(facilityUnlocks(data, 'temple', 8).length, 0);
+test('調合のまとめレシピは設定されたランクで解放される', () => {
+  const game = fresh();
+  const batch = data.alchemyRecipes.find(row => row.id === 'rc_incense_grand_batch');
+  game.rank = 'A';
+  assert.ok(!availableAlchemyRecipes(data, game).includes(batch));
+  game.rank = 'A+';
+  assert.ok(availableAlchemyRecipes(data, game).includes(batch));
 });
 
-test('神殿はE+から6職ずつ解放し、B（Lv7）で伝説以外の全職がそろう。Lv7が上限', () => {
-  const rules = [...data.jobUnlocks.values()];
-  for (let lv = 2; lv <= 7; lv++) assert.equal(facilityUnlocks(data, 'temple', lv).length, 6, `Lv${lv}`);
-  const legendary = data.jobs.filter(job => job.tier === 'legendary').map(job => job.id);
-  assert.equal(legendary.length, 6);
-  for (const id of legendary) assert.notEqual(data.jobUnlocks.get(id)?.method, '初期', id);
+test('神殿はBで44職まで解放し、伝説職は個別条件で扱う', () => {
   const game = fresh();
-  game.facilities.temple = 7;
+  assert.deepEqual(data.ranks.map(({ id }) => {
+    game.rank = id;
+    return availableJobs(data, game).length;
+  }), [8,14,20,26,32,38,44,44,44,44,44]);
+  assert.equal(facilityLevel(data, game, 'temple'), 7);
   const available = new Set(availableJobs(data, game).map(job => job.id));
-  for (const job of data.jobs) if (job.skillsReady !== false) assert.equal(available.has(job.id), !legendary.includes(job.id), job.id);
-  assert.equal(data.ranks.find(rank => rank.facilityCap >= 7).id, 'B');
-  game.rank = 'S'; game.gold = 1e9;
-  assert.throws(() => facilityUpgrade(data, game, 'temple'), /これ以上/);
-  assert.ok(rules.every(rule => rule.method !== '初期' || Number(rule.temple_level) <= 7));
+  for (const job of data.jobs) if (job.skillsReady !== false) assert.equal(available.has(job.id), job.tier !== 'legendary', job.id);
 });

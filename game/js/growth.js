@@ -1,3 +1,4 @@
+import { facilityLevel, rankForFacilityLevel } from './facilities.js';
 import { retuneSkill } from './skill-rulebook.js?v=skill-retuning-1';
 import { skillEquipmentBlock, applyShieldBonus } from './skill-equipment.js?v=shield-skills-1';
 import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skill-growth-2';
@@ -357,7 +358,7 @@ export function availableJobs(data, game) {
   const unlocked = new Set(game.unlockedJobs ?? []);
   return data.jobs.filter((j) => j.skillsReady !== false && (j.tier === 'base'
     || (data.jobUnlocks?.get(j.id)?.method === '初期'
-      && Number(data.jobUnlocks.get(j.id).temple_level) <= (game.facilities?.temple ?? 1)) || unlocked.has(j.id)));
+      && Number(data.jobUnlocks.get(j.id).temple_level) <= facilityLevel(data, game, 'temple')) || unlocked.has(j.id)));
 }
 
 export function jobChangeFee(data, member, jobId) {
@@ -366,7 +367,7 @@ export function jobChangeFee(data, member, jobId) {
   const unlock = data.jobUnlocks?.get(jobId);
   if (unlock?.method && unlock.method !== '初期') return prices?.first_fee ?? 0;
   const templeLevel = Number(unlock?.temple_level ?? 1);
-  const unlockRank = data.ranks?.find(rank => rank.facilityCap >= templeLevel)?.id;
+  const unlockRank = rankForFacilityLevel(data, templeLevel)?.id;
   return prices?.first_fee_by_unlock_rank?.[unlockRank] ?? prices?.first_fee ?? 0;
 }
 

@@ -7,16 +7,13 @@ import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { makeGear, maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
-import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=craft-affix-slots-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=return-rank-1';
-import { currentRank } from './dungeon.js?v=recipe-unlocks-1';
+import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=rank-facilities-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=rank-facilities-1';
+import { facilityLevel, workshopEnhanceCap } from './facilities.js';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
 import { describeEffect } from './equipment-effects.js?v=total-test-1';
 import { equipmentTier, gearRarity } from './equipment-scaling.js?v=craft-affix-slots-1';
 import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
-
-const facilityFor = () => 'workshop';
-const capFor = (data, game, facility) => data.facilityRanks.find((r) => Number(r.rank) === (game.facilities[facility] ?? 1));
 
 function pay(game, gold, materials = {}) {
   if (!Number.isSafeInteger(gold) || gold < 0) throw new Error('支払い金額が不正です。');
@@ -51,7 +48,7 @@ export function canBrew(data, game, recipe) {
   const item = data.items.get(recipe?.result);
   const qty = Number(recipe?.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0 ||
-      (game.facilities.alchemy ?? 1) < Number(recipe.workshop_rank) ||
+      facilityLevel(data, game, 'alchemy') < Number(recipe.workshop_rank) ||
       (game.items[item.id] ?? 0) + qty > 10 || game.gold < Number(recipe.gold)) return false;
   try {
     typeMaterials(data, game, parseMaterialNeed(data, recipe.materials));
@@ -97,41 +94,9 @@ export function canCraft(data, game, def, options) {
   } catch { return false; }
 }
 
-/** 施設の最大Lv（data/facilities.csv の max_rank）。 */
-export function facilityMaxRank(data, id) {
-  const max = data.facilities.find((f) => f.id === id)?.maxRank;
-  return Number.isFinite(max) ? max : Infinity;
-}
-
-/** 次の投資で実際に増える内容。空の段階への支払いは許可しない。 */
-export function facilityUnlocks(data, id, rank) {
-  if (id === 'workshop') {
-    const grade = data.enchantGrades.find(r => Number(r.workshop_rank) === rank);
-    return grade ? [`エンチャント倍率 ${facilityValueMul(data, { facilities: { workshop: rank } })}倍`] : [];
-  }
-  if (id === 'item_shop') return [
-    ...[...data.items.values()].filter(it => it.source === '店' && it.price > 0 && it.shopRank === rank).map(it => it.name),
-  ];
-  if (id === 'alchemy') return data.alchemyRecipes.filter(r => Number(r.workshop_rank) === rank)
-    .map(r => data.items.get(r.result)?.name ?? r.result);
-  if (id === 'temple') return [...data.jobUnlocks.values()]
-    .filter(r => r.method === '初期' && Number(r.temple_level) === rank
-      && data.jobsById.get(r.job_id)?.skillsReady !== false && data.jobsById.has(r.job_id))
-    .map(r => data.jobsById.get(r.job_id).name);
-  return [];
-}
-
-export function facilityUpgrade(data, game, id) {
-  const rank = (game.facilities[id] ?? 1) + 1;
-  const row = data.facilityRanks.find((r) => Number(r.rank) === rank);
-  if (id === 'equipment_shop' || !row || !data.facilities.some((f) => f.id === id) || rank > facilityMaxRank(data, id)) throw new Error('施設をこれ以上強化できません。');
-  if (rank > currentRank(data, game).facilityCap) throw new Error('冒険者ランクによる施設投資の上限です。');
-  if (!facilityUnlocks(data, id, rank).length) throw new Error('このLvの解放内容はまだ実装されていません。');
-  const cost = Number(row.invest_cost);
-  const materialRule = row.materials ? parseMaterialNeed(data, row.materials) : [];
-  pay(game, cost, typeMaterials(data, game, materialRule));
-  game.facilities[id] = rank;
-  return `施設ランクが ${rank} に上がった。`;
+export function availableAlchemyRecipes(data, game) {
+  const level = facilityLevel(data, game, 'alchemy');
+  return data.alchemyRecipes.filter(recipe => Number(recipe.workshop_rank) <= level);
 }
 
 export function brew(data, game, recipe) {
@@ -139,7 +104,7 @@ export function brew(data, game, recipe) {
   const item = data.items.get(recipe.result);
   const qty = Number(recipe.qty);
   if (!item || !Number.isInteger(qty) || qty <= 0) throw new Error('調合レシピを使用できません。');
-  if ((game.facilities.alchemy ?? 1) < Number(recipe.workshop_rank)) throw new Error('調合所Lvが足りません。');
+  if (facilityLevel(data, game, 'alchemy') < Number(recipe.workshop_rank)) throw new Error('調合所Lvが足りません。');
   if ((game.items[item.id] ?? 0) + qty > 10) throw new Error('持てる道具は1種類10個までです。');
   pay(game, Number(recipe.gold), typeMaterials(data, game, parseMaterialNeed(data, recipe.materials)));
   game.items[item.id] = (game.items[item.id] ?? 0) + qty;
@@ -190,7 +155,7 @@ export function enhanceQuote(data, game, gear) {
   const row = data.enhanceRates.find(r => Number(r.from_level) === gear.enh);
   const stone = stoneRequirement(data, gear.enh);
   if (!def || !row || !stone) return null;
-  const cap = Number(capFor(data, game, facilityFor(def))?.enhance_cap ?? 0);
+  const cap = workshopEnhanceCap(data, game);
   const pricing = data.balance?.equipment_economy;
   const rule = pricing?.enhance;
   const income = pricing?.workshopIncomeByStar?.[def.star - 1] ?? data.economy.get(def.star)?.run_income;

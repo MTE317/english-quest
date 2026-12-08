@@ -17,8 +17,8 @@
 //   効き目の半分以上が無駄になる時は使わない（宝箱などで得た上位品は温存する）。
 import { createBattle, makeEnemy, setPending, resolvePending, finishBattle, actionOptions, targetKind } from './battle.js?v=battle-commands-1';
 import { maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
-import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=recipe-unlocks-1';
-import { itemShopStock } from './town.js?v=return-rank-1';
+import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=rank-facilities-1';
+import { itemShopStock } from './town.js?v=rank-facilities-1';
 
 export const AUTO_RECOVERY_MAX_STEPS = 200;
 export const PHASES = ['revive', 'cure', 'hp', 'mp'];

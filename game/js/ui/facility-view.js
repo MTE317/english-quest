@@ -1,3 +1,5 @@
+import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
+import { availableJobs } from '../growth.js?v=rank-facilities-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=craft-affix-slots-1';
@@ -5,7 +7,7 @@ import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=legacy-rari
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=renown-only-1';
 import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v=essence-exchange-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=return-rank-1';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=rank-facilities-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { craftRollQuality, gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
 import { knownCraftMaterialSources } from '../craft-material-sources.js?v=crafting-followup-1';
@@ -13,11 +15,11 @@ import { isRecipeUnlocked } from '../recipe-unlocks.js';
 import { makeGear, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=workshop-craft-details-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=recipe-unlocks-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=rank-facilities-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
 import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
-import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=craft-affix-slots-1';
+import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=rank-facilities-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
@@ -72,7 +74,7 @@ function recipePagination(page, goto) {
 }
 
 function alchemyView(data, g, act, selection) {
-  const alchemy = data.alchemyRecipes.filter((recipe) => Number(recipe.workshop_rank) <= (g.facilities.alchemy ?? 1));
+  const alchemy = availableAlchemyRecipes(data, g);
   const deck = el('section');
   function draw() {
     const recipe = effectiveAlchemyRecipe(data, alchemy.find(r => r.id === selection.brew) ?? alchemy[0]);
@@ -489,7 +491,7 @@ export function workshopView(data, g, act, rng, selection) {
       const direction=guide?.priority?'最初の有効枠だけ65%で優先。残りは通常抽選'
         : `抽選重み${guide?.weight??essenceWeight(data, def, material)}倍・確定ではありません`;
       render(preview,
-        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。工房ランク${g.facilities.workshop ?? 1}（数値倍率${facilityValueMul(data, g)}倍）。${item.craftRating ? `現在の${craftSlots}枠の効果をすべて引き直し、レアリティを再判定します。`
+        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。工房ランク${facilityLevel(data, g, 'workshop')}（数値倍率${facilityValueMul(data, g)}倍）。${item.craftRating ? `現在の${craftSlots}枠の効果をすべて引き直し、レアリティを再判定します。`
           : (modern ? '固定相性を除いた抽選効果' : '現在の効果') + 'は消え、個数も引き直します。'}`,
         material ? el('span', {}, ` ${material.name}で出やすい効果：${preferred.slice(0, 5)
           .map((id) => effectLabel(data, id)).join('、')}${preferred.length > 5 ? ` ほか${preferred.length - 5}種` : ''}（${direction}）`) : null,
@@ -508,40 +510,20 @@ export function workshopView(data, g, act, rng, selection) {
   return deck;
 }
 
-export function managementView(data, g, act) {
-  return [
-    data.facilities.map((f) => {
-      const current = g.facilities[f.id] ?? 1;
-      const next = current < facilityMaxRank(data, f.id) ? data.facilityRanks.find((r) => Number(r.rank) === current + 1) : null;
-      const fx = data.facilityEffects.find((r) => r.facility === f.id && Number(r.rank) === current);
-      const nextFx = data.facilityEffects.find((r) => r.facility === f.id && Number(r.rank) === current + 1);
-      const unlocks = next ? facilityUnlocks(data, f.id, current + 1) : [];
-      const cap = data.ranks.find(r => r.id === g.rank)?.facilityCap ?? 1;
-      return el('div', { class: 'panel small' }, `${f.name} Lv. ${current}`,
-        fx ? el('p', { class: 'muted' }, fx.effect) : null,
-        !next && current >= facilityMaxRank(data, f.id) ? el('p', { class: 'muted small' }, '最大Lvです。') : null,
-        next ? el('p', { class: 'muted' }, `次のLv：${nextFx?.effect ?? (unlocks.slice(0, 3).join('・') || '解放内容は準備中')} ／ ${next.invest_cost} G`) : null,
-        next && !unlocks.length ? el('p', { class: 'muted small' }, '解放内容の実装後に投資できます。') : null,
-        next ? btn(`投資する（${next.invest_cost} G）`, () => act((game) => facilityUpgrade(data, game, f.id)),
-          current >= cap || !unlocks.length || g.gold < Number(next.invest_cost)) : null);
-    }),
-  ];
-}
-
 export function templeExtras(data, g, act, selection = {}, jobIcon = () => uiIcon('temple')) {
   const rules = [...data.jobUnlocks.values()].filter(rule => {
     const job = data.jobsById.get(rule.job_id);
     return job && job.skillsReady !== false;
   });
+  const openedJobs = new Set(availableJobs(data, g).map(job => job.id));
+  const requiredRank = rule => rankForFacilityLevel(data, Number(rule.temple_level))?.id;
   const advanced = rules.filter(rule => data.jobsById.get(rule.job_id)?.tier === 'legendary');
   const renderUnlock = (rule) => {
     const job = data.jobsById.get(rule.job_id);
     const name = job.name;
-    const opened = (g.unlockedJobs ?? []).includes(rule.job_id)
-      || (rule.method === '初期' && (g.facilities?.temple ?? 1) >= Number(rule.temple_level));
-    if (opened) return el('p', {}, `${name} ・ 解放済み`);
+    if (openedJobs.has(rule.job_id)) return el('p', {}, `${name} ・ 解放済み`);
     if (rule.method === '討伐報告' || rule.method === '未定') return null; // 解放方法が決まるまで一覧に出さない
-    if (rule.method === '初期') return el('p', {}, `${name} ・ 神殿Lv${rule.temple_level}で解放`);
+    if (rule.method === '初期') return el('p', {}, `${name} ・ 冒険者ランク${requiredRank(rule)}で解放`);
     if (rule.method === '発見') {
       const progress = jobDiscoveryProgress(data, g, rule.job_id);
       const dungeon = data.dungeons.get(progress.dungeonId);
@@ -582,9 +564,7 @@ export function templeExtras(data, g, act, selection = {}, jobIcon = () => uiIco
   const grid = el('div', { class: 'shop-grid temple-job-grid', role: 'group', 'aria-label': '解放する追加ジョブ' },
     midRules.map(rule => {
       const job = data.jobsById.get(rule.job_id);
-      const opened = (g.unlockedJobs ?? []).includes(job.id)
-          || (rule.method === '初期' && (g.facilities?.temple ?? 1) >= Number(rule.temple_level));
-      const status = opened ? '解放済み' : rule.method === '初期' ? `神殿Lv${rule.temple_level}`
+      const status = openedJobs.has(job.id) ? '解放済み' : rule.method === '初期' ? `ランク${requiredRank(rule)}`
           : rule.method === '素材' ? '素材で解放' : '冒険で発見';
       const node = el('button', {
         type: 'button', class: 'shop-slot', 'aria-pressed': 'false',

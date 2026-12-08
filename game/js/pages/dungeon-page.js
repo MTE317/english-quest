@@ -1,7 +1,7 @@
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=item-pixel-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=recipe-unlocks-1';
+import { loadGameData } from '../gamedata.js?v=rank-facilities-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
@@ -13,7 +13,7 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=recipe-unlocks-1';
+} from '../dungeon.js?v=rank-facilities-1';
 import { backpackSummary, addItem } from '../loot.js?v=individual-weapon-rules-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=individual-weapon-rules-1';
 import { createBattleView } from '../ui/battle-view.js?v=battle-even-rows-1';
@@ -21,7 +21,7 @@ import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=lega
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=dungeon-display-1';
-import { showRankUpNotice } from '../ui/rank-up-notice.js';
+import { showRankUpNotice } from '../ui/rank-up-notice.js?v=rank-facilities-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=comprehensive-audit-1';
 
@@ -29,9 +29,9 @@ import { expeditionScene } from '../ui/scenery.js?v=map5-battle-backgrounds-1';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=return-rank-1';
+import { calendarOf } from '../town.js?v=rank-facilities-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=expedition-days-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=recipe-unlocks-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=rank-facilities-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=departure-cards-1';
 
 const view = document.getElementById('view');

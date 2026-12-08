@@ -8,7 +8,8 @@ import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { GameSession } from '../../js/save.js';
 import { buyItem, itemShopStock, stayInn, revive, reviveCost, sellGear } from '../../js/town.js';
 import { cureAtTemple } from '../../js/temple.js';
-import { canCraft, craft, craftAccess, facilityUpgrade } from '../../js/workshop.js';
+import { facilityLevel } from '../../js/facilities.js';
+import { canCraft, craft, craftAccess } from '../../js/workshop.js';
 import { conversionPreview, convertMaterials } from '../../js/essences.js';
 import { drawStudyReward, recordStudy } from '../../js/study-journal.js';
 import { applyTrainingAnswer } from '../../js/training.js';
@@ -226,12 +227,6 @@ function prep(g,rng,tracker,{train=false,preferRank7Brew=false}={}) {
    const n=Math.min(stocks[item.id]-(g.items[item.id]??0),Math.floor(Math.max(0,g.gold-reviveReserve)/price));
    if(n>0)buy(item.id,n);
   }
-  const unlocked=g.facilities.workshop??1;
-  const next=data.facilityRanks.find(row=>Number(row.rank)===unlocked+1);
-  if(next&&g.gold-Number(next.invest_cost)>=reviveReserve){
-   try {expense(entry.expenses,'workshop',g,()=>facilityUpgrade(data,g,'workshop'));entry.upgrades.push(g.facilities.workshop);}
-   catch(error){entry.workshopBlock=error.message;}
-  }
   if(building)convertForBuilding(data,g);
   else if(conversionPreview(data,g).some(row=>row.output)) convertMaterials(data,g);
   if(equipShields){
@@ -384,12 +379,11 @@ function legal(season,seed,accuracy){
  function recordMilestones() {
    if(!apPolicy)return;
    for(const [index, requiredRank] of ['C+','B'].entries()) {
-     const level=6+index, job=nativeJob[index], g=s.game;
+     const job=nativeJob[index], g=s.game;
      if(rankOrder.indexOf(g.rank)<rankOrder.indexOf(requiredRank)||snapshots[requiredRank]?.available)continue;
-     const prior={rank:g.rank,level:g.party[0].lv,ap:g.party.map(m=>m.ap),gold:g.gold,temple:g.facilities.temple,visits:town.length,battles:runs.reduce((a,r)=>a+r.battles.length,0)};
+     const prior={rank:g.rank,level:g.party[0].lv,ap:g.party.map(m=>m.ap),gold:g.gold,temple:facilityLevel(data,g,'temple'),visits:town.length,battles:runs.reduce((a,r)=>a+r.battles.length,0)};
      const clone=structuredClone(g);
      try{
-       while(clone.facilities.temple<level) facilityUpgrade(data,clone,'temple');
        const fee=jobChangeFee(data,clone.party[0],job);
        changeJob(data,clone,0,job);
        snapshots[requiredRank]={...prior,available:true,fee,remaining:clone.gold,apAfter:clone.party[0].ap};
