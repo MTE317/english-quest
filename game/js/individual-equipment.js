@@ -1,4 +1,4 @@
-import { AFFIX_V2, canonicalEffectId, usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
+import { AFFIX_V2, canonicalEffectId, isResistanceAffix, usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 
 export const usesIndividualEquipment = (data,generation=activeAffixGeneration(data)) =>
@@ -143,7 +143,7 @@ export function installArmorEquipment(data, packed, { fullWorld = false } = {}) 
   const definitions = new Map();
   for (const row of packed.equipment) {
     const { id, slot, name, star, base: armorBaseStatsV1, armorWeight, kind, category,
-      status, classification, itemLv, recipeId, description, intrinsicEffects, uniquePool } = row;
+      status, classification, itemLv, recipeId, description, intrinsicEffects, uniquePool, fixedResistanceOnly } = row;
     const old = data.equipment.get(id);
     if (!id || !name || definitions.has(id) || !armorSlots.has(slot) ||
       !Number.isInteger(star) || star < 1 || star > 12 ||
@@ -151,12 +151,16 @@ export function installArmorEquipment(data, packed, { fullWorld = false } = {}) 
       !['generic', 'craft', 'unique'].includes(classification) ||
       (['head', 'body', 'arm'].includes(slot) ? !data.armorWeights.has(armorWeight) : Boolean(armorWeight)) ||
       (old && (old.slot !== slot || old.star !== star || (old.armorWeight || null) !== (armorWeight || null))) ||
+      (fixedResistanceOnly && (slot !== 'accessory' || classification !== 'craft' ||
+        Object.entries(intrinsicEffects ?? {}).length !== 1 ||
+        !Object.entries(intrinsicEffects).every(([key, value]) => isResistanceAffix(key) && value > 0) ||
+        Object.keys(uniquePool ?? {}).some(isResistanceAffix))) ||
       !armorBaseStatsV1 || Object.entries(armorBaseStatsV1).some(([key, value]) => !armorBaseStats.has(key) || !Number.isFinite(value)))
       throw Error(`防具の個別定義が不正：${id}`);
     const base = { ...old, id, slot, name, star, armorWeight, kind,
       armorCategory: category, armorStatus: status, armorClassification: classification, armorBaseStatsV1,
       itemLv: old?.itemLv ?? itemLv, recipeId: recipeId ?? undefined, recipeDescription: description,
-      unique: classification === 'unique' };
+      unique: classification === 'unique', ...(fixedResistanceOnly ? { fixedResistanceOnly } : {}) };
     definitions.set(id, overlayEffects(data, base, intrinsicEffects, uniquePool));
   }
   const recipes = new Map();

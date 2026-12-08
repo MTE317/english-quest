@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame } from '../js/game-state.js';
-import { craft, enchant, enchantFamilies, enchantCandidates } from '../js/workshop.js';
+import { craft, craftAccess, enchant, enchantFamilies, enchantCandidates } from '../js/workshop.js';
+import { armorAcquisitionDefinition } from '../js/individual-equipment.js';
 import { rollAffixes, affixVariants } from '../js/loot.js';
 import { gearEffects, maxHp, maxMp, makeGear } from '../js/character.js';
 import { learnSkill, equipSkill, isLearned, upgradeSkill, learnedSkillLevel } from '../js/growth.js';
@@ -18,14 +19,15 @@ const fresh = (job = 'warrior') => createNewGame(data,
 const additions = data.balance.content_updates;
 
 test('序盤の専用装備は固有候補を持つユニークとして制作・再抽選できる', () => {
-  const recipes = data.recipes.filter(row => Number(row.workshop_rank) <= 3);
-  assert.ok(recipes.length >= 92);
-  for (const recipe of recipes) {
-    const id = recipe.id;
-    const def = data.equipment.get(id);
-    const rank = Number(recipe.workshop_rank);
+  const entries = [...data.equipment.values()].flatMap(def => {
+    const access = craftAccess(data, def, 3);
+    return access?.unlocked && access.recipe ? [{ def, ...access }] : [];
+  });
+  assert.ok(entries.length >= 92);
+  for (const { def, recipe, requiredLevel: rank } of entries) {
+    const id = def.id;
     assert.ok([1, 2, 3].includes(rank));
-    assert.ok(Object.keys(uniqueCandidates(data, def)).length >= 4, id);
+    assert.ok(Object.keys(uniqueCandidates(data, armorAcquisitionDefinition(data, id) ?? def)).length >= 4, id);
     const game = fresh(); game.gold = 1e6; game.facilities.workshop = rank;
     for (const { id: materialId, count } of parseAmounts(recipe.materials)) game.storage.materials[materialId] = count;
     craft(data, game, def, seededRng(99));

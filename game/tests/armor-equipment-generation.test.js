@@ -13,8 +13,8 @@ const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const stage = { armorRulesGeneration: ARMOR_DEFINITION_V1, effectSchema: 2 };
 const fit = game => game.party.find(m => m.equip.head?.id === 'heavy_head_t1');
 
-test('506個別定義を読み込むが、従来の定義・入手先は置換しない', () => {
-  assert.equal(data.armorEquipment.definitions.size, 506);
+test('538個別定義を読み込むが、従来の定義・入手先は置換しない', () => {
+  assert.equal(data.armorEquipment.definitions.size, 538);
   const game = fresh(), gear = fit(game).equip.head;
   assert.equal(gear.armorRulesGeneration, undefined);
   assert.equal(gearDef(data, gear), data.equipment.get(gear.id));
