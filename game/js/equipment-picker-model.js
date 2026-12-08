@@ -5,7 +5,7 @@ import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { effectiveSkill, skillWeaponBlock } from './growth.js?v=rank-facilities-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { equipmentTier, equipmentBaseMultiplier, gearRarity, gearRarityLabel } from './equipment-scaling.js?v=craft-affix-slots-1';
-import { describeEffect, effectLabel } from './equipment-effects.js?v=total-test-1';
+import { effectDisplay } from './equipment-effects.js?v=enchantment-effect-rows-1';
 
 export const EQUIPMENT_PAGE_SIZE = 24;
 const rarityOrder = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'origin'];
@@ -72,8 +72,7 @@ export function equipmentBaseRows(data, member, gear) {
 export function equipmentEffectRows(data, member, gear) {
   if (!gear) return [];
   const def = gearDef(data, gear), rows = [];
-  const add = (group, key, value) => rows.push({id:group+':'+key,group,key,label:effectLabel(data,key),value,
-    text:describeEffect(data,key,value)});
+  const add = (group, key, value) => rows.push({id:group+':'+key,group,key,value,...effectDisplay(data,key,value)});
   if (def.addedElement) add('専用効果','ELEMENT:'+def.addedElement,1);
   for (const [key,value] of Object.entries(def.intrinsicEffects ?? {})) add(key.startsWith('ELEM_RES:')?'固定相性':'専用効果',key,value);
   // 実際に適用される強化・両手補正を含める。固定効果と個体効果を二重計上しない。

@@ -11,7 +11,7 @@ import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } fr
 import { matchesNeed, parseMaterialNeed } from './town.js?v=rank-facilities-1';
 import { facilityLevel, workshopEnhanceCap } from './facilities.js';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
-import { describeEffect } from './equipment-effects.js?v=total-test-1';
+import { describeEffect } from './equipment-effects.js?v=enchantment-effect-rows-1';
 import { equipmentTier, gearRarity } from './equipment-scaling.js?v=craft-affix-slots-1';
 import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
 

@@ -13,11 +13,12 @@ import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=craft-aff
 import { knownCraftMaterialSources } from '../craft-material-sources.js?v=crafting-followup-1';
 import { isRecipeUnlocked } from '../recipe-unlocks.js';
 import { makeGear, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
-import { equipmentDetails, itemShopView } from './town-shops.js?v=enchantment-display-1';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=enchantment-effect-rows-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=rank-facilities-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=enchantment-effect-rows-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
-import { effectLabel, describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
+import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=enchantment-effect-rows-1';
+import { equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=enchantment-effect-rows-1';
 import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
 import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=rank-facilities-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
@@ -420,15 +421,12 @@ export function workshopView(data, g, act, rng, selection) {
     const inStorage = g.storage.gear.includes(item);
     const definition = definitionForInstance(data,item);
     const icon = equipmentIcon(definition, data);
-    const affinity = describeIntrinsicEffects(data, definition);
+    const fixedEffects = intrinsicEffectLines(data, definition);
     const salvage = inStorage ? bulkDismantleText(bulkDismantleYield(data, [item]), data) : null;
     const stats = Object.entries(item.affixes ?? {});
     const owner=g.party.find(m=>Object.values(m.equip??{}).some(gear=>gear?.uid===item.uid));
-    const describeRoll=(key,raw)=>{
-      const effective=item.effectSchema===AFFIX_V2
-        ? derivedAffixV2Value(data,item,definition,owner??g,key,raw):raw;
-      return describeEffect(data,key,effective)+(effective!==raw?`（元の数値 ${raw}）`:'');
-    };
+    const effectValue = (key, raw) => item.effectSchema === AFFIX_V2
+      ? derivedAffixV2Value(data, item, definition, owner ?? g, key, raw) : raw;
     const hasNumber=key=>item.effectSchema===AFFIX_V2
       ? data.affixV2?.registry.get(key)?.numeric===true:numericEffect(key);
     const price = enchantCost(data, definition, 'value');
@@ -441,9 +439,14 @@ export function workshopView(data, g, act, rng, selection) {
       icon ? el('p', { class: 'gear-with-icon' },
         icon, el('span', {}, `${definition.name}${item.enh > 0 ? ` +${item.enh}` : ''}`)) : null,
       el('p', { class: 'small muted' }, rarityLabel),
-      affinity ? el('p', { class: 'small' }, el('strong', {}, affinity)) : null,
-      el('p', { class: 'small' }, `エンチャント ${stats.length}個：${stats.length ? stats.map(([key, value]) =>
-        `${item.craftRating || item.affixOrigins?.[key] === 'common' ? '' : item.affixOrigins?.[key] === 'unique' ? '固有 ' : '旧方式 '}${describeRoll(key,value)}`).join('、') : 'なし'}`),
+      fixedEffects.length ? el('div', { class: 'small' }, fixedEffects) : null,
+      el('p', { class: 'small' }, `エンチャント ${stats.length}個`, stats.length ? null : '：なし'),
+      stats.length ? el('div', { class: 'small' }, stats.map(([key, raw]) => {
+        const value = effectValue(key, raw);
+        const origin = item.affixOrigins?.[key];
+        const prefix = item.craftRating || origin === 'common' ? '' : origin === 'unique' ? '固有 ' : '旧方式 ';
+        return equipmentEffectLine(effectDisplay(data, key, value), { prefix, original: value !== raw ? raw : undefined });
+      })) : null,
       upgrade ? el('p', { class: 'small muted' }, (() => {
         const stone = upgrade.stone;
         return `+${item.enh + 1}：${upgrade.price} G・成功率${Math.round(upgrade.odds * 100)}% ／ ${stone.name} ${availableStones(g, stone)}/${stone.count}個分（石${g.storage.materials[stone.id] ?? 0}個・欠片${g.storage.materials[stoneFragmentId(STONE_STAGES.findIndex(row => row.id === stone.id) + 1)] ?? 0}個、欠片3個＝石1個）`;
@@ -459,8 +462,10 @@ export function workshopView(data, g, act, rng, selection) {
         el('p', { class: 'small muted' }, `選んだ効果の種類は変わりません。${price} G・粉${powder}個。数値が下がることもあります。`),
         stats.filter(([key]) => hasNumber(key)).map(([key, value]) => {
           const reason = rerollBlockReason(data, definition, item, key);
+          const effective = effectValue(key, value);
+          const description = describeEffect(data, key, effective) + (effective !== value ? `（元の数値 ${value}）` : '');
           return el('div', {},
-            btn(`${describeRoll(key,value)} の数値を引き直す`,
+            btn(`${description} の数値を引き直す`,
               () => act(game => reroll(data, game, currentGear(game, item.uid), key, rng())), !affordable || Boolean(reason)),
             reason ? el('p', { class: 'small muted' }, reason) : null);
         })) : null,

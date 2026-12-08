@@ -16,6 +16,7 @@ import { isRecipeUnlocked } from '../js/recipe-unlocks.js';
 import { craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll } from '../js/workshop.js';
 import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../js/workshop-materials.js';
 import { numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../js/enchantment-roll.js';
+import { describeEffect, effectDisplay } from '../js/equipment-effects.js';
 import { readCsv, readJson } from './helpers.js';
 
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
@@ -33,7 +34,8 @@ function view(game, selection = { tab: 'gear' }) {
     el, render: (root, ...children) => { root.children = children.flat(Infinity).filter(c => c != null && c !== false); },
     btn: (label, onclick, disabled = false) => el('button', { onclick, disabled }, label),
     equipmentIcon: () => null, uiIcon: () => null,
-    describeIntrinsicEffects: () => '', describeEffect: () => '',
+    intrinsicEffectLines: () => [], effectDisplay, describeEffect,
+    equipmentEffectLine: ({label, amount}) => el('span', {}, label, amount),
     craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll, stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost, numericEffect, rerollBlockReason, enchantCost,
     panel: (...children) => el('details', {}, ...children), option: (label, value) => el('option', { value }, label),
     enchantFamilies: () => [], facilityLevel, facilityValueMul, uniqueCandidates: () => [],

@@ -2,7 +2,7 @@ import { el } from '../dom.js?v=skill-growth-2';
 import { workshopEnhanceCap } from '../facilities.js';
 import { itemShopStock } from '../town.js?v=rank-facilities-1';
 import { availableJobs } from '../growth.js?v=rank-facilities-1';
-import { availableAlchemyRecipes } from '../workshop.js?v=rank-facilities-1';
+import { availableAlchemyRecipes } from '../workshop.js?v=enchantment-effect-rows-1';
 import { facilityValueMul } from '../enchantment-roll.js?v=rank-facilities-1';
 
 function addedEntries(before, after) {

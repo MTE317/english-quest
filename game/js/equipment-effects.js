@@ -43,14 +43,21 @@ export function effectLabel(data, key) {
   }
   return LABELS[key] ?? key;
 }
-export function describeEffect(data, key, value) {
-  if (key.startsWith('ELEMENT:')) return effectLabel(data, key);
-  if (key === 'ENDURE') return effectLabel(data, key);
-  const amount = Math.round(value * 10) / 10;
+export function effectDisplay(data, key, value, { intrinsic = false } = {}) {
   const label = effectLabel(data, key);
-  if (key === 'CRIT_MP') return `${label}：最大MPの${amount}%（正解して会心が命中した時。一行動に一回・技能は支払MPまで）`;
-  if (key === 'ATTACK_HEAL') return `${label}：実ダメージの${amount}%（正解時、最も傷ついた生存中の味方一人。一行動に一回）`;
-  if (key === 'OVERHEAL_SHIELD') return `${label}：余剰回復量の${amount}%（正解した回復魔法。付与巡と続く2巡・対象の最大HP20%まで・重ねても加算しない）`;
+  if (key.startsWith('ELEMENT:') || key === 'ENDURE') return { label };
+  if (intrinsic && key.startsWith('ELEM_RES:')) {
+    const id = key.slice('ELEM_RES:'.length);
+    const element = data.elements?.get(id)?.name ?? id;
+    return { label: `${element}ダメージ`, amount: `${value >= 0 ? '−' : '＋'}${Math.abs(value)}%`, separator: '' };
+  }
+  const amount = Math.round(value * 10) / 10;
+  if (key === 'CRIT_MP') return { label, amount: `最大MPの${amount}%`, separator: '：',
+    note: '正解して会心が命中した時。一行動に一回・技能は支払MPまで' };
+  if (key === 'ATTACK_HEAL') return { label, amount: `実ダメージの${amount}%`, separator: '：',
+    note: '正解時、最も傷ついた生存中の味方一人。一行動に一回' };
+  if (key === 'OVERHEAL_SHIELD') return { label, amount: `余剰回復量の${amount}%`, separator: '：',
+    note: '正解した回復魔法。付与巡と続く2巡・対象の最大HP20%まで・重ねても加算しない' };
   const note = key === 'FIRST_HIT' ? '戦闘で最初の攻撃行動'
     : key === 'NORMAL_SKILL' ? '正解して通常攻撃が命中した後、次の行動が攻撃技能なら有効。他の行動で解除'
     : key === 'EVA_COUNTER' ? '物理攻撃を回避した時・一巡に一回まで'
@@ -60,21 +67,33 @@ export function describeEffect(data, key, value) {
     || key.startsWith('TYPE_BONUS:') || key.startsWith('ELEM_RES:') || key.startsWith('VS_STATUS:')
     || key.startsWith('ELEM_DMG:') || key.startsWith('STATUS_RATE:') || key.startsWith('STATUS_RES:')
     || key.startsWith('DOT_POWER:');
-  return `${label} ${amount >= 0 ? '+' : ''}${amount}${key === 'HIT' ? 'ポイント' : percentage ? '%' : ''}${note ? `（${note}）` : ''}`;
-}
-export function describeFixedEffects(data, def) {
-  const effects = Object.entries(def?.fixedEffects ?? {}).map(([key, value]) => describeEffect(data, key, value));
-  const element = def?.addedElement ? `${data.elements?.get(def.addedElement)?.name ?? def.addedElement}属性追加` : null;
-  return [...(element ? [element] : []), ...effects].join(' ／ ');
+  const unit = key === 'HIT' ? 'ポイント' : percentage ? '%' : '';
+  return { label, amount: `${amount >= 0 ? '+' : ''}${amount}${unit}`, note };
 }
 
+function effectText({ label, amount, separator = ' ', note }) {
+  return label + (amount ? separator + amount : '') + (note ? `（${note}）` : '');
+}
+
+export function describeEffect(data, key, value) {
+  return effectText(effectDisplay(data, key, value));
+}
+
+export function fixedEffectDisplays(data, def) {
+  const effects = Object.entries(def?.fixedEffects ?? {}).map(([key, value]) => effectDisplay(data, key, value));
+  if (def?.addedElement) effects.unshift(effectDisplay(data, 'ELEMENT:' + def.addedElement));
+  return effects;
+}
+
+export function describeFixedEffects(data, def) {
+  return fixedEffectDisplays(data, def).map(effectText).join(' ／ ');
+}
 
 /** 確定相性はエンチャント候補・個体の抽選効果と混ぜない。 */
+export function intrinsicEffectDisplays(data, def) {
+  return Object.entries(def?.intrinsicEffects ?? {}).map(([key, value]) => effectDisplay(data, key, value, { intrinsic: true }));
+}
+
 export function describeIntrinsicEffects(data, def) {
-  return Object.entries(def?.intrinsicEffects ?? {}).map(([key, value]) => {
-    if (!key.startsWith('ELEM_RES:')) return describeEffect(data, key, value);
-    const id = key.slice('ELEM_RES:'.length);
-    const element = data.elements?.get(id)?.name ?? id;
-    return `${element}ダメージ${value >= 0 ? '−' : '＋'}${Math.abs(value)}%`;
-  }).join(' ／ ');
+  return intrinsicEffectDisplays(data, def).map(effectText).join(' ／ ');
 }

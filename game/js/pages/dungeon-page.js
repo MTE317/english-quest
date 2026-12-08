@@ -17,11 +17,11 @@ import {
 import { backpackSummary, addItem } from '../loot.js?v=individual-weapon-rules-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=individual-weapon-rules-1';
 import { createBattleView } from '../ui/battle-view.js?v=battle-even-rows-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=enchantment-display-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=enchantment-effect-rows-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=dungeon-display-1';
-import { showRankUpNotice } from '../ui/rank-up-notice.js?v=rank-facilities-1';
+import { showRankUpNotice } from '../ui/rank-up-notice.js?v=enchantment-effect-rows-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=comprehensive-audit-1';
 

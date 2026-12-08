@@ -19,7 +19,7 @@ const itemCategories = [
 const gearCategories = [
   { id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' },
 ];
-import { describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
+import { intrinsicEffectLines } from './equipment-effect-display.js?v=enchantment-effect-rows-1';
 
 const statLabels = {
   attack: '武器攻撃力', offhandAttack: 'サブ攻撃力', def: '防御力', res: '魔法防御力',
@@ -74,9 +74,9 @@ function statChanges(before, after, slot) {
 
 export function equipmentDetails(data, game, def, gear, { showWeaponFeature = true } = {}) {
   const slots = { weapon: ['weapon', 'offhand'], shield: ['offhand'], accessory: ['accessory1', 'accessory2'] }[def.slot] ?? [def.slot];
-  const affinity = describeIntrinsicEffects(data, def);
+  const fixed = intrinsicEffectLines(data, def);
   return el('section', { class: 'shop-comparison' }, el('h3', {}, '装備条件・性能比較'),
-    affinity ? el('p', { class: 'small' }, el('strong', {}, affinity)) : null,
+    fixed.length ? el('div', { class: 'small' }, fixed) : null,
     showWeaponFeature && def.slot === 'weapon' ? el('p', { class: 'muted small' },
       `武器特性：${weaponCategoryFeature(data, data.weaponTypes.get(def.kind), game)}`) : null,
     game.party.map((member) => {

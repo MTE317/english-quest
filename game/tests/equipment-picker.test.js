@@ -78,7 +78,7 @@ test('付与効果は強化・両手補正を含め、旧エンチャントと�
   gear.enchants=[{stat:'MAG',value:3}];
   const rows=equipmentEffectRows(data,member,gear), def=gearDef(data,gear);
   assert.equal(rows.find(r=>r.group==='固有付与').value,gearEffects({...gear,enchants:[]},{...def,intrinsicEffects:{}},data,member).STR);
-  assert.ok(rows.some(r=>r.group==='エンチャント'&&r.text.includes('MAG +3')));
+  assert.ok(rows.some(r=>r.group==='エンチャント'&&r.label==='MAG'&&r.amount==='+3'));
   assert.ok(rows.some(r=>r.key==='ELEM_RES:fire'));
   const legacy=realGameData(), oldDef=[...legacy.equipment.values()].find(d=>Object.keys(d.fixedEffects||{}).length);
   assert.ok(oldDef);
