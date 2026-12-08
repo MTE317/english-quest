@@ -153,7 +153,7 @@ test('過去に保存されたnullや空の抽選結果・残高を自動復旧�
   const loaded=reload(game);assert.deepEqual(loaded.storage.gear,game.storage.gear);assert.equal(loaded.gold,game.gold);assert.deepEqual(loaded.storage.materials,game.storage.materials);
 }));
 
-test('工房では武器16種と防具9種を★・製作可否と組み合わせて絞り込める', () => fixture(({ view }) => {
+test('工房では武器16種と防具9種を★・製作可否と組み合わせて絞り込める', () => fixture(({ game, view }) => {
   const root = view({ craftMode: 'standard' });
   const options = label => nodes(root).find(n => n.tag === 'label' && n.children[0]?.text === label)
     ?.children.find(n => n.tag === 'select');
@@ -176,9 +176,14 @@ test('工房では武器16種と防具9種を★・製作可否と組み合わ�
   change('防具カテゴリ', 'all');
   assert.ok(definitions().some(def => def.slot === 'head'));
   change('防具カテゴリ', 'body:light');
+  const gold = game.gold;
+  game.gold = 0;
   nodes(root).find(n => n.tag === 'input' && n.value === 'craftable').events.change();
   assert.equal(definitions().length, 0);
   assert.match(root.textContent, /この条件で作れる装備はありません/);
+  game.gold = gold;
+  nodes(root).find(n => n.tag === 'input' && n.value === 'craftable').events.change();
+  assert.ok(definitions().length > 0);
 
   change('装備種別', 'shield');
   assert.equal(options('防具カテゴリ'), undefined);
@@ -188,7 +193,7 @@ test('工房では武器16種と防具9種を★・製作可否と組み合わ�
   assert.ok(definitions().every(def => def.kind === 'sword' && def.star === 2));
 }));
 
-test('公開データの工房で武器の初期公開と、防具の解禁・制作・評価・分解を確認する', async t => {
+test('公開装備は工房Lv1から表示され、素材と費用を払って制作・評価・分解できる', async t => {
   t.mock.method(globalThis, 'fetch', async url => {
     const file = new URL(url).pathname.split('/').at(-1);
     try { return new Response(await readFile(dataPath(file), 'utf8')); }
@@ -199,6 +204,30 @@ test('公開データの工房で武器の初期公開と、防具の解禁・�
   });
   const modern = await loadGameData();
   assert.equal(modern.map1Crafting.recipes.size, 295);
+  fixture(({ game, view, button }) => {
+    assert.equal(game.facilities.workshop, 1);
+    const examples = {
+      armor: 'affinity_u_map1_thorn_crown', shield: 'cr_shield_dragon',
+      cloak: 'u_orthez_shroud', accessory: 'u_almiraj_pin',
+    };
+    const ids = new Set();
+    for (const [craftCategory, recipe] of Object.entries(examples)) {
+      const root = view({ craftCategory, recipe });
+      const categoryIds = nodes(root).map(node => node.attrs['data-workshop-item']).filter(Boolean);
+      assert.ok(categoryIds.includes(recipe), recipe);
+      categoryIds.forEach(id => ids.add(id));
+      assert.doesNotMatch(root.textContent, /解禁|工房Lv/);
+    }
+    assert.equal(ids.size, 293);
+
+    const selection = { craftCategory: 'accessory', recipe: 'u_almiraj_pin' };
+    game.gold = 0;
+    assert.ok('disabled' in button(view(selection), '制作する').attrs);
+    game.storage.materials = { map1_almiraj_horn: 1, essence_ice_1: 2 };
+    button(view(selection), '制作する').click();
+    assert.equal(game.storage.gear.at(-1).id, 'u_almiraj_pin');
+    assert.deepEqual(game.storage.materials, {});
+  }, modern);
   fixture(({ game, view, button }) => {
     assert.equal(game.facilities.workshop, 1);
     game.gold = 650;
@@ -273,24 +302,26 @@ test('公開データの工房で武器の初期公開と、防具の解禁・�
   }, modern);
   fixture(({ game, view, button }) => {
     const id = 'resist_s5_elem_res_dark';
-    const rank = modern.armorEquipment.recipes.get(id).workshop_rank;
-    game.facilities.workshop = rank - 1;
-    game.gold = 100_000;
+    assert.equal(game.facilities.workshop, 1);
+    const price = modern.armorEquipment.recipes.get(id).gold;
+    game.gold = price - 1;
     Object.assign(game.storage.materials, { map2_reservoir_aquaguard_mat: 7, essence_machine_2: 2 });
     const selection = { craftCategory: 'accessory', craftStar: '5', recipe: id };
     let root = view(selection);
     assert.match(root.textContent, /エンチャントを6種類抽選し、数値の引きでレアリティが決まります/);
     assert.doesNotMatch(root.textContent, /固有候補/);
     assert.ok('disabled' in button(root, '制作する').attrs);
-    game.facilities.workshop = rank;
+    game.gold++;
     root = view(selection);
     button(root, '制作する').click();
     const gear = game.storage.gear.at(-1);
     assert.equal(gear.id, id);
+    assert.equal(game.gold, 0);
     const gearTab = view({ tab: 'gear', gear: gear.uid });
     assert.match(gearTab.textContent, /引きの平均/);
     assert.match(gearTab.textContent, /エンチャント\s*6個/);
-    button(gearTab, 'すべて再抽選する').click();
+    game.gold = 100_000;
+    button(view({ tab: 'gear', gear: gear.uid }), 'すべて再抽選する').click();
     assert.equal(game.storage.materials.enchant_powder, 30);
     assert.equal(Object.keys(gear.affixes).length, 6);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);

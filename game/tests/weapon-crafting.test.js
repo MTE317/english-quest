@@ -48,10 +48,7 @@ test('#405の全130本を工房Lv1の初期セーブで、指定の費用・素�
     assert.equal(def.star, Number(star), id);
     assert.equal(weaponHandsForGeneration(data, def), hands === '片手' ? 1 : 2, id);
     assert.equal(previous.equipment.has(id), group === '既存', id);
-    const { recipe, requiredLevel, unlocked, requirement } = craftAccess(data, def, 1, game);
-    assert.equal(requiredLevel, null, id);
-    assert.equal(unlocked, true, id);
-    assert.equal(requirement, undefined, id);
+    const { recipe } = craftAccess(data, def);
     assert.equal(recipe.gold, Number(price.replaceAll(',', '')), id);
     const stock = materialsFor(recipe);
     assert.equal(recipe.genericMaterials ? '第1段階のエッセンス ×1（種類不問）'
@@ -91,7 +88,7 @@ test('#405の全130本を工房Lv1の初期セーブで、指定の費用・素�
   for (const [kind, pair] of counts) assert.deepEqual(pair, [['hammer', 'staff'].includes(kind) ? 5 : 4, 4], kind);
 });
 
-test('銀系は第1段階のエッセンス1個と1,200Gを要求し、防具の進行条件は維持する', () => {
+test('銀系は第1段階のエッセンス1個と1,200Gを要求する', () => {
   const game = newGame();
   const silver = data.equipment.get('sword_t6');
   game.gold = 1200;
@@ -105,11 +102,6 @@ test('銀系は第1段階のエッセンス1個と1,200Gを要求し、防具の
   assert.equal(canCraft(data, game, silver), false);
   game.gold++;
   assert.equal(canCraft(data, game, silver), true);
-  for (const id of ['resist_s5_elem_res_dark', 'heavy_head_t12']) {
-    const access = craftAccess(data, data.equipment.get(id), 1, game);
-    assert.deepEqual(access, craftAccess(previous, previous.equipment.get(id), 1, game));
-    assert.equal(access.unlocked, false, id);
-  }
 });
 
 test('★4・★5の123本は工房Lv1で製作でき、拡張用の仮枠6本は製作やドロップの対象外', () => {
@@ -120,7 +112,7 @@ test('★4・★5の123本は工房Lv1で製作でき、拡張用の仮枠6本�
   for (const [id, recipe] of data.weaponCrafting) {
     const def = data.equipment.get(id);
     if (def.star < 4) continue;
-    assert.deepEqual(craftAccess(data, def, 1, game), { recipe, requiredLevel: null, unlocked: true }, id);
+    assert.deepEqual(craftAccess(data, def), { recipe }, id);
     const stock = materialsFor(recipe, def.star);
     game.gold = recipe.gold;
     game.storage.materials = { ...stock };

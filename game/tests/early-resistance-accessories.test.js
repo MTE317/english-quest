@@ -17,9 +17,7 @@ const accessories = [...data.armorEquipment.definitions.values()].filter(def => 
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 
 function makeFromRecipe(game, def, rng) {
-  const entry = craftAccess(data, def, 2);
-  const { recipe } = entry;
-  game.facilities.workshop = entry.requiredLevel;
+  const { recipe } = craftAccess(data, def);
   game.gold = recipe.gold;
   game.storage.materials = Object.fromEntries(parseAmounts(recipe.materials).map(({ id, count }) => [id, count]));
   assert.ok(canCraft(data, game, def));
@@ -29,7 +27,7 @@ function makeFromRecipe(game, def, rng) {
   return game.storage.gear.at(-1);
 }
 
-test('32対策を工房Lv1〜2で解放し、公開★1にある通年の通常素材で制作できる', () => {
+test('32対策を工房Lv1で公開★1にある通年の通常素材から制作できる', () => {
   assert.equal(accessories.length, 32);
   assert.deepEqual([1, 2].map(star => accessories.filter(def => def.star === star).length), [8, 24]);
   const fixedEffects = accessories.flatMap(def => Object.keys(def.intrinsicEffects));
@@ -46,10 +44,7 @@ test('32対策を工房Lv1〜2で解放し、公開★1にある通年の通常�
     assert.equal(effects.filter(id => id.startsWith('STATUS_RES:')).length, 5);
   }
   for (const def of accessories) {
-    const access = craftAccess(data, data.equipment.get(def.id), def.star);
-    assert.equal(access.requiredLevel, def.star);
-    assert.equal(access.unlocked, true);
-    assert.equal(craftAccess(data, def, def.star - 1).unlocked, false);
+    const access = craftAccess(data, data.equipment.get(def.id));
     assert.equal(access.recipe.gold, def.star === 1 ? 400 : 600);
     for (const { id } of parseAmounts(access.recipe.materials)) {
       const material = data.materials.get(id);
@@ -104,7 +99,7 @@ test('入れ替えた4レシピは旧品を引き継ぎ、新品とともに保�
     assert.ok(data.equipment.has(oldId));
     const old = makeGear(game, oldId, { armorRulesGeneration: 1, effectSchema: 2, rarity: 'unique' });
     game.storage.gear.push(old);
-    assert.equal(craftAccess(data, data.equipment.get(oldId), 2), null);
+    assert.equal(craftAccess(data, data.equipment.get(oldId)), null);
     const next = accessories.find(def => Object.hasOwn(def.intrinsicEffects, effect));
     assert.equal(next.name, gearDef(data, old).name);
     makeFromRecipe(game, next, rngFor(7));

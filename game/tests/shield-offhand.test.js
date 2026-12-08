@@ -157,8 +157,7 @@ test('MAP1〜5の盾レシピの素材は公開配置から取れ、汎用盾は
   const g=fresh(), nodes=data.worldRoutes.nodes;
   for(const r of data.recipes.filter(r=>r.slot==='shield')){
     const def=data.equipment.get(r.id);
-    assert.equal(craftAccess(data,def,Number(r.workshop_rank)-1).unlocked,false);
-    assert.equal(craftAccess(data,def,Number(r.workshop_rank)).unlocked,true);
+    assert.ok(craftAccess(data,def)?.recipe,r.id);
     assert.equal(Number(r.gold),Number(data.economy.get(def.star).craft_gold),r.id);
     const [rare,essence]=parseAmounts(r.materials);
     const sourceId=rare.id==='stone_giant_rare'?'map2_pass_grondel':data.materials.get(rare.id)?.sourceMonster;

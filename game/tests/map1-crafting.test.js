@@ -16,7 +16,6 @@ import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-stat
 import { materialsForEnemy, rollBattleLoot } from '../js/loot.js';
 import { knownMap1MaterialSources } from '../js/map1-crafting.js';
 import { monsterLootSummary, snapshotRewardProfile } from '../js/monster-rewards.js';
-import { recordMonsterDefeats } from '../js/monster-knowledge.js';
 import { GameSession } from '../js/save.js';
 import { bulkDismantleTargets, bulkDismantleYield, canCraft, craft, craftAccess, dismantle, dismantleMany, enchant, reroll } from '../js/workshop.js';
 import { MemoryStorage, readCsv, readJson, seededRng } from './helpers.js';
@@ -62,10 +61,8 @@ test('全敵・295レシピ・4件の地域横断レシピを#396から取り込
   const lateId = 'resist_s5_elem_res_dark';
   const late = data.equipment.get(lateId);
   const contract = data.armorEquipment.recipes.get(lateId);
-  const level = Number(contract.workshop_rank);
-  assert.equal(craftAccess(data, late, level - 1).unlocked, false);
-  assert.equal(craftAccess(data, late, level).recipe.gold, contract.gold);
-  assert.equal(craftAccess(data, late, level).recipe.materials, 'map2_reservoir_aquaguard_mat:7|essence_machine_2:2');
+  assert.equal(craftAccess(data, late).recipe.gold, contract.gold);
+  assert.equal(craftAccess(data, late).recipe.materials, 'map2_reservoir_aquaguard_mat:7|essence_machine_2:2');
   assert.equal(data.map1Crafting.regionalMaterials.size, 4);
 });
 
@@ -156,7 +153,7 @@ test('探索の完成品枠はMAP1の新規遠征でゴールドになる', () =
   assert.ok(chest(newRules).gold > 0);
 });
 
-test('工房Lv1で踏破前から武器を制作でき、賞金首の装飾品は討伐後にGなしで作れる', () => {
+test('工房Lv1で踏破前から武器を制作でき、賞金首の装飾品も討伐前に素材だけで作れる', () => {
   const game = newGame();
   const iron = data.equipment.get('sword_t2');
   const steel = data.equipment.get('sword_t4');
@@ -173,9 +170,8 @@ test('工房Lv1で踏破前から武器を制作でき、賞金首の装飾品�
   assert.equal(game.storage.gear.at(-1).rarity, 'common');
 
   game.storage.materials = { essence_ice_1: 2, map1_almiraj_horn: 1 };
-  assert.equal(canCraft(data, game, charm), false);
-  game.catalog.defeats = { map1_bounty_almiraj: 1 };
   game.gold = 0;
+  assert.equal(canCraft(data, game, charm), true);
   craft(data, game, charm, seededRng(7));
   assert.equal(game.gold, 0);
   const finishedCharm = game.storage.gear.at(-1);
@@ -183,10 +179,8 @@ test('工房Lv1で踏破前から武器を制作でき、賞金首の装飾品�
   assert.ok(gearDef(data, finishedCharm).intrinsicEffects['ELEM_RES:pierce'] > 0);
 });
 
-test('295件すべてで複数素材の消費と装備生成を確認する', () => {
+test('MAP1の全295件を初期セーブで制作し、複数素材の消費と装備生成を確認する', () => {
   const game = newGame();
-  game.cleared = Object.fromEntries([...data.map1Crafting.sites.keys()].map(id => [id, 1]));
-  game.catalog = { defeats: Object.fromEntries([...data.map1Crafting.drops.keys()].map(id => [id, 1])) };
   const stars = new Set();
   for (const recipe of data.map1Crafting.recipes.values()) {
     const def = data.equipment.get(recipe.id);
@@ -209,28 +203,22 @@ test('295件すべてで複数素材の消費と装備生成を確認する', ()
   assert.deepEqual([...stars], [1, 2, 3, 4, 5]);
 });
 
-test('MAP2〜5の公開154レシピは武器のみ初期解放し、全部位で支払いと異なる6系統の抽選を行う', () => {
+test('MAP2〜5の公開154レシピは全部位で工房Lv1から制作でき、異なる6系統を抽選する', () => {
   const game = newGame();
   const previous = { ...data, map1Crafting: { ...data.map1Crafting, affixQuality: undefined } };
   const stars = new Map();
   const slots = new Set();
   for (const def of data.equipment.values()) {
     if (data.map1Crafting.recipes.has(def.id)) continue;
-    const access = craftAccess(data, def, 11, game);
+    const access = craftAccess(data, def);
     if (!access?.recipe || access.recipe.regionalCrafting) continue;
-    const { recipe, requiredLevel } = access;
-    const before = craftAccess(previous, def, 11, game);
+    const { recipe } = access;
+    const before = craftAccess(previous, def);
     const { affixQuality, fixedEffects, ...unchanged } = recipe;
     assert.deepEqual({ ...access, recipe: { ...unchanged, affixQuality: undefined } }, { ...before, recipe: { ...before.recipe, affixQuality: undefined } }, def.id);
-    if (def.slot === 'weapon') {
-      assert.deepEqual(craftAccess(data, def, 1, game), { recipe, requiredLevel: null, unlocked: true }, def.id);
-    } else {
-      assert.equal(craftAccess(data, def, requiredLevel - 1, game).unlocked, false, def.id);
-    }
     assert.equal(recipe.affixQuality.slots, 6, def.id);
 
     const stock = Object.fromEntries(parseAmounts(recipe.materials).map(({ id, count }) => [id, count]));
-    game.facilities.workshop = requiredLevel ?? 1;
     game.gold = Number(recipe.gold);
     game.storage.materials = { ...stock };
     craft(data, game, def, seededRng(19));
@@ -274,8 +262,6 @@ test('MAP2〜5の強敵装備45種は討伐素材から製作でき、旧個体�
     assert.ok(monsterLootSummary(data, monster, dungeonId).materials.some(row => row.id === material), id);
     game.storage.materials = { [material]: count(materials.materials, material) };
     game.gold = recipe.gold;
-    assert.equal(canCraft(data, game, def), def.slot === 'weapon', id);
-    recordMonsterDefeats(game, [{ ...enemy, hp: 0 }]);
     assert.equal(canCraft(data, game, def), true, id);
     craft(data, game, def, seededRng(100));
     const gear = game.storage.gear.at(-1);
@@ -314,7 +300,7 @@ test('新規遠征はMAP2でも通常装備を落とさず、旧遠征は従来�
   assert.ok(old.gear.length > 0);
 });
 
-test('★6〜7の標準装備78種は種類不問のエッセンスを使い、工房Lv条件は防具に適用する', () => {
+test('★6〜7の標準装備78種を工房Lv1で種類不問のエッセンスから制作できる', () => {
   const game = newGame();
   assert.equal(data.regionalCrafting.genericRecipes.size, 78);
   for (const [id, recipe] of data.regionalCrafting.genericRecipes) {
@@ -323,12 +309,6 @@ test('★6〜7の標準装備78種は種類不問のエッセンスを使い、�
     const essence = [...data.essenceDefs.values()].filter(row => row.essenceStage === need.exactStage)[def.slot === 'weapon' ? 0 : 1];
     game.gold = recipe.gold;
     game.storage.materials = { [essence.id]: need.count };
-    game.facilities.workshop = 1;
-    if (def.slot !== 'weapon') {
-      game.facilities.workshop = recipe.workshop_rank - 1;
-      assert.equal(canCraft(data, game, def), false, id);
-      game.facilities.workshop++;
-    }
     assert.equal(canCraft(data, game, def), true, id);
     craft(data, game, def, seededRng(13));
     const gear = game.storage.gear.pop();

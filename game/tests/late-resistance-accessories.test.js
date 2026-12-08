@@ -58,19 +58,15 @@ test('後半24種は固定耐性を一つ持ち、全12属性の更新品をカ�
   }
 });
 
-test('後半21レシピは工房Lvと同じ★で解放し、前段階に通年素材を確保できる', () => {
+test('後半21レシピは工房Lv1で制作でき、前段階に通年素材を確保できる', () => {
   const recipes = rows.filter(def => def.armorClassification === 'craft');
   assert.equal(recipes.length, 21);
   const supplies = new Map([3, 4, 5, 6, 7].map(star =>
     [star, data.seasons.map(season => earlierMaterialSupplies(star, season.id))]));
   for (const def of recipes) {
-    const access = craftAccess(data, data.equipment.get(def.id), def.star);
-    assert.equal(access.requiredLevel, def.star);
-    assert.equal(access.unlocked, true);
-    assert.equal(craftAccess(data, def, def.star - 1).unlocked, false);
+    const access = craftAccess(data, data.equipment.get(def.id));
     const game = fresh();
     game.gold = access.recipe.gold;
-    game.facilities.workshop = access.requiredLevel;
     for (const { id, count } of parseAmounts(access.recipe.materials)) {
       const material = data.materials.get(id);
       assert.equal(material.kind, 'common', def.id);
@@ -98,7 +94,7 @@ test('後半の強敵固有3種は対応する★の報酬として落ち、素�
     assert.ok(data.worldRoutes.nodes.some(node => node.rank === def.star &&
       (node.bounties.some(bounty => bounty.id === monsterId) ||
         Object.values(node.fixedBattles).some(fight => fight.boss === monsterId))), def.id);
-    assert.equal(craftAccess(data, def, 11), null);
+    assert.equal(craftAccess(data, def), null);
     const game = fresh();
     const sequence = [table.total - 1e-8, .9999];
     const [gear] = rollStrongEnemyGear(data, game, { monsterId }, () => sequence.shift() ?? .5, 2, 1);

@@ -50,7 +50,7 @@ export function installRegionalCrafting(data, config) {
       || !Number.isFinite(value) || value <= 0))) {
       throw Error('強敵装備の固定効果が不正：' + id);
     }
-    recipes.set(id, { id, enemy, materials, gold, fixedEffects, affixQuality, regionalCrafting: true, hiddenUntilUnlocked: true });
+    recipes.set(id, { id, enemy, materials, gold, fixedEffects, affixQuality, regionalCrafting: true });
   }
 
   const genericRecipes = new Map();
