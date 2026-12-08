@@ -215,6 +215,7 @@ body:has(.battle-screen) { background: #10171e; }
 }
 .battle-ally > .battle-conditions {
   grid-column: 1 / -1;
+  min-height: 1.2em;
   line-height: 1.2;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -352,21 +353,19 @@ body:has(.battle-screen) { background: #10171e; }
 }
 
 .battle-screen .battle-log {
+  --battle-log-line-height: 20px;
   display: block;
   flex: none;
-  height: 44px;
-  min-height: 44px;
   width: 100%;
-  padding: 6px 8px;
+  padding: 3px 8px;
   text-align: left;
   color: var(--battle-dim);
   font-size: .9rem;
 }
-.battle-log-latest { display: block; min-width: 0; }
+.battle-log-latest { display: block; min-width: 0; min-height: calc(3 * var(--battle-log-line-height)); }
 .battle-log-line {
   display: block;
-  height: 24px;
-  line-height: 24px;
+  line-height: var(--battle-log-line-height);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
