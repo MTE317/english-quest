@@ -757,14 +757,6 @@ body:has(.battle-screen) { background: #10171e; }
   .battle-screen .battle-controls { gap: 4px; padding: 6px; }
   .battle-screen :is(.battle-commands, .battle-answers) { gap: 5px; }
   .battle-screen .battle-answers button { min-height: 44px; }
-  .battle-targets-redundant { display: none; }
-  .battle-screen:has(.battle-targets-redundant) .battle-enemy.targetable .battle-unit-name {
-    display: block;
-    max-width: 100%;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
   .battle-screen:not(.answering) .battle-enemies[data-count="8"] { padding-block: 8px; }
   .battle-screen:not(.answering) .battle-enemies[data-count="8"] .battle-enemy { --battle-enemy-action-space: 30px; }
   .battle-screen:not(.answering) .battle-enemies[data-count="8"] .battle-enemy-icon { min-height: 52px; }
