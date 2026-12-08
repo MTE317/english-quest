@@ -9,7 +9,7 @@ import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
 import { describeEffect, describeFixedEffects } from '../equipment-effects.js?v=total-test-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
-import { equipmentDetails } from './town-shops.js?v=workshop-craft-details-1';
+import { equipmentDetails } from './town-shops.js?v=enchantment-display-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
@@ -75,9 +75,9 @@ export function createLootIcons(data, loot, gearName, game) {
         const fixed = describeFixedEffects(data, def);
         render(detail, el('h4', {}, name),
           el('p', {}, `${gearRarityLabel(data, rarity)} ／ ★${def.star}${item.enh ? ` ／ 強化 +${item.enh}` : ''}`),
-          fixed ? el('p', {}, `専用効果：${fixed}`) : null,
+          fixed ? el('p', {}, el('strong', {}, fixed)) : null,
           Object.entries(item.affixes ?? {}).map(([key, value]) => el('p', { class: 'small' },
-            `${item.affixOrigins?.[key] === 'unique' ? '固有' : '共通'}：${describeEffect(data, key, value)}`)),
+            item.affixOrigins?.[key] === 'unique' ? '固有：' : null, describeEffect(data, key, value))),
           game ? equipmentDetails(data, game, def, item) : null);
         // 最初に装備可能な仲間の実能力値を表示。他の仲間との比較は必要時に開く。
         const firstComparison = detail.querySelector('details');

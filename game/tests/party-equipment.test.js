@@ -1,4 +1,4 @@
-import { equipmentPicker } from '../js/ui/equipment-picker.js';
+import { equipmentEffectContent, equipmentPicker } from '../js/ui/equipment-picker.js';
 import { equipmentEffectRows } from '../js/equipment-picker-model.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -71,7 +71,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     ].join('\n');
     const context = vm.createContext({
       ...character, ...combat, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
-      data, session, view, window, structuredClone, equipmentPicker, equipmentEffectRows, equipmentSelection: new Map(),
+      data, session, view, window, structuredClone, equipmentPicker, equipmentEffectContent, equipmentEffectRows, equipmentSelection: new Map(),
       pct: value => String(value),
       memberNavigation: index => el('nav', {}, game.party[index].name),
       jobAptitudeChart: () => el('div', {}, '適性グラフ'),

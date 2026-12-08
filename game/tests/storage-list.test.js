@@ -5,7 +5,7 @@ import { storageView } from '../js/ui/storage-view.js';
 const data={
   rarityTable:[{id:'common',name:'コモン'},{id:'rare',name:'レア'}],
   equipment:new Map([['s',{id:'s',name:'鉄の剣',slot:'weapon',kind:'sword',star:1}],
-    ['shield',{id:'shield',name:'鉄の盾',slot:'shield',kind:'shield',star:2}],
+    ['shield',{id:'shield',name:'鉄の盾',slot:'shield',kind:'shield',star:2,intrinsicEffects:{DEF:3}}],
     ['u',{id:'u',name:'月影',slot:'weapon',kind:'katana',star:3,unique:true}]]),
   weaponTypes:new Map([['sword',{name:'剣'}],['katana',{name:'刀'}]]),
   shieldTypes:new Map([['shield',{name:'盾'}]]),armorWeights:new Map(),
@@ -68,6 +68,14 @@ test('実際の所持品ビューは48カードだけを生成し、ページ移
   const saved={document:globalThis.document,Node:globalThis.Node};
   Object.assign(globalThis,{Node:Element,document:{createElement:t=>new Element(t),createTextNode:s=>new Element('',String(s))}});
   try{
+    const previewGame=makeGame(2);
+    previewGame.storage.gear[1].craftRating = { rarity: 'rare', score: 8.982 };
+    const preview=storageView(data,previewGame,{mode:'gear',selected:{gear:'2'}});
+    const detail=nodes(preview).find(n=>n.attrs['aria-label']==='所持品の詳細');
+    assert.doesNotMatch(detail.textContent,/引きの平均|共通：|固定：/);
+    assert.ok(nodes(detail).some(n=>n.tag==='strong' && n.textContent==='DEF +3'));
+    assert.match(detail.textContent,/STR \+1/);
+
     const game=makeGame(1000),before=structuredClone(game),state={mode:'gear'};
     const root=storageView(data,game,state);
     const cards=()=>nodes(root).filter(n=>n.attrs.class==='shop-slot');

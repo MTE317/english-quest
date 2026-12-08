@@ -9,11 +9,11 @@ import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } 
 import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v=essence-exchange-1';
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=rank-facilities-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { craftRollQuality, gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
 import { knownCraftMaterialSources } from '../craft-material-sources.js?v=crafting-followup-1';
 import { isRecipeUnlocked } from '../recipe-unlocks.js';
 import { makeGear, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
-import { equipmentDetails, itemShopView } from './town-shops.js?v=workshop-craft-details-1';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=enchantment-display-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=rank-facilities-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
@@ -437,14 +437,13 @@ export function workshopView(data, g, act, rng, selection) {
     const upgrade = enhanceQuote(data, g, item);
     const rarity = gearRarity(item);
     const rarityLabel = gearRarityLabel(data, rarity);
-    const quality = craftRollQuality(item);
     return [
       icon ? el('p', { class: 'gear-with-icon' },
         icon, el('span', {}, `${definition.name}${item.enh > 0 ? ` +${item.enh}` : ''}`)) : null,
-      el('p', { class: 'small muted' }, rarityLabel, quality ? ' ／ ' + quality : null),
-      affinity ? el('p', { class: 'small' }, `固定効果：${affinity}`) : null,
+      el('p', { class: 'small muted' }, rarityLabel),
+      affinity ? el('p', { class: 'small' }, el('strong', {}, affinity)) : null,
       el('p', { class: 'small' }, `エンチャント ${stats.length}個：${stats.length ? stats.map(([key, value]) =>
-        `${item.craftRating ? '' : item.affixOrigins?.[key] === 'unique' ? '固有 ' : item.affixOrigins?.[key] === 'common' ? '共通 ' : '旧方式 '}${describeRoll(key,value)}`).join('、') : 'なし'}`),
+        `${item.craftRating || item.affixOrigins?.[key] === 'common' ? '' : item.affixOrigins?.[key] === 'unique' ? '固有 ' : '旧方式 '}${describeRoll(key,value)}`).join('、') : 'なし'}`),
       upgrade ? el('p', { class: 'small muted' }, (() => {
         const stone = upgrade.stone;
         return `+${item.enh + 1}：${upgrade.price} G・成功率${Math.round(upgrade.odds * 100)}% ／ ${stone.name} ${availableStones(g, stone)}/${stone.count}個分（石${g.storage.materials[stone.id] ?? 0}個・欠片${g.storage.materials[stoneFragmentId(STONE_STAGES.findIndex(row => row.id === stone.id) + 1)] ?? 0}個、欠片3個＝石1個）`;
