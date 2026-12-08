@@ -5,6 +5,7 @@ import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=crafted-red
 export const AFFIX_V2 = 2;
 export const affixCategory = slot => ['head','body','arm'].includes(slot) ? 'armor' : slot;
 export const effectFamily = id => id.split(':',1)[0];
+export const isResistanceAffix = id => ['ELEM_RES', 'STATUS_RES', 'ALL_STATUS_RES'].includes(effectFamily(id));
 export const canonicalEffectId = id => id === 'STATUS_RES' ? 'ALL_STATUS_RES' : id.replace(/^特効:/,'TYPE_BONUS:');
 const NUMERIC = new Set(['flat','percent','pp']);
 const UNITS = new Set([...NUMERIC,'flag','toggle','fixed_coefficient']);
@@ -40,7 +41,7 @@ export function installAffixRulebookV2(data, config, materialTable, { fullWorld 
         || !SLOTS.every(slot=>nonnegative(slotWeights?.[f.id]?.[slot]))) {
       throw new Error(`効果系統の定義が不正です：${f?.id}`);
     }
-    for (const target of f.targets) {
+    for (const target of [...f.targets, ...(f.fixedOnlyTargets ?? [])]) {
       const id = target ? `${f.id}:${target}` : f.id;
       if (registry.has(id)) throw new Error(`効果IDが重複しています：${id}`);
       const targets = f.id === 'TYPE_BONUS' ? data.monsterTypes : ['ELEMENT','ELEM_DMG','ELEM_RES'].includes(f.id) ? data.elements
@@ -48,7 +49,9 @@ export function installAffixRulebookV2(data, config, materialTable, { fullWorld 
       if (target && targets && !targets.has(target) && !(f.id === 'VS_STATUS' && target === 'statdown')) {
         throw new Error(`存在しない対象です：${id}`);
       }
-      registry.set(id, {...f,id,family:f.id,numeric:NUMERIC.has(f.unit),supported:CONNECTED_HANDLERS.has(f.id)});
+      const fixedOnly = f.fixedOnlyTargets?.includes(target) ?? false;
+      registry.set(id, {...f,id,family:f.id,fixedOnly,common:f.common && !fixedOnly,
+        numeric:NUMERIC.has(f.unit),supported:CONNECTED_HANDLERS.has(f.id)});
     }
   }
   // Existing aggregate DOT/rate handlers remain available to an authored unique.
@@ -98,7 +101,8 @@ export function commonAffixV2Candidates(data, def, exclude = []) {
   const rows = [];
   for (const row of registry.values()) {
     const slotWeight = slotWeights[row.family][slot] ?? 0;
-    if (!row.common || !row.supported || !slotWeight || excluded.has(row.id)) continue;
+    if (!row.common || !row.supported || !slotWeight || excluded.has(row.id) ||
+        (def.fixedResistanceOnly && isResistanceAffix(row.id))) continue;
     // The denominator is the original supported target list, not the remainder after ID exclusion.
     const weight = row.weight * slotWeight * (slot === 'weapon' ? weaponWeights[def.kind]?.[row.family] ?? 1 : 1) / row.targets.length;
     if (weight > 0) rows.push({ ...row, weight });
@@ -162,7 +166,7 @@ export function affixV2UniqueBasis(data, def, id) {
   const value = def.uniquePool?.[id];
   const min = Array.isArray(value) ? value[0] : value*.8;
   const max = Array.isArray(value) ? value[1] : value*1.2;
-  if (!row?.supported || row.unit === 'fixed_coefficient'
+  if (!row?.supported || row.fixedOnly || row.unit === 'fixed_coefficient'
       || (['ELEMENT','STATUS_ON_HIT'].includes(row.family) && def.slot !== 'weapon')
       || ![min,max].every(nonnegative) || max < min) return null;
   return { min,max,scale:1,rarity:1,workshopScale:row.workshopScale };

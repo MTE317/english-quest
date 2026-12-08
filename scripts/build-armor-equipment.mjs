@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { parseCsv } from '../game/js/csv.js';
-import { canonicalEffectId } from '../game/js/affix-rulebook-v2.js';
+import { canonicalEffectId, isResistanceAffix } from '../game/js/affix-rulebook-v2.js';
 
 const root = new URL('../', import.meta.url);
 const input = 'docs/design/armor-cloak-accessories-20261206/results/';
@@ -33,7 +33,8 @@ const slots = ['head', 'body', 'arm', 'cloak', 'accessory'];
 const armor = slots.slice(0, 3);
 const oldIds = new Set([...normal.values(), ...unique.values(), ...oldRecipes.values()].filter(x => slots.includes(x.slot)).map(x => x.id));
 const dungeons = new Set(Array.from({ length: 5 }, (_, i) => json('data/world_map' + (i + 1) + '.json').nodes).flat().map(n => n.id));
-const ids = new Set(json('data/affix_rules_v2.json').families.flatMap(f => f.targets.map(t => t ? f.id + ':' + t : f.id)).concat('DOT_POWER', 'STATUS_RATE'));
+const ids = new Set(json('data/affix_rules_v2.json').families.flatMap(f =>
+  [...f.targets, ...(f.fixedOnlyTargets ?? [])].map(t => t ? f.id + ':' + t : f.id)).concat('DOT_POWER', 'STATUS_RATE'));
 const number = (value, min, max) => Number.isFinite(value) && value >= min && value <= max;
 const integer = (value, min, max) => Number.isSafeInteger(value) && number(value, min, max);
 const validId = id => typeof id === 'string' && /^[a-z][a-z0-9_]*$/.test(id);
@@ -133,6 +134,53 @@ const drops = packed.drops.filter(([monster]) => changes.has(monster)).map(([mon
 });
 assert.equal(changes.size, 5);
 assert.equal(drops.length, 5);
+
+const resistance = json('data/early_resistance_accessories.json');
+const expectedResistances = new Set([
+  ...csv('data/elements.csv').map(row => 'ELEM_RES:' + row.id),
+  ...csv('data/status_effects.csv').map(row => 'STATUS_RES:' + row.id),
+]);
+assert.equal(resistance.items.length, expectedResistances.size);
+const recipeById = indexed(recipes);
+for (const [effect, name, star, kind, value, profile, replaces] of resistance.items) {
+  const id = 'craft_resist_' + effect.toLowerCase().replace(':', '_');
+  assert(expectedResistances.delete(effect) && [1, 2].includes(star) && number(value, 1, 15), id);
+  assert(!byId.has(id) && !normal.has(id) && !unique.has(id) && !oldRecipes.has(id), id);
+  const base = byId.get(kind + (star === 1 ? '_t2' : '_t4'));
+  assert(base?.slot === 'accessory' && base.star === star, id);
+  let uniquePool;
+  if (replaces) {
+    const previous = byId.get(replaces), previousRecipe = recipeById.get(replaces);
+    assert(previous?.status === 'public' && previousRecipe?.status === 'public'
+      && previous.kind === kind && previous.star === star && previous.name === name, id);
+    // Keep the old ID for equipped and stored copies. The workshop offers the new recipe.
+    previousRecipe.status = 'legacy_only';
+    uniquePool = { ...previous.uniquePool };
+    const replacement = resistance.replacedCandidates[replaces];
+    if (replacement) {
+      const [from, to, amount] = replacement;
+      assert(Object.hasOwn(uniquePool, from) && !Object.hasOwn(uniquePool, to), id);
+      delete uniquePool[from];
+      uniquePool[to] = amount;
+    }
+  } else {
+    uniquePool = Object.fromEntries(Object.entries(resistance.profiles[profile]).map(([key, values]) =>
+      [key, values[star - 1]]));
+  }
+  assert.equal(Object.keys(uniquePool).length, 4, id);
+  assert(!Object.keys(uniquePool).some(isResistanceAffix), id);
+  const intrinsicEffects = effects({ [effect]: value }, true, id);
+  const row = { ...base, id, name, classification: 'craft', intrinsicEffects,
+    uniquePool: effects(uniquePool, false, id), recipeId: id, fixedResistanceOnly: true,
+    description: '固定耐性を持つ対策用の装飾品。' };
+  byId.set(id, row);
+  equipment.push(row);
+  const [first, second] = resistance.materials[kind];
+  assert(validId(first) && validId(second) && first !== second, id);
+  recipes.push({ id, itemId: id, workshop_rank: star, gold: star === 1 ? 400 : 600,
+    status: 'public', materials: star === 1 ? first + ':3|' + second + ':2' : first + ':4|' + second + ':3' });
+}
+assert.equal(expectedResistances.size, 0);
 const format = rows => '[\n' + rows.map(r => '    ' + JSON.stringify(r)).join(',\n') + '\n  ]';
 const output = '{\n  "schema": 1,\n  "source": "#301",\n  "equipment": ' + format(equipment) +
   ',\n  "recipes": ' + format(recipes) + ',\n  "drops": ' + format(drops) +
@@ -141,4 +189,4 @@ assert.deepEqual(JSON.parse(output), { schema: 1, source: '#301', equipment, rec
 if (process.argv[2] === '--check') assert.equal(readFileSync(target, 'utf8'), output, 'Regenerate using scripts/build-armor-equipment.mjs');
 else if (!process.argv[2]) writeFileSync(target, output);
 else throw Error('Unknown option: ' + process.argv[2]);
-console.log('Armor: 506 definitions, 93 recipes, 5 strong overrides, 15 protected #302 recipes');
+console.log(`Armor: ${equipment.length} definitions, ${recipes.length} recipes, ${drops.length} strong overrides`);

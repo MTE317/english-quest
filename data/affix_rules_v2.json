@@ -476,6 +476,7 @@
         "light",
         "dark"
       ],
+      "fixedOnlyTargets": ["none"],
       "common": true,
       "starScale": false,
       "rarityScale": true,

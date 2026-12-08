@@ -1,0 +1,60 @@
+{
+  "columns": ["effect", "name", "star", "kind", "value", "profile", "replaces"],
+  "items": [
+    ["ELEM_RES:slash", "刃除けの指輪", 1, "ring", 8, "aim"],
+    ["STATUS_RES:blind", "明視の指輪", 1, "ring", 12, "aim"],
+    ["ELEM_RES:wind", "風除けの指輪", 2, "ring", 10, "tempo"],
+    ["ELEM_RES:light", "光守りの指輪", 2, "ring", 10, "spell"],
+    ["STATUS_RES:burn", "火傷除けの指輪", 2, "ring", 14, "strike"],
+    ["STATUS_RES:confusion", "正気の指輪", 2, "ring", 14, "aim"],
+    ["STATUS_RES:bind", "解縛の指輪", 2, "ring", 14, "tempo"],
+    ["STATUS_RES:doom", "運命守りの指輪", 2, "ring", 10, "spell"],
+    ["ELEM_RES:blunt", "打ち守りの首飾り", 1, "necklace", 8, "vitality"],
+    ["STATUS_RES:poison", "毒傘の首飾り", 1, "necklace", 12, "existing", "cr1_necklace"],
+    ["ELEM_RES:ice", "霜除けの首飾り", 2, "necklace", 10, "aid"],
+    ["ELEM_RES:earth", "土守りの首飾り", 2, "necklace", 10, "vitality"],
+    ["STATUS_RES:bleed", "止血の首飾り", 2, "necklace", 15, "vitality"],
+    ["STATUS_RES:stun", "気絶除けの首飾り", 2, "necklace", 14, "vitality"],
+    ["STATUS_RES:fear", "勇気の首飾り", 2, "necklace", 14, "aid"],
+    ["STATUS_RES:sleep", "覚醒の首飾り", 2, "necklace", 14, "aid"],
+    ["ELEM_RES:pierce", "刺突守りの腕輪", 1, "bracelet", 8, "dodge"],
+    ["STATUS_RES:paralysis", "しびれ除けの腕輪", 1, "bracelet", 12, "initiative"],
+    ["ELEM_RES:thunder", "雷除けの腕輪", 2, "bracelet", 10, "initiative"],
+    ["ELEM_RES:water", "水守りの腕輪", 2, "bracelet", 10, "dodge"],
+    ["STATUS_RES:freeze", "凍結除けの腕輪", 2, "bracelet", 15, "initiative"],
+    ["STATUS_RES:toxic", "猛毒除けの腕輪", 2, "bracelet", 14, "dodge"],
+    ["STATUS_RES:charm", "心守りの腕輪", 2, "bracelet", 12, "tempo"],
+    ["STATUS_RES:taunt", "平静の腕輪", 2, "bracelet", 12, "tempo"],
+    ["ELEM_RES:dark", "闇除けの護符", 1, "charm", 8, "ward"],
+    ["STATUS_RES:silence", "薬師の匂い袋", 1, "charm", 12, "existing", "cr_field_satchel"],
+    ["ELEM_RES:fire", "火袋のお守り", 2, "charm", 12, "existing", "cr2_charm_summer"],
+    ["ELEM_RES:none", "無響の護符", 2, "charm", 10, "ward"],
+    ["STATUS_RES:seal", "解封の護符", 2, "charm", 14, "focus"],
+    ["STATUS_RES:curse", "魔除けのお守り", 2, "charm", 14, "existing", "cr2_charm"],
+    ["STATUS_RES:petrify", "石化除けの護符", 2, "charm", 12, "ward"],
+    ["STATUS_RES:weaken", "魔力留めの護符", 2, "charm", 14, "focus"]
+  ],
+  "profiles": {
+    "aim": {"STR":[2,4],"CRT":[2,3],"HIT":[3,4],"LUK":[2,4]},
+    "tempo": {"DEX":[2,3],"SPD":[2,3],"CRT":[2,3],"FIRST_SPD":[8,10]},
+    "spell": {"MAG":[2,4],"MP":[4,7],"CRT":[2,3],"MP_SAVE":[4,5]},
+    "strike": {"STR":[2,4],"CRT":[2,3],"CRIT_DMG":[5,6],"HP":[8,15]},
+    "vitality": {"HP":[8,18],"RES":[2,4],"HEAL_RECEIVED":[5,7],"DEF":[2,3]},
+    "aid": {"RES":[2,4],"MP_SAVE":[4,5],"HEAL_POWER":[5,8],"HP":[8,15]},
+    "dodge": {"DEX":[2,3],"SPD":[2,3],"EVA":[2,3],"HP":[8,13]},
+    "initiative": {"DEX":[2,3],"SPD":[2,3],"FIRST_SPD":[8,10],"FIRST_HIT":[8,10]},
+    "ward": {"MP":[5,7],"HP":[8,15],"RES":[2,4],"MAGIC_CUT":[2,3]},
+    "focus": {"MP":[5,7],"MAG":[2,4],"MP_SAVE":[4,5],"RES":[2,4]}
+  },
+  "replacedCandidates": {
+    "cr1_necklace": ["ALL_STATUS_RES", "HEAL_RECEIVED", 5],
+    "cr_field_satchel": ["STATUS_RES:silence", "RES", 2],
+    "cr2_charm": ["ALL_STATUS_RES", "RES", 4]
+  },
+  "materials": {
+    "ring": ["map1_carabus_mat", "nut_squirrel_mat"],
+    "necklace": ["slime_mat", "nut_squirrel_mat"],
+    "bracelet": ["cave_rat_mat", "map1_lepus_mat"],
+    "charm": ["slime_mat", "cave_rat_mat"]
+  }
+}
