@@ -902,6 +902,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       return ask(action);
     }
     const isEn = q.direction === DIRECTION.EN_JA;
+    stopSpeech();
     const voice = questionSpeech(q);
     const instruction = q.format === 'cloze' ? '空欄に入る英語を選ぶ' : q.format === 'situation' ? '場面に合う英語を選ぶ'
       : isEn ? '日本語の意味を選ぶ' : '英語を選ぶ';
@@ -974,7 +975,6 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         el('button', { onclick: () => answer(index), lang: isEn ? 'ja' : 'en' }, el('span', { class: 'choice-letter', 'aria-hidden': 'true' }, String.fromCharCode(65 + index)), el('span', {}, choice.text)))),
     ], { back: cancel, backLabel: '← 取り消し', detail: el('span', { class: `tag ${q.reason}` }, run.timeLimit ? `${run.timeLimit}秒` : REASON_LABEL[q.reason]), question: true });
     if (q.deadline) timeout = setTimeout(() => answer(-1), Math.max(0, q.deadline - Date.now()));
-    if (!q.deadline || Date.now() < q.deadline) speak(voice.prompt, speechOptions);
   }
 
   function pronounce(text, options) {
