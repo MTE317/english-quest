@@ -1,7 +1,7 @@
-import { equipmentPicker } from '../ui/equipment-picker.js?v=craft-affix-slots-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=enchantment-display-1';
 import { equipmentEffectRows } from '../equipment-picker-model.js?v=legacy-rarity-display-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=individual-weapon-rules-1';
-import { storageView } from '../ui/storage-view.js?v=craft-affix-slots-1';
+import { storageView } from '../ui/storage-view.js?v=enchantment-display-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
@@ -327,8 +327,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
         if (!rows.length) return [];
         return [el('div', { class: 'ability-effect-group' },
           el('h4', {}, SLOT_LABEL[slot], '：', gearDef(data, gear).name),
-          el('ul', {}, rows.map(row => el('li', {},
-            el('span', { class: 'muted small' }, row.group + '：'), row.text))))];
+          el('ul', {}, rows.map(row => el('li', {}, equipmentEffectContent(row)))))];
       });
       return el('section', { class: 'panel ability-effects' },
         el('h3', {}, 'エンチャント・付与効果'),

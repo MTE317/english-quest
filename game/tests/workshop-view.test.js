@@ -309,7 +309,8 @@ test('解放した装備は工房Lv1で素材と費用を払って制作・評�
     const gear = game.storage.gear.at(-1);
     const gearTab = view({ tab: 'gear', gear: gear.uid });
     assert.equal(Object.keys(gear.affixes).length, 3);
-    assert.match(gearTab.textContent, /引きの平均/);
+    assert.doesNotMatch(gearTab.textContent, /引きの平均|固定効果：/);
+    assert.ok(nodes(gearTab).some(node => node.tag === 'strong' && /スキルMP節約 \+12%/.test(node.textContent)));
     assert.match(gearTab.textContent, /エンチャント\s*3個/);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
     button(gearTab, /分解する/).click();
@@ -354,7 +355,7 @@ test('解放した装備は工房Lv1で素材と費用を払って制作・評�
     assert.equal(gear.id, id);
     assert.equal(game.gold, 0);
     const gearTab = view({ tab: 'gear', gear: gear.uid });
-    assert.match(gearTab.textContent, /引きの平均/);
+    assert.doesNotMatch(gearTab.textContent, /引きの平均|固定効果：/);
     assert.match(gearTab.textContent, /エンチャント\s*3個/);
     assert.match(gearTab.textContent, /現在の3枠の効果をすべて引き直し/);
     assert.match(gearTab.textContent, /エンチャント粉 40\/3個/);

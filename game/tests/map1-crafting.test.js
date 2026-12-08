@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { affixV2CommonBasis, affixV2CraftRating, affixV2Sample, rollAffixV2, rollCraftAffixSlots } from '../js/affix-rulebook-v2.js';
 import { bulkSellTargets } from '../js/bulk-gear-selling.js';
-import { craftRollQuality, gearRarity } from '../js/equipment-scaling.js';
+import { gearRarity } from '../js/equipment-scaling.js';
 import { storageEntries } from '../js/storage-list.js';
 import { sellPrice } from '../js/town.js';
 import { makeEnemy, stealableIds } from '../js/battle.js';
@@ -462,7 +462,6 @@ test('枠数の境界は5・12・27・57・82・95%で、実際の制作に0〜6
     assert.ok(!keys.includes('TYPE_BONUS:amorphous'));
     if (slots === 0) {
       assert.deepEqual(gear.craftRating, { score: 0, rarity: 'common' });
-      assert.equal(craftRollQuality(gear), null);
       const before = structuredClone(game);
       assert.throws(() => enchant(data, game, gear, null, () => .99), /0枠/);
       assert.deepEqual(game, before);
@@ -470,7 +469,7 @@ test('枠数の境界は5・12・27・57・82・95%で、実際の制作に0〜6
   }
 });
 
-test('1〜6枠の境界ちょうどで昇格し、少数枠の上限と引きの平均を正しく表示する', () => {
+test('1〜6枠の境界ちょうどで昇格し、少数枠のレアリティ上限と評価点を保持する', () => {
   const def = data.equipment.get('sword_t2');
   const effects = ['STR', 'DEX', 'CRT', 'DEF_PIERCE', 'NORMAL_DMG', 'FIRST_HIT'];
   const tiers = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'origin'];
@@ -494,7 +493,7 @@ test('1〜6枠の境界ちょうどで昇格し、少数枠の上限と引きの
       assert.deepEqual(gearAt(count, score).craftRating, { score, rarity: tiers[index + 1] });
     }
     assert.equal(gearAt(count, 12).craftRating.rarity, tiers[boundaries.length]);
-    assert.equal(craftRollQuality(gearAt(count, 9)), '引きの平均 50.0%');
+    assert.equal(gearAt(count, 9).craftRating.score, 9);
   }
 });
 
