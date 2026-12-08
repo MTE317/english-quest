@@ -142,6 +142,7 @@ export function craftGearStats(def, recipe) {
     crafted: !recipe?.common,
     ...(def.armorBaseStatsV1 ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}),
     ...(recipe?.weaponBase != null ? { craftWeaponBase: recipe.weaponBase } : {}),
+    ...(recipe?.baseMultiplier != null ? { craftBaseMultiplier: recipe.baseMultiplier } : {}),
     ...(recipe?.fixedEffects ? { craftFixedEffects: { ...recipe.fixedEffects } } : {}),
   };
 }
@@ -162,7 +163,7 @@ export function craft(data, game, def, rng = Math.random) {
     affixGeneration:rolled.generation, effectSchema:rolled.effectSchema, affixContext:rolled.context,
   }), stats);
   if (rating) gear.craftRating = rating;
-  if (recipe?.map1Crafting || recipe?.regionalCrafting) {
+  if (recipe?.map1Crafting || recipe?.regionalCrafting || recipe?.weaponCrafting) {
     gear.craftPaidMaterials = materials;
     const catalog = (game.catalog ??= {});
     catalog.gear = [...new Set([...(catalog.gear ?? []), gear.id])];

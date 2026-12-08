@@ -14,6 +14,8 @@ function publishedCraftRecipe(data, recipe) {
 
 export function craftAccess(data, def, workshopLevel, game) {
   if (!def) return null;
+  const weapon = data.weaponCrafting?.get(def.id);
+  if (weapon) return { recipe: weapon, requiredLevel: null, unlocked: true };
   const regional = data.regionalCrafting;
   const special = regional?.recipes.get(def.id);
   if (special) return { recipe: special, requiredLevel: null,

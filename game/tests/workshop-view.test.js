@@ -201,12 +201,11 @@ test('公開データの工房でMAP1とMAP2〜5の解禁・制作・評価・�
   assert.equal(modern.map1Crafting.recipes.size, 295);
   fixture(({ game, view, button }) => {
     game.gold = 4500;
-    game.cleared = { map1_grassland: 1, map1_well: 1, map1_woods: 1 };
     game.worldJourney.visited = ['02'];
     game.catalog = { monsters: ['map1_well_keeper'] };
     const candidates = nodes(view({ craftCategory: 'weapon', craftStar: '2' }))
       .filter(node => node.attrs['data-workshop-item']);
-    for (const id of ['cr_granpierce', 'cr2_scythe_spring', 'sword_t4']) {
+    for (const id of ['cr_granpierce', 'cr2_scythe_spring', 'sword_t4', 'w2_sword_drill']) {
       const card = candidates.find(node => node.attrs['data-workshop-item'] === id);
       assert.ok(card, id);
       assert.equal(card.attrs['data-rarity'], undefined);
@@ -217,6 +216,8 @@ test('公開データの工房でMAP1とMAP2〜5の解禁・制作・評価・�
     let root = view(selection);
     assert.match(root.textContent, /人魔のエッセンス ×2（所持：0／不足：2）/);
     assert.match(root.textContent, /街道の井戸 ／ 井守のグラム/);
+    assert.match(root.textContent, /スキルMP節約 \+12%/);
+    assert.doesNotMatch(root.textContent, /解禁：/);
     assert.match(root.textContent, /エンチャントを6種類抽選し、数値の引きでレアリティが決まります/);
     assert.ok('disabled' in button(root, '制作する').attrs);
     game.storage.materials.essence_humanoid_demon_1 = 2;
@@ -234,6 +235,19 @@ test('公開データの工房でMAP1とMAP2〜5の解禁・制作・評価・�
     assert.equal(game.storage.materials.essence_humanoid_demon_1, 1);
     assert.equal(game.gold, 2900);
     assert.equal(reload(game).storage.materials.essence_humanoid_demon_1, 1);
+  }, modern);
+  fixture(({ game, view, button }) => {
+    game.gold = 1200;
+    game.storage.materials = { essence_ice_1: 1, essence_life_2: 1 };
+    const root = view({ craftCategory: 'weapon', craftSubcategories: { weapon: 'staff' }, craftStar: '3', recipe: 'staff_t6' });
+    assert.doesNotMatch(root.textContent, /解禁：/);
+    assert.match(root.textContent, /第1段階のエッセンス（種類不問） ×1（所持：1）/);
+    button(root, '制作する').click();
+    const gear = game.storage.gear.at(-1);
+    assert.equal(gear.id, 'staff_t6');
+    assert.equal(gear.craftBaseMultiplier, 1.21);
+    assert.deepEqual(game.storage.materials, { essence_life_2: 1 });
+    assert.deepEqual(reload(game).storage.gear.at(-1), gear);
   }, modern);
   fixture(({ game, view, button }) => {
     const id = 'resist_s5_elem_res_dark';

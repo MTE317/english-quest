@@ -2,6 +2,7 @@ import { installArmorEquipment, installIndividualEquipment } from './individual-
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=skill-retuning-1';
 import { installCombatRulebook } from './combat-rulebook.js?v=individual-weapon-rules-1';
+import { installWeaponCrafting, weaponCraftingDefinitions } from './weapon-crafting.js';
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
 import { installEssenceData } from './essences.js?v=renown-only-1';
 import { installWorldData } from './world-journey.js?v=expedition-days-1';
@@ -42,6 +43,7 @@ const FILES = {
   combatRules: 'combat_rules.json',
   affixRulesV2: 'affix_rules_v2.json',
   individualEquipment: 'individual_equipment_v2.json',
+  weaponCrafting: 'weapon_crafting.json',
   armorEquipment: 'armor_equipment_v1.json',
   affixMaterialsV2: 'affix_material_preferences_v2.json',
   skillRetuning: 'skill_retuning.json',
@@ -243,13 +245,15 @@ export function buildGameData(raw) {
   installAffixRulebookV2(data, raw.affixRulesV2, raw.affixMaterialsV2, { fullWorld: Boolean(raw.worldMap1 && laterMaps.length === 4) });
   const fullWorld = Boolean(raw.worldMap1 && laterMaps.length === 4);
   const weaponData = map1Crafting ? { ...raw.individualEquipment,
-    equipment: [...raw.individualEquipment.equipment, ...map1Crafting.weapons] } : raw.individualEquipment;
+    equipment: [...raw.individualEquipment.equipment, ...map1Crafting.weapons, ...weaponCraftingDefinitions(raw.weaponCrafting)] } : raw.individualEquipment;
   const armorData = map1Crafting ? { ...raw.armorEquipment,
     equipment: [...raw.armorEquipment.equipment, ...map1Crafting.armor] } : raw.armorEquipment;
   installIndividualEquipment(data, weaponData, { fullWorld });
   installArmorEquipment(data, armorData, { fullWorld });
   const world = installWorldEnemyRedesign(installMonsterRewardProfiles(data, profiles), raw.worldEnemyRedesign);
-  return installMap1Crafting(world, map1Crafting, raw.worldMap1?.nodes);
+  installMap1Crafting(world, map1Crafting, raw.worldMap1?.nodes);
+  if (map1Crafting) installWeaponCrafting(world, raw.weaponCrafting);
+  return world;
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
