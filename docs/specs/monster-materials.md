@@ -16,6 +16,6 @@
 盗みは既存の扱いを維持し、対象のエッセンス1個のみ（賞金首は盗み対象外）。図鑑の候補と工房の素材入手先は同じ新ドロップ表を参照する。場所・敵の開示条件は従来どおり。旧「通常素材5個→エッセンス1個」は廃止。同段階の「同種エッセンス2個→別種1個」は継続。
 
 - [個別ドロップ設定](../../data/monster_material_drops_v2.json)
-- [制作と6枠評価](equipment-crafting.md)
+- [製作時の枠数とレアリティ判定](equipment-crafting.md)
 - [設計出典（#411）](../design/monster-drop-redesign-20261208/README.md)
 - [供給・制作・6人編成の再現結果](../../game/verification/monster-materials-v2/README.md)

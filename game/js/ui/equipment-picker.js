@@ -1,4 +1,4 @@
-import { craftRollQuality } from '../equipment-scaling.js?v=legacy-rarity-display-1';
+import { craftRollQuality } from '../equipment-scaling.js?v=craft-affix-slots-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=individual-weapon-rules-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';

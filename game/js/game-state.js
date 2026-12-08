@@ -1,5 +1,5 @@
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
-import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
+import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { ensureWorldJourney } from './world-journey.js?v=expedition-days-1';

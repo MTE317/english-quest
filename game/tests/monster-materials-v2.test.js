@@ -68,7 +68,7 @@ test('全分類の確率は閾値未満、上限境界、各数量範囲に従�
   }
 });
 
-test('全公開★1〜5のレシピを同じ素材で照合・実際に制作し、6枠と固定効果を保持',()=>{
+test('全公開★1〜5のレシピを同じ素材で照合・実際に制作し、抽選枠と固定効果を確認する',()=>{
   let processed=0;
   for(const d of data.equipment.values()){
     const r=craftAccess(data,d)?.recipe;
@@ -87,7 +87,7 @@ test('全公開★1〜5のレシピを同じ素材で照合・実際に制作し
     craft(data,game,d,seededRng(901));
     const gear=game.storage.gear.at(-1);
     assert.equal(gear.id,d.id);
-    assert.equal(Object.keys(gear.affixes).length,6,d.id);
+    assert.equal(Object.keys(gear.affixes).length,4,d.id);
     assert.deepEqual(gear.craftPaidMaterials,stock,d.id);
     assert.deepEqual(gear.craftFixedEffects,craftAccess(base,base.equipment.get(d.id))?.recipe?.fixedEffects,d.id);
     assert.deepEqual(game.storage.materials,{},d.id);

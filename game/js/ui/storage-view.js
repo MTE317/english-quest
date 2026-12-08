@@ -1,5 +1,5 @@
 import { itemIcon, materialIcon } from './item-icons.js?v=item-pixel-1';
-import { craftRollQuality, gearRarityLabel } from '../equipment-scaling.js?v=legacy-rarity-display-1';
+import { craftRollQuality, gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';

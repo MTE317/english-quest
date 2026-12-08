@@ -1,6 +1,6 @@
 // #288. Generation 2 is never selected by the published generation-0 data.
 import { activeAffixGeneration, weaponHandsForGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
-import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=legacy-rarity-display-1';
+import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=craft-affix-slots-1';
 
 export const AFFIX_V2 = 2;
 export const affixCategory = slot => ['head','body','arm'].includes(slot) ? 'armor' : slot;
@@ -175,11 +175,24 @@ export function affixV2Sample(basis, rng, mul) {
   return round((basis.min+(basis.max-basis.min)*rng())*basis.scale*basis.rarity*(basis.workshopScale ? mul : 1));
 }
 
+export function rollCraftAffixSlots(quality, rng) {
+  const roll = rng();
+  let cumulative = 0;
+  for (const [count, weight] of quality.slotWeights.entries()) {
+    cumulative += weight;
+    if (roll < cumulative / 100) return count;
+  }
+  return quality.slots;
+}
+
 export function affixV2CraftRating(data, def, affixes, workshopMultiplier, valueContexts) {
-  const { slots, thresholds } = data.map1Crafting.affixQuality;
+  const { slots, thresholds, thresholdsBySlots } = data.map1Crafting.affixQuality;
   const entries = Object.entries(affixes);
-  if (entries.length !== slots) throw new Error('製作品のエンチャント数が不正です。');
-  let total = slots;
+  const count = entries.length;
+  if (!count) return { score: 0, rarity: 'common' };
+  if (count > slots) throw new Error('製作品のエンチャント数が不正です。');
+  // Preserve the original summation order and rounding for existing six-slot pieces.
+  let total = count === slots ? slots : 0;
   for (const [id, value] of entries) {
     const row = data.affixV2.registry.get(id);
     if (!row?.common || !Number.isFinite(value)) throw new Error('製作品のエンチャントが不正です。');
@@ -192,8 +205,9 @@ export function affixV2CraftRating(data, def, affixes, workshopMultiplier, value
     const scale = basis.scale * basis.rarity * (basis.workshopScale ? mul : 1);
     total += Math.min(1, Math.max(0, (value / scale - basis.min) / (basis.max - basis.min)));
   }
-  const score = Math.round(total * 100) / 100;
-  return { score, rarity: RARITIES[thresholds.filter(threshold => score >= threshold).length] };
+  const score = Math.round((count === slots ? total : slots + slots * total / count) * 100) / 100;
+  const boundaries = count === slots ? thresholds : thresholdsBySlots[count];
+  return { score, rarity: RARITIES[boundaries.filter(threshold => score >= threshold).length] };
 }
 
 export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,material=null, source='drop', craftSlots} = {}) {
@@ -222,7 +236,7 @@ export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,mat
   if(!counts)throw new Error(`不明なレアリティー：${rarity}`);
   let pool=commonAffixV2Candidates(data,def,Object.keys(affixes));
   if(new Set(pool.map(row=>row.family)).size<counts[1])throw new Error(`${def.id} の共通効果候補が不足しています。`);
-  for(let i=0,n=uniform(rng,...counts);i<n;i++){
+  for(let i=0,n=craftSlots ?? uniform(rng,...counts);i<n;i++){
     const row=select(pool,rng,guidance);
     affixes[row.id]=row.numeric ? affixV2Sample(affixV2CommonBasis(data,def,row,unique?'unique':rarity),rng,mul) : row.min;
     origins[row.id]='common';

@@ -1,17 +1,17 @@
 import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=individual-weapon-rules-1';
-import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating } from './affix-rulebook-v2.js?v=affix-registry-1';
+import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { craftAccess } from './craft-access.js?v=crafting-followup-1';
 export { craftAccess };
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { makeGear, maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
-import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=crafted-redesign-1';
+import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=craft-affix-slots-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=return-rank-1';
 import { currentRank } from './dungeon.js?v=return-rank-1';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
 import { describeEffect } from './equipment-effects.js?v=total-test-1';
-import { equipmentTier, gearRarity } from './equipment-scaling.js?v=legacy-rarity-display-1';
+import { equipmentTier, gearRarity } from './equipment-scaling.js?v=craft-affix-slots-1';
 import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
 
 const facilityFor = () => 'workshop';
@@ -71,7 +71,7 @@ function craftPayment(data, game, def, { essenceId } = {}) {
   const price = Number(recipe?.gold ?? data.economy.get(def.star)?.craft_gold);
   if (!Number.isFinite(price) || price < 0) throw new Error('制作費が未設定です。');
   if (game.gold < price) throw new Error(`お金が足りません（${price} G必要）。`);
-  const needs = recipe?.materialCraftV2 && craftNeeds(data,def,recipe);
+  const needs = recipe?.materialCraftV2 ? craftNeeds(data, def, recipe) : null;
   if (recipe?.materialCraftV2 && essenceId && !needs.some(need=>need.exactStage && matchesNeed(data,essenceId,need))) {
     throw Error('制作に使えないエッセンスです。');
   }
@@ -83,7 +83,7 @@ function craftPayment(data, game, def, { essenceId } = {}) {
   if (Object.entries(materials).some(([id, count]) => (game.storage.materials[id] ?? 0) < count)) {
     throw new Error('素材が足りません。');
   }
-  const guide = needs && (needs.find(need=>data.essenceDefs.has(need.id))?.id
+  const guide = recipe?.affixQuality && (needs?.find(need => data.essenceDefs.has(need.id))?.id
     ?? Object.keys(materials).find(id=>data.essenceDefs.has(id)));
   return { price, materials, recipe, guide };
 }
@@ -162,9 +162,10 @@ export function craft(data, game, def, rng = Math.random, options) {
   const stats = craftGearStats(def, recipe);
   def = withCraftFixedEffects(def, stats.craftFixedEffects);
   const quality = recipe?.affixQuality;
+  const craftSlots = quality ? rollCraftAffixSlots(quality, rng) : undefined;
   const mul = facilityValueMul(data, game);
   const rolled = rollSet(data, def, quality ? 'common' : stats.rarity, rng,
-    { forceUnique: stats.crafted, craftSlots: quality?.slots, mul, material: guide ? data.essenceDefs.get(guide) : null, source: 'craft' });
+    { forceUnique: stats.crafted, craftSlots, mul, material: guide ? data.essenceDefs.get(guide) : null, source: 'craft' });
   const rating = quality && affixV2CraftRating(data, def, rolled.affixes, mul);
   pay(game, price, materials);
   const gear = Object.assign(makeGear(game, def.id, {
@@ -454,9 +455,11 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
   if(def.affixV2Unavailable)throw new Error('旧装備の固有候補を保持するため全再付与できません。');
   if (materialId && (!material || !enchantFamilies(data, def, material).length)) throw new Error('この素材では候補を絞れません。');
   const quality = gear.craftRating && data.map1Crafting?.affixQuality;
+  const craftSlots = quality ? Object.keys(gear.affixes ?? {}).length : undefined;
+  if (craftSlots === 0) throw new Error('エンチャントが0枠のため、全再付与できません。');
   const mul = facilityValueMul(data, game);
   const rolled = rollSet(data, def, quality ? 'common' : gear.rarity, rng, {
-    forceUnique: Boolean(gear.crafted), craftSlots: quality?.slots,
+    forceUnique: Boolean(gear.crafted), craftSlots,
     preferred: material ? enchantFamilies(data, def, material) : [],
     preferenceWeight: essenceWeight(data, def, material),
     weightedOnly: material?.kind === 'essence',

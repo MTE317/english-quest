@@ -1,7 +1,7 @@
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=item-pixel-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
+import { loadGameData } from '../gamedata.js?v=craft-affix-slots-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';

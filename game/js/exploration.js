@@ -1,7 +1,7 @@
 import { roundGold } from './gold.js?v=skill-growth-2';
 import { maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js';
-import { usesMap1Loot } from './map1-crafting.js?v=map1-crafting-1';
+import { usesMap1Loot } from './map1-crafting.js?v=craft-affix-slots-1';
 import { monsterPool } from './encounter.js?v=comprehensive-audit-1';
 import { addItem, rollGearDrop } from './loot.js?v=individual-weapon-rules-1';
 

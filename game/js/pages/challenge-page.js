@@ -1,5 +1,5 @@
 import { itemIcon } from '../ui/item-icons.js?v=item-pixel-1';
-import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
+import { loadGameData } from '../gamedata.js?v=craft-affix-slots-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
@@ -11,7 +11,7 @@ import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=battle-com
 import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=return-rank-1';
 import { checkRankUp } from '../town.js?v=return-rank-1';
 import { makeGear, partyCanAct } from '../character.js?v=individual-weapon-rules-1';
-import { rollSet } from '../enchantment-roll.js?v=crafted-redesign-1';
+import { rollSet } from '../enchantment-roll.js?v=craft-affix-slots-1';
 import { arenaReviewWords } from '../study.js?v=renown-only-1';
 import { createBattleView } from '../ui/battle-view.js?v=battle-even-rows-1';
 import { el, render } from '../dom.js?v=skill-growth-2';

@@ -27,7 +27,7 @@ class Element {
 }
 const nodes = n => [n, ...n.children.flatMap(nodes)];
 const data = realGameData();
-function fixture(fn, dataForView = data) {
+function fixture(fn, dataForView = data, seed = 167) {
   const saved = { document: globalThis.document, Node: globalThis.Node, confirm: globalThis.confirm };
   Object.assign(globalThis, { Node: Element, document: { createElement: t => new Element(t), createTextNode: s => new Element('', String(s)) }, confirm: () => true });
   try {
@@ -36,7 +36,7 @@ function fixture(fn, dataForView = data) {
     const gear = makeGear(game, 'greatsword_t1', { rarity: 'epic', affixes: { STR: 5, MAG: 3 }, affixOrigins: { STR: 'common', MAG: 'common' } });
     game.storage.gear.push(gear);
     let generators = 0;
-    const factory = () => { generators++; return seededRng({ rng: 167 }); };
+    const factory = () => { generators++; return seededRng({ rng: seed }); };
     const view = selection => workshopView(dataForView, game, f => f(game), factory, selection);
     const button = (root, text) => { const b = nodes(root).find(n => n.tag === 'button' && (typeof text === 'string' ? n.textContent === text : text.test(n.textContent))); assert.ok(b, String(text)); return b; };
     const shop = selection => itemShopWithWorkbench(dataForView, game, selection, f => f(game));
@@ -269,7 +269,7 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     assert.match(root.textContent, /街道の井戸 ／ 井守のグラム/);
     assert.match(root.textContent, /スキルMP節約 \+12%/);
     assert.doesNotMatch(root.textContent, /解禁：/);
-    assert.match(root.textContent, /エンチャントを6種類抽選し、数値の引きでレアリティが決まります/);
+    assert.match(root.textContent, /エンチャントは0〜6枠。枠数と数値の引きでレアリティが決まります/);
     assert.ok('disabled' in button(root, '制作する').attrs);
     game.storage.materials = { goblin_mat: 1, essence_humanoid_demon_1: 1 };
     root = view(selection);
@@ -278,9 +278,9 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     assert.equal(game.storage.materials.essence_humanoid_demon_1, undefined);
     const gear = game.storage.gear.at(-1);
     const gearTab = view({ tab: 'gear', gear: gear.uid });
-    assert.equal(Object.keys(gear.affixes).length, 6);
+    assert.equal(Object.keys(gear.affixes).length, 3);
     assert.match(gearTab.textContent, /引きの平均/);
-    assert.match(gearTab.textContent, /エンチャント\s*6個/);
+    assert.match(gearTab.textContent, /エンチャント\s*3個/);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
     button(gearTab, /分解する/).click();
     assert.equal(game.storage.materials.essence_humanoid_demon_1, undefined);
@@ -308,7 +308,7 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     Object.assign(game.storage.materials, { [ [...modern.monsterMaterialDrops.materials.values()].find(row=>row.kind==='common'&&row.rank===5).id ]: 1, essence_machine_2: 1 });
     const selection = { craftCategory: 'accessory', craftStar: '5', recipe: id };
     let root = view(selection);
-    assert.match(root.textContent, /エンチャントを6種類抽選し、数値の引きでレアリティが決まります/);
+    assert.match(root.textContent, /エンチャントは0〜6枠。枠数と数値の引きでレアリティが決まります/);
     assert.doesNotMatch(root.textContent, /固有候補/);
     assert.ok('disabled' in button(root, '制作する').attrs);
     game.gold++;
@@ -319,13 +319,25 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     assert.equal(game.gold, 0);
     const gearTab = view({ tab: 'gear', gear: gear.uid });
     assert.match(gearTab.textContent, /引きの平均/);
-    assert.match(gearTab.textContent, /エンチャント\s*6個/);
+    assert.match(gearTab.textContent, /エンチャント\s*3個/);
+    assert.match(gearTab.textContent, /現在の3枠の効果をすべて引き直し/);
     game.gold = 100_000;
     button(view({ tab: 'gear', gear: gear.uid }), 'すべて再抽選する').click();
     assert.equal(game.storage.materials.enchant_powder, 30);
-    assert.equal(Object.keys(gear.affixes).length, 6);
+    assert.equal(Object.keys(gear.affixes).length, 3);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
   }, modern);
+  fixture(({ game, view, button }) => {
+    game.storage.materials = { map1_bounty_almiraj_mat: 1, essence_ice_1: 1, enchant_powder: 40 };
+    button(view({ craftCategory: 'accessory', recipe: 'u_almiraj_pin' }), '制作する').click();
+    const gear = game.storage.gear.at(-1);
+    const gearTab = view({ tab: 'gear', gear: gear.uid });
+    assert.match(gearTab.textContent, /コモン/);
+    assert.match(gearTab.textContent, /エンチャント\s*0個/);
+    assert.match(gearTab.textContent, /0枠のため、全再付与できません/);
+    assert.doesNotMatch(gearTab.textContent, /引きの平均|すべて再抽選する/);
+    assert.deepEqual(reload(game).storage.gear.at(-1), gear);
+  }, modern, 1972);
   fixture(({ game, view, button }) => {
     game.gold = 3800;
     game.storage.materials = { essence_ice_1: 1, essence_life_2: 1, [ [...modern.monsterMaterialDrops.materials.values()].find(row=>row.kind==='common'&&row.rank===5).id ]: 2 };
