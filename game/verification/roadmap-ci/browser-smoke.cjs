@@ -51,7 +51,7 @@ const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
           const before = await state();
           observedLoot = before.run.backpack.gear.length;
           await returning.first().click();
-          await page.getByRole('heading', { name: '町に帰った' }).waitFor();
+          await btn('冒険先一覧へ').waitFor();
           assert.ok(!(await state()).run);
           const after = await state();
           assert.equal(after.game.storage.gear.length - before.game.storage.gear.length, observedLoot);
