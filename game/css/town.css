@@ -142,6 +142,16 @@ body:has(.guild-view) {
 .workshop-filters { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .workshop-filters > label, .workshop-filters select { min-width: 0; }
 .workshop-grid { max-height: 32rem; }
+.workshop-craft-section {
+  margin-top: 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg);
+}
+.workshop-craft-section h3 { margin: 0 0 4px; color: var(--accent); font-size: .95rem; }
+.workshop-craft-section > p, .workshop-craft-section > details { margin: 4px 0; }
+.workshop-craft-section .equipment-effect-line + .equipment-effect-line { margin-top: 2px; }
 .workshop-recipe-pagination {
   display: flex;
   align-items: center;

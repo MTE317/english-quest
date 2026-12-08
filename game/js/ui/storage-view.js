@@ -4,7 +4,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { effectDisplay } from '../equipment-effects.js?v=enchantment-effect-rows-1';
-import { equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=enchantment-effect-rows-1';
+import { equipmentAffixRating, equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=workshop-base-stats-1';
 import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=legacy-rarity-display-1';
 
 // 一覧は最大48個。フィルタ・並べ替え・ページ移動では保存処理を呼ばない。
@@ -55,6 +55,7 @@ export function storageView(data, game, state) {
         ...Object.entries(entry.gear.affixes ?? {}).map(([key, value]) =>
           equipmentEffectLine(effectDisplay(data, key, value), {
             prefix: entry.gear.affixOrigins?.[key] === 'unique' ? '固有：' : '',
+            rating: equipmentAffixRating(data, entry.def, entry.gear, key),
           })),
       ] : [];
       render(detail,

@@ -168,6 +168,15 @@ button, .btn, .choice-title { overflow-wrap: anywhere; }
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
+.equipment-effect-amount[data-rarity] { color: var(--gear-rarity-color, currentColor); }
+.equipment-effect-rating {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .equipment-effect-note {
   grid-column: 1 / -1;
   color: var(--muted);

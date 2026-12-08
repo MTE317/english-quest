@@ -1,7 +1,7 @@
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
 import { availableJobs } from '../growth.js?v=rank-facilities-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
-import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from '../individual-equipment.js?v=individual-weapon-rules-1';
+import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=legacy-rarity-display-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
@@ -12,13 +12,15 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
 import { knownCraftMaterialSources } from '../craft-material-sources.js?v=crafting-followup-1';
 import { isRecipeUnlocked } from '../recipe-unlocks.js';
+import { equipmentBaseRows } from '../equipment-picker-model.js?v=workshop-base-stats-1';
+import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { makeGear, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
-import { equipmentDetails, itemShopView } from './town-shops.js?v=enchantment-effect-rows-1';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=workshop-base-stats-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=enchantment-effect-rows-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=enchantment-effect-rows-1';
-import { equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=enchantment-effect-rows-1';
+import { equipmentAffixRating, equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=workshop-base-stats-1';
 import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
 import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=rank-facilities-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
@@ -307,6 +309,17 @@ export function workshopView(data, g, act, rng, selection) {
     const preview = selectedDef ? { ...makeGear({}, selectedDef.id, {
       ...(recipe?.affixQuality || (recipe?.map1Crafting && usesAffixV2(data)) ? { effectSchema: AFFIX_V2 } : {}),
     }), ...previewStats } : null;
+    const previewDef = preview && definitionForInstance(data, preview);
+    const description = selectedDef?.recipeDescription && !recipe?.weaponCrafting ? selectedDef.recipeDescription
+      : selectedDef?.slot === 'weapon' ? [
+        data.weaponTypes.get(selectedDef.kind)?.name,
+        weaponHands(data, selectedDef, g.equipmentRulesGeneration) === 2 ? '両手武器' : '片手武器',
+      ].filter(Boolean).join(' ／ ') : '';
+    const baseRows = preview ? equipmentBaseRows(data, g.party[0] ?? {}, preview) : [];
+    const fixed = previewDef ? [
+      previewDef.addedElement ? equipmentEffectLine(effectDisplay(data, 'ELEMENT:' + previewDef.addedElement), { fixed: true }) : null,
+      ...intrinsicEffectLines(data, previewDef),
+    ].filter(Boolean) : [];
     const price = selectedDef ? Number(recipe?.gold ?? data.economy.get(selectedDef.star).craft_gold) : 0;
     const canMake = canCraft(data, g, selectedDef, options);
     render(deck, switcher,
@@ -344,29 +357,31 @@ export function workshopView(data, g, act, rng, selection) {
           [['', 'おまかせ（所持数の多い順）'], ...essenceChoices.map(id => [id, data.materials.get(id).name])],
           id => { selection.craftEssence = id; redraw(); }, essenceId ?? '') : null,
         btn('制作する', () => act(game => craft(data, game, selectedDef, rng(), options)), !canMake),
-        selectedDef.recipeDescription && !recipe?.weaponCrafting
-          ? el('p', { class: 'shop-description' }, selectedDef.recipeDescription) : null,
+        description ? el('p', { class: 'shop-description' }, description) : null,
         previewStats.crafted && !recipe?.affixQuality ? el('p', { class: 'small' }, `固有候補（この中から2〜4個）：${Object.entries(uniqueCandidates(data, selectedDef))
           .map(([key, value]) => describeEffect(data, key, Array.isArray(value)?(value[0]+value[1])/2:value)).join('、')}`) : null,
         !recipe?.affixQuality ? el('p', { class: 'small muted' }, '共通効果は0〜2個です。数値は制作時に抽選します。') : null,
-        previewStats.crafted && !recipe?.affixQuality ? el('p', { class: 'small' }, `製作品の基礎性能：×${Number(data.balance.crafting?.base_multiplier ?? 1).toFixed(2)}（武器・防具・盾・マント）。装飾品は抽選効果で性能が決まります。`) : null,
-        el('p', { class: `small ${g.gold < price ? 'error' : ''}` },
-          `制作費：${price} G（所持：${g.gold} G${g.gold < price ? `／不足：${price - g.gold} G` : ''}）`),
-        needs.map(m => {
-          const shortage = m.have < m.count;
-          const balance = `${m.name} ×${m.count}（所持：${m.have}${shortage ? `／不足：${m.count - m.have}` : ''}）`;
-          if (!shortage || !m.id || !data.worldRoutes?.nodes?.length) {
-            return el('p', { class: 'small ' + (shortage ? 'error' : 'muted') }, balance);
-          }
-          const sources = knownCraftMaterialSources(data, g, m.id);
-          return el('details', { class: 'small' },
-            el('summary', { class: 'error' }, balance),
-            sources.length ? el('ul', {}, sources.map(({ name, enemies, via }) => el('li', {}, name + ' ／ ' + enemies.join('・')
-              + (via ? `（${via}を変換）` : ''))))
-              : el('p', { class: 'muted' }, '入手先は未判明です。'));
-        }),
-        equipmentDetails(data, g, withCraftFixedEffects(selectedDef, preview.craftFixedEffects), preview,
-          { showWeaponFeature: false }),
+        el('section', { class: 'workshop-craft-section' }, el('h3', {}, '必要素材'),
+          needs.map(m => {
+            const shortage = m.have < m.count;
+            const balance = `${m.name} ×${m.count}（所持：${m.have}${shortage ? `／不足：${m.count - m.have}` : ''}）`;
+            if (!shortage || !m.id || !data.worldRoutes?.nodes?.length) {
+              return el('p', { class: 'small ' + (shortage ? 'error' : 'muted') }, balance);
+            }
+            const sources = knownCraftMaterialSources(data, g, m.id);
+            return el('details', { class: 'small' },
+              el('summary', { class: 'error' }, balance),
+              sources.length ? el('ul', {}, sources.map(({ name, enemies, via }) => el('li', {}, name + ' ／ ' + enemies.join('・')
+                + (via ? `（${via}を変換）` : ''))))
+                : el('p', { class: 'muted' }, '入手先は未判明です。'));
+          }),
+          el('p', { class: `small ${g.gold < price ? 'error' : ''}` },
+            `制作費：${price} G（所持：${g.gold} G${g.gold < price ? `／不足：${price - g.gold} G` : ''}）`)),
+        el('section', { class: 'workshop-craft-section' }, el('h3', {}, '基本性能'),
+          baseRows.length || fixed.length
+            ? el('div', { class: 'small' }, baseRows.map(({ label, value }) => equipmentEffectLine({ label, amount: String(value) })), fixed)
+            : el('p', { class: 'small muted' }, 'なし')),
+        equipmentDetails(data, g, previewDef, preview, { showWeaponFeature: false, showFixedEffects: false }),
       ] : [], 'この条件で作れる装備はありません。絞り込みを確認してください。',
       recipePagination(page, (n, focus) => { selection.craftPage = n; redraw(focus); })));
     if (focusPage) (deck.querySelector(`[data-catalog-page="${focusPage}"]:not([disabled])`)
@@ -445,7 +460,10 @@ export function workshopView(data, g, act, rng, selection) {
         const value = effectValue(key, raw);
         const origin = item.affixOrigins?.[key];
         const prefix = item.craftRating || origin === 'common' ? '' : origin === 'unique' ? '固有 ' : '旧方式 ';
-        return equipmentEffectLine(effectDisplay(data, key, value), { prefix, original: value !== raw ? raw : undefined });
+        return equipmentEffectLine(effectDisplay(data, key, value), {
+          prefix, original: value !== raw ? raw : undefined,
+          rating: equipmentAffixRating(data, definition, item, key),
+        });
       })) : null,
       upgrade ? el('p', { class: 'small muted' }, (() => {
         const stone = upgrade.stone;
