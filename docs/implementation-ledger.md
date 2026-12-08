@@ -2,7 +2,9 @@
 
 起点：[実装ロードマップ（2026-12-06）](https://chatgpt.com/library?file_id=libfile_722c827d3a588191b40ac266559a07ab)。変更はレビュー用PRまで。本番反映・マージは別途許可がある場合のみ。装備ロックUIとMAP6以降はこの台帳の対象外。
 
-## 現在位置
+## 統合公開当時の進捗（履歴）
+
+この台帳は #306 までの整備記録。次の段階で #349 の防具世代1、#398/#400 の制作評価、#412 の素材・制作を適用した。最新版の案内は[現行の仕様索引](specs/README.md)。以下の「今回」は各段階の作業当時を指す。
 
 - **現在：R9の #306 は `0aa28ae` でmainに反映済み**。持ち方1・付与2・DEX1を同時に有効化。[マージ後CI通過](https://github.com/MTE317/english-quest/actions/runs/47632684798)。Chromium 320/390pxで旧セーブ・戦闘再開・制作を再確認。[#306のGitHub Pages配信](https://github.com/MTE317/english-quest/actions/runs/47632684416) と公開版の有効設定を確認済み。iPhone Safari実機は未確認。
 - 以下の各段階にある「未切替」「候補」は当時の状態。現行範囲は[仕様索引](specs/README.md)、検証の残件は[未解決事項](specs/OPEN-ISSUES.md)を参照。
@@ -16,7 +18,7 @@
 - **R7a main反映済み**：[PR #299](https://github.com/MTE317/english-quest/pull/299)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47627030200)。[749定義・129点の追加・固有一回・素材監査](../game/verification/individual-r7/README.md)。全1,222テスト・Chromium 320/390px。公開武器盾123レシピは入手元を照合済み。他部位15件・調合6件の素材が不足。
 - **R7b保存、main反映済み**：[PR #300](https://github.com/MTE317/english-quest/pull/300)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47627927494)。[v3→v4の町切替](../game/verification/individual-r7/README.md#r7b--セーブ形式と容量)。新規・旧遠征・町帰還・全滅・失敗と再試行を分離し、Chromiumで装備1万点と学習1,500語を保持。旧クライアント再読込は拒否。
 - **R7c素材供給、main反映済み**：[PR #302](https://github.com/MTE317/english-quest/pull/302)。[MAP1〜5の入手元](../game/verification/individual-r7/README.md#r7c--map15の素材の不足解消)。装備15・調合6を修正。公開予定253レシピの素材入手元不足0。同じ施設Lvと費用、実際の制作・調合・再読込を確認。
-- [#301](https://github.com/MTE317/english-quest/pull/301) は防具・マント・装飾品506件の設計のみ。今回の稼働データには未適用。
+- [#301](https://github.com/MTE317/english-quest/pull/301) は当時は設計のみ。後続 #334／#340／#349 で防具世代1を導入し有効化。
 - **R7d武器系統整理、main反映済み**：[PR #303](https://github.com/MTE317/english-quest/pull/303)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47629679348)。[通常特性の重複除去](../game/verification/individual-r7/README.md#r7d--武器カテゴリーと個体技能の効果を分離)。基礎性能・依存・属性・速度と個別効果・技能は維持。旧戦闘を継続し、町の表示・MP・おすすめと整合。全1,236件、Chromium 320/390px。
 - **R8a旧タブ対策、main反映済み**：[PR #304](https://github.com/MTE317/english-quest/pull/304)・[CI成功](https://github.com/MTE317/english-quest/actions/runs/47630558607)。[同一ブラウザーでv3の旧タブが書き戻す問題](../game/verification/individual-r7/README.md#r8a--開いたままの旧タブの保存)を再現し修正。v4の正本を分離、旧クライアントの誤上書きと二重受領を避ける。
 - **R8初回対比較**：[同条件24行](../game/verification/world-progression-v2/r8-default-paired.csv)。全45踏破は8/12→12/12、問題数は平均3,649→3,016。制作41.1→3.75回、残Gは約2.2倍。この比較時点では未切替。

@@ -1,5 +1,7 @@
 # 学習・冒険者ランク（2026-11-24 学習施設統合版）
 
+> **旧訓練・学習施設の履歴。** 現行は[冒険の単語学習](adventure-learning.md)と[学習日誌](study-journal.md)。昇格は[累積名声](rank-promotion.md)のみ。
+
 [仕様索引](README.md) · [ゲームシステム](game-system.md)
 
 ## 基本教材

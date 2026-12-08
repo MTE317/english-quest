@@ -1,5 +1,7 @@
 # 制作装備の再設計（2026-11-29）
 
+> **旧制作装備の設計履歴。** 現行の制作条件・固有付与・素材は[装備と制作](specs/equipment-crafting.md)。
+
 添付された recipes_star1-3_draft.csv の90件を採用し、★1〜3の旧58件を置換。★4以上の113件を含め専用製作は203件。仕様正本は[装備・制作・エンチャント](specs/equipment-crafting.md)、実装値は[data/recipes.csv](../data/recipes.csv)。通常装備の汎用製作も維持する。
 
 ## 決定したルール

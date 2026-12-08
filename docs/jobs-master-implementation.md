@@ -1,5 +1,7 @@
 # 50職マスター・基本8職技能の実装
 
+> **初期のジョブ実装履歴。** 現在の解放段階・技能・初期装備は[戦闘と育成](specs/combat-and-jobs.md)と[施設投資](specs/town-facilities-11.md)。
+
 2026-12-06追記：この文書の技能数・検証結果は追加前の記録。[二刀流パッシブ](specs/dual-wield.md)を7職に追加し、現行は基本122・追加544・伝説91技能。既存技能の内容は維持する。
 
 2026-11-26追記：追加1〜12職を実装し、初期解放へ変更した。現在は基本8職＋追加12職の20職・300技能が利用可能。[追加1〜3職](additional-jobs-01-03-implementation.md)、[追加4〜6職](additional-jobs-04-06-implementation.md)、[追加7〜9職](additional-jobs-07-09-implementation.md)、[追加10〜12職](additional-jobs-10-12-implementation.md)の実装記録を参照。以下は基本8職を導入した時点の記録。
