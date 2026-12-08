@@ -1291,11 +1291,11 @@
     },
     "enchant": {
       "full": {
-        "powder": 10,
+        "powder": 3,
         "goldIncomeRatio": 0.045
       },
       "value": {
-        "powder": 5,
+        "powder": 1,
         "goldIncomeRatio": 0.015
       }
     },

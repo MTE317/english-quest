@@ -28,7 +28,7 @@ test('施設倍率を自動適用し、追加素材は候補を絞るが結果�
   const weapon = def('weapon');
   const common = data.materials.get('essence_beast_dragon_1');
   const game = fresh(); game.gold = 1e6; game.facilities.workshop = 4;
-  game.storage.materials.enchant_powder = 10;
+  game.storage.materials.enchant_powder = 3;
   game.storage.materials[common.id] = 1;
   const gear = makeGear(game, weapon.id);
   enchant(data, game, gear, common.id, () => 0.9);
