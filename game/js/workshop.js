@@ -55,7 +55,15 @@ export function canBrew(data, game, recipe) {
   } catch { return false; }
 }
 
-/** MAP1の制作は踏破と討伐、従来のレシピは工房Lvで解放する。 */
+/** 公開レシピに既存の地域横断素材と、共通の製作評価を適用する。 */
+function publishedCraftRecipe(data, recipe) {
+  const materials = data.map1Crafting?.regionalMaterials.get(recipe.id);
+  const affixQuality = data.map1Crafting?.affixQuality;
+  if (!materials && !affixQuality) return recipe;
+  return { ...recipe, ...(materials ? { materials, map1Crafting: true } : {}), affixQuality };
+}
+
+/** MAP1の制作は踏破と討伐、既存の専用レシピは工房Lvで解放する。 */
 export function craftAccess(data, def, workshopLevel, game) {
   if (!def) return null;
   const map1Recipe = data.map1Crafting?.recipes.get(def.id);
@@ -67,9 +75,8 @@ export function craftAccess(data, def, workshopLevel, game) {
   if (armor) {
     const recipe = data.armorEquipment.recipes.get(armor.recipeId);
     if (recipe?.status !== 'public' || !armor.uniquePool) return null;
-    const materials = data.map1Crafting?.regionalMaterials.get(recipe.id);
-    const effective = materials ? { ...recipe, materials, map1Crafting: true } : recipe;
-    return { recipe: effective, requiredLevel: recipe.workshop_rank, unlocked: workshopLevel >= recipe.workshop_rank };
+    return { recipe: publishedCraftRecipe(data, recipe), requiredLevel: recipe.workshop_rank,
+      unlocked: workshopLevel >= recipe.workshop_rank };
   }
   if (def.armorV1Addition) return null;
   if(usesIndividualEquipment(data)){
@@ -77,7 +84,8 @@ export function craftAccess(data, def, workshopLevel, game) {
     const recipe=individualRecipe(data,actual);
     if(!recipe||!actual.uniquePool)return null;
     const requiredLevel=Number(recipe.workshop_rank);
-    return {recipe,requiredLevel,unlocked: workshopLevel>=requiredLevel};
+    return { recipe: publishedCraftRecipe(data, recipe), requiredLevel,
+      unlocked: workshopLevel >= requiredLevel };
   }
   if(usesAffixV2(data) && !def.uniquePool)return null;
   const recipe = data.recipes.find(r => r.id === def.id);

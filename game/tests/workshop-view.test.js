@@ -138,7 +138,7 @@ test('過去に保存されたnullや空の抽選結果・残高を自動復旧�
   const loaded=reload(game);assert.deepEqual(loaded.storage.gear,game.storage.gear);assert.equal(loaded.gold,game.gold);assert.deepEqual(loaded.storage.materials,game.storage.materials);
 }));
 
-test('公開データからMAP1の工房詳細・素材不足・制作・分解のボタンを通す', async t => {
+test('公開データの工房でMAP1とMAP2〜5の解禁・制作・評価・分解を確認する', async t => {
   t.mock.method(globalThis, 'fetch', async url => {
     const file = new URL(url).pathname.split('/').at(-1);
     try { return new Response(await readFile(dataPath(file), 'utf8')); }
@@ -175,5 +175,29 @@ test('公開データからMAP1の工房詳細・素材不足・制作・分解�
     assert.equal(game.storage.materials.essence_humanoid_demon_1, 1);
     assert.equal(game.gold, 2900);
     assert.equal(reload(game).storage.materials.essence_humanoid_demon_1, 1);
+  }, modern);
+  fixture(({ game, view, button }) => {
+    const id = 'resist_s5_elem_res_dark';
+    const rank = modern.armorEquipment.recipes.get(id).workshop_rank;
+    game.facilities.workshop = rank - 1;
+    game.gold = 100_000;
+    Object.assign(game.storage.materials, { map2_reservoir_aquaguard_mat: 7, essence_machine_2: 2 });
+    const selection = { craftCategory: 'accessory', craftStar: '5', recipe: id };
+    let root = view(selection);
+    assert.match(root.textContent, /エンチャントを6種類抽選し、数値の引きでレアリティが決まります/);
+    assert.doesNotMatch(root.textContent, /固有候補/);
+    assert.ok('disabled' in button(root, '制作する').attrs);
+    game.facilities.workshop = rank;
+    root = view(selection);
+    button(root, '制作する').click();
+    const gear = game.storage.gear.at(-1);
+    assert.equal(gear.id, id);
+    const gearTab = view({ tab: 'gear', gear: gear.uid });
+    assert.match(gearTab.textContent, /引きの平均/);
+    assert.match(gearTab.textContent, /エンチャント\s*6個/);
+    button(gearTab, 'すべて再抽選する').click();
+    assert.equal(game.storage.materials.enchant_powder, 30);
+    assert.equal(Object.keys(gear.affixes).length, 6);
+    assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
   }, modern);
 });

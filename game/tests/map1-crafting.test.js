@@ -202,6 +202,95 @@ test('295件すべてを進行解禁・複数素材の消費・生成まで通�
   assert.deepEqual([...stars], [1, 2, 3, 4, 5]);
 });
 
+test('MAP2〜5の公開154レシピは解禁・支払いを保ち、全部位で異なる6系統を抽選する', () => {
+  const game = newGame();
+  const previous = { ...data, map1Crafting: { ...data.map1Crafting, affixQuality: undefined } };
+  const stars = new Map();
+  const slots = new Set();
+  for (const def of data.equipment.values()) {
+    if (data.map1Crafting.recipes.has(def.id)) continue;
+    const access = craftAccess(data, def, 11, game);
+    if (!access?.recipe) continue;
+    const { recipe, requiredLevel } = access;
+    const before = craftAccess(previous, def, 11, game);
+    assert.deepEqual({ ...access, recipe: { ...recipe, affixQuality: undefined } },
+      { ...before, recipe: { ...before.recipe, affixQuality: undefined } }, def.id);
+    assert.equal(craftAccess(data, def, requiredLevel - 1, game).unlocked, false, def.id);
+    assert.equal(recipe.affixQuality.slots, 6, def.id);
+
+    const stock = Object.fromEntries(parseAmounts(recipe.materials).map(({ id, count }) => [id, count]));
+    game.facilities.workshop = requiredLevel;
+    game.gold = Number(recipe.gold);
+    game.storage.materials = { ...stock };
+    craft(data, game, def, seededRng(19));
+    const gear = game.storage.gear.pop();
+    const definition = gearDef(data, gear);
+    const keys = Object.keys(gear.affixes);
+    assert.equal(keys.length, 6, def.id);
+    assert.equal(new Set(keys.map(id => data.affixV2.registry.get(id).family)).size, 6, def.id);
+    assert.equal(gearRarity(gear, definition), gear.craftRating.rarity, def.id);
+    assert.deepEqual(gear.craftRating,
+      affixV2CraftRating(data, definition, gear.affixes, gear.affixContext.workshopMultiplier), def.id);
+    for (const id of Object.keys(definition.intrinsicEffects ?? {})) assert.equal(gear.affixes[id], undefined, def.id);
+    if (definition.addedElement) assert.equal(gear.affixes['ELEMENT:' + definition.addedElement], undefined, def.id);
+    assert.deepEqual(gear.craftPaidMaterials, recipe.map1Crafting ? stock : undefined, def.id);
+    assert.deepEqual(game.storage.materials, {}, def.id);
+    assert.equal(game.gold, 0, def.id);
+    slots.add(def.slot);
+    stars.set(def.star, (stars.get(def.star) ?? 0) + 1);
+  }
+  assert.equal([...stars.values()].reduce((total, count) => total + count, 0), 154);
+  assert.deepEqual([...stars.keys()].sort((a, b) => a - b), [2, 3, 4, 5, 6, 7]);
+  assert.deepEqual([...slots].sort(), ['accessory', 'arm', 'body', 'cloak', 'head', 'shield', 'weapon']);
+});
+
+test('MAP2〜5の製作装備は再抽選後の評価と固定効果を保存し、旧個体は取得時の抽選方式を使う', () => {
+  const previous = { ...data, map1Crafting: { ...data.map1Crafting, affixQuality: undefined } };
+  const storage = new MemoryStorage();
+  const session = new GameSession({ storage });
+  session.startNew(newGame());
+  const def = data.equipment.get('resist_s5_elem_res_dark');
+  session.transactTown(game => {
+    game.facilities.workshop = 11;
+    game.gold = 100_000;
+    game.storage.materials = { map2_reservoir_aquaguard_mat: 14, essence_machine_2: 4, enchant_powder: 30 };
+    craft(previous, game, def, seededRng(19));
+    craft(data, game, def, () => 0);
+  });
+  const resumed = new GameSession({ storage });
+  assert.equal(resumed.load(), 'ok');
+  normalizeGame(data, resumed.game, resumed.run);
+  resumed.transactTown(game => {
+    const [legacy, gear] = game.storage.gear;
+    const fixed = structuredClone(gearDef(data, gear).intrinsicEffects);
+    assert.ok(fixed['ELEM_RES:dark'] > 0);
+    assert.equal(gearRarity(legacy, gearDef(data, legacy)), 'unique');
+    assert.equal(gearRarity(gear, gearDef(data, gear)), 'common');
+    enchant(data, game, legacy, null, () => .9);
+    assert.equal(legacy.craftRating, undefined);
+    assert.ok(Object.values(legacy.affixOrigins).includes('unique'));
+    enchant(data, game, gear, null, () => .48);
+    assert.equal(Object.keys(gear.affixes).length, 6);
+    assert.equal(gearRarity(gear), 'uncommon');
+    const target = Object.keys(gear.affixes).find(id => {
+      const effect = data.affixV2.registry.get(id);
+      return effect.numeric && effect.max > effect.min;
+    });
+    assert.ok(target);
+    const oldValue = gear.affixes[target];
+    reroll(data, game, gear, target, () => .999999);
+    assert.ok(gear.affixes[target] > oldValue);
+    assert.deepEqual(gear.craftRating, affixV2CraftRating(data, gearDef(data, gear), gear.affixes,
+      gear.affixContext.workshopMultiplier, gear.affixValueContext));
+    assert.deepEqual(gearDef(data, gear).intrinsicEffects, fixed);
+    assert.deepEqual(bulkDismantleYield(data, [gear]).craftRefund,
+      { map2_reservoir_aquaguard_mat: 3, essence_machine_2: 1 });
+  });
+  const saved = new GameSession({ storage });
+  assert.equal(saved.load(), 'ok');
+  assert.deepEqual(saved.game.storage.gear, resumed.game.storage.gear);
+});
+
 test('単品と一括の分解で支払った材料を個体ごとに半分切り捨て、旧個体の払い戻しは加算しない', () => {
   const storage = new MemoryStorage();
   const session = new GameSession({ storage });
