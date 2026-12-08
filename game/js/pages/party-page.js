@@ -1,5 +1,5 @@
-import { equipmentPicker } from '../ui/equipment-picker.js?v=rarity-card-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=equipment-compare-1';
+import { equipmentPicker } from '../ui/equipment-picker.js?v=compact-skill-copy-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=compact-skill-copy-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=individual-weapon-rules-1';
 import { storageView } from '../ui/storage-view.js?v=rarity-card-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -21,7 +21,8 @@ import { skillMp } from '../battle.js?v=battle-commands-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=comprehensive-audit-1';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=comprehensive-audit-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { describeSkillForUI } from '../skill-effects.js?v=tactical-jobs-1';
+import { describeSkillForUI } from '../skill-effects.js?v=compact-skill-copy-1';
+import { describeCommonSkillForUI } from '../skill-ui-copy.js';
 import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=skill-growth-2';
 
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
@@ -579,7 +580,7 @@ function showSkills(index, jobId, skillId, message = '') {
     render(detail,
       el('header', {}, skillIcon({ kind: 'passive' }, member), el('h2', {}, node.name)),
       el('p', { class: 'shop-description' }, '共通パッシブ'),
-      el('p', {}, node.effect),
+      el('p', {}, describeCommonSkillForUI(node)),
       el('p', { class: 'small muted' }, `必要Lv ${node.level}・習得AP ${commonApCost(node)}・残りAP ${availableAp(data, member)}`),
       el('p', { class: 'small muted' }, '習得後はどのジョブでも常時有効です。装着は不要です。'),
       learned ? el('p', { class: 'skill-shop-equipped' }, '習得済み') : el('button', {

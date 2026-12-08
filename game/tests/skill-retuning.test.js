@@ -7,7 +7,7 @@ import { installSkillRulebook } from '../js/skill-rulebook.js';
 import { effectiveSkill, skillMaxLevel, skillWeaponBlock, memberMods } from '../js/growth.js';
 import { makeGear, maxMp, maxHp } from '../js/character.js';
 import { actionOptions, battleStats, createBattle, makeEnemy, nextTurn, resolvePending, setPending, skillMp } from '../js/battle.js';
-import { describeSkillForUI } from '../js/skill-effects.js';
+import { describeSkillEffect } from '../js/skill-effects.js';
 import { MemoryStorage, readJson } from './helpers.js';
 import { GameSession } from '../js/save.js';
 import { startRun } from '../js/dungeon.js';
@@ -74,7 +74,7 @@ test('#283 adopts exactly 27 defined changes, keeps source/prerequisites AP/slot
       assert.equal(current.id,id); assert.equal(current.cost,base.cost); assert.equal(current.apToLearn,base.apToLearn);
       const raw=effectiveSkill(old,member,base,{level});
       if(change.effect_merge)assertPatch(current.effect,change.effect_merge,id);
-      if(change.effect_merge?.m)assert.ok(describeSkillForUI(d,current).includes(change.effect_merge.m.toFixed(2)+'倍'),id);
+      if(change.effect_merge?.m)assert.ok(describeSkillEffect(d,current).includes(change.effect_merge.m.toFixed(2)+'倍'),id);
       if(change.mods_by_level)assertPatch(current.effect.mod,change.mods_by_level[level-1],id);
       if(change.weapons)assert.deepEqual(current.effect.weapons,change.weapons);
       if(change.recovery_max_mp_rates){ assert.equal(current.mp,0);assert.equal(current.effect.rules.correct_mp_recovery,change.recovery_max_mp_rates[level-1]); }

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { SKILL_UI_TEXT, skillUIMessage } from '../js/skill-ui-text.js';
 import { describeSkillForUI, describeSkillEffect } from '../js/skill-effects.js';
-import { effectiveSkill } from '../js/growth.js';
+import { describeCommonSkillForUI } from '../js/skill-ui-copy.js';
+import { effectiveSkill, skillMaxLevel } from '../js/growth.js';
 import { realGameData } from './helpers.js';
 
 const readSpec = name => JSON.parse(readFileSync(new URL('../../docs/specs/' + name, import.meta.url), 'utf8'));
@@ -90,5 +91,28 @@ test('強化プレビューは対象数・引き継ぐ段階・戦闘中の使�
   assert.match(render('ninja_A06', 3), /8体まで/);
   assert.match(render('bounty_hunter_A06', 3), /3段階まで/);
   assert.match(render('machinist_P03', 2), /1戦に2回まで/);
-  assert.match(render('merchant_A05', 3), /25%増やす.*50%まで/);
+  assert.match(render('merchant_A05', 3), /通常より多く回復.*最大HPの半分まで/);
+  assert.match(render('thief_A01', 1), /強力な武器攻撃.*自分の最初の手番/);
+  assert.match(render('hunter_A06', 1), /3連射/);
+  assert.match(render('hunter_A06', 3), /4連射/);
+  assert.match(render('hunter_A06', 5), /5連射/);
+});
+
+test('全職と共通パッシブは、現行・旧世代の全Lvで倍率や効果率のない簡素説明を表示する', async () => {
+  const { loadAuditData } = await import('../verification/advanced-skill-audit/audit-data.mjs');
+  const data = loadAuditData();
+  const detailPattern = /\d\s*(?:倍|[%％]|ポイント)|(?:基礎|威力)倍率|\b(?:STR|DEX|DEF|RES|MAG|SPD|LUK)\b/u;
+  const verify = (text, context) => {
+    assert.ok(text.length > 0 && text.length <= 80, context + ' ' + text);
+    assert.doesNotMatch(text, detailPattern, context);
+  };
+  for (const skill of data.skills.values()) for (const generation of [0, 1]) {
+    for (let level = 1; level <= skillMaxLevel(skill); level++) {
+      const current = effectiveSkill(data, { learned: [skill.id] }, skill, { generation, level });
+      const text = describeSkillForUI(data, current, level);
+      verify(text.split(' ／ ')[0], skill.id + ' Lv' + level + ' gen' + generation);
+      assert.doesNotMatch(text, detailPattern, skill.id);
+    }
+  }
+  for (const node of data.commonTree) verify(describeCommonSkillForUI(node), node.id);
 });

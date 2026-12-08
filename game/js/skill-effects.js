@@ -1,4 +1,5 @@
-import { shieldConditionText } from './skill-equipment.js?v=shield-skills-1';
+import { shieldConditionText, SHIELD_NAMES } from './skill-equipment.js?v=shield-skills-1';
+import { revisedSkillCopy } from './skill-ui-copy.js';
 import { skillUIMessage } from './skill-ui-text.js?v=tactical-jobs-1';
 
 // スキル詳細用の説明。技能データの効果・属性・対象を共通の日本語へ変換する。
@@ -156,15 +157,14 @@ export function describeSkillEffect(data, skill) {
   return parts.length ? `${parts.join('。')}。` : '効果の説明はありません。';
 }
 
-/** ゲーム画面用の簡素説明。文面未定義の技能は既存の説明を利用する。 */
+/** ゲーム画面用の簡素説明。 */
 export function describeSkillForUI(data, skill, level = skill.level ?? 1) {
-  const text = skill.effect?.ui_description
-    ?? (skill.effect?.retuned ? null : skillUIMessage(skill, level))
-    ?? describeSkillEffect(data, skill);
+  const current = Math.max(1, Math.floor(Number(level) || 1));
+  const text = revisedSkillCopy(skill, current) ?? skillUIMessage(skill, current) ?? describeSkillEffect(data, skill);
   const condition = shieldConditionText(skill);
-  const bonuses = Object.keys(skill.effect?.shield_bonus ?? {}).map(path => {
-    const value = path.split('.').reduce((obj,key)=>obj?.[key],skill.effect) ?? 0;
-    return `${path === 'rules.shield_cover_bonus' ? '盾による追加軽減' : '現在の軽減率'}${pct(value)}`;
-  });
-  return [text, condition ? `装備条件：${condition}` : '', ...bonuses].filter(Boolean).join(' ／ ');
+  const shieldTypes = new Set(Object.values(skill.effect?.shield_bonus ?? {})
+    .flatMap(values => Object.keys(values)));
+  const shields = [...shieldTypes].map(type => SHIELD_NAMES[type]).join('・');
+  const bonus = shields ? `${shields}装備で軽減効果が上がる。` : '';
+  return [text, condition ? `装備条件：${condition}` : '', bonus].filter(Boolean).join(' ／ ');
 }

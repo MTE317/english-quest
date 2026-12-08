@@ -1,11 +1,10 @@
-import { describeSkillForUI } from '../skill-effects.js?v=tactical-jobs-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=individual-weapon-rules-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,
-  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=equipment-compare-1';
+  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=compact-skill-copy-1';
 
 const title = (data,gear) => gear ? gearDef(data,gear).name+(gear.enh ? ` +${gear.enh}`:'') : '未装備';
 const icon = (data,gear) => gear ? equipmentIcon(gearDef(data,gear), data) ?? uiIcon('gear') : uiIcon('gear');
@@ -111,8 +110,8 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
           }),['変更前','変更後']):el('p',{},'能力値の変化なし'),
           projection.skills.map(skill=>el('p',{class:skill.to?'equipment-warning':'gain'},
             `${skill.name}：${skill.from?'使用・発動不可':'有効'} → ${skill.to?'使用・発動不可（'+skill.to+'）':'有効'}`,
-            skill.effectChanged ? [el('span',{class:'equipment-delta'},'変更前：'+describeSkillForUI(data,skill.beforeSkill)),
-              el('span',{class:'equipment-delta'},'変更後：'+describeSkillForUI(data,skill.afterSkill))] : null)),
+            skill.shieldBonusChange ? el('span',{class:'equipment-delta'},
+              skill.shieldBonusChange > 0 ? '盾による軽減効果が上がる' : '盾による軽減効果が下がる') : null)),
         ]:el('p',{class:'equipment-warning'},check.reason),error),
       el('footer',{class:'equipment-dialog-actions'},
         el('button',{type:'button',class:'primary',disabled:readOnly||!check.ok,onclick:()=>{
