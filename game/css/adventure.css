@@ -212,7 +212,8 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .battle-screen .battle-answers button { padding: 7px 10px; }
 .battle-screen .battle-resource { font-size: .75rem; }
 .battle-screen.answering .battle-enemies { min-height: 90px; padding-block: 4px; }
-.battle-screen.answering .battle-enemy-icon { min-height: 30px; font-size: 1.8rem; }
+.battle-screen.answering .battle-enemy-icon { min-height: 30px; }
+.battle-screen.answering-compact .battle-enemy-icon { font-size: 1.8rem; }
 .battle-screen .battle-panel-detail,.battle-screen .battle-command-copy small { font-size: .78rem; }
 .quest-ui .victory-header { background: linear-gradient(90deg,#102234e8,#122032b5),url('../art/wilds.webp') center / cover; }
 .quest-ui .victory-header h2 { color: #ffe2a0; }
