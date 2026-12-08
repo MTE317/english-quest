@@ -12,7 +12,7 @@ import { knownCraftMaterialSources } from '../craft-material-sources.js?v=crafti
 import { makeGear, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=legacy-rarity-display-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=regional-craft-quality-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=regional-craft-quality-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
 import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
@@ -82,6 +82,7 @@ function materialConversionView(data, g, act) {
   const essences = [...(data.essenceDefs?.values() ?? [])];
   const owned = essences.filter(m => g.storage.materials[m.id] > 0);
   return el('section', {},
+    data.monsterMaterialDrops ? null : el('section', {},
     heading('通常素材をエッセンスに変換'),
     el('p', { class: 'small' }, '同じ種類・段階に変わる通常素材を合算し、5個で1個に変換します。無料。端数は素材のまま残ります。'),
     el('p', { class: 'small muted' }, '季節限定の敵の通常素材も変換できます。レア・季節限定レア・ボス素材は変換しません。'),
@@ -89,7 +90,7 @@ function materialConversionView(data, g, act) {
       el('summary', {}, '装備の制作に使う素材を取り置きします'),
       el('ul', {}, reserved.map(source => el('li', {}, source.name + ' ×' + source.reserved)))) : null,
     btn('一括変換', () => act(game => convertMaterials(data, game, {})), !groups.some(row => row.output)),
-    !groups.length ? el('p', { class: 'muted' }, '変換できる通常素材をまだ持っていません。冒険で素材を持ち帰ってください。') : null,
+    !groups.length ? el('p', { class: 'muted' }, '変換できる通常素材をまだ持っていません。冒険で素材を持ち帰ってください。') : null),
     essences.length && data.essences.exchangeCost ? essenceExchangeView(data, g, act, essences, owned) : null,
     heading('エッセンスの所持数'),
     ...owned.map(m => el('p', { class: 'small' }, m.name + ' ×' + g.storage.materials[m.id])),
@@ -150,7 +151,7 @@ function essenceExchangeView(data, g, act, essences, owned) {
 export function itemShopWithWorkbench(data, game, selection, act) {
   return itemShopView(data, game, selection, act, [
     { id: 'alchemy', label: '調合台', content: () => alchemyView(data, game, act, selection) },
-    { id: 'essence', label: '素材変換', content: () => materialConversionView(data, game, act) },
+    { id: 'essence', label: data.monsterMaterialDrops ? 'エッセンス交換' : '素材変換', content: () => materialConversionView(data, game, act) },
   ]);
 }
 
@@ -242,7 +243,16 @@ export function workshopView(data, g, act, rng, selection) {
     const selectedDef = selected?.def && forCraft(selected.def);
     selection.recipe = selectedDef?.id;
     const recipe = selected?.recipe;
-    const needs = !selectedDef ? [] : recipe && !recipe.genericMaterials
+    const revisedNeeds = recipe?.materialCraftV2 ? craftNeeds(data, selectedDef, recipe) : null;
+    const genericEssence = revisedNeeds?.find(row => row.exactStage);
+    const essenceChoices = genericEssence ? Object.keys(g.storage.materials).filter(id =>
+      g.storage.materials[id]>0 && matchesNeed(data,id,genericEssence)).sort() : [];
+    const essenceId = essenceChoices.includes(selection.craftEssence) ? selection.craftEssence : undefined;
+    const options = {essenceId};
+    const needs = revisedNeeds ? revisedNeeds.map(need => ({id:need.id,name:need.text,count:need.count,
+      have:Object.entries(g.storage.materials).filter(([id])=>matchesNeed(data,id,need) &&
+        (!need.exactStage || !essenceId || id===essenceId)).reduce((sum,[,n])=>sum+n,0)}))
+      : !selectedDef ? [] : recipe && !recipe.genericMaterials
       ? Object.entries(parseAmounts(recipe.materials).reduce((acc, { id, count }) => {
         acc[id] = (acc[id] ?? 0) + count;
         return acc;
@@ -257,7 +267,7 @@ export function workshopView(data, g, act, rng, selection) {
       ...(recipe?.affixQuality || (recipe?.map1Crafting && usesAffixV2(data)) ? { effectSchema: AFFIX_V2 } : {}),
     }), ...previewStats } : null;
     const price = selectedDef ? Number(recipe?.gold ?? data.economy.get(selectedDef.star).craft_gold) : 0;
-    const canMake = canCraft(data, g, selectedDef);
+    const canMake = canCraft(data, g, selectedDef, options);
     render(deck, switcher,
       el('div', { class: 'workshop-filters' },
         usesIndividualEquipment(data)?null:select('制作方法', [['special', '専用レシピ'], ['standard', '通常制作']],
@@ -301,7 +311,7 @@ export function workshopView(data, g, act, rng, selection) {
         needs.map(m => {
           const shortage = m.have < m.count;
           const balance = `${m.name} ×${m.count}（所持：${m.have}${shortage ? `／不足：${m.count - m.have}` : ''}）`;
-          if (!shortage || !data.worldRoutes?.nodes?.length) {
+          if (!shortage || !m.id || !data.worldRoutes?.nodes?.length) {
             return el('p', { class: 'small ' + (shortage ? 'error' : 'muted') }, balance);
           }
           const sources = knownCraftMaterialSources(data, g, m.id);
@@ -313,7 +323,9 @@ export function workshopView(data, g, act, rng, selection) {
         }),
         el('p', { class: 'small muted' }, '性能比較は追加効果の抽選前の値です。'),
         equipmentDetails(data, g, withCraftFixedEffects(selectedDef, preview.craftFixedEffects), preview),
-        btn('制作する', () => act(game => craft(data, game, selectedDef, rng())), !canMake),
+        essenceChoices.length ? select('使うエッセンス', [['','おまかせ（所持数の多い順）'], ...essenceChoices.map(id=>[id,data.materials.get(id).name])],
+          id => { selection.craftEssence = id; redraw(); },essenceId ?? '') : null,
+        btn('制作する', () => act(game => craft(data, game, selectedDef, rng(), options)), !canMake),
       ] : [], 'この条件で作れる装備はありません。絞り込みを確認してください。'));
   }
 

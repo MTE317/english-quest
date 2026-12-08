@@ -1,0 +1,274 @@
+{
+  "samples": [
+    {
+      "essenceId": "essence_ice_1",
+      "basicId": "slime_mat",
+      "trials": 3000,
+      "str": 1647,
+      "dex": 1004,
+      "both": 540
+    },
+    {
+      "essenceId": "essence_ice_1",
+      "basicId": "nut_squirrel_mat",
+      "trials": 3000,
+      "str": 1647,
+      "dex": 1004,
+      "both": 540
+    },
+    {
+      "essenceId": "essence_humanoid_demon_1",
+      "basicId": "slime_mat",
+      "trials": 3000,
+      "str": 2723,
+      "dex": 2129,
+      "both": 1930
+    },
+    {
+      "essenceId": "essence_humanoid_demon_1",
+      "basicId": "nut_squirrel_mat",
+      "trials": 3000,
+      "str": 2723,
+      "dex": 2129,
+      "both": 1930
+    },
+    {
+      "essenceId": "essence_beast_dragon_1",
+      "basicId": "slime_mat",
+      "trials": 3000,
+      "str": 2714,
+      "dex": 812,
+      "both": 725
+    },
+    {
+      "essenceId": "essence_beast_dragon_1",
+      "basicId": "nut_squirrel_mat",
+      "trials": 3000,
+      "str": 2714,
+      "dex": 812,
+      "both": 725
+    }
+  ],
+  "economy": [
+    {
+      "id": "sword_t2",
+      "star": 1,
+      "craftGold": 400,
+      "actualResale": 120,
+      "enhancement": {
+        "def": {
+          "id": "sword_t2",
+          "name": "鉄の剣",
+          "slot": "weapon",
+          "kind": "sword",
+          "armorWeight": null,
+          "star": 1,
+          "source": "制作・ドロップ",
+          "unique": false
+        },
+        "row": {
+          "from_level": "0",
+          "to_level": "1",
+          "success_rate": "1",
+          "cost_formula": "★別の工房基準収入×段階比率×部位係数（表示Gを5G単位に丸め）",
+          "stone_id": "enhancement_stone_1",
+          "stone_count": "1"
+        },
+        "stone": {
+          "id": "enhancement_stone_1",
+          "name": "強化石I",
+          "minFacility": 1,
+          "target": 1,
+          "count": 1
+        },
+        "price": 40,
+        "odds": 1,
+        "unlocked": true
+      },
+      "fullReforge": {
+        "gold": 70,
+        "powder": 10
+      },
+      "valueReroll": {
+        "gold": 25,
+        "powder": 5
+      }
+    },
+    {
+      "id": "sword_t4",
+      "star": 2,
+      "craftGold": 1600,
+      "actualResale": 360,
+      "enhancement": {
+        "def": {
+          "id": "sword_t4",
+          "name": "鋼の剣",
+          "slot": "weapon",
+          "kind": "sword",
+          "armorWeight": null,
+          "star": 2,
+          "source": "制作・ドロップ",
+          "unique": false
+        },
+        "row": {
+          "from_level": "0",
+          "to_level": "1",
+          "success_rate": "1",
+          "cost_formula": "★別の工房基準収入×段階比率×部位係数（表示Gを5G単位に丸め）",
+          "stone_id": "enhancement_stone_1",
+          "stone_count": "1"
+        },
+        "stone": {
+          "id": "enhancement_stone_1",
+          "name": "強化石I",
+          "minFacility": 1,
+          "target": 1,
+          "count": 1
+        },
+        "price": 90,
+        "odds": 1,
+        "unlocked": true
+      },
+      "fullReforge": {
+        "gold": 160,
+        "powder": 10
+      },
+      "valueReroll": {
+        "gold": 55,
+        "powder": 5
+      }
+    },
+    {
+      "id": "sword_t6",
+      "star": 3,
+      "craftGold": 1200,
+      "actualResale": 570,
+      "enhancement": {
+        "def": {
+          "id": "sword_t6",
+          "name": "銀の剣",
+          "slot": "weapon",
+          "kind": "sword",
+          "armorWeight": null,
+          "star": 3,
+          "source": "制作・ドロップ",
+          "unique": false
+        },
+        "row": {
+          "from_level": "0",
+          "to_level": "1",
+          "success_rate": "1",
+          "cost_formula": "★別の工房基準収入×段階比率×部位係数（表示Gを5G単位に丸め）",
+          "stone_id": "enhancement_stone_1",
+          "stone_count": "1"
+        },
+        "stone": {
+          "id": "enhancement_stone_1",
+          "name": "強化石I",
+          "minFacility": 1,
+          "target": 1,
+          "count": 1
+        },
+        "price": 160,
+        "odds": 1,
+        "unlocked": true
+      },
+      "fullReforge": {
+        "gold": 285,
+        "powder": 10
+      },
+      "valueReroll": {
+        "gold": 95,
+        "powder": 5
+      }
+    },
+    {
+      "id": "sword_t8",
+      "star": 4,
+      "craftGold": 5000,
+      "actualResale": 825,
+      "enhancement": {
+        "def": {
+          "id": "sword_t8",
+          "name": "黒鉄の剣",
+          "slot": "weapon",
+          "kind": "sword",
+          "armorWeight": null,
+          "star": 4,
+          "source": "制作・ドロップ",
+          "unique": false
+        },
+        "row": {
+          "from_level": "0",
+          "to_level": "1",
+          "success_rate": "1",
+          "cost_formula": "★別の工房基準収入×段階比率×部位係数（表示Gを5G単位に丸め）",
+          "stone_id": "enhancement_stone_1",
+          "stone_count": "1"
+        },
+        "stone": {
+          "id": "enhancement_stone_1",
+          "name": "強化石I",
+          "minFacility": 1,
+          "target": 1,
+          "count": 1
+        },
+        "price": 305,
+        "odds": 1,
+        "unlocked": true
+      },
+      "fullReforge": {
+        "gold": 545,
+        "powder": 10
+      },
+      "valueReroll": {
+        "gold": 180,
+        "powder": 5
+      }
+    },
+    {
+      "id": "sword_t10",
+      "star": 5,
+      "craftGold": 3800,
+      "actualResale": 1125,
+      "enhancement": {
+        "def": {
+          "id": "sword_t10",
+          "name": "月鋼の剣",
+          "slot": "weapon",
+          "kind": "sword",
+          "armorWeight": null,
+          "star": 5,
+          "source": "制作・ドロップ",
+          "unique": false
+        },
+        "row": {
+          "from_level": "0",
+          "to_level": "1",
+          "success_rate": "1",
+          "cost_formula": "★別の工房基準収入×段階比率×部位係数（表示Gを5G単位に丸め）",
+          "stone_id": "enhancement_stone_1",
+          "stone_count": "1"
+        },
+        "stone": {
+          "id": "enhancement_stone_1",
+          "name": "強化石I",
+          "minFacility": 1,
+          "target": 1,
+          "count": 1
+        },
+        "price": 490,
+        "odds": 1,
+        "unlocked": true
+      },
+      "fullReforge": {
+        "gold": 880,
+        "powder": 10
+      },
+      "valueReroll": {
+        "gold": 295,
+        "powder": 5
+      }
+    }
+  ]
+}

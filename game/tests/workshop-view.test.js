@@ -223,7 +223,7 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     const selection = { craftCategory: 'accessory', recipe: 'u_almiraj_pin' };
     game.gold = 0;
     assert.ok('disabled' in button(view(selection), '制作する').attrs);
-    game.storage.materials = { map1_almiraj_horn: 1, essence_ice_1: 2 };
+    game.storage.materials = { map1_bounty_almiraj_mat: 1, essence_ice_1: 1 };
     button(view(selection), '制作する').click();
     assert.equal(game.storage.gear.at(-1).id, 'u_almiraj_pin');
     assert.deepEqual(game.storage.materials, {});
@@ -240,7 +240,7 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     }
     assert.doesNotMatch(root.textContent, /解禁：/);
     assert.ok('disabled' in button(root, '制作する').attrs);
-    game.storage.materials = { goblin_boss_mat: 1, essence_humanoid_demon_1: 2 };
+    game.storage.materials = { slime_mat: 1, goblin_boss_mat: 1, essence_humanoid_demon_1: 1 };
     game.gold--;
     assert.ok('disabled' in button(view(selection), '制作する').attrs);
     game.gold++;
@@ -265,13 +265,13 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     }
     const selection = { craftCategory: 'weapon', craftSubcategories: { weapon: 'sword' }, craftStar: '2', recipe: 'sword_t4' };
     let root = view(selection);
-    assert.match(root.textContent, /人魔のエッセンス ×2（所持：0／不足：2）/);
+    assert.match(root.textContent, /人魔のエッセンス ×1（所持：0／不足：1）/);
     assert.match(root.textContent, /街道の井戸 ／ 井守のグラム/);
     assert.match(root.textContent, /スキルMP節約 \+12%/);
     assert.doesNotMatch(root.textContent, /解禁：/);
     assert.match(root.textContent, /エンチャントを6種類抽選し、数値の引きでレアリティが決まります/);
     assert.ok('disabled' in button(root, '制作する').attrs);
-    game.storage.materials.essence_humanoid_demon_1 = 2;
+    game.storage.materials = { goblin_mat: 1, essence_humanoid_demon_1: 1 };
     root = view(selection);
     button(root, '制作する').click();
     assert.equal(game.gold, 2900);
@@ -282,14 +282,14 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     assert.match(gearTab.textContent, /引きの平均/);
     assert.match(gearTab.textContent, /エンチャント\s*6個/);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
-    button(gearTab, /分解する.*人魔のエッセンス1個/).click();
-    assert.equal(game.storage.materials.essence_humanoid_demon_1, 1);
+    button(gearTab, /分解する/).click();
+    assert.equal(game.storage.materials.essence_humanoid_demon_1, undefined);
     assert.equal(game.gold, 2900);
-    assert.equal(reload(game).storage.materials.essence_humanoid_demon_1, 1);
+    assert.equal(reload(game).storage.materials.essence_humanoid_demon_1, undefined);
   }, modern);
   fixture(({ game, view, button }) => {
     game.gold = 1200;
-    game.storage.materials = { essence_ice_1: 1, essence_life_2: 1 };
+    game.storage.materials = { essence_ice_1: 1, essence_life_2: 1, [ [...modern.monsterMaterialDrops.materials.values()].find(row=>row.kind==='common'&&row.rank===3).id ]: 2 };
     const root = view({ craftCategory: 'weapon', craftSubcategories: { weapon: 'staff' }, craftStar: '3', recipe: 'staff_t6' });
     assert.doesNotMatch(root.textContent, /解禁：/);
     assert.match(root.textContent, /第1段階のエッセンス（種類不問） ×1（所持：1）/);
@@ -305,7 +305,7 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     assert.equal(game.facilities.workshop, 1);
     const price = modern.armorEquipment.recipes.get(id).gold;
     game.gold = price - 1;
-    Object.assign(game.storage.materials, { map2_reservoir_aquaguard_mat: 7, essence_machine_2: 2 });
+    Object.assign(game.storage.materials, { [ [...modern.monsterMaterialDrops.materials.values()].find(row=>row.kind==='common'&&row.rank===5).id ]: 1, essence_machine_2: 1 });
     const selection = { craftCategory: 'accessory', craftStar: '5', recipe: id };
     let root = view(selection);
     assert.match(root.textContent, /エンチャントを6種類抽選し、数値の引きでレアリティが決まります/);
@@ -328,7 +328,7 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
   }, modern);
   fixture(({ game, view, button }) => {
     game.gold = 3800;
-    game.storage.materials = { essence_ice_1: 1, essence_life_2: 1 };
+    game.storage.materials = { essence_ice_1: 1, essence_life_2: 1, [ [...modern.monsterMaterialDrops.materials.values()].find(row=>row.kind==='common'&&row.rank===5).id ]: 2 };
     const root = view({ craftCategory: 'weapon', craftStar: '5', recipe: 'sword_t10' });
     const cards = nodes(root).filter(node => node.attrs['data-workshop-item']);
     assert.equal(cards.length, 58);

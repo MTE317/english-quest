@@ -1,3 +1,4 @@
+import { materialCandidates } from './monster-material-drops.js';
 import { essenceConversionTarget } from './essences.js?v=renown-only-1';
 import { materialsForEnemy } from './loot.js?v=individual-weapon-rules-1';
 import { snapshotRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
@@ -51,8 +52,9 @@ function materialSources(data) {
     for (const { id, role } of encounters.values()) {
       const enemy = { monsterId: id, boss: role === 'boss', bounty: role === 'bounty',
         rewardProfile: snapshotRewardProfile(data, id) };
-      for (const { id: material } of materialsForEnemy(data, node.id, enemy, () => 0, 0,
-        { map1CraftingVersion: data.map1Crafting?.version, regionalCraftingVersion: data.regionalCrafting?.version, regionalEssenceVersion: data.regionalCrafting?.essenceVersion })) {
+      const materials = data.monsterMaterialDrops?.sites.has(node.id) ? materialCandidates(data,id) : materialsForEnemy(data, node.id, enemy, () => 0, 0,
+        { map1CraftingVersion: data.map1Crafting?.version, regionalCraftingVersion: data.regionalCrafting?.version, regionalEssenceVersion: data.regionalCrafting?.essenceVersion });
+      for (const { id: material } of materials) {
         const entries = byMaterial.get(material) ?? new Map();
         entries.set(node.key + ':' + id, { node, id });
         byMaterial.set(material, entries);

@@ -1,4 +1,5 @@
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js';
 import { map1WorkshopDrops, usesMap1Loot } from './map1-crafting.js?v=map1-crafting-1';
 import { regionalCraftMaterial, usesRegionalCraftingLoot, regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
@@ -60,6 +61,7 @@ const countInRange = (rng, min, max = min) => min === max ? min : min + Math.flo
 
 /** 倒した敵1体ぶんの素材 → [{ id, count }] */
 export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0, ruleSnapshot) {
+  if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId)) return rollMonsterMaterials(data,enemy,rng,dropBonus);
   const dt = data.dropTables.get(dungeonId);
   const m = data.monsters.get(enemy.monsterId);
   const profile = activeRewardProfile(enemy);
@@ -246,7 +248,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     gold += goldForEnemy(data, dungeonId, e, rng, route);
     for (const m of materialsForEnemy(data, dungeonId, e, rng, materialBonus, ruleSnapshot)) mats[m.id] = (mats[m.id] ?? 0) + m.count;
   }
-  if (usesMap1Loot(data, ruleSnapshot, dungeonId) || usesRegionalCraftingLoot(data, ruleSnapshot, dungeonId)) {
+  if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId) || usesMap1Loot(data, ruleSnapshot, dungeonId) || usesRegionalCraftingLoot(data, ruleSnapshot, dungeonId)) {
     return { gold, materials: Object.entries(mats).map(([id, count]) => ({ id, count })), gear };
   }
   const armorGeneration = ruleSnapshot?.armorRulesGeneration ?? 0;

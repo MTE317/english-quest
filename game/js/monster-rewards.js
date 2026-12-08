@@ -1,3 +1,4 @@
+import { materialCandidates } from './monster-material-drops.js';
 import { map1WorkshopDrops } from './map1-crafting.js?v=map1-crafting-1';
 import { usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { regionalCraftMaterial, regionalEssenceDrop } from './regional-crafting.js';
@@ -81,6 +82,11 @@ export function monsterStealIds(data, monster, profile) {
 export function monsterLootSummary(data, monster, dungeonId) {
   const profile = snapshotRewardProfile(data, monster.id);
   const role = profile?.role;
+  const redesign = data.monsterMaterialDrops;
+  const drop = redesign?.drops.get(monster.id);
+  if (drop && (!dungeonId || redesign.sites.has(dungeonId))) {
+    return { materials:materialCandidates(data,monster.id),unique:[],steal:drop.role === 'bounty' ? [] : [drop.essence] };
+  }
   const map1 = data.map1Crafting;
   const direct = map1 && (!dungeonId || map1.sites.has(dungeonId)) && map1.drops.get(monster.id);
   if (direct) {

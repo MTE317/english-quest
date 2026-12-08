@@ -1,0 +1,166 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildGameData } from '../js/gamedata.js';
+import { loadRaw, measureSupply } from '../verification/monster-materials-v2/supply.mjs';
+import { materialCandidates, monsterMaterialRows, rollMonsterMaterials } from '../js/monster-material-drops.js';
+import { monsterLootSummary } from '../js/monster-rewards.js?v=comprehensive-audit-1';
+import { rollBattleLoot, materialsForEnemy } from '../js/loot.js?v=individual-weapon-rules-1';
+import { canCraft, craft, craftAccess, craftNeeds } from '../js/workshop.js?v=regional-craft-quality-1';
+import { matchesNeed } from '../js/town.js?v=return-rank-1';
+import { startRun,startNextBattle,afterBattle,returnToTown } from '../js/dungeon.js?v=return-rank-1';
+import { stealableIds } from '../js/battle.js?v=battle-commands-1';
+import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
+import { GameSession } from '../js/save.js';
+import { conversionPreview,convertMaterials } from '../js/essences.js?v=renown-only-1';
+import { MemoryStorage,readJson,seededRng } from './helpers.js';
+
+const raw=loadRaw();
+const data=buildGameData({...raw,materialCraftRecipes:readJson('material_craft_recipes_v2.json')});
+const base=buildGameData({...raw,monsterMaterialDrops:null});
+const newGame=()=>createNewGame(data,defaultPartySpecs(data));
+const v2={monsterMaterialDropVersion:1};
+const enemy=monsterId=>({monsterId});
+const comparisons=measureSupply(data);
+const obtainable=new Set(comparisons.flatMap(row=>[...Object.keys(row.supply),...Object.keys(row.bountySupply)]));
+const draws=(...list)=>()=>{ assert.ok(list.length,'more draws than expected');return list.shift(); };
+
+test('236体、472固有素材、45地点・4季の実編成と一致',()=>{
+  const config=data.monsterMaterialDrops;
+  assert.equal(config.drops.size,236);
+  assert.equal(config.materials.size,472);
+  assert.equal(comparisons.length,180);
+  assert.deepEqual(new Set(comparisons.flatMap(row=>[...Object.keys(row.foes),...Object.keys(row.bountyFoes)])),new Set(config.drops.keys()));
+  for(const [id,row] of config.drops){
+    assert.equal(monsterMaterialRows(data,id).length,5);
+    assert.equal(data.materials.get(row.common).sourceMonster,id);
+    assert.equal(data.materials.get(row.rare).rank,row.star);
+    assert.deepEqual(monsterLootSummary(data,data.monsters.get(id)).materials,materialCandidates(data,id));
+  }
+});
+
+test('5枠は独立。共通補正はエッセンスのみ、エリートはレアのみ。石は段階に応じて1種類',()=>{
+  const id='slime';
+  assert.deepEqual(rollMonsterMaterials(data,enemy(id),draws(.71,.9,.6,.29,.99,.5)),
+    [{id:'essence_life_1',count:1},{id:'enhancement_stone_1',count:1}]);
+  assert.deepEqual(rollMonsterMaterials(data,enemy(id),draws(.99,.99,.99,.99,.99),99),
+    [{id:'essence_life_1',count:1}]);
+  const eliteThreshold=.1*(data.monsterElites.rareMaterialMultiplier??1);
+  assert.ok(eliteThreshold>.1);
+  assert.deepEqual(rollMonsterMaterials(data,{...enemy(id),eliteId:'elite'},draws(.99,(.1+eliteThreshold)/2,.99,.99,.99)),
+    [{id:'slime_rare',count:1}]);
+  const boss=[...data.monsterMaterialDrops.drops].find(([,m])=>m.role==='regionalBoss'&&m.star===3);
+  assert.deepEqual(rollMonsterMaterials(data,enemy(boss[0]),draws(.9,.9,.99,.1,.29,0,.99)),[{id:'enhancement_stone_1',count:1}]);
+  assert.deepEqual(rollMonsterMaterials(data,enemy(boss[0]),draws(.9,.9,.99,.1,.30,.999,.99)),[{id:'enhancement_stone_2',count:2}]);
+});
+
+test('全分類の確率は閾値未満、上限境界、各数量範囲に従う',()=>{
+  const max=.99999;
+  const samples=new Map();
+  for(const [id,row] of data.monsterMaterialDrops.drops) if(!samples.has(row.role))samples.set(row.role,id);
+  assert.equal(samples.size,7);
+  for(const [role,id] of samples){
+    const rows=monsterMaterialRows(data,id);
+    const schedule=(success,Q)=>rows.flatMap(r=>[success ? r.chance-1e-6 : r.chance===1 ? max : r.chance,
+      ...(success||r.chance===1?[...(r.slot==='stone'?[.95]:[]),...(r.min!==r.max?[Q]:[])]:[])]);
+    const all=rollMonsterMaterials(data,enemy(id),draws(...schedule(true,max)));
+    assert.deepEqual(all.map(r=>r.count),rows.map(r=>r.max),role);
+    assert.equal(rollMonsterMaterials(data,enemy(id),draws(...schedule(false,0))).length,role==='strong'?1:0,role);
+  }
+});
+
+test('全公開★1〜5のレシピを同じ素材で照合・実際に制作し、6枠と固定効果を保持',()=>{
+  let processed=0;
+  for(const d of data.equipment.values()){
+    const r=craftAccess(data,d)?.recipe;
+    if(!r?.materialCraftV2)continue;
+    const needs=craftNeeds(data,d,r);
+    const game=newGame();
+    const stock={};
+    for(const need of needs){
+      const id=need.id ?? [...obtainable].find(id=>matchesNeed(data,id,need));
+      assert.ok(obtainable.has(id) || data.essenceDefs.has(id),d.id+':'+id);
+      stock[id]=(stock[id]??0)+need.count;
+    }
+    game.storage.materials={...stock};
+    game.gold=r.gold;
+    assert.ok(canCraft(data,game,d),d.id);
+    craft(data,game,d,seededRng(901));
+    const gear=game.storage.gear.at(-1);
+    assert.equal(gear.id,d.id);
+    assert.equal(Object.keys(gear.affixes).length,6,d.id);
+    assert.deepEqual(gear.craftPaidMaterials,stock,d.id);
+    assert.deepEqual(gear.craftFixedEffects,craftAccess(base,base.equipment.get(d.id))?.recipe?.fixedEffects,d.id);
+    assert.deepEqual(game.storage.materials,{},d.id);
+    assert.equal(game.gold,0,d.id);
+    for(const key of Object.keys({...d.intrinsicEffects,...gear.craftFixedEffects}))assert.equal(gear.affixes[key],undefined,d.id);
+    assert.ok(gear.craftRating,d.id);
+    if(d.star<=5)processed++;
+  }
+  assert.equal(processed,518);
+});
+
+test('低★素材・指定外エッセンスで代用不可。表示と同じ選択を実費にする',()=>{
+  const game=newGame();
+  const silver=data.equipment.get('sword_t6');
+  game.storage.materials={slime_mat:15,essence_ice_1:3};
+  assert.equal(canCraft(data,game,silver),false);
+  const material=[...data.monsterMaterialDrops.materials.values()].find(m=>m.kind==='common'&&m.rank===3);
+  game.storage.materials[material.id]=2;
+  game.storage.materials.essence_water_1=1;
+  assert.equal(canCraft(data,game,silver,{essenceId:'essence_water_2'}),false);
+  craft(data,game,silver,seededRng(902),{essenceId:'essence_water_1'});
+  assert.deepEqual(game.storage.gear.at(-1).craftPaidMaterials,{[material.id]:2,essence_water_1:1});
+  assert.deepEqual(game.storage.materials,{slime_mat:15,essence_ice_1:3});
+  assert.deepEqual(conversionPreview(data,game),[]);
+  assert.throws(()=>convertMaterials(data,game));
+  assert.equal(game.storage.materials.slime_mat,15);
+});
+
+test('新遠征は素材5枠だけ、旧遠征は素材・装備・金額を従来どおり精算',()=>{
+  const game=newGame();
+  const dungeon='map1_well';
+  const id='map1_well_keeper';
+  assert.deepEqual(materialsForEnemy(data,dungeon,enemy(id),()=>.999,0,v2),[]);
+  assert.deepEqual(materialsForEnemy(data,dungeon,enemy('slime'),()=>0,0,{map1CraftingVersion:1}),
+    materialsForEnemy(base,dungeon,enemy('slime'),()=>0,0,{map1CraftingVersion:1}));
+  const newLoot=rollBattleLoot(data,game,dungeon,1,[enemy('slime')],()=>0,{ruleSnapshot:v2});
+  assert.equal(newLoot.gear.length,0);
+  assert.equal(newLoot.materials.length,5);
+  assert.equal(newLoot.gold,rollBattleLoot(data,game,dungeon,1,[enemy('slime')],()=>0,
+    {ruleSnapshot:{map1CraftingVersion:data.map1Crafting.version}}).gold);
+});
+
+
+test('開始済み遠征を新旧それぞれ継続し、戦闘中・帰還・再読込で素材を二重受領しない',()=>{
+  for(const rules of [base,data]){
+    const storage=new MemoryStorage(),first=new GameSession({storage});
+    const game=newGame();
+    game.storage.materials={map1_almiraj_horn:2,slime_mat:3};
+    first.startNew(game);
+    startRun(rules,first,{dungeonId:'map1_grassland',seed:71});
+    const battle=startNextBattle(rules,first);
+    assert.equal(first.run.monsterMaterialDropVersion,rules===data?1:undefined);
+    const resumed=new GameSession({storage});
+    assert.equal(resumed.inBattle,true);
+    assert.equal(resumed.run.monsterMaterialDropVersion,first.run.monsterMaterialDropVersion);
+    assert.deepEqual(resumed.run.battle.enemies,battle.enemies);
+    for(const e of resumed.run.battle.enemies)if(rules===data)
+      assert.deepEqual(stealableIds(data,e),[data.monsterMaterialDrops.drops.get(e.monsterId).essence]);
+    for(let i=0;i<3;i++){
+      if(!resumed.inBattle)startNextBattle(data,resumed);
+      const b=resumed.run.battle;
+      b.enemies.forEach(e=>e.hp=0);
+      b.result='win';
+      afterBattle(data,resumed);
+      assert.throws(()=>afterBattle(data,resumed),/終わっていません/);
+    }
+    assert.equal(resumed.run.state,'cleared');
+    const backpack={...resumed.run.backpack.materials};
+    returnToTown(data,resumed);
+    const stock={map1_almiraj_horn:2,slime_mat:3};
+    for(const [id,n] of Object.entries(backpack))stock[id]=(stock[id]??0)+n;
+    assert.deepEqual(new GameSession({storage}).game.storage.materials,stock);
+    assert.throws(()=>returnToTown(data,resumed));
+    assert.deepEqual(new GameSession({storage}).game.storage.materials,stock);
+  }
+});
