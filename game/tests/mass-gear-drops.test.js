@@ -59,7 +59,7 @@ test('高品質テーブルは通常よりエピック以上が多い（固定�
 test('表示は高品質順で全品質を並べ、元配列を変更しない', () => {
   const gear=[{uid:1,rarity:'common'},{uid:2,rarity:'origin'},{uid:3,rarity:'rare'},{uid:4,rarity:'unique'},{uid:5,rarity:'common'}];
   const before=structuredClone(gear),groups=lootGearGroups(gear);
-  assert.deepEqual(groups.map(g=>g.rarity),['unique','origin','rare','common']);
-  assert.equal(groups.at(-1).items.length,2);
+  assert.deepEqual(groups.map(g=>g.rarity),['origin','rare','common','unique']);
+  assert.equal(groups.find(group => group.rarity === 'common').items.length,2);
   assert.deepEqual(gear,before);
 });

@@ -6,7 +6,7 @@ import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-
 // 式は data/balance.json から読む。balance.json に式として書かれていないもの（説明の文だけのもの）は、
 // シミュレーター（sim/core.py）と同じ式を下の SIM_FORMULAS に置いて使う。docs/requests.md で balance.json への追加を依頼済み。
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
-import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v=crafted-redesign-1';
+import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v=legacy-rarity-display-1';
 import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=first-job-fee-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 

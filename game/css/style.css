@@ -148,14 +148,13 @@ button:focus-visible, a:focus-visible, summary:focus-visible, select:focus-visib
 button, .btn, .choice-title { overflow-wrap: anywhere; }
 
 /* 装備レアリティの共通パレット。枠・★・選択表示で同じ色を使う。 */
-[data-rarity="common"] { --gear-rarity-color: #8290a2; }
+[data-rarity="common"], [data-rarity="unique"] { --gear-rarity-color: #8290a2; }
 [data-rarity="uncommon"] { --gear-rarity-color: #56c789; }
 [data-rarity="rare"] { --gear-rarity-color: #64a4ff; }
 [data-rarity="epic"] { --gear-rarity-color: #bb83f3; }
 [data-rarity="legendary"] { --gear-rarity-color: #efc75e; }
 [data-rarity="artifact"] { --gear-rarity-color: #57d9df; }
 [data-rarity="origin"] { --gear-rarity-color: #ef5964; }
-[data-rarity="unique"] { --gear-rarity-color: #f18cc8; }
 .rarity-star { color: var(--gear-rarity-color, var(--accent)); }
 
 .adventurer-rank-dialog {

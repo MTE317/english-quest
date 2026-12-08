@@ -8,7 +8,8 @@ import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
 import { describeEffect, describeFixedEffects } from '../equipment-effects.js?v=total-test-1';
-import { equipmentDetails } from './town-shops.js?v=facility-investment-1';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=legacy-rarity-display-1';
+import { equipmentDetails } from './town-shops.js?v=legacy-rarity-display-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
@@ -39,20 +40,18 @@ function memberCard(data, member, growth) {
     conditions.length ? el('div', { class: 'victory-conditions' }, conditions.join('・')) : null);
 }
 
-const QUALITY_ORDER = ['unique','origin','artifact','legendary','epic','rare','uncommon','common'];
+const QUALITY_ORDER = ['origin','artifact','legendary','epic','rare','uncommon','common','unique'];
 export function lootGearGroups(gear = []) {
   const groups = new Map();
   for (const item of gear) {
-    const rarity = QUALITY_ORDER.includes(item.rarity) ? item.rarity : 'common';
+    const quality = gearRarity(item);
+    const rarity = QUALITY_ORDER.includes(quality) ? quality : 'common';
     if (!groups.has(rarity)) groups.set(rarity, []);
     groups.get(rarity).push(item);
   }
   return QUALITY_ORDER.filter(rarity => groups.has(rarity)).map(rarity => ({
     rarity, items: groups.get(rarity),
   }));
-}
-function rarityName(data, rarity) {
-  return rarity === 'unique' ? 'ユニーク' : data.rarityTable?.find(row => row.id === rarity)?.name ?? rarity;
 }
 function iconGrid(entries, label) {
   return el('ul', { class: 'result-icon-grid', 'aria-label': label },
@@ -71,11 +70,11 @@ export function createLootIcons(data, loot, gearName, game) {
     const def = item.armorRulesGeneration === ARMOR_DEFINITION_V1 ? definitionForInstance(data, item) : data.equipment.get(item.id);
     const name = def ? `${def.name}${item.enh > 0 ? ` +${item.enh}` : ''}` : gearName(item);
     const button = el('button', { type: 'button', class: 'result-icon-tile', 'data-rarity': rarity,
-      'aria-label': `${name}、${rarityName(data, rarity)}の性能`, title: rarityName(data, rarity), 'aria-pressed': 'false', onclick: () => {
+      'aria-label': `${name}、${gearRarityLabel(data, rarity)}の性能`, title: gearRarityLabel(data, rarity), 'aria-pressed': 'false', onclick: () => {
         for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
         const fixed = describeFixedEffects(data, def);
         render(detail, el('h4', {}, name),
-          el('p', {}, `${rarityName(data, rarity)} ／ ★${def.star}${item.enh ? ` ／ 強化 +${item.enh}` : ''}`),
+          el('p', {}, `${gearRarityLabel(data, rarity)} ／ ★${def.star}${item.enh ? ` ／ 強化 +${item.enh}` : ''}`),
           fixed ? el('p', {}, `専用効果：${fixed}`) : null,
           Object.entries(item.affixes ?? {}).map(([key, value]) => el('p', { class: 'small' },
             `${item.affixOrigins?.[key] === 'unique' ? '固有' : '共通'}：${describeEffect(data, key, value)}`)),

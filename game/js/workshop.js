@@ -10,7 +10,7 @@ import { matchesNeed, parseMaterialNeed } from './town.js?v=return-rank-1';
 import { currentRank } from './dungeon.js?v=return-rank-1';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
 import { describeEffect } from './equipment-effects.js?v=total-test-1';
-import { equipmentTier, gearRarity } from './equipment-scaling.js?v=crafted-redesign-1';
+import { equipmentTier, gearRarity } from './equipment-scaling.js?v=legacy-rarity-display-1';
 import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
 
 const facilityFor = () => 'workshop';

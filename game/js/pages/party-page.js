@@ -1,7 +1,7 @@
-import { equipmentPicker } from '../ui/equipment-picker.js?v=compact-skill-copy-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=compact-skill-copy-1';
+import { equipmentPicker } from '../ui/equipment-picker.js?v=legacy-rarity-display-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=legacy-rarity-display-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=individual-weapon-rules-1';
-import { storageView } from '../ui/storage-view.js?v=rarity-card-1';
+import { storageView } from '../ui/storage-view.js?v=legacy-rarity-display-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠

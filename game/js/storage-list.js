@@ -1,5 +1,5 @@
 import { ARMOR_DEFINITION_V1, definitionForInstance } from './individual-equipment.js?v=individual-weapon-rules-1';
-import { gearRarity } from './equipment-scaling.js?v=crafted-redesign-1';
+import { gearRarity, gearRarityLabel } from './equipment-scaling.js?v=legacy-rarity-display-1';
 // 表示専用の索引・絞り込み・ページ分割。所持品や保存データを変更しない。
 export const STORAGE_PAGE_SIZE = 48;
 export const STORAGE_SLOTS = [['weapon','武器'],['shield','盾'],['head','頭'],['body','体'],['arm','腕'],['cloak','マント'],['accessory','装飾品']];
@@ -8,18 +8,17 @@ const collator = new Intl.Collator('ja', { numeric: true });
 const normalize = value => String(value ?? '').normalize('NFKC').toLowerCase().trim();
 export function storageEntries(data, game, mode) {
   if (mode === 'gear') {
-    const rarityIds = [...data.rarityTable.map(r => r.id), 'unique'];
-    const rarityNames = new Map([...data.rarityTable.map(r => [r.id, r.name]), ['unique', 'ユニーク']]);
+    const rarityIds = data.rarityTable.map(r => r.id);
     return (game.storage.gear ?? []).map((gear,index) => {
       const def = gear.armorRulesGeneration === ARMOR_DEFINITION_V1 ? definitionForInstance(data, gear) : data.equipment.get(gear.id);
-      const rarity = gearRarity(gear, def);
+      const rarity = gearRarity(gear);
       const slot = def?.slot ?? '', subtype = ['head','body','arm'].includes(slot) ? def?.armorWeight : def?.kind;
       const typeName = data.weaponTypes?.get(subtype)?.name ?? data.shieldTypes?.get(subtype)?.name
         ?? data.armorWeights?.get(subtype)?.name ?? ({ring:'指輪',necklace:'首飾り',bracelet:'腕輪',charm:'お守り'})[subtype] ?? subtype ?? '';
       const name = (def?.name ?? gear.id) + (gear.enh > 0 ? ' +' + gear.enh : '');
       return { id: String(gear.uid ?? 'legacy:'+index), name, search: normalize(name), owned: 1, rank: Number(def?.star ?? 0),
         rarity, rarityOrder: rarityIds.indexOf(rarity), def, gear, index, slot, subtype: subtype ?? '', typeName,
-        enhanced: Number(gear.enh ?? 0), description: [rarityNames.get(rarity) ?? rarity, def ? '★'+def.star : '',
+        enhanced: Number(gear.enh ?? 0), description: [gearRarityLabel(data, rarity), def ? '★'+def.star : '',
           slotNames.get(slot), typeName].filter(Boolean).join(' ／ ') };
     });
   }
