@@ -458,8 +458,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         el('span', { style: `width:${percent}%` })));
   }
 
-  function conditions(names) {
-    return names.length ? el('span', { class: 'battle-conditions' }, names.join('・')) : null;
+  function conditions(names, reserveSpace = false) {
+    return names.length || reserveSpace ? el('span', { class: 'battle-conditions' }, names.join('・')) : null;
   }
 
   function unitCard(className, chosen, label, select, inspect, ...children) {
@@ -567,10 +567,9 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           resource('HP', member.hp, hp, 'hp'),
           resource('MP', member.mp, mp, 'mp'),
           resource('EX', gauge.value, gauge.max, `ultimate${gauge.ready ? ' ready' : ''}`)),
-        conditions(conditionNames));
+        conditions(conditionNames, true));
     }));
-    const line = b.log.at(-1);
-    render(latest, line == null ? null : el('span', { class: 'battle-log-line' }, battleLogText(line)));
+    render(latest, b.log.slice(-3).map(line => el('span', { class: 'battle-log-line' }, battleLogText(line))));
   }
 
   let panelFocusFrame;
