@@ -9,7 +9,7 @@ import { parseMaterialNeed, matchesNeed } from '../town.js?v=return-rank-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { gearRarity } from '../equipment-scaling.js?v=crafted-redesign-1';
 import { knownMap1MaterialSources } from '../map1-crafting.js?v=map1-crafting-1';
-import { makeGear } from '../character.js?v=individual-weapon-rules-1';
+import { makeGear, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=facility-investment-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, craftAccess, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=regional-craft-quality-1';
@@ -25,8 +25,8 @@ const btn = (text, onclick, disabled = false) => el('button', { onclick, disable
 const panel = (title, ...body) => el('details', { class: 'panel small' }, el('summary', {}, title), body);
 const option = (label, value) => el('option', { value }, label);
 
-function select(label, choices, onChange, state) {
-  return el('label', { class: 'small' }, label,
+function select(label, choices, onChange, state, className = '') {
+  return el('label', { class: `small ${className}`.trim() }, label,
     el('select', { class: 'select', onchange: (e) => onChange(e.target.value) },
       choices.map(([id, name]) => el('option', { value: id, selected: state === id }, name))));
 }
@@ -170,8 +170,17 @@ export function workshopView(data, g, act, rng, selection) {
     return matches[0];
   };
   const deck = el('section', { class: 'workshop-view' });
-  const categoryOf = (def) => ['head', 'body', 'arm'].includes(def.slot) ? 'armor' : def.slot;
+  const armorSlots = ['head', 'body', 'arm'];
+  const armorCategory = (slot, weight) => `${slot}:${weight}`;
+  const categoryOf = (def) => armorSlots.includes(def.slot) ? 'armor' : def.slot;
   const craftCategories = [['weapon', '武器'], ['armor', '防具'], ['shield', '盾'], ['cloak', 'マント'], ['accessory', 'アクセサリー']];
+  const subcategories = {
+    weapon: { label: '武器カテゴリ', choices: [...data.weaponTypes.values()].map(({ id, name }) => [id, name]),
+      of: def => def.kind },
+    armor: { label: '防具カテゴリ', choices: armorSlots.flatMap(slot => [...data.armorWeights.values()]
+      .map(({ id, name }) => [armorCategory(slot, id), `${SLOT_LABEL[slot]}・${name}`])),
+      of: def => armorCategory(def.slot, def.armorWeight) },
+  };
   const iconCatalog = (entries, selectedId, choose, details, empty) => workshopCatalog(
     entries, selectedId, id => { choose(id); redraw(); focusSelectedRecipe(deck); }, details, empty);
 
@@ -215,10 +224,14 @@ export function workshopView(data, g, act, rng, selection) {
     }
     const mode = (usesIndividualEquipment(data)?'special':selection.craftMode) ?? 'special';
     const category = selection.craftCategory ?? 'weapon';
+    const subcategoriesForType = subcategories[category];
+    const subcategory = selection.craftSubcategories?.[category] ?? 'all';
     const star = selection.craftStar ?? 'all';
     const filtered = craftEntries.filter(({ def, recipe }) =>
       Boolean(recipe) === (mode === 'special')
-      && categoryOf(def) === category && (star === 'all' || def.star === Number(star))
+      && categoryOf(def) === category
+      && (!subcategoriesForType || subcategory === 'all' || subcategoriesForType.of(def) === subcategory)
+      && (star === 'all' || def.star === Number(star))
       && (!selection.craftableOnly || canCraft(data, g, def)))
       .sort((a, b) => Number(b.unlocked) - Number(a.unlocked)
         || a.def.star - b.def.star || a.def.name.localeCompare(b.def.name, 'ja'));
@@ -249,6 +262,12 @@ export function workshopView(data, g, act, rng, selection) {
           value => { selection.craftMode = value; selection.recipe = null; redraw(); }, mode),
         select('装備種別', craftCategories,
           value => { selection.craftCategory = value; selection.recipe = null; redraw(); }, category),
+        subcategoriesForType ? select(subcategoriesForType.label, [['all', 'すべて'], ...subcategoriesForType.choices],
+          value => {
+            (selection.craftSubcategories ??= {})[category] = value;
+            redraw();
+            deck.querySelector('.workshop-subcategory select')?.focus({ preventScroll: true });
+          }, subcategory, 'workshop-subcategory') : null,
         select('★', [['all', 'すべて'], ...Array.from({ length: 12 }, (_, i) => [String(i + 1), `★${i + 1}`])],
           value => { selection.craftStar = value; selection.recipe = null; redraw(); }, star)),
       el('div', { class: 'row', role: 'radiogroup', 'aria-label': '製作可能な装備の絞り込み' },
