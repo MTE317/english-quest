@@ -456,6 +456,7 @@ export class GameSession {
       ...town.catalog,
       monsters: game.catalog.monsters ?? [], affinities: game.catalog.affinities ?? {},
       defeats: game.catalog.defeats ?? {}, sightings: game.catalog.sightings ?? {},
+      ...(game.catalog.recipeProgress ? { recipeProgress: clone(game.catalog.recipeProgress) } : {}),
     };
     fn?.(town);
     this.state.game = town;

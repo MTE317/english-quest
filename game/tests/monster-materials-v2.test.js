@@ -9,13 +9,15 @@ import { canCraft, craft, craftAccess, craftNeeds } from '../js/workshop.js?v=re
 import { matchesNeed } from '../js/town.js?v=return-rank-1';
 import { startRun,startNextBattle,afterBattle,returnToTown } from '../js/dungeon.js?v=return-rank-1';
 import { stealableIds } from '../js/battle.js?v=battle-commands-1';
-import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
+import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
+import { isRecipeUnlocked } from '../js/recipe-unlocks.js';
 import { GameSession } from '../js/save.js';
 import { conversionPreview,convertMaterials } from '../js/essences.js?v=renown-only-1';
 import { MemoryStorage,readJson,seededRng } from './helpers.js';
 
 const raw=loadRaw();
-const data=buildGameData({...raw,materialCraftRecipes:readJson('material_craft_recipes_v2.json')});
+const data=buildGameData({...raw,materialCraftRecipes:readJson('material_craft_recipes_v2.json'),
+  recipeUnlocks:readJson('recipe_unlocks.json')});
 const base=buildGameData({...raw,monsterMaterialDrops:null});
 const newGame=()=>createNewGame(data,defaultPartySpecs(data));
 const v2={monsterMaterialDropVersion:1};
@@ -23,6 +25,92 @@ const enemy=monsterId=>({monsterId});
 const comparisons=measureSupply(data);
 const obtainable=new Set(comparisons.flatMap(row=>[...Object.keys(row.supply),...Object.keys(row.bountySupply)]));
 const draws=(...list)=>()=>{ assert.ok(list.length,'more draws than expected');return list.shift(); };
+
+test('公開660件に解放条件があり、マスター上の初期43件だけが表示対象',()=>{
+  const game=newGame();
+  const rules=[...data.recipeUnlocks.requirements];
+  assert.equal(rules.length,660);
+  assert.equal(rules.filter(([,rule])=>rule.monster).length,375);
+  assert.equal(rules.filter(([id])=>isRecipeUnlocked(data,game,id)).length,43);
+  assert.equal(isRecipeUnlocked(data,game,'w5_sword_ward_ice'),false);
+  assert.deepEqual(data.recipeUnlocks.requirements.get('u_oathblade'),{monster:'map1_castle_mordred'});
+  assert.deepEqual(data.recipeUnlocks.requirements.get('sword_t14'),{star:7});
+});
+
+test('指定素材が手元にあっても未解放。勝利時の討伐はドロップなしでも解放し、次戦の全滅後も残る',()=>{
+  const def=data.equipment.get('cr1_bow');
+  const storage=new MemoryStorage(), session=new GameSession({storage});
+  const game=newGame();
+  game.gold=3000;
+  game.storage.materials={nut_squirrel_mat:1,essence_beast_dragon_1:1};
+  assert.equal(canCraft(data,game,def),false);
+  const before=structuredClone(game);
+  assert.throws(()=>craft(data,game,def,()=>{throw Error('抽選しない');}),/未解放/);
+  assert.deepEqual(game,before);
+  session.startNew(game);
+  startRun(data,session,{dungeonId:'map1_grassland',seed:2});
+  startNextBattle(data,session);
+  const battle=session.run.battle;
+  assert.ok(battle.enemies.some(e=>e.monsterId==='nut_squirrel'));
+  assert.equal(isRecipeUnlocked(data,session.game,def.id),false);
+  battle.enemies.forEach(e=>e.hp=0);
+  battle.result='win';
+  const {loot}=afterBattle(data,session);
+  assert.ok(loot.materials.every(m=>m.id!=='nut_squirrel_mat'));
+  assert.equal(isRecipeUnlocked(data,session.game,def.id),true);
+  startNextBattle(data,session);
+  session.game.party.forEach(m=>m.hp=0);
+  session.run.battle.result='lose';
+  assert.equal(afterBattle(data,session).wiped,true);
+  const restored=new GameSession({storage}).game;
+  assert.equal(canCraft(data,restored,def),true);
+  craft(data,restored,def,seededRng(901));
+  assert.equal(restored.storage.materials.nut_squirrel_mat,undefined);
+  assert.equal(isRecipeUnlocked(data,restored,def.id),true);
+});
+
+test('敗北戦の討伐を図鑑に残してもレシピは解放せず、旧セーブの討伐履歴だけ移行する',()=>{
+  const storage=new MemoryStorage(), session=new GameSession({storage});
+  session.startNew(newGame());
+  startRun(data,session,{dungeonId:'map1_grassland',seed:2});
+  startNextBattle(data,session);
+  session.run.battle.enemies.find(e=>e.monsterId==='nut_squirrel').hp=0;
+  session.game.party.forEach(m=>m.hp=0);
+  session.run.battle.result='lose';
+  assert.equal(afterBattle(data,session).wiped,true);
+  const restored=new GameSession({storage}).game;
+  assert.equal(restored.catalog.defeats.nut_squirrel,1);
+  normalizeGame(data,restored);
+  assert.equal(isRecipeUnlocked(data,restored,'cr1_bow'),false);
+  delete restored.catalog.recipeProgress;
+  restored.worldJourney.visited=['19'];
+  normalizeGame(data,restored);
+  assert.deepEqual(restored.catalog.recipeProgress,{star:3,victories:['nut_squirrel']});
+  assert.equal(isRecipeUnlocked(data,restored,'cr1_bow'),true);
+  assert.equal(isRecipeUnlocked(data,restored,'sword_t6'),true);
+});
+
+test('ストーン到達では解放せず、公開地区への初入場で下位★も解放して保存する',()=>{
+  const storage=new MemoryStorage(), session=new GameSession({storage});
+  const game=newGame();
+  game.worldJourney.stones.push('map_stone_5');
+  game.worldJourney.seen.push('37');
+  normalizeGame(data,game);
+  assert.equal(isRecipeUnlocked(data,game,'sword_t10'),false);
+  session.startNew(game);
+  startRun(data,session,{dungeonId:'map5_transport',worldStoneId:'map_stone_5',seed:2});
+  assert.equal(isRecipeUnlocked(data,session.game,'sword_t10'),true);
+  assert.equal(isRecipeUnlocked(data,session.game,'sword_t6'),true);
+  assert.equal(isRecipeUnlocked(data,session.game,'sword_t12'),false);
+  assert.equal(isRecipeUnlocked(data,session.game,'u_oathblade'),false);
+  const resumed=new GameSession({storage});
+  assert.equal(isRecipeUnlocked(data,resumed.game,'sword_t10'),true);
+  startNextBattle(data,resumed);
+  resumed.game.party.forEach(m=>m.hp=0);
+  resumed.run.battle.result='lose';
+  assert.equal(afterBattle(data,resumed).wiped,true);
+  assert.equal(isRecipeUnlocked(data,new GameSession({storage}).game,'sword_t10'),true);
+});
 
 test('236体、472固有素材、45地点・4季の実編成と一致',()=>{
   const config=data.monsterMaterialDrops;
@@ -75,6 +163,7 @@ test('全公開★1〜5のレシピを同じ素材で照合・実際に制作し
     if(!r?.materialCraftV2)continue;
     const needs=craftNeeds(data,d,r);
     const game=newGame();
+    game.catalog.recipeProgress={star:7,victories:[...data.recipeUnlocks.sourceMonsters]};
     const stock={};
     for(const need of needs){
       const id=need.id ?? [...obtainable].find(id=>matchesNeed(data,id,need));
@@ -101,6 +190,7 @@ test('全公開★1〜5のレシピを同じ素材で照合・実際に制作し
 
 test('低★素材・指定外エッセンスで代用不可。表示と同じ選択を実費にする',()=>{
   const game=newGame();
+  game.catalog.recipeProgress.star=3;
   const silver=data.equipment.get('sword_t6');
   game.storage.materials={slime_mat:15,essence_ice_1:3};
   assert.equal(canCraft(data,game,silver),false);

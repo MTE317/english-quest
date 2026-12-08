@@ -1,8 +1,8 @@
 import { spriteIcon } from '../ui/item-icons.js?v=item-pixel-1';
-import { loadGameData } from '../gamedata.js?v=craft-affix-slots-1';
+import { loadGameData } from '../gamedata.js?v=recipe-unlocks-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { GameSession } from '../save.js?v=study-journal-1';
-import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
+import { GameSession } from '../save.js?v=recipe-unlocks-1';
+import { normalizeGame } from '../game-state.js?v=recipe-unlocks-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
