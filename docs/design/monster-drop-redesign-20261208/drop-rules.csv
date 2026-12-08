@@ -1,0 +1,8 @@
+grade,common_chance,common_min,common_max,rare_chance,rare_min,rare_max,essence_chance,essence_min,essence_max,stone_chance,stone_min,stone_max,powder_chance,powder_min,powder_max
+normal,0.7,1,1,0.1,1,1,0.7,1,1,0.3,1,1,0.3,1,1
+strong,1,2,3,0.25,1,1,0.8,1,1,0.3,1,1,0.3,1,2
+seasonal,0.7,1,1,0.2,1,1,0.7,1,1,0.3,1,1,0.3,1,1
+midboss,0.7,1,1,0.3,1,1,0.9,1,2,0.4,1,1,0.3,2,2
+regionalBoss,0.7,1,1,0.3,1,1,0.9,2,3,0.5,1,2,0.5,2,3
+optionalBoss,0.7,1,1,0.3,1,1,0.9,2,3,0.5,1,2,0.5,2,3
+bounty,0.7,1,1,0.3,1,1,0.9,2,3,0.3,1,2,0.4,2,3
