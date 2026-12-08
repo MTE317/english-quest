@@ -286,13 +286,6 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   });
   const enemies = el('div', { class: `battle-enemies${b.enemies.length <= 5 ? ' single-row' : ''}`, 'data-count': b.enemies.length, 'aria-label': '敵', role: 'group' });
   const party = el('div', { id: 'battle-party', class: 'battle-party', 'data-count': g.party.length, 'aria-label': `味方${g.party.length}人`, role: 'group' });
-  const partyToggleLabel = `仲間${g.party.length}人の状態を見る`;
-  const partyToggle = el('button', { class: 'battle-party-toggle', 'aria-controls': party.id, 'aria-expanded': 'false',
-    onclick: () => {
-      const open = partyToggle.getAttribute('aria-expanded') !== 'true';
-      partyToggle.setAttribute('aria-expanded', String(open));
-      partyToggle.textContent = open ? '仲間の状態を閉じる' : partyToggleLabel;
-    } }, partyToggleLabel);
   const latest = el('span', { id: 'battle-log-latest', class: 'battle-log-latest' });
   const history = el('ul', { class: 'battle-history' });
   const logDialog = el('dialog', { class: 'battle-encyclopedia battle-log-dialog', 'aria-labelledby': 'battle-log-title' },
@@ -319,7 +312,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       enemies),
     log,
     panel,
-    partyToggle, party,
+    party,
     encyclopedia, logDialog, allyDialog);
   screen.addEventListener('click', unlockBattleSound, { capture: true });
 
@@ -588,8 +581,6 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   function showPanel(title, content, { back, backLabel = '← 戻る', detail, question = false, focus = true } = {}) {
     cancelAnimationFrame(panelFocusFrame);
     screen.classList.toggle('answering', question);
-    partyToggle.setAttribute('aria-expanded', 'false');
-    partyToggle.textContent = partyToggleLabel;
     const heading = el('h3', { id: 'battle-controls-title', tabindex: '-1' }, title);
     render(panel,
       el('div', { class: 'battle-controls-head' }, heading, detail,
