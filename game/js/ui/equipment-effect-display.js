@@ -1,7 +1,7 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { intrinsicEffectDisplays } from '../equipment-effects.js?v=enchantment-effect-rows-1';
+import { intrinsicEffectDisplays } from '../equipment-effects.js?v=gear-integer-stats-1';
 import { affixDisplayRating } from '../affix-display-rating.js?v=workshop-base-stats-1';
-import { gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
+import { gearRarityLabel } from '../equipment-scaling.js?v=gear-integer-stats-1';
 
 export function equipmentEffectLine({ label, amount, note }, { fixed = false, prefix = '', hideLabel = false, original, rating } = {}) {
   const detail = [note, original == null ? '' : `元の数値 ${original}`].filter(Boolean).join(' ／ ');

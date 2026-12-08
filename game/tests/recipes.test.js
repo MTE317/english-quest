@@ -6,6 +6,7 @@ import { createNewGame } from '../js/game-state.js';
 import { craft, brew, canCraft, canBrew } from '../js/workshop.js';
 import { parseMaterialNeed, matchesNeed } from '../js/town.js';
 import { canEquip, computeStats, gearEffects, makeGear, maxHp } from '../js/character.js';
+import { equipmentEffectValue } from '../js/equipment-scaling.js';
 import { createBattle, makeEnemy, setPending, resolvePending, skillMp, battleStats } from '../js/battle.js';
 import { uniqueCandidates } from '../js/enchantment-roll.js';
 import { readCsv, readJson, seededRng } from './helpers.js';
@@ -163,7 +164,7 @@ test('重装防具・マント・アクセサリーが個別スロットへ制�
     assert.ok(Object.keys(item.affixes).length >= 2);
     for (const [key, value] of Object.entries(item.affixes)) {
       assert.ok(Number.isFinite(value));
-      assert.equal(gearEffects(item)[key], value);
+      assert.equal(gearEffects(item)[key], equipmentEffectValue(key, value));
     }
   }
 });

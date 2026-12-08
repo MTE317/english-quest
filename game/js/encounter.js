@@ -1,7 +1,7 @@
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
 // 出てくる敵を決める（ダンジョンと階から）。
-import { makeEnemy } from './battle.js?v=battle-commands-1';
-import { affixSum } from './character.js?v=individual-weapon-rules-1';
+import { makeEnemy } from './battle.js?v=gear-integer-stats-1';
+import { affixSum } from './character.js?v=gear-integer-stats-1';
 import { memberMods } from './growth.js?v=rank-facilities-1';
 import { rollMonsterElite } from './monster-stats.js?v=fixed-monsters-1';
 

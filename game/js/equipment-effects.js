@@ -1,3 +1,5 @@
+import { equipmentEffectValue } from './equipment-scaling.js?v=gear-integer-stats-1';
+
 // 専用制作装備の固定効果を日本語で表示する
 const LABELS = {
   HP: 'HP', MP:'MP', ALL_STATUS_RES:'全状態異常耐性', STR: 'STR', DEX: 'DEX', MAG: 'MAG', DEF: 'DEF', RES: 'RES', SPD: 'SPD', LUK: 'LUK',
@@ -43,15 +45,17 @@ export function effectLabel(data, key) {
   }
   return LABELS[key] ?? key;
 }
+export const equipmentPercentDisplay = value => Math.round(value * 10) / 10;
+
 export function effectDisplay(data, key, value, { intrinsic = false } = {}) {
   const label = effectLabel(data, key);
   if (key.startsWith('ELEMENT:') || key === 'ENDURE') return { label };
   if (intrinsic && key.startsWith('ELEM_RES:')) {
     const id = key.slice('ELEM_RES:'.length);
     const element = data.elements?.get(id)?.name ?? id;
-    return { label: `${element}ダメージ`, amount: `${value >= 0 ? '−' : '＋'}${Math.abs(value)}%`, separator: '' };
+    return { label: `${element}ダメージ`, amount: `${value >= 0 ? '−' : '＋'}${equipmentPercentDisplay(Math.abs(value))}%`, separator: '' };
   }
-  const amount = Math.round(value * 10) / 10;
+  const amount = equipmentPercentDisplay(equipmentEffectValue(key, value));
   if (key === 'CRIT_MP') return { label, amount: `最大MPの${amount}%`, separator: '：',
     note: '正解して会心が命中した時。一行動に一回・技能は支払MPまで' };
   if (key === 'ATTACK_HEAL') return { label, amount: `実ダメージの${amount}%`, separator: '：',

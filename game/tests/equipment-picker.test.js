@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadData } from '../../sim/balance.mjs';
-import { realGameData } from './helpers.js';
+import { MemoryStorage, readJson, realGameData } from './helpers.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
-import { makeGear, equipFromStorage, computeStats, gearEffects, gearDef, weaponPower, aptitudeMul } from '../js/character.js';
+import { makeGear, equipFromStorage, computeStats, gearEffects, gearDef, weaponPower } from '../js/character.js';
+import { battleStats, createBattle, makeEnemy } from '../js/battle.js';
+import { affixV2CraftRating } from '../js/affix-rulebook-v2.js';
+import { GameSession } from '../js/save.js';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentProjection } from '../js/equipment-picker-model.js';
 const modern = loadData({worldLayout:'map5'});
 function fixture(data=modern) {
@@ -67,10 +70,44 @@ test('装備単体の武器威力は適性・熟練度に依存せず、強化�
     const value=equipmentBaseRows(data,member,gear).find(r=>r.id==='weapon').value;
     const mage={...member,job:'black_mage',mastery:{sword:500}};
     assert.equal(equipmentBaseRows(data,mage,gear)[0].value,value);
-    const expected=weaponPower(data,member,gear)/aptitudeMul(data,member.job,gearDef(data,gear));
-    assert.ok(Math.abs(value-expected)<.01);
+    assert.ok(Number.isInteger(value));
     assert.ok(value>equipmentBaseRows(data,member,{...gear,enh:0,rarity:'common'})[0].value);
   }
+});
+
+test('補正後のSTRは表示と戦闘で一致し、同じ表示値でも色と製作品レアリティは抽選値で決まる', () => {
+  const { data, game, member, add } = fixture({ ...modern, map1Crafting: readJson('map1_crafting.json') });
+  member.equipmentRulesGeneration = 0;
+  const make = (str) => {
+    const workshopMultiplier = 1.03;
+    const gear = add('bow_t1', { enh: 10, affixes: { STR: str, CRT: 2.3 }, affixOrigins: { STR: 'common', CRT: 'common' },
+      affixContext: { workshopMultiplier } });
+    gear.craftRating = affixV2CraftRating(data, gearDef(data, gear), gear.affixes, workshopMultiplier);
+    return gear;
+  };
+  const low = make(5.1), high = make(5.2);
+  const [lowStr, lowCrit] = equipmentEffectRows(data, member, low);
+  const [highStr] = equipmentEffectRows(data, member, high);
+  assert.equal(lowStr.amount, '+9');
+  assert.equal(highStr.amount, '+9');
+  assert.equal(lowStr.rarity, 'common');
+  assert.equal(highStr.rarity, 'uncommon');
+  assert.equal(low.craftRating.rarity, 'common');
+  assert.equal(high.craftRating.rarity, 'uncommon');
+  assert.equal(lowCrit.amount, '+3.8%');
+  const without = computeStats(data, member);
+  equipFromStorage(data, game, member, 'weapon', low.uid);
+  const battle = createBattle(data, game, { enemies: [makeEnemy(data, 'slime', { lv: 1 })], seed: 1 });
+  const stats = battleStats(data, game, battle, 0);
+  assert.equal(stats.str - without.str, 9);
+  assert.equal(stats.attack, weaponPower(data, member, low));
+  assert.ok(Math.abs(stats.crit - without.crit - .03795) < 1e-12);
+  const storage = new MemoryStorage();
+  new GameSession({ storage }).startNew(game);
+  const saved = new GameSession({ storage }).game;
+  assert.deepEqual(saved.party[0].equip.weapon.affixes, { STR: 5.1, CRT: 2.3 });
+  assert.deepEqual(saved.party[0].equip.weapon.craftRating, low.craftRating);
+  assert.deepEqual(battleStats(data, saved, battle, 0), stats);
 });
 test('付与効果は強化・両手補正を含め、旧エンチャントと実在する個体効果を表示',()=>{
   const {data,member,add}=fixture();

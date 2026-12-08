@@ -142,7 +142,8 @@ test('全専用レシピは素体不要で製作でき、手持ちの装備・�
 });
 test('製作基礎倍率は武器・術・鎌術・防具・マントへ一度だけ適用し、ドロップ品はレア度を維持',()=>{
  const g=fresh(),m=g.party[0];m.equip=Object.fromEntries(Object.keys(m.equip).map(k=>[k,null]));
- const near=(a,b)=>assert.ok(Math.abs(a/b-1.1)<1e-10,`${a}/${b}`);
+ // 丸め前は b-1 より大きく b 以下。倍率を先に掛けた a もこの範囲から決まる。
+ const near=(a,b)=>assert.ok(a > (b-1)*1.1 && a <= Math.ceil(b*1.1),`${a}/${b}`);
  for(const star of [1,2,3,8,12])for(const enh of [0,5]){
   const gear=makeGear(g,`sword_t${star*2}`,{enh}),made={...gear,crafted:true,rarity:'unique'};
   near(weaponPower(data,m,made),weaponPower(data,m,gear));

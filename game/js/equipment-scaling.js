@@ -10,6 +10,17 @@ export function equipmentTier(data, star) {
     affixScale: 1 + midpoint / 12, enhanceBase: 20 + 4 * midpoint };
 }
 
+/** 倍率を掛けた結果が整数をごくわずかに超える浮動小数点誤差を吸収する。 */
+export function ceilEquipmentValue(value) {
+  const lower = Math.floor(value);
+  return value - lower <= 4 * Number.EPSILON * Math.abs(value) ? lower : Math.ceil(value);
+}
+
+const FLAT_EQUIPMENT_EFFECTS = new Set(['HP', 'MP', 'STR', 'DEX', 'MAG', 'DEF', 'RES', 'SPD', 'LUK']);
+export function equipmentEffectValue(key, value) {
+  return FLAT_EQUIPMENT_EFFECTS.has(key) ? ceilEquipmentValue(value) : value;
+}
+
 /** A crafted rating is separate from the saved rarity used by legacy item rules. */
 export function gearRarity(gear) {
   return gear.craftRating?.rarity ?? gear.rarity ?? 'common';

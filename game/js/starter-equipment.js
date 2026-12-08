@@ -1,7 +1,7 @@
 import { gearArmorOptions } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { activeHandsGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 // 初期装備の配布と、武器・防具屋の廃止に伴う一度限りの引継ぎ。
-import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
+import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=gear-integer-stats-1';
 
 const VERSION = 1;
 const SLOTS = ['weapon', 'head', 'body', 'arm'];

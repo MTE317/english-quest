@@ -54,8 +54,8 @@ test('行動条件と回復量の基準を装備効果の説明から判別で�
   assert.match(barrier, /重ねても加算しない/);
 });
 
-test('既存の固定値・百分率・属性追加の表示を維持し、新効果も固定効果に含める', () => {
-  assert.equal(describeEffect(data, 'STR', 12.54), 'STR +12.5');
+test('加算値は切り上げ、百分率は小数第1位まで表示し、属性追加と固定効果も表示する', () => {
+  assert.equal(describeEffect(data, 'STR', 12.54), 'STR +13');
   assert.equal(describeEffect(data, 'CRT', 12.54), '会心率 +12.5%');
   const fire = data.elements.get('fire').name;
   assert.equal(describeEffect(data, 'ELEMENT:fire', 1), `${fire}属性追加`);

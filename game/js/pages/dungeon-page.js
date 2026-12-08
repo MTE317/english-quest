@@ -15,9 +15,9 @@ import {
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
 } from '../dungeon.js?v=rank-facilities-1';
 import { backpackSummary, addItem } from '../loot.js?v=individual-weapon-rules-1';
-import { maxHp, maxMp, partyCanAct } from '../character.js?v=individual-weapon-rules-1';
-import { createBattleView } from '../ui/battle-view.js?v=battle-question-layout-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=workshop-base-stats-1';
+import { maxHp, maxMp, partyCanAct } from '../character.js?v=gear-integer-stats-1';
+import { createBattleView } from '../ui/battle-view.js?v=gear-integer-stats-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=gear-integer-stats-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=dungeon-display-1';

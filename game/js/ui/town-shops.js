@@ -1,8 +1,8 @@
 import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=item-pixel-1';
-import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=gear-integer-stats-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
+import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=gear-integer-stats-1';
 import { LOOT_FORMULAS } from '../loot.js?v=individual-weapon-rules-1';
 import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=rank-facilities-1';
 import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=map1-craft-quality-1';
@@ -19,15 +19,15 @@ const itemCategories = [
 const gearCategories = [
   { id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' },
 ];
-import { intrinsicEffectLines } from './equipment-effect-display.js?v=workshop-base-stats-1';
+import { intrinsicEffectLines } from './equipment-effect-display.js?v=gear-integer-stats-1';
+import { equipmentPercentDisplay } from '../equipment-effects.js?v=gear-integer-stats-1';
 
 const statLabels = {
   attack: '武器攻撃力', offhandAttack: 'サブ攻撃力', def: '防御力', res: '魔法防御力',
-  hp: 'HP', mp: 'MP', str: 'STR', mag: 'MAG', spd: 'SPD', luk: 'LUK',
+  hp: 'HP', mp: 'MP', str: 'STR', dex: 'DEX', mag: 'MAG', spd: 'SPD', luk: 'LUK',
   crit: '会心率', evasion: '回避率', statusResist: '状態異常耐性',
 };
 const percentStats = ['crit', 'evasion', 'statusResist'];
-const round = (value) => Math.round(value * 100) / 100;
 
 
 export function itemShopView(data, game, state, act, serviceTabs = []) {
@@ -58,11 +58,12 @@ export function itemShopView(data, game, state, act, serviceTabs = []) {
 
 function statChanges(before, after, slot) {
   return Object.entries(statLabels).flatMap(([key, label]) => {
-    const scale = percentStats.includes(key) ? 100 : 1;
-    const suffix = scale === 100 ? '%' : '';
-    const from = round(before[key] * scale);
-    const to = round(after[key] * scale);
-    const delta = round(to - from);
+    if (before[key] == null || after[key] == null) return [];
+    const percent = percentStats.includes(key);
+    const suffix = percent ? '%' : '';
+    const from = percent ? equipmentPercentDisplay(before[key] * 100) : before[key];
+    const to = percent ? equipmentPercentDisplay(after[key] * 100) : after[key];
+    const delta = percent ? equipmentPercentDisplay(to - from) : to - from;
     const mainStat = slot === 'weapon' ? key === 'attack' : slot === 'offhand' ? key === 'offhandAttack'
       : ['head', 'body', 'arm', 'cloak', 'shield'].includes(slot) && ['def', 'res'].includes(key);
     if (!delta && !mainStat) return [];
