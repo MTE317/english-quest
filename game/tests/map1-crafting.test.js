@@ -117,7 +117,7 @@ test('同一の敵でもMAP2側と開始済みMAP1遠征では旧報酬が残る
   assert.ok(legacy.materials.some(row => row.id === data.monsters.get(sharedId).materialCommon));
   const current = monsterLootSummary(data, data.monsters.get(sharedId), 'map1_highway');
   assert.equal(current.materials[0].id, 'essence_soul_1');
-  assert.notEqual(monsterLootSummary(data, data.monsters.get(sharedId), other.id).materials[0].id, 'essence_soul_1');
+  assert.equal(monsterLootSummary(data, data.monsters.get(sharedId), other.id).materials[0].id, 'essence_soul_1');
 });
 
 test('新しい遠征を再開して決着し、直接報酬をバッグへ加える', () => {
@@ -301,6 +301,7 @@ test('新規遠征はMAP2でも通常装備を落とさず、旧遠征は従来�
   const resumed = new GameSession({ storage });
   assert.equal(resumed.load(), 'ok');
   assert.equal(resumed.run.regionalCraftingVersion, data.regionalCrafting.version);
+  assert.equal(resumed.run.regionalEssenceVersion, data.regionalCrafting.essenceVersion);
   const battle = startNextBattle(data, resumed);
   assert.ok(battle.enemies.every(enemy => !enemy.boss && !enemy.bounty));
   for (const enemy of resumed.run.battle.enemies) enemy.hp = 0;
@@ -656,4 +657,52 @@ test('賞金首の御供は出現重みがある編成だけを通常敵の素�
   ]);
   assert.deepEqual(knownCraftMaterialSources(fixture(0, 1), game, 'essence_life_1'), []);
   assert.deepEqual(knownCraftMaterialSources(fixture(1, 2), game, 'essence_life_1'), []);
+});
+
+
+test('MAP2〜5の全出現個体に直接エッセンス枠があり、既存素材と旧遠征は維持する', () => {
+  const regional = data.regionalCrafting;
+  const oldRules = { regionalCraftingVersion: regional.version };
+  const rules = { ...oldRules, regionalEssenceVersion: regional.essenceVersion };
+  assert.equal(regional.sites.size, 36);
+  const regions = new Set();
+  for (const node of data.worldRoutes.nodes.filter(node => regional.sites.has(node.id))) {
+    regions.add(node.region);
+    const encounters = new Map();
+    for (const section of node.sections) for (const id of section.pool) encounters.set(id, 'normal');
+    for (const battle of Object.values(node.fixedBattles ?? {})) {
+      for (const id of battle.enemies) encounters.set(id, id === battle.boss ? 'boss' : 'normal');
+    }
+    for (const bounty of node.bounties ?? []) encounters.set(bounty.id, 'bounty');
+    for (const [id, role] of encounters) {
+      const row = regional.essenceDrops.get(id);
+      assert.ok(row && data.essenceDefs.has(row.id), id);
+      assert.ok([.7, .8, .9].includes(row.chance), id);
+      assert.equal(row.count, 1, id);
+      const enemy = { monsterId: id, boss: role === 'boss', bounty: role === 'bounty',
+        rewardProfile: snapshotRewardProfile(data, id) };
+      const legacy = materialsForEnemy(data, node.id, enemy, () => 0, 0, oldRules);
+      const modern = materialsForEnemy(data, node.id, enemy, () => 0, 0, rules);
+      assert.equal(count(modern, row.id), 1, id);
+      assert.equal(count(legacy, row.id), 0, id);
+      assert.deepEqual(modern.filter(item => item.id !== row.id), legacy, id);
+      assert.equal(count(materialsForEnemy(data, node.id, enemy, () => .999, 0, rules), row.id), 0, id);
+      assert.equal(count(materialsForEnemy(data, node.id, enemy, () => .999, .5, rules), row.id), 1, id);
+      const summary = monsterLootSummary(data, data.monsters.get(id), node.id);
+      assert.ok(summary.materials.some(item => item.id === row.id && item.chance === row.chance), id);
+      assert.deepEqual(summary.steal, role === 'bounty' ? [] : [row.id], id);
+    }
+  }
+  assert.equal(regions.size, 4);
+});
+
+test('地域の直接エッセンスは素材入手先に変換不要として表示される', () => {
+  const node = data.worldRoutes.nodes.find(node => node.id === 'map2_sluice_ruins');
+  const id = node.sections[0].formation.patterns[0].enemies[0];
+  const game = newGame();
+  game.worldJourney.visited = [node.key];
+  game.catalog = { gear: [], monsters: [id] };
+  const row = data.regionalCrafting.essenceDrops.get(id);
+  assert.ok(knownCraftMaterialSources(data, game, row.id)
+    .some(source => source.name === node.name && source.via === null));
 });

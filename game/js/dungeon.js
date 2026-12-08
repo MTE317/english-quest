@@ -1,5 +1,6 @@
 import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=affix-combat-1';
 import { usesMap1Loot } from './map1-crafting.js?v=map1-crafting-1';
+import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=expedition-days-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
@@ -177,7 +178,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     Object.assign(run, { worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...(data.map1Crafting ? { map1CraftingVersion: data.map1Crafting.version } : {}),
-      ...(data.regionalCrafting ? { regionalCraftingVersion: data.regionalCrafting.version } : {}),
+      ...(data.regionalCrafting ? { regionalCraftingVersion: data.regionalCrafting.version, regionalEssenceVersion: data.regionalCrafting.essenceVersion } : {}),
       layoutVersion: 2, introRouteVersion: 1, backpack: { gear: [], materials: {} },
       earned: { gold: 0, xp: 0 }, pendingLoot: [], quiz: quizState, rng: seed >>> 0, elitesSeen: 0 });
     game.day += data.worldRoutes.expeditionDays;
@@ -375,9 +376,11 @@ export function startNextBattle(data, session) {
     boss: isBossBattle(data, run), season, bountyId: bounty, elites: true, maxElites,
     quests: session.game.quests ?? [], rowOverride: runFloorRow(data, run),
   });
-  if (usesMap1Loot(data, run)) {
+  if (usesMap1Loot(data, run) || usesRegionalEssenceLoot(data, run)) {
     for (const enemy of enemies) {
-      enemy.map1Essence = enemy.bounty ? null : data.map1Crafting.drops.get(enemy.monsterId)?.[0].id ?? null;
+      const row = usesMap1Loot(data, run) ? data.map1Crafting.drops.get(enemy.monsterId)?.[0]
+        : regionalEssenceDrop(data, enemy.monsterId, run.dungeonId);
+      enemy.map1Essence = enemy.bounty ? null : row?.id ?? null;
     }
   }
   if (!retryBoss && !bountyFight) {
