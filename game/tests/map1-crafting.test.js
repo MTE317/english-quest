@@ -532,3 +532,44 @@ test('後続地域の素材と変換元を、訪問済み地域・遭遇済み�
   assert.ok(routes.some(row => row.name === node.name && row.via === data.materials.get(material).name));
   assert.ok(routes.every(row => !row.enemies.includes(data.monsters.get('snow_hare').name)));
 });
+
+test('季節差し替えの素材情報はその地点の訪問・対象との遭遇後だけ表示する', () => {
+  const game = newGame();
+  const node = data.map1Crafting.sites.get(grassland);
+  const id = 'pollen_bug';
+  const material = 'essence_wind_1';
+  assert.ok(node.sections.every(section => section.formation.patterns.every(row => !row.enemies.includes(id))));
+  assert.ok(node.sections.some(section => section.formation.patterns.some(row =>
+    row.seasonal_variants.spring?.to === id && row.seasonal_variants.spring.chance > 0)));
+  const enemy = makeEnemy(data, id, { dungeonId: node.id });
+  assert.equal(count(materialsForEnemy(data, node.id, enemy, () => .69, 0, newRules), material), 1);
+  assert.equal(count(materialsForEnemy(data, node.id, enemy, () => .71, 0, newRules), material), 0);
+  game.worldJourney.visited = [node.key];
+  assert.deepEqual(knownCraftMaterialSources(data, game, material), []);
+  game.catalog = { monsters: [id] };
+  assert.deepEqual(knownCraftMaterialSources(data, game, material), [
+    { name: node.name, enemies: [data.monsters.get(id).name], via: null },
+  ]);
+  game.worldJourney.visited = [];
+  assert.deepEqual(knownCraftMaterialSources(data, game, material), []);
+});
+
+test('賞金首の御供は出現重みがある編成だけを通常敵の素材入手先に含める', () => {
+  const node = data.map1Crafting.sites.get(grassland);
+  const game = newGame();
+  game.worldJourney.visited = [node.key];
+  game.catalog = { monsters: ['slime'] };
+  const bounty = { ...node.bounties[0], escortCounts: { 0: 50, 1: 50, 2: 0 } };
+  const key = size => [node.key, bounty.id, bounty.floors[0], 'spring', size].join('|');
+  // 同一の地点で通常編成の入手先を外し、御供の候補だけで表示を判定する。
+  const fixture = (weight, size) => ({
+    ...data,
+    worldRoutes: { ...data.worldRoutes, nodes: [{ ...node, sections: [{ pool: ['pollen_bug'] }], bounties: [bounty] }] },
+    worldEnemyRedesign: { bountyEscorts: { [key(size)]: [[['slime'], weight]] } },
+  });
+  assert.deepEqual(knownCraftMaterialSources(fixture(1, 1), game, 'essence_life_1'), [
+    { name: node.name, enemies: [data.monsters.get('slime').name], via: null },
+  ]);
+  assert.deepEqual(knownCraftMaterialSources(fixture(0, 1), game, 'essence_life_1'), []);
+  assert.deepEqual(knownCraftMaterialSources(fixture(1, 2), game, 'essence_life_1'), []);
+});

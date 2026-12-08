@@ -16,8 +16,15 @@ function materialSources(data) {
     for (const section of node.sections ?? []) {
       const patterns = section.formation?.patterns;
       if (patterns) {
-        for (const row of patterns.filter(x => x.weight > 0 && section.formation.counts[x.count] > 0))
-          for (const id of row.enemies) offer(id, 'normal');
+        for (const row of patterns.filter(x => x.weight > 0 && section.formation.counts[x.count] > 0)) {
+          for (const { id: season } of data.seasons) {
+            const variant = row.seasonal_variants?.[season];
+            for (const [slot, id] of row.enemies.entries()) {
+              if (variant?.slot !== slot || variant.chance < 1) offer(id, 'normal');
+              if (variant?.slot === slot && variant.chance > 0) offer(variant.to, 'normal');
+            }
+          }
+        }
       } else {
         for (const id of section.pool) offer(id, 'normal');
       }
@@ -27,7 +34,20 @@ function materialSources(data) {
       for (const id of battle.enemies) offer(id, id === battle.boss ? 'boss' : 'normal');
     }
     offer(node.bossId, 'boss');
-    for (const bounty of node.bounties ?? []) offer(bounty.id, 'bounty');
+    for (const bounty of node.bounties ?? []) {
+      offer(bounty.id, 'bounty');
+      const escorts = data.worldEnemyRedesign?.bountyEscorts;
+      if (!escorts) continue;
+      for (const floor of bounty.floors) for (const { id: season } of data.seasons) {
+        for (const [size, chance] of Object.entries(bounty.escortCounts)) {
+          if (chance <= 0) continue;
+          const key = [node.key, bounty.id, floor, season, size].join('|');
+          for (const [ids, weight] of escorts[key] ?? []) {
+            if (weight > 0) for (const id of ids) offer(id, 'normal');
+          }
+        }
+      }
+    }
     for (const { id, role } of encounters.values()) {
       const enemy = { monsterId: id, boss: role === 'boss', bounty: role === 'bounty',
         rewardProfile: snapshotRewardProfile(data, id) };
