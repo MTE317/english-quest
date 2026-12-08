@@ -6,12 +6,14 @@ on:
       - 'game/**'
       - 'data/**'
       - 'sim/**'
+      - 'scripts/check-game-modules.cjs'
       - '.github/workflows/game-tests.yml'
   pull_request:
     paths:
       - 'game/**'
       - 'data/**'
       - 'sim/**'
+      - 'scripts/check-game-modules.cjs'
       - '.github/workflows/game-tests.yml'
 
 jobs:
@@ -24,6 +26,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check browser module imports and exports
+        run: node --experimental-vm-modules scripts/check-game-modules.cjs
       - name: Run game unit and integration tests
         working-directory: game
         run: npm test
