@@ -299,7 +299,7 @@ test('解放した装備は工房Lv1で素材と費用を払って制作・評�
     assert.match(root.textContent, /街道の井戸 ／ 井守のグラム/);
     assert.match(root.textContent, /スキルMP節約 \+12%/);
     assert.doesNotMatch(root.textContent, /解禁：/);
-    assert.match(root.textContent, /エンチャントは0〜6枠。枠数と数値の引きでレアリティが決まります/);
+    assert.doesNotMatch(root.textContent, /武器特性：|エンチャントは0〜6枠|性能比較は追加効果の抽選前/);
     assert.ok('disabled' in button(root, '制作する').attrs);
     game.storage.materials = { goblin_mat: 1, essence_humanoid_demon_1: 1 };
     root = view(selection);
@@ -324,7 +324,12 @@ test('解放した装備は工房Lv1で素材と費用を払って制作・評�
     const root = view({ craftCategory: 'weapon', craftSubcategories: { weapon: 'staff' }, craftStar: '3', recipe: 'staff_t6' });
     assert.doesNotMatch(root.textContent, /解禁：/);
     assert.match(root.textContent, /第1段階のエッセンス（種類不問） ×1（所持：1）/);
-    button(root, '制作する').click();
+    const details = nodes(root).find(node => node.attrs.class === 'shop-detail workshop-detail');
+    const craftButton = button(root, '制作する');
+    assert.equal(details.children[0].tag, 'header');
+    assert.match(details.children[1].textContent, /^使うエッセンス/);
+    assert.equal(details.children[2], craftButton);
+    craftButton.click();
     const gear = game.storage.gear.at(-1);
     assert.equal(gear.id, 'staff_t6');
     assert.equal(gear.craftBaseMultiplier, 1.21);
@@ -340,8 +345,7 @@ test('解放した装備は工房Lv1で素材と費用を払って制作・評�
     Object.assign(game.storage.materials, { [ [...modern.monsterMaterialDrops.materials.values()].find(row=>row.kind==='common'&&row.rank===5).id ]: 1, essence_machine_2: 1 });
     const selection = { craftCategory: 'accessory', craftStar: '5', recipe: id };
     let root = view(selection);
-    assert.match(root.textContent, /エンチャントは0〜6枠。枠数と数値の引きでレアリティが決まります/);
-    assert.doesNotMatch(root.textContent, /固有候補/);
+    assert.doesNotMatch(root.textContent, /エンチャントは0〜6枠|性能比較は追加効果の抽選前|固有候補/);
     assert.ok('disabled' in button(root, '制作する').attrs);
     game.gold++;
     root = view(selection);

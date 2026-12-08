@@ -9,7 +9,7 @@ import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
 import { describeEffect, describeFixedEffects } from '../equipment-effects.js?v=total-test-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
-import { equipmentDetails } from './town-shops.js?v=rank-facilities-1';
+import { equipmentDetails } from './town-shops.js?v=workshop-craft-details-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
