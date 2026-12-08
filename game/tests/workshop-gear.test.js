@@ -34,7 +34,7 @@ function view(game, selection = { tab: 'gear' }) {
     el, render: (root, ...children) => { root.children = children.flat(Infinity).filter(c => c != null && c !== false); },
     btn: (label, onclick, disabled = false) => el('button', { onclick, disabled }, label),
     equipmentIcon: () => null, uiIcon: () => null,
-    intrinsicEffectLines: () => [], effectDisplay, describeEffect,
+    intrinsicEffectLines: () => [], equipmentAffixRating: () => undefined, effectDisplay, describeEffect,
     equipmentEffectLine: ({label, amount}) => el('span', {}, label, amount),
     craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll, stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost, numericEffect, rerollBlockReason, enchantCost,
     panel: (...children) => el('details', {}, ...children), option: (label, value) => el('option', { value }, label),

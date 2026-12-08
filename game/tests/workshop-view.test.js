@@ -298,6 +298,13 @@ test('解放した装備は工房Lv1で素材と費用を払って制作・評�
     assert.match(root.textContent, /人魔のエッセンス ×1（所持：0／不足：1）/);
     assert.match(root.textContent, /街道の井戸 ／ 井守のグラム/);
     assert.match(root.textContent, /スキルMP節約 \+12%/);
+    const detail = nodes(root).find(node => node.attrs.class === 'shop-detail workshop-detail');
+    assert.deepEqual(nodes(detail).filter(node => node.tag === 'h3').map(node => node.textContent),
+      ['必要素材', '基本性能', '装備条件・性能比較']);
+    const base = detail.children.find(child => child.children[0]?.textContent === '基本性能');
+    assert.match(base.textContent, /武器威力 \d/);
+    assert.ok(nodes(base).some(node => node.tag === 'strong' && /スキルMP節約 \+12%/.test(node.textContent)));
+    assert.equal(nodes(detail).filter(node => node.tag === 'strong' && /スキルMP節約/.test(node.textContent)).length, 1);
     assert.doesNotMatch(root.textContent, /解禁：/);
     assert.doesNotMatch(root.textContent, /武器特性：|エンチャントは0〜6枠|性能比較は追加効果の抽選前/);
     assert.ok('disabled' in button(root, '制作する').attrs);
@@ -314,6 +321,8 @@ test('解放した装備は工房Lv1で素材と費用を払って制作・評�
     const effectRows = nodes(gearTab).filter(node => node.attrs.class === 'equipment-effect-line');
     assert.equal(effectRows.filter(node => node.tag === 'span').length, 3);
     assert.equal(effectRows.find(node => node.tag === 'strong').children[1].textContent, '+12%');
+    assert.equal(effectRows.find(node => node.tag === 'strong').children[1].attrs['data-rarity'], undefined);
+    assert.ok(effectRows.some(node => node.tag === 'span' && node.children[1]?.attrs['data-rarity']));
     assert.ok(effectRows.every(row => row.children[0].attrs.class === 'equipment-effect-label'));
     assert.match(gearTab.textContent, /エンチャント\s*3個/);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);

@@ -1,22 +1,23 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentEffectLine } from './equipment-effect-display.js?v=enchantment-effect-rows-1';
+import { equipmentEffectLine } from './equipment-effect-display.js?v=workshop-base-stats-1';
 import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=individual-weapon-rules-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,
-  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=enchantment-effect-rows-1';
+  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=workshop-base-stats-1';
 
 const title = (data,gear) => gear ? gearDef(data,gear).name+(gear.enh ? ` +${gear.enh}`:'') : '未装備';
 const icon = (data,gear) => gear ? equipmentIcon(gearDef(data,gear), data) ?? uiIcon('gear') : uiIcon('gear');
 const amount = n => Number(n.toFixed(2));
-export function equipmentEffectContent(row, hideLabel = false) {
+export function equipmentEffectContent(data, row, hideLabel = false) {
   const fixed = row.group === '専用効果' || row.group === '固定相性';
   const prefix = fixed || row.group === '共通付与' ? '' : row.group + '：';
-  return equipmentEffectLine(row, { fixed, prefix, hideLabel: hideLabel && !fixed });
+  const rating = row.rarity ? { id: row.rarity, label: rarityLabel(data, row.rarity) } : undefined;
+  return equipmentEffectLine(row, { fixed, prefix, rating, hideLabel: hideLabel && !fixed });
 }
-function effectsList(rows) {
-  return rows.length ? el('ul',{class:'equipment-effect-list'},rows.map(row=>el('li',{},equipmentEffectContent(row))))
+function effectsList(data, rows) {
+  return rows.length ? el('ul',{class:'equipment-effect-list'},rows.map(row=>el('li',{},equipmentEffectContent(data,row))))
     : el('p',{class:'small muted'},'付与効果なし');
 }
 function currentCard(data,member,gear,onUnequip,readOnly) {
@@ -26,7 +27,7 @@ function currentCard(data,member,gear,onUnequip,readOnly) {
     gear?[
       el('p',{class:'small'},equipmentMetadata(data,member,gear)),
       el('dl',{class:'equipment-base-facts'},rows.map(row=>el('div',{},el('dt',{},row.label),el('dd',{},row.value)))),
-      effectsList(equipmentEffectRows(data,member,gear)),
+      effectsList(data, equipmentEffectRows(data,member,gear)),
       el('button',{type:'button',disabled:readOnly,onclick:onUnequip},'外して所持品へ'),
     ]:null);
 }
@@ -47,7 +48,7 @@ function compareEffects(data,member,current,candidate) {
   };
   const left=group(current), right=group(candidate);
   const keys=[...new Set([...left.keys(),...right.keys()])];
-  const cell=rows=>rows?rows.map(row=>equipmentEffectContent(row, true)):'なし';
+  const cell=rows=>rows?rows.map(row=>equipmentEffectContent(data, row, true)):'なし';
   const total=rows=>rows?.reduce((n,row)=>n+row.value,0)||0;
   return keys.length ? comparisonTable(keys.map(key=>{
     const a=left.get(key),b=right.get(key),row=(a||b)[0];
@@ -108,7 +109,7 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
           el('p',{class:'small muted'},'適性・セット中のスキルを含む。攻撃などの基礎値は敵の防御・弱点を含みません。'),
           projection.offhandRemoved?el('section',{class:'equipment-warning'},
             el('p',{},`サブ装備「${title(data,member.equip.offhand)}」も所持品に戻ります。以下はサブが外れた状態での比較です。`),
-            el('strong',{},'サブ装備から失う効果'),effectsList(equipmentEffectRows(data,member,member.equip.offhand))):null,
+            el('strong',{},'サブ装備から失う効果'),effectsList(data, equipmentEffectRows(data,member,member.equip.offhand))):null,
           projection.rows.length?comparisonTable(projection.rows.map(row=>{
             const delta=amount(row.to-row.from);
             return {label:row.label,from:row.from+row.unit,to:row.to+row.unit,

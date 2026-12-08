@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { affixV2CommonBasis, affixV2CraftRating, affixV2Sample, rollAffixV2, rollCraftAffixSlots } from '../js/affix-rulebook-v2.js';
+import { affixDisplayRating } from '../js/affix-display-rating.js';
 import { bulkSellTargets } from '../js/bulk-gear-selling.js';
 import { gearRarity } from '../js/equipment-scaling.js';
 import { storageEntries } from '../js/storage-list.js';
@@ -495,6 +496,26 @@ test('1〜6枠の境界ちょうどで昇格し、少数枠のレアリティ上
     assert.equal(gearAt(count, 12).craftRating.rarity, tiers[boundaries.length]);
     assert.equal(gearAt(count, 9).craftRating.score, 9);
   }
+});
+
+test('付与効果の表示色は数値ごとの抽選範囲とその枠の再抽選倍率で決まる', () => {
+  const def = data.equipment.get('sword_t2');
+  const key = 'STR';
+  const basis = affixV2CommonBasis(data, def, data.affixV2.registry.get(key), 'common');
+  assert.ok(basis.workshopScale);
+  const valueAt = (position, mul) => (basis.min + (basis.max - basis.min) * position) * basis.scale * basis.rarity * mul;
+  const gear = { effectSchema: 2, craftRating: { rarity: 'common' }, affixOrigins: { [key]: 'common' },
+    affixContext: { workshopMultiplier: 1 }, affixes: {} };
+  for (const [position, rarity] of [[0, 'common'], [.35, 'uncommon'], [.55, 'rare'], [.7, 'epic'],
+    [.82, 'legendary'], [.92, 'artifact'], [.98, 'origin']]) {
+    gear.affixes[key] = valueAt(position, 1);
+    assert.equal(affixDisplayRating(data, def, gear, key), rarity);
+  }
+  gear.affixes[key] = valueAt(.2, 2);
+  gear.affixValueContext = { [key]: { workshopMultiplier: 2 } };
+  assert.equal(affixDisplayRating(data, def, gear, key), 'common');
+  assert.equal(affixDisplayRating(data, def, { ...gear, craftRating: undefined }, key), undefined);
+  assert.equal(affixDisplayRating(data, def, { ...gear, affixContext: undefined, affixValueContext: undefined }, key), undefined);
 });
 
 test('井守の戦鎚の固定特効は新規製作個体に付き、全再付与後も6枠と別に働く', () => {

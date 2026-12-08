@@ -8,9 +8,9 @@ import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
 import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=enchantment-effect-rows-1';
-import { equipmentEffectLine } from './equipment-effect-display.js?v=enchantment-effect-rows-1';
+import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=workshop-base-stats-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
-import { equipmentDetails } from './town-shops.js?v=enchantment-effect-rows-1';
+import { equipmentDetails } from './town-shops.js?v=workshop-base-stats-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
@@ -79,6 +79,7 @@ export function createLootIcons(data, loot, gearName, game) {
           el('div', { class: 'small' }, fixed,
             Object.entries(item.affixes ?? {}).map(([key, value]) => equipmentEffectLine(effectDisplay(data, key, value), {
               prefix: item.affixOrigins?.[key] === 'unique' ? '固有：' : '',
+              rating: def && equipmentAffixRating(data, def, item, key),
             }))),
           game ? equipmentDetails(data, game, def, item) : null);
         // 最初に装備可能な仲間の実能力値を表示。他の仲間との比較は必要時に開く。
