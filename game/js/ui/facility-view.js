@@ -288,7 +288,8 @@ export function workshopView(data, g, act, rng, selection) {
         icon: () => equipmentIcon(forCraft(def), data) ?? uiIcon('gear') })),
       selectedDef?.id, id => { selection.recipe = id; }, selectedDef ? [
         el('header', {}, equipmentIcon(selectedDef, data) ?? uiIcon('gear'), heading(selectedDef.name)),
-        selectedDef.recipeDescription ? el('p', { class: 'shop-description' }, selectedDef.recipeDescription) : null,
+        selectedDef.recipeDescription && !recipe?.weaponCrafting
+          ? el('p', { class: 'shop-description' }, selectedDef.recipeDescription) : null,
         selectedDef.slot === 'weapon' ? el('p', { class: 'small muted' },
           `武器特性：${weaponCategoryFeature(data, data.weaponTypes.get(selectedDef.kind), g)}`) : null,
         previewStats.crafted && !recipe?.affixQuality ? el('p', { class: 'small' }, `固有候補（この中から2〜4個）：${Object.entries(uniqueCandidates(data, selectedDef))
@@ -297,8 +298,9 @@ export function workshopView(data, g, act, rng, selection) {
           ? `エンチャントを${recipe.affixQuality.slots}種類抽選し、数値の引きでレアリティが決まります。`
           : '共通効果は0〜2個です。数値は制作時に抽選します。'),
         previewStats.crafted && !recipe?.affixQuality ? el('p', { class: 'small' }, `製作品の基礎性能：×${Number(data.balance.crafting?.base_multiplier ?? 1).toFixed(2)}（武器・防具・盾・マント）。装飾品は抽選効果で性能が決まります。`) : null,
-        el('p', { class: `small ${selected.unlocked ? 'muted' : 'error'}` },
-          `解禁：${selected.requirement ?? `工房Lv${selected.requiredLevel}（現在Lv${workshopLevel}）`}`),
+        selected.requirement || selected.requiredLevel != null
+          ? el('p', { class: `small ${selected.unlocked ? 'muted' : 'error'}` },
+            `解禁：${selected.requirement ?? `工房Lv${selected.requiredLevel}（現在Lv${workshopLevel}）`}`) : null,
         el('p', { class: `small ${g.gold < price ? 'error' : ''}` },
           `制作費：${price} G（所持：${g.gold} G${g.gold < price ? `／不足：${price - g.gold} G` : ''}）`),
         needs.map(m => {

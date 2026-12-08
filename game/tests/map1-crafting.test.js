@@ -28,7 +28,8 @@ const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) => [
   key, name.endsWith('.json') ? readJson(name) : readCsv(name).rows,
 ]));
 const config = readJson('map1_crafting.json');
-const data = buildGameData({ ...raw, map1Crafting: config, worldEnemyRedesign: readJson('world_enemy_redesign.json') });
+// 武器再設計前のレシピと解禁条件を検証する。
+const data = buildGameData({ ...raw, weaponCrafting: null, map1Crafting: config, worldEnemyRedesign: readJson('world_enemy_redesign.json') });
 const newGame = () => createNewGame(data, defaultPartySpecs(data));
 const newRules = { map1CraftingVersion: 1 };
 const grassland = 'map1_grassland';
