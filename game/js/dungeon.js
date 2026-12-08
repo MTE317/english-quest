@@ -1,4 +1,5 @@
 import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=affix-combat-1';
+import { usesMap1Loot } from './map1-crafting.js?v=map1-crafting-1';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=expedition-days-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
@@ -175,6 +176,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     ensureGuildRecords(data, game);
     Object.assign(run, { worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
+      ...(data.map1Crafting ? { map1CraftingVersion: data.map1Crafting.version } : {}),
       layoutVersion: 2, introRouteVersion: 1, backpack: { gear: [], materials: {} },
       earned: { gold: 0, xp: 0 }, pendingLoot: [], quiz: quizState, rng: seed >>> 0, elitesSeen: 0 });
     game.day += data.worldRoutes.expeditionDays;
@@ -372,6 +374,11 @@ export function startNextBattle(data, session) {
     boss: isBossBattle(data, run), season, bountyId: bounty, elites: true, maxElites,
     quests: session.game.quests ?? [], rowOverride: runFloorRow(data, run),
   });
+  if (usesMap1Loot(data, run)) {
+    for (const enemy of enemies) {
+      enemy.map1Essence = enemy.bounty ? null : data.map1Crafting.drops.get(enemy.monsterId)?.[0].id ?? null;
+    }
+  }
   if (!retryBoss && !bountyFight) {
     run.elitesSeen = (run.elitesSeen ?? 0) + enemies.filter((enemy) => enemy.eliteId).length;
     // 戦闘開始時の効果を適用する前に保存し、中ボス・ボスと取り巻きを初期状態で再戦する。
@@ -528,7 +535,7 @@ export function afterBattle(data, session, updateTown) {
         && run.bountyEncounter.state==='fighting') {
         const prize = activeRewardProfile(b.enemies.find(enemy => enemy.bounty));
         loot.gold += prize?.gold ?? run.bounty.rewardGold;
-        if (!prize) {
+        if (!prize && !usesMap1Loot(data, run)) {
           const old = loot.materials.find(row => row.id === run.bounty.material);
           if (old) old.count += 1;
           else loot.materials.push({id:run.bounty.material,count:1});

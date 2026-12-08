@@ -55,7 +55,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy) {
         : monster.icon);
       return el('li', {}, el('button', {type:'button',class:'habitat-slot',
         onclick:()=>{
-          render(details, monsterCatalogDetail(data,game,monster,{showKind:false}));
+          render(details, monsterCatalogDetail(data,game,monster,{showKind:false, dungeonId:id}));
           details.hidden=false;
           details.setAttribute('tabindex','-1');
           details.focus();

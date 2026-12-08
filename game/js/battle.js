@@ -2445,11 +2445,12 @@ function masterInspect(data, game, b, target, count) {
 /** 盗めた品物。レア素材を持つ敵からは data の割合でレア素材、それ以外は通常素材。 */
 export function stealableIds(data, enemy) {
   if (enemy?.bountyUniqueMaterial) return [];
+  if (enemy && Object.hasOwn(enemy, 'map1Essence')) return enemy.map1Essence ? [enemy.map1Essence] : [];
   return monsterStealIds(data, data.monsters.get(enemy?.monsterId), activeRewardProfile(enemy));
 }
 export function stolenItem(data, b, enemy) {
   const ids = stealableIds(data, enemy);
-  const commonId = data.monsters.get(enemy.monsterId)?.materialCommon;
+  const commonId = enemy.map1Essence ?? data.monsters.get(enemy.monsterId)?.materialCommon;
   const common = ids.includes(commonId) ? commonId : null;
   const rare = ids.find(id => id !== common) ?? null;
   if (rare && (!common || chance(b, Math.max(0, Math.min(1, Number(data.balance.loot?.steal_rare_share ?? 0)))))) return rare;

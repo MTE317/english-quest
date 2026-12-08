@@ -1,5 +1,6 @@
 import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material } from './affix-rulebook-v2.js?v=affix-registry-1';
+import { map1CraftAccess } from './map1-crafting.js?v=map1-crafting-1';
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
@@ -54,14 +55,21 @@ export function canBrew(data, game, recipe) {
   } catch { return false; }
 }
 
-/** 汎用装備は工房の制作可能★、専用装備はレシピ固有の必要Lvで解放する。 */
-export function craftAccess(data, def, workshopLevel) {
-  if (!def || def.unique) return null;
+/** MAP1の制作は踏破と討伐、従来のレシピは工房Lvで解放する。 */
+export function craftAccess(data, def, workshopLevel, game) {
+  if (!def) return null;
+  const map1Recipe = data.map1Crafting?.recipes.get(def.id);
+  if (map1Recipe) {
+    return { recipe: map1Recipe, requiredLevel: null, ...map1CraftAccess(data, map1Recipe, game) };
+  }
+  if (def.unique) return null;
   const armor = armorAcquisitionDefinition(data, def.id);
   if (armor) {
     const recipe = data.armorEquipment.recipes.get(armor.recipeId);
     if (recipe?.status !== 'public' || !armor.uniquePool) return null;
-    return { recipe, requiredLevel: recipe.workshop_rank, unlocked: workshopLevel >= recipe.workshop_rank };
+    const materials = data.map1Crafting?.regionalMaterials.get(recipe.id);
+    const effective = materials ? { ...recipe, materials, map1Crafting: true } : recipe;
+    return { recipe: effective, requiredLevel: recipe.workshop_rank, unlocked: workshopLevel >= recipe.workshop_rank };
   }
   if (def.armorV1Addition) return null;
   if(usesIndividualEquipment(data)){
@@ -82,9 +90,11 @@ export function craftAccess(data, def, workshopLevel) {
 }
 
 function craftPayment(data, game, def) {
-  const access = craftAccess(data, def, game.facilities.workshop ?? 1);
+  const access = craftAccess(data, def, game.facilities.workshop ?? 1, game);
   if (!access) throw new Error('制作できない装備です。');
-  if (!access.unlocked) throw new Error('工房ランクが足りません。');
+  if (!access.unlocked) {
+    throw new Error(access.requirement ? '制作の解禁条件：' + access.requirement : '工房ランクが足りません。');
+  }
   const { recipe } = access;
   const price = Number(recipe?.gold ?? data.economy.get(def.star)?.craft_gold);
   if (!Number.isFinite(price) || price < 0) throw new Error('制作費が未設定です。');
@@ -96,7 +106,7 @@ function craftPayment(data, game, def) {
   if (Object.entries(materials).some(([id, count]) => (game.storage.materials[id] ?? 0) < count)) {
     throw new Error('素材が足りません。');
   }
-  return { price, materials };
+  return { price, materials, recipe };
 }
 
 export function canCraft(data, game, def) {
@@ -158,20 +168,32 @@ export function brew(data, game, recipe) {
   return `${item.name}を ${qty} 個作った。`;
 }
 
+/** 製作と性能比較で同じレアリティ・基礎値を使う。 */
+export function craftGearStats(def, recipe) {
+  return {
+    rarity: recipe?.common ? 'common' : 'unique',
+    crafted: !recipe?.common,
+    ...(def.armorBaseStatsV1 ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}),
+    ...(recipe?.weaponBase != null ? { craftWeaponBase: recipe.weaponBase } : {}),
+  };
+}
+
 export function craft(data, game, def, rng = Math.random) {
-  const armor = armorAcquisitionDefinition(data, def.id);
-  if (armor) def = armor;
-  else if (usesIndividualEquipment(data)) def = individualDefinition(data, def.id);
-  const { price, materials } = craftPayment(data, game, def);
-  const rolled = rollSet(data, def, 'unique', rng,
-    { forceUnique: true, mul: facilityValueMul(data, game), source:'craft' });
+  def = armorAcquisitionDefinition(data, def.id) ?? (usesIndividualEquipment(data) ? individualDefinition(data, def.id) : def);
+  const { price, materials, recipe } = craftPayment(data, game, def);
+  const stats = craftGearStats(def, recipe);
+  const rolled = rollSet(data, def, stats.rarity, rng,
+    { forceUnique: stats.crafted, mul: facilityValueMul(data, game), source:'craft' });
   pay(game, price, materials);
-  const gear = makeGear(game, def.id, {
-    rarity: 'unique', affixes: rolled.affixes, affixOrigins: rolled.origins,
+  const gear = Object.assign(makeGear(game, def.id, {
+    affixes: rolled.affixes, affixOrigins: rolled.origins,
     affixGeneration:rolled.generation, effectSchema:rolled.effectSchema, affixContext:rolled.context,
-    ...(armor ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}),
-  });
-  gear.crafted = true;
+  }), stats);
+  if (recipe?.map1Crafting) {
+    gear.craftPaidMaterials = materials;
+    const catalog = (game.catalog ??= {});
+    catalog.gear = [...new Set([...(catalog.gear ?? []), gear.id])];
+  }
   game.storage.gear.push(gear);
   return `${def.name}を制作した。`;
 }
@@ -244,25 +266,26 @@ function disposeGear(data, game, gears) {
   }
   if (found !== gears.length) throw new Error('分解できる装備を所持品に入れてください。');
   const quote = bulkDismantleYield(data, gears);
-  const stock = game.storage.materials, updated = { ...stock };
+  const updated = { ...game.storage.materials };
   for (const [i, { name }] of STONE_STAGES.entries()) {
     const qty = quote.fragments[name];
     if (qty) add(stoneFragmentId(i + 1), qty);
   }
   if (quote.powder) add(ENCHANT_POWDER_ID, quote.powder);
+  for (const [id, qty] of Object.entries(quote.craftRefund ?? {})) add(id, qty);
   game.storage.gear = retained;
   game.storage.materials = updated;
   return quote;
 
   function add(id, qty) {
-    const total = (stock[id] ?? 0) + qty;
+    const total = (updated[id] ?? 0) + qty;
     if (!Number.isSafeInteger(total) || total < 0) throw new Error('素材の所持数が不正です。');
     updated[id] = total;
   }
 }
 
 export function dismantle(data, game, gear) {
-  return `装備を分解し、${bulkDismantleText(disposeGear(data, game, [gear]))}を得た。`;
+  return `装備を分解し、${bulkDismantleText(disposeGear(data, game, [gear]), data)}を得た。`;
 }
 
 /** まとめて分解の対象：所持品（装備中は含まない）から★とレアリティで選ぶ。強化済みは指定したときだけ。 */
@@ -281,6 +304,7 @@ export function bulkDismantleTargets(data, game, { stars = [], rarities = [], in
 /** まとめて分解したときに得る素材（欠片の段階ごとの個数と粉の合計） */
 export function bulkDismantleYield(data, gears) {
   const fragments = {};
+  const craftRefund = {};
   let powder = 0;
   for (const gear of gears) {
     const stage = dismantleFragment(data, gear);
@@ -293,14 +317,24 @@ export function bulkDismantleYield(data, gears) {
       const give = Math.floor(paid * fraction);
       if (give) fragments[stage.name] = (fragments[stage.name] ?? 0) + give;
     }
+    for (const [id, paid] of Object.entries(gear.craftPaidMaterials ?? {})) {
+      if (!data.materials.has(id) || !Number.isSafeInteger(paid) || paid < 2) continue;
+      craftRefund[id] = (craftRefund[id] ?? 0) + Math.floor(paid / 2);
+    }
   }
-  return { count: gears.length, fragments, powder };
+  return { count: gears.length, fragments, powder, ...(Object.keys(craftRefund).length ? { craftRefund } : {}) };
 }
 
-export function bulkDismantleText({ fragments, powder }) {
+export function bulkDismantleText({ fragments, powder, craftRefund }, data) {
   return [...STONE_STAGES.filter(({name}) => fragments[name]).map(({name}) => `${name}の欠片${fragments[name]}個`),
-    powder ? `エンチャント粉${powder}個` : null]
+    powder ? `エンチャント粉${powder}個` : null,
+    ...Object.entries(craftRefund ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + qty + '個')]
     .filter(Boolean).join('・');
+}
+
+function sameRefund(current = {}, expected = {}) {
+  const entries = Object.entries(current);
+  return entries.length === Object.keys(expected).length && entries.every(([id, count]) => expected[id] === count);
 }
 
 export function dismantleMany(data, game, filter, expected = null) {
@@ -311,12 +345,13 @@ export function dismantleMany(data, game, filter, expected = null) {
     const uids = new Set(expected.uids);
     if (uids.size !== targets.length || targets.some(gear => !uids.has(gear.uid))
       || now.powder !== expected.powder || STONE_STAGES.some(({name}) =>
-        (now.fragments[name] ?? 0) !== (expected.fragments[name] ?? 0))) {
+        (now.fragments[name] ?? 0) !== (expected.fragments[name] ?? 0))
+      || !sameRefund(now.craftRefund, expected.craftRefund)) {
       throw new Error('分解の対象か報酬が変わりました。もう一度確認してください。');
     }
   }
   const result = disposeGear(data, game, targets);
-  return `装備${result.count}個を分解し、${bulkDismantleText(result)}を得た。`;
+  return `装備${result.count}個を分解し、${bulkDismantleText(result, data)}を得た。`;
 }
 
 export function reroll(data, game, gear, stat, rng) {

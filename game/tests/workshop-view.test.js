@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { itemShopWithWorkbench, workshopView } from '../js/ui/facility-view.js';
-import { realGameData, MemoryStorage } from './helpers.js';
+import { dataPath, realGameData, MemoryStorage } from './helpers.js';
+import { loadGameData } from '../js/gamedata.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeGear } from '../js/character.js';
 import { seededRng } from '../js/dungeon.js';
@@ -25,19 +27,19 @@ class Element {
 }
 const nodes = n => [n, ...n.children.flatMap(nodes)];
 const data = realGameData();
-function fixture(fn) {
+function fixture(fn, dataForView = data) {
   const saved = { document: globalThis.document, Node: globalThis.Node, confirm: globalThis.confirm };
   Object.assign(globalThis, { Node: Element, document: { createElement: t => new Element(t), createTextNode: s => new Element('', String(s)) }, confirm: () => true });
   try {
-    const game = createNewGame(data, defaultPartySpecs(data));
+    const game = createNewGame(dataForView, defaultPartySpecs(dataForView));
     game.storage.gear = []; game.storage.materials = { essence_life_1: 1, enchant_powder: 40, enhancement_stone_1: 3 };
     const gear = makeGear(game, 'greatsword_t1', { rarity: 'epic', affixes: { STR: 5, MAG: 3 }, affixOrigins: { STR: 'common', MAG: 'common' } });
     game.storage.gear.push(gear);
     let generators = 0;
     const factory = () => { generators++; return seededRng({ rng: 167 }); };
-    const view = selection => workshopView(data, game, f => f(game), factory, selection);
+    const view = selection => workshopView(dataForView, game, f => f(game), factory, selection);
     const button = (root, text) => { const b = nodes(root).find(n => n.tag === 'button' && (typeof text === 'string' ? n.textContent === text : text.test(n.textContent))); assert.ok(b, String(text)); return b; };
-    const shop = selection => itemShopWithWorkbench(data, game, selection, f => f(game));
+    const shop = selection => itemShopWithWorkbench(dataForView, game, selection, f => f(game));
     fn({ game, gear, view, shop, button, calls: () => generators });
   } finally { Object.assign(globalThis, saved); }
 }
@@ -135,3 +137,38 @@ test('過去に保存されたnullや空の抽選結果・残高を自動復旧�
   gear.affixes.STR=null;const broken=makeGear(game,'greatsword_t1',{rarity:'unique',affixes:{},affixOrigins:{}});broken.crafted=true;game.storage.gear.push(broken);
   const loaded=reload(game);assert.deepEqual(loaded.storage.gear,game.storage.gear);assert.equal(loaded.gold,game.gold);assert.deepEqual(loaded.storage.materials,game.storage.materials);
 }));
+
+test('公開データからMAP1の工房詳細・素材不足・制作・分解のボタンを通す', async t => {
+  t.mock.method(globalThis, 'fetch', async url => {
+    const file = new URL(url).pathname.split('/').at(-1);
+    try { return new Response(await readFile(dataPath(file), 'utf8')); }
+    catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+      return new Response(null, { status: 404 });
+    }
+  });
+  const modern = await loadGameData();
+  assert.equal(modern.map1Crafting.recipes.size, 295);
+  fixture(({ game, view, button }) => {
+    game.gold = 4500;
+    game.cleared = { map1_grassland: 1, map1_well: 1, map1_woods: 1 };
+    game.worldJourney.visited = ['02'];
+    game.catalog = { monsters: ['map1_well_keeper'] };
+    const selection = { craftCategory: 'weapon', craftStar: '2', recipe: 'sword_t4' };
+    let root = view(selection);
+    assert.match(root.textContent, /人魔のエッセンス ×2（所持：0／不足：2）/);
+    assert.match(root.textContent, /街道の井戸 ／ 井守のグラム/);
+    assert.ok('disabled' in button(root, '制作する').attrs);
+    game.storage.materials.essence_humanoid_demon_1 = 2;
+    root = view(selection);
+    button(root, '制作する').click();
+    assert.equal(game.gold, 2900);
+    assert.equal(game.storage.materials.essence_humanoid_demon_1, undefined);
+    const gear = game.storage.gear.at(-1);
+    const gearTab = view({ tab: 'gear', gear: gear.uid });
+    button(gearTab, /分解する.*人魔のエッセンス1個/).click();
+    assert.equal(game.storage.materials.essence_humanoid_demon_1, 1);
+    assert.equal(game.gold, 2900);
+    assert.equal(reload(game).storage.materials.essence_humanoid_demon_1, 1);
+  }, modern);
+});
