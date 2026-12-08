@@ -311,6 +311,10 @@ test('解放した装備は工房Lv1で素材と費用を払って制作・評�
     assert.equal(Object.keys(gear.affixes).length, 3);
     assert.doesNotMatch(gearTab.textContent, /引きの平均|固定効果：/);
     assert.ok(nodes(gearTab).some(node => node.tag === 'strong' && /スキルMP節約 \+12%/.test(node.textContent)));
+    const effectRows = nodes(gearTab).filter(node => node.attrs.class === 'equipment-effect-line');
+    assert.equal(effectRows.filter(node => node.tag === 'span').length, 3);
+    assert.equal(effectRows.find(node => node.tag === 'strong').children[1].textContent, '+12%');
+    assert.ok(effectRows.every(row => row.children[0].attrs.class === 'equipment-effect-label'));
     assert.match(gearTab.textContent, /エンチャント\s*3個/);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
     button(gearTab, /分解する/).click();

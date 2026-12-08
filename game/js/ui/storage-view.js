@@ -3,7 +3,8 @@ import { gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
-import { describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
+import { effectDisplay } from '../equipment-effects.js?v=enchantment-effect-rows-1';
+import { equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=enchantment-effect-rows-1';
 import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=legacy-rarity-display-1';
 
 // 一覧は最大48個。フィルタ・並べ替え・ページ移動では保存処理を呼ばない。
@@ -49,14 +50,18 @@ export function storageView(data, game, state) {
       const old=buttons.get(selectedId); if(old) old.setAttribute('aria-pressed','false');
       selectedId=entry.id; state.selected[mode]=entry.id;
       buttons.get(selectedId)?.setAttribute('aria-pressed','true');
-      const fixed = entry.gear ? describeIntrinsicEffects(data,entry.def) : '';
+      const effects = entry.gear ? [
+        ...intrinsicEffectLines(data, entry.def),
+        ...Object.entries(entry.gear.affixes ?? {}).map(([key, value]) =>
+          equipmentEffectLine(effectDisplay(data, key, value), {
+            prefix: entry.gear.affixOrigins?.[key] === 'unique' ? '固有：' : '',
+          })),
+      ] : [];
       render(detail,
         el('header',{},icon(entry),el('h2',{},entry.name)),
         el('p',{class:'shop-description'},entry.description),
         el('p',{},'所持数：'+entry.owned+'個'),
-        fixed ? el('p',{class:'small'},el('strong',{},fixed)) : null,
-        entry.gear ? Object.entries(entry.gear.affixes ?? {}).map(([key,value])=>
-          el('p',{class:'small'},entry.gear.affixOrigins?.[key]==='unique'?'固有：':null,describeEffect(data,key,value))) : null);
+        effects.length ? el('div', { class: 'small' }, effects) : null);
     }
     let filteredEntries = [];
     function drawPage(focusPage) {

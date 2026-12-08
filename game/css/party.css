@@ -560,7 +560,7 @@
 .equipment-compare-table thead { background: #24344d; }
 .equipment-compare-table th:first-child { width: 27%; }
 .equipment-compare-table tbody th { font-weight: 500; color: #c8d1df; }
-.equipment-compare-table td strong { display: block; }
+.equipment-compare-table td strong:not(.equipment-effect-line) { display: block; }
 .equipment-delta { display: block; font-size: .78rem; margin-top: 4px; }
 .equipment-compare-dialog .gain { color: #9fe1ad; }
 .equipment-compare-dialog .loss { color: #ffad9c; }

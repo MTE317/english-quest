@@ -157,6 +157,23 @@ button, .btn, .choice-title { overflow-wrap: anywhere; }
 [data-rarity="origin"] { --gear-rarity-color: #ef5964; }
 .rarity-star { color: var(--gear-rarity-color, var(--accent)); }
 
+.equipment-effect-line {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, max-content);
+  align-items: baseline;
+  column-gap: .5em;
+}
+.equipment-effect-label { overflow-wrap: anywhere; }
+.equipment-effect-amount {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.equipment-effect-note {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+
 .adventurer-rank-dialog {
   box-sizing: border-box;
   width: min(400px, calc(100vw - 32px));

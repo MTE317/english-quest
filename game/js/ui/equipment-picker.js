@@ -1,17 +1,19 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
+import { equipmentEffectLine } from './equipment-effect-display.js?v=enchantment-effect-rows-1';
 import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=individual-weapon-rules-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,
-  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=legacy-rarity-display-1';
+  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=enchantment-effect-rows-1';
 
 const title = (data,gear) => gear ? gearDef(data,gear).name+(gear.enh ? ` +${gear.enh}`:'') : '未装備';
 const icon = (data,gear) => gear ? equipmentIcon(gearDef(data,gear), data) ?? uiIcon('gear') : uiIcon('gear');
 const amount = n => Number(n.toFixed(2));
-export function equipmentEffectContent(row) {
-  if (row.group === '専用効果' || row.group === '固定相性') return el('strong', {}, row.text);
-  return [row.group === '共通付与' ? null : el('span', { class: 'muted small' }, row.group + '：'), row.text];
+export function equipmentEffectContent(row, hideLabel = false) {
+  const fixed = row.group === '専用効果' || row.group === '固定相性';
+  const prefix = fixed || row.group === '共通付与' ? '' : row.group + '：';
+  return equipmentEffectLine(row, { fixed, prefix, hideLabel: hideLabel && !fixed });
 }
 function effectsList(rows) {
   return rows.length ? el('ul',{class:'equipment-effect-list'},rows.map(row=>el('li',{},equipmentEffectContent(row))))
@@ -45,7 +47,7 @@ function compareEffects(data,member,current,candidate) {
   };
   const left=group(current), right=group(candidate);
   const keys=[...new Set([...left.keys(),...right.keys()])];
-  const cell=rows=>rows?rows.map(row=>el('div',{},equipmentEffectContent(row))):'なし';
+  const cell=rows=>rows?rows.map(row=>equipmentEffectContent(row, true)):'なし';
   const total=rows=>rows?.reduce((n,row)=>n+row.value,0)||0;
   return keys.length ? comparisonTable(keys.map(key=>{
     const a=left.get(key),b=right.get(key),row=(a||b)[0];
