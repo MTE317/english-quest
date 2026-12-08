@@ -1,5 +1,6 @@
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { map1WorkshopDrops, usesMap1Loot } from './map1-crafting.js?v=map1-crafting-1';
+import { regionalCraftMaterial, usesRegionalCraftingLoot } from './regional-crafting.js';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
@@ -83,6 +84,7 @@ export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0, ru
   } else if (enemy.bountyUniqueMaterial) {
     return []; // 旧遠征の固有素材は、勝利精算で従来どおり一回だけ。
   } else if (enemy.boss) {
+    if (usesRegionalCraftingLoot(data, ruleSnapshot, dungeonId)) add(regionalCraftMaterial(data, enemy.monsterId, dungeonId), 1);
     const guaranteed = profile?.role === 'boss' && profile.guaranteed;
     if (m.materialCommon && m.materialCommon !== guaranteed?.id) add(m.materialCommon,countInRange(rng,...LOOT_FORMULAS.boss_common_materials));
     if (guaranteed) add(guaranteed.id,guaranteed.count);
@@ -239,7 +241,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     gold += goldForEnemy(data, dungeonId, e, rng, route);
     for (const m of materialsForEnemy(data, dungeonId, e, rng, materialBonus, ruleSnapshot)) mats[m.id] = (mats[m.id] ?? 0) + m.count;
   }
-  if (usesMap1Loot(data, ruleSnapshot, dungeonId)) {
+  if (usesMap1Loot(data, ruleSnapshot, dungeonId) || usesRegionalCraftingLoot(data, ruleSnapshot, dungeonId)) {
     return { gold, materials: Object.entries(mats).map(([id, count]) => ({ id, count })), gear };
   }
   const armorGeneration = ruleSnapshot?.armorRulesGeneration ?? 0;

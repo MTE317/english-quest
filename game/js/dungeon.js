@@ -177,6 +177,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     Object.assign(run, { worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...(data.map1Crafting ? { map1CraftingVersion: data.map1Crafting.version } : {}),
+      ...(data.regionalCrafting ? { regionalCraftingVersion: data.regionalCrafting.version } : {}),
       layoutVersion: 2, introRouteVersion: 1, backpack: { gear: [], materials: {} },
       earned: { gold: 0, xp: 0 }, pendingLoot: [], quiz: quizState, rng: seed >>> 0, elitesSeen: 0 });
     game.day += data.worldRoutes.expeditionDays;

@@ -66,7 +66,7 @@ function craftPayment(data, game, def) {
   const price = Number(recipe?.gold ?? data.economy.get(def.star)?.craft_gold);
   if (!Number.isFinite(price) || price < 0) throw new Error('制作費が未設定です。');
   if (game.gold < price) throw new Error(`お金が足りません（${price} G必要）。`);
-  const materials = recipe
+  const materials = recipe && !recipe.genericMaterials
     ? parseAmounts(recipe.materials).reduce((amounts, { id, count }) =>
       ({ ...amounts, [id]: (amounts[id] ?? 0) + count }), {})
     : typeMaterials(data, game, [genericCraftNeed(data, def.star)]);
@@ -162,7 +162,7 @@ export function craft(data, game, def, rng = Math.random) {
     affixGeneration:rolled.generation, effectSchema:rolled.effectSchema, affixContext:rolled.context,
   }), stats);
   if (rating) gear.craftRating = rating;
-  if (recipe?.map1Crafting) {
+  if (recipe?.map1Crafting || recipe?.regionalCrafting) {
     gear.craftPaidMaterials = materials;
     const catalog = (game.catalog ??= {});
     catalog.gear = [...new Set([...(catalog.gear ?? []), gear.id])];
