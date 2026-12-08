@@ -176,7 +176,7 @@ test('再付与と数値再抽選は個別の粉必要数で有効・無効を�
   }
 });
 
-test('レアリティに応じた欠片だけを分解で得る（粉は効果がある場合のみ）', () => {
+test('レアリティに応じた欠片を分解で得る', () => {
   const game = fresh();
   for (const [rarity, [stage, quantity]] of Object.entries({
     common: [1, 1], uncommon: [2, 1], rare: [2, 1], epic: [2, 1], legendary: [2, 1], artifact: [2, 2], origin: [2, 3], unique: [1, 2],

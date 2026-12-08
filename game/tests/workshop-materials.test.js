@@ -9,7 +9,7 @@ import { STONE_STAGES, stoneRequirement, availableStoneStages, awardCompositionS
 const data = realGameData();
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 
-test('分解はレアリティ別の欠片と効果数に応じた粉0～3個を返す', () => {
+test('分解で得る粉は抽選効果の個数にかかわらず0個', () => {
   const slots = ['weapon', 'head', 'accessory'];
   for (const slot of slots) {
     const def = [...data.equipment.values()].find(e => e.slot === slot && e.star === 1);
@@ -21,20 +21,17 @@ test('分解はレアリティ別の欠片と効果数に応じた粉0～3個を
       });
       game.storage.gear.push(gear);
       game.storage.materials.enchant_powder = 4;
-      const expected = Math.min(3, Math.ceil(count / 2));
-      assert.equal(dismantlePowder(gear), expected);
+      assert.equal(dismantlePowder(gear), 0);
       const message = dismantle(data, game, gear);
       assert.equal(game.storage.gear.includes(gear), false);
       assert.equal(game.storage.materials.enhancement_stone_fragment_1, 1);
       assert.equal(game.storage.materials.enhancement_stone_1, undefined);
-      assert.equal(game.storage.materials.enchant_powder, 4 + expected);
+      assert.equal(game.storage.materials.enchant_powder, 4);
       assert.match(message, /強化石Iの欠片1個/);
-      if (expected) assert.match(message, new RegExp(`粉${expected}個`));
+      assert.doesNotMatch(message, /エンチャント粉/);
       assert.throws(() => dismantle(data, game, gear), /所持品/);
     }
   }
-  const legacy = { affixes: { STR: 2 }, enchants: [{ stat: 'MAG', value: 3 }] };
-  assert.equal(dismantlePowder(legacy), 1);
 });
 
 test('強化石の種類・必要数は装備★ではなく強化先+1～+10で決まる', () => {

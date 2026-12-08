@@ -224,8 +224,7 @@ export function enhance(data, game, gear, rng) {
   return `${def.name}を +${gear.enh} に強化した。`;
 }
 
-export const dismantlePowder = (gear) => Math.min(3, Math.ceil(
-  (Object.keys(gear.affixes ?? {}).length + (gear.enchants ?? []).length) / 2));
+export const dismantlePowder = () => 0;
 
 function equippedGearUids(game) {
   return new Set((game.party ?? []).flatMap(member =>
@@ -303,7 +302,7 @@ export function bulkDismantleYield(data, gears) {
       if (give) fragments[stage.name] = (fragments[stage.name] ?? 0) + give;
     }
     for (const [id, paid] of Object.entries(gear.craftPaidMaterials ?? {})) {
-      if (!data.materials.has(id) || !Number.isSafeInteger(paid) || paid < 2) continue;
+      if (id === ENCHANT_POWDER_ID || !data.materials.has(id) || !Number.isSafeInteger(paid) || paid < 2) continue;
       craftRefund[id] = (craftRefund[id] ?? 0) + Math.floor(paid / 2);
     }
   }
