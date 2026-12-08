@@ -902,7 +902,6 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       return ask(action);
     }
     const isEn = q.direction === DIRECTION.EN_JA;
-    stopSpeech();
     const voice = questionSpeech(q);
     const instruction = q.format === 'cloze' ? '空欄に入る英語を選ぶ' : q.format === 'situation' ? '場面に合う英語を選ぶ'
       : isEn ? '日本語の意味を選ぶ' : '英語を選ぶ';
