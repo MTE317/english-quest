@@ -1,6 +1,7 @@
 import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { craftAccess } from './craft-access.js?v=crafting-followup-1';
+import { isRecipeUnlocked } from './recipe-unlocks.js';
 export { craftAccess };
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
@@ -8,7 +9,7 @@ import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { makeGear, maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=craft-affix-slots-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=return-rank-1';
-import { currentRank } from './dungeon.js?v=return-rank-1';
+import { currentRank } from './dungeon.js?v=recipe-unlocks-1';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
 import { describeEffect } from './equipment-effects.js?v=total-test-1';
 import { equipmentTier, gearRarity } from './equipment-scaling.js?v=craft-affix-slots-1';
@@ -67,6 +68,7 @@ export function craftNeeds(data, def, recipe) {
 function craftPayment(data, game, def, { essenceId } = {}) {
   const access = craftAccess(data, def);
   if (!access) throw new Error('制作できない装備です。');
+  if (!isRecipeUnlocked(data, game, def.id)) throw new Error('このレシピは未解放です。');
   const { recipe } = access;
   const price = Number(recipe?.gold ?? data.economy.get(def.star)?.craft_gold);
   if (!Number.isFinite(price) || price < 0) throw new Error('制作費が未設定です。');

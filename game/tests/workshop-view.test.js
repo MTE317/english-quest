@@ -205,7 +205,7 @@ test('工房では武器16種と防具9種を★・製作可否と組み合わ�
   assert.ok(definitions().every(def => def.kind === 'sword' && def.star === 2));
 }));
 
-test('公開装備は工房Lv1から表示され、素材と費用を払って制作・評価・分解できる', async t => {
+test('解放した装備は工房Lv1で素材と費用を払って制作・評価・分解できる', async t => {
   t.mock.method(globalThis, 'fetch', async url => {
     const file = new URL(url).pathname.split('/').at(-1);
     try { return new Response(await readFile(dataPath(file), 'utf8')); }
@@ -216,21 +216,41 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
   });
   const modern = await loadGameData();
   assert.equal(modern.map1Crafting.recipes.size, 295);
+  const unlockAll = game => { game.catalog.recipeProgress = { star: 7, victories: [...modern.recipeUnlocks.sourceMonsters] }; };
+  fixture(({ game, view }) => {
+    game.storage.materials.nut_squirrel_mat = 5;
+    const root = view({ recipe: 'cr1_bow' });
+    const mystery = nodes(root).filter(node => node.attrs['aria-label'] === '未解放のレシピ');
+    assert.equal(mystery.length, 5);
+    for (const tile of mystery) {
+      assert.equal(tile.textContent, '？');
+      assert.deepEqual(tile.attrs, { type: 'button', class: 'shop-slot', disabled: '', 'aria-label': '未解放のレシピ' });
+    }
+    assert.doesNotMatch(root.textContent, /森番の弓|どんぐり|スクル|獣群の谷/);
+    const filtered = view({ craftCategory: 'weapon', craftStar: '1', recipe: 'cr1_bow' });
+    assert.ok(nodes(filtered).every(node => node.attrs['data-workshop-item'] !== 'cr1_bow' && node.attrs['aria-label'] !== '未解放のレシピ'));
+    const mysteryPage = view({ craftPage: 1 });
+    assert.equal(nodes(mysteryPage).filter(node => node.attrs['aria-label'] === '未解放のレシピ').length, 48);
+    assert.doesNotMatch(mysteryPage.textContent, /制作する|制作費/);
+    game.catalog.recipeProgress.victories.push('nut_squirrel');
+    const revealed = view({ craftCategory: 'weapon', craftStar: '1', recipe: 'cr1_bow' });
+    assert.match(revealed.textContent, /森番の弓/);
+    assert.match(revealed.textContent, /どんぐり ×1/);
+    assert.doesNotMatch(revealed.textContent, /スクル|解放条件/);
+  }, modern);
   fixture(({ game, view, button }) => {
+    unlockAll(game);
     assert.equal(game.facilities.workshop, 1);
     const examples = {
       armor: 'affinity_u_map1_thorn_crown', shield: 'cr_shield_dragon',
       cloak: 'u_orthez_shroud', accessory: 'u_almiraj_pin',
     };
-    const ids = new Set();
     for (const [craftCategory, recipe] of Object.entries(examples)) {
       const root = view({ craftCategory, recipe });
       const categoryIds = nodes(root).map(node => node.attrs['data-workshop-item']).filter(Boolean);
       assert.ok(categoryIds.includes(recipe), recipe);
-      categoryIds.forEach(id => ids.add(id));
       assert.doesNotMatch(root.textContent, /解禁|工房Lv/);
     }
-    assert.equal(ids.size, 293);
 
     const selection = { craftCategory: 'accessory', recipe: 'u_almiraj_pin' };
     game.gold = 0;
@@ -241,15 +261,13 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     assert.deepEqual(game.storage.materials, {});
   }, modern);
   fixture(({ game, view, button }) => {
+    unlockAll(game);
     assert.equal(game.facilities.workshop, 1);
     game.gold = 650;
     const selection = { craftCategory: 'weapon', recipe: 'u_well_maul' };
     let root = view(selection);
-    const ids = nodes(root).map(node => node.attrs['data-workshop-item']).filter(Boolean);
-    assert.equal(ids.length, 367);
-    for (const id of ['u_well_maul', 'u_map4_ryuzan_drop', 'craft_bow_s6', 'dagger_t12', 'bow_t14']) {
-      assert.ok(ids.includes(id), id);
-    }
+    assert.match(root.textContent, /条件に合う制作候補：367件/);
+    assert.ok(nodes(root).some(node => node.attrs['data-workshop-item'] === 'u_well_maul'));
     assert.doesNotMatch(root.textContent, /解禁：/);
     assert.ok('disabled' in button(root, '制作する').attrs);
     game.storage.materials = { slime_mat: 1, goblin_boss_mat: 1, essence_humanoid_demon_1: 1 };
@@ -266,10 +284,10 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     game.gold = 4500;
     game.worldJourney.visited = ['02'];
     game.catalog = { monsters: ['map1_well_keeper'] };
-    const candidates = nodes(view({ craftCategory: 'weapon', craftStar: '2' }))
-      .filter(node => node.attrs['data-workshop-item']);
+    unlockAll(game);
     for (const id of ['cr_granpierce', 'cr2_scythe_spring', 'sword_t4', 'w2_sword_drill']) {
-      const card = candidates.find(node => node.attrs['data-workshop-item'] === id);
+      const card = nodes(view({ craftCategory: 'weapon', craftStar: '2', recipe: id }))
+        .find(node => node.attrs['data-workshop-item'] === id);
       assert.ok(card, id);
       assert.equal(card.attrs['data-rarity'], undefined);
       assert.equal(card.attrs.title, undefined);
@@ -300,6 +318,7 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     assert.equal(reload(game).storage.materials.essence_humanoid_demon_1, undefined);
   }, modern);
   fixture(({ game, view, button }) => {
+    game.catalog.recipeProgress.star = 3;
     game.gold = 1200;
     game.storage.materials = { essence_ice_1: 1, essence_life_2: 1, [ [...modern.monsterMaterialDrops.materials.values()].find(row=>row.kind==='common'&&row.rank===3).id ]: 2 };
     const root = view({ craftCategory: 'weapon', craftSubcategories: { weapon: 'staff' }, craftStar: '3', recipe: 'staff_t6' });
@@ -313,6 +332,7 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     assert.deepEqual(reload(game).storage.gear.at(-1), gear);
   }, modern);
   fixture(({ game, view, button }) => {
+    game.catalog.recipeProgress.star = 5;
     const id = 'resist_s5_elem_res_dark';
     assert.equal(game.facilities.workshop, 1);
     const price = modern.armorEquipment.recipes.get(id).gold;
@@ -341,6 +361,7 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
   }, modern);
   fixture(({ game, view, button }) => {
+    game.catalog.recipeProgress.victories.push('map1_bounty_almiraj');
     game.storage.materials = { map1_bounty_almiraj_mat: 1, essence_ice_1: 1, enchant_powder: 40 };
     button(view({ craftCategory: 'accessory', recipe: 'u_almiraj_pin' }), '制作する').click();
     const gear = game.storage.gear.at(-1);
@@ -352,12 +373,14 @@ test('公開装備は工房Lv1から表示され、素材と費用を払って�
     assert.deepEqual(reload(game).storage.gear.at(-1), gear);
   }, modern, 1972);
   fixture(({ game, view, button }) => {
+    unlockAll(game);
     game.gold = 3800;
     game.storage.materials = { essence_ice_1: 1, essence_life_2: 1, [ [...modern.monsterMaterialDrops.materials.values()].find(row=>row.kind==='common'&&row.rank===5).id ]: 2 };
     const root = view({ craftCategory: 'weapon', craftStar: '5', recipe: 'sword_t10' });
     const cards = nodes(root).filter(node => node.attrs['data-workshop-item']);
-    assert.equal(cards.length, 58);
-    assert.ok(cards.some(card => card.attrs['data-workshop-item'] === 'u_oathblade'));
+    assert.match(root.textContent, /条件に合う制作候補：58件/);
+    assert.ok(nodes(view({ craftCategory: 'weapon', craftStar: '5', recipe: 'u_oathblade' }))
+      .some(card => card.attrs['data-workshop-item'] === 'u_oathblade'));
     assert.ok(!cards.some(card => card.attrs['data-workshop-item'] === 'w5_sword_ward_ice'));
     assert.doesNotMatch(root.textContent, /解禁：/);
     assert.match(root.textContent, /第2段階のエッセンス（種類不問） ×1（所持：1）/);

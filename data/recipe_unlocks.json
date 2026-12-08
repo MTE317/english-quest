@@ -1,0 +1,19 @@
+{
+  "sitesByStar": {
+    "2": ["map1_valley", "map2_sluice_ruins"],
+    "3": ["map2_blue_crystal_cave", "map2_windward_trail", "map2_forest_king_gate", "map3_wave_shore"],
+    "4": ["map2_sealed_reservoir", "map3_drowned_quarter", "map3_moontide_altar", "map4_ash_foothills"],
+    "5": ["map1_castle", "map3_abyssal_trench", "map4_obsidian_crags", "map4_scorching_ascent", "map4_cloudcrest_ridge", "map5_transport"],
+    "6": ["map4_primeval_dragon_den", "map5_central_elevator", "map5_corrosion_lab"],
+    "7": ["map5_sector_zero"]
+  },
+  "primaryMaterials": {
+    "u_oathblade": "map1_oathblade_shard",
+    "resist_s6_elem_res_thunder": "map4_cloud_nival_mat",
+    "resist_s6_elem_res_none": "map4_cloud_zeon_mat",
+    "resist_s6_status_res_sleep": "map4_cloud_lumiel_mat",
+    "resist_s6_status_res_confusion": "map4_ash_ignis_mat",
+    "resist_s7_elem_res_light": "map5_core_naxel_mat",
+    "resist_s7_status_res_doom": "map5_core_naxel_mat"
+  }
+}

@@ -4,7 +4,7 @@ import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-grow
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { maxHp, maxMp, gearDef } from './character.js?v=individual-weapon-rules-1';
 import { addItem } from './loot.js?v=individual-weapon-rules-1';
-import { currentRank, allowedDungeons } from './dungeon.js?v=return-rank-1';
+import { currentRank, allowedDungeons } from './dungeon.js?v=recipe-unlocks-1';
 import { monsterPool } from './encounter.js?v=comprehensive-audit-1';
 import { unlockReportedHuntJobs } from './temple.js?v=skill-growth-2';
 
