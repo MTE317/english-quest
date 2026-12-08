@@ -23,6 +23,7 @@ export function installWeaponCrafting(data, config) {
     const hasFeature = def?.addedElement || Object.keys(def?.intrinsicEffects ?? {}).length > 0 || fixedEffects.length > 0;
     if (def?.slot !== 'weapon' || recipes.has(id)
         || !Number.isSafeInteger(gold) || gold < 0
+        || (options.weaponBase != null && !positive(options.weaponBase))
         || amounts.length !== new Set(amounts.map(part => part.id)).size
         || amounts.some(({ id, count }) => !data.materials.has(id) || !Number.isSafeInteger(count) || count < 1)
         || (options.genericMaterials ? amounts.length > 0 || hasFeature : amounts.length === 0 || !hasFeature)
@@ -34,10 +35,12 @@ export function installWeaponCrafting(data, config) {
   }
 
   for (const id of plain.ids) {
-    register(id, plain.gold, '', plain.baseMultiplier, { genericMaterials: true });
+    const star = data.individualEquipment.definitions.get(id)?.star;
+    const gold = plain.goldByStar?.[star] ?? plain.gold;
+    register(id, gold, '', plain.baseMultiplier, { genericMaterials: true });
   }
-  for (const [id, gold, materials, fixedEffects] of config.featuredRecipes) {
-    register(id, gold, materials, featuredBaseMultiplier, { fixedEffects });
+  for (const [id, gold, materials, fixedEffects, weaponBase] of config.featuredRecipes) {
+    register(id, gold, materials, featuredBaseMultiplier, { fixedEffects, weaponBase });
   }
   for (const [id] of config.weapons) {
     if (!recipes.has(id)) throw Error('追加武器の製作レシピがありません：' + id);

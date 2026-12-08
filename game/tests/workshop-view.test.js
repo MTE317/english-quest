@@ -273,4 +273,20 @@ test('公開データの工房でMAP1とMAP2〜5の解禁・制作・評価・�
     assert.equal(Object.keys(gear.affixes).length, 6);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
   }, modern);
+  fixture(({ game, view, button }) => {
+    game.gold = 3800;
+    game.storage.materials = { essence_ice_1: 1, essence_life_2: 1 };
+    const root = view({ craftCategory: 'weapon', craftStar: '5', recipe: 'sword_t10' });
+    const cards = nodes(root).filter(node => node.attrs['data-workshop-item']);
+    assert.equal(cards.length, 58);
+    assert.ok(cards.some(card => card.attrs['data-workshop-item'] === 'u_oathblade'));
+    assert.ok(!cards.some(card => card.attrs['data-workshop-item'] === 'w5_sword_ward_ice'));
+    assert.doesNotMatch(root.textContent, /解禁：/);
+    assert.match(root.textContent, /第2段階のエッセンス（種類不問） ×1（所持：1）/);
+    button(root, '制作する').click();
+    const gear = game.storage.gear.at(-1);
+    assert.equal(gear.id, 'sword_t10');
+    assert.equal(gear.craftBaseMultiplier, 1.21);
+    assert.deepEqual(game.storage.materials, { essence_ice_1: 1 });
+  }, modern);
 });
