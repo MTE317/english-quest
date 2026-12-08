@@ -1,17 +1,17 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=recipe-unlocks-1';
+import { loadGameData } from '../gamedata.js?v=rank-facilities-1';
 import { GameSession } from '../save.js?v=recipe-unlocks-1';
 import { normalizeGame } from '../game-state.js?v=recipe-unlocks-1';
-import { currentRank, seededRng } from '../dungeon.js?v=recipe-unlocks-1';
+import { currentRank, seededRng } from '../dungeon.js?v=rank-facilities-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, queueRankUpNotice, stayInn, revive, reviveCost,
   feeTier,
-} from '../town.js?v=return-rank-1';
+} from '../town.js?v=rank-facilities-1';
 import { maxHp, maxMp, gearDef } from '../character.js?v=individual-weapon-rules-1';
-import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=first-job-fee-1';
+import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=rank-facilities-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, itemShopWithWorkbench, managementView, templeExtras } from '../ui/facility-view.js?v=recipe-unlocks-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=rank-facilities-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -21,7 +21,7 @@ import { guildHabitatView } from '../ui/guild-habitat-view.js?v=step7-enemy-art-
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { showRankUpNotice } from '../ui/rank-up-notice.js';
+import { rankFacilityUnlockList, showRankUpNotice } from '../ui/rank-up-notice.js?v=rank-facilities-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=study-journal-1';
@@ -44,8 +44,9 @@ const habitatSelection = {};
 
 const pageParams = new URLSearchParams(window.location.search);
 const guildAliases = new Set(['inn', 'catalog', 'achievements']);
-const legacyGuildTab = guildAliases.has(pageParams.get('facility')) ? pageParams.get('facility') : null;
-const requestedFacility = legacyGuildTab ? 'guild' : pageParams.get('facility');
+const facilityParam = pageParams.get('facility');
+const legacyGuildTab = facilityParam === 'manage' ? 'fame' : guildAliases.has(facilityParam) ? facilityParam : null;
+const requestedFacility = legacyGuildTab ? 'guild' : facilityParam;
 const guildTabs = [['inn', '宿屋'], ['habitat', 'ダンジョンの生息情報'], ['fame', '名声ポイント'],
   ['catalog', '図鑑'], ['achievements', '実績・称号']];
 let guildTab = legacyGuildTab ?? (guildTabs.some(([id]) => id === pageParams.get('tab')) ? pageParams.get('tab') : 'inn');
@@ -63,10 +64,8 @@ const facilityGroups = [
       show: () => workshopView(data, session.game, act, rng, workshopSelection) },
     { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
   ] },
-  { title: '挑戦・運営', cards: [
+  { title: '挑戦', cards: [
     { href: 'challenge.html', name: '闘技場', icon: 'arena', detail: '勝ち抜き戦とメダル交換' },
-    { id: 'manage', name: '施設投資', icon: 'bank', detail: '工房・道具屋・調合所・神殿の強化',
-      show: () => managementView(data, session.game, act) },
   ] },
 ];
 const facility = facilityGroups.flatMap(({ cards }) => cards)
@@ -185,6 +184,7 @@ function guildFame() {
   const g = session.game;
   const st = nextRankStatus(data, g);
   const rec = g.guildRecords ?? {};
+  const nextUnlocks = st && rankFacilityUnlockList(data, g, g.rank, st.next.id);
   const ways = [
     ['地点を初めて踏破する', '1か所につき1回'],
     ['図鑑の項目を完成させる（ドロップまで判明）', '1種類につき1回'],
@@ -195,9 +195,10 @@ function guildFame() {
   return [
     el('h2', {}, '冒険者ランク'),
     el('div', { class: 'panel small' },
-      el('div', {}, `${g.rank}・${currentRank(data, g).title}（累積名声ポイント ${g.rankPoints}）　施設投資上限 Lv${currentRank(data, g).facilityCap}`),
+      el('div', {}, `${g.rank}・${currentRank(data, g).title}（累積名声ポイント ${g.rankPoints}）`),
       st ? el('div', { class: 'muted' }, `次は「${st.next.title}」：${st.needs.length ? st.needs.join('・') : '上がれる'}`) : el('div', {}, '最高のランク')),
-    el('p', { class: 'small muted' }, '名声ポイントが必要数に達すると自動で昇格します。施設の強化には別途投資が必要です。'),
+    nextUnlocks ? el('section', { class: 'panel small' },
+      el('h3', {}, `ランク${st.next.id}で解放`), nextUnlocks) : null,
     el('section', { class: 'panel small', 'aria-labelledby': 'guild-points-title' },
       el('h3', { id: 'guild-points-title' }, '名声ポイントの入り方'),
       el('p', { class: 'small muted' }, '遠征で次のことをすると、その場で名声ポイントが入ります。'),
@@ -379,13 +380,10 @@ function draw() {
   }
   if (!facility || session.inDungeon) return showHome(g);
 
-  const cal = calendarOf(data, g.day);
   document.title = `${facility.name} - English Quest`;
   const scene = { guild: 'tavern', inn: 'tavern', temple: 'temple', workshop: 'forge' }[facility.id] ?? 'town';
   render(view, sceneHeader(facility.name, scene, { detail: facility.detail, returnToTown: true, status: statusBar(g) }),
     flash?.text ? el('div', { class: `action-feedback ${flash.ok ? '' : 'error'}`, role: 'status' }, flash.text, el('button', { 'aria-label': '通知を閉じる', onclick: (e) => { flash = null; e.currentTarget.parentNode.remove(); } }, '×')) : null,
-    facility.id === 'manage' ? el('p', { class: 'panel small' },
-      `${cal.month}か月目・月末まで${cal.daysLeft}日`) : null,
     facility.show());
 }
 

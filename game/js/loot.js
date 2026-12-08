@@ -8,7 +8,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { makeGear, offhandWeapon } from './character.js?v=individual-weapon-rules-1';
-import { rollSet } from './enchantment-roll.js?v=craft-affix-slots-1';
+import { rollSet } from './enchantment-roll.js?v=rank-facilities-1';
 import { equipmentTier } from './equipment-scaling.js?v=craft-affix-slots-1';
 import { splitList } from './csv.js?v=skill-growth-2';
 import { GEAR_SLOT_PROFILES, gearDropCount, isStrongGearEnemy, gearDropPool, gearDropProfile, pickGearDefinition, pickWeighted, STRONG_RARITY_WEIGHTS } from './gear-drop-rules.js?v=compact-drops-2';

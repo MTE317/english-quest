@@ -20,9 +20,9 @@ import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOf
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=comprehensive-audit-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=individual-weapon-rules-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=individual-weapon-rules-1';
-import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=return-rank-1';
+import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=rank-facilities-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
-import { memberMods } from './growth.js?v=first-job-fee-1';
+import { memberMods } from './growth.js?v=rank-facilities-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=comprehensive-audit-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 

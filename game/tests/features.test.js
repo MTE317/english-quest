@@ -8,7 +8,7 @@ import { makeGear } from '../js/character.js';
 import { Scheduler } from '../js/srs.js';
 import { recordChant, nextChant } from '../js/chant.js';
 import { changeJob } from '../js/growth.js';
-import { craft, enhance, brew, dismantle, facilityUpgrade } from '../js/workshop.js';
+import { craft, enhance, brew, dismantle } from '../js/workshop.js';
 import { unlockJob } from '../js/temple.js';
 import { makeEncounter, monsterPool } from '../js/encounter.js';
 import { makePracticeQuestion, DIRECTION } from '../js/quiz.js';
@@ -65,13 +65,11 @@ test('英作文の○△×はSRSを更新し、転職JPは発生せず、全滅�
   assert.equal(loaded.gold, gold - 1600);
 });
 
-test('制作、分解、強化、調合と施設投資が在庫や資金に反映される', () => {
+test('制作、分解、強化、調合が在庫や資金に反映される', () => {
   const g = game();
   g.gold = 30000;
   g.rank = 'D';
   g.storage.materials = { goblin_rare: 1, essence_humanoid_demon_1: 1, essence_beast_dragon_1: 1 };
-  facilityUpgrade(data, g, 'workshop');
-  assert.equal(g.facilities.workshop, 2);
   craft(data, g, data.equipment.get('cr1_sword'));
   const gear = g.storage.gear.find((entry) => entry.id === 'cr1_sword' && entry.crafted);
   assert.equal(gear.crafted, true);

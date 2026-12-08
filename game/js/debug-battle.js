@@ -2,7 +2,7 @@
 import { GameSession } from './save.js?v=recipe-unlocks-1';
 import { createBattle, makeEnemy } from './battle.js?v=battle-commands-1';
 import { floorRow, makeEncounter } from './encounter.js?v=comprehensive-audit-1';
-import { seededRng } from './dungeon.js?v=recipe-unlocks-1';
+import { seededRng } from './dungeon.js?v=rank-facilities-1';
 import { maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
 import { createNewGame, defaultPartySpecs } from './game-state.js?v=recipe-unlocks-1';
 

@@ -1,4 +1,4 @@
-import { loadGameData } from '../gamedata.js?v=recipe-unlocks-1';
+import { loadGameData } from '../gamedata.js?v=rank-facilities-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';

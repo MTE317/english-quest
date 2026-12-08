@@ -5,9 +5,8 @@ import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
 import {startRun,startNextBattle,afterBattle,flushPendingLoot,chooseWorldBounty,returnToTown,travelWorldExit} from '../../js/dungeon.js';
 import {nextTurn,prepareQuizAction,setPending,resolvePending} from '../../js/battle.js';
 import {buyItem,revive,stayInn} from '../../js/town.js';
-import {jobChangeFee,changeJob,learnSkill,learnBlock,equipSkill,upgradeSkill,upgradeSkillBlock} from '../../js/growth.js';
+import { jobChangeFee,changeJob,learnSkill,learnBlock,equipSkill,upgradeSkill,upgradeSkillBlock, availableJobs } from '../../js/growth.js';
 import {availableAp} from '../../js/ap.js';
-import {facilityUpgrade} from '../../js/workshop.js';
 import {chooseAction,prepareNextBattle,rngFor} from '../../../sim/balance.mjs';
 const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([k,p])=>[k,p.endsWith('.json')?readJson(p):readCsv(p).rows]));
 const d=buildGameData({...raw,worldEnemyRedesign:readJson('world_enemy_redesign.json')});
@@ -47,17 +46,16 @@ function battle(s,rng){
 for(const spend of [false,true])for(const seed of [2,7,19,47]){
   const s=new GameSession({storage:new MemoryStorage()});
   s.startNew(createNewGame(d,defaultPartySpecs(d)));
-  const templeFee=Number(d.facilityRanks.find(r=>+r.rank===2).invest_cost);
   const jobFee=jobChangeFee(d,s.game.party[0],'berserker');
   const rand=rngFor(seed^0xaa6655);
   let reached, battles=0,wipes=0;
   for(let attempt=1;attempt<=24;attempt++){
     for(let i=0;i<s.game.party.length;i++)if(s.game.party[i].hp<=0)revive(d,s.game,i);
     if(spend)spendAP(s);
-    if(s.game.gold>=templeFee+jobFee&&s.game.rank!=='E'){
-      facilityUpgrade(d,s.game,'temple');
-      changeJob(d,s.game,0,seed%2?'berserker':'samurai');
-      reached={seed,spend,completed:attempt-1,battles,wipes,rank:s.game.rank,lv:s.game.party[0].lv,available:availableAp(d,s.game.party[0]),ap:s.game.party[0].ap,gold:s.game.gold,templeFee,jobFee};
+    const job=seed%2?'berserker':'samurai';
+    if(s.game.gold>=jobFee&&availableJobs(d,s.game).some(entry=>entry.id===job)){
+      changeJob(d,s.game,0,job);
+      reached={seed,spend,completed:attempt-1,battles,wipes,rank:s.game.rank,lv:s.game.party[0].lv,available:availableAp(d,s.game.party[0]),ap:s.game.party[0].ap,gold:s.game.gold,jobFee};
       break;
     }
     if(attempt>1)stayInn(d,s.game,false);

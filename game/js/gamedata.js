@@ -89,7 +89,6 @@ const FILES = {
   enchantOverrides: 'enchant_overrides.csv',
   enchantSources: 'enchant_sources.csv',
   facilityRanks: 'facility_ranks.csv',
-  facilityEffects: 'facility_effects.csv',
   kokuinSlots: 'kokuin_slots.csv', // 旧セーブの刻印枠費用を返還するためだけに読む。
 };
 
@@ -221,7 +220,6 @@ export function buildGameData(raw) {
     enchantOverrides: raw.enchantOverrides ?? [],
     enchantSources: raw.enchantSources ?? [],
     facilityRanks: raw.facilityRanks ?? [],
-    facilityEffects: raw.facilityEffects ?? [],
     kokuinSlots: raw.kokuinSlots ?? [],
     ...buildBattleData(raw),
   }), raw.worldRoutes, raw.worldRegion1, raw.worldMap1, laterMaps), raw.monsterStats, raw.monsterElites), raw.monsterSkills, Boolean(raw.worldMap1)), raw.essences);
