@@ -65,8 +65,8 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8767';
         const enemies = page.locator('.battle-enemies .battle-enemy');
         assert.equal(await page.locator('.page-heading').isVisible(), false);
         assert.equal(await page.locator('.battle-turn').count(), 0);
-        assert.deepEqual(await page.locator('.battle-screen').evaluate(el => [...el.children].slice(0, 5).map(child => child.className)),
-          ['battle-stage', 'battle-log', 'battle-controls', 'battle-party-toggle', 'battle-party']);
+        assert.deepEqual(await page.locator('.battle-screen').evaluate(el => [...el.children].slice(0, 4).map(child => child.className)),
+          ['battle-stage', 'battle-log', 'battle-controls', 'battle-party']);
         assert.ok(await page.locator('.battle-log').evaluate(el => parseFloat(getComputedStyle(el).fontSize) >= 14));
         assert.ok(await page.locator('.battle-stage').evaluate(el => getComputedStyle(el).backgroundImage.includes('url(')));
         assert.ok(await enemies.evaluateAll(cards => cards.every(card => getComputedStyle(card).backgroundColor === 'rgba(0, 0, 0, 0)')));
@@ -110,12 +110,14 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8767';
         assert.equal(await snapshot(), initial);
         await info.getByRole('button', { name: '閉じる', exact: true }).tap();
         await openClose(); // コマンド段階
-        await page.getByRole('button', { name: '通常攻撃', exact: true }).tap();
+        await page.getByRole('button', { name: '攻撃', exact: true }).tap();
         await openClose(); // 対象選択中
         assert.equal(await enemies.filter({ has: page.locator('.battle-enemy-icon') }).count(), count);
         assert.ok(await enemies.nth(1).evaluate(card => card.classList.contains('targetable')));
         await enemies.nth(1).tap();
         assert.equal(await page.locator('.battle-answers button').count(), 4);
+        assert.equal(await page.locator('.battle-party-toggle').count(), 0);
+        assert.equal(await page.locator('.battle-party').isVisible(), false);
         assert.equal(await page.evaluate(() => window.spritePilotSession.run.battle.pending.action.target), 1);
         await openClose(); // 問題・選択対象を保持
         const questionsBefore = await page.locator('.battle-answers').textContent();
