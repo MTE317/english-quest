@@ -10,6 +10,11 @@ export function equipmentTier(data, star) {
     affixScale: 1 + midpoint / 12, enhanceBase: 20 + 4 * midpoint };
 }
 
+/** A crafted rating is separate from the saved rarity used by legacy item rules. */
+export function gearRarity(gear, def) {
+  return gear.craftRating?.rarity ?? (def && (def.unique || gear.crafted) ? 'unique' : gear.rarity ?? 'common');
+}
+
 export function rarityBonus(data, rarity) {
   const row = data.rarityTable?.find((entry) => entry.id === rarity);
   return { base: row?.baseMul ?? 1, effect: row?.effectMul ?? 1 };

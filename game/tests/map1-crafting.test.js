@@ -1,6 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { affixV2CommonBasis, affixV2CraftRating, affixV2Sample } from '../js/affix-rulebook-v2.js';
+import { bulkSellTargets } from '../js/bulk-gear-selling.js';
+import { gearRarity } from '../js/equipment-scaling.js';
+import { storageEntries } from '../js/storage-list.js';
+import { sellPrice } from '../js/town.js';
 import { makeEnemy, stealableIds } from '../js/battle.js';
 import { gearDef, makeGear, weaponPower } from '../js/character.js';
 import { parseAmounts, parseCsv } from '../js/csv.js';
@@ -12,7 +17,7 @@ import { materialsForEnemy, rollBattleLoot } from '../js/loot.js';
 import { knownMap1MaterialSources } from '../js/map1-crafting.js';
 import { monsterLootSummary } from '../js/monster-rewards.js';
 import { GameSession } from '../js/save.js';
-import { bulkDismantleTargets, bulkDismantleYield, canCraft, craft, craftAccess, dismantle, dismantleMany } from '../js/workshop.js';
+import { bulkDismantleTargets, bulkDismantleYield, canCraft, craft, craftAccess, dismantle, dismantleMany, enchant, reroll } from '../js/workshop.js';
 import { MemoryStorage, readCsv, readJson, seededRng } from './helpers.js';
 
 const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) => [
@@ -166,8 +171,9 @@ test('工房Lv1で基本品と踏破解禁品を制作し、討伐済みの賞�
   game.gold = 0;
   craft(data, game, charm, seededRng(7));
   assert.equal(game.gold, 0);
-  assert.equal(game.storage.gear.at(-1).rarity, 'unique');
-  assert.ok(gearDef(data, game.storage.gear.at(-1)).intrinsicEffects['ELEM_RES:pierce'] > 0);
+  const finishedCharm = game.storage.gear.at(-1);
+  assert.notEqual(gearRarity(finishedCharm, gearDef(data, finishedCharm)), 'unique');
+  assert.ok(gearDef(data, finishedCharm).intrinsicEffects['ELEM_RES:pierce'] > 0);
 });
 
 test('295件すべてを進行解禁・複数素材の消費・生成まで通せる', () => {
@@ -185,6 +191,10 @@ test('295件すべてを進行解禁・複数素材の消費・生成まで通�
     const gear = game.storage.gear.at(-1);
     assert.equal(gear.id, recipe.id);
     assert.deepEqual(gear.craftPaidMaterials, stock);
+    const keys = Object.keys(gear.affixes);
+    assert.equal(keys.length, 6, recipe.id);
+    assert.equal(new Set(keys.map(id => data.affixV2.registry.get(id).family)).size, 6, recipe.id);
+    assert.equal(gearRarity(gear, gearDef(data, gear)), gear.craftRating.rarity, recipe.id);
     assert.deepEqual(game.storage.materials, {});
     assert.equal(game.gold, 0);
     stars.add(def.star);
@@ -219,7 +229,7 @@ test('単品と一括の分解で支払った材料を個体ごとに半分切�
     assert.equal(game.storage.materials.essence_dark_2, 1);
     assert.equal(game.storage.materials.map1_thorn_crown_shard, 1);
     assert.equal(game.storage.materials.map1_oathblade_shard, undefined);
-    const filter = { stars: [5], rarities: ['unique'] };
+    const filter = { stars: [5], rarities: [gearRarity(second), gearRarity(third), 'unique'] };
     const targets = bulkDismantleTargets(data, game, filter);
     assert.deepEqual(targets, [second, third, old]);
     const expected = { ...bulkDismantleYield(data, targets), uids: targets.map(gear => gear.uid) };
@@ -241,4 +251,78 @@ test('工房の素材入手先は訪問済み地点で遭遇済みの敵に絞�
   game.catalog = { monsters: ['eq3_road_wisp'] };
   assert.deepEqual(knownMap1MaterialSources(data, game, 'map1_nightfire_core'),
     [{ name: '古い街道', enemies: ['ヨルビ'] }]);
+});
+
+test('初期装備は0枠のコモン、製作品は数値の引きから7段階を判定する', () => {
+  const game = newGame();
+  for (const member of game.party) for (const gear of Object.values(member.equip).filter(Boolean)) {
+    assert.deepEqual(gear.affixes, {});
+    assert.equal(gearRarity(gear, gearDef(data, gear)), 'common');
+  }
+  const iron = data.equipment.get('sword_t2');
+  const effects = ['STR', 'DEX', 'CRT', 'DEF_PIERCE', 'NORMAL_DMG', 'FIRST_HIT'];
+  const tiers = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'origin'];
+  const rolls = [0, .45, .55, .61, .67, .73, .86];
+  for (const [i, roll] of rolls.entries()) {
+    const affixes = Object.fromEntries(effects.map(id => [
+      id, affixV2Sample(affixV2CommonBasis(data, iron, data.affixV2.registry.get(id), 'common'), () => roll, 1),
+    ]));
+    assert.equal(affixV2CraftRating(data, iron, affixes, 1).rarity, tiers[i]);
+  }
+});
+
+test('井守の戦鎚の固定特効は新規製作個体に付き、全再付与後も6枠と別に働く', () => {
+  const id = 'u_well_maul';
+  const game = newGame();
+  game.catalog = { defeats: { map1_well_keeper: 1 } };
+  game.storage.materials = { goblin_boss_mat: 1, essence_humanoid_demon_1: 2, enchant_powder: 40 };
+  const definition = data.equipment.get(id);
+  const legacy = makeGear(game, id, { rarity: 'unique', effectSchema: 2 });
+  assert.equal(gearDef(data, legacy).intrinsicEffects['TYPE_BONUS:amorphous'], undefined);
+  craft(data, game, definition, () => 0);
+  const gear = game.storage.gear.at(-1);
+  assert.equal(gearRarity(gear), 'common');
+  assert.equal(gearDef(data, gear).intrinsicEffects['TYPE_BONUS:amorphous'], 12);
+  enchant(data, game, gear, null, () => .999999);
+  assert.equal(gearRarity(gear), 'origin');
+  assert.equal(gear.affixes['TYPE_BONUS:amorphous'], undefined);
+  assert.equal(gearDef(data, gear).intrinsicEffects['TYPE_BONUS:amorphous'], 12);
+  assert.equal(game.storage.materials.enchant_powder, 30);
+});
+
+test('工房Lvを上げて数値だけ再抽選すると、再抽選した1枠の引きだけで評価が変わる', () => {
+  const game = newGame();
+  game.storage.materials = { enchant_powder: 20 };
+  craft(data, game, data.equipment.get('sword_t2'), () => .48);
+  const gear = game.storage.gear.at(-1);
+  const before = structuredClone(gear);
+  assert.equal(gearRarity(gear), 'uncommon');
+  const [target] = Object.keys(gear.affixes).filter(key => {
+    const effect = data.affixV2.registry.get(key);
+    return effect.numeric && effect.workshopScale && effect.max > effect.min;
+  });
+  assert.ok(target);
+  game.facilities.workshop = 11;
+  reroll(data, game, gear, target, () => .999999);
+  assert.equal(gearRarity(gear), 'rare');
+  assert.equal(gear.affixContext.workshopMultiplier, 1);
+  assert.equal(Object.keys(gear.affixValueContext).length, 1);
+  assert.equal(gear.affixValueContext[target].workshopMultiplier, data.affixV2.workshop.at(-1));
+  assert.ok(gear.affixes[target] > before.affixes[target]);
+  for (const id of Object.keys(before.affixes)) if (id !== target) assert.equal(gear.affixes[id], before.affixes[id]);
+  assert.equal(game.storage.materials.enchant_powder, 15);
+});
+
+test('評価ランクは所持品と一括処分の絞り込みに反映し、基礎値と精算単価を変えない', () => {
+  const game = newGame();
+  const iron = data.equipment.get('sword_t2');
+  craft(data, game, iron, () => .999999);
+  const gear = game.storage.gear.at(-1);
+  assert.equal(storageEntries(data, game, 'gear').find(entry => entry.gear === gear).rarity, 'origin');
+  assert.deepEqual(bulkSellTargets(data, game, { stars: [1], rarities: ['origin'] }), [gear]);
+  assert.deepEqual(bulkDismantleTargets(data, game, { stars: [1], rarities: ['origin'] }), [gear]);
+  const lowerRating = { ...gear, craftRating: { score: 6, rarity: 'common' } };
+  assert.equal(weaponPower(data, game.party[0], gear), weaponPower(data, game.party[0], lowerRating));
+  assert.equal(sellPrice(data, gear), sellPrice(data, lowerRating));
+  assert.deepEqual(bulkDismantleYield(data, [gear]), bulkDismantleYield(data, [lowerRating]));
 });

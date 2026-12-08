@@ -1,5 +1,6 @@
 {
   "version": 1,
+  "affixQuality": {"slots":6,"thresholds":[8.63,9.10,9.49,9.84,10.16,10.60]},
   "drops": [
     ["snow_hare",["01"],"essence_ice_1",70,null,null,null],
     ["pollen_bug",["01"],"essence_wind_1",70,null,null,null],
@@ -114,7 +115,7 @@
     ["bracelet_t2","basic","make_basic",300,"","start",null],
     ["cr_fairybell","crafted","retune",500,"essence_spirit_1:2|essence_life_1:1","start",null],
     ["cr_brute","crafted","retune",500,"essence_beast_dragon_1:2","start",null],
-    ["u_well_maul","crafted","move_drop",650,"goblin_boss_mat:1|essence_humanoid_demon_1:2","map1_well_keeper",null],
+    ["u_well_maul","crafted","move_drop",650,"goblin_boss_mat:1|essence_humanoid_demon_1:2","map1_well_keeper",null,{"TYPE_BONUS:amorphous":12}],
     ["cr1_katana","crafted","retune",500,"essence_humanoid_demon_1:2","start",null],
     ["cr1_instrument","crafted","retune",500,"essence_spirit_1:1","start",null],
     ["cr1_gun","crafted","retune",500,"essence_humanoid_demon_1:1","start",null],

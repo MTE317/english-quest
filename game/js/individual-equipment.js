@@ -206,13 +206,17 @@ export function armorAcquisitionDefinition(data, id) {
   return armorDefinitionActive(data) ? data.armorEquipment.definitions.get(id) : undefined;
 }
 
+export function withCraftFixedEffects(def, effects) {
+  return def && effects ? { ...def, intrinsicEffects: { ...def.intrinsicEffects, ...effects } } : def;
+}
+
 export function definitionForInstance(data, gear) {
   if (gear.armorRulesGeneration === ARMOR_DEFINITION_V1) {
     const named = data.armorEquipment?.definitions.get(gear.id);
     if (!named) throw Error(`参照できない防具世代です：${gear.id}`);
-    return named;
+    return withCraftFixedEffects(named, gear.craftFixedEffects);
   }
-  const def = individualDefinition(data, gear.id, gear.effectSchema === AFFIX_V2 ? AFFIX_V2 : 0);
+  const def = withCraftFixedEffects(individualDefinition(data, gear.id, gear.effectSchema === AFFIX_V2 ? AFFIX_V2 : 0), gear.craftFixedEffects);
   if (def?.slot === 'weapon' && Number.isFinite(gear.craftWeaponBase) && gear.craftWeaponBase > 0) {
     return { ...def, weaponBase: gear.craftWeaponBase };
   }

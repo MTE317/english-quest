@@ -209,7 +209,7 @@ function rerollBasisV2(data,def,gear,id) {
     const basis=affixV2UniqueBasis(data,def,id);
     if(basis)return basis;
   }
-  if(origin==='common'&&row.common)return affixV2CommonBasis(data,def,row,gear.rarity);
+  if(origin==='common'&&row.common)return affixV2CommonBasis(data,def,row,gear.craftRating ? 'common' : gear.rarity);
   throw new Error('この効果の元の抽選表が見つかりません。');
 }
 

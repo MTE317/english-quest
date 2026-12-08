@@ -16,6 +16,13 @@ export function installMap1Crafting(data, config, map1Nodes) {
   if (config.version !== VERSION || !data.worldEnemyRedesign || !map1Nodes?.length) {
     throw new Error('MAP1の製作設定に対応していません。');
   }
+  const affixQuality = config.affixQuality;
+  if (affixQuality && (affixQuality.slots !== 6 || !Array.isArray(affixQuality.thresholds) || affixQuality.thresholds.length !== 6
+      || !affixQuality.thresholds.every((score, i, thresholds) =>
+        Number.isFinite(score) && score > affixQuality.slots && score <= 2 * affixQuality.slots
+        && (!i || score > thresholds[i - 1])))) {
+    throw new Error('MAP1の製作品のレアリティ境界が不正です。');
+  }
   const locations = new Map(map1Nodes.map(node => [node.key, data.worldRoutes.nodes.find(n => n.id === node.id)]));
   const sites = new Map();
   const star1 = [];
@@ -73,7 +80,7 @@ export function installMap1Crafting(data, config, map1Nodes) {
       && parts.every(({ id, count }) => validId(id) && positive(count));
   }
   const recipes = new Map();
-  for (const [id, series, change, gold, materials, gate, weaponBase] of config.recipes) {
+  for (const [id, series, change, gold, materials, gate, weaponBase, fixedEffects] of config.recipes) {
     const def = data.equipment.get(id);
     const common = change === 'make_basic' || change === 'convert_generic';
     if (!def || recipes.has(id) || !SERIES.has(series) || !CHANGES.has(change)
@@ -85,8 +92,13 @@ export function installMap1Crafting(data, config, map1Nodes) {
         || (weaponBase != null && (def.slot !== 'weapon' || series !== 'advanced' || !positive(weaponBase)))) {
       throw new Error('MAP1の製作レシピが不正：' + id);
     }
+    if (fixedEffects && Object.entries(fixedEffects).some(([effect, value]) =>
+      !data.affixV2.registry.get(effect)?.supported || !Number.isFinite(value))) {
+      throw new Error('MAP1の製作品の固定効果が不正：' + id);
+    }
     recipes.set(id, { id, series, gold, materials, gate, common, weaponBase,
-      hiddenUntilUnlocked: change === 'move_drop' || series === 'advanced', map1Crafting: true });
+      hiddenUntilUnlocked: change === 'move_drop' || series === 'advanced', map1Crafting: true,
+      affixQuality, fixedEffects: affixQuality ? fixedEffects : undefined });
   }
 
   const regionalMaterials = new Map();
@@ -97,7 +109,7 @@ export function installMap1Crafting(data, config, map1Nodes) {
     }
     regionalMaterials.set(id, materials);
   }
-  data.map1Crafting = { version: config.version, sites, star1, drops, sources, recipes, regionalMaterials };
+  data.map1Crafting = { version: config.version, sites, star1, drops, sources, recipes, regionalMaterials, affixQuality };
   return data;
 }
 

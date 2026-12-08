@@ -1,10 +1,11 @@
 import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=item-pixel-1';
+import { gearRarity } from '../equipment-scaling.js?v=crafted-redesign-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
 import { LOOT_FORMULAS } from '../loot.js?v=individual-weapon-rules-1';
 import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=return-rank-1';
-import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=bulk-sell-1';
+import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=map1-craft-quality-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=facility-investment-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { goldText, shopView } from './shop-view.js?v=item-shop-workbench-1';
@@ -115,7 +116,7 @@ function sellingCatalog(data, game, act, state) {
     function entry(def, gear, id, price, star) {
       const kind = data.weaponTypes.get(def.kind)?.name ?? data.armorWeights.get(def.armorWeight)?.name
         ?? data.shieldTypes?.get(def.kind)?.name ?? SLOT_LABEL[def.slot] ?? '装飾品';
-      const rarityId = def.unique || gear.crafted ? 'unique' : gear.rarity ?? 'common';
+      const rarityId = gearRarity(gear, def);
       const rarity = rarityId === 'unique' ? 'ユニーク' : data.rarityTable.find((r) => r.id === rarityId)?.name ?? rarityId;
       return {
         id, price, rarity: rarityId, rarityName: rarity, name: gearName(def, gear), owned: owned.get(def.id) ?? 0,
@@ -170,7 +171,7 @@ function bulkSellingPanel(data, game, state, act) {
   if (!stock.length) return null;
   const stars = [...new Set(stock.map(gear => Number(data.equipment.get(gear.id)?.star)).filter(Number.isFinite))].sort((a,b) => a-b);
   const order = [...data.rarityTable.map(r => r.id), 'unique'];
-  const rarities = order.filter(id => stock.some(gear => (gear.rarity ?? 'common') === id));
+  const rarities = order.filter(id => stock.some(gear => gearRarity(gear) === id));
   const filter = {
     stars: (state.bulkSellStars ?? []).filter(star => stars.includes(star)),
     rarities: (state.bulkSellRarities ?? []).filter(id => rarities.includes(id)),
