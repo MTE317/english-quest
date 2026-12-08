@@ -1,4 +1,3 @@
-import { shieldConditionText, SHIELD_NAMES } from './skill-equipment.js?v=shield-skills-1';
 import { revisedSkillCopy } from './skill-ui-copy.js';
 import { skillUIMessage } from './skill-ui-text.js?v=tactical-jobs-1';
 
@@ -160,11 +159,5 @@ export function describeSkillEffect(data, skill) {
 /** ゲーム画面用の簡素説明。 */
 export function describeSkillForUI(data, skill, level = skill.level ?? 1) {
   const current = Math.max(1, Math.floor(Number(level) || 1));
-  const text = revisedSkillCopy(skill, current) ?? skillUIMessage(skill, current) ?? describeSkillEffect(data, skill);
-  const condition = shieldConditionText(skill);
-  const shieldTypes = new Set(Object.values(skill.effect?.shield_bonus ?? {})
-    .flatMap(values => Object.keys(values)));
-  const shields = [...shieldTypes].map(type => SHIELD_NAMES[type]).join('・');
-  const bonus = shields ? `${shields}装備で軽減効果が上がる。` : '';
-  return [text, condition ? `装備条件：${condition}` : '', bonus].filter(Boolean).join(' ／ ');
+  return revisedSkillCopy(skill, current) ?? skillUIMessage(skill, current) ?? describeSkillEffect(data, skill);
 }

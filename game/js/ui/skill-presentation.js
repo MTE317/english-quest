@@ -1,4 +1,4 @@
-import { shieldConditionText } from '../skill-equipment.js?v=shield-skills-1';
+import { shieldConditionText, SHIELD_NAMES } from '../skill-equipment.js?v=shield-skills-1';
 // 習得・装備・戦闘の画面で共通に使う、技能の分類と表示。
 export const SKILL_CATEGORIES = ['攻撃', '回復・治療', '防御・支援', '妨害・調査', 'パッシブ', '奥義'];
 
@@ -28,9 +28,20 @@ export function skillCostLabel(skill) {
 }
 
 export function skillWeaponText(data, skill) {
-  const weapons = skill.effect?.weapons?.length ? skill.effect.weapons : skill.effect?.require_weapon ? [skill.effect.require_weapon] : [];
-  const main = weapons.length ? weapons.map(id => ['none', 'unarmed'].includes(id) ? '素手' : data.weaponTypes.get(id)?.name ?? id).join('・') : '';
-  return [main, shieldConditionText(skill)].filter(Boolean).join(' ＋ ') || '条件なし';
+  const effect = skill.effect ?? {};
+  const { condition_damage: damageRules = [] } = effect.rules ?? {};
+  // 装備欄で発動を制限せず、武器種が一致した攻撃だけを強化するパッシブもある。
+  const hasOnlyWeaponDamage = skill.kind === 'passive' && !effect.mod
+    && Object.keys(effect.rules ?? {}).length === 1
+    && damageRules.length > 0 && damageRules.every(rule => rule.when === 'weapon_type');
+  const matchingWeapons = hasOnlyWeaponDamage ? [...new Set(damageRules.flatMap(rule => rule.weapons))] : [];
+  const weapons = effect.weapons?.length ? effect.weapons : effect.require_weapon ? [effect.require_weapon] : matchingWeapons;
+  const main = weapons.map(id => ['none', 'unarmed'].includes(id) ? '素手' : data.weaponTypes.get(id)?.name ?? id).join('・');
+  const required = [main, shieldConditionText(skill)].filter(Boolean).join(' ＋ ') || '条件なし';
+
+  const bonusTypes = new Set(Object.values(effect.shield_bonus ?? {}).flatMap(values => Object.keys(values)));
+  const bonusShields = [...bonusTypes].map(type => SHIELD_NAMES[type]).join('・');
+  return bonusShields ? `${required}（${bonusShields}装備で軽減効果が上がる）` : required;
 }
 
 export function prerequisiteText(data, member, skill) {

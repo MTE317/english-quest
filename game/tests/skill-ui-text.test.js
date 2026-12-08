@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { SKILL_UI_TEXT, skillUIMessage } from '../js/skill-ui-text.js';
 import { describeSkillForUI, describeSkillEffect } from '../js/skill-effects.js';
+import { skillWeaponText } from '../js/ui/skill-presentation.js';
 import { describeCommonSkillForUI } from '../js/skill-ui-copy.js';
 import { effectiveSkill, skillMaxLevel } from '../js/growth.js';
 import { realGameData } from './helpers.js';
@@ -110,9 +111,33 @@ test('全職と共通パッシブは、現行・旧世代の全Lvで倍率や効
     for (let level = 1; level <= skillMaxLevel(skill); level++) {
       const current = effectiveSkill(data, { learned: [skill.id] }, skill, { generation, level });
       const text = describeSkillForUI(data, current, level);
-      verify(text.split(' ／ ')[0], skill.id + ' Lv' + level + ' gen' + generation, skill.isFinal ? 55 : 80);
-      assert.doesNotMatch(text, detailPattern, skill.id);
+      const maxLength = skill.kind === 'passive' ? 50 : skill.isFinal ? 55 : 80;
+      verify(text, skill.id + ' Lv' + level + ' gen' + generation, maxLength);
+      assert.doesNotMatch(text, /装備(?:条件|中|時|すると|が必要)/u, skill.id);
     }
   }
   for (const node of data.commonTree) verify(describeCommonSkillForUI(node), node.id);
+});
+
+test('装備条件欄に武器・盾を表示し、説明には戦闘中の発動条件と効果を表示する', async () => {
+  const { loadAuditData } = await import('../verification/advanced-skill-audit/audit-data.mjs');
+  const data = loadAuditData();
+  const rows = [
+    ['thief_P07', '小盾', '自分の回避率が上がる。'],
+    ['berserker_P05', '斧・大剣', '武器攻撃が強くなる。'],
+    ['gunner_P05', '銃', '束縛中の敵への武器攻撃が強くなる。'],
+    ['dragoon_P02', '槍', '自分の力と器用さが上がる。'],
+  ];
+  for (const [id, gear, description] of rows) {
+    const current = effectiveSkill(data, { learned: [id] }, data.skills.get(id), { generation: 1 });
+    assert.equal(skillWeaponText(data, current), gear, id);
+    assert.equal(describeSkillForUI(data, current), description, id);
+  }
+  const song = data.skills.get('bard_P05');
+  const upgraded = effectiveSkill(data, { learned: [song.id] }, song, { level: 3, generation: 1 });
+  assert.equal(skillWeaponText(data, upgraded), '楽器');
+  assert.equal(describeSkillForUI(data, upgraded), '支援の歌と光・水属性攻撃が強くなる。');
+  const guard = data.skills.get('knight_A01');
+  assert.equal(skillWeaponText(data, guard), '条件なし（盾・大盾装備で軽減効果が上がる）');
+  assert.doesNotMatch(describeSkillForUI(data, guard), /盾|装備条件/);
 });
