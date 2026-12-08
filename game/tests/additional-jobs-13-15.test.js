@@ -9,6 +9,7 @@ import {createBattle,makeEnemy,setPending,resolvePending,actionOptions,skillMp} 
 import {masterDamageBonus,masterCutBonus,beginMasterAction} from '../js/job-combat.js';
 import {allyEffectEntries} from '../js/ui/battle-view.js';
 import {describeSkillForUI,describeSkillEffect} from '../js/skill-effects.js';
+import { skillUIMessage } from '../js/skill-ui-text.js';
 
 const data=realGameData(),jobs=['gunner','pirate','spellblade'];
 const spec=JSON.parse(readFileSync(new URL('../../docs/specs/additional-jobs-10-18-skills-v1.json',import.meta.url),'utf8'));
@@ -56,7 +57,8 @@ assert.equal(data.jobs.filter(j=>j.skillsReady).length,50);
       for(let lv=1;lv<=source.maxLevel;lv++){
         const used=effectiveSkill(data,{learned:[skill.id],skillLevels:{[skill.id]:lv}},skill);
         assert.equal(describeSkillEffect(data,used),source.effects[lv-1]);
-        assert.equal(describeSkillForUI(data,used).split(' ／ ')[0],source.simpleDescriptions[lv-1]);
+        const description = used.isFinal ? skillUIMessage(used) : describeSkillForUI(data,used).split(' ／ ')[0];
+        assert.equal(description,source.simpleDescriptions[lv-1]);
         stages++;
       }
     }

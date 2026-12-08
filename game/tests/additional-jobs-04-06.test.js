@@ -10,6 +10,7 @@ import {masterDamageBonus,masterCutBonus,prayerStage,startMasterOpportunity,fini
 import {allyEffectEntries,JOB_EFFECT_SECTIONS} from '../js/ui/battle-view.js';
 import {JOB_EFFECT_ICON} from '../js/ui/effect-icons.js';
 import {describeSkillForUI,describeSkillEffect} from '../js/skill-effects.js';
+import { skillUIMessage } from '../js/skill-ui-text.js';
 import {GameSession} from '../js/save.js';
 
 const data=realGameData(),ids=['samurai','gladiator','warrior_monk','ascetic','executioner','ninja'];
@@ -64,7 +65,8 @@ assert.equal(data.jobs.filter(j=>j.skillsReady).length,50);
       for(const [i,effect] of effects.entries()){
         const member={learned:[s.id],skillLevels:{[s.id]:i+1}};
         const used=effectiveSkill(data,member,s);
-        assert.equal(describeSkillForUI(data,used),source.simpleDescriptions[i]);
+        const description = used.isFinal ? skillUIMessage(used) : describeSkillForUI(data,used);
+        assert.equal(description,source.simpleDescriptions[i]);
         assert.equal(describeSkillEffect(data,used),source.effects[i]);
         assert.doesNotMatch(effect.short_description,/\d+(?:\.\d+)?倍|STR|MAG|DEF|RES/);
         stages++;
