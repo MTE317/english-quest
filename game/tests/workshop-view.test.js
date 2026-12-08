@@ -138,6 +138,41 @@ test('過去に保存されたnullや空の抽選結果・残高を自動復旧�
   const loaded=reload(game);assert.deepEqual(loaded.storage.gear,game.storage.gear);assert.equal(loaded.gold,game.gold);assert.deepEqual(loaded.storage.materials,game.storage.materials);
 }));
 
+test('工房では武器16種と防具9種を★・製作可否と組み合わせて絞り込める', () => fixture(({ view }) => {
+  const root = view({ craftMode: 'standard' });
+  const options = label => nodes(root).find(n => n.tag === 'label' && n.children[0]?.text === label)
+    ?.children.find(n => n.tag === 'select');
+  const change = (label, value) => options(label).events.change({ target: { value } });
+  const definitions = () => nodes(root).filter(n => n.attrs['data-workshop-item'])
+    .map(n => data.equipment.get(n.attrs['data-workshop-item']));
+
+  assert.equal(options('武器カテゴリ').children.length, 17);
+  change('武器カテゴリ', 'sword');
+  change('★', '2');
+  assert.ok(definitions().length > 0);
+  assert.ok(definitions().every(def => def.kind === 'sword' && def.star === 2));
+
+  change('装備種別', 'armor');
+  assert.equal(options('防具カテゴリ').children.length, 10);
+  assert.equal(options('武器カテゴリ'), undefined);
+  change('防具カテゴリ', 'body:light');
+  assert.ok(definitions().length > 0);
+  assert.ok(definitions().every(def => def.slot === 'body' && def.armorWeight === 'light' && def.star === 2));
+  change('防具カテゴリ', 'all');
+  assert.ok(definitions().some(def => def.slot === 'head'));
+  change('防具カテゴリ', 'body:light');
+  nodes(root).find(n => n.tag === 'input' && n.value === 'craftable').events.change();
+  assert.equal(definitions().length, 0);
+  assert.match(root.textContent, /この条件で作れる装備はありません/);
+
+  change('装備種別', 'shield');
+  assert.equal(options('防具カテゴリ'), undefined);
+  change('装備種別', 'weapon');
+  nodes(root).find(n => n.tag === 'input' && n.value === 'all').events.change();
+  assert.ok(definitions().length > 0);
+  assert.ok(definitions().every(def => def.kind === 'sword' && def.star === 2));
+}));
+
 test('公開データからMAP1の工房詳細・素材不足・制作・分解のボタンを通す', async t => {
   t.mock.method(globalThis, 'fetch', async url => {
     const file = new URL(url).pathname.split('/').at(-1);
@@ -154,7 +189,7 @@ test('公開データからMAP1の工房詳細・素材不足・制作・分解�
     game.cleared = { map1_grassland: 1, map1_well: 1, map1_woods: 1 };
     game.worldJourney.visited = ['02'];
     game.catalog = { monsters: ['map1_well_keeper'] };
-    const selection = { craftCategory: 'weapon', craftStar: '2', recipe: 'sword_t4' };
+    const selection = { craftCategory: 'weapon', craftSubcategories: { weapon: 'sword' }, craftStar: '2', recipe: 'sword_t4' };
     let root = view(selection);
     assert.match(root.textContent, /人魔のエッセンス ×2（所持：0／不足：2）/);
     assert.match(root.textContent, /街道の井戸 ／ 井守のグラム/);
