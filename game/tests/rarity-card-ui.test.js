@@ -26,12 +26,13 @@ test('戦利品の枠色用属性を維持し、装備名にはレアリティ�
     assert.doesNotMatch(tile.textContent,/オリジン/);
   } finally { Object.assign(globalThis,old); }
 });
-test('全8種類の共通枠色を区別し、オリジンは赤系',()=>{
+test('現行7等級の枠色を区別し、旧装備はコモンと同じ灰色を使う',()=>{
   const css=readFileSync(new URL('../css/style.css',import.meta.url),'utf8');
-  const ids=['common','uncommon','rare','epic','legendary','artifact','origin','unique'];
-  const colors=ids.map(id=>css.match(new RegExp('data-rarity="'+id+'"\\] \\{ --gear-rarity-color: (#[0-9a-f]{6})'))?.[1]);
+  const ids=['common','uncommon','rare','epic','legendary','artifact','origin'];
+  const colors=ids.map(id=>css.match(new RegExp('data-rarity="'+id+'"\\][^{]*\\{ --gear-rarity-color: (#[0-9a-f]{6})'))?.[1]);
   assert.ok(colors.every(Boolean));
-  assert.equal(new Set(colors).size,8);
+  assert.equal(new Set(colors).size,7);
+  assert.match(css, /\[data-rarity="common"\], \[data-rarity="unique"\] \{/);
   const rgb=colors[6].slice(1).match(/../g).map(x=>parseInt(x,16));
   assert.ok(rgb[0]>rgb[1]+80 && rgb[0]>rgb[2]+80);
 });

@@ -1,16 +1,16 @@
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, weaponCategoryFeature, withCraftFixedEffects } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=affix-registry-1';
-import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=storage-pages-1';
+import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=legacy-rarity-display-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=renown-only-1';
 import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v=essence-exchange-1';
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=return-rank-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { gearRarity } from '../equipment-scaling.js?v=crafted-redesign-1';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=legacy-rarity-display-1';
 import { knownMap1MaterialSources } from '../map1-crafting.js?v=map1-crafting-1';
 import { makeGear, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
-import { equipmentDetails, itemShopView } from './town-shops.js?v=facility-investment-1';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=legacy-rarity-display-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, craftAccess, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=regional-craft-quality-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
@@ -212,8 +212,8 @@ export function workshopView(data, g, act, rng, selection) {
         catalogPagination(page, '工房の装備ページ', (n, focus) => { selection.gearPage = n; redraw(focus); }),
         iconCatalog(page.entries.map(({ item, location }) => {
           const def = definitionForInstance(data, item);
-          const rarity = gearRarity(item, def);
-          const rarityName = rarity === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === rarity)?.name ?? rarity;
+          const rarity = gearRarity(item);
+          const rarityName = gearRarityLabel(data, rarity);
           return { id: String(item.uid), name: `${def?.name ?? item.id}${item.enh > 0 ? ' +' + item.enh : ''}`,
             rarity, rarityName, caption: `★${def?.star ?? '?'} ／ ${location}`, icon: () => equipmentIcon(def, data) ?? uiIcon('gear') };
         }), gear ? String(gear.uid) : '', id => { selection.gear = page.entries.find(({ item }) => String(item.uid) === id)?.item.uid; },
@@ -321,7 +321,6 @@ export function workshopView(data, g, act, rng, selection) {
     const starOf = (item) => Number(data.equipment.get(item.id)?.star ?? 1);
     const stars = [...new Set(stock.map(starOf))].sort((a, b) => a - b);
     const rarityOrder = [...data.rarityTable.map(r => r.id), 'unique'];
-    const rarityName = (id) => id === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === id)?.name ?? id;
     const rarities = [...new Set(stock.map(item => gearRarity(item)))]
       .sort((a, b) => rarityOrder.indexOf(a) - rarityOrder.indexOf(b));
     const filter = {
@@ -348,7 +347,7 @@ export function workshopView(data, g, act, rng, selection) {
       el('fieldset', { class: 'bulk-group' }, el('legend', {}, '★'),
         stars.map(star => chip(`★${star}`, filter.stars.includes(star), () => toggle('bulkStars', star)))),
       el('fieldset', { class: 'bulk-group' }, el('legend', {}, 'レアリティ'),
-        rarities.map(id => chip(rarityName(id), filter.rarities.includes(id), () => toggle('bulkRarities', id)))),
+        rarities.map(id => chip(gearRarityLabel(data, id), filter.rarities.includes(id), () => toggle('bulkRarities', id)))),
       chip('強化済み（+1以上）も含める', filter.includeEnhanced, (e) => { selection.bulkEnhanced = e.target.checked; bulkPanel = undefined; redraw(); }),
       el('p', {}, targets.length ? `対象 ${targets.length}個 → ${bulkDismantleText(result, data)}` : '★とレアリティを選ぶと対象が表示されます。'),
       skippedEnhanced > 0 ? el('p', { class: 'muted' }, `強化済みの${skippedEnhanced}個は除いています。`) : null,
@@ -378,8 +377,8 @@ export function workshopView(data, g, act, rng, selection) {
     const powder = enchantPowderCost(data, 'value');
     const affordable = g.gold >= price && (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) >= powder;
     const upgrade = enhanceQuote(data, g, item);
-    const rarity = gearRarity(item, definition);
-    const rarityLabel = rarity === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === rarity)?.name ?? rarity;
+    const rarity = gearRarity(item);
+    const rarityLabel = gearRarityLabel(data, rarity);
     return [
       icon ? el('p', { class: 'gear-with-icon' },
         icon, el('span', {}, `${definition.name}${item.enh > 0 ? ` +${item.enh}` : ''}`)) : null,

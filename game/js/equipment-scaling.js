@@ -11,8 +11,13 @@ export function equipmentTier(data, star) {
 }
 
 /** A crafted rating is separate from the saved rarity used by legacy item rules. */
-export function gearRarity(gear, def) {
-  return gear.craftRating?.rarity ?? (def && (def.unique || gear.crafted) ? 'unique' : gear.rarity ?? 'common');
+export function gearRarity(gear) {
+  return gear.craftRating?.rarity ?? gear.rarity ?? 'common';
+}
+
+export function gearRarityLabel(data, rarity) {
+  // 旧方式の装備は、現行の等級を割り当てずに表示する。
+  return rarity === 'unique' ? '未評価' : data.rarityTable?.find(row => row.id === rarity)?.name ?? rarity;
 }
 
 export function rarityBonus(data, rarity) {

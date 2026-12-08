@@ -1,13 +1,14 @@
 import { itemIcon, materialIcon } from './item-icons.js?v=item-pixel-1';
+import { gearRarityLabel } from '../equipment-scaling.js?v=legacy-rarity-display-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
-import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=storage-pages-1';
+import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=legacy-rarity-display-1';
 
 // 一覧は最大48個。フィルタ・並べ替え・ページ移動では保存処理を呼ばない。
 export function storageView(data, game, state) {
-  const rarityNames = new Map([...data.rarityTable.map(r => [r.id,r.name]), ['unique','ユニーク']]);
+  const rarityNames = new Map([...data.rarityTable.map(r => [r.id,r.name]), ['unique',gearRarityLabel(data, 'unique')]]);
   const modes = [{ id:'materials',label:'素材' },{ id:'gear',label:'装備' },{ id:'items',label:'道具' }];
   const root = el('section', { class:'storage-view', 'aria-label':'所持品' });
   state.sorts ??= {}; state.selected ??= {}; state.pages ??= {}; state.filters ??= {};

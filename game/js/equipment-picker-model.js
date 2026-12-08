@@ -4,15 +4,15 @@ import { equippedShieldType } from './skill-equipment.js?v=shield-skills-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { effectiveSkill, skillWeaponBlock } from './growth.js?v=first-job-fee-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=individual-weapon-rules-1';
-import { equipmentTier, equipmentBaseMultiplier, gearRarity } from './equipment-scaling.js?v=crafted-redesign-1';
+import { equipmentTier, equipmentBaseMultiplier, gearRarity, gearRarityLabel } from './equipment-scaling.js?v=legacy-rarity-display-1';
 import { describeEffect, effectLabel } from './equipment-effects.js?v=total-test-1';
 
 export const EQUIPMENT_PAGE_SIZE = 24;
-const rarityOrder = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'origin', 'unique'];
+const rarityOrder = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'origin'];
 const collator = new Intl.Collator('ja', { numeric: true });
 const round = n => Math.round(n * 100) / 100;
 export const rarityOf = gearRarity;
-export const rarityLabel = (data, rarity) => rarity === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === rarity)?.name ?? rarity;
+export const rarityLabel = gearRarityLabel;
 export function equipmentType(data, def) {
   return data.weaponTypes.get(def.kind)?.name ?? data.shieldTypes?.get(def.kind)?.name
     ?? data.armorWeights.get(def.armorWeight)?.name ?? ({ring:'指輪',necklace:'首飾り',bracelet:'腕輪',charm:'お守り'})[def.kind] ?? def.kind ?? 'その他';
@@ -24,7 +24,7 @@ export function equipmentEntries(data, game, member, slot) {
     const subtype = def.kind || def.armorWeight || def.slot;
     return [{ gear, def, index, subtype, typeName: equipmentType(data, def), check: canEquip(data, member, slot, gear),
       hands: def.slot === 'weapon' ? String(weaponHands(data, def, member.equipmentRulesGeneration)) : '',
-      rarity: rarityOf(gear, def) }];
+      rarity: rarityOf(gear) }];
   });
 }
 export function equipmentPage(entries, state = {}) {
@@ -90,7 +90,7 @@ export function equipmentEffectRows(data, member, gear) {
 export function equipmentMetadata(data, member, gear) {
   if (!gear) return '未装備';
   const def = gearDef(data,gear), grade = aptitudeGrade(data,member.job,def);
-  return [rarityLabel(data,rarityOf(gear,def)),`★${def.star}`,`強化 +${gear.enh || 0}`,equipmentType(data,def),
+  return [rarityLabel(data,rarityOf(gear)),`★${def.star}`,`強化 +${gear.enh || 0}`,equipmentType(data,def),
     def.slot === 'weapon' ? (weaponHands(data,def,member.equipmentRulesGeneration)===2?'両手':'片手') : '', grade?`適性 ${grade}`:''].filter(Boolean).join(' ／ ');
 }
 const attackRows = [['normal','攻撃力'],['subNormal','サブ攻撃力'],['weaponBase','武技力'],['spell','魔力'],['heal','回復力']];

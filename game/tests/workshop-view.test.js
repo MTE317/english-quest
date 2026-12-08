@@ -133,6 +133,21 @@ test('強化は従来どおり一生成器、分解は確認後に一度だけ�
   globalThis.confirm=()=>true;const powder=dismantlePowder(gear), fragment=stoneFragmentId(STONE_STAGES.indexOf(dismantleFragment(data,gear))+1);button(root,/^分解する/).click();assert.equal(game.storage.gear.length,0);assert.equal(game.storage.materials.enchant_powder,40+powder);assert.equal(game.storage.materials[fragment],1);assert.equal(game.storage.materials[stoneFragmentId(1)],1);assert.equal(game.storage.materials.enhancement_stone_1,2);assert.equal(calls(),1);
 }));
 
+test('装備強化・分解では制作評価を使い、旧装備は未評価として個別に絞れる', () => fixture(({ game, view }) => {
+  const legacy = makeGear(game, 'greatsword_t1', { rarity: 'unique' });
+  const rated = makeGear(game, 'greatsword_t1', { rarity: 'unique', affixes: { STR: 1 } });
+  rated.craftRating = { rarity: 'rare', score: 1 };
+  game.storage.gear = [legacy, rated];
+  const before = structuredClone(game);
+  const root = view({ tab: 'gear', gear: legacy.uid, bulkStars: [1], bulkRarities: ['unique'] });
+  const card = item => nodes(root).find(node => node.attrs['data-workshop-item'] === String(item.uid));
+  assert.equal(card(legacy).attrs.title, '未評価');
+  assert.equal(card(rated).attrs.title, 'レア');
+  assert.match(root.textContent, /対象 1個/);
+  assert.doesNotMatch(root.textContent, /ユニーク/);
+  assert.deepEqual(game, before);
+}));
+
 test('過去に保存されたnullや空の抽選結果・残高を自動復旧しない', () => fixture(({game,gear}) => {
   gear.affixes.STR=null;const broken=makeGear(game,'greatsword_t1',{rarity:'unique',affixes:{},affixOrigins:{}});broken.crafted=true;game.storage.gear.push(broken);
   const loaded=reload(game);assert.deepEqual(loaded.storage.gear,game.storage.gear);assert.equal(loaded.gold,game.gold);assert.deepEqual(loaded.storage.materials,game.storage.materials);

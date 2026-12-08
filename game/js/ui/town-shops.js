@@ -1,5 +1,5 @@
 import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=item-pixel-1';
-import { gearRarity } from '../equipment-scaling.js?v=crafted-redesign-1';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=legacy-rarity-display-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
@@ -116,8 +116,8 @@ function sellingCatalog(data, game, act, state) {
     function entry(def, gear, id, price, star) {
       const kind = data.weaponTypes.get(def.kind)?.name ?? data.armorWeights.get(def.armorWeight)?.name
         ?? data.shieldTypes?.get(def.kind)?.name ?? SLOT_LABEL[def.slot] ?? '装飾品';
-      const rarityId = gearRarity(gear, def);
-      const rarity = rarityId === 'unique' ? 'ユニーク' : data.rarityTable.find((r) => r.id === rarityId)?.name ?? rarityId;
+      const rarityId = gearRarity(gear);
+      const rarity = gearRarityLabel(data, rarityId);
       return {
         id, price, rarity: rarityId, rarityName: rarity, name: gearName(def, gear), owned: owned.get(def.id) ?? 0,
         icon: () => equipmentIcon(def, data) ?? uiIcon('gear'),
@@ -212,7 +212,7 @@ function bulkSellingPanel(data, game, state, act) {
     el('fieldset', { class: 'bulk-group' }, el('legend', {}, '★'),
       stars.map(star => chip('★' + star, filter.stars.includes(star), e => select('stars', 'bulkSellStars', star, e.target.checked)))),
     el('fieldset', { class: 'bulk-group' }, el('legend', {}, 'レアリティ'),
-      rarities.map(id => chip(id === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === id)?.name ?? id,
+      rarities.map(id => chip(gearRarityLabel(data, id),
         filter.rarities.includes(id), e => select('rarities', 'bulkSellRarities', id, e.target.checked)))),
     chip('強化済み（+1以上）も含める', filter.includeEnhanced, e => {
       state.bulkSellEnhanced = filter.includeEnhanced = e.target.checked;

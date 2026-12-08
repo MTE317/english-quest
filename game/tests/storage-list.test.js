@@ -35,8 +35,19 @@ test('全件を最大48件に分割し、重複・欠落なし。範囲外ペー
   assert.equal(storagePage(entries,-1).page,0);
   assert.equal(storagePage([],100).entries.length,0);
 });
-test('ユニークの判定、素材・道具の表示を維持',()=>{
-  const game=makeGame(3);assert.equal(storageEntries(data,game,'gear')[2].rarity,'unique');
+test('制作評価・保存済みの等級を優先し、旧方式の装備は未評価と表示する',()=>{
+  const game=makeGame(3);
+  game.storage.gear[0].rarity = 'unique';
+  game.storage.gear[1].rarity = 'unique';
+  game.storage.gear[1].craftRating = { rarity: 'rare' };
+  const before = structuredClone(game);
+  const entries = storageEntries(data,game,'gear');
+  assert.match(entries[0].description, /^未評価/);
+  assert.match(entries[1].description, /^レア/);
+  assert.match(entries[2].description, /^コモン/);
+  assert.equal(filterStorage(entries, { rarity: 'common' }).length, 1);
+  assert.equal(sortStorage(entries, 'rarity_desc').at(-1).id, entries[0].id);
+  assert.deepEqual(game, before);
   assert.equal(storageEntries(data,game,'materials')[0].owned,5);
   assert.equal(storageEntries(data,game,'items')[0].name,'道具');
 });

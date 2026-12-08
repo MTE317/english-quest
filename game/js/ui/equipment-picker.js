@@ -4,7 +4,7 @@ import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-w
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,
-  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=compact-skill-copy-1';
+  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=legacy-rarity-display-1';
 
 const title = (data,gear) => gear ? gearDef(data,gear).name+(gear.enh ? ` +${gear.enh}`:'') : '未装備';
 const icon = (data,gear) => gear ? equipmentIcon(gearDef(data,gear), data) ?? uiIcon('gear') : uiIcon('gear');
@@ -161,7 +161,7 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
   render(controls,
     selectFilter('type',slot==='weapon'?'武器種類':'装備種類',[['','すべて'],...types]),
     ['weapon','offhand'].includes(slot)?selectFilter('hands','持ち方',[['','すべて'],['1','片手'],['2','両手']]):null,
-    selectFilter('rarity','レアリティ',[['','すべて'],...data.rarityTable.map(r=>[r.id,r.name]),['unique','ユニーク']]),
+    selectFilter('rarity','レアリティ',[['','すべて'],...data.rarityTable.map(r=>[r.id,r.name]),['unique',rarityLabel(data, 'unique')]]),
     selectFilter('sort','並び替え',[['type','種類順'],['rarity','レアリティ順'],['star','★順'],['recent','入手順（新しい順）']]),
     el('label',{class:'equipment-unavailable-toggle'},el('input',{type:'checkbox',checked:!!state.showUnavailable,
       onchange:event=>{state.showUnavailable=event.target.checked;state.page=0;drawPage();}}),'装備不可も表示'));
