@@ -70,11 +70,13 @@ test('実際の所持品ビューは48カードだけを生成し、ページ移
   try{
     const previewGame=makeGame(2);
     previewGame.storage.gear[1].craftRating = { rarity: 'rare', score: 8.982 };
+    previewGame.storage.gear[1].affixes = { STR: 1.2, CRT: 1.26 };
     const preview=storageView(data,previewGame,{mode:'gear',selected:{gear:'2'}});
     const detail=nodes(preview).find(n=>n.attrs['aria-label']==='所持品の詳細');
     assert.doesNotMatch(detail.textContent,/引きの平均|共通：|固定：/);
     assert.ok(nodes(detail).some(n=>n.tag==='strong' && n.textContent==='DEF +3'));
-    assert.match(detail.textContent,/STR \+1/);
+    assert.match(detail.textContent,/STR \+2/);
+    assert.match(detail.textContent,/会心率 \+1\.3%/);
 
     const game=makeGame(1000),before=structuredClone(game),state={mode:'gear'};
     const root=storageView(data,game,state);

@@ -1,11 +1,11 @@
-import { aptitudeGrade, aptitudeMul, canEquip, computeStats, enhanceMul, equipFromStorage, equipmentAttackPreview,
-  gearDef, gearEffects, individualArmorBaseStats, slotAcceptsGear, spellPower, STAT_LABEL, weaponPower } from './character.js?v=individual-weapon-rules-1';
+import { aptitudeGrade, canEquip, computeStats, equipFromStorage, equipmentAttackPreview, equipmentArmorStats,
+  gearAffixValue, gearDef, legacyEnchantTotals, slotAcceptsGear, spellPower, STAT_LABEL, weaponPower } from './character.js?v=gear-integer-stats-1';
 import { equippedShieldType } from './skill-equipment.js?v=shield-skills-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { effectiveSkill, skillWeaponBlock } from './growth.js?v=rank-facilities-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=individual-weapon-rules-1';
-import { equipmentTier, equipmentBaseMultiplier, gearRarity, gearRarityLabel } from './equipment-scaling.js?v=craft-affix-slots-1';
-import { effectDisplay } from './equipment-effects.js?v=enchantment-effect-rows-1';
+import { equipmentEffectValue, gearRarity, gearRarityLabel } from './equipment-scaling.js?v=gear-integer-stats-1';
+import { effectDisplay, equipmentPercentDisplay } from './equipment-effects.js?v=gear-integer-stats-1';
 import { affixDisplayRating } from './affix-display-rating.js?v=workshop-base-stats-1';
 
 export const EQUIPMENT_PAGE_SIZE = 24;
@@ -48,43 +48,34 @@ export function equipmentPage(entries, state = {}) {
 // 装備の素の性能：レアリティ・強化は含め、仲間の適性は含めない。
 export function equipmentBaseRows(data, member, gear) {
   if (!gear) return [];
-  const def = gearDef(data, gear), rows = [];
-  const scale = equipmentBaseMultiplier(data, def, gear)*enhanceMul(data, gear);
-  const tier = equipmentTier(data, def.star);
+  const def = gearDef(data, gear);
   const generation = memberCombatGeneration(data, member);
-  const armor = individualArmorBaseStats(data, gear);
-  if (armor) return Object.entries(armor).map(([id, value]) => ({ id, label: ({def:'防御力', res:'魔法防御力'})[id] ?? STAT_LABEL[id] ?? id, value: round(value) }));
+  const options = { includeAptitude: false };
   if (def.slot === 'weapon') {
-    const aptitude = aptitudeMul(data, member.job, def);
-    rows.push({ id:'weapon', label:'武器威力', value:weaponPower(data,member,gear)/aptitude });
-    const spell = spellPower(data,member,gear)/aptitude;
-    if (spell) rows.push({id:'spell',label:'術装備補助',value:spell});
-  } else if (['head','body','arm'].includes(def.slot)) {
-    const value = tier.armorBase*data.armorWeights.get(def.armorWeight).defResMul*scale*1.6/3;
-    rows.push({id:'def',label:'防御力',value},{id:'res',label:'魔法防御力',value});
-  } else if (def.slot === 'shield') {
-    const shield = data.shieldTypes.get(def.kind);
-    const staged = generation === DEX_COMBAT ? data.combatRulebook.weaponBalance.shields[
-      {small_shield:'small',shield:'standard',great_shield:'large'}[def.kind]] : null;
-    rows.push({id:'def',label:'防御力',value:tier.armorBase*1.6/3*(staged?.defFactor ?? shield.defFactor)*scale});
-  } else if (def.slot === 'cloak') rows.push({id:'res',label:'魔法防御力',value:tier.armorBase*.3*scale});
-  return rows.map(row => ({...row,value:round(row.value)}));
+    const rows = [{ id: 'weapon', label: '武器威力', value: weaponPower(data, member, gear, generation, options) }];
+    const spell = spellPower(data, member, gear, generation, options);
+    if (spell) rows.push({ id: 'spell', label: '術装備補助', value: spell });
+    return rows;
+  }
+  return Object.entries(equipmentArmorStats(data, member, gear, generation, options))
+    .map(([id, value]) => ({ id, label: ({ def: '防御力', res: '魔法防御力' })[id] ?? STAT_LABEL[id] ?? id, value }));
 }
 export function equipmentEffectRows(data, member, gear) {
   if (!gear) return [];
   const def = gearDef(data, gear), rows = [];
-  const add = (group, key, value, rarity) => rows.push({id:group+':'+key,group,key,value,rarity,...effectDisplay(data,key,value)});
+  const add = (group, key, value, rarity) => {
+    const applied = equipmentEffectValue(key, value);
+    const intrinsic = group === '固定相性';
+    rows.push({ id: group + ':' + key, group, key, value: applied, rarity, ...effectDisplay(data, key, applied, { intrinsic }) });
+  };
   if (def.addedElement) add('専用効果','ELEMENT:'+def.addedElement,1);
   for (const [key,value] of Object.entries(def.intrinsicEffects ?? {})) add(key.startsWith('ELEM_RES:')?'固定相性':'専用効果',key,value);
   // 実際に適用される強化・両手補正を含める。固定効果と個体効果を二重計上しない。
   for (const [key,raw] of Object.entries(gear.affixes ?? {})) {
-    const single = {...gear,affixes:{[key]:raw},enchants:[]};
-    const value = Object.values(gearEffects(single,{...def,intrinsicEffects:{}},data,member))[0];
+    const value = gearAffixValue(data, gear, def, member, key, raw);
     add(gear.affixOrigins?.[key] === 'unique' ? '固有付与' : '共通付与',key,value,affixDisplayRating(data,def,gear,key));
   }
-  const enchants = new Map();
-  for (const effect of gear.enchants ?? []) enchants.set(effect.stat,(enchants.get(effect.stat)||0)+effect.value);
-  for (const [key,value] of enchants) add('エンチャント',key,value);
+  for (const [key,value] of Object.entries(legacyEnchantTotals(gear))) add('エンチャント',key,value);
   return rows;
 }
 export function equipmentMetadata(data, member, gear) {
@@ -108,8 +99,9 @@ export function equipmentProjection(data, member, slot, gear) {
     ...playerStatKeys(memberCombatGeneration(data,member)).map(key=>[key,key==='hp'?'最大HP':key==='mp'?'最大MP':STAT_LABEL[key]]),
     ['crit','会心率'],['evasion','回避率'],['statusResist','状態異常耐性']];
   const rows = keys.map(([id,label])=>{
-    const percent = ['crit','evasion','statusResist'].includes(id), scale=percent?100:1;
-    return {id,label,from:round(before[id]*scale),to:round(after[id]*scale),unit:percent?'%':''};
+    const percent = ['crit','evasion','statusResist'].includes(id);
+    const display = value => percent ? equipmentPercentDisplay(value * 100) : round(value);
+    return {id,label,from:display(before[id]),to:display(after[id]),unit:percent?'%':''};
   }).filter(row=>row.from!==row.to);
   const beforeShield = equippedShieldType(data, beforeMember);
   const afterShield = equippedShieldType(data, afterMember);

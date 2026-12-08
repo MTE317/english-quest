@@ -2,7 +2,7 @@ import { facilityLevel } from './facilities.js';
 import { AFFIX_V2, usesAffixV2, rollAffixV2, affixWorkshopMultiplier, affixV2CommonBasis, affixV2UniqueBasis, affixV2Sample } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { roundEquipmentGold } from './gold.js?v=skill-growth-2';
-import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=craft-affix-slots-1';
+import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=gear-integer-stats-1';
 
 const round = value => Math.round(value * 10) / 10;
 const between = (rng, min, max) => Math.min(max, Math.floor(rng() * (max - min + 1)) + min);

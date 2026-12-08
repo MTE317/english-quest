@@ -113,7 +113,7 @@ test('resolving and rerolling new numeric affixes apply workshop/star/rarity onc
     affixOrigins:{STR:'common',BOUNTY_CHANCE:'common','ELEMENT:water':'common'},effectSchema:2,affixGeneration:2,affixContext:{source:'drop',workshopMultiplier:1}});
   member.equip.weapon=gear;
   const before=structuredClone(gear);
-  epsilon(affixSum(member,'STR',data),16.5);
+  assert.equal(affixSum(member,'STR',data),17);
   assert.equal(gearEffects(gear,def,data,member).BOUNTY_CHANCE,5);
   assert.equal(gearEffects(gear,def,data,member)['ELEMENT:water'],1);
   assert.equal(gearEffects(gear,def,data,member)['ELEM_RES:fire'],-20);

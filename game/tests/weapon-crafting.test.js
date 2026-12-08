@@ -293,7 +293,8 @@ test('基礎倍率は武器威力・魔法補助・鎌術に一度だけ掛か�
     member.equip.weapon = featured;
     const normal = power(member, featured);
     member.equip.weapon = plain;
-    assert.ok(normal > 0 && Math.abs(power(member, plain) / normal - 1.1) < 1e-9, id);
+    const crafted = power(member, plain);
+    assert.ok(normal > 0 && crafted > (normal - 1) * 1.1 && crafted <= Math.ceil(normal * 1.1), id);
   }
   member.lv = 10;
   member.equip.weapon = makeGear(game, 'sword_t4', { effectSchema: 2 });

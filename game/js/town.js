@@ -3,7 +3,7 @@ import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-grow
 // 町の基本：暦・ギルドのクエストと冒険者ランク・各施設。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { maxHp, maxMp, gearDef } from './character.js?v=individual-weapon-rules-1';
+import { maxHp, maxMp, gearDef } from './character.js?v=gear-integer-stats-1';
 import { addItem } from './loot.js?v=individual-weapon-rules-1';
 import { currentRank, allowedDungeons } from './dungeon.js?v=rank-facilities-1';
 import { monsterPool } from './encounter.js?v=comprehensive-audit-1';

@@ -2,7 +2,7 @@ import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=indiv
 import { skillRestRecovery } from './skill-rulebook.js?v=skill-retuning-1';
 // Remaining legendary jobs: battle-only memory, miracles and command resources.
 import {passiveRules,grantMasterEffect,masterShieldRoom} from './job-combat.js?v=playtest-bag-equip-1';
-import {maxHp,maxMp} from './character.js?v=individual-weapon-rules-1';
+import {maxHp,maxMp} from './character.js?v=gear-integer-stats-1';
 
 const rank=(data,m,id)=>passiveRules(data,m).find(x=>x.skill.id===id)?.legendary_final?.level??0;
 const at=(v,l)=>v[Math.min(v.length-1,Math.max(0,l-1))];

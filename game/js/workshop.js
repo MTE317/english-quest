@@ -6,13 +6,13 @@ export { craftAccess };
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { makeGear, maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
+import { gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=gear-integer-stats-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=rank-facilities-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=rank-facilities-1';
 import { facilityLevel, workshopEnhanceCap } from './facilities.js';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
-import { describeEffect } from './equipment-effects.js?v=enchantment-effect-rows-1';
-import { equipmentTier, gearRarity } from './equipment-scaling.js?v=craft-affix-slots-1';
+import { describeEffect } from './equipment-effects.js?v=gear-integer-stats-1';
+import { equipmentTier, gearRarity } from './equipment-scaling.js?v=gear-integer-stats-1';
 import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
 
 function pay(game, gold, materials = {}) {
@@ -326,7 +326,8 @@ export function reroll(data, game, gear, stat, rng) {
   if (gear.effectSchema === AFFIX_V2) (gear.affixValueContext ??= {})[stat] = valueContext;
   if (rating) gear.craftRating = rating;
   clampEquippedVitals(data, game, gear);
-  return `${describeEffect(data, stat, value)} に変わった。`;
+  const owner = game.party?.find(member => Object.values(member.equip ?? {}).includes(gear));
+  return `${describeEffect(data, stat, gearAffixValue(data, gear, def, owner ?? game, stat, value))} に変わった。`;
 }
 
 // ドロップ品のランダム効果は維持し、工房の候補と数値だけを個別化する。

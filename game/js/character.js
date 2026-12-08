@@ -6,7 +6,7 @@ import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-
 // 式は data/balance.json から読む。balance.json に式として書かれていないもの（説明の文だけのもの）は、
 // シミュレーター（sim/core.py）と同じ式を下の SIM_FORMULAS に置いて使う。docs/requests.md で balance.json への追加を依頼済み。
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
-import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v=craft-affix-slots-1';
+import { equipmentTier, equipmentBaseMultiplier, ceilEquipmentValue, equipmentEffectValue } from './equipment-scaling.js?v=gear-integer-stats-1';
 import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=rank-facilities-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
@@ -123,18 +123,30 @@ function grade(data, member, stat, generation) {
   return g;
 }
 
+export function gearAffixValue(data, gear, def, member, key, raw) {
+  const value = gear.effectSchema === AFFIX_V2 && data?.affixV2
+    ? derivedAffixV2Value(data, gear, def, member, key, raw)
+    : raw * (gear.enh >= 10 ? 1.1 : gear.enh >= 5 ? 1.05 : 1);
+  return equipmentEffectValue(key, value);
+}
+
+export function legacyEnchantTotals(gear) {
+  const totals = {};
+  for (const { stat, value } of gear.enchants ?? []) totals[stat] = (totals[stat] ?? 0) + value;
+  return totals;
+}
+
 export function gearEffects(gear, def = null, data = null, member = null) {
   const out = {};
-  const scale = gear.enh >= 10 ? 1.1 : gear.enh >= 5 ? 1.05 : 1;
   const modern = gear.effectSchema === AFFIX_V2 && data?.affixV2;
   for (const [key, value] of Object.entries(gear.affixes ?? {})) {
-    const result=modern ? derivedAffixV2Value(data,gear,def,member,key,value):value*scale;
     // Keep the old runtime key as a read alias; the stored key stays canonical.
     const runtimeKey=modern && key==='ALL_STATUS_RES' ? 'STATUS_RES' : key;
-    out[runtimeKey]=(out[runtimeKey] ?? 0)+result;
+    out[runtimeKey] = (out[runtimeKey] ?? 0) + gearAffixValue(data, gear, def, member, key, value);
   }
-  for (const slot of gear.enchants ?? []) out[slot.stat] = (out[slot.stat] ?? 0) + slot.value;
-  for (const [key, value] of Object.entries(def?.intrinsicEffects ?? {})) out[key] = (out[key] ?? 0) + value;
+  for (const source of [legacyEnchantTotals(gear), def?.intrinsicEffects ?? {}]) {
+    for (const [key, value] of Object.entries(source)) out[key] = (out[key] ?? 0) + equipmentEffectValue(key, value);
+  }
   return out;
 }
 
@@ -201,7 +213,7 @@ export function individualArmorBaseStats(data, gear, member = null) {
   const scale = equipmentBaseMultiplier(data, def, gear) * (1 + 0.10 * (gear.enh ?? 0))
     * (member ? aptitudeMul(data, member.job, def) ?? 0 : 1);
   return Object.fromEntries(Object.entries(def.armorBaseStatsV1)
-    .map(([key, value]) => [key.toLowerCase(), value * scale]));
+    .map(([key, value]) => [key.toLowerCase(), ceilEquipmentValue(value * scale)]));
 }
 
 function memberArmorStats(data, member) {
@@ -214,12 +226,33 @@ function memberArmorStats(data, member) {
 }
 
 /** 防具（頭・体・腕）1つぶんの防御の値 */
-export function armorPieceValue(data, member, gear) {
+export function armorPieceValue(data, member, gear, { includeAptitude = true } = {}) {
   const def = gearDef(data, gear);
   const w = data.armorWeights.get(def.armorWeight);
   const total = equipmentTier(data, def.star).armorBase * w.defResMul
     * equipmentBaseMultiplier(data, def, gear) * enhanceMul(data, gear) * 1.6;
-  return (total / ARMOR_SLOTS.length) * (aptitudeMul(data, member.job, def) ?? 0);
+  return ceilEquipmentValue(total / ARMOR_SLOTS.length * (includeAptitude ? aptitudeMul(data, member.job, def) ?? 0 : 1));
+}
+
+export function equipmentArmorStats(data, member, gear, generation = memberCombatGeneration(data, member), { includeAptitude = true } = {}) {
+  const individual = individualArmorBaseStats(data, gear, includeAptitude ? member : null);
+  if (individual) return individual;
+  const def = gearDef(data, gear);
+  if (ARMOR_SLOTS.includes(def.slot)) {
+    const value = armorPieceValue(data, member, gear, { includeAptitude });
+    return { def: value, res: value };
+  }
+  const scale = equipmentBaseMultiplier(data, def, gear) * enhanceMul(data, gear);
+  const base = equipmentTier(data, def.star).armorBase;
+  if (def.slot === 'cloak') return { res: ceilEquipmentValue(base * 0.3 * scale) };
+  if (def.slot === 'shield') {
+    const shield = data.shieldTypes.get(def.kind);
+    const staged = generation === DEX_COMBAT ? data.combatRulebook.weaponBalance.shields[
+      { small_shield: 'small', shield: 'standard', great_shield: 'large' }[def.kind]] : null;
+    const aptitude = includeAptitude ? aptitudeMul(data, member.job, def) ?? 0 : 1;
+    return { def: ceilEquipmentValue(base * 1.6 / 3 * (staged?.defFactor ?? shield.defFactor) * scale * aptitude) };
+  }
+  return {};
 }
 
 /** 武器の攻撃力 */
@@ -227,15 +260,16 @@ function twoHandBase(data, member, def, generation) {
   return generation === DEX_COMBAT && weaponHands(data, def, member.equipmentRulesGeneration) === 2
     ? data.combatRulebook.weaponBalance.twoHandBase : 1;
 }
-export function weaponPower(data, member, gear, generation = memberCombatGeneration(data, member)) {
+export function weaponPower(data, member, gear, generation = memberCombatGeneration(data, member), { includeAptitude = true } = {}) {
   if (!gear) return 0;
   const def = gearDef(data, gear);
   if (def.slot !== 'weapon') return 0;
   const wt = data.weaponTypes.get(def.kind);
   const rules = stagedWeaponBalance(data, def.kind, generation);
   const weaponBase = def.weaponBase ?? equipmentTier(data, def.star).weaponBase;
-  return weaponBase * equipmentBaseMultiplier(data, def, gear)
-    * enhanceMul(data, gear) * (rules?.power ?? wt.powerMul) * twoHandBase(data, member, def, generation) * (aptitudeMul(data, member.job, def) ?? 0);
+  const aptitude = includeAptitude ? aptitudeMul(data, member.job, def) ?? 0 : 1;
+  return ceilEquipmentValue(weaponBase * equipmentBaseMultiplier(data, def, gear)
+    * enhanceMul(data, gear) * (rules?.power ?? wt.powerMul) * twoHandBase(data, member, def, generation) * aptitude);
 }
 
 export function dexWeaponReference(data, member, gear, stats, { magicMultiplier = 1, hybridMagRate = 0, mods } = {}) {
@@ -251,23 +285,24 @@ export function dexWeaponReference(data, member, gear, stats, { magicMultiplier 
 }
 
 /** 魔法用装備の補助値。物理武器威力や銃の倍率を魔法・回復へ転用しない。 */
-export function spellPower(data, member, gear = member.equip?.weapon, generation = memberCombatGeneration(data, member)) {
+export function spellPower(data, member, gear = member.equip?.weapon, generation = memberCombatGeneration(data, member), { includeAptitude = true } = {}) {
   if (!gear) return 0;
   const def = gearDef(data, gear);
   const rules = data.basicJobRules?.spell_equipment ?? {};
   if (!(rules.types ?? ['staff', 'tome', 'instrument', 'fan']).includes(def.kind)) return 0;
   const base = (rules.base ?? 3) + (rules.per_level ?? 1.8) * equipmentTier(data, def.star).spellLevelBase;
   const staged = stagedWeaponBalance(data, def.kind, generation);
-  return Math.max(0, base * (staged?.spell ?? 1) * twoHandBase(data, member, def, generation) * equipmentBaseMultiplier(data, def, gear) * enhanceMul(data, gear)
-    * (aptitudeMul(data, member.job, def) ?? 0));
+  const aptitude = includeAptitude ? aptitudeMul(data, member.job, def) ?? 0 : 1;
+  return Math.max(0, ceilEquipmentValue(base * (staged?.spell ?? 1) * twoHandBase(data, member, def, generation)
+    * equipmentBaseMultiplier(data, def, gear) * enhanceMul(data, gear) * aptitude));
 }
 /** 鎌術だけに使う術装備補助。通常の鎌の物理威力は加算しない。 */
 export function scytheSpellPower(data, member) {
   const gear=member.equip?.weapon;
   if (!gear || gearDef(data,gear).kind!=='scythe') return 0;
   const def=gearDef(data,gear),rules=data.basicJobRules?.spell_equipment??{};
-  return Math.max(0,((rules.base??3)+(rules.per_level??1.8)*equipmentTier(data,def.star).spellLevelBase)
-    *equipmentBaseMultiplier(data,def,gear)*enhanceMul(data,gear)*(aptitudeMul(data,member.job,def)??0));
+  return Math.max(0, ceilEquipmentValue(((rules.base??3)+(rules.per_level??1.8)*equipmentTier(data,def.star).spellLevelBase)
+    *equipmentBaseMultiplier(data,def,gear)*enhanceMul(data,gear)*(aptitudeMul(data,member.job,def)??0)));
 }
 
 /** 装備・ジョブ・レベルを合わせた能力値と、派生の値 */
@@ -299,14 +334,14 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
     ? data.shieldTypes?.get(subDef.kind) : null;
   const shieldBalance = shield && balance ? balance.shields[{ small_shield: 'small', shield: 'standard', great_shield: 'large' }[subDef.kind]] : null;
   if (shield) {
-    // H = 同★重装1部位、適性A・強化なし・基礎倍率1。
-    out.def += equipmentTier(data, subDef.star).armorBase * 1.6 / 3 * (shieldBalance?.defFactor ?? shield.defFactor)
-      * equipmentBaseMultiplier(data, subDef, sub) * enhanceMul(data, sub) * aptitudeMul(data, member.job, subDef);
+    if (sub.armorRulesGeneration !== ARMOR_DEFINITION_V1) out.def += equipmentArmorStats(data, member, sub, generation).def;
     if (!balance) out.spd += shield.spd;
   }
   out.def += armor;
   out.res += armor;
-  if (member.equip.cloak && member.equip.cloak.armorRulesGeneration !== ARMOR_DEFINITION_V1) out.res += (equipmentTier(data, gearDef(data, member.equip.cloak).star).armorBase * 0.3) * equipmentBaseMultiplier(data, gearDef(data, member.equip.cloak), member.equip.cloak) * enhanceMul(data, member.equip.cloak);
+  if (member.equip.cloak && member.equip.cloak.armorRulesGeneration !== ARMOR_DEFINITION_V1) {
+    out.res += equipmentArmorStats(data, member, member.equip.cloak, generation).res;
+  }
   const mainDef = member.equip.weapon ? gearDef(data, member.equip.weapon) : null;
   const wt = mainDef ? data.weaponTypes.get(mainDef.kind) : null;
   const stagedWeapon = stagedWeaponBalance(data, wt?.id, generation, individualWeaponRules(data,member));
@@ -321,8 +356,8 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   const mods = memberMods(data, member);
   for (const s of stats) if (s !== 'hp' && s !== 'mp') out[s] = Math.round(out[s] * (1 + (mods[s] ?? 0)));
   out.mp = maxMp(data, member, generation);
-  out.attack = Math.round(weaponPower(data, member, member.equip.weapon, generation));
-  out.offhandAttack = Math.round(weaponPower(data, member, offhandWeapon(data, member), generation));
+  out.attack = weaponPower(data, member, member.equip.weapon, generation);
+  out.offhandAttack = weaponPower(data, member, offhandWeapon(data, member), generation);
   const env = { LUK: out.luk, SPD: out.spd, Lv: member.lv, crit_bonus: balance || individualWeaponRules(data,member) ? 0 : wt?.critBonus ?? 0, armor_evasion: armorEva / ARMOR_SLOTS.length };
   // 装備の効果（CRT・EVA・STATUS_RES は % の値）
   out.crit = evaluate(formula(data, 'crit'), env) + affixSum(member, 'CRT', data, { includeFixed:false }) / 100 + (mods.crt ?? 0);

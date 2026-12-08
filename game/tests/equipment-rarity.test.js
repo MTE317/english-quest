@@ -2,7 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { realGameData } from './helpers.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
-import { makeGear, weaponPower, gearEffects } from '../js/character.js';
+import { aptitudeMul, gearDef, makeGear, weaponPower, gearEffects } from '../js/character.js';
+import { equipmentTier } from '../js/equipment-scaling.js';
 import { rollAffixes, rollGearDrop } from '../js/loot.js';
 import { craft, enchant, reroll } from '../js/workshop.js';
 
@@ -15,11 +16,13 @@ test('同じ★・武器種の店売りとドロップは同じ基礎威力で�
   const shop = makeGear(game, 'sword_t1');
   const dropped = makeGear(game, 'sword_t2');
   const base = weaponPower(data, member, shop);
+  const raw = equipmentTier(data, 1).weaponBase * data.weaponTypes.get('sword').powerMul * aptitudeMul(data, member.job, gearDef(data, shop));
+  assert.equal(base, Math.ceil(raw));
   assert.equal(base, weaponPower(data, member, dropped));
   dropped.rarity = 'rare';
-  assert.ok(Math.abs(weaponPower(data, member, dropped) / base - 1.04) < 1e-10);
+  assert.equal(weaponPower(data, member, dropped), Math.ceil(raw * 1.04));
   dropped.enh = 2;
-  assert.ok(Math.abs(weaponPower(data, member, dropped) / base - 1.04 * (1 + 2 * data.balance.enhance_value_per_level)) < 1e-10);
+  assert.equal(weaponPower(data, member, dropped), Math.ceil(raw * 1.04 * 1.2));
   assert.equal(data.balance.enhance_value_per_level, 0.1);
   assert.equal(data.equipment.get('sword_t1').itemLv, undefined);
 });
@@ -78,6 +81,7 @@ test('制作装備はユニークで、固有2〜4個と共通0〜2個を抽選�
   assert.ok(kinds.filter(kind => kind === 'unique').length >= 2);
   assert.ok(kinds.filter(kind => kind === 'common').length <= 2);
   const common = weaponPower(data, game.party.find(m => m.job === 'warrior'), makeGear(game, 'sword_t1'));
-  assert.ok(Math.abs(weaponPower(data, game.party.find(m => m.job === 'warrior'), gear) / common - 1.10) < 1e-12);
+  const power = weaponPower(data, game.party.find(m => m.job === 'warrior'), gear);
+  assert.ok(power > (common - 1) * 1.1 && power <= Math.ceil(common * 1.1));
 });
 

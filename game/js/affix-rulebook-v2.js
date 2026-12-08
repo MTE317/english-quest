@@ -1,6 +1,6 @@
 // #288. Generation 2 is never selected by the published generation-0 data.
 import { activeAffixGeneration, weaponHandsForGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
-import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=craft-affix-slots-1';
+import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=gear-integer-stats-1';
 
 export const AFFIX_V2 = 2;
 export const affixCategory = slot => ['head','body','arm'].includes(slot) ? 'armor' : slot;

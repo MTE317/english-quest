@@ -1,16 +1,16 @@
 import { materialIcon } from './item-icons.js?v=item-pixel-1';
-import { ARMOR_DEFINITION_V1, definitionForInstance } from '../individual-equipment.js?v=individual-weapon-rules-1';
-import { maxHp, maxMp } from '../character.js?v=individual-weapon-rules-1';
+import { definitionForInstance } from '../individual-equipment.js?v=individual-weapon-rules-1';
+import { gearAffixValue, maxHp, maxMp } from '../character.js?v=gear-integer-stats-1';
 import { expeditionScene } from './scenery.js?v=map5-battle-backgrounds-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
-import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=enchantment-effect-rows-1';
-import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=workshop-base-stats-1';
-import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
-import { equipmentDetails } from './town-shops.js?v=workshop-base-stats-1';
+import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=gear-integer-stats-1';
+import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=gear-integer-stats-1';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=gear-integer-stats-1';
+import { equipmentDetails } from './town-shops.js?v=gear-integer-stats-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
@@ -68,7 +68,7 @@ export function createLootIcons(data, loot, gearName, game) {
     el('p', { class: 'muted small' }, '装備のアイコンを選ぶと性能を表示します。'));
   const buttons = [];
   const gearTiles = lootGearGroups(gear).flatMap(({ rarity, items }) => items.map(item => {
-    const def = item.armorRulesGeneration === ARMOR_DEFINITION_V1 ? definitionForInstance(data, item) : data.equipment.get(item.id);
+    const def = definitionForInstance(data, item);
     const name = def ? `${def.name}${item.enh > 0 ? ` +${item.enh}` : ''}` : gearName(item);
     const button = el('button', { type: 'button', class: 'result-icon-tile', 'data-rarity': rarity,
       'aria-label': `${name}、${gearRarityLabel(data, rarity)}の性能`, title: gearRarityLabel(data, rarity), 'aria-pressed': 'false', onclick: () => {
@@ -77,7 +77,7 @@ export function createLootIcons(data, loot, gearName, game) {
         render(detail, el('h4', {}, name),
           el('p', {}, `${gearRarityLabel(data, rarity)} ／ ★${def.star}${item.enh ? ` ／ 強化 +${item.enh}` : ''}`),
           el('div', { class: 'small' }, fixed,
-            Object.entries(item.affixes ?? {}).map(([key, value]) => equipmentEffectLine(effectDisplay(data, key, value), {
+            Object.entries(item.affixes ?? {}).map(([key, value]) => equipmentEffectLine(effectDisplay(data, key, gearAffixValue(data, item, def, game, key, value)), {
               prefix: item.affixOrigins?.[key] === 'unique' ? '固有：' : '',
               rating: def && equipmentAffixRating(data, def, item, key),
             }))),

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadData } from '../../sim/balance.mjs';
-import { allyElementMultiplier } from '../js/battle.js';
+import { allyElementMultiplier, battleStats, createBattle, makeEnemy } from '../js/battle.js';
 import { ARMOR_DEFINITION_V1, definitionForInstance } from '../js/individual-equipment.js';
 import { aptitudeMul, computeStats, gearDef, individualArmorBaseStats, makeGear, maxHp, maxMp } from '../js/character.js';
 import { craftAccess } from '../js/workshop.js';
@@ -68,13 +68,18 @@ test('防具のDEF・RES・HPが別々に強化され、装備比較から実戦
   const base = gearDef(data, gear).armorBaseStatsV1;
   const aptitude = aptitudeMul(data, m.job, gearDef(data, gear));
   const applied = individualArmorBaseStats(data, gear, m);
-  assert.ok(Math.abs(applied.def - base.DEF * 1.5 * aptitude) < 1e-9);
+  assert.equal(applied.def, Math.ceil(base.DEF * 1.5 * aptitude));
   assert.notEqual(applied.def, applied.res);
   const shown = Object.fromEntries(equipmentBaseRows(data, m, gear).map(r => [r.id, r.value]));
-  assert.equal(shown.def, Math.round(base.DEF * 1.5 * 100) / 100);
+  assert.equal(shown.def, Math.ceil(base.DEF * 1.5));
   m.equip.head = gear;
   const after = computeStats(data, m);
-  for (const key of ['def', 'res', 'hp']) assert.ok(Math.abs(after[key] - before[key] - applied[key]) <= 1, key);
+  const battle = createBattle(data, game, { enemies: [makeEnemy(data, 'slime', { lv: 1 })], seed: 1 });
+  const inBattle = battleStats(data, game, battle, game.party.indexOf(m));
+  for (const key of ['def', 'res', 'hp']) {
+    assert.equal(after[key] - before[key], applied[key], key);
+    assert.equal(inBattle[key], after[key], key);
+  }
   assert.equal(after.hp, maxHp(data, m));
 });
 

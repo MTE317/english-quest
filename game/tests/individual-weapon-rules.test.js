@@ -63,12 +63,13 @@ test('通常の全武器種と既存製作品が、入手時点によらず同�
     assert.ok(power > 0, kind);
     assert.equal(weaponPower(data, m, legacyGear), power, kind);
     data.equipmentTiers.get(2).weaponBase = 106;
-    assert.equal(weaponPower(data, m, gear), power * 2, kind);
+    assert.ok([power * 2 - 1, power * 2].includes(weaponPower(data, m, gear)), kind);
     data.equipmentTiers.get(2).weaponBase = 53;
   }
   const crafted = makeGear(game, 'cr2_sword', {affixGeneration: 2, effectSchema: 2});
   const dropped = makeGear(game, 'sword_t4', {affixGeneration: 2, effectSchema: 2});
-  assert.ok(Math.abs(weaponPower(data, m, crafted) - weaponPower(data, m, dropped) * 1.1) < 1e-9);
+  const made = weaponPower(data, m, crafted), plain = weaponPower(data, m, dropped);
+  assert.ok(made > (plain - 1) * 1.1 && made <= Math.ceil(plain * 1.1));
 });
 
 test('両手補正と二刀流のサブ攻撃が新しい武器基礎値を参照する', () => {
@@ -77,7 +78,8 @@ test('両手補正と二刀流のサブ攻撃が新しい武器基礎値を参�
   twoHanded.m.equip.weapon = greatsword;
   const twoHandPower = weaponPower(twoHanded.data, twoHanded.m, greatsword);
   twoHanded.data.combatRulebook.weaponBalance.twoHandBase = 1;
-  assert.ok(Math.abs(twoHandPower / weaponPower(twoHanded.data, twoHanded.m, greatsword) - 1.6) < 1e-9);
+  const unscaled = weaponPower(twoHanded.data, twoHanded.m, greatsword);
+  assert.ok(twoHandPower > (unscaled - 1) * 1.6 && twoHandPower <= Math.ceil(unscaled * 1.6));
 
   const dualStrike = (offhand) => {
     const scene = fixture('thief', 'dagger');
@@ -121,7 +123,8 @@ test('個別武器基礎値が制作・強化・戦闘と装備比較に反映�
   craft(data, game, data.equipment.get(staff[0]), () => 0.5);
   const crafted = game.storage.gear.at(-1);
   assert.equal(gearDef(data, crafted).weaponBase, 147);
-  assert.ok(Math.abs(weaponPower(data, m, crafted) - standardPower * 147 / 53) < 1e-9);
+  const craftedPower = weaponPower(data, m, crafted);
+  assert.ok(craftedPower > (standardPower - 1) * 147 / 53 && craftedPower <= Math.ceil(standardPower * 147 / 53));
   assert.equal(gearDef(data, makeGear(game, 'staff_t4', {effectSchema: 2})).weaponBase, undefined);
 
   // 固有効果の抽選は検証対象から外し、同じ個体の基礎値だけを比較する。

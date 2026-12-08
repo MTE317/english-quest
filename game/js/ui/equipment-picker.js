@@ -1,11 +1,11 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentEffectLine } from './equipment-effect-display.js?v=workshop-base-stats-1';
-import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=individual-weapon-rules-1';
+import { equipmentEffectLine } from './equipment-effect-display.js?v=gear-integer-stats-1';
+import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=gear-integer-stats-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,
-  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=workshop-base-stats-1';
+  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=gear-integer-stats-1';
 
 const title = (data,gear) => gear ? gearDef(data,gear).name+(gear.enh ? ` +${gear.enh}`:'') : '未装備';
 const icon = (data,gear) => gear ? equipmentIcon(gearDef(data,gear), data) ?? uiIcon('gear') : uiIcon('gear');

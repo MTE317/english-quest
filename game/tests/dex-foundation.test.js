@@ -132,14 +132,16 @@ test('#279 overrides provisional gun power and independently adjusts two-handed 
   member.combatRulesGeneration = DEX_COMBAT;
   member.equipmentRulesGeneration = 0;
   const gun = makeGear(game, 'gun_t1');
-  assert.equal(weaponPower(data, member, gun) / weaponPower(zero, member, gun), .8);
+  const legacyGun = weaponPower(zero, member, gun), stagedGun = weaponPower(data, member, gun);
+  assert.ok(stagedGun > (legacyGun - 1) * .8 && stagedGun <= Math.ceil(legacyGun * .8));
   assert.equal(spellPower(data, member, gun), 0);
   const staff = makeGear(game, 'staff_t1');
   // Same gear/UID, two individual-hands generations. Only the two-handed factor changes.
   const p2 = weaponPower(data, member, staff), q2 = spellPower(data, member, staff);
   member.equipmentRulesGeneration = 1;
-  assert.ok(Math.abs(p2 / weaponPower(data, member, staff) - 1.6) < 1e-12);
-  assert.ok(Math.abs(q2 / spellPower(data, member, staff) - 1.6) < 1e-12);
+  const p1 = weaponPower(data, member, staff), q1 = spellPower(data, member, staff);
+  assert.ok(p2 > (p1 - 1) * 1.6 && p2 <= Math.ceil(p1 * 1.6));
+  assert.ok(q2 > (q1 - 1) * 1.6 && q2 <= Math.ceil(q1 * 1.6));
   member.equip.weapon = null;
   const bareRes = computeStats(data, member).res;
   member.equip.weapon = staff;
