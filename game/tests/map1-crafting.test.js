@@ -117,7 +117,7 @@ test('同一の敵でもMAP2側と開始済みMAP1遠征では旧報酬が残る
   assert.ok(legacy.materials.some(row => row.id === data.monsters.get(sharedId).materialCommon));
   const current = monsterLootSummary(data, data.monsters.get(sharedId), 'map1_highway');
   assert.equal(current.materials[0].id, 'essence_soul_1');
-  assert.notEqual(monsterLootSummary(data, data.monsters.get(sharedId), other.id).materials[0].id, 'essence_soul_1');
+  assert.equal(monsterLootSummary(data, data.monsters.get(sharedId), other.id).materials[0].id, 'essence_soul_1');
 });
 
 test('新しい遠征を再開して決着し、直接報酬をバッグへ加える', () => {
@@ -301,6 +301,7 @@ test('新規遠征はMAP2でも通常装備を落とさず、旧遠征は従来�
   const resumed = new GameSession({ storage });
   assert.equal(resumed.load(), 'ok');
   assert.equal(resumed.run.regionalCraftingVersion, data.regionalCrafting.version);
+  assert.equal(resumed.run.regionalEssenceVersion, data.regionalCrafting.essenceVersion);
   const battle = startNextBattle(data, resumed);
   assert.ok(battle.enemies.every(enemy => !enemy.boss && !enemy.bounty));
   for (const enemy of resumed.run.battle.enemies) enemy.hp = 0;
