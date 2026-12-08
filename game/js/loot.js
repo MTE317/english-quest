@@ -1,6 +1,6 @@
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { map1WorkshopDrops, usesMap1Loot } from './map1-crafting.js?v=map1-crafting-1';
-import { regionalCraftMaterial, usesRegionalCraftingLoot } from './regional-crafting.js';
+import { regionalCraftMaterial, usesRegionalCraftingLoot, regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
@@ -70,6 +70,11 @@ export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0, ru
   const addRoll = (row,id = row?.id,multiplier = 1) => {
     if (row && id && rng() < Math.min(1,row.chance * multiplier)) add(id,countInRange(rng,row.min,row.max));
   };
+  const directRegional = usesRegionalEssenceLoot(data, ruleSnapshot, dungeonId);
+  if (directRegional) {
+    const row = regionalEssenceDrop(data, enemy.monsterId, dungeonId);
+    if (row && rng() < Math.min(1, row.chance * Math.max(0, 1 + dropBonus))) add(row.id, row.count);
+  }
   if (usesMap1Loot(data, ruleSnapshot, dungeonId)) {
     for (const row of data.map1Crafting.drops.get(enemy.monsterId) ?? []) {
       // 素材入手補正は通常枠のエッセンスのみ。固有素材と工房報酬は独立。
@@ -82,7 +87,7 @@ export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0, ru
     add(common.id,countInRange(rng,common.min,common.max));
     for (const row of profile.extras ?? []) addRoll(row);
   } else if (enemy.bountyUniqueMaterial) {
-    return []; // 旧遠征の固有素材は、勝利精算で従来どおり一回だけ。
+    // 固有素材は勝利精算で一回だけ。直接エッセンスがあれば保持する。
   } else if (enemy.boss) {
     if (usesRegionalCraftingLoot(data, ruleSnapshot, dungeonId)) add(regionalCraftMaterial(data, enemy.monsterId, dungeonId), 1);
     const guaranteed = profile?.role === 'boss' && profile.guaranteed;
@@ -90,7 +95,7 @@ export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0, ru
     if (guaranteed) add(guaranteed.id,guaranteed.count);
     if (m.materialRare && m.materialRare !== guaranteed?.id && rng() < LOOT_FORMULAS.boss_rare_rate) add(m.materialRare,1);
   } else {
-    if (m.materialCommon && rng() < dt.materialRate * (1 + dropBonus)) add(m.materialCommon,1);
+    if (m.materialCommon && rng() < dt.materialRate * (directRegional ? 1 : 1 + dropBonus)) add(m.materialCommon,1);
     const rareMultiplier = enemy.eliteId === 'elite' ? data.monsterElites.rareMaterialMultiplier : 1;
     if (profile?.role === 'normal') {
       const row = profile.rare;
