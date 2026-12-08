@@ -1,4 +1,4 @@
-import { ARMOR_DEFINITION_V1, definitionForInstance } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { definitionForInstance } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { gearRarity, gearRarityLabel } from './equipment-scaling.js?v=legacy-rarity-display-1';
 // 表示専用の索引・絞り込み・ページ分割。所持品や保存データを変更しない。
 export const STORAGE_PAGE_SIZE = 48;
@@ -10,7 +10,7 @@ export function storageEntries(data, game, mode) {
   if (mode === 'gear') {
     const rarityIds = data.rarityTable.map(r => r.id);
     return (game.storage.gear ?? []).map((gear,index) => {
-      const def = gear.armorRulesGeneration === ARMOR_DEFINITION_V1 ? definitionForInstance(data, gear) : data.equipment.get(gear.id);
+      const def = definitionForInstance(data, gear);
       const rarity = gearRarity(gear);
       const slot = def?.slot ?? '', subtype = ['head','body','arm'].includes(slot) ? def?.armorWeight : def?.kind;
       const typeName = data.weaponTypes?.get(subtype)?.name ?? data.shieldTypes?.get(subtype)?.name

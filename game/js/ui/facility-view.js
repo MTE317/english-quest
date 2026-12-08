@@ -7,8 +7,8 @@ import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } 
 import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v=essence-exchange-1';
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=return-rank-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=legacy-rarity-display-1';
-import { knownMap1MaterialSources } from '../map1-crafting.js?v=map1-crafting-1';
+import { craftRollQuality, gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=legacy-rarity-display-1';
+import { knownCraftMaterialSources } from '../craft-material-sources.js?v=crafting-followup-1';
 import { makeGear, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=legacy-rarity-display-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
@@ -78,12 +78,16 @@ function alchemyView(data, g, act, selection) {
 
 function materialConversionView(data, g, act) {
   const groups = conversionPreview(data, g);
+  const reserved = groups.flatMap(group => group.sources).filter(source => source.reserved > 0);
   const essences = [...(data.essenceDefs?.values() ?? [])];
   const owned = essences.filter(m => g.storage.materials[m.id] > 0);
   return el('section', {},
     heading('通常素材をエッセンスに変換'),
     el('p', { class: 'small' }, '同じ種類・段階に変わる通常素材を合算し、5個で1個に変換します。無料。端数は素材のまま残ります。'),
     el('p', { class: 'small muted' }, '季節限定の敵の通常素材も変換できます。レア・季節限定レア・ボス素材は変換しません。'),
+    reserved.length ? el('details', { class: 'small' },
+      el('summary', {}, '装備の制作に使う素材を取り置きします'),
+      el('ul', {}, reserved.map(source => el('li', {}, source.name + ' ×' + source.reserved)))) : null,
     btn('一括変換', () => act(game => convertMaterials(data, game, {})), !groups.some(row => row.output)),
     !groups.length ? el('p', { class: 'muted' }, '変換できる通常素材をまだ持っていません。冒険で素材を持ち帰ってください。') : null,
     essences.length && data.essences.exchangeCost ? essenceExchangeView(data, g, act, essences, owned) : null,
@@ -300,13 +304,14 @@ export function workshopView(data, g, act, rng, selection) {
         needs.map(m => {
           const shortage = m.have < m.count;
           const balance = `${m.name} ×${m.count}（所持：${m.have}${shortage ? `／不足：${m.count - m.have}` : ''}）`;
-          if (!shortage || !recipe?.map1Crafting || !data.map1Crafting.sources.has(m.id)) {
+          if (!shortage || !data.worldRoutes?.nodes?.length) {
             return el('p', { class: 'small ' + (shortage ? 'error' : 'muted') }, balance);
           }
-          const sources = knownMap1MaterialSources(data, g, m.id);
+          const sources = knownCraftMaterialSources(data, g, m.id);
           return el('details', { class: 'small' },
             el('summary', { class: 'error' }, balance),
-            sources.length ? el('ul', {}, sources.map(({ name, enemies }) => el('li', {}, name + ' ／ ' + enemies.join('・'))))
+            sources.length ? el('ul', {}, sources.map(({ name, enemies, via }) => el('li', {}, name + ' ／ ' + enemies.join('・')
+              + (via ? `（${via}を変換）` : ''))))
               : el('p', { class: 'muted' }, '入手先は未判明です。'));
         }),
         el('p', { class: 'small muted' }, '性能比較は追加効果の抽選前の値です。'),
@@ -379,11 +384,12 @@ export function workshopView(data, g, act, rng, selection) {
     const upgrade = enhanceQuote(data, g, item);
     const rarity = gearRarity(item);
     const rarityLabel = gearRarityLabel(data, rarity);
+    const quality = craftRollQuality(item);
     return [
       icon ? el('p', { class: 'gear-with-icon' },
         icon, el('span', {}, `${definition.name}${item.enh > 0 ? ` +${item.enh}` : ''}`)) : null,
-      el('p', { class: 'small muted' }, rarityLabel, item.craftRating ? ` ／ 引きの平均 ${((item.craftRating.score / stats.length - 1) * 100).toFixed(1)}%` : null),
-      affinity ? el('p', { class: 'small' }, `固定相性：${affinity}`) : null,
+      el('p', { class: 'small muted' }, rarityLabel, quality ? ' ／ ' + quality : null),
+      affinity ? el('p', { class: 'small' }, `固定効果：${affinity}`) : null,
       el('p', { class: 'small' }, `エンチャント ${stats.length}個：${stats.length ? stats.map(([key, value]) =>
         `${item.craftRating ? '' : item.affixOrigins?.[key] === 'unique' ? '固有 ' : item.affixOrigins?.[key] === 'common' ? '共通 ' : '旧方式 '}${describeRoll(key,value)}`).join('、') : 'なし'}`),
       upgrade ? el('p', { class: 'small muted' }, (() => {

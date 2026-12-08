@@ -1,5 +1,5 @@
 import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=item-pixel-1';
-import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=legacy-rarity-display-1';
+import { craftRollQuality, gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=legacy-rarity-display-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
@@ -75,8 +75,10 @@ function statChanges(before, after, slot) {
 export function equipmentDetails(data, game, def, gear) {
   const slots = { weapon: ['weapon', 'offhand'], shield: ['offhand'], accessory: ['accessory1', 'accessory2'] }[def.slot] ?? [def.slot];
   const affinity = describeIntrinsicEffects(data, def);
+  const quality = craftRollQuality(gear);
   return el('section', { class: 'shop-comparison' }, el('h3', {}, '装備条件・性能比較'),
-    affinity ? el('p', { class: 'small' }, `固定相性：${affinity}`) : null,
+    quality ? el('p', { class: 'muted small' }, quality) : null,
+    affinity ? el('p', { class: 'small' }, `固定効果：${affinity}`) : null,
     def.slot === 'weapon' ? el('p', { class: 'muted small' },
       `武器特性：${weaponCategoryFeature(data, data.weaponTypes.get(def.kind), game)}`) : null,
     game.party.map((member) => {

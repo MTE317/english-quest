@@ -1,3 +1,4 @@
+import { craftMaterialReservations } from '../js/craft-access.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadData, rngFor } from '../../sim/balance.mjs';
@@ -226,9 +227,13 @@ test('★4以上の調合に使う第2段階15系統は、深淵27や賞金首�
   }
   assert.equal(required.size,15);
   assert.deepEqual(new Set(sources.keys()),required);
-  for(const mat of sources.values()) game.storage.materials[mat]=10;
+  const reserved = craftMaterialReservations(data);
+  for(const mat of sources.values()) game.storage.materials[mat] = 10 + (reserved.get(mat) ?? 0);
   convertMaterials(data,game);
-  for(const family of required) assert.equal(game.storage.materials[family],2,family);
+  for(const [family, mat] of sources) {
+    assert.equal(game.storage.materials[family],2,family);
+    assert.equal(game.storage.materials[mat] ?? 0, reserved.get(mat) ?? 0, mat);
+  }
 });
 
 test('地域ボス固有素材2個確定、15%装備抽選は制作品と別。中ボスには固有追加なし',()=>{

@@ -109,7 +109,20 @@ export function installMap1Crafting(data, config, map1Nodes) {
     }
     regionalMaterials.set(id, materials);
   }
-  data.map1Crafting = { version: config.version, sites, star1, drops, sources, recipes, regionalMaterials, affixQuality };
+  // 保存済みの品の定義や旧固有プールは書き換えない。新規製作時だけ個体へ転記する。
+  const namedCraftEffects = new Map();
+  for (const [id, effects] of Object.entries(config.namedCraftEffects ?? {})) {
+    const def = data.armorEquipment?.definitions.get(id) ?? data.individualEquipment?.definitions.get(id);
+    if (!def || Object.keys(effects).length !== 1 || Object.entries(effects).some(([key, value]) =>
+      !Object.hasOwn(def.uniquePool ?? {}, key) || Object.hasOwn(def.intrinsicEffects ?? {}, key) ||
+      Object.hasOwn(recipes.get(id)?.fixedEffects ?? {}, key) || !Number.isFinite(value) || value <= 0)) {
+      throw new Error('名前付き製作品の固定効果が不正：' + id);
+    }
+    namedCraftEffects.set(id, effects);
+    const recipe = recipes.get(id);
+    if (affixQuality && recipe) recipe.fixedEffects = { ...recipe.fixedEffects, ...effects };
+  }
+  data.map1Crafting = { version: config.version, sites, star1, drops, sources, recipes, regionalMaterials, affixQuality, namedCraftEffects };
   return data;
 }
 

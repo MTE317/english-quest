@@ -1,6 +1,7 @@
-import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, individualRecipe, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating } from './affix-rulebook-v2.js?v=affix-registry-1';
-import { map1CraftAccess } from './map1-crafting.js?v=map1-crafting-1';
+import { craftAccess } from './craft-access.js?v=crafting-followup-1';
+export { craftAccess };
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
@@ -53,48 +54,6 @@ export function canBrew(data, game, recipe) {
     typeMaterials(data, game, parseMaterialNeed(data, recipe.materials));
     return true;
   } catch { return false; }
-}
-
-/** 公開レシピに既存の地域横断素材と、共通の製作評価を適用する。 */
-function publishedCraftRecipe(data, recipe) {
-  const materials = data.map1Crafting?.regionalMaterials.get(recipe.id);
-  const affixQuality = data.map1Crafting?.affixQuality;
-  if (!materials && !affixQuality) return recipe;
-  return { ...recipe, ...(materials ? { materials, map1Crafting: true } : {}), affixQuality };
-}
-
-/** MAP1の制作は踏破と討伐、既存の専用レシピは工房Lvで解放する。 */
-export function craftAccess(data, def, workshopLevel, game) {
-  if (!def) return null;
-  const map1Recipe = data.map1Crafting?.recipes.get(def.id);
-  if (map1Recipe) {
-    return { recipe: map1Recipe, requiredLevel: null, ...map1CraftAccess(data, map1Recipe, game) };
-  }
-  if (def.unique) return null;
-  const armor = armorAcquisitionDefinition(data, def.id);
-  if (armor) {
-    const recipe = data.armorEquipment.recipes.get(armor.recipeId);
-    if (recipe?.status !== 'public' || !armor.uniquePool) return null;
-    return { recipe: publishedCraftRecipe(data, recipe), requiredLevel: recipe.workshop_rank,
-      unlocked: workshopLevel >= recipe.workshop_rank };
-  }
-  if (def.armorV1Addition) return null;
-  if(usesIndividualEquipment(data)){
-    const actual=individualDefinition(data,def.id);
-    const recipe=individualRecipe(data,actual);
-    if(!recipe||!actual.uniquePool)return null;
-    const requiredLevel=Number(recipe.workshop_rank);
-    return { recipe: publishedCraftRecipe(data, recipe), requiredLevel,
-      unlocked: workshopLevel >= requiredLevel };
-  }
-  if(usesAffixV2(data) && !def.uniquePool)return null;
-  const recipe = data.recipes.find(r => r.id === def.id);
-  if (!recipe && !def.source?.includes('制作')) return null;
-  const requiredLevel = recipe ? Number(recipe.workshop_rank) : Math.min(Infinity,
-    ...data.facilityRanks.filter(r => Number(r.craft_star_cap) >= def.star).map(r => Number(r.rank)));
-  if (!Number.isInteger(requiredLevel) || requiredLevel < 1) return null;
-  const activeCap = recipe ? 0 : Number(data.facilityRanks.find(r => Number(r.rank) === workshopLevel)?.craft_star_cap);
-  return { recipe, requiredLevel, unlocked: recipe ? workshopLevel >= requiredLevel : activeCap >= def.star };
 }
 
 function craftPayment(data, game, def) {
@@ -369,6 +328,14 @@ export function dismantleMany(data, game, filter, expected = null) {
   return `装備${result.count}個を分解し、${bulkDismantleText(result, data)}を得た。`;
 }
 
+function clampEquippedVitals(data, game, gear) {
+  for (const member of game.party ?? []) {
+    if (!Object.values(member.equip ?? {}).includes(gear)) continue;
+    member.hp = Math.min(member.hp, maxHp(data, member));
+    member.mp = Math.min(member.mp, maxMp(data, member));
+  }
+}
+
 export function reroll(data, game, gear, stat, rng) {
   const def = definitionForInstance(data,gear);
   if (!def || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');
@@ -381,6 +348,7 @@ export function reroll(data, game, gear, stat, rng) {
   gear.affixes[stat] = value;
   if (gear.effectSchema === AFFIX_V2) (gear.affixValueContext ??= {})[stat] = valueContext;
   if (rating) gear.craftRating = rating;
+  clampEquippedVitals(data, game, gear);
   return `${describeEffect(data, stat, value)} に変わった。`;
 }
 
@@ -500,14 +468,8 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
   if (rating) gear.craftRating = rating;
   delete gear.affixValueContext;
   delete gear.enchants;
-  if (def.armorBaseStatsV1) {
-    gear.armorRulesGeneration = ARMOR_DEFINITION_V1;
-    for (const member of game.party ?? []) {
-      if (!Object.values(member.equip ?? {}).some(e => e === gear)) continue;
-      member.hp = Math.min(member.hp, maxHp(data, member));
-      member.mp = Math.min(member.mp, maxMp(data, member));
-    }
-  }
+  if (def.armorBaseStatsV1) gear.armorRulesGeneration = ARMOR_DEFINITION_V1;
+  clampEquippedVitals(data, game, gear);
   return `効果を${Object.keys(rolled.affixes).length}個に再抽選した。`;
 }
 

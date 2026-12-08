@@ -1,5 +1,5 @@
 import { itemIcon, materialIcon } from './item-icons.js?v=item-pixel-1';
-import { gearRarityLabel } from '../equipment-scaling.js?v=legacy-rarity-display-1';
+import { craftRollQuality, gearRarityLabel } from '../equipment-scaling.js?v=legacy-rarity-display-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
@@ -50,10 +50,12 @@ export function storageView(data, game, state) {
       selectedId=entry.id; state.selected[mode]=entry.id;
       buttons.get(selectedId)?.setAttribute('aria-pressed','true');
       const fixed = entry.gear ? describeIntrinsicEffects(data,entry.def) : '';
+      const quality = entry.gear && craftRollQuality(entry.gear);
       render(detail,
         el('header',{},icon(entry),el('h2',{},entry.name)),
         el('p',{class:'shop-description'},entry.description),
         el('p',{},'所持数：'+entry.owned+'個'),
+        quality ? el('p',{class:'small'},quality) : null,
         fixed ? el('p',{class:'small'},'固定：'+fixed) : null,
         entry.gear ? Object.entries(entry.gear.affixes ?? {}).map(([key,value])=>
           el('p',{class:'small'},(entry.gear.affixOrigins?.[key]==='unique'?'固有':'共通')+'：'+describeEffect(data,key,value))) : null);

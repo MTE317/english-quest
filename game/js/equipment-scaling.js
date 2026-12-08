@@ -20,6 +20,12 @@ export function gearRarityLabel(data, rarity) {
   return rarity === 'unique' ? '未評価' : data.rarityTable?.find(row => row.id === rarity)?.name ?? rarity;
 }
 
+export function craftRollQuality(gear) {
+  const slots = Object.keys(gear.affixes ?? {}).length;
+  const score = gear.craftRating?.score;
+  return slots && Number.isFinite(score) ? `引きの平均 ${((score / slots - 1) * 100).toFixed(1)}%` : null;
+}
+
 export function rarityBonus(data, rarity) {
   const row = data.rarityTable?.find((entry) => entry.id === rarity);
   return { base: row?.baseMul ?? 1, effect: row?.effectMul ?? 1 };

@@ -71,7 +71,9 @@ export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0, ru
   };
   if (usesMap1Loot(data, ruleSnapshot, dungeonId)) {
     for (const row of data.map1Crafting.drops.get(enemy.monsterId) ?? []) {
-      if (rng() < row.chance) add(row.id, row.count);
+      // 素材入手補正は通常枠のエッセンスのみ。固有素材と工房報酬は独立。
+      const multiplier = data.essenceDefs.has(row.id) ? Math.max(0, 1 + dropBonus) : 1;
+      if (rng() < Math.min(1, row.chance * multiplier)) add(row.id, row.count);
     }
     for (const row of map1WorkshopDrops(profile)) addRoll(row);
   } else if (profile?.role === 'bounty') {
