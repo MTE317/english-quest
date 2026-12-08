@@ -1,4 +1,5 @@
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { map1WorkshopDrops, usesMap1Loot } from './map1-crafting.js?v=map1-crafting-1';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
@@ -57,7 +58,7 @@ export function goldForEnemy(data, dungeonId, enemy, rng, route = null) {
 const countInRange = (rng, min, max = min) => min === max ? min : min + Math.floor(rng() * (max - min + 1));
 
 /** 倒した敵1体ぶんの素材 → [{ id, count }] */
-export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0) {
+export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0, ruleSnapshot) {
   const dt = data.dropTables.get(dungeonId);
   const m = data.monsters.get(enemy.monsterId);
   const profile = activeRewardProfile(enemy);
@@ -68,7 +69,12 @@ export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0) {
   const addRoll = (row,id = row?.id,multiplier = 1) => {
     if (row && id && rng() < Math.min(1,row.chance * multiplier)) add(id,countInRange(rng,row.min,row.max));
   };
-  if (profile?.role === 'bounty') {
+  if (usesMap1Loot(data, ruleSnapshot, dungeonId)) {
+    for (const row of data.map1Crafting.drops.get(enemy.monsterId) ?? []) {
+      if (rng() < row.chance) add(row.id, row.count);
+    }
+    for (const row of map1WorkshopDrops(profile)) addRoll(row);
+  } else if (profile?.role === 'bounty') {
     const common = profile.common;
     add(common.id,countInRange(rng,common.min,common.max));
     for (const row of profile.extras ?? []) addRoll(row);
@@ -229,7 +235,10 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
   const materialBonus = dropBonus + daggerMul - 1;
   for (const e of enemies) {
     gold += goldForEnemy(data, dungeonId, e, rng, route);
-    for (const m of materialsForEnemy(data, dungeonId, e, rng, materialBonus)) mats[m.id] = (mats[m.id] ?? 0) + m.count;
+    for (const m of materialsForEnemy(data, dungeonId, e, rng, materialBonus, ruleSnapshot)) mats[m.id] = (mats[m.id] ?? 0) + m.count;
+  }
+  if (usesMap1Loot(data, ruleSnapshot, dungeonId)) {
+    return { gold, materials: Object.entries(mats).map(([id, count]) => ({ id, count })), gear };
   }
   const armorGeneration = ruleSnapshot?.armorRulesGeneration ?? 0;
   const pool = gearDropPool(data, data.dungeons.get(dungeonId).rank, affixGeneration, armorGeneration);

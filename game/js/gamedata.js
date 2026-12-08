@@ -88,6 +88,7 @@ const FILES = {
   kokuinSlots: 'kokuin_slots.csv', // 旧セーブの刻印枠費用を返還するためだけに読む。
 };
 
+import { installMap1Crafting } from './map1-crafting.js?v=map1-crafting-1';
 import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=enemy-redesign-step6';
 
 const byId = (rows, key = 'id') => new Map(rows.map((r) => [r[key], r]));
@@ -103,6 +104,7 @@ export function buildGameData(raw) {
       : {...m,base_exp:overrides[m.id].exp,base_ap:overrides[m.id].ap}), ...(raw.map1Monsters ?? [])],
     monsterStats: [...(raw.monsterStats ?? []), ...(raw.map1MonsterStats ?? [])] };
   }
+  const map1Crafting = raw.worldEnemyRedesign && raw.map1Crafting;
   const laterMaps = raw.worldMap1 ? [raw.worldMap2, raw.worldMap3, raw.worldMap4, raw.worldMap5].filter(Boolean) : [];
   if (laterMaps.length) {
     const enemies = laterMaps.flatMap(map => Object.values({ ...map.bosses, ...map.normalMonsters, ...map.bountyMonsters }));
@@ -239,9 +241,15 @@ export function buildGameData(raw) {
   }
   installSkillRulebook(data, raw.skillRetuning);
   installAffixRulebookV2(data, raw.affixRulesV2, raw.affixMaterialsV2, { fullWorld: Boolean(raw.worldMap1 && laterMaps.length === 4) });
-  installIndividualEquipment(data, raw.individualEquipment, { fullWorld:Boolean(raw.worldMap1 && laterMaps.length===4) });
-  installArmorEquipment(data, raw.armorEquipment, { fullWorld:Boolean(raw.worldMap1 && laterMaps.length===4) });
-  return installWorldEnemyRedesign(installMonsterRewardProfiles(data, profiles), raw.worldEnemyRedesign);
+  const fullWorld = Boolean(raw.worldMap1 && laterMaps.length === 4);
+  const weaponData = map1Crafting ? { ...raw.individualEquipment,
+    equipment: [...raw.individualEquipment.equipment, ...map1Crafting.weapons] } : raw.individualEquipment;
+  const armorData = map1Crafting ? { ...raw.armorEquipment,
+    equipment: [...raw.armorEquipment.equipment, ...map1Crafting.armor] } : raw.armorEquipment;
+  installIndividualEquipment(data, weaponData, { fullWorld });
+  installArmorEquipment(data, armorData, { fullWorld });
+  const world = installWorldEnemyRedesign(installMonsterRewardProfiles(data, profiles), raw.worldEnemyRedesign);
+  return installMap1Crafting(world, map1Crafting, raw.worldMap1?.nodes);
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
@@ -438,7 +446,13 @@ export function loadGameData() {
       }));
       const raw = Object.fromEntries(entries);
       const expansion = (await loadOptional('extra_game_data.json'))?.data;
-      if(raw.worldMap5) raw.worldEnemyRedesign=(await loadOptional('world_enemy_redesign.json'))?.data;
+      if (raw.worldMap5) {
+        const world = await loadOptional('world_enemy_redesign.json');
+        if (world) {
+          raw.worldEnemyRedesign = world.data;
+          raw.map1Crafting = (await loadJson('map1_crafting.json')).data;
+        }
+      }
       const retiredJobTables = new Set(['jobsAdvanced', 'jobUnlocks', 'jobWeaponApt', 'jobArmorApt', 'skills', 'jobMastery']);
       for (const key of ['jobsAdvanced', 'jobUnlocks', 'jobWeaponApt', 'jobArmorApt', 'skills', 'uniques', 'monsters', 'dungeons', 'dungeonFloors', 'dropTables', 'materials', 'jobMastery']) {
         // 今回の職業マスターへ旧拡張ファイルの職・技能を再混入させない。

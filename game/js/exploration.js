@@ -1,5 +1,6 @@
 import { roundGold } from './gold.js?v=skill-growth-2';
 import { maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
+import { usesMap1Loot } from './map1-crafting.js?v=map1-crafting-1';
 import { monsterPool } from './encounter.js?v=comprehensive-audit-1';
 import { addItem, rollGearDrop } from './loot.js?v=individual-weapon-rules-1';
 
@@ -63,7 +64,8 @@ export function resolveExploration(data, game, run, floor, season, rngForEvent, 
   run.explorationNotices = [];
   if (!config || !events.length) return;
   const dungeon = data.dungeons.get(run.dungeonId);
-  const materials = localMaterials(data, dungeon, season);
+  const map1Loot = usesMap1Loot(data, run);
+  const materials = map1Loot ? [] : localMaterials(data, dungeon, season);
   for (const event of events) {
     if (event.requiredStory && !game.explorationStories?.[event.requiredStory]) continue;
     const key = `${run.dungeonId}:${event.id}`;
@@ -99,7 +101,7 @@ export function resolveExploration(data, game, run, floor, season, rngForEvent, 
         run.acquiredItems ??= {};
         run.acquiredItems[item] = (run.acquiredItems[item] ?? 0) + 1;
       }
-      if (reward === 'gear') {
+      if (reward === 'gear' && !map1Loot) {
         const gear = rollGearDrop(data, game, dungeon.id, floor, rng, { commonOnly: true });
         if (gear) loot.gear.push(gear);
       }

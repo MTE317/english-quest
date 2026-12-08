@@ -1,3 +1,4 @@
+import { map1WorkshopDrops } from './map1-crafting.js?v=map1-crafting-1';
 import { usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
 /** 空欄は旧報酬を使う。片方だけ・不正値はマスターの入力ミス。 */
 export function parseMonsterRewards(row) {
@@ -76,9 +77,16 @@ export function monsterStealIds(data, monster, profile) {
   return [...new Set([monster.materialCommon, rare].filter(id => id && data.materials.has(id)))];
 }
 
-export function monsterLootSummary(data, monster) {
+export function monsterLootSummary(data, monster, dungeonId) {
   const profile = snapshotRewardProfile(data, monster.id);
   const role = profile?.role;
+  const map1 = data.map1Crafting;
+  const direct = map1 && (!dungeonId || map1.sites.has(dungeonId)) && map1.drops.get(monster.id);
+  if (direct) {
+    const materials = direct.map(({ id, count, chance }) => ({ id, min: count, max: count, chance }));
+    materials.push(...map1WorkshopDrops(profile).map(({ id, min, max, chance }) => ({ id, min, max, chance })));
+    return { materials, unique: [], steal: role === 'bounty' ? [] : [direct[0].id], map1: true };
+  }
   const mats = [];
   const add = (id, min, max = min) => {
     if (id && data.materials.has(id)) mats.push({id,min,max});

@@ -212,7 +212,11 @@ export function definitionForInstance(data, gear) {
     if (!named) throw Error(`参照できない防具世代です：${gear.id}`);
     return named;
   }
-  return individualDefinition(data, gear.id, gear.effectSchema === AFFIX_V2 ? AFFIX_V2 : 0);
+  const def = individualDefinition(data, gear.id, gear.effectSchema === AFFIX_V2 ? AFFIX_V2 : 0);
+  if (def?.slot === 'weapon' && Number.isFinite(gear.craftWeaponBase) && gear.craftWeaponBase > 0) {
+    return { ...def, weaponBase: gear.craftWeaponBase };
+  }
+  return def;
 }
 
 export function individualRecipe(data,def) {
