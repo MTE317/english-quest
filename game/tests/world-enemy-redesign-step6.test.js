@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { GAME_FILES,buildGameData } from '../js/gamedata.js';
 import { readCsv,readJson,seededRng,MemoryStorage } from './helpers.js';
 import { makeEncounter,makeWorldBountyOffer } from '../js/encounter.js';
-import { makeEnemy,createBattle,nextTurn,setPending,resolvePending,enemyIntent } from '../js/battle.js';
+import { makeEnemy, createBattle, nextTurn, setPending, resolvePending, enemyIntent, elementMul, enemyStatusChance } from '../js/battle.js';
 import { createNewGame,defaultPartySpecs } from '../js/game-state.js';
 import { worldDataForRun } from '../js/world-journey.js';
 import { GameSession } from '../js/save.js';
@@ -11,6 +11,38 @@ import { startRun,startNextBattle,afterBattle } from '../js/dungeon.js';
 const config=readJson('world_enemy_redesign.json');
 const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,path])=>[key,path.endsWith('.json')?readJson(path):readCsv(path).rows]));
 const data=buildGameData({...raw,worldEnemyRedesign:config});
+
+test('MAP1〜5の敵相性を読み込み、属性弱点とボスの状態異常相性を戦闘に適用する', () => {
+  for (const [id, profile] of Object.entries(config.enemies)) {
+    const enemy = makeEnemy(data, id);
+    for (const attribute of [...enemy.weak, ...enemy.resist]) {
+      assert.ok(data.elements.has(attribute) && attribute !== 'none', id);
+    }
+    assert.ok(enemy.weak.every(attribute => !enemy.resist.includes(attribute)), id);
+    if (['midboss', 'regionalBoss', 'optionalBoss'].includes(profile.grade)) {
+      assert.ok(enemy.boss, id);
+      assert.deepEqual(Object.keys(enemy.statusAffinity).sort(), [...data.statusEffects.keys()].sort(), id);
+      const ranks = Object.values(enemy.statusAffinity);
+      assert.ok([2, 3].includes(ranks.filter(rank => rank === '〇').length), id);
+      assert.ok([1, 2].includes(ranks.filter(rank => rank === '◎').length), id);
+    }
+  }
+
+  const strongEnemy = makeEnemy(data, 'map4_flame_ignel');
+  assert.deepEqual(
+    ['pierce', 'ice', 'water', 'fire', 'none'].map(attribute => elementMul(data, strongEnemy, attribute)),
+    [1.5, 1.5, 1.5, 0.5, 1],
+  );
+
+  const boss = makeEnemy(data, 'map1_well_keeper');
+  assert.ok(boss.boss);
+  const statusChance = (id, control = false) => enemyStatusChance(data, boss, 1, id, 0.4, control);
+  for (const [id, expected] of [['burn', 0.15], ['poison', 0.3], ['blind', 0.45], ['petrify', 0], ['doom', 0]]) {
+    assert.ok(Math.abs(statusChance(id) - expected) < 1e-9, id);
+  }
+  assert.ok(Math.abs(statusChance('sleep', true) - 0.09) < 1e-9);
+});
+
 test('STEP6: 公開45地点と236個体・新規34素材・固定能力・旧遠征を接続',()=>{
   assert.equal(data.worldRoutes.encounterRevision,'world-enemy-v2');assert.equal(data.worldRoutes.nodes.length,45);
   assert.equal(Object.keys(config.enemies).length,236);
