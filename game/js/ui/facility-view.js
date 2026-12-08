@@ -1,7 +1,7 @@
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
 import { availableJobs } from '../growth.js?v=rank-facilities-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
-import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, weaponCategoryFeature, withCraftFixedEffects } from '../individual-equipment.js?v=individual-weapon-rules-1';
+import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=legacy-rarity-display-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
@@ -13,7 +13,7 @@ import { craftRollQuality, gearRarity, gearRarityLabel } from '../equipment-scal
 import { knownCraftMaterialSources } from '../craft-material-sources.js?v=crafting-followup-1';
 import { isRecipeUnlocked } from '../recipe-unlocks.js';
 import { makeGear, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
-import { equipmentDetails, itemShopView } from './town-shops.js?v=rank-facilities-1';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=workshop-craft-details-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=rank-facilities-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
@@ -339,15 +339,15 @@ export function workshopView(data, g, act, rng, selection) {
       }),
       selectedDef?.id, id => { selection.recipe = id; }, selectedDef ? [
         el('header', {}, equipmentIcon(selectedDef, data) ?? uiIcon('gear'), heading(selectedDef.name)),
+        essenceChoices.length ? select('使うエッセンス',
+          [['', 'おまかせ（所持数の多い順）'], ...essenceChoices.map(id => [id, data.materials.get(id).name])],
+          id => { selection.craftEssence = id; redraw(); }, essenceId ?? '') : null,
+        btn('制作する', () => act(game => craft(data, game, selectedDef, rng(), options)), !canMake),
         selectedDef.recipeDescription && !recipe?.weaponCrafting
           ? el('p', { class: 'shop-description' }, selectedDef.recipeDescription) : null,
-        selectedDef.slot === 'weapon' ? el('p', { class: 'small muted' },
-          `武器特性：${weaponCategoryFeature(data, data.weaponTypes.get(selectedDef.kind), g)}`) : null,
         previewStats.crafted && !recipe?.affixQuality ? el('p', { class: 'small' }, `固有候補（この中から2〜4個）：${Object.entries(uniqueCandidates(data, selectedDef))
           .map(([key, value]) => describeEffect(data, key, Array.isArray(value)?(value[0]+value[1])/2:value)).join('、')}`) : null,
-        el('p', { class: 'small muted' }, recipe?.affixQuality
-          ? `エンチャントは0〜${recipe.affixQuality.slots}枠。枠数と数値の引きでレアリティが決まります。`
-          : '共通効果は0〜2個です。数値は制作時に抽選します。'),
+        !recipe?.affixQuality ? el('p', { class: 'small muted' }, '共通効果は0〜2個です。数値は制作時に抽選します。') : null,
         previewStats.crafted && !recipe?.affixQuality ? el('p', { class: 'small' }, `製作品の基礎性能：×${Number(data.balance.crafting?.base_multiplier ?? 1).toFixed(2)}（武器・防具・盾・マント）。装飾品は抽選効果で性能が決まります。`) : null,
         el('p', { class: `small ${g.gold < price ? 'error' : ''}` },
           `制作費：${price} G（所持：${g.gold} G${g.gold < price ? `／不足：${price - g.gold} G` : ''}）`),
@@ -364,11 +364,8 @@ export function workshopView(data, g, act, rng, selection) {
               + (via ? `（${via}を変換）` : ''))))
               : el('p', { class: 'muted' }, '入手先は未判明です。'));
         }),
-        el('p', { class: 'small muted' }, '性能比較は追加効果の抽選前の値です。'),
-        equipmentDetails(data, g, withCraftFixedEffects(selectedDef, preview.craftFixedEffects), preview),
-        essenceChoices.length ? select('使うエッセンス', [['','おまかせ（所持数の多い順）'], ...essenceChoices.map(id=>[id,data.materials.get(id).name])],
-          id => { selection.craftEssence = id; redraw(); },essenceId ?? '') : null,
-        btn('制作する', () => act(game => craft(data, game, selectedDef, rng(), options)), !canMake),
+        equipmentDetails(data, g, withCraftFixedEffects(selectedDef, preview.craftFixedEffects), preview,
+          { showWeaponFeature: false }),
       ] : [], 'この条件で作れる装備はありません。絞り込みを確認してください。',
       recipePagination(page, (n, focus) => { selection.craftPage = n; redraw(focus); })));
     if (focusPage) (deck.querySelector(`[data-catalog-page="${focusPage}"]:not([disabled])`)
