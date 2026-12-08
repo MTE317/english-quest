@@ -155,10 +155,9 @@ export function itemShopWithWorkbench(data, game, selection, act) {
 }
 
 export function workshopView(data, g, act, rng, selection) {
-  const workshopLevel = g.facilities.workshop ?? 1;
   const craftEntries = [...data.equipment.values()].flatMap(def => {
-    const access = craftAccess(data, def, workshopLevel, g);
-    return access && (access.unlocked || !access.recipe?.hiddenUntilUnlocked) ? [{ def, ...access }] : [];
+    const access = craftAccess(data, def);
+    return access ? [{ def, ...access }] : [];
   });
   const gearEntries = () => [
     ...g.storage.gear.map(item => ({ item, location: '所持品' })),
@@ -237,8 +236,7 @@ export function workshopView(data, g, act, rng, selection) {
       && (!subcategoriesForType || subcategory === 'all' || subcategoriesForType.of(def) === subcategory)
       && (star === 'all' || def.star === Number(star))
       && (!selection.craftableOnly || canCraft(data, g, def)))
-      .sort((a, b) => Number(b.unlocked) - Number(a.unlocked)
-        || a.def.star - b.def.star || a.def.name.localeCompare(b.def.name, 'ja'));
+      .sort((a, b) => a.def.star - b.def.star || a.def.name.localeCompare(b.def.name, 'ja'));
     const selected = filtered.find(({ def }) => def.id === selection.recipe) ?? filtered[0];
     const forCraft = def => armorAcquisitionDefinition(data, def.id) ?? (usesIndividualEquipment(data) ? individualDefinition(data, def.id) : def);
     const selectedDef = selected?.def && forCraft(selected.def);
@@ -281,10 +279,10 @@ export function workshopView(data, g, act, rng, selection) {
               checked: Boolean(selection.craftableOnly) === only,
               onchange: () => { selection.craftableOnly = only; redraw(); },
             }), label))),
-      el('p', { class: 'muted small' }, `条件に合う制作候補：${filtered.length}件（解禁済み：${filtered.filter(entry => entry.unlocked).length}件）`),
-      iconCatalog(filtered.map(({ def, requiredLevel, unlocked }) => ({
+      el('p', { class: 'muted small' }, `条件に合う制作候補：${filtered.length}件`),
+      iconCatalog(filtered.map(({ def }) => ({
         id: def.id, name: forCraft(def).name,
-        caption: '★' + def.star + (unlocked ? '' : requiredLevel == null ? '・未解禁' : '・工房Lv' + requiredLevel),
+        caption: '★' + def.star,
         icon: () => equipmentIcon(forCraft(def), data) ?? uiIcon('gear') })),
       selectedDef?.id, id => { selection.recipe = id; }, selectedDef ? [
         el('header', {}, equipmentIcon(selectedDef, data) ?? uiIcon('gear'), heading(selectedDef.name)),
@@ -298,9 +296,6 @@ export function workshopView(data, g, act, rng, selection) {
           ? `エンチャントを${recipe.affixQuality.slots}種類抽選し、数値の引きでレアリティが決まります。`
           : '共通効果は0〜2個です。数値は制作時に抽選します。'),
         previewStats.crafted && !recipe?.affixQuality ? el('p', { class: 'small' }, `製作品の基礎性能：×${Number(data.balance.crafting?.base_multiplier ?? 1).toFixed(2)}（武器・防具・盾・マント）。装飾品は抽選効果で性能が決まります。`) : null,
-        selected.requirement || selected.requiredLevel != null
-          ? el('p', { class: `small ${selected.unlocked ? 'muted' : 'error'}` },
-            `解禁：${selected.requirement ?? `工房Lv${selected.requiredLevel}（現在Lv${workshopLevel}）`}`) : null,
         el('p', { class: `small ${g.gold < price ? 'error' : ''}` },
           `制作費：${price} G（所持：${g.gold} G${g.gold < price ? `／不足：${price - g.gold} G` : ''}）`),
         needs.map(m => {

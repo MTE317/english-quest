@@ -57,11 +57,8 @@ export function canBrew(data, game, recipe) {
 }
 
 function craftPayment(data, game, def) {
-  const access = craftAccess(data, def, game.facilities.workshop ?? 1, game);
+  const access = craftAccess(data, def);
   if (!access) throw new Error('制作できない装備です。');
-  if (!access.unlocked) {
-    throw new Error(access.requirement ? '制作の解禁条件：' + access.requirement : '工房ランクが足りません。');
-  }
   const { recipe } = access;
   const price = Number(recipe?.gold ?? data.economy.get(def.star)?.craft_gold);
   if (!Number.isFinite(price) || price < 0) throw new Error('制作費が未設定です。');
@@ -92,11 +89,8 @@ export function facilityMaxRank(data, id) {
 /** 次の投資で実際に増える内容。空の段階への支払いは許可しない。 */
 export function facilityUnlocks(data, id, rank) {
   if (id === 'workshop') {
-    const recipes = [...data.equipment.values()]
-      .filter(def => craftAccess(data, def, rank)?.unlocked && !craftAccess(data, def, rank - 1)?.unlocked)
-      .map(def => def.name);
     const grade = data.enchantGrades.find(r => Number(r.workshop_rank) === rank);
-    return [...recipes, ...(grade ? [`エンチャント倍率 ${facilityValueMul(data,{facilities:{workshop:rank}})}倍`] : [])];
+    return grade ? [`エンチャント倍率 ${facilityValueMul(data, { facilities: { workshop: rank } })}倍`] : [];
   }
   if (id === 'item_shop') return [
     ...[...data.items.values()].filter(it => it.source === '店' && it.price > 0 && it.shopRank === rank).map(it => it.name),

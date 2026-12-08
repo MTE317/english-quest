@@ -67,7 +67,7 @@ test('旧セーブのランク・累積点・工房投資と合格済みの試�
   assert.deepEqual(game.facilities, snapshot);
 });
 
-test('11段階の投資額とギルド上限、★11・★12防具の同時解放', () => {
+test('工房投資は11段階の費用とギルド上限に従い、エンチャント倍率を上げる', () => {
   const game = fresh();
   assert.deepEqual(data.ranks.map(row => row.facilityCap), [1,2,3,4,5,6,7,8,9,10,11]);
   assert.ok(!data.facilities.some(f => f.id === 'equipment_shop'));
@@ -81,17 +81,11 @@ test('11段階の投資額とギルド上限、★11・★12防具の同時解�
   game.gold = 22000;
   facilityUpgrade(data, game, 'workshop');
   assert.equal(game.gold, 0);
-  const levelTwo = facilityUnlocks(data, 'workshop', 2);
-  assert.ok(levelTwo.includes(data.equipment.get('heavy_head_t3').name));
-  assert.ok(!levelTwo.includes(data.equipment.get('sword_t3').name));
+  assert.deepEqual(facilityUnlocks(data, 'workshop', 2), ['エンチャント倍率 0.8倍']);
   assert.throws(() => facilityUpgrade(data, game, 'workshop'), /上限/);
   game.rank = 'S'; game.gold = 2000000;
   game.facilities.workshop = 10;
-  const unlocked = facilityUnlocks(data, 'workshop', 11);
-  for (const tier of [21, 23]) {
-    assert.ok(unlocked.includes(data.equipment.get(`heavy_head_t${tier}`).name));
-    assert.ok(!unlocked.includes(data.equipment.get(`sword_t${tier}`).name));
-  }
+  assert.deepEqual(facilityUnlocks(data, 'workshop', 11), ['エンチャント倍率 1.8倍']);
   facilityUpgrade(data, game, 'workshop');
   assert.equal(game.facilities.workshop, 11);
 });

@@ -26,12 +26,10 @@ export function installMap1Crafting(data, config, map1Nodes) {
   }
   const locations = new Map(map1Nodes.map(node => [node.key, data.worldRoutes.nodes.find(n => n.id === node.id)]));
   const sites = new Map();
-  const star1 = [];
   const encounters = new Map();
   for (const node of locations.values()) {
     if (!node) throw new Error('MAP1の報酬地点が見つかりません。');
     sites.set(node.id, node);
-    if (node.rank === 1) star1.push(node.id);
     encounters.set(node.key, new Set([
       ...node.sections.flatMap(section => section.pool),
       ...Object.values(node.fixedBattles).flatMap(battle => battle.enemies),
@@ -98,8 +96,7 @@ export function installMap1Crafting(data, config, map1Nodes) {
       throw new Error('MAP1の製作品の固定効果が不正：' + id);
     }
     recipes.set(id, { id, series, gold, materials, gate, common, weaponBase,
-      hiddenUntilUnlocked: change === 'move_drop' || series === 'advanced', map1Crafting: true,
-      affixQuality, fixedEffects: affixQuality ? fixedEffects : undefined });
+      map1Crafting: true, affixQuality, fixedEffects: affixQuality ? fixedEffects : undefined });
   }
 
   const regionalMaterials = new Map();
@@ -123,7 +120,7 @@ export function installMap1Crafting(data, config, map1Nodes) {
     const recipe = recipes.get(id);
     if (affixQuality && recipe) recipe.fixedEffects = { ...recipe.fixedEffects, ...effects };
   }
-  data.map1Crafting = { version: config.version, sites, star1, drops, sources, recipes, regionalMaterials, affixQuality, namedCraftEffects };
+  data.map1Crafting = { version: config.version, sites, drops, sources, recipes, regionalMaterials, affixQuality, namedCraftEffects };
   installRegionalCrafting(data, config.regional);
   return data;
 }
@@ -135,25 +132,6 @@ export function map1WorkshopDrops(profile) {
 export function usesMap1Loot(data, run, dungeonId = run?.dungeonId) {
   const config = data.map1Crafting;
   return Boolean(config && run?.map1CraftingVersion === config.version && config.sites.has(dungeonId));
-}
-
-export function map1CraftAccess(data, recipe, game) {
-  const { gate } = recipe;
-  const cleared = game?.cleared ?? {};
-  switch (gate) {
-    case 'start':
-      return { unlocked: true, requirement: '開始時' };
-    case 'three_star1': {
-      const count = data.map1Crafting.star1.filter(id => cleared[id] > 0).length;
-      return { unlocked: count >= 3, requirement: '異なる★1地点を3か所踏破（' + Math.min(count, 3) + '/3）' };
-    }
-    case 'valley_clear':
-      return { unlocked: cleared.map1_valley > 0, requirement: '獣群の谷を踏破' };
-    case 'castle_clear':
-      return { unlocked: cleared.map1_castle > 0, requirement: '荊冠の古城を踏破' };
-    default:
-      return { unlocked: (game?.catalog?.defeats?.[gate] ?? 0) > 0, requirement: data.monsters.get(gate).name + 'を討伐' };
-  }
 }
 
 export function knownMap1MaterialSources(data, game, material) {

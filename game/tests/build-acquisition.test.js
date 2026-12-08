@@ -20,9 +20,9 @@ const additions = data.balance.content_updates;
 
 test('序盤の専用装備は固有候補を持つユニークとして制作・再抽選できる', () => {
   const entries = [...data.equipment.values()].flatMap(def => {
-    const access = craftAccess(data, def, 3);
+    const access = craftAccess(data, def);
     const rank = Number(access?.recipe?.workshop_rank);
-    return access?.unlocked && [1, 2, 3].includes(rank) ? [{ def, recipe: access.recipe, rank }] : [];
+    return [1, 2, 3].includes(rank) ? [{ def, recipe: access.recipe, rank }] : [];
   });
   assert.ok(entries.length >= 92);
   for (const { def, recipe, rank } of entries) {

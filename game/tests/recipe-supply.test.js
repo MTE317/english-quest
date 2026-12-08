@@ -65,18 +65,19 @@ function provision(game,recipe){
   return after;
 }
 
-test('15 repaired equipment recipes: repeatable mapped inputs, same level and price, actual crafting and quantity',()=>{
+test('15 repaired equipment recipes: mapped inputs, existing price, and crafting at workshop Lv1',()=>{
   assert.equal(Object.keys(plan.craft).length,15);
   for(const [id,row] of Object.entries(plan.craft)){
-    const def=data.equipment.get(id), game=fresh(), level=def.star, oldDef=old.equipment.get(id);
-    assert.equal(craftAccess(old,oldDef,level).recipe.materials,row.from,id);
-    game.facilities.workshop=level-1;game.gold=100000;
-    const effective=craftAccess(data,def,level).recipe;
+    const def=data.equipment.get(id), game=fresh(), oldDef=old.equipment.get(id);
+    const oldRecipe=craftAccess(old,oldDef).recipe;
+    assert.equal(oldRecipe.materials,row.from,id);
+    assert.equal(game.facilities.workshop,1);
+    game.gold=100000;
+    const effective=craftAccess(data,def).recipe;
     assert.equal(effective.materials,row.to,id);
-    assert.equal(effective.gold,craftAccess(old,oldDef,level).recipe.gold,id);
-    const after=provision(game,effective);
+    assert.equal(effective.gold,oldRecipe.gold,id);
     assert.equal(canCraft(data,game,def),false,id);
-    game.facilities.workshop++;
+    const after=provision(game,effective);
     assert.equal(canCraft(data,game,def),true,id);
     const uid=game.nextUid;
     craft(data,game,def,()=>0.4);
