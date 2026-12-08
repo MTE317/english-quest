@@ -30,7 +30,7 @@ function materialsFor(recipe, star = 3) {
     : Object.fromEntries(parseAmounts(recipe.materials).map(({ id, count }) => [id, count]));
 }
 
-test('#405の全130本を工房Lv1の初期セーブで、指定の費用・素材・固定効果・6枠で製作する', () => {
+test('#405の全130本を工房Lv1の初期セーブで、指定の費用・素材・固定効果と抽選枠で製作する', () => {
   const text = readFileSync(new URL('../../docs/design/star2-star3-weapon-redesign.md', import.meta.url), 'utf8');
   const rows = text.split('\n').filter(row => /^\| [23] \| (既存|新規) \|/.test(row));
   const earlyIds = [...data.weaponCrafting.keys()].filter(id => data.equipment.get(id).star <= 3);
@@ -72,7 +72,7 @@ test('#405の全130本を工房Lv1の初期セーブで、指定の費用・素�
       assert.ok(!plains.has(def.kind), id);
       plains.add(def.kind);
     }
-    assert.equal(new Set(Object.keys(item.affixes).map(effectFamily)).size, 6, id);
+    assert.equal(new Set(Object.keys(item.affixes).map(effectFamily)).size, 2, id);
     for (const [key] of fixed) assert.equal(item.affixes[key], undefined, id);
     if (actual.addedElement) assert.equal(item.affixes['ELEMENT:' + actual.addedElement], undefined, id);
     assert.deepEqual(item.craftRating, affixV2CraftRating(data, actual, item.affixes, item.affixContext.workshopMultiplier), id);
@@ -121,7 +121,7 @@ test('★4・★5の123本は工房Lv1で製作でき、拡張用の仮枠6本�
     const actual = gearDef(data, item);
     const fixed = Object.keys(actual.intrinsicEffects);
     assert.equal(item.id, id);
-    assert.equal(new Set(Object.keys(item.affixes).map(effectFamily)).size, 6, id);
+    assert.equal(new Set(Object.keys(item.affixes).map(effectFamily)).size, 2, id);
     assert.deepEqual(item.craftRating, affixV2CraftRating(data, actual, item.affixes, item.affixContext.workshopMultiplier), id);
     assert.deepEqual(item.craftPaidMaterials, stock, id);
     assert.deepEqual(game.storage.materials, {}, id);
@@ -269,7 +269,7 @@ test('既存個体の性能と新規製作品の固定効果・倍率が保存�
     const key = Object.keys(item.affixes).find(key => data.affixV2.registry.get(key).numeric);
     assert.ok(key);
     reroll(data, resumed.game, item, key, seededRng(65));
-    assert.equal(Object.keys(item.affixes).length, 6, item.id);
+    assert.equal(Object.keys(item.affixes).length, 2, item.id);
   }
   assert.equal(silver.craftBaseMultiplier, 1.21);
   assert.deepEqual(gearDef(data, hammer).intrinsicEffects, { 'TYPE_BONUS:golem': 15 });

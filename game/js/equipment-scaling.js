@@ -21,9 +21,10 @@ export function gearRarityLabel(data, rarity) {
 }
 
 export function craftRollQuality(gear) {
-  const slots = Object.keys(gear.affixes ?? {}).length;
   const score = gear.craftRating?.score;
-  return slots && Number.isFinite(score) ? `引きの平均 ${((score / slots - 1) * 100).toFixed(1)}%` : null;
+  // All nonempty craft ratings use the same 6–12 scale.
+  return Object.keys(gear.affixes ?? {}).length && Number.isFinite(score)
+    ? `引きの平均 ${((score / 6 - 1) * 100).toFixed(1)}%` : null;
 }
 
 export function rarityBonus(data, rarity) {

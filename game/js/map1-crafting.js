@@ -11,6 +11,18 @@ const workshopDrops = new Set([ENCHANT_POWDER_ID,
 const positive = value => Number.isSafeInteger(value) && value > 0;
 const chance = value => positive(value) && value < 100;
 
+function validAffixQuality({ slots, slotWeights, thresholdsBySlots, thresholds }) {
+  const rarityThresholdCounts = [0, 2, 3, 6, 6, 6, 6];
+  return slots === 6 && Array.isArray(slotWeights) && slotWeights.length === slots + 1
+    && slotWeights.every(positive) && slotWeights.reduce((sum, weight) => sum + weight, 0) === 100
+    && Array.isArray(thresholdsBySlots) && thresholdsBySlots.length === slots
+    && [...thresholdsBySlots, thresholds].every((row, count) =>
+      Array.isArray(row) && row.length === rarityThresholdCounts[count]
+      && row.every((score, index) =>
+        Number.isFinite(score) && score > slots && score <= 2 * slots
+        && (!index || score > row[index - 1])));
+}
+
 /** The MAP1 tables are keyed by entry location, not by the monster's global definition. */
 export function installMap1Crafting(data, config, map1Nodes) {
   if (!config) return data;
@@ -18,11 +30,8 @@ export function installMap1Crafting(data, config, map1Nodes) {
     throw new Error('MAP1の製作設定に対応していません。');
   }
   const affixQuality = config.affixQuality;
-  if (affixQuality && (affixQuality.slots !== 6 || !Array.isArray(affixQuality.thresholds) || affixQuality.thresholds.length !== 6
-      || !affixQuality.thresholds.every((score, i, thresholds) =>
-        Number.isFinite(score) && score > affixQuality.slots && score <= 2 * affixQuality.slots
-        && (!i || score > thresholds[i - 1])))) {
-    throw new Error('MAP1の製作品のレアリティ境界が不正です。');
+  if (affixQuality && !validAffixQuality(affixQuality)) {
+    throw new Error('MAP1の製作品のエンチャント枠数・レアリティ設定が不正です。');
   }
   const locations = new Map(map1Nodes.map(node => [node.key, data.worldRoutes.nodes.find(n => n.id === node.id)]));
   const sites = new Map();

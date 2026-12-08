@@ -1,4 +1,4 @@
-import { usesMap1Loot } from '../map1-crafting.js?v=map1-crafting-1';
+import { usesMap1Loot } from '../map1-crafting.js?v=craft-affix-slots-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。

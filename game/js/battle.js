@@ -1,9 +1,9 @@
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=affix-combat-1';
-import { AFFIX_V2 } from './affix-rulebook-v2.js?v=affix-registry-1';
+import { AFFIX_V2 } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { DEX_COMBAT, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
-import { equipmentTier } from './equipment-scaling.js?v=legacy-rarity-display-1';
+import { equipmentTier } from './equipment-scaling.js?v=craft-affix-slots-1';
 import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { redesignChoices, redesignCoverFor, chargeForbidden, conditionalPower } from './enemy-actions-v2.js?v=enemy-redesign-step6';
 import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill, enemyBuffTarget } from './monster-skills.js?v=enemy-skills-1';

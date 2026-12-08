@@ -1,5 +1,5 @@
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
-import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
+import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=skill-retuning-1';
 import { installCombatRulebook } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { installWeaponCrafting, weaponCraftingDefinitions } from './weapon-crafting.js';
@@ -92,7 +92,7 @@ const FILES = {
   kokuinSlots: 'kokuin_slots.csv', // 旧セーブの刻印枠費用を返還するためだけに読む。
 };
 
-import { installMap1Crafting } from './map1-crafting.js?v=map1-crafting-1';
+import { installMap1Crafting } from './map1-crafting.js?v=craft-affix-slots-1';
 import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=enemy-redesign-step6';
 
 const byId = (rows, key = 'id') => new Map(rows.map((r) => [r[key], r]));

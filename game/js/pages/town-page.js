@@ -1,6 +1,6 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
+import { loadGameData } from '../gamedata.js?v=craft-affix-slots-1';
 import { GameSession } from '../save.js?v=study-journal-1';
 import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
 import { currentRank, seededRng } from '../dungeon.js?v=return-rank-1';
@@ -11,7 +11,7 @@ import {
 import { maxHp, maxMp, gearDef } from '../character.js?v=individual-weapon-rules-1';
 import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=first-job-fee-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, itemShopWithWorkbench, managementView, templeExtras } from '../ui/facility-view.js?v=legacy-rarity-display-1';
+import { workshopView, itemShopWithWorkbench, managementView, templeExtras } from '../ui/facility-view.js?v=craft-affix-slots-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';

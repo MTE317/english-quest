@@ -1,6 +1,6 @@
 import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=affix-combat-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js';
-import { usesMap1Loot } from './map1-crafting.js?v=map1-crafting-1';
+import { usesMap1Loot } from './map1-crafting.js?v=craft-affix-slots-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=expedition-days-1';

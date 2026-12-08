@@ -62,7 +62,19 @@
       ["u_bounty_nullox_new","map5_bounty_nullox","map5_null_eyris_mat:5",{"STATUS_RES:doom":9.6}]
     ]
   },
-  "affixQuality": {"slots":6,"thresholds":[8.63,9.10,9.49,9.84,10.16,10.60]},
+  "affixQuality": {
+    "slots": 6,
+    "slotWeights": [5, 7, 15, 30, 25, 13, 5],
+    "thresholdsBySlots": [
+      [],
+      [7.80, 9.60],
+      [8.32, 9.15, 10.28],
+      [8.46, 9.15, 9.71, 10.33, 10.86, 11.49],
+      [8.55, 9.13, 9.61, 10.10, 10.54, 11.14],
+      [8.60, 9.11, 9.54, 9.96, 10.32, 10.83]
+    ],
+    "thresholds": [8.63, 9.10, 9.49, 9.84, 10.16, 10.60]
+  },
   "namedCraftEffects": {
     "cr1_dagger":{"STATUS_ON_HIT:poison":6.4},
     "cr1_hammer":{"STATUS_ON_HIT:stun":6.4},
