@@ -188,7 +188,7 @@ test('工房では武器16種と防具9種を★・製作可否と組み合わ�
   assert.ok(definitions().every(def => def.kind === 'sword' && def.star === 2));
 }));
 
-test('公開データの工房でMAP1とMAP2〜5の解禁・制作・評価・分解を確認する', async t => {
+test('公開データの工房で武器の初期公開と、防具の解禁・制作・評価・分解を確認する', async t => {
   t.mock.method(globalThis, 'fetch', async url => {
     const file = new URL(url).pathname.split('/').at(-1);
     try { return new Response(await readFile(dataPath(file), 'utf8')); }
@@ -199,6 +199,28 @@ test('公開データの工房でMAP1とMAP2〜5の解禁・制作・評価・�
   });
   const modern = await loadGameData();
   assert.equal(modern.map1Crafting.recipes.size, 295);
+  fixture(({ game, view, button }) => {
+    assert.equal(game.facilities.workshop, 1);
+    game.gold = 650;
+    const selection = { craftCategory: 'weapon', recipe: 'u_well_maul' };
+    let root = view(selection);
+    const ids = nodes(root).map(node => node.attrs['data-workshop-item']).filter(Boolean);
+    assert.equal(ids.length, 367);
+    for (const id of ['u_well_maul', 'u_map4_ryuzan_drop', 'craft_bow_s6', 'dagger_t12', 'bow_t14']) {
+      assert.ok(ids.includes(id), id);
+    }
+    assert.doesNotMatch(root.textContent, /解禁：/);
+    assert.ok('disabled' in button(root, '制作する').attrs);
+    game.storage.materials = { goblin_boss_mat: 1, essence_humanoid_demon_1: 2 };
+    game.gold--;
+    assert.ok('disabled' in button(view(selection), '制作する').attrs);
+    game.gold++;
+    root = view(selection);
+    button(root, '制作する').click();
+    assert.equal(game.storage.gear.at(-1).id, 'u_well_maul');
+    assert.deepEqual(game.storage.materials, {});
+    assert.equal(game.gold, 0);
+  }, modern);
   fixture(({ game, view, button }) => {
     game.gold = 4500;
     game.worldJourney.visited = ['02'];
