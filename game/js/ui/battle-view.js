@@ -292,7 +292,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       partyToggle.setAttribute('aria-expanded', String(open));
       partyToggle.textContent = open ? '仲間の状態を閉じる' : partyToggleLabel;
     } }, partyToggleLabel);
-  const latest = el('span', { class: 'battle-log-latest' });
+  const latest = el('span', { id: 'battle-log-latest', class: 'battle-log-latest' });
   const history = el('ul', { class: 'battle-history' });
   const logDialog = el('dialog', { class: 'battle-encyclopedia battle-log-dialog', 'aria-labelledby': 'battle-log-title' },
     el('div', { class: 'battle-encyclopedia-body' },
@@ -300,7 +300,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       history,
       el('button', { onclick: () => logDialog.close(), autofocus: true }, '閉じる')));
   logDialog.addEventListener('click', (event) => { if (event.target === logDialog) logDialog.close(); });
-  const log = el('button', { class: 'battle-log', 'aria-label': '戦闘ログの履歴を開く',
+  const log = el('button', { class: 'battle-log', 'aria-label': '戦闘ログの履歴を開く', 'aria-describedby': latest.id,
     'aria-haspopup': 'dialog', onclick: () => {
       render(history, b.log.map(line => el('li', {}, battleLogText(line))));
       logDialog.showModal();
@@ -556,21 +556,21 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const targetable = (kind === 'ally' || kind === 'ko_ally') && indices.includes(index);
       const chosen = (selectedKind === 'ally' || selectedKind === 'ko_ally') && action.target === index;
       const classes = `battle-ally${index === actor ? ' active' : ''}${member.hp <= 0 ? ' down' : ''}`;
-      const status = member.hp <= 0 ? '戦闘不能' : `HP ${member.hp}/${hp}、MP ${member.mp}/${mp}`;
       const conditionNames = battleConditionLabels(data, { ...b.allies[index], hp: member.hp });
       const gauge = ultimateGauge(data, member);
+      const status = member.hp <= 0 ? '戦闘不能' : `HP ${member.hp}/${hp}、MP ${member.mp}/${mp}、EX ${gauge.value}/${gauge.max}`;
       const label = [member.name, index === actor ? '行動中' : '', status, ...conditionNames, targetable ? '対象に選ぶ' : '状態を見る'].filter(Boolean).join('、');
       return unitCard(classes, chosen, label, targetable ? () => select(index) : null, () => inspectAlly(index),
-        el('span', { class: 'battle-ally-heading' },
-          el('span', { class: 'battle-ally-icon', 'aria-hidden': 'true' }, portraitIcon(member.icon, { small: true })),
-          el('span', { class: 'battle-unit-name', title: member.name }, member.name)),
+        el('span', { class: 'battle-ally-icon', 'aria-hidden': 'true' }, portraitIcon(member.icon, { small: true })),
         el('span', { class: 'battle-ally-info' },
+          el('span', { class: 'battle-unit-name', title: member.name }, member.name),
           resource('HP', member.hp, hp, 'hp'),
           resource('MP', member.mp, mp, 'mp'),
-          resource('EX', gauge.value, gauge.max, `ultimate${gauge.ready ? ' ready' : ''}`),
-          conditions(conditionNames)));
+          resource('EX', gauge.value, gauge.max, `ultimate${gauge.ready ? ' ready' : ''}`)),
+        conditions(conditionNames));
     }));
-    render(latest, b.log.slice(-3).map(line => el('span', { class: 'battle-log-line' }, battleLogText(line))));
+    const line = b.log.at(-1);
+    render(latest, line == null ? null : el('span', { class: 'battle-log-line' }, battleLogText(line)));
   }
 
   let panelFocusFrame;
@@ -598,10 +598,11 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (focus) focusPanel(heading, question);
   }
 
-  function command(icon, label, onclick, detail = null, disabled = false) {
-    return el('button', { class: 'battle-command', onclick, disabled },
+  function command(icon, label, onclick, { detail, disabled = false, showLabel = false } = {}) {
+    const title = disabled && detail ? `${label}：${detail}` : label;
+    return el('button', { type: 'button', class: 'battle-command', 'aria-label': title, title, onclick, disabled },
       el('span', { class: 'battle-command-icon', 'data-command-icon': icon, 'aria-hidden': 'true' }),
-      el('span', { class: 'battle-command-copy' }, label, detail ? el('small', {}, detail) : null));
+      showLabel ? el('span', { class: 'battle-command-copy' }, label, detail ? el('small', {}, detail) : null) : null);
   }
 
   const battleMp = skill => skillMp(data, g.party[b.turn.i], skill, { battle: b, actor: b.turn.i });
@@ -616,7 +617,9 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const notice = message ? el('p', { class: 'battle-notice', role: 'status' }, message) : null;
     if (opts.landing) {
       showPanel(`${member.name}の番`,[notice,el('p',{class:'battle-notice'},'跳躍から着地して攻撃する。追加のMP消費なし。'),
-        el('div',{class:'battle-commands battle-commands-single'},command('skill','着地攻撃',()=>ask(opts.landing),b.enemies[opts.landing.target].name))]);
+        el('div',{class:'battle-commands battle-commands-single'}, command('skill', '着地攻撃', () => ask(opts.landing), {
+          detail: b.enemies[opts.landing.target].name, showLabel: true,
+        }))]);
       return;
     }
 
@@ -651,7 +654,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       command('skill', 'スキル', () => showCommand('skill')),
       command('ultimate', '奥義', () => showCommand('ultimate')),
       command('item', '道具', () => showCommand('item')),
-      command('flee', '逃亡', () => choose({ type: 'flee' }), opts.flee.reason, !!opts.flee.reason))]);
+      command('flee', '逃亡', () => choose({ type: 'flee' }), { detail: opts.flee.reason, disabled: !!opts.flee.reason }))]);
   }
 
   function listChoice(name, amount, detail, onclick, reason, icon = null) {
@@ -837,7 +840,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (indices.length === 1) return select(indices[0]);
 
     drawField(b.turn.i, { kind, indices, select });
-    const enemyTargets = kind === 'enemy' ? el('div', { class: 'battle-targets' }, b.enemies.flatMap((enemy, index) => enemyCanAct(enemy) ? [index] : []).map((index) => {
+    const hasBlockedEnemy = b.enemies.some((enemy, index) => enemyCanAct(enemy) && targetReasons[index]);
+    const enemyTargets = kind === 'enemy' ? el('div', { class: `battle-targets${hasBlockedEnemy ? '' : ' battle-targets-redundant'}` }, b.enemies.flatMap((enemy, index) => enemyCanAct(enemy) ? [index] : []).map((index) => {
       const enemy = b.enemies[index];
       const reason = targetReasons[index];
       return el('button', { disabled: !!reason, onclick: () => select(index) }, `${enemy.icon} ${enemy.name}${reason ? `・${reason}` : ''}`);
