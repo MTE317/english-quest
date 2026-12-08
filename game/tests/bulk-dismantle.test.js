@@ -42,16 +42,21 @@ test('装備中のものは対象外で、まとめて分解の結果は1個ず�
   const filter = { stars: [1, 2], rarities: ['common', 'uncommon'] };
   const targets = bulkDismantleTargets(data, game, filter);
   assert.ok(!targets.includes(worn));
+  game.storage.materials.enchant_powder = 4;
+  items.c1b.craftPaidMaterials = { slime_mat: 3, enchant_powder: 2 };
   const expected = bulkDismantleYield(data, targets);
   assert.equal(expected.count, 4);
-  assert.equal(expected.powder, 1);
-  const message = dismantleMany(data, game, filter);
+  assert.equal(expected.powder, 0);
+  assert.deepEqual(expected.craftRefund, { slime_mat: 1 });
+  const message = dismantleMany(data, game, filter, { ...expected, uids: targets.map(gear => gear.uid) });
   assert.match(message, /装備4個を分解/);
+  assert.doesNotMatch(message, /エンチャント粉/);
   assert.equal(member.equip.weapon, worn);
   assert.deepEqual(game.storage.gear.map(g => g.uid).sort(), [items.r2, items.e1, items.uq1].map(g => g.uid).sort());
   assert.equal(game.storage.materials.enhancement_stone_fragment_1, 3);
   assert.equal(game.storage.materials.enhancement_stone_fragment_2, 1);
-  assert.equal(game.storage.materials.enchant_powder, 1);
+  assert.equal(game.storage.materials.enchant_powder, 4);
+  assert.equal(game.storage.materials.slime_mat, 1);
 });
 
 test('対象がないときは在庫を変えずにエラー', () => {

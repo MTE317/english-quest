@@ -75,7 +75,7 @@ test('通常・レア・季節限定レア素材は★別の新単価、ボス�
   assert.equal(game.storage.materials.slime_mat, undefined);
 });
 
-test('D2: ★1→II/★2→III/★3→IV/★4→Vが上限。旧+10に推定還元なし、粉は抽選効果だけ', () => {
+test('D2: ★1→II/★2→III/★3→IV/★4→Vが上限。旧+10に推定還元なし、旧追加効果の粉も0個', () => {
   for (let star=1;star<=4;star++) {
     const g=setup();
     const origin=addGear(g,star,'origin',10);
@@ -85,7 +85,7 @@ test('D2: ★1→II/★2→III/★3→IV/★4→Vが上限。旧+10に推定還�
     assert.equal(origin.enhancePaidFragments,undefined);
     assert.equal(Object.values(bulkDismantleYield(data,[origin]).fragments)[0],3);
     dismantle(data,g,origin);
-    assert.deepEqual(g.storage.materials,{[stoneFragmentId(stage)]:3,enchant_powder:2});
+    assert.deepEqual(g.storage.materials,{[stoneFragmentId(stage)]:3});
     assert.throws(()=>dismantle(data,g,origin));
   }
 });
