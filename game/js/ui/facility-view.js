@@ -12,7 +12,7 @@ import { knownMap1MaterialSources } from '../map1-crafting.js?v=map1-crafting-1'
 import { makeGear, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=facility-investment-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=map1-craft-quality-1';
+import { craft, brew, craftAccess, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=regional-craft-quality-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
 import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
@@ -252,7 +252,7 @@ export function workshopView(data, g, act, rng, selection) {
       }));
     const previewStats = selectedDef && craftGearStats(selectedDef, recipe);
     const preview = selectedDef ? { ...makeGear({}, selectedDef.id, {
-      ...(recipe?.map1Crafting && usesAffixV2(data) ? { effectSchema: AFFIX_V2 } : {}),
+      ...(recipe?.affixQuality || (recipe?.map1Crafting && usesAffixV2(data)) ? { effectSchema: AFFIX_V2 } : {}),
     }), ...previewStats } : null;
     const price = selectedDef ? Number(recipe?.gold ?? data.economy.get(selectedDef.star).craft_gold) : 0;
     const canMake = canCraft(data, g, selectedDef);
