@@ -19,9 +19,9 @@
 
 工房で「★1の基本素材（種類不問）」や「第1段階のエッセンス（種類不問）」が不足すると、分かっている敵・地点があっても、個別素材のような案内が出ない。[工房の不足表示](../../game/js/ui/facility-view.js#L311)は素材IDを単位にし、[逆引き](../../game/js/craft-material-sources.js)は個別IDで照合する。全45地点を訪問・全236体に遭遇した状態を組み、現在のマスターと処理を実行すると `basic_any_1`／`essence_any_1` は各0件、個別の `slime_mat` は3件、`essence_life_1` は12件。完成品の制作を妨げる不具合ではない。#403の訪問済み・遭遇済みだけ表示するルールを維持しつつ、種類不問の合致候補も案内するか、案内は個別素材だけに絞るか確認したい。推奨は前者（ネタバレは増やさない）。今回はコードを変更しない。
 
-### 工房で表示する条件は現行のまま
+### 棚卸し時点のレシピ表示（履歴）
 
-[#408](https://github.com/MTE317/english-quest/pull/408)／[#410](https://github.com/MTE317/english-quest/pull/410) が個別条件を撤廃し、[#412](https://github.com/MTE317/english-quest/pull/412) はそれを維持。素材を最初に入手したときレシピを表示する案は現行仕様ではなく、このPRでは採用しない。表示条件を再導入する場合は別件として扱う。
+[#408](https://github.com/MTE317/english-quest/pull/408)／[#410](https://github.com/MTE317/english-quest/pull/410) が個別条件を撤廃し、[#412](https://github.com/MTE317/english-quest/pull/412) はそれを維持。素材を最初に入手したときレシピを表示する案は現行仕様ではなく、このPRでは採用しない。その後、[#424](https://github.com/MTE317/english-quest/pull/424) で討伐・指定地点への到達による[解放と匿名表示](../specs/equipment-crafting.md#レシピの解放)を実装した。
 
 ### バックパックの「24枠」は現行制限ではない
 
