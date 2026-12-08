@@ -2,7 +2,9 @@
 
 2026-12-06の作業指示書に基づく。採用済み方針、暫定数値、未実装を区別する。自動マージ・本番反映なし。
 
-## 現在地
+## 導入当時の位置づけ（履歴）
+
+現行の地図・入場は[遠征の操作](dungeon-flow-ui.md)、報酬は[敵別素材](monster-materials.md)、敵編成は[STEP6反映記録](../design/world-enemy-redesign-step6-20261207/README.md)を参照。以下には当時の地形名、素材量、装備ドロップ、未制作の画像の記録も含む。
 
 装備基盤・MAP1〜5の全45地点・通し比較は [#273](https://github.com/MTE317/english-quest/pull/273) で統合。[#274](https://github.com/MTE317/english-quest/pull/274) で公開混成戦のEXP/AP、開発用クイズ、旧セーブ検証、MAP2〜5の生息情報料金を更新。その後の盾・サブ装備は[別仕様](shield-offhand.md)を参照。以下は各作業段階の履歴で、開始時の未完事項と計測値は当時のもの。
 

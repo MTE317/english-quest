@@ -1,65 +1,29 @@
-# English Quest 仕様索引
+# English Quest 現行仕様索引
 
-このディレクトリでは現行仕様と設計・履歴を区別する。E〜Sの昇格は累積名声のみ。昇格試験と素材納品は廃止済み。4施設へ個別に投資し、神殿はLv2〜7で追加36職を解放する。伝説6職は技能実装済み・通常解放条件未定。旧仕様を残す文書は履歴として読む。
+照合基準：`main` [`2ed3116c01b80bda36ebf897b0dbfc33b0a43c74`](https://github.com/MTE317/english-quest/commit/2ed3116c01b80bda36ebf897b0dbfc33b0a43c74)（#412反映）。これはソースの基準であり、公開サイトやスマートフォン実機での動作を示すものではない。
 
-[盾スキル：条件・強化・新規6技能](shield-skills.md) · [盾スキル検証](../../game/verification/shield-skills/README.md)
+## 現行仕様
 
-## 実装・配信・設計の区分
-
-- **mainで有効**：[#306](https://github.com/MTE317/english-quest/pull/306) でDEX、個別武器・盾、付与・再付与、新レシピを同時に有効化。[統合仕様とセーブ互換](integrated-rules-release.md)を参照。
-- **配信済み**：[#306のGitHub Pages配信](https://github.com/MTE317/english-quest/actions/runs/47632684416) と[公開版](https://mte317.github.io/english-quest/game/)の有効設定を確認済み。
-- **未確認**：iPhone Safari実機、実プレイでの操作・音声込みの所要時間。[検証チェックリスト](OPEN-ISSUES.md)を参照。
-- **設計のみ**：[#301](https://github.com/MTE317/english-quest/pull/301) の防具・マント・装飾品506件は再設計案で、現行データに未適用。旧仕様は、履歴またはセーブ互換としてのみ参照する。
-
-## 現行ルールの早見表
-
-- **冒険**：新規はMAP1の草原から。公開はMAP1〜5の45地点、敵236種（賞金首19体を含む）。MAP2〜5への入口はMAP1から個別に開き、全MAPを番号順に踏破する必要はない。MAP6〜16はストーンまで。
-- **戦闘と育成**：6人編成。正誤は行動の効果に反映され、公開ルートでは敵ごとのEXP・APを合算する。技能はツリー前提なしの習得・セット方式で、一部をAPで段階強化する。
-- **装備と素材**：初期装備は基本職の武器・頭・体・腕。騎士は銅の槍と銅の盾を装備して始まる。装備の店売り購入はなし。制作で揃え、売却は道具屋。サブ枠は武器または盾。[敵ごとの素材5枠](monster-materials.md)を使い、同段階エッセンスは2対1で交換できる。
-- **名声と学習**：E〜Sは累積名声だけで自動昇格。クエスト掲示板・素材納品・昇格試験は廃止。訓練場は[学習日誌](study-journal.md)へ置換。現実の学習時間を記録し、累計60分ごとに素材ガチャ1回。学習教材と冒険者ランクは独立。
-- **互換**：旧依頼・旧施設・旧遠征は新規冒険の仕様ではない。読み込みと一度限りの精算・補償には旧処理を残す。
-
-## 現行の正本
-
-| 領域 | 参照先 |
+| 知りたいこと | 主となる文書 |
 | --- | --- |
-| 施設の導線・ギルド・所持品 | [ギルド・パーティーへの機能統合](facility-navigation.md)。宿屋・図鑑・実績称号はギルド、所持品はパーティーのタブへ統合 |
-| 仲間の装備選択・比較 | [装備中の性能・絞り込み・比較ダイアログ](equipment-selection.md)。24件ページ、効果と仲間の能力値を分けて比較 |
-| 冒険者ランク、昇級 | [E〜Sの現行仕様](rank-promotion.md) |
-| 施設投資・神殿の職解放 | [4施設（神殿はLv7まで）](town-facilities-11.md) |
-| 世界地図・連続攻略（現行） | [MAP1〜5の実装と検証](equipment-and-world-progression-20261206.md)。全45地点・各MAP最大4段。初回入口は草原のみ |
-| 遠征画面・分岐確定・賞金首自動戦闘 | [操作・到着・戦利品表示](dungeon-flow-ui.md)。方向選択で移動確定、装備は単一ボックスの高レア順・個体詳細、出発元はプルダウン |
-| 旧ワールドマップ（履歴・継続中の旧遠征） | [旧ワールドストーンと連続攻略](world-journey.md) |
-| モンスターの強さ・エリート | [固定Lv・固定能力と同名エリート](fixed-monsters.md)。1024種の固定能力、レア素材・装備の優遇 |
-| 旧入門ルート（途中セーブ互換） | [風渡りの原と初回進行](intro-route.md) |
-| 旧★3の公開・D+素材経路（履歴） | [風鳴りの峡谷](howling-canyon-public.md) |
-| 以前の5ダンジョン先行版（履歴） | [旧公開条件](trial-five-dungeons.md) |
-| 冒険の単語学習・復習 | [日次上限50/100/150語・同日反復・再出題](adventure-learning.md)。初期値100語、英作文・チャンクはゲーム内学習の対象外 |
-| 教材の中身 | [教材基本版v1.0](../../data/learning/v1/README.md) |
-| 職業・技能 | [50職の設計基準v2](../jobs-baseline-v2.md)。基本8職・追加36職の44職が実装済み。各追加職の実装記録は `docs/additional-jobs-*-implementation.md`、伝説6職は技能実装済み・通常解放条件未定 |
-| 装備の★・レアリティ・強化値（実装） | [装備・素材・制作](equipment-crafting.md)。装備Lvの表示・計算と製作品質+15%を廃止 |
-| 武器熟練度の廃止 | [威力補正・表示の削除と旧セーブ互換](weapon-mastery-retirement.md) |
-| 二刀流パッシブ | [7職の追加技能・成立条件・移行](dual-wield.md)。習得とセットが必須。同職全技能は対象7職のみ16種類 |
-| 盾とサブ装備 | [装備の互換・属性相性・素材入手先](shield-offhand.md) |
-| 統合DEX・個別装備・付与 | [採用の優先関係、セーブ互換、公開手順](integrated-rules-release.md) |
-| データ数値と実際の処理 | `data/` と `game/js/`。設計との差分がある間は「実装済み」と読み替えない |
+| 遠征の開始、MAPの枝分かれ、戦利品、帰還 | [MAP1〜5と遠征画面](dungeon-flow-ui.md) |
+| 敵ごとの基本・レア素材と報酬 | [敵別素材5枠](monster-materials.md) · [生息情報](guild-habitat-information.md) |
+| 制作条件、6枠、固定効果、再抽選、売却 | [装備・制作・エンチャント](equipment-crafting.md) |
+| エッセンスの段階、入手・交換・用途 | [素材とエッセンス](../essence-materials.md) |
+| 分解、強化石の欠片と資源回収 | [装備分解](stone-fragments.md) |
+| DEX・武器基礎値・盾・二刀流・技能 | [戦闘と育成](combat-and-jobs.md) · [装備比較](equipment-selection.md) |
+| 名声とランク、施設投資、職解放と初回転職 | [名声とランク](rank-promotion.md) · [施設・町の費用](town-facilities-11.md) |
+| ギルド、道具屋、所持品のたどり方 | [町・パーティーの導線](facility-navigation.md) |
+| 現実の学習記録・素材ガチャ | [学習日誌](study-journal.md) |
+| 冒険の4択・日次上限・忘却曲線 | [冒険の単語学習](adventure-learning.md) · [教材](../../data/learning/v1/README.md) |
+| セーブ・旧遠征と個体の互換 | [統合仕様・公開作業の記録](integrated-rules-release.md) |
 
-## 地図・敵配置・ギルドの設計と実装記録
+画面や金額が変わるPRでは該当する主ページを更新する。数値表はリンクした `data/`、その数値を実際に使う処理は `game/js/`、実行例は `game/tests/` と `game/verification/` を確認する。CSVには旧版・移行用の列が残る場合があるので、参照元だけで現行仕様とは判定しない。
 
-| 領域 | 参照先 |
-| --- | --- |
-| ギルドの生息情報購入（実装） | [ダンジョンごとの生息情報](guild-habitat-information.md)。発見済みかつ料金設定済みの場所を買い切りで閲覧。未遭遇は？？？、季節は表示。ボス・賞金首の区別や図鑑の解放変更はなし |
-| MAP1の敵候補・編成・賞金首（実装） | [敵配置と賞金首の統合仕様](map1-encounters.md)・[仕様JSON](map1-encounters.json)。現行はMAP1〜5の賞金首3・4・4・4・4体を配置済み。 [実装・報酬の記録](equipment-and-world-progression-20261206.md) |
-| ワールドマップの拡張（MAP1・2と地域出口） | [各マップ9ダンジョン・最大4段](world-map-expansion.md)。2マップ計18地点、ストーンを地域境界にする接続図・方向表、高難度の終点、はずれ帰還。地域間接続・敵数値・報酬は暫定 |
-| MAP2〜5の地域役割・ボス・出口（採用時の設計記録） | [ボス・地域出口・高難度ルートの再設計](world-map-regions-2-5.md)。各9地点・最大4段、4〜5ボス地点、内部の中ボス付き各2地点、別MAP出口各2〜3本。全5MAP・45ダンジョン。MAP1古城15の5戦目中ボスを含む。実装差分は上の台帳を優先 |
-| ワールドマップ再設計の基礎ルール・履歴 | [実装前仕様整理](world-map-redesign.md)。初期入口1つ・到達ワープ・全体1〜10戦・踏破後の任意帰還。次期配置・方向調査などの変更点は上記の拡張案を優先する |
+## 設計案と履歴
 
-現在の公開範囲はMAP1〜5の45地点。[実装範囲・検証と残件](equipment-and-world-progression-20261206.md)と[MAP1の実装](world-map1-implementation.md)を参照。MAP6〜16は到達先のストーンのみで、旧遠征は[7地点版の記録](world-region1.md)を参照。
-
-## 関連設計・履歴
-
-[学習施設](learning-rank.md) · [世界・ダンジョン](world-dungeon.md) · [依頼と経済](quests-economy.md) · [装備と制作](equipment-crafting.md) · [戦闘・ジョブの旧整理](game-system.md) · [エンドゲーム](endgame.md) · [未解決事項](OPEN-ISSUES.md)
-
-`docs/game-overview.md` と `docs/checklist.md` は旧時点の履歴資料。旧Rランク、旧教材数、月会費、旧職業・技能、旧12段階施設、ランクによるダンジョン入場条件は新仕様の根拠にしない。名声の獲得ペース、世界の拡張、伝説職の解放条件は[未解決事項](OPEN-ISSUES.md)を参照。
-
-更新：2026-12-06。
+- **未実装・要判断**：MAP6以降の内部、伝説6職の通常解放方法、将来素材を使う★5武器の保留枠など。確認が必要な点は[未解決事項](OPEN-ISSUES.md)にまとめる。
+- **段階的に採用した設計**：#301の防具等の設計は、[#334](https://github.com/MTE317/english-quest/pull/334)・[#340](https://github.com/MTE317/english-quest/pull/340)を経て[#349](https://github.com/MTE317/english-quest/pull/349)で防具世代1を有効化。#411は設計、[#412](https://github.com/MTE317/english-quest/pull/412)が素材・制作の実装。元の設計表は当時の判断根拠で、すべての提案値が採用されたわけではない。
+- **地域・配置の履歴**：[MAP1〜5導入台帳](equipment-and-world-progression-20261206.md)、[MAP1初版](world-map1-implementation.md)、[MAP2〜5の設計](world-map-regions-2-5.md)、[地図と接続の再設計](world-map-expansion.md)、[先行の7地点](world-region1.md)、[旧ワールドストーン](world-journey.md)。現在の敵編成は [STEP6の反映記録](../design/world-enemy-redesign-step6-20261207/README.md) と [実装データ](../../data/world_enemy_redesign.json) を優先。
+- **旧システム**：[全体概要](../game-overview.md)、[旧チェックリスト](../checklist.md)、[戦闘・職の旧設計](game-system.md)、[学習施設](learning-rank.md)、[依頼と経済](quests-economy.md)、[エンドゲーム](endgame.md)。旧Rランク、JP、月会費、訓練、昇格試験、依頼掲示板、旧武器熟練度は新規プレイの根拠にしない。
+- [過去の実装台帳](../implementation-ledger.md) と [棚卸しの差分・検証](../verification/current-spec-audit-20261208.md)。
