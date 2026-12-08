@@ -278,10 +278,8 @@ export function workshopView(data, g, act, rng, selection) {
               onchange: () => { selection.craftableOnly = only; redraw(); },
             }), label))),
       el('p', { class: 'muted small' }, `条件に合う制作候補：${filtered.length}件（解禁済み：${filtered.filter(entry => entry.unlocked).length}件）`),
-      iconCatalog(filtered.map(({ def, recipe, requiredLevel, unlocked }) => ({
+      iconCatalog(filtered.map(({ def, requiredLevel, unlocked }) => ({
         id: def.id, name: forCraft(def).name,
-        rarity: recipe?.affixQuality ? undefined : recipe?.common ? 'common' : 'unique',
-        rarityName: recipe?.affixQuality ? undefined : recipe?.common ? 'コモン' : 'ユニーク',
         caption: '★' + def.star + (unlocked ? '' : requiredLevel == null ? '・未解禁' : '・工房Lv' + requiredLevel),
         icon: () => equipmentIcon(forCraft(def), data) ?? uiIcon('gear') })),
       selectedDef?.id, id => { selection.recipe = id; }, selectedDef ? [
