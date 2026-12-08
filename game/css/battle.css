@@ -412,7 +412,7 @@ body:has(.battle-screen) { background: #10171e; }
   overflow-wrap: anywhere;
 }
 .battle-controls-head h3:focus { outline: none; }
-.battle-controls:has(.battle-commands, .battle-target-prompt) { min-height: 0; }
+.battle-controls:has(.battle-commands, .battle-target-prompt, .battle-result) { min-height: 0; }
 .battle-panel-detail { color: var(--battle-dim); font-size: .78rem; }
 .battle-screen .battle-back {
   width: auto;
@@ -754,6 +754,7 @@ body:has(.battle-screen) { background: #10171e; }
   .battle-screen:not(.answering) .battle-enemies[data-count="8"] { padding-block: 8px; }
   .battle-screen:not(.answering) .battle-enemies[data-count="8"] .battle-enemy { --battle-enemy-action-space: 30px; }
   .battle-screen:not(.answering) .battle-enemies[data-count="8"] .battle-enemy-icon { min-height: 52px; }
+  .battle-screen:has(.battle-result) .battle-enemy { padding-top: 12px; }
 }
 
 /* 回復と被ダメージが同時でも、回復量は左側に独立して表示する。 */
