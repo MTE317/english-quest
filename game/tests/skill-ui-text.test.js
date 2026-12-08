@@ -102,15 +102,15 @@ test('全職と共通パッシブは、現行・旧世代の全Lvで倍率や効
   const { loadAuditData } = await import('../verification/advanced-skill-audit/audit-data.mjs');
   const data = loadAuditData();
   const detailPattern = /\d\s*(?:倍|[%％]|ポイント)|(?:基礎|威力)倍率|\b(?:STR|DEX|DEF|RES|MAG|SPD|LUK)\b/u;
-  const verify = (text, context) => {
-    assert.ok(text.length > 0 && text.length <= 80, context + ' ' + text);
+  const verify = (text, context, maxLength = 80) => {
+    assert.ok(text.length > 0 && text.length <= maxLength, context + ' ' + text);
     assert.doesNotMatch(text, detailPattern, context);
   };
   for (const skill of data.skills.values()) for (const generation of [0, 1]) {
     for (let level = 1; level <= skillMaxLevel(skill); level++) {
       const current = effectiveSkill(data, { learned: [skill.id] }, skill, { generation, level });
       const text = describeSkillForUI(data, current, level);
-      verify(text.split(' ／ ')[0], skill.id + ' Lv' + level + ' gen' + generation);
+      verify(text.split(' ／ ')[0], skill.id + ' Lv' + level + ' gen' + generation, skill.isFinal ? 55 : 80);
       assert.doesNotMatch(text, detailPattern, skill.id);
     }
   }

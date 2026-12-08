@@ -11,6 +11,7 @@ import {masterDamageBonus,masterCutBonus,conditionalTargetCrit,pursuitAccuracy,p
 import {allyEffectEntries,JOB_EFFECT_SECTIONS} from '../js/ui/battle-view.js';
 import {JOB_EFFECT_ICON} from '../js/ui/effect-icons.js';
 import {describeSkillForUI,describeSkillEffect} from '../js/skill-effects.js';
+import { skillUIMessage } from '../js/skill-ui-text.js';
 import {GameSession} from '../js/save.js';
 
 const data=realGameData(),ids=['assassin','bounty_hunter','dragoon'];
@@ -62,7 +63,8 @@ assert.equal(data.jobs.filter(job=>job.skillsReady).length,50);
       assert.equal(skillMaxLevel(skill),source.maxLevel);assert.deepEqual(skill.effect.prerequisites,source.prerequisites);
       for(let level=1;level<=source.maxLevel;level++){
         const used=effectiveSkill(data,{learned:[skill.id],skillLevels:{[skill.id]:level}},skill);
-        assert.equal(describeSkillForUI(data,used),source.simpleDescriptions[level-1]);
+        const description = used.isFinal ? skillUIMessage(used) : describeSkillForUI(data,used);
+        assert.equal(description,source.simpleDescriptions[level-1]);
         assert.equal(describeSkillEffect(data,used),source.effects[level-1]);
         assert.doesNotMatch(describeSkillForUI(data,used),/\d+(?:\.\d+)?倍|STR|MAG|DEF|RES/);stages++;
       }
