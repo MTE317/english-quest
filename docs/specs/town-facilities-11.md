@@ -20,7 +20,7 @@
 | A+ | 10 | +10 | 1.27 | 44 | — |
 | S | 11 | +10 | 1.30 | 44 | — |
 
-- 工房の強化上限は [施設段階](../../data/facility_ranks.csv)、現行方式の付与倍率は [付与データ](../../data/affix_rules_v2.json) の `workshop` を使う。装備レシピは[個別の解放ルール](equipment-crafting.md)に従う。
+- 工房の強化上限は [施設段階](../../data/facility_ranks.csv)、現行方式の付与倍率は [付与データ](../../data/affix_rules_v2.json) の `workshop` を使う。装備レシピは[個別の解放ルール](equipment-crafting.md#レシピの解放)に従う。
 - 道具屋は [道具マスター](../../data/items.csv) の `shop_rank`、調合は[調合レシピ](../../data/alchemy_recipes.csv)の `workshop_rank` で解放する。たとえばDで上回復薬、A+で大いなる炎よけの香のまとめ調合が開く。[施設別上限](../../data/facilities.csv) · [共通の解放判定](../../game/js/facilities.js)
 
 ## ジョブの解放と初回転職

@@ -1,6 +1,6 @@
 # English Quest 現行仕様索引
 
-照合基準：`main` [`2ed3116c01b80bda36ebf897b0dbfc33b0a43c74`](https://github.com/MTE317/english-quest/commit/2ed3116c01b80bda36ebf897b0dbfc33b0a43c74)（#412反映）。これはソースの基準であり、公開サイトやスマートフォン実機での動作を示すものではない。
+照合基準：`main` [`2ed3116c01b80bda36ebf897b0dbfc33b0a43c74`](https://github.com/MTE317/english-quest/commit/2ed3116c01b80bda36ebf897b0dbfc33b0a43c74)（#412反映時の棚卸し）。工房・素材関連は #413 マージ後の `e9255e3` で再照合。これはソースの基準であり、公開サイトやスマートフォン実機での動作を示すものではない。
 
 ## 現行仕様
 
@@ -8,7 +8,7 @@
 | --- | --- |
 | 遠征の開始、MAPの枝分かれ、戦利品、帰還 | [MAP1〜5と遠征画面](dungeon-flow-ui.md) |
 | 敵ごとの基本・レア素材と報酬 | [敵別素材5枠](monster-materials.md) · [生息情報](guild-habitat-information.md) |
-| 制作条件、6枠、固定効果、再抽選、売却 | [装備・制作・エンチャント](equipment-crafting.md) |
+| レシピ解放、0〜6枠、固定効果、再抽選、売却 | [装備・制作・エンチャント](equipment-crafting.md) |
 | エッセンスの段階、入手・交換・用途 | [素材とエッセンス](../essence-materials.md) |
 | 分解、強化石の欠片と資源回収 | [装備分解](stone-fragments.md) |
 | DEX・武器基礎値・盾・二刀流・技能 | [戦闘と育成](combat-and-jobs.md) · [装備比較](equipment-selection.md) |
