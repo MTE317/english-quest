@@ -844,7 +844,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const enemyTargets = kind === 'enemy' ? el('div', { class: `battle-targets${hasBlockedEnemy ? '' : ' battle-targets-redundant'}` }, b.enemies.flatMap((enemy, index) => enemyCanAct(enemy) ? [index] : []).map((index) => {
       const enemy = b.enemies[index];
       const reason = targetReasons[index];
-      return el('button', { disabled: !!reason, onclick: () => select(index) }, `${enemy.icon} ${enemy.name}${reason ? `・${reason}` : ''}`);
+      return el('button', { disabled: !!reason, onclick: () => select(index) }, `${enemy.name}${reason ? `・${reason}` : ''}`);
     })) : null;
     showPanel(actionLabel(action), [
       el('p', { class: 'battle-target-prompt' }, skill?.effect.rules?.move_blessing ? '加護の移動先を選ぶ' : magicPrimary ? '魔法追撃の主対象を選ぶ' : TARGET_PROMPT[kind]),
