@@ -111,10 +111,14 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8767';
         await info.getByRole('button', { name: '閉じる', exact: true }).tap();
         await openClose(); // コマンド段階
         await page.getByRole('button', { name: '攻撃', exact: true }).tap();
+        assert.equal(await page.locator('.battle-controls .battle-target-prompt').count(), 0);
+        const targetButtons = page.locator('.battle-controls .battle-targets button');
+        assert.equal(await targetButtons.count(), count);
         await openClose(); // 対象選択中
         assert.equal(await enemies.filter({ has: page.locator('.battle-enemy-icon') }).count(), count);
         assert.ok(await enemies.nth(1).evaluate(card => card.classList.contains('targetable')));
-        await enemies.nth(1).tap();
+        if (width === 320) await targetButtons.nth(1).tap();
+        else await enemies.nth(1).tap();
         assert.equal(await page.locator('.battle-answers button').count(), 4);
         assert.equal(await page.locator('.battle-party-toggle').count(), 0);
         assert.equal(await page.locator('.battle-party').isVisible(), false);

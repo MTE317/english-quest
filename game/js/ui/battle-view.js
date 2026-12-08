@@ -25,7 +25,7 @@ import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
 
 const TARGET_PROMPT = {
-  enemy: '攻撃する敵を選ぶ',
+  enemy: null,
   ally: '対象の味方を選ぶ',
   ko_ally: '倒れた味方を選ぶ',
 };
@@ -789,7 +789,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           el('button',{disabled:!selected.size,onclick:()=>ask({...action,targets:[...selected]})},'この味方を蘇生する')],{back:()=>showCommand(sub)});};
       return drawSelection();
     }
-    if (!TARGET_PROMPT[kind]) return ask({ ...action, target: null });
+    if (!Object.hasOwn(TARGET_PROMPT, kind)) return ask({ ...action, target: null });
 
     let indices;
     if (kind === 'enemy') {
@@ -836,8 +836,10 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const reason = targetReasons[index];
       return el('button', { disabled: !!reason, onclick: () => select(index) }, `${enemy.name}${reason ? `・${reason}` : ''}`);
     })) : null;
+    const prompt = skill?.effect.rules?.move_blessing ? '加護の移動先を選ぶ'
+      : magicPrimary ? '魔法追撃の主対象を選ぶ' : TARGET_PROMPT[kind];
     showPanel(actionLabel(action), [
-      el('p', { class: 'battle-target-prompt' }, skill?.effect.rules?.move_blessing ? '加護の移動先を選ぶ' : magicPrimary ? '魔法追撃の主対象を選ぶ' : TARGET_PROMPT[kind]),
+      prompt ? el('p', { class: 'battle-target-prompt' }, prompt) : null,
       enemyTargets,
     ], { back: () => showCommand(sub), focus: !!enemyTargets });
     if (!enemyTargets) screen.querySelector('button.targetable').focus({ preventScroll: true });
