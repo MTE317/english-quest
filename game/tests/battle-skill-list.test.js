@@ -43,7 +43,8 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     vm.runInContext(code, context);
     context.showCommand();
     const controls = panel.contents.find(node => node?.className === 'battle-commands').children;
-    assert.deepEqual(controls.map(button => button.textContent), ['攻撃', '防御', 'スキル', '奥義', '道具', '逃亡']);
+    assert.ok(controls.every(button => button.textContent === ''));
+    assert.deepEqual(controls.map(button => button.attrs['aria-label']), ['攻撃', '防御', 'スキル', '奥義', '道具', '逃亡']);
     assert.deepEqual(controls.map(button => button.children[0].attrs['data-command-icon']), ['attack', 'guard', 'skill', 'ultimate', 'item', 'flee']);
     assert.ok(controls.every(button => button.children[0].attrs['aria-hidden'] === 'true'));
     assert.ok(!('disabled' in controls[1].attrs));
@@ -99,6 +100,7 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     context.showCommand();
     const blockedFlee = panel.contents.find(node => node?.className === 'battle-commands').children[5];
     assert.ok('disabled' in blockedFlee.attrs);
-    assert.equal(blockedFlee.textContent, '逃亡逃げられない');
+    assert.equal(blockedFlee.textContent, '');
+    assert.equal(blockedFlee.attrs.title, '逃亡：逃げられない');
   } finally { globalThis.document = oldDocument; globalThis.Node = oldNode; }
 });

@@ -182,10 +182,12 @@ body:has(.battle-screen) { background: #10171e; }
 }
 .battle-screen .battle-ally {
   display: grid;
-  align-content: start;
-  gap: 4px;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 2px 5px;
   min-width: 0;
-  padding: 5px 7px;
+  min-height: 44px;
+  padding: 4px 5px;
   border: 1px solid var(--battle-line);
   border-radius: 8px;
   background: var(--battle-bg);
@@ -199,15 +201,25 @@ body:has(.battle-screen) { background: #10171e; }
 .battle-ally.down .battle-ally-icon { filter: grayscale(1); }
 .battle-ally.down .battle-unit-name { color: var(--battle-dim); }
 .battle-ally-icon { font-size: 1.1rem; line-height: 1.2; }
-.battle-ally-heading { display: flex; align-items: center; gap: 5px; min-width: 0; }
-.battle-ally-heading .battle-unit-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .battle-ally-info {
   display: grid;
-  flex: 1;
   min-width: 0;
   gap: 2px;
 }
-.battle-ally .battle-unit-name { font-size: .76rem; }
+.battle-ally .battle-unit-name {
+  font-size: .76rem;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.battle-ally > .battle-conditions {
+  grid-column: 1 / -1;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .battle-resource {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -341,9 +353,9 @@ body:has(.battle-screen) { background: #10171e; }
 
 .battle-screen .battle-log {
   display: block;
-  flex: 0 0 86px;
-  height: 86px;
-  min-height: 86px;
+  flex: none;
+  height: 44px;
+  min-height: 44px;
   width: 100%;
   padding: 6px 8px;
   text-align: left;
@@ -400,7 +412,7 @@ body:has(.battle-screen) { background: #10171e; }
   overflow-wrap: anywhere;
 }
 .battle-controls-head h3:focus { outline: none; }
-.battle-controls:has(.battle-commands) { min-height: 0; }
+.battle-controls:has(.battle-commands, .battle-target-prompt) { min-height: 0; }
 .battle-panel-detail { color: var(--battle-dim); font-size: .78rem; }
 .battle-screen .battle-back {
   width: auto;
@@ -421,18 +433,16 @@ body:has(.battle-screen) { background: #10171e; }
 .battle-answers, .battle-targets { grid-template-columns: minmax(0, 1fr); }
 .battle-screen .battle-command {
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  min-height: 68px;
-  padding: 5px 4px;
+  min-height: 44px;
+  padding: 3px 4px;
   background: linear-gradient(var(--battle-raised), var(--battle-card));
   text-align: center;
   font-size: .9rem;
   font-weight: 700;
 }
-.battle-commands-single .battle-command { flex-direction: row; gap: 7px; }
+.battle-commands-single .battle-command { gap: 7px; }
 .battle-screen .battle-command:first-child {
   border-color: #a8874f;
   background: linear-gradient(#413725, #332e26);
@@ -538,7 +548,7 @@ body:has(.battle-screen) { background: #10171e; }
 
 @media (max-width: 360px) {
   .app:has(.battle-screen) { padding-inline: 8px; }
-  .battle-party:is([data-count="5"], [data-count="6"]) .battle-ally { gap: 3px; padding-inline: 4px; }
+  .battle-party:is([data-count="5"], [data-count="6"]) .battle-ally { column-gap: 3px; padding-inline: 4px; }
   .battle-party:is([data-count="5"], [data-count="6"]) .battle-ally-icon { font-size: .9rem; }
 }
 
@@ -643,8 +653,9 @@ body:has(.battle-screen) { background: #10171e; }
 .battle-effect-section ul { margin: 0 0 8px; padding-left: 20px; font-size: .84rem; overflow-wrap: anywhere; }
 .battle-effect-section li + li { margin-top: 5px; }
 
-/* 戦闘フィールドのHP・MPはバーのみで表示する。詳細画面の数値は残す。 */
-.battle-party .battle-resource:is(.hp, .mp) .battle-resource-value { display: none; }
+/* 味方カードはバーで表示し、詳細画面ではラベルと数値を表示する。 */
+.battle-party .battle-resource :is(.battle-resource-name, .battle-resource-value) { display: none; }
+.battle-party .battle-meter { height: 4px; }
 
 
 .battle-effect-section .battle-effect-list { list-style: none; padding: 0; }
@@ -725,6 +736,24 @@ body:has(.battle-screen) { background: #10171e; }
 }
 .battle-screen.answering .battle-enemies.single-row .battle-enemy-sprite {
   width: min(100%, var(--enemy-question-size));
+}
+
+@media (max-width: 700px) {
+  .quest-ui .app:has(.battle-screen) { padding-bottom: max(8px, env(safe-area-inset-bottom)); }
+  .battle-screen .battle-controls { gap: 4px; padding: 6px; }
+  .battle-screen :is(.battle-commands, .battle-answers) { gap: 5px; }
+  .battle-screen .battle-answers button { min-height: 44px; }
+  .battle-targets-redundant { display: none; }
+  .battle-screen:has(.battle-targets-redundant) .battle-enemy.targetable .battle-unit-name {
+    display: block;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .battle-screen:not(.answering) .battle-enemies[data-count="8"] { padding-block: 8px; }
+  .battle-screen:not(.answering) .battle-enemies[data-count="8"] .battle-enemy { --battle-enemy-action-space: 30px; }
+  .battle-screen:not(.answering) .battle-enemies[data-count="8"] .battle-enemy-icon { min-height: 52px; }
 }
 
 /* 回復と被ダメージが同時でも、回復量は左側に独立して表示する。 */
