@@ -235,7 +235,9 @@ export function individualRecipe(data,def) {
 }
 
 export function effectiveAlchemyRecipe(data, recipe){
-  return usesIndividualEquipment(data)?data.individualEquipment.alchemyMaterials.get(recipe?.id)??recipe:recipe;
+  const effective=usesIndividualEquipment(data)?data.individualEquipment.alchemyMaterials.get(recipe?.id)??recipe:recipe;
+  const materials=data.materialAlchemyRecipes?.[effective?.id];
+  return materials ? {...effective,materials} : effective;
 }
 
 export function individualDropProfile(data,dungeonId,generation) {

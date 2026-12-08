@@ -1,5 +1,6 @@
 import { roundGold } from './gold.js?v=skill-growth-2';
 import { maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
+import { usesMonsterMaterialDrops } from './monster-material-drops.js';
 import { usesMap1Loot } from './map1-crafting.js?v=map1-crafting-1';
 import { monsterPool } from './encounter.js?v=comprehensive-audit-1';
 import { addItem, rollGearDrop } from './loot.js?v=individual-weapon-rules-1';
@@ -49,9 +50,9 @@ export function explorationEntryAllowed(config, game, dungeonId) {
     && cleared.every((id) => game.cleared?.[id] > 0);
 }
 
-function localMaterials(data, dungeon, season) {
+function localMaterials(data, dungeon, season, modern) {
   const pool = monsterPool(data, dungeon.id, season);
-  return [...new Set(pool.map((monster) => monster.materialCommon))].filter((id) => {
+  return [...new Set(pool.map((monster) => modern ? data.monsterMaterialDrops.drops.get(monster.id)?.common : monster.materialCommon))].filter((id) => {
     const material = data.materials.get(id);
     return material?.kind === 'common' && material.rank <= dungeon.rank
       && (!material.season || material.season === season);
@@ -65,7 +66,8 @@ export function resolveExploration(data, game, run, floor, season, rngForEvent, 
   if (!config || !events.length) return;
   const dungeon = data.dungeons.get(run.dungeonId);
   const map1Loot = usesMap1Loot(data, run);
-  const materials = map1Loot ? [] : localMaterials(data, dungeon, season);
+  const modern = usesMonsterMaterialDrops(data,run);
+  const materials = modern ? localMaterials(data,dungeon,season,true) : map1Loot ? [] : localMaterials(data,dungeon,season,false);
   for (const event of events) {
     if (event.requiredStory && !game.explorationStories?.[event.requiredStory]) continue;
     const key = `${run.dungeonId}:${event.id}`;
@@ -101,7 +103,7 @@ export function resolveExploration(data, game, run, floor, season, rngForEvent, 
         run.acquiredItems ??= {};
         run.acquiredItems[item] = (run.acquiredItems[item] ?? 0) + 1;
       }
-      if (reward === 'gear' && !map1Loot) {
+      if (reward === 'gear' && !map1Loot && !modern) {
         const gear = rollGearDrop(data, game, dungeon.id, floor, rng, { commonOnly: true });
         if (gear) loot.gear.push(gear);
       }

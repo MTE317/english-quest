@@ -477,6 +477,9 @@ export function parseMaterialNeed(data, text) {
     if (exact) {
       const count = Number(exact[2]);
       if (count < 1 || !Number.isSafeInteger(count)) throw new Error('素材数が不正です。');
+      const anyBasic = /^basic_any_([1-7])$/.exec(exact[1]);
+      if (anyBasic) return { text: '★' + anyBasic[1] + 'の基本素材（種類不問）', kind: 'common',
+        exactBasicStar: Number(anyBasic[1]), count };
       const any = /^essence_any_([1-4])$/.exec(exact[1]);
       if (any) return { text: '第' + any[1] + '段階のエッセンス（種類不問）', kind: 'essence', exactStage: Number(any[1]), count };
       const material = data.materials.get(exact[1]);
@@ -504,6 +507,7 @@ export function parseMaterialNeed(data, text) {
 export function matchesNeed(data, matId, need) {
   const mat = data.materials.get(matId);
   if (need.id) return Boolean(mat && matId === need.id);
+  if (need.exactBasicStar) return Boolean(mat?.monsterMaterialV2 && mat.kind === 'common' && mat.rank === need.exactBasicStar);
   if (need.exactStage) return Boolean(mat?.kind === 'essence' && mat.essenceStage === need.exactStage);
   if (!mat || mat.kind === 'essence' || mat.rank < need.minRank || (need.kind && mat.kind !== need.kind && !(need.kind === 'rare' && mat.kind === 'season_rare'))) return false;
   if (need.element) return mat.element?.split('|').includes(need.element) ?? false;

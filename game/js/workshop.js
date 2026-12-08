@@ -24,14 +24,16 @@ function pay(game, gold, materials = {}) {
   game.gold -= gold;
 }
 
-function typeMaterials(data, game, needs) {
+function typeMaterials(data, game, needs, { essenceId, preferSurplus = false } = {}) {
   const pool = { ...game.storage.materials };
   const picked = {};
   for (const need of needs) {
     let left = need.count;
-    for (const [id, n] of Object.entries(pool)) {
+    const candidates = Object.entries(pool);
+    if (preferSurplus) candidates.sort(([id,a],[other,b])=>b-a||id.localeCompare(other,'en'));
+    for (const [id, n] of candidates) {
       if (!left) break;
-      if (n <= 0 || !matchesNeed(data, id, need)) continue;
+      if (n <= 0 || !matchesNeed(data, id, need) || (need.exactStage && essenceId && id !== essenceId)) continue;
       const amount = Math.min(n, left);
       pool[id] -= amount;
       picked[id] = (picked[id] ?? 0) + amount;
@@ -56,26 +58,39 @@ export function canBrew(data, game, recipe) {
   } catch { return false; }
 }
 
-function craftPayment(data, game, def) {
+export function craftNeeds(data, def, recipe) {
+  if (!def) return [];
+  return recipe && !recipe.genericMaterials ? parseMaterialNeed(data,recipe.materials)
+    : [genericCraftNeed(data,def.star)];
+}
+
+function craftPayment(data, game, def, { essenceId } = {}) {
   const access = craftAccess(data, def);
   if (!access) throw new Error('制作できない装備です。');
   const { recipe } = access;
   const price = Number(recipe?.gold ?? data.economy.get(def.star)?.craft_gold);
   if (!Number.isFinite(price) || price < 0) throw new Error('制作費が未設定です。');
   if (game.gold < price) throw new Error(`お金が足りません（${price} G必要）。`);
-  const materials = recipe && !recipe.genericMaterials
+  const needs = recipe?.materialCraftV2 && craftNeeds(data,def,recipe);
+  if (recipe?.materialCraftV2 && essenceId && !needs.some(need=>need.exactStage && matchesNeed(data,essenceId,need))) {
+    throw Error('制作に使えないエッセンスです。');
+  }
+  const materials = needs ? typeMaterials(data,game,[...needs].sort((a,b)=>Number(!a.id)-Number(!b.id)),{essenceId,preferSurplus:true})
+    : recipe && !recipe.genericMaterials
     ? parseAmounts(recipe.materials).reduce((amounts, { id, count }) =>
       ({ ...amounts, [id]: (amounts[id] ?? 0) + count }), {})
     : typeMaterials(data, game, [genericCraftNeed(data, def.star)]);
   if (Object.entries(materials).some(([id, count]) => (game.storage.materials[id] ?? 0) < count)) {
     throw new Error('素材が足りません。');
   }
-  return { price, materials, recipe };
+  const guide = needs && (needs.find(need=>data.essenceDefs.has(need.id))?.id
+    ?? Object.keys(materials).find(id=>data.essenceDefs.has(id)));
+  return { price, materials, recipe, guide };
 }
 
-export function canCraft(data, game, def) {
+export function canCraft(data, game, def, options) {
   try {
-    craftPayment(data, game, def);
+    craftPayment(data, game, def, options);
     return true;
   } catch { return false; }
 }
@@ -141,15 +156,15 @@ export function craftGearStats(def, recipe) {
   };
 }
 
-export function craft(data, game, def, rng = Math.random) {
+export function craft(data, game, def, rng = Math.random, options) {
   def = armorAcquisitionDefinition(data, def.id) ?? (usesIndividualEquipment(data) ? individualDefinition(data, def.id) : def);
-  const { price, materials, recipe } = craftPayment(data, game, def);
+  const { price, materials, recipe, guide } = craftPayment(data, game, def, options);
   const stats = craftGearStats(def, recipe);
   def = withCraftFixedEffects(def, stats.craftFixedEffects);
   const quality = recipe?.affixQuality;
   const mul = facilityValueMul(data, game);
   const rolled = rollSet(data, def, quality ? 'common' : stats.rarity, rng,
-    { forceUnique: stats.crafted, craftSlots: quality?.slots, mul, source: 'craft' });
+    { forceUnique: stats.crafted, craftSlots: quality?.slots, mul, material: guide ? data.essenceDefs.get(guide) : null, source: 'craft' });
   const rating = quality && affixV2CraftRating(data, def, rolled.affixes, mul);
   pay(game, price, materials);
   const gear = Object.assign(makeGear(game, def.id, {
@@ -157,7 +172,7 @@ export function craft(data, game, def, rng = Math.random) {
     affixGeneration:rolled.generation, effectSchema:rolled.effectSchema, affixContext:rolled.context,
   }), stats);
   if (rating) gear.craftRating = rating;
-  if (recipe?.map1Crafting || recipe?.regionalCrafting || recipe?.weaponCrafting) {
+  if (recipe?.materialCraftV2 || recipe?.map1Crafting || recipe?.regionalCrafting || recipe?.weaponCrafting) {
     gear.craftPaidMaterials = materials;
     const catalog = (game.catalog ??= {});
     catalog.gear = [...new Set([...(catalog.gear ?? []), gear.id])];

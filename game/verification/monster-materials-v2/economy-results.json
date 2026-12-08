@@ -1,0 +1,1493 @@
+{
+  "conditions": {
+    "samples": 48,
+    "winOnlyEconomy": true,
+    "partyFarmsRepresentativeSources": true,
+    "normalInitialBountyChance": 0.08,
+    "opening": "Actual first-location battles, default six jobs, 80% correct, skip bounty"
+  },
+  "party": [
+    {
+      "star": 1,
+      "site": "map1_grassland",
+      "studyMinutes": 0,
+      "exchange": false,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 2,
+      "weaponBattles": 6,
+      "weaponKills": 14,
+      "kitSites": 3,
+      "kitBattles": 9,
+      "completed": 48,
+      "meanGold": 3360.42,
+      "meanSpent": 4500
+    },
+    {
+      "star": 1,
+      "site": "map1_grassland",
+      "studyMinutes": 60,
+      "exchange": false,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 2,
+      "weaponBattles": 6,
+      "weaponKills": 14,
+      "kitSites": 3,
+      "kitBattles": 9,
+      "completed": 48,
+      "meanGold": 3482.08,
+      "meanSpent": 4500
+    },
+    {
+      "star": 1,
+      "site": "map1_grassland",
+      "studyMinutes": 0,
+      "exchange": true,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 2,
+      "weaponBattles": 6,
+      "weaponKills": 14,
+      "kitSites": 3,
+      "kitBattles": 9,
+      "completed": 48,
+      "meanGold": 3360.42,
+      "meanSpent": 4500
+    },
+    {
+      "star": 2,
+      "site": "不足素材の供給を優先（地点★≤装備★）",
+      "studyMinutes": 0,
+      "exchange": false,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 8,
+      "weaponBattles": 31,
+      "weaponKills": 71,
+      "kitSites": 9,
+      "kitBattles": 34,
+      "completed": 48,
+      "meanGold": 22079.79,
+      "meanSpent": 16200
+    },
+    {
+      "star": 2,
+      "site": "不足素材の供給を優先（地点★≤装備★）",
+      "studyMinutes": 60,
+      "exchange": false,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 8,
+      "weaponBattles": 30,
+      "weaponKills": 67,
+      "kitSites": 8,
+      "kitBattles": 33,
+      "completed": 48,
+      "meanGold": 21515,
+      "meanSpent": 16200
+    },
+    {
+      "star": 2,
+      "site": "不足素材の供給を優先（地点★≤装備★）",
+      "studyMinutes": 0,
+      "exchange": true,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 6,
+      "weaponBattles": 25,
+      "weaponKills": 58,
+      "kitSites": 8,
+      "kitBattles": 31,
+      "completed": 48,
+      "meanGold": 20979.38,
+      "meanSpent": 16200
+    },
+    {
+      "star": 3,
+      "site": "map3_pearl_cove",
+      "studyMinutes": 0,
+      "exchange": false,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 2,
+      "weaponBattles": 8,
+      "weaponKills": 14,
+      "kitSites": 4,
+      "kitBattles": 17,
+      "completed": 48,
+      "meanGold": 23153.96,
+      "meanSpent": 20400
+    },
+    {
+      "star": 3,
+      "site": "map3_pearl_cove",
+      "studyMinutes": 60,
+      "exchange": false,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 2,
+      "weaponBattles": 8,
+      "weaponKills": 14,
+      "kitSites": 4,
+      "kitBattles": 17,
+      "completed": 48,
+      "meanGold": 23180.21,
+      "meanSpent": 20400
+    },
+    {
+      "star": 3,
+      "site": "map3_pearl_cove",
+      "studyMinutes": 0,
+      "exchange": true,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 2,
+      "weaponBattles": 8,
+      "weaponKills": 14,
+      "kitSites": 4,
+      "kitBattles": 17,
+      "completed": 48,
+      "meanGold": 23153.96,
+      "meanSpent": 20400
+    },
+    {
+      "star": 4,
+      "site": "不足素材の供給を優先（地点★≤装備★）",
+      "studyMinutes": 0,
+      "exchange": false,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 10,
+      "weaponBattles": 50,
+      "weaponKills": 76,
+      "kitSites": 10,
+      "kitBattles": 50,
+      "completed": 48,
+      "meanGold": 127567.92,
+      "meanSpent": 51000
+    },
+    {
+      "star": 4,
+      "site": "不足素材の供給を優先（地点★≤装備★）",
+      "studyMinutes": 60,
+      "exchange": false,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 10,
+      "weaponBattles": 51,
+      "weaponKills": 76,
+      "kitSites": 10,
+      "kitBattles": 51,
+      "completed": 48,
+      "meanGold": 118658.54,
+      "meanSpent": 51000
+    },
+    {
+      "star": 4,
+      "site": "不足素材の供給を優先（地点★≤装備★）",
+      "studyMinutes": 0,
+      "exchange": true,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 9,
+      "weaponBattles": 47,
+      "weaponKills": 70,
+      "kitSites": 9,
+      "kitBattles": 47,
+      "completed": 48,
+      "meanGold": 116644.58,
+      "meanSpent": 51000
+    },
+    {
+      "star": 5,
+      "site": "map4_primeval_dragon_den",
+      "studyMinutes": 0,
+      "exchange": false,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 1,
+      "weaponBattles": 9,
+      "weaponKills": 11,
+      "kitSites": 3,
+      "kitBattles": 27,
+      "completed": 48,
+      "meanGold": 76186.04,
+      "meanSpent": 55800
+    },
+    {
+      "star": 5,
+      "site": "map4_primeval_dragon_den",
+      "studyMinutes": 60,
+      "exchange": false,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 1,
+      "weaponBattles": 9,
+      "weaponKills": 11,
+      "kitSites": 3,
+      "kitBattles": 27,
+      "completed": 48,
+      "meanGold": 76331.46,
+      "meanSpent": 55800
+    },
+    {
+      "star": 5,
+      "site": "map4_primeval_dragon_den",
+      "studyMinutes": 0,
+      "exchange": true,
+      "weapons": 6,
+      "targets": 12,
+      "samples": 48,
+      "weaponSites": 1,
+      "weaponBattles": 9,
+      "weaponKills": 11,
+      "kitSites": 3,
+      "kitBattles": 27,
+      "completed": 48,
+      "meanGold": 76186.04,
+      "meanSpent": 55800
+    }
+  ],
+  "pack": [
+    {
+      "site": "map1_grassland",
+      "modern": false,
+      "meanSlots": 3.56,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 144.15,
+      "meanGold": 1191.46,
+      "meanPowder": 0.13,
+      "meanStones": 0.02
+    },
+    {
+      "site": "map1_grassland",
+      "modern": true,
+      "meanSlots": 9.1,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 353.04,
+      "meanGold": 1174.79,
+      "meanPowder": 2.23,
+      "meanStones": 2.35
+    },
+    {
+      "site": "map1_well",
+      "modern": false,
+      "meanSlots": 5.15,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 245,
+      "meanGold": 1771.88,
+      "meanPowder": 0,
+      "meanStones": 0
+    },
+    {
+      "site": "map1_well",
+      "modern": true,
+      "meanSlots": 10.96,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 415.71,
+      "meanGold": 1797.92,
+      "meanPowder": 2.83,
+      "meanStones": 2
+    },
+    {
+      "site": "map1_woods",
+      "modern": false,
+      "meanSlots": 3.54,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 129.65,
+      "meanGold": 1155,
+      "meanPowder": 0,
+      "meanStones": 0.02
+    },
+    {
+      "site": "map1_woods",
+      "modern": true,
+      "meanSlots": 10.52,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 374.5,
+      "meanGold": 1223.54,
+      "meanPowder": 2.96,
+      "meanStones": 2.25
+    },
+    {
+      "site": "map1_old_road",
+      "modern": false,
+      "meanSlots": 2.23,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 100,
+      "meanGold": 1170.21,
+      "meanPowder": 0,
+      "meanStones": 0
+    },
+    {
+      "site": "map1_old_road",
+      "modern": true,
+      "meanSlots": 8.06,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 317.98,
+      "meanGold": 1145,
+      "meanPowder": 2.19,
+      "meanStones": 1.79
+    },
+    {
+      "site": "map1_hill",
+      "modern": false,
+      "meanSlots": 3.69,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 184.06,
+      "meanGold": 1918.33,
+      "meanPowder": 0.04,
+      "meanStones": 0.02
+    },
+    {
+      "site": "map1_hill",
+      "modern": true,
+      "meanSlots": 9.88,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 358.94,
+      "meanGold": 2023.96,
+      "meanPowder": 2.94,
+      "meanStones": 2.21
+    },
+    {
+      "site": "map1_highway",
+      "modern": false,
+      "meanSlots": 3.65,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 141.88,
+      "meanGold": 1133.13,
+      "meanPowder": 0,
+      "meanStones": 0
+    },
+    {
+      "site": "map1_highway",
+      "modern": true,
+      "meanSlots": 9.79,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 352.92,
+      "meanGold": 1147.5,
+      "meanPowder": 2.33,
+      "meanStones": 2
+    },
+    {
+      "site": "map1_field",
+      "modern": false,
+      "meanSlots": 4.02,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 253.88,
+      "meanGold": 1152.29,
+      "meanPowder": 0,
+      "meanStones": 0.04
+    },
+    {
+      "site": "map1_field",
+      "modern": true,
+      "meanSlots": 11.96,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 674.02,
+      "meanGold": 1181.25,
+      "meanPowder": 4.73,
+      "meanStones": 4.63
+    },
+    {
+      "site": "map1_valley",
+      "modern": false,
+      "meanSlots": 3.1,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 417.46,
+      "meanGold": 5288.33,
+      "meanPowder": 0.04,
+      "meanStones": 0.04
+    },
+    {
+      "site": "map1_valley",
+      "modern": true,
+      "meanSlots": 14.15,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1806.19,
+      "meanGold": 5327.92,
+      "meanPowder": 7.9,
+      "meanStones": 8.04
+    },
+    {
+      "site": "map1_castle",
+      "modern": false,
+      "meanSlots": 5.67,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2633.33,
+      "meanGold": 19216.46,
+      "meanPowder": 0,
+      "meanStones": 0
+    },
+    {
+      "site": "map1_castle",
+      "modern": true,
+      "meanSlots": 17.67,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 6493.65,
+      "meanGold": 19234.58,
+      "meanPowder": 8.1,
+      "meanStones": 6.71
+    },
+    {
+      "site": "map2_sluice_ruins",
+      "modern": false,
+      "meanSlots": 9.35,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 966.67,
+      "meanGold": 2854.79,
+      "meanPowder": 0,
+      "meanStones": 0
+    },
+    {
+      "site": "map2_sluice_ruins",
+      "modern": true,
+      "meanSlots": 9.69,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 568.21,
+      "meanGold": 2926.46,
+      "meanPowder": 3.15,
+      "meanStones": 2.52
+    },
+    {
+      "site": "map2_old_catacombs",
+      "modern": false,
+      "meanSlots": 8.33,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1361.31,
+      "meanGold": 3240,
+      "meanPowder": 0,
+      "meanStones": 0.02
+    },
+    {
+      "site": "map2_old_catacombs",
+      "modern": true,
+      "meanSlots": 10.1,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 717.79,
+      "meanGold": 3277.29,
+      "meanPowder": 3.83,
+      "meanStones": 3.33
+    },
+    {
+      "site": "map2_white_quarry",
+      "modern": false,
+      "meanSlots": 5.83,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 384.13,
+      "meanGold": 3325.21,
+      "meanPowder": 0.04,
+      "meanStones": 0.04
+    },
+    {
+      "site": "map2_white_quarry",
+      "modern": true,
+      "meanSlots": 7.06,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 332.42,
+      "meanGold": 3314.17,
+      "meanPowder": 1.83,
+      "meanStones": 1.58
+    },
+    {
+      "site": "map2_misty_marsh",
+      "modern": false,
+      "meanSlots": 8.77,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 638.75,
+      "meanGold": 2843.13,
+      "meanPowder": 0,
+      "meanStones": 0
+    },
+    {
+      "site": "map2_misty_marsh",
+      "modern": true,
+      "meanSlots": 8.52,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 408.94,
+      "meanGold": 2912.92,
+      "meanPowder": 2.06,
+      "meanStones": 1.67
+    },
+    {
+      "site": "map2_stoneguard_pass",
+      "modern": false,
+      "meanSlots": 6.13,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 902.08,
+      "meanGold": 3198.33,
+      "meanPowder": 0,
+      "meanStones": 0
+    },
+    {
+      "site": "map2_stoneguard_pass",
+      "modern": true,
+      "meanSlots": 7.81,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 466.77,
+      "meanGold": 3331.04,
+      "meanPowder": 2.98,
+      "meanStones": 2.17
+    },
+    {
+      "site": "map2_blue_crystal_cave",
+      "modern": false,
+      "meanSlots": 7.23,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 679.42,
+      "meanGold": 3222.71,
+      "meanPowder": 0.04,
+      "meanStones": 0
+    },
+    {
+      "site": "map2_blue_crystal_cave",
+      "modern": true,
+      "meanSlots": 9.06,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 603.29,
+      "meanGold": 3371.88,
+      "meanPowder": 2.46,
+      "meanStones": 1.88
+    },
+    {
+      "site": "map2_sealed_reservoir",
+      "modern": false,
+      "meanSlots": 9.44,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1618.98,
+      "meanGold": 10991.25,
+      "meanPowder": 0.19,
+      "meanStones": 0.08
+    },
+    {
+      "site": "map2_sealed_reservoir",
+      "modern": true,
+      "meanSlots": 12.44,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2059.1,
+      "meanGold": 11443.96,
+      "meanPowder": 3.85,
+      "meanStones": 3.63
+    },
+    {
+      "site": "map2_windward_trail",
+      "modern": false,
+      "meanSlots": 7.19,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1691.38,
+      "meanGold": 5792.5,
+      "meanPowder": 0.13,
+      "meanStones": 0
+    },
+    {
+      "site": "map2_windward_trail",
+      "modern": true,
+      "meanSlots": 8.71,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 706.88,
+      "meanGold": 6043.33,
+      "meanPowder": 3.04,
+      "meanStones": 2.46
+    },
+    {
+      "site": "map2_forest_king_gate",
+      "modern": false,
+      "meanSlots": 9.04,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2136.13,
+      "meanGold": 5856.04,
+      "meanPowder": 0.04,
+      "meanStones": 0.08
+    },
+    {
+      "site": "map2_forest_king_gate",
+      "modern": true,
+      "meanSlots": 11.31,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1105.54,
+      "meanGold": 5926.67,
+      "meanPowder": 3.5,
+      "meanStones": 2.83
+    },
+    {
+      "site": "map3_wave_shore",
+      "modern": false,
+      "meanSlots": 4.02,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 530.42,
+      "meanGold": 5708.75,
+      "meanPowder": 0,
+      "meanStones": 0
+    },
+    {
+      "site": "map3_wave_shore",
+      "modern": true,
+      "meanSlots": 6.6,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 504.19,
+      "meanGold": 5960.63,
+      "meanPowder": 1.83,
+      "meanStones": 1.48
+    },
+    {
+      "site": "map3_coral_shoals",
+      "modern": false,
+      "meanSlots": 4.67,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1317.5,
+      "meanGold": 5917.08,
+      "meanPowder": 0,
+      "meanStones": 0
+    },
+    {
+      "site": "map3_coral_shoals",
+      "modern": true,
+      "meanSlots": 6.69,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 586.08,
+      "meanGold": 5941.67,
+      "meanPowder": 2.67,
+      "meanStones": 1.83
+    },
+    {
+      "site": "map3_seabreeze_cliffs",
+      "modern": false,
+      "meanSlots": 6.35,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 801.23,
+      "meanGold": 5703.54,
+      "meanPowder": 0.4,
+      "meanStones": 0
+    },
+    {
+      "site": "map3_seabreeze_cliffs",
+      "modern": true,
+      "meanSlots": 8.29,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 650.73,
+      "meanGold": 6101.25,
+      "meanPowder": 2.52,
+      "meanStones": 2.04
+    },
+    {
+      "site": "map3_surfsong_cave",
+      "modern": false,
+      "meanSlots": 6.75,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 605.42,
+      "meanGold": 9927.71,
+      "meanPowder": 0,
+      "meanStones": 0
+    },
+    {
+      "site": "map3_surfsong_cave",
+      "modern": true,
+      "meanSlots": 8.83,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 606.31,
+      "meanGold": 9789.38,
+      "meanPowder": 2.19,
+      "meanStones": 1.79
+    },
+    {
+      "site": "map3_pearl_cove",
+      "modern": false,
+      "meanSlots": 6,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 775,
+      "meanGold": 5173.54,
+      "meanPowder": 0,
+      "meanStones": 0
+    },
+    {
+      "site": "map3_pearl_cove",
+      "modern": true,
+      "meanSlots": 8.71,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1023.27,
+      "meanGold": 5150,
+      "meanPowder": 2.6,
+      "meanStones": 2.17
+    },
+    {
+      "site": "map3_drowned_quarter",
+      "modern": false,
+      "meanSlots": 8.56,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 3939.85,
+      "meanGold": 10458.75,
+      "meanPowder": 0,
+      "meanStones": 0.02
+    },
+    {
+      "site": "map3_drowned_quarter",
+      "modern": true,
+      "meanSlots": 11.58,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2064.46,
+      "meanGold": 10561.46,
+      "meanPowder": 4.29,
+      "meanStones": 3.04
+    },
+    {
+      "site": "map3_moontide_altar",
+      "modern": false,
+      "meanSlots": 7.63,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2841.42,
+      "meanGold": 17159.58,
+      "meanPowder": 0.17,
+      "meanStones": 0
+    },
+    {
+      "site": "map3_moontide_altar",
+      "modern": true,
+      "meanSlots": 10.5,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1616.42,
+      "meanGold": 17563.13,
+      "meanPowder": 3,
+      "meanStones": 2.25
+    },
+    {
+      "site": "map3_ocean_palace",
+      "modern": false,
+      "meanSlots": 10.04,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 3938.81,
+      "meanGold": 10392.5,
+      "meanPowder": 0,
+      "meanStones": 0.02
+    },
+    {
+      "site": "map3_ocean_palace",
+      "modern": true,
+      "meanSlots": 13.1,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2206.29,
+      "meanGold": 10634.17,
+      "meanPowder": 3.65,
+      "meanStones": 3.1
+    },
+    {
+      "site": "map3_abyssal_trench",
+      "modern": false,
+      "meanSlots": 5.71,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2134.56,
+      "meanGold": 31782.08,
+      "meanPowder": 0.13,
+      "meanStones": 0.02
+    },
+    {
+      "site": "map3_abyssal_trench",
+      "modern": true,
+      "meanSlots": 9.63,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2589.73,
+      "meanGold": 31961.67,
+      "meanPowder": 3.71,
+      "meanStones": 3.4
+    },
+    {
+      "site": "map4_ash_foothills",
+      "modern": false,
+      "meanSlots": 6.17,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1678.79,
+      "meanGold": 10709.58,
+      "meanPowder": 0.04,
+      "meanStones": 0
+    },
+    {
+      "site": "map4_ash_foothills",
+      "modern": true,
+      "meanSlots": 9.1,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1738.02,
+      "meanGold": 10963.75,
+      "meanPowder": 2.52,
+      "meanStones": 2.04
+    },
+    {
+      "site": "map4_obsidian_crags",
+      "modern": false,
+      "meanSlots": 6.85,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1799.48,
+      "meanGold": 9440.63,
+      "meanPowder": 0.04,
+      "meanStones": 0.02
+    },
+    {
+      "site": "map4_obsidian_crags",
+      "modern": true,
+      "meanSlots": 8.5,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2256.67,
+      "meanGold": 9542.29,
+      "meanPowder": 2.23,
+      "meanStones": 1.69
+    },
+    {
+      "site": "map4_scorching_ascent",
+      "modern": false,
+      "meanSlots": 5.21,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1982.15,
+      "meanGold": 18826.67,
+      "meanPowder": 0,
+      "meanStones": 0.02
+    },
+    {
+      "site": "map4_scorching_ascent",
+      "modern": true,
+      "meanSlots": 8.58,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2823.4,
+      "meanGold": 19712.92,
+      "meanPowder": 3.15,
+      "meanStones": 2.58
+    },
+    {
+      "site": "map4_cloudcrest_ridge",
+      "modern": false,
+      "meanSlots": 6.56,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1380.71,
+      "meanGold": 31506.04,
+      "meanPowder": 0.29,
+      "meanStones": 0
+    },
+    {
+      "site": "map4_cloudcrest_ridge",
+      "modern": true,
+      "meanSlots": 9.69,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1724.63,
+      "meanGold": 33194.58,
+      "meanPowder": 2.44,
+      "meanStones": 1.98
+    },
+    {
+      "site": "map4_meltcrystal_cavern",
+      "modern": false,
+      "meanSlots": 7.1,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2136.17,
+      "meanGold": 17360,
+      "meanPowder": 0.04,
+      "meanStones": 0.17
+    },
+    {
+      "site": "map4_meltcrystal_cavern",
+      "modern": true,
+      "meanSlots": 9.81,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2651.56,
+      "meanGold": 17834.38,
+      "meanPowder": 3.06,
+      "meanStones": 2.21
+    },
+    {
+      "site": "map4_thundercrest",
+      "modern": false,
+      "meanSlots": 5.75,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 4359.79,
+      "meanGold": 19452.29,
+      "meanPowder": 0,
+      "meanStones": 0
+    },
+    {
+      "site": "map4_thundercrest",
+      "modern": true,
+      "meanSlots": 8.63,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2191.65,
+      "meanGold": 19276.04,
+      "meanPowder": 3.04,
+      "meanStones": 2.1
+    },
+    {
+      "site": "map4_starfall_spring",
+      "modern": false,
+      "meanSlots": 6.44,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 4181.58,
+      "meanGold": 31712.5,
+      "meanPowder": 0.54,
+      "meanStones": 0
+    },
+    {
+      "site": "map4_starfall_spring",
+      "modern": true,
+      "meanSlots": 8.38,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1855.54,
+      "meanGold": 31698.13,
+      "meanPowder": 2.69,
+      "meanStones": 1.85
+    },
+    {
+      "site": "map4_firmament_altar",
+      "modern": false,
+      "meanSlots": 8.77,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 9284.81,
+      "meanGold": 19564.58,
+      "meanPowder": 0.23,
+      "meanStones": 0
+    },
+    {
+      "site": "map4_firmament_altar",
+      "modern": true,
+      "meanSlots": 11.81,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 4006.17,
+      "meanGold": 19427.92,
+      "meanPowder": 3.75,
+      "meanStones": 2.96
+    },
+    {
+      "site": "map4_primeval_dragon_den",
+      "modern": false,
+      "meanSlots": 8.29,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 10280.9,
+      "meanGold": 26608.13,
+      "meanPowder": 0.08,
+      "meanStones": 0.06
+    },
+    {
+      "site": "map4_primeval_dragon_den",
+      "modern": true,
+      "meanSlots": 12.5,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 7119.46,
+      "meanGold": 27029.58,
+      "meanPowder": 5.67,
+      "meanStones": 3.63
+    },
+    {
+      "site": "map5_transport",
+      "modern": false,
+      "meanSlots": 5.83,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1463.73,
+      "meanGold": 19391.88,
+      "meanPowder": 0.19,
+      "meanStones": 0
+    },
+    {
+      "site": "map5_transport",
+      "modern": true,
+      "meanSlots": 9.06,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2184.08,
+      "meanGold": 19366.46,
+      "meanPowder": 2.19,
+      "meanStones": 1.81
+    },
+    {
+      "site": "map5_abandoned_foundry",
+      "modern": false,
+      "meanSlots": 6.77,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 4750.27,
+      "meanGold": 17335.83,
+      "meanPowder": 0,
+      "meanStones": 0.02
+    },
+    {
+      "site": "map5_abandoned_foundry",
+      "modern": true,
+      "meanSlots": 9.15,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2113.9,
+      "meanGold": 17173.13,
+      "meanPowder": 3,
+      "meanStones": 2.31
+    },
+    {
+      "site": "map5_autonomous_district",
+      "modern": false,
+      "meanSlots": 6.67,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1901.81,
+      "meanGold": 12676.88,
+      "meanPowder": 0.31,
+      "meanStones": 0.08
+    },
+    {
+      "site": "map5_autonomous_district",
+      "modern": true,
+      "meanSlots": 9.92,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2263.38,
+      "meanGold": 12833.96,
+      "meanPowder": 3.02,
+      "meanStones": 2.69
+    },
+    {
+      "site": "map5_sealed_corridor",
+      "modern": false,
+      "meanSlots": 6.4,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2612.94,
+      "meanGold": 31653.33,
+      "meanPowder": 0.1,
+      "meanStones": 0.04
+    },
+    {
+      "site": "map5_sealed_corridor",
+      "modern": true,
+      "meanSlots": 9.27,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1966.98,
+      "meanGold": 32839.79,
+      "meanPowder": 2.38,
+      "meanStones": 1.81
+    },
+    {
+      "site": "map5_alloy_vault",
+      "modern": false,
+      "meanSlots": 6.02,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 1658.63,
+      "meanGold": 17558.96,
+      "meanPowder": 0.08,
+      "meanStones": 0
+    },
+    {
+      "site": "map5_alloy_vault",
+      "modern": true,
+      "meanSlots": 8.23,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2675.75,
+      "meanGold": 17310,
+      "meanPowder": 2.21,
+      "meanStones": 1.46
+    },
+    {
+      "site": "map5_central_elevator",
+      "modern": false,
+      "meanSlots": 6.13,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 6500.29,
+      "meanGold": 19150,
+      "meanPowder": 0.17,
+      "meanStones": 0.04
+    },
+    {
+      "site": "map5_central_elevator",
+      "modern": true,
+      "meanSlots": 8.75,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2830.06,
+      "meanGold": 19933.75,
+      "meanPowder": 2.88,
+      "meanStones": 2.19
+    },
+    {
+      "site": "map5_corrosion_lab",
+      "modern": false,
+      "meanSlots": 8.06,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2227.25,
+      "meanGold": 29348.54,
+      "meanPowder": 0.31,
+      "meanStones": 0.02
+    },
+    {
+      "site": "map5_corrosion_lab",
+      "modern": true,
+      "meanSlots": 10.92,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 2678.44,
+      "meanGold": 29995,
+      "meanPowder": 2.83,
+      "meanStones": 2.56
+    },
+    {
+      "site": "map5_ancient_city_heart",
+      "modern": false,
+      "meanSlots": 10.13,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 10200.04,
+      "meanGold": 19522.92,
+      "meanPowder": 0.46,
+      "meanStones": 0
+    },
+    {
+      "site": "map5_ancient_city_heart",
+      "modern": true,
+      "meanSlots": 13.65,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 5364.46,
+      "meanGold": 19334.79,
+      "meanPowder": 4.88,
+      "meanStones": 3.96
+    },
+    {
+      "site": "map5_sector_zero",
+      "modern": false,
+      "meanSlots": 13.23,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 18493.5,
+      "meanGold": 76988.75,
+      "meanPowder": 0.19,
+      "meanStones": 0.06
+    },
+    {
+      "site": "map5_sector_zero",
+      "modern": true,
+      "meanSlots": 17.4,
+      "overflow": 0,
+      "samples": 48,
+      "meanSale": 12630.54,
+      "meanGold": 76005.83,
+      "meanPowder": 4.92,
+      "meanStones": 3.96
+    }
+  ],
+  "opening": [
+    {
+      "modern": false,
+      "samples": 24,
+      "wins": 24,
+      "questionsMedian": 45,
+      "silverAvailable": 24,
+      "meanReturnedGold": 11142.5
+    },
+    {
+      "modern": true,
+      "samples": 24,
+      "wins": 24,
+      "questionsMedian": 42,
+      "silverAvailable": 0,
+      "meanReturnedGold": 11099.17
+    }
+  ],
+  "groups": {
+    "1_plain": {
+      "count": 39,
+      "medianMinSites": 0.1,
+      "medianMinBattles": 0.43,
+      "noDirect": 0
+    },
+    "1_featured": {
+      "count": 21,
+      "medianMinSites": 0.6,
+      "medianMinBattles": 1.83,
+      "noDirect": 0
+    },
+    "1_specialist": {
+      "count": 19,
+      "medianMinSites": 0.6,
+      "medianMinBattles": 1.83,
+      "noDirect": 0
+    },
+    "1_premium": {
+      "count": 4,
+      "medianMinSites": 3.7,
+      "medianMinBattles": 11.11,
+      "noDirect": 0
+    },
+    "1_boss": {
+      "count": 4,
+      "medianMinSites": 17.86,
+      "medianMinBattles": 55,
+      "noDirect": 0
+    },
+    "2_plain": {
+      "count": 17,
+      "medianMinSites": 0.11,
+      "medianMinBattles": 0.88,
+      "noDirect": 0
+    },
+    "2_featured": {
+      "count": 47,
+      "medianMinSites": 1.06,
+      "medianMinBattles": 4.68,
+      "noDirect": 0
+    },
+    "2_specialist": {
+      "count": 47,
+      "medianMinSites": 1.06,
+      "medianMinBattles": 3.62,
+      "noDirect": 0
+    },
+    "2_premium": {
+      "count": 10,
+      "medianMinSites": 3.85,
+      "medianMinBattles": 23.38,
+      "noDirect": 0
+    },
+    "2_boss": {
+      "count": 8,
+      "medianMinSites": 3.33,
+      "medianMinBattles": 20.27,
+      "noDirect": 0
+    },
+    "3_plain": {
+      "count": 33,
+      "medianMinSites": 0.23,
+      "medianMinBattles": 0.92,
+      "noDirect": 0
+    },
+    "3_featured": {
+      "count": 31,
+      "medianMinSites": 1.18,
+      "medianMinBattles": 5.04,
+      "noDirect": 0
+    },
+    "3_specialist": {
+      "count": 16,
+      "medianMinSites": 0.95,
+      "medianMinBattles": 4.82,
+      "noDirect": 0
+    },
+    "3_premium": {
+      "count": 6,
+      "medianMinSites": 3.69,
+      "medianMinBattles": 15.04,
+      "noDirect": 0
+    },
+    "3_boss": {
+      "count": 14,
+      "medianMinSites": 3.33,
+      "medianMinBattles": 20,
+      "noDirect": 0
+    },
+    "3_counter": {
+      "count": 6,
+      "medianMinSites": 0.11,
+      "medianMinBattles": 0.46,
+      "noDirect": 0
+    },
+    "4_plain": {
+      "count": 17,
+      "medianMinSites": 0.26,
+      "medianMinBattles": 1.86,
+      "noDirect": 0
+    },
+    "4_featured": {
+      "count": 42,
+      "medianMinSites": 1.24,
+      "medianMinBattles": 7.24,
+      "noDirect": 0
+    },
+    "4_specialist": {
+      "count": 21,
+      "medianMinSites": 1.59,
+      "medianMinBattles": 7.49,
+      "noDirect": 0
+    },
+    "4_premium": {
+      "count": 3,
+      "medianMinSites": 3.33,
+      "medianMinBattles": 23.6,
+      "noDirect": 0
+    },
+    "4_boss": {
+      "count": 14,
+      "medianMinSites": 3.33,
+      "medianMinBattles": 20.27,
+      "noDirect": 0
+    },
+    "4_counter": {
+      "count": 6,
+      "medianMinSites": 0.13,
+      "medianMinBattles": 0.93,
+      "noDirect": 0
+    },
+    "5_plain": {
+      "count": 33,
+      "medianMinSites": 0.15,
+      "medianMinBattles": 1.32,
+      "noDirect": 0
+    },
+    "5_featured": {
+      "count": 29,
+      "medianMinSites": 1.09,
+      "medianMinBattles": 5.71,
+      "noDirect": 0
+    },
+    "5_specialist": {
+      "count": 4,
+      "medianMinSites": 1.39,
+      "medianMinBattles": 6.44,
+      "noDirect": 0
+    },
+    "5_premium": {
+      "count": 4,
+      "medianMinSites": 2,
+      "medianMinBattles": 8.16,
+      "noDirect": 0
+    },
+    "5_boss": {
+      "count": 18,
+      "medianMinSites": 3.33,
+      "medianMinBattles": 13.33,
+      "noDirect": 0
+    },
+    "5_counter": {
+      "count": 5,
+      "medianMinSites": 0.07,
+      "medianMinBattles": 0.66,
+      "noDirect": 0
+    }
+  },
+  "upgradeVsReroll": [
+    {
+      "star": 1,
+      "id": "sword_t2",
+      "price": 400,
+      "three": 1200,
+      "five": 2000,
+      "resale": 120
+    },
+    {
+      "star": 2,
+      "id": "sword_t4",
+      "price": 1600,
+      "three": 4800,
+      "five": 8000,
+      "resale": 360
+    },
+    {
+      "star": 3,
+      "id": "sword_t6",
+      "price": 1200,
+      "three": 3600,
+      "five": 6000,
+      "resale": 570
+    },
+    {
+      "star": 4,
+      "id": "sword_t8",
+      "price": 5000,
+      "three": 15000,
+      "five": 25000,
+      "resale": 825
+    },
+    {
+      "star": 5,
+      "id": "sword_t10",
+      "price": 3800,
+      "three": 11400,
+      "five": 19000,
+      "resale": 1125
+    }
+  ],
+  "slow": [],
+  "studyRankE": [
+    1.52,
+    7.6
+  ]
+}

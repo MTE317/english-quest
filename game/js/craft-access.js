@@ -13,6 +13,38 @@ function publishedCraftRecipe(data, recipe) {
 
 /** 公開済み装備の制作経路を返す。通常制作はレシピを持たない。 */
 export function craftAccess(data, def) {
+  const access = previousCraftAccess(data,def);
+  const revised = data.materialCraftRecipes?.get(def?.id);
+  if (!access || !revised) return access;
+  return { recipe:{...access.recipe,...revised,affixQuality:access.recipe?.affixQuality ?? data.map1Crafting?.affixQuality,
+    genericMaterials:false,materialCraftV2:true} };
+}
+
+export function installMaterialCraftRecipes(data, config) {
+  if (!config) return data;
+  if (config.version !== 1 || !data.monsterMaterialDrops || !data.map1Crafting?.affixQuality) throw Error('新素材制作設定が不正です。');
+  const rows=new Map();
+  for (const [id,[materialClass,materials,gold]] of Object.entries(config.recipes)) {
+    const def=data.equipment.get(id);
+    const parts=parseAmounts(materials);
+    const recognized = key => data.monsterMaterialDrops.materials.has(key) || data.essenceDefs.has(key)
+      || /^basic_any_[1-7]$|^essence_any_[1-4]$/.test(key);
+    const basicRank=key=>Number(/^basic_any_([1-7])$/.exec(key)?.[1] ??
+      (data.materials.get(key)?.kind==='common' ? data.materials.get(key).rank : 0));
+    if (!previousCraftAccess(data,def) || !Number.isSafeInteger(gold) || gold<0 || !parts.length
+      || parts.some(({id,count})=>!recognized(id)||!Number.isSafeInteger(count)||count<1)
+      || (def.star <= 5 && !parts.some(({id})=>basicRank(id)===def.star))) throw Error('新素材制作レシピが不正：'+id);
+    rows.set(id,{materialClass,materials,gold});
+  }
+  for (const def of data.equipment.values()) {
+    if (def.star <= 5 && previousCraftAccess(data,def) && !rows.has(def.id)) throw Error('新素材制作レシピがありません：'+def.id);
+  }
+  data.materialCraftRecipes=rows;
+  data.materialAlchemyRecipes=config.alchemy ?? {};
+  return data;
+}
+
+function previousCraftAccess(data, def) {
   if (!def) return null;
   const weapon = data.weaponCrafting?.get(def.id);
   if (weapon) return { recipe: weapon };

@@ -40,6 +40,7 @@ export function essenceWeight(data, def, material) {
 }
 
 export function essenceConversionTarget(data, materialId) {
+  if (data.monsterMaterialDrops) return null;
   return (usesAffixV2(data) ? data.affixV2.conversions[materialId] : null)
     ?? data.essences?.conversions[materialId] ?? null;
 }
