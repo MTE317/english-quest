@@ -1,19 +1,19 @@
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=item-pixel-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=comprehensive-audit-1';
+import { loadGameData } from '../gamedata.js?v=recipe-unlocks-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
-import { GameSession } from '../save.js?v=study-journal-1';
-import { normalizeGame } from '../game-state.js?v=individual-weapon-rules-1';
+import { GameSession } from '../save.js?v=recipe-unlocks-1';
+import { normalizeGame } from '../game-state.js?v=recipe-unlocks-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=return-rank-1';
+} from '../dungeon.js?v=recipe-unlocks-1';
 import { backpackSummary, addItem } from '../loot.js?v=individual-weapon-rules-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=individual-weapon-rules-1';
 import { createBattleView } from '../ui/battle-view.js?v=battle-even-rows-1';
@@ -31,7 +31,7 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=return-rank-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=expedition-days-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=return-rank-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=recipe-unlocks-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=departure-cards-1';
 
 const view = document.getElementById('view');
@@ -243,7 +243,7 @@ function map1ExitChoices(routes, run) {
       const pack = summary(run);
       const bountyLure = Boolean(lure?.checked && exit.target?.bounties && canUseWorldBountyLure(exit.target, run));
       const arrival = travelWorldExit(data, session, exit.direction, run.worldVisit, { bountyLure });
-      if (!session.run) showReturned(pack, arrival?.message);
+      if (!session.run) showReturned(pack, arrival);
       else {
         if (arrival?.stoneId) journeySelection.stoneId = arrival.stoneId;
         showRun();
@@ -303,7 +303,7 @@ function journeyExitActions(run, result) {
           try {
             const pack = summary(run);
             const arrival = chooseWorldExit(data, session, exit.direction, visit);
-            if (arrival && !session.run) showReturned(pack, arrival.message);
+            if (arrival && !session.run) showReturned(pack, arrival);
             else if (arrival) showRun();
             else await playDungeonEntrance(data.dungeons.get(session.run.dungeonId).name, () => showRun());
           } catch (error) { alert(error.message); session.run ? showRun() : showDeparture(); }
@@ -425,9 +425,9 @@ function showRun(result = null, { recovered = false } = {}) {
   const run = session.run;
   if (!run) return showDeparture();
   if (run.worldArrival) {
-    const pack = summary(run), message = run.worldArrival.message;
+    const pack = summary(run), arrival = run.worldArrival;
     returnToTown(data, session);
-    return showReturned(pack, message);
+    return showReturned(pack, arrival);
   }
   if (run.battle) return battleView().start();
   if (run.state === 'bounty_choice') {
@@ -511,27 +511,26 @@ function showRun(result = null, { recovered = false } = {}) {
 }
 
 function summary(run) {
-  return { gold: run.earned.gold, gear: run.backpack.gear.map(gear => ({ ...gear })),
+  return { gold: run.earned.gold,
     materials: Object.entries(run.backpack.materials).map(([id, count]) => ({ id, count })) };
 }
 
-function showReturned(pack, message = '町に帰還した。') {
+function showReturned(pack, arrival) {
   setSceneMusic('town');
   normalizeGame(data, session.game);
   session.save();
+  const arrivalNotice = arrival?.stoneId ? arrival.message?.replace(/町に(?:到着|帰還)した。$/, '') : '';
   render(view,
-    el('h2', {}, '町に帰った'),
-    el('p', { role: 'status', class: 'panel' }, message),
-    el('div', { class: 'panel small' },
-      el('div', {}, `稼いだお金：${pack.gold}`),
-      el('h3', {}, '持ち帰った装備'),
-      createLootIcons(data, { gear: pack.gear }, gearName, session.game),
-      el('h3', {}, '持ち帰った素材'),
-      createLootIcons(data, { materials: pack.materials }, gearName),
-      el('div', { class: 'muted' }, '拾った物は町の所持品に入った。')),
     el('div', { class: 'row' },
       el('a', { class: 'btn primary', href: 'index.html' }, '町へ'),
-      el('button', { type: 'button', onclick: () => { showDeparture(); window.scrollTo(0, 0); } }, '冒険先一覧へ')));
+      el('button', { type: 'button', onclick: () => { showDeparture(); window.scrollTo(0, 0); } }, '冒険先一覧へ')),
+    arrivalNotice ? el('p', { role: 'status', class: 'panel' }, arrivalNotice) : null,
+    el('div', { class: 'panel small' },
+      el('div', {}, `稼いだお金：${pack.gold}`),
+      el('h3', {}, '持ち帰った素材'),
+      createLootIcons(data, { materials: pack.materials }, gearName),
+      el('div', { class: 'muted' }, '拾った物は町の所持品に入った。')));
+  window.scrollTo(0, 0);
   showRankUpNotice(view, data, session);
 }
 

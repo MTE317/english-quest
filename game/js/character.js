@@ -1,12 +1,12 @@
 import { ARMOR_DEFINITION_V1, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=individual-weapon-rules-1';
-import { AFFIX_V2, derivedAffixV2Value } from './affix-rulebook-v2.js?v=affix-registry-1';
+import { AFFIX_V2, derivedAffixV2Value } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { DEX_COMBAT, LEGACY_STATS, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-1';
 // パーティのキャラ：能力値・装備8枠・レベル。
 // 式は data/balance.json から読む。balance.json に式として書かれていないもの（説明の文だけのもの）は、
 // シミュレーター（sim/core.py）と同じ式を下の SIM_FORMULAS に置いて使う。docs/requests.md で balance.json への追加を依頼済み。
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
-import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v=legacy-rarity-display-1';
+import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v=craft-affix-slots-1';
 import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=first-job-fee-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 

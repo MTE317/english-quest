@@ -1,4 +1,4 @@
-import { usesMap1Loot } from '../map1-crafting.js?v=map1-crafting-1';
+import { usesMap1Loot } from '../map1-crafting.js?v=craft-affix-slots-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
@@ -25,7 +25,7 @@ import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
 
 const TARGET_PROMPT = {
-  enemy: '攻撃する敵を選ぶ',
+  enemy: null,
   ally: '対象の味方を選ぶ',
   ko_ally: '倒れた味方を選ぶ',
 };
@@ -286,13 +286,6 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   });
   const enemies = el('div', { class: `battle-enemies${b.enemies.length <= 5 ? ' single-row' : ''}`, 'data-count': b.enemies.length, 'aria-label': '敵', role: 'group' });
   const party = el('div', { id: 'battle-party', class: 'battle-party', 'data-count': g.party.length, 'aria-label': `味方${g.party.length}人`, role: 'group' });
-  const partyToggleLabel = `仲間${g.party.length}人の状態を見る`;
-  const partyToggle = el('button', { class: 'battle-party-toggle', 'aria-controls': party.id, 'aria-expanded': 'false',
-    onclick: () => {
-      const open = partyToggle.getAttribute('aria-expanded') !== 'true';
-      partyToggle.setAttribute('aria-expanded', String(open));
-      partyToggle.textContent = open ? '仲間の状態を閉じる' : partyToggleLabel;
-    } }, partyToggleLabel);
   const latest = el('span', { id: 'battle-log-latest', class: 'battle-log-latest' });
   const history = el('ul', { class: 'battle-history' });
   const logDialog = el('dialog', { class: 'battle-encyclopedia battle-log-dialog', 'aria-labelledby': 'battle-log-title' },
@@ -319,7 +312,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       enemies),
     log,
     panel,
-    partyToggle, party,
+    party,
     encyclopedia, logDialog, allyDialog);
   screen.addEventListener('click', unlockBattleSound, { capture: true });
 
@@ -588,8 +581,6 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   function showPanel(title, content, { back, backLabel = '← 戻る', detail, question = false, focus = true } = {}) {
     cancelAnimationFrame(panelFocusFrame);
     screen.classList.toggle('answering', question);
-    partyToggle.setAttribute('aria-expanded', 'false');
-    partyToggle.textContent = partyToggleLabel;
     const heading = el('h3', { id: 'battle-controls-title', tabindex: '-1' }, title);
     render(panel,
       el('div', { class: 'battle-controls-head' }, heading, detail,
@@ -798,7 +789,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           el('button',{disabled:!selected.size,onclick:()=>ask({...action,targets:[...selected]})},'この味方を蘇生する')],{back:()=>showCommand(sub)});};
       return drawSelection();
     }
-    if (!TARGET_PROMPT[kind]) return ask({ ...action, target: null });
+    if (!Object.hasOwn(TARGET_PROMPT, kind)) return ask({ ...action, target: null });
 
     let indices;
     if (kind === 'enemy') {
@@ -840,14 +831,15 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (indices.length === 1) return select(indices[0]);
 
     drawField(b.turn.i, { kind, indices, select });
-    const hasBlockedEnemy = b.enemies.some((enemy, index) => enemyCanAct(enemy) && targetReasons[index]);
-    const enemyTargets = kind === 'enemy' ? el('div', { class: `battle-targets${hasBlockedEnemy ? '' : ' battle-targets-redundant'}` }, b.enemies.flatMap((enemy, index) => enemyCanAct(enemy) ? [index] : []).map((index) => {
+    const enemyTargets = kind === 'enemy' ? el('div', { class: 'battle-targets' }, b.enemies.flatMap((enemy, index) => enemyCanAct(enemy) ? [index] : []).map((index) => {
       const enemy = b.enemies[index];
       const reason = targetReasons[index];
-      return el('button', { disabled: !!reason, onclick: () => select(index) }, `${enemy.icon} ${enemy.name}${reason ? `・${reason}` : ''}`);
+      return el('button', { disabled: !!reason, onclick: () => select(index) }, `${enemy.name}${reason ? `・${reason}` : ''}`);
     })) : null;
+    const prompt = skill?.effect.rules?.move_blessing ? '加護の移動先を選ぶ'
+      : magicPrimary ? '魔法追撃の主対象を選ぶ' : TARGET_PROMPT[kind];
     showPanel(actionLabel(action), [
-      el('p', { class: 'battle-target-prompt' }, skill?.effect.rules?.move_blessing ? '加護の移動先を選ぶ' : magicPrimary ? '魔法追撃の主対象を選ぶ' : TARGET_PROMPT[kind]),
+      prompt ? el('p', { class: 'battle-target-prompt' }, prompt) : null,
       enemyTargets,
     ], { back: () => showCommand(sub), focus: !!enemyTargets });
     if (!enemyTargets) screen.querySelector('button.targetable').focus({ preventScroll: true });

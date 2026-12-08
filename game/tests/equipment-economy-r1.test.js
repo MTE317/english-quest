@@ -75,7 +75,7 @@ test('通常・レア・季節限定レア素材は★別の新単価、ボス�
   assert.equal(game.storage.materials.slime_mat, undefined);
 });
 
-test('D2: ★1→II/★2→III/★3→IV/★4→Vが上限。旧+10に推定還元なし、粉は抽選効果だけ', () => {
+test('D2: ★1→II/★2→III/★3→IV/★4→Vが上限。旧+10に推定還元なし、旧追加効果の粉も0個', () => {
   for (let star=1;star<=4;star++) {
     const g=setup();
     const origin=addGear(g,star,'origin',10);
@@ -85,7 +85,7 @@ test('D2: ★1→II/★2→III/★3→IV/★4→Vが上限。旧+10に推定還�
     assert.equal(origin.enhancePaidFragments,undefined);
     assert.equal(Object.values(bulkDismantleYield(data,[origin]).fragments)[0],3);
     dismantle(data,g,origin);
-    assert.deepEqual(g.storage.materials,{[stoneFragmentId(stage)]:3,enchant_powder:2});
+    assert.deepEqual(g.storage.materials,{[stoneFragmentId(stage)]:3});
     assert.throws(()=>dismantle(data,g,origin));
   }
 });
@@ -138,7 +138,7 @@ test('分解のまとめ処理は重複UIDや在庫上限で全件を取り消�
   assert.deepEqual(g,fork);
 });
 
-test('全12★の強化、全再付与と数値再抽選の表示Gが旧10倍換算を重ねない',()=>{
+test('全12★の工房費用は旧10倍換算を重ねず、再抽選の粉はそれぞれ3個と1個',()=>{
   const g=setup();
   for (let star=1;star<=12;star++) {
     const weapon=makeGear(g,gearDefId(star),{enh:2});
@@ -162,6 +162,6 @@ test('全12★の強化、全再付与と数値再抽選の表示Gが旧10倍換
     const total = steps.reduce((a,b) => a + b, 0);
     assert.ok(total >= income && total <= 1.5 * income);
   }
-  assert.equal(enchantPowderCost(data),10);
-  assert.equal(enchantPowderCost(data,'value'),5);
+  assert.equal(enchantPowderCost(data),3);
+  assert.equal(enchantPowderCost(data,'value'),1);
 });

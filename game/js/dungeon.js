@@ -1,6 +1,6 @@
 import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=affix-combat-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js';
-import { usesMap1Loot } from './map1-crafting.js?v=map1-crafting-1';
+import { usesMap1Loot } from './map1-crafting.js?v=craft-affix-slots-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js';
 import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
 import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=expedition-days-1';
@@ -15,6 +15,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
 import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=battle-commands-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
+import { migrateRecipeProgress, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=comprehensive-audit-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=comprehensive-audit-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=individual-weapon-rules-1';
@@ -159,6 +160,7 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   const map = ensureWorldJourney(data, game);
   if (!map.visited.includes(node.key)) map.visited.push(node.key);
   if (!map.seen.includes(node.key)) map.seen.push(node.key);
+  recordRecipeArrival(data, game, node.id);
 }
 
 function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false }) {
@@ -470,8 +472,8 @@ function receiveLoot(data, game, run, loot) {
     ...loot.gear.map((gear) => ({ type: 'gear', gear })),
     ...loot.materials.map(({ id, count }) => ({ type: 'material', id, count })),
   ]));
-  game.catalog ??= { gear: [], monsters: [] };
-  game.catalog.gear = [...new Set([...game.catalog.gear, ...loot.gear.map((item) => item.id)])];
+  const catalog = (game.catalog ??= {});
+  catalog.gear = [...new Set([...(catalog.gear ?? []), ...loot.gear.map((item) => item.id)])];
 }
 
 export function returnAfterDefeat(data, session, updateTown) {
@@ -495,10 +497,12 @@ export function returnAfterDefeat(data, session, updateTown) {
 }
 
 export function afterBattle(data, session, updateTown) {
+  const recipeData = data;
   data = worldDataForRun(data, session.run);
   const b = session.run.battle;
   const game = session.game;
   if (!b || !['win', 'fled', 'lose'].includes(b.result)) throw new Error('戦闘はまだ終わっていません');
+  migrateRecipeProgress(recipeData, game);
   if (b.result === 'lose') {
     recordMonsterDefeats(game, b.encounterKind==='bounty' ? b.enemies.filter(e=>!e.bounty) : b.enemies);
     const wiped = returnAfterDefeat(data, session, updateTown);
@@ -513,6 +517,8 @@ export function afterBattle(data, session, updateTown) {
     run.rankUps = [];
     if (b.result === 'win') {
       recordMonsterDefeats(g, b.enemies);
+      if (run.worldVersion === 2 && run.worldLayout === recipeData.recipeUnlocks?.layout && !run.training)
+        recordRecipeVictory(recipeData, g, b.enemies);
       if (run.worldVersion) { awardBattleGuildPoints(data, g, run, b.enemies); run.rankUps = checkRankUp(data, g); }
       const r = battleRewards(data, g, b, { dungeonId: run.training || (run.dungeonId === 'howling_canyon' && !run.canyonRouteVersion) ? undefined : run.dungeonId });
       const practice = b.learningRewards;

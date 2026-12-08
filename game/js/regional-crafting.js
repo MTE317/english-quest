@@ -1,4 +1,4 @@
-import { AFFIX_V2 } from './affix-rulebook-v2.js?v=affix-registry-1';
+import { AFFIX_V2 } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { gearDropPool } from './gear-drop-rules.js?v=compact-drops-2';
 import { ARMOR_DEFINITION_V1 } from './individual-equipment.js?v=individual-weapon-rules-1';

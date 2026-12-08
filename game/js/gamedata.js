@@ -1,10 +1,11 @@
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
-import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
+import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=skill-retuning-1';
 import { installCombatRulebook } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { installWeaponCrafting, weaponCraftingDefinitions } from './weapon-crafting.js';
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
 import { installMaterialCraftRecipes } from './craft-access.js?v=crafting-followup-1';
+import { installRecipeUnlocks } from './recipe-unlocks.js';
 import { installMonsterMaterialDrops } from './monster-material-drops.js';
 import { installEssenceData } from './essences.js?v=renown-only-1';
 import { installWorldData } from './world-journey.js?v=expedition-days-1';
@@ -92,7 +93,7 @@ const FILES = {
   kokuinSlots: 'kokuin_slots.csv', // 旧セーブの刻印枠費用を返還するためだけに読む。
 };
 
-import { installMap1Crafting } from './map1-crafting.js?v=map1-crafting-1';
+import { installMap1Crafting } from './map1-crafting.js?v=craft-affix-slots-1';
 import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=enemy-redesign-step6';
 
 const byId = (rows, key = 'id') => new Map(rows.map((r) => [r[key], r]));
@@ -255,7 +256,8 @@ export function buildGameData(raw) {
   const world = installWorldEnemyRedesign(installMonsterRewardProfiles(data, profiles), raw.worldEnemyRedesign);
   installMap1Crafting(world, map1Crafting, raw.worldMap1?.nodes);
   if (map1Crafting) installWeaponCrafting(world, raw.weaponCrafting);
-  return installMaterialCraftRecipes(installMonsterMaterialDrops(world, raw.monsterMaterialDrops),raw.materialCraftRecipes);
+  installMaterialCraftRecipes(installMonsterMaterialDrops(world, raw.monsterMaterialDrops),raw.materialCraftRecipes);
+  return installRecipeUnlocks(world, raw.recipeUnlocks);
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
@@ -459,6 +461,7 @@ export function loadGameData() {
           raw.map1Crafting = (await loadJson('map1_crafting.json')).data;
           raw.monsterMaterialDrops = (await loadJson('monster_material_drops_v2.json')).data;
           raw.materialCraftRecipes = (await loadJson('material_craft_recipes_v2.json')).data;
+          raw.recipeUnlocks = (await loadJson('recipe_unlocks.json')).data;
         }
       }
       const retiredJobTables = new Set(['jobsAdvanced', 'jobUnlocks', 'jobWeaponApt', 'jobArmorApt', 'skills', 'jobMastery']);

@@ -1,10 +1,10 @@
 // 開発用の戦闘と学習記録はメモリにだけ保存する。
-import { GameSession } from './save.js?v=study-journal-1';
+import { GameSession } from './save.js?v=recipe-unlocks-1';
 import { createBattle, makeEnemy } from './battle.js?v=battle-commands-1';
 import { floorRow, makeEncounter } from './encounter.js?v=comprehensive-audit-1';
-import { seededRng } from './dungeon.js?v=return-rank-1';
+import { seededRng } from './dungeon.js?v=recipe-unlocks-1';
 import { maxHp, maxMp } from './character.js?v=individual-weapon-rules-1';
-import { createNewGame, defaultPartySpecs } from './game-state.js?v=individual-weapon-rules-1';
+import { createNewGame, defaultPartySpecs } from './game-state.js?v=recipe-unlocks-1';
 
 export function createDebugBattleSession(data, sourceGame, { dungeonId, stoneId, seed = 317, enemies }) {
   if (!sourceGame?.party?.length) throw new Error('先にパーティーを作ってください。');

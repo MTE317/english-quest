@@ -275,18 +275,11 @@ details[open] .stop-label::after { transform: rotate(-45deg); }
 .quest-ui:has(.quiz-progress) .page-heading::before,.quest-ui:has(.quiz-progress) .page-heading::after { display: none; }
 .quest-ui:has(.quiz-progress) .page-heading h1 { font-size: 1rem; }
 
-.battle-screen .battle-party-toggle { display: none; }
 .battle-prompt-wrap { min-width: 0; }
 .battle-prompt-wrap small { display: block; margin-bottom: 2px; color: var(--battle-dim); font-size: .79rem; }
 .battle-enemies[data-count="2"] .battle-enemy { flex-basis: min(132px, calc((100% - 8px) / 2)); }
 @media (max-width: 700px) {
-  .battle-screen.answering .battle-party-toggle {
-    display: block; align-self: flex-end; width: auto; min-height: 44px;
-    padding: 5px 10px; color: var(--battle-dim); font-size: .85rem;
-  }
-  .battle-party-toggle::after { content: '+' / ''; margin-left: 8px; color: var(--battle-gold); }
-  .battle-party-toggle[aria-expanded=true]::after { content: '−' / ''; }
-  .battle-screen.answering .battle-party-toggle[aria-expanded=false] + .battle-party { display: none; }
+  .battle-screen.answering .battle-party { display: none; }
 }
 
 .scene-cavern { --scene: url('../art/cavern.webp'); }

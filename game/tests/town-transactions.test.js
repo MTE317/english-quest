@@ -65,11 +65,11 @@ test('一括分解は確認時から対象個体や還元が変わると何も�
   const {s}=fixture(),g=s.game, filter={stars:[1],rarities:['common','artifact']};
   const gear=bulkDismantleTargets(data,g,filter);
   const expected={...bulkDismantleYield(data,gear),uids:gear.map(x=>x.uid)};
-  g.storage.gear[1].affixes.STR=2;
+  g.storage.gear[1].enhancePaidFragments={1:2};
   const before=structuredClone(g);
   assert.throws(()=>dismantleMany(data,g,filter,expected),/対象か報酬/);
   assert.deepEqual(g,before);
-  g.storage.gear[1].affixes={};
+  delete g.storage.gear[1].enhancePaidFragments;
   expected.uids[1]=99999;
   const beforeId=structuredClone(g);
   assert.throws(()=>dismantleMany(data,g,filter,expected),/対象か報酬/);

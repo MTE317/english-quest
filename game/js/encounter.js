@@ -1,4 +1,4 @@
-import { usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
 // 出てくる敵を決める（ダンジョンと階から）。
 import { makeEnemy } from './battle.js?v=battle-commands-1';
 import { affixSum } from './character.js?v=individual-weapon-rules-1';

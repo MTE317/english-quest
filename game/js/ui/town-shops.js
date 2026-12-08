@@ -1,5 +1,5 @@
 import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=item-pixel-1';
-import { craftRollQuality, gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=legacy-rarity-display-1';
+import { craftRollQuality, gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';

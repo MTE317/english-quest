@@ -17,6 +17,6 @@
 
 - [報酬の実装分岐](../../game/js/loot.js) · [5枠の抽選](../../game/js/monster-material-drops.js) · [全地域の回帰テスト](../../game/tests/monster-materials-v2.test.js)
 - [個別ドロップ設定](../../data/monster_material_drops_v2.json)
-- [制作と6枠評価](equipment-crafting.md)
+- [製作時の枠数とレアリティ判定](equipment-crafting.md)
 - [設計出典（#411）](../design/monster-drop-redesign-20261208/README.md)
 - [供給・制作・6人編成の再現結果](../../game/verification/monster-materials-v2/README.md)

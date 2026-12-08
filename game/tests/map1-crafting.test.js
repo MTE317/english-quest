@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { affixV2CommonBasis, affixV2CraftRating, affixV2Sample } from '../js/affix-rulebook-v2.js';
+import { affixV2CommonBasis, affixV2CraftRating, affixV2Sample, rollAffixV2, rollCraftAffixSlots } from '../js/affix-rulebook-v2.js';
 import { bulkSellTargets } from '../js/bulk-gear-selling.js';
-import { gearRarity } from '../js/equipment-scaling.js';
+import { craftRollQuality, gearRarity } from '../js/equipment-scaling.js';
 import { storageEntries } from '../js/storage-list.js';
 import { sellPrice } from '../js/town.js';
 import { makeEnemy, stealableIds } from '../js/battle.js';
@@ -34,6 +34,11 @@ const newRules = { map1CraftingVersion: 1 };
 const grassland = 'map1_grassland';
 const castle = 'map1_castle';
 const count = (items, id) => items.find(row => row.id === id)?.count ?? 0;
+const craftRng = (slotRoll, values = () => 0) => () => {
+  const result = slotRoll;
+  slotRoll = undefined;
+  return result ?? values();
+};
 
 function designCsv(name) {
   const path = new URL('../../docs/design/map1-crafting-economy/' + name, import.meta.url);
@@ -193,8 +198,8 @@ test('MAP1の全295件を初期セーブで制作し、複数素材の消費と�
     assert.equal(gear.id, recipe.id);
     assert.deepEqual(gear.craftPaidMaterials, stock);
     const keys = Object.keys(gear.affixes);
-    assert.equal(keys.length, 6, recipe.id);
-    assert.equal(new Set(keys.map(id => data.affixV2.registry.get(id).family)).size, 6, recipe.id);
+    assert.equal(keys.length, 2, recipe.id);
+    assert.equal(new Set(keys.map(id => data.affixV2.registry.get(id).family)).size, keys.length, recipe.id);
     assert.equal(gearRarity(gear, gearDef(data, gear)), gear.craftRating.rarity, recipe.id);
     assert.deepEqual(game.storage.materials, {});
     assert.equal(game.gold, 0);
@@ -203,7 +208,7 @@ test('MAP1の全295件を初期セーブで制作し、複数素材の消費と�
   assert.deepEqual([...stars], [1, 2, 3, 4, 5]);
 });
 
-test('MAP2〜5の公開154レシピは全部位で工房Lv1から制作でき、異なる6系統を抽選する', () => {
+test('MAP2〜5の公開154レシピは全部位で工房Lv1から制作でき、異なる系統を抽選する', () => {
   const game = newGame();
   const previous = { ...data, map1Crafting: { ...data.map1Crafting, affixQuality: undefined } };
   const stars = new Map();
@@ -225,8 +230,8 @@ test('MAP2〜5の公開154レシピは全部位で工房Lv1から制作でき、
     const gear = game.storage.gear.pop();
     const definition = gearDef(data, gear);
     const keys = Object.keys(gear.affixes);
-    assert.equal(keys.length, 6, def.id);
-    assert.equal(new Set(keys.map(id => data.affixV2.registry.get(id).family)).size, 6, def.id);
+    assert.equal(keys.length, 2, def.id);
+    assert.equal(new Set(keys.map(id => data.affixV2.registry.get(id).family)).size, keys.length, def.id);
     assert.equal(gearRarity(gear, definition), gear.craftRating.rarity, def.id);
     assert.deepEqual(gear.craftRating,
       affixV2CraftRating(data, definition, gear.affixes, gear.affixContext.workshopMultiplier), def.id);
@@ -266,7 +271,7 @@ test('MAP2〜5の強敵装備45種は討伐素材から製作でき、旧個体�
     craft(data, game, def, seededRng(100));
     const gear = game.storage.gear.at(-1);
     assert.equal(gear.id, id);
-    assert.equal(Object.keys(gear.affixes).length, 6, id);
+    assert.equal(Object.keys(gear.affixes).length, 3, id);
     assert.ok(gear.craftRating, id);
     assert.deepEqual(gear.craftPaidMaterials, { [material]: needed }, id);
     for (const [effect, value] of Object.entries(recipe.fixedEffects ?? {})) {
@@ -313,7 +318,10 @@ test('★6〜7の標準装備78種を工房Lv1で種類不問のエッセンス�
     craft(data, game, def, seededRng(13));
     const gear = game.storage.gear.pop();
     assert.equal(gear.id, id);
-    assert.ok(gear.craftRating && Object.keys(gear.affixes).length === 6, id);
+    assert.ok(gear.craftRating && Object.keys(gear.affixes).length === 2, id);
+    const rng = seededRng(13);
+    const craftSlots = rollCraftAffixSlots(recipe.affixQuality, rng);
+    assert.deepEqual(gear.affixes, rollAffixV2(data, gearDef(data, gear), 'common', rng, { craftSlots, material: essence }).affixes, id);
     assert.deepEqual(game.storage.materials, {}, id);
   }
 });
@@ -329,7 +337,7 @@ test('MAP2〜5の製作装備は再抽選後の評価と固定効果を保存し
     game.gold = 100_000;
     game.storage.materials = { map2_reservoir_aquaguard_mat: 14, essence_machine_2: 4, enchant_powder: 30 };
     craft(previous, game, def, seededRng(19));
-    craft(data, game, def, () => 0);
+    craft(data, game, def, craftRng(.27));
   });
   const resumed = new GameSession({ storage });
   assert.equal(resumed.load(), 'ok');
@@ -344,7 +352,7 @@ test('MAP2〜5の製作装備は再抽選後の評価と固定効果を保存し
     assert.equal(legacy.craftRating, undefined);
     assert.ok(Object.values(legacy.affixOrigins).includes('unique'));
     enchant(data, game, gear, null, () => .48);
-    assert.equal(Object.keys(gear.affixes).length, 6);
+    assert.equal(Object.keys(gear.affixes).length, 3);
     assert.equal(gearRarity(gear), 'uncommon');
     const target = Object.keys(gear.affixes).find(id => {
       const effect = data.affixV2.registry.get(id);
@@ -434,6 +442,62 @@ test('初期装備は0枠のコモン、製作品は数値の引きから7段階
   }
 });
 
+test('枠数の境界は5・12・27・57・82・95%で、実際の制作に0〜6枠を適用する', () => {
+  const quality = data.map1Crafting.affixQuality;
+  const starts = [0, .05, .12, .27, .57, .82, .95];
+  const def = data.equipment.get('u_well_maul');
+  const game = newGame();
+  for (const [slots, start] of starts.entries()) {
+    const end = starts[slots + 1] ?? 1;
+    assert.equal(rollCraftAffixSlots(quality, () => start), slots);
+    assert.equal(rollCraftAffixSlots(quality, () => end - .000001), slots);
+    game.gold = 10_000;
+    game.storage.materials = { goblin_boss_mat: 1, essence_humanoid_demon_1: 2, enchant_powder: 20 };
+    craft(data, game, def, craftRng(start, () => .999999));
+    const gear = game.storage.gear.at(-1);
+    const keys = Object.keys(gear.affixes);
+    assert.equal(keys.length, slots);
+    assert.equal(new Set(keys.map(id => data.affixV2.registry.get(id).family)).size, slots);
+    assert.equal(gearDef(data, gear).intrinsicEffects['TYPE_BONUS:amorphous'], 12);
+    assert.ok(!keys.includes('TYPE_BONUS:amorphous'));
+    if (slots === 0) {
+      assert.deepEqual(gear.craftRating, { score: 0, rarity: 'common' });
+      assert.equal(craftRollQuality(gear), null);
+      const before = structuredClone(game);
+      assert.throws(() => enchant(data, game, gear, null, () => .99), /0枠/);
+      assert.deepEqual(game, before);
+    }
+  }
+});
+
+test('1〜6枠の境界ちょうどで昇格し、少数枠の上限と引きの平均を正しく表示する', () => {
+  const def = data.equipment.get('sword_t2');
+  const effects = ['STR', 'DEX', 'CRT', 'DEF_PIERCE', 'NORMAL_DMG', 'FIRST_HIT'];
+  const tiers = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'origin'];
+  const boundariesByCount = [
+    [], [7.80, 9.60], [8.32, 9.15, 10.28], [8.46, 9.15, 9.71, 10.33, 10.86, 11.49],
+    [8.55, 9.13, 9.61, 10.10, 10.54, 11.14], [8.60, 9.11, 9.54, 9.96, 10.32, 10.83],
+    [8.63, 9.10, 9.49, 9.84, 10.16, 10.60],
+  ];
+  const gearAt = (count, score) => {
+    const affixes = Object.fromEntries(effects.slice(0, count).map(id => {
+      const basis = affixV2CommonBasis(data, def, data.affixV2.registry.get(id), 'common');
+      const value = (basis.min + (basis.max - basis.min) * (score - 6) / 6) * basis.scale * basis.rarity;
+      return [id, value];
+    }));
+    return { affixes, craftRating: affixV2CraftRating(data, def, affixes, 1) };
+  };
+  for (const [count, boundaries] of boundariesByCount.entries()) {
+    if (!count) continue;
+    for (const [index, score] of boundaries.entries()) {
+      assert.equal(gearAt(count, score - .01).craftRating.rarity, tiers[index], `${count}枠・${score}未満`);
+      assert.deepEqual(gearAt(count, score).craftRating, { score, rarity: tiers[index + 1] });
+    }
+    assert.equal(gearAt(count, 12).craftRating.rarity, tiers[boundaries.length]);
+    assert.equal(craftRollQuality(gearAt(count, 9)), '引きの平均 50.0%');
+  }
+});
+
 test('井守の戦鎚の固定特効は新規製作個体に付き、全再付与後も6枠と別に働く', () => {
   const id = 'u_well_maul';
   const game = newGame();
@@ -442,7 +506,7 @@ test('井守の戦鎚の固定特効は新規製作個体に付き、全再付�
   const definition = data.equipment.get(id);
   const legacy = makeGear(game, id, { rarity: 'unique', effectSchema: 2 });
   assert.equal(gearDef(data, legacy).intrinsicEffects['TYPE_BONUS:amorphous'], undefined);
-  craft(data, game, definition, () => 0);
+  craft(data, game, definition, craftRng(.95));
   const gear = game.storage.gear.at(-1);
   assert.equal(gearRarity(gear), 'common');
   assert.equal(gearDef(data, gear).intrinsicEffects['TYPE_BONUS:amorphous'], 12);
@@ -450,13 +514,13 @@ test('井守の戦鎚の固定特効は新規製作個体に付き、全再付�
   assert.equal(gearRarity(gear), 'origin');
   assert.equal(gear.affixes['TYPE_BONUS:amorphous'], undefined);
   assert.equal(gearDef(data, gear).intrinsicEffects['TYPE_BONUS:amorphous'], 12);
-  assert.equal(game.storage.materials.enchant_powder, 30);
+  assert.equal(game.storage.materials.enchant_powder, 37);
 });
 
 test('工房Lvを上げて数値だけ再抽選すると、再抽選した1枠の引きだけで評価が変わる', () => {
   const game = newGame();
   game.storage.materials = { enchant_powder: 20 };
-  craft(data, game, data.equipment.get('sword_t2'), () => .48);
+  craft(data, game, data.equipment.get('sword_t2'), craftRng(.95, () => .48));
   const gear = game.storage.gear.at(-1);
   const before = structuredClone(gear);
   assert.equal(gearRarity(gear), 'uncommon');
@@ -473,7 +537,7 @@ test('工房Lvを上げて数値だけ再抽選すると、再抽選した1枠�
   assert.equal(gear.affixValueContext[target].workshopMultiplier, data.affixV2.workshop.at(-1));
   assert.ok(gear.affixes[target] > before.affixes[target]);
   for (const id of Object.keys(before.affixes)) if (id !== target) assert.equal(gear.affixes[id], before.affixes[id]);
-  assert.equal(game.storage.materials.enchant_powder, 15);
+  assert.equal(game.storage.materials.enchant_powder, 19);
 });
 
 test('評価ランクは所持品と一括処分の絞り込みに反映し、基礎値と精算単価を変えない', () => {
@@ -514,7 +578,7 @@ test('名前付きの固定効果はMAP1〜5の新規製作でだけ付き、保
       enchant(data, game, gear, null, seededRng(20));
       const numeric = Object.keys(gear.affixes).find(key => data.affixV2.registry.get(key).numeric);
       reroll(data, game, gear, numeric, () => .2);
-      assert.equal(Object.keys(gear.affixes).length, 6, id);
+      assert.equal(Object.keys(gear.affixes).length, 2, id);
       assert.deepEqual(gear.craftFixedEffects, effects, id);
     }
   });

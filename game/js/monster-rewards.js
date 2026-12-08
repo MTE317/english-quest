@@ -1,5 +1,5 @@
 import { materialCandidates } from './monster-material-drops.js';
-import { map1WorkshopDrops } from './map1-crafting.js?v=map1-crafting-1';
+import { map1WorkshopDrops } from './map1-crafting.js?v=craft-affix-slots-1';
 import { usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { regionalCraftMaterial, regionalEssenceDrop } from './regional-crafting.js';
 /** 空欄は旧報酬を使う。片方だけ・不正値はマスターの入力ミス。 */

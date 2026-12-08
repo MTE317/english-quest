@@ -1,22 +1,23 @@
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, weaponCategoryFeature, withCraftFixedEffects } from '../individual-equipment.js?v=individual-weapon-rules-1';
-import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=affix-registry-1';
+import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=legacy-rarity-display-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=renown-only-1';
 import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v=essence-exchange-1';
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=return-rank-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { craftRollQuality, gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=legacy-rarity-display-1';
+import { craftRollQuality, gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=craft-affix-slots-1';
 import { knownCraftMaterialSources } from '../craft-material-sources.js?v=crafting-followup-1';
+import { isRecipeUnlocked } from '../recipe-unlocks.js';
 import { makeGear, SLOT_LABEL } from '../character.js?v=individual-weapon-rules-1';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=legacy-rarity-display-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=regional-craft-quality-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=recipe-unlocks-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
 import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
-import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=crafted-redesign-1';
+import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=craft-affix-slots-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
@@ -39,7 +40,9 @@ function workshopCatalog(entries, selectedId, choose, details, empty) {
   if (!entries.length) return el('p', { class: 'shop-detail muted' }, empty);
   return el('div', { class: 'shop-layout workshop-layout' },
     el('div', { class: 'shop-grid workshop-grid', role: 'group', 'aria-label': '選択する一覧' },
-      entries.map(entry => el('button', {
+      entries.map(entry => entry === null ? el('button', {
+        type: 'button', class: 'shop-slot', disabled: true, 'aria-label': '未解放のレシピ',
+      }, el('span', { class: 'shop-item-icon', 'aria-hidden': 'true' }, '？')) : el('button', {
         type: 'button', class: 'shop-slot', 'data-workshop-item': entry.id,
         'data-rarity': entry.rarity, title: entry.rarityName,
         'aria-pressed': String(entry.id === selectedId),
@@ -156,9 +159,13 @@ export function itemShopWithWorkbench(data, game, selection, act) {
 }
 
 export function workshopView(data, g, act, rng, selection) {
+  let lockedRecipes = 0;
   const craftEntries = [...data.equipment.values()].flatMap(def => {
     const access = craftAccess(data, def);
-    return access ? [{ def, ...access }] : [];
+    if (!access) return [];
+    if (isRecipeUnlocked(data, g, def.id)) return [{ def, ...access }];
+    lockedRecipes += 1;
+    return [];
   });
   const gearEntries = () => [
     ...g.storage.gear.map(item => ({ item, location: '所持品' })),
@@ -174,10 +181,12 @@ export function workshopView(data, g, act, rng, selection) {
     return matches[0];
   };
   const deck = el('section', { class: 'workshop-view' });
+  const gated = Boolean(data.recipeUnlocks);
   const armorSlots = ['head', 'body', 'arm'];
   const armorCategory = (slot, weight) => `${slot}:${weight}`;
   const categoryOf = (def) => armorSlots.includes(def.slot) ? 'armor' : def.slot;
-  const craftCategories = [['weapon', '武器'], ['armor', '防具'], ['shield', '盾'], ['cloak', 'マント'], ['accessory', 'アクセサリー']];
+  const craftCategories = [...(gated ? [['all', 'すべて']] : []),
+    ['weapon', '武器'], ['armor', '防具'], ['shield', '盾'], ['cloak', 'マント'], ['accessory', 'アクセサリー']];
   const subcategories = {
     weapon: { label: '武器カテゴリ', choices: [...data.weaponTypes.values()].map(({ id, name }) => [id, name]),
       of: def => def.kind },
@@ -187,6 +196,11 @@ export function workshopView(data, g, act, rng, selection) {
   };
   const iconCatalog = (entries, selectedId, choose, details, empty) => workshopCatalog(
     entries, selectedId, id => { choose(id); redraw(); focusSelectedRecipe(deck); }, details, empty);
+
+  function resetCraftPage() {
+    selection.recipe = null;
+    selection.craftPage = 0;
+  }
 
   function redraw(focusPage) {
     const tabs = [['craft', '制作'], ['gear', '装備強化・分解']];
@@ -227,18 +241,25 @@ export function workshopView(data, g, act, rng, selection) {
       return;
     }
     const mode = (usesIndividualEquipment(data)?'special':selection.craftMode) ?? 'special';
-    const category = selection.craftCategory ?? 'weapon';
+    const category = selection.craftCategory ?? (gated ? 'all' : 'weapon');
     const subcategoriesForType = subcategories[category];
     const subcategory = selection.craftSubcategories?.[category] ?? 'all';
     const star = selection.craftStar ?? 'all';
     const filtered = craftEntries.filter(({ def, recipe }) =>
       Boolean(recipe) === (mode === 'special')
-      && categoryOf(def) === category
+      && (category === 'all' || categoryOf(def) === category)
       && (!subcategoriesForType || subcategory === 'all' || subcategoriesForType.of(def) === subcategory)
       && (star === 'all' || def.star === Number(star))
       && (!selection.craftableOnly || canCraft(data, g, def)))
       .sort((a, b) => a.def.star - b.def.star || a.def.name.localeCompare(b.def.name, 'ja'));
-    const selected = filtered.find(({ def }) => def.id === selection.recipe) ?? filtered[0];
+    // 未解放の枠に種別や★で絞り込める情報を持たせない。
+    const showUnknown = category === 'all' && star === 'all' && !selection.craftableOnly;
+    const entries = showUnknown ? [...filtered, ...Array(lockedRecipes).fill(null)] : filtered;
+    const selectedIndex = filtered.findIndex(({ def }) => def.id === selection.recipe);
+    const page = gated ? storagePage(entries, selection.craftPage ?? Math.floor(Math.max(selectedIndex, 0) / STORAGE_PAGE_SIZE)) : null;
+    if (page) selection.craftPage = page.page;
+    const listed = page?.entries ?? entries;
+    const selected = listed.find(entry => entry?.def.id === selection.recipe) ?? listed.find(Boolean);
     const forCraft = def => armorAcquisitionDefinition(data, def.id) ?? (usesIndividualEquipment(data) ? individualDefinition(data, def.id) : def);
     const selectedDef = selected?.def && forCraft(selected.def);
     selection.recipe = selectedDef?.id;
@@ -273,27 +294,31 @@ export function workshopView(data, g, act, rng, selection) {
         usesIndividualEquipment(data)?null:select('制作方法', [['special', '専用レシピ'], ['standard', '通常制作']],
           value => { selection.craftMode = value; selection.recipe = null; redraw(); }, mode),
         select('装備種別', craftCategories,
-          value => { selection.craftCategory = value; selection.recipe = null; redraw(); }, category),
+          value => { selection.craftCategory = value; resetCraftPage(); redraw(); }, category),
         subcategoriesForType ? select(subcategoriesForType.label, [['all', 'すべて'], ...subcategoriesForType.choices],
           value => {
             (selection.craftSubcategories ??= {})[category] = value;
+            resetCraftPage();
             redraw();
             deck.querySelector('.workshop-subcategory select')?.focus({ preventScroll: true });
           }, subcategory, 'workshop-subcategory') : null,
         select('★', [['all', 'すべて'], ...Array.from({ length: 12 }, (_, i) => [String(i + 1), `★${i + 1}`])],
-          value => { selection.craftStar = value; selection.recipe = null; redraw(); }, star)),
+          value => { selection.craftStar = value; resetCraftPage(); redraw(); }, star)),
       el('div', { class: 'row', role: 'radiogroup', 'aria-label': '製作可能な装備の絞り込み' },
         [[false, 'すべて'], [true, '製作可能']].map(([only, label]) =>
           el('label', { class: 'bulk-chip' },
             el('input', { type: 'radio', name: 'craft-availability', value: only ? 'craftable' : 'all',
               checked: Boolean(selection.craftableOnly) === only,
-              onchange: () => { selection.craftableOnly = only; redraw(); },
+              onchange: () => { selection.craftableOnly = only; resetCraftPage(); redraw(); },
             }), label))),
       el('p', { class: 'muted small' }, `条件に合う制作候補：${filtered.length}件`),
-      iconCatalog(filtered.map(({ def }) => ({
-        id: def.id, name: forCraft(def).name,
-        caption: '★' + def.star,
-        icon: () => equipmentIcon(forCraft(def), data) ?? uiIcon('gear') })),
+      page && catalogPagination(page, '工房のレシピページ', (n, focus) => { selection.craftPage = n; redraw(focus); }),
+      iconCatalog(listed.map(entry => {
+        if (!entry) return null;
+        const { def } = entry;
+        return { id: def.id, name: forCraft(def).name, caption: '★' + def.star,
+          icon: () => equipmentIcon(forCraft(def), data) ?? uiIcon('gear') };
+      }),
       selectedDef?.id, id => { selection.recipe = id; }, selectedDef ? [
         el('header', {}, equipmentIcon(selectedDef, data) ?? uiIcon('gear'), heading(selectedDef.name)),
         selectedDef.recipeDescription && !recipe?.weaponCrafting
@@ -303,7 +328,7 @@ export function workshopView(data, g, act, rng, selection) {
         previewStats.crafted && !recipe?.affixQuality ? el('p', { class: 'small' }, `固有候補（この中から2〜4個）：${Object.entries(uniqueCandidates(data, selectedDef))
           .map(([key, value]) => describeEffect(data, key, Array.isArray(value)?(value[0]+value[1])/2:value)).join('、')}`) : null,
         el('p', { class: 'small muted' }, recipe?.affixQuality
-          ? `エンチャントを${recipe.affixQuality.slots}種類抽選し、数値の引きでレアリティが決まります。`
+          ? `エンチャントは0〜${recipe.affixQuality.slots}枠。枠数と数値の引きでレアリティが決まります。`
           : '共通効果は0〜2個です。数値は制作時に抽選します。'),
         previewStats.crafted && !recipe?.affixQuality ? el('p', { class: 'small' }, `製作品の基礎性能：×${Number(data.balance.crafting?.base_multiplier ?? 1).toFixed(2)}（武器・防具・盾・マント）。装飾品は抽選効果で性能が決まります。`) : null,
         el('p', { class: `small ${g.gold < price ? 'error' : ''}` },
@@ -327,6 +352,9 @@ export function workshopView(data, g, act, rng, selection) {
           id => { selection.craftEssence = id; redraw(); },essenceId ?? '') : null,
         btn('制作する', () => act(game => craft(data, game, selectedDef, rng(), options)), !canMake),
       ] : [], 'この条件で作れる装備はありません。絞り込みを確認してください。'));
+    if (focusPage) (deck.querySelector(`[data-catalog-page="${focusPage}"]:not([disabled])`)
+      ?? deck.querySelector('.workshop-grid [aria-pressed="true"]')
+      ?? deck.querySelector('.storage-pagination button:not([disabled])'))?.focus({ preventScroll: true });
   }
 
   function bulkDismantlePanel() {
@@ -425,6 +453,8 @@ export function workshopView(data, g, act, rng, selection) {
   }
 
   function enchantForm(item, def) {
+    const craftSlots = item.craftRating ? Object.keys(item.affixes ?? {}).length : undefined;
+    if (craftSlots === 0) return panel('① 全再付与', el('p', { class: 'small muted' }, 'エンチャントが0枠のため、全再付与できません。'));
     const modern=usesAffixV2(data);
     if(modern&&def.affixV2Unavailable)return panel('① 全再付与',el('p',{class:'small muted'},'旧装備の効果を保持するため、全再付与はできません。'));
     if(modern&&!item.craftRating&&(item.rarity==='unique'||item.crafted||def.unique||def.recipeId)&&!def.uniquePool)
@@ -445,7 +475,7 @@ export function workshopView(data, g, act, rng, selection) {
       const direction=guide?.priority?'最初の有効枠だけ65%で優先。残りは通常抽選'
         : `抽選重み${guide?.weight??essenceWeight(data, def, material)}倍・確定ではありません`;
       render(preview,
-        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。工房ランク${g.facilities.workshop ?? 1}（数値倍率${facilityValueMul(data, g)}倍）。${item.craftRating ? 'エンチャント6種類を引き直し、レアリティを再判定します。'
+        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。工房ランク${g.facilities.workshop ?? 1}（数値倍率${facilityValueMul(data, g)}倍）。${item.craftRating ? `現在の${craftSlots}枠の効果をすべて引き直し、レアリティを再判定します。`
           : (modern ? '固定相性を除いた抽選効果' : '現在の効果') + 'は消え、個数も引き直します。'}`,
         material ? el('span', {}, ` ${material.name}で出やすい効果：${preferred.slice(0, 5)
           .map((id) => effectLabel(data, id)).join('、')}${preferred.length > 5 ? ` ほか${preferred.length - 5}種` : ''}（${direction}）`) : null,

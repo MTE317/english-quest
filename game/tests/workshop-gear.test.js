@@ -11,8 +11,9 @@ import vm from 'node:vm';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { makeGear, SLOT_LABEL } from '../js/character.js';
+import { isRecipeUnlocked } from '../js/recipe-unlocks.js';
 import { craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll } from '../js/workshop.js';
-import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST, enchantPowderCost } from '../js/workshop-materials.js';
+import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../js/workshop-materials.js';
 import { numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../js/enchantment-roll.js';
 import { readCsv, readJson } from './helpers.js';
 
@@ -27,12 +28,12 @@ const text = root => typeof root === 'object' ? (root.children ?? []).map(text).
 function view(game, selection = { tab: 'gear' }) {
   const el = (tag, attrs = {}, ...children) => ({ tag, attrs, children: children.flat(Infinity).filter(c => c != null && c !== false), querySelector: () => null, addEventListener() {} });
   const context = vm.createContext({
-    ...affix, ...individual, essenceWeight, craftRollQuality, gearRarity, gearRarityLabel, storagePage, STORAGE_PAGE_SIZE, SLOT_LABEL, catalogPagination: () => null,
+    ...affix, ...individual, essenceWeight, craftRollQuality, gearRarity, gearRarityLabel, storagePage, STORAGE_PAGE_SIZE, SLOT_LABEL, isRecipeUnlocked, catalogPagination: () => null,
     el, render: (root, ...children) => { root.children = children.flat(Infinity).filter(c => c != null && c !== false); },
     btn: (label, onclick, disabled = false) => el('button', { onclick, disabled }, label),
     equipmentIcon: () => null, uiIcon: () => null,
     describeIntrinsicEffects: () => '', describeEffect: () => '',
-    craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll, stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, ENCHANT_POWDER_COST, enchantPowderCost, numericEffect, rerollBlockReason, enchantCost,
+    craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll, stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost, numericEffect, rerollBlockReason, enchantCost,
     panel: (...children) => el('details', {}, ...children), option: (label, value) => el('option', { value }, label),
     enchantFamilies: () => [], facilityValueMul, uniqueCandidates: () => [],
     confirm: () => true,
@@ -117,32 +118,35 @@ for (const slot of ['weapon', 'head', 'accessory1']) {
     item.rarity = 'rare';
     const stat = slot === 'head' ? 'DEF' : 'STR';
     item.affixes = { [stat]: 999 };
-    game.storage.materials[ENCHANT_POWDER_ID] = 30;
+    game.storage.materials[ENCHANT_POWDER_ID] = 4;
     const otherGear = makeGear(game, item.id, { affixes: { STR: 123 } });
     game.storage.gear.push(otherGear);
     const savedOther = structuredClone(otherGear);
     const price = enchantCost(data, data.equipment.get(item.id));
     const gold = game.gold;
     const root = view(game, { tab: 'gear', gear: item.uid });
+    assert.ok(text(root).includes(`${price} G・エンチャント粉 4/3個`));
     const full = button(root, 'すべて再抽選する');
     assert.ok(full && !full.attrs.disabled);
     full.attrs.onclick();
     assert.notEqual(item.affixes[stat], 999);
     assert.ok(Object.keys(item.affixes).length > 0);
     assert.equal(game.gold, gold - price);
-    assert.equal(game.storage.materials[ENCHANT_POWDER_ID], 30 - ENCHANT_POWDER_COST);
+    assert.equal(game.storage.materials[ENCHANT_POWDER_ID], 1);
     assert.equal(member.equip[slot], item);
     assert.deepEqual(otherGear, savedOther);
     // 数値再抽選は種類と装備先を維持する。
     item.affixes = { [stat]: 999 };
     const rerollRoot = view(game, { tab: 'gear', gear: item.uid });
+    const valuePrice = enchantCost(data, data.equipment.get(item.id), 'value');
+    assert.ok(text(rerollRoot).includes(`${valuePrice} G・粉1個`));
     const numeric = nodes(rerollRoot).find(n => n.tag === 'button' && text(n).includes('の数値を引き直す'));
     assert.ok(numeric && !numeric.attrs.disabled);
     numeric.attrs.onclick();
     assert.deepEqual(Object.keys(item.affixes), [stat]);
     assert.notEqual(item.affixes[stat], 999);
-    assert.equal(game.gold, gold - price - enchantCost(data, data.equipment.get(item.id), 'value'));
-    assert.equal(game.storage.materials[ENCHANT_POWDER_ID], 30 - ENCHANT_POWDER_COST - enchantPowderCost(data, 'value'));
+    assert.equal(game.gold, gold - price - valuePrice);
+    assert.equal(game.storage.materials[ENCHANT_POWDER_ID] ?? 0, 0);
     assert.equal(member.equip[slot], item);
     assert.equal(button(rerollRoot, '分解する'), undefined);
     assert.deepEqual(otherGear, savedOther);
@@ -150,22 +154,30 @@ for (const slot of ['weapon', 'head', 'accessory1']) {
 }
 
 test('再付与と数値再抽選は個別の粉必要数で有効・無効を分ける', () => {
-  for (const missing of ['gold', 'powder']) {
+  for (const [gold, powder, fullDisabled, valueDisabled] of [
+    [0, 3, true, true],
+    [100000, 0, true, true],
+    [100000, 1, true, false],
+    [100000, 2, true, false],
+    [100000, 3, false, false],
+  ]) {
     const game = fresh(), item = game.party[0].equip.weapon;
     item.affixes = { STR: 2 };
-    game.gold = missing === 'gold' ? 0 : 100000;
-    game.storage.materials[ENCHANT_POWDER_ID] = missing === 'powder' ? ENCHANT_POWDER_COST - 1 : ENCHANT_POWDER_COST;
+    game.gold = gold;
+    game.storage.materials[ENCHANT_POWDER_ID] = powder;
     const root = view(game, { tab: 'gear', gear: item.uid });
-    assert.equal(button(root, 'すべて再抽選する').attrs.disabled, true);
+    const full = button(root, 'すべて再抽選する');
     const numeric = nodes(root).find(n => n.tag === 'button' && text(n).includes('の数値を引き直す'));
-    assert.equal(numeric.attrs.disabled, missing === 'gold');
+    assert.equal(full.attrs.disabled, fullDisabled);
+    assert.equal(numeric.attrs.disabled, valueDisabled);
     const before = structuredClone(game);
-    assert.throws(() => button(root, 'すべて再抽選する').attrs.onclick());
+    if (fullDisabled) assert.throws(() => full.attrs.onclick());
+    if (valueDisabled) assert.throws(() => numeric.attrs.onclick());
     assert.deepEqual(game, before);
   }
 });
 
-test('レアリティに応じた欠片だけを分解で得る（粉は効果がある場合のみ）', () => {
+test('レアリティに応じた欠片を分解で得る', () => {
   const game = fresh();
   for (const [rarity, [stage, quantity]] of Object.entries({
     common: [1, 1], uncommon: [2, 1], rare: [2, 1], epic: [2, 1], legendary: [2, 1], artifact: [2, 2], origin: [2, 3], unique: [1, 2],

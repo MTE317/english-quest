@@ -1,5 +1,5 @@
 import { armorAcquisitionDefinition, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
-import { usesAffixV2 } from './affix-rulebook-v2.js?v=affix-registry-1';
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 
 /** 公開レシピに既存の地域横断素材と、共通の製作評価を適用する。 */
