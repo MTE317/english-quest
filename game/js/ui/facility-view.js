@@ -1,5 +1,5 @@
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
-import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
+import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, weaponCategoryFeature, withCraftFixedEffects } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview, derivedAffixV2Value } from '../affix-rulebook-v2.js?v=affix-registry-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=storage-pages-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
@@ -7,11 +7,12 @@ import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } 
 import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v=essence-exchange-1';
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=return-rank-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
+import { gearRarity } from '../equipment-scaling.js?v=crafted-redesign-1';
 import { knownMap1MaterialSources } from '../map1-crafting.js?v=map1-crafting-1';
 import { makeGear } from '../character.js?v=individual-weapon-rules-1';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=facility-investment-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=map1-crafting-1';
+import { craft, brew, craftAccess, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, facilityUpgrade, facilityUnlocks, facilityMaxRank } from '../workshop.js?v=map1-craft-quality-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed } from '../temple.js?v=skill-growth-2';
 import { effectLabel, describeEffect, describeIntrinsicEffects } from '../equipment-effects.js?v=total-test-1';
 import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
@@ -202,7 +203,7 @@ export function workshopView(data, g, act, rng, selection) {
         catalogPagination(page, '工房の装備ページ', (n, focus) => { selection.gearPage = n; redraw(focus); }),
         iconCatalog(page.entries.map(({ item, location }) => {
           const def = definitionForInstance(data, item);
-          const rarity = def?.unique || item.crafted ? 'unique' : item.rarity ?? 'common';
+          const rarity = gearRarity(item, def);
           const rarityName = rarity === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === rarity)?.name ?? rarity;
           return { id: String(item.uid), name: `${def?.name ?? item.id}${item.enh > 0 ? ' +' + item.enh : ''}`,
             rarity, rarityName, caption: `★${def?.star ?? '?'} ／ ${location}`, icon: () => equipmentIcon(def, data) ?? uiIcon('gear') };
@@ -259,8 +260,9 @@ export function workshopView(data, g, act, rng, selection) {
             }), label))),
       el('p', { class: 'muted small' }, `条件に合う制作候補：${filtered.length}件（解禁済み：${filtered.filter(entry => entry.unlocked).length}件）`),
       iconCatalog(filtered.map(({ def, recipe, requiredLevel, unlocked }) => ({
-        id: def.id, name: forCraft(def).name, rarity: recipe?.common ? 'common' : 'unique',
-        rarityName: recipe?.common ? 'コモン' : 'ユニーク',
+        id: def.id, name: forCraft(def).name,
+        rarity: recipe?.affixQuality ? undefined : recipe?.common ? 'common' : 'unique',
+        rarityName: recipe?.affixQuality ? undefined : recipe?.common ? 'コモン' : 'ユニーク',
         caption: '★' + def.star + (unlocked ? '' : requiredLevel == null ? '・未解禁' : '・工房Lv' + requiredLevel),
         icon: () => equipmentIcon(forCraft(def), data) ?? uiIcon('gear') })),
       selectedDef?.id, id => { selection.recipe = id; }, selectedDef ? [
@@ -268,10 +270,12 @@ export function workshopView(data, g, act, rng, selection) {
         selectedDef.recipeDescription ? el('p', { class: 'shop-description' }, selectedDef.recipeDescription) : null,
         selectedDef.slot === 'weapon' ? el('p', { class: 'small muted' },
           `武器特性：${weaponCategoryFeature(data, data.weaponTypes.get(selectedDef.kind), g)}`) : null,
-        previewStats.crafted ? el('p', { class: 'small' }, `固有候補（この中から2〜4個）：${Object.entries(uniqueCandidates(data, selectedDef))
+        previewStats.crafted && !recipe?.affixQuality ? el('p', { class: 'small' }, `固有候補（この中から2〜4個）：${Object.entries(uniqueCandidates(data, selectedDef))
           .map(([key, value]) => describeEffect(data, key, Array.isArray(value)?(value[0]+value[1])/2:value)).join('、')}`) : null,
-        el('p', { class: 'small muted' }, '共通効果は0〜2個です。数値は制作時に抽選します。'),
-        previewStats.crafted ? el('p', { class: 'small' }, `製作品の基礎性能：×${Number(data.balance.crafting?.base_multiplier ?? 1).toFixed(2)}（武器・防具・盾・マント）。装飾品は抽選効果で性能が決まります。`) : null,
+        el('p', { class: 'small muted' }, recipe?.affixQuality
+          ? `エンチャントを${recipe.affixQuality.slots}種類抽選し、数値の引きでレアリティが決まります。`
+          : '共通効果は0〜2個です。数値は制作時に抽選します。'),
+        previewStats.crafted && !recipe?.affixQuality ? el('p', { class: 'small' }, `製作品の基礎性能：×${Number(data.balance.crafting?.base_multiplier ?? 1).toFixed(2)}（武器・防具・盾・マント）。装飾品は抽選効果で性能が決まります。`) : null,
         el('p', { class: `small ${selected.unlocked ? 'muted' : 'error'}` },
           `解禁：${selected.requirement ?? `工房Lv${selected.requiredLevel}（現在Lv${workshopLevel}）`}`),
         el('p', { class: `small ${g.gold < price ? 'error' : ''}` },
@@ -289,7 +293,7 @@ export function workshopView(data, g, act, rng, selection) {
               : el('p', { class: 'muted' }, '入手先は未判明です。'));
         }),
         el('p', { class: 'small muted' }, '性能比較は追加効果の抽選前の値です。'),
-        equipmentDetails(data, g, selectedDef, preview),
+        equipmentDetails(data, g, withCraftFixedEffects(selectedDef, preview.craftFixedEffects), preview),
         btn('制作する', () => act(game => craft(data, game, selectedDef, rng())), !canMake),
       ] : [], 'この条件で作れる装備はありません。絞り込みを確認してください。'));
   }
@@ -301,7 +305,7 @@ export function workshopView(data, g, act, rng, selection) {
     const stars = [...new Set(stock.map(starOf))].sort((a, b) => a - b);
     const rarityOrder = [...data.rarityTable.map(r => r.id), 'unique'];
     const rarityName = (id) => id === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === id)?.name ?? id;
-    const rarities = [...new Set(stock.map(item => item.rarity ?? 'common'))]
+    const rarities = [...new Set(stock.map(item => gearRarity(item)))]
       .sort((a, b) => rarityOrder.indexOf(a) - rarityOrder.indexOf(b));
     const filter = {
       stars: (selection.bulkStars ?? []).filter(star => stars.includes(star)),
@@ -357,13 +361,15 @@ export function workshopView(data, g, act, rng, selection) {
     const powder = enchantPowderCost(data, 'value');
     const affordable = g.gold >= price && (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) >= powder;
     const upgrade = enhanceQuote(data, g, item);
+    const rarity = gearRarity(item, definition);
+    const rarityLabel = rarity === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === rarity)?.name ?? rarity;
     return [
       icon ? el('p', { class: 'gear-with-icon' },
         icon, el('span', {}, `${definition.name}${item.enh > 0 ? ` +${item.enh}` : ''}`)) : null,
-      el('p', { class: 'small muted' }, (definition.unique || item.crafted || item.rarity === 'unique') ? 'ユニーク' : data.rarityTable.find(r => r.id === (item.rarity ?? 'common'))?.name ?? item.rarity ?? 'コモン'),
+      el('p', { class: 'small muted' }, rarityLabel, item.craftRating ? ` ／ 引きの平均 ${((item.craftRating.score / stats.length - 1) * 100).toFixed(1)}%` : null),
       affinity ? el('p', { class: 'small' }, `固定相性：${affinity}`) : null,
       el('p', { class: 'small' }, `エンチャント ${stats.length}個：${stats.length ? stats.map(([key, value]) =>
-        `${item.affixOrigins?.[key] === 'unique' ? '固有' : item.affixOrigins?.[key] === 'common' ? '共通' : '旧方式'} ${describeRoll(key,value)}`).join('、') : 'なし'}`),
+        `${item.craftRating ? '' : item.affixOrigins?.[key] === 'unique' ? '固有 ' : item.affixOrigins?.[key] === 'common' ? '共通 ' : '旧方式 '}${describeRoll(key,value)}`).join('、') : 'なし'}`),
       upgrade ? el('p', { class: 'small muted' }, (() => {
         const stone = upgrade.stone;
         return `+${item.enh + 1}：${upgrade.price} G・成功率${Math.round(upgrade.odds * 100)}% ／ ${stone.name} ${availableStones(g, stone)}/${stone.count}個分（石${g.storage.materials[stone.id] ?? 0}個・欠片${g.storage.materials[stoneFragmentId(STONE_STAGES.findIndex(row => row.id === stone.id) + 1)] ?? 0}個、欠片3個＝石1個）`;
@@ -390,7 +396,7 @@ export function workshopView(data, g, act, rng, selection) {
   function enchantForm(item, def) {
     const modern=usesAffixV2(data);
     if(modern&&def.affixV2Unavailable)return panel('① 全再付与',el('p',{class:'small muted'},'旧装備の効果を保持するため、全再付与はできません。'));
-    if(modern&&(item.rarity==='unique'||item.crafted||def.unique||def.recipeId)&&!def.uniquePool)
+    if(modern&&!item.craftRating&&(item.rarity==='unique'||item.crafted||def.unique||def.recipeId)&&!def.uniquePool)
       return panel('① 全再付与',el('p',{class:'small muted'},'この装備の固有候補は準備中です。既存効果は保持されます。'));
     const mats = [...data.materials.values()].filter((m) =>
       g.storage.materials[m.id] > 0 && enchantFamilies(data, def, m).length);
@@ -403,12 +409,13 @@ export function workshopView(data, g, act, rng, selection) {
       const material = data.materials.get(materialSelect.value);
       const preferred = material ? enchantFamilies(data, def, material) : [];
       const guide=modern?affixV2Material(data,def,material):null;
-      const probabilities=modern&&!def.uniquePool&&!item.crafted?commonAffixV2Preview(data,def,material):[];
+      const probabilities=modern&&(item.craftRating||!def.uniquePool&&!item.crafted)?commonAffixV2Preview(data,def,material):[];
       const relevant=probabilities.filter(row=>!material||row.preferred).sort((a,b)=>b.probability-a.probability).slice(0,5);
       const direction=guide?.priority?'最初の有効枠だけ65%で優先。残りは通常抽選'
         : `抽選重み${guide?.weight??essenceWeight(data, def, material)}倍・確定ではありません`;
       render(preview,
-        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。工房ランク${g.facilities.workshop ?? 1}（数値倍率${facilityValueMul(data, g)}倍）。${modern?'固定相性を除いた抽選効果':'現在の効果'}は消え、個数も引き直します。`,
+        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。工房ランク${g.facilities.workshop ?? 1}（数値倍率${facilityValueMul(data, g)}倍）。${item.craftRating ? 'エンチャント6種類を引き直し、レアリティを再判定します。'
+          : (modern ? '固定相性を除いた抽選効果' : '現在の効果') + 'は消え、個数も引き直します。'}`,
         material ? el('span', {}, ` ${material.name}で出やすい効果：${preferred.slice(0, 5)
           .map((id) => effectLabel(data, id)).join('、')}${preferred.length > 5 ? ` ほか${preferred.length - 5}種` : ''}（${direction}）`) : null,
         relevant.length ? el('span', {}, ` 共通効果が1枠以上ある場合の初回：${relevant.map(row=>`${effectLabel(data,row.id)} ${(row.probability*100).toFixed(1)}%`).join('、')}`) : null);

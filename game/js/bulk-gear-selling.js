@@ -1,3 +1,4 @@
+import { gearRarity } from './equipment-scaling.js?v=crafted-redesign-1';
 import { sellPrice } from './town.js?v=return-rank-1';
 
 /** 所持品のみ。★・レアリティの両方が一致し、装備中と保護対象を除く。 */
@@ -8,7 +9,7 @@ export function bulkSellTargets(data, game, { stars = [], rarities = [], include
   return (game.storage?.gear ?? []).filter(gear => {
     const def = data.equipment.get(gear.id);
     return def && !equipped.has(gear.uid) && !gear.locked
-      && starSet.has(Number(def.star)) && raritySet.has(gear.rarity ?? 'common')
+      && starSet.has(Number(def.star)) && raritySet.has(gearRarity(gear))
       && (includeEnhanced || !(gear.enh > 0));
   });
 }

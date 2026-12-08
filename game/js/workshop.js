@@ -1,5 +1,5 @@
-import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
-import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material } from './affix-rulebook-v2.js?v=affix-registry-1';
+import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, individualRecipe, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating } from './affix-rulebook-v2.js?v=affix-registry-1';
 import { map1CraftAccess } from './map1-crafting.js?v=map1-crafting-1';
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
@@ -10,7 +10,7 @@ import { matchesNeed, parseMaterialNeed } from './town.js?v=return-rank-1';
 import { currentRank } from './dungeon.js?v=return-rank-1';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
 import { describeEffect } from './equipment-effects.js?v=total-test-1';
-import { equipmentTier } from './equipment-scaling.js?v=crafted-redesign-1';
+import { equipmentTier, gearRarity } from './equipment-scaling.js?v=crafted-redesign-1';
 import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
 
 const facilityFor = () => 'workshop';
@@ -175,6 +175,7 @@ export function craftGearStats(def, recipe) {
     crafted: !recipe?.common,
     ...(def.armorBaseStatsV1 ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}),
     ...(recipe?.weaponBase != null ? { craftWeaponBase: recipe.weaponBase } : {}),
+    ...(recipe?.fixedEffects ? { craftFixedEffects: { ...recipe.fixedEffects } } : {}),
   };
 }
 
@@ -182,20 +183,26 @@ export function craft(data, game, def, rng = Math.random) {
   def = armorAcquisitionDefinition(data, def.id) ?? (usesIndividualEquipment(data) ? individualDefinition(data, def.id) : def);
   const { price, materials, recipe } = craftPayment(data, game, def);
   const stats = craftGearStats(def, recipe);
-  const rolled = rollSet(data, def, stats.rarity, rng,
-    { forceUnique: stats.crafted, mul: facilityValueMul(data, game), source:'craft' });
+  def = withCraftFixedEffects(def, stats.craftFixedEffects);
+  const quality = recipe?.affixQuality;
+  const mul = facilityValueMul(data, game);
+  const rolled = rollSet(data, def, quality ? 'common' : stats.rarity, rng,
+    { forceUnique: stats.crafted, craftSlots: quality?.slots, mul, source: 'craft' });
+  const rating = quality && affixV2CraftRating(data, def, rolled.affixes, mul);
   pay(game, price, materials);
   const gear = Object.assign(makeGear(game, def.id, {
     affixes: rolled.affixes, affixOrigins: rolled.origins,
     affixGeneration:rolled.generation, effectSchema:rolled.effectSchema, affixContext:rolled.context,
   }), stats);
+  if (rating) gear.craftRating = rating;
   if (recipe?.map1Crafting) {
     gear.craftPaidMaterials = materials;
     const catalog = (game.catalog ??= {});
     catalog.gear = [...new Set([...(catalog.gear ?? []), gear.id])];
   }
   game.storage.gear.push(gear);
-  return `${def.name}を制作した。`;
+  const label = rating && data.rarityTable.find(row => row.id === rating.rarity)?.name;
+  return `${def.name}を制作した。${label ? ' レアリティ ' + label : ''}`;
 }
 
 export function enhanceQuote(data, game, gear) {
@@ -296,7 +303,7 @@ export function bulkDismantleTargets(data, game, { stars = [], rarities = [], in
     const def = data.equipment.get(gear.id);
     if (gear.locked || equipped.has(gear.uid)) return false;
     if (!def || !starSet.has(Number(def.star ?? 1))) return false;
-    if (!raritySet.has(gear.rarity ?? 'common')) return false;
+    if (!raritySet.has(gearRarity(gear))) return false;
     return includeEnhanced || !(gear.enh > 0);
   });
 }
@@ -359,9 +366,13 @@ export function reroll(data, game, gear, stat, rng) {
   if (!def || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');
   const mul=facilityValueMul(data,game,gear.affixGeneration??0);
   const value = rerollValue(data, def, gear, stat, rng, mul);
+  const valueContext = { source: 'reroll', workshopMultiplier: mul };
+  const rating = gear.craftRating && affixV2CraftRating(data, def, { ...gear.affixes, [stat]: value },
+    gear.affixContext?.workshopMultiplier ?? 1, { ...gear.affixValueContext, [stat]: valueContext });
   pay(game, enchantCost(data, def, 'value'), { [ENCHANT_POWDER_ID]: enchantPowderCost(data, 'value') });
   gear.affixes[stat] = value;
-  if(gear.effectSchema===AFFIX_V2)(gear.affixValueContext??={})[stat]={source:'reroll',workshopMultiplier:mul};
+  if (gear.effectSchema === AFFIX_V2) (gear.affixValueContext ??= {})[stat] = valueContext;
+  if (rating) gear.craftRating = rating;
   return `${describeEffect(data, stat, value)} に変わった。`;
 }
 
@@ -440,6 +451,10 @@ export function enchantFamilies(data, def, material) {
 
 
 export function enchantDefinition(data, gear) {
+  if (gear.craftRating) {
+    const def = definitionForInstance(data, gear);
+    return def?.uniquePool ? { ...def, uniquePool: undefined } : def;
+  }
   if (gear.armorRulesGeneration === ARMOR_DEFINITION_V1) return definitionForInstance(data, gear);
   const armor = armorAcquisitionDefinition(data, gear.id);
   return armor && ['public','starter_only'].includes(armor.armorStatus)
@@ -452,13 +467,16 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
   if (!def) throw new Error('装備がありません。');
   if(def.affixV2Unavailable)throw new Error('旧装備の固有候補を保持するため全再付与できません。');
   if (materialId && (!material || !enchantFamilies(data, def, material).length)) throw new Error('この素材では候補を絞れません。');
-  const rolled = rollSet(data, def, gear.rarity, rng, {
-    forceUnique: Boolean(gear.crafted),
+  const quality = gear.craftRating && data.map1Crafting?.affixQuality;
+  const mul = facilityValueMul(data, game);
+  const rolled = rollSet(data, def, quality ? 'common' : gear.rarity, rng, {
+    forceUnique: Boolean(gear.crafted), craftSlots: quality?.slots,
     preferred: material ? enchantFamilies(data, def, material) : [],
     preferenceWeight: essenceWeight(data, def, material),
     weightedOnly: material?.kind === 'essence',
-    mul: facilityValueMul(data, game), material, source:'workshop',
+    mul, material, source:'workshop',
   });
+  const rating = quality && affixV2CraftRating(data, def, rolled.affixes, mul);
   pay(game, enchantCost(data, def), {
     [ENCHANT_POWDER_ID]: enchantPowderCost(data),
     ...(materialId ? { [materialId]: 1 } : {}),
@@ -471,6 +489,7 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
     gear.effectSchema=AFFIX_V2;
     gear.affixContext=rolled.context;
   }
+  if (rating) gear.craftRating = rating;
   delete gear.affixValueContext;
   delete gear.enchants;
   if (def.armorBaseStatsV1) {

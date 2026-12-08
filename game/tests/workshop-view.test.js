@@ -158,6 +158,7 @@ test('公開データからMAP1の工房詳細・素材不足・制作・分解�
     let root = view(selection);
     assert.match(root.textContent, /人魔のエッセンス ×2（所持：0／不足：2）/);
     assert.match(root.textContent, /街道の井戸 ／ 井守のグラム/);
+    assert.match(root.textContent, /エンチャントを6種類抽選し、数値の引きでレアリティが決まります/);
     assert.ok('disabled' in button(root, '制作する').attrs);
     game.storage.materials.essence_humanoid_demon_1 = 2;
     root = view(selection);
@@ -166,6 +167,10 @@ test('公開データからMAP1の工房詳細・素材不足・制作・分解�
     assert.equal(game.storage.materials.essence_humanoid_demon_1, undefined);
     const gear = game.storage.gear.at(-1);
     const gearTab = view({ tab: 'gear', gear: gear.uid });
+    assert.equal(Object.keys(gear.affixes).length, 6);
+    assert.match(gearTab.textContent, /引きの平均/);
+    assert.match(gearTab.textContent, /エンチャント\s*6個/);
+    assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
     button(gearTab, /分解する.*人魔のエッセンス1個/).click();
     assert.equal(game.storage.materials.essence_humanoid_demon_1, 1);
     assert.equal(game.gold, 2900);

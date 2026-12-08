@@ -175,9 +175,30 @@ export function affixV2Sample(basis, rng, mul) {
   return round((basis.min+(basis.max-basis.min)*rng())*basis.scale*basis.rarity*(basis.workshopScale ? mul : 1));
 }
 
-export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,material=null, source='drop'} = {}) {
+export function affixV2CraftRating(data, def, affixes, workshopMultiplier, valueContexts) {
+  const { slots, thresholds } = data.map1Crafting.affixQuality;
+  const entries = Object.entries(affixes);
+  if (entries.length !== slots) throw new Error('製作品のエンチャント数が不正です。');
+  let total = slots;
+  for (const [id, value] of entries) {
+    const row = data.affixV2.registry.get(id);
+    if (!row?.common || !Number.isFinite(value)) throw new Error('製作品のエンチャントが不正です。');
+    if (!row.numeric || row.min === row.max) {
+      total += 0.5;
+      continue;
+    }
+    const basis = affixV2CommonBasis(data, def, row, 'common');
+    const mul = valueContexts?.[id]?.workshopMultiplier ?? workshopMultiplier;
+    const scale = basis.scale * basis.rarity * (basis.workshopScale ? mul : 1);
+    total += Math.min(1, Math.max(0, (value / scale - basis.min) / (basis.max - basis.min)));
+  }
+  const score = Math.round(total * 100) / 100;
+  return { score, rarity: RARITIES[thresholds.filter(threshold => score >= threshold).length] };
+}
+
+export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,material=null, source='drop', craftSlots} = {}) {
   const { commonCounts, uniqueCounts, uniqueCommonCounts, registry, priorityChance } = data.affixV2;
-  const unique = forceUnique || def.unique || def.recipeId || rarity === 'unique';
+  const unique = craftSlots == null && (forceUnique || def.unique || def.recipeId || rarity === 'unique');
   const affixes={}, origins={};
   const guide=affixV2Material(data,def,material);
   const guidance={...guide, preferred:new Set(guide.preferred),priorityChance};
@@ -196,7 +217,8 @@ export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,mat
       pool=pool.filter(x=>x.id!==row.id);
     }
   }
-  const counts=unique ? uniqueCommonCounts : commonCounts[RARITIES.indexOf(rarity)];
+  const counts=craftSlots != null ? [craftSlots, craftSlots]
+    : unique ? uniqueCommonCounts : commonCounts[RARITIES.indexOf(rarity)];
   if(!counts)throw new Error(`不明なレアリティー：${rarity}`);
   let pool=commonAffixV2Candidates(data,def,Object.keys(affixes));
   if(new Set(pool.map(row=>row.family)).size<counts[1])throw new Error(`${def.id} の共通効果候補が不足しています。`);

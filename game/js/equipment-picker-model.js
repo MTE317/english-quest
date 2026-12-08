@@ -4,14 +4,14 @@ import { equippedShieldType } from './skill-equipment.js?v=shield-skills-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { effectiveSkill, skillWeaponBlock } from './growth.js?v=first-job-fee-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=individual-weapon-rules-1';
-import { equipmentTier, equipmentBaseMultiplier } from './equipment-scaling.js?v=crafted-redesign-1';
+import { equipmentTier, equipmentBaseMultiplier, gearRarity } from './equipment-scaling.js?v=crafted-redesign-1';
 import { describeEffect, effectLabel } from './equipment-effects.js?v=total-test-1';
 
 export const EQUIPMENT_PAGE_SIZE = 24;
 const rarityOrder = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'origin', 'unique'];
 const collator = new Intl.Collator('ja', { numeric: true });
 const round = n => Math.round(n * 100) / 100;
-export const rarityOf = (gear, def) => def.unique || gear.crafted ? 'unique' : gear.rarity || 'common';
+export const rarityOf = gearRarity;
 export const rarityLabel = (data, rarity) => rarity === 'unique' ? 'ユニーク' : data.rarityTable.find(r => r.id === rarity)?.name ?? rarity;
 export function equipmentType(data, def) {
   return data.weaponTypes.get(def.kind)?.name ?? data.shieldTypes?.get(def.kind)?.name
