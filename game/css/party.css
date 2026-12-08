@@ -397,6 +397,23 @@
 .skill-independent .skill-branch::before { display: none; }
 
 /* 習得一覧も装備画面と共通のアイコンタイルを使用する。 */
+.skill-learning-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  margin: 20px 0 8px;
+}
+.skill-learning-heading h2 { margin: 0; }
+.skill-learning-ap {
+  padding: 2px 8px;
+  border: 1px solid var(--line);
+  color: var(--accent);
+  font-size: .85rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .skill-learning-catalog { min-width: 0; }
 .skill-learning-catalog .skill-branches {
   grid-template-columns: minmax(0, 1fr);
