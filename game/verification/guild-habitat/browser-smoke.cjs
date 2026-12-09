@@ -51,7 +51,7 @@ const grassland = 'map1_grassland';
       const area = page.getByRole('region', { name: 'ダンジョンの生息情報' });
       const dungeon = area.getByLabel('生息情報のダンジョン');
       const list = area.getByRole('list', { name: '生息モンスター一覧' });
-      const buy = area.getByRole('button', { name: '生息情報を購入する（100 G）', exact: true });
+      const buy = area.getByRole('button', { name: '生息情報を購入する（150 G）', exact: true });
       await buy.waitFor();
       assert.deepEqual(await dungeon.locator('option').allTextContents(), ['川沿いの草原']);
       assert.equal(await area.locator('.habitat-summary').count(), 0);
@@ -59,7 +59,7 @@ const grassland = 'map1_grassland';
       await area.getByText('全3階', { exact: true }).waitFor();
       await area.getByText('討伐レシピ 0/16', { exact: true }).waitFor();
       const purchased = (await snap()).game;
-      assert.equal(purchased.gold, 350);
+      assert.equal(purchased.gold, 300);
       assert.deepEqual(purchased.habitatPurchases, [grassland]);
       const { slots } = guildHabitatInfo(data, purchased, grassland, 'spring');
       assert.equal(await list.getByText('？？？', { exact: true }).count(), slots.length);
@@ -68,7 +68,7 @@ const grassland = 'map1_grassland';
       assert.equal(await list.locator('img').count(), 0);
       await page.reload();
       await area.getByText('討伐レシピ 0/16', { exact: true }).waitFor();
-      assert.equal((await snap()).game.gold, 350);
+      assert.equal((await snap()).game.gold, 300);
       assert.equal(await buy.count(), 0);
 
       await restore(purchased, session => session.update(g => {
@@ -90,7 +90,7 @@ const grassland = 'map1_grassland';
       await area.getByText('討伐レシピ 4/9', { exact: true }).waitFor();
       await slime.waitFor();
       assert.doesNotMatch(await list.innerText(), /ボス|賞金首|階層/);
-      assert.equal((await snap()).game.gold, 150);
+      assert.equal((await snap()).game.gold, 0);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
 
       const expedition = base + '/game/dungeon.html';

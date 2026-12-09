@@ -19,24 +19,28 @@ const create = () => {
 
 test('初期状態では草原だけ販売。贈与・購入済み権はなく、所持金不足や未発見では無変更', () => {
   const {data,game}=create();
-  assert.deepEqual(guildHabitatOffers(data,game), [{id:GRASSLAND,name:'川沿いの草原',price:100,purchased:false}]);
+  assert.deepEqual(guildHabitatOffers(data,game), [{id:GRASSLAND,name:'川沿いの草原',price:150,purchased:false}]);
   assert.throws(()=>buyGuildHabitat(data,game,CASTLE),/未発見|まだ発見/);
-  game.gold=99;
+  game.gold=149;
   const before=structuredClone(game);
   assert.throws(()=>buyGuildHabitat(data,game,GRASSLAND),/所持金/);
   assert.deepEqual(game,before);
   assert.equal(guildHabitatInfo(data,game,GRASSLAND,'spring'),null);
 });
 
-test('全部未遭遇でも一回購入でき、セーブをまたいでも二重請求しない。図鑑は変更なし', () => {
+test('全部未遭遇でも購入でき、旧料金での購入は新料金への更新・再読込後も有効。図鑑は変更なし', () => {
   const {data,game}=create();
   const storage=new MemoryStorage(), session=new GameSession({storage});
   game.gold=100;
+  const fees=data.balance.guild_habitat.fees;
+  const currentFee=fees[GRASSLAND];
+  fees[GRASSLAND]=100;
   delete game.habitatPurchases; // 旧セーブ
   session.startNew(game);
   const before=structuredClone(session.game.catalog);
   session.update(g=>assert.equal(buyGuildHabitat(data,g,GRASSLAND),true));
   session.update(g=>assert.equal(buyGuildHabitat(data,g,GRASSLAND),false));
+  fees[GRASSLAND]=currentFee;
   const reloaded=new GameSession({storage});
   normalizeGame(data,reloaded.game);
   assert.equal(reloaded.game.gold,0);
@@ -117,7 +121,7 @@ test('MAP1の価格は発見すると固定IDで出る。未設定の将来IDを
   const {data,game}=create();
   game.worldJourney.seen=data.worldRoutes.nodes.map(n=>n.key);
   const fees=Object.fromEntries(guildHabitatOffers(data,game).map(o=>[o.id,o.price]));
-  assert.deepEqual(fees,{map1_grassland:100,map1_well:200,map1_woods:150,map1_old_road:150,map1_hill:200,map1_highway:150,map1_field:150,map1_valley:800,map1_castle:2300});
+  assert.deepEqual(fees,{map1_grassland:150,map1_well:300,map1_woods:225,map1_old_road:225,map1_hill:300,map1_highway:225,map1_field:225,map1_valley:1200,map1_castle:3450});
   delete data.balance.guild_habitat.fees[CASTLE];
   assert.throws(()=>buyGuildHabitat(data,game,CASTLE),/準備中/);
 });
@@ -130,8 +134,8 @@ test('MAP2〜5全36地点は発見後だけ承認済みの固定額で買え、�
   session.startNew(game);
   const nodes=data.worldRoutes.nodes.filter(n=>n.region>=2);
   const fees=data.balance.guild_habitat.fees;
-  assert.equal(fees.map2_sluice_ruins,250);
-  assert.equal(fees.map5_sector_zero,6500);
+  assert.equal(fees.map2_sluice_ruins,375);
+  assert.equal(fees.map5_sector_zero,9750);
   assert.equal(nodes.length,36);
   assert.equal(Object.keys(data.balance.guild_habitat.fees).length,45);
   assert.deepEqual(guildHabitatOffers(data,session.game).map(o=>o.id),[GRASSLAND]);
