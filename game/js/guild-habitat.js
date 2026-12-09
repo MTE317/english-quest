@@ -1,6 +1,11 @@
 import { knownWorldDungeons, worldNode } from './world-journey.js?v=expedition-days-1';
+import { isRecipeUnlocked } from './recipe-unlocks.js?v=recipe-unlock-notice-1';
 
 const discovery = game => Array.isArray(game.habitatPurchases) ? game.habitatPurchases : [];
+
+export function hasGuildHabitat(game, dungeonId) {
+  return discovery(game).includes(dungeonId);
+}
 
 export function habitatPrice(data, id) {
   const fees = data.balance?.guild_habitat?.fees ?? {};
@@ -10,7 +15,7 @@ export function habitatPrice(data, id) {
 
 export function guildHabitatOffers(data, game) {
   return [...new Map(knownWorldDungeons(data, game).filter(Boolean).map(d => [d.id,d])).values()]
-    .map(d => ({id:d.id, name:d.name, price:habitatPrice(data,d.id), purchased:discovery(game).includes(d.id)}));
+    .map(d => ({id:d.id, name:d.name, price:habitatPrice(data,d.id), purchased:hasGuildHabitat(game,d.id)}));
 }
 
 export function buyGuildHabitat(data, game, id) {
@@ -31,7 +36,7 @@ function slotOrder(value) {
   return hash >>> 0;
 }
 
-export function guildHabitatSlots(data, game, dungeonId, currentSeason) {
+export function guildHabitatInfo(data, game, dungeonId, currentSeason) {
   if (!guildHabitatOffers(data,game).some(offer => offer.id === dungeonId && offer.purchased)) return null;
   const node = worldNode(data,dungeonId);
   const source = node.habitat ?? [...(node.sections ? node.sections.flatMap(section=>section.pool) : node.pool ?? []), node.bossId]
@@ -44,12 +49,22 @@ export function guildHabitatSlots(data, game, dungeonId, currentSeason) {
     if (season === 'all' || seasons.some(s => s.id === season)) set.add(season);
     if (set.size) available.set(id,set);
   }
+  const recipes = { unlocked: 0, total: 0 };
+  const lockedRecipeMonsters = new Set();
+  for (const [equipmentId, rule] of data.recipeUnlocks?.requirements ?? []) {
+    if (!available.has(rule.monster)) continue;
+    recipes.total += 1;
+    if (isRecipeUnlocked(data, game, equipmentId)) recipes.unlocked += 1;
+    else lockedRecipeMonsters.add(rule.monster);
+  }
   const encountered = new Set(game.catalog?.monsters ?? []);
-  return [...available].sort(([a],[b]) => slotOrder(dungeonId + ':' + a) - slotOrder(dungeonId + ':' + b) || a.localeCompare(b))
+  const slots = [...available].sort(([a],[b]) => slotOrder(dungeonId + ':' + a) - slotOrder(dungeonId + ':' + b) || a.localeCompare(b))
     .map(([id,seasonSet]) => {
       const all = seasonSet.has('all') || (seasons.length > 0 && seasons.every(s=>seasonSet.has(s.id)));
       const seasonNames = all ? '通年' : seasons.filter(s=>seasonSet.has(s.id)).map(s=>s.name).join('・');
       const inSeason = all || seasonSet.has(currentSeason);
-      return { seasonNames, inSeason, encounteredId: encountered.has(id) ? id : null };
+      return { seasonNames, inSeason, encounteredId: encountered.has(id) ? id : null,
+        hasLockedRecipe: lockedRecipeMonsters.has(id) };
     });
+  return { floors: node.battles, recipes, slots };
 }

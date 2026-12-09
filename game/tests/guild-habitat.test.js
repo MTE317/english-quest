@@ -1,10 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { MemoryStorage, realGameData } from './helpers.js';
+import { MemoryStorage, readJson, realGameData } from './helpers.js';
+import { buildGameData } from '../js/gamedata.js';
+import { loadRaw } from '../verification/monster-materials-v2/supply.mjs';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { encounterMonsters } from "../js/monster-knowledge.js";
-import { buyGuildHabitat, guildHabitatOffers, guildHabitatSlots } from '../js/guild-habitat.js';
+import { buyGuildHabitat, guildHabitatOffers, guildHabitatInfo } from '../js/guild-habitat.js';
+import { recordRecipeArrival, recordRecipeVictory } from '../js/recipe-unlocks.js';
 import { monsterCatalogDetail } from '../js/ui/monster-catalog-view.js';
 
 const GRASSLAND='map1_grassland', WELL='map1_well', CASTLE='map1_castle';
@@ -22,7 +25,7 @@ test('初期状態では草原だけ販売。贈与・購入済み権はなく�
   const before=structuredClone(game);
   assert.throws(()=>buyGuildHabitat(data,game,GRASSLAND),/所持金/);
   assert.deepEqual(game,before);
-  assert.equal(guildHabitatSlots(data,game,GRASSLAND,'spring'),null);
+  assert.equal(guildHabitatInfo(data,game,GRASSLAND,'spring'),null);
 });
 
 test('全部未遭遇でも一回購入でき、セーブをまたいでも二重請求しない。図鑑は変更なし', () => {
@@ -39,7 +42,8 @@ test('全部未遭遇でも一回購入でき、セーブをまたいでも二�
   assert.equal(reloaded.game.gold,0);
   assert.deepEqual(reloaded.game.habitatPurchases,[GRASSLAND]);
   assert.deepEqual(reloaded.game.catalog,before);
-  const slots=guildHabitatSlots(data,reloaded.game,GRASSLAND,'spring');
+  const { floors, slots }=guildHabitatInfo(data,reloaded.game,GRASSLAND,'spring');
+  assert.equal(floors,data.dungeons.get(GRASSLAND).floors);
   assert.ok(slots.length>0);
   assert.ok(slots.every(slot=>slot.encounteredId===null));
   assert.equal(buyGuildHabitat(data,reloaded.game,GRASSLAND),false);
@@ -50,12 +54,12 @@ test('正体は全世界共通の遭遇で判明。季節が変わっても順�
   const {data,game}=create();
   game.worldJourney.seen.push('02');
   buyGuildHabitat(data,game,GRASSLAND); buyGuildHabitat(data,game,WELL);
-  const prior=guildHabitatSlots(data,game,GRASSLAND,'spring');
+  const prior=guildHabitatInfo(data,game,GRASSLAND,'spring').slots;
   encounterMonsters(game,[{monsterId:'slime'}]);
-  const updated=guildHabitatSlots(data,game,GRASSLAND,'winter');
+  const updated=guildHabitatInfo(data,game,GRASSLAND,'winter').slots;
   assert.equal(updated.length,prior.length);
   assert.ok(updated.some(slot=>slot.encounteredId==='slime'));
-  assert.ok(guildHabitatSlots(data,game,WELL,'winter').some(slot=>slot.encounteredId==='slime'));
+  assert.ok(guildHabitatInfo(data,game,WELL,'winter').slots.some(slot=>slot.encounteredId==='slime'));
   assert.deepEqual(updated.map(s=>s.seasonNames),prior.map(s=>s.seasonNames));
   assert.ok(prior.some((s,i)=>s.inSeason!==updated[i].inSeason));
 });
@@ -73,12 +77,40 @@ test('権威データにある通常・ボス・賞金首を同じ枠にし、�
   assert.ok(data.monsters.has('bounty_01_1'));
   encounterMonsters(game,['slime','map1_well_keeper','bounty_01_1'].map(monsterId=>({monsterId})));
   buyGuildHabitat(data,game,GRASSLAND);
-  const rows=guildHabitatSlots(data,game,GRASSLAND,'winter');
+  const { slots:rows, recipes }=guildHabitatInfo(data,game,GRASSLAND,'winter');
+  assert.deepEqual(recipes,{unlocked:0,total:0});
   assert.deepEqual(new Set(rows.map(r=>r.encounteredId)),new Set(['slime','map1_well_keeper','bounty_01_1']));
-  assert.deepEqual(rows.find(r=>r.encounteredId==='map1_well_keeper'),{seasonNames:'春・夏',inSeason:false,encounteredId:'map1_well_keeper'});
-  assert.ok(rows.every(r=>Object.keys(r).sort().join(',')==='encounteredId,inSeason,seasonNames'));
+  assert.deepEqual(rows.find(r=>r.encounteredId==='map1_well_keeper'),
+    {seasonNames:'春・夏',inSeason:false,encounteredId:'map1_well_keeper',hasLockedRecipe:false});
+  assert.ok(rows.every(r=>Object.keys(r).sort().join(',')==='encounteredId,hasLockedRecipe,inSeason,seasonNames'));
   const unknown=data.monsters.get('map1_castle_lord');
   assert.deepEqual(monsterCatalogDetail(data,game,unknown),[]); // 未遭遇には抜け道がない
+});
+
+test('旧購入記録で討伐レシピの全件数と匿名の目印を表示し、別地点の討伐も反映する', () => {
+  const data=buildGameData({...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),
+    recipeUnlocks:readJson('recipe_unlocks.json')});
+  const game=createNewGame(data,defaultPartySpecs(data));
+  game.worldJourney.seen.push('02');
+  game.habitatPurchases=[GRASSLAND,WELL];
+  const grassland=data.worldRoutes.nodes.find(node=>node.id===GRASSLAND);
+  grassland.habitat.push({id:'slime',season:'winter'}); // 同じ敵の別季節の枠
+  const info=(id,season='spring')=>guildHabitatInfo(data,game,id,season);
+  const initial=info(GRASSLAND);
+  assert.deepEqual(initial.recipes,{unlocked:0,total:16});
+  assert.equal(initial.slots.filter(slot=>slot.hasLockedRecipe).length,3);
+  assert.ok(initial.slots.every(slot=>slot.encounteredId===null));
+  assert.deepEqual(info(GRASSLAND,'winter').recipes,initial.recipes);
+  assert.deepEqual(info(WELL).recipes,{unlocked:0,total:9});
+
+  encounterMonsters(game,[{monsterId:'slime'}]);
+  recordRecipeArrival(data,game,'map5_sector_zero');
+  assert.deepEqual(info(GRASSLAND).recipes,initial.recipes);
+  assert.equal(info(WELL).slots.find(slot=>slot.encounteredId==='slime').hasLockedRecipe,true);
+  recordRecipeVictory(data,game,[{monsterId:'slime',hp:0}]);
+  assert.deepEqual(info(GRASSLAND).recipes,{unlocked:4,total:16});
+  assert.deepEqual(info(WELL).recipes,{unlocked:4,total:9});
+  assert.equal(info(GRASSLAND).slots.find(slot=>slot.encounteredId==='slime').hasLockedRecipe,false);
 });
 
 test('MAP1の価格は発見すると固定IDで出る。未設定の将来IDを誤販売しない', () => {
@@ -119,9 +151,10 @@ test('MAP2〜5全36地点は発見後だけ承認済みの固定額で買え、�
       assert.equal(buyGuildHabitat(data,g,n.id),true,n.id);
       assert.equal(g.gold,0,n.id);
       assert.deepEqual(g.catalog,catalog,n.id);
-      const rows=guildHabitatSlots(data,g,n.id,'spring');
+      const { slots:rows, floors }=guildHabitatInfo(data,g,n.id,'spring');
+      assert.equal(floors,data.dungeonFloors.filter(row=>row.dungeonId===n.id).length,n.id);
       assert.equal(rows.length,new Set(n.habitat.map(e=>e.id)).size,n.id);
-      assert.ok(rows.every(r=>r.encounteredId===null && Object.keys(r).length===3),n.id);
+      assert.ok(rows.every(r=>r.encounteredId===null && Object.keys(r).length===4),n.id);
     });
   }
   const restored=new GameSession({storage});
