@@ -49,10 +49,19 @@ test('チャンクの例文は共通フレーズIDで参照でき、未連結フ
   assert.ok(catalog.phrasesByChunk.get('C001').every((p) => catalog.phrasesById.get(p.id) === p));
 });
 
-test('戦闘用の例文は最重要の800件に教材IDで対応し、同じつづりの別語義を区別する', () => {
+test('戦闘用の例文は全1,600件に教材IDで対応し、同じつづりの別語義を区別する', () => {
   const withExamples = catalog.words.filter(word => word.battleExample);
-  assert.equal(withExamples.length, 800);
-  assert.ok(catalog.words.every(word => !!word.battleExample === (word.mainId === '00')));
+  assert.equal(withExamples.length, 1600);
+  const counts = Object.fromEntries(catalog.mainCategories.map(({ id }) => [id, withExamples.filter(word => word.mainId === id).length]));
+  assert.deepEqual(counts, { '00': 800, '01': 138, '02': 110, '03': 112, '04': 154, '05': 126, '06': 160 });
+  const kindNoun = catalog.wordsById.get('EQ02-W0027');
+  const kindAdjective = catalog.wordsById.get('EQ02-W0096');
+  assert.equal(kindNoun.ja, '種類');
+  assert.equal(kindAdjective.ja, '親切な');
+  assert.match(kindNoun.battleExample.parts.join(''), /What kind of music/);
+  assert.match(kindAdjective.battleExample.parts.join(''), /kind enough to drive/);
+  assert.deepEqual(catalog.wordsById.get('EQ03-W0027').battleExample.parts,
+    ["I'll ", 'hang', ' the towels ', 'up', ' outside after lunch.']);
   const [verb, noun] = withExamples.filter(word => word.en === 'report');
   assert.equal(verb.ja, '報告する');
   assert.equal(noun.ja, '報告書');
@@ -67,6 +76,10 @@ test('重複ID・参照欠損・件数不一致は黙って進行せずにエラ
   assert.throws(() => buildLearningCatalog({ ...raw, words: [raw.words[0], ...raw.words.slice(0, -1)] }), /重複/);
   assert.throws(() => buildLearningCatalog({ ...raw, phrases: raw.phrases.map((p, i) => i === 0 ? { ...p, chunk_id: 'C404' } : p) }), /チャンクが不明/);
   const [example, ...rest] = raw.battleExamples;
+  const [regional, ...regionalRest] = raw.regionalBattleExamples;
+  assert.throws(() => buildLearningCatalog({ ...raw, regionalBattleExamples: regionalRest }), /regionalBattleExamples/);
+  assert.throws(() => buildLearningCatalog({ ...raw, regionalBattleExamples: [{ ...regional, word_id: example.word_id }, ...regionalRest] }), /重複/);
+  assert.throws(() => buildLearningCatalog({ ...raw, battleExamples: [regional, ...rest], regionalBattleExamples: [example, ...regionalRest] }), /戦闘例文の単語IDが不正/);
   assert.throws(() => buildLearningCatalog({ ...raw, battleExamples: [{ ...example, word_id: 'missing' }, ...rest] }), /戦闘例文の単語IDが不正/);
   assert.throws(() => buildLearningCatalog({ ...raw, battleExamples: [{ ...example, example_ja: '' }, ...rest] }), /戦闘例文の英文・和訳・強調範囲が不正/);
 });

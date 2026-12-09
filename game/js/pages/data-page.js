@@ -1,7 +1,7 @@
 // データ確認画面：data/ のファイルごとの行数と、中身の表
 import { loadFiles, loadJson } from '../data.js?v=skill-growth-2';
 import { splitList, parseAmounts } from '../csv.js?v=skill-growth-2';
-import { buildLearningCatalog, LEARNING_V1_FILES } from '../learning-catalog.js?v=battle-vocabulary-examples-1';
+import { buildLearningCatalog, LEARNING_V1_FILES } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
