@@ -637,11 +637,14 @@ export function continueRun(session) {
  */
 export function returnToTown(data, session, useItem = null, beforeSettlement = null) {
   const run = session.run;
+  if (!run) throw new Error('遠征中ではありません');
   if (run.battle) throw new Error('戦闘中は帰還できません');
-  if (run.worldVersion === 2 && (useItem || run.state !== 'cleared')) throw new Error('踏破後にだけ町へ帰還できます');
+  if (run.worldVersion === 2 && (useItem ? run.worldLayout !== 'map1' : run.state !== 'cleared')) {
+    throw new Error('踏破後にだけ町へ帰還できます');
+  }
   if (run.worldVersion === 1 && !useItem && !run.worldArrival) throw new Error('町への出口か帰還の道具が必要です');
   if (run.state === 'loot') throw new Error('拾った物を先に整理してください');
-  if (useItem && !returnItems(data, session.game, run).includes(useItem)) throw new Error('帰還の道具を持っていない');
+  if (useItem && !returnItems(data, session.game, run).includes(useItem)) throw new Error('ここでは帰還の道具を使えません');
   if (!useItem && !['return_point', 'cleared'].includes(run.state)) throw new Error('ここからは帰れない（帰還ポイントか帰還の道具が必要）');
   session.leaveDungeon((game) => {
     beforeSettlement?.(game);
@@ -670,7 +673,8 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
 
 /** 帰還の道具（items.csv の effect が return_town） */
 export function returnItems(data, game, run) {
-  if (run?.worldVersion === 2 || (!run && data.worldRoutes?.version === 2)) return [];
+  if (run?.worldVersion === 2 && (run.worldLayout !== 'map1' || run.state !== 'ready' || run.battle || run.pendingLoot?.length)) return [];
+  if (!run && data.worldRoutes?.version === 2) return [];
   return Object.keys(game.items ?? {}).filter((id) => data.items.get(id)?.effect === 'return_town' && game.items[id] > 0);
 }
 

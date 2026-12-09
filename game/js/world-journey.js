@@ -159,8 +159,8 @@ function migrateRegion1(data, game) {
     }
     game.worldJourney = map;
   }
-  // 未装備の旧アイテムは設定価格（現行の金額換算済み）で、町にいる最初の1回だけ精算。
-  if (!game.returnFeatherRetired) {
+  // 羽を廃止していた7地点版に移行する場合だけ、旧所持分を精算する。
+  if (!cfg.layout && !game.returnFeatherRetired) {
     game.items ??= {};
     const owned = game.items.return_feather;
     const count = Number.isSafeInteger(owned) && owned > 0 ? owned : 0;

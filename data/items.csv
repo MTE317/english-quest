@@ -24,7 +24,7 @@ purify_draught,浄化の薬,18,3,cure_status,poison|toxic|burn|bleed,ally,毒・
 awaken_draught,目覚めの薬,18,3,cure_status,sleep|paralysis|freeze|bind,ally,睡眠・麻痺・凍結・束縛をまとめて治す,,店,
 clarity_draught,澄心の薬,20,3,cure_status,fear|silence|seal|blind|confusion,ally,恐怖・沈黙・封印・暗闇・混乱をまとめて治す,,店,
 panacea,万能薬,45,5,cure_status,all,ally,すべての状態異常を治す,,店,
-return_feather,帰還の羽,40,1,return_town,,party,ダンジョンから拾ったものを持って帰還する,,店,
+return_feather,帰還の羽,40,1,return_town,,party,戦闘の合間に使うと戦利品を持ち帰って町に戻る,,店,
 smoke_ball,煙玉,6,1,escape,,party,逃走可能な戦闘から確実に逃げる。最終戦を逃げても踏破にはならない,,店,
 vital_s,活力の薬,15,3,heal_hp_pct,10,ally,味方1人のHPを最大の10%回復,,店,
 vital_m,活力の霊薬,70,6,heal_hp_pct,30,ally,味方1人のHPを最大の30%回復,,店,
