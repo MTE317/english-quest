@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { realGameData, MemoryStorage } from './helpers.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { canEquip, makeGear, equipFromStorage, equipRecommended, offhandWeapon, computeStats, reconcileOffhand } from '../js/character.js';
-import { learnSkill, learnAndEquipSkill, equipSkill, unequipSkill, changeJob, jobSkills, isJobMastered, learnBlock, skillMaxLevel, memberMods, usedCapacity } from '../js/growth.js';
+import { learnSkill, learnAndEquipSkill, equipSkill, unequipSkill, unequipAllSkills, changeJob, jobSkills, isJobMastered, learnBlock, skillMaxLevel, memberMods, usedCapacity } from '../js/growth.js';
 import { dualWieldCheck, weaponHands } from '../js/dual-wield.js';
 import { prerequisiteText } from '../js/ui/skill-presentation.js';
 import { describeSkillForUI } from '../js/skill-effects.js';
@@ -112,6 +112,32 @@ test('解除時は同じ装備実体を返却。マスターが残る場合・�
   assert.deepEqual(inventory(g),owned);
   const shield=give(g,m,'offhand','shield');
   unequipSkill(data,g,m,'gladiator_P06');assert.equal(m.equip.offhand,shield);
+});
+
+test('スキルを一括解除して保存しても習得と副武器を保持する', () => {
+  const game = fresh();
+  const member = game.party[0];
+  const action = data.skills.get('warrior_A01');
+  const ultimate = jobSkills(data, 'warrior').find(skill => skill.isFinal);
+  setSkills(member, [master]);
+  member.learned.push(action.id, ultimate.id);
+  equipSkill(data, member, action.id);
+  equipSkill(data, member, ultimate.id);
+  give(game, member, 'weapon', 'sword');
+  const sub = give(game, member, 'offhand', 'dagger');
+  const learned = [...member.learned];
+  const peerLoadout = structuredClone(game.party[1].loadout);
+  const storage = new MemoryStorage();
+  const session = new GameSession({ storage });
+  assert.equal(session.startNew(game), true);
+
+  assert.equal(session.transactTown(g => unequipAllSkills(data, g, g.party[0])), true);
+  const reloaded = new GameSession({ storage }).game;
+  assert.deepEqual(reloaded.party[0].loadout, { actions: [], passives: [], ultimate: null });
+  assert.deepEqual(reloaded.party[0].learned, learned);
+  assert.deepEqual(reloaded.party[1].loadout, peerLoadout);
+  assert.equal(reloaded.party[0].equip.offhand, null);
+  assert.deepEqual(reloaded.storage.gear.filter(gear => gear.uid === sub.uid), [sub]);
 });
 
 test('主武器変更と転職は共通判定を通り、習得・セット・適性と旧セーブの記録を維持', () => {

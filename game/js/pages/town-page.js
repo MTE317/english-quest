@@ -9,7 +9,7 @@ import {
   feeTier,
 } from '../town.js?v=mnd-healing-1';
 import { maxHp, maxMp, gearDef } from '../character.js?v=mnd-healing-1';
-import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=mnd-healing-1';
+import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=clear-skill-loadout-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=job-materials-1';
 import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=mnd-healing-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';

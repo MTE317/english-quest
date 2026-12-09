@@ -13,10 +13,10 @@ import {
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
 } from '../character.js?v=mnd-healing-1';
 import {
-  availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
+  availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, unequipAllSkills, capacity, usedCapacity,
   commonApCost, commonBlock, learnCommon, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
-} from '../growth.js?v=mnd-healing-1';
+} from '../growth.js?v=clear-skill-loadout-1';
 import { skillMp } from '../battle.js?v=mnd-healing-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=mnd-healing-1';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=mnd-healing-1';
@@ -448,6 +448,22 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '') {
     }
   }
 
+  function clearLoadout() {
+    try {
+      const message = session.transactTown(game => {
+        const target = game.party[index];
+        const sub = target.equip.offhand;
+        if (unequipAllSkills(data, game, target)) {
+          return `${data.equipment.get(sub.id).name}を所持品に戻しました（二刀流の条件を満たさなくなったため）。`;
+        }
+        return '';
+      });
+      showLoadout(index, kind, message, selected?.id);
+    } catch (error) {
+      showLoadout(index, kind, error.message, selected?.id);
+    }
+  }
+
   const detail = el('section', { class: 'shop-detail skill-shop-detail', 'aria-label': 'スキル詳細' });
   const grid = el('div', { class: 'shop-grid skill-shop-grid', role: 'group', 'aria-label': '習得済みスキル一覧', tabindex: '0' });
   const nodes = new Map();
@@ -512,6 +528,9 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '') {
         onclick: () => {
           if (kind !== key) switchSkillTab(() => showLoadout(index, key), '.skill-loadout-tabs [aria-selected="true"]');
         } }, label))),
+    el('button', { type: 'button', class: 'ghost',
+      disabled: session.inDungeon || !(member.loadout?.actions?.length || member.loadout?.passives?.length || member.loadout?.ultimate),
+      onclick: clearLoadout }, 'すべて外す'),
     skills.length ? el('div', { class: 'shop-layout skill-shop-layout skill-loadout-layout' }, detail, grid)
       : el('section', { class: 'shop-detail skill-shop-empty' },
         el('p', { class: 'muted' }, isUltimateKind ? '習得済みの奥義はありません。同じ職の非奥義10種類を覚えると解禁されます。' : '習得済みのスキルはありません。'),
