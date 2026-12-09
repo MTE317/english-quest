@@ -4,6 +4,7 @@ import { itemShopStock } from '../town.js?v=mnd-healing-1';
 import { rankJobCandidates, rankJobOffering } from '../temple.js?v=job-materials-1';
 import { availableAlchemyRecipes } from '../workshop.js?v=mnd-healing-1';
 import { facilityValueMul } from '../enchantment-roll.js?v=rank-facilities-1';
+import { isRecipeUnlocked } from '../recipe-unlocks.js?v=recipe-unlock-notice-1';
 
 function addedEntries(before, after) {
   const previouslyAvailable = new Set(before.map(entry => entry.id));
@@ -37,35 +38,57 @@ export function rankFacilityUnlockList(data, game, fromRank, toRank, { compact =
   }));
 }
 
-export function showRankUpNotice(view, data, session) {
-  if (session.inDungeon || session.readOnly || view.querySelector('.adventurer-rank-dialog[open]')) return;
+export function showReturnNotices(view, data, session) {
+  if (session.inDungeon || session.readOnly || view.querySelector('.return-notice-dialog[open]')) return;
   const id = session.game?.pendingRankUp;
   const rank = data.ranks.find(entry => entry.id === id);
-  if (!rank) return;
-  const fromRank = session.game.pendingRankUpFrom ?? data.ranks[data.ranks.indexOf(rank) - 1]?.id;
-  const unlocks = rankFacilityUnlockList(data, session.game, fromRank, id, { compact: true });
+  if (rank) {
+    const fromRank = session.game.pendingRankUpFrom ?? data.ranks[data.ranks.indexOf(rank) - 1]?.id;
+    const unlocks = rankFacilityUnlockList(data, session.game, fromRank, id, { compact: true });
+    showNotice(view, session, 'adventurer-rank-title', '冒険者ランクアップ！', [
+      el('p', {}, el('strong', {}, `${rank.id}・${rank.title}`), ' に昇格しました。'),
+      unlocks,
+    ], game => {
+      if (game.pendingRankUp !== id) return;
+      delete game.pendingRankUp;
+      delete game.pendingRankUpFrom;
+    }, () => showReturnNotices(view, data, session));
+    return;
+  }
+
+  const recipes = (session.game?.pendingRecipeUnlocks ?? [])
+    .filter(id => isRecipeUnlocked(data, session.game, id))
+    .map(id => data.equipment.get(id))
+    .filter(Boolean)
+    .sort((a, b) => a.star - b.star);
+  if (!recipes.length) return;
+  showNotice(view, session, 'recipe-unlock-title', '新しいレシピを解放！', [
+    el('p', {}, `工房に${recipes.length}件のレシピが追加されました。`),
+    el('ul', { class: 'recipe-unlock-list small' }, recipes.map(recipe =>
+      el('li', {}, `★${recipe.star}　${recipe.name}`))),
+  ], game => { delete game.pendingRecipeUnlocks; });
+}
+
+function showNotice(view, session, titleId, title, content, acknowledge, showNext) {
   const error = el('p', { class: 'error small', role: 'alert', hidden: true });
   function dismiss(event) {
     event.preventDefault();
     try {
-      session.transactTown(game => {
-        if (game.pendingRankUp !== id) return;
-        delete game.pendingRankUp;
-        delete game.pendingRankUpFrom;
-      });
-      dialog.close();
-      dialog.remove();
+      session.transactTown(acknowledge);
     } catch (failure) {
       error.hidden = false;
       error.textContent = failure.message;
+      return;
     }
+    dialog.close();
+    dialog.remove();
+    showNext?.();
   }
   const dialog = el('dialog', {
-    class: 'adventurer-rank-dialog', 'aria-labelledby': 'adventurer-rank-title', oncancel: dismiss,
+    class: 'return-notice-dialog', 'aria-labelledby': titleId, oncancel: dismiss,
   },
-  el('h2', { id: 'adventurer-rank-title' }, '冒険者ランクアップ！'),
-  el('p', {}, el('strong', {}, `${rank.id}・${rank.title}`), ' に昇格しました。'),
-  unlocks,
+  el('h2', { id: titleId }, title),
+  content,
   error,
   el('button', { type: 'button', class: 'primary', autofocus: true, onclick: dismiss }, '閉じる'));
   view.append(dialog);

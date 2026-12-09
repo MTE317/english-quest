@@ -3,7 +3,7 @@ import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=equipment-enhanc
 import { DEX_COMBAT, activeHealingGeneration } from './combat-rulebook.js?v=mnd-healing-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { ensureWorldJourney } from './world-journey.js?v=expedition-days-1';
-import { migrateRecipeProgress } from './recipe-unlocks.js';
+import { migrateRecipeProgress } from './recipe-unlocks.js?v=recipe-unlock-notice-1';
 import { normalizeAp } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）

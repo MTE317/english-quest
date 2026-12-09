@@ -183,7 +183,7 @@ button, .btn, .choice-title { overflow-wrap: anywhere; }
   overflow-wrap: anywhere;
 }
 
-.adventurer-rank-dialog {
+.return-notice-dialog {
   box-sizing: border-box;
   width: min(400px, calc(100vw - 32px));
   padding: 24px;
@@ -193,5 +193,12 @@ button, .btn, .choice-title { overflow-wrap: anywhere; }
   border-radius: var(--radius);
   text-align: center;
 }
-.adventurer-rank-dialog::backdrop { background: #050a16c9; }
-.adventurer-rank-dialog h2 { margin: 0; }
+.return-notice-dialog::backdrop { background: #050a16c9; }
+.return-notice-dialog h2 { margin: 0; }
+.recipe-unlock-list {
+  max-height: min(45dvh, 20rem);
+  overflow-y: auto;
+  overflow-wrap: anywhere;
+  padding-inline-start: 1.5em;
+  text-align: start;
+}

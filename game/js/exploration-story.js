@@ -1,4 +1,4 @@
-import { allowedDungeons } from './dungeon.js?v=mnd-healing-1';
+import { allowedDungeons } from './dungeon.js?v=recipe-unlock-notice-1';
 
 function availableStories(data, game) {
   if (game.worldJourney) return (data.balance.exploration_stories ?? []).filter(story => {

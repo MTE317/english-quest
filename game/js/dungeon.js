@@ -15,7 +15,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
 import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=mnd-healing-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
-import { migrateRecipeProgress, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js';
+import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=recipe-unlock-notice-1';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=mnd-healing-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=comprehensive-audit-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=mnd-healing-1';
@@ -205,6 +205,7 @@ function checkedWorldExit(data, session, direction, expectedVisit, { allowPendin
 
 /** 調査と実入場を分ける。はずれだけは通常帰還と同時に（1回の保存で）記録。 */
 export function surveyWorldExit(data, session, direction, expectedVisit) {
+  const townData = data;
   data = worldDataForRun(data, session.run);
   if (data.worldRoutes.layout !== 'map1') throw new Error('この地図では方向を調査できません');
   const exit = checkedWorldExit(data, session, direction, expectedVisit, { allowPending: true });
@@ -215,7 +216,7 @@ export function surveyWorldExit(data, session, direction, expectedVisit) {
     if (exit.target?.key && !map.seen.includes(exit.to)) map.seen.push(exit.to);
   };
   if (exit.town) {
-    returnToTown(data, session, null, record);
+    returnToTown(townData, session, null, record);
     return { message: '道を進むと、町へ戻ってきた。' };
   }
   session.updateRun((run, game) => {
@@ -238,6 +239,7 @@ export function travelWorldExit(data, session, direction, expectedVisit, { bount
 }
 
 export function chooseWorldExit(data, session, direction, expectedVisit, {bountyLure=false, commit=false} = {}) {
+  const townData = data;
   data = worldDataForRun(data, session.run);
   const run = session.run;
   const exit = checkedWorldExit(data, session, direction, expectedVisit);
@@ -248,7 +250,7 @@ export function chooseWorldExit(data, session, direction, expectedVisit, {bounty
   const next = worldNode(data, exit.to);
   validateWorldBountyLure(session.game,next,run,bountyLure);
   if (commit && exit.town) {
-    returnToTown(data, session, null, game => {
+    returnToTown(townData, session, null, game => {
       const map = ensureWorldJourney(data, game);
       const edge = `${node.key}:${direction}`;
       if (!map.exits.includes(edge)) map.exits.push(edge);
@@ -282,7 +284,7 @@ export function chooseWorldExit(data, session, direction, expectedVisit, {bounty
       } else current.worldArrival = arrival;
     }
   });
-  if (arrival && session.run.worldVersion !== 2) returnToTown(data, session);
+  if (arrival && session.run.worldVersion !== 2) returnToTown(townData, session);
   return arrival;
 }
 
@@ -478,20 +480,25 @@ function receiveLoot(data, game, run, loot) {
 
 export function returnAfterDefeat(data, session, updateTown) {
   const game = session.game;
-  const battle = session.run.battle;
-  finishBattle(data, game, battle);
+  const { battle, snapshot, worldVersion } = session.run;
+  const battleData = worldDataForRun(data, session.run);
+  const finalizeTown = town => {
+    updateTown?.(town);
+    queueRecipeUnlockNotice(data, town, snapshot);
+  };
+  finishBattle(battleData, game, battle);
   if (partyCanAct(game)) {
-    session.rollbackRun(updateTown); // 戦闘の規定ラウンド数を超えた場合
+    session.rollbackRun(finalizeTown); // 戦闘の規定ラウンド数を超えた場合
     return false;
   }
   session.wipe(town => {
-    if (session.run.worldVersion === 2) {
+    if (worldVersion === 2) {
       for (const key of ['day', 'cleared', 'rank', 'rankPoints', 'guildRecords']) {
         if (Object.hasOwn(game, key)) town[key] = structuredClone(game[key]);
       }
     }
-    updateTown?.(town);
-    queueRankUpNotice(data, town, session.run.snapshot?.rank);
+    finalizeTown(town);
+    queueRankUpNotice(battleData, town, snapshot?.rank);
   });
   return true;
 }
@@ -505,7 +512,7 @@ export function afterBattle(data, session, updateTown) {
   migrateRecipeProgress(recipeData, game);
   if (b.result === 'lose') {
     recordMonsterDefeats(game, b.encounterKind==='bounty' ? b.enemies.filter(e=>!e.bounty) : b.enemies);
-    const wiped = returnAfterDefeat(data, session, updateTown);
+    const wiped = returnAfterDefeat(recipeData, session, updateTown);
     return { result: 'lose', wiped, growth: [], loot: null };
   }
   finishBattle(data, game, b);
@@ -668,6 +675,7 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
       game.cleared = game.cleared ?? {};
       game.cleared[run.dungeonId] = (game.cleared[run.dungeonId] ?? 0) + 1;
     }
+    queueRecipeUnlockNotice(data, game, run.snapshot);
   });
 }
 
