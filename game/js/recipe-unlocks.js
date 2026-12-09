@@ -88,6 +88,25 @@ export function isRecipeUnlocked(data, game, equipmentId) {
   if (!data.recipeUnlocks) return true;
   const rule = data.recipeUnlocks.requirements.get(equipmentId);
   if (!rule) return false;
-  const { star, victories } = game.catalog?.recipeProgress ?? previousRecipeProgress(data.recipeUnlocks, game);
+  return meetsRecipeRule(rule, recipeProgress(data.recipeUnlocks, game));
+}
+
+function recipeProgress(rules, game) {
+  return game.catalog?.recipeProgress ?? previousRecipeProgress(rules, game);
+}
+
+function meetsRecipeRule(rule, { star, victories }) {
   return rule.monster ? victories.includes(rule.monster) : star >= rule.star;
+}
+
+/** 帰還時の解放状況を出発前と比べ、未確認の通知と一緒に保存する。 */
+export function queueRecipeUnlockNotice(data, game, beforeRun) {
+  if (!data.recipeUnlocks || !beforeRun) return;
+  migrateRecipeProgress(data, game);
+  const before = recipeProgress(data.recipeUnlocks, beforeRun);
+  const after = recipeProgress(data.recipeUnlocks, game);
+  const added = [...data.recipeUnlocks.requirements]
+    .filter(([, rule]) => meetsRecipeRule(rule, after) && !meetsRecipeRule(rule, before))
+    .map(([id]) => id);
+  if (added.length) game.pendingRecipeUnlocks = [...new Set([...(game.pendingRecipeUnlocks ?? []), ...added])];
 }

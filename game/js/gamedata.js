@@ -5,7 +5,7 @@ import { installCombatRulebook } from './combat-rulebook.js?v=mnd-healing-1';
 import { installWeaponCrafting, weaponCraftingDefinitions } from './weapon-crafting.js';
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
 import { installMaterialCraftRecipes } from './craft-access.js?v=crafting-followup-1';
-import { installRecipeUnlocks } from './recipe-unlocks.js';
+import { installRecipeUnlocks } from './recipe-unlocks.js?v=recipe-unlock-notice-1';
 import { installMonsterMaterialDrops } from './monster-material-drops.js';
 import { installEssenceData } from './essences.js?v=renown-only-1';
 import { installWorldData } from './world-journey.js?v=expedition-days-1';

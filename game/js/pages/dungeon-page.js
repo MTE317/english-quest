@@ -13,7 +13,7 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=mnd-healing-1';
+} from '../dungeon.js?v=recipe-unlock-notice-1';
 import { backpackSummary, addItem } from '../loot.js?v=mnd-healing-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=mnd-healing-1';
 import { createBattleView } from '../ui/battle-view.js?v=battle-vocabulary-examples-1';
@@ -21,7 +21,7 @@ import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=mnd-
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=dungeon-display-1';
-import { showRankUpNotice } from '../ui/rank-up-notice.js?v=mnd-healing-1';
+import { showReturnNotices } from '../ui/return-notices.js?v=recipe-unlock-notice-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=mnd-healing-1';
 
@@ -31,7 +31,7 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=mnd-healing-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=expedition-days-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=mnd-healing-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=recipe-unlock-notice-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=departure-cards-1';
 
 const view = document.getElementById('view');
@@ -536,7 +536,7 @@ function showReturned(pack, arrival) {
       createLootIcons(data, { materials: pack.materials }, gearName),
       el('div', { class: 'muted' }, '拾った物は町の所持品に入った。')));
   window.scrollTo(0, 0);
-  showRankUpNotice(view, data, session);
+  showReturnNotices(view, data, session);
 }
 
 function lootActions(result) {
@@ -627,7 +627,7 @@ function battleView() {
             el('a', { class: 'btn', href: 'index.html?facility=temple' }, '神殿へ'),
           ] : el('p', {}, '戦闘が長引いたため、遠征前の状態に戻りました。'),
           el('a', { class: 'btn primary', href: 'index.html' }, '町へ'));
-        showRankUpNotice(view, data, session);
+        showReturnNotices(view, data, session);
         return;
       }
       showRun(afterBattle(data, session));
@@ -652,7 +652,7 @@ function battleView() {
     else if (session.inDungeon) { session.leaveDungeon(); showDeparture(); } // 古い形の遠征（セーブの確認画面で始めたもの）は終わらせる
     else {
       showDeparture();
-      showRankUpNotice(view, data, session);
+      showReturnNotices(view, data, session);
     }
   } catch (e) {
     render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`));

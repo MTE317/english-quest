@@ -5,7 +5,7 @@ import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-grow
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { maxHp, maxMp, gearDef } from './character.js?v=mnd-healing-1';
 import { addItem } from './loot.js?v=mnd-healing-1';
-import { currentRank } from './dungeon.js?v=mnd-healing-1';
+import { currentRank } from './dungeon.js?v=recipe-unlock-notice-1';
 
 export const TOWN_FORMULAS = Object.freeze({
   days_per_month: 30, // balance.json の calendar.days_per_month があればそちらを使う

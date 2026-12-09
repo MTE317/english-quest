@@ -12,7 +12,7 @@ import { parseMaterialNeed, matchesNeed } from '../town.js?v=mnd-healing-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=equipment-enhancement-1';
 import { knownCraftMaterialSources } from '../craft-material-sources.js?v=mnd-healing-1';
-import { isRecipeUnlocked } from '../recipe-unlocks.js';
+import { isRecipeUnlocked } from '../recipe-unlocks.js?v=recipe-unlock-notice-1';
 import { equipmentBaseRows } from '../equipment-picker-model.js?v=mnd-healing-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=mnd-healing-1';

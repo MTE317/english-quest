@@ -3,7 +3,7 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { loadGameData } from '../gamedata.js?v=mnd-healing-1';
 import { GameSession } from '../save.js?v=mnd-healing-1';
 import { normalizeGame } from '../game-state.js?v=mnd-healing-1';
-import { currentRank, seededRng } from '../dungeon.js?v=mnd-healing-1';
+import { currentRank, seededRng } from '../dungeon.js?v=recipe-unlock-notice-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, queueRankUpNotice, stayInn, revive, reviveCost,
   feeTier,
@@ -21,7 +21,7 @@ import { guildHabitatView } from '../ui/guild-habitat-view.js?v=step7-enemy-art-
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { rankFacilityUnlockList, showRankUpNotice } from '../ui/rank-up-notice.js?v=mnd-healing-1';
+import { rankFacilityUnlockList, showReturnNotices } from '../ui/return-notices.js?v=recipe-unlock-notice-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=study-journal-1';
@@ -400,7 +400,7 @@ function refresh() {
     if (session.inDungeon || session.store.isCurrent()) session.save();
   }
   draw();
-  showRankUpNotice(view, data, session);
+  showReturnNotices(view, data, session);
 }
 
 (async () => {

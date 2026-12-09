@@ -7,7 +7,7 @@ import { monsterLootSummary } from '../js/monster-rewards.js?v=comprehensive-aud
 import { rollBattleLoot, materialsForEnemy } from '../js/loot.js?v=individual-weapon-rules-1';
 import { canCraft, craft, craftAccess, craftNeeds } from '../js/workshop.js?v=regional-craft-quality-1';
 import { matchesNeed } from '../js/town.js?v=return-rank-1';
-import { startRun,startNextBattle,afterBattle,returnToTown } from '../js/dungeon.js?v=return-rank-1';
+import { startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown } from '../js/dungeon.js?v=return-rank-1';
 import { stealableIds } from '../js/battle.js?v=battle-commands-1';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { isRecipeUnlocked } from '../js/recipe-unlocks.js';
@@ -63,6 +63,7 @@ test('指定素材が手元にあっても未解放。勝利時の討伐はド�
   session.run.battle.result='lose';
   assert.equal(afterBattle(data,session).wiped,true);
   const restored=new GameSession({storage}).game;
+  assert.ok(restored.pendingRecipeUnlocks.includes(def.id));
   assert.equal(canCraft(data,restored,def),true);
   craft(data,restored,def,seededRng(901));
   assert.equal(restored.storage.materials.nut_squirrel_mat,undefined);
@@ -79,6 +80,7 @@ test('敗北戦の討伐を図鑑に残してもレシピは解放せず、旧�
   session.run.battle.result='lose';
   assert.equal(afterBattle(data,session).wiped,true);
   const restored=new GameSession({storage}).game;
+  assert.equal(restored.pendingRecipeUnlocks,undefined);
   assert.equal(restored.catalog.defeats.nut_squirrel,1);
   normalizeGame(data,restored);
   assert.equal(isRecipeUnlocked(data,restored,'cr1_bow'),false);
@@ -109,7 +111,45 @@ test('ストーン到達では解放せず、公開地区への初入場で下�
   resumed.game.party.forEach(m=>m.hp=0);
   resumed.run.battle.result='lose';
   assert.equal(afterBattle(data,resumed).wiped,true);
-  assert.equal(isRecipeUnlocked(data,new GameSession({storage}).game,'sword_t10'),true);
+  const returned=new GameSession({storage}).game;
+  assert.equal(isRecipeUnlocked(data,returned,'sword_t10'),true);
+  assert.ok(returned.pendingRecipeUnlocks.includes('sword_t10'));
+  assert.ok(returned.pendingRecipeUnlocks.includes('sword_t6'));
+  assert.ok(!returned.pendingRecipeUnlocks.includes('sword_t12'));
+});
+
+test('通常帰還時に新規レシピをまとめて保存し、確認後の再討伐では通知しない', () => {
+  const storage = new MemoryStorage();
+  const session = new GameSession({storage});
+  const game = newGame();
+  const recipeIds = [...data.recipeUnlocks.requirements.keys()];
+  const initiallyUnlocked = new Set(recipeIds.filter(id => isRecipeUnlocked(data, game, id)));
+  session.startNew(game);
+
+  function clearGrassland(current) {
+    startRun(data, current, {dungeonId: 'map1_grassland', seed: 2});
+    while (current.run.state !== 'cleared') {
+      startNextBattle(data, current);
+      current.run.battle.enemies.forEach(enemy => { enemy.hp = 0; });
+      current.run.battle.result = 'win';
+      afterBattle(data, current);
+      flushPendingLoot(data, current);
+    }
+  }
+
+  clearGrassland(session);
+  const resumed = new GameSession({storage});
+  const added = recipeIds.filter(id => !initiallyUnlocked.has(id) && isRecipeUnlocked(data, resumed.game, id));
+  assert.ok(added.length > 1);
+  assert.equal(resumed.game.pendingRecipeUnlocks, undefined);
+  returnToTown(data, resumed);
+  const returned = new GameSession({storage});
+  assert.deepEqual(returned.game.pendingRecipeUnlocks, added);
+  returned.transactTown(state => { delete state.pendingRecipeUnlocks; });
+
+  clearGrassland(returned);
+  returnToTown(data, returned);
+  assert.equal(new GameSession({storage}).game.pendingRecipeUnlocks, undefined);
 });
 
 test('236体、472固有素材、45地点・4季の実編成と一致',()=>{

@@ -2,7 +2,7 @@
 import { GameSession } from './save.js?v=mnd-healing-1';
 import { createBattle, makeEnemy } from './battle.js?v=mnd-healing-1';
 import { floorRow, makeEncounter } from './encounter.js?v=mnd-healing-1';
-import { seededRng } from './dungeon.js?v=mnd-healing-1';
+import { seededRng } from './dungeon.js?v=recipe-unlock-notice-1';
 import { maxHp, maxMp } from './character.js?v=mnd-healing-1';
 import { createNewGame, defaultPartySpecs } from './game-state.js?v=mnd-healing-1';
 
