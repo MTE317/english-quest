@@ -414,7 +414,7 @@ function shieldSkillStatus(member, passiveOnly = false) {
 
 // ---------------- スキル装備・取り外し ----------------
 // ショップと同じ「一覧グリッド + 選択したスキルの詳細」構成で管理する。
-function showLoadout(index, kind = 'actions', message = '', skillId = '') {
+function showLoadout(index, kind = 'actions', message = '', skillId = '', position = null) {
   const member = session.game.party[index];
   const cap = capacity(data, member);
   const used = usedCapacity(data, member);
@@ -428,8 +428,20 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '') {
       || a.job.localeCompare(b.job) || a.path.localeCompare(b.path) || a.stage - b.stage);
   let selected = skills.find(skill => skill.id === skillId) ?? skills[0];
 
-  function changeSkill(skill, equipped) {
+  function refreshLoadout(update, selectedId) {
+    const { scrollX, scrollY } = window;
+    const position = { scrollX, scrollY, gridTop: grid.scrollTop };
+    let message;
     try {
+      message = update();
+    } catch (error) {
+      message = error.message;
+    }
+    showLoadout(index, kind, message, selectedId, position);
+  }
+
+  function changeSkill(skill, equipped) {
+    refreshLoadout(() => {
       let message = '';
       session.update(game => {
         const target = game.party[index];
@@ -442,26 +454,19 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '') {
           equipSkill(data, target, skill.id);
         }
       });
-      showLoadout(index, kind, message, skill.id);
-    } catch (error) {
-      showLoadout(index, kind, error.message, skill.id);
-    }
+      return message;
+    }, skill.id);
   }
 
   function clearLoadout() {
-    try {
-      const message = session.transactTown(game => {
-        const target = game.party[index];
-        const sub = target.equip.offhand;
-        if (unequipAllSkills(data, game, target)) {
-          return `${data.equipment.get(sub.id).name}を所持品に戻しました（二刀流の条件を満たさなくなったため）。`;
-        }
-        return '';
-      });
-      showLoadout(index, kind, message, selected?.id);
-    } catch (error) {
-      showLoadout(index, kind, error.message, selected?.id);
-    }
+    refreshLoadout(() => session.transactTown(game => {
+      const target = game.party[index];
+      const sub = target.equip.offhand;
+      if (unequipAllSkills(data, game, target)) {
+        return `${data.equipment.get(sub.id).name}を所持品に戻しました（二刀流の条件を満たさなくなったため）。`;
+      }
+      return '';
+    }), selected?.id);
   }
 
   const detail = el('section', { class: 'shop-detail skill-shop-detail', 'aria-label': 'スキル詳細' });
@@ -536,7 +541,12 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '') {
         el('p', { class: 'muted' }, isUltimateKind ? '習得済みの奥義はありません。同じ職の非奥義10種類を覚えると解禁されます。' : '習得済みのスキルはありません。'),
         el('p', { class: 'small muted' }, '上の「習得」からスキルを覚えられます。')));
   if (selected) selectSkill(selected);
-  window.scrollTo(0, 0);
+  if (position) {
+    grid.scrollTop = position.gridTop;
+    window.scrollTo({ left: position.scrollX, top: position.scrollY, behavior: 'instant' });
+  } else {
+    window.scrollTo(0, 0);
+  }
 }
 
 // ---------------- スキルツリー ----------------
