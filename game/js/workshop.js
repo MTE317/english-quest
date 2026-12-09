@@ -10,7 +10,8 @@ import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=rank-facilities-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=rank-facilities-1';
 import { facilityLevel, workshopEnhanceCap } from './facilities.js';
-import { consumeMaterials } from './temple.js?v=skill-growth-2';
+import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js';
+import { consumeMaterials } from './temple.js?v=job-materials-1';
 import { describeEffect } from './equipment-effects.js?v=equipment-enhancement-1';
 import { equipmentTier, gearRarity } from './equipment-scaling.js?v=equipment-enhancement-1';
 import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
@@ -150,6 +151,24 @@ export function craft(data, game, def, rng = Math.random, options) {
   return `${def.name}を制作した。${label ? ' レアリティ ' + label : ''}`;
 }
 
+function enhanceBasicMaterials(data, game, def, target) {
+  const count = data.balance?.equipment_economy?.enhance?.weaponBasicMaterialsByTarget?.[target];
+  if (!data.monsterMaterialDrops || def.slot !== 'weapon' || !count) return null;
+  const star = def.star;
+  const same = basicMaterialStock(data, game, star);
+  const lower = basicMaterialStock(data, game, star - 1);
+  const options = [];
+  for (let substitute = 0; substitute <= count; substitute++) {
+    const sameCount = count - substitute;
+    const lowerCount = substitute * 2;
+    if (sameCount > same.owned || lowerCount > lower.owned) continue;
+    options.push({ sameCount, lowerCount, materials: {
+      ...basicMaterialPayment(same, sameCount), ...basicMaterialPayment(lower, lowerCount),
+    } });
+  }
+  return { star, count, owned: same.owned, lowerOwned: lower.owned, options };
+}
+
 export function enhanceQuote(data, game, gear) {
   const def = definitionForInstance(data, gear);
   if (!def) return null;
@@ -169,13 +188,17 @@ export function enhanceQuote(data, game, gear) {
   const price = rule ? roundEquipmentGold(base * slotMul) : roundGold(data, base * slotMul, 'ceil');
   const odds = Math.min(1, Number(row.success_rate) + (rule?.pityPerFailure ?? 0.05) * (gear.enhanceFailures ?? 0));
   const unlocked = Number(row.to_level) <= cap;
-  return { def, row, stone, price, odds, unlocked };
+  const basicMaterials = enhanceBasicMaterials(data, game, def, Number(row.to_level));
+  return { def, row, stone, price, odds, unlocked, basicMaterials };
 }
 
-export function enhance(data, game, gear, rng) {
+export function enhance(data, game, gear, rng, { lowerBasicCount } = {}) {
   const quote = enhanceQuote(data, game, gear);
   if (!quote?.unlocked) throw new Error(quote?.reason ?? 'この工房での強化上限に達しています。');
-  const {def, row, stone, price, odds} = quote;
+  const {def, row, stone, price, odds, basicMaterials} = quote;
+  const basicPayment = lowerBasicCount === undefined ? basicMaterials?.options[0]
+    : basicMaterials?.options.find(option => option.lowerCount === lowerBasicCount);
+  if (basicMaterials && !basicPayment) throw new Error('強化に必要な基本素材が足りません。');
   const payment = stonePayment(game, stone);
   const index = STONE_STAGES.findIndex(x => x.id === stone.id) + 1;
   const actual = 3 * (payment[stone.id] ?? 0) + (payment[stoneFragmentId(index)] ?? 0);
@@ -190,6 +213,7 @@ export function enhance(data, game, gear, rng) {
     gear.enhanceFailures = (gear.enhanceFailures ?? 0) + 1;
     return '強化に失敗した。次の成功率が上がります。';
   }
+  if (basicPayment) consumeMaterials(game, basicPayment.materials);
   gear.enh = Number(row.to_level);
   gear.enhanceFailures = 0;
   return `${def.name}を +${gear.enh} に強化した。`;

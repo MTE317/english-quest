@@ -8,9 +8,9 @@ import { normalizeAp } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）
 import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=equipment-enhancement-1';
-import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=rank-facilities-1';
+import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=job-materials-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
-import { recordStoredMaterials } from './temple.js?v=skill-growth-2';
+import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=job-materials-1';
 import { retireLegacyQuestChains } from './retired-quests.js?v=skill-growth-2';
 import { ensureGuildRecords } from './guild-points.js?v=comprehensive-audit-1';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
@@ -55,6 +55,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     rank: data.ranks?.[0]?.id ?? null, // 冒険者ランク（adventurer_ranks.csv の最初）
     backpackTier: data.backpackTiers?.[0]?.tier ?? 1,
     templeUnlockVersion: 1,
+    ...(data.monsterMaterialDrops ? { rankJobOfferingVersion: JOB_OFFERING_VERSION } : {}),
   };
   if (data.worldRoutes?.version === 2) delete game.items.return_feather;
   game.party = partySpecs.map((spec, i) => createMember(data, game, spec, i));
@@ -161,6 +162,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   game.examsPassed = game.examsPassed ?? [];
   const masterChangedMembers = new Set((game.party ?? []).filter((member) => member.jobMasterVersion !== JOB_MASTER_VERSION));
   const masterChanged = migrateJobMaster(data, game, run);
+  migrateRankJobOfferings(data, game);
   for (const member of game.party ?? []) migrateInitialSkills(data, member);
   preservePreDualWieldMasters(data, game);
   preserveMasteredJobs(data, game);

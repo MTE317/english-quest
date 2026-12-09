@@ -8,7 +8,7 @@ import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=recipe-unlocks-1';
-import { normalizeGame } from '../game-state.js?v=recipe-unlocks-1';
+import { normalizeGame } from '../game-state.js?v=job-materials-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
@@ -21,7 +21,7 @@ import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=equi
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=dungeon-display-1';
-import { showRankUpNotice } from '../ui/rank-up-notice.js?v=enchantment-effect-rows-1';
+import { showRankUpNotice } from '../ui/rank-up-notice.js?v=job-materials-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { autoRecover, recoverySummary } from '../auto-recovery.js?v=comprehensive-audit-1';
 

@@ -8,7 +8,7 @@ import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { accessoryEnhancementProfile, enhancedEquipmentValues, equipmentTier, equipmentBaseMultiplier,
   equipmentEffectValue, isFlatEquipmentEffect } from './equipment-scaling.js?v=equipment-enhancement-1';
-import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=rank-facilities-1';
+import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=job-materials-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = LEGACY_STATS;
