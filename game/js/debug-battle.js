@@ -1,9 +1,9 @@
 // 開発用の戦闘と学習記録はメモリにだけ保存する。
 import { GameSession } from './save.js?v=recipe-unlocks-1';
-import { createBattle, makeEnemy } from './battle.js?v=gear-integer-stats-1';
+import { createBattle, makeEnemy } from './battle.js?v=equipment-enhancement-1';
 import { floorRow, makeEncounter } from './encounter.js?v=comprehensive-audit-1';
 import { seededRng } from './dungeon.js?v=rank-facilities-1';
-import { maxHp, maxMp } from './character.js?v=gear-integer-stats-1';
+import { maxHp, maxMp } from './character.js?v=equipment-enhancement-1';
 import { createNewGame, defaultPartySpecs } from './game-state.js?v=recipe-unlocks-1';
 
 export function createDebugBattleSession(data, sourceGame, { dungeonId, stoneId, seed = 317, enemies }) {

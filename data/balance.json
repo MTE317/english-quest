@@ -988,6 +988,15 @@
   "items": "回復量は固定の値。レベルが上がりHPが増えると、回復量の多い高い道具が必要になる（items.csv）",
   "enhance": "強化の費用 = (20 + 装備Lv×4) × 1.8^今の強化値。+10に近いほどどんどん高くなる（武器。防具は半額）",
   "enhance_value_per_level": 0.1,
+  "accessory_enhancement": {
+    "midStepMultiplier": 0.75,
+    "lateStepMultiplier": 0.5,
+    "resistanceStatMultiplier": 0.75,
+    "ring": { "stat": "str", "base": [4, 8, 13, 19, 26, 34, 43], "step": [2, 4, 6, 8, 10, 12, 15] },
+    "bracelet": { "stat": "dex", "base": [4, 8, 13, 19, 26, 34, 43], "step": [2, 4, 6, 8, 10, 12, 15] },
+    "necklace": { "stat": "hp", "base": [14, 28, 43, 60, 80, 104, 130], "step": [4, 7, 10, 14, 18, 23, 28] },
+    "charm": { "stat": "mp", "base": [6, 11, 17, 24, 32, 41, 52], "step": [2, 2, 3, 4, 5, 6, 7] }
+  },
   "_enhance_value_note": "強化1段階で武器の攻撃力・防具の防御の値・術装備の補助値が上がる割合。2026-11-29 に0.05から0.1へ（テストプレイで伸びが小さいため）",
   "enchant": "エンチャントの費用はグレード（工房のランク）で決まる（enchant_grades.csv）",
   "alchemy": {

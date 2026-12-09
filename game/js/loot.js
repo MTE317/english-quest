@@ -7,9 +7,9 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear, offhandWeapon } from './character.js?v=gear-integer-stats-1';
+import { makeGear, offhandWeapon } from './character.js?v=equipment-enhancement-1';
 import { rollSet } from './enchantment-roll.js?v=rank-facilities-1';
-import { equipmentTier } from './equipment-scaling.js?v=gear-integer-stats-1';
+import { equipmentTier } from './equipment-scaling.js?v=equipment-enhancement-1';
 import { splitList } from './csv.js?v=skill-growth-2';
 import { GEAR_SLOT_PROFILES, gearDropCount, isStrongGearEnemy, gearDropPool, gearDropProfile, pickGearDefinition, pickWeighted, STRONG_RARITY_WEIGHTS } from './gear-drop-rules.js?v=compact-drops-2';
 

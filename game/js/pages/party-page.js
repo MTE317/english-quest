@@ -1,23 +1,23 @@
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=gear-integer-stats-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=gear-integer-stats-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=equipment-enhancement-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=equipment-enhancement-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=individual-weapon-rules-1';
-import { storageView } from '../ui/storage-view.js?v=gear-integer-stats-1';
+import { storageView } from '../ui/storage-view.js?v=equipment-enhancement-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=rank-facilities-1';
+import { loadGameData } from '../gamedata.js?v=equipment-enhancement-1';
 import { GameSession } from '../save.js?v=recipe-unlocks-1';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=recipe-unlocks-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
-} from '../character.js?v=gear-integer-stats-1';
+} from '../character.js?v=equipment-enhancement-1';
 import {
   availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
   commonApCost, commonBlock, learnCommon, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=rank-facilities-1';
-import { skillMp } from '../battle.js?v=gear-integer-stats-1';
+import { skillMp } from '../battle.js?v=equipment-enhancement-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=comprehensive-audit-1';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=comprehensive-audit-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';

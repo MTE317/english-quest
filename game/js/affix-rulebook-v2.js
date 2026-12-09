@@ -1,6 +1,6 @@
 // #288. Generation 2 is never selected by the published generation-0 data.
 import { activeAffixGeneration, weaponHandsForGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
-import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=gear-integer-stats-1';
+import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=equipment-enhancement-1';
 
 export const AFFIX_V2 = 2;
 export const affixCategory = slot => ['head','body','arm'].includes(slot) ? 'armor' : slot;
@@ -25,12 +25,11 @@ const range = x => Array.isArray(x) && x.length === 2 && x.every(n=>Number.isInt
 
 export function installAffixRulebookV2(data, config, materialTable, { fullWorld = false } = {}) {
   if (!config) return;
-  const { families, slotWeights, weaponWeights, essenceWeights, workshop, twoHand, enhance } = config;
+  const { families, slotWeights, weaponWeights, essenceWeights, workshop, twoHand } = config;
   if (config.schemaVersion !== AFFIX_V2 || !Array.isArray(families) || workshop?.length !== 11 || essenceWeights?.length !== 4
       || !['directDamagePct','maxTypePct','maxStatusPct','statusRatePct','onHitStatusPct','bonusMpPct']
         .every(id=>nonnegative(config.combatLimits?.[id]))
       || !workshop.every(positive) || !essenceWeights.every(positive) || !positive(twoHand)
-      || ![enhance?.[0],enhance?.[5],enhance?.[10]].every(positive)
       || !nonnegative(config.priorityChance) || config.priorityChance > 1
       || !range(config.uniqueCounts) || !range(config.uniqueCommonCounts) || config.commonCounts?.length !== 7
       || !config.commonCounts.every(range)) throw new Error('新エンチャント設定の形式が不正です。');
@@ -246,12 +245,11 @@ export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,mat
     context:{source,workshopMultiplier:mul,rawIncludes:['star','rarity','workshop']}};
 }
 
-export function derivedAffixV2Value(data, gear, def, member, id, raw) {
+export function derivedAffixV2Value(data, def, member, id, raw) {
   const row=data.affixV2?.registry.get(id);
   if(!row?.numeric) return raw;
   const rules=data.affixV2;
-  const upgrade=row.enhanceScale ? rules.enhance[gear.enh>=10?10:gear.enh>=5?5:0] : 1;
   const twoHand=row.twoHandScale && def?.slot==='weapon' &&
     weaponHandsForGeneration(data,def,member?.equipmentRulesGeneration ?? 0)===2 ? rules.twoHand : 1;
-  return raw*upgrade*twoHand;
+  return raw*twoHand;
 }

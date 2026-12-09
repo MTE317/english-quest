@@ -1,11 +1,11 @@
 import { itemIcon, materialIcon } from './item-icons.js?v=item-pixel-1';
-import { gearRarityLabel } from '../equipment-scaling.js?v=gear-integer-stats-1';
+import { gearRarityLabel } from '../equipment-scaling.js?v=equipment-enhancement-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
-import { effectDisplay } from '../equipment-effects.js?v=gear-integer-stats-1';
-import { gearAffixValue } from '../character.js?v=gear-integer-stats-1';
-import { equipmentAffixRating, equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=gear-integer-stats-1';
+import { effectDisplay } from '../equipment-effects.js?v=equipment-enhancement-1';
+import { gearAffixValue } from '../character.js?v=equipment-enhancement-1';
+import { equipmentAffixRating, equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=equipment-enhancement-1';
 import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=legacy-rarity-display-1';
 
 // 一覧は最大48個。フィルタ・並べ替え・ページ移動では保存処理を呼ばない。
@@ -52,7 +52,7 @@ export function storageView(data, game, state) {
       selectedId=entry.id; state.selected[mode]=entry.id;
       buttons.get(selectedId)?.setAttribute('aria-pressed','true');
       const effects = entry.gear ? [
-        ...intrinsicEffectLines(data, entry.def),
+        ...intrinsicEffectLines(data, entry.def, entry.gear, game),
         ...Object.entries(entry.gear.affixes ?? {}).map(([key, value]) =>
           equipmentEffectLine(effectDisplay(data, key, gearAffixValue(data, entry.gear, entry.def, game, key, value)), {
             prefix: entry.gear.affixOrigins?.[key] === 'unique' ? '固有：' : '',

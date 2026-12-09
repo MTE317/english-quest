@@ -1,18 +1,18 @@
 import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=individual-weapon-rules-1';
-import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
+import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=equipment-enhancement-1';
 import { craftAccess } from './craft-access.js?v=crafting-followup-1';
 import { isRecipeUnlocked } from './recipe-unlocks.js';
 export { craftAccess };
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=gear-integer-stats-1';
+import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=equipment-enhancement-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=rank-facilities-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=rank-facilities-1';
 import { facilityLevel, workshopEnhanceCap } from './facilities.js';
 import { consumeMaterials } from './temple.js?v=skill-growth-2';
-import { describeEffect } from './equipment-effects.js?v=gear-integer-stats-1';
-import { equipmentTier, gearRarity } from './equipment-scaling.js?v=gear-integer-stats-1';
+import { describeEffect } from './equipment-effects.js?v=equipment-enhancement-1';
+import { equipmentTier, gearRarity } from './equipment-scaling.js?v=equipment-enhancement-1';
 import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
 
 function pay(game, gold, materials = {}) {
@@ -151,10 +151,14 @@ export function craft(data, game, def, rng = Math.random, options) {
 }
 
 export function enhanceQuote(data, game, gear) {
-  const def = data.equipment.get(gear.id);
+  const def = definitionForInstance(data, gear);
+  if (!def) return null;
+  if (!equipmentPerformance(data, game, gear, undefined, { def, includeAptitude: false }).canEnhance) {
+    return { def, unlocked: false, reason: '強化で上がる性能がありません。' };
+  }
   const row = data.enhanceRates.find(r => Number(r.from_level) === gear.enh);
   const stone = stoneRequirement(data, gear.enh);
-  if (!def || !row || !stone) return null;
+  if (!row || !stone) return null;
   const cap = workshopEnhanceCap(data, game);
   const pricing = data.balance?.equipment_economy;
   const rule = pricing?.enhance;
@@ -170,7 +174,7 @@ export function enhanceQuote(data, game, gear) {
 
 export function enhance(data, game, gear, rng) {
   const quote = enhanceQuote(data, game, gear);
-  if (!quote?.unlocked) throw new Error('この工房での強化上限に達しています。');
+  if (!quote?.unlocked) throw new Error(quote?.reason ?? 'この工房での強化上限に達しています。');
   const {def, row, stone, price, odds} = quote;
   const payment = stonePayment(game, stone);
   const index = STONE_STAGES.findIndex(x => x.id === stone.id) + 1;

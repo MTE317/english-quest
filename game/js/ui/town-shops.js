@@ -1,8 +1,8 @@
 import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=item-pixel-1';
-import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=gear-integer-stats-1';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=equipment-enhancement-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=gear-integer-stats-1';
+import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=equipment-enhancement-1';
 import { LOOT_FORMULAS } from '../loot.js?v=individual-weapon-rules-1';
 import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=rank-facilities-1';
 import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=map1-craft-quality-1';
@@ -19,8 +19,8 @@ const itemCategories = [
 const gearCategories = [
   { id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' },
 ];
-import { intrinsicEffectLines } from './equipment-effect-display.js?v=gear-integer-stats-1';
-import { equipmentPercentDisplay } from '../equipment-effects.js?v=gear-integer-stats-1';
+import { intrinsicEffectLines } from './equipment-effect-display.js?v=equipment-enhancement-1';
+import { equipmentPercentDisplay } from '../equipment-effects.js?v=equipment-enhancement-1';
 
 const statLabels = {
   attack: '武器攻撃力', offhandAttack: 'サブ攻撃力', def: '防御力', res: '魔法防御力',
@@ -75,7 +75,7 @@ function statChanges(before, after, slot) {
 
 export function equipmentDetails(data, game, def, gear, { showWeaponFeature = true, showFixedEffects = true } = {}) {
   const slots = { weapon: ['weapon', 'offhand'], shield: ['offhand'], accessory: ['accessory1', 'accessory2'] }[def.slot] ?? [def.slot];
-  const fixed = showFixedEffects ? intrinsicEffectLines(data, def) : [];
+  const fixed = showFixedEffects ? intrinsicEffectLines(data, def, gear, game) : [];
   return el('section', { class: 'shop-comparison' }, el('h3', {}, '装備条件・性能比較'),
     fixed.length ? el('div', { class: 'small' }, fixed) : null,
     showWeaponFeature && def.slot === 'weapon' ? el('p', { class: 'muted small' },

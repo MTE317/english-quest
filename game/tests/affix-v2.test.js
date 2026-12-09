@@ -104,7 +104,7 @@ test('generation pins older expedition drops; normal new roll stores compact raw
   assert.ok(!Object.hasOwn(modern,'effectRolls'),'raw values are stored once');
 });
 
-test('resolving and rerolling new numeric affixes apply workshop/star/rarity once; two-handed affects no flag or fixed resistance',()=>{
+test('affixes retain raw values across enhancement levels and still receive eligible two-handed bonuses',()=>{
   const data=stage(), game=town(data), member=game.party[0];
   member.equipmentRulesGeneration=0;
   const def={...data.equipment.get('staff_t1'),intrinsicEffects:{'ELEM_RES:fire':-20}};
@@ -113,13 +113,15 @@ test('resolving and rerolling new numeric affixes apply workshop/star/rarity onc
     affixOrigins:{STR:'common',BOUNTY_CHANCE:'common','ELEMENT:water':'common'},effectSchema:2,affixGeneration:2,affixContext:{source:'drop',workshopMultiplier:1}});
   member.equip.weapon=gear;
   const before=structuredClone(gear);
-  assert.equal(affixSum(member,'STR',data),17);
+  assert.equal(affixSum(member,'STR',data),15);
+  assert.equal(gearEffects({...gear,enh:0},def,data,member).STR,15);
   assert.equal(gearEffects(gear,def,data,member).BOUNTY_CHANCE,5);
   assert.equal(gearEffects(gear,def,data,member)['ELEMENT:water'],1);
   assert.equal(gearEffects(gear,def,data,member)['ELEM_RES:fire'],-20);
   assert.deepEqual(gear,before);
   member.equipmentRulesGeneration=1;
-  epsilon(affixSum(member,'STR',data),11);
+  epsilon(affixSum(member,'STR',data),10);
+  assert.equal(gearEffects({...gear,effectSchema:undefined},def,data,member).STR,10);
   game.facilities.workshop=11;game.gold=999999;game.storage.materials.enchant_powder=100;
   assert.equal(facilityValueMul(data,game),1.3);
   assert.notEqual(facilityValueMul(data,game,0),1.3);
