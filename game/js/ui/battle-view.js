@@ -526,22 +526,25 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const label = enemy.name + (enemy.boss ? '、ボス' : '') + (enemy.eliteId ? '、エリート' : '')
         + (visible.hp ? '、HP ' + enemy.hp + '/' + enemy.maxHp : '')
         + (visible.mp && enemy.maxMp != null ? '、MP ' + enemy.mp + '/' + enemy.maxMp : '');
-      const known = monsterKnowledge(data, g, enemy);
+      const { weak } = monsterKnowledge(data, g, enemy);
+      const weaknessLabel = weak.length ? '弱点 ' + weak.join('・') : '';
       const intent = enemyIntent(data, enemy, b.round);
       const pendingEnemyTurn = b.queue?.some(turn => turn.side === 'enemy' && turn.i === index)
         || (b.turn?.side === 'enemy' && b.turn.i === index);
       const intentCue = enemy.hp > 0 && (intent.warning || (intent.sweep && pendingEnemyTurn)) ? intent.cue : '';
-      const weakness = weaknessTargets.has(index);
+      const hitsWeakness = weaknessTargets.has(index);
       const art = battleEnemyArt(run.dungeonId, enemy);
       return el('button', {
         style: `order: ${displayOrders[index]}`,
         class: `battle-enemy${enemy.boss ? (enemy.monsterId === midbossId ? ' boss midboss' : ' boss') : ''}${enemy.hp <= 0 ? ' down' : ''}${targetable ? ' targetable' : ''}${chosen ? ' chosen' : ''}`,
-        'aria-label': `${label}${intentCue ? `、${intentCue}` : ''}${weakness ? '、選んだスキルが弱点を突く' : ''}、${targetable ? '対象に選ぶ' : '図鑑を開く'}`,
+        'aria-label': [label, intentCue, weaknessLabel, hitsWeakness ? '選んだスキルが弱点を突く' : '',
+          targetable ? '対象に選ぶ' : '図鑑を開く'].filter(Boolean).join('、'),
         'aria-haspopup': targetable ? null : 'dialog',
         onclick: targetable ? () => select(index) : () => inspectEnemy(b.enemies[index]),
       },
-        weakness ? el('span', { class: 'battle-enemy-weakness-art', 'aria-hidden': 'true' }, art,
-          el('span', { class: 'battle-skill-weakness' }, '弱点')) : art,
+        weaknessLabel ? el('span', { class: 'battle-enemy-weakness-art', 'aria-hidden': 'true' }, art,
+          el('span', { class: `battle-enemy-weakness${hitsWeakness ? ' highlighted' : ''}` },
+            el('span', {}, '弱点'), weak.map(element => el('span', {}, element)))) : art,
         targetable ? null : el('span', { class: 'battle-inspect', 'aria-hidden': 'true' }, '図鑑'),
         el('span', { class: 'battle-unit-name' }, enemy.name),
         enemy.boss || enemy.eliteId ? el('span', { class: 'battle-enemy-marks', 'aria-hidden': 'true', title: enemy.eliteId ? (usesMap1Loot(data, run) ? 'エリート：能力が高い' : 'エリート：能力が高く、レアドロップ率が上昇') : 'ボス' }, [enemy.boss ? '👑' : '', enemy.eliteId ? '◆' : ''].filter(Boolean).join(' ')) : null,
@@ -549,8 +552,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         visible.mp && enemy.maxMp != null ? resource('MP', enemy.mp, enemy.maxMp, 'mp') : null,
         enemy.tactics ? el('span', { class: 'battle-intent' }, ENEMY_TACTIC_NAMES[enemy.tactics]) : null,
         intentCue ? el('span', { class: 'battle-intent' }, intentCue) : null,
-        conditions(battleConditionLabels(data, enemy)),
-        known.weak.length ? el('span', { class: 'battle-known-weak' }, '弱点 ' + known.weak.join('・')) : null);
+        conditions(battleConditionLabels(data, enemy)));
     }));
     renderCards(party, g.party.map((member, index) => {
       const hp = maxHp(data, member);

@@ -82,7 +82,7 @@ const base = process.env.BASE_URL ?? 'http://127.0.0.1:8767';
         assert.equal(await enemies.count(), count);
         assert.equal(await page.locator('.battle-party .battle-ally').count(), 6);
         assert.equal(await page.locator('.bar .back').isVisible(), false);
-        assert.equal(await enemies.locator('.battle-unit-name:visible, .battle-resource-value:visible, .battle-known-weak:visible, .battle-inspect:visible').count(), 0);
+        assert.equal(await enemies.locator('.battle-unit-name:visible, .battle-resource-value:visible, .battle-enemy-weakness:visible, .battle-inspect:visible').count(), 0);
         assert.equal(await enemies.locator('.battle-resource').count(), 0);
         assert.equal(await page.locator('.battle-party .battle-resource-name:visible').count(), 18);
         assert.ok(await enemies.evaluateAll(cards => cards.every(card => {

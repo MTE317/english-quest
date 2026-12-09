@@ -3,7 +3,7 @@ import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, loadSettings } from '../storage.js?v=adventure-learning-1';
-import { createBattleView } from '../ui/battle-view.js?v=battle-weakness-preview-1';
+import { createBattleView } from '../ui/battle-view.js?v=battle-known-weaknesses-1';
 import { createEnemyCountDebugSession } from '../debug-battle.js?v=battle-weakness-preview-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
