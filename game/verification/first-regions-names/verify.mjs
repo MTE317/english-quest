@@ -6,7 +6,7 @@ import {parseCsv} from '../../js/csv.js';
 import {buildGameData,GAME_FILES} from '../../js/gamedata.js';
 import {rngFor} from '../../../sim/balance.mjs';
 import {encounterWeights,makeEncounter} from '../../js/encounter.js';
-import {questText} from '../../js/town.js';
+import { questText } from '../legacy-town/legacy-town.mjs';
 const base=process.argv[2]??'a61b6ab';
 const changes=JSON.parse(readFileSync(new URL('./changes.json',import.meta.url)));
 const before={},after={};

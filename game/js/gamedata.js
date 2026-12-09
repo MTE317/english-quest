@@ -74,8 +74,6 @@ const FILES = {
   uniques: 'uniques.csv',
   backpack: 'backpack.csv',
   ranks: 'adventurer_ranks.csv',
-  quests: 'quests.csv',
-  questTypes: 'quest_types.csv',
   innRooms: 'inn_rooms.csv',
   seasons: 'seasons.csv',
   facilities: 'facilities.csv',
@@ -373,12 +371,15 @@ function buildBattleData(raw) {
       loot.materials.set(id, { id, name: stone.name + 'の欠片', rank: stone.minFacility, kind: 'workshop' });
     }
   }
-  const town = raw.quests ? {
+  // 廃止済みの掲示板データは検証が明示的に渡した場合だけ組み立てる。
+  const legacyBoard = raw.quests && raw.questTypes ? {
     quests: raw.quests.map((r) => ({
       id: r.id, type: r.type, rank: toNumber(r.rank, 1), target: r.target, countMin: toNumber(r.count_min, 1), countMax: toNumber(r.count_max, 1),
       rewardGoldPct: toNumber(r.reward_gold_pct_of_run_income, 0), rewardItem: r.reward_item ?? '', rankPoints: toNumber(r.rank_points, 0),
     })),
     questTypes: raw.questTypes.map((r) => ({ id: r.id, name: r.name })),
+  } : {};
+  const town = raw.innRooms ? {
     innRooms: raw.innRooms.map((r) => ({
       innRank: toNumber(r.inn_rank, 1), maxHpPct: toNumber(r.max_hp_pct, 0), maxMpPct: toNumber(r.max_mp_pct, 0),
       firstBattleSpdPct: toNumber(r.first_battle_spd_pct, 0), statusResistPct: toNumber(r.status_resist_pct, 0), description: r.description,
@@ -393,6 +394,7 @@ function buildBattleData(raw) {
   return {
     ...loot,
     ...town,
+    ...legacyBoard,
     ...growth,
     monsters: byId(monsters),
     monsterTypes: byId(raw.monsterTypes.map((r) => ({ id: r.id, name: r.name }))),
@@ -474,7 +476,8 @@ export function loadGameData() {
   return cached;
 }
 
-export const GAME_FILES = FILES;
+// テストや旧版比較は、実ゲームで取得しなくなったマスターも明示的に読める。
+export const GAME_FILES = { ...FILES, quests: 'quests.csv', questTypes: 'quest_types.csv' };
 
 
 

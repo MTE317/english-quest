@@ -7,7 +7,8 @@ import {allowedDungeons,startRun,startNextBattle,afterBattle,returnToTown,resolv
 import {makeEncounter,monsterPool} from '../js/encounter.js';
 import {battleRewards} from '../js/battle.js';
 import {buildWorldMap,meetsDiscoveryRule} from '../js/world-map.js';
-import {checkRankUp,fillBoard} from '../js/town.js';
+import { fillBoard } from '../verification/legacy-town/legacy-town.mjs';
+import { checkRankUp } from '../js/town.js';
 const data=realGameData(),id='howling_canyon';
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const enter=()=>{const g=fresh();g.cleared.ruined_fort=1;const s=new GameSession({storage:new MemoryStorage()});s.startNew(g);startRun(data,s,{dungeonId:id,stoneId:'00',quizState:{asked:0},seed:12});return s;};

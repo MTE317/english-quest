@@ -3,11 +3,8 @@ import test from 'node:test';
 import { makeGear } from '../js/character.js';
 import assert from 'node:assert/strict';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
-import {
-  calendarOf, makeBoard, fillBoard, refreshBoard, acceptQuest, countKills, canReport, reportQuest, boardSize, nextRankStatus,
-  stayInn, revive, reviveCost, itemShopStock, buyItem, sellGear, sellPrice, canExpandBackpack, expandBackpack,
-  parseMaterialNeed, matchesNeed, questRankPoints, questBoardAreas, selectQuestBoardArea, TOWN_FORMULAS,
-} from '../js/town.js';
+import { makeBoard, fillBoard, refreshBoard, acceptQuest, countKills, canReport, reportQuest, boardSize, canExpandBackpack, expandBackpack, questRankPoints, questBoardAreas, selectQuestBoardArea } from '../verification/legacy-town/legacy-town.mjs';
+import { calendarOf, nextRankStatus, stayInn, revive, reviveCost, itemShopStock, buyItem, sellGear, sellPrice, parseMaterialNeed, matchesNeed, TOWN_FORMULAS } from '../js/town.js';
 import { makeEnemy } from '../js/battle.js';
 import { monsterPool } from '../js/encounter.js';
 import { seededRng } from '../js/dungeon.js';

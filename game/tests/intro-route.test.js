@@ -5,7 +5,8 @@ import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-stat
 import { GameSession } from '../js/save.js';
 import { allowedDungeons, startRun, startNextBattle, afterBattle, returnToTown, resolveLoot, runRoute } from '../js/dungeon.js?v=intro-route-1';
 import { makeEncounter, monsterPool } from '../js/encounter.js?v=intro-route-1';
-import { fillBoard, calendarOf } from '../js/town.js?v=intro-route-1';
+import { fillBoard } from '../verification/legacy-town/legacy-town.mjs';
+import { calendarOf } from '../js/town.js?v=intro-route-1';
 import { maxHp } from '../js/character.js';
 
 const data=realGameData();

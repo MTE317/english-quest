@@ -5,7 +5,7 @@ import { createNewGame } from '../../js/game-state.js';
 import { maxHp, maxMp, makeGear, canEquip, equipFromStorage, SLOTS } from '../../js/character.js';
 import { changeJob, learnSkill, isLearned, equipSkill, equipBlock } from '../../js/growth.js';
 import { unlockJob } from '../../js/temple.js';
-import { countKills, reportQuest } from '../../js/town.js';
+import { countKills, reportQuest } from '../legacy-town/legacy-town.mjs';
 import { makeEncounter } from '../../js/encounter.js';
 import { recoverAfterBattle } from '../../js/dungeon.js';
 import { makeEnemy, createBattle, nextTurn, actionOptions, prepareQuizAction, setPending, resolvePending, finishBattle, skillMp } from '../../js/battle.js';

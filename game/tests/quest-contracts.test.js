@@ -2,10 +2,8 @@ import { roundGold } from '../js/gold.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
-import {
-  fillBoard, refreshBoard, acceptQuest, canAcceptQuest, abandonQuest, reportQuest, canReport, countKills,
-  questKey, questDepositTotal, questAbandonRefund, questProgress, calendarOf,
-} from '../js/town.js';
+import { fillBoard, refreshBoard, acceptQuest, canAcceptQuest, abandonQuest, reportQuest, canReport, countKills, questKey, questDepositTotal, questAbandonRefund, questProgress } from '../verification/legacy-town/legacy-town.mjs';
+import { calendarOf } from '../js/town.js';
 import { monsterPool } from '../js/encounter.js';
 import { GameSession } from '../js/save.js';
 import { realGameData, seededRng, MemoryStorage } from './helpers.js';
