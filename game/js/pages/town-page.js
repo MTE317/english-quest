@@ -117,7 +117,7 @@ function townNotices(g) {
 
 const townStops = [
   { scene: 'tavern', title: 'ギルド酒場', task: 'ランクを確かめる', href: facilityLink('guild'),
-    guide: '遠征で初めての場所を踏破したり、ボスや賞金首を倒したりすると名声ポイントが入る。ランクが上がると施設を強化できる。' },
+    guide: '遠征で初めての場所を踏破したり、ボスや賞金首を倒したりすると名声ポイントが入る。ランクが上がると施設で使える機能が増える。' },
   { scene: 'wilds', title: '学習日誌', task: '学習時間の記録・素材ガチャ', href: 'study.html',
     guide: '外部で学習した時間を記録し、学習チケットで素材ガチャを引けます。単語の4択は冒険で取り組めます。' },
 ];
@@ -375,7 +375,9 @@ function draw() {
     render(view, sceneHeader('冒険者の町', 'town', {
       detail: '仲間を編成してダンジョンへ。英語の4択に正解すると、仲間が攻撃やスキルを繰り出します。',
       action: heroAction('party.html', 'パーティーを作る'),
-    }), stopCards());
+    }), session.loadStatus === 'broken'
+      ? el('p', { class: 'panel error', role: 'alert' }, 'セーブを読み込めませんでした。元のデータは自動で上書きしていません。')
+      : null, stopCards());
     return;
   }
   if (!facility || session.inDungeon) return showHome(g);

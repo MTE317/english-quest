@@ -2,18 +2,18 @@
 //
 // 決まりごと（docs/checklist.md 4章）
 // - 自動保存は1つ。戦闘が1つ終わるたびに保存し、ダンジョンの途中で閉じても再開できる
-// - 新地図では保存した戦闘途中の状態から、旧遠征ではその戦闘の開始時点から再開する
+// - 公開地図では最後に保存した行動・出題・回答の続きから再開する。旧遠征は戦闘開始時点から再開する
 // - 全滅時は戦利品を失い、死亡・石化と育成・図鑑・学習の記録を維持して町に帰る
 //
 // 中身
 //   { version, savedAt, game, run }
-//   game … 町にいるときの進み具合（お金・日数・パーティ・持ち物など。中身は次の段階から足していく）
+//   game … 進み具合（お金・日数・パーティ・持ち物など）
 //   run  … ダンジョンの中にいるときだけある。{ dungeonId, stoneId, floor, battlesDone, snapshot, battle, ... }
-//          snapshot は出発時の所持品や依頼進捗などの復元元
-//          battle は戦闘開始時点、または終了が確定した戦闘の状態
+//          snapshot は出発前の進み具合の復元元
+//          battle は保存時点で進行中、または終了が確定した戦闘の状態
 //
 // 全滅をなかったことにさせないための約束（戦闘を作るときに守る）
-// - 戦闘開始時に setBattle() で保存する。行動・出題・回答中はメモリ上だけで更新する
+// - 戦闘開始時に setBattle() で保存する。公開地図では戦闘中のチェックポイントも保存する
 // - 終了が確定したら保存する。学習記録は別系統で回答ごとに保存する
 // - 全員倒れたら、画面に出す前に wipe() を呼ぶ（その場で保存される）
 import { SAVE_KEY, SAVE_V4_KEY, safeStorage, writeStorage, reportStorageError } from './storage.js?v=adventure-learning-1';
@@ -31,11 +31,8 @@ const V4_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeV4`;
 // longer be authoritative once v4 has been written successfully.
 const LEGACY_READ_ONLY_MARKER=JSON.stringify({version:SAVE_VERSION,savedAt:0,game:{},run:null,retiredSaveSlot:true});
 
-// 1→2→3は読込で補完。4は新装備ルール適用済みの町で書き込みに成功したときだけ使う。
-// 金額は正式データ読込後のnormalizeGameで換算する。外側の版で旧クライアントの誤書込を防ぐ。
-const MIGRATIONS = { 1: data => ({ ...data }), 2: data => ({ ...data }) };
-
 const clone = (x) => (x == null ? x : structuredClone(x));
+const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
 const SNAPSHOT_GEAR_ENCODING='uid-v1';
 
@@ -128,11 +125,16 @@ export class SaveStore {
     let data;
     try {
       data = JSON.parse(raw);
-      if (!data || typeof data !== 'object' || !Number.isSafeInteger(data.version) || data.version < 1 || !data.game) {
+      if (!isRecord(data) || !Number.isSafeInteger(data.version) || data.version < 1 || !data.game) {
         throw new Error('セーブの形がおかしい');
       }
       if(key===SAVE_V4_KEY && data.version<SAVE_VERSION) throw new Error('新しい保存先のセーブ形式が不正です。');
-      if(data.version<=SAVE_VERSION)restorePackedSnapshot(data);
+      if (data.version <= SAVE_VERSION) {
+        if (!isRecord(data.game) || (data.run != null && !isRecord(data.run))) {
+          throw new Error('セーブの進み具合または遠征の形式が不正です。');
+        }
+        restorePackedSnapshot(data);
+      }
       if(data.retiredSaveSlot){
         this.lastVersion=SAVE_VERSION+1; // Do not silently start over using a migration marker.
         return {status:'broken',error:'新しい保存先のセーブが見つかりません。移行前の控えを保持しています。'};
@@ -145,20 +147,16 @@ export class SaveStore {
     this.lastEquipmentGeneration = data.game.equipmentRulesGeneration ?? 0;
     this.lastCombatGeneration = data.game.combatRulesGeneration ?? 0;
     if (data.version > SAVE_VERSION) return { status: 'newer', data };
-    while (data.version < LEGACY_SAVE_VERSION) {
-      const migrate = MIGRATIONS[data.version];
-      if (!migrate) {
-        writeStorage(this.storage, `${key}.broken`, raw, 'save-broken');
-        return { status: 'broken', error: `版 ${data.version} のセーブを読めない` };
-      }
-      data = { ...migrate(data), version: data.version + 1 };
-    }
+    // v1・v2 の外枠は v3 と同じ。内容の補完は正式なデータを読んでから行う。
+    if (data.version < LEGACY_SAVE_VERSION) data.version = LEGACY_SAVE_VERSION;
     const run = data.run;
     if (run && !run.acquiredItems) {
       // 旧セーブで確定できる取得は、直近の探索結果に記録された分のみ。
       run.acquiredItems = {};
-      for (const { item } of run.explorationNotices ?? []) {
-        if (item) run.acquiredItems[item] = (run.acquiredItems[item] ?? 0) + 1;
+      const notices = Array.isArray(run.explorationNotices) ? run.explorationNotices : [];
+      for (const notice of notices) {
+        const item = notice?.item;
+        if (typeof item === 'string' && item) run.acquiredItems[item] = (run.acquiredItems[item] ?? 0) + 1;
       }
     }
     return { status: 'ok', data };

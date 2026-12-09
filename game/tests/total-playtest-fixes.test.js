@@ -33,20 +33,44 @@ test('先に開いた古い画面が保存しても、別の画面で増えた�
   assert.ok(stale.get('w1'));
 });
 
-test('空の状態で開いた画面の保存で、既存の学習記録が初期化されない', () => {
+test('旧学習履歴を読み込み時に書き換えず、別画面から現行の学習記録と一緒に保存できる', () => {
   const mem = new MemoryStorage();
   const empty = new LearningStore(mem);
   const player = new LearningStore(mem);
   for (let i = 0; i < 20; i++) answer(player, `w${i}`, i % 3 !== 0);
-  player.setExam('promotion:D', { wordPassed: true });
-  empty.markRead(['stone-1']);
-  empty.setExam('confirmation:00', { attempts: 1 });
+  const archive = {
+    read: ['stone-1'],
+    awakened: { '00': { day: 15 } },
+    exams: { 'promotion:D': { wordPassed: true }, 'awakening:01': { passedDay: 16 } },
+  };
+  const before = JSON.stringify({ ...JSON.parse(mem.getItem(LEARNING_KEY)), ...archive });
+  mem.setItem(LEARNING_KEY, before);
+  const loaded = new LearningStore(mem);
+  assert.equal(mem.getItem(LEARNING_KEY), before, '旧履歴の読み込みだけで保存を発生させない');
+  assert.equal(loaded.isRead('stone-1'), true);
+
+  answer(empty, 'w20', true);
   const after = new LearningStore(mem);
-  assert.equal(after.size, 20);
-  assert.equal(after.dailyTotal(day).answered, 20);
-  assert.equal(after.exams['promotion:D'].wordPassed, true);
-  assert.equal(after.exams['confirmation:00'].attempts, 1);
-  assert.ok(after.read.has('stone-1'));
+  const serialized = JSON.parse(mem.getItem(LEARNING_KEY));
+  assert.equal(after.size, 21);
+  assert.equal(after.dailyTotal(day).answered, 21);
+  assert.equal(after.isRead('stone-1'), true);
+  for (const [key, value] of Object.entries(archive)) assert.deepEqual(serialized[key], value);
+});
+
+test('新規の学習記録は廃止機能の項目を作らず、別タブで消去した履歴は復活しない', () => {
+  const mem = new MemoryStorage();
+  const a = new LearningStore(mem);
+  answer(a, 'initial', true);
+  const fresh = JSON.parse(mem.getItem(LEARNING_KEY));
+  for (const key of ['read', 'awakened', 'exams']) assert.equal(Object.hasOwn(fresh, key), false);
+  mem.setItem(LEARNING_KEY, JSON.stringify({ ...fresh, read: ['old-word'], awakened: { '00': { day: 15 } }, exams: { old: { passedDay: 15 } } }));
+  const stale = new LearningStore(mem);
+  assert.equal(stale.isRead('old-word'), true);
+  new LearningStore(mem).clear();
+  answer(stale, 'new', true);
+  assert.equal(new LearningStore(mem).isRead('old-word'), false);
+  for (const key of ['read', 'awakened', 'exams']) assert.equal(Object.hasOwn(JSON.parse(mem.getItem(LEARNING_KEY)), key), false);
 });
 
 test('同じ語は新しい回答の記録を残し、古い画面の読み込み時点の記録で戻さない', () => {

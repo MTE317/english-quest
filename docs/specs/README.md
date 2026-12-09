@@ -1,6 +1,6 @@
 # English Quest 現行仕様索引
 
-照合基準：`main` [`2ed3116c01b80bda36ebf897b0dbfc33b0a43c74`](https://github.com/MTE317/english-quest/commit/2ed3116c01b80bda36ebf897b0dbfc33b0a43c74)（#412反映時の棚卸し）。工房・素材関連は #413 マージ後の `e9255e3` で再照合。これはソースの基準であり、公開サイトやスマートフォン実機での動作を示すものではない。
+今回の再点検基準：`main` [`f9e61c0`](https://github.com/MTE317/english-quest/commit/f9e61c006d307a96a1953534c20a66edab66bd70)（#439反映）。対象・根拠・未検証範囲は[現行仕様と旧セーブの棚卸し](current-rules-save-audit.md)。過去の全体棚卸しは[2026-12-08の記録](../verification/current-spec-audit-20261208.md)に分離。
 
 ## 現行仕様
 
@@ -16,7 +16,7 @@
 | ギルド、道具屋、所持品のたどり方 | [町・パーティーの導線](facility-navigation.md) |
 | 現実の学習記録・素材ガチャ | [学習日誌](study-journal.md) |
 | 冒険の4択・日次上限・忘却曲線 | [冒険の単語学習](adventure-learning.md) · [教材](../../data/learning/v1/README.md) |
-| セーブ・旧遠征と個体の互換 | [統合仕様・公開作業の記録](integrated-rules-release.md) |
+| セーブ・旧遠征と個体の互換 | [現行の保存と旧処理の削除判断](current-rules-save-audit.md) · [統合装備の移行記録](integrated-rules-release.md) |
 
 画面や金額が変わるPRでは該当する主ページを更新する。数値表はリンクした `data/`、その数値を実際に使う処理は `game/js/`、実行例は `game/tests/` と `game/verification/` を確認する。CSVには旧版・移行用の列が残る場合があるので、参照元だけで現行仕様とは判定しない。
 
