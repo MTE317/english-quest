@@ -3,7 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   makeEnemy, createBattle, nextTurn, actionOptions, setPending, resolvePending, finishBattle, battleRewards,
-  elementMul, fleeRate, knownSkills, targetKind, curedBy, collectBattleHits, skillWeaknessTargets,
+  elementMul, fleeRate, knownSkills, targetKind, curedBy, collectBattleHits, skillAffinityTargets,
 } from '../js/battle.js';
 import { learnSkill, equipSkill } from '../js/growth.js';
 import { learnMonsterElements, monsterKnowledge } from '../js/monster-knowledge.js';
@@ -56,7 +56,7 @@ test('命中した属性だけを図鑑に記録し、弱点・耐性・通常�
   }
 });
 
-test('選択した攻撃スキルは対象ごとに判明済みの弱点だけを予告する', () => {
+test('選択した攻撃スキルは対象ごとに判明済みの弱点と耐性を予告する', () => {
   const game = equippedGame(data, party);
   const makeTarget = (id, weak, resist = [], strongWeak = []) => ({
     ...makeEnemy(data, id, { lv: 1 }), weak, resist, strongWeak, immune: [], hp: 9999,
@@ -66,30 +66,32 @@ test('選択した攻撃スキルは対象ごとに判明済みの弱点だけ�
     makeTarget('goblin', ['fire']),
     makeTarget('nut_squirrel', [], ['fire']),
     makeTarget('wolf_pup', [], [], ['fire']),
-    makeTarget('cave_rat', ['ice']),
+    makeTarget('cave_rat', ['ice'], ['fire']),
   ];
   const b = createBattle(data, game, { enemies, seed: 5 });
   const actor = 2;
   b.turn = { side: 'ally', i: actor };
-  for (const index of [0, 2, 4]) learnMonsterElements(game, b.enemies[index], ['fire']);
+  for (const index of [0, 2]) learnMonsterElements(game, b.enemies[index], ['fire']);
   learnMonsterElements(game, b.enemies[3], [], true);
+  learnMonsterElements(game, b.enemies[4], [], true);
   const indices = [0, 1, 2, 3, 4];
   const fire = { type: 'skill', skillId: 'black_mage_A01' };
   const before = structuredClone({ game, b });
-  assert.deepEqual([...skillWeaknessTargets(data, game, b, actor, fire, indices)], [0, 3]);
-  assert.deepEqual([...skillWeaknessTargets(data, game, b, actor, { ...fire, skillId: 'black_mage_A04' }, indices)], [0, 3]);
-  assert.deepEqual([...skillWeaknessTargets(data, game, b, actor, fire, [1, 3])], [3]);
-  assert.equal(skillWeaknessTargets(data, game, b, actor, { ...fire, skillId: 'black_mage_A02' }, indices).size, 0);
-  assert.equal(skillWeaknessTargets(data, game, b, actor, { type: 'attack' }, indices).size, 0);
+  const preview = (action = fire, targets = indices) => [...skillAffinityTargets(data, game, b, actor, action, targets)];
+  assert.deepEqual(preview(), [[0, 'weak'], [2, 'resist'], [3, 'weak']]);
+  assert.deepEqual(preview({ ...fire, skillId: 'black_mage_A04' }), [[0, 'weak'], [2, 'resist'], [3, 'weak']]);
+  assert.deepEqual(preview(fire, [1, 3]), [[3, 'weak']]);
+  assert.deepEqual(preview({ ...fire, skillId: 'black_mage_A02' }), [[4, 'weak']]);
+  assert.deepEqual(preview({ type: 'attack' }), []);
   assert.deepEqual({ game, b }, before);
 
   setPending(b, { ...fire, target: 1 }, Q);
   const hits = collectBattleHits(b, () => resolvePending(data, game, b, true));
   assert.equal(hits[0].effectiveness, 'weak');
-  assert.deepEqual([...skillWeaknessTargets(data, game, b, actor, fire, indices)], [0, 1, 3]);
+  assert.deepEqual(preview(), [[0, 'weak'], [1, 'weak'], [2, 'resist'], [3, 'weak']]);
   b.enemies[0].buffs['guard:fire'] = [1, 2];
   b.enemies[3].hp = 0;
-  assert.deepEqual([...skillWeaknessTargets(data, game, b, actor, fire, indices)], [1]);
+  assert.deepEqual(preview(), [[1, 'weak'], [2, 'resist']]);
 });
 
 test('武器依存スキルの弱点予告は装備属性と属性付与を反映する', () => {
@@ -97,13 +99,33 @@ test('武器依存スキルの弱点予告は装備属性と属性付与を反�
   const [enemy] = mossyEnemies();
   const b = createBattle(data, game, { enemies: [{ ...enemy, weak: ['slash', 'fire'], strongWeak: [], resist: [], immune: [] }], seed: 5 });
   const action = { type: 'skill', skillId: 'warrior_A01' };
-  const preview = () => skillWeaknessTargets(data, game, b, 0, action, [0]).has(0);
+  const preview = () => skillAffinityTargets(data, game, b, 0, action, [0]).get(0);
   learnMonsterElements(game, b.enemies[0], ['slash']);
-  assert.equal(preview(), true);
+  assert.equal(preview(), 'weak');
   b.allies[0].imbue = 'fire';
-  assert.equal(preview(), false);
+  assert.equal(preview(), undefined);
   learnMonsterElements(game, b.enemies[0], ['fire']);
-  assert.equal(preview(), true);
+  assert.equal(preview(), 'weak');
+});
+
+test('複合属性の耐性予告は使う属性がすべて判明している場合に限る', () => {
+  const fixture = realGameData();
+  const game = equippedGame(fixture, party);
+  const enemy = { ...makeEnemy(fixture, 'slime', { lv: 1 }), weak: [], strongWeak: [], resist: ['fire', 'ice'], immune: [] };
+  const battle = createBattle(fixture, game, { enemies: [enemy], seed: 5 });
+  const source = fixture.skills.get('black_mage_A01');
+  const skill = { ...source, effect: { ...source.effect, rules: { ...source.effect.rules, secondary_element: 'ice' } } };
+  fixture.skills.set(skill.id, skill);
+  const action = { type: 'skill', skillId: skill.id };
+  const preview = () => skillAffinityTargets(fixture, game, battle, 2, action, [0]).get(0);
+  learnMonsterElements(game, battle.enemies[0], ['fire']);
+  assert.equal(preview(), undefined);
+  learnMonsterElements(game, battle.enemies[0], ['ice']);
+  assert.equal(preview(), 'resist');
+  fixture.skills.set(skill.id, { ...skill, effect: { ...skill.effect, noresist: true } });
+  assert.equal(preview(), undefined);
+  battle.enemies[0].immune = ['fire', 'ice'];
+  assert.equal(preview(), 'resist');
 });
 
 test('固定マスター以前のデータでは旧式と冠補正を読み取れる', () => {

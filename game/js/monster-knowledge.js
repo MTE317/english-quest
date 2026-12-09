@@ -42,9 +42,12 @@ function affinityDiscovery(game, enemy) {
   return { known: new Set(entry?.elements), scanned: Boolean(entry?.scanned || enemy.revealed) };
 }
 
-export function knownMonsterWeaknesses(game, enemy) {
+export function knownMonsterAffinities(game, enemy) {
   const { known, scanned } = affinityDiscovery(game, enemy);
-  return [...(enemy.strongWeak ?? []), ...enemy.weak].filter(id => scanned || known.has(id));
+  if (scanned) {
+    for (const id of [...(enemy.strongWeak ?? []), ...enemy.weak]) known.add(id);
+  }
+  return known;
 }
 
 /** 敵データのうち、戦闘で確認した相性だけを図鑑に出す。 */

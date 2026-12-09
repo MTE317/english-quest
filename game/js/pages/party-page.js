@@ -17,7 +17,7 @@ import {
   commonApCost, commonBlock, learnCommon, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=clear-skill-loadout-1';
-import { skillMp } from '../battle.js?v=battle-weakness-preview-1';
+import { skillMp } from '../battle.js?v=battle-affinity-preview-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=mnd-healing-1';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=mnd-healing-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';

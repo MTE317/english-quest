@@ -30,7 +30,7 @@ import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpport
 import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=mnd-healing-1';
 import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growth.js?v=clear-skill-loadout-1';
 import { monsterUnlocks } from './monster-catalog.js?v=guild-points-1';
-import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness, knownMonsterWeaknesses } from './monster-knowledge.js?v=battle-weakness-preview-1';
+import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness, knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
   masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
   masterHealingBonus, masterStatusResist, masterStatusMultiplier, beginMasterAction, startMasterOpportunity, finishMasterOpportunity,
@@ -1393,7 +1393,7 @@ function attackTargets(b, kind, target) {
   return [alive.includes(target) ? target : alive[0]];
 }
 
-// 武器属性・属性付与・スキルによる置き換えを、実際の攻撃と弱点表示で揃える。
+// 武器属性・属性付与・スキルによる置き換えを、実際の攻撃と相性表示で揃える。
 function attackProfile(data, member, ally, enemy, skill, offhand = false, elementRate = id => elementMul(data, enemy, id)) {
   const weapon = offhand ? member.equip.offhand : member.equip.weapon;
   const wdef = weapon ? gearDef(data, weapon) : null;
@@ -1429,30 +1429,39 @@ function skillWithSelectedElement(skill, element) {
   return { ...skill, elements: [element], effect: { ...skill.effect, element, ...(state ? { st: state } : {}) } };
 }
 
-/** 行動・乱数・図鑑を変更せず、指定された敵の判明済みの弱点を確認する。 */
-export function skillWeaknessTargets(data, game, battle, actor, action, indices) {
-  if (!indices.length || (action?.type !== 'skill' && action?.type !== 'landing')) return new Set();
+/** 行動・乱数・図鑑を変更せず、指定された敵の判明済みの相性を確認する。 */
+export function skillAffinityTargets(data, game, battle, actor, action, indices) {
+  const affinities = new Map();
+  if (!indices.length || (action?.type !== 'skill' && action?.type !== 'landing')) return affinities;
   const member = game.party[actor];
   const ally = battle.allies[actor];
   let skill = action.type === 'landing' ? ally.landingReady?.skill
     : effectiveSkill(data, member, data.skills.get(action.skillId), { generation: battleCombatGeneration(data, battle) });
-  if (skill?.kind !== 'attack') return new Set();
+  if (skill?.kind !== 'attack') return affinities;
   const rules = skill.effect.rules;
-  // 独自の攻撃処理で属性を決める技能は、定義の属性だけで弱点を予告しない。
+  // 独自の攻撃処理で属性を決める技能は、定義の属性だけで相性を予告しない。
   if (rules?.nature || rules?.legendary || rules?.legendary_final || rules?.trio || rules?.civic || rules?.proxy_attack)
-    return new Set();
+    return affinities;
   const choices = rules?.choose_element ?? skill.effect.choose_element;
   if (choices?.includes(action.element) && !rules?.choose_mode) skill = skillWithSelectedElement(skill, action.element);
   if (rules?.gamble && !skill.effect.element) skill = skillWithSelectedElement(skill, 'pierce');
-  return new Set(indices.filter(index => {
+  for (const index of indices) {
     const enemy = battle.enemies[index];
-    if (!enemy || !enemyCanAct(enemy)) return false;
-    const weaknesses = knownMonsterWeaknesses(game, enemy);
-    if (!weaknesses.length) return false;
-    const knownRate = id => weaknesses.includes(id) ? elementMul(data, enemy, id) : 1;
+    if (!enemy || !enemyCanAct(enemy)) continue;
+    const known = knownMonsterAffinities(game, enemy);
+    if (!known.size) continue;
+    // 複合属性で未判明の属性が残るときは、その属性で耐性を回避できる可能性を残す。
+    const knownRate = id => known.has(id) ? elementMul(data, enemy, id) : 1;
     const { elements } = attackProfile(data, member, ally, enemy, skill, false, knownRate);
-    return elements.some(id => knownRate(id) > 1);
-  }));
+    const affinity = hitEffectiveness(attackElementMultiplier(elements, knownRate, skill));
+    if (affinity !== 'normal') affinities.set(index, affinity);
+  }
+  return affinities;
+}
+
+function attackElementMultiplier(elements, rate, skill) {
+  const multiplier = elements.length ? Math.max(...elements.map(rate)) : 1;
+  return skill?.effect.noresist && multiplier > 0 ? Math.max(1, multiplier) : multiplier;
 }
 
 /**
@@ -1555,10 +1564,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const defense = kind === 'phys' ? enemy.def * (1 - pierce) : enemy.res * (1-magicalPierce);
   const df = defense * statModifier(data, bval(enemy.buffs ?? {}, kind === 'phys' ? 'def' : 'res'),
     enemyStatDebuff(data, enemy, kind === 'phys' ? 'def' : 'res'), enemy.boss);
-  let em = els.length ? Math.max(...els.map((el) => elementMul(data, enemy, el))) : 1;
+  let em = attackElementMultiplier(els, el => elementMul(data, enemy, el), skill);
   if(directMagic(skill) && em>1 && els.some(el=>['wind','earth','water'].includes(el)))
     pm+=ruleNumber(data,m,'field_weak_magic');
-  if (skill?.effect.noresist && em > 0) em = Math.max(1, em);
   if (em > 1) em *= skill?.effect.wb ?? 1;
   if (em > 1 && mods.weak_all) em *= 1 + mods.weak_all;
   if (base === 'weapon' && em > 1) em *= traits.weak_damage_mul ?? 1;
