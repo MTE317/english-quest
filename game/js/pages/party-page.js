@@ -140,10 +140,11 @@ function showCreate() {
       el('p', { class: 'small muted' }, `仲間はジョブごとの武器・頭・体・腕の初期装備を身につけて出発します。技能は未修得です。各自のAP ${data.basicJobRules?.starting_ap ?? 30}で技能を覚え、支度金 ${data.balance.new_game?.gold ?? 0} G は道具や鍛冶などに使えます。`),
       roster, editor,
       el('button', { class: 'primary', onclick: () => {
-        if (session.hasSave && !confirm('いまのセーブを上書きして、はじめから始めます。よろしいですか？（学習記録は消えません）')) return;
+        if ((session.hasSave || session.loadStatus === 'broken') &&
+            !confirm('いまのセーブを上書きして、はじめから始めます。よろしいですか？（学習記録は消えません）')) return;
         const firstParty = !session.game?.party;
         const party = specs.map((m, i) => ({ ...m, name: m.name.trim() || `${i + 1}人目` }));
-        session.startNew(createNewGame(data, party));
+        if (!session.startNew(createNewGame(data, party))) return;
         if (firstParty) return window.location.replace('index.html');
         showParty();
       } }, `この${specs.length}人で冒険をはじめる`),

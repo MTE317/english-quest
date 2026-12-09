@@ -7,8 +7,8 @@ import { makeGear } from '../js/character.js';
 import { GameSession } from '../js/save.js';
 import { rankJobCandidates, rankJobOfferingQuote, unlockJob } from '../js/temple.js';
 import { enhance, enhanceQuote } from '../js/workshop.js';
-import { MemoryStorage } from './helpers.js';
-import { loadRaw } from '../verification/monster-materials-v2/supply.mjs';
+import { MemoryStorage, readJson } from './helpers.js';
+import { loadRaw, measureSupply } from '../verification/monster-materials-v2/supply.mjs';
 
 const data = buildGameData(loadRaw());
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
@@ -153,4 +153,26 @@ test('盾は節目でも基本素材が不要で、★1武器は同じ★の基�
   enhance(data, game, weapon, () => 0);
   assert.equal(weapon.enh, 5);
   assert.deepEqual(game.storage.materials, { slime_rare: 1 });
+});
+
+
+test('公開MAP1〜5の通常経路に、納品と★1〜7の武器強化に必要な基本素材がある', () => {
+  const current = buildGameData({ ...loadRaw(), materialCraftRecipes: readJson('material_craft_recipes_v2.json'),
+    recipeUnlocks: readJson('recipe_unlocks.json') });
+  const supply = measureSupply(current);
+  const bySeasonAndStar = new Set(supply.flatMap(row => Object.entries(row.supply)
+    .filter(([id, count]) => count > 0 && current.monsterMaterialDrops.materials.get(id)?.kind === 'common')
+    .map(([id]) => `${row.season}:${current.monsterMaterialDrops.materials.get(id).rank}`)));
+  const weaponStars = new Set([...current.recipeUnlocks.requirements.keys()]
+    .map(id => current.equipment.get(id)).filter(def => def.slot === 'weapon').map(def => def.star));
+  const game = createNewGame(current, defaultPartySpecs(current));
+  game.rank = 'B';
+  for (const job of rankJobCandidates(current, game)) {
+    const quote = rankJobOfferingQuote(current, game, job.id);
+    if (quote) weaponStars.add(quote.star);
+  }
+  assert.deepEqual([...weaponStars].sort((a,b) => a - b), [1, 2, 3, 4, 5, 6, 7]);
+  for (const season of current.seasons) for (const star of weaponStars) {
+    assert.ok(bySeasonAndStar.has(`${season.id}:${star}`), `賞金首を除く通常の遠征から ${season.id} に ★${star} の供給が必要`);
+  }
 });

@@ -208,6 +208,33 @@ test('壊れたセーブは別の場所に残し、broken として知らせる'
   assert.equal(mem.getItem(`${SAVE_KEY}.broken`), '{こわれている');
 });
 
+test('JSONとして有効でも町・遠征の外枠が不正なら、原本と控えを残し自動保存しない', () => {
+  for (const [game, run] of [[[], null], [true, null], [newGame(), 'bad'], [newGame(), []]]) {
+    const mem = new MemoryStorage();
+    const raw = JSON.stringify({ version: 4, game, run });
+    mem.setItem(SAVE_V4_KEY, raw);
+    const loaded = reopen(mem);
+    assert.equal(loaded.loadStatus, 'broken');
+    assert.equal(loaded.hasSave, false);
+    assert.equal(loaded.save(), false);
+    assert.equal(mem.getItem(SAVE_V4_KEY), raw);
+    assert.equal(mem.getItem(`${SAVE_V4_KEY}.broken`), raw);
+  }
+});
+
+test('v1・v2の外枠をv3として読み、読込時点では保存内容を書き換えない', () => {
+  for (const version of [1, 2]) {
+    const mem = new MemoryStorage();
+    const raw = JSON.stringify({ version, game: newGame(), run: null });
+    mem.setItem(SAVE_KEY, raw);
+    const loaded = reopen(mem);
+    assert.equal(loaded.loadStatus, 'ok');
+    assert.equal(loaded.state.version, 3);
+    assert.deepEqual(loaded.game, newGame());
+    assert.equal(mem.getItem(SAVE_KEY), raw);
+  }
+});
+
 test('新しい版のセーブは読めるが上書きしない', () => {
   const mem = new MemoryStorage();
   const raw = JSON.stringify({ version: SAVE_VERSION + 1, game: { x: 1 }, run: null });
