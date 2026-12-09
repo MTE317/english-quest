@@ -45,5 +45,21 @@ export function installWeaponCrafting(data, config) {
   for (const [id] of config.weapons) {
     if (!recipes.has(id)) throw Error('追加武器の製作レシピがありません：' + id);
   }
+  const healingStaffMnd = new Map();
+  for (const [star, values, ids] of config.healingStaffMnd ?? []) {
+    if (values.length !== 3 || !values.every((value, i) =>
+      Number.isSafeInteger(value) && value > (values[i - 1] ?? 0))) {
+      throw Error(`回復杖のMND設定が不正：★${star}`);
+    }
+    for (const id of ids) {
+      const def = data.individualEquipment.definitions.get(id);
+      if (def?.kind !== 'staff' || def.star !== star || healingStaffMnd.has(id)
+          || !(recipes.has(id) || data.map1Crafting.recipes.has(id))) {
+        throw Error(`回復杖のMND設定が不正：${id}`);
+      }
+      healingStaffMnd.set(id, values);
+    }
+  }
   data.weaponCrafting = recipes;
+  data.healingStaffMnd = healingStaffMnd;
 }

@@ -62,10 +62,10 @@ test('#405の全130本を工房Lv1の初期セーブで、指定の費用・素�
     const fixed = Object.entries(actual.intrinsicEffects).sort(([a], [b]) => a.localeCompare(b));
     const effects = [
       ...(actual.addedElement ? [data.elements.get(actual.addedElement).name + '属性追加'] : []),
-      ...fixed.map(([key, value]) => describeEffect(data, key, value)),
+      ...fixed.filter(([key]) => key !== 'MND').map(([key, value]) => describeEffect(data, key, value)),
     ].join('／');
     assert.equal(item.id, id);
-    // 履歴上の #405 の値を基準に、MND導入で変更した表示と固定効果だけを加える。
+    // #405の固定効果を検証する。強化で伸びる固定MNDは回復杖のテストで検証する。
     let expected = expectedEffects.replace('正解した回復魔法', '通常の単体・全体回復技能で正解時');
     if (id === 'cr3_staff') expected = '回復効果 +10%／' + expected;
     assert.equal(effects || 'プレーン（基礎倍率 ×1.21）', expected, id);

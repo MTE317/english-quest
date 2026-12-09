@@ -217,7 +217,17 @@ export function definitionForInstance(data, gear) {
     if (!named) throw Error(`参照できない防具世代です：${gear.id}`);
     return withCraftFixedEffects(named, gear.craftFixedEffects);
   }
-  const def = withCraftFixedEffects(individualDefinition(data, gear.id, gear.effectSchema === AFFIX_V2 ? AFFIX_V2 : 0), gear.craftFixedEffects);
+  const base = individualDefinition(data, gear.id, gear.effectSchema === AFFIX_V2 ? AFFIX_V2 : 0);
+  let effects = gear.craftFixedEffects;
+  const mnd = gear.crafted ? data.healingStaffMnd?.get(gear.id) : undefined;
+  if (mnd) {
+    // 旧製作品も保存済みの強化値から算出し、ほかの固定効果は個体の値を使う。
+    const level = Math.min(10, Math.max(0, gear.enh ?? 0));
+    const segment = level < 5 ? 0 : 1;
+    const value = mnd[segment] + (mnd[segment + 1] - mnd[segment]) * (level - segment * 5) / 5;
+    effects = { ...effects, MND: Math.round(value) };
+  }
+  const def = withCraftFixedEffects(base, effects);
   if (def?.slot === 'weapon' && Number.isFinite(gear.craftWeaponBase) && gear.craftWeaponBase > 0) {
     return { ...def, weaponBase: gear.craftWeaponBase };
   }

@@ -3,7 +3,7 @@ import { aptitudeGrade, canEquip, computeStats, equipFromStorage, equipmentAttac
 import { equippedShieldType } from './skill-equipment.js?v=shield-skills-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { effectiveSkill, skillWeaponBlock } from './growth.js?v=mnd-healing-1';
-import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=mnd-healing-1';
+import { activeHealingGeneration, DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=mnd-healing-1';
 import { equipmentEffectValue, gearRarity, gearRarityLabel } from './equipment-scaling.js?v=equipment-enhancement-1';
 import { effectDisplay, equipmentPercentDisplay } from './equipment-effects.js?v=mnd-healing-1';
 import { affixDisplayRating } from './affix-display-rating.js?v=workshop-base-stats-1';
@@ -88,7 +88,8 @@ export function equipmentProjection(data, member, slot, gear) {
     Object.assign(after,equipmentAttackPreview(data,afterMember,after));
   }
   const keys = [...(modern?attackRows:[['attack','攻撃力'],['offhandAttack','サブ攻撃力']]),
-    ...playerStatKeys(memberCombatGeneration(data,member)).map(key=>[key,key==='hp'?'最大HP':key==='mp'?'最大MP':STAT_LABEL[key]]),
+    ...playerStatKeys(memberCombatGeneration(data,member), Boolean(activeHealingGeneration(data)))
+      .map(key=>[key,key==='hp'?'最大HP':key==='mp'?'最大MP':STAT_LABEL[key]]),
     ['crit','会心率'],['evasion','回避率'],['statusResist','状態異常耐性']];
   const rows = keys.map(([id,label])=>{
     const percent = ['crit','evasion','statusResist'].includes(id);
