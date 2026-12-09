@@ -1,6 +1,6 @@
 // 動作確認用：ルーンストーンを選んで10問解く画面
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-1';
+import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler, STAGE_LABEL, dayToString } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, loadSettings, now, getDebugDayOffset, setDebugDayOffset } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';

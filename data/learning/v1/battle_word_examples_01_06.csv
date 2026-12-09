@@ -1,0 +1,801 @@
+word_id,example_en,example_ja
+EQ01-W0001,Let's go over today's **agenda** before we start.,始める前に、今日の議題を確認しましょう。
+EQ01-W0002,Can we **discuss** the delivery schedule after lunch?,昼食後に納品スケジュールについて話し合えますか？
+EQ01-W0003,We had a brief **discussion** about the hiring plan.,採用計画について短く議論しました。
+EQ01-W0004,Let's **focus** on reducing customer wait times today.,今日はお客様の待ち時間を減らすことに重点を置きましょう。
+EQ01-W0005,Could you **summarize** the main points for the team?,チーム向けに要点をまとめてもらえますか？
+EQ01-W0006,I **disagree** with the proposal to raise prices.,値上げの提案には賛成しません。
+EQ01-W0007,We'll send a **formal** invitation later this week.,今週中に正式な招待状をお送りします。
+EQ01-W0008,The report gives a **general** overview of customer feedback.,その報告書では、お客様からの意見を全般的にまとめています。
+EQ01-W0009,I'd like to hear your **thoughts** on the proposal.,その提案について、どうお考えか聞かせてください。
+EQ01-W0010,"Let's review the costs **first**, then discuss the schedule.",最初に費用を確認してから、日程について話し合いましょう。
+EQ01-W0011,Can we revisit this at our **next** meeting?,次の会議でこの件をもう一度取り上げませんか？
+EQ01-W0012,I'd like to **hear** your feedback on the demo.,デモについて感想を聞かせてください。
+EQ01-W0013,Let's take a **short** break before the next presentation.,次の発表の前に、短い休憩を取りましょう。
+EQ01-W0014,I'll send you the **latest** version of the contract.,契約書の最新版をお送りします。
+EQ01-W0015,Can you verify the sales **figures** for last month?,先月の売上高の数値を確認してもらえますか？
+EQ01-W0016,Who will make the **final** decision on the budget?,予算の最終決定は誰が下しますか？
+EQ01-W0017,We need to **complete** the safety checks before shipping.,出荷前に安全確認を完了する必要があります。
+EQ01-W0018,Is that a **condition** for renewing the contract?,それは契約を更新する条件ですか？
+EQ01-W0019,Online **sales** rose by ten percent last month.,先月のオンライン売上高は10パーセント増えました。
+EQ01-W0020,Who is **responsible** for approving customer refunds?,お客様への返金を承認する責任者は誰ですか？
+EQ01-W0021,Please attach the revised **version** of the proposal.,提案書の改訂版を添付してください。
+EQ01-W0022,We can **move forward** once the client approves.,お客様の承認が下りたら、先に進められます。
+EQ01-W0023,We're still waiting for a **response** from the supplier.,仕入れ先からの回答をまだ待っています。
+EQ01-W0024,The return policy is **unclear** about damaged items.,返品規定には、破損品の扱いがはっきり書かれていません。
+EQ01-W0025,Could you check whether I entered the amount **correctly**?,金額を正しく入力したか確認してもらえますか？
+EQ01-W0026,This **part** of the report needs more detail.,報告書のこの部分は、もっと詳しく書く必要があります。
+EQ01-W0027,Our **weekly** team meeting starts at ten every Monday.,毎週のチーム会議は月曜日の10時に始まります。
+EQ01-W0028,Could you review the first **draft** before noon?,正午までに最初の下書きに目を通してもらえますか？
+EQ01-W0029,Our **investigation** found an error in the billing system.,調査の結果、請求システムの不具合が見つかりました。
+EQ01-W0030,We're **halfway** through testing the new payment system.,新しい決済システムのテストは、半分まで進みました。
+EQ01-W0031,Our biggest **challenge** is meeting the tight deadline.,最大の課題は、厳しい納期に間に合わせることです。
+EQ01-W0032,A **lack** of staff delayed the morning shipments.,人手不足で午前の出荷が遅れました。
+EQ01-W0033,Will the price increase **affect** our existing customers?,値上げは既存のお客様にも影響しますか？
+EQ01-W0034,The **initial** estimate didn't include training costs.,当初の見積もりには研修費が含まれていませんでした。
+EQ01-W0035,Limited storage is a major **obstacle** to expanding production.,保管スペースが限られていることが、増産の大きな妨げです。
+EQ01-W0036,We've seen a clear **improvement** in response times.,応答時間がはっきりと改善しています。
+EQ01-W0037,Can we finish this without asking anyone to work **overtime**?,誰にも残業を頼まずに、これを終えられますか？
+EQ01-W0038,Did you see the **announcement** about the office move?,オフィス移転のお知らせは見ましたか？
+EQ01-W0039,We expect orders to **double** during the holiday season.,休暇シーズンには注文が2倍になると見込んでいます。
+EQ01-W0040,We're **on track** to finish testing by Friday.,予定どおり、金曜日までにテストを終えられそうです。
+EQ01-W0041,Please include your order number in the **subject line**.,メールの件名欄に注文番号を入れてください。
+EQ01-W0042,Is now a good time to **talk** about the invoice?,今、請求書についてお話ししてもよろしいですか？
+EQ01-W0043,Can we **hold** the order until the customer confirms?,お客様から確認が取れるまで、注文を保留にできますか？
+EQ01-W0044,Your **voice** keeps cutting out during this call.,通話中、そちらの声が何度も途切れます。
+EQ01-W0045,I'll send you the **link** to the meeting recording.,会議の録画へのリンクをお送りします。
+EQ01-W0046,Please post your questions in the meeting **chat**.,質問は会議のチャットに投稿してください。
+EQ01-W0047,Visitors must sign in at the **office** reception desk.,オフィスにお越しの方は、受付でお名前をご記入ください。
+EQ01-W0048,Did you get a booking **confirmation** by email?,予約の確認メールは届きましたか？
+EQ01-W0049,Let's save that **topic** for next week's meeting.,その話題は来週の会議で取り上げましょう。
+EQ01-W0050,Are you **free** for a quick call this afternoon?,今日の午後、少しお電話できる時間はありますか？
+EQ01-W0051,I'd like to **thank** everyone who helped with the launch.,立ち上げに協力してくれた皆さんにお礼を言いたいです。
+EQ01-W0052,This **chart** shows how sales changed over time.,このグラフは売上の推移を示しています。
+EQ01-W0053,We review our **monthly** expenses at the team meeting.,チーム会議で毎月の経費を確認します。
+EQ01-W0054,We measure customer **satisfaction** with a short survey.,短いアンケートでお客様の満足度を測っています。
+EQ01-W0055,The next **slide** shows our customer retention rate.,次のスライドは顧客維持率を示しています。
+EQ01-W0056,Where did this **number** come from in the report?,報告書のこの数値は、どこから取ったものですか？
+EQ01-W0057,The **instructions** say to attach a copy of the invoice.,指示には、請求書のコピーを添付するように書いてあります。
+EQ01-W0058,Our **analysis** showed where most customers stopped during checkout.,分析の結果、購入手続きのどの段階で離脱が最も多いか分かりました。
+EQ01-W0059,Our **previous** supplier couldn't deliver on short notice.,以前の仕入れ先は急な納品には対応できませんでした。
+EQ01-W0060,Let's review the **key** points from today's meeting.,今日の会議の重要なポイントを確認しましょう。
+EQ01-W0061,Our new booking **system** sends reminders to customers.,新しい予約システムは、お客様にリマインダーを送信します。
+EQ01-W0062,The **main** reason for the delay was a parts shortage.,遅れの主な原因は部品不足でした。
+EQ01-W0063,What does this **word** mean in the report?,報告書のこの単語は、どういう意味ですか？
+EQ01-W0064,Please review the payment **terms** before you sign.,署名する前に支払い条件をご確認ください。
+EQ01-W0065,Does the quoted **price** include installation and training?,見積もりの価格には設置と研修が含まれていますか？
+EQ01-W0066,We need to make a **decision** by Friday.,金曜日までに決定を下す必要があります。
+EQ01-W0067,Is there a **cheap** way to ship these samples?,このサンプルを安く送る方法はありますか？
+EQ01-W0068,Could we **extend** the deadline by two days?,締め切りを2日延ばせますか？
+EQ01-W0069,We're launching a **pilot program** at two stores.,2店舗で試験導入を始めます。
+EQ01-W0070,Our training **program** helps new hires handle customer calls.,研修プログラムでは、新人が電話でお客様対応を学べます。
+EQ01-W0071,The supplier agreed to renew our **contract** next year.,仕入れ先は来年の契約更新に同意しました。
+EQ01-W0072,Let's run a small **trial** before changing the process.,手順を変える前に、小規模な試行を行いましょう。
+EQ01-W0073,The new tool is **worth** testing with a small team.,その新しいツールは、少人数のチームで試す価値があります。
+EQ01-W0074,"Once we have approval, we can **proceed** with installation.",承認が下りたら、設置を進められます。
+EQ01-W0075,The new **model** uses less power than the old one.,新モデルは旧モデルより消費電力が少ないです。
+EQ01-W0076,"In my **view**, we should delay the product launch.",私の考えでは、製品の発売を延期すべきです。
+EQ01-W0077,Can we finish this project within the current **budget**?,今の予算内で、このプロジェクトを終えられますか？
+EQ01-W0078,Each **side** made one concession to reach an agreement.,合意に達するため、双方が一つずつ譲歩しました。
+EQ01-W0079,Could you give us a **demo** of the new software?,新しいソフトのデモを見せてもらえますか？
+EQ01-W0080,Is Friday a **realistic** deadline for the first draft?,初稿の締め切りを金曜日にするのは現実的ですか？
+EQ01-W0081,I have a scheduling **conflict** on Tuesday morning.,火曜日の午前は別の予定と重なっています。
+EQ01-W0082,Please **prioritize** cases that prevent customers from logging in.,お客様がログインできない案件を優先してください。
+EQ01-W0083,Could you send me a **list** of open issues?,未解決の問題の一覧を送ってもらえますか？
+EQ01-W0084,Let's review the items in **order** of importance.,重要な項目から順に確認しましょう。
+EQ01-W0085,We **expect** demand to rise after the product launch.,新製品の発売後に需要が増えると予想しています。
+EQ01-W0086,Could you **write** a short summary for the client?,お客様向けに短い要約を書いてもらえますか？
+EQ01-W0087,Don't **forget** to attach the invoice to your email.,メールに請求書を添付するのを忘れないでください。
+EQ01-W0088,Can we meet **online** instead of in person?,対面の代わりにオンラインで打ち合わせできますか？
+EQ01-W0089,Please submit your travel expenses by **Monday** morning.,月曜日の午前中までに出張経費を申請してください。
+EQ01-W0090,Are you available for a call on **Wednesday**?,水曜日にお電話できる時間はありますか？
+EQ01-W0091,We can deliver the replacement on **Thursday** afternoon.,交換品は木曜日の午後にお届けできます。
+EQ01-W0092,The supplier will send a quote by **Friday**.,仕入れ先は金曜日までに見積もりを送ってくれます。
+EQ01-W0093,We received your **payment** for the latest invoice.,最新の請求書分のお支払いを確認しました。
+EQ01-W0094,The error **log** shows three failed login attempts.,エラーログにはログインが3回失敗した記録があります。
+EQ01-W0095,We fixed the bug before the software **release**.,ソフトウェアのリリース前に不具合を修正しました。
+EQ01-W0096,We apologize for the **inconvenience** caused by the outage.,サービス停止でご不便をおかけし、申し訳ございません。
+EQ01-W0097,Could you explain the **situation** to our support team?,サポートチームに状況を説明していただけますか？
+EQ01-W0098,I'll check the network **connection** before restarting the device.,端末を再起動する前に、ネットワーク接続を確認します。
+EQ01-W0099,Does this issue also occur on another **device**?,この問題は別の端末でも発生しますか？
+EQ01-W0100,Our support dashboard shows the issue as **resolved**.,サポートの管理画面では、その問題は解決済みと表示されています。
+EQ01-W0101,You can request a **refund** within thirty days.,30日以内であれば、返金を申請できます。
+EQ01-W0102,Please make a **backup** before installing the software update.,ソフトウェアを更新する前にバックアップを取ってください。
+EQ01-W0103,Could you put me through to the **person in charge**?,ご担当の方につないでいただけますか？
+EQ01-W0104,Our **technical** team is investigating the network issue.,技術チームがネットワークの問題を調査中です。
+EQ01-W0105,I'll call you **once** the payment goes through.,入金が確認できたら電話します。
+EQ01-W0106,Does the same problem **happen** when you restart?,再起動しても同じ問題が起こりますか？
+EQ01-W0107,A new team **member** will handle your account.,チームの新しいメンバーがお客様を担当します。
+EQ01-W0108,My **manager** approved my request to work from home.,上司が在宅勤務の申請を承認してくれました。
+EQ01-W0109,We can restart the device **remotely** if needed.,必要であれば、端末を遠隔で再起動できます。
+EQ01-W0110,We schedule **regular** check-ins with our new clients.,新規のお客様とは定期的に状況確認の場を設けています。
+EQ01-W0111,Let's **recognize** the team's hard work during the launch.,立ち上げでのチームの頑張りをたたえましょう。
+EQ01-W0112,Thank you for the **effort** you put into this project.,このプロジェクトに力を尽くしてくれて、ありがとうございます。
+EQ01-W0113,Please share the updated schedule with the **whole** team.,更新した日程をチーム全体で共有してください。
+EQ01-W0114,You don't have to solve this issue **alone**.,その問題を一人で解決する必要はありません。
+EQ01-W0115,I'm too **tired** to review the contract tonight.,今夜は疲れすぎて契約書を確認できません。
+EQ01-W0116,Customer feedback is a **valuable** source of ideas.,お客様からの意見は、アイデアを得るうえで貴重です。
+EQ01-W0117,New hires often **struggle** with the billing software.,新人は請求ソフトの操作に苦労することが多いです。
+EQ01-W0118,Let's work **together** to find a better solution.,もっと良い解決策を一緒に探しましょう。
+EQ01-W0119,My greatest **strength** is explaining technical issues clearly.,私の一番の強みは、技術的な問題を分かりやすく説明できることです。
+EQ01-W0120,Clear communication is **essential** when working across time zones.,時差のある相手と働くには、明確なやりとりが欠かせません。
+EQ01-W0121,Could you **briefly** explain why you chose that approach?,その方法を選んだ理由を簡潔に説明してもらえますか？
+EQ01-W0122,I worked in **quality assurance** for three years.,品質保証の仕事を3年間していました。
+EQ01-W0123,We turned a **complex** process into three simple steps.,複雑だった手順を、分かりやすい3ステップにまとめました。
+EQ01-W0124,I'd like to **gain** experience in customer support.,カスタマーサポートの経験を積みたいです。
+EQ01-W0125,How did you get started in this **field**?,この分野に入ったきっかけは何ですか？
+EQ01-W0126,We built a strong **relationship** with our local supplier.,地元の仕入れ先と強い信頼関係を築きました。
+EQ01-W0127,What's your biggest **achievement** in your current role?,現在の仕事で最も大きな成果は何ですか？
+EQ01-W0128,I want to **deepen** my understanding of our data platform.,自社のデータ基盤について理解を深めたいです。
+EQ01-W0129,We need someone with **expertise** in process improvement.,業務改善の専門知識を持つ人が必要です。
+EQ01-W0130,I oversee daily **operations** at our distribution center.,物流センターの日々の運用業務を統括しています。
+EQ01-W0131,What is the most important **skill** for this role?,この職種で最も重要なスキルは何ですか？
+EQ01-W0132,Are you hiring for any **remote** positions right now?,現在、リモート勤務の職種を募集していますか？
+EQ01-W0133,What is the **salary** range for this position?,この職種の給与の範囲を教えていただけますか？
+EQ01-W0134,I've worked in the software **industry** for five years.,ソフトウェア業界で5年間働いています。
+EQ01-W0135,We tested the **product** with a small group of customers.,少人数のお客様にその製品を試していただきました。
+EQ01-W0136,Could you **describe** your responsibilities in your previous role?,前職での担当業務を説明していただけますか？
+EQ01-W0137,I'm **interested** in this role because I enjoy helping customers.,お客様の役に立つ仕事が好きなので、この職種に興味があります。
+EQ01-W0138,I **practice** giving presentations in English with my colleague.,同僚と英語でプレゼンをする練習をしています。
+EQ02-W0001,Let me **introduce** you to my friend Maya.,友達のマヤを紹介させてください。
+EQ02-W0002,I just moved to this **city** last month.,先月この街に引っ越してきたばかりです。
+EQ02-W0003,How was your **trip** to the coast?,海辺への旅行はどうだった？
+EQ02-W0004,Do you **live** near the train station?,駅の近くに住んでいるんですか？
+EQ02-W0005,I'm here on **vacation** for a week.,休暇で1週間ここに来ています。
+EQ02-W0006,We met through a mutual **friend** last summer.,去年の夏、共通の友人を通じて知り合いました。
+EQ02-W0007,I'd like to introduce **myself** to everyone.,皆さんに自己紹介させてください。
+EQ02-W0008,Could you tell me your **name** again?,もう一度お名前を教えていただけますか？
+EQ02-W0009,I **hope** to see you again soon.,また近いうちにお会いできるといいですね。
+EQ02-W0010,You have a really **nice** place here.,ここ、本当にすてきなお住まいですね。
+EQ02-W0011,I've been to this café a **few** times.,このカフェには何度か来たことがあります。
+EQ02-W0012,How long are you planning to **stay** here?,こちらにはどのくらい滞在する予定ですか？
+EQ02-W0013,I usually go **camping** with friends in summer.,夏はたいてい友達とキャンプに行きます。
+EQ02-W0014,I spent the whole weekend at **home**.,週末はずっと家で過ごしました。
+EQ02-W0015,Have you read any good books **lately**?,最近、何かおもしろい本を読んだ？
+EQ02-W0016,I like to **relax** with music after work.,仕事の後は音楽を聴いてくつろぐのが好きです。
+EQ02-W0017,It's surprisingly **warm** for this time of year.,この時期にしては驚くほど暖かいですね。
+EQ02-W0018,Taking photos is my favorite **hobby** these days.,最近は、写真を撮るのが一番好きな趣味です。
+EQ02-W0019,Do you **watch** any cooking shows online?,ネットで料理番組を見たりしますか？
+EQ02-W0020,Are you doing anything fun **tonight**?,今夜は何か楽しい予定がある？
+EQ02-W0021,We laughed **a lot** at dinner last night.,昨夜は夕食のときにたくさん笑いました。
+EQ02-W0022,The new café was **pretty** crowded this morning.,今朝、新しいカフェはかなり混んでいました。
+EQ02-W0023,What did you do **last** weekend?,この前の週末は何をしていたの？
+EQ02-W0024,I haven't seen her **since** the reunion.,同窓会以来、彼女には会っていません。
+EQ02-W0025,This week went by so **fast**.,今週はあっという間に過ぎたね。
+EQ02-W0026,We talked about work and other **stuff**.,仕事のことや、ほかにもいろいろ話しました。
+EQ02-W0027,What **kind** of music do you like?,どんな種類の音楽が好きですか？
+EQ02-W0028,What did you think of that new **restaurant**?,あの新しいレストラン、どうだった？
+EQ02-W0029,Do you know any good **local** bakeries?,この辺りでおいしいパン屋さんを知っていますか？
+EQ02-W0030,Do you mean the **store** next to the bank?,銀行の隣にあるお店のことですか？
+EQ02-W0031,Could you repeat the **address** a little more slowly?,住所をもう少しゆっくり言っていただけますか？
+EQ02-W0032,What do you mean by that **expression**?,その表現はどういう意味ですか？
+EQ02-W0033,Which **book** were you telling me about yesterday?,昨日、どの本の話をしていたんだっけ？
+EQ02-W0034,Can you help me solve this **puzzle**?,このパズルを解くのを手伝ってくれる？
+EQ02-W0035,How many players do we need for this **game**?,このゲームは何人いれば遊べるの？
+EQ02-W0036,Could you **teach** me how to play chess?,チェスのやり方を教えてもらえますか？
+EQ02-W0037,Did you live here as a **child**?,子どものころはここに住んでいたんですか？
+EQ02-W0038,Do you mean the **bottle** with the blue lid?,青いふたのボトルのことですか？
+EQ02-W0039,What's the **opposite** of full in this sentence?,この文では「満杯」の反対は何ですか？
+EQ02-W0040,"Just out of **curiosity**, how did you two meet?",ちょっと気になったんだけど、二人はどうやって知り合ったの？
+EQ02-W0041,Does that **sound** strange to you too?,あなたにも変に聞こえる？
+EQ02-W0042,I **feel** much better after talking to you.,話を聞いてもらって、ずいぶん気が楽になりました。
+EQ02-W0043,I always get **nervous** before a job interview.,面接の前はいつも緊張します。
+EQ02-W0044,I'm so sorry to hear about your **loss**.,このたびは心からお悔やみ申し上げます。
+EQ02-W0045,Heavy **traffic** made me late for our lunch date.,道が混んでいて、ランチの待ち合わせに遅れました。
+EQ02-W0046,I miss the little cafés in my **hometown**.,故郷にある小さなカフェが懐かしいです。
+EQ02-W0047,It sounds like you had a **tough** week.,今週は大変だったみたいだね。
+EQ02-W0048,We had a lot of **fun** at your party.,あなたのパーティーはとても楽しかったです。
+EQ02-W0049,I'll **root for** you at the race tomorrow.,明日のレースで応援するね。
+EQ02-W0050,It was **surprising** to see you there.,そこであなたに会うとは、びっくりしました。
+EQ02-W0051,Did you do anything special for your **birthday**?,誕生日は何か特別なことをした？
+EQ02-W0052,Are you still **angry** about what happened yesterday?,昨日のことでまだ怒ってる？
+EQ02-W0053,I always **worry** when you walk home alone.,一人で歩いて帰るときはいつも心配になるよ。
+EQ02-W0054,What did you think of the **movie**?,あの映画、どう思った？
+EQ02-W0055,I usually drink green **tea** after dinner.,夕食後はたいてい緑茶を飲みます。
+EQ02-W0056,Let's go hiking if the **weather** is good.,天気がよければハイキングに行こう。
+EQ02-W0057,I know a **quiet** café near the library.,図書館の近くに静かでいいカフェがありますよ。
+EQ02-W0058,Would you like a cup of **coffee**?,コーヒーを一杯いかがですか？
+EQ02-W0059,My sister is a big **fan** of jazz.,姉はジャズの大ファンです。
+EQ02-W0060,Do you like **spicy** curry as much as I do?,私と同じくらい辛いカレーが好き？
+EQ02-W0061,What's your favorite **food** to cook at home?,家で作る料理では何が一番好きですか？
+EQ02-W0062,What was your **favorite** book as a child?,子どもの頃、一番お気に入りの本は何でしたか？
+EQ02-W0063,What's the best **season** to visit your hometown?,あなたの故郷を訪れるなら、どの季節が一番いいですか？
+EQ02-W0064,I love the colors of the trees in **autumn**.,秋の木々の色合いが大好きです。
+EQ02-W0065,I'm in the **mood** for something sweet today.,今日は何か甘いものが食べたい気分です。
+EQ02-W0066,I think these round glasses **suit** you better.,この丸いメガネのほうが似合うと思うよ。
+EQ02-W0067,This bakery is really **popular** with local families.,このパン屋さんは地元の家族連れにとても人気があります。
+EQ02-W0068,I **love** taking long walks by the river.,川沿いをのんびり散歩するのが大好きです。
+EQ02-W0069,My dad taught me to play **chess**.,父がチェスのやり方を教えてくれました。
+EQ02-W0070,"To be **honest**, I liked the first movie better.",正直に言うと、私は1作目の映画のほうが好きでした。
+EQ02-W0071,That's a **fair** point about the ticket price.,チケット代については、もっともな意見ですね。
+EQ02-W0072,I can **relate** to how you feel.,あなたの気持ち、よくわかるよ。
+EQ02-W0073,Can we meet at **noon** for lunch?,正午に待ち合わせて、お昼を食べない？
+EQ02-W0074,Are you free to meet on **Saturday** afternoon?,土曜日の午後は会えそう？
+EQ02-W0075,Could we move the picnic to **Sunday**?,ピクニックを日曜日に変更できないかな？
+EQ02-W0076,How about a walk in the **park**?,公園を散歩しない？
+EQ02-W0077,Let's meet at the main **entrance** at six.,6時に正面入口で待ち合わせましょう。
+EQ02-W0078,Would you like to join us for **dinner**?,一緒に夕食を食べませんか？
+EQ02-W0079,Do you want to grab **lunch** together tomorrow?,明日、一緒にお昼でも食べない？
+EQ02-W0080,Shall we meet outside the **station** at two?,2時に駅の外で待ち合わせない？
+EQ02-W0081,I'll let you know when I **arrive**.,到着したら連絡するね。
+EQ02-W0082,Shall we **head** to the café after this?,この後、カフェに向かおうか？
+EQ02-W0083,Can you **text** me when you get here?,着いたらメッセージを送ってくれる？
+EQ02-W0084,I don't **mind** waiting a few more minutes.,あと数分待っても気にならないよ。
+EQ02-W0085,Could I borrow your **umbrella** for a moment?,ちょっと傘をお借りしてもいいですか？
+EQ02-W0086,Could I borrow your phone **charger** during lunch?,お昼の間、スマホの充電器を借りてもいい？
+EQ02-W0087,"Could you take a **picture** of us, please?",私たちの写真を撮っていただけますか？
+EQ02-W0088,**I'm afraid** I can't make it on Friday.,申し訳ありませんが、金曜日は行けそうにありません。
+EQ02-W0089,Your tips were really **helpful** on my trip.,教えてくれたことが旅行ですごく役に立ったよ。
+EQ02-W0090,Could you **give me a hand** with these boxes?,この箱を運ぶのを手伝ってくれる？
+EQ02-W0091,Could you open the **window** a little?,窓を少し開けてもらえますか？
+EQ02-W0092,Could you watch my **bag** for a minute?,ちょっと私のかばんを見ていてくれる？
+EQ02-W0093,Thanks for explaining the rules so **clearly**.,ルールをはっきりわかりやすく説明してくれてありがとう。
+EQ02-W0094,I'm not **confident** about speaking in front of everyone yet.,まだ皆の前で話す自信がありません。
+EQ02-W0095,Can you help me practice for my **presentation**?,プレゼンの練習に付き合ってもらえますか？
+EQ02-W0096,Our neighbor was **kind** enough to drive us home.,親切な近所の人が車で家まで送ってくれました。
+EQ02-W0097,We used to play **soccer** after school.,昔は放課後によくサッカーをしていました。
+EQ02-W0098,I walked to **school** with my sister every morning.,毎朝、姉と歩いて学校に通っていました。
+EQ02-W0099,We went camping in **winter** for the first time.,初めて冬にキャンプへ行きました。
+EQ02-W0100,My last surviving **grandparent** turns ninety this year.,私の祖父母のうち、今も健在なのは今年90歳になる一人だけです。
+EQ02-W0101,I finally learned how to make fresh **pasta**.,ようやく生パスタを作れるようになりました。
+EQ02-W0102,We went **hiking** in the mountains last Saturday.,先週の土曜日に山へハイキングに行きました。
+EQ02-W0103,I used to skip stones across that **river**.,昔はあの川でよく水切りをしました。
+EQ02-W0104,The campfire made our last night especially **memorable**.,たき火のおかげで、最後の夜は特に思い出深いものになりました。
+EQ02-W0105,The café was too **noisy** for a conversation.,カフェはうるさくて、話ができませんでした。
+EQ02-W0106,We waited **outside** until the rain stopped.,雨がやむまで外で待っていました。
+EQ02-W0107,I didn't get to say **goodbye** before she left.,彼女が帰る前にさよならを言えませんでした。
+EQ02-W0108,Did you **lose** your keys at the park?,公園で鍵をなくしたの？
+EQ02-W0109,We used to **play** in that park after school.,昔は放課後にあの公園でよく遊んでいました。
+EQ02-W0110,I learned a lot from that **experience**.,その経験から多くのことを学びました。
+EQ03-W0001,You can bring your **spouse** to the party.,パーティーには配偶者の方もお連れいただけます。
+EQ03-W0002,My **husband** picks up the kids on Fridays.,金曜日は夫が子どもたちを迎えに行きます。
+EQ03-W0003,My **wife** usually makes breakfast on Sundays.,日曜日はたいてい妻が朝食を作ります。
+EQ03-W0004,Our first **grandchild** was born last week.,先週、初めての孫が生まれました。
+EQ03-W0005,My sister is **engaged** to her college sweetheart.,姉は大学時代から付き合っている相手と婚約しています。
+EQ03-W0006,They've been **married** for over ten years.,二人は結婚して10年以上になります。
+EQ03-W0007,"During her **pregnancy**, she took the bus to work.",妊娠中、彼女はバスで通勤していました。
+EQ03-W0008,My sister is six months **pregnant** now.,姉は今、妊娠6か月です。
+EQ03-W0009,She took three months off after **childbirth**.,彼女は出産後、3か月仕事を休みました。
+EQ03-W0010,Their **newborn** sleeps in a crib beside their bed.,生まれたばかりの赤ちゃんは、両親のベッドの横のベビーベッドで寝ています。
+EQ03-W0011,Our **toddler** takes a nap after lunch.,うちの幼い子は昼食のあとにお昼寝します。
+EQ03-W0012,Can you grab a clean **diaper** for me?,きれいなおむつを一枚取ってくれる？
+EQ03-W0013,This **stroller** folds with just one hand.,このベビーカーは片手で折りたためます。
+EQ03-W0014,We drop the kids off at **daycare** before work.,仕事の前に子どもたちを保育施設に預けます。
+EQ03-W0015,We rent an **apartment** near the station.,駅の近くにアパートを借りています。
+EQ03-W0016,Our **lease** expires at the end of June.,うちの賃貸契約は6月末に切れます。
+EQ03-W0017,The new **tenant** moves in this weekend.,新しい入居者が今週末に引っ越してきます。
+EQ03-W0018,Please ask the **landlord** to fix the heater.,暖房を直してもらえるよう、大家さんに頼んでください。
+EQ03-W0019,They paid off their **mortgage** last year.,二人は昨年、住宅ローンを完済しました。
+EQ03-W0020,We bought used **furniture** for our new place.,新居用に中古の家具を買いました。
+EQ03-W0021,The mugs are in the **cabinet** above the sink.,マグカップは流し台の上の収納棚にあります。
+EQ03-W0022,You can hang your coat in the **closet**.,コートはクローゼットに掛けていいですよ。
+EQ03-W0023,Could you close the **curtain** before changing clothes?,着替える前にカーテンを閉めてくれる？
+EQ03-W0024,There's a water stain on the kitchen **ceiling**.,台所の天井に水がしみた跡があります。
+EQ03-W0025,The shower **drain** is clogged with hair.,シャワーの排水口に髪の毛が詰まっています。
+EQ03-W0026,The kitchen **faucet** has been dripping all day.,台所の蛇口から一日中水がぽたぽた落ちています。
+EQ03-W0027,I'll **hang** the towels **up** outside after lunch.,昼食のあとでタオルを外に干します。
+EQ03-W0028,Could you **take out the trash** before dinner?,夕食の前にごみを出してくれる？
+EQ03-W0029,Which **vegetable** goes well with grilled chicken?,焼いた鶏肉にはどの野菜が合いますか？
+EQ03-W0030,We buy fresh **fruit** at the market every Saturday.,毎週土曜日に市場で新鮮な果物を買います。
+EQ03-W0031,I'm using ground **beef** to make burgers tonight.,今夜は牛ひき肉でハンバーガーを作ります。
+EQ03-W0032,I bought some ground **pork** to make dumplings.,餃子を作るために豚ひき肉を買いました。
+EQ03-W0033,Grill the **chicken** and serve it with rice.,鶏肉を焼いて、ご飯を添えて出してください。
+EQ03-W0034,The market sells fresh **seafood** every morning.,その市場では毎朝、新鮮な魚介類を売っています。
+EQ03-W0035,The **mushroom** soup needs a little more salt.,きのこのスープにもう少し塩が必要です。
+EQ03-W0036,Could you slice the **onion** for the salad?,サラダ用に玉ねぎを薄く切ってくれる？
+EQ03-W0037,Add two cloves of **garlic** to the sauce.,ソースににんにくを2かけ加えてください。
+EQ03-W0038,Mix the **flour** with a little cold water.,小麦粉を少量の冷たい水と混ぜてください。
+EQ03-W0039,Add a splash of **vinegar** to the dressing.,ドレッシングに酢を少し加えてください。
+EQ03-W0040,I dip my dumplings in **soy sauce**.,餃子にはしょうゆをつけて食べます。
+EQ03-W0041,Season the soup with salt and **pepper**.,スープの味を塩とこしょうで調えてください。
+EQ03-W0042,Please **chop** the onions while I heat the pan.,フライパンを温めておくので、玉ねぎを刻んでください。
+EQ03-W0043,We need to pick up some **groceries** after work.,仕事のあとに食料品を買って帰らないと。
+EQ03-W0044,You can use this coupon at the **checkout**.,このクーポンはレジで使えます。
+EQ03-W0045,The **cashier** asked if I wanted a bag.,レジ係の人に袋が必要か聞かれました。
+EQ03-W0046,This **coupon** gives you ten percent off your order.,この割引券で注文代金が10％引きになります。
+EQ03-W0047,I forgot to scan my **loyalty card** at checkout.,会計のときにポイントカードを読み取らせるのを忘れました。
+EQ03-W0048,You can redeem your **loyalty points** for a discount.,会員ポイントを使うと割引を受けられます。
+EQ03-W0049,I opened a **bank account** to save for college.,大学の費用を貯めるために銀行口座を開きました。
+EQ03-W0050,Let me check my account **balance** before we shop.,買い物の前に口座の残高を確認させて。
+EQ03-W0051,I need to **withdraw** some cash from the ATM.,ATMで現金を少し引き出さないといけません。
+EQ03-W0052,I'll **deposit** the cash into my savings account.,現金は貯蓄用の口座に預けておきます。
+EQ03-W0053,This savings account pays **interest** every month.,この預金口座には毎月利息がつきます。
+EQ03-W0054,There's a **fee** for using this ATM.,このATMを使うと手数料がかかります。
+EQ03-W0055,Does the price include sales **tax** already?,この値段にはすでに消費税が含まれていますか？
+EQ03-W0056,Keep the **receipt** in case you need a refund.,返金してもらうときに備えて、レシートは取っておいてください。
+EQ03-W0057,I've had a **headache** since yesterday morning.,昨日の朝から頭が痛いです。
+EQ03-W0058,I got a **stomachache** after eating too quickly.,急いで食べすぎて、おなかが痛くなりました。
+EQ03-W0059,My **sore throat** makes it hard to swallow.,喉が痛くて飲み込みづらいです。
+EQ03-W0060,I've had a **runny nose** all morning.,朝からずっと鼻水が出ています。
+EQ03-W0061,I felt some **nausea** on the winding bus ride.,バスで曲がりくねった道を走っていたら、少し吐き気がしました。
+EQ03-W0062,I felt a bit of **dizziness** when I stood up.,立ち上がったときに少しめまいがしました。
+EQ03-W0063,The doctor asked when the **fatigue** started.,医師に、いつから疲れを感じるようになったか聞かれました。
+EQ03-W0064,My son developed a **fever** during the night.,息子が夜中に熱を出しました。
+EQ03-W0065,This dry **cough** keeps me awake at night.,乾いたせきが出て、夜も眠れません。
+EQ03-W0066,He missed soccer practice because of a knee **injury**.,膝をけがしたので、彼はサッカーの練習を休みました。
+EQ03-W0067,I got a **bruise** from bumping into the table.,テーブルにぶつけて、あざができました。
+EQ03-W0068,The **swelling** around my ankle went down overnight.,足首の腫れは一晩で引きました。
+EQ03-W0069,I took a **painkiller** for my toothache.,歯が痛かったので鎮痛剤を飲みました。
+EQ03-W0070,I need to **rest** for a few minutes.,少し休む必要があります。
+EQ03-W0071,We played a **board game** after dinner.,夕食のあと、ボードゲームで遊びました。
+EQ03-W0072,We borrowed some **camping gear** for the weekend.,週末に使うキャンプ用品を借りました。
+EQ03-W0073,We pitched our **tent** before it got dark.,暗くなる前にテントを張りました。
+EQ03-W0074,Bring a warm **sleeping bag** for the trip.,旅行には暖かい寝袋を持ってきてください。
+EQ03-W0075,We roasted marshmallows over the **campfire** last night.,昨夜はたき火でマシュマロを焼きました。
+EQ03-W0076,Follow this **trail** to the top of the hill.,この山道をたどると丘の頂上に着きます。
+EQ03-W0077,We went **fishing** by the lake on Sunday.,日曜日に湖に釣りに行きました。
+EQ03-W0078,I've been practicing the **guitar** after dinner lately.,最近は夕食のあとにギターを練習しています。
+EQ03-W0079,Did you play an **instrument** in school?,学校で何か楽器を演奏していましたか？
+EQ03-W0080,She made a **playlist** for our road trip.,彼女はドライブ旅行用の再生リストを作ってくれました。
+EQ03-W0081,I listen to a **podcast** on my morning commute.,朝の通勤中にポッドキャストを聴いています。
+EQ03-W0082,Which **streaming service** has the new season?,新シーズンはどの動画配信サービスで見られますか？
+EQ03-W0083,I'm canceling my monthly **subscription** to that music app.,その音楽アプリの月額契約を解約します。
+EQ03-W0084,We watched the first **episode** together last night.,昨夜は一緒に第1話を見ました。
+EQ03-W0085,I left my **smartphone** on the kitchen table.,スマートフォンを台所のテーブルに置いてきました。
+EQ03-W0086,This phone has better **battery life** than my old one.,このスマホは前のものよりバッテリーが長持ちします。
+EQ03-W0087,Can I borrow your **charging cable** for a minute?,充電ケーブルをちょっと借りてもいい？
+EQ03-W0088,I got a **notification** when the package arrived.,荷物が届いたときに通知が来ました。
+EQ03-W0089,You can change your password in **account settings**.,パスワードはアカウント設定で変更できます。
+EQ03-W0090,I forgot my **username** for the library website.,図書館のサイトのユーザー名を忘れました。
+EQ03-W0091,The app now requires a **login** to view messages.,今はこのアプリでメッセージを見るにはログインが必要です。
+EQ03-W0092,Remember to **log out** on a shared computer.,共用パソコンでは忘れずにログアウトしてください。
+EQ03-W0093,**Scroll** down to see the rest of the photos.,画面を下にスクロールすると、残りの写真も見られます。
+EQ03-W0094,**Swipe** left to see the next photo.,左にスワイプすると次の写真が見られます。
+EQ03-W0095,**Tap** the bell icon to turn off notifications.,ベルのアイコンをタップして通知をオフにしてください。
+EQ03-W0096,I took a **screenshot** of the reservation details.,予約内容のスクリーンショットを撮りました。
+EQ03-W0097,The email **attachment** won't open on my phone.,スマホだとメールの添付ファイルが開きません。
+EQ03-W0098,Let's have a **video call** this weekend.,今週末、ビデオ通話しよう。
+EQ03-W0099,It'll be **sunny** enough for a picnic tomorrow.,明日は晴れて、ピクニックに行けそうです。
+EQ03-W0100,It stayed **cloudy** for most of the afternoon.,午後はほとんどずっと曇っていました。
+EQ03-W0101,It's too **windy** to eat outside today.,今日は風が強すぎて外で食べられません。
+EQ03-W0102,It gets very **humid** here in summer.,ここは夏になると湿度がとても高くなります。
+EQ03-W0103,The air gets very **dry** here in winter.,ここは冬になると空気がとても乾燥します。
+EQ03-W0104,Winters are usually **mild** near the coast.,海岸近くでは冬もたいてい寒さが厳しくありません。
+EQ03-W0105,It gets **chilly** here after the sun sets.,ここは日が沈むと肌寒くなります。
+EQ03-W0106,It was **freezing** at the bus stop this morning.,今朝はバス停で凍えそうなほど寒かったです。
+EQ03-W0107,The **heatwave** is expected to last all week.,熱波は今週いっぱい続く見込みです。
+EQ03-W0108,A **thunderstorm** knocked out our power last night.,昨夜、雷雨でうちが停電しました。
+EQ03-W0109,We saw **lightning** flash over the hills.,丘の向こうで稲妻が光るのが見えました。
+EQ03-W0110,We heard **thunder** just before it started raining.,雨が降り始める直前に雷の音が聞こえました。
+EQ03-W0111,Thick **fog** made it hard to see the road.,濃い霧で道路がよく見えませんでした。
+EQ03-W0112,What's the **chance of rain** this afternoon?,今日の午後の降水確率はどのくらいですか？
+EQ04-W0001,The train leaves from **platform** six at noon.,列車は正午に6番ホームから出発します。
+EQ04-W0002,Check the **timetable** for the last train home.,帰りの終電の時刻を時刻表で確認してください。
+EQ04-W0003,The flight's **departure** was delayed by heavy snow.,大雪で飛行機の出発が遅れました。
+EQ04-W0004,What's the estimated **arrival** time in Boston?,ボストンへの到着予定時刻は何時ですか？
+EQ04-W0005,I'd like a **one-way ticket** to Brighton.,ブライトンまでの片道切符を1枚お願いします。
+EQ04-W0006,Can I buy a **round-trip ticket** to Kyoto?,京都までの往復切符を買えますか？
+EQ04-W0007,Does the bus **fare** include a transfer?,バスの運賃には乗り継ぎ料金も含まれますか？
+EQ04-W0008,Which **route** should we take to avoid traffic?,渋滞を避けるにはどの経路で行けばいいですか？
+EQ04-W0009,The **express train** stops only at major stations.,急行列車は主要な駅にしか止まりません。
+EQ04-W0010,Take the **local train** to the next station.,各駅停車に乗って次の駅まで行ってください。
+EQ04-W0011,A free **shuttle bus** runs between the terminals.,ターミナル間を無料の送迎バスが走っています。
+EQ04-W0012,We took the **subway** to avoid rush-hour traffic.,通勤時間帯の渋滞を避けるため地下鉄に乗りました。
+EQ04-W0013,Which **airport terminal** does our flight leave from?,私たちの便はどの空港ターミナルから出発しますか？
+EQ04-W0014,Please show your **boarding pass** at the gate.,搭乗口で搭乗券をお見せください。
+EQ04-W0015,Has the **gate** for our flight changed?,私たちの便の搭乗口は変わりましたか？
+EQ04-W0016,The **boarding time** is printed on your pass.,搭乗開始時刻は搭乗券に記載されています。
+EQ04-W0017,How much **carry-on baggage** can I bring?,機内持ち込み手荷物はどれだけ持ち込めますか？
+EQ04-W0018,Is **checked baggage** included in the ticket price?,預け入れ手荷物の料金は航空券代に含まれていますか？
+EQ04-W0019,Follow the signs to **baggage claim** after landing.,着陸後は案内表示に沿って手荷物受取所へお進みください。
+EQ04-W0020,We got stuck in a **traffic jam** downtown.,中心街で渋滞に巻き込まれました。
+EQ04-W0021,Let's take the train before **rush hour** starts.,通勤ラッシュが始まる前に電車に乗りましょう。
+EQ04-W0022,We followed the **detour** around the closed bridge.,通行止めの橋を避ける迂回路を通りました。
+EQ04-W0023,Turn left at the next **intersection** after the bridge.,橋を渡った先の最初の交差点を左に曲がってください。
+EQ04-W0024,Use the **crosswalk** in front of the hotel.,ホテルの前にある横断歩道を使ってください。
+EQ04-W0025,Wait at the **traffic light** until it turns green.,信号が青になるまで待ってください。
+EQ04-W0026,The **sidewalk** ends just past the bus stop.,歩道はバス停を少し過ぎたところで途切れます。
+EQ04-W0027,The driver stopped to let a **pedestrian** cross.,運転手は歩行者が渡れるように車を止めました。
+EQ04-W0028,There's a bakery on the **corner** of this street.,この通りの角にパン屋があります。
+EQ04-W0029,The pharmacy is one **block** north of here.,薬局はここから北に1ブロック進んだところです。
+EQ04-W0030,The clock tower is a useful **landmark** near the station.,駅近くの時計塔が目印になります。
+EQ04-W0031,Take the **stairs** down to the subway entrance.,階段を下りて地下鉄の入り口に向かってください。
+EQ04-W0032,Take the **elevator** up to the hotel lobby.,エレベーターでホテルのロビーまで上がってください。
+EQ04-W0033,The **escalator** to the departures level is over there.,出発フロアへ上がるエスカレーターはあちらです。
+EQ04-W0034,Are we walking in the right **direction** for the station?,駅に向かう方向はこっちで合っていますか？
+EQ04-W0035,Walk **straight ahead** until you reach the bridge.,橋に着くまでまっすぐ歩いてください。
+EQ04-W0036,"At the next traffic light, **turn left**.",次の信号で左に曲がってください。
+EQ04-W0037,**Turn right** just after you pass the bank.,銀行を通り過ぎたらすぐ右に曲がってください。
+EQ04-W0038,The building is **across from** the station.,その建物は駅の向かい側にあります。
+EQ04-W0039,The ticket machine is **next to** the entrance.,券売機は入り口の隣にあります。
+EQ04-W0040,The hostel is **between** the bakery and the bank.,ホステルはパン屋と銀行の間にあります。
+EQ04-W0041,Is there a bus stop **nearby**?,近くにバス停はありますか？
+EQ04-W0042,Let's meet **in front of** the main entrance.,正面入り口の前で待ち合わせましょう。
+EQ04-W0043,Is the station within **walking distance** of our hotel?,駅は私たちのホテルから歩いて行ける距離にありますか？
+EQ04-W0044,Could you show me where it is on the **map**?,地図で場所を教えていただけますか？
+EQ04-W0045,I have a **reservation** under the name Sato.,佐藤の名前で予約しています。
+EQ04-W0046,Please show your **booking confirmation** at check-in.,チェックインの際に予約確認書をご提示ください。
+EQ04-W0047,You can leave your luggage at the **front desk**.,荷物はフロントに預けられます。
+EQ04-W0048,The **receptionist** called a taxi for us.,受付の方がタクシーを呼んでくれました。
+EQ04-W0049,Early **check-in** is available for an extra fee.,追加料金で早めにチェックインできます。
+EQ04-W0050,What's the **checkout time** at this hotel?,このホテルのチェックアウトは何時ですか？
+EQ04-W0051,Can I leave my **room key** here?,部屋の鍵をここに預けてもいいですか？
+EQ04-W0052,Hold your **key card** against the door reader.,ドアの読み取り機にカードキーをかざしてください。
+EQ04-W0053,Can we order **room service** after midnight?,深夜0時を過ぎてもルームサービスは頼めますか？
+EQ04-W0054,Could you send **housekeeping** to clean our room?,客室清掃の方に部屋を掃除していただけますか？
+EQ04-W0055,Do the room **amenities** include a toothbrush?,客室のアメニティに歯ブラシは含まれていますか？
+EQ04-W0056,Could I get an extra **towel** for my room?,部屋で使うタオルをもう1枚いただけますか？
+EQ04-W0057,Can I have an extra **blanket** for tonight?,今夜使う毛布をもう1枚いただけますか？
+EQ04-W0058,Could I have a firmer **pillow** for my bed?,ベッドの枕をもう少し硬いものに替えていただけますか？
+EQ04-W0059,There's a problem with the **air conditioner**.,エアコンの調子が悪いです。
+EQ04-W0060,The **heater** in our room won't turn on.,部屋の暖房が入りません。
+EQ04-W0061,Where can I find the **Wi-Fi password**?,Wi-Fiのパスワードはどこに書いてありますか？
+EQ04-W0062,We booked a room with **breakfast included**.,朝食付きの部屋を予約しました。
+EQ04-W0063,Could we request **late checkout** for tomorrow?,明日はチェックアウトを遅らせてもらえますか？
+EQ04-W0064,Can you put an **extra bed** in our room?,部屋にベッドをもう1台入れてもらえますか？
+EQ04-W0065,We booked a **double room** with one large bed.,大きなベッドが1台あるダブルルームを予約しました。
+EQ04-W0066,We'd like a **twin room** with two separate beds.,ベッドが2台あるツインルームをお願いします。
+EQ04-W0067,Could I see the **menu** before we order?,注文する前にメニューを見せていただけますか？
+EQ04-W0068,We ordered the soup as an **appetizer**.,前菜にスープを頼みました。
+EQ04-W0069,I'll have the grilled fish as my **main course**.,メイン料理は焼き魚にします。
+EQ04-W0070,Does the steak come with a **side dish**?,ステーキに付け合わせは付きますか？
+EQ04-W0071,Would you like to share a **dessert**?,デザートを一緒に食べませんか？
+EQ04-W0072,The lunch set comes with a **beverage**.,ランチセットには飲み物が付いています。
+EQ04-W0073,Could we have a bottle of **still water**?,炭酸なしの水をボトルで1本いただけますか？
+EQ04-W0074,I'll have **sparkling water** with a slice of lemon.,レモンを添えた炭酸水をお願いします。
+EQ04-W0075,Do you have a **table for two** by the window?,窓際に2人用の席はありますか？
+EQ04-W0076,The **waiter** brought us the wrong order.,ウェイターが私たちの注文とは違う料理を持ってきました。
+EQ04-W0077,The **waitstaff** checked the ingredients for us.,お店の接客スタッフが食材を確認してくれました。
+EQ04-W0078,"Could we have the **bill**, please?",お会計をお願いします。
+EQ04-W0079,Could we **split the bill** three ways?,3人で割り勘にできますか？
+EQ04-W0080,We left a **tip** on the table.,テーブルにチップを置いていきました。
+EQ04-W0081,Is the **service charge** already included in the bill?,会計にはすでにサービス料が含まれていますか？
+EQ04-W0082,Peanuts are a common **allergen** in sauces.,ソースに使われる食材のうち、ピーナッツはよくあるアレルギーの原因です。
+EQ04-W0083,Do you have any **dairy-free** desserts today?,今日は乳製品を使っていないデザートはありますか？
+EQ04-W0084,Can I get this sandwich on **gluten-free** bread?,このサンドイッチをグルテンを含まないパンで作ってもらえますか？
+EQ04-W0085,Is there a **vegetarian option** on the lunch menu?,ランチメニューにベジタリアン向けの料理はありますか？
+EQ04-W0086,What's your **recommendation** for a light lunch?,軽めのランチなら、どの料理がおすすめですか？
+EQ04-W0087,Can I order this noodle dish for **takeout**?,この麺料理を持ち帰りで注文できますか？
+EQ04-W0088,Do you want to **dine in** or get takeout?,店内で食べますか、それとも持ち帰りにしますか？
+EQ04-W0089,We spent the afternoon **sightseeing** in the old town.,午後は旧市街を観光して過ごしました。
+EQ04-W0090,The castle is the island's most popular **attraction**.,その城は島で一番人気の観光名所です。
+EQ04-W0091,How long does it take to walk around the **museum**?,博物館を見て回るのにどのくらいかかりますか？
+EQ04-W0092,There's a photography **exhibition** at the library this weekend.,今週末は図書館で写真展があります。
+EQ04-W0093,This **art gallery** shows work by local artists.,この画廊では地元の作家の作品を展示しています。
+EQ04-W0094,Have you ever visited this **castle** at night?,夜にこのお城を訪れたことはありますか？
+EQ04-W0095,We visited a Buddhist **temple** near the river.,川の近くにあるお寺を訪ねました。
+EQ04-W0096,We visited a Shinto **shrine** on New Year's Day.,元日に神社へお参りに行きました。
+EQ04-W0097,These Roman ruins are a protected **historic site**.,このローマ時代の遺跡は、保護されている史跡です。
+EQ04-W0098,Can we book a **guided tour** in English?,英語のガイド付きツアーを予約できますか？
+EQ04-W0099,Our **tour guide** explained the castle's history.,観光ガイドがその城の歴史を説明してくれました。
+EQ04-W0100,Does the **admission fee** include the special exhibition?,入場料で特別展も見られますか？
+EQ04-W0101,What are the museum's **opening hours** on Sundays?,日曜の博物館の開館時間は何時から何時までですか？
+EQ04-W0102,We reached the gallery just before **closing time**.,閉館時間の少し前に美術館に着きました。
+EQ04-W0103,You can buy day passes at the **ticket booth**.,1日券は切符売り場で買えます。
+EQ04-W0104,There was a long **queue** outside the museum.,博物館の外には順番待ちの長い列ができていました。
+EQ04-W0105,We took the **scenic** route along the coast.,海沿いの景色のよい道を通りました。
+EQ04-W0106,I bought a small **souvenir** at the museum shop.,博物館のショップで小さなお土産を買いました。
+EQ04-W0107,This apple pie is a **local specialty**.,このアップルパイは地元の名産品です。
+EQ04-W0108,Can we **photograph** the paintings without a flash?,フラッシュを使わなければ、絵の写真を撮ってもいいですか？
+EQ04-W0109,Our **itinerary** includes two nights in Kyoto.,旅行の日程では、京都に2泊する予定です。
+EQ04-W0110,Is there a time when it's less **crowded**?,もう少し空いている時間帯はありますか？
+EQ04-W0111,Could you tell me where the **post office** is?,郵便局の場所を教えていただけますか？
+EQ04-W0112,How much is the **postage** for this postcard?,このはがきの郵便料金はいくらですか？
+EQ04-W0113,I need a **stamp** to mail this postcard.,このはがきを送るのに切手が必要です。
+EQ04-W0114,I'd like to send this **parcel** to Japan.,この小包を日本に送りたいです。
+EQ04-W0115,There's a **mailbox** just outside the post office.,郵便局を出てすぐのところに郵便ポストがあります。
+EQ04-W0116,Is **currency exchange** available at the hotel?,ホテルで両替できますか？
+EQ04-W0117,What's today's **exchange rate** from yen to dollars?,今日の円からドルへの為替レートはいくらですか？
+EQ04-W0118,Is there an **ATM** near the station?,駅の近くにATMはありますか？
+EQ04-W0119,Where can I **withdraw cash** near the hotel?,ホテルの近くで現金を引き出せる場所はどこですか？
+EQ04-W0120,Is there a **public restroom** in this park?,この公園に公衆トイレはありますか？
+EQ04-W0121,Ask at the **information desk** for a station map.,案内カウンターで駅の構内図をもらってください。
+EQ04-W0122,We picked up a map at the **tourist information center**.,観光案内所で地図をもらいました。
+EQ04-W0123,I reported the theft at the nearest **police station**.,最寄りの警察署に盗難を届け出ました。
+EQ04-W0124,Is there a **pharmacy** open late near here?,この近くに遅くまで開いている薬局はありますか？
+EQ04-W0125,Can you recommend a **clinic** near the hotel?,ホテルの近くでおすすめの診療所はありますか？
+EQ04-W0126,How far is the nearest **hospital** from here?,ここから最寄りの病院まではどのくらいですか？
+EQ04-W0127,You can read local newspapers at the **library**.,図書館で地元の新聞が読めます。
+EQ04-W0128,Can I leave my suitcase in this **locker**?,このロッカーにスーツケースを入れておいてもいいですか？
+EQ04-W0129,Does the hotel offer a **printing service** for guests?,ホテルには宿泊客向けの印刷サービスがありますか？
+EQ04-W0130,Can you **photocopy** the first page for me?,最初のページのコピーを取っていただけますか？
+EQ04-W0131,Please fill out this **application form** in English.,この申請書に英語で記入してください。
+EQ04-W0132,Please show some **identification** when you collect your ticket.,チケットを受け取る際に身分証明書を提示してください。
+EQ04-W0133,Where can I report my **lost luggage**?,紛失した手荷物はどこに届け出ればいいですか？
+EQ04-W0134,Has anyone turned in a wallet at the **lost and found**?,遺失物取扱所に財布は届いていますか？
+EQ04-W0135,I reported my **missing passport** at the police station.,パスポートを紛失したことを警察署に届け出ました。
+EQ04-W0136,Please list an **emergency contact** on this form.,この用紙に緊急連絡先を記入してください。
+EQ04-W0137,I called the **embassy** after losing my passport.,パスポートをなくしたので大使館に電話しました。
+EQ04-W0138,Does our **travel insurance** cover lost luggage overseas?,加入している海外旅行保険で、海外での手荷物紛失は補償されますか？
+EQ04-W0139,How do I file an **insurance claim** for my suitcase?,スーツケースについて保険金を請求するにはどうすればいいですか？
+EQ04-W0140,The insurer asked for a copy of the **police report**.,保険会社から、警察への届出書のコピーを求められました。
+EQ04-W0141,We received a text about the **flight cancellation**.,便が欠航したというメッセージが届きました。
+EQ04-W0142,Can I get a refund for a **missed flight**?,乗り遅れた便の代金は払い戻してもらえますか？
+EQ04-W0143,Is there a fee for **rebooking** my flight?,便を取り直すには手数料がかかりますか？
+EQ04-W0144,How do I submit a **refund request** online?,オンラインで返金を申請するにはどうすればいいですか？
+EQ04-W0145,I took photos of my **damaged luggage** at the airport.,空港で破損した手荷物の写真を撮りました。
+EQ04-W0146,When will my **delayed baggage** reach the hotel?,到着が遅れている手荷物は、いつホテルに届きますか？
+EQ04-W0147,I reported the **theft** of my wallet to the police.,財布を盗まれたことを警察に届け出ました。
+EQ04-W0148,A **pickpocket** took my wallet on the crowded subway.,混雑した地下鉄でスリに財布を取られました。
+EQ04-W0149,My passport was **stolen** on the train yesterday.,昨日、列車内でパスポートを盗まれました。
+EQ04-W0150,We were **stranded** at the airport overnight.,足止めされて空港で一晩過ごしました。
+EQ04-W0151,We need an ambulance for a **medical emergency**.,急病人がいるので救急車が必要です。
+EQ04-W0152,A station employee gave **first aid** to the passenger.,駅員がその乗客に応急処置をしました。
+EQ04-W0153,Where is the nearest **emergency exit** from this room?,この部屋から一番近い非常口はどこですか？
+EQ04-W0154,Please enter your **passport number** exactly as shown.,旅券番号を記載どおりに入力してください。
+EQ05-W0001,What kind of **processor** does this computer have?,このパソコンにはどんなプロセッサーが搭載されていますか？
+EQ05-W0002,The **CPU** handles most of the computer's calculations.,中央処理装置は、コンピューターの計算の大半を処理します。
+EQ05-W0003,Let me check the **memory** usage.,メモリの使用量を確認しますね。
+EQ05-W0004,This laptop comes with sixteen gigabytes of **RAM**.,このノートパソコンには、一時記憶用のRAMが16ギガバイト搭載されています。
+EQ05-W0005,My laptop is running out of **storage**.,ノートパソコンの空き容量がなくなりそうです。
+EQ05-W0006,Back up your files to an external **hard drive**.,ファイルを外付けハードディスクにバックアップしてください。
+EQ05-W0007,A **solid-state drive** can help your laptop start faster.,SSDにすると、ノートパソコンの起動が速くなります。
+EQ05-W0008,Something is wrong with the **keyboard**.,キーボードの調子がおかしいです。
+EQ05-W0009,Click the icon with your **mouse**.,マウスでアイコンをクリックしてください。
+EQ05-W0010,Which **operating system** does this model use?,この機種はどのオペレーティングシステムを使っていますか？
+EQ05-W0011,Install the **device driver** before connecting the printer.,プリンターを接続する前に、デバイスドライバーをインストールしてください。
+EQ05-W0012,We replaced the faulty **power supply** yesterday.,昨日、故障した電源装置を交換しました。
+EQ05-W0013,Please check whether the power **cable** is connected properly.,電源ケーブルが正しく接続されているか確認してください。
+EQ05-W0014,Plug the charger into the USB **port**.,充電器をUSBポートに差し込んでください。
+EQ05-W0015,You can find the **source code** on GitHub.,ソースコードはGitHubで確認できます。
+EQ05-W0016,Clone the **repository** before you start working.,作業を始める前に、リポジトリをクローンしてください。
+EQ05-W0017,Create a new **branch** for the login fix.,ログインの不具合を修正するために、新しいブランチを作ってください。
+EQ05-W0018,Let's **merge** the changes after the tests pass.,テストが通ったら、変更をマージしましょう。
+EQ05-W0019,Please **commit** your changes before switching branches.,ブランチを切り替える前に、変更をコミットしてください。
+EQ05-W0020,We use **version control** to track code changes.,コードの変更を追跡するために、バージョン管理を使っています。
+EQ05-W0021,I'm working on a new **feature**.,新機能の開発に取り組んでいます。
+EQ05-W0022,We need to fix this **bug** before release.,リリース前にこのバグを修正する必要があります。
+EQ05-W0023,We scheduled the **deployment** for Friday evening.,本番環境へのデプロイは金曜の夜を予定しています。
+EQ05-W0024,Try the update in the **staging environment** first.,まずはステージング環境でアップデートを試してください。
+EQ05-W0025,Add a **test case** for an empty password.,パスワードが空欄の場合のテストケースを追加してください。
+EQ05-W0026,This **unit test** checks the date conversion function.,この単体テストは、日付の変換処理を確認するものです。
+EQ05-W0027,Could you finish the **code review** by noon?,正午までにコードレビューを終えてもらえますか？
+EQ05-W0028,We need more logs to **debug** this crash.,このクラッシュをデバッグするには、ログがもっと必要です。
+EQ05-W0029,There's a problem with the **network** connection.,ネットワーク接続に問題があります。
+EQ05-W0030,Try restarting the **router** if the Wi-Fi drops.,Wi-Fiが途切れたら、ルーターを再起動してみてください。
+EQ05-W0031,The **firewall** blocks traffic from unknown sources.,ファイアウォールは、接続元が不明な通信を遮断します。
+EQ05-W0032,Video calls require more **bandwidth** than voice calls.,ビデオ通話は、音声通話より広い帯域幅を必要とします。
+EQ05-W0033,High **latency** makes video calls feel less responsive.,通信遅延が大きいと、ビデオ通話で反応が遅く感じられます。
+EQ05-W0034,Even minor **packet loss** can disrupt a video call.,わずかなパケット損失でも、ビデオ通話が途切れることがあります。
+EQ05-W0035,The printer has a fixed **IP address**.,このプリンターには固定のIPアドレスが設定されています。
+EQ05-W0036,**DNS** translates domain names into IP addresses.,ドメイン名システムは、ドメイン名をIPアドレスに変換します。
+EQ05-W0037,Are you connected to the **VPN**?,VPNに接続していますか？
+EQ05-W0038,I'll look into the **server** logs.,サーバーログを調べます。
+EQ05-W0039,**Cloud computing** lets us rent computing resources as needed.,クラウドコンピューティングなら、必要に応じて計算資源を借りられます。
+EQ05-W0040,We test software updates on a **virtual machine**.,ソフトウェアのアップデートは仮想マシンで検証しています。
+EQ05-W0041,The app runs inside a lightweight **container**.,このアプリは軽量のコンテナ内で動作します。
+EQ05-W0042,Which API **endpoint** returns the order status?,注文状況を返すAPIエンドポイントはどれですか？
+EQ05-W0043,This **dataset** includes sales from all our stores.,このデータセットには、全店舗の売上データが含まれています。
+EQ05-W0044,I track monthly expenses in a **spreadsheet**.,毎月の支出を表計算シートで管理しています。
+EQ05-W0045,We need a larger **sample size** for reliable results.,信頼できる結果を得るには、標本数を増やす必要があります。
+EQ05-W0046,The **average** was lower after we removed duplicate entries.,重複データを除くと、平均は下がりました。
+EQ05-W0047,One large order barely changed the **median** order value.,大口注文が1件入っても、注文額の中央値はほとんど変わりませんでした。
+EQ05-W0048,That unusually high reading might be an **outlier**.,その極端に高い測定値は、外れ値かもしれません。
+EQ05-W0049,We found a **correlation** between temperature and electricity use.,気温と電力使用量の間に相関が見つかりました。
+EQ05-W0050,The model's sales **prediction** was close to the actual result.,モデルによる売上予測は、実績に近い値でした。
+EQ05-W0051,Our **training data** includes photos taken in low light.,学習データには、暗い場所で撮った写真も含まれています。
+EQ05-W0052,The model performs **inference** on the device itself.,モデルは端末上で推論を実行します。
+EQ05-W0053,Write a clear **prompt** asking for a short summary.,短い要約を求める明確な指示文を書いてください。
+EQ05-W0054,We measured the model's **accuracy** on a separate dataset.,別のデータセットを使って、モデルの正確度を測りました。
+EQ05-W0055,**Data cleaning** removed duplicate entries from the customer list.,データクリーニングで、顧客リストの重複を取り除きました。
+EQ05-W0056,Our form uses input **validation** to catch invalid dates.,このフォームでは、入力内容を検証して無効な日付を検出します。
+EQ05-W0057,I need to reset my **password**.,パスワードを再設定する必要があります。
+EQ05-W0058,The app requires **authentication** before showing your account details.,このアプリでは、アカウント情報を表示する前に認証が必要です。
+EQ05-W0059,We use **encryption** to protect customer records.,顧客情報を守るために暗号化を使っています。
+EQ05-W0060,Report any suspected **phishing** emails to IT.,フィッシング詐欺の疑いがあるメールは、IT部門に報告してください。
+EQ05-W0061,The scan detected **malware** on my laptop.,スキャンで、ノートパソコンからマルウェアが検出されました。
+EQ05-W0062,**Ransomware** encrypted files on several office computers.,ランサムウェアによって、オフィスの複数のパソコンでファイルが暗号化されました。
+EQ05-W0063,Install the latest **security patch** before restarting the system.,システムを再起動する前に、最新のセキュリティ修正パッチを適用してください。
+EQ05-W0064,**Access control** limits who can view payroll records.,アクセス制御によって、給与の記録を閲覧できる人を制限しています。
+EQ05-W0065,Could you enable **two-factor authentication** for my account?,私のアカウントで二要素認証を有効にしていただけますか？
+EQ05-W0066,Too many failed login attempts triggered an **account lockout**.,ログインに何度も失敗したため、アカウントがロックされました。
+EQ05-W0067,Request a **password reset** if you cannot sign in.,サインインできない場合は、パスワードの再設定を申請してください。
+EQ05-W0068,We detected **suspicious activity** on your account last night.,昨夜、お客様のアカウントで不審な操作を検知しました。
+EQ05-W0069,The company notified customers about the **data breach**.,会社は情報漏えいについて顧客に通知しました。
+EQ05-W0070,Our **privacy policy** explains how we use your data.,当社のプライバシーポリシーには、個人データの利用方法が記載されています。
+EQ05-W0071,What **error message** appears when you open the app?,アプリを開くと、どんなエラーメッセージが表示されますか？
+EQ05-W0072,Please write down the **error code** shown on screen.,画面に表示されたエラーコードを控えてください。
+EQ05-W0073,The **system log** shows when the computer restarted.,システムログを見ると、パソコンがいつ再起動したか分かります。
+EQ05-W0074,Can you **reproduce** the issue on another device?,別の端末でも同じ問題を再現できますか？
+EQ05-W0075,Continuous **monitoring** helps us spot outages early.,継続的に監視することで、サービス停止を早く見つけられます。
+EQ05-W0076,The power outage caused a brief **service interruption**.,停電で、サービスが一時的に中断しました。
+EQ05-W0077,The site goes offline weekly for **scheduled maintenance**.,定期保守のため、このサイトは毎週一時的に停止します。
+EQ05-W0078,The **firmware update** fixed the printer's paper feed issue.,ファームウェアを更新したところ、プリンターの給紙トラブルが解消しました。
+EQ05-W0079,An unexpected **hardware failure** took the server offline.,予期しないハードウェア故障で、サーバーが停止しました。
+EQ05-W0080,It looks like a **connection issue**.,接続に問題があるようです。
+EQ05-W0081,The **replacement part** should arrive by Friday.,交換部品は金曜日までに届く見込みです。
+EQ05-W0082,Please open a **service ticket** for this printer issue.,プリンターの不具合について、サポートチケットを起票してください。
+EQ05-W0083,We ran a **diagnostic test** on the battery.,バッテリーの診断テストを行いました。
+EQ05-W0084,A blank screen is a common **failure symptom**.,画面が何も表示されないのは、よくある故障症状です。
+EQ05-W0085,Our **factory** produces car parts for three manufacturers.,当社の工場では、メーカー3社向けに自動車部品を製造しています。
+EQ05-W0086,The **production line** stopped for a safety check.,安全点検のため、生産ラインが止まりました。
+EQ05-W0087,There's a problem with the **conveyor belt**.,搬送ベルトに問題があります。
+EQ05-W0088,Let me check the **sensor** readings.,センサーの測定値を確認しますね。
+EQ05-W0089,The **motor** overheated and shut down automatically.,モーターが過熱し、自動で停止しました。
+EQ05-W0090,Close the **valve** to stop the flow of water.,水の流れを止めるためにバルブを閉めてください。
+EQ05-W0091,The **pump** moves water from the tank to the filter.,ポンプでタンクの水をフィルターへ送ります。
+EQ05-W0092,The **control panel** displays the current machine temperature.,制御盤に、機械の現在の温度が表示されています。
+EQ05-W0093,The new motor reduced **power consumption** by ten percent.,新しいモーターで消費電力が10％減りました。
+EQ05-W0094,The **flow rate** dropped to two liters per minute.,流量が毎分2リットルに下がりました。
+EQ05-W0095,The gauge shows the **pressure** inside the tank.,圧力計にはタンク内の圧力が表示されます。
+EQ05-W0096,We noticed unusual **vibration** when the motor started.,モーターが始動したとき、いつもと違う振動に気づきました。
+EQ05-W0097,The scale needs **calibration** before we can trust its readings.,測定値の信頼性を確保するため、はかりの校正が必要です。
+EQ05-W0098,Please take a **measurement** of the pipe diameter.,パイプの直径を測定してください。
+EQ05-W0099,Our **quality control** team checks every batch before shipping.,出荷前に品質管理チームがすべてのロットを検査します。
+EQ05-W0100,Carry out a **safety check** before starting the machine.,機械を始動する前に、安全点検を行ってください。
+EQ05-W0101,We completed a **risk assessment** before installing the equipment.,設備を設置する前にリスク評価を終えました。
+EQ05-W0102,The wet floor is a slip **hazard**.,床がぬれていると、滑って転ぶ危険があります。
+EQ05-W0103,"Report every **near miss**, even if nobody was hurt.",けが人がいなくても、ヒヤリハットは必ず報告してください。
+EQ05-W0104,Wear **protective equipment** when entering the workshop.,作業場に入るときは、保護具を着用してください。
+EQ05-W0105,Follow the **safety procedure** before opening the machine cover.,機械のカバーを開ける前に、安全手順に従ってください。
+EQ05-W0106,The **standard operating procedure** explains how to clean the filter.,標準作業手順には、フィルターの清掃方法が記載されています。
+EQ05-W0107,The new pump has a lower **failure rate**.,新しいポンプは故障率が低くなっています。
+EQ05-W0108,The **defect rate** fell below one percent last month.,先月、不良率が1％を下回りました。
+EQ05-W0109,We took **corrective action** to stop the leak from recurring.,漏れが再発しないよう、是正措置を講じました。
+EQ05-W0110,We added regular inspections as a **preventive action**.,予防措置として、定期点検を追加しました。
+EQ05-W0111,Our **root cause analysis** revealed a flaw in the design.,根本原因を分析したところ、設計上の欠陥が見つかりました。
+EQ05-W0112,Regular training helps improve **workplace safety**.,定期的な研修は、職場の安全向上に役立ちます。
+EQ05-W0113,The **implementation** of the new booking system took three months.,新しい予約システムの導入に3か月かかりました。
+EQ05-W0114,The **rollout** will start with three pilot stores.,新システムの段階的な展開は、試験導入の3店舗から始まります。
+EQ05-W0115,The database **migration** will take place this weekend.,データベースの移行は今週末に行われます。
+EQ05-W0116,Check the **system requirements** before installing the software.,ソフトウェアをインストールする前に、システム要件を確認してください。
+EQ05-W0117,We offer **user training** before the new system goes live.,新しいシステムの稼働前に、利用者向け研修を行います。
+EQ05-W0118,The **user manual** shows how to change the language.,利用者マニュアルに、言語の変更方法が載っています。
+EQ05-W0119,The **release notes** list the bugs fixed in this update.,今回のアップデートで修正されたバグは、リリースノートに一覧で載っています。
+EQ05-W0120,The **maintenance window** starts at midnight on Saturday.,保守作業は土曜日の午前0時から始まります。
+EQ05-W0121,A **monitoring alert** warned us about low disk space.,ディスクの空き容量が少ないことを、監視アラートで知りました。
+EQ05-W0122,The **service level agreement** specifies a four-hour response time.,サービスレベル合意では、4時間以内に応答することが定められています。
+EQ05-W0123,Ask your **system administrator** for access to the folder.,フォルダーへのアクセス権はシステム管理者に申請してください。
+EQ05-W0124,Contact **technical support** if the error persists.,エラーが続く場合は、技術サポートにお問い合わせください。
+EQ05-W0125,We asked an **end user** to test the new dashboard.,新しいダッシュボードを、実際に使う利用者に試してもらいました。
+EQ05-W0126,Change this **permission setting** to allow editors to upload files.,この権限設定を変更して、編集者がファイルをアップロードできるようにしてください。
+EQ06-W0001,High **inflation** has made it harder to afford groceries.,物価の上昇で、食料品を買う負担が増えました。
+EQ06-W0002,"During **deflation**, shoppers may wait for lower prices.",物価が下がる局面では、買い物客は値下がりを待つことがあります。
+EQ06-W0003,We locked in a low **interest rate**.,私たちは低い金利で固定しました。
+EQ06-W0004,Many shops closed during the **recession**.,景気後退期に多くの店が閉店しました。
+EQ06-W0005,Strong **economic growth** helped create new jobs.,堅調な経済成長が新たな雇用を生み出しました。
+EQ06-W0006,**Consumer spending** rose ahead of the holidays.,休暇シーズンを前に個人消費が増えました。
+EQ06-W0007,The factory closure led to widespread **unemployment**.,工場の閉鎖で多くの人が職を失いました。
+EQ06-W0008,The job pays an hourly **wage** of fifteen dollars.,この仕事の時給は15ドルです。
+EQ06-W0009,The **cost of living** is lower outside the city.,市の外では生活費が安くなります。
+EQ06-W0010,I set aside half my pay for **living expenses**.,給料の半分を生活費に充てています。
+EQ06-W0011,We used our **savings** to replace the fridge.,冷蔵庫を買い替えるために貯蓄を使いました。
+EQ06-W0012,The company increased its **investment** in worker training.,会社は従業員の研修への投資を増やしました。
+EQ06-W0013,The **stock market** fell sharply on Monday.,月曜日に株式市場は大きく下落しました。
+EQ06-W0014,The company's **share price** rose after the announcement.,発表後にその会社の株価が上がりました。
+EQ06-W0015,I bought a government **bond** with a fixed rate.,固定金利の国債を買いました。
+EQ06-W0016,Her **portfolio** includes both stocks and bonds.,彼女の投資資産には株式と債券の両方が含まれています。
+EQ06-W0017,I'm saving a little each month for **retirement**.,老後に備えて毎月少しずつ貯金しています。
+EQ06-W0018,He receives a **pension** from his former employer.,彼は以前の勤務先から年金を受け取っています。
+EQ06-W0019,Ticket prices depend on **supply and demand**.,チケットの価格は需要と供給によって決まります。
+EQ06-W0020,The **central bank** raised interest rates again.,中央銀行が再び金利を引き上げました。
+EQ06-W0021,The **government** announced new funding for public schools.,政府は公立学校への新たな資金拠出を発表しました。
+EQ06-W0022,**Parliament** will debate the education bill tomorrow.,議会は明日、教育に関する法案を審議します。
+EQ06-W0023,**Congress** voted to approve the federal budget.,米連邦議会は連邦予算を採決し、承認しました。
+EQ06-W0024,The **president** signed the bill into law.,大統領が法案に署名し、法律が成立しました。
+EQ06-W0025,The **prime minister** addressed reporters after the meeting.,首相は会議の後、記者団に話をしました。
+EQ06-W0026,The **mayor** opened a new community center.,市長が新しい地域センターを開設しました。
+EQ06-W0027,The city will hold an **election** next month.,市は来月、選挙を行います。
+EQ06-W0028,Where can I **vote** in the local election?,地方選挙ではどこで投票できますか？
+EQ06-W0029,Mark your choice on the **ballot** in pencil.,投票用紙の選んだ箇所に鉛筆で印を付けてください。
+EQ06-W0030,Each **candidate** answered questions about public transit.,候補者はそれぞれ公共交通に関する質問に答えました。
+EQ06-W0031,She joined a **political party** after college.,彼女は大学卒業後に政党に入りました。
+EQ06-W0032,The **opposition** called for a public debate.,野党は公開討論を求めました。
+EQ06-W0033,Lawmakers introduced **legislation** to protect personal data.,議員らは個人データを保護する法案を提出しました。
+EQ06-W0034,A new **regulation** limits noise near schools.,新しい規制によって学校周辺の騒音が制限されます。
+EQ06-W0035,The **law** requires drivers to wear seat belts.,法律で運転者はシートベルトの着用を義務づけられています。
+EQ06-W0036,The guide explains tenants' **rights** and responsibilities.,このガイドでは、借り手の権利と義務について説明しています。
+EQ06-W0037,The **court** will hear the case next week.,裁判所は来週、その事件を審理します。
+EQ06-W0038,The **judge** asked both sides to present evidence.,裁判官は双方に証拠を示すよう求めました。
+EQ06-W0039,She became a Canadian **citizen** last year.,彼女は昨年、カナダ国籍を取得しました。
+EQ06-W0040,Each **resident** received a notice about the roadwork.,住民一人ひとりに道路工事のお知らせが届きました。
+EQ06-W0041,Her **research** focuses on sleep and memory.,彼女は睡眠と記憶を中心に研究しています。
+EQ06-W0042,We repeated the **experiment** at a lower temperature.,私たちはより低い温度で実験を繰り返しました。
+EQ06-W0043,The team found evidence to support its **theory**.,チームは自分たちの理論を裏付ける証拠を見つけました。
+EQ06-W0044,Careful **observation** revealed how the birds fed their young.,注意深く観察した結果、その鳥がひなに餌を与える様子が分かりました。
+EQ06-W0045,Temperature was the only **variable** we changed.,私たちが変えた変数は温度だけでした。
+EQ06-W0046,The lab tested a **sample** of river water.,研究所は川の水の試料を検査しました。
+EQ06-W0047,A **scientist** explained how the vaccine was tested.,科学者がワクチンをどのように試験したかを説明しました。
+EQ06-W0048,We sent the soil samples to the **laboratory**.,土壌の試料を実験室に送りました。
+EQ06-W0049,We examined the cells under a **microscope**.,私たちは顕微鏡で細胞を調べました。
+EQ06-W0050,"In **biology**, we learned how plants make food.",生物学の授業で、植物が養分を作る仕組みを学びました。
+EQ06-W0051,My **chemistry** class covered acids and bases today.,今日の化学の授業では酸と塩基を学びました。
+EQ06-W0052,"In **physics**, we learned how gravity affects falling objects.",物理学の授業では、落下する物体に重力がどう影響するかを学びました。
+EQ06-W0053,She studies **genetics** to understand how diseases run in families.,彼女は病気が家系内で受け継がれる仕組みを知るために、遺伝学を研究しています。
+EQ06-W0054,A water **molecule** contains two hydrogen atoms.,水分子には水素原子が2個含まれています。
+EQ06-W0055,We watched a **cell** divide under the microscope.,顕微鏡で細胞が分裂するところを観察しました。
+EQ06-W0056,This tiny **organism** can survive in hot springs.,この小さな生物は温泉でも生きられます。
+EQ06-W0057,The chemical **reaction** produced heat and bubbles.,化学反応で熱と泡が発生しました。
+EQ06-W0058,Water is a **compound** of hydrogen and oxygen.,水は水素と酸素の化合物です。
+EQ06-W0059,We checked the data again before **publication**.,研究成果を公表する前に、データをもう一度確認しました。
+EQ06-W0060,This **experiment result** surprised everyone on the research team.,この実験結果には研究チーム全員が驚きました。
+EQ06-W0061,Plastic bags can harm the **environment**.,レジ袋は環境に悪影響を及ぼすことがあります。
+EQ06-W0062,The island has a warm **climate** year-round.,その島は一年を通して温暖な気候です。
+EQ06-W0063,**Climate change** is making heat waves more frequent.,気候変動で熱波がより頻繁に起きています。
+EQ06-W0064,**Global warming** is melting ice in the Arctic.,地球温暖化によって北極の氷が解けています。
+EQ06-W0065,The city aims to cut **carbon emissions** from buses.,市はバスから出る二酸化炭素の排出量を減らそうとしています。
+EQ06-W0066,Taking the train can lower your **carbon footprint**.,電車を利用すれば、自分の活動に伴う二酸化炭素排出量を減らせます。
+EQ06-W0067,The lake is recovering from years of **pollution**.,その湖は長年にわたる汚染から回復しつつあります。
+EQ06-W0068,Heavy traffic adds to **air pollution** downtown.,交通量の多さが中心街の大気汚染を悪化させています。
+EQ06-W0069,The factory leak caused serious **water pollution**.,工場からの漏出が深刻な水質汚染を引き起こしました。
+EQ06-W0070,Volunteers collected **plastic waste** along the beach.,ボランティアが浜辺でプラスチックごみを拾い集めました。
+EQ06-W0071,The town offers free **recycling** for old electronics.,町では古い電子機器を無料でリサイクルできます。
+EQ06-W0072,Planting native flowers helps protect local **biodiversity**.,在来種の花を植えることは、地域の生物多様性を守るのに役立ちます。
+EQ06-W0073,The oil spill damaged the coastal **ecosystem**.,原油流出によって沿岸の生態系が損なわれました。
+EQ06-W0074,Please don't feed the **wildlife** in this park.,この公園では野生動物に餌を与えないでください。
+EQ06-W0075,The wetland provides a **habitat** for many birds.,その湿地は多くの鳥の生息地になっています。
+EQ06-W0076,The park protects several **endangered species**.,その公園では数種類の絶滅危惧種を保護しています。
+EQ06-W0077,The tour fee funds local **conservation** efforts.,ツアー料金は地元の自然保護活動に充てられます。
+EQ06-W0078,**Deforestation** has left many animals without shelter.,森林の減少で多くの動物がすみかを失いました。
+EQ06-W0079,A narrow trail runs through the **forest**.,細い小道が森林の中を通っています。
+EQ06-W0080,We bring reusable cups to **reduce waste**.,ごみを減らすために繰り返し使えるカップを持参しています。
+EQ06-W0081,This fridge uses less **energy** than our old one.,この冷蔵庫は以前のものより消費エネルギーが少ないです。
+EQ06-W0082,These rooftop panels generate enough **electricity** for our house.,屋根のパネルで、家で使うのに十分な電力をまかなえます。
+EQ06-W0083,The town plans to switch to **renewable energy**.,町は再生可能エネルギーに切り替える予定です。
+EQ06-W0084,The school runs on **solar power** during the day.,昼間、学校は太陽光発電の電力で稼働しています。
+EQ06-W0085,The coastal village gets most of its electricity from **wind power**.,その海辺の村は電力の大半を風力発電でまかなっています。
+EQ06-W0086,The dam uses river water to generate **hydropower**.,そのダムでは川の水を利用して水力発電を行っています。
+EQ06-W0087,The country relies on **nuclear power** for much of its electricity.,その国は電力の多くを原子力発電に頼っています。
+EQ06-W0088,Coal is a **fossil fuel** used in some power plants.,石炭は一部の発電所で使われる化石燃料です。
+EQ06-W0089,The old plant burned **coal** to generate electricity.,その古い発電所は石炭を燃やして発電していました。
+EQ06-W0090,Many homes use **natural gas** for heating.,多くの家庭では暖房に天然ガスを使っています。
+EQ06-W0091,The refinery turns **crude oil** into gasoline.,その製油所は原油からガソリンを作っています。
+EQ06-W0092,The new **power plant** supplies electricity to nearby towns.,その新しい発電所は近隣の町に電力を供給しています。
+EQ06-W0093,The storm knocked out part of the **power grid**.,嵐で送電網の一部が使えなくなりました。
+EQ06-W0094,The island uses **energy storage** to use solar power overnight.,その島では、太陽光で発電した電力を蓄えて夜間に使っています。
+EQ06-W0095,The backup **battery** powers the lights during outages.,停電時は予備の蓄電池が照明に電力を供給します。
+EQ06-W0096,There's a **charging station** behind the supermarket.,スーパーの裏に充電ステーションがあります。
+EQ06-W0097,A **power outage** left our street in darkness.,停電で私たちの通りは真っ暗になりました。
+EQ06-W0098,Better insulation can improve a building's **energy efficiency**.,断熱性能を高めると、建物のエネルギー効率が上がります。
+EQ06-W0099,**Energy demand** rises when temperatures drop.,気温が下がるとエネルギー需要が増えます。
+EQ06-W0100,We rented an **electric vehicle** for the weekend.,週末に電気自動車を借りました。
+EQ06-W0101,The museum tells the **history** of this port.,その博物館では、この港の歴史を紹介しています。
+EQ06-W0102,The tour stops at several **historical** sites.,ツアーではいくつかの史跡に立ち寄ります。
+EQ06-W0103,Food is a big part of local **culture**.,食は地域の文化の大切な一部です。
+EQ06-W0104,Our family has a **tradition** of baking bread together.,私たちの家族には、一緒にパンを焼くという伝統があります。
+EQ06-W0105,The city works to preserve its cultural **heritage**.,市は文化遺産の保存に取り組んでいます。
+EQ06-W0106,Removing your shoes indoors is a local **custom**.,屋内で靴を脱ぐのは地元の慣習です。
+EQ06-W0107,The villagers perform a **ritual** before the harvest.,村の人々は収穫の前に儀式を行います。
+EQ06-W0108,We watched fireworks at the summer **festival**.,夏祭りで花火を見ました。
+EQ06-W0109,The opening **ceremony** begins at ten tomorrow.,開会式は明日の10時に始まります。
+EQ06-W0110,We went out for our wedding **anniversary**.,結婚記念日のお祝いで外食しました。
+EQ06-W0111,The museum displays an **artifact** found near the temple.,博物館には、その寺の近くで発見された遺物が展示されています。
+EQ06-W0112,We walked along the ruins of an **ancient** city.,古代都市の遺跡に沿って歩きました。
+EQ06-W0113,The exhibit shows how technology changed **modern** life.,その展示では、技術が現代の暮らしをどう変えたかを紹介しています。
+EQ06-W0114,The bridge was built in the nineteenth **century**.,その橋は19世紀に造られました。
+EQ06-W0115,One of my **ancestors** came from this village.,私の先祖の一人はこの村の出身です。
+EQ06-W0116,Each **generation** adds something new to the tradition.,世代ごとにその伝統に新しいものが加わります。
+EQ06-W0117,The Roman **emperor** ordered a new road built.,ローマ皇帝は新しい道路を造るよう命じました。
+EQ06-W0118,The island was once an independent **kingdom**.,その島はかつて独立した王国でした。
+EQ06-W0119,We met by the **monument** in the square.,広場の記念碑のそばで待ち合わせました。
+EQ06-W0120,I booked a walking tour of local **architecture**.,地元の建築を歩いて見て回るツアーを予約しました。
+EQ06-W0121,Every child deserves access to a good **education**.,どの子にも質の高い教育を受ける機会が必要です。
+EQ06-W0122,She finished her **schooling** in a small town.,彼女は小さな町で学校教育を終えました。
+EQ06-W0123,Each **student** gave a short presentation in class.,生徒は授業で一人ずつ短い発表をしました。
+EQ06-W0124,My English **teacher** helped me prepare for interviews.,英語の先生が面接の準備を手伝ってくれました。
+EQ06-W0125,Please leave your bags outside the **classroom**.,かばんは教室の外に置いてください。
+EQ06-W0126,We practiced introductions during our first English **lesson**.,最初の英語の授業では自己紹介を練習しました。
+EQ06-W0127,The school added coding to its **curriculum**.,学校は教育課程にプログラミングを加えました。
+EQ06-W0128,The **syllabus** lists the topics for each week.,授業計画には週ごとに扱う内容が載っています。
+EQ06-W0129,I finished my **homework** before dinner last night.,昨夜は夕食前に宿題を終えました。
+EQ06-W0130,I'm taking my final **exam** next Friday.,来週の金曜日に期末試験を受けます。
+EQ06-W0131,This job requires a teaching **qualification**.,この仕事には教員資格が必要です。
+EQ06-W0132,I received a **certificate** after completing the course.,講座を修了して、修了証を受け取りました。
+EQ06-W0133,Reviewing notes after class is a good **study habit**.,授業後にノートを見返すのは良い学習習慣です。
+EQ06-W0134,My **learning goal** is to handle calls in English.,英語で電話対応できるようになることが私の学習目標です。
+EQ06-W0135,Teaching others can be an effective **learning strategy**.,人に教えることは効果的な学習方法になり得ます。
+EQ06-W0136,I use **spaced repetition** to review new vocabulary.,新しく覚えた単語は、間隔を空けて繰り返し復習しています。
+EQ06-W0137,Quiz yourself to practice **active recall**.,自分に問題を出して、答えを自力で思い出す練習をしましょう。
+EQ06-W0138,**Memorization** helped me learn the irregular verb forms.,不規則動詞の活用を覚えるのに暗記が役立ちました。
+EQ06-W0139,"The questions test reading **comprehension**, not just memory.",この問題では記憶力だけでなく、文章の理解度も試されます。
+EQ06-W0140,Regular conversation practice helped me improve my **fluency**.,定期的に会話を練習したおかげで、より流暢に話せるようになりました。
+EQ06-W0141,The city's **population** grew by ten percent.,その市の人口は10％増えました。
+EQ06-W0142,**Population decline** has forced some village schools to close.,人口減少のため、閉校を余儀なくされた村の学校もあります。
+EQ06-W0143,An **aging society** needs more accessible housing.,高齢化社会では、誰もが暮らしやすい住宅がさらに必要になります。
+EQ06-W0144,The **birth rate** has fallen over the past decade.,過去10年間で出生率が下がりました。
+EQ06-W0145,The report looks at how **immigration** shapes local communities.,その報告書は、移民の流入が地域社会にどう影響するかを分析しています。
+EQ06-W0146,The report highlights growing income **inequality**.,その報告書は、広がりつつある所得格差に注目しています。
+EQ06-W0147,Rising rents pushed more households into **poverty**.,家賃の上昇で貧困に陥る世帯が増えました。
+EQ06-W0148,The city is building apartments to ease the **housing shortage**.,市は住宅不足を和らげるため集合住宅を建設しています。
+EQ06-W0149,The **cost of housing** takes up half my income.,収入の半分が住居費に消えます。
+EQ06-W0150,A shorter commute improved my **work-life balance**.,通勤時間が短くなり、仕事と生活を両立しやすくなりました。
+EQ06-W0151,The new policy promotes **gender equality** at work.,その新しい方針は職場でのジェンダー平等を推進します。
+EQ06-W0152,The city expanded **childcare support** for working parents.,市は働く親への子育て支援を拡充しました。
+EQ06-W0153,The city increased funding for **social welfare** programs.,市は社会福祉事業への予算を増やしました。
+EQ06-W0154,We use **public transportation** to get around the city.,市内の移動には公共交通機関を使っています。
+EQ06-W0155,She grew up in a **rural area** near the coast.,彼女は海岸近くの農村部で育ちました。
+EQ06-W0156,The company moved to a busy **urban area**.,会社は人通りの多い都市部に移転しました。
+EQ06-W0157,The **community** raised money to repair the library.,地域の人たちが図書館の修繕費を募りました。
+EQ06-W0158,The station added elevators to improve **accessibility**.,駅は誰でも利用しやすいようにエレベーターを増設しました。
+EQ06-W0159,The company has rules against workplace **discrimination**.,その会社には職場での差別を禁じる規則があります。
+EQ06-W0160,Weekly group activities can help reduce **social isolation**.,毎週のグループ活動は社会的孤立の緩和に役立ちます。

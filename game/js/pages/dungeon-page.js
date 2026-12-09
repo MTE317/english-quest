@@ -3,7 +3,7 @@ import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
 import { loadGameData } from '../gamedata.js?v=mnd-healing-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-1';
+import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
