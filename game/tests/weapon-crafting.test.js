@@ -65,7 +65,10 @@ test('#405の全130本を工房Lv1の初期セーブで、指定の費用・素�
       ...fixed.map(([key, value]) => describeEffect(data, key, value)),
     ].join('／');
     assert.equal(item.id, id);
-    assert.equal(effects || 'プレーン（基礎倍率 ×1.21）', expectedEffects, id);
+    // 履歴上の #405 の値を基準に、MND導入で変更した表示と固定効果だけを加える。
+    let expected = expectedEffects.replace('正解した回復魔法', '通常の単体・全体回復技能で正解時');
+    if (id === 'cr3_staff') expected = '回復効果 +10%／' + expected;
+    assert.equal(effects || 'プレーン（基礎倍率 ×1.21）', expected, id);
     assert.equal(item.craftBaseMultiplier, effects ? 1.10 : 1.21, id);
     if (!effects) {
       assert.equal(star, '3', id);
@@ -111,7 +114,7 @@ test('★4・★5の123本は工房Lv1で製作でき、拡張用の仮枠6本�
   const plainKinds = new Set();
   for (const [id, recipe] of data.weaponCrafting) {
     const def = data.equipment.get(id);
-    if (def.star < 4) continue;
+    if (def.star < 4 || def.star > 5) continue;
     assert.deepEqual(craftAccess(data, def), { recipe }, id);
     const stock = materialsFor(recipe, def.star);
     game.gold = recipe.gold;

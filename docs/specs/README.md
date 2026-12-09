@@ -11,6 +11,7 @@
 | レシピ解放、0〜6枠、固定効果、再抽選、売却 | [装備・制作・エンチャント](equipment-crafting.md) |
 | エッセンスの段階、入手・交換・用途 | [素材とエッセンス](../essence-materials.md) |
 | 分解、強化石の欠片と資源回収 | [装備分解](stone-fragments.md) |
+| 精神力と回復・回復装備 | [MNDと回復](mnd-healing.md) |
 | DEX・武器基礎値・盾・二刀流・技能 | [戦闘と育成](combat-and-jobs.md) · [装備比較](equipment-selection.md) |
 | 名声とランク、施設・職の解放と初回転職 | [名声とランク](rank-promotion.md) · [施設・町の費用](town-facilities-11.md) |
 | ギルド、道具屋、所持品のたどり方 | [町・パーティーの導線](facility-navigation.md) |

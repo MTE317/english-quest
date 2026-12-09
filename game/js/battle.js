@@ -1,7 +1,7 @@
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=individual-weapon-rules-1';
-import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=affix-combat-1';
+import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=mnd-healing-1';
 import { AFFIX_V2 } from './affix-rulebook-v2.js?v=equipment-enhancement-1';
-import { DEX_COMBAT, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance } from './combat-rulebook.js?v=individual-weapon-rules-1';
+import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance } from './combat-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { equipmentTier } from './equipment-scaling.js?v=equipment-enhancement-1';
 import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
@@ -17,18 +17,18 @@ import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill,
 //
 // 式・効果の上限は data/balance.json から読む。BATTLE_FORMULAS は旧データ向けの既定値。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=playtest-bag-equip-1';
+import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetBlock, apothecaryEffectTargetBlock, apothecaryEffectTargets, clearTrio, finishTrioOpportunity, runTrio } from './trio-combat.js?v=mnd-healing-1';
 import { natureResources, natureBlock, natureTargetBlock, natureMpSave, natureEvasion, natureIncomingCut,
-  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=playtest-bag-equip-1';
+  natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=mnd-healing-1';
 import { legendaryTarget, legendaryBlock, legendaryTargetBlock, legendaryMpSave, legendaryAttackBonus, legendaryAccuracy,
  legendaryAttackUsed, legendaryIncomingCut, legendaryAfterDamage, legendaryOnCover, legendaryOnHit,
- clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=playtest-bag-equip-1';
+ clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=mnd-healing-1';
 import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplier,finalIncomingCut,finalBeforeFatal,
- finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=playtest-bag-equip-1';
+ finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=mnd-healing-1';
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
-  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=playtest-bag-equip-1';
-import { computeStats, dexWeaponReference, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=equipment-enhancement-1';
-import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growth.js?v=job-materials-1';
+  civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=mnd-healing-1';
+import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=mnd-healing-1';
+import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growth.js?v=mnd-healing-1';
 import { monsterUnlocks } from './monster-catalog.js?v=guild-points-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness } from './monster-knowledge.js?v=total-test-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
@@ -42,7 +42,7 @@ import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiv
   notePrimaryKill, recordSelfSupport, applySpecialistRules,
   activeMark, preparePursuitAttack, pursuitAccuracy, conditionalTargetCrit, pursuitDefIgnore, pursuitStatusBonus,
   recordPrimaryHits, preparationSnapshot, recordPreparation, applyPursuitJumpRules, isAirborne, landingAction,
-  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=playtest-bag-equip-1';
+  applyFirearmSeaArcaneRules, activeField, ownCurseMark } from './job-combat.js?v=mnd-healing-1';
 
 /** balance.json にまだ式がないもの（sim と同じ） */
 export const BATTLE_FORMULAS = Object.freeze({
@@ -110,7 +110,10 @@ const battleGearEffects = (data, member, gear) => gearEffects(gear,
 
 const ENEMY_ABILITY_KEYS = ['str', 'mag', 'def', 'res', 'spd'];
 const DEX_PLAYER_ABILITY_KEYS = ['str', 'dex', 'mag', 'def', 'res', 'spd'];
-const playerAbilityKeys = (data, b) => battleCombatGeneration(data, b) === DEX_COMBAT ? DEX_PLAYER_ABILITY_KEYS : ENEMY_ABILITY_KEYS;
+const playerAbilityKeys = (data, b) => {
+  const keys = battleCombatGeneration(data, b) === DEX_COMBAT ? DEX_PLAYER_ABILITY_KEYS : ENEMY_ABILITY_KEYS;
+  return usesMndHealing(data, b) ? [...keys, 'mnd'] : keys;
+};
 const OLD_DOWN_RATE = 0.2;
 export const STATUS_ALIASES = Object.freeze({
   DEFダウン: { debuff: { def: 0.25 }, turns: 3 },
@@ -251,11 +254,12 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
  * @param enemies makeEnemy で作った敵の配列
  * @param seed 乱数の種（整数）
  */
-export function createBattle(data, game, { enemies, seed = Date.now(), canFlee = true, firstBattle = false } = {}) {
+export function createBattle(data, game, { enemies, seed = Date.now(), canFlee = true, firstBattle = false, healingRulesGeneration = game.healingRulesGeneration } = {}) {
   encounterMonsters(game, enemies);
   const b = {
     ...(game.affixRulesGeneration === AFFIX_V2 ? { affixRulesGeneration:AFFIX_V2 } : {}),
     ...(individualWeaponRules(data,game) ? { individualWeaponRules:true } : {}),
+    ...(usesMndHealing(data, { healingRulesGeneration }) ? { healingRulesGeneration } : {}),
     v: 1, rng: seed >>> 0, round: 0, queue: [], turn: null, result: null, canFlee, firstBattle,
     allies: game.party.map((m) => ({
       statuses: Object.fromEntries((m.persist ?? []).filter((id) => data.statusEffects.has(id) && id !== 'stun' && id !== 'taunt').map((id) => [id, { turns: data.statusEffects.get(id).turns, n: 1, ...m.persistState?.[id],
@@ -2004,12 +2008,33 @@ function putBuff(buffs, key, value, turns) {
 }
 
 // ---------------- スキル ----------------
-function natureContext(data,game,b,i,cm=1){
+function modernHealingStrength(data, game, b, actor, skill) {
+  const member = game.party[actor];
+  const mnd = battleStats(data, game, b, actor).mnd;
+  return mndHealingBase(data, mnd, spellPower(data, member)) *
+    (1 + (memberMods(data, member).healp ?? 0) + equipmentHealingBonus(data, member, true)
+      + (skill ? masterHealingBonus(data, game, b, actor, skill) : 0));
+}
+
+function scaledDirectHealing(data, game, b, actor, skill, power, cm, legacyBonuses = 0) {
+  if (usesMndHealing(data, b)) return modernHealingStrength(data, game, b, actor, skill) * power * cm;
+  const member = game.party[actor], st = battleStats(data, game, b, actor);
+  return evaluate(f(data, 'heal'), { MAG: st.mag, wpow: spellPower(data, member), m: power,
+    heal_mul: weaponTraits(data, member.equip.weapon, b).heal_mul ?? 1 }) * cm * (1 + legacyBonuses);
+}
+
+function natureContext(data,game,b,i,cm=1,skill=null){
   const member=game.party[i];
   return {
     stats:()=>battleStats(data,game,b,i),
-    snapshot:()=>({mag:battleStats(data,game,b,i).mag,spell:spellPower(data,member)}),
+    snapshot:type=>type==='heal' && usesMndHealing(data,b)
+      ? { healingStrength: modernHealingStrength(data,game,b,i,skill)*cm }
+      : {mag:battleStats(data,game,b,i).mag,spell:spellPower(data,member)},
     heal:(target,power,snapshot=null)=>{
+      if (usesMndHealing(data,b)) {
+        const amount = (snapshot?.healingStrength ?? modernHealingStrength(data,game,b,i,skill)*cm)*power;
+        return healAlly(data,game,b,target,amount);
+      }
       const st=battleStats(data,game,b,i),traits=weaponTraits(data,member.equip.weapon,b);
       const value=evaluate(f(data,'heal'),{MAG:snapshot?.mag??st.mag,wpow:snapshot?.spell??spellPower(data,member),m:power,heal_mul:traits.heal_mul??1})*cm;
       return healAlly(data,game,b,target,value);
@@ -2105,14 +2130,11 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   }
   const shieldRate = cm === 1 ? Math.min(f(data, 'overheal_shield_rate_cap'), battleAffix(data,m, 'OVERHEAL_SHIELD') / 100) : 0;
   const allies = (pred = (j) => game.party[j].hp > 0) => game.party.map((x, j) => j).filter(pred);
-  const healAmt = () => {
-    const st = battleStats(data, game, b, i);
-    const traits = weaponTraits(data, m.equip.weapon, b);
-    const equipmentHealing=affixBattleV2(data,b) ? cappedEquipmentRate(data,m,'HEAL_POWER') : battleAffix(data,m,'HEAL_POWER')/100;
-    return evaluate(f(data, 'heal'), { MAG: st.mag, wpow: spellPower(data, m), m: (e.m ?? 1)
-      + (e.rules?.dance_ultimate ? (a.advancedAction?.rhythmSpent??0)*.10 : 0), heal_mul: traits.heal_mul ?? 1 }) * cm
-      * (1 + (memberMods(data, m).healp ?? 0) + equipmentHealing + masterHealingBonus(data, game, b, i, s));
-  };
+  const legacyHealingBonuses = (capped = false) => (memberMods(data, m).healp ?? 0)
+    + (capped && affixBattleV2(data,b) ? cappedEquipmentRate(data,m,'HEAL_POWER') : battleAffix(data,m,'HEAL_POWER')/100)
+    + masterHealingBonus(data, game, b, i, s);
+  const healAmt = () => scaledDirectHealing(data, game, b, i, s, (e.m ?? 1)
+    + (e.rules?.dance_ultimate ? (a.advancedAction?.rhythmSpent??0)*.10 : 0), cm, legacyHealingBonuses(true));
   if (e.master && s.kind === 'heal_all' && e.rules?.cure_statuses) {
     for (const j of allies()) if (!isPetrified(b, j)) masterCure(data, game, b, i, j, e.rules.cure_statuses, cm);
   }
@@ -2136,10 +2158,10 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     if(full)s={...s,effect:{...s.effect,m:(s.effect.m??1)*1.10}};
     delete a.decoy;
   }
-  if(e.rules?.nature){a.advancedAction.executed=true;runNature(data,game,b,i,s,target,cm,action,natureContext(data,game,b,i,cm));}
+  if(e.rules?.nature){a.advancedAction.executed=true;runNature(data,game,b,i,s,target,cm,action,natureContext(data,game,b,i,cm,s));}
   else if(e.rules?.legendary){a.advancedAction.executed=true;runLegendary(data,game,b,i,s,target,cm,action,{
     correct, stats:()=>battleStats(data,game,b,i),elementMultiplier:(enemy,element)=>elementMul(data,enemy,element),
-    heal:(t,power)=>{const st=battleStats(data,game,b,i);return healAlly(data,game,b,t,evaluate(f(data,'heal'),{MAG:st.mag,wpow:spellPower(data,m),m:power,heal_mul:weaponTraits(data,m.equip.weapon,b).heal_mul??1})*cm);},
+    heal:(t,power)=>healAlly(data,game,b,t,scaledDirectHealing(data,game,b,i,s,power,cm)),
     healRaw:(t,amount)=>healAlly(data,game,b,t,amount),
     shield:(t,amount,key)=>{const room=masterShieldRoom(data,game,b,t,key);const value=Math.max(0,Math.floor(Math.min(room,generatedShieldAmount(data,b,m,amount*cm),maxHp(data,game.party[t])*.5)));
       if(value)grantMasterEffect(b,t,key,{shield:value,remaining:2,source:i,skillId:key,grantedClock:b.actionClock});return value;},
@@ -2153,9 +2175,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   });}
   else if(e.rules?.legendary_final){a.advancedAction.executed=true;runFinal(data,game,b,i,s,target,cm,action,{
     correct, spentMp,stats:()=>battleStats(data,game,b,i),
-    heal:(t,power)=>{const st=battleStats(data,game,b,i),traits=weaponTraits(data,m.equip.weapon,b);
-      return healAlly(data,game,b,t,evaluate(f(data,'heal'),{MAG:st.mag,wpow:spellPower(data,m),m:power,heal_mul:traits.heal_mul??1})*cm
-        *(1+(memberMods(data,m).healp??0)+battleAffix(data,m,'HEAL_POWER')/100+masterHealingBonus(data,game,b,i,s)));},
+    heal:(t,power)=>healAlly(data,game,b,t,scaledDirectHealing(data,game,b,i,s,power,cm,legacyHealingBonuses())),
     revive:(t,rate)=>{const member=game.party[t];if(member.hp>0||isPetrified(b,t))return false;
       member.hp=Math.max(1,Math.round(maxHp(data,member)*rate*cm));recordRecovery(b,'ally',t,member.hp);return true;},
     cure:(t,count)=>{const candidates=Object.entries(b.allies[t].statuses??{}).filter(([id])=>
@@ -2177,9 +2197,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     elementMultiplier:(enemy,element)=>elementMul(data,enemy,element),
     elementName:element=>data.elements.get(element)?.name??element,
     heal:(t,power,cap=1)=>{
-      const st=battleStats(data,game,b,i),traits=weaponTraits(data,m.equip.weapon,b);
-      const amount=evaluate(f(data,'heal'),{MAG:st.mag,wpow:spellPower(data,m),m:power,heal_mul:traits.heal_mul??1})*cm
-        *(1+(memberMods(data,m).healp??0)+battleAffix(data,m,'HEAL_POWER')/100+masterHealingBonus(data,game,b,i,s));
+      const amount=scaledDirectHealing(data,game,b,i,s,power,cm,legacyHealingBonuses());
       return healAlly(data,game,b,t,Math.min(amount,maxHp(data,game.party[t])*cap));
     },
     healRaw:(t,amount,cap=1)=>healAlly(data,game,b,t,Math.min(amount,maxHp(data,game.party[t])*cap)),
@@ -2418,7 +2436,7 @@ function supportImproved(before, after) {
       || next.statusChances.some((chance,i)=>chance<old.statusChances[i]-1e-8);
   });
 }
-function masterBaseHealing(data, game, b, actor) {
+function magicProtectionBase(data, game, b, actor) {
   const member = game.party[actor];
   return battleStats(data, game, b, actor).mag + spellPower(data, member);
 }
@@ -2523,12 +2541,13 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
   const song = songSkill(skill);
   const passives = passiveRules(data, member);
   const songCount = new Set(Object.values(ally.masterEffects ?? {}).filter(e => e.song && e.skillId !== skill.id).map(e => e.skillId)).size;
-  let support = 1;
+  let support = 1, songMagicSupport = 0;
   if (song) {
     support += passives.reduce((sum, p) => sum + (p.instrument?.song ?? 0) + (p.song_combo && songCount >= p.song_combo.count ? p.song_combo.rate : 0), 0);
     const formula = data.basicJobRules?.song_support ?? {};
     const mag = battleStats(data, game, b, actor).mag;
-    support += (formula.mag_scale ?? .2) * mag / (mag + (formula.mag_divisor ?? 100));
+    songMagicSupport = (formula.mag_scale ?? .2) * mag / (mag + (formula.mag_divisor ?? 100));
+    support += songMagicSupport;
   }
   if (skill.kind === 'party_buff') support *= (weaponTraits(data, member.equip?.weapon, b).party_buff_mul ?? 1)
     * (1 + Math.min(.5, battleAffix(data,member, 'PARTY_BUFF_POWER') / 100));
@@ -2537,7 +2556,13 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
     const values = Object.fromEntries(Object.entries(effect.buff ?? {}).map(([key, value]) => [key, value * support * cm]));
     const regen = rules.regen;
     const healBonus = 1 + (memberMods(data, member).healp ?? 0) + battleAffix(data,member, 'HEAL_POWER') / 100;
-    const amount = regen ? (regen.frac ? maxHp(data, game.party[t]) * regen.frac : masterBaseHealing(data, game, b, actor) * regen.m) * support * cm * healBonus : 0;
+    let amount = 0;
+    if (regen) {
+      if (!regen.frac && usesMndHealing(data,b))
+        amount = modernHealingStrength(data,game,b,actor,skill) * regen.m * (support-songMagicSupport) * cm;
+      else
+        amount = (regen.frac ? maxHp(data,game.party[t])*regen.frac : magicProtectionBase(data,game,b,actor)*regen.m) * support * cm * healBonus;
+    }
     grantMasterEffect(b, t, skill.id, { values, source: actor, skillId: skill.id, song, remaining: duration,
       ...(regen ? { regen: { amount, trigger: regen.trigger } } : {}), ...(rules.mp_save ? { mpSave: rules.mp_save } : {}) });
   }
@@ -2572,7 +2597,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
     }}
   }
   if (rules.shield) for (const t of targets) {
-    const value = Math.max(0,Math.floor(Math.min(masterShieldRoom(data,game,b,t,skill.id), generatedShieldAmount(data,b,member,masterBaseHealing(data, game, b, actor) * rules.shield.m * cm))));
+    const value = Math.max(0,Math.floor(Math.min(masterShieldRoom(data,game,b,t,skill.id), generatedShieldAmount(data,b,member,magicProtectionBase(data, game, b, actor) * rules.shield.m * cm))));
     if (!value) continue;
     grantMasterEffect(b, t, skill.id, { values: {}, shield: value, remaining: rules.shield.turns, source: actor });
     log(b, `${game.party[t].name}へ防護を付与した`);

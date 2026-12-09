@@ -76,6 +76,10 @@
     "thresholds": [8.63, 9.10, 9.49, 9.84, 10.16, 10.60]
   },
   "namedCraftEffects": {
+    "cr1_staff":{"HEAL_POWER":8},
+    "cr_rainstaff":{"OVERHEAL_SHIELD":10},
+    "affinity_cr1_light_body":{"HEAL_POWER":8},
+    "affinity_cr_map4_starweave":{"HEAL_POWER":8},
     "cr1_dagger":{"STATUS_ON_HIT:poison":6.4},
     "cr1_hammer":{"STATUS_ON_HIT:stun":6.4},
     "cr1_whip":{"STATUS_ON_HIT:bind":6.4},

@@ -61,8 +61,8 @@ export function effectDisplay(data, key, value, { intrinsic = false } = {}) {
   if (key === 'ATTACK_HEAL') return { label, amount: `実ダメージの${amount}%`, separator: '：',
     note: '正解時、最も傷ついた生存中の味方一人。一行動に一回' };
   if (key === 'OVERHEAL_SHIELD') return { label, amount: `余剰回復量の${amount}%`, separator: '：',
-    note: '正解した回復魔法。付与巡と続く2巡・対象の最大HP20%まで・重ねても加算しない' };
-  const note = key === 'FIRST_HIT' ? '戦闘で最初の攻撃行動'
+    note: '通常の単体・全体回復技能で正解時。付与巡と続く2巡・対象の最大HP20%まで・重ねても加算しない' };
+  const note = key === 'FIRST_HIT'  ? '戦闘で最初の攻撃行動'
     : key === 'NORMAL_SKILL' ? '正解して通常攻撃が命中した後、次の行動が攻撃技能なら有効。他の行動で解除'
     : key === 'EVA_COUNTER' ? '物理攻撃を回避した時・一巡に一回まで'
     : key.startsWith('VS_STATUS:') ? `直接ダメージ${['sleep', 'freeze'].includes(key.slice(10)) ? '・状態解除前に判定' : ''}`

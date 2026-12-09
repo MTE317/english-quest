@@ -3,11 +3,17 @@ export const LEGACY_COMBAT = 0;
 export const DEX_COMBAT = 1;
 export const LEGACY_STATS = Object.freeze(['hp', 'mp', 'str', 'mag', 'def', 'res', 'spd', 'luk']);
 export const DEX_STATS = Object.freeze(['hp', 'mp', 'str', 'dex', 'mag', 'def', 'res', 'spd', 'luk']);
+export const MND_HEALING = 1;
 const WEAPON_STATS = ['str', 'dex', 'mag'];
 
 export function installCombatRulebook(data, config) {
   if (!config) return;
   if (![LEGACY_COMBAT, DEX_COMBAT].includes(config.activeGeneration)) throw new Error('戦闘規則の世代が不正');
+  const healing = config.healing;
+  if (healing && (![0, MND_HEALING].includes(healing.activeGeneration)
+    || !['base','gradeBase','gradePerLevel'].every(key => Number.isFinite(healing[key]) && healing[key] > 0)
+    || !['weaponShare','weaponCap'].every(key => Number.isFinite(healing[key]) && healing[key] >= 0 && healing[key] <= 1)))
+    throw new Error('戦闘規則のMND・回復補助の設定が不正');
   const expectedJobs = new Set(data.jobsById.keys());
   const jobGrades = new Map();
   if (!Array.isArray(config.jobGrades)) throw new Error('戦闘規則の職一覧が不正');
@@ -20,6 +26,17 @@ export function installCombatRulebook(data, config) {
     jobGrades.set(id, Object.freeze({ ...grades }));
   }
   if (expectedJobs.size) throw new Error(`戦闘規則の職能力が不足: ${[...expectedJobs].join(', ')}`);
+  const mndGrades = new Map();
+  if (healing) {
+    if (!Array.isArray(healing.jobGrades)) throw new Error('戦闘規則のMND職一覧が不正');
+    for (const row of healing.jobGrades) {
+      const [id, grade] = Array.isArray(row) ? row : [];
+      if (row?.length !== 2 || !jobGrades.has(id) || mndGrades.has(id) || !['A','B','C','D'].includes(grade))
+        throw new Error(`戦闘規則のMND職能力が不正: ${id}`);
+      mndGrades.set(id, grade);
+    }
+    if (mndGrades.size !== jobGrades.size) throw new Error('戦闘規則のMND職能力が不足');
+  }
 
   const expectedWeapons = new Set(data.weaponTypes.keys());
   const weaponWeights = new Map();
@@ -63,7 +80,7 @@ export function installCombatRulebook(data, config) {
     throw new Error('戦闘規則の装備・速度設定が不正');
   }
   data.combatRulebook = Object.freeze({
-    activeGeneration: config.activeGeneration, jobGrades, weaponWeights, weaponBalance: { ...weaponBalance, types, baseTypes }, dexGrowth: Object.freeze({ base, gradeBase, gradePerLevel }),
+    activeGeneration: config.activeGeneration, healing: healing ? Object.freeze({ ...healing, jobGrades: mndGrades }) : null, jobGrades, weaponWeights, weaponBalance: { ...weaponBalance, types, baseTypes }, dexGrowth: Object.freeze({ base, gradeBase, gradePerLevel }),
   });
 }
 
@@ -78,8 +95,15 @@ export function battleCombatGeneration(data, battle) {
   return memberCombatGeneration(data, battle);
 }
 
-export function playerStatKeys(generation) {
-  return generation === DEX_COMBAT ? DEX_STATS : LEGACY_STATS;
+export const activeHealingGeneration = data => data.combatRulebook?.healing?.activeGeneration ?? 0;
+export const usesMndHealing = (data, context) => activeHealingGeneration(data) === MND_HEALING
+  && context?.healingRulesGeneration === MND_HEALING;
+
+export function playerStatKeys(generation, includeMnd = false) {
+  const keys = generation === DEX_COMBAT ? DEX_STATS : LEGACY_STATS;
+  if (!includeMnd) return keys;
+  const i = keys.indexOf('mag') + 1;
+  return [...keys.slice(0, i), 'mnd', ...keys.slice(i)];
 }
 
 /** Unrounded ability contribution shared across combat, previews and recommendations. No weapon P here. */

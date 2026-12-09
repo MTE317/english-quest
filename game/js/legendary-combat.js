@@ -1,8 +1,8 @@
-import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
-import { skillRestRecovery } from './skill-rulebook.js?v=skill-retuning-1';
+import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
+import { skillRestRecovery } from './skill-rulebook.js?v=mnd-healing-1';
 // Battle-local state for the first three legendary jobs. All effects are resolved on a real action.
-import { passiveRules, grantMasterEffect } from './job-combat.js?v=playtest-bag-equip-1';
-import { maxHp, maxMp } from './character.js?v=equipment-enhancement-1';
+import { passiveRules, grantMasterEffect } from './job-combat.js?v=mnd-healing-1';
+import { maxHp, maxMp } from './character.js?v=mnd-healing-1';
 
 const rank=(data,m,id)=>passiveRules(data,m).find(x=>x.skill.id===id)?.legendary?.level??0;
 const value=(list,level)=>list[Math.min(level-1,list.length-1)];

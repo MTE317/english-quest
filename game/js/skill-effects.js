@@ -1,3 +1,4 @@
+import { activeHealingGeneration, usesMndHealing } from './combat-rulebook.js?v=mnd-healing-1';
 import { revisedSkillCopy } from './skill-ui-copy.js';
 import { skillUIMessage } from './skill-ui-text.js?v=tactical-jobs-1';
 
@@ -80,7 +81,7 @@ function elementText(data, skill) {
 }
 
 /** 装備・能力・相手による補正前の効果。実ダメージや実付与率を確定値として案内しない。 */
-export function describeSkillEffect(data, skill) {
+export function describeSkillEffect(data, skill, healing = Boolean(activeHealingGeneration(data))) {
   const effect = skill.effect ?? {};
   if (effect.description) return effect.description;
   const target = effect.tgt === 'all' ? '敵全体' : effect.tgt === 'random' ? 'ランダムな敵' : '敵一体';
@@ -109,7 +110,9 @@ export function describeSkillEffect(data, skill) {
       parts.push(`${target}に状態異常を与える${effect.base === 'mag' ? '魔法' : '技能'}`);
       break;
     case 'heal': case 'heal_all':
-      parts.push(`${skill.kind === 'heal_all' ? '味方全員' : '味方一人'}のHPを回復（MAGと魔法装備補助が基準・基礎倍率${effect.m ?? 1}倍）`);
+      if (effect.rules?.heal_frac || effect.rules?.ticket_heal)
+        parts.push(`${target}の最大HPの${pct(effect.rules.heal_frac ?? effect.rules.ticket_heal)}を回復`);
+      else parts.push(`${skill.kind === 'heal_all' ? '味方全員' : '味方一人'}のHPを回復（${healing ? 'MNDと主武器の回復補助' : 'MAGと魔法装備補助'}が基準・基礎倍率${effect.m ?? 1}倍）`);
       if (effect.cure) parts.push('状態異常も治す');
       if (effect.revive_all) parts.push(`倒れた味方を最大HPの${pct(effect.revive_all)}で蘇生（石化中を除く）`);
       break;
@@ -154,6 +157,20 @@ export function describeSkillEffect(data, skill) {
   }
   if (effect.once) parts.push('一戦に一回まで');
   return parts.length ? `${parts.join('。')}。` : '効果の説明はありません。';
+}
+
+/** 技能詳細の参照能力。短い説明文、習得条件、倍率は変更しない。 */
+export function healingSkillReference(data, skill, battle = null) {
+  const healing = battle ? usesMndHealing(data,battle) : Boolean(activeHealingGeneration(data));
+  const rules = skill.effect?.rules;
+  if (skill.id === 'white_mage_A06') return '防護の基準：MAGと魔法装備補助';
+  if (skill.kind === 'revive' || rules?.heal_frac || rules?.ticket_heal || rules?.mystic?.kagura === 'regeneration' || rules?.calm?.heal)
+    return '基準：対象の最大HP';
+  if (rules?.regen?.m || rules?.nature?.forecast === 'heal')
+    return `回復の基準：使用時の${healing ? 'MNDと主武器の回復補助' : 'MAGと魔法装備補助'}`;
+  if (['heal','heal_all'].includes(skill.kind) && !rules?.civic && !rules?.mystic)
+    return `回復の基準：${healing ? 'MNDと主武器の回復補助' : 'MAGと魔法装備補助'}`;
+  return '';
 }
 
 /** ゲーム画面用の簡素説明。 */

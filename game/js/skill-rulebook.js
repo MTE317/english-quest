@@ -1,4 +1,4 @@
-import { DEX_COMBAT, memberCombatGeneration } from './combat-rulebook.js?v=individual-weapon-rules-1';
+import { DEX_COMBAT, memberCombatGeneration } from './combat-rulebook.js?v=mnd-healing-1';
 
 const rate = x => Number.isFinite(x) && x >= 0 && x <= 1;
 const MODES = new Set(['dexTrap', 'dexAttack', 'copyBuff', 'stanceUp', 'stanceDown',

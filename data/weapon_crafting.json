@@ -8,6 +8,8 @@
     "ids": ["sword_t6","greatsword_t6","katana_t6","dagger_t6","axe_t6","spear_t6","bow_t6","hammer_t6","fist_t6","staff_t6","tome_t6","instrument_t6","gun_t6","whip_t6","scythe_t6","fan_t6","sword_t10","greatsword_t10","katana_t10","dagger_t10","axe_t10","spear_t10","bow_t10","hammer_t10","fist_t10","staff_t10","tome_t10","instrument_t10","gun_t10","whip_t10","scythe_t10","fan_t10"]
   },
   "weapons": [
+    ["mnd_staff_s6","翠脈の癒し杖","staff",6,1,null,62],
+    ["mnd_staff_s7","封樹の祈り杖","staff",7,2,null,70],
     ["w2_sword_drill","練武の剣","sword",2,1,null,18],
     ["w2_sword_warden","護り手の剣","sword",2,1,null,18],
     ["w2_greatsword_opening","先陣の大剣","greatsword",2,2,null,18],
@@ -98,6 +100,8 @@
     ["w5_fan_speed","疾羽の先陣扇","fan",5,1,null,48]
   ],
   "featuredRecipes": [
+    ["mnd_staff_s6",6700,"eq3_lab_vine_mat:2|essence_life_2:1",{"HEAL_POWER":19}],
+    ["mnd_staff_s7",10300,"eq3_sealed_tree_mat:2|essence_life_3:1",{"HEAL_POWER":13,"OVERHEAL_SHIELD":24,"MP_SAVE":20}],
     ["sword_t4",1600,"essence_humanoid_demon_1:2",{"MP_SAVE":12}],
     ["greatsword_t4",1600,"essence_beast_dragon_1:2|essence_humanoid_demon_1:1",{"WEAPON_SKILL_DMG":7}],
     ["katana_t4",1600,"essence_humanoid_demon_1:2",{"FIRST_SPD":8}],
@@ -139,7 +143,7 @@
     ["cr2_fist",750,"skeleton_rare:1|essence_soul_1:1",{"EXTRA_HIT":5}],
     ["cr2_staff",2000,"essence_life_1:1",{"HEAL_POWER":8}],
     ["cr2_staff_summer",2000,"essence_light_1:1",{"OVERHEAL_SHIELD":15}],
-    ["cr3_staff",1350,"living_tome_rare:1|essence_humanoid_demon_1:1",{"OVERHEAL_SHIELD":20}],
+    ["cr3_staff",1350,"living_tome_rare:1|essence_humanoid_demon_1:1",{"OVERHEAL_SHIELD":20,"HEAL_POWER":10}],
     ["cr2_tome",750,"skeleton_rare:1|essence_soul_1:1",{"DOT_POWER":7.2}],
     ["cr2_tome_summer",750,"fire_lizard_rare:1|essence_fire_1:1",{"STATUS_ON_HIT:burn":9.6}],
     ["cr3_tome",1350,"living_tome_rare:1|essence_humanoid_demon_1:1",{"MP_SAVE":18}],
@@ -242,7 +246,7 @@
     ["craft_bow_s4",6250,"essence_ice_1:4|essence_dark_2:1",{"STATUS_ON_HIT:freeze":7.2}],
     ["craft_hammer_s4",6250,"essence_fire_2:2|essence_earth_1:3",{"STATUS_ON_HIT:burn":9.6}],
     ["craft_fist_s4",2400,"map3_palace_pyra_rare:1|essence_fire_2:1",{"STATUS_ON_HIT:burn":9.6}],
-    ["craft_staff_s4",2400,"map3_moon_aurea_rare:1|essence_light_2:1",{"TYPE_BONUS:undead":15}],
+    ["craft_staff_s4",2400,"map3_moon_aurea_rare:1|essence_light_2:1",{"TYPE_BONUS:undead":15,"HEAL_POWER":12}],
     ["craft_tome_s4",2400,"map3_palace_glacien_rare:1|essence_ice_2:1",{"ELEM_DMG:ice":12}],
     ["craft_instrument_s4",6250,"essence_spirit_1:4|essence_soul_2:1",{"HEAL_POWER":13}],
     ["craft_gun_s4",6250,"essence_thunder_1:4|essence_machine_2:1"],

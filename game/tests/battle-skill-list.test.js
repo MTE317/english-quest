@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { el } from '../js/dom.js';
 import { effectiveSkill, skillMaxLevel, learnedSkillLevel } from '../js/growth.js';
-import { describeSkillForUI } from '../js/skill-effects.js';
+import { describeSkillForUI, healingSkillReference } from '../js/skill-effects.js';
 import { skillIcon } from '../js/ui/skill-icons.js';
 import { itemIcon } from '../js/ui/item-icons.js';
 
@@ -33,7 +33,7 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     const start = source.indexOf('  function command('), end = source.indexOf('  function chooseTarget(', start);
     const code = source.slice(start, end).replace(/^  const battleMp = .*;$/m, '');
     const context = vm.createContext({
-      el, effectiveSkill, skillMaxLevel, learnedSkillLevel, describeSkillForUI, describeSkillEffect: () => '', skillIcon, itemIcon,
+      el, effectiveSkill, skillMaxLevel, learnedSkillLevel, describeSkillForUI, healingSkillReference, describeSkillEffect: () => '', skillIcon, itemIcon,
       data: { skills: new Map([first, second, ultimate].map(skill => [skill.id, skill])), elements: new Map() },
       g: { party: [member] }, b: { turn: { i: 0 }, enemies: [{ hp: 1 }] }, actionOptions: () => opts,
       drawField() {}, battleMp: skill => skill.mp,

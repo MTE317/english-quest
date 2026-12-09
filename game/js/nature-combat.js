@@ -1,6 +1,6 @@
-import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
-import { passiveRules } from './job-combat.js?v=playtest-bag-equip-1';
-import { maxHp, maxMp } from './character.js?v=equipment-enhancement-1';
+import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
+import { passiveRules } from './job-combat.js?v=mnd-healing-1';
+import { maxHp, maxMp } from './character.js?v=mnd-healing-1';
 
 const passive=(data,m,id)=>passiveRules(data,m).find(x=>x.skill.id===id)?.nature??null;
 const alive=(game,b)=>game.party.flatMap((m,i)=>m.hp>0&&!b.allies[i].statuses?.petrify?[i]:[]);
@@ -170,7 +170,7 @@ export function runNature(data,game,b,actor,skill,target,cm,action,ctx){
     const create=(type,power,element,delay,tgt,ultimate=false)=>{
       const bonus=passive(data,m,'astrologer_P03')?.bonus??0;
       a.forecasts.push({id,name:skill.name,type,power:power*(1+bonus),element,remaining:delay,grantedClock:clock,
-        target:tgt,targets:foes(b),snapshot:ctx.snapshot(),ultimate});
+        target:tgt,targets:foes(b),snapshot:ctx.snapshot(type),ultimate});
     };
     if(r.forecast)create(r.forecast,r.power??r.guard,r.element,r.delay,target);
     if(id==='astrologer_A03')attack(target,r.power,'none');

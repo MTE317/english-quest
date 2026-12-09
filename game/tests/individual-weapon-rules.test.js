@@ -203,7 +203,7 @@ test('equipment power and SPD, staff spell base and skill MP view stay aligned t
   assert.equal(as.spd,ps.spd);
   assert.equal(spellPower(a.data,a.m),spellPower(prev.data,prev.m));
   assert.ok(ps.res>as.res);
-  assert.ok(equipmentAttackPreview(prev.data,prev.m).heal>equipmentAttackPreview(a.data,a.m).heal);
+  assert.equal(equipmentAttackPreview(prev.data,prev.m).heal,equipmentAttackPreview(a.data,a.m).heal); // MND uses the same spell support, not retired categorical healing traits
   const x=fixture('warrior','sword'), old=fixture('warrior','sword',{},false);
   const skill={...x.data.skills.get('warrior_A01'),mp:40};
   assert.ok(skillMp(old.data,old.m,skill)<skillMp(x.data,x.m,skill));

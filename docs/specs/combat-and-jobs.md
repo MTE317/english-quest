@@ -1,10 +1,10 @@
 # 戦闘・装備計算と育成
 
-[仕様索引](README.md) · [装備・制作](equipment-crafting.md) · [職の解放・転職費](town-facilities-11.md)
+[仕様索引](README.md) · [装備・制作](equipment-crafting.md) · [精神力と回復](mnd-healing.md) · [職の解放・転職費](town-facilities-11.md)
 
 ## 能力値と戦闘
 
-新規は6人編成。キャラの成長にはHP・MP・STR・DEX・MAG・DEF・RES・SPD・LUKを使う。DEXは器用さで、武器ごとのSTR／DEX／MAG依存率を通して武器攻撃に影響する。全50職の成長と16武器種の依存率は [combat_rules.json](../../data/combat_rules.json) が正本。通常攻撃・技能の威力を職名だけで一律に加減する旧倍率や、武器熟練度による倍率・表示は使わない。[熟練度廃止と旧セーブ](weapon-mastery-retirement.md)。
+新規は6人編成。キャラの成長にはHP・MP・STR・DEX・MAG・MND・DEF・RES・SPD・LUKを使う。DEXは器用さで、武器ごとのSTR／DEX／MAG依存率を通して武器攻撃に影響する。全50職の成長と16武器種の依存率は [combat_rules.json](../../data/combat_rules.json) が正本。通常攻撃・技能の威力を職名だけで一律に加減する旧倍率や、武器熟練度による倍率・表示は使わない。[熟練度廃止と旧セーブ](weapon-mastery-retirement.md)。
 
 英語の正誤は行動の効果に反映する。敵は種ごとの固定Lv・能力を持ち、地点の★は敵の能力を一律に引き上げる倍率ではない。現行の編成・例外は [敵配置データ](../../data/world_enemy_redesign.json) と [固定能力](../../data/monster_stats.csv) を参照。通常の固定個体と、個別に配置する強敵、同種のエリート補正は区別する。[旧固定能力の導入記録](fixed-monsters.md)。
 

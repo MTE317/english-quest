@@ -1,4 +1,4 @@
-import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=affix-combat-1';
+import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=mnd-healing-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js';
 import { usesMap1Loot } from './map1-crafting.js?v=craft-affix-slots-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js';
@@ -13,17 +13,17 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=equipment-enhancement-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=mnd-healing-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=total-test-1';
 import { migrateRecipeProgress, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=comprehensive-audit-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=mnd-healing-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=comprehensive-audit-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=individual-weapon-rules-1';
-import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=equipment-enhancement-1';
-import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=rank-facilities-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=mnd-healing-1';
+import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=mnd-healing-1';
+import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=mnd-healing-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=job-materials-1';
-import { memberMods } from './growth.js?v=job-materials-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=comprehensive-audit-1';
+import { memberMods } from './growth.js?v=mnd-healing-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=mnd-healing-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
@@ -397,7 +397,7 @@ export function startNextBattle(data, session) {
         enemies: structuredClone(enemies) };
     } else delete run.bossEncounter;
   }
-  const battle = createBattle(data, session.game, { enemies, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0 });
+  const battle = createBattle(data, session.game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0 });
   if (bountyFight) {
     battle.encounterKind='bounty';
     battle.encounterInstanceId=run.bountyEncounter.instanceId;
