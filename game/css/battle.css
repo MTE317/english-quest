@@ -147,6 +147,23 @@ body:has(.battle-screen) { background: #10171e; }
   font-size: clamp(2.5rem, 12vw, 3.7rem);
   line-height: 1;
 }
+.battle-enemy-weakness-art { position: relative; width: 100%; }
+.battle-skill-weakness {
+  position: absolute;
+  z-index: 1;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  border: 1px solid #ffbd72;
+  border-radius: 4px;
+  padding: 1px 3px;
+  background: #452713;
+  color: #ffcf8b;
+  font-size: .6875rem;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
 .battle-enemies:is([data-count="4"], [data-count="5"], [data-count="6"]) .battle-enemy-icon {
   min-height: 50px;
   font-size: 2.5rem;

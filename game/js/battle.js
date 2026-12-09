@@ -30,7 +30,7 @@ import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpport
 import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=mnd-healing-1';
 import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growth.js?v=clear-skill-loadout-1';
 import { monsterUnlocks } from './monster-catalog.js?v=guild-points-1';
-import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness } from './monster-knowledge.js?v=total-test-1';
+import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness, knownMonsterWeaknesses } from './monster-knowledge.js?v=battle-weakness-preview-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
   masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
   masterHealingBonus, masterStatusResist, masterStatusMultiplier, beginMasterAction, startMasterOpportunity, finishMasterOpportunity,
@@ -1393,6 +1393,68 @@ function attackTargets(b, kind, target) {
   return [alive.includes(target) ? target : alive[0]];
 }
 
+// 武器属性・属性付与・スキルによる置き換えを、実際の攻撃と弱点表示で揃える。
+function attackProfile(data, member, ally, enemy, skill, offhand = false, elementRate = id => elementMul(data, enemy, id)) {
+  const weapon = offhand ? member.equip.offhand : member.equip.weapon;
+  const wdef = weapon ? gearDef(data, weapon) : null;
+  const base = skill?.effect.base ?? 'weapon';
+  const wt = base !== 'def' && wdef ? data.weaponTypes.get(wdef.kind) : null;
+  const kind = base === 'weapon'
+    ? wt?.attackStat === 'mag' && !skill?.effect.rules?.force_physical_weapon ? 'mag' : 'phys'
+    : ['phys', 'def', 'dex'].includes(base) ? 'phys' : 'mag';
+  const imbued = base === 'weapon' && ally.imbue && kind === 'phys';
+  let elements = skill?.elements ?? [];
+  if (base === 'weapon') {
+    elements = wt?.elements ?? ['blunt'];
+    if (wdef?.addedElement) elements = [...new Set([...elements, wdef.addedElement])];
+    if (weapon) elements = [...new Set([...elements, ...Object.keys(battleGearEffects(data, member, weapon))
+      .filter(key => key.startsWith('ELEMENT:')).map(key => key.slice(8))])];
+    if (imbued) elements = [ally.imbue];
+  }
+  const bestElement = choices => choices.reduce((best, id) => elementRate(id) > elementRate(best) ? id : best);
+  if (skill?.effect.element === 'best') {
+    elements = [bestElement(skill.elements?.length ? skill.elements : ['wind', 'earth', 'water'])];
+  } else if (skill?.effect.element) elements = [skill.effect.element];
+  if (ally.weaponEnchant?.remaining > 0 && kind === 'phys' && (!skill || skill.effect.rules?.adaptive_enchant))
+    elements = [ally.weaponEnchant.element];
+  if (skill?.effect.rules?.secondary_element)
+    elements = [...new Set([...elements, skill.effect.rules.secondary_element])];
+  if (skill?.effect.rules?.choose_best_weapon_element && elements.length > 1) elements = [bestElement(elements)];
+  if (!elements.length && kind === 'mag') elements = ['none'];
+  return { weapon, wt, base, kind, elements, imbued };
+}
+
+function skillWithSelectedElement(skill, element) {
+  const state = skill.effect.rules?.element_status?.[element];
+  return { ...skill, elements: [element], effect: { ...skill.effect, element, ...(state ? { st: state } : {}) } };
+}
+
+/** 行動・乱数・図鑑を変更せず、指定された敵の判明済みの弱点を確認する。 */
+export function skillWeaknessTargets(data, game, battle, actor, action, indices) {
+  if (!indices.length || (action?.type !== 'skill' && action?.type !== 'landing')) return new Set();
+  const member = game.party[actor];
+  const ally = battle.allies[actor];
+  let skill = action.type === 'landing' ? ally.landingReady?.skill
+    : effectiveSkill(data, member, data.skills.get(action.skillId), { generation: battleCombatGeneration(data, battle) });
+  if (skill?.kind !== 'attack') return new Set();
+  const rules = skill.effect.rules;
+  // 独自の攻撃処理で属性を決める技能は、定義の属性だけで弱点を予告しない。
+  if (rules?.nature || rules?.legendary || rules?.legendary_final || rules?.trio || rules?.civic || rules?.proxy_attack)
+    return new Set();
+  const choices = rules?.choose_element ?? skill.effect.choose_element;
+  if (choices?.includes(action.element) && !rules?.choose_mode) skill = skillWithSelectedElement(skill, action.element);
+  if (rules?.gamble && !skill.effect.element) skill = skillWithSelectedElement(skill, 'pierce');
+  return new Set(indices.filter(index => {
+    const enemy = battle.enemies[index];
+    if (!enemy || !enemyCanAct(enemy)) return false;
+    const weaknesses = knownMonsterWeaknesses(game, enemy);
+    if (!weaknesses.length) return false;
+    const knownRate = id => weaknesses.includes(id) ? elementMul(data, enemy, id) : 1;
+    const { elements } = attackProfile(data, member, ally, enemy, skill, false, knownRate);
+    return elements.some(id => knownRate(id) > 1);
+  }));
+}
+
 /**
  * 1回の攻撃のダメージ（会心・命中を含む）
  * @param skill null なら通常攻撃
@@ -1402,42 +1464,15 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const a = b.allies[i];
   const st = battleStats(data, game, b, i);
   const enemy = b.enemies[e];
-  const weapon = offhand ? m.equip.offhand : m.equip.weapon;
-  const wdef = weapon ? gearDef(data, weapon) : null;
-  const wt = skill?.effect.base === 'def' ? null : wdef ? data.weaponTypes.get(wdef.kind) : null;
-  const base = skill?.effect.base ?? 'weapon';
+  const { weapon, wt, base, kind, elements: els, imbued } = attackProfile(data, m, a, enemy, skill, offhand);
   const generation = battleCombatGeneration(data, b);
   const baseOnly=individualWeaponRules(data,b);
   const staged = stagedWeaponBalance(data, wt?.id, generation,baseOnly);
   const traits = base === 'def' ? {} : weaponCategoryTraits(data,wt,b);
   const mods = memberMods(data, m);
-  let kind; let els; let hits;
-  let imb = 1;
-  if (base === 'weapon') {
-    kind = wt?.attackStat === 'mag' && !skill?.effect.rules?.force_physical_weapon ? 'mag' : 'phys';
-    els = wt?.elements ?? ['blunt'];
-    if (wdef?.addedElement) els = [...new Set([...els, wdef.addedElement])];
-    if (weapon) els = [...new Set([...els, ...Object.keys(battleGearEffects(data,m,weapon)).filter((key) => key.startsWith('ELEMENT:')).map((key) => key.slice(8))])];
-    hits = skill?.effect.master || (staged && skill) ? [1]
-      : wt?.id === 'fist' && mods.fist ? [mods.fist, mods.fist] : staged?.hits ?? (!baseOnly && wt?.hits?.length ? wt.hits : [1]);
-    if (a.imbue && kind === 'phys') { els = [a.imbue]; imb = f(data, 'imbue_mul') + (mods.imbue ?? 0); }
-  } else {
-    kind = ['phys', 'def', 'dex'].includes(base) ? 'phys' : 'mag';
-    els = skill.elements ?? [];
-    hits = [1];
-  }
-  // データに記された固定属性・精霊の最適属性を実際の攻撃に反映する。
-  if (skill?.effect.element === 'best') {
-    const choices = skill.elements?.length ? skill.elements : ['wind', 'earth', 'water'];
-    els = [choices.reduce((best, el) => elementMul(data, enemy, el) > elementMul(data, enemy, best) ? el : best, choices[0])];
-  } else if (skill?.effect.element) els = [skill.effect.element];
-  if (a.weaponEnchant?.remaining>0 && kind==='phys' && (!skill || skill.effect?.rules?.adaptive_enchant))
-    els=[a.weaponEnchant.element];
-  if(skill?.effect.rules?.secondary_element) els=[...new Set([...els,skill.effect.rules.secondary_element])];
-  if(skill?.effect.rules?.choose_best_weapon_element && els.length>1)
-    els=[els.reduce((best,element)=>elementMul(data,enemy,element)>elementMul(data,enemy,best)?element:best,els[0])];
-  if (!els.length && kind === 'mag') els = ['none'];
-  if (skill?.effect.hits) hits = skill.effect.hits;
+  const imb = imbued ? f(data, 'imbue_mul') + (mods.imbue ?? 0) : 1;
+  const hits = skill?.effect.hits ?? (base !== 'weapon' || skill?.effect.master || (staged && skill) ? [1]
+    : wt?.id === 'fist' && mods.fist ? [mods.fist, mods.fist] : staged?.hits ?? (!baseOnly && wt?.hits?.length ? wt.hits : [1]));
   const mult = ((skill?.effect.m ?? 1) + (skill?.effect.rules?.rhythm_power ?? 0)*(a.advancedAction?.rhythmSpent ?? 0))
     * (skill && base === 'weapon' && !(staged && wt?.id === 'greatsword') ? traits.weapon_skill_mul ?? 1 : 1);
   const qigong = masterTags(skill).includes('qigong') || skill?.effect.rules?.no_weapon_power;
@@ -2099,10 +2134,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   const choices = s.effect.rules?.choose_element ?? s.effect.rules?.choose_mode ?? s.effect.choose_element;
   if (choices?.length) {
     if (!choices.includes(action.element)) { log(b, '属性を選んでください'); return; }
-    if (!s.effect.rules?.choose_mode) {
-      const state = s.effect.rules?.element_status?.[action.element];
-      s = { ...s, elements: [action.element], effect: { ...s.effect, element: action.element, ...(state ? { st: state } : {}) } };
-    }
+    if (!s.effect.rules?.choose_mode) s = skillWithSelectedElement(s, action.element);
   }
   const boost = action.boost && !s.isFinal && s.kind === 'attack' && s.effect.base === 'mag'
     ? passiveRules(data, m).find(rule => rule.mp_boost)?.mp_boost : null;
