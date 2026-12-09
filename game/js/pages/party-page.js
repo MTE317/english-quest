@@ -13,7 +13,7 @@ import {
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
 } from '../character.js?v=mnd-healing-1';
 import {
-  availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, unequipAllSkills, capacity, usedCapacity,
+  availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
   commonApCost, commonBlock, learnCommon, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=clear-skill-loadout-1';
@@ -461,11 +461,14 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '', positi
   function clearLoadout() {
     refreshLoadout(() => session.transactTown(game => {
       const target = game.party[index];
-      const sub = target.equip.offhand;
-      if (unequipAllSkills(data, game, target)) {
-        return `${data.equipment.get(sub.id).name}を所持品に戻しました（二刀流の条件を満たさなくなったため）。`;
+      let message = '';
+      for (const skillId of equippedIds) {
+        const sub = target.equip.offhand;
+        if (unequipSkill(data, game, target, skillId)) {
+          message = `${data.equipment.get(sub.id).name}を所持品に戻しました（二刀流の条件を満たさなくなったため）。`;
+        }
       }
-      return '';
+      return message;
     }), selected?.id);
   }
 
@@ -534,8 +537,8 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '', positi
           if (kind !== key) switchSkillTab(() => showLoadout(index, key), '.skill-loadout-tabs [aria-selected="true"]');
         } }, label))),
     el('button', { type: 'button', class: 'ghost',
-      disabled: session.inDungeon || !(member.loadout?.actions?.length || member.loadout?.passives?.length || member.loadout?.ultimate),
-      onclick: clearLoadout }, 'すべて外す'),
+      disabled: session.inDungeon || !equippedIds.length,
+      onclick: clearLoadout }, 'このタブのスキルをすべて外す'),
     skills.length ? el('div', { class: 'shop-layout skill-shop-layout skill-loadout-layout' }, detail, grid)
       : el('section', { class: 'shop-detail skill-shop-empty' },
         el('p', { class: 'muted' }, isUltimateKind ? '習得済みの奥義はありません。同じ職の非奥義10種類を覚えると解禁されます。' : '習得済みのスキルはありません。'),

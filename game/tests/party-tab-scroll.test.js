@@ -99,6 +99,7 @@ for (const kind of ['actions', 'passives', 'ultimate']) {
       el: (tag, attrs, ...children) => ({ tag, attrs, children: children.flat(Infinity) }),
       used: { actions: 0, passives: 0 }, cap: { actions: 10, passives: 10 },
       member: { loadout: { actions: [], passives: ['passive'], ultimate: null } },
+      equippedIds: kind === 'passives' ? ['passive'] : [],
       session: { inDungeon: false }, clearLoadout: () => calls.push('clear'),
       skills: [], message: '', isUltimateKind: kind === 'ultimate',
       memberNavigation: () => null, render: (_view, ...children) => { rendered = children; },
@@ -129,8 +130,11 @@ for (const kind of ['actions', 'passives', 'ultimate']) {
     assert.deepEqual(focused, [true, true]);
 
     const clear = () => rendered[rendered.findIndex(node => node?.attrs?.role === 'tablist') + 1];
-    assert.equal(clear().children[0], 'すべて外す');
-    assert.equal(clear().attrs.disabled, false, '他のタブにだけ装着中のスキルがあっても押せる');
+    assert.equal(clear().children[0], 'このタブのスキルをすべて外す');
+    assert.equal(clear().attrs.disabled, kind !== 'passives', '選択中のタブに装着中のスキルがある場合だけ押せる');
+    context.equippedIds = ['equipped'];
+    renderLoadout();
+    assert.equal(clear().attrs.disabled, false);
     clear().attrs.onclick();
     assert.equal(calls.at(-1), 'clear');
 
@@ -138,7 +142,7 @@ for (const kind of ['actions', 'passives', 'ultimate']) {
     renderLoadout();
     assert.equal(clear().attrs.disabled, true);
     context.session.inDungeon = false;
-    context.member.loadout.passives = [];
+    context.equippedIds = [];
     renderLoadout();
     assert.equal(clear().attrs.disabled, true);
   });
