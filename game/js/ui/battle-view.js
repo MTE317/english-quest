@@ -934,6 +934,10 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       return ask(action);
     }
     const isEn = q.direction === DIRECTION.EN_JA;
+    const example = word.battleExample;
+    const showExampleInQuestion = example && isEn && (q.format == null || q.format === 'meaning');
+    const exampleSentence = () => el('div', { class: 'battle-example', lang: 'en' },
+      example.parts.map((part, index) => index % 2 ? el('strong', {}, part) : part));
     const voice = questionSpeech(q);
     const instruction = q.format === 'cloze' ? '空欄に入る英語を選ぶ' : q.format === 'situation' ? '場面に合う英語を選ぶ'
       : isEn ? '日本語の意味を選ぶ' : '英語を選ぶ';
@@ -986,7 +990,9 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         el('div', { class: `battle-result ${correct ? 'good' : 'bad'}`, role: 'status' },
           el('strong', {}, correct ? '正解！' : `正解は「${q.choices[q.answerIndex].text}」`),
           el('span', {}, `${word.en} ＝ ${word.ja}`),
-          timedOut ? el('span', {}, '時間切れ') : correct ? null : el('span', { class: 'battle-result-choice' }, `選んだ答え　${q.choices[index].text}`)),
+          timedOut ? el('span', {}, '時間切れ') : correct ? null : el('span', { class: 'battle-result-choice' }, `選んだ答え　${q.choices[index].text}`),
+          example ? el('div', { class: 'battle-result-example' }, exampleSentence(),
+            el('div', { class: 'battle-example-translation', lang: 'ja' }, example.ja)) : null),
         el('div', { class: 'battle-result-actions' },
           pronounce(voice.answer, speechOptions), el('button', { class: 'battle-next', onclick: loop }, '次へ')),
         speechStatus,
@@ -999,7 +1005,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     showPanel(title, [
       el('div', { class: 'battle-question' },
         el('div', { class: 'battle-prompt-wrap' }, el('small', {}, instruction),
-          el('div', { class: 'battle-prompt', style: 'white-space: pre-line', lang: isEn ? 'en' : 'ja' }, q.prompt)),
+          el('div', { class: 'battle-prompt', style: 'white-space: pre-line', lang: isEn ? 'en' : 'ja' }, q.prompt),
+          showExampleInQuestion ? exampleSentence() : null),
         pronounce(voice.prompt, speechOptions)),
       speechStatus,
       el('div', { class: 'battle-answers' }, q.choices.map((choice, index) =>

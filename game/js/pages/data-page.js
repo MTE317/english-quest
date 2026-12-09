@@ -1,7 +1,7 @@
 // データ確認画面：data/ のファイルごとの行数と、中身の表
 import { loadFiles, loadJson } from '../data.js?v=skill-growth-2';
 import { splitList, parseAmounts } from '../csv.js?v=skill-growth-2';
-import { buildLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
+import { buildLearningCatalog, LEARNING_V1_FILES } from '../learning-catalog.js?v=battle-vocabulary-examples-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
@@ -17,18 +17,10 @@ function summaryOf(file) {
 
 function checks(files) {
   const notes = [];
-  const keys = {
-    words: 'learning/v1/words.csv',
-    phrases: 'learning/v1/phrases.csv',
-    chunks: 'learning/v1/chunks.csv',
-    categories: 'learning/v1/categories.csv',
-    wordCategories: 'learning/v1/word_categories.csv',
-    phraseCategories: 'learning/v1/phrase_categories.csv',
-  };
-  if (Object.values(keys).every((key) => files[key])) {
+  if (Object.values(LEARNING_V1_FILES).every((key) => files[key])) {
     try {
       const catalog = buildLearningCatalog(Object.fromEntries(
-        Object.entries(keys).map(([key, filename]) => [key, files[filename].rows]),
+        Object.entries(LEARNING_V1_FILES).map(([key, filename]) => [key, files[filename].rows]),
       ));
       notes.push(`教材v${catalog.version}：単語 ${catalog.words.length}語（ゲーム内学習対象）。英作文 ${catalog.phrases.length}文・チャンク ${catalog.chunks.length}型は参照用・対象外`);
       notes.push(`7メイン・${catalog.subcategories.length}サブ、00の教材 ${catalog.wordsByStone.get('00').length}語・${catalog.phrasesByStone.get('00').length}文`);

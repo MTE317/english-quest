@@ -523,6 +523,14 @@ body:has(.battle-screen) { background: #10171e; }
   text-align: center;
   overflow-wrap: anywhere;
 }
+.battle-example {
+  color: var(--battle-dim);
+  font-size: .9rem;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.battle-example strong { color: var(--battle-gold); }
+.battle-question .battle-example { margin-top: 3px; text-align: center; }
 .battle-screen .battle-speak {
   width: 44px;
   min-height: 44px;
@@ -542,10 +550,18 @@ body:has(.battle-screen) { background: #10171e; }
   background: var(--battle-card);
   overflow-wrap: anywhere;
 }
-.battle-result.good strong { color: var(--battle-hp); }
-.battle-result.bad strong { color: #ffc0b3; }
+.battle-result.good > strong { color: var(--battle-hp); }
+.battle-result.bad > strong { color: #ffc0b3; }
 .battle-result span { font-size: .85rem; }
 .battle-result .battle-result-choice { color: var(--battle-dim); font-size: .75rem; }
+.battle-result-example {
+  display: grid;
+  gap: 2px;
+  margin-top: 4px;
+  padding-top: 5px;
+  border-top: 1px solid var(--battle-line);
+}
+.battle-example-translation { font-size: .85rem; }
 .battle-screen .battle-next {
   flex: 1;
   background: var(--battle-gold);

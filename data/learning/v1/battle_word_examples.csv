@@ -1,0 +1,801 @@
+word_id,example_en,example_ja
+EQ00-S-W001,I'll **be** your guide today.,今日は私がガイドです。
+EQ00-S-W002,I **have** a return ticket.,往復きっぷを持っています。
+EQ00-S-W003,I'll **do** the final check.,最終確認は私がします。
+EQ00-S-W004,Let's **go** to Terminal 2.,第2ターミナルへ行きましょう。
+EQ00-S-W005,Can you **come** to our office?,弊社のオフィスに来られますか？
+EQ00-S-W006,Did you **get** my email?,私のメールを受け取りましたか？
+EQ00-S-W007,Can you **make** a copy?,コピーを作ってもらえますか？
+EQ00-S-W008,Please **take** one brochure.,パンフレットを1部取ってください。
+EQ00-S-W009,Please **give** us some feedback.,私たちに意見を聞かせてください。
+EQ00-S-W010,**Put** your bag on the scale.,かばんをはかりの上に置いてください。
+EQ00-S-W011,Can I **use** this outlet?,このコンセントを使ってもいいですか？
+EQ00-S-W012,You can **see** the sea from here.,ここから海が見えます。
+EQ00-S-W013,**Look** at the departure board.,出発案内板を見てください。
+EQ00-S-W014,What did the customer **say**?,お客様は何と言っていましたか？
+EQ00-S-W015,Please **tell** me your room number.,部屋番号を教えてください。
+EQ00-S-W016,Let's **ask** about early check-in.,早めにチェックインできるか尋ねましょう。
+EQ00-S-W017,Do you **know** the Wi-Fi password?,Wi-Fiのパスワードを知っていますか？
+EQ00-S-W018,I **think** we should reschedule.,日程を変更したほうがいいと思います。
+EQ00-S-W019,I **want** a window seat.,窓側の席が欲しいです。
+EQ00-S-W020,We **need** more time to test it.,テストにはもう少し時間が必要です。
+EQ00-S-W021,I **like** quiet hotels.,静かなホテルが好きです。
+EQ00-S-W022,I'll **help** you with your luggage.,荷物を運ぶのをお手伝いします。
+EQ00-S-W023,I **work** from home on Fridays.,金曜日は自宅で働いています。
+EQ00-S-W024,Please **call** me after lunch.,昼食後に電話してください。
+EQ00-S-W025,**Try** a different password.,別のパスワードを試してください。
+EQ00-S-W026,Please **bring** your passport.,パスポートを持ってきてください。
+EQ00-S-W027,**Keep** the door closed.,ドアは閉めたままにしてください。
+EQ00-S-W028,Please **leave** the platform at once.,すぐにホームから離れてください。
+EQ00-S-W029,I can't **find** my boarding pass.,搭乗券が見つかりません。
+EQ00-S-W030,Let's **start** the meeting.,会議を始めましょう。
+EQ00-S-W031,I'll **finish** the report by noon.,正午までに報告書を仕上げます。
+EQ00-S-W032,The train isn't **moving** yet.,電車はまだ動いていません。
+EQ00-S-W033,**Turn** left at the next corner.,次の角で左に曲がってください。
+EQ00-S-W034,Could you **open** the window?,窓を開けてもらえますか？
+EQ00-S-W035,Please **close** the door quietly.,ドアを静かに閉めてください。
+EQ00-S-W036,Please **wait** in the lobby.,ロビーで待っていてください。
+EQ00-S-W037,I'll **send** you the invoice today.,今日、請求書をお送りします。
+EQ00-S-W038,Did you **receive** the confirmation email?,確認メールを受け取りましたか？
+EQ00-S-W039,Please **show** me your ticket.,きっぷを見せてください。
+EQ00-S-W040,Can I **change** my reservation?,予約を変更できますか？
+EQ00-S-W041,You can **choose** any seat.,どの席でも選べます。
+EQ00-S-W042,Let's **decide** on a date today.,今日、日程を決めましょう。
+EQ00-S-W043,Could you **explain** the return policy?,返品規定を説明してもらえますか？
+EQ00-S-W044,I'll **share** the meeting notes.,会議のメモを共有します。
+EQ00-S-W045,Please **check** your flight number.,便名を確認してください。
+EQ00-S-W046,Let's **meet** at the station.,駅で会いましょう。
+EQ00-S-W047,Can you **join** the video call?,ビデオ会議に参加できますか？
+EQ00-S-W048,Can I **pay** by card?,カードで支払えますか？
+EQ00-S-W049,Where can I **buy** a ticket?,どこできっぷを買えますか？
+EQ00-S-W050,We **spent** two hours testing it.,テストに2時間を費やしました。
+EQ00-S-W051,Book early to **save** money.,お金を節約するために早めに予約しましょう。
+EQ00-S-W052,We're **planning** a trip to Singapore.,シンガポールへの旅行を計画しています。
+EQ00-S-W053,I'll **prepare** the slides for tomorrow.,明日使うスライドを準備します。
+EQ00-S-W054,I want to **learn** more about the product.,その製品についてもっと学びたいです。
+EQ00-S-W055,Do you **remember** your room number?,部屋番号を覚えていますか？
+EQ00-S-W056,I'll **handle** the customer complaint.,お客様からの苦情には私が対応します。
+EQ00-S-W057,She **manages** our project budget.,彼女はプロジェクトの予算を管理しています。
+EQ00-S-W058,Can you **arrange** an airport pickup?,空港への迎えを手配できますか？
+EQ00-S-W059,We **solved** the problem this morning.,今朝その問題を解決しました。
+EQ00-S-W060,Let's **avoid** traveling during rush hour.,ラッシュアワーの移動は避けましょう。
+EQ00-S-W061,We need to **improve** response times.,対応時間を改善する必要があります。
+EQ00-S-W062,The hotel **provides** free breakfast.,そのホテルは朝食を無料で提供しています。
+EQ00-S-W063,We **support** customers during installation.,導入中のお客様を支援します。
+EQ00-S-W064,This job **requires** experience with Excel.,この仕事にはExcelの使用経験が必要です。
+EQ00-S-W065,We're **considering** a different supplier.,別の仕入先を検討しています。
+EQ00-S-W066,Is this a **good** time to talk?,今、お話ししても大丈夫ですか？
+EQ00-S-W067,We had **bad** weather on the trip.,旅行中は天気が悪かったです。
+EQ00-S-W068,Here's your **new** room key.,こちらが新しい部屋の鍵です。
+EQ00-S-W069,We're replacing the **old** printer.,古いプリンターを交換します。
+EQ00-S-W070,We need a **big** room for the meeting.,会議には大きな部屋が必要です。
+EQ00-S-W071,I only have a **small** bag.,小さなかばんしか持っていません。
+EQ00-S-W072,The station is **easy** to find.,駅は簡単に見つかります。
+EQ00-S-W073,This form is **hard** to read.,この用紙は読むのが難しいです。
+EQ00-S-W074,Your room is **ready** now.,お部屋の準備ができました。
+EQ00-S-W075,I'm **busy** until three.,3時までは忙しいです。
+EQ00-S-W076,Are you **available** on Tuesday?,火曜日は都合がつきますか？
+EQ00-S-W077,Is an early check-in **possible**?,早めのチェックインは可能ですか？
+EQ00-S-W078,A reservation is **necessary** on weekends.,週末は予約が必要です。
+EQ00-S-W079,This is an **important** deadline.,これは重要な締め切りです。
+EQ00-S-W080,Can we try a **different** approach?,別の方法を試せますか？
+EQ00-S-W081,Your idea is **similar** to mine.,あなたの案は私の案と似ています。
+EQ00-S-W082,Please give me **clear** instructions.,明確な指示をください。
+EQ00-S-W083,Is this the **correct** platform?,このホームで合っていますか？
+EQ00-S-W084,The address on the invoice is **wrong**.,請求書の住所が間違っています。
+EQ00-S-W085,This app is **useful** for train travel.,このアプリは電車での移動に役立ちます。
+EQ00-S-W086,Do we have **enough** time to transfer?,乗り換える時間は十分にありますか？
+EQ00-S-W087,Is it **safe** to walk there at night?,夜にそこまで歩いても安全ですか？
+EQ00-S-W088,Be **careful** with that glass door.,そのガラスのドアの扱いには注意してください。
+EQ00-S-W089,Tipping is **common** here.,ここではチップを渡すのが一般的です。
+EQ00-S-W090,I'll take my **usual** seat.,いつもの席に座ります。
+EQ00-S-W091,We need a **simple** solution.,単純な解決策が必要です。
+EQ00-S-W092,We have a **serious** problem with the server.,サーバーに深刻な問題が起きています。
+EQ00-S-W093,I have an **urgent** request.,緊急のお願いがあります。
+EQ00-S-W094,This route is **better** for large groups.,大人数で移動するなら、このルートのほうがよいです。
+EQ00-S-W095,The traffic is **worse** today.,今日は交通状況がさらに悪いです。
+EQ00-S-W096,The bed is very **comfortable**.,ベッドはとても快適です。
+EQ00-S-W097,It's **difficult** to get a taxi here.,ここでタクシーをつかまえるのは難しいです。
+EQ00-S-W098,The connection is **stable** now.,接続は今は安定しています。
+EQ00-S-W099,A delay is **likely** this afternoon.,今日の午後は遅れが出そうです。
+EQ00-S-W100,My schedule is **flexible** this week.,今週は柔軟に予定を調整できます。
+EQ00-S-W101,This is an **efficient** way to track orders.,これは注文を追跡する効率的な方法です。
+EQ00-S-W102,Bookings usually **increase** in July.,7月は例年、予約が増えます。
+EQ00-S-W103,Sales tend to **decrease** after summer.,夏が終わると売上は減少する傾向にあります。
+EQ00-S-W104,The gate will **remain** closed until noon.,搭乗口は正午まで閉まったままです。
+EQ00-S-W105,The price **depends on** the season.,料金は季節によって変わります。
+EQ00-S-W106,Sales began to **recover** in May.,5月に売上が回復し始めました。
+EQ00-S-W107,Road conditions may **worsen** overnight.,夜の間に道路状況が悪化するかもしれません。
+EQ00-S-W108,How much **time** do we have?,時間はどれくらいありますか？
+EQ00-S-W109,We spent a **day** in Kyoto.,京都で1日過ごしました。
+EQ00-S-W110,I'll be away for a **week**.,1週間不在にします。
+EQ00-S-W111,Only one **person** can sign in at a time.,一度にログインできるのは1人だけです。
+EQ00-S-W112,Many **people** commute by train here.,ここでは多くの人が電車で通勤します。
+EQ00-S-W113,What's the first **thing** we should do?,最初に何をすべきですか？
+EQ00-S-W114,Is there a quiet **place** to work?,静かに作業できる場所はありますか？
+EQ00-S-W115,What's the fastest **way** to get there?,そこへ行く一番早い方法は何ですか？
+EQ00-S-W116,I got a new **job** in Tokyo.,東京で新しい仕事に就きました。
+EQ00-S-W117,Our **team** handles customer support.,私たちのチームはカスタマーサポートを担当しています。
+EQ00-S-W118,I have a **question** about the invoice.,請求書について質問があります。
+EQ00-S-W119,Do you know the **answer** to this question?,この質問の答えを知っていますか？
+EQ00-S-W120,There's a **problem** with my reservation.,私の予約に問題があります。
+EQ00-S-W121,That's a good **idea**.,それはいい考えですね。
+EQ00-S-W122,What's the **reason** for the delay?,遅れの理由は何ですか？
+EQ00-S-W123,We found an **issue** with the update.,アップデートに問題が見つかりました。
+EQ00-S-W124,Let me repeat the main **point**.,要点をもう一度お伝えします。
+EQ00-S-W125,We're waiting for the test **result**.,テストの結果を待っています。
+EQ00-S-W126,We need a backup **plan**.,予備の計画が必要です。
+EQ00-S-W127,What's our next **task**?,次の作業は何ですか？
+EQ00-S-W128,We reached our sales **goal**.,売上目標を達成しました。
+EQ00-S-W129,A direct flight is another **option**.,直行便も選択肢の一つです。
+EQ00-S-W130,It's a busy **schedule** today.,今日は予定が詰まっています。
+EQ00-S-W131,I have a **meeting** at ten.,10時に会議があります。
+EQ00-S-W132,Did you get my **message**?,私のメッセージは届きましたか？
+EQ00-S-W133,Where can I get tourist **information**?,どこで観光情報を入手できますか？
+EQ00-S-W134,I missed one important **detail**.,重要な詳細を一つ見落としました。
+EQ00-S-W135,I made a **mistake** on the form.,用紙の記入で間違いをしました。
+EQ00-S-W136,There's been a **change** in the schedule.,予定に変更がありました。
+EQ00-S-W137,What's the **difference** between these fares?,この運賃の違いは何ですか？
+EQ00-S-W138,Could you explain the refund **process**?,返金の手順を説明してもらえますか？
+EQ00-S-W139,The **customer** asked for a refund.,顧客は返金を求めました。
+EQ00-S-W140,I work for a software **company**.,ソフトウェア会社に勤めています。
+EQ00-S-W141,We received your **request** for a refund.,返金のご依頼を受け付けました。
+EQ00-S-W142,We found a **solution** to the problem.,問題の解決策が見つかりました。
+EQ00-S-W143,Safety is our top **priority**.,安全が私たちの最優先事項です。
+EQ00-S-W144,I'll report our **progress** on Friday.,金曜日に進捗を報告します。
+EQ00-S-W145,We asked customers for **feedback**.,お客様にご意見を伺いました。
+EQ00-S-W146,My main **concern** is the cost.,一番気がかりなのは費用です。
+EQ00-S-W147,Let's try a different **approach** to training.,研修のやり方を変えてみましょう。
+EQ00-S-W148,What was the **outcome** of the meeting?,会議はどのような結果になりましたか？
+EQ00-S-W149,This is a good **opportunity** to learn.,これは学ぶよい機会です。
+EQ00-S-W150,It's my **responsibility** to check the figures.,数値を確認するのは私の責任です。
+EQ00-S-W151,A valid passport is an entry **requirement**.,有効なパスポートは入国要件です。
+EQ00-S-W152,The delay had a major **impact** on sales.,遅れは売上に大きな影響を与えました。
+EQ00-S-W153,Sign the form **and** hand it to me.,用紙に署名して、それから私に渡してください。
+EQ00-S-W154,"I called, **but** no one answered.",電話しましたが、誰も出ませんでした。
+EQ00-S-W155,You can pay in cash **or** by card.,現金またはカードで支払えます。
+EQ00-S-W156,"The office is closed, **so** I'll call tomorrow.",オフィスが閉まっているので、明日電話します。
+EQ00-S-W157,Call me **if** you need help.,もし手助けが必要なら電話してください。
+EQ00-S-W158,We stayed inside **because** it was raining.,雨が降っていたので屋内にいました。
+EQ00-S-W159,Please call me **when** you arrive.,到着したときに電話してください。
+EQ00-S-W160,My passport is **in** my bag.,パスポートはかばんの中にあります。
+EQ00-S-W161,Your receipt is **on** the counter.,レシートはカウンターの上にあります。
+EQ00-S-W162,Let's meet **at** the hotel entrance.,ホテルの入口で会いましょう。
+EQ00-S-W163,We're going **to** the airport.,空港へ向かっています。
+EQ00-S-W164,The shuttle leaves **from** Terminal 1.,シャトルバスは第1ターミナルから出発します。
+EQ00-S-W165,I'm traveling **with** a colleague.,同僚と一緒に旅行しています。
+EQ00-S-W166,This room is **for** our guests.,この部屋はお客様のためのものです。
+EQ00-S-W167,I have a question **about** my booking.,予約について質問があります。
+EQ00-S-W168,You **can** check in online.,オンラインでチェックインできます。
+EQ00-S-W169,I **will** call the supplier tomorrow.,明日、仕入先に電話するつもりです。
+EQ00-S-W170,The front desk is **not** open.,フロントは開いていません。
+EQ00-S-W171,Can we check in **now**?,今チェックインできますか？
+EQ00-S-W172,The office is closed **today**.,今日はオフィスが閉まっています。
+EQ00-S-W173,I'll send the quote **tomorrow**.,明日、見積書を送ります。
+EQ00-S-W174,We arrived **yesterday**.,昨日到着しました。
+EQ00-S-W175,I **always** keep a copy of my passport.,いつもパスポートのコピーを保管しています。
+EQ00-S-W176,I **often** travel for work.,仕事でよく出張します。
+EQ00-S-W177,I **sometimes** work from a café.,時々カフェで仕事をします。
+EQ00-S-W178,I **never** share my password.,パスワードは決して他人に教えません。
+EQ00-S-W179,**All** passengers must show ID.,すべての乗客が身分証を提示する必要があります。
+EQ00-S-W180,**Some** trains stop at this station.,この駅に停車する電車もいくつかあります。
+EQ00-S-W181,The room is **very** quiet.,部屋はとても静かです。
+EQ00-S-W182,I **only** need one ticket.,きっぷは1枚だけ必要です。
+EQ00-S-W183,The hotel **also** offers free parking.,ホテルでは無料駐車場も提供しています。
+EQ00-S-W184,We need **more** staff this week.,今週はさらに多くの人員が必要です。
+EQ00-S-W185,Let's talk **before** the meeting.,会議の前に話しましょう。
+EQ00-S-W186,Let's get coffee **after** lunch.,昼食の後にコーヒーを飲みましょう。
+EQ00-S-W187,I've **already** checked in.,すでにチェックインを済ませました。
+EQ00-S-W188,We're **still** waiting for approval.,まだ承認を待っています。
+EQ00-S-W189,My luggage hasn't arrived **yet**.,荷物がまだ届いていません。
+EQ00-S-W190,The train will leave **soon**.,電車はまもなく出発します。
+EQ00-S-W191,I'll call you **later**.,後で電話します。
+EQ00-S-W192,I **usually** take the bus to work.,普段はバスで通勤しています。
+EQ00-S-W193,The flight will **probably** be delayed.,その便はおそらく遅れます。
+EQ00-S-W194,We received **several** requests today.,今日は依頼がいくつか届きました。
+EQ00-S-W195,Do you have **any** questions?,何か質問はありますか？
+EQ00-S-W196,**Every** employee gets a badge.,すべての従業員に社員証が支給されます。
+EQ00-S-W197,Please reply **by** Friday.,金曜日までに返信してください。
+EQ00-S-W198,I'll be here **until** five.,5時までずっとここにいます。
+EQ00-S-W199,We **should** check the numbers again.,数値をもう一度確認すべきです。
+EQ00-S-W200,**Could** you send me the link?,リンクを送っていただけますか？
+EQ00-S-W201,**Would** you forward me the invoice?,請求書を転送していただけますか？
+EQ00-S-W202,"Check in first, **then** go through security.",まずチェックインし、それから保安検査に進んでください。
+EQ00-S-W203,You **must** show your passport at check-in.,チェックイン時にパスポートを提示しなければなりません。
+EQ00-S-W204,"**Although** it was raining, the tour went ahead.",雨は降っていましたが、ツアーは予定どおり行われました。
+EQ00-S-W205,We can't ship it **unless** you confirm the address.,住所を確認していただけない限り、発送できません。
+EQ00-S-W206,"The train is full, so let's take a bus **instead**.",電車が満席なので、代わりにバスに乗りましょう。
+EQ00-S-W207,"The cheaper route, **however**, takes longer.",しかし、安いほうのルートは時間がかかります。
+EQ00-S-W208,I usually **wake up** before my alarm.,普段はアラームが鳴る前に目が覚めます。
+EQ00-S-W209,I **got up** early to catch my flight.,飛行機に乗るために早起きしました。
+EQ00-S-W210,Please **sit down** while you wait.,座ってお待ちください。
+EQ00-S-W211,I'll **come back** after lunch.,昼食後に戻ってきます。
+EQ00-S-W212,Do you want to **go out** for dinner?,夕食を食べに出かけませんか？
+EQ00-S-W213,I'm **looking for** the baggage claim area.,手荷物受取所を探しています。
+EQ00-S-W214,We need to **find out** what caused the error.,エラーの原因を突き止める必要があります。
+EQ00-S-W215,Please **look at** the screen.,画面を見てください。
+EQ00-S-W216,Could you **look after** my cat while I'm away?,留守の間、猫の世話をしてもらえますか？
+EQ00-S-W217,I'll **pick** you **up** at the airport.,空港に迎えに行きます。
+EQ00-S-W218,Please **turn on** the projector.,プロジェクターの電源を入れてください。
+EQ00-S-W219,**Turn off** your phone before takeoff.,離陸前に携帯電話の電源を切ってください。
+EQ00-S-W220,Please **put on** your headphones.,ヘッドホンを着けてください。
+EQ00-S-W221,Please **take off** your shoes here.,ここで靴を脱いでください。
+EQ00-S-W222,**Get in** the taxi on this side.,こちら側からタクシーに乗り込んでください。
+EQ00-S-W223,We couldn't **get out** of the building.,建物の外に出られませんでした。
+EQ00-S-W224,**Come in** and take a seat.,中に入ってお座りください。
+EQ00-S-W225,I need to **go back** to the hotel.,ホテルに戻る必要があります。
+EQ00-S-W226,Don't **give up** on the project yet.,まだそのプロジェクトをあきらめないでください。
+EQ00-S-W227,It's hard to **keep up with** all the changes.,すべての変更についていくのは大変です。
+EQ00-S-W228,**Check out** the new seat map before booking.,予約前に新しい座席表を確認してください。
+EQ00-S-W229,Can you help me **set up** my email account?,メールアカウントの設定を手伝ってもらえますか？
+EQ00-S-W230,Please **fill out** this customs form.,この税関申告書に記入してください。
+EQ00-S-W231,**Write down** your booking number.,予約番号を書き留めてください。
+EQ00-S-W232,Can I **call** you **back** in ten minutes?,10分後に折り返し電話してもいいですか？
+EQ00-S-W233,I'll **get back to** you by Friday.,金曜日までに折り返しご連絡します。
+EQ00-S-W234,We need to **deal with** this complaint today.,この苦情には今日中に対応する必要があります。
+EQ00-S-W235,Can you **take care of** my dog this weekend?,今週末、犬の世話をしてもらえますか？
+EQ00-S-W236,I'm **working on** the budget proposal.,予算案の作成に取り組んでいます。
+EQ00-S-W237,We can **go ahead** with the booking now.,これで予約手続きを先に進められます。
+EQ00-S-W238,We'll **look into** the billing error.,請求の誤りを調査します。
+EQ00-S-W239,I can't **figure out** how this ticket machine works.,この券売機の使い方がわかりません。
+EQ00-S-W240,I'll **follow up on** your refund request tomorrow.,明日、返金依頼の進捗を確認します。
+EQ00-S-W241,Can you **come up with** a backup plan?,予備の計画を考えてもらえますか？
+EQ00-S-W242,We'll **carry out** the checks tomorrow.,明日、点検を実施します。
+EQ00-S-W243,Let's **put off** the meeting until next week.,会議を来週まで延期しましょう。
+EQ00-S-W244,Let's **go through** the contract together.,契約書を一緒に詳しく確認しましょう。
+EQ00-S-W245,I'll **bring up** the issue at our meeting.,その問題を会議で話題に出します。
+EQ00-S-W246,We **ran into** a problem during installation.,インストール中に問題に遭遇しました。
+EQ00-S-W247,We'll **sort out** the payment issue today.,支払いの問題は今日中に解決します。
+EQ00-S-W248,**Who** is in charge of this project?,このプロジェクトの担当者は誰ですか？
+EQ00-S-W249,**What** should I bring to the meeting?,会議には何を持っていけばいいですか？
+EQ00-S-W250,**Where** is the nearest station?,最寄りの駅はどこですか？
+EQ00-S-W251,**Why** was the flight canceled?,なぜその便は欠航したのですか？
+EQ00-S-W252,**How** do I get to the hotel?,ホテルにはどうやって行けばいいですか？
+EQ00-S-W253,**Which** of these two trains goes to Paris?,この2本のうち、どちらがパリ行きですか？
+EQ00-S-W254,Could you **repeat** the room number?,部屋番号をもう一度言ってもらえますか？
+EQ00-S-W255,Could you **clarify** the payment terms?,支払い条件を明確にしてもらえますか？
+EQ00-S-W256,"**Yes**, that's my suitcase.",はい、それは私のスーツケースです。
+EQ00-S-W257,"**No**, I haven't checked in yet.",いいえ、まだチェックインしていません。
+EQ00-S-W258,"**Sure**, I can send it today.",もちろん、今日お送りできます。
+EQ00-S-W259,I **understand** why you're concerned.,ご心配の理由は理解しています。
+EQ00-S-W260,"**Exactly**, the invoice is due today.",そのとおりです。支払いの期限は今日です。
+EQ00-S-W261,**Please** sign here.,ここに署名をお願いします。
+EQ00-S-W262,I **suggest** leaving before rush hour.,ラッシュアワーの前に出発することを提案します。
+EQ00-S-W263,They **offered** to pick us up.,迎えに来てくれると申し出てくれました。
+EQ00-S-W264,We **accepted** the supplier's offer.,仕入先の申し出を受け入れました。
+EQ00-S-W265,We had to **refuse** the request.,その依頼を断らざるを得ませんでした。
+EQ00-S-W266,I **agree** with your proposal.,あなたの提案に賛成です。
+EQ00-S-W267,I **prefer** an aisle seat.,通路側の席のほうが好きです。
+EQ00-S-W268,Can you **recommend** a local restaurant?,地元のレストランを勧めてもらえますか？
+EQ00-S-W269,We **apologize** for the delay.,遅れたことをおわびいたします。
+EQ00-S-W270,Is it **true** that breakfast is included?,朝食が含まれているというのは本当ですか？
+EQ00-S-W271,The system showed a **false** warning.,システムが誤った警告を表示しました。
+EQ00-S-W272,I'd like your **opinion** on this plan.,この計画についてご意見を伺いたいです。
+EQ00-S-W273,I **believe** we made the right choice.,私たちは正しい選択をしたと信じています。
+EQ00-S-W274,Can you **guess** why the payment failed?,支払いが通らなかった理由を推測できますか？
+EQ00-S-W275,What does this sign **mean**?,この標識は何を意味しますか？
+EQ00-S-W276,Your feedback **matters** to us.,皆様のご意見は私たちにとって重要です。
+EQ00-S-W277,Let's **compare** the two quotes.,2つの見積もりを比べましょう。
+EQ00-S-W278,The report is based on **facts**.,報告書は事実に基づいています。
+EQ00-S-W279,"In that **case**, I'll take the next train.",その場合は、次の電車に乗ります。
+EQ00-S-W280,Let's **assume** the train is on time.,電車が定刻どおりだと仮定しましょう。
+EQ00-S-W281,Try to see it from the customer's **perspective**.,お客様の視点から見てみてください。
+EQ00-S-W282,Do we have any **evidence** to support this claim?,この主張を裏付ける根拠はありますか？
+EQ00-S-W283,We reached the same **conclusion**.,同じ結論に達しました。
+EQ00-S-W284,I sent you an **email** about the delay.,遅れについてメールを送りました。
+EQ00-S-W285,Please **report** any problems to the front desk.,問題があればフロントに報告してください。
+EQ00-S-W286,Please **follow** the instructions on the screen.,画面の指示に従ってください。
+EQ00-S-W287,I'll **update** you on the delivery tomorrow.,明日、配送の最新状況をお伝えします。
+EQ00-S-W288,Please **contact** customer support.,カスタマーサポートに連絡してください。
+EQ00-S-W289,Could you **confirm** my reservation?,私の予約を確認してもらえますか？
+EQ00-S-W290,Please **inform** us of any changes.,変更があればお知らせください。
+EQ00-S-W291,I'll **reply** to your email this afternoon.,今日の午後、メールに返信します。
+EQ00-S-W292,Could you **remind** me to call the hotel?,ホテルに電話することを思い出させてもらえますか？
+EQ00-S-W293,Please **attach** the receipt to your email.,領収書をメールに添付してください。
+EQ00-S-W294,Please **submit** the form by Friday.,金曜日までに用紙を提出してください。
+EQ00-S-W295,I can't **attend** tomorrow's meeting.,明日の会議には出席できません。
+EQ00-S-W296,We had to **postpone** the site visit.,現地訪問を延期せざるを得ませんでした。
+EQ00-S-W297,I'll **coordinate** the schedule with both teams.,両チームと日程を調整します。
+EQ00-S-W298,Please **notify** us if your flight is delayed.,便が遅れる場合はご連絡ください。
+EQ00-S-W299,We **monitor** the server around the clock.,サーバーを24時間体制で監視しています。
+EQ00-S-W300,I'll **escalate** this issue to my manager.,この問題は上司に報告して対応を引き継ぎます。
+EQ00-A-W001,Let's **create** a shared calendar.,共有カレンダーを作りましょう。
+EQ00-A-W002,We're **developing** a booking app.,予約アプリを開発しています。
+EQ00-A-W003,We need to **build** a new website.,新しいウェブサイトを構築する必要があります。
+EQ00-A-W004,Can you **organize** the files by date?,ファイルを日付順に整理できますか？
+EQ00-A-W005,Please **collect** the receipts from everyone.,全員から領収書を集めてください。
+EQ00-A-W006,Can you **deliver** it to my hotel?,ホテルまで届けてもらえますか？
+EQ00-A-W007,We **visited** the museum yesterday.,昨日は博物館を訪れました。
+EQ00-A-W008,I **travel** abroad twice a year.,年に2回、海外へ旅行します。
+EQ00-A-W009,Can you **drive** a manual car?,マニュアル車を運転できますか？
+EQ00-A-W010,We **rode** the subway to the airport.,地下鉄に乗って空港へ行きました。
+EQ00-A-W011,Can we **walk** to the hotel?,ホテルまで歩いて行けますか？
+EQ00-A-W012,We **ran** to catch the train.,電車に間に合うように走りました。
+EQ00-A-W013,Can you **carry** this box upstairs?,この箱を上の階まで運んでもらえますか？
+EQ00-A-W014,Can I **borrow** a phone charger?,携帯電話の充電器を借りてもいいですか？
+EQ00-A-W015,Can you **lend** me a pen?,ペンを貸してもらえますか？
+EQ00-A-W016,Please **return** the key at checkout.,チェックアウト時に鍵を返してください。
+EQ00-A-W017,Please **enter** through the main door.,正面玄関から入ってください。
+EQ00-A-W018,Please **exit** through the rear door.,後ろのドアから出てください。
+EQ00-A-W019,**Remove** the old label from the box.,箱から古いラベルを取り除いてください。
+EQ00-A-W020,We need to **replace** the battery.,バッテリーを交換する必要があります。
+EQ00-A-W021,Please **add** me to the mailing list.,メーリングリストに私を追加してください。
+EQ00-A-W022,Don't **delete** the original file.,元のファイルを削除しないでください。
+EQ00-A-W023,**Copy** this link to your clipboard.,このリンクをクリップボードにコピーしてください。
+EQ00-A-W024,**Paste** the link into the chat.,リンクをチャット欄に貼り付けてください。
+EQ00-A-W025,Could you **print** my boarding pass?,搭乗券を印刷してもらえますか？
+EQ00-A-W026,Please **upload** the signed form.,署名済みの用紙をアップロードしてください。
+EQ00-A-W027,You can **download** the map before your trip.,旅行前に地図をダウンロードできます。
+EQ00-A-W028,**Type** your password in this box.,この欄にパスワードを入力してください。
+EQ00-A-W029,Please **sign** the contract here.,契約書のここに署名してください。
+EQ00-A-W030,Can you **cover** the front desk this afternoon?,今日の午後は受付を担当してもらえますか？
+EQ00-A-W031,Be careful not to **break** the screen.,画面を壊さないように気をつけてください。
+EQ00-A-W032,Please **throw** the empty bottle into the bin.,空きボトルをごみ箱に投げ入れてください。
+EQ00-A-W033,The hotel cat **caught** a mouse.,ホテルの猫がネズミを捕まえました。
+EQ00-A-W034,We should **reach** the airport by six.,6時までに空港に着くはずです。
+EQ00-A-W035,Could you **pass** me the map?,地図を渡してもらえますか？
+EQ00-A-W036,We **failed** to meet the deadline.,締め切りに間に合わせることができませんでした。
+EQ00-A-W037,**Select** your preferred language.,希望する言語を選択してください。
+EQ00-A-W038,Can I **connect** to the hotel Wi-Fi?,ホテルのWi-Fiに接続できますか？
+EQ00-A-W039,She **leads** the support team.,彼女はサポートチームを率いています。
+EQ00-A-W040,The hotel **raised** its room rates.,そのホテルは宿泊料金を上げました。
+EQ00-A-W041,Could you **lower** the volume?,音量を下げてもらえますか？
+EQ00-A-W042,Let's **switch** to the backup server.,予備のサーバーに切り替えましょう。
+EQ00-A-W043,**Push** the green button to open the door.,緑のボタンを押すとドアが開きます。
+EQ00-A-W044,**Pull** the handle toward you.,取っ手を手前に引いてください。
+EQ00-A-W045,Can you **count** the boxes in storage?,保管している箱の数を数えてもらえますか？
+EQ00-B-W001,We'll **implement** the new policy next month.,来月、新しい方針を導入します。
+EQ00-B-W002,We need to **maintain** service quality.,サービスの品質を維持する必要があります。
+EQ00-B-W003,Let's **establish** a clear approval process.,明確な承認手順を確立しましょう。
+EQ00-B-W004,Do you know how to **operate** this machine?,この機械の操作方法を知っていますか？
+EQ00-B-W005,**Execute** this command to restart the server.,サーバーを再起動するには、このコマンドを実行してください。
+EQ00-B-W006,Let's **streamline** the approval process.,承認手順を効率化しましょう。
+EQ00-B-W007,The update will **enhance** security.,このアップデートでセキュリティが向上します。
+EQ00-B-W008,A shared agenda can **facilitate** discussion.,議題を共有すると議論を円滑に進められます。
+EQ00-B-W009,We'll **conduct** a customer survey next week.,来週、顧客アンケートを実施します。
+EQ00-B-W010,Let's **allocate** more time for testing.,テストにもっと時間を割り当てましょう。
+EQ00-B-W011,I'll **delegate** this task to my assistant.,この作業はアシスタントに任せます。
+EQ00-B-W012,We need to **adapt** to the new system.,新しいシステムに適応する必要があります。
+EQ00-B-W013,Please **revise** the second paragraph.,第2段落を修正してください。
+EQ00-B-W014,We plan to **expand** our service area.,サービス提供地域を拡大する予定です。
+EQ00-B-W015,Let's **combine** the two reports into one.,2つの報告書を1つにまとめましょう。
+EQ00-B-W016,Please **separate** the receipts by trip.,旅行ごとに領収書を分けてください。
+EQ00-B-W017,I'll **transfer** the files to the new server.,ファイルを新しいサーバーに移します。
+EQ00-B-W018,Can you **retrieve** the file from the backup?,バックアップからファイルを取り出せますか？
+EQ00-B-W019,Please **install** the latest version of the app.,アプリの最新版をインストールしてください。
+EQ00-B-W020,We'll **deploy** the update after business hours.,営業時間後にアップデートを展開します。
+EQ00-B-W021,We need to **integrate** the two systems.,2つのシステムを統合する必要があります。
+EQ00-B-W022,Can you **configure** the printer for Wi-Fi?,プリンターをWi-Fiで使えるよう設定できますか？
+EQ00-B-W023,We'll **migrate** to the new system next week.,来週、新しいシステムに移行します。
+EQ00-B-W024,Let's **automate** the weekly report.,週次報告書の作成を自動化しましょう。
+EQ00-B-W025,This map will help you **navigate** the airport.,この地図があれば空港内で道順をたどりやすくなります。
+EQ00-A-W046,To **whom** should I send the invoice?,請求書は誰に送ればよいですか？
+EQ00-A-W047,**Whose** suitcase is this?,これは誰のスーツケースですか？
+EQ00-A-W048,Could you check **whether** breakfast is included?,朝食が含まれているか確認してもらえますか？
+EQ00-A-W049,Take **whatever** you need for the trip.,旅行に必要なものは何でも持って行ってください。
+EQ00-A-W050,**Whoever** answers the phone can help you.,電話に出た人なら誰でも対応できます。
+EQ00-A-W051,This card works **wherever** contactless payments are accepted.,このカードはタッチ決済に対応している場所ならどこでも使えます。
+EQ00-A-W052,Call me **whenever** you need help.,手助けが必要になったらいつでも電話してください。
+EQ00-A-W053,**Someone** left a bag in the lobby.,誰かがロビーにかばんを置き忘れました。
+EQ00-A-W054,Does **anyone** know the Wi-Fi password?,誰かWi-Fiのパスワードを知っていますか？
+EQ00-A-W055,**Everyone** needs to sign in.,全員、受付で名前を記入する必要があります。
+EQ00-A-W056,**Nobody** answered the phone.,誰も電話に出ませんでした。
+EQ00-A-W057,There's **something** wrong with the printer.,プリンターの何かがおかしいです。
+EQ00-A-W058,Do you need **anything** from the store?,お店で何か買ってきてほしいものはありますか？
+EQ00-A-W059,**Nothing** has changed since yesterday.,昨日から何も変わっていません。
+EQ00-A-W060,Is **everything** ready for the meeting?,会議の準備はすべて整っていますか？
+EQ00-A-W061,Let's eat **somewhere** near the station.,駅の近くのどこかで食べましょう。
+EQ00-A-W062,You can sit **anywhere** in this section.,この区画ならどこに座っても大丈夫です。
+EQ00-A-W063,Is there anything **else** you need?,ほかに必要なものはありますか？
+EQ00-A-W064,You can take **either** of these two trains.,この2本のどちらか一方に乗れば大丈夫です。
+EQ00-A-W065,**Neither** of these cards works here.,この2枚のカードはどちらもここでは使えません。
+EQ00-A-W066,**Both** rooms have a sea view.,両方の部屋から海が見えます。
+EQ00-A-W067,Can I have **another** room key?,部屋の鍵をもう1枚もらえますか？
+EQ00-A-W068,Could you give me a **specific** date?,具体的な日付を教えてもらえますか？
+EQ00-A-W069,Do you know the **exact** departure time?,正確な出発時刻はわかりますか？
+EQ00-A-W070,Can you send me the hotel's **location**?,ホテルの場所を送ってもらえますか？
+EQ00-A-W071,What's the **purpose** of your visit?,訪問の目的は何ですか？
+EQ00-A-W072,Could you give me an **example**?,例を一つ挙げてもらえますか？
+EQ00-A-W073,What's the **source** of this information?,この情報の出所はどこですか？
+EQ00-B-W026,"**Whichever** route you take, you'll reach the station.",どちらのルートでも駅に着きます。
+EQ00-B-W027,There's **nowhere** to park near the hotel.,ホテルの近くには駐車できる場所がどこにもありません。
+EQ00-B-W028,Are you looking for a **particular** size?,特定のサイズをお探しですか？
+EQ00-B-W029,Can you tell me **precisely** where it happened?,どこで起きたか正確に教えてもらえますか？
+EQ00-B-W030,The ride takes **roughly** an hour.,乗車時間はおおよそ1時間です。
+EQ00-B-W031,The tour lasts **approximately** two hours.,ツアーは約2時間です。
+EQ00-B-W032,Please enter the **quantity** you need.,必要な数量を入力してください。
+EQ00-B-W033,We've increased the **frequency** of our checks.,点検の頻度を増やしました。
+EQ00-B-W034,Could you explain the **background** to this decision?,この決定に至った背景を説明してもらえますか？
+EQ00-B-W035,What is the **origin** of this local tradition?,この土地の伝統はどこに起源がありますか？
+EQ00-B-W036,Keep this guide as a **reference**.,このガイドを参照資料として保管してください。
+EQ00-B-W037,What's the **relevance** of this data to our project?,このデータは私たちのプロジェクトとどう関係していますか？
+EQ00-B-W038,This request is outside the **scope** of our contract.,この依頼は契約の範囲外です。
+EQ00-B-W039,Thank you for your **inquiry** about group rates.,団体料金についてのお問い合わせありがとうございます。
+EQ00-B-W040,"Which dates, **specifically**, are you available?",具体的には、どの日ならご都合がつきますか？
+EQ00-B-W041,I can **identify with** customers who feel ignored.,話を聞いてもらえないと感じるお客様の気持ちはわかります。
+EQ00-A-W074,Please **verify** your payment details.,支払い情報が正しいか確認してください。
+EQ00-A-W075,Please double-check the address to **ensure** delivery.,確実に届くよう、住所をもう一度確認してください。
+EQ00-A-W076,Please **specify** a date for delivery.,配達日を明示してください。
+EQ00-A-W077,We need to **identify** the cause of the problem.,問題の原因を特定する必要があります。
+EQ00-A-W078,Let's **define** what counts as an urgent request.,何を緊急の依頼とみなすか定義しましょう。
+EQ00-A-W079,Can you **distinguish** between the two alerts?,2つの警告を区別できますか？
+EQ00-A-W080,How should we **interpret** these survey results?,この調査結果をどう解釈すべきでしょうか？
+EQ00-A-W081,Could you **rephrase** the question?,質問を言い換えてもらえますか？
+EQ00-A-W082,Can you **paraphrase** the policy in plain English?,その方針をわかりやすい英語で言い換えられますか？
+EQ00-A-W083,Let me use a simple example to **illustrate** the point.,簡単な例を挙げて要点を説明します。
+EQ00-A-W084,I'll **demonstrate** how to use the ticket machine.,券売機の使い方を実演します。
+EQ00-A-W085,Please **reference** the previous report in your proposal.,提案書では前回の報告書を参照してください。
+EQ00-A-W086,The meaning changes depending on the **context**.,意味は文脈によって変わります。
+EQ00-A-W087,What's the **meaning** of this phrase?,このフレーズの意味は何ですか？
+EQ00-A-W088,What's your **definition** of a priority case?,優先案件をどのように定義していますか？
+EQ00-A-W089,Could you check the **spelling** of my name?,私の名前のつづりを確認してもらえますか？
+EQ00-A-W090,Could you help me with my **pronunciation**?,発音を教えてもらえますか？
+EQ00-A-W091,Our guide spoke with an Australian **accent**.,ガイドはオーストラリアなまりで話していました。
+EQ00-A-W092,This translation misses a subtle **nuance**.,この翻訳では微妙なニュアンスが抜けています。
+EQ00-A-W093,The instructions are **straightforward**.,手順はわかりやすいです。
+EQ00-B-W042,Let's remove any **ambiguity** from the contract.,契約書から曖昧な点をなくしましょう。
+EQ00-B-W043,The instructions on the form are **ambiguous**.,用紙の説明が曖昧です。
+EQ00-B-W044,I need **clarification** on the cancellation policy.,キャンセル規定について補足説明をお願いします。
+EQ00-B-W045,What's your **interpretation** of this clause?,この条項をどう解釈していますか？
+EQ00-B-W046,Customers may **misinterpret** this warning.,お客様がこの警告の意味を誤解するかもしれません。
+EQ00-B-W047,That's a common **misconception** about the policy.,それはその方針についてよくある誤解です。
+EQ00-B-W048,We found a **discrepancy** between the two invoices.,2通の請求書に食い違いが見つかりました。
+EQ00-B-W049,Could you **elaborate** on your proposal?,ご提案について詳しく説明してもらえますか？
+EQ00-B-W050,We need more data to **validate** our assumptions.,私たちの仮定が妥当か確認するには、さらにデータが必要です。
+EQ00-B-W051,Please **cross-check** the amounts against the receipts.,金額を領収書と照合して確認してください。
+EQ00-B-W052,Can you **substantiate** that claim with data?,その主張の裏付けとなるデータを示せますか？
+EQ00-A-W094,"**Absolutely**, the customer comes first.",まったくそのとおりです。お客様が最優先です。
+EQ00-A-W095,I'll **definitely** send it by tomorrow.,明日までに必ず送ります。
+EQ00-A-W096,I can **certainly** help you with that.,もちろん、その件はお手伝いできます。
+EQ00-A-W097,"**Indeed**, the new route is faster.",確かに、新しいルートのほうが速いです。
+EQ00-A-W098,Friday morning is **fine** with me.,金曜日の午前で問題ありません。
+EQ00-A-W099,Is it **okay** to leave my bags here?,ここに荷物を置いても大丈夫ですか？
+EQ00-A-W100,Is it **alright** if I sit here?,ここに座っても大丈夫ですか？
+EQ00-A-W101,We felt **welcome** at the hotel.,ホテルで歓迎されていると感じました。
+EQ00-A-W102,It was a **pleasure** working with you.,ご一緒に仕事ができてうれしかったです。
+EQ00-A-W103,**Thanks** for getting back to me so quickly.,すぐに返信していただき、ありがとうございます。
+EQ00-A-W104,We're **thankful** for your support.,ご支援に感謝しています。
+EQ00-A-W105,I'm **glad** you could join us.,ご参加いただけてうれしいです。
+EQ00-A-W106,I was **surprised** by the extra charge.,追加料金に驚きました。
+EQ00-A-W107,I'm **sorry** about the mistake.,間違いがあり、申し訳ありません。
+EQ00-A-W108,I'm **worried** about missing my connection.,乗り継ぎに間に合わないのではと心配しています。
+EQ00-A-W109,I'm **excited** about our trip to Italy.,イタリア旅行が楽しみでわくわくしています。
+EQ00-A-W110,She looks **happy** in her new job.,彼女は新しい仕事に就いて幸せそうです。
+EQ00-A-W111,I was **sad** to leave Kyoto.,京都を離れるのが悲しかったです。
+EQ00-A-W112,The view from our room was **awesome**.,部屋からの眺めはすばらしかったです。
+EQ00-A-W113,That's an **interesting** idea for the next release.,次のリリースに向けた興味深い案ですね。
+EQ00-A-W114,I'm **confused** about the extra fee.,追加料金のことで混乱しています。
+EQ00-A-W115,I **appreciate** your quick response.,迅速なご返信に感謝します。
+EQ00-B-W053,Try to show **empathy** when customers are upset.,お客様が不満を感じているときは、共感を示すようにしてください。
+EQ00-B-W054,I felt **sympathy** for the stranded passengers.,足止めされた乗客の方々に同情しました。
+EQ00-B-W055,I understand your **frustration** with the delay.,遅れにいら立つお気持ちはわかります。
+EQ00-B-W056,We were **disappointed** with the service.,サービスにはがっかりしました。
+EQ00-B-W057,It was **embarrassing** to forget the client's name.,取引先の方の名前を忘れてしまい、恥ずかしかったです。
+EQ00-B-W058,There was an **awkward** silence after the question.,質問の後、気まずい沈黙がありました。
+EQ00-B-W059,It was **reassuring** to hear that the booking was confirmed.,予約が確認できたと聞いて安心しました。
+EQ00-B-W060,It was **thoughtful** of you to book a quiet room.,静かな部屋を予約してくれて、気遣いがうれしかったです。
+EQ00-B-W061,I was **relieved** to find my passport.,パスポートが見つかってほっとしました。
+EQ00-B-W062,I'm **grateful** for your help with the move.,引っ越しを手伝ってくれて感謝しています。
+EQ00-B-W063,We had a **delightful** evening in Rome.,ローマでとても楽しい夜を過ごしました。
+EQ00-B-W064,We received an **overwhelming** number of requests.,対応しきれないほど多くの依頼が届きました。
+EQ00-B-W065,The view from the summit was **astonishing**.,山頂からの景色は驚くほど見事でした。
+EQ00-A-W116,We share a **belief** in putting customers first.,お客様を第一に考えるという信念を共有しています。
+EQ00-A-W117,I'd like to hear the customer's **viewpoint**.,お客様の見方を聞きたいです。
+EQ00-A-W118,Do you have a **preference** for a window or aisle seat?,窓側と通路側、どちらの席をご希望ですか？
+EQ00-A-W119,I trust your **judgment** on this matter.,この件についてはあなたの判断を信頼しています。
+EQ00-A-W120,She made a strong **argument** for delaying the launch.,彼女はサービス開始を延期すべきだと説得力のある主張をしました。
+EQ00-A-W121,We had a lively **debate** about remote work.,在宅勤務について活発に議論しました。
+EQ00-A-W122,They **claim** the fee was never disclosed.,先方は、その料金について説明が一切なかったと主張しています。
+EQ00-A-W123,The company issued a **statement** about the delay.,会社は遅れについて声明を出しました。
+EQ00-A-W124,What's the **basis** for this estimate?,この見積もりの根拠は何ですか？
+EQ00-A-W125,One **benefit** of booking early is a lower price.,早めに予約する利点の一つは料金が安いことです。
+EQ00-A-W126,The main **advantage** is its low cost.,主な長所は費用が安いことです。
+EQ00-A-W127,One **disadvantage** is the long wait.,短所の一つは待ち時間が長いことです。
+EQ00-A-W128,The only **drawback** is the limited storage space.,唯一の欠点は収納スペースが限られていることです。
+EQ00-A-W129,Taking the train was a good **choice**.,電車に乗るのはよい選択でした。
+EQ00-A-W130,Do we have an **alternative** to canceling the event?,イベントを中止する以外に代替案はありますか？
+EQ00-A-W131,There's a **possibility** of snow tonight.,今夜は雪が降る可能性があります。
+EQ00-A-W132,What's the **probability** of another delay?,再び遅れる確率はどれくらいですか？
+EQ00-A-W133,There's a **risk** of missing the last train.,終電に乗り遅れるおそれがあります。
+EQ00-A-W134,This data has real **value** for our team.,このデータは私たちのチームにとって大きな価値があります。
+EQ00-A-W135,It wasn't my **intention** to delay the project.,プロジェクトを遅らせる意図はありませんでした。
+EQ00-A-W136,Our main **objective** is to reduce wait times.,主な目標は待ち時間を減らすことです。
+EQ00-A-W137,We changed the **subject** after lunch.,昼食後に話題を変えました。
+EQ00-A-W138,Price was a major **factor** in our decision.,価格は私たちの判断を左右した主な要因でした。
+EQ00-A-W139,Customer reviews **influence** booking decisions.,お客様のレビューは予約するかどうかの判断に影響します。
+EQ00-A-W140,The delay had little **effect** on sales.,その遅れは売上にほとんど影響しませんでした。
+EQ00-A-W141,Do we know the **cause** of the outage?,サービス停止の原因はわかっていますか？
+EQ00-A-W142,One **consequence** of the strike was longer wait times.,ストライキの影響の一つは待ち時間が長くなったことです。
+EQ00-A-W143,I'll send a brief **summary** of the discussion.,議論の短い要約を送ります。
+EQ00-A-W144,Could you give me a **description** of the lost bag?,なくしたかばんの特徴を説明してもらえますか？
+EQ00-A-W145,What's your **explanation** for the delay?,遅れた理由を説明してもらえますか？
+EQ00-A-W146,This table shows a **comparison** of the two plans.,この表は2つのプランを比較したものです。
+EQ00-A-W147,I don't follow the **logic** of that decision.,その決定に至った論理がわかりません。
+EQ00-A-W148,That's the **logical** next step.,それが筋の通った次の手順です。
+EQ00-A-W149,That's a **valid** reason to postpone the launch.,それはサービス開始を延期する妥当な理由です。
+EQ00-A-W150,Please include only **relevant** details.,関連する詳細だけを記載してください。
+EQ00-A-W151,Is there a **reliable** taxi service here?,このあたりに信頼できるタクシー会社はありますか？
+EQ00-A-W152,That seems like a **reasonable** estimate.,それは妥当な見積もりに思えます。
+EQ00-A-W153,He gets **argumentative** when we discuss costs.,費用の話になると、彼はやたらと議論したがります。
+EQ00-A-W154,The demo **convinced** them to try the product.,デモを見て納得し、先方は製品を試すことにしました。
+EQ00-B-W066,What's your **stance** on remote work?,在宅勤務についてどのような立場ですか？
+EQ00-B-W067,The policy has **implications** for our budget.,その方針は私たちの予算にも影響します。
+EQ00-B-W068,There's a **trade-off** between speed and cost.,スピードと費用の両方を優先することはできず、どちらかで折り合いをつける必要があります。
+EQ00-B-W069,The only **caveat** is that the price excludes tax.,唯一の注意点は、表示価格に税が含まれていないことです。
+EQ00-B-W070,Let's test our **hypothesis** with real orders.,実際の注文データで仮説を検証しましょう。
+EQ00-B-W071,Could you explain the **rationale** behind this change?,この変更の根拠となる理由を説明してもらえますか？
+EQ00-B-W072,We need a **justification** for the extra spending.,追加出費を正当化できる理由が必要です。
+EQ00-B-W073,Your proposal has **merit**.,あなたの提案には見るべき長所があります。
+EQ00-B-W074,The **downside** is the long commute.,マイナス面は通勤時間が長いことです。
+EQ00-B-W075,We're assessing the **feasibility** of an early launch.,早期リリースが実現できるか評価しています。
+EQ00-B-W076,We're testing the **viability** of the new service.,新サービスを事業として成り立たせられるか検証しています。
+EQ00-B-W077,She made a **compelling** case for better training.,彼女は研修を改善すべきだと説得力のある説明をしました。
+EQ00-B-W078,He gave a **persuasive** presentation to the board.,彼は取締役会で説得力のあるプレゼンをしました。
+EQ00-B-W079,I'm **skeptical** about those sales figures.,あの売上の数字には疑問を持っています。
+EQ00-B-W080,Hotel ratings can be **subjective**.,ホテルの評価は主観的になることがあります。
+EQ00-B-W081,We found a **bias** in the survey questions.,アンケートの質問に偏りが見つかりました。
+EQ00-B-W082,The reviews may be **biased** toward larger hotels.,レビューは規模の大きいホテルに有利なよう偏っているかもしれません。
+EQ00-B-W083,There's still some **uncertainty** about the delivery date.,納品日にはまだ不確かな点があります。
+EQ00-B-W084,We need to **assess** the risks first.,まずリスクを評価する必要があります。
+EQ00-B-W085,Let's **evaluate** the results of the trial.,試験導入の結果を評価しましょう。
+EQ00-B-W086,We can **infer** from the logs that the server restarted.,ログから、サーバーが再起動したと推測できます。
+EQ00-B-W087,We **deduced** the departure time from the timetable.,時刻表の情報から出発時刻を割り出しました。
+EQ00-B-W088,We **concluded** that the system was working normally.,システムは正常に動作していると結論づけました。
+EQ00-B-W089,Your statement **contradicts** the earlier report.,あなたの発言は先ほどの報告と矛盾しています。
+EQ00-B-W090,Your email **implies** that the date is flexible.,メールからは、日程を調整できるように読み取れます。
+EQ00-B-W091,The vendor **asserts** that the package was delivered.,業者は荷物を配達済みだと断言しています。
+EQ00-A-W155,Can you **assist** me with the online check-in?,オンラインチェックインを手伝ってもらえますか？
+EQ00-A-W156,Please ask at the front desk for **assistance**.,手助けが必要な場合はフロントにお声がけください。
+EQ00-A-W157,Could I ask you a **favor**?,頼み事をしてもいいですか？
+EQ00-A-W158,Do I need **permission** to enter this area?,この区域に入るには許可が必要ですか？
+EQ00-A-W159,Can you **approve** the expense report today?,今日、経費精算書を承認できますか？
+EQ00-A-W160,We're waiting for **approval** from finance.,経理部門からの承認を待っています。
+EQ00-A-W161,We decided to **reject** the revised offer.,修正後の申し出を受け入れないことにしました。
+EQ00-A-W162,The **rejection** of our proposal came as a surprise.,私たちの提案が拒否されたのは意外でした。
+EQ00-A-W163,I had to **decline** the dinner invitation.,夕食のお誘いはお断りせざるを得ませんでした。
+EQ00-A-W164,I'd like to **invite** you to our next meeting.,次回の会議にお招きしたいです。
+EQ00-A-W165,Thank you for the **invitation** to the event.,イベントにご招待いただきありがとうございます。
+EQ00-A-W166,Don't be afraid to **ask for** help.,遠慮せずに助けを求めてください。
+EQ00-A-W167,We should **seek** advice from our travel agent.,旅行代理店に助言を求めるべきです。
+EQ00-A-W168,I **volunteered** to take notes at the meeting.,会議で議事メモを取ると自分から申し出ました。
+EQ00-A-W169,Please **cooperate** with the airport staff.,空港の職員にご協力ください。
+EQ00-A-W170,Thank you for your **cooperation** during the inspection.,点検にご協力いただきありがとうございます。
+EQ00-A-W171,We **collaborate** with partners overseas.,海外のパートナーと協働しています。
+EQ00-A-W172,This project requires close **collaboration** across teams.,このプロジェクトでは、チームをまたいだ緊密な共同作業が必要です。
+EQ00-A-W173,I **propose** a shorter trial period.,試用期間を短くすることを提案します。
+EQ00-A-W174,I'll send you a **proposal** by Friday.,金曜日までに提案書を送ります。
+EQ00-A-W175,Can we **negotiate** a better rate for the group?,団体料金をもう少し安くできないか交渉できますか？
+EQ00-A-W176,The price is still under **negotiation**.,価格はまだ交渉中です。
+EQ00-A-W177,Both sides will have to **compromise** on price.,価格については双方が妥協する必要があります。
+EQ00-A-W178,We reached an **agreement** on delivery dates.,納品日について合意しました。
+EQ00-A-W179,Did the customer **consent** to sharing their data?,お客様はデータの共有に同意しましたか？
+EQ00-A-W180,I'm **willing** to work over the weekend.,必要なら、週末の勤務を引き受けます。
+EQ00-A-W181,Breakfast is **optional** at this hotel.,このホテルでは朝食を付けるか選べます。
+EQ00-A-W182,ID checks are **mandatory** at this entrance.,この入口では身分証の確認が必須です。
+EQ00-B-W092,I need **authorization** to access these records.,これらの記録にアクセスするには正式な権限が必要です。
+EQ00-B-W093,Only **authorized** staff can enter this room.,この部屋には許可を受けたスタッフだけが入れます。
+EQ00-B-W094,We check **compliance** with safety regulations.,安全規則が守られているか確認しています。
+EQ00-B-W095,Is this system **compliant** with the new rules?,このシステムは新しい規則に準拠していますか？
+EQ00-B-W096,There is a **prohibition** on smoking indoors.,屋内での喫煙は禁止されています。
+EQ00-B-W097,Can we **accommodate** the customer's preferred date?,お客様の希望日に合わせて調整できますか？
+EQ00-B-W098,We made an **accommodation** for a passenger with a food allergy.,食物アレルギーのある乗客に配慮し、対応を調整しました。
+EQ00-B-W099,The board **endorsed** our expansion plan.,取締役会は私たちの事業拡大計画への支持を表明しました。
+EQ00-B-W100,The proposal has the team's **endorsement**.,チームはその提案を支持しています。
+EQ00-B-W101,We reached a **consensus** on the new schedule.,新しい日程について全員の意見が一致しました。
+EQ00-B-W102,The deal was based on **mutual** trust.,その取引は相互の信頼に基づいていました。
+EQ00-B-W103,The contract **obliges** us to give written notice.,契約上、書面で通知することが義務づけられています。
+EQ00-B-W104,We have an **obligation** to protect customer data.,私たちには顧客データを守る義務があります。
+EQ00-B-W105,They **insisted on** a full refund.,先方は全額返金を強く求めました。
+EQ00-B-W106,I'm **reluctant** to cancel the trip.,旅行を取りやめる気にはなれません。
+EQ00-B-W107,The check-in staff were **courteous** and helpful.,チェックインの担当者は礼儀正しく、親切でした。
+EQ00-B-W108,We made a **concession** on the delivery date.,納品日について譲歩しました。
+EQ00-A-W183,The next bus leaves in ten **minutes**.,次のバスは10分後に出発します。
+EQ00-A-W184,The drive takes about an **hour**.,車で約1時間かかります。
+EQ00-A-W185,I'll be in Osaka for a **month**.,大阪に1か月滞在します。
+EQ00-A-W186,I worked there for a **year**.,そこで1年間働きました。
+EQ00-A-W187,My flight leaves early in the **morning**.,私の便は朝早く出発します。
+EQ00-A-W188,Can we meet in the **afternoon**?,午後に会えますか？
+EQ00-A-W189,We arrived in the **evening**.,夕方に到着しました。
+EQ00-A-W190,Is this area safe at **night**?,この地域は夜も安全ですか？
+EQ00-A-W191,We're going away for the **weekend**.,週末は旅行で出かけます。
+EQ00-A-W192,The office is open on **weekdays**.,オフィスは平日に開いています。
+EQ00-A-W193,Could you wait a **moment**?,少しお待ちいただけますか？
+EQ00-A-W194,What's the **date** of your return flight?,帰りの便の日付はいつですか？
+EQ00-A-W195,I'll add the meeting to my **calendar**.,会議をカレンダーに追加します。
+EQ00-A-W196,I have an **appointment** at three.,3時に予約が入っています。
+EQ00-A-W197,What's the **deadline** for booking?,予約の期限はいつですか？
+EQ00-A-W198,The payment is **due** today.,支払い期限は今日です。
+EQ00-A-W199,We arrived **early** to avoid the crowds.,混雑を避けるため早めに到着しました。
+EQ00-A-W200,I might be a few minutes **late**.,数分遅れるかもしれません。
+EQ00-A-W201,Please be **punctual** for the tour.,ツアーの集合時間を守ってください。
+EQ00-A-W202,There's a **delay** on the subway.,地下鉄に遅れが出ています。
+EQ00-A-W203,Book **ahead** if you want a window seat.,窓側の席がよければ前もって予約してください。
+EQ00-A-W204,We're two days **behind** schedule.,予定より2日遅れています。
+EQ00-A-W205,Have you registered for the **upcoming** conference?,近く開催される会議には登録しましたか？
+EQ00-A-W206,The hotel was **recently** renovated.,そのホテルは最近改装されました。
+EQ00-B-W109,The bus runs at fifteen-minute **intervals**.,バスは15分間隔で運行しています。
+EQ00-B-W110,Please keep your pass for the **duration** of your stay.,滞在中はパスをお持ちください。
+EQ00-B-W111,Can we get an **extension** on the deadline?,締め切りを延長してもらえますか？
+EQ00-B-W112,Can we **reschedule** the meeting for Thursday?,会議を木曜日に変更できますか？
+EQ00-B-W113,We set a **tentative** date for the visit.,訪問の仮の日程を決めました。
+EQ00-B-W114,Here's our **provisional** schedule for next week.,こちらが来週の暫定スケジュールです。
+EQ00-B-W115,We have a **backlog** of support tickets.,未処理の問い合わせがたまっています。
+EQ00-B-W116,Launching the pilot is our next **milestone**.,試験導入の開始が、次の節目となる目標です。
+EQ00-B-W117,Could you share the project **timeline**?,プロジェクト全体の予定を共有してもらえますか？
+EQ00-B-W118,What's the usual **turnaround** for refund requests?,返金依頼の対応には普段どのくらいかかりますか？
+EQ00-B-W119,What's the **timeframe** for completing the work?,作業を終えるまでの時間枠はどれくらいですか？
+EQ00-B-W120,Could you give me a cost **estimate**?,費用の見積もりをいただけますか？
+EQ00-B-W121,This invoice is two weeks **overdue**.,この請求書は支払期限を2週間過ぎています。
+EQ00-B-W122,Your request is still **pending**.,ご依頼はまだ保留中です。
+EQ00-B-W123,Entry requires **prior** approval.,入場には事前の承認が必要です。
+EQ00-B-W124,We discussed the issue at a **subsequent** meeting.,その後の会議で、その問題について話し合いました。
+EQ00-A-W207,Can I check the **status** of my order?,注文の状況を確認できますか？
+EQ00-A-W208,Hiking is a popular **activity** here.,ここではハイキングが人気の活動です。
+EQ00-A-W209,We need to take **action** today.,今日中に対応を取る必要があります。
+EQ00-A-W210,She's in charge of the new **project**.,彼女は新しいプロジェクトの担当です。
+EQ00-A-W211,I finished my first **assignment** early.,最初に割り当てられた仕事を早めに終えました。
+EQ00-A-W212,Checking deliveries is part of my **duties**.,納品を確認するのは私の職務の一つです。
+EQ00-A-W213,What's your **role** on the team?,チーム内での役割は何ですか？
+EQ00-A-W214,She applied for a management **position**.,彼女は管理職のポジションに応募しました。
+EQ00-A-W215,The hotel **staff** were very helpful.,ホテルのスタッフはとても親切でした。
+EQ00-A-W216,I'm having lunch with a **colleague**.,同僚と昼食を取る予定です。
+EQ00-A-W217,We're looking for a local business **partner**.,現地のビジネスパートナーを探しています。
+EQ00-A-W218,The **client** asked us to revise the design.,依頼主はデザインを修正するよう求めました。
+EQ00-A-W219,We bought the software from a local **vendor**.,地元の販売業者からソフトウェアを購入しました。
+EQ00-A-W220,We ordered replacement parts from our **supplier**.,仕入先に交換部品を注文しました。
+EQ00-A-W221,Do we have enough **resources** to finish the project?,プロジェクトを完了するのに必要な人員や資源は足りていますか？
+EQ00-A-W222,This **tool** helps us track expenses.,このツールは経費の把握に役立ちます。
+EQ00-A-W223,Where can I rent camping **equipment**?,キャンプ用品はどこで借りられますか？
+EQ00-A-W224,Let's move on to the next agenda **item**.,次の議題に移りましょう。
+EQ00-A-W225,Please sign the **document** before sending it.,送る前に文書に署名してください。
+EQ00-A-W226,I can't open the attached **file**.,添付ファイルを開けません。
+EQ00-A-W227,We keep a **record** of all payments.,すべての支払いの記録を保管しています。
+EQ00-A-W228,We collected **data** from the customer survey.,顧客アンケートでデータを集めました。
+EQ00-A-W229,I'll send you the weekly sales **report**.,週次の売上報告書をお送りします。
+EQ00-A-W230,The contract is under **review**.,契約書は現在、内容を見直し中です。
+EQ00-A-W231,We use GPS for shipment **tracking**.,出荷した荷物の追跡管理にGPSを使います。
+EQ00-A-W232,What's the next **step** in the process?,手続きの次の段階は何ですか？
+EQ00-A-W233,We're in the final **stage** of testing.,テストは最終段階です。
+EQ00-A-W234,The project is entering its testing **phase**.,プロジェクトはテスト段階に入ります。
+EQ00-A-W235,Customer satisfaction remains at a high **level**.,顧客満足度は高い水準を維持しています。
+EQ00-A-W236,Our response **rate** rose to eighty percent.,回答率は80％に上がりました。
+EQ00-A-W237,Please check the total **amount** on the invoice.,請求書の合計金額を確認してください。
+EQ00-A-W238,Does the **cost** include airport pickup?,費用に空港への迎えも含まれていますか？
+EQ00-A-W239,We can claim the taxi fare as a travel **expense**.,タクシー代は旅費として経費精算できます。
+EQ00-A-W240,**Revenue** rose by ten percent last quarter.,前四半期の売上高は10％増えました。
+EQ00-A-W241,The company made a **profit** last year.,会社は昨年、利益を出しました。
+EQ00-A-W242,We check the **quality** of every batch.,ロットごとに品質を確認しています。
+EQ00-A-W243,The update improved the app's **performance**.,アップデートでアプリの性能が向上しました。
+EQ00-A-W244,The new workflow improved **efficiency**.,新しい業務フローで効率が上がりました。
+EQ00-A-W245,The meeting room has a **capacity** of thirty.,会議室の定員は30人です。
+EQ00-A-W246,Call **volume** often rises on Mondays.,月曜日は電話の件数が増えることがよくあります。
+EQ00-A-W247,**Demand** for flights rises in summer.,夏は航空便の需要が高まります。
+EQ00-A-W248,The new system reduced our **workload**.,新システムで私たちの仕事量が減りました。
+EQ00-A-W249,The factory increased its **output** last month.,工場は先月、生産量を増やしました。
+EQ00-A-W250,We met our monthly sales **target**.,月間の売上目標を達成しました。
+EQ00-A-W251,How do you **measure** customer satisfaction?,顧客満足度をどう測定しますか？
+EQ00-A-W252,Response time is a key support **metric**.,対応時間はサポート業務の主要な測定指標です。
+EQ00-A-W253,Can we schedule **delivery** for Friday?,納品を金曜日に設定できますか？
+EQ00-A-W254,Your order is ready for **shipment**.,ご注文の商品は発送の準備ができています。
+EQ00-A-W255,We're checking our **inventory** before taking orders.,注文を受ける前に在庫を確認しています。
+EQ00-A-W256,Please check room **availability** for Friday.,金曜日に空室があるか確認してください。
+EQ00-B-W125,Let's review our order approval **workflow**.,注文承認の業務フローを見直しましょう。
+EQ00-B-W126,Please follow the refund **procedure**.,返金手順に従ってください。
+EQ00-B-W127,What's the **protocol** for reporting an outage?,サービス停止時の報告手順はどうなっていますか？
+EQ00-B-W128,The product meets our safety **standards**.,その製品は当社の安全基準を満たしています。
+EQ00-B-W129,Please read the **guidelines** for expense claims.,経費申請のガイドラインを読んでください。
+EQ00-B-W130,What's your cancellation **policy**?,キャンセル規定はどうなっていますか？
+EQ00-B-W131,Publishing spending records improves **accountability**.,支出の記録を公開すると、説明責任を果たしやすくなります。
+EQ00-B-W132,I'll take **ownership** of this issue.,この問題は私が担当し、責任を持って対応します。
+EQ00-B-W133,We need feedback from all **stakeholders**.,すべての利害関係者から意見を聞く必要があります。
+EQ00-B-W134,The final report is our main **deliverable**.,最終報告書が主な納品物です。
+EQ00-B-W135,We use last year's results as a **benchmark**.,昨年の実績を比較の基準にしています。
+EQ00-B-W136,Repeat bookings are an **indicator** of customer satisfaction.,再予約の件数は顧客満足度の指標です。
+EQ00-B-W137,The **dashboard** shows all open support tickets.,ダッシュボードで未対応の問い合わせをすべて確認できます。
+EQ00-B-W138,The sales **forecast** looks promising.,売上予測は好調です。
+EQ00-B-W139,We're seeing a **trend** toward shorter bookings.,予約の泊数が短くなる傾向が見られます。
+EQ00-B-W140,Please explain the **variance** between budgeted and actual costs.,予算と実際の費用の差異を説明してください。
+EQ00-B-W141,Report any **deviation** from the approved procedure.,承認済みの手順から外れた場合は報告してください。
+EQ00-B-W142,The upgrade increased our order **throughput**.,アップグレードで処理できる注文数が増えました。
+EQ00-B-W143,Room **utilization** is low on Fridays.,金曜日は部屋の利用率が低いです。
+EQ00-B-W144,The new tools helped improve team **productivity**.,新しいツールがチームの生産性向上に役立ちました。
+EQ00-B-W145,We're testing the **scalability** of the booking system.,予約システムの拡張性を検証しています。
+EQ00-B-W146,We consider **sustainability** when choosing suppliers.,仕入先を選ぶ際に持続可能性を考慮します。
+EQ00-B-W147,Route **optimization** reduced delivery times.,配送ルートの最適化で配達時間が短くなりました。
+EQ00-B-W148,We need **alignment** on next quarter's priorities.,来四半期の優先事項について認識を揃える必要があります。
+EQ00-B-W149,Let's schedule a **handover** before you leave.,離任前に引き継ぎの日程を決めましょう。
+EQ00-B-W150,Staff **turnover** fell last year.,昨年は従業員の離職率が下がりました。
+EQ00-B-W151,Flexible hours can improve employee **retention**.,勤務時間を柔軟にすると従業員の定着率が上がる可能性があります。
+EQ00-B-W152,Slow support response times can increase customer **churn**.,サポートの対応が遅いと顧客離れが増えることがあります。
+EQ00-B-W153,This ticket needs **escalation** to our billing lead.,この問い合わせは請求担当の責任者に対応を依頼する必要があります。
+EQ00-B-W154,We're considering **outsourcing** night support.,夜間サポートの外部委託を検討しています。
+EQ00-B-W155,Customer **onboarding** starts with a short demo.,新規のお客様への導入支援は短いデモから始まります。
+EQ00-B-W156,**Offboarding** includes removing access to shared files.,離任手続きには共有ファイルへのアクセス権の削除が含まれます。
+EQ00-B-W157,The **documentation** explains how to set up the app.,資料にはアプリの設定方法が載っています。
+EQ00-B-W158,Does this part meet the **specification**?,この部品は仕様を満たしていますか？
+EQ00-B-W159,The alarm sounds when the temperature exceeds the **threshold**.,温度がしきい値を超えるとアラームが鳴ります。
+EQ00-B-W160,Our biggest **constraint** is the budget.,最大の制約は予算です。
+EQ00-B-W161,Manual approvals are a **bottleneck** in the process.,手作業での承認が業務の進行を妨げています。
+EQ00-B-W162,The **integration** of the two systems took a week.,2つのシステムの統合には1週間かかりました。
+EQ00-B-W163,Please save a copy of the current **configuration**.,現在の設定のコピーを保存してください。
+EQ00-B-W164,**Automation** reduced the time spent on data entry.,自動化により、データ入力にかかる時間が減りました。
+EQ00-A-W257,An **error** appeared during online check-in.,オンラインチェックイン中にエラーが表示されました。
+EQ00-A-W258,A hardware **failure** caused the outage.,機器の故障でサービスが停止しました。
+EQ00-A-W259,I'm having **trouble** with the ticket machine.,券売機がうまく使えず困っています。
+EQ00-A-W260,A blank screen is a common **symptom** of this issue.,画面が真っ暗になるのは、この問題によく見られる症状です。
+EQ00-A-W261,We found a **fault** in the power supply.,電源装置に不具合が見つかりました。
+EQ00-A-W262,Please check your luggage for **damage**.,手荷物に損傷がないか確認してください。
+EQ00-A-W263,The air conditioner in my room is **broken**.,部屋のエアコンが壊れています。
+EQ00-A-W264,One suitcase is still **missing**.,スーツケースがまだ1つ見つかっていません。
+EQ00-A-W265,I'm here to report a **lost** passport.,なくしたパスポートの届け出に来ました。
+EQ00-A-W266,The paper is **stuck** in the printer.,プリンターの中で紙が詰まって動きません。
+EQ00-A-W267,The app **crashes** when I open the map.,地図を開くとアプリが異常終了します。
+EQ00-A-W268,The screen **freezes** when I tap this button.,このボタンを押すと画面が固まります。
+EQ00-A-W269,The Wi-Fi is **slow** in my room.,私の部屋ではWi-Fiが遅いです。
+EQ00-A-W270,We're investigating a network **outage**.,ネットワークの停止を調査しています。
+EQ00-A-W271,There was a brief **interruption** to the service.,サービスが一時的に中断しました。
+EQ00-A-W272,The lift is closed for a safety **inspection**.,エレベーターは安全点検のため使えません。
+EQ00-A-W273,My suitcase needs **repair**.,スーツケースの修理が必要です。
+EQ00-A-W274,Can you send me a **replacement** for the damaged item?,破損した商品の交換品を送ってもらえますか？
+EQ00-A-W275,We found a temporary **workaround** for the login issue.,ログインの問題を一時的に回避する方法が見つかりました。
+EQ00-A-W276,We hope to **restore** service by noon.,正午までにサービスを復旧できればと考えています。
+EQ00-A-W277,Please **restart** the app and try again.,アプリを再起動してもう一度試してください。
+EQ00-A-W278,This button **resets** the device to its factory settings.,このボタンで機器が工場出荷時の設定に戻ります。
+EQ00-A-W279,We'll **investigate** the cause of the delay.,遅れの原因を調査します。
+EQ00-A-W280,Can you **diagnose** the printer problem remotely?,プリンターの問題を遠隔で診断できますか？
+EQ00-A-W281,Regular checks can **prevent** equipment failures.,定期点検で機器の故障を防げます。
+EQ00-A-W282,Use this cover to **protect** your passport from water.,パスポートを水から守るため、このカバーを使ってください。
+EQ00-A-W283,Let's **reduce** the number of approval steps.,承認の手順を減らしましょう。
+EQ00-A-W284,We aim to **respond** to requests within one day.,依頼には1日以内に対応することを目指しています。
+EQ00-A-W285,The backup protects against **accidental** deletion.,バックアップは誤って削除した場合の備えになります。
+EQ00-A-W286,We found a **critical** issue during testing.,テスト中に重大な問題を見つけました。
+EQ00-A-W287,Can you **fix** the lock on my door?,部屋の鍵を修理してもらえますか？
+EQ00-A-W288,The system can **detect** duplicate payments.,このシステムは二重支払いを検出できます。
+EQ00-A-W289,We ran more tests to **isolate** the fault.,不具合の箇所を切り分けるため、さらにテストを行いました。
+EQ00-B-W165,We found the **root cause** of the outage.,サービス停止の根本原因がわかりました。
+EQ00-B-W166,Our risk **mitigation** plan includes regular backups.,リスク軽減策には定期的なバックアップが含まれています。
+EQ00-B-W167,We have a **contingency** plan for canceled flights.,便が欠航した場合に備え、代替の計画があります。
+EQ00-B-W168,The update should prevent a **recurrence** of the issue.,このアップデートで問題の再発を防げるはずです。
+EQ00-B-W169,Response time depends on the **severity** of the issue.,対応時間は問題の深刻度によって変わります。
+EQ00-B-W170,Please report the **incident** to your manager.,その障害について上司に報告してください。
+EQ00-B-W171,We found a **defect** in the door lock.,ドアの鍵に欠陥が見つかりました。
+EQ00-B-W172,The technician gave us a **diagnosis** of the problem.,技術者から問題の診断結果を聞きました。
+EQ00-B-W173,The support guide has a section on **troubleshooting**.,サポートガイドには、原因を切り分けて問題を解決するための項目があります。
+EQ00-B-W174,We introduced a **countermeasure** to prevent duplicate orders.,二重注文を防ぐ対策を導入しました。
+EQ00-B-W175,We schedule **preventive** maintenance every six months.,半年ごとに予防保守を予定しています。
+EQ00-B-W176,We took **corrective** action after the audit.,監査後に是正措置を取りました。
+EQ00-B-W177,**Remediation** of the billing issue is underway.,請求の問題を是正する作業が進行中です。
+EQ00-B-W178,A **rollback** restored the previous version.,切り戻しで前のバージョンに戻りました。
+EQ00-B-W179,Please install the latest security **patch**.,最新のセキュリティ修正プログラムをインストールしてください。
+EQ00-B-W180,The update fixes a **vulnerability** in the app.,このアップデートはアプリの脆弱性を修正します。
+EQ00-B-W181,A sensor **malfunction** triggered the alarm.,センサーの誤作動でアラームが鳴りました。
+EQ00-B-W182,We noticed a **degradation** in network performance.,ネットワークの性能が低下していることに気づきました。
+EQ00-B-W183,We're seeing **intermittent** connection problems.,接続の問題が断続的に発生しています。
+EQ00-B-W184,The audit found a **nonconformity** in our safety checks.,監査で、当社の安全点検に要求事項への不適合が見つかりました。
+EQ00-B-W185,Regular recovery drills improve operational **resilience**.,定期的な復旧訓練で業務の回復力が高まります。
+EQ00-B-W186,The repair caused two hours of **downtime**.,修理のため2時間稼働が止まりました。
+EQ00-A-W290,"I'll check in, and you can park the car **meanwhile**.",私がチェックインするので、その間に車を駐車してもらえますか。
+EQ00-A-W291,"We need to hurry, as **otherwise** we'll miss the train.",急ぐ必要があります。さもないと電車に乗り遅れます。
+EQ00-A-W292,"The office is closed today, and we will **therefore** reply tomorrow.",今日はオフィスが閉まっているため、明日返信します。
+EQ00-A-W293,"**Besides** breakfast, the room rate includes airport pickup.",宿泊料金には朝食のほかに空港への迎えも含まれています。
+EQ00-A-W294,"**Anyway**, let's get back to the agenda.",とにかく、議題に戻りましょう。
+EQ00-A-W295,"**Actually**, breakfast isn't included in this rate.",実際には、この料金に朝食は含まれていません。
+EQ00-A-W296,"**Basically**, the new process works the same way.",基本的には、新しい手順もやり方は同じです。
+EQ00-A-W297,"**Honestly**, I think we need more time.",正直に言うと、もう少し時間が必要だと思います。
+EQ00-A-W298,"**Personally**, I'd take the train.",個人的には、電車で行くと思います。
+EQ00-A-W299,We **eventually** found a hotel near the station.,最終的には駅の近くにホテルが見つかりました。
+EQ00-A-W300,Please report the problem **immediately**.,その問題はすぐに報告してください。
+EQ00-B-W187,"The new plan is cheaper and, **moreover**, easier to manage.",新しい計画は費用が安く、さらに管理もしやすいです。
+EQ00-B-W188,"**Furthermore**, the package includes a free shuttle.",さらに、このプランには無料のシャトルバスも含まれています。
+EQ00-B-W189,"**Additionally**, guests can use the pool for free.",さらに、宿泊客はプールも無料で利用できます。
+EQ00-B-W190,The road was closed and we **consequently** missed our flight.,道路が通行止めで、その結果、飛行機に乗り遅れました。
+EQ00-B-W191,The change was costly but **nevertheless** necessary.,その変更には費用がかかりましたが、それでも必要でした。
+EQ00-B-W192,The room was small but **nonetheless** comfortable.,部屋は狭かったですが、それでも快適でした。
+EQ00-B-W193,"Demand is high in summer and, **conversely**, low in winter.",夏は需要が高く、逆に冬は低くなります。
+EQ00-B-W194,"**Alternatively**, you can take the airport bus.",別の方法として、空港バスも使えます。
+EQ00-B-W195,The two booking sites work **similarly**.,2つの予約サイトは同じような使い方ができます。
+EQ00-B-W196,Group bookings **likewise** require a deposit.,団体予約でも同じように前金が必要です。
+EQ00-B-W197,"**Ultimately**, we decided to hold the meeting online.",最終的には、会議をオンラインで開くことにしました。
+EQ00-B-W198,"The train is direct, **whereas** the bus requires a transfer.",電車は直通ですが、一方でバスは乗り換えが必要です。
+EQ00-B-W199,"The road is narrow, **hence** the low speed limit.",道路が狭いため、制限速度が低く設定されています。
+EQ00-B-W200,"**Notwithstanding** the delay, we arrived before sunset.",遅れがあったにもかかわらず、日没前に着きました。
