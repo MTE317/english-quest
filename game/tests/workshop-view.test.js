@@ -292,7 +292,7 @@ test('解放した装備は工房Lv1で素材と費用を払って制作・評�
     game.gold = 650;
     const selection = { craftCategory: 'weapon', recipe: 'u_well_maul' };
     let root = view(selection);
-    assert.match(root.textContent, /条件に合う制作候補：367件/);
+    assert.match(root.textContent, /条件に合う制作候補：369件/);
     assert.ok(nodes(root).some(node => node.attrs['data-workshop-item'] === 'u_well_maul'));
     assert.doesNotMatch(root.textContent, /解禁：/);
     assert.ok('disabled' in button(root, '制作する').attrs);

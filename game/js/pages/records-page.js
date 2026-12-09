@@ -1,4 +1,4 @@
-import { GameSession } from '../save.js?v=recipe-unlocks-1';
+import { GameSession } from '../save.js?v=mnd-healing-1';
 import { LearningStore, loadSettings, saveSettings, now } from '../storage.js?v=adventure-learning-1';
 import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
 import { learningStatistics } from '../learning-stats.js?v=adventure-learning-1';

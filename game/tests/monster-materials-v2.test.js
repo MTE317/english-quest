@@ -26,11 +26,11 @@ const comparisons=measureSupply(data);
 const obtainable=new Set(comparisons.flatMap(row=>[...Object.keys(row.supply),...Object.keys(row.bountySupply)]));
 const draws=(...list)=>()=>{ assert.ok(list.length,'more draws than expected');return list.shift(); };
 
-test('公開660件に解放条件があり、マスター上の初期43件だけが表示対象',()=>{
+test('公開662件に解放条件があり、マスター上の初期43件だけが表示対象',()=>{
   const game=newGame();
   const rules=[...data.recipeUnlocks.requirements];
-  assert.equal(rules.length,660);
-  assert.equal(rules.filter(([,rule])=>rule.monster).length,375);
+  assert.equal(rules.length,662);
+  assert.equal(rules.filter(([,rule])=>rule.monster).length,377);
   assert.equal(rules.filter(([id])=>isRecipeUnlocked(data,game,id)).length,43);
   assert.equal(isRecipeUnlocked(data,game,'w5_sword_ward_ice'),false);
   assert.deepEqual(data.recipeUnlocks.requirements.get('u_oathblade'),{monster:'map1_castle_mordred'});

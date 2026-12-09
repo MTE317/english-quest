@@ -90,19 +90,21 @@ test('狙い撃ちの弱点特化・耐性無視・魔法剣の属性置換が�
   assert.ok(ctx.battle.log.some((line) => line.includes('弱点！')));
 });
 
-test('STR強化は能力値に一度だけ掛かり、MAG強化は回復にも有効', () => {
+test('STR強化は一度だけ、MAG強化は旧遠征の回復にだけ有効', () => {
   const plain = damage(undefined);
   const buffed = damage(undefined, {}, ({ battle }) => { battle.allies[0].buffs.str = [.3, 3]; });
   assert.ok(buffed.damage > plain.damage);
   assert.ok(buffed.damage <= Math.ceil(plain.damage * 1.3), `${buffed.damage} / ${plain.damage}`);
-  const heal = (buff) => {
+  const heal = (buff, legacy = false) => {
     const ctx = prepare({ job: 'white_mage', weapon: 'staff_t1' });
     ctx.member.hp = 1;
+    if (legacy) delete ctx.battle.healingRulesGeneration;
     if (buff) ctx.battle.allies[0].buffs.mag = [.3, 3];
     act(ctx, 'white_mage_p1_s1');
     return ctx.member.hp;
   };
-  assert.ok(heal(true) > heal(false));
+  assert.equal(heal(true), heal(false));
+  assert.ok(heal(true, true) > heal(false, true));
 });
 
 test('剣は武器スキルの消費を抑え、大剣は武器スキルの威力を伸ばす', () => {

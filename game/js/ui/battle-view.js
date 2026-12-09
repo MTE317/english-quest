@@ -8,9 +8,9 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=equipment-enhancement-1';
-import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=job-materials-1';
-import { maxHp, maxMp } from '../character.js?v=equipment-enhancement-1';
+import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=mnd-healing-1';
+import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=mnd-healing-1';
+import { maxHp, maxMp } from '../character.js?v=mnd-healing-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { expeditionBattleScene } from './scenery.js?v=map5-battle-backgrounds-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';
@@ -19,9 +19,9 @@ import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '../battle-sound.js?v=battle-recovery-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { ultimateGauge } from './skill-presentation.js?v=skill-growth-2';
-import { skillIcon } from './skill-icons.js?v=playtest-bag-equip-1';
-import { describeSkillForUI } from '../skill-effects.js?v=compact-skill-copy-1';
-import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=playtest-bag-equip-1';
+import { skillIcon } from './skill-icons.js?v=mnd-healing-1';
+import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=mnd-healing-1';
+import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=mnd-healing-1';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
 
 const TARGET_PROMPT = {
@@ -656,7 +656,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           const level = skillMaxLevel(entry.skill) > 1 ? ` Lv${learnedSkillLevel(member, entry.skill)}` : '';
           const costs = [isUltimate ? `EX ${entry.gauge}/${entry.max}` : '', `消費MP ${battleMp(entry.skill)}`,
             entry.hpCost ? `HP ${entry.hpCost}` : ''].filter(Boolean).join('・');
-          const detail = [describeSkillForUI(data, skill), entry.reason].filter(Boolean).join(' ／ ');
+          const detail = [describeSkillForUI(data, skill), healingSkillReference(data, skill, b), entry.reason].filter(Boolean).join(' ／ ');
           return listChoice(skill.name + level, costs, detail, () => chooseSkill(entry), entry.reason, skillIcon(data, skill, member));
         });
       const empty = isItem ? '道具を持っていません。' : isUltimate ? '奥義を装備していません。' : '使えるスキルがありません。';
@@ -724,7 +724,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const baseMp = battleMp(skill);
       const extraMp = entry.boost.mp;
       showPanel(`${skill.name}のMP投入`, [
-        el('p', { class: 'battle-notice' }, describeSkillForUI(data, skill)),
+        el('p', { class: 'battle-notice' }, [describeSkillForUI(data, skill), healingSkillReference(data, skill, b)].filter(Boolean).join(' ／ ')),
         el('div', { class: 'battle-action-list' },
           listChoice('通常の威力', `MP ${baseMp}`, null, () => chooseTarget(selected, sub, reasons)),
           listChoice('追加MPを投入', `MP ${baseMp + extraMp}`, '威力が上がる',
@@ -738,7 +738,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     };
     if (!elements.length) return chooseResource(action);
     showPanel(`${skill.name}の${skill.effect.rules?.gamble?'勝負':skill.effect.rules?.puppet_quick_stance?'構え':'属性'}`, [
-      el('p', { class: 'battle-notice' }, describeSkillForUI(data, skill)),
+      el('p', { class: 'battle-notice' }, [describeSkillForUI(data, skill), healingSkillReference(data, skill, b)].filter(Boolean).join(' ／ ')),
       el('div', { class: 'battle-action-list' }, elements.map(element => listChoice(
          ({pursuit:'追撃型',mischief:'悪戯型',attack:'攻撃型',guard:'防御型',safe:'堅実',risk:'大勝負',meat:'肉料理',vegetable:'野菜料理',soup:'スープ'}[element] ?? data.elements.get(element)?.name ?? element), `MP ${battleMp(skill)}`, null,
         () => chooseResource({ ...action, element })))),

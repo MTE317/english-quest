@@ -48,7 +48,7 @@ test('行動条件と回復量の基準を装備効果の説明から判別で�
   assert.match(heal, /一行動に一回/);
   const barrier = describeEffect(data, 'OVERHEAL_SHIELD', 30);
   assert.match(barrier, /余剰回復量の30%/);
-  assert.match(barrier, /正解した回復魔法/);
+  assert.match(barrier, /単体・全体回復技能で正解時/);
   assert.match(barrier, /付与巡と続く2巡/);
   assert.match(barrier, /最大HP20%/);
   assert.match(barrier, /重ねても加算しない/);

@@ -1,6 +1,6 @@
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=individual-weapon-rules-1';
 import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix } from './affix-rulebook-v2.js?v=equipment-enhancement-1';
-import { DEX_COMBAT, LEGACY_STATS, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=individual-weapon-rules-1';
+import { DEX_COMBAT, LEGACY_STATS, activeHealingGeneration, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-1';
 // パーティのキャラ：能力値・装備8枠・レベル。
 // 式は data/balance.json から読む。balance.json に式として書かれていないもの（説明の文だけのもの）は、
@@ -8,11 +8,11 @@ import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { accessoryEnhancementProfile, enhancedEquipmentValues, equipmentTier, equipmentBaseMultiplier,
   equipmentEffectValue, isFlatEquipmentEffect } from './equipment-scaling.js?v=equipment-enhancement-1';
-import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=job-materials-1';
+import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=mnd-healing-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = LEGACY_STATS;
-export const STAT_LABEL = { hp: 'HP', mp: 'MP', str: 'STR', dex: 'DEX', mag: 'MAG', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK' };
+export const STAT_LABEL = { hp: 'HP', mp: 'MP', str: 'STR', dex: 'DEX', mag: 'MAG', mnd: 'MND', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK' };
 
 /** 装備の8枠（サブ装備は武器か盾） */
 export const SLOTS = ['weapon', 'offhand', 'head', 'body', 'arm', 'cloak', 'accessory1', 'accessory2'];
@@ -118,7 +118,7 @@ export function reconcileOffhand(data, game, member) {
 function grade(data, member, stat, generation) {
   const job = data.jobsById.get(member.job);
   const grades = generation === DEX_COMBAT ? data.combatRulebook.jobGrades.get(job.id) : job.grades;
-  const letter = grades[stat] ?? (stat === 'mp' ? job.grades.mag : undefined);
+  const letter = stat === 'mnd' ? data.combatRulebook.healing.jobGrades.get(job.id) : grades[stat] ?? (stat === 'mp' ? job.grades.mag : undefined);
   const g = data.balance.player.grade_points[letter];
   if (g == null) throw new Error(`${member.job} の ${stat} の段階「${letter}」が grade_points にない`);
   return g;
@@ -164,6 +164,10 @@ export function affixSum(member, key, data, { includeFixed = true } = {}) {
 export function baseStat(data, member, stat, generation = memberCombatGeneration(data, member)) {
   const p = data.balance.player;
   const g = grade(data, member, stat, generation);
+  if (stat === 'mnd') {
+    const { base, gradeBase, gradePerLevel } = data.combatRulebook.healing;
+    return Math.round(base + gradeBase * g + (member.lv - 1) * gradePerLevel * g);
+  }
   if (stat === 'dex') {
     const { base, gradeBase, gradePerLevel } = data.combatRulebook.dexGrowth;
     return base + gradeBase * g + (member.lv - 1) * (gradePerLevel * g);
@@ -324,6 +328,19 @@ export function spellPower(data, member, gear = member.equip?.weapon, generation
   if (!(data.basicJobRules?.spell_equipment?.types ?? ['staff', 'tome', 'instrument', 'fan']).includes(def.kind)) return 0;
   return equipmentPerformance(data, member, gear, generation, { includeAptitude, def }).base.spell ?? 0;
 }
+/** MNDは現在のジョブとLvから算出。回復補助には主武器だけを使う。 */
+export function mndHealingBase(data, mnd, weaponBonus) {
+  const { weaponShare, weaponCap } = data.combatRulebook.healing;
+  return mnd + Math.min(weaponBonus * weaponShare, mnd * weaponCap);
+}
+
+export function equipmentHealingBonus(data, member, modern) {
+  const value = affixSum(member, 'HEAL_POWER', data, { includeFixed: false }) / 100;
+  if (!modern) return value;
+  const cap = data.affixV2?.registry.get('HEAL_POWER')?.cap;
+  return Math.max(0, Math.min(value, cap == null ? Infinity : cap / 100));
+}
+
 /** 鎌術だけに使う術装備補助。通常の鎌の物理威力は加算しない。 */
 export function scytheSpellPower(data, member) {
   const gear = member.equip?.weapon;
@@ -334,7 +351,7 @@ export function scytheSpellPower(data, member) {
 /** 装備・ジョブ・レベルを合わせた能力値と、派生の値 */
 export function computeStats(data, member, generation = memberCombatGeneration(data, member)) {
   const out = {};
-  const stats = playerStatKeys(generation);
+  const stats = playerStatKeys(generation, Boolean(activeHealingGeneration(data)));
   const armorBase = memberArmorStats(data, member);
   for (const s of stats) {
     out[s] = baseStat(data, member, s, generation) + (armorBase[s] ?? 0) + affixSum(member, s.toUpperCase(), data, { includeFixed:s==='dex' });
@@ -494,7 +511,10 @@ export function equipmentAttackPreview(data, member, stats = computeStats(data, 
   const normal = weaponBase * normalHits * (mods.normal_damage == null ? 1 : 1 + mods.normal_damage);
   const subNormal = sub ? ref(sub) * data.combatRulebook.weaponBalance.secondHand : 0;
   const spell = stats.mag + spellPower(data, member);
-  const heal = spell * (weaponCategoryTraits(data,gearType,member).heal_mul ?? 1) * (1 + (mods.healp ?? 0) + affixSum(member, 'HEAL_POWER', data, { includeFixed:false }) / 100);
+  const modernHealing = Boolean(activeHealingGeneration(data));
+  const healBase = modernHealing ? mndHealingBase(data, stats.mnd, spellPower(data, member))
+    : spell * (weaponCategoryTraits(data, gearType, member).heal_mul ?? 1);
+  const heal = healBase * (1 + (mods.healp ?? 0) + equipmentHealingBonus(data, member, modernHealing));
   return { normal, subNormal, weaponBase, spell, heal, ref };
 }
 

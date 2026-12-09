@@ -6,13 +6,13 @@ export { craftAccess };
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=equipment-enhancement-1';
+import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=mnd-healing-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=rank-facilities-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=rank-facilities-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=mnd-healing-1';
 import { facilityLevel, workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js';
 import { consumeMaterials } from './temple.js?v=job-materials-1';
-import { describeEffect } from './equipment-effects.js?v=equipment-enhancement-1';
+import { describeEffect } from './equipment-effects.js?v=mnd-healing-1';
 import { equipmentTier, gearRarity } from './equipment-scaling.js?v=equipment-enhancement-1';
 import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
 

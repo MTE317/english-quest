@@ -350,6 +350,7 @@ export class GameSession {
       ...(this.game.armorRulesGeneration == null ? {} : { armorRulesGeneration: this.game.armorRulesGeneration }),
       ...(this.game.individualWeaponRules === true ? { individualWeaponRules: true } : {}),
       ...(this.game.combatRulesGeneration == null ? {} : { combatRulesGeneration: this.game.combatRulesGeneration }),
+      ...(this.game.healingRulesGeneration ? { healingRulesGeneration: this.game.healingRulesGeneration } : {}),
       stoneId,
       ...rest,
       floor: 1,

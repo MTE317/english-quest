@@ -10,7 +10,7 @@ import * as combat from '../js/combat-rulebook.js';
 import * as character from '../js/character.js';
 import * as growth from '../js/growth.js';
 import * as presentation from '../js/ui/skill-presentation.js';
-import { describeSkillForUI } from '../js/skill-effects.js';
+import { describeSkillForUI, healingSkillReference } from '../js/skill-effects.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { equipmentIcon, armorIcon } from '../js/ui/equipment-icons.js';
 import { uiIcon } from '../js/ui/pixel-icons.js';
@@ -220,7 +220,7 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     const section=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
     const context=vm.createContext({
       ...character, ...combat,...growth,...presentation,weaponCategoryFeature,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
-      describeSkillForUI,data,session,view,structuredClone,equipmentPicker,
+      describeSkillForUI,healingSkillReference,data,session,view,structuredClone,equipmentPicker,
       equipmentSelection:new Map([[`${member.id}:offhand`,{showUnavailable:true}]]),
       window:{scrollTo(){}},memberNavigation:()=>[],skillIcon:()=>el('span'),jobName:id=>data.jobsById.get(id)?.name,
       switchSkillTab:fn=>fn(),skillMp:()=>0,

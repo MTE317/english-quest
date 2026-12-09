@@ -1,27 +1,27 @@
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=equipment-enhancement-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=equipment-enhancement-1';
-import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=individual-weapon-rules-1';
-import { storageView } from '../ui/storage-view.js?v=equipment-enhancement-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=mnd-healing-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=mnd-healing-1';
+import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
+import { storageView } from '../ui/storage-view.js?v=mnd-healing-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=equipment-enhancement-1';
-import { GameSession } from '../save.js?v=recipe-unlocks-1';
-import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=job-materials-1';
+import { loadGameData } from '../gamedata.js?v=mnd-healing-1';
+import { GameSession } from '../save.js?v=mnd-healing-1';
+import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=mnd-healing-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
-} from '../character.js?v=equipment-enhancement-1';
+} from '../character.js?v=mnd-healing-1';
 import {
   availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
   commonApCost, commonBlock, learnCommon, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
-} from '../growth.js?v=job-materials-1';
-import { skillMp } from '../battle.js?v=equipment-enhancement-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=comprehensive-audit-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=comprehensive-audit-1';
+} from '../growth.js?v=mnd-healing-1';
+import { skillMp } from '../battle.js?v=mnd-healing-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=mnd-healing-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=mnd-healing-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { describeSkillForUI } from '../skill-effects.js?v=compact-skill-copy-1';
+import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=mnd-healing-1';
 import { describeCommonSkillForUI } from '../skill-ui-copy.js';
 import { SKILL_CATEGORIES, skillCategory, skillLoadoutKind, equippedSkillIds, isSkillEquipped, skillCostLabel, skillWeaponText, prerequisiteText } from '../ui/skill-presentation.js?v=skill-growth-2';
 
@@ -31,7 +31,7 @@ import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=skill-growth-2';
-import { skillIcon as renderSkillIcon } from '../ui/skill-icons.js?v=playtest-bag-equip-1';
+import { skillIcon as renderSkillIcon } from '../ui/skill-icons.js?v=mnd-healing-1';
 
 const view = document.getElementById('view');
 setSceneMusic('facility');
@@ -246,8 +246,9 @@ function memberNavigation(index, active, switchMember, {
 }
 
 function jobAptitudeChart(job, generation) {
-  const stats = playerStatKeys(generation);
-  const jobGrades = generation === DEX_COMBAT ? data.combatRulebook.jobGrades.get(job?.id) : job?.grades;
+  const stats = playerStatKeys(generation, Boolean(activeHealingGeneration(data)));
+  const jobGrades = { ...(generation === DEX_COMBAT ? data.combatRulebook.jobGrades.get(job?.id) : job?.grades),
+    mnd: data.combatRulebook?.healing?.jobGrades.get(job?.id) };
   const grades = data.balance.player.grade_points;
   const max = Math.max(1, ...Object.values(grades).filter(Number.isFinite));
   const svgNode = (tag, attrs = {}, ...children) => {
@@ -305,7 +306,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
   const attack = equipmentAttackPreview(data, m, st);
   const baseRows = [
     ['HP', `${m.hp} / ${st.hp}`], ['MP', `${m.mp} / ${st.mp}`],
-    ...playerStatKeys(generation).filter(k => k !== 'hp' && k !== 'mp').map(k => [STAT_LABEL[k], st[k]]),
+    ...playerStatKeys(generation, Boolean(activeHealingGeneration(data))).filter(k => k !== 'hp' && k !== 'mp').map(k => [STAT_LABEL[k], st[k]]),
   ];
   const combatRows = [
     ...(generation === DEX_COMBAT ? attackPreviewLabels.map(([key, label]) => [label, Math.round(attack[key])]).filter(([label, value]) => label !== 'サブ攻撃力' || value > 0)
@@ -466,6 +467,7 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '') {
         el('div', {}, el('h2', {}, `${skill.name}${skillMaxLevel(skill)>1?` Lv${level}`:""}`),
           equipped ? el('span', { class: 'skill-shop-equipped' }, '装着中') : null)),
       el('p', { class: 'skill-shop-effect' }, describeSkillForUI(data, skill, level)),
+      healingSkillReference(data, skill) ? el('p', { class: 'small muted' }, healingSkillReference(data, skill)) : null,
       el('p', { class: 'shop-description' }, [jobName(skill.job), skillCategory(skill), skillCostLabel(skill)].join(' ／ ')),
       el('dl', { class: 'shop-facts' },
         el('div', {}, el('dt', {}, '装備枠'), el('dd', {}, skill.isFinal ? '奥義 1枠' : String(skill.cost))),
@@ -557,6 +559,7 @@ function showSkills(index, jobId, skillId, message = '') {
     const nextSkill = next && effectiveSkill(data, member, skill, { level: level + 1 });
     render(detail, el('header', {}, skillIcon(skill, member), el('h2', {}, `${skill.name}${learned && skillMaxLevel(skill)>1 ? ` Lv${level}` : ''}`)),
       el('p', { class: 'skill-shop-effect' }, describeSkillForUI(data, effective, level)),
+      healingSkillReference(data, effective) ? el('p', { class: 'small muted' }, healingSkillReference(data, effective)) : null,
       el('p', { class: 'muted small' }, [skill.path, skill.kind === 'passive' ? 'パッシブ' : `MP ${skillMp(data, member, skill)}`,
         skillCostLabel(skill), skill.isFinal && 'ゲージ満タンで使用'].filter(Boolean).join('・')),
       el('p', { class: 'small muted' }, `習得AP ${skill.apToLearn}・前提：${prerequisiteText(data, member, skill)}`),

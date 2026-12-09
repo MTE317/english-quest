@@ -1,19 +1,19 @@
 import { itemIcon } from '../ui/item-icons.js?v=item-pixel-1';
-import { loadGameData } from '../gamedata.js?v=equipment-enhancement-1';
+import { loadGameData } from '../gamedata.js?v=mnd-healing-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
-import { GameSession } from '../save.js?v=recipe-unlocks-1';
-import { normalizeGame } from '../game-state.js?v=job-materials-1';
-import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=equipment-enhancement-1';
-import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=rank-facilities-1';
-import { checkRankUp } from '../town.js?v=rank-facilities-1';
-import { makeGear, partyCanAct } from '../character.js?v=equipment-enhancement-1';
+import { GameSession } from '../save.js?v=mnd-healing-1';
+import { normalizeGame } from '../game-state.js?v=mnd-healing-1';
+import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=mnd-healing-1';
+import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=mnd-healing-1';
+import { checkRankUp } from '../town.js?v=mnd-healing-1';
+import { makeGear, partyCanAct } from '../character.js?v=mnd-healing-1';
 import { rollSet } from '../enchantment-roll.js?v=rank-facilities-1';
 import { arenaReviewWords } from '../study.js?v=renown-only-1';
-import { createBattleView } from '../ui/battle-view.js?v=equipment-enhancement-1';
+import { createBattleView } from '../ui/battle-view.js?v=mnd-healing-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
@@ -65,7 +65,7 @@ function arena(tier, direction, timed) {
 function startBattle() {
   const run = session.run;
   const enemies = run.battles[run.battlesDone].map((e) => makeEnemy(data, e.id, { lv: e.lv, boss: e.boss }));
-  session.setBattle(createBattle(data, session.game, { enemies, canFlee: false }));
+  session.setBattle(createBattle(data, session.game, { enemies, canFlee: false, healingRulesGeneration: run.healingRulesGeneration ?? 0 }));
   draw();
 }
 

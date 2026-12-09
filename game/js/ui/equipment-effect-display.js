@@ -1,8 +1,8 @@
 import { el } from '../dom.js?v=skill-growth-2';
-import { intrinsicEffectDisplays } from '../equipment-effects.js?v=equipment-enhancement-1';
+import { intrinsicEffectDisplays } from '../equipment-effects.js?v=mnd-healing-1';
 import { affixDisplayRating } from '../affix-display-rating.js?v=workshop-base-stats-1';
 import { gearRarityLabel } from '../equipment-scaling.js?v=equipment-enhancement-1';
-import { gearFixedEffects } from '../character.js?v=equipment-enhancement-1';
+import { gearFixedEffects } from '../character.js?v=mnd-healing-1';
 
 export function equipmentEffectLine({ label, amount, note }, { fixed = false, prefix = '', hideLabel = false, original, rating } = {}) {
   const detail = [note, original == null ? '' : `元の数値 ${original}`].filter(Boolean).join(' ／ ');
