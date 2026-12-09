@@ -455,7 +455,7 @@ export function workshopView(data, g, act, rng, selection) {
     const next = upgrade?.row ? { ...item, enh: Number(upgrade.row.to_level) } : null;
     const nextBase = new Map((next ? equipmentBaseRows(data, subject, next) : []).map(row => [row.id, row.value]));
     const fixed = gearFixedEffects(data, item, definition, subject);
-    const nextFixed = next ? gearFixedEffects(data, next, definition, subject) : {};
+    const nextFixed = next ? gearFixedEffects(data, next, definitionForInstance(data, next), subject) : {};
     const gains = [
       ...baseRows.filter(row => nextBase.get(row.id) > row.value)
         .map(row => `${row.label} ${row.value} → ${nextBase.get(row.id)}`),

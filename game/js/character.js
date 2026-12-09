@@ -353,8 +353,11 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   const out = {};
   const stats = playerStatKeys(generation, Boolean(activeHealingGeneration(data)));
   const armorBase = memberArmorStats(data, member);
+  const mainDef = member.equip.weapon ? gearDef(data, member.equip.weapon) : null;
   for (const s of stats) {
-    out[s] = baseStat(data, member, s, generation) + (armorBase[s] ?? 0) + affixSum(member, s.toUpperCase(), data, { includeFixed:s==='dex' });
+    const equipmentBonus = s === 'mnd' ? mainDef?.intrinsicEffects?.MND ?? 0
+      : affixSum(member, s.toUpperCase(), data, { includeFixed:s==='dex' });
+    out[s] = baseStat(data, member, s, generation) + (armorBase[s] ?? 0) + equipmentBonus;
   }
   out.hp = maxHp(data, member, generation);
 
@@ -386,7 +389,6 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   if (member.equip.cloak && member.equip.cloak.armorRulesGeneration !== ARMOR_DEFINITION_V1) {
     out.res += equipmentArmorStats(data, member, member.equip.cloak, generation).res;
   }
-  const mainDef = member.equip.weapon ? gearDef(data, member.equip.weapon) : null;
   const wt = mainDef ? data.weaponTypes.get(mainDef.kind) : null;
   const stagedWeapon = stagedWeaponBalance(data, wt?.id, generation, individualWeaponRules(data,member));
   if (balance) {
