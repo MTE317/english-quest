@@ -148,16 +148,11 @@ body:has(.battle-screen) { background: #10171e; }
   line-height: 1;
 }
 .battle-enemy-weakness-art { position: relative; width: 100%; }
-.battle-enemy-weakness {
+.battle-skill-weakness {
   position: absolute;
   z-index: 1;
   inset-block-start: 0;
   inset-inline-start: 0;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 3px;
-  box-sizing: border-box;
-  max-inline-size: 100%;
   border: 1px solid #ffbd72;
   border-radius: 4px;
   padding: 1px 3px;
@@ -168,10 +163,6 @@ body:has(.battle-screen) { background: #10171e; }
   line-height: 1.2;
   white-space: nowrap;
   pointer-events: none;
-}
-.battle-enemy-weakness.highlighted {
-  background: #ffd391;
-  color: #452713;
 }
 .battle-enemies:is([data-count="4"], [data-count="5"], [data-count="6"]) .battle-enemy-icon {
   min-height: 50px;
@@ -409,7 +400,7 @@ body:has(.battle-screen) { background: #10171e; }
 /* 戦闘の上部だけ帰還リンクを隠す。非戦闘の帰還操作は従来どおり。 */
 .app:has(.battle-screen) > .bar .back { display: none; }
 /* カードはアイコンとバー中心。情報はタップする既存詳細に残す。 */
-.battle-enemies .battle-enemy :is(.battle-unit-name, .battle-resource-name, .battle-resource-value, .battle-inspect) { display: none; }
+.battle-enemies .battle-enemy :is(.battle-unit-name, .battle-resource-name, .battle-resource-value, .battle-known-weak, .battle-inspect) { display: none; }
 
 .battle-controls {
   display: flex;
@@ -610,6 +601,7 @@ body:has(.battle-screen) { background: #10171e; }
   color: var(--battle-dim);
   font-size: .62rem;
 }
+.battle-known-weak { color: #ffdb87; font-size: .9rem; }
 .battle-hit-number small { display: inline-block; margin-right: 4px; font-size: .69em; }
 .battle-screen .battle-hit[data-impact="weak"] {
   --impact-bg: #55421e;
