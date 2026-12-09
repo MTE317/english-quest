@@ -49,6 +49,7 @@
   "learning/v1/phrases.csv",
   "learning/v1/word_categories.csv",
   "learning/v1/words.csv",
+  "learning/v1/battle_word_examples.csv",
   "map1_crafting.json",
   "materials.csv",
   "monster_types.csv",

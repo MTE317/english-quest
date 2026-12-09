@@ -7,6 +7,7 @@ export const ACTIVE_LEARNING_TYPES = Object.freeze(['words']);
 
 export const LEARNING_V1_FILES = Object.freeze({
   words: 'learning/v1/words.csv',
+  battleExamples: 'learning/v1/battle_word_examples.csv',
   phrases: 'learning/v1/phrases.csv',
   chunks: 'learning/v1/chunks.csv',
   categories: 'learning/v1/categories.csv',
@@ -15,7 +16,7 @@ export const LEARNING_V1_FILES = Object.freeze({
 });
 
 export const LEARNING_V1_COUNTS = Object.freeze({
-  words: 1600, phrases: 1183, chunks: 215, categories: 60,
+  words: 1600, battleExamples: 800, phrases: 1183, chunks: 215, categories: 60,
 });
 
 const mainIdOf = (id) => String(id ?? '').slice(0, 2);
@@ -39,15 +40,28 @@ function requireCount(rows, target, label) {
 
 // Nodeのユニットテストとブラウザローダーで同じバリデーションを実行する。
 export function buildLearningCatalog(raw) {
-  const { words: wordRows, phrases: phraseRows, chunks: chunkRows,
+  const { words: wordRows, battleExamples, phrases: phraseRows, chunks: chunkRows,
     categories: categoryRows, wordCategories: wordLinks, phraseCategories: phraseLinks } = raw;
   for (const [key, expected] of Object.entries(LEARNING_V1_COUNTS)) {
     requireCount(raw[key], expected, key);
   }
   uniqueIds(wordRows, 'word_id', '単語');
+  uniqueIds(battleExamples, 'word_id', '戦闘例文');
   uniqueIds(phraseRows, 'phrase_id', '英作文');
   uniqueIds(chunkRows, 'chunk_id', 'チャンク');
   uniqueIds(categoryRows, 'subcategory_id', 'カテゴリー');
+
+  const coreWordIds = new Set(wordRows.filter(row => row.main_category_id === '00').map(row => row.word_id));
+  const battleExamplesById = new Map(battleExamples.map(row => {
+    if (!coreWordIds.has(row.word_id)) throw new Error(`戦闘例文の単語IDが不正：${row.word_id}`);
+    const en = row.example_en?.trim();
+    const ja = row.example_ja?.trim();
+    if (!en || !ja || !/^[^*]*(?:\*\*[^*]+\*\*[^*]*)+$/.test(en)) {
+      throw new Error(`戦闘例文の英文・和訳・強調範囲が不正：${row.word_id}`);
+    }
+    return [row.word_id, { parts: en.split('**'), ja }];
+  }));
+  if (battleExamplesById.size !== coreWordIds.size) throw new Error('最重要コレクションの戦闘例文が不足しています。');
 
   const subcategoryById = new Map(categoryRows.map((r) => [r.subcategory_id, {
     id: r.subcategory_id, mainId: r.main_category_id, name: r.subcategory,
@@ -110,6 +124,7 @@ export function buildLearningCatalog(raw) {
       kind: /句|熟語|定型表現|複合表現/.test(row.word_type) ? 'idiom' : 'word', wordType: row.word_type,
       pos: row.word_type, exampleEn: row.source_phrase_english || '',
       exampleJa: row.source_phrase_japanese || '',
+      battleExample: battleExamplesById.get(row.word_id),
       sourcePhraseId: row.source_phrase_id || null,
       reviewStatus: row.review_status, semanticNote: row.semantic_note,
       index,

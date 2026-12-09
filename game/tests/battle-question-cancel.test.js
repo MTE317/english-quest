@@ -9,11 +9,11 @@ const source = readFileSync(new URL('../js/ui/battle-view.js', import.meta.url),
 const cut = (start, end) => source.slice(source.indexOf(start), source.indexOf(end, source.indexOf(start)));
 const uiCode = cut('  function ask(action)', '  function actionLabel(action)')
   + cut('  function showQuestion()', '  function pronounce(text, options)');
-function harness({ timed = false, review = false } = {}) {
+function harness({ timed = false, review = false, example, direction = 'en-ja', format } = {}) {
   let clock = 1000, nextTimer = 1, currentPanel;
   const timers = new Map();
   const calls = { draws: 0, questions: 0, reviews: 0, answers: 0, resolves: 0, saves: 0, commands: 0, bleed: 0, stops: 0 };
-  const word = { id: 'word1', en: 'test', ja: 'テスト' };
+  const word = { id: 'word1', en: 'test', ja: 'テスト', battleExample: example };
   const el = (tag, attrs = {}, ...children) => ({ tag, attrs, children: children.flat(Infinity).filter(x => x != null && x !== false) });
   const ctx = vm.createContext({
     cancelBattleQuestion, el, settings: {}, REASON_LABEL: { new: '新規', practice: '練習' },
@@ -30,7 +30,7 @@ function harness({ timed = false, review = false } = {}) {
     questionSpeech: () => ({ prompt: 'test', answer: 'test' }),
     makePracticeQuestion() {
       calls.questions++;
-      return { format: 'meaning', direction: 'en-ja', prompt: 'test',
+      return { format, direction, prompt: 'test',
         choices: [{ text: '正解' }, { text: 'B' }, { text: 'C' }, { text: 'D' }], answerIndex: 0 };
     },
     collectBattleHits: (_battle, fn) => { fn(); return []; },
@@ -130,6 +130,29 @@ test('保存・再読み込み後も保持した問題を使用し、試験の�
   assert.equal(JSON.stringify(h.ctx.b.pending.question), before);
   assert.equal(h.ctx.run.challengeQuestions, 1);
   assert.equal(h.calls.questions, 1);
+});
+
+test('例文は英日の意味問題に添え、和訳と答えを示す例文は回答後に表示する', () => {
+  const example = { parts: ["Let's ", 'test', ' it.'], ja: '試してみましょう。' };
+  for (const [direction, format, questionShowsExample] of [
+    ['en-ja', 'meaning', true], ['en-ja', undefined, true], ['ja-en', 'meaning', false],
+    ['ja-en', 'cloze', false], ['ja-en', 'situation', false],
+  ]) {
+    const h = harness({ example, direction, format });
+    h.ctx.ask({ type: 'attack' });
+    const saved = JSON.stringify(h.ctx.b);
+    h.ctx.b = JSON.parse(saved);
+    h.ctx.showQuestion();
+    assert.equal(JSON.stringify(h.ctx.b), saved, '保存済みの問題を描画するときに書き換えない');
+    const question = JSON.stringify(h.panel().content);
+    assert.equal(question.includes("Let's "), questionShowsExample);
+    assert.ok(!question.includes(example.ja));
+    h.answers()[0].attrs.onclick();
+    const result = JSON.stringify(h.panel().content);
+    assert.ok(result.includes("Let's "));
+    assert.ok(result.includes(example.ja));
+    assert.ok(result.includes('"tag":"strong","attrs":{},"children":["test"]'));
+  }
 });
 
 

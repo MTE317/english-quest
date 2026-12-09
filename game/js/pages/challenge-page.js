@@ -2,7 +2,7 @@ import { itemIcon } from '../ui/item-icons.js?v=item-pixel-1';
 import { loadGameData } from '../gamedata.js?v=mnd-healing-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
-import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
+import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=mnd-healing-1';
@@ -13,7 +13,7 @@ import { checkRankUp } from '../town.js?v=mnd-healing-1';
 import { makeGear, partyCanAct } from '../character.js?v=mnd-healing-1';
 import { rollSet } from '../enchantment-roll.js?v=rank-facilities-1';
 import { arenaReviewWords } from '../study.js?v=renown-only-1';
-import { createBattleView } from '../ui/battle-view.js?v=mnd-healing-1';
+import { createBattleView } from '../ui/battle-view.js?v=battle-vocabulary-examples-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 

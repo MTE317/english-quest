@@ -3,7 +3,7 @@ import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
 import { loadGameData } from '../gamedata.js?v=mnd-healing-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
-import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
+import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
@@ -16,7 +16,7 @@ import {
 } from '../dungeon.js?v=mnd-healing-1';
 import { backpackSummary, addItem } from '../loot.js?v=mnd-healing-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=mnd-healing-1';
-import { createBattleView } from '../ui/battle-view.js?v=mnd-healing-1';
+import { createBattleView } from '../ui/battle-view.js?v=battle-vocabulary-examples-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=mnd-healing-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';

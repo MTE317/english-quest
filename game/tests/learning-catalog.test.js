@@ -1,16 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { buildLearningCatalog, LEARNING_V1_COUNTS } from '../js/learning-catalog.js';
+import { buildLearningCatalog, LEARNING_V1_COUNTS, LEARNING_V1_FILES } from '../js/learning-catalog.js';
 import { readCsv } from './helpers.js';
 
-const raw = {
-  words: readCsv('learning/v1/words.csv').rows,
-  phrases: readCsv('learning/v1/phrases.csv').rows,
-  chunks: readCsv('learning/v1/chunks.csv').rows,
-  categories: readCsv('learning/v1/categories.csv').rows,
-  wordCategories: readCsv('learning/v1/word_categories.csv').rows,
-  phraseCategories: readCsv('learning/v1/phrase_categories.csv').rows,
-};
+const raw = Object.fromEntries(
+  Object.entries(LEARNING_V1_FILES).map(([key, filename]) => [key, readCsv(filename).rows]),
+);
 const catalog = buildLearningCatalog(raw);
 
 test('基本教材v1.0は収録範囲・主キー・外部参照を検証して読み込める', () => {
@@ -54,8 +49,24 @@ test('チャンクの例文は共通フレーズIDで参照でき、未連結フ
   assert.ok(catalog.phrasesByChunk.get('C001').every((p) => catalog.phrasesById.get(p.id) === p));
 });
 
+test('戦闘用の例文は最重要の800件に教材IDで対応し、同じつづりの別語義を区別する', () => {
+  const withExamples = catalog.words.filter(word => word.battleExample);
+  assert.equal(withExamples.length, 800);
+  assert.ok(catalog.words.every(word => !!word.battleExample === (word.mainId === '00')));
+  const [verb, noun] = withExamples.filter(word => word.en === 'report');
+  assert.equal(verb.ja, '報告する');
+  assert.equal(noun.ja, '報告書');
+  assert.match(verb.battleExample.parts.join(''), /Please report any problems/);
+  assert.match(noun.battleExample.parts.join(''), /weekly sales report/);
+  assert.deepEqual(withExamples.find(word => word.en === 'pick up').battleExample.parts,
+    ["I'll ", 'pick', ' you ', 'up', ' at the airport.']);
+});
+
 test('重複ID・参照欠損・件数不一致は黙って進行せずにエラーにする', () => {
   assert.throws(() => buildLearningCatalog({ ...raw, words: raw.words.slice(1) }), /1600/);
   assert.throws(() => buildLearningCatalog({ ...raw, words: [raw.words[0], ...raw.words.slice(0, -1)] }), /重複/);
   assert.throws(() => buildLearningCatalog({ ...raw, phrases: raw.phrases.map((p, i) => i === 0 ? { ...p, chunk_id: 'C404' } : p) }), /チャンクが不明/);
+  const [example, ...rest] = raw.battleExamples;
+  assert.throws(() => buildLearningCatalog({ ...raw, battleExamples: [{ ...example, word_id: 'missing' }, ...rest] }), /戦闘例文の単語IDが不正/);
+  assert.throws(() => buildLearningCatalog({ ...raw, battleExamples: [{ ...example, example_ja: '' }, ...rest] }), /戦闘例文の英文・和訳・強調範囲が不正/);
 });

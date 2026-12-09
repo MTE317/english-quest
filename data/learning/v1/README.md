@@ -7,6 +7,7 @@
 | ファイル | 件数 | 内容 |
 | --- | ---: | --- |
 | `words.csv` | 1,600 | 単語・熟語。`word_id` が学習ID |
+| `battle_word_examples.csv` | 800 | `00` 主所属の戦闘4択用に `word_id` ごとに英文と和訳を収録。英文中の `**…**` は強調箇所 |
 | `phrases.csv` | 1,183 | 瞬間英作文。`phrase_id` が学習ID |
 | `chunks.csv` | 215 | 反復練習の型。`chunk_id` で例文を検索 |
 | `categories.csv` | 60 | 7メイン・60サブカテゴリー |
