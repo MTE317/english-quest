@@ -1,6 +1,6 @@
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=equipment-enhancement-1';
 // 出てくる敵を決める（ダンジョンと階から）。
-import { makeEnemy } from './battle.js?v=battle-weakness-preview-1';
+import { makeEnemy } from './battle.js?v=battle-affinity-preview-1';
 import { affixSum } from './character.js?v=mnd-healing-1';
 import { memberMods } from './growth.js?v=clear-skill-loadout-1';
 import { rollMonsterElite } from './monster-stats.js?v=fixed-monsters-1';

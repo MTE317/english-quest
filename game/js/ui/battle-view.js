@@ -8,12 +8,12 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillWeaknessTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=battle-weakness-preview-1';
+import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=battle-affinity-preview-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=clear-skill-loadout-1';
 import { maxHp, maxMp } from '../character.js?v=mnd-healing-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { expeditionBattleScene } from './scenery.js?v=map5-battle-backgrounds-1';
-import { monsterKnowledge } from '../monster-knowledge.js?v=battle-weakness-preview-1';
+import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=guild-points-1';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '../battle-sound.js?v=battle-recovery-1';
@@ -29,6 +29,7 @@ const TARGET_PROMPT = {
   ally: '対象の味方を選ぶ',
   ko_ally: '倒れた味方を選ぶ',
 };
+const AFFINITY_LABELS = { weak: '弱点', resist: '耐性' };
 
 /** 状態異常に加え、残っている障壁と次の行動に有効な準備を表示する。 */
 export function battleConditionLabels(data, unit) {
@@ -514,7 +515,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const previewIndices = !action ? indices : action.targets
       ?? (selectedKind === 'enemies' ? b.enemies.map((_, index) => index)
         : selectedKind === 'enemy' ? [action.target] : []);
-    const weaknessTargets = skillWeaknessTargets(data, g, b, actor, previewAction, previewIndices);
+    const affinities = skillAffinityTargets(data, g, b, actor, previewAction, previewIndices);
     const displayOrders = enemyDisplayOrders(b.enemies);
     const fixed = run.route?.find(row=>row.floor===run.floor)?.worldFixedEncounter;
     const midbossId = fixed ? (fixed.label==='中ボス' ? fixed.boss : null)
@@ -531,17 +532,18 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const pendingEnemyTurn = b.queue?.some(turn => turn.side === 'enemy' && turn.i === index)
         || (b.turn?.side === 'enemy' && b.turn.i === index);
       const intentCue = enemy.hp > 0 && (intent.warning || (intent.sweep && pendingEnemyTurn)) ? intent.cue : '';
-      const weakness = weaknessTargets.has(index);
+      const affinity = affinities.get(index);
+      const affinityLabel = AFFINITY_LABELS[affinity];
       const art = battleEnemyArt(run.dungeonId, enemy);
       return el('button', {
         style: `order: ${displayOrders[index]}`,
         class: `battle-enemy${enemy.boss ? (enemy.monsterId === midbossId ? ' boss midboss' : ' boss') : ''}${enemy.hp <= 0 ? ' down' : ''}${targetable ? ' targetable' : ''}${chosen ? ' chosen' : ''}`,
-        'aria-label': `${label}${intentCue ? `、${intentCue}` : ''}${weakness ? '、選んだスキルが弱点を突く' : ''}、${targetable ? '対象に選ぶ' : '図鑑を開く'}`,
+        'aria-label': [label, intentCue, affinityLabel, targetable ? '対象に選ぶ' : '図鑑を開く'].filter(Boolean).join('、'),
         'aria-haspopup': targetable ? null : 'dialog',
         onclick: targetable ? () => select(index) : () => inspectEnemy(b.enemies[index]),
       },
-        weakness ? el('span', { class: 'battle-enemy-weakness-art', 'aria-hidden': 'true' }, art,
-          el('span', { class: 'battle-skill-weakness' }, '弱点')) : art,
+        affinityLabel ? el('span', { class: 'battle-enemy-affinity-art', 'aria-hidden': 'true' }, art,
+          el('span', { class: 'battle-skill-affinity', 'data-affinity': affinity }, affinityLabel)) : art,
         targetable ? null : el('span', { class: 'battle-inspect', 'aria-hidden': 'true' }, '図鑑'),
         el('span', { class: 'battle-unit-name' }, enemy.name),
         enemy.boss || enemy.eliteId ? el('span', { class: 'battle-enemy-marks', 'aria-hidden': 'true', title: enemy.eliteId ? (usesMap1Loot(data, run) ? 'エリート：能力が高い' : 'エリート：能力が高く、レアドロップ率が上昇') : 'ボス' }, [enemy.boss ? '👑' : '', enemy.eliteId ? '◆' : ''].filter(Boolean).join(' ')) : null,
@@ -572,6 +574,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         conditions(conditionNames, true));
     }));
     render(latest, b.log.slice(-3).map(line => el('span', { class: 'battle-log-line' }, battleLogText(line))));
+    return affinities;
   }
 
   let stopQuestionFit;
@@ -756,10 +759,15 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   function chooseTarget(action, sub, targetReasons = {}) {
     const member = g.party[b.turn.i];
     const skill = action.type === 'skill' ? effectiveSkill(data, member, data.skills.get(action.skillId)) : null;
+    const defaultKind = targetKind(data, action, member, b);
+    const enemyIndices = b.enemies.flatMap((enemy, index) => enemyCanAct(enemy) ? [index] : []);
+    const selectTargets = skill?.effect.select_targets;
     const magicPrimary=skill && !skill.isFinal && skill.kind==='attack' && skill.effect.base==='mag'
       && Object.values(b.allies[b.turn.i].masterEffects??{}).some(effect=>effect.nextMagicEcho)
-      && targetKind(data,action,member,b)==='enemies' && !skill.effect.select_targets;
-    const kind = magicPrimary?'enemy':targetKind(data, action, member, b);
+      && defaultKind==='enemies' && !selectTargets;
+    const confirmLoneEnemy = !magicPrimary && enemyIndices.length === 1
+      && (selectTargets || (skill?.kind === 'attack' && defaultKind === 'enemies'));
+    const kind = magicPrimary || confirmLoneEnemy ? 'enemy' : defaultKind;
     const rule=skill?.effect.rules??{};
     if(rule.civic_transfer && action.sourceTarget==null){
       const indices=g.party.flatMap((m,index)=>m.hp>0&&!b.allies[index].statuses.petrify?[index]:[]);
@@ -801,8 +809,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       showPanel(skill.name,[el('p',{class:'battle-target-prompt'},'移動する加護が付いた味方を選ぶ')],{back:()=>showCommand(sub)});
       return;
     }
-    if (skill?.effect.select_targets) {
-      const indices=b.enemies.flatMap((enemy,index)=>enemy.hp>0?[index]:[]);
+    if (selectTargets && !confirmLoneEnemy) {
+      const indices=enemyIndices;
       const limit=Math.min(skill.effect.target_limit,indices.length);
       if (!limit) return showCommand(sub,'選べる敵がいません。');
       if (limit===indices.length) return ask({...action,targets:indices});
@@ -831,7 +839,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
     let indices;
     if (kind === 'enemy') {
-      indices = b.enemies.flatMap((enemy, index) => enemyCanAct(enemy) && !targetReasons[index] ? [index] : []);
+      indices = enemyIndices.filter(index => !targetReasons[index]);
     } else if (kind === 'ko_ally') {
       indices = g.party.flatMap((target, index) => target.hp <= 0 && !b.allies[index].statuses?.petrify ? [index] : []);
     } else {
@@ -845,6 +853,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     }
 
     const select = target => {
+      if (confirmLoneEnemy) return ask(selectTargets ? { ...action, targets: [target] } : { ...action, target: null });
       if(rule.proxy_attack)return ask({...action,target,secondaryTarget:target});
       if(rule.order?.enemy){
         const enemies=b.enemies.flatMap((enemy,index)=>enemy.hp>0?[index]:[]);
@@ -866,13 +875,15 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (!indices.length && kind === 'ko_ally' && action.type === 'skill'
       && data.skills.get(action.skillId)?.effect.rules?.revive && data.skills.get(action.skillId)?.kind === 'heal_all') return ask({ ...action, target: null });
     if (indices.length === 0) return showCommand(sub, '選べる対象がいません。');
-    if (indices.length === 1) return select(indices[0]);
+    if (indices.length === 1 && kind !== 'enemy') return select(indices[0]);
 
-    drawField(b.turn.i, { kind, indices, select, previewAction: kind === 'enemy' ? action : null });
-    const enemyTargets = kind === 'enemy' ? el('div', { class: 'battle-targets' }, b.enemies.flatMap((enemy, index) => enemyCanAct(enemy) ? [index] : []).map((index) => {
+    const affinities = drawField(b.turn.i, { kind, indices, select, previewAction: kind === 'enemy' ? action : null });
+    const enemyTargets = kind === 'enemy' ? el('div', { class: 'battle-targets' }, enemyIndices.map(index => {
       const enemy = b.enemies[index];
       const reason = targetReasons[index];
-      return el('button', { disabled: !!reason, onclick: () => select(index) }, `${enemy.name}${reason ? `・${reason}` : ''}`);
+      const affinity = AFFINITY_LABELS[affinities.get(index)];
+      return el('button', { disabled: !!reason, 'aria-label': affinity ? `${enemy.name}、${affinity}` : null,
+        onclick: () => select(index) }, `${enemy.name}${reason ? `・${reason}` : ''}`);
     })) : null;
     const prompt = skill?.effect.rules?.move_blessing ? '加護の移動先を選ぶ'
       : magicPrimary ? '魔法追撃の主対象を選ぶ' : TARGET_PROMPT[kind];

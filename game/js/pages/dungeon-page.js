@@ -16,7 +16,7 @@ import {
 } from '../dungeon.js?v=recipe-unlock-notice-1';
 import { backpackSummary, addItem } from '../loot.js?v=mnd-healing-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=mnd-healing-1';
-import { createBattleView } from '../ui/battle-view.js?v=battle-weakness-preview-1';
+import { createBattleView } from '../ui/battle-view.js?v=battle-affinity-preview-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=guild-dungeon-intel-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=guild-dungeon-intel-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
