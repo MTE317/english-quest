@@ -5,7 +5,8 @@ import { createNewGame, normalizeGame, defaultPartySpecs } from '../js/game-stat
 import { roundGold } from '../js/gold.js';
 import { GameSession, LEGACY_SAVE_VERSION } from '../js/save.js';
 import { MemoryStorage, readCsv } from './helpers.js';
-import { fillBoard, acceptQuest, reportQuest, questAbandonRefund, itemShopStock, buyItem, stayInn } from '../js/town.js';
+import { fillBoard, acceptQuest, reportQuest, questAbandonRefund } from '../verification/legacy-town/legacy-town.mjs';
+import { itemShopStock, buyItem, stayInn } from '../js/town.js';
 const data=loadData({rules:'legacy'}),fresh=()=>createNewGame(data,defaultPartySpecs(data));
 delete data.worldRoutes; // 旧契約の通貨移行を旧地図の掲示で検証する。
 

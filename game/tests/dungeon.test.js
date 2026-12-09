@@ -14,7 +14,8 @@ import { maxHp, maxMp, gainXp, computeStats, makeGear } from '../js/character.js
 import { realGameData, realLexicon, readJson, readCsv, MemoryStorage, T0 } from './helpers.js';
 import { planExploration } from '../js/exploration.js';
 import { buildWorldMap } from '../js/world-map.js';
-import { acceptQuest, canReport, checkRankUp, makeBoard, reportQuest, revive, sellGear, stayInn } from '../js/town.js';
+import { acceptQuest, canReport, makeBoard, reportQuest } from '../verification/legacy-town/legacy-town.mjs';
+import { checkRankUp, revive, sellGear, stayInn } from '../js/town.js';
 import { cureAtTemple } from '../js/temple.js';
 import { QuestionPicker } from '../js/picker.js';
 import { Scheduler } from '../js/srs.js';

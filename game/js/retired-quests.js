@@ -1,3 +1,4 @@
+import { ensureGuildRecords } from './guild-points.js?v=comprehensive-audit-1';
 import { goldScale } from './gold.js?v=skill-growth-2';
 // 廃止された24件の連続クエストの旧セーブを一度だけ精算する。
 // 新規クエストや地域解放には使わず、受取済みの報酬は再付与しない。
@@ -44,3 +45,20 @@ export function retireLegacyQuestChains(data, game) {
   }
 }
 
+/** ギルドのクエストと探索依頼は廃止した。預かっていた保証金は全額返し、受注・掲示を片付ける。
+ *  遠征中のセーブは入場時の写しにも同じ処理を一度だけ行うので、全滅しても二重に返さない。 */
+export function retireGuildQuests(data, game) {
+  if (game.questRetirementVersion === 1) return;
+  const refund = (game.quests ?? []).reduce((sum, q) => sum + Math.max(0, Number(q.depositPaid) || 0), 0);
+  if (refund > 0) game.gold = (game.gold ?? 0) + refund;
+  const active = (game.quests ?? []).length;
+  game.quests = [];
+  game.board = null;
+  for (const key of ['specialQuest', 'questBoardByArea', 'questBoardUsed', 'questBoardArea', 'explorationStories']) delete game[key];
+  if (active) {
+    game.notices ??= [];
+    game.notices.push(`ギルドの依頼は終了しました。受けていた依頼${active}件を取り消し${refund > 0 ? `、預かっていた保証金 ${refund} G を返しました` : 'ました'}。名声ポイントは、遠征での初踏破・図鑑の完成・ボスと賞金首の討伐で入ります。`);
+  }
+  ensureGuildRecords(data, game);
+  game.questRetirementVersion = 1;
+}

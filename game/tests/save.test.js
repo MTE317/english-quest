@@ -222,6 +222,25 @@ test('JSONとして有効でも町・遠征の外枠が不正なら、原本と�
   }
 });
 
+test('町と入場時の写しの仲間・装備一覧が壊れていたら、空にせず原本を保全する', () => {
+  for (const [game, run] of [
+    [{ ...newGame(), party: {} }, null],
+    [{ ...newGame(), party: [null] }, null],
+    [{ ...newGame(), storage: { gear: {} } }, null],
+    [newGame(), { snapshot: [] }],
+    [newGame(), { snapshot: { ...newGame(), party: {} } }],
+  ]) {
+    const mem = new MemoryStorage();
+    const raw = JSON.stringify({ version: SAVE_VERSION, game, run });
+    mem.setItem(SAVE_V4_KEY, raw);
+    const loaded = reopen(mem);
+    assert.equal(loaded.loadStatus, 'broken');
+    assert.equal(loaded.save(), false);
+    assert.equal(mem.getItem(SAVE_V4_KEY), raw);
+    assert.equal(mem.getItem(`${SAVE_V4_KEY}.broken`), raw);
+  }
+});
+
 test('v1・v2の外枠をv3として読み、読込時点では保存内容を書き換えない', () => {
   for (const version of [1, 2]) {
     const mem = new MemoryStorage();

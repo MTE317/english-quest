@@ -3,7 +3,7 @@ const {chromium}=require('playwright');const assert=require('node:assert/strict'
 (async()=>{
  const {loadData}=await import(path.join(__dirname,'../../../sim/balance.mjs'));
  const {createNewGame,defaultPartySpecs}=await import(path.join(__dirname,'../../js/game-state.js'));
- const {fillBoard,acceptQuest}=await import(path.join(__dirname,'../../js/town.js'));
+ const {fillBoard,acceptQuest}=await import(path.join(__dirname,'../legacy-town/legacy-town.mjs'));
  const data=loadData(),base=process.env.BASE_URL??'http://127.0.0.1:8772',key='englishQuest.save.v2';
  const browser=await chromium.launch({headless:true,executablePath:process.env.CHROMIUM_PATH??'/usr/bin/chromium',args:['--no-sandbox']});
  for(const width of [320,390]){

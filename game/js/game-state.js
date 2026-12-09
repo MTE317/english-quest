@@ -11,8 +11,7 @@ import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } f
 import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=mnd-healing-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=job-materials-1';
-import { retireLegacyQuestChains } from './retired-quests.js?v=skill-growth-2';
-import { ensureGuildRecords } from './guild-points.js?v=comprehensive-audit-1';
+import { retireGuildQuests, retireLegacyQuestChains } from './retired-quests.js?v=save-retirement-2';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
 import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=mnd-healing-1';
@@ -77,24 +76,6 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
  * 専用制作の固定効果は現行マスタへそろえる。廃止したルーン能力と枠を移行する。
  * 遠征中は全滅時の復元元にも適用する。
  */
-/** ギルドのクエストと探索依頼は廃止した。預かっていた保証金は全額返し、受注・掲示を片付ける。
- *  遠征中のセーブは入場時の写しにも同じ処理を一度だけ行うので、全滅しても二重に返さない。 */
-function retireGuildQuests(data, game) {
-  if (game.questRetirementVersion === 1) return;
-  const refund = (game.quests ?? []).reduce((sum, q) => sum + Math.max(0, Number(q.depositPaid) || 0), 0);
-  if (refund > 0) game.gold = (game.gold ?? 0) + refund;
-  const active = (game.quests ?? []).length;
-  game.quests = [];
-  game.board = null;
-  for (const key of ['specialQuest', 'questBoardByArea', 'questBoardUsed', 'questBoardArea', 'explorationStories']) delete game[key];
-  if (active) {
-    game.notices ??= [];
-    game.notices.push(`ギルドの依頼は終了しました。受けていた依頼${active}件を取り消し${refund > 0 ? `、預かっていた保証金 ${refund} G を返しました` : 'ました'}。名声ポイントは、遠征での初踏破・図鑑の完成・ボスと賞金首の討伐で入ります。`);
-  }
-  ensureGuildRecords(data, game);
-  game.questRetirementVersion = 1;
-}
-
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true } = {}) {
   if (!game) return game;
   registerActiveIndividualAdditions(data);

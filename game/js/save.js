@@ -34,6 +34,15 @@ const LEGACY_READ_ONLY_MARKER=JSON.stringify({version:SAVE_VERSION,savedAt:0,gam
 const clone = (x) => (x == null ? x : structuredClone(x));
 const isRecord = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 
+// 記録にない項目は旧版でも補えるが、存在する配列や写しの型が違う場合は
+// 空に作り替えない。町・遠征ともに破損を知らせ、読込前の原本を保持する。
+function hasGameShape(game) {
+  return isRecord(game)
+    && (game.party == null || (Array.isArray(game.party) && game.party.every(isRecord)))
+    && (game.storage == null || (isRecord(game.storage)
+      && (game.storage.gear == null || Array.isArray(game.storage.gear))));
+}
+
 const SNAPSHOT_GEAR_ENCODING='uid-v1';
 
 // Store the full original item only when the same exact instance is no
@@ -130,7 +139,8 @@ export class SaveStore {
       }
       if(key===SAVE_V4_KEY && data.version<SAVE_VERSION) throw new Error('新しい保存先のセーブ形式が不正です。');
       if (data.version <= SAVE_VERSION) {
-        if (!isRecord(data.game) || (data.run != null && !isRecord(data.run))) {
+        if (!hasGameShape(data.game) || (data.run != null && (!isRecord(data.run)
+          || (data.run.snapshot != null && !hasGameShape(data.run.snapshot))))) {
           throw new Error('セーブの進み具合または遠征の形式が不正です。');
         }
         restorePackedSnapshot(data);

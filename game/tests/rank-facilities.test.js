@@ -6,7 +6,8 @@ import { facilityLevel, workshopEnhanceCap } from '../js/facilities.js';
 import { facilityValueMul } from '../js/enchantment-roll.js';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
-import { checkRankUp, nextRankStatus, questRankPoints, itemShopStock, buyItem } from '../js/town.js';
+import { questRankPoints } from '../verification/legacy-town/legacy-town.mjs';
+import { checkRankUp, nextRankStatus, itemShopStock, buyItem } from '../js/town.js';
 import { availableAlchemyRecipes, brew, canBrew } from '../js/workshop.js';
 import { readCsv, readJson } from './helpers.js';
 
