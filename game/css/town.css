@@ -204,6 +204,7 @@ body:has(.guild-view) {
 .bulk-dismantle > .bulk-chip { margin: 4px 0 8px; }
 
 .guild-habitat-panel { margin-top: 1rem; }
+.habitat-summary { display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
 .habitat-slots {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
@@ -229,6 +230,7 @@ body:has(.guild-view) {
   overflow-wrap: anywhere;
 }
 .habitat-slot small { color: var(--muted); }
+.habitat-slot .habitat-recipe { color: var(--accent); font-weight: bold; }
 .habitat-icon { display: grid; place-items: center; width: 40px; height: 40px; font-size: 1.6rem; }
 .habitat-icon img { image-rendering: pixelated; object-fit: contain; }
 

@@ -10,7 +10,7 @@ import { makeEncounter, makeWorldBountyOffer } from '../js/encounter.js';
 import { enemyDisplayOrders } from '../js/ui/battle-view.js';
 import { enemyIntent, stealableIds } from '../js/battle.js';
 import { enemySkillAllowed, spendEnemySkill } from '../js/monster-skills.js';
-import { buyGuildHabitat, guildHabitatSlots } from '../js/guild-habitat.js';
+import { buyGuildHabitat, guildHabitatInfo } from '../js/guild-habitat.js';
 
 const data = realGameData({ world: 'map1' });
 function fixture(gameData = data) {
@@ -449,7 +449,7 @@ test('購入済みの生息情報では、賞金首を見送っても伏せた�
   let {session:s,storage}=fixture();
   const ids=['map1_grassland','map1_woods'];
   const id='map1_bounty_almiraj';
-  const visible = () => ids.map(zone => guildHabitatSlots(data,s.game,zone,'spring').some(slot=>slot.encounteredId===id));
+  const visible = () => ids.map(zone => guildHabitatInfo(data,s.game,zone,'spring').slots.some(slot=>slot.encounteredId===id));
   s.game.worldJourney.seen.push('03');
   for (const zone of ids) assert.ok(buyGuildHabitat(data,s.game,zone));
   function findOffer() {

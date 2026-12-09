@@ -11,13 +11,14 @@ import { GameSession } from '../save.js?v=mnd-healing-1';
 import { normalizeGame } from '../game-state.js?v=mnd-healing-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
-  returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS,
+  returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
 } from '../dungeon.js?v=recipe-unlock-notice-1';
 import { backpackSummary, addItem } from '../loot.js?v=mnd-healing-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=mnd-healing-1';
-import { createBattleView } from '../ui/battle-view.js?v=battle-vocabulary-examples-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=mnd-healing-1';
+import { createBattleView } from '../ui/battle-view.js?v=guild-dungeon-intel-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=guild-dungeon-intel-1';
+import { hasGuildHabitat } from '../guild-habitat.js?v=guild-dungeon-intel-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=dungeon-display-1';
@@ -347,6 +348,12 @@ function debugTools() {
 }
 
 // ---------------- ダンジョンの中 ----------------
+function dungeonFloorLabel(run) {
+  if (run.worldFrontier || !hasGuildHabitat(session.game, run.dungeonId)) return null;
+  const total = runFloorCount(worldDataForRun(data, run), run);
+  return total ? `${run.floor} / ${total}階` : null;
+}
+
 /** 直前の戦闘で入った名声ポイント */
 function guildPointNotice(run) {
   const lines = run.guildPoints ?? [];
@@ -453,9 +460,10 @@ function showRun(result = null, { recovered = false } = {}) {
   const g = session.game;
   const backpack = backpackSummary(run.backpack);
   const frontier = run.worldFrontier && worldDataForRun(data,run).worldRoutes.stones.find(stone=>stone.id===run.worldFrontier);
+  const floorLabel = dungeonFloorLabel(run);
   const head = [
     frontier?.region ? el('h2', { class: 'choice-title' }, `ワールドマップ ${frontier.region}`)
-      : el('div', { class: 'choice-title' }, dg.name),
+      : el('div', { class: 'choice-title' }, dg.name, floorLabel ? el('small', { class: 'muted' }, `　${floorLabel}`) : null),
     el('div', { class: 'muted small' }, `拾った物 ${backpack}・稼いだお金 ${run.earned.gold}`),
   ];
   let actions = [];
@@ -500,7 +508,7 @@ function showRun(result = null, { recovered = false } = {}) {
   if (result?.result === 'win') {
     render(view, createVictoryView({
       data, game: g, dungeon: dg, party: g.party, result, backpack,
-      totalGold: run.earned.gold, gearName, primaryActions, actions, extras: [notices, map],
+      totalGold: run.earned.gold, gearName, floorLabel, primaryActions, actions, extras: [notices, map],
     }));
     if (!recovered) view.querySelector('h2').focus({ preventScroll: true });
   } else {
@@ -559,8 +567,9 @@ function showFieldItems(result) {
   const owned = Object.keys(g.items).filter((id) => FIELD_ITEM_EFFECTS.includes(data.items.get(id)?.effect));
   const incense = session.run ? Object.keys(g.items).filter((id) => INCENSE_EFFECTS.includes(data.items.get(id)?.effect)) : [];
   const active = incenseLines(data, session.run);
+  const floorLabel = session.run && dungeonFloorLabel(session.run);
   render(view,
-    el('h2', {}, '道具を使う'),
+    el('h2', {}, '道具を使う', floorLabel ? el('small', { class: 'muted' }, `　${floorLabel}`) : null),
     partyPanel(),
     active.length ? el('p', { class: 'panel small incense-status', role: 'status' }, `焚いている香：${active.join('・')}`) : null,
     owned.length || incense.length ? null : el('p', { class: 'muted' }, '使える道具を持っていない'),
@@ -615,6 +624,7 @@ function battleView() {
   let defeat;
   return createBattleView({
     view, data, lex, scheduler, store, session,
+    floorLabel: dungeonFloorLabel(session.run),
     settings: loadSettings(),
     onDefeat: () => { defeat = afterBattle(data, session, (game) => normalizeGame(data, game)); },
     onEnd: (result) => {

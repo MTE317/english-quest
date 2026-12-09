@@ -276,7 +276,7 @@ function battleLogText(line) {
     .replace('（次の巡から全体攻撃が強化）', '');
 }
 
-export function createBattleView({ view, data, lex, scheduler, store, session, onDefeat, onEnd: finishBattle, settings = {} }) {
+export function createBattleView({ view, data, lex, scheduler, store, session, onDefeat, onEnd: finishBattle, settings = {}, floorLabel = null }) {
   const run = session.run;
   const b = run.battle;
   const g = session.game;
@@ -304,11 +304,12 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   encyclopedia.addEventListener('click', (event) => { if (event.target === encyclopedia) encyclopedia.close(); });
   const allyDialog = el('dialog', { class: 'battle-encyclopedia battle-ally-dialog', 'aria-labelledby': 'battle-ally-state-title' });
   allyDialog.addEventListener('click', event => { if (event.target === allyDialog) allyDialog.close(); });
+  const progressLabel = run.challenge ? `${(run.battlesDone ?? 0) + 1}戦目` : floorLabel;
   const screen = el('div', { class: `battle-screen scene-${expeditionBattleScene(run.dungeonId, run.challenge)}` },
     el('section', { class: 'battle-stage', 'aria-label': '戦場' },
       el('div', { class: 'battle-location' },
         el('h2', {}, run.label ?? data.dungeons.get(run.dungeonId).name),
-        run.challenge ? el('span', { class: 'battle-floor' }, `${(run.battlesDone ?? 0) + 1}戦目`) : null),
+        progressLabel ? el('span', { class: 'battle-floor' }, progressLabel) : null),
       enemies),
     log,
     panel,
