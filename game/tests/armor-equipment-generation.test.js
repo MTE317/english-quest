@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadData } from '../../sim/balance.mjs';
-import { allyElementMultiplier, battleStats, createBattle, makeEnemy } from '../js/battle.js';
+import { allyElementMultiplier, allyStatusChance, battleStats, createBattle, makeEnemy } from '../js/battle.js';
 import { ARMOR_DEFINITION_V1, definitionForInstance } from '../js/individual-equipment.js';
 import { aptitudeMul, computeStats, gearDef, individualArmorBaseStats, makeGear, maxHp, maxMp } from '../js/character.js';
 import { craftAccess } from '../js/workshop.js';
@@ -109,6 +109,50 @@ test('装飾品は二枠でそれぞれ加算し、同じIDでもUID・旧新の
     assert.deepEqual([loaded.hp, loaded.mp], [m.hp, m.mp]);
     session.save();
   }
+});
+
+test('★1〜7の装飾品は基礎能力が毎段階伸び、耐性は戦闘と再読込後も一定', () => {
+  const active = loadData({ worldLayout: 'map5' });
+  const game = createNewGame(active, defaultPartySpecs(active));
+  const member = game.party[0];
+  const checkpoints = [0, 3, 5, 7, 10];
+  for (const [id, key, expected] of [
+    ['ring_t6', 'str', [13, 31, 41, 51, 60]],
+    ['bracelet_t14', 'dex', [43, 88, 112, 136, 160]],
+    ['necklace_t6', 'hp', [43, 73, 89, 105, 120]],
+    ['charm_t6', 'mp', [17, 26, 32, 38, 44]],
+    ['craft_resist_elem_res_slash', 'str', [3, 7, 10, 13, 16]],
+  ]) {
+    const gear = makeGear(game, id, stage);
+    const values = Array.from({ length: 11 }, (_, enh) => individualArmorBaseStats(active, { ...gear, enh }, member)[key]);
+    assert.deepEqual(checkpoints.map(enh => values[enh]), expected, id);
+    assert.ok(values.slice(1).every((value, i) => value > values[i]), id);
+  }
+
+  const ring = makeGear(game, 'craft_resist_elem_res_slash', { ...stage, enh: 3 });
+  // 世代タグのない旧個体は保存された強化値を新しい能力表で評価する。
+  const oldNecklace = makeGear(game, 'necklace_t2', { enh: 5 });
+  assert.equal(individualArmorBaseStats(active, oldNecklace, member).hp, 32);
+  const poisonNecklace = makeGear(game, 'craft_resist_status_res_poison', { ...stage, enh: 3 });
+  member.equip.accessory1 = ring;
+  member.equip.accessory2 = poisonNecklace;
+  game.storage.gear.push(oldNecklace);
+  const battle = createBattle(active, game, { enemies: [makeEnemy(active, 'slime', { lv: 1 })], seed: 1 });
+  const before = battleStats(active, game, battle, 0);
+  const poison = allyStatusChance(active, game, battle, 0, 'poison', 1);
+  assert.equal(allyElementMultiplier(active, game, battle, 0, 'slash'), .92);
+  ring.enh = 10;
+  poisonNecklace.enh = 10;
+  const storage = new MemoryStorage();
+  new GameSession({ storage }).startNew(game);
+  const saved = new GameSession({ storage }).game;
+  normalizeGame(active, saved);
+  assert.deepEqual(saved.storage.gear[0], oldNecklace);
+  const after = battleStats(active, saved, battle, 0);
+  assert.equal(after.str - before.str, 9);
+  assert.equal(after.hp - before.hp, 14);
+  assert.equal(allyElementMultiplier(active, saved, battle, 0, 'slash'), .92);
+  assert.equal(allyStatusChance(active, saved, battle, 0, 'poison', 1), poison);
 });
 
 test('新世代で初期配布と工房を有効にし、町で全再付与した1個だけ世代を切り替える', async () => {

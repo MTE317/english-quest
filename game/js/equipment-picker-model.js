@@ -1,11 +1,11 @@
-import { aptitudeGrade, canEquip, computeStats, equipFromStorage, equipmentAttackPreview, equipmentArmorStats,
-  gearAffixValue, gearDef, legacyEnchantTotals, slotAcceptsGear, spellPower, STAT_LABEL, weaponPower } from './character.js?v=gear-integer-stats-1';
+import { aptitudeGrade, canEquip, computeStats, equipFromStorage, equipmentAttackPreview, equipmentPerformance,
+  gearAffixValue, gearDef, gearFixedEffects, legacyEnchantTotals, slotAcceptsGear, STAT_LABEL } from './character.js?v=equipment-enhancement-1';
 import { equippedShieldType } from './skill-equipment.js?v=shield-skills-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { effectiveSkill, skillWeaponBlock } from './growth.js?v=rank-facilities-1';
 import { DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=individual-weapon-rules-1';
-import { equipmentEffectValue, gearRarity, gearRarityLabel } from './equipment-scaling.js?v=gear-integer-stats-1';
-import { effectDisplay, equipmentPercentDisplay } from './equipment-effects.js?v=gear-integer-stats-1';
+import { equipmentEffectValue, gearRarity, gearRarityLabel } from './equipment-scaling.js?v=equipment-enhancement-1';
+import { effectDisplay, equipmentPercentDisplay } from './equipment-effects.js?v=equipment-enhancement-1';
 import { affixDisplayRating } from './affix-display-rating.js?v=workshop-base-stats-1';
 
 export const EQUIPMENT_PAGE_SIZE = 24;
@@ -48,17 +48,9 @@ export function equipmentPage(entries, state = {}) {
 // 装備の素の性能：レアリティ・強化は含め、仲間の適性は含めない。
 export function equipmentBaseRows(data, member, gear) {
   if (!gear) return [];
-  const def = gearDef(data, gear);
-  const generation = memberCombatGeneration(data, member);
-  const options = { includeAptitude: false };
-  if (def.slot === 'weapon') {
-    const rows = [{ id: 'weapon', label: '武器威力', value: weaponPower(data, member, gear, generation, options) }];
-    const spell = spellPower(data, member, gear, generation, options);
-    if (spell) rows.push({ id: 'spell', label: '術装備補助', value: spell });
-    return rows;
-  }
-  return Object.entries(equipmentArmorStats(data, member, gear, generation, options))
-    .map(([id, value]) => ({ id, label: ({ def: '防御力', res: '魔法防御力' })[id] ?? STAT_LABEL[id] ?? id, value }));
+  const { base } = equipmentPerformance(data, member, gear, undefined, { includeAptitude: false });
+  const labels = { weapon: '武器威力', spell: '術装備補助', scytheSpell: '鎌術の術装備補助', def: '防御力', res: '魔法防御力' };
+  return Object.entries(base).map(([id, value]) => ({ id, label: labels[id] ?? STAT_LABEL[id] ?? id, value }));
 }
 export function equipmentEffectRows(data, member, gear) {
   if (!gear) return [];
@@ -69,8 +61,8 @@ export function equipmentEffectRows(data, member, gear) {
     rows.push({ id: group + ':' + key, group, key, value: applied, rarity, ...effectDisplay(data, key, applied, { intrinsic }) });
   };
   if (def.addedElement) add('専用効果','ELEMENT:'+def.addedElement,1);
-  for (const [key,value] of Object.entries(def.intrinsicEffects ?? {})) add(key.startsWith('ELEM_RES:')?'固定相性':'専用効果',key,value);
-  // 実際に適用される強化・両手補正を含める。固定効果と個体効果を二重計上しない。
+  for (const [key,value] of Object.entries(gearFixedEffects(data, gear, def, member))) add(key.startsWith('ELEM_RES:')?'固定相性':'専用効果',key,value);
+  // 実際に適用される両手補正を含める。固定効果と個体効果を二重計上しない。
   for (const [key,raw] of Object.entries(gear.affixes ?? {})) {
     const value = gearAffixValue(data, gear, def, member, key, raw);
     add(gear.affixOrigins?.[key] === 'unique' ? '固有付与' : '共通付与',key,value,affixDisplayRating(data,def,gear,key));

@@ -6,6 +6,8 @@ import { dataPath, realGameData, MemoryStorage } from './helpers.js';
 import { loadGameData } from '../js/gamedata.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeGear } from '../js/character.js';
+import { loadData } from '../../sim/balance.mjs';
+import { enhance, enhanceQuote } from '../js/workshop.js';
 import { seededRng } from '../js/dungeon.js';
 import { GameSession } from '../js/save.js';
 import { rarityRange, enchantCost } from '../js/enchantment-roll.js';
@@ -144,6 +146,30 @@ test('強化は従来どおり一生成器、分解は確認後に一度だけ�
   assert.equal(game.storage.materials.enhancement_stone_1, 2);
   assert.equal(calls(), 1);
 }));
+
+test('工房は耐性付き指輪の次段階を表示し、強化対象の能力がない装備は支払わずに止める', () => {
+  const active = loadData({ worldLayout: 'map5' });
+  fixture(({game,view,button,calls}) => {
+    const ring = makeGear(game, 'craft_resist_elem_res_slash', { armorRulesGeneration: 1, effectSchema: 2, affixes: { STR: 2 } });
+    game.storage.gear.push(ring);
+    const root = view({tab:'gear',gear:ring.uid});
+    assert.match(root.textContent, /次の強化\s+STR 3 → 4/);
+    button(root,'強化する').click();
+    assert.equal(ring.enh, 1);
+    assert.equal(calls(), 1);
+    assert.match(view({tab:'gear',gear:ring.uid}).textContent, /次の強化\s+STR 4 → 6/);
+
+    const def = active.armorEquipment.definitions.get(ring.id);
+    active.armorEquipment.definitions.set(ring.id, { ...def, armorBaseStatsV1: {} });
+    const snapshot = structuredClone(game);
+    const blocked = view({tab:'gear',gear:ring.uid});
+    assert.match(blocked.textContent, /強化で上がる性能がありません/);
+    assert.ok('disabled' in button(blocked,'強化する').attrs);
+    assert.equal(enhanceQuote(active,game,ring).unlocked,false);
+    assert.throws(() => enhance(active,game,ring,() => 0), /強化で上がる性能がありません/);
+    assert.deepEqual(game, snapshot);
+  }, active);
+});
 
 test('装備強化・分解では制作評価を使い、旧装備は未評価として個別に絞れる', () => fixture(({ game, view }) => {
   const legacy = makeGear(game, 'greatsword_t1', { rarity: 'unique' });

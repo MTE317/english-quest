@@ -1,6 +1,6 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=rank-facilities-1';
+import { loadGameData } from '../gamedata.js?v=equipment-enhancement-1';
 import { GameSession } from '../save.js?v=recipe-unlocks-1';
 import { normalizeGame } from '../game-state.js?v=recipe-unlocks-1';
 import { currentRank, seededRng } from '../dungeon.js?v=rank-facilities-1';
@@ -8,10 +8,10 @@ import {
   calendarOf, nextRankStatus, checkRankUp, queueRankUpNotice, stayInn, revive, reviveCost,
   feeTier,
 } from '../town.js?v=rank-facilities-1';
-import { maxHp, maxMp, gearDef } from '../character.js?v=gear-integer-stats-1';
+import { maxHp, maxMp, gearDef } from '../character.js?v=equipment-enhancement-1';
 import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=rank-facilities-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=skill-growth-2';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=gear-integer-stats-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=equipment-enhancement-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';

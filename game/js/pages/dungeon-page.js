@@ -1,7 +1,7 @@
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=item-pixel-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=rank-facilities-1';
+import { loadGameData } from '../gamedata.js?v=equipment-enhancement-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=adventure-learning-1';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
@@ -15,9 +15,9 @@ import {
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
 } from '../dungeon.js?v=rank-facilities-1';
 import { backpackSummary, addItem } from '../loot.js?v=individual-weapon-rules-1';
-import { maxHp, maxMp, partyCanAct } from '../character.js?v=gear-integer-stats-1';
-import { createBattleView } from '../ui/battle-view.js?v=gear-integer-stats-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=gear-integer-stats-1';
+import { maxHp, maxMp, partyCanAct } from '../character.js?v=equipment-enhancement-1';
+import { createBattleView } from '../ui/battle-view.js?v=equipment-enhancement-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=equipment-enhancement-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=dungeon-display-1';

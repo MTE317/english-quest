@@ -1,5 +1,5 @@
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
-import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
+import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=equipment-enhancement-1';
 import { DEX_COMBAT } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { ensureWorldJourney } from './world-journey.js?v=expedition-days-1';
@@ -7,7 +7,7 @@ import { migrateRecipeProgress } from './recipe-unlocks.js';
 import { normalizeAp } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）
-import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=gear-integer-stats-1';
+import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=equipment-enhancement-1';
 import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=rank-facilities-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { recordStoredMaterials } from './temple.js?v=skill-growth-2';

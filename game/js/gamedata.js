@@ -1,5 +1,5 @@
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
-import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=craft-affix-slots-1';
+import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=equipment-enhancement-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=skill-retuning-1';
 import { installCombatRulebook } from './combat-rulebook.js?v=individual-weapon-rules-1';
 import { installWeaponCrafting, weaponCraftingDefinitions } from './weapon-crafting.js';

@@ -88,20 +88,20 @@ test('補正後のSTRは表示と戦闘で一致し、同じ表示値でも色�
   const low = make(5.1), high = make(5.2);
   const [lowStr, lowCrit] = equipmentEffectRows(data, member, low);
   const [highStr] = equipmentEffectRows(data, member, high);
-  assert.equal(lowStr.amount, '+9');
-  assert.equal(highStr.amount, '+9');
+  assert.equal(lowStr.amount, '+8');
+  assert.equal(highStr.amount, '+8');
   assert.equal(lowStr.rarity, 'common');
   assert.equal(highStr.rarity, 'uncommon');
   assert.equal(low.craftRating.rarity, 'common');
   assert.equal(high.craftRating.rarity, 'uncommon');
-  assert.equal(lowCrit.amount, '+3.8%');
+  assert.equal(lowCrit.amount, '+3.5%');
   const without = computeStats(data, member);
   equipFromStorage(data, game, member, 'weapon', low.uid);
   const battle = createBattle(data, game, { enemies: [makeEnemy(data, 'slime', { lv: 1 })], seed: 1 });
   const stats = battleStats(data, game, battle, 0);
-  assert.equal(stats.str - without.str, 9);
+  assert.equal(stats.str - without.str, 8);
   assert.equal(stats.attack, weaponPower(data, member, low));
-  assert.ok(Math.abs(stats.crit - without.crit - .03795) < 1e-12);
+  assert.ok(Math.abs(stats.crit - without.crit - .0345) < 1e-12);
   const storage = new MemoryStorage();
   new GameSession({ storage }).startNew(game);
   const saved = new GameSession({ storage }).game;
@@ -109,7 +109,7 @@ test('補正後のSTRは表示と戦闘で一致し、同じ表示値でも色�
   assert.deepEqual(saved.party[0].equip.weapon.craftRating, low.craftRating);
   assert.deepEqual(battleStats(data, saved, battle, 0), stats);
 });
-test('付与効果は強化・両手補正を含め、旧エンチャントと実在する個体効果を表示',()=>{
+test('付与効果は両手補正を含め、旧エンチャントと実在する個体効果を表示',()=>{
   const {data,member,add}=fixture();
   const gear=add('bow_t1',{enh:10,affixes:{STR:4,'ELEM_RES:fire':10},affixOrigins:{STR:'unique'}});
   gear.enchants=[{stat:'MAG',value:3}];

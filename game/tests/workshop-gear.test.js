@@ -11,12 +11,13 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { buildGameData, GAME_FILES } from '../js/gamedata.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
-import { gearAffixValue, makeGear, SLOT_LABEL } from '../js/character.js';
+import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../js/character.js';
+import { equipmentBaseRows } from '../js/equipment-picker-model.js';
 import { isRecipeUnlocked } from '../js/recipe-unlocks.js';
 import { craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll } from '../js/workshop.js';
 import { stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../js/workshop-materials.js';
 import { numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../js/enchantment-roll.js';
-import { describeEffect, effectDisplay } from '../js/equipment-effects.js';
+import { describeEffect, effectDisplay, effectLabel } from '../js/equipment-effects.js';
 import { readCsv, readJson } from './helpers.js';
 
 const data = buildGameData(Object.fromEntries(Object.entries(GAME_FILES).map(([key, name]) =>
@@ -30,11 +31,11 @@ const text = root => typeof root === 'object' ? (root.children ?? []).map(text).
 function view(game, selection = { tab: 'gear' }) {
   const el = (tag, attrs = {}, ...children) => ({ tag, attrs, children: children.flat(Infinity).filter(c => c != null && c !== false), querySelector: () => null, addEventListener() {} });
   const context = vm.createContext({
-    ...affix, ...individual, essenceWeight, gearAffixValue, gearRarity, gearRarityLabel, storagePage, STORAGE_PAGE_SIZE, SLOT_LABEL, isRecipeUnlocked, catalogPagination: () => null,
+    ...affix, ...individual, essenceWeight, gearAffixValue, gearFixedEffects, equipmentBaseRows, gearRarity, gearRarityLabel, storagePage, STORAGE_PAGE_SIZE, SLOT_LABEL, isRecipeUnlocked, catalogPagination: () => null,
     el, render: (root, ...children) => { root.children = children.flat(Infinity).filter(c => c != null && c !== false); },
     btn: (label, onclick, disabled = false) => el('button', { onclick, disabled }, label),
     equipmentIcon: () => null, uiIcon: () => null,
-    intrinsicEffectLines: () => [], equipmentAffixRating: () => undefined, effectDisplay, describeEffect,
+    intrinsicEffectLines: () => [], equipmentAffixRating: () => undefined, effectDisplay, effectLabel, describeEffect,
     equipmentEffectLine: ({label, amount}) => el('span', {}, label, amount),
     craftAccess, enhance, enhanceQuote, dismantle, dismantlePowder, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, enchant, enchantDefinition, reroll, stoneRequirement, availableStones, dismantleFragment, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost, numericEffect, rerollBlockReason, enchantCost,
     panel: (...children) => el('details', {}, ...children), option: (label, value) => el('option', { value }, label),
@@ -72,6 +73,11 @@ test('工房は全員の装備中アイテムを表示し、外さずに強化�
       assert.ok(button(root, '装備強化・分解'));
       assert.ok(text(root).includes(`${member.name}：装備中`));
       assert.equal(button(root, '分解する'), undefined);
+      if (slot.startsWith('accessory')) {
+        assert.equal(button(root, '強化する').attrs.disabled, true);
+        assert.match(text(root), /強化で上がる性能がありません/);
+        continue;
+      }
       const before = item.enh, gold = game.gold;
       button(root, '強化する').attrs.onclick();
       assert.equal(item.enh, before + 1);
