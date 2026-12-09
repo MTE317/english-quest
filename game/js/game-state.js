@@ -56,7 +56,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     templeUnlockVersion: 1,
     ...(data.monsterMaterialDrops ? { rankJobOfferingVersion: JOB_OFFERING_VERSION } : {}),
   };
-  if (data.worldRoutes?.version === 2) delete game.items.return_feather;
+  if (data.worldRoutes?.version === 2 && data.worldRoutes.layout !== 'map1') delete game.items.return_feather;
   game.party = partySpecs.map((spec, i) => createMember(data, game, spec, i));
   if (data.basicJobRules) {
     for (const member of game.party) {

@@ -82,3 +82,4 @@ rc_sres_weak_batch,sres_weak_1,6,5,essence_soul_1:2,65,エッセンス2個で6�
 rc_buff_str_2_batch,buff_str_2,5,8,essence_beast_dragon_2:4,162,第2段階エッセンス4個で5個。通常2回より1個多く費用が安い
 rc_incense_grand_batch,resist_fire_3,6,10,essence_fire_4:2|★10以上のまれな素材:4,648,エッセンス2個で6個。通常2回より費用が安い
 rc_life_tonic,life_tonic,2,1,essence_life_1:1,14,受けるHP回復を増やす薬
+rc_return_feather,return_feather,1,1,basic_any_1:5,1000,戦闘の合間に使用して遠征の戦利品を持ち帰る

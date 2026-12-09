@@ -333,7 +333,7 @@ function debugTools() {
     el('p', { class: 'muted small' }, '本番のゲームにはないボタンです（町の宿屋・道具屋はチェックリスト8・10番で作る）。'),
     el('button', {
       onclick: () => {
-        session.update((game) => { for (const id of ['potion', 'ether', 'revive_salts', 'antidote', 'panacea', 'return_feather']) if (data.items.has(id) && (data.worldRoutes?.version !== 2 || id !== 'return_feather')) addItem(game, id, 3); });
+        session.update((game) => { for (const id of ['potion', 'ether', 'revive_salts', 'antidote', 'panacea', 'return_feather']) if (data.items.has(id) && (id !== 'return_feather' || data.worldRoutes?.layout === 'map1' || data.worldRoutes?.version !== 2)) addItem(game, id, 3); });
         showDeparture('道具を足した');
       },
     }, '道具を3つずつ足す'),
@@ -467,7 +467,12 @@ function showRun(result = null, { recovered = false } = {}) {
       recoveryButtons(result),
       recoveryPanel(),
       ...returnItems(data, g, run).map((id) => el('button', {
-        onclick: () => { if (confirm(`${data.items.get(id).name}で町に帰りますか？`)) { const pack = summary(run); returnToTown(data, session, id); showReturned(pack); } },
+        onclick: () => {
+          if (session.run !== run || !confirm(`${data.items.get(id).name}で町に帰りますか？`)) return;
+          const pack = summary(run);
+          returnToTown(data, session, id);
+          showReturned(pack);
+        },
       }, `${data.items.get(id).name}で帰る（×${g.items[id]}）`)),
     ];
   } else if (run.state === 'return_point') {

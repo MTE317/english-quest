@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { realGameData, MemoryStorage } from './helpers.js';
-import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
+import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { startRun, startNextBattle, chooseWorldBounty, afterBattle, flushPendingLoot,
-  travelWorldExit, cancelWorldSurvey, enterWorldFrontier } from '../js/dungeon.js';
+  travelWorldExit, cancelWorldSurvey, enterWorldFrontier, returnItems, returnToTown } from '../js/dungeon.js';
 import { worldNode, worldEntries } from '../js/world-journey.js';
 
 const data = realGameData({ world: 'map2' });
@@ -78,4 +78,39 @@ test('町につながる方向も一度だけ移動・精算する', () => {
   assert.equal(session.game.storage.materials.nut_squirrel_mat, count + 4);
   assert.ok(session.game.worldJourney.exits.includes('13:left'));
   assert.throws(() => travelWorldExit(data, session, 'left', 1), /出口を選べません/);
+});
+
+test('戦闘の合間に羽を消費し、踏破済み地点と遠征の戦利品を持ち帰る', () => {
+  let { session, storage } = fixture();
+  clear(session);
+  assert.deepEqual(returnItems(data, session.game, session.run), []);
+  assert.throws(() => returnToTown(data, session, 'return_feather'), /使えません/);
+  travelWorldExit(data, session, 'forward', session.run.worldVisit);
+  const unfinishedId = session.run.dungeonId;
+  startNextBattle(data, session);
+  assert.deepEqual(returnItems(data, session.game, session.run), []);
+  assert.throws(() => returnToTown(data, session, 'return_feather'), /戦闘中/);
+  session.run.battle.enemies.forEach(enemy => { enemy.hp = 0; });
+  session.run.battle.result = 'win';
+  afterBattle(data, session);
+  flushPendingLoot(data, session);
+
+  session = new GameSession({ storage });
+  normalizeGame(data, session.game, session.run);
+  const { gold } = session.game;
+  const materials = Object.entries(session.run.backpack.materials);
+  assert.ok(materials.length > 0);
+  assert.deepEqual(returnItems(data, session.game, session.run), ['return_feather']);
+  assert.throws(() => returnToTown(data, session), /踏破後/);
+  returnToTown(data, session, 'return_feather');
+  assert.throws(() => returnToTown(data, session, 'return_feather'), /遠征中ではありません/);
+
+  session = new GameSession({ storage });
+  normalizeGame(data, session.game);
+  assert.equal(session.run, null);
+  assert.equal(session.game.gold, gold);
+  assert.equal(session.game.items.return_feather, undefined);
+  assert.equal(session.game.cleared.map1_grassland, 1);
+  assert.equal(session.game.cleared[unfinishedId], undefined);
+  for (const [id, count] of materials) assert.equal(session.game.storage.materials[id], count);
 });

@@ -132,7 +132,8 @@ test('MAP4の製作品4件は予定したボスから取れ、基礎I・通常�
     assert.ok(essence.sources.some(s=>s.role==='normal'&&s.season==='all'&&!s.optional),recipe.id);
     assert.equal(Boolean(boss.sources.every(s=>s.optional)),recipe.id==='cr_map4_primordial_mail',recipe.id);
   }
-  const commonAlchemy=rows.filter(r=>r.kind==='alchemy'&&(
+  // この試算は旧ドロップで草案当時の調合を検証する。羽の調合は現行データの読込テストで検証する。
+  const commonAlchemy=rows.filter(r=>r.kind==='alchemy'&&r.id!=='rc_return_feather'&&(
     [1,2,3,5].includes(r.lockedUntil.level)||/^rc_(buff|resist|sres)_.+_2$/.test(r.id)||r.id==='rc_buff_str_2_batch'));
   assert.equal(commonAlchemy.length,57);
   for(const recipe of commonAlchemy) {
@@ -169,7 +170,7 @@ test('MAP5の新製作品4件は予定のボスが供給し、42→44を43や任
     }
   }
   // 同名の素材や報酬だけでなく、通常ルート外の45を一切使わずに基礎の準備ができることを確認。
-  const dependable=rows.filter(r=>r.kind==='alchemy'&&(
+  const dependable=rows.filter(r=>r.kind==='alchemy'&&r.id!=='rc_return_feather'&&(
     [1,2,3,5].includes(r.lockedUntil.level)||/^rc_(buff|resist|sres)_.+_2$/.test(r.id)||r.id==='rc_buff_str_2_batch'));
   assert.equal(dependable.length,57);
   for(const recipe of dependable) {
