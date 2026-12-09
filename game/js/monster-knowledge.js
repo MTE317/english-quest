@@ -37,11 +37,19 @@ export function learnMonsterHp(game, enemy) {
   entry.hp = true;
 }
 
+function affinityDiscovery(game, enemy) {
+  const entry = game?.catalog?.affinities?.[enemy.monsterId ?? enemy.id];
+  return { known: new Set(entry?.elements), scanned: Boolean(entry?.scanned || enemy.revealed) };
+}
+
+export function knownMonsterWeaknesses(game, enemy) {
+  const { known, scanned } = affinityDiscovery(game, enemy);
+  return [...(enemy.strongWeak ?? []), ...enemy.weak].filter(id => scanned || known.has(id));
+}
+
 /** 敵データのうち、戦闘で確認した相性だけを図鑑に出す。 */
 export function monsterKnowledge(data, game, enemy) {
-  const entry = game?.catalog?.affinities?.[enemy.monsterId ?? enemy.id];
-  const scanned = Boolean(entry?.scanned || enemy.revealed);
-  const known = new Set(entry?.elements);
+  const { known, scanned } = affinityDiscovery(game, enemy);
   const weak = [];
   const resist = [];
   const normal = [];

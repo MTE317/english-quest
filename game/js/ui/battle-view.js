@@ -8,12 +8,12 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=mnd-healing-1';
+import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillWeaknessTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=battle-weakness-preview-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=clear-skill-loadout-1';
 import { maxHp, maxMp } from '../character.js?v=mnd-healing-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { expeditionBattleScene } from './scenery.js?v=map5-battle-backgrounds-1';
-import { monsterKnowledge } from '../monster-knowledge.js?v=total-test-1';
+import { monsterKnowledge } from '../monster-knowledge.js?v=battle-weakness-preview-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=guild-points-1';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '../battle-sound.js?v=battle-recovery-1';
@@ -508,9 +508,13 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     while (root.children.length > cards.length) root.lastElementChild.remove();
   }
 
-  function drawField(actor, { kind, indices = [], select } = {}, action = null) {
+  function drawField(actor, { kind, indices = [], select, previewAction } = {}, action = null) {
     if (encyclopedia.open) encyclopedia.close();
     const selectedKind = action ? targetKind(data, action, g.party[actor], b) : null;
+    const previewIndices = !action ? indices : action.targets
+      ?? (selectedKind === 'enemies' ? b.enemies.map((_, index) => index)
+        : selectedKind === 'enemy' ? [action.target] : []);
+    const weaknessTargets = skillWeaknessTargets(data, g, b, actor, previewAction, previewIndices);
     const displayOrders = enemyDisplayOrders(b.enemies);
     const fixed = run.route?.find(row=>row.floor===run.floor)?.worldFixedEncounter;
     const midbossId = fixed ? (fixed.label==='中ボス' ? fixed.boss : null)
@@ -527,14 +531,17 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const pendingEnemyTurn = b.queue?.some(turn => turn.side === 'enemy' && turn.i === index)
         || (b.turn?.side === 'enemy' && b.turn.i === index);
       const intentCue = enemy.hp > 0 && (intent.warning || (intent.sweep && pendingEnemyTurn)) ? intent.cue : '';
+      const weakness = weaknessTargets.has(index);
+      const art = battleEnemyArt(run.dungeonId, enemy);
       return el('button', {
         style: `order: ${displayOrders[index]}`,
         class: `battle-enemy${enemy.boss ? (enemy.monsterId === midbossId ? ' boss midboss' : ' boss') : ''}${enemy.hp <= 0 ? ' down' : ''}${targetable ? ' targetable' : ''}${chosen ? ' chosen' : ''}`,
-        'aria-label': `${label}${intentCue ? `、${intentCue}` : ''}、${targetable ? '対象に選ぶ' : '図鑑を開く'}`,
+        'aria-label': `${label}${intentCue ? `、${intentCue}` : ''}${weakness ? '、選んだスキルが弱点を突く' : ''}、${targetable ? '対象に選ぶ' : '図鑑を開く'}`,
         'aria-haspopup': targetable ? null : 'dialog',
         onclick: targetable ? () => select(index) : () => inspectEnemy(b.enemies[index]),
       },
-        battleEnemyArt(run.dungeonId, enemy),
+        weakness ? el('span', { class: 'battle-enemy-weakness-art', 'aria-hidden': 'true' }, art,
+          el('span', { class: 'battle-skill-weakness' }, '弱点')) : art,
         targetable ? null : el('span', { class: 'battle-inspect', 'aria-hidden': 'true' }, '図鑑'),
         el('span', { class: 'battle-unit-name' }, enemy.name),
         enemy.boss || enemy.eliteId ? el('span', { class: 'battle-enemy-marks', 'aria-hidden': 'true', title: enemy.eliteId ? (usesMap1Loot(data, run) ? 'エリート：能力が高い' : 'エリート：能力が高く、レアドロップ率が上昇') : 'ボス' }, [enemy.boss ? '👑' : '', enemy.eliteId ? '◆' : ''].filter(Boolean).join(' ')) : null,
@@ -802,7 +809,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const selected=new Set();
       const select=index=>{if(selected.has(index))selected.delete(index);else if(selected.size<limit)selected.add(index);drawSelection();};
       const drawSelection=()=>{
-        drawField(b.turn.i,{kind:'enemy',indices,select});
+        drawField(b.turn.i,{kind:'enemy',indices,select,previewAction:action});
         showPanel(skill.name,[el('p',{class:'battle-target-prompt'},`敵を最大${limit}体選ぶ（${selected.size}/${limit}）`),
           el('div',{class:'battle-targets'},indices.map(index=>el('button',{'aria-pressed':String(selected.has(index)),
             disabled:!selected.has(index)&&selected.size>=limit,onclick:()=>select(index)},`${selected.has(index)?'✓ ':''}${b.enemies[index].name}`))),
@@ -861,7 +868,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (indices.length === 0) return showCommand(sub, '選べる対象がいません。');
     if (indices.length === 1) return select(indices[0]);
 
-    drawField(b.turn.i, { kind, indices, select });
+    drawField(b.turn.i, { kind, indices, select, previewAction: kind === 'enemy' ? action : null });
     const enemyTargets = kind === 'enemy' ? el('div', { class: 'battle-targets' }, b.enemies.flatMap((enemy, index) => enemyCanAct(enemy) ? [index] : []).map((index) => {
       const enemy = b.enemies[index];
       const reason = targetReasons[index];
@@ -953,7 +960,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           : '英語音声を再生できませんでした。🔊で再試行できます。端末の英語音声設定も確認してください。';
       },
     };
-    drawField(actor, {}, action);
+    drawField(actor, { previewAction: action }, action);
 
     let timeout;
     let active = true;

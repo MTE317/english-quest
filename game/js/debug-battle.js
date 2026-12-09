@@ -1,10 +1,12 @@
 // 開発用の戦闘と学習記録はメモリにだけ保存する。
 import { GameSession } from './save.js?v=mnd-healing-1';
-import { createBattle, makeEnemy } from './battle.js?v=mnd-healing-1';
+import { createBattle, makeEnemy } from './battle.js?v=battle-weakness-preview-1';
 import { floorRow, makeEncounter } from './encounter.js?v=mnd-healing-1';
 import { seededRng } from './dungeon.js?v=recipe-unlock-notice-1';
 import { maxHp, maxMp } from './character.js?v=mnd-healing-1';
 import { createNewGame, defaultPartySpecs } from './game-state.js?v=mnd-healing-1';
+import { learnAndEquipSkill, upgradeSkill } from './growth.js?v=clear-skill-loadout-1';
+import { learnMonsterElements } from './monster-knowledge.js?v=battle-weakness-preview-1';
 
 export function createDebugBattleSession(data, sourceGame, { dungeonId, stoneId, seed = 317, enemies }) {
   if (!sourceGame?.party?.length) throw new Error('先にパーティーを作ってください。');
@@ -35,11 +37,23 @@ const TEST_ENEMIES = [
   'glowmoss_sprite', 'mushroom_soldier', 'pollen_bug',
 ];
 
-export function createEnemyCountDebugSession(data, { count, stoneId }) {
+export function createEnemyCountDebugSession(data, { count, stoneId, weaknessPreview = false }) {
   if (count !== 5 && count !== 8) throw new Error('敵の数は5体か8体を選んでください。');
   const dungeonId = TEST_DUNGEON;
   const lv = floorRow(data, dungeonId, 1).enemyLevel;
   const enemies = TEST_ENEMIES.slice(0, count).map(id => makeEnemy(data, id, { lv, dungeonId }));
   const game = createNewGame(data, defaultPartySpecs(data));
-  return createDebugBattleSession(data, game, { dungeonId, stoneId, enemies });
+  const actor = game.party.findIndex(member => member.job === 'black_mage');
+  if (weaknessPreview) {
+    const mage = game.party[actor];
+    mage.ap = 100;
+    learnAndEquipSkill(data, mage, 'black_mage_A01');
+    upgradeSkill(data, mage, 'black_mage_A01');
+    learnAndEquipSkill(data, mage, 'black_mage_A02');
+    learnAndEquipSkill(data, mage, 'black_mage_A04');
+    learnMonsterElements(game, enemies[0], ['fire']);
+  }
+  const session = createDebugBattleSession(data, game, { dungeonId, stoneId, enemies });
+  if (weaknessPreview) session.run.battle.turn = { side: 'ally', i: actor };
+  return session;
 }
