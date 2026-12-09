@@ -7,7 +7,7 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=equipment-enhancement-1';
 import { GameSession } from '../save.js?v=recipe-unlocks-1';
-import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=recipe-unlocks-1';
+import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=job-materials-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
@@ -16,7 +16,7 @@ import {
   availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
   commonApCost, commonBlock, learnCommon, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
-} from '../growth.js?v=rank-facilities-1';
+} from '../growth.js?v=job-materials-1';
 import { skillMp } from '../battle.js?v=equipment-enhancement-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=comprehensive-audit-1';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=comprehensive-audit-1';

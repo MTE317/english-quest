@@ -1052,6 +1052,14 @@
     "retired_shop_investment_gold": [0, 3000, 6000, 11000, 20000, 34000, 70000, 100000, 300000, 500000, 1000000]
   },
   "job_change": {
+    "unlock_materials_by_temple_level": {
+      "2": { "star": 1, "count": 2 },
+      "3": { "star": 1, "count": 2 },
+      "4": { "star": 2, "count": 3 },
+      "5": { "star": 2, "count": 3 },
+      "6": { "star": 3, "count": 4 },
+      "7": { "star": 3, "count": 4 }
+    },
     "first_fee_by_unlock_rank": {
       "E": 1600,
       "E+": 3600,
@@ -1295,6 +1303,7 @@
     "workshopIncomeByStar": [1500, 3500, 6300, 12100, 19600, 22900, 31000, 45000, 60000, 80000, 105000, 135000],
     "enhance": {
       "goldIncomeRatios": [0.025, 0.035, 0.04, 0.055, 0.075, 0.085, 0.1, 0.125, 0.15, 0.18],
+      "weaponBasicMaterialsByTarget": { "5": 1, "7": 2, "10": 3 },
       "pityPerFailure": 0.05,
       "nonWeaponGoldMultiplier": 0.5
     },

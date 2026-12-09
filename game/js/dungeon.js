@@ -21,8 +21,8 @@ import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './g
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=individual-weapon-rules-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=equipment-enhancement-1';
 import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=rank-facilities-1';
-import { discoverJobs, recordStoredMaterials } from './temple.js?v=skill-growth-2';
-import { memberMods } from './growth.js?v=rank-facilities-1';
+import { discoverJobs, recordStoredMaterials } from './temple.js?v=job-materials-1';
+import { memberMods } from './growth.js?v=job-materials-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=comprehensive-audit-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 

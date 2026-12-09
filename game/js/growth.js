@@ -1,4 +1,5 @@
-import { facilityLevel, rankForFacilityLevel } from './facilities.js';
+import { rankForFacilityLevel } from './facilities.js';
+import { rankJobCandidates, rankJobOffering } from './temple.js?v=job-materials-1';
 import { retuneSkill } from './skill-rulebook.js?v=skill-retuning-1';
 import { skillEquipmentBlock, applyShieldBonus } from './skill-equipment.js?v=shield-skills-1';
 import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skill-growth-2';
@@ -353,12 +354,13 @@ export function memberMods(data, member) {
 }
 
 // ---------------- ジョブチェンジ（神殿） ----------------
-/** 基本職・神殿Lvで解放した実装済み職・旧セーブで解放済みの職を選べる。 */
+/** 転職先は基本職とパーティーで解放済みの職。旧ルールのデータではランク解放も扱う。 */
 export function availableJobs(data, game) {
   const unlocked = new Set(game.unlockedJobs ?? []);
-  return data.jobs.filter((j) => j.skillsReady !== false && (j.tier === 'base'
-    || (data.jobUnlocks?.get(j.id)?.method === '初期'
-      && Number(data.jobUnlocks.get(j.id).temple_level) <= facilityLevel(data, game, 'temple')) || unlocked.has(j.id)));
+  for (const job of rankJobCandidates(data, game)) {
+    if (!rankJobOffering(data, job.id)) unlocked.add(job.id);
+  }
+  return data.jobs.filter(job => job.skillsReady !== false && (job.tier === 'base' || unlocked.has(job.id)));
 }
 
 export function jobChangeFee(data, member, jobId) {

@@ -2,7 +2,7 @@ import { usesAffixV2 } from './affix-rulebook-v2.js?v=equipment-enhancement-1';
 // 出てくる敵を決める（ダンジョンと階から）。
 import { makeEnemy } from './battle.js?v=equipment-enhancement-1';
 import { affixSum } from './character.js?v=equipment-enhancement-1';
-import { memberMods } from './growth.js?v=rank-facilities-1';
+import { memberMods } from './growth.js?v=job-materials-1';
 import { rollMonsterElite } from './monster-stats.js?v=fixed-monsters-1';
 
 /** そのダンジョンにふだん出るモンスター */

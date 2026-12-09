@@ -4,7 +4,7 @@ import { createBattle, makeEnemy } from './battle.js?v=equipment-enhancement-1';
 import { floorRow, makeEncounter } from './encounter.js?v=comprehensive-audit-1';
 import { seededRng } from './dungeon.js?v=rank-facilities-1';
 import { maxHp, maxMp } from './character.js?v=equipment-enhancement-1';
-import { createNewGame, defaultPartySpecs } from './game-state.js?v=recipe-unlocks-1';
+import { createNewGame, defaultPartySpecs } from './game-state.js?v=job-materials-1';
 
 export function createDebugBattleSession(data, sourceGame, { dungeonId, stoneId, seed = 317, enemies }) {
   if (!sourceGame?.party?.length) throw new Error('先にパーティーを作ってください。');

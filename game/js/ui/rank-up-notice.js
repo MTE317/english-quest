@@ -1,8 +1,8 @@
 import { el } from '../dom.js?v=skill-growth-2';
 import { workshopEnhanceCap } from '../facilities.js';
 import { itemShopStock } from '../town.js?v=rank-facilities-1';
-import { availableJobs } from '../growth.js?v=rank-facilities-1';
-import { availableAlchemyRecipes } from '../workshop.js?v=equipment-enhancement-1';
+import { rankJobCandidates, rankJobOffering } from '../temple.js?v=job-materials-1';
+import { availableAlchemyRecipes } from '../workshop.js?v=weapon-materials-1';
 import { facilityValueMul } from '../enchantment-roll.js?v=rank-facilities-1';
 
 function addedEntries(before, after) {
@@ -16,6 +16,8 @@ export function rankFacilityUnlockList(data, game, fromRank, toRank, { compact =
   const shopItems = state => itemShopStock(data, state).map(({ item }) => item);
   const cap = workshopEnhanceCap(data, after);
   const multiplier = facilityValueMul(data, after);
+  const jobs = addedEntries(rankJobCandidates(data, before), rankJobCandidates(data, after))
+    .filter(job => !(game.unlockedJobs ?? []).includes(job.id));
   const workshop = [
     cap > workshopEnhanceCap(data, before) ? `強化上限＋${cap}` : null,
     multiplier > facilityValueMul(data, before) ? `エンチャント数値${multiplier}倍` : null,
@@ -25,7 +27,7 @@ export function rankFacilityUnlockList(data, game, fromRank, toRank, { compact =
     ['道具屋', addedEntries(shopItems(before), shopItems(after)).map(item => item.name)],
     ['調合', addedEntries(availableAlchemyRecipes(data, before), availableAlchemyRecipes(data, after))
       .map(recipe => `${data.items.get(recipe.result)?.name ?? recipe.result}（${recipe.qty}個）`)],
-    ['神殿', addedEntries(availableJobs(data, before), availableJobs(data, after)).map(job => job.name)],
+    [jobs.some(job => rankJobOffering(data, job.id)) ? '神殿（素材納品で解放）' : '神殿', jobs.map(job => job.name)],
   ].filter(([, entries]) => entries.length > 0);
   if (!rows.length) return null;
   return el('ul', { class: 'small' }, rows.map(([label, entries]) => {

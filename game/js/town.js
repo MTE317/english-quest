@@ -7,7 +7,7 @@ import { maxHp, maxMp, gearDef } from './character.js?v=equipment-enhancement-1'
 import { addItem } from './loot.js?v=individual-weapon-rules-1';
 import { currentRank, allowedDungeons } from './dungeon.js?v=rank-facilities-1';
 import { monsterPool } from './encounter.js?v=comprehensive-audit-1';
-import { unlockReportedHuntJobs } from './temple.js?v=skill-growth-2';
+import { unlockReportedHuntJobs } from './temple.js?v=job-materials-1';
 
 export const TOWN_FORMULAS = Object.freeze({
   days_per_month: 30, // balance.json の calendar.days_per_month があればそちらを使う
