@@ -1,5 +1,5 @@
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
-import { availableJobs } from '../growth.js?v=mnd-healing-1';
+import { availableJobs } from '../growth.js?v=clear-skill-loadout-1';
 import { basicMaterialPayment } from '../basic-materials.js';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=individual-weapon-rules-1';

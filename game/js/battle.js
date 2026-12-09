@@ -28,7 +28,7 @@ import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplie
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
   civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=mnd-healing-1';
 import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=mnd-healing-1';
-import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growth.js?v=mnd-healing-1';
+import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growth.js?v=clear-skill-loadout-1';
 import { monsterUnlocks } from './monster-catalog.js?v=guild-points-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness } from './monster-knowledge.js?v=total-test-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,

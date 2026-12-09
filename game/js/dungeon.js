@@ -22,7 +22,7 @@ import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from 
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=mnd-healing-1';
 import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=mnd-healing-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=job-materials-1';
-import { memberMods } from './growth.js?v=mnd-healing-1';
+import { memberMods } from './growth.js?v=clear-skill-loadout-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=mnd-healing-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 

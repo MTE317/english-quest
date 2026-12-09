@@ -269,6 +269,11 @@ export function unequipSkill(data, game, member, skillId) {
   if (member.loadout.ultimate === skillId) member.loadout.ultimate = null;
   return reconcileOffhand(data, game, member);
 }
+export function unequipAllSkills(data, game, member) {
+  member.loadout = { actions: [], passives: [], ultimate: null };
+  return reconcileOffhand(data, game, member);
+}
+
 /** 戦闘で使えるスキル（つけている通常スキル） */
 export function actionSkills(data, member) {
   const lo = ensureLoadout(data, member);
