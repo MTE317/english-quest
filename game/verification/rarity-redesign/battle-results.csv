@@ -1,0 +1,143 @@
+group,case,site,siteStar,level,accuracy,gearStar,rate,rank,enh,randomAffixes,warriorWeapon,knightDEF,blackMagicAssist,whiteMagicAssist,trials,wins,timeouts,questions,winQuestions,hpDamage,healed,healingMp,ko
+early,starter,map1_grassland,1,1,0.65,0,B8,common,0,0,18,41,25,14,48,48,0,16.35,16.35,109.5,6.75,0.5,0
+early,current iron,map1_grassland,1,1,0.65,1,legacy,common,0,0,23,41,25,14,48,48,0,16,16,106.23,6.75,0.5,0
+early,common basis 20,map1_grassland,1,1,0.65,1,B8,common,0,0,24,41,25,14,48,48,0,15.96,15.96,106.33,6.75,0.5,0
+early,common basis 25,map1_grassland,1,1,0.65,1,B8,common,0,0,30,41,25,14,48,48,0,15.71,15.71,107.46,7.71,0.56,0
+early,common basis 30,map1_grassland,1,1,0.65,1,B8,common,0,0,36,41,25,14,48,48,0,15.33,15.33,101.58,6.75,0.5,0
+early,common basis 35,map1_grassland,1,1,0.65,1,B8,common,0,0,42,41,25,14,48,48,0,14.83,14.83,101.52,5.75,0.44,0
+early,legendary +0,map1_grassland,1,1,0.65,1,B8,legendary,0,4,60,41,25,14,48,48,0,13.83,13.83,93.65,2.81,0.25,0
+early,origin +0,map1_grassland,1,1,0.65,1,B8,origin,0,6,70,41,25,14,48,48,0,13.38,13.38,91.27,1.85,0.19,0
+early,"legendary, base only",map1_grassland,1,1,0.65,1,B8,legendary,0,0,60,41,25,14,48,48,0,13.81,13.81,93.71,2.81,0.25,0
+early,"origin, base only",map1_grassland,1,1,0.65,1,B8,origin,0,0,70,41,25,14,48,48,0,13.33,13.33,92.02,1.85,0.19,0
+early,next common,map1_grassland,1,1,0.65,2,B8,common,0,0,64,41,25,14,48,48,0,13.54,13.54,91.88,2.81,0.25,0
+early,two ahead common,map1_grassland,1,1,0.65,3,B8,common,0,0,106,41,25,14,48,48,0,12.08,12.08,81.19,2,0.25,0
+early,origin +10 A,map1_grassland,1,1,0.65,1,A,origin,10,6,139,41,25,14,48,48,0,11.58,11.58,78.58,2,0.25,0
+early,origin +10 B5,map1_grassland,1,1,0.65,1,B5,origin,10,6,83,41,25,14,48,48,0,12.92,12.92,88.63,1.85,0.19,0
+early,origin +10 B6,map1_grassland,1,1,0.65,1,B6,origin,10,6,86,41,25,14,48,48,0,12.73,12.73,85.83,2.85,0.25,0
+early,origin +10 B8,map1_grassland,1,1,0.65,1,B8,origin,10,6,92,41,25,14,48,48,0,12.58,12.58,85.29,2.85,0.25,0
+early,origin +10 B10,map1_grassland,1,1,0.65,1,B10,origin,10,6,97,41,25,14,48,48,0,12.38,12.38,83.75,2.98,0.31,0
+early,starter,map1_grassland,1,1,0.8,0,B8,common,0,0,18,41,25,14,48,48,0,14.23,14.23,92.54,3.54,0.31,0
+early,current iron,map1_grassland,1,1,0.8,1,legacy,common,0,0,23,41,25,14,48,48,0,13.98,13.98,89.1,3.4,0.31,0
+early,common basis 20,map1_grassland,1,1,0.8,1,B8,common,0,0,24,41,25,14,48,48,0,13.85,13.85,88.21,3.4,0.31,0
+early,common basis 25,map1_grassland,1,1,0.8,1,B8,common,0,0,30,41,25,14,48,48,0,13.48,13.48,86.96,3.77,0.38,0
+early,common basis 30,map1_grassland,1,1,0.8,1,B8,common,0,0,36,41,25,14,48,48,0,13.1,13.1,82.29,3.63,0.31,0
+early,common basis 35,map1_grassland,1,1,0.8,1,B8,common,0,0,42,41,25,14,48,48,0,12.88,12.88,82.77,3.75,0.31,0
+early,legendary +0,map1_grassland,1,1,0.8,1,B8,legendary,0,4,60,41,25,14,48,48,0,12.25,12.25,76.96,4.71,0.44,0
+early,origin +0,map1_grassland,1,1,0.8,1,B8,origin,0,6,70,41,25,14,48,48,0,11.73,11.73,71.29,3.19,0.25,0
+early,"legendary, base only",map1_grassland,1,1,0.8,1,B8,legendary,0,0,60,41,25,14,48,48,0,12.25,12.25,77.42,4.71,0.44,0
+early,"origin, base only",map1_grassland,1,1,0.8,1,B8,origin,0,0,70,41,25,14,48,48,0,11.75,11.75,71.9,3.19,0.25,0
+early,next common,map1_grassland,1,1,0.8,2,B8,common,0,0,64,41,25,14,48,48,0,12.02,12.02,75.19,3.19,0.25,0
+early,two ahead common,map1_grassland,1,1,0.8,3,B8,common,0,0,106,41,25,14,48,48,0,10.52,10.52,68.08,2.92,0.19,0
+early,origin +10 A,map1_grassland,1,1,0.8,1,A,origin,10,6,139,41,25,14,48,48,0,9.98,9.98,61.83,2.92,0.19,0
+early,origin +10 B5,map1_grassland,1,1,0.8,1,B5,origin,10,6,83,41,25,14,48,48,0,11.21,11.21,72.38,3.42,0.25,0
+early,origin +10 B6,map1_grassland,1,1,0.8,1,B6,origin,10,6,86,41,25,14,48,48,0,11.15,11.15,71.73,3.42,0.25,0
+early,origin +10 B8,map1_grassland,1,1,0.8,1,B8,origin,10,6,92,41,25,14,48,48,0,10.92,10.92,71.85,3.19,0.25,0
+early,origin +10 B10,map1_grassland,1,1,0.8,1,B10,origin,10,6,97,41,25,14,48,48,0,10.85,10.85,71.88,3.19,0.25,0
+early,starter,map1_grassland,1,1,0.95,0,B8,common,0,0,18,41,25,14,48,48,0,13.02,13.02,81.63,0,0,0
+early,current iron,map1_grassland,1,1,0.95,1,legacy,common,0,0,23,41,25,14,48,48,0,12.77,12.77,83.67,0.96,0.06,0
+early,common basis 20,map1_grassland,1,1,0.95,1,B8,common,0,0,24,41,25,14,48,48,0,12.67,12.67,81.35,0.96,0.06,0
+early,common basis 25,map1_grassland,1,1,0.95,1,B8,common,0,0,30,41,25,14,48,48,0,12.27,12.27,81.46,0.96,0.06,0
+early,common basis 30,map1_grassland,1,1,0.95,1,B8,common,0,0,36,41,25,14,48,48,0,11.96,11.96,77.65,0.96,0.06,0
+early,common basis 35,map1_grassland,1,1,0.95,1,B8,common,0,0,42,41,25,14,48,48,0,11.71,11.71,76.1,0,0,0
+early,legendary +0,map1_grassland,1,1,0.95,1,B8,legendary,0,4,60,41,25,14,48,48,0,10.94,10.94,66.71,1.02,0.06,0
+early,origin +0,map1_grassland,1,1,0.95,1,B8,origin,0,6,70,41,25,14,48,48,0,10.56,10.56,65.1,1.02,0.06,0
+early,"legendary, base only",map1_grassland,1,1,0.95,1,B8,legendary,0,0,60,41,25,14,48,48,0,10.94,10.94,68.71,1.02,0.06,0
+early,"origin, base only",map1_grassland,1,1,0.95,1,B8,origin,0,0,70,41,25,14,48,48,0,10.56,10.56,67.13,1.02,0.06,0
+early,next common,map1_grassland,1,1,0.95,2,B8,common,0,0,64,41,25,14,48,48,0,10.81,10.81,68.04,1.02,0.06,0
+early,two ahead common,map1_grassland,1,1,0.95,3,B8,common,0,0,106,41,25,14,48,48,0,9.65,9.65,65.5,0,0,0
+early,origin +10 A,map1_grassland,1,1,0.95,1,A,origin,10,6,139,41,25,14,48,48,0,9.02,9.02,58.63,0,0,0
+early,origin +10 B5,map1_grassland,1,1,0.95,1,B5,origin,10,6,83,41,25,14,48,48,0,10.19,10.19,66.98,0,0,0
+early,origin +10 B6,map1_grassland,1,1,0.95,1,B6,origin,10,6,86,41,25,14,48,48,0,10.13,10.13,66.92,0,0,0
+early,origin +10 B8,map1_grassland,1,1,0.95,1,B8,origin,10,6,92,41,25,14,48,48,0,9.92,9.92,64.88,0,0,0
+early,origin +10 B10,map1_grassland,1,1,0.95,1,B10,origin,10,6,97,41,25,14,48,48,0,9.9,9.9,64.85,0,0,0
+early,starter,map1_well,1,3,0.65,0,B8,common,0,0,18,54,25,14,48,9,0,39.88,42.44,1646.4,239.31,20.17,5.29
+early,current iron,map1_well,1,3,0.65,1,legacy,common,0,0,23,54,25,14,48,11,0,39.98,43,1636.23,242,20.42,5.25
+early,common basis 20,map1_well,1,3,0.65,1,B8,common,0,0,24,54,25,14,48,11,0,39.92,42.73,1631.77,242.31,20.42,5.23
+early,common basis 25,map1_well,1,3,0.65,1,B8,common,0,0,30,54,25,14,48,12,0,39.35,42.92,1582.5,238.63,20.08,4.98
+early,common basis 30,map1_well,1,3,0.65,1,B8,common,0,0,36,54,25,14,48,16,0,38.9,41.38,1521.69,231.35,19.5,4.65
+early,common basis 35,map1_well,1,3,0.65,1,B8,common,0,0,42,54,25,14,48,18,0,38.08,39.94,1493.25,221.02,18.58,4.56
+early,legendary +0,map1_well,1,3,0.65,1,B8,legendary,0,4,60,54,25,14,48,22,0,36.69,38.59,1448.13,218.96,18.17,4.33
+early,origin +0,map1_well,1,3,0.65,1,B8,origin,0,6,70,54,25,14,48,25,0,35.75,37.04,1394.96,210.54,17.25,4.04
+early,"legendary, base only",map1_well,1,3,0.65,1,B8,legendary,0,0,60,54,25,14,48,22,0,36.69,38.59,1449.29,218.67,18.17,4.33
+early,"origin, base only",map1_well,1,3,0.65,1,B8,origin,0,0,70,54,25,14,48,26,0,35.85,37.31,1393.29,211.79,17.33,4
+early,next common,map1_well,1,3,0.65,2,B8,common,0,0,64,54,25,14,48,25,0,36.52,38.16,1403.17,216.65,17.92,4.04
+early,two ahead common,map1_well,1,3,0.65,3,B8,common,0,0,106,54,25,14,48,29,0,32.63,33.72,1240.65,185.04,15.17,3.38
+early,origin +10 A,map1_well,1,3,0.65,1,A,origin,10,6,139,54,25,14,48,29,0,30.04,31.24,1212.13,164.13,13.33,3.29
+early,origin +10 B5,map1_well,1,3,0.65,1,B5,origin,10,6,83,54,25,14,48,26,0,34.08,35.38,1327.9,190.88,15.92,3.81
+early,origin +10 B6,map1_well,1,3,0.65,1,B6,origin,10,6,86,54,25,14,48,26,0,33.58,35.08,1313.67,187.98,15.67,3.77
+early,origin +10 B8,map1_well,1,3,0.65,1,B8,origin,10,6,92,54,25,14,48,26,0,33.27,34.69,1325.15,189.63,15.5,3.81
+early,origin +10 B10,map1_well,1,3,0.65,1,B10,origin,10,6,97,54,25,14,48,27,0,33.1,34.48,1294.67,191.71,15.67,3.67
+early,starter,map1_well,1,3,0.8,0,B8,common,0,0,18,54,25,14,48,17,0,36.19,39.65,1505.08,203.38,15.83,4.67
+early,current iron,map1_well,1,3,0.8,1,legacy,common,0,0,23,54,25,14,48,17,0,35.67,38.71,1485.23,197.63,15.42,4.56
+early,common basis 20,map1_well,1,3,0.8,1,B8,common,0,0,24,54,25,14,48,17,0,35.69,38.53,1483,199.38,15.58,4.56
+early,common basis 25,map1_well,1,3,0.8,1,B8,common,0,0,30,54,25,14,48,20,0,35.4,37.5,1455.19,198.96,15.5,4.4
+early,common basis 30,map1_well,1,3,0.8,1,B8,common,0,0,36,54,25,14,48,21,0,34.79,37.24,1414.81,201.25,15.58,4.23
+early,common basis 35,map1_well,1,3,0.8,1,B8,common,0,0,42,54,25,14,48,24,0,34.5,36.46,1366.56,198.13,15.33,4.02
+early,legendary +0,map1_well,1,3,0.8,1,B8,legendary,0,4,60,54,25,14,48,25,0,33.02,34.2,1278.17,191.13,15,3.69
+early,origin +0,map1_well,1,3,0.8,1,B8,origin,0,6,70,54,25,14,48,27,0,32.42,33.26,1260.52,191.5,14.75,3.56
+early,"legendary, base only",map1_well,1,3,0.8,1,B8,legendary,0,0,60,54,25,14,48,25,0,32.96,34.16,1297.42,189,14.75,3.75
+early,"origin, base only",map1_well,1,3,0.8,1,B8,origin,0,0,70,54,25,14,48,27,0,32.27,33.11,1285.83,186.27,14.42,3.65
+early,next common,map1_well,1,3,0.8,2,B8,common,0,0,64,54,25,14,48,27,0,32.69,33.81,1282.04,187.67,14.5,3.65
+early,two ahead common,map1_well,1,3,0.8,3,B8,common,0,0,106,54,25,14,48,33,0,29.88,29.97,1131.83,175.94,13.25,2.96
+early,origin +10 A,map1_well,1,3,0.8,1,A,origin,10,6,139,54,25,14,48,37,0,27.04,27.78,1134.04,151.25,11.42,2.77
+early,origin +10 B5,map1_well,1,3,0.8,1,B5,origin,10,6,83,54,25,14,48,33,0,31.5,32.24,1192.02,188.67,14.08,3.25
+early,origin +10 B6,map1_well,1,3,0.8,1,B6,origin,10,6,86,54,25,14,48,33,0,31.4,32.09,1183.52,187.31,14,3.23
+early,origin +10 B8,map1_well,1,3,0.8,1,B8,origin,10,6,92,54,25,14,48,33,0,30.83,31.42,1169.29,183.63,13.75,3.13
+early,origin +10 B10,map1_well,1,3,0.8,1,B10,origin,10,6,97,54,25,14,48,34,0,30.73,31.26,1173.29,180.98,13.58,3.1
+early,starter,map1_well,1,3,0.95,0,B8,common,0,0,18,54,25,14,48,24,0,33.63,36.04,1407.69,228.56,15.25,4.15
+early,current iron,map1_well,1,3,0.95,1,legacy,common,0,0,23,54,25,14,48,21,0,32.79,35.33,1428.75,219.9,14.67,4.33
+early,common basis 20,map1_well,1,3,0.95,1,B8,common,0,0,24,54,25,14,48,21,0,32.48,35.24,1426.35,218.44,14.58,4.31
+early,common basis 25,map1_well,1,3,0.95,1,B8,common,0,0,30,54,25,14,48,21,0,32.29,34.24,1457.17,218.15,14.5,4.35
+early,common basis 30,map1_well,1,3,0.95,1,B8,common,0,0,36,54,25,14,48,25,0,31.88,33.4,1391.67,213,14.17,4.06
+early,common basis 35,map1_well,1,3,0.95,1,B8,common,0,0,42,54,25,14,48,28,0,31.52,32.71,1379.29,213.02,14.17,3.96
+early,legendary +0,map1_well,1,3,0.95,1,B8,legendary,0,4,60,54,25,14,48,30,0,30.17,30.9,1252.17,205.21,13.67,3.5
+early,origin +0,map1_well,1,3,0.95,1,B8,origin,0,6,70,54,25,14,48,35,0,29.63,30.09,1145.77,194.9,12.92,3.02
+early,"legendary, base only",map1_well,1,3,0.95,1,B8,legendary,0,0,60,54,25,14,48,31,0,30.29,30.9,1264.92,209.04,13.92,3.5
+early,"origin, base only",map1_well,1,3,0.95,1,B8,origin,0,0,70,54,25,14,48,35,0,29.65,30.2,1167.21,194.85,12.92,3.04
+early,next common,map1_well,1,3,0.95,2,B8,common,0,0,64,54,25,14,48,32,0,30.02,30.56,1232.21,206.46,13.75,3.33
+early,two ahead common,map1_well,1,3,0.95,3,B8,common,0,0,106,54,25,14,48,40,0,27.58,27.98,1126.92,186.81,12.42,2.79
+early,origin +10 A,map1_well,1,3,0.95,1,A,origin,10,6,139,54,25,14,48,40,0,24.77,25.13,986.85,162.6,10.75,2.27
+early,origin +10 B5,map1_well,1,3,0.95,1,B5,origin,10,6,83,54,25,14,48,36,0,28.73,28.72,1110.77,190.96,12.67,2.88
+early,origin +10 B6,map1_well,1,3,0.95,1,B6,origin,10,6,86,54,25,14,48,37,0,28.67,28.62,1101.23,191.02,12.67,2.83
+early,origin +10 B8,map1_well,1,3,0.95,1,B8,origin,10,6,92,54,25,14,48,37,0,28.1,28.27,1115.96,188.65,12.5,2.9
+early,origin +10 B10,map1_well,1,3,0.95,1,B10,origin,10,6,97,54,25,14,48,37,0,27.83,27.92,1147.58,185.98,12.33,2.96
+party,same common,map1_well,1,3,0.8,1,B8,common,0,0,36,76,29,16,48,47,0,23.06,23,697.52,175.29,16.81,0.44
+party,"same legendary, base only",map1_well,1,3,0.8,1,B8,legendary,0,0,60,101,63,34,48,48,0,16.73,16.73,270.4,71.35,7.29,0
+party,same legendary,map1_well,1,3,0.8,1,B8,legendary,0,172,60,105,63,34,48,48,0,14.75,14.75,221.79,57.04,5.23,0
+party,"same origin, base only",map1_well,1,3,0.8,1,B8,origin,0,0,70,110,77,42,48,48,0,15.29,15.29,222.65,54.1,4.88,0
+party,same origin,map1_well,1,3,0.8,1,B8,origin,0,258,70,130,77,42,48,48,0,11.71,11.71,161.31,11.81,0.35,0
+party,next common,map1_well,1,3,0.8,2,B8,common,0,0,64,105,69,38,48,48,0,16.1,16.1,244.71,67.88,6.4,0
+party,two ahead common,map1_well,1,3,0.8,3,B8,common,0,0,106,133,108,59,48,48,0,11.29,11.29,151.31,25.81,2.79,0
+party,origin +10 A,map1_well,1,3,0.8,1,A,origin,10,258,139,194,153,83,48,48,0,8.25,8.25,103.27,5.1,0,0
+party,origin +10 B5,map1_well,1,3,0.8,1,B5,origin,10,258,83,144,97,53,48,48,0,10.79,10.79,144.54,8.29,0,0
+party,origin +10 B8,map1_well,1,3,0.8,1,B8,origin,10,258,92,153,108,59,48,48,0,10.13,10.13,137.4,8.29,0,0
+party,same common,map2_forest_king_gate,3,19,0.8,3,B8,common,0,0,106,235,108,59,48,48,0,23.69,23.69,2418.21,909.08,30.67,0.71
+party,"same legendary, base only",map2_forest_king_gate,3,19,0.8,3,B8,legendary,0,0,144,260,142,78,48,48,0,20.02,20.02,1754.48,755.06,22.67,0.23
+party,same legendary,map2_forest_king_gate,3,19,0.8,3,B8,legendary,0,172,144,267,142,78,48,48,0,17.48,17.48,1087.46,361.88,8.92,0
+party,"same origin, base only",map2_forest_king_gate,3,19,0.8,3,B8,origin,0,0,159,269,156,85,48,48,0,18.69,18.69,1585.81,652.25,19.33,0.13
+party,same origin,map2_forest_king_gate,3,19,0.8,3,B8,origin,0,258,159,309,156,85,48,48,0,15.08,15.08,857.73,144.31,1.92,0
+party,next common,map2_forest_king_gate,3,19,0.8,4,B8,common,0,0,150,264,148,81,48,48,0,19.5,19.5,1691.92,711.79,21.58,0.15
+party,two ahead common,map2_forest_king_gate,3,19,0.8,5,B8,common,0,0,210,292,188,102,48,48,0,15.92,15.92,1126.27,526.13,14.42,0
+party,origin +10 A,map2_forest_king_gate,3,19,0.8,3,A,origin,10,258,318,430,312,170,48,48,0,9.5,9.5,384.42,23.21,0,0
+party,origin +10 B5,map2_forest_king_gate,3,19,0.8,3,B5,origin,10,258,182,323,176,96,48,48,0,13.73,13.73,748.56,79.4,0.58,0
+party,origin +10 B8,map2_forest_king_gate,3,19,0.8,3,B8,origin,10,258,195,332,188,102,48,48,0,13.19,13.19,699.23,58.83,0.33,0
+party,same common,map4_thundercrest,5,33,0.8,5,B8,common,0,0,210,382,188,102,48,46,0,22.96,23,6063.29,1787.81,38.83,1.96
+party,"same legendary, base only",map4_thundercrest,5,33,0.8,5,B8,legendary,0,0,274,407,222,121,48,48,0,20.33,20.33,5016.23,1660.31,35.88,1.23
+party,same legendary,map4_thundercrest,5,33,0.8,5,B8,legendary,0,172,274,418,222,121,48,48,0,18.35,18.35,3141.6,1458.73,26.48,0.08
+party,"same origin, base only",map4_thundercrest,5,33,0.8,5,B8,origin,0,0,300,417,236,128,48,48,0,19.42,19.42,4611.79,1584.88,33.08,1.15
+party,same origin,map4_thundercrest,5,33,0.8,5,B8,origin,0,258,300,478,236,128,48,48,0,16.67,16.67,2444.92,1079.5,17.21,0.06
+party,next common,map4_thundercrest,5,33,0.8,6,B8,common,0,0,285,412,228,124,48,48,0,20.06,20.06,4886.35,1667.23,35.23,1.15
+party,two ahead common,map4_thundercrest,5,33,0.8,7,B8,common,0,0,380,441,267,146,48,48,0,16.67,16.67,3516.75,1238.08,24.19,0.58
+party,origin +10 A,map4_thundercrest,5,33,0.8,5,A,origin,10,258,599,656,471,256,48,48,0,9.83,9.83,1006.52,47.98,0,0
+party,origin +10 B5,map4_thundercrest,5,33,0.8,5,B5,origin,10,258,337,493,256,139,48,48,0,15.35,15.35,2200.92,849.02,12.81,0.02
+party,origin +10 B8,map4_thundercrest,5,33,0.8,5,B8,origin,10,258,359,502,267,146,48,48,0,14.56,14.56,2012.25,734.27,10.83,0
+party,same common,map5_sector_zero,7,48,0.8,7,B8,common,0,0,380,537,267,146,48,37,0,41.92,42.84,15012.73,6867.69,150.38,3.75
+party,"same legendary, base only",map5_sector_zero,7,48,0.8,7,B8,legendary,0,0,479,560,301,164,48,47,0,35.69,35.81,12477.81,5778.81,110.31,2.44
+party,same legendary,map5_sector_zero,7,48,0.8,7,B8,legendary,0,172,479,575,301,164,48,48,0,29.56,29.56,7999.6,4086.94,60,0.52
+party,"same origin, base only",map5_sector_zero,7,48,0.8,7,B8,origin,0,0,519,569,315,171,48,48,0,33.6,33.6,11341.9,5499.79,99.56,1.85
+party,same origin,map5_sector_zero,7,48,0.8,7,B8,origin,0,258,519,651,315,171,48,48,0,26.06,26.06,6252.27,2804.31,34.06,0.13
+party,next common,map5_sector_zero,7,48,0.8,8,B8,common,0,0,496,564,307,167,48,43,0,36.38,36.42,12643.73,5935.1,120.5,2.9
+party,two ahead common,map5_sector_zero,7,48,0.8,9,B8,common,0,0,636,594,347,189,48,48,0,29.29,29.29,9507.35,4575.31,79.25,1.44
+party,origin +10 A,map5_sector_zero,7,48,0.8,7,A,origin,10,258,1038,887,630,342,48,48,0,15.63,15.63,2315.73,578.1,4.31,0
+party,origin +10 B5,map5_sector_zero,7,48,0.8,7,B5,origin,10,258,578,667,335,182,48,48,0,24.54,24.54,5673.46,2461.65,29.56,0.06
+party,origin +10 B8,map5_sector_zero,7,48,0.8,7,B8,origin,10,258,612,676,347,189,48,48,0,23.69,23.69,5246.29,2271.08,26.44,0.02

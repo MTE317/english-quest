@@ -1,0 +1,788 @@
+{
+  "commit": "39421019c1f4791bcdb75c6cb265fa5707fd3737",
+  "active": {
+    "dex": 1,
+    "hands": 1,
+    "armor": 1,
+    "affix": 2,
+    "healing": 1,
+    "dropRefresh": false
+  },
+  "equipmentCount": 714,
+  "namedCount": 59,
+  "groupCount": 33,
+  "representativeCount": 231,
+  "projectionCount": 8085,
+  "projectionValueCells": 40425,
+  "missingGroups": [],
+  "affixCount": 182,
+  "affixFamilies": 55,
+  "commonNumeric": 145,
+  "defaultCraftMultiplier": 1.1,
+  "rarity": [
+    {
+      "id": "common",
+      "odds": 35,
+      "slots": 0,
+      "fill": 0,
+      "oldBase": 1,
+      "oldEffect": 1
+    },
+    {
+      "id": "uncommon",
+      "odds": 28,
+      "slots": 1,
+      "fill": 0.15,
+      "oldBase": 1.02,
+      "oldEffect": 1.02
+    },
+    {
+      "id": "rare",
+      "odds": 18,
+      "slots": 2,
+      "fill": 0.35,
+      "oldBase": 1.04,
+      "oldEffect": 1.04
+    },
+    {
+      "id": "epic",
+      "odds": 11,
+      "slots": 3,
+      "fill": 0.6,
+      "oldBase": 1.07,
+      "oldEffect": 1.06
+    },
+    {
+      "id": "legendary",
+      "odds": 5,
+      "slots": 4,
+      "fill": 0.85,
+      "oldBase": 1.1,
+      "oldEffect": 1.08
+    },
+    {
+      "id": "artifact",
+      "odds": 2.5,
+      "slots": 5,
+      "fill": 1,
+      "oldBase": 1.13,
+      "oldEffect": 1.1
+    },
+    {
+      "id": "origin",
+      "odds": 0.5,
+      "slots": 6,
+      "fill": 1.2,
+      "oldBase": 1.16,
+      "oldEffect": 1.12
+    }
+  ],
+  "stack": [
+    {
+      "id": "STR",
+      "job": "warrior",
+      "hands": 1,
+      "points": 408,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": null,
+      "configuredCap": null,
+      "scope": "none"
+    },
+    {
+      "id": "DEX",
+      "job": "warrior",
+      "hands": 1,
+      "points": 408,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": null,
+      "configuredCap": null,
+      "scope": "none"
+    },
+    {
+      "id": "MAG",
+      "job": "warrior",
+      "hands": 1,
+      "points": 408,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": null,
+      "configuredCap": null,
+      "scope": "none"
+    },
+    {
+      "id": "HP",
+      "job": "warrior",
+      "hands": 1,
+      "points": 1680,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": null,
+      "configuredCap": null,
+      "scope": "none"
+    },
+    {
+      "id": "MP",
+      "job": "warrior",
+      "hands": 1,
+      "points": 544,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": null,
+      "configuredCap": null,
+      "scope": "none"
+    },
+    {
+      "id": "DEF",
+      "job": "warrior",
+      "hands": 1,
+      "points": 408,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": null,
+      "configuredCap": null,
+      "scope": "none"
+    },
+    {
+      "id": "RES",
+      "job": "warrior",
+      "hands": 1,
+      "points": 408,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": null,
+      "configuredCap": null,
+      "scope": "none"
+    },
+    {
+      "id": "CRT",
+      "job": "warrior",
+      "hands": 1,
+      "points": 41.6,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": 41.6,
+      "configuredCap": 85,
+      "scope": "final_all"
+    },
+    {
+      "id": "CRIT_DMG",
+      "job": "warrior",
+      "hands": 1,
+      "points": 124.8,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": 124.8,
+      "configuredCap": 300,
+      "scope": "final_multiplier"
+    },
+    {
+      "id": "ELEM_DMG:fire",
+      "job": "warrior",
+      "hands": 1,
+      "points": 78,
+      "hitSlots": "weapon;offhand;cloak;accessory1;accessory2",
+      "registryCappedPct": 60,
+      "configuredCap": 60,
+      "scope": "equipment_max_target"
+    },
+    {
+      "id": "ELEM_RES:fire",
+      "job": "overlord",
+      "hands": 1,
+      "points": 187.2,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": 80,
+      "configuredCap": 80,
+      "scope": "final_all"
+    },
+    {
+      "id": "STATUS_ON_HIT:poison",
+      "job": "warrior",
+      "hands": 1,
+      "points": 0,
+      "hitSlots": "",
+      "registryCappedPct": 0,
+      "configuredCap": 95,
+      "scope": "final_all"
+    },
+    {
+      "id": "EXTRA_HIT",
+      "job": "warrior",
+      "hands": 1,
+      "points": 72.8,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": 40,
+      "configuredCap": 40,
+      "scope": "equipment"
+    },
+    {
+      "id": "HEAL_POWER",
+      "job": "warrior",
+      "hands": 1,
+      "points": 124.8,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": 100,
+      "configuredCap": 100,
+      "scope": "equipment"
+    },
+    {
+      "id": "HEAL_RECEIVED",
+      "job": "warrior",
+      "hands": 1,
+      "points": 104,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": 50,
+      "configuredCap": 50,
+      "scope": "equipment"
+    },
+    {
+      "id": "MP_SAVE",
+      "job": "warrior",
+      "hands": 1,
+      "points": 83.2,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": 50,
+      "configuredCap": 50,
+      "scope": "final_all"
+    },
+    {
+      "id": "EXP",
+      "job": "warrior",
+      "hands": 1,
+      "points": 83.2,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": 50,
+      "configuredCap": 50,
+      "scope": "equipment"
+    },
+    {
+      "id": "DROP",
+      "job": "warrior",
+      "hands": 1,
+      "points": 83.2,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": 30,
+      "configuredCap": 30,
+      "scope": "equipment_party_max"
+    },
+    {
+      "id": "BOUNTY_CHANCE",
+      "job": "warrior",
+      "hands": 1,
+      "points": 40,
+      "hitSlots": "weapon;offhand;head;body;arm;cloak;accessory1;accessory2",
+      "registryCappedPct": 5,
+      "configuredCap": 5,
+      "scope": "party_presence"
+    }
+  ],
+  "healingStaffProfiles": [
+    [
+      "cr1_staff",
+      [
+        1,
+        3,
+        4
+      ]
+    ],
+    [
+      "cr_rainstaff",
+      [
+        1,
+        3,
+        4
+      ]
+    ],
+    [
+      "cr2_staff",
+      [
+        2,
+        5,
+        8
+      ]
+    ],
+    [
+      "cr2_staff_summer",
+      [
+        2,
+        5,
+        8
+      ]
+    ],
+    [
+      "cr3_staff",
+      [
+        3,
+        7,
+        12
+      ]
+    ],
+    [
+      "w3_staff_heal",
+      [
+        3,
+        7,
+        12
+      ]
+    ],
+    [
+      "u_map3_neris_drop",
+      [
+        4,
+        10,
+        16
+      ]
+    ],
+    [
+      "craft_staff_s4",
+      [
+        4,
+        10,
+        16
+      ]
+    ],
+    [
+      "w5_staff_heal",
+      [
+        5,
+        13,
+        21
+      ]
+    ],
+    [
+      "u_map4_aster_drop",
+      [
+        5,
+        13,
+        21
+      ]
+    ],
+    [
+      "mnd_staff_s6",
+      [
+        6,
+        16,
+        26
+      ]
+    ],
+    [
+      "mnd_staff_s7",
+      [
+        8,
+        20,
+        32
+      ]
+    ]
+  ],
+  "workshop": [
+    1,
+    1.03,
+    1.06,
+    1.09,
+    1.12,
+    1.15,
+    1.18,
+    1.21,
+    1.24,
+    1.27,
+    1.3
+  ],
+  "twoHandAffix": 1.5,
+  "limits": {
+    "directDamagePct": 150,
+    "maxTypePct": 60,
+    "maxStatusPct": 60,
+    "statusRatePct": 100,
+    "onHitStatusPct": 50,
+    "bonusMpPct": 5
+  },
+  "notes": {
+    "familyDuplicate": false,
+    "fixedIdExcluded": true,
+    "passThroughEnhanceFlag": "gearAffixValue calls derivedAffixV2Value (hands only), not enhanceScale"
+  },
+  "spot": [
+    {
+      "id": "sword_t2",
+      "name": "鉄の剣",
+      "live0": {
+        "weapon": 21
+      },
+      "live10": {
+        "weapon": 42
+      },
+      "draftDrop0": {
+        "weapon": 21
+      },
+      "coreFixture0": {
+        "weapon": 21
+      },
+      "fixed": {},
+      "reference30": {
+        "initial": {
+          "weapon": 34.2
+        },
+        "gaps": {
+          "weapon": 26.220000000000002
+        },
+        "source": {
+          "weapon": "tier_weapon"
+        }
+      },
+      "c0": {
+        "weapon": 35
+      },
+      "l0": {
+        "weapon": 57
+      },
+      "a0": {
+        "weapon": 61
+      },
+      "o0": {
+        "weapon": 66
+      },
+      "o10A": {
+        "weapon": 132
+      },
+      "o10B": {
+        "weapon": 87
+      },
+      "o10C6": {
+        "weapon": 82
+      }
+    },
+    {
+      "id": "sword_t4",
+      "name": "鋼の剣",
+      "live0": {
+        "weapon": 59
+      },
+      "live10": {
+        "weapon": 117
+      },
+      "draftDrop0": {
+        "weapon": 53
+      },
+      "coreFixture0": {
+        "weapon": 59
+      },
+      "fixed": {
+        "MP_SAVE": 12
+      },
+      "reference30": {
+        "initial": {
+          "weapon": 53
+        },
+        "gaps": {
+          "weapon": 35
+        },
+        "source": {
+          "weapon": "tier_weapon"
+        }
+      },
+      "c0": {
+        "weapon": 53
+      },
+      "l0": {
+        "weapon": 83
+      },
+      "a0": {
+        "weapon": 88
+      },
+      "o0": {
+        "weapon": 95
+      },
+      "o10A": {
+        "weapon": 190
+      },
+      "o10B": {
+        "weapon": 123
+      },
+      "o10C6": {
+        "weapon": 116
+      }
+    },
+    {
+      "id": "sword_t6",
+      "name": "銀の剣",
+      "live0": {
+        "weapon": 107
+      },
+      "live10": {
+        "weapon": 213
+      },
+      "draftDrop0": {
+        "weapon": 88
+      },
+      "coreFixture0": {
+        "weapon": 107
+      },
+      "fixed": {},
+      "reference30": {
+        "initial": {
+          "weapon": 88
+        },
+        "gaps": {
+          "weapon": 37
+        },
+        "source": {
+          "weapon": "tier_weapon"
+        }
+      },
+      "c0": {
+        "weapon": 88
+      },
+      "l0": {
+        "weapon": 120
+      },
+      "a0": {
+        "weapon": 125
+      },
+      "o0": {
+        "weapon": 133
+      },
+      "o10A": {
+        "weapon": 265
+      },
+      "o10B": {
+        "weapon": 162
+      },
+      "o10C6": {
+        "weapon": 155
+      }
+    },
+    {
+      "id": "staff_t2",
+      "name": "鉄の杖",
+      "live0": {
+        "weapon": 17,
+        "spell": 13
+      },
+      "live10": {
+        "weapon": 34,
+        "spell": 26
+      },
+      "draftDrop0": {
+        "weapon": 17,
+        "spell": 13
+      },
+      "coreFixture0": {
+        "weapon": 17,
+        "spell": 13
+      },
+      "fixed": {},
+      "reference30": {
+        "initial": {
+          "weapon": 30,
+          "spell": 12.9
+        },
+        "gaps": {
+          "weapon": 23,
+          "spell": 18
+        },
+        "source": {
+          "weapon": "tier_weapon",
+          "spell": "tier_spell"
+        }
+      },
+      "c0": {
+        "weapon": 30,
+        "spell": 13
+      },
+      "l0": {
+        "weapon": 50,
+        "spell": 29
+      },
+      "a0": {
+        "weapon": 53,
+        "spell": 31
+      },
+      "o0": {
+        "weapon": 58,
+        "spell": 35
+      },
+      "o10A": {
+        "weapon": 116,
+        "spell": 69
+      },
+      "o10B": {
+        "weapon": 76,
+        "spell": 49
+      },
+      "o10C6": {
+        "weapon": 72,
+        "spell": 46
+      }
+    },
+    {
+      "id": "heavy_body_t2",
+      "name": "街兵の胴鎧",
+      "live0": {
+        "def": 9,
+        "res": 5,
+        "hp": 8
+      },
+      "live10": {
+        "def": 18,
+        "res": 10,
+        "hp": 15
+      },
+      "draftDrop0": {
+        "def": 9,
+        "res": 5,
+        "hp": 8
+      },
+      "coreFixture0": {
+        "def": 9,
+        "res": 5,
+        "hp": 8
+      },
+      "fixed": {},
+      "reference30": {
+        "initial": {
+          "def": 8.702,
+          "res": 4.907,
+          "hp": 7.036
+        },
+        "gaps": {
+          "def": 8.603,
+          "res": 4.85,
+          "hp": 6.955
+        },
+        "source": {
+          "def": "public_cohort",
+          "res": "public_cohort",
+          "hp": "public_cohort"
+        }
+      },
+      "c0": {
+        "def": 9,
+        "res": 5,
+        "hp": 8
+      },
+      "l0": {
+        "def": 17,
+        "res": 10,
+        "hp": 13
+      },
+      "a0": {
+        "def": 18,
+        "res": 10,
+        "hp": 14
+      },
+      "o0": {
+        "def": 20,
+        "res": 11,
+        "hp": 16
+      },
+      "o10A": {
+        "def": 39,
+        "res": 22,
+        "hp": 31
+      },
+      "o10B": {
+        "def": 26,
+        "res": 15,
+        "hp": 21
+      },
+      "o10C6": {
+        "def": 25,
+        "res": 14,
+        "hp": 20
+      }
+    },
+    {
+      "id": "ring_t2",
+      "name": "赤銅の指輪",
+      "live0": {
+        "str": 4
+      },
+      "live10": {
+        "str": 21
+      },
+      "draftDrop0": {
+        "str": 4
+      },
+      "coreFixture0": {
+        "str": 4
+      },
+      "fixed": {},
+      "reference30": {
+        "initial": {
+          "str": 4
+        },
+        "gaps": {
+          "str": 4
+        },
+        "source": {
+          "str": "accessory_profile"
+        }
+      },
+      "c0": {
+        "str": 4
+      },
+      "l0": {
+        "str": 8
+      },
+      "a0": {
+        "str": 8
+      },
+      "o0": {
+        "str": 9
+      },
+      "o10A": {
+        "str": 18
+      },
+      "o10B": {
+        "str": 12
+      },
+      "o10C6": {
+        "str": 12
+      }
+    },
+    {
+      "id": "u_well_maul",
+      "name": "井守の戦鎚",
+      "live0": {
+        "weapon": 33
+      },
+      "live10": {
+        "weapon": 66
+      },
+      "draftDrop0": {
+        "weapon": 30
+      },
+      "coreFixture0": {
+        "weapon": 30
+      },
+      "fixed": {
+        "TYPE_BONUS:amorphous": 12
+      },
+      "reference30": {
+        "initial": {
+          "weapon": 52.800000000000004
+        },
+        "gaps": {
+          "weapon": 40.480000000000004
+        },
+        "source": {
+          "weapon": "tier_weapon"
+        }
+      },
+      "c0": {
+        "weapon": 53
+      },
+      "l0": {
+        "weapon": 88
+      },
+      "a0": {
+        "weapon": 94
+      },
+      "o0": {
+        "weapon": 102
+      },
+      "o10A": {
+        "weapon": 203
+      },
+      "o10B": {
+        "weapon": 134
+      },
+      "o10C6": {
+        "weapon": 126
+      }
+    }
+  ]
+}
