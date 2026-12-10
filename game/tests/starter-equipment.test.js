@@ -74,7 +74,7 @@ test('新規は読み込み・転職・全滅復元後も追給なし。元の�
   normalizeGame(data, resumed.game, resumed.run);
   assert.equal(resumed.game.party[0].equip.head, null);
   assert.deepEqual(allGear(resumed.game).map(g => g.uid).sort((a,b) => a-b), present);
-  assert.ok(resumed.game.party.every(m => m.hp === 0));
+  assert.ok(resumed.game.party.every(m => m.hp === maxHp(data, m)));
   assertUnique(resumed.game);
 });
 
@@ -172,7 +172,7 @@ test('旧町セーブは装着済み品と強化・エンチャント・素材�
   assert.equal(caster.equip.weapon.id, 'tome_t1', '不得意武器で初期技能を制限しない');
   assert.equal(old.party[1].equip.arm.uid, 501);
   assert.equal(old.party[1].equip.arm.id, 'heavy_arm_t1');
-  assert.equal(member.hp, 0);
+  assert.equal(member.hp, maxHp(data, member));
   assert.deepEqual(old.storage.materials, snapshot.materials);
   assert.deepEqual(old.items, snapshot.items);
   assert.equal(old.facilities.equipment_shop, undefined);

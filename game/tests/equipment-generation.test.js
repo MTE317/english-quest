@@ -63,7 +63,7 @@ test('安全な町で片手→両手のサブを同一物として戻し、両�
  assert.deepEqual(s.game.storage.gear.find(x=>x.uid===twin.uid),twin);
  assert.equal(s.game.party[1].equip.offhand,null);
  assert.equal(canEquip(d,s.game.party[1],'offhand',shield).ok,true);
- assert.ok(m.hp<=hpBefore&&m.mp<=mpBefore);
+ assert.equal(m.hp,maxHp(d,m));assert.equal(m.mp,computeStats(d,m).mp);
  assert.equal(itemCount(s.game),count);
  assert.ok(s.save());assert.equal(storage.getItem(backup),previous);
  const reopened=watch(storage);normalizeGame(d,reopened.game);

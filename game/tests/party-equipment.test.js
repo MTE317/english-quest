@@ -1,3 +1,4 @@
+import { recoverTownParty } from '../js/town-recovery.js';
 import { equipmentEffectContent, equipmentPicker } from '../js/ui/equipment-picker.js';
 import { equipmentEffectRows } from '../js/equipment-picker-model.js';
 import test from 'node:test';
@@ -56,6 +57,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     const data = realGameData();
     const game = equippedGame(data, Array.from({ length: 6 }, (_, i) => ({ name: `仲間${i + 1}`, job: i === 1 ? 'knight' : 'warrior', icon: 'x' })));
     const member = game.party[0], current = member.equip.weapon;
+    member.hp = 1; member.mp = 0;
     const candidate = character.makeGear(game, current.id, { enh: 2 });
     game.storage.gear = [candidate];
     const view = el('main');
@@ -64,13 +66,14 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     const source = readFileSync(new URL('../js/pages/party-page.js', import.meta.url), 'utf8');
     const section = (start, end) => source.slice(source.indexOf(start), source.indexOf(end, source.indexOf(start)));
     const code = [
+      section('function updateParty(', 'function renderPartyTabs('),
       section('function gearLabel(', 'function memberBanner('),
       section('function showMember(', 'function skillIcon('),
       section('function shieldSkillStatus(', '// ---------------- スキル装備・取り外し'),
       section('const attackPreviewLabels', '// ---------------- 動作確認用'),
     ].join('\n');
     const context = vm.createContext({
-      ...character, ...combat, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
+      recoverTownParty, ...character, ...combat, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
       data, session, view, window, structuredClone, equipmentPicker, equipmentEffectContent, equipmentEffectRows, equipmentSelection: new Map(),
       pct: value => String(value),
       memberNavigation: index => el('nav', {}, game.party[index].name),
@@ -108,11 +111,15 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
     assert.equal(JSON.stringify(game), saveBeforePreview, '比較だけでは装備や所持品を変更しない');
     one(comparison, buttonText('この装備に替える')).click();
     assert.equal(game.party[0].equip.weapon.uid, candidate.uid);
+    assert.equal(member.hp, character.maxHp(data, member));
+    assert.equal(member.mp, character.maxMp(data, member));
     assert.ok(game.storage.gear.some(gear => gear.uid === current.uid));
     assert.equal(one(view, hasClass('equipment-picker')).hidden, false, '変更後も枠を開いたままにする');
     assert.equal(window.scrollY, 240);
     one(view, buttonText('外して所持品へ')).click();
     assert.equal(game.party[0].equip.weapon, null);
+    assert.equal(member.hp, character.maxHp(data, member));
+    assert.equal(member.mp, character.maxMp(data, member));
     assert.ok(one(view, hasClass('equipment-current')).textContent.includes('未装備'));
     // 所持品に候補がない枠へ切り替え、古い比較を残さない。
     const slotButtons = one(view, hasClass('equipment-slots')).children.map(li => li.children[0]);
@@ -219,13 +226,14 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     const source=readFileSync(new URL('../js/pages/party-page.js',import.meta.url),'utf8');
     const section=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
     const context=vm.createContext({
-      ...character, ...combat,...growth,...presentation,weaponCategoryFeature,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
+      recoverTownParty, ...character, ...combat,...growth,...presentation,weaponCategoryFeature,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
       describeSkillForUI,healingSkillReference,data,session,view,structuredClone,equipmentPicker,
       equipmentSelection:new Map([[`${member.id}:offhand`,{showUnavailable:true}]]),
       window:{scrollTo(){}},memberNavigation:()=>[],skillIcon:()=>el('span'),jobName:id=>data.jobsById.get(id)?.name,
       switchSkillTab:fn=>fn(),skillMp:()=>0,
     });
     vm.runInContext([
+      section('function updateParty(', 'function renderPartyTabs('),
       section('function gearLabel(', 'function memberBanner('),
       section('function showLoadout(', 'function showSkills('),
       section('const attackPreviewLabels', '// ---------------- 動作確認用'),

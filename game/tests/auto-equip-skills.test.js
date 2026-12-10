@@ -76,8 +76,8 @@ test('習得処理の結果メッセージを更新後の画面へ渡す', () =>
   const start = source.indexOf('  function updateSkill(fn)'), end = source.indexOf('  function selectSkill', start);
   const member = {}, messages = [];
   const context = vm.createContext({ session: { update: fn => fn({ party: [member] }) }, index: 0,
-    job: 'warrior', selected: { id: 'warrior_A01' }, showSkills: (...args) => messages.push(args[3]) });
-  vm.runInContext(source.slice(start, end), context);
+    data: {}, recoverTownParty: () => {}, job: 'warrior', selected: { id: 'warrior_A01' }, showSkills: (...args) => messages.push(args[3]) });
+  vm.runInContext(source.slice(source.indexOf('function updateParty('), source.indexOf('function renderPartyTabs(')) + source.slice(start, end), context);
   context.updateSkill(() => '容量不足でセットできませんでした');
   assert.equal(messages.pop(), '容量不足でセットできませんでした');
   context.updateSkill(() => '自動でセットしました');

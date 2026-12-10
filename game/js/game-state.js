@@ -196,7 +196,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     if(useDex)game.combatRulesGeneration=DEX_COMBAT;
     if (activeHealingGeneration(data)) game.healingRulesGeneration = activeHealingGeneration(data);
     // Adopt only at town. Losing an old category MP bonus clamps the current
-    // amount in exactly the same transaction; no HP/MP is restored.
+    // amount before the common town recovery at the end of normalization.
     for(const m of game.party??[]){
       const changed=(useDex && m.combatRulesGeneration!==DEX_COMBAT)||
         (useIndividual && m.individualWeaponRules!==true);

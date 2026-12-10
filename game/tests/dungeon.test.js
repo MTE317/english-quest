@@ -455,7 +455,6 @@ test('固定箱は全滅で再試行でき、途中帰還で確定。調査・�
   assert.equal(session.game.gold, before.gold);
   assert.deepEqual(session.game.storage, before.storage);
   assert.ok(session.game.catalog.monsters.length > 0);
-  revive(local, session.game, 0);
   startRun(local, session, expedition);
   finishWithoutTurns(local, session);
   assert.equal(session.run.explorationNotices[0].first, true);

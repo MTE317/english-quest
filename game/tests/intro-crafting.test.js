@@ -1,3 +1,4 @@
+import { maxHp as recoveredMaxHp } from '../js/character.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildGameData } from '../js/gamedata.js';
@@ -135,7 +136,7 @@ test('旧遠征の再開では採取せず、羽帰還は全量、全滅は採�
       r.run.battle.result='lose';
       assert.equal(afterBattle(data,r).wiped,true);
       assert.equal(r.game.gold,beforeGold);
-      assert.ok(r.game.party.every(m=>m.hp===0));
+      assert.ok(r.game.party.every(m=>m.hp===recoveredMaxHp(data,m)));
     }
     r=new GameSession({storage});
     for(const [id,n] of Object.entries(picked)) assert.equal(r.game.storage.materials[id],mode==='wipe'?undefined:n);

@@ -17,13 +17,13 @@ function setup(tree, passive, upper = false) {
   return {game,m};
 }
 for(const upper of [false,true]) for(const [label,tree,passive] of [['なし',false,false],['ツリーのみ',true,false],['装着のみ',false,true],['両方',true,true]]) {
-  test(`基本版${label}・上位${upper}の回復と通常保存・再読込`,()=>{
+  test(`基本版${label}・上位${upper}の回復と遠征中の保存・再読込`,()=>{
     const {game,m}=setup(tree,passive,upper);
     const rate=(tree||passive ? .1:0)+(upper?.15:0);
     assert.ok(Math.abs((memberMods(data,m).mp_regen??0)-rate)<1e-12);
     const storage=new MemoryStorage();
-    const session=new GameSession({storage,now:()=>T0}); session.startNew(game);
-    const loaded=new GameSession({storage,now:()=>T0}); normalizeGame(data,loaded.game);
+    const session=new GameSession({storage,now:()=>T0}); session.startNew(game); session.enterDungeon({ dungeonId: 'mossy_cave' });
+    const loaded=new GameSession({storage,now:()=>T0}); normalizeGame(data,loaded.game,loaded.run);
     const restored=loaded.game.party[0];
     assert.equal(restored.loadout.passives.includes('common_mana_afterglow'),passive);
     assert.deepEqual(restored.common,m.common);
