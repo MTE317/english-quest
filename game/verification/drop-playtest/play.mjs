@@ -13,7 +13,7 @@ import { availableJobs, changeJob, learnAndEquipSkill, learnBlock } from '../../
 import { goldJobCandidates, goldJobUnlockFee, unlockJob } from '../../js/temple.js';
 import { availableAlchemyRecipes, brew, canBrew, dismantle, enhance, enhanceQuote, enchant, reroll } from '../../js/workshop.js';
 import { availableStones } from '../../js/workshop-materials.js';
-import { revive, reviveCost, sellGear, stayInn } from '../../js/town.js';
+import { feeTier, revive, reviveCost, sellGear, sellPrice, stayInn } from '../../js/town.js';
 import { drawStudyReward, journalStatus, recordStudy } from '../../js/study-journal.js';
 import { chooseAction } from '../../../sim/balance.mjs';
 import { rerollBlockReason } from '../../js/enchantment-roll.js';
@@ -33,8 +33,9 @@ const cases={
  journal1:{...base,hours:1}, journal2:{...base,hours:2},
  incense:{...base,incense:true}, unenhanced:{...base,craft:false}, jobs:{...base,jobs:true},
  combined:{...base,hours:2,incense:true,jobs:true},
+ recovery:{...base,recovery:true},
 };
-const selected=String(get('case',Object.keys(cases).join(','))).split(',');
+const selected=String(get('case',Object.keys(cases).filter(k=>k!=='recovery').join(','))).split(',');
 assert.ok(selected.every(x=>x in cases));
 const categories={mana:/^mana_star_/,stone:/^enhancement_stone_\d+$/,fragment:/^enhancement_stone_fragment_/,powder:/^enchant_powder$/,essence:/^essence_/};
 const add=(m,k,x)=>{if(x)m[k]=(m[k]??0)+x;};
@@ -45,7 +46,7 @@ function campaign(opts, seed) {
  const initGold=s.game.gold;
  const a={battles:0,trips:0,wins:0,wipes:0,asked:0,firstGrass:null,firstGear:0,ordinary:{count:0,questions:0,rounds:0},gram:{count:0,wins:0,questions:0,rounds:0},found:0,carries:0,eligible:0,equipped:0,sold:0,dismantled:0,firstSix:null,firstUnlock:null,firstStar2:null,changedUse:0,visitedRanks:{},snapshots:{},economy:{},halt:null,originSpan:[]};
  const kept=new Set(), known=new Set(), prestigious=new Map(), found=new Set();
- let current=[], target='grass', gotGram=false;
+ let current=[], target='grass', gotGram=false, restock=0;
  const track=(kind,fn)=>{
   const g=s.game, before=stock(g), gold=g.gold;
   const x=fn(), after=stock(s.game);
@@ -64,13 +65,22 @@ function campaign(opts, seed) {
  const usable=(item,party=s.game.party)=>party.some(m=>SLOTS.some(slot=>canEquip(data,m,slot,item).ok));
  function town() {
   const g=s.game;
+  let liquidated=false;
+  function affordable(cost){
+   if(opts.recovery&&g.gold<cost&&!liquidated){
+    const reserve=g.storage.gear.filter(it=>!it.enh&&!it.locked&&!it.starterIssued)
+     .sort((a,b)=>sellPrice(data,b)-sellPrice(data,a)||a.uid-b.uid)[0];
+    if(reserve){track('reserveSale',()=>sellGear(data,g,reserve.uid));a.sold++;liquidated=true;}
+   }
+   return g.gold>=cost;
+  }
   for(const [i,m] of g.party.entries())if(m.hp<=0){
-   if(g.gold<reviveCost(data,m))return false;
+   if(!affordable(reviveCost(data,m)))return false;
    track('revive',()=>revive(data,g,i));
   }
   if(g.party.some(m=>m.hp<maxHp(data,m)||m.mp<maxMp(data,m))) {
-   try {track('inn',()=>stayInn(data,g,false));}
-   catch(err){if(!String(err.message).includes('お金'))throw err;return false;}
+   if(!affordable(data.economy.get(feeTier(data,g)).inn_cheap))return false;
+   track('inn',()=>stayInn(data,g,false));
   }
   // Compare gear with recommendation routine; no duplicate items across members.
   if(opts.jobs&&!a.firstUnlock&&a.trips>=1&&g.gold>=4500){
@@ -177,6 +187,7 @@ function campaign(opts, seed) {
     settle();
     if(target==='grass')target='well';
     else if(target==='well'&&gotGram)target='road';
+    else if(target==='restock'&&!--restock)target='map2';
     break;
    }
    startNextBattle(data,s);
@@ -202,7 +213,10 @@ function campaign(opts, seed) {
    const res=afterBattle(data,s);
    const n=res.loot?.gear?.length??0;
    a.found+=n;current.push(n);
-   if(!s.run){a.wipes++;if(a.trips===1)a.firstGrass=false;}
+   if(!s.run){
+    a.wipes++;if(a.trips===1)a.firstGrass=false;
+    if(opts.recovery&&target==='map2'){target='restock';restock=2;}
+   }
    if(checkpoints.includes(a.battles))a.snapshots[a.battles]=saved();
   }
   if(a.halt) break;
