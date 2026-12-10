@@ -92,7 +92,7 @@ test('素材が必要だった枠も返還し、装着数や系統選択だけ�
   assertRetired(unknown);
 });
 
-test('廃止後のHP・MP上限を反映し、負傷や戦闘不能を回復しない', () => {
+test('町で廃止後のHP・MP上限まで回復し、戦闘不能も解除する', () => {
   const game = legacy();
   const [full, fallen, injured, caster] = game.party;
   full.hp = maxHp(data, full) + 50;
@@ -106,10 +106,10 @@ test('廃止後のHP・MP上限を反映し、負傷や戦闘不能を回復し�
   normalizeGame(data, game);
   assert.equal(full.hp, maxHp(data, full));
   assert.equal(full.mp, maxMp(data, full));
-  assert.equal(fallen.hp, 0);
-  assert.equal(injured.hp, 1);
-  assert.equal(injured.mp, 0);
-  assert.equal(caster.mp, 1);
+  assert.equal(fallen.hp, maxHp(data, fallen));
+  assert.equal(injured.hp, maxHp(data, injured));
+  assert.equal(injured.mp, maxMp(data, injured));
+  assert.equal(caster.mp, maxMp(data, caster));
 });
 
 test('遠征中のセーブと入場時の写しを移行し、再読込・全滅でも返還や旧能力が重複しない', () => {
@@ -163,7 +163,7 @@ test('遠征中のセーブと入場時の写しを移行し、再読込・全�
   normalizeGame(data, afterWipe.game, afterWipe.run);
   afterWipe.save();
   assert.equal(afterWipe.game.gold, initial.gold + 70000);
-  assert.equal(afterWipe.game.party[0].hp, 0);
+  assert.equal(afterWipe.game.party[0].hp, maxHp(data, afterWipe.game.party[0]));
   assertRetired(afterWipe.game);
   assert.deepEqual(afterWipe.game.runeRetirement, receipt);
   assert.equal(afterWipe.game.notices.filter((s) => s.includes('返還')).length, 1);

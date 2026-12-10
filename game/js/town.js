@@ -3,13 +3,12 @@ import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-grow
 // 町の基本：暦・冒険者ランク・各施設。
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { maxHp, maxMp, gearDef } from './character.js?v=ordinary-rarity-ap-1';
-import { addItem } from './loot.js?v=ordinary-rarity-ap-1';
-import { currentRank } from './dungeon.js?v=ordinary-rarity-ap-1';
+import { gearDef } from './character.js?v=town-recovery-1';
+import { addItem } from './loot.js?v=town-recovery-1';
+import { currentRank } from './dungeon.js?v=town-recovery-1';
 
 export const TOWN_FORMULAS = Object.freeze({
   days_per_month: 30, // balance.json の calendar.days_per_month があればそちらを使う
-  revive: '30 * Lv', // balance.json の temple.revive が文なので
   sell_price: 'run_income * 0.04 * (1 + 0.8 * rarity_index)',
 });
 
@@ -60,36 +59,6 @@ export function queueRankUpNotice(data, game, previousRank) {
   if (previous < 0 || current <= previous) return;
   if (!game.pendingRankUp || !game.pendingRankUpFrom) game.pendingRankUpFrom = previousRank;
   game.pendingRankUp = game.rank;
-}
-
-// ---------------- 宿屋 ----------------
-/** 泊まる：倒れていない人の HP・MP が全回復。良い部屋は次の遠征のあいだ効果がある（inn_rooms.csv） */
-export function stayInn(data, game, good) {
-  const econ = data.economy.get(feeTier(data, game));
-  const cost = good ? econ.inn_good : econ.inn_cheap;
-  if (game.gold < cost) throw new Error('お金が足りない');
-  game.gold -= cost;
-  const fx = good ? data.innRooms.find((r) => r.innRank === (game.facilities?.inn ?? 1)) : null;
-  for (const m of game.party) {
-    m.room = fx ? { hp: fx.maxHpPct / 100, mp: fx.maxMpPct / 100, spd1: fx.firstBattleSpdPct / 100, sres: fx.statusResistPct / 100 } : null;
-    if (m.hp > 0) { m.hp = maxHp(data, m); m.mp = maxMp(data, m); }
-  }
-  return cost;
-}
-
-// ---------------- 神殿（復活だけ。ほかはチェックリスト12番） ----------------
-export function reviveCost(data, member) {
-  return roundGold(data, goldScale(data) * evaluate(TOWN_FORMULAS.revive, { Lv: member.lv }));
-}
-export function revive(data, game, index) {
-  const m = game.party[index];
-  if (m.hp > 0) throw new Error('倒れていない');
-  const cost = reviveCost(data, m);
-  if (game.gold < cost) throw new Error('お金が足りない');
-  game.gold -= cost;
-  m.hp = maxHp(data, m);
-  m.mp = maxMp(data, m);
-  return cost;
 }
 
 // ---------------- 店 ----------------

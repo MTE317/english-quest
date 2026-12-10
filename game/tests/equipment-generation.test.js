@@ -5,7 +5,7 @@ import { MemoryStorage, readCsv } from './helpers.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
 import { GameSession } from '../js/save.js';
 import { LEARNING_KEY, SAVE_KEY } from '../js/storage.js';
-import { makeGear, canEquip, gearEffects, computeStats } from '../js/character.js';
+import { makeGear, canEquip, gearEffects, computeStats, maxHp } from '../js/character.js';
 import { createBattle, makeEnemy } from '../js/battle.js';
 import { startRun, returnToTown, returnAfterDefeat } from '../js/dungeon.js';
 import { weaponHands } from '../js/dual-wield.js';
@@ -63,7 +63,7 @@ test('安全な町で片手→両手のサブを同一物として戻し、両�
  assert.deepEqual(s.game.storage.gear.find(x=>x.uid===twin.uid),twin);
  assert.equal(s.game.party[1].equip.offhand,null);
  assert.equal(canEquip(d,s.game.party[1],'offhand',shield).ok,true);
- assert.ok(m.hp<=hpBefore&&m.mp<=mpBefore);
+ assert.equal(m.hp,maxHp(d,m));assert.equal(m.mp,computeStats(d,m).mp);
  assert.equal(itemCount(s.game),count);
  assert.ok(s.save());assert.equal(storage.getItem(backup),previous);
  const reopened=watch(storage);normalizeGame(d,reopened.game);
@@ -111,7 +111,7 @@ test('旧遠征は味方・敵・出題・行動順を保ち、通常帰還で�
   assert.equal(re.game.party[0].equip.offhand,null);
   assert.deepEqual(re.game.storage.gear.find(g=>g.uid===shield.uid),shield);
   assert.equal(itemCount(re.game),count);
-  if(wipe) assert.ok(re.game.party.every(m=>m.hp===0));
+  if(wipe) assert.ok(re.game.party.every(m=>m.hp===maxHp(d,m)));
  }
 });
 

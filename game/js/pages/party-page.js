@@ -1,26 +1,27 @@
-import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=ordinary-rarity-ap-1';
-import { equipmentEffectRows } from '../equipment-picker-model.js?v=ordinary-rarity-ap-1';
+import { recoverTownParty } from '../town-recovery.js?v=town-recovery-1';
+import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=town-recovery-1';
+import { equipmentEffectRows } from '../equipment-picker-model.js?v=town-recovery-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
 import { setStoredGearProtection } from '../storage-list.js?v=difficulty-equipment-1';
-import { storageView } from '../ui/storage-view.js?v=ordinary-rarity-ap-1';
+import { storageView } from '../ui/storage-view.js?v=town-recovery-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=ordinary-rarity-ap-1';
+import { loadGameData } from '../gamedata.js?v=town-recovery-1';
 import { GameSession } from '../save.js?v=drop-surface-1';
-import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=ordinary-rarity-ap-1';
+import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=town-recovery-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
-} from '../character.js?v=ordinary-rarity-ap-1';
+} from '../character.js?v=town-recovery-1';
 import {
   availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
   commonApCost, commonBlock, isCommonRetired, learnCommon, visibleCommonPassives, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
-} from '../growth.js?v=ordinary-rarity-ap-1';
-import { skillMp } from '../battle.js?v=ordinary-rarity-ap-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=ordinary-rarity-ap-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=ordinary-rarity-ap-1';
+} from '../growth.js?v=town-recovery-1';
+import { skillMp } from '../battle.js?v=town-recovery-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=town-recovery-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=town-recovery-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=ordinary-rarity-ap-1';
 import { describeCommonSkillForUI, commonLootNoteForUI } from '../skill-ui-copy.js?v=ordinary-rarity-ap-1';
@@ -32,7 +33,7 @@ import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=skill-growth-2';
-import { skillIcon as renderSkillIcon } from '../ui/skill-icons.js?v=ordinary-rarity-ap-1';
+import { skillIcon as renderSkillIcon } from '../ui/skill-icons.js?v=town-recovery-1';
 
 const view = document.getElementById('view');
 setSceneMusic('facility');
@@ -45,6 +46,13 @@ const storageSelection = {};
 const equipmentSelection = new Map();
 const partyNavigation = document.getElementById('party-navigation');
 let partyTab = new URLSearchParams(location.search).get('tab') === 'storage' ? 'storage' : 'members';
+
+function updateParty(fn) {
+  session.update(game => {
+    fn(game);
+    recoverTownParty(data, game, session.run);
+  });
+}
 
 function renderPartyTabs() {
   partyNavigation.hidden = false;
@@ -375,7 +383,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
     tab === 'equipment' ? [
     el('button', { type: 'button', class: 'primary', disabled: session.inDungeon,
       onclick: () => {
-        session.update(game => {
+        updateParty(game => {
           const member = game.party[index];
           delete member.equipmentLocks;
           equipRecommended(data, game, member);
@@ -452,7 +460,7 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '', positi
   function changeSkill(skill, equipped) {
     refreshLoadout(() => {
       let message = '';
-      session.update(game => {
+      updateParty(game => {
         const target = game.party[index];
         if (equipped) {
           const sub = target.equip.offhand;
@@ -581,7 +589,7 @@ function showSkills(index, jobId, skillId, message = '') {
   function updateSkill(fn) {
     try {
       let result;
-      session.update((game) => { result = fn(game.party[index]); });
+      updateParty((game) => { result = fn(game.party[index]); });
       showSkills(index, job, selected.id, typeof result === 'string' ? result : '');
     } catch (error) {
       showSkills(index, job, selected.id, error.message);
@@ -723,12 +731,12 @@ function showSlot(index, slot, container, refresh) {
     readOnly: session.inDungeon,
     onEquip: uid => {
       if (session.inDungeon) throw new Error('ダンジョンの中では装備を変えられません。');
-      session.update(game => equipFromStorage(data, game, game.party[index], slot, uid));
+      updateParty(game => equipFromStorage(data, game, game.party[index], slot, uid));
       refresh();
     },
     onUnequip: () => {
       if (session.inDungeon) throw new Error('ダンジョンの中では装備を変えられません。');
-      session.update(game => unequip(data, game, game.party[index], slot));
+      updateParty(game => unequip(data, game, game.party[index], slot));
       refresh();
     },
   }));
@@ -742,7 +750,7 @@ function debugTools() {
     el('p', { class: 'muted small' }, 'ここのボタンは動作確認のためだけのものです（本番のゲームにはありません）。'),
     el('button', {
       onclick: () => {
-        session.update((game) => {
+        updateParty((game) => {
           // ★1・★2 の装備を1つずつ所持品へ
           for (const def of data.equipment.values()) if (def.star >= 1 && def.star <= 2 && !def.starterIssued) game.storage.gear.push(makeGear(game, def.id));
         });
@@ -750,7 +758,7 @@ function debugTools() {
       },
     }, '所持品に★1〜★2の装備を1つずつ入れる'),
     el('button', {
-      onclick: () => { session.update((game) => { for (const m of game.party) gainXp(data, m, 100); }); showParty(); },
+      onclick: () => { updateParty((game) => { for (const m of game.party) gainXp(data, m, 100); }); showParty(); },
     }, '全員に経験値+100'),
   );
 }

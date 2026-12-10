@@ -12,10 +12,14 @@ test('記号の境界：通常・25%軽減・完全無効・弱点', () => {
 test('全状態異常を表示し、100%耐性だけを完全ガードにする', () => {
   const game = fresh();
   assert.equal(allyStatusSusceptibilities(data, game, 0).length, data.statusEffects.size);
-  game.party[0].room = {sres:.5};
-  assert.ok(allyStatusSusceptibilities(data, game, 0).every(row => row.symbol === '◎'));
-  game.party[0].room = {sres:1};
-  assert.ok(allyStatusSusceptibilities(data, game, 0).every(row => row.symbol === '★' && row.multiplier === 0));
+  const controlled = { ...data, skills: new Map(data.skills) };
+  const id = 'test_status_guard', skill = { id, kind: 'passive', effect: { mod: { sres: .5 } } };
+  controlled.skills.set(id, skill);
+  game.party[0].learned.push(id);
+  game.party[0].loadout.passives.push(id);
+  assert.ok(allyStatusSusceptibilities(controlled, game, 0).every(row => row.symbol === '◎'));
+  skill.effect.mod.sres = 1;
+  assert.ok(allyStatusSusceptibilities(controlled, game, 0).every(row => row.symbol === '★' && row.multiplier === 0));
 });
 test('毒無効のパッシブは毒・猛毒だけを完全ガードにする', () => {
   const game = fresh(), member = game.party[0];

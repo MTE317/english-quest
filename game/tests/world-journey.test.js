@@ -1,3 +1,4 @@
+import { maxHp as recoveredMaxHp } from '../js/character.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { realGameData, MemoryStorage } from './helpers.js';
@@ -126,7 +127,7 @@ test('全滅時は遠征全体の戦利品を失い、育成・地図・消費�
   assert.equal(session.run,null);assert.equal(session.game.gold,1000);
   assert.deepEqual(session.game.storage.gear,[]);assert.deepEqual(session.game.storage.materials,{});
   assert.deepEqual(session.game.worldJourney,map);assert.equal(session.game.items.return_feather,3);
-  assert.equal(session.game.party[0].xp,xp);assert.ok(session.game.party.every(m=>m.hp===0));
+  assert.equal(session.game.party[0].xp,xp);assert.ok(session.game.party.every(m=>m.hp===recoveredMaxHp(data,m)));
   assert.equal(session.game.cleared.world_a,undefined);
   assert.deepEqual(new GameSession({storage}).game.worldJourney,map);
 });

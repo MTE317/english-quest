@@ -66,7 +66,7 @@ test('旧セーブのランク・累積点・工房投資と合格済みの試�
   assert.equal(game.facilities.equipment_shop, undefined);
   assert.equal(game.equipmentTransition.restoredGold, 0);
   assert.equal(game.facilities.alchemy, 2);
-  assert.equal(game.facilities.inn, 3);
+  assert.equal(game.facilities.inn, undefined);
   assert.deepEqual(game.examsPassed, ['R04'], '旧合格記録は参照も変更もしない');
   const snapshot = structuredClone(game.facilities);
   normalizeGame(data, game);

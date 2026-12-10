@@ -174,7 +174,7 @@ test('same-gear bow recommendation prefers equal DEX over STR and magic/heal bas
   assert.equal(changed.normal, baseline.normal);
 });
 
-test('town migration clamps only, stores one pre-change save, preserves items and learning on reload', () => {
+test('town migration fully recovers, stores one pre-change save, preserves items and learning on reload', () => {
   const data = stage(), storage = new MemoryStorage(), session = new GameSession({ storage, now: () => 7 });
   const game = fresh();
   game.party[0].hp = 0;
@@ -183,9 +183,9 @@ test('town migration clamps only, stores one pre-change save, preserves items an
   storage.setItem(LEARNING_KEY, 'untouched');
   const oldRaw = storage.getItem(SAVE_KEY);
   normalizeGame(data, session.game);
-  assert.equal(session.game.party[0].hp, 0);
-  assert.equal(session.game.party[1].hp, 20);
-  assert.equal(session.game.party[1].mp, 1);
+  assert.equal(session.game.party[0].hp, maxHp(data, session.game.party[0]));
+  assert.equal(session.game.party[1].hp, maxHp(data, session.game.party[1]));
+  assert.equal(session.game.party[1].mp, maxMp(data, session.game.party[1]));
   assert.deepEqual(session.game.storage, game.storage);
   assert.deepEqual(session.game.items, game.items);
   assert.deepEqual(session.game.party.map(m => [m.xp, m.ap]), game.party.map(m => [m.xp, m.ap]));
@@ -219,7 +219,7 @@ test('legacy in-progress expedition and its snapshot do not migrate; town return
       for (const member of session.game.party) member.hp = 0;
       session.run.battle.result = 'lose';
       returnAfterDefeat(data, session, game => normalizeGame(data, game));
-      assert.ok(session.game.party.every(m => m.hp === 0));
+      assert.ok(session.game.party.every(m => m.hp === maxHp(data, m)));
     } else {
       session.run.battle = null; session.run.state = 'cleared';
       returnToTown(data, session);

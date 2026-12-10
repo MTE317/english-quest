@@ -1,9 +1,9 @@
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=difficulty-equipment-1';
-import { validateDropRefresh } from './drop-refresh.js?v=ordinary-rarity-ap-1';
+import { validateDropRefresh } from './drop-refresh.js?v=town-recovery-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=difficulty-equipment-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=rarity-release-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=difficulty-equipment-1';
-import { installStartingEquipment } from './starter-equipment.js?v=ordinary-rarity-ap-1';
+import { installStartingEquipment } from './starter-equipment.js?v=town-recovery-1';
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installCombatRulebook } from './combat-rulebook.js?v=mnd-healing-1';
@@ -79,7 +79,6 @@ const FILES = {
   uniques: 'uniques.csv',
   backpack: 'backpack.csv',
   ranks: 'adventurer_ranks.csv',
-  innRooms: 'inn_rooms.csv',
   seasons: 'seasons.csv',
   facilities: 'facilities.csv',
   commonTree: 'common_tree.csv',
@@ -390,11 +389,7 @@ function buildBattleData(raw) {
     })),
     questTypes: raw.questTypes.map((r) => ({ id: r.id, name: r.name })),
   } : {};
-  const town = raw.innRooms ? {
-    innRooms: raw.innRooms.map((r) => ({
-      innRank: toNumber(r.inn_rank, 1), maxHpPct: toNumber(r.max_hp_pct, 0), maxMpPct: toNumber(r.max_mp_pct, 0),
-      firstBattleSpdPct: toNumber(r.first_battle_spd_pct, 0), statusResistPct: toNumber(r.status_resist_pct, 0), description: r.description,
-    })),
+  const town = raw.seasons && raw.facilities ? {
     seasons: raw.seasons.map((r) => ({ id: r.id, name: r.name, monthInYear: toNumber(r.month_in_year, 1) })).sort((a, b) => a.monthInYear - b.monthInYear),
     facilities: raw.facilities.map((r) => ({ id: r.id, name: r.name, role: r.role, maxRank: toNumber(r.max_rank, Infinity) })),
   } : {};

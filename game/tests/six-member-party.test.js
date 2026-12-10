@@ -1,3 +1,4 @@
+import { recoverTownParty } from '../js/town-recovery.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createNewGame, defaultPartySpecs, normalizeGame, PARTY_SIZE } from '../js/game-state.js';
@@ -34,7 +35,7 @@ test('新規作成は6人を要求し、装備4部位を装着する。技能は
   assert.throws(() => createNewGame(data, [...specs, specs[0]]), /6人/);
 });
 
-test('町の旧4人セーブは育成・負傷・装備・学習記録を保持して一度だけ6人になる', () => {
+test('町の旧4人セーブは育成・装備・学習記録を保持し、全回復して一度だけ6人になる', () => {
   const storage = new MemoryStorage();
   const session = new GameSession({ storage });
   const game = legacy();
@@ -51,6 +52,7 @@ test('町の旧4人セーブは育成・負傷・装備・学習記録を保持�
   session.startNew(game);
   normalizeGame(data, session.game);
   session.save();
+  recoverTownParty(data, { party: original });
   assert.deepEqual(session.game.party.slice(0, 4), original);
   assert.deepEqual(session.game.storage, inventory);
   assert.equal(session.game.gold, game.gold);
@@ -98,12 +100,13 @@ test('旧4人の遠征・回答中の問題・全滅復元元を保ち、町に�
     resumed.save();
     assert.equal(resumed.run, null);
     assert.equal(resumed.game.party.length, 6);
+    recoverTownParty(data, { party: originalMembers });
     assert.deepEqual(resumed.game.party.slice(0, 4), originalMembers);
     assert.equal(new GameSession({ storage }).game.party.length, 6);
   }
 });
 
-test('旧4人の遠征が全滅で終わっても、6人化で出発可能にはならない', () => {
+test('旧4人の遠征が全滅で終わったら、6人全員が町で回復する', () => {
   const storage = new MemoryStorage();
   const session = new GameSession({ storage });
   session.startNew(legacy());
@@ -112,7 +115,7 @@ test('旧4人の遠征が全滅で終わっても、6人化で出発可能には
   session.wipe((game) => normalizeGame(data, game));
   const { game } = new GameSession({ storage });
   assert.equal(game.party.length, PARTY_SIZE);
-  assert.ok(game.party.every(({ hp }) => hp === 0));
+  assert.ok(game.party.every(member => member.hp === maxHp(data, member)));
 });
 
 test('6人全員に行動機会と報酬があり、5・6人目を回復対象にできる', () => {

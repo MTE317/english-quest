@@ -1,11 +1,11 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentEffectLine, equipmentJobList } from './equipment-effect-display.js?v=ordinary-rarity-ap-1';
-import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=ordinary-rarity-ap-1';
+import { equipmentEffectLine, equipmentJobList } from './equipment-effect-display.js?v=town-recovery-1';
+import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=town-recovery-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=difficulty-equipment-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,
-  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=ordinary-rarity-ap-1';
+  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=town-recovery-1';
 
 const title = (data,gear) => gear ? gearDef(data,gear).name+(gear.enh ? ` +${gear.enh}`:'') : '未装備';
 const icon = (data,gear) => gear ? equipmentIcon(gearDef(data,gear), data) ?? uiIcon('gear') : uiIcon('gear');

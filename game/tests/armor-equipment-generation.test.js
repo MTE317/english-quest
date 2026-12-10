@@ -83,7 +83,7 @@ test('防具のDEF・RES・HPが別々に強化され、装備比較から実戦
   assert.equal(after.hp, maxHp(data, m));
 });
 
-test('装飾品は二枠でそれぞれ加算し、同じIDでもUID・旧新の性能・残HP/MPは再読込で保持する', () => {
+test('装飾品は二枠でそれぞれ加算し、UID・旧新の性能を保持して町でHP/MPを回復する', () => {
   const game = fresh(), m = fit(game);
   const def = [...data.armorEquipment.definitions.values()].find(x =>
     x.slot === 'accessory' && x.armorStatus === 'public' && x.armorBaseStatsV1.HP > 0 && data.equipment.has(x.id));
@@ -106,7 +106,7 @@ test('装飾品は二枠でそれぞれ加算し、同じIDでもUID・旧新の
     const loaded = fit(session.game);
     assert.deepEqual([loaded.equip.accessory1, loaded.equip.accessory2, session.game.storage.gear[0]], [a, b, old]);
     assert.equal(maxHp(data, loaded), newHp);
-    assert.deepEqual([loaded.hp, loaded.mp], [m.hp, m.mp]);
+    assert.deepEqual([loaded.hp, loaded.mp], [maxHp(data, loaded), maxMp(data, loaded)]);
     session.save();
   }
 });

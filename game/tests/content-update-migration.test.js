@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { realGameData } from './helpers.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { memberMods, isJobMastered, jobSkills } from '../js/growth.js';
-import { computeStats } from '../js/character.js';
+import { computeStats, maxHp, maxMp } from '../js/character.js';
 
 const data = realGameData();
 const fresh = () => createNewGame(data, ['warrior', 'knight', 'black_mage', 'white_mage', 'thief', 'bard']
@@ -30,7 +30,7 @@ test('技能を追加した旧達成フラグだけでは未修得の新職を�
   assert.equal(isJobMastered(data, member, 'warrior'), true);
 });
 
-test('新マスターの習得・強化・所持品・現在HPMPは再読込と二重正規化で変化しない', () => {
+test('町で完全回復し、新マスターの習得・強化・所持品は二重正規化で変化しない', () => {
   const game = fresh();
   const member = game.party[0];
   member.learned = ['warrior_A01', 'warrior_P02'];
@@ -41,8 +41,8 @@ test('新マスターの習得・強化・所持品・現在HPMPは再読込と�
   const once = structuredClone(game);
   normalizeGame(data, game);
   assert.deepEqual(game, once);
-  assert.equal(member.hp, 7);
-  assert.equal(member.mp, 1);
-  assert.equal(game.party[1].hp, 0);
+  assert.equal(member.hp, maxHp(data, member));
+  assert.equal(member.mp, maxMp(data, member));
+  assert.equal(game.party[1].hp, maxHp(data, game.party[1]));
   assert.deepEqual(member.skillLevels, { warrior_A01: 3, warrior_P02: 2 });
 });
