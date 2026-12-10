@@ -1,7 +1,7 @@
 import {essenceRefreshActive,essenceGradeNames,studyEssenceWeights} from '../essence-grades.js?v=essence-refresh-1';
 import {starStoneActive} from '../workshop-materials.js?v=star-stones-1';
 import { spriteIcon } from '../ui/item-icons.js?v=item-pixel-1';
-import { loadGameData } from '../gamedata.js?v=star-stones-1';
+import { loadGameData } from '../gamedata.js?v=essence-refresh-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=drop-surface-1';
 import { normalizeGame } from '../game-state.js?v=rarity-release-1';
@@ -9,7 +9,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 import { localDate, journalOf, journalStatus, recordStudy, deleteStudy, drawStudyReward,
-  studyBuckets, bucketStart } from '../study-journal.js?v=star-stones-1';
+  studyBuckets, bucketStart } from '../study-journal.js?v=essence-refresh-1';
 
 const view = document.getElementById('view');
 const session = new GameSession();

@@ -1,8 +1,8 @@
 import {essenceRefreshActive} from './essence-grades.js?v=essence-refresh-1';
 import { rarityFirstForRun } from './rarity-first.js?v=rarity-release-1';
-import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=star-stones-1';
+import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=essence-refresh-1';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=rarity-release-1';
-import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear } from './drop-refresh.js?v=rarity-release-1';
+import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear } from './drop-refresh.js?v=essence-refresh-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=rarity-release-1';
 import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=star-stones-1';
@@ -14,7 +14,7 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { makeGear, offhandWeapon } from './character.js?v=rarity-release-1';
-import { rollSet } from './enchantment-roll.js?v=rarity-release-1';
+import { rollSet } from './enchantment-roll.js?v=essence-refresh-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';
 import { splitList } from './csv.js?v=skill-growth-2';
 import { GEAR_SLOT_PROFILES, gearDropCount, isStrongGearEnemy, gearDropPool, gearDropProfile, pickGearDefinition, pickWeighted, STRONG_RARITY_WEIGHTS } from './gear-drop-rules.js?v=rarity-release-1';
