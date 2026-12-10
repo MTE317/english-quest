@@ -1,0 +1,178 @@
+[
+  {
+    "wins": 3,
+    "materialStar": 2,
+    "gatherStar": 2,
+    "needCommon": 2,
+    "needGather": 1,
+    "enemiesMean": 10.2,
+    "commonMean": 8.16,
+    "gatherMean": 1.8,
+    "pairChancePct": 93.5992
+  },
+  {
+    "wins": 3,
+    "materialStar": 2,
+    "gatherStar": 2,
+    "needCommon": 3,
+    "needGather": 2,
+    "enemiesMean": 10.2,
+    "commonMean": 8.16,
+    "gatherMean": 1.8,
+    "pairChancePct": 64.7902
+  },
+  {
+    "wins": 3,
+    "materialStar": 3,
+    "gatherStar": 2,
+    "needCommon": 2,
+    "needGather": 1,
+    "enemiesMean": 10.2,
+    "commonMean": 0,
+    "gatherMean": 1.8,
+    "pairChancePct": 0
+  },
+  {
+    "wins": 3,
+    "materialStar": 3,
+    "gatherStar": 2,
+    "needCommon": 3,
+    "needGather": 2,
+    "enemiesMean": 10.2,
+    "commonMean": 0,
+    "gatherMean": 1.8,
+    "pairChancePct": 0
+  },
+  {
+    "wins": 3,
+    "materialStar": 2,
+    "gatherStar": 3,
+    "needCommon": 2,
+    "needGather": 1,
+    "enemiesMean": 10.2,
+    "commonMean": 8.16,
+    "gatherMean": 1.8,
+    "pairChancePct": 0
+  },
+  {
+    "wins": 3,
+    "materialStar": 2,
+    "gatherStar": 3,
+    "needCommon": 3,
+    "needGather": 2,
+    "enemiesMean": 10.2,
+    "commonMean": 8.16,
+    "gatherMean": 1.8,
+    "pairChancePct": 0
+  },
+  {
+    "wins": 3,
+    "materialStar": 3,
+    "gatherStar": 3,
+    "needCommon": 2,
+    "needGather": 1,
+    "enemiesMean": 10.2,
+    "commonMean": 0,
+    "gatherMean": 1.8,
+    "pairChancePct": 0
+  },
+  {
+    "wins": 3,
+    "materialStar": 3,
+    "gatherStar": 3,
+    "needCommon": 3,
+    "needGather": 2,
+    "enemiesMean": 10.2,
+    "commonMean": 0,
+    "gatherMean": 1.8,
+    "pairChancePct": 0
+  },
+  {
+    "wins": 8,
+    "materialStar": 2,
+    "gatherStar": 2,
+    "needCommon": 2,
+    "needGather": 1,
+    "enemiesMean": 26.4,
+    "commonMean": 20.88,
+    "gatherMean": 4.8,
+    "pairChancePct": 99.9345
+  },
+  {
+    "wins": 8,
+    "materialStar": 2,
+    "gatherStar": 2,
+    "needCommon": 3,
+    "needGather": 2,
+    "enemiesMean": 26.4,
+    "commonMean": 20.88,
+    "gatherMean": 4.8,
+    "pairChancePct": 99.148
+  },
+  {
+    "wins": 8,
+    "materialStar": 3,
+    "gatherStar": 2,
+    "needCommon": 2,
+    "needGather": 1,
+    "enemiesMean": 26.4,
+    "commonMean": 0.27,
+    "gatherMean": 4.8,
+    "pairChancePct": 0
+  },
+  {
+    "wins": 8,
+    "materialStar": 3,
+    "gatherStar": 2,
+    "needCommon": 3,
+    "needGather": 2,
+    "enemiesMean": 26.4,
+    "commonMean": 0.27,
+    "gatherMean": 4.8,
+    "pairChancePct": 0
+  },
+  {
+    "wins": 8,
+    "materialStar": 2,
+    "gatherStar": 3,
+    "needCommon": 2,
+    "needGather": 1,
+    "enemiesMean": 26.4,
+    "commonMean": 20.88,
+    "gatherMean": 4.8,
+    "pairChancePct": 0
+  },
+  {
+    "wins": 8,
+    "materialStar": 2,
+    "gatherStar": 3,
+    "needCommon": 3,
+    "needGather": 2,
+    "enemiesMean": 26.4,
+    "commonMean": 20.88,
+    "gatherMean": 4.8,
+    "pairChancePct": 0
+  },
+  {
+    "wins": 8,
+    "materialStar": 3,
+    "gatherStar": 3,
+    "needCommon": 2,
+    "needGather": 1,
+    "enemiesMean": 26.4,
+    "commonMean": 0.27,
+    "gatherMean": 4.8,
+    "pairChancePct": 1.8213
+  },
+  {
+    "wins": 8,
+    "materialStar": 3,
+    "gatherStar": 3,
+    "needCommon": 3,
+    "needGather": 2,
+    "enemiesMean": 26.4,
+    "commonMean": 0.27,
+    "gatherMean": 4.8,
+    "pairChancePct": 0
+  }
+]
