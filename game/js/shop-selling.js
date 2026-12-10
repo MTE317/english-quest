@@ -19,6 +19,7 @@ export function stackSellPrice(data, kind, id) {
   const rates = sale?.workshopResale;
   if (rates && material.kind === 'workshop') {
     if (/^enhancement_stone_fragment_[1-5]$/.test(id)) return rates.fragment;
+    if (/^enhancement_stone_star_(?:[1-9]|10)$/.test(id)) return rates.wholeStone;
     if (/^enhancement_stone_[1-5]$/.test(id)) return rates.wholeStone;
     if (id === 'enchant_powder') return rates.powder;
   }

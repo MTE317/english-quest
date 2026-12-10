@@ -1,3 +1,4 @@
+import {starStoneActive,starStoneId} from './workshop-materials.js?v=star-stones-1';
 // 現実の学習時間と報酬台帳。ゲーム内の日付・名声・単語習熟度とは独立。
 export function localDate(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
@@ -61,7 +62,10 @@ export function drawStudyReward(game, data, config, kind, rng = Math.random) {
   if (!table) throw new Error('報酬ランクを確認できません。');
   const tier = config.tiers[weighted(config.tiers.map(row => row.weight), rng)];
   let id = 'enchant_powder';
-  if (kind === 'stone') id = `enhancement_stone_${weighted(table.stoneWeights, rng) + 1}`;
+  if (kind === 'stone') {
+    const stage=weighted(table.stoneWeights,rng)+1;
+    id=starStoneActive(data)?starStoneId(stage):`enhancement_stone_${stage}`;
+  }
   if (kind === 'essence') {
     const families = data.essences.families;
     const family = families[weighted(families.map(() => 1), rng)];

@@ -58,18 +58,18 @@ export function monsterMaterialRows(data, monsterId, intro = false) {
   });
 }
 
-export function materialCandidates(data, monsterId, intro = false, { workshopOnly = false } = {}) {
-  return monsterMaterialRows(data,monsterId,intro).filter(row => !workshopOnly || isWorkshopDrop(row.slot)).flatMap(({slot,id,chance,min,max,weights}) =>
+export function materialCandidates(data, monsterId, intro = false, { workshopOnly = false, noStone = false } = {}) {
+  return monsterMaterialRows(data,monsterId,intro).filter(row => (!workshopOnly || isWorkshopDrop(row.slot)) && !(noStone && row.slot==='stone')).flatMap(({slot,id,chance,min,max,weights}) =>
     slot === 'stone' ? weights.flatMap((weight,i) => weight ? [{id:STONE_STAGES[i].id,chance:chance * weight / 100,min,max}] : [])
       : [{id,chance,min,max}]);
 }
 
 const isWorkshopDrop = slot => slot === 'essence' || slot === 'stone' || slot === 'powder';
 
-export function rollMonsterMaterials(data, enemy, rng, materialBonus = 0, intro = false, { workshopOnly = false } = {}) {
+export function rollMonsterMaterials(data, enemy, rng, materialBonus = 0, intro = false, { workshopOnly = false, noStone = false } = {}) {
   const result = [];
   for (const {slot,id,chance,min,max,weights} of monsterMaterialRows(data,enemy.monsterId,intro)) {
-    if (workshopOnly && !isWorkshopDrop(slot)) continue;
+    if ((workshopOnly && !isWorkshopDrop(slot)) || (noStone && slot==='stone')) continue;
     // 通常エッセンス補正は従来通り。汎用エリート補正は固有レア枠だけ。両方とも上限100%。
     const multiplier = slot === 'essence' ? Math.max(0,1 + materialBonus)
       : slot === 'rare' && enemy.eliteId === 'elite' ? data.monsterElites?.rareMaterialMultiplier ?? 1 : 1;

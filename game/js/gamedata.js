@@ -1,6 +1,6 @@
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=rarity-release-1';
 import { validateDropRefresh } from './drop-refresh.js?v=rarity-release-1';
-import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=rarity-release-1';
+import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=star-stones-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=rarity-release-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=rarity-release-1';
 import { installStartingEquipment } from './starter-equipment.js?v=rarity-release-1';
@@ -11,7 +11,7 @@ import { installWeaponCrafting, weaponCraftingDefinitions } from './weapon-craft
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
 import { installMaterialCraftRecipes } from './craft-access.js?v=rarity-release-1';
 import { installRecipeUnlocks } from './recipe-unlocks.js?v=rarity-release-1';
-import { installMonsterMaterialDrops } from './monster-material-drops.js?v=rarity-release-1';
+import { installMonsterMaterialDrops } from './monster-material-drops.js?v=star-stones-1';
 import { installEssenceData } from './essences.js?v=rarity-release-1';
 import { installWorldData } from './world-journey.js?v=expedition-days-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
@@ -21,7 +21,7 @@ import { denominateGoldData } from './gold.js?v=skill-growth-2';
 // ゲームで使う data/ のファイルをまとめて読み、ID で引ける形にする。
 import { loadCsv, loadJson, loadOptional } from './data.js?v=skill-growth-2';
 import { toNumber, splitList } from './csv.js?v=skill-growth-2';
-import { STONE_STAGES, stoneFragmentId, ENCHANT_POWDER_ID } from './workshop-materials.js?v=total-test-1';
+import { STONE_STAGES, stoneFragmentId, ENCHANT_POWDER_ID } from './workshop-materials.js?v=star-stones-1';
 
 const FILES = {
   balance: 'balance.json',
