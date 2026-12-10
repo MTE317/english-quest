@@ -1,9 +1,24 @@
 ﻿{
   "loot_refresh": {
     "active": false,
+    "publish": true,
     "equipmentChance": { "normal": 0.15, "strong": 0.30, "midboss": 0.60, "boss": 1, "bounty": 1 },
     "categoryWeights": { "weapon": 40, "armor": 30, "shield": 5, "cloak": 10, "accessory": 15 },
-    "affixMultiplier": 1
+    "affixMultiplier": 1,
+    "materialCounts": { "normal": 1, "strong": 2, "midboss": 3, "boss": 5, "bounty": 5 },
+    "incense": {
+      "stars": 10,
+      "rules": {
+        "weapon": { "multiplier": 2, "cost": 5 },
+        "weaponType": { "multiplier": 10, "cost": 10 },
+        "armor": { "multiplier": 2, "cost": 5 },
+        "armorWeight": { "multiplier": 5, "cost": 10 },
+        "shield": { "multiplier": 5, "cost": 10 },
+        "cloak": { "multiplier": 5, "cost": 10 },
+        "accessory": { "multiplier": 3, "cost": 5 },
+        "accessoryType": { "multiplier": 10, "cost": 10 }
+      }
+    }
   },
   "gold_economy": {
     "version": 1,

@@ -1,8 +1,9 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=star-zero-1';
+import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=drop-refresh-1';
 import { worldNode } from '../world-journey.js?v=expedition-days-1';
 import { enemySpriteUrl } from './enemy-sprite.js?v=step7-enemy-art-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=star-zero-1';
+import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=drop-refresh-1';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=drop-refresh-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
 
@@ -34,9 +35,10 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy) {
     const offer = offers.find(o=>o.id===id);
     if (!offer) return;
     const heading = el('h4', {}, offer.name);
+    const dropInfo = dropRefreshSiteInfo(data,id);
     if (!offer.purchased) {
       render(panel, heading, offer.price === null ? el('p', {}, '販売準備中です。')
-        : [el('p', {}, `買い切り ${yen(offer.price)}。生息情報・全階数・討伐レシピの進捗を確認できます。未遭遇の敵は「？？？」で表示します。`),
+        : [el('p', {}, `買い切り ${yen(offer.price)}。生息情報・全階数・${dropInfo ? '入手装備の★と共通装備の内訳' : '討伐レシピの進捗'}を確認できます。未遭遇の敵は「？？？」で表示します。`),
           el('button', {type:'button', class:'primary', disabled:game.gold<offer.price, onclick:()=>onBuy(id)},
             `生息情報を購入する（${yen(offer.price)}）`),
           game.gold<offer.price ? el('p', {class:'small error'}, '所持金が足りません。') : null]);
@@ -46,7 +48,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy) {
     const details = el('section', {class:'shop-detail', hidden:true, 'aria-label':'モンスター図鑑の詳細'});
     const grid = el('ul', {class:'habitat-slots', 'aria-label':'生息モンスター一覧'}, slots.map(slot=>{
       const season = el('small', {}, `${slot.seasonNames}・${slot.inSeason ? '対象季節' : '対象季節外'}`);
-      const recipe = slot.hasLockedRecipe ? el('small', {class:'habitat-recipe'}, 'レシピあり') : null;
+      const recipe = !dropInfo && slot.hasLockedRecipe ? el('small', {class:'habitat-recipe'}, 'レシピあり') : null;
       if (!slot.encounteredId) return el('li', {}, el('div', {class:'habitat-slot'},
         el('span', {'aria-hidden':'true',class:'habitat-icon'}, '？'), el('strong', {}, '？？？'), season, recipe));
       const monster = data.monsters.get(slot.encounteredId);
@@ -64,7 +66,8 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy) {
     }));
     render(panel, heading,
       el('p', {class:'habitat-summary'}, el('strong', {}, `全${floors}階`),
-        el('strong', {}, `討伐レシピ ${recipes.unlocked}/${recipes.total}`)),
+        dropInfo ? null : el('strong', {}, `討伐レシピ ${recipes.unlocked}/${recipes.total}`)),
+      showSiteDropRates(dropInfo),
       el('p', {class:'small muted'}, '購入済み。対象季節でも出現を保証するものではありません。'),
       grid, details);
   };

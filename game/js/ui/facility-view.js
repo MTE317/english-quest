@@ -1,29 +1,29 @@
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
-import { availableJobs } from '../growth.js?v=star-zero-1';
-import { basicMaterialPayment } from '../basic-materials.js';
+import { availableJobs } from '../growth.js?v=drop-refresh-1';
+import { basicMaterialLabel, basicMaterialPayment } from '../basic-materials.js?v=drop-refresh-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
-import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=star-zero-1';
-import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=star-zero-1';
-import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=star-zero-1';
+import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=drop-refresh-1';
+import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=drop-refresh-1';
+import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=drop-refresh-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
-import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=star-zero-1';
+import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=drop-refresh-1';
 import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v=essence-exchange-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=star-zero-1';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=drop-refresh-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=star-zero-1';
-import { knownCraftMaterialSources } from '../craft-material-sources.js?v=star-zero-1';
-import { isRecipeUnlocked } from '../recipe-unlocks.js?v=star-zero-1';
-import { equipmentBaseRows } from '../equipment-picker-model.js?v=star-zero-1';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=drop-refresh-1';
+import { knownCraftMaterialSources } from '../craft-material-sources.js?v=drop-refresh-1';
+import { isRecipeUnlocked } from '../recipe-unlocks.js?v=drop-refresh-1';
+import { equipmentBaseRows } from '../equipment-picker-model.js?v=drop-refresh-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
-import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=star-zero-1';
-import { equipmentDetails, itemShopView } from './town-shops.js?v=star-zero-1';
+import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=drop-refresh-1';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=drop-refresh-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=star-zero-1';
-import { unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote, goldJobUnlockActive, goldJobUnlockFee, goldJobCandidates } from '../temple.js?v=job-materials-1';
-import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=star-zero-1';
-import { equipmentAffixRating, equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=star-zero-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=drop-refresh-1';
+import { unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=drop-refresh-1';
+import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=drop-refresh-1';
+import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=drop-refresh-1';
 import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
-import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=star-zero-1';
+import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=drop-refresh-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
@@ -80,13 +80,35 @@ function recipePagination(page, goto) {
 }
 
 function alchemyView(data, g, act, selection) {
-  const alchemy = availableAlchemyRecipes(data, g);
+  const allRecipes = availableAlchemyRecipes(data, g);
+  const dropRefresh = data.balance?.loot_refresh?.active === true;
   const deck = el('section');
+  const stars = dropRefresh ? [...new Set(allRecipes.flatMap(recipe => {
+    const incense = data.items.get(recipe.result)?.dropIncense;
+    return incense ? [incense.star] : [];
+  }))].sort((a,b)=>a-b) : [];
   function draw() {
+    const incenseOnly = stars.length && selection.brewKind === 'incense';
+    const star = stars.includes(selection.brewStar) ? selection.brewStar : stars[0];
+    const alchemy = dropRefresh ? allRecipes.filter(recipe => {
+      const incense = data.items.get(recipe.result)?.dropIncense;
+      return incenseOnly ? incense?.star === star : !incense;
+    }) : allRecipes;
+    const filters = stars.length ? el('div', { class:'row' },
+      select('調合の種類 ', [['item', '道具'], ['incense', '探索香']], value => {
+        selection.brewKind = value;
+        draw();
+        deck.querySelector('.brew-kind select')?.focus({preventScroll:true});
+      }, incenseOnly ? 'incense' : 'item', 'brew-kind'),
+      incenseOnly ? select('探索香の★ ', stars.map(value=>[String(value), '★'+value]), value => {
+        selection.brewStar = Number(value);
+        draw();
+        deck.querySelector('.brew-star select')?.focus({preventScroll:true});
+      }, String(star), 'brew-star') : null) : null;
     const recipe = effectiveAlchemyRecipe(data, alchemy.find(r => r.id === selection.brew) ?? alchemy[0]);
     selection.brew = recipe?.id;
     const item = recipe ? data.items.get(recipe.result) : null;
-    render(deck, workshopCatalog(alchemy.map(r => ({
+    render(deck, filters, workshopCatalog(alchemy.map(r => ({
       id: r.id, name: data.items.get(r.result)?.name ?? r.result,
       caption: `完成 ${r.qty}個`, icon: () => itemIcon(data.items.get(r.result)),
     })), recipe?.id, id => { selection.brew = id; draw(); focusSelectedRecipe(deck); }, recipe ? [
@@ -184,8 +206,9 @@ export function itemShopWithWorkbench(data, game, selection, act) {
 }
 
 export function workshopView(data, g, act, rng, selection) {
+  const dropRefresh = data.balance?.loot_refresh?.active === true;
   let lockedRecipes = 0;
-  const craftEntries = [...data.equipment.values()].flatMap(def => {
+  const craftEntries = dropRefresh ? [] : [...data.equipment.values()].flatMap(def => {
     const access = craftAccess(data, def);
     if (!access) return [];
     if (isRecipeUnlocked(data, g, def.id)) return [{ def, ...access }];
@@ -228,9 +251,11 @@ export function workshopView(data, g, act, rng, selection) {
   }
 
   function redraw(focusPage) {
-    const tabs = [['craft', '制作'], ['gear', '装備強化・分解']];
-    if (!tabs.some(([id]) => id === selection.tab)) selection.tab = 'craft';
-    const switcher = el('div', { class: 'district-switch workshop-tabs', role: 'group', 'aria-label': '工房の窓口' },
+    const tabs = dropRefresh ? [['gear', '装備強化・エンチャント・分解']] : [['craft', '制作'], ['gear', '装備強化・分解']];
+    if (!tabs.some(([id]) => id === selection.tab)) selection.tab = tabs[0][0];
+    const switcher = dropRefresh
+      ? el('p', { class: 'small muted' }, '冒険で手に入れた装備を強化・エンチャント・分解できます。')
+      : el('div', { class: 'district-switch workshop-tabs', role: 'group', 'aria-label': '工房の窓口' },
       tabs.map(([id, title]) => el('button', { type: 'button', 'data-workshop-tab': id,
         'aria-pressed': String(selection.tab === id), onclick: () => {
           selection.tab = id; redraw();
@@ -466,10 +491,11 @@ export function workshopView(data, g, act, rng, selection) {
     let basicPayment = basic?.options[0];
     const paymentText = el('p', { class: 'small' }, basicPayment
       ? `成功時に消費：${materialPaymentText(data, basicPayment.materials)}` : null);
+    const basicMaterialName = dropRefresh ? '魔素' : '基本素材';
     const basicMaterials = basic ? el('div', { class: 'small' },
-      el('p', {}, `★${basic.star}の基本素材 ${basic.count}個（所持${basic.owned}個）`,
-        basic.star > 1 ? ` ／ ★${basic.star - 1}の基本素材2個で1個分を代用（所持${basic.lowerOwned}個）` : null),
-      basic.options.length > 1 ? el('label', {}, '使う基本素材 ',
+      el('p', {}, `★${basic.star}の${basicMaterialName} ${basic.count}個（所持${basic.owned}個）`,
+        basic.star > 1 ? ` ／ ★${basic.star - 1}の${basicMaterialName}2個で1個分を代用（所持${basic.lowerOwned}個）` : null),
+      basic.options.length > 1 ? el('label', {}, '使う' + basicMaterialName + ' ',
         el('select', { onchange: event => {
           basicPayment = basic.options[Number(event.target.value)];
           render(paymentText, `成功時に消費：${materialPaymentText(data, basicPayment.materials)}`);
@@ -477,7 +503,7 @@ export function workshopView(data, g, act, rng, selection) {
           sameCount ? `★${basic.star} ×${sameCount}` : null,
           lowerCount ? `★${basic.star - 1} ×${lowerCount}` : null,
         ].filter(Boolean).join(' ＋ '), i)))) : null,
-      basicPayment ? paymentText : el('p', { class: 'error' }, '強化に必要な基本素材が足りません。')) : null;
+      basicPayment ? paymentText : el('p', { class: 'error' }, `強化に必要な${basicMaterialName}が足りません。`)) : null;
     const rarity = gearRarity(item);
     const rarityLabel = gearRarityLabel(data, rarity);
     return [
@@ -497,6 +523,7 @@ export function workshopView(data, g, act, rng, selection) {
           rating: equipmentAffixRating(data, definition, item, key),
         });
       })) : null,
+      dropRefresh ? equipmentJobList(data,definition) : null,
       gains.length ? el('p', { class: 'small' }, `次の強化　${gains.join(' ／ ')}`) : null,
       upgrade?.stone ? el('p', { class: 'small muted' }, (() => {
         const stone = upgrade.stone;
@@ -536,7 +563,7 @@ export function workshopView(data, g, act, rng, selection) {
     if(modern&&!item.craftRating&&(item.rarity==='unique'||item.crafted||def.unique||def.recipeId)&&!def.uniquePool)
       return panel('① 全再付与',el('p',{class:'small muted'},'この装備の固有候補は準備中です。既存効果は保持されます。'));
     const mats = [...data.materials.values()].filter((m) =>
-      g.storage.materials[m.id] > 0 && enchantFamilies(data, def, m).length);
+      g.storage.materials[m.id] > 0 && (!dropRefresh || data.essenceDefs?.has(m.id)) && enchantFamilies(data, def, m).length);
     const materialSelect = el('select', { class: 'select' },
       option('追加しない（全候補から抽選）', ''), mats.map((m) => option(`${m.name}（所持${g.storage.materials[m.id]}個）`, m.id)));
     const price = enchantCost(data, def);
@@ -560,7 +587,7 @@ export function workshopView(data, g, act, rng, selection) {
     materialSelect.addEventListener('change', showPreview);
     showPreview();
     return panel('① 全再付与',
-      el('label', {}, '追加エッセンス／季節限定レア・ボス素材（任意・1個）', materialSelect),
+      el('label', {}, dropRefresh ? '追加エッセンス（任意・1個）' : '追加エッセンス／季節限定レア・ボス素材（任意・1個）', materialSelect),
       preview,
       btn('すべて再抽選する', () => act(game => enchant(data, game, currentGear(game, item.uid), materialSelect.value, rng())),
         g.gold < price || (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) < powder));
@@ -625,7 +652,7 @@ export function templeExtras(data, g, act, selection = {}, jobIcon = () => uiIco
         ? `冒険者ランク${requiredRank(rule)}から納品できます。` : `${name} ・ 冒険者ランク${requiredRank(rule)}で解放`);
       const { star, count, stock } = offering;
       const ready = stock.owned >= count;
-      return el('div', {}, el('p', {}, `★${star}の基本素材（種類不問）×${count} ／ 所持${stock.owned}個`),
+      return el('div', {}, el('p', {}, `${basicMaterialLabel(data,star)}${data.balance?.loot_refresh?.active ? '' : '（種類不問）'}×${count} ／ 所持${stock.owned}個`),
         ready ? el('p', { class: 'small' }, materialPaymentText(data, basicMaterialPayment(stock, count))) : null,
         btn('素材を納品して解放', () => act(game => unlockJob(data, game, job.id)), !ready));
     }

@@ -1,38 +1,39 @@
 import { itemIcon, materialIcon } from '../ui/item-icons.js?v=item-pixel-1';
+import { dropIncenseChoices, dropIncenseLabel } from '../drop-refresh-incense.js?v=drop-refresh-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=star-zero-1';
+import { loadGameData } from '../gamedata.js?v=drop-refresh-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=mnd-healing-1';
-import { normalizeGame } from '../game-state.js?v=star-zero-1';
+import { normalizeGame } from '../game-state.js?v=drop-refresh-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=star-zero-1';
-import { backpackSummary, addItem } from '../loot.js?v=star-zero-1';
-import { maxHp, maxMp, partyCanAct } from '../character.js?v=star-zero-1';
-import { createBattleView } from '../ui/battle-view.js?v=star-zero-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=star-zero-1';
-import { hasGuildHabitat } from '../guild-habitat.js?v=star-zero-1';
+} from '../dungeon.js?v=drop-refresh-1';
+import { backpackSummary, addItem } from '../loot.js?v=drop-refresh-1';
+import { maxHp, maxMp, partyCanAct } from '../character.js?v=drop-refresh-1';
+import { createBattleView } from '../ui/battle-view.js?v=drop-refresh-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=drop-refresh-1';
+import { hasGuildHabitat } from '../guild-habitat.js?v=drop-refresh-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=dungeon-display-1';
-import { showReturnNotices } from '../ui/return-notices.js?v=star-zero-1';
+import { showReturnNotices } from '../ui/return-notices.js?v=drop-refresh-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=star-zero-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=drop-refresh-1';
 
 import { expeditionScene } from '../ui/scenery.js?v=map5-battle-backgrounds-1';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=star-zero-1';
+import { calendarOf } from '../town.js?v=drop-refresh-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=expedition-days-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=star-zero-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=drop-refresh-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=departure-cards-1';
 
 const view = document.getElementById('view');
@@ -43,6 +44,22 @@ let data; let lex; let scheduler; let store; let srs;
 let advancing = false;
 let recoveryReport = null; // 直前の「おまかせ回復」の結果。画面を描き直しても続けて表示する。
 const journeySelection = { stoneId: null, dungeonId: null, lessonId: loadSettings().lessonId ?? '00' };
+
+function dropIncenseField(game, selection) {
+  const choices = dropIncenseChoices(data, game);
+  if (!choices.some(choice => choice.id === selection.dropIncenseId)) selection.dropIncenseId = '';
+  if (!choices.length) return null;
+  return el('label', {}, '探索香（1遠征に1個・同じ★の通常装備のみ）',
+    el('select', { class: 'select', onchange: event => { selection.dropIncenseId = event.target.value; } },
+      el('option', { value: '' }, '使わない'),
+      choices.map(choice => el('option', { value: choice.id, selected: choice.id === selection.dropIncenseId },
+        `${choice.name}（所持 ${choice.count}）`))));
+}
+
+function dropIncenseStatus(run) {
+  const label = dropIncenseLabel(run);
+  return label ? el('p', { class: 'muted small incense-status', role: 'status' }, label) : null;
+}
 
 const gearName = (g) => `${data.equipment.get(g.id).name}${g.rarity && g.rarity !== 'common' ? `（${data.rarityTable.find((r) => r.id === g.rarity)?.name ?? '固有'}）` : ''}`;
 
@@ -205,8 +222,10 @@ function showJourneyDeparture(message) {
       try {
         const picker = new QuestionPicker({ lex, store, scheduler, stoneId: state.lessonId, nowMs: now() });
         startRun(data, session, { dungeonId: state.dungeonId, worldStoneId: state.stoneId, stoneId: state.lessonId,
-          quizState: picker.toState(), seed: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0, bountyLure: Boolean(state.bountyLure) });
+          quizState: picker.toState(), seed: (Date.now() ^ (Math.random() * 2 ** 32)) >>> 0,
+          bountyLure: Boolean(state.bountyLure), dropIncenseId: state.dropIncenseId });
         state.bountyLure = false;
+        state.dropIncenseId = '';
         for (const id of Object.values(state.incense ?? {})) if (id && session.game.items[id] > 0) useIncense(data, session, id);
         state.incense = {};
         await playDungeonEntrance(node.name, () => showRun());
@@ -224,7 +243,7 @@ function showJourneyDeparture(message) {
       onStone: id => { state.stoneId = id; state.dungeonId = null; showJourneyDeparture(); },
       onDungeon: id => { state.dungeonId = id; showJourneyDeparture(); } }),
     node ? el('div', { class: 'panel departure-plan' },
-      el('label', {}, '学習する教材', lessonSelect), ...incenseFields, lureField) : null,
+      el('label', {}, '学習する教材', lessonSelect), ...incenseFields, lureField, dropIncenseField(game, state)) : null,
     el('details', { class: 'panel' }, el('summary', {}, '仲間の状態'), partyPanel()),
     new URLSearchParams(location.search).has('debug') ? debugTools() : null);
   session.save();
@@ -504,7 +523,7 @@ function showRun(result = null, { recovered = false } = {}) {
   const routes = worldDataForRun(data, run);
   const map = run.worldVersion ? el('details', { class: 'journey-map-toggle' }, el('summary', {}, '探索の地図を見る'),
     createJourneyMap({ data: routes, game: g, season: run.worldSeason, currentKey: run.worldFrontier ?? worldNode(routes, run.dungeonId).key })) : null;
-  const notices = [explorationNotices(run), guildPointNotice(run)];
+  const notices = [dropIncenseStatus(run), explorationNotices(run), guildPointNotice(run)];
   if (result?.result === 'win') {
     render(view, createVictoryView({
       data, game: g, dungeon: dg, party: g.party, result, backpack,
@@ -524,7 +543,7 @@ function showRun(result = null, { recovered = false } = {}) {
 }
 
 function summary(run) {
-  return { gold: run.earned.gold,
+  return { gold: run.earned.gold, gear: [...run.backpack.gear],
     materials: Object.entries(run.backpack.materials).map(([id, count]) => ({ id, count })) };
 }
 
@@ -540,6 +559,10 @@ function showReturned(pack, arrival) {
     arrivalNotice ? el('p', { role: 'status', class: 'panel' }, arrivalNotice) : null,
     el('div', { class: 'panel small' },
       el('div', {}, `稼いだお金：${pack.gold}`),
+      pack.gear?.length ? [
+        el('h3', {}, '持ち帰った装備'),
+        createLootIcons(data, { gear: pack.gear }, gearName, session.game),
+      ] : null,
       el('h3', {}, '持ち帰った素材'),
       createLootIcons(data, { materials: pack.materials }, gearName),
       el('div', { class: 'muted' }, '拾った物は町の所持品に入った。')));
@@ -571,6 +594,7 @@ function showFieldItems(result) {
   render(view,
     el('h2', {}, '道具を使う', floorLabel ? el('small', { class: 'muted' }, `　${floorLabel}`) : null),
     partyPanel(),
+    dropIncenseStatus(session.run),
     active.length ? el('p', { class: 'panel small incense-status', role: 'status' }, `焚いている香：${active.join('・')}`) : null,
     owned.length || incense.length ? null : el('p', { class: 'muted' }, '使える道具を持っていない'),
     incense.map((id) => {

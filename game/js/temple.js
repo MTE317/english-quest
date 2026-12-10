@@ -1,5 +1,5 @@
 import { parseAmounts } from './csv.js?v=skill-growth-2';
-import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js';
+import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=drop-refresh-1';
 import { facilityLevel } from './facilities.js';
 
 export const JOB_OFFERING_VERSION = 1;

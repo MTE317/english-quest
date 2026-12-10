@@ -1,10 +1,10 @@
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
-import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=star-zero-1';
-import { affixV2CraftRating, AFFIX_V2, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=star-zero-1';
-import { craftAccess } from './craft-access.js?v=star-zero-1';
-import { makeGear } from './character.js?v=star-zero-1';
-import { rollSet } from './enchantment-roll.js?v=star-zero-1';
-import { pickWeighted } from './gear-drop-rules.js?v=star-zero-1';
+import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=drop-refresh-1';
+import { affixV2CraftRating, AFFIX_V2, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=drop-refresh-1';
+import { craftAccess } from './craft-access.js?v=drop-refresh-1';
+import { makeGear } from './character.js?v=drop-refresh-1';
+import { rollSet } from './enchantment-roll.js?v=drop-refresh-1';
+import { pickWeighted } from './gear-drop-rules.js?v=drop-refresh-1';
 
 const bodySlots = new Set(['head','body','arm']);
 const categories = ['weapon','armor','shield','cloak','accessory'];
@@ -55,6 +55,11 @@ export function dropRefreshNamed(data,monsterId,star) {
     const def = definition(data,id);
     if (usable(def) && def.unique && def.star===star && !seen.has(id)) seen.set(id,{def,weight});
   };
+  const replacement=data.dropRefreshNamedOverrides?.get(monsterId+':'+star);
+  if (replacement) {
+    add(replacement,1);
+    if (seen.size) return [...seen.values()];
+  }
   for (const row of [data.armorEquipment?.drops?.get(monsterId), data.individualEquipment?.drops?.get(monsterId)]) {
     for (const [id,weight] of row?.candidates ?? []) add(id,weight);
   }
@@ -88,6 +93,7 @@ export function rollDropRefreshGear(data,game,enemy,star,rng,weightMultiplier) {
   gear.dropRefresh=true; // Rating only; no legacy base/affix rarity multiplier.
   gear.craftRating=affixV2CraftRating(data,selected,gear.affixes,mul);
   if (recipe?.weaponBase != null) gear.craftWeaponBase=recipe.weaponBase;
+  if (def.dropBaseMultiplier != null) gear.dropBaseMultiplier=def.dropBaseMultiplier;
   if (recipe?.baseMultiplier != null) gear.craftBaseMultiplier=recipe.baseMultiplier;
   if (fixed) gear.craftFixedEffects={...fixed};
   return gear;

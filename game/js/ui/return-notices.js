@@ -1,10 +1,10 @@
 import { el } from '../dom.js?v=skill-growth-2';
 import { workshopEnhanceCap } from '../facilities.js';
-import { itemShopStock } from '../town.js?v=star-zero-1';
-import { rankJobCandidates, rankJobOffering } from '../temple.js?v=job-materials-1';
-import { availableAlchemyRecipes } from '../workshop.js?v=star-zero-1';
-import { facilityValueMul } from '../enchantment-roll.js?v=star-zero-1';
-import { isRecipeUnlocked } from '../recipe-unlocks.js?v=star-zero-1';
+import { itemShopStock } from '../town.js?v=drop-refresh-1';
+import { rankJobCandidates, rankJobOffering } from '../temple.js?v=drop-refresh-1';
+import { availableAlchemyRecipes } from '../workshop.js?v=drop-refresh-1';
+import { facilityValueMul } from '../enchantment-roll.js?v=drop-refresh-1';
+import { isRecipeUnlocked } from '../recipe-unlocks.js?v=drop-refresh-1';
 
 function addedEntries(before, after) {
   const previouslyAvailable = new Set(before.map(entry => entry.id));
@@ -56,6 +56,7 @@ export function showReturnNotices(view, data, session) {
     return;
   }
 
+  if (data.balance?.loot_refresh?.active === true) return;
   const recipes = (session.game?.pendingRecipeUnlocks ?? [])
     .filter(id => isRecipeUnlocked(data, session.game, id))
     .map(id => data.equipment.get(id))

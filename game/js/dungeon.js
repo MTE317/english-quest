@@ -1,8 +1,10 @@
-import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=star-zero-1';
-import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=intro-crafting-1';
-import { usesMap1Loot } from './map1-crafting.js?v=star-zero-1';
-import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=star-zero-1';
-import { activeRewardProfile } from './monster-rewards.js?v=star-zero-1';
+import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=drop-refresh-1';
+import { manaMaterialId } from './drop-refresh-materials.js?v=drop-refresh-1';
+import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=drop-refresh-1';
+import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=drop-refresh-1';
+import { usesMap1Loot } from './map1-crafting.js?v=drop-refresh-1';
+import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=drop-refresh-1';
+import { activeRewardProfile } from './monster-rewards.js?v=drop-refresh-1';
 import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=expedition-days-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
@@ -13,17 +15,17 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=star-zero-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=drop-refresh-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-preview-1';
-import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=star-zero-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=star-zero-1';
-import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=star-zero-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=star-zero-1';
-import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=star-zero-1';
-import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=star-zero-1';
-import { discoverJobs, recordStoredMaterials } from './temple.js?v=job-materials-1';
-import { memberMods } from './growth.js?v=star-zero-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=star-zero-1';
+import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=drop-refresh-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=drop-refresh-1';
+import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=drop-refresh-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=drop-refresh-1';
+import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=drop-refresh-1';
+import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=drop-refresh-1';
+import { discoverJobs, recordStoredMaterials } from './temple.js?v=drop-refresh-1';
+import { memberMods } from './growth.js?v=drop-refresh-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=drop-refresh-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
@@ -74,8 +76,8 @@ export function allowedStones(lex) {
  * 遠征を始める：入る前の状態を写してから、日数を使う
  * @param quizState QuestionPicker の toState()（出題の状態）
  */
-export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId }) {
-  if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId, bountyLure });
+export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId, dropIncenseId }) {
+  if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId, bountyLure, dropIncenseId });
   if (!partyCanAct(session.game)) throw new Error('全員が死亡または石化しています。神殿で治療してください。');
   const dg = data.dungeons.get(dungeonId);
   if (!dg) throw new Error(`ダンジョン ${dungeonId} がない`);
@@ -83,6 +85,7 @@ export function startRun(data, session, { dungeonId, stoneId, quizState, seed, b
   const fee = expeditionFee(data, dg);
   if (session.game.gold < fee) throw new Error(`遠征費 ${fee} G が必要です。`);
   if (bountyLure && !(session.game.items.bounty_lure > 0)) throw new Error('おびき寄せ香を持っていません。');
+  if (dropIncenseId) throw new Error('この遠征では探索香を使用できません。');
   session.enterDungeon({ dungeonId, stoneId }, (run, game) => {
     game.gold -= fee; // 全滅時は支払い前のスナップショットに戻る。
     run.expeditionFee = fee;
@@ -130,6 +133,9 @@ function validateWorldBountyLure(game, node, run, enabled) {
   if (!(game.items.bounty_lure>0)) throw new Error('おびき寄せ香を持っていません。');
 }
 
+const usesDropRefreshRewards = (data, dungeonId) => data.balance.loot_refresh?.active === true
+  && data.worldRoutes?.nodes.some(node => node.id === dungeonId);
+
 function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   run.dungeonId = node.id;
   run.floor = 1;
@@ -163,7 +169,7 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   recordRecipeArrival(data, game, node.id);
 }
 
-function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false }) {
+function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId }) {
   if (!partyCanAct(session.game)) throw new Error('全員が死亡または石化しています。神殿で治療してください。');
   const map = ensureWorldJourney(data, session.game);
   const node = worldEntries(data, session.game, worldStoneId).find(n => n.id === dungeonId);
@@ -171,7 +177,9 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   const fee = data.worldRoutes.expeditionFee;
   if (session.game.gold < fee) throw new Error('遠征費が足りません');
   validateWorldBountyLure(session.game,node,null,bountyLure);
+  const dropIncense = selectDropIncense(data, session.game, dropIncenseId);
   session.enterDungeon({ dungeonId, stoneId }, (run, game) => {
+    applyDropIncense(game, run, dropIncense);
     game.gold -= fee;
     if (bountyLure && !node.bounties) {
       game.items.bounty_lure -= 1;
@@ -383,7 +391,10 @@ export function startNextBattle(data, session) {
     boss: isBossBattle(data, run), season, bountyId: bounty, elites: true, maxElites,
     quests: session.game.quests ?? [], rowOverride: runFloorRow(data, run),
   });
-  if (usesMonsterMaterialDrops(data, run)) {
+  if (usesDropRefreshRewards(data, run.dungeonId)) {
+    const material = manaMaterialId(data.dungeons.get(run.dungeonId).rank);
+    for (const enemy of enemies) enemy.dropRefreshStealMaterial = enemy.bounty || enemy.bountyUniqueMaterial ? null : material;
+  } else if (usesMonsterMaterialDrops(data, run)) {
     for (const enemy of enemies) enemy.map1Essence = enemy.bounty ? null : data.monsterMaterialDrops.drops.get(enemy.monsterId)?.essence ?? null;
   } else if (usesMap1Loot(data, run) || usesRegionalEssenceLoot(data, run)) {
     for (const enemy of enemies) {
@@ -475,8 +486,10 @@ function receiveLoot(data, game, run, loot) {
     ...loot.gear.map((gear) => ({ type: 'gear', gear })),
     ...[...loot.materials, ...(loot.gathered ?? [])].map(({ id, count }) => ({ type: 'material', id, count })),
   ]));
-  const catalog = (game.catalog ??= {});
-  catalog.gear = [...new Set([...(catalog.gear ?? []), ...loot.gear.map((item) => item.id)])];
+  if (data.balance?.loot_refresh?.active !== true) {
+    const catalog = (game.catalog ??= {});
+    catalog.gear = [...new Set([...(catalog.gear ?? []), ...loot.gear.map((item) => item.id)])];
+  }
 }
 
 export function returnAfterDefeat(data, session, updateTown) {
@@ -557,7 +570,7 @@ export function afterBattle(data, session, updateTown) {
         && run.bountyEncounter.state==='fighting') {
         const prize = activeRewardProfile(b.enemies.find(enemy => enemy.bounty));
         loot.gold += prize?.gold ?? run.bounty.rewardGold;
-        if (!prize && !usesMonsterMaterialDrops(data, run) && !usesMap1Loot(data, run)) {
+        if (!prize && !usesDropRefreshRewards(data, run.dungeonId) && !usesMonsterMaterialDrops(data, run) && !usesMap1Loot(data, run)) {
           const old = loot.materials.find(row => row.id === run.bounty.material);
           if (old) old.count += 1;
           else loot.materials.push({id:run.bounty.material,count:1});
@@ -659,6 +672,10 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
     if (useItem) {
       game.items[useItem] -= 1;
       if (game.items[useItem] <= 0) delete game.items[useItem];
+    }
+    if (data.balance?.loot_refresh?.active === true && run.backpack.gear.length) {
+      const catalog=game.catalog ??= {};
+      catalog.gear=[...new Set([...(catalog.gear ?? []),...run.backpack.gear.map(item=>item.id)])];
     }
     unloadBackpack(game, run.backpack);
     recordStoredMaterials(game);

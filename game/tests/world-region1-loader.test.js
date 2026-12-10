@@ -16,6 +16,7 @@ test('ブラウザの読込経路で新旧地図と帰還の羽の初期配布�
   });
   const data = await loadGameData();
   assert.equal(data.worldRoutes.version, 2);
+  assert.equal(data.balance.loot_refresh.active,true);
   assert.equal(data.worldRoutes.layout, 'map1');
   assert.equal(data.previousWorldRoutes.version, 2);
   assert.equal(data.legacyWorldRoutes.version, 1);
@@ -27,27 +28,27 @@ test('ブラウザの読込経路で新旧地図と帰還の羽の初期配布�
 
   const recipe = availableAlchemyRecipes(data, game).find(row => row.result === 'return_feather');
   assert.ok(recipe);
-  game.storage.materials = { slime_mat: 2, nut_squirrel_mat: 2, map1_valley_hawk_mat: 3, map1_almiraj_horn: 1 };
+  game.storage.materials = { mana_star_1: 4, mana_star_2: 3, essence_life_1: 1 };
   game.gold = 10_000;
   assert.equal(canBrew(data, game, recipe), false);
-  game.storage.materials.nut_squirrel_mat++;
+  game.storage.materials.mana_star_1++;
   game.gold = 9_999;
   assert.equal(canBrew(data, game, recipe), false);
   game.gold++;
   assert.equal(canBrew(data, game, recipe), true);
   brew(data, game, recipe);
   assert.equal(game.gold, 0);
-  assert.deepEqual(game.storage.materials, { map1_valley_hawk_mat: 3, map1_almiraj_horn: 1 });
+  assert.deepEqual(game.storage.materials, { mana_star_2: 3, essence_life_1: 1 });
   normalizeGame(data, game);
   assert.equal(game.items.return_feather, 2);
 
   game.items.return_feather = 9;
-  game.storage.materials.slime_mat = 10;
+  game.storage.materials.mana_star_1 = 10;
   game.gold = 20_000;
   brew(data, game, recipe);
   assert.equal(game.items.return_feather, 10);
   assert.equal(canBrew(data, game, recipe), false);
   assert.throws(() => brew(data, game, recipe), /10個まで/);
   assert.equal(game.gold, 10_000);
-  assert.equal(game.storage.materials.slime_mat, 5);
+  assert.equal(game.storage.materials.mana_star_1, 5);
 });

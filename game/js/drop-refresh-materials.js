@@ -1,0 +1,73 @@
+import { materialCandidates, rollMonsterMaterials } from './monster-material-drops.js?v=drop-refresh-1';
+
+export const DROP_REFRESH_MAX_STAR = 10;
+export const manaMaterialId = star => `mana_star_${star}`;
+const DEFAULT_COUNTS = Object.freeze({ normal: 1, strong: 2, midboss: 3, boss: 5, bounty: 5 });
+const RANKED_INGREDIENT = /^★(\d+)以上の(?:通常|まれな|ボス)素材(?:（.+?）)?:(\d+)$/;
+const BASIC_INGREDIENT = /^basic_any_(\d+):(\d+)$/;
+
+/** 元の調合に残る旧素材指定だけを置換する。個数、G、エッセンスは維持。 */
+function manaAlchemyIngredients(data, recipe) {
+  const amounts = new Map();
+  for (const part of String(recipe.materials ?? '').split('|').filter(Boolean)) {
+    const rankMatch = BASIC_INGREDIENT.exec(part) ?? RANKED_INGREDIENT.exec(part);
+    const exact = /^([a-z0-9_]+):(\d+)$/.exec(part);
+    const mat = data.materials.get(exact?.[1]);
+    const star = rankMatch ? Number(rankMatch[1]) : mat?.sourceMonster ? mat.rank : null;
+    const id = star ? manaMaterialId(star) : exact?.[1];
+    if (star && !data.materials.has(id)) return null; // ★11以上など、今回の供給対象外
+    if (!id) throw new Error('魔素へ置換できない調合素材：' + part);
+    const count = Number((rankMatch ?? exact)[2]);
+    amounts.set(id, (amounts.get(id) ?? 0) + count);
+  }
+  return [...amounts].map(([id, count]) => `${id}:${count}`).join('|');
+}
+
+/** 素材の登録は報酬・工房・調合の参照前に一度だけ。旧セーブの素材は移行しない。 */
+export function installDropRefreshMaterials(data) {
+  const config = data.balance?.loot_refresh;
+  if (config?.active !== true) return data;
+  const counts = { ...DEFAULT_COUNTS, ...config.materialCounts };
+  for (const role of Object.keys(DEFAULT_COUNTS)) {
+    if (!Number.isSafeInteger(counts[role]) || counts[role] < 1) throw new Error('魔素の獲得個数が不正：' + role);
+  }
+  data.dropRefreshMaterialCounts = counts;
+  for (let rank = 1; rank <= DROP_REFRESH_MAX_STAR; rank++) {
+    const id = manaMaterialId(rank);
+    data.materials.set(id, { id, name: `魔素 ★${rank}`, rank, kind: 'mana' });
+  }
+
+  const overrides = { ...data.materialAlchemyRecipes };
+  const individual = data.individualEquipment?.alchemyMaterials;
+  data.alchemyRecipes = (data.alchemyRecipes ?? []).filter(recipe => {
+    const current = individual?.get(recipe.id) ?? recipe;
+    const ingredients = manaAlchemyIngredients(data, { ...current, materials: overrides[recipe.id] ?? current.materials });
+    if (ingredients === null) return false;
+    overrides[recipe.id] = ingredients;
+    return true;
+  });
+  data.materialAlchemyRecipes = overrides;
+  return data;
+}
+
+function guaranteedMana(data, star, role) {
+  const id = manaMaterialId(star);
+  const count = data.dropRefreshMaterialCounts?.[role] ?? DEFAULT_COUNTS[role];
+  if (!data.materials.has(id) || !count) throw new Error(`魔素の報酬が未定義：★${star} ${role}`);
+  return { id, count };
+}
+
+/** 魔素のみ地点★を参照。石・粉・エッセンスは既存の供給テーブルに残す。 */
+export function rollDropRefreshMaterials(data, enemy, star, role, rng, bonus = 0) {
+  return [
+    guaranteedMana(data, star, role),
+    ...rollMonsterMaterials(data, enemy, rng, bonus, false, { workshopOnly: true }),
+  ];
+}
+
+/** 図鑑に示す候補は実際の抽選と同じ（装備などによるエッセンス補正を含まない基礎率）。 */
+export function dropRefreshMaterialCandidates(data, monsterId, star, role) {
+  const { id, count } = guaranteedMana(data, star, role);
+  return [{ id, chance: 1, min: count, max: count },
+    ...materialCandidates(data, monsterId, false, { workshopOnly: true })];
+}

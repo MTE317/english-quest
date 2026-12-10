@@ -1,4 +1,4 @@
-import { storagePage } from '../storage-list.js?v=star-zero-1';
+import { storagePage } from '../storage-list.js?v=drop-refresh-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
