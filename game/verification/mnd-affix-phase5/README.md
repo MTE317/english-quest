@@ -35,3 +35,5 @@ node --test game/tests/random-mnd-affix.test.js game/tests/mnd-healing.test.js g
 ```
 
 ブラウザ用と同じマスター読み込み・ドロップ・戦闘・装備プレビューを利用。テストは旧／新遠征の保存を分け、全再付与・数値再抽選、装備比較・職別上限・固定杖との分離を確認する。
+
+Playwright Core と Chromium がある環境で、`CHROMIUM_PATH`（または `@sparticuz/chromium`）を設定し、`node game/verification/mnd-affix-phase5/browser-smoke.cjs` を実行。320/390pxの実Chromiumで、新規ドロップ個体のMND表示、数値再抽選、生命のエッセンスの候補表示、全再付与と資源消費、リロード後の個体保持を確認。ページ実行エラー0件。セーブは独立したテスト用プロファイルを使用した。
