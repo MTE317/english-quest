@@ -1,3 +1,4 @@
+import { dropRefreshActive, rollDropRefreshGear } from './drop-refresh.js?v=drop-refresh-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=star-zero-1';
 import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=intro-crafting-1';
@@ -248,6 +249,14 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
   for (const e of enemies) {
     gold += goldForEnemy(data, dungeonId, e, rng, route);
     for (const m of materialsForEnemy(data, dungeonId, e, rng, materialBonus, ruleSnapshot)) mats[m.id] = (mats[m.id] ?? 0) + m.count;
+  }
+  if (dropRefreshActive(data) && data.worldRoutes?.nodes.some(node=>node.id===dungeonId)) {
+    const star=data.dungeons.get(dungeonId).rank;
+    for (const enemy of enemies) {
+      const item=rollDropRefreshGear(data,game,enemy,star,rng);
+      if (item) gear.push(item);
+    }
+    return {gold,materials:Object.entries(mats).map(([id,count])=>({id,count})),gear};
   }
   if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId) || usesMap1Loot(data, ruleSnapshot, dungeonId) || usesRegionalCraftingLoot(data, ruleSnapshot, dungeonId)) {
     const gathered = enemies.length ? rollIntroGathering(data, ruleSnapshot, dungeonId, rng) : [];

@@ -1,0 +1,105 @@
+// ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
+import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=star-zero-1';
+import { affixV2CraftRating, AFFIX_V2, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=star-zero-1';
+import { craftAccess } from './craft-access.js?v=star-zero-1';
+import { makeGear } from './character.js?v=star-zero-1';
+import { rollSet } from './enchantment-roll.js?v=star-zero-1';
+import { pickWeighted } from './gear-drop-rules.js?v=star-zero-1';
+
+const bodySlots = new Set(['head','body','arm']);
+const categories = ['weapon','armor','shield','cloak','accessory'];
+const roles = ['normal','strong','midboss','boss','bounty'];
+const cache = new WeakMap();
+const uniform = (rows,rng) => rows[Math.floor(rng()*rows.length)];
+const nameCategory = def => bodySlots.has(def.slot) ? 'armor' : def.slot;
+const subtype = def => nameCategory(def)==='armor' ? `${def.armorWeight}:${def.slot}` : def.kind ?? def.slot;
+const usable = def => def && !def.affixV2Unavailable && !def.starterIssued
+  && (!def.armorStatus || def.armorStatus === 'public')
+  && (!def.individualStatus || def.individualStatus === 'public');
+const definition = (data,id) => armorAcquisitionDefinition(data,id) ?? individualDefinition(data,id);
+export const dropRefreshActive = data => data.balance?.loot_refresh?.active === true;
+export function dropRefreshRole(data,enemy) {
+  const role = data.monsterMaterialDrops?.drops.get(enemy.monsterId)?.role ?? enemy.rewardProfile?.role;
+  if (enemy.bounty || role === 'bounty') return 'bounty';
+  if (role === 'midboss') return 'midboss';
+  if (enemy.boss || ['boss','regionalBoss','optionalBoss'].includes(role)) return 'boss';
+  if (enemy.eliteId || role === 'strong') return 'strong';
+  return 'normal';
+}
+export function dropRefreshPool(data,star) {
+  if (!cache.has(data)) cache.set(data,new Map());
+  const pools=cache.get(data);
+  if (pools.has(star)) return pools.get(star);
+  const byCategory=new Map(categories.map(category=>[category,new Map()]));
+  for (const base of data.equipment.values()) {
+    if (base.star!==star) continue;
+    const def=definition(data,base.id);
+    if (!usable(def) || def.unique) continue;
+    if (!def.armorStatus && !def.individualStatus && !craftAccess(data,def) && !def.source?.includes('ドロップ')) continue;
+    const map=byCategory.get(nameCategory(def));
+    if (!map) continue;
+    const key=subtype(def);
+    if (!map.has(key)) map.set(key,[]);
+    map.get(key).push(def);
+  }
+  const weights=data.balance.loot_refresh.categoryWeights;
+  const rows=[...byCategory].flatMap(([category,types])=>[...types].map(([kind,defs])=>({
+    category,kind,defs,weight:weights[category]/types.size,
+  })));
+  pools.set(star,rows);
+  return rows;
+}
+export function dropRefreshNamed(data,monsterId,star) {
+  const seen = new Map();
+  const add = (id,weight) => {
+    const def = definition(data,id);
+    if (usable(def) && def.unique && def.star===star && !seen.has(id)) seen.set(id,{def,weight});
+  };
+  for (const row of [data.armorEquipment?.drops?.get(monsterId), data.individualEquipment?.drops?.get(monsterId)]) {
+    for (const [id,weight] of row?.candidates ?? []) add(id,weight);
+  }
+  if (!seen.size) for (const def of data.equipment.values()) {
+    if (def.unique && def.source === monsterId) add(def.id,1);
+  }
+  return [...seen.values()];
+}
+export function selectDropRefreshCommon(data,star,rng,weightMultiplier=()=>1) {
+  const leaf=pickWeighted(dropRefreshPool(data,star),rng,row=>row.weight*weightMultiplier(row));
+  return leaf && uniform(leaf.defs,rng);
+}
+export function rollDropRefreshGear(data,game,enemy,star,rng,weightMultiplier) {
+  const role=dropRefreshRole(data,enemy);
+  if (rng()>=data.balance.loot_refresh.equipmentChance[role]) return null;
+  const named=['midboss','boss','bounty'].includes(role) ? dropRefreshNamed(data,enemy.monsterId,star) : [];
+  const def=pickWeighted(named,rng,row=>row.weight)?.def ?? selectDropRefreshCommon(data,star,rng,weightMultiplier);
+  if (!def) throw new Error(`★${star}の装備候補がありません。`);
+  const recipe=craftAccess(data,def)?.recipe;
+  const fixed=recipe?.fixedEffects;
+  const selected=withCraftFixedEffects(def,fixed);
+  const quality=data.map1Crafting.affixQuality;
+  const slots=rollCraftAffixSlots(quality,rng);
+  const mul=data.balance.loot_refresh.affixMultiplier;
+  const rolled=rollSet(data,selected,'common',rng,{generation:AFFIX_V2,craftSlots:slots,mul,source:'drop'});
+  const gear=makeGear(game,def.id,{
+    affixes:rolled.affixes,affixOrigins:rolled.origins,affixGeneration:rolled.generation,
+    effectSchema:rolled.effectSchema,affixContext:rolled.context,
+    armorRulesGeneration:def.armorStatus ? ARMOR_DEFINITION_V1 : undefined,
+  });
+  gear.dropRefresh=true; // Rating only; no legacy base/affix rarity multiplier.
+  gear.craftRating=affixV2CraftRating(data,selected,gear.affixes,mul);
+  if (recipe?.weaponBase != null) gear.craftWeaponBase=recipe.weaponBase;
+  if (recipe?.baseMultiplier != null) gear.craftBaseMultiplier=recipe.baseMultiplier;
+  if (fixed) gear.craftFixedEffects={...fixed};
+  return gear;
+}
+export function validateDropRefresh(data) {
+  const config=data.balance?.loot_refresh;
+  if (!config) return;
+  if (typeof config.active!=='boolean' || !roles.every(role=>config.equipmentChance[role]>=0 && config.equipmentChance[role]<=1)
+    || !categories.every(key=>config.categoryWeights[key]>0) || categories.reduce((s,key)=>s+config.categoryWeights[key],0)!==100
+    || !Number.isFinite(config.affixMultiplier) || config.affixMultiplier<=0) throw Error('新戦利品の設定が不正です。');
+  if (!config.active) return;
+  for (const star of new Set(data.worldRoutes?.nodes?.map(node=>node.rank) ?? [])) {
+    if (!categories.every(cat=>dropRefreshPool(data,star).some(row=>row.category===cat))) throw Error(`★${star}の装備部位が不足しています。`);
+  }
+}

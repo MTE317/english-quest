@@ -224,7 +224,7 @@ function resolvedDefinitionForInstance(data, gear) {
   }
   const base = individualDefinition(data, gear.id, gear.effectSchema === AFFIX_V2 ? AFFIX_V2 : 0);
   let effects = gear.craftFixedEffects;
-  const mnd = gear.crafted ? data.healingStaffMnd?.get(gear.id) : undefined;
+  const mnd = (gear.crafted || gear.dropRefresh) ? data.healingStaffMnd?.get(gear.id) : undefined;
   if (mnd) {
     // 旧製作品も保存済みの強化値から算出し、ほかの固定効果は個体の値を使う。
     const level = Math.min(10, Math.max(0, gear.enh ?? 0));
