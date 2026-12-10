@@ -469,10 +469,10 @@ const COMMON_COPY = {
   mana_afterglow: '戦闘後に自分のMPを少し回復する。',
   str1: '自分の力が上がる。',
   mag1: '自分の魔力が上がる。',
-  learn: '鍛錬で得る経験値とAPが増える。',
+  learn: '旧仕様の習得記録です。現在は発動しません。',
   vit2: '自分の最大HPが上がる。',
   guard: '状態異常にかかりにくくなる。',
-  explore: '素材を手に入れやすくなる。',
+  explore: '公開ダンジョンの戦闘で、エッセンスを手に入れやすくなる。',
   vit3: '自分の最大HPが上がる。',
   cap1: '通常スキルの装備枠が1つ増える。',
   cap2: 'パッシブスキルの装備枠が1つ増える。',
@@ -481,4 +481,10 @@ const COMMON_COPY = {
 
 export function describeCommonSkillForUI(node) {
   return COMMON_COPY[node.id] ?? node.effect;
+}
+
+
+export function commonLootNoteForUI(node) {
+  const bonus = node.id === 'explore' ? /^エッセンス抽選率\+(\d+(?:\.\d+)?)%$/.exec(node.effect)?.[1] : null;
+  return bonus ? `エッセンスの基礎抽選率を相対で${bonus}%上げます。戦闘終了時に生存している仲間のうち、装備を含む補正が最も高い1人分だけ有効です。魔素・装備・エンチャント粉の入手には影響しません。` : '';
 }

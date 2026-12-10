@@ -5,7 +5,7 @@ import { skillEquipmentBlock, applyShieldBonus } from './skill-equipment.js?v=sh
 import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skill-growth-2';
 // 成長：共通AP・技能の修得と強化・装備枠・ジョブチェンジ。
 // data に数として書かれていないものは GROWTH_FORMULAS に置く（docs/requests.md で依頼済み）。
-import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand } from './character.js?v=difficulty-equipment-1';
+import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand } from './character.js?v=ordinary-rarity-ap-1';
 
 export const GROWTH_FORMULAS = Object.freeze({
   action_capacity: 10, // 通常スキルの枠（スキルの cost の合計。sim の cap_a）
@@ -22,7 +22,7 @@ const BONUS_PATTERNS = [
   [/鍛錬の経験値・AP\+(\d+(?:\.\d+)?)%/, (v) => ({ training: v })],
   [/状態異常にかける確率\+(\d+(?:\.\d+)?)%/, (v) => ({ stat_rate: v })],
   [/状態異常-(\d+(?:\.\d+)?)%/, (v) => ({ sres: v })],
-  [/素材\+(\d+(?:\.\d+)?)%/, (v) => ({ drop: v })],
+  [/(?:素材|エッセンス抽選率)\+(\d+(?:\.\d+)?)%/, (v) => ({ drop: v })],
   [/通常枠\+(\d+)/, (v, m) => ({ cap_action: Number(m[1]) })],
   [/パッシブ枠\+(\d+)/, (v, m) => ({ cap_passive: Number(m[1]) })],
   [/回復量\+(\d+(?:\.\d+)?)%/, (v) => ({ healp: v })],
@@ -289,8 +289,14 @@ export function ultimateSkill(data, member) {
 
 // ---------------- 共通ツリー ----------------
 export function commonApCost(node) { return node.apToLearn; }
+export const isCommonRetired = (node) => node.kind === 'retired';
+export function visibleCommonPassives(data, member) {
+  const previous = new Set(member.common ?? []);
+  return data.commonTree.filter(node => !isCommonRetired(node) || previous.has(node.id));
+}
 export function commonBlock(data, member, node) {
   if (!node) return 'その共通パッシブはない';
+  if (isCommonRetired(node)) return '習得受付終了';
   if ((member.common ?? []).includes(node.id)) return '覚えている';
   if (member.lv < node.level) return `Lv${node.level}から`;
   if (availableAp(data, member) < commonApCost(node)) return 'APが足りない';
@@ -305,7 +311,10 @@ export function learnCommon(data, member, nodeId) {
 }
 function commonMods(data, member) {
   const out = {};
-  for (const id of member.common ?? []) add(out, parseBonusText(data.commonTree.find((n) => n.id === id)?.effect));
+  for (const id of member.common ?? []) {
+    const node = data.commonTree.find((n) => n.id === id);
+    if (node && !isCommonRetired(node)) add(out, parseBonusText(node.effect));
+  }
   return out;
 }
 

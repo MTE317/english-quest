@@ -20,6 +20,9 @@ import { publicMonsterReward } from '../../js/monster-rewards.js';
 import { stackSellPrice, sellStack } from '../../js/shop-selling.js';
 import { rerollBlockReason } from '../../js/enchantment-roll.js';
 const data=await loadLiveData();
+// Verification-only control: freshly started expeditions use the prior weights.
+if(process.argv.includes('--legacy-ordinary-rarity'))delete data.balance.loot_refresh.rarityFirst.ordinaryWeights;
+
 assert.equal(data.balance.loot_refresh.rarityFirst.enabled,true);
 assert.equal(data.balance.equipment_economy.starStones.enabled,true);
 const study=readJson('study_rewards.json');

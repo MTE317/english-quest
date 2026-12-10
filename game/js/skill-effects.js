@@ -1,5 +1,5 @@
 import { activeHealingGeneration, usesMndHealing } from './combat-rulebook.js?v=mnd-healing-1';
-import { revisedSkillCopy } from './skill-ui-copy.js';
+import { revisedSkillCopy } from './skill-ui-copy.js?v=ordinary-rarity-ap-1';
 import { skillUIMessage } from './skill-ui-text.js?v=tactical-jobs-1';
 
 // スキル詳細用の説明。技能データの効果・属性・対象を共通の日本語へ変換する。

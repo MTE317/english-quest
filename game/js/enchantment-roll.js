@@ -1,4 +1,4 @@
-import { rarityFirstGear } from './rarity-first.js?v=rarity-release-1';
+import { rarityFirstGear } from './rarity-first.js?v=ordinary-rarity-ap-1';
 import { facilityLevel } from './facilities.js';
 import { AFFIX_V2, usesAffixV2, rollAffixV2, affixWorkshopMultiplier, affixV2CommonBasis, affixV2UniqueBasis, affixV2Sample, randomOnHitCandidate } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';

@@ -7,14 +7,14 @@ import { migrateRecipeProgress } from './recipe-unlocks.js?v=difficulty-equipmen
 import { normalizeAp } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）
-import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=difficulty-equipment-1';
-import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=difficulty-equipment-1';
+import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=ordinary-rarity-ap-1';
+import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=ordinary-rarity-ap-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=difficulty-equipment-1';
 import { retireGuildQuests, retireLegacyQuestChains } from './retired-quests.js?v=difficulty-equipment-1';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
-import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=difficulty-equipment-1';
+import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=ordinary-rarity-ap-1';
 import { STONE_STAGES, STONE_FRAGMENT_BY_RARITY, stoneFragmentId } from './workshop-materials.js?v=difficulty-equipment-1';
 
 export const PARTY_SIZE = 6;
