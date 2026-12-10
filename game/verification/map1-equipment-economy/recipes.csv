@@ -1,0 +1,65 @@
+id,name,slot,category,tier,role,common,gather,gather_qty,gold,extra_id,extra_qty,gate,source,first_time
+sword_t2,鉄の剣,weapon,剣,normal,戦士・騎士／弱点に依存しない標準片手剣,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+cr1_sword,小鬼狩りの剣,weapon,剣,normal,戦士／人型特効。盾性能や属性は足さない,2,weapon,1,500,map1_kobold_mat,1,kill:map1_kobold,01川沿いの草原（★1敵コモン・採取Ⅰ）＋08 古い街道・コボルト,08 古い街道の該当敵討伐・素材入手後
+proposal_guard_iron_sword,護衛の鉄剣,weapon,剣,normal,騎士・戦士／盾前提の受け役。基礎威力は標準未満、DEFに寄せる,2,weapon,1,450,local:map1_grassland,1,visit:map1_grassland,01川沿いの草原（★1敵コモン・採取Ⅰ）＋01川沿いの草原・清流石（固有採取）,01初回帰還から（固有採取成功が必要）
+proposal_crater_sword,火口の剣,weapon,剣,normal,戦士・騎士／炎弱点（スライム・レプス・グラム）向け。非弱点では標準に劣る,2,weapon,1,500,essence:fire,1,start,01川沿いの草原（★1敵コモン・採取Ⅰ）＋初段炎エッセンス（同段階の別種2個からの交換可。草原に直接供給を追加しない）,01帰還後（素材または交換分が揃えば）
+proposal_well_iron_sword,井守の鉄剣,weapon,剣,upper,戦士・騎士／グラム後の盾併用記念片手剣。単体の対打撃向け防御寄り、両手鎚との差別化,4,weapon,2,650,goblin_boss_mat,1,kill:map1_well_keeper,01川沿いの草原（★1敵コモン・採取Ⅰ）＋02 街道の井戸・井守のグラム,02グラム初討伐・対応素材獲得後。初回に素材が出る保証なし
+greatsword_t2,鉄の大剣,weapon,大剣,normal,戦士／盾を外して両手の一撃,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+cr1_greatsword,毛皮巻きの大剣,weapon,大剣,normal,戦士／両手の貫通・HP補助,2,weapon,1,500,nut_squirrel_mat,1,kill:nut_squirrel,01川沿いの草原（★1敵コモン・採取Ⅰ）＋01 川沿いの草原・スクル,01 川沿いの草原の該当敵討伐・素材入手後
+katana_t2,鉄の刀,weapon,刀,normal,侍／片手刀の標準・盾と併用可,2,weapon,1,400,,0,rank_e_plus,01川沿いの草原（★1敵コモン・採取Ⅰ）,E+到達後。該当職の納品・初回転職も別途必要
+cr_oborozuki,朧月,weapon,刀,normal,侍／両手刀・初手と会心,2,weapon,1,500,cave_bat_mat,1,kill:cave_bat,01川沿いの草原（★1敵コモン・採取Ⅰ）＋02 街道の井戸・ヴェスパー,02でコウモリ素材入手→E+の侍転職後（表示は討伐）
+dagger_t2,鉄の短剣,weapon,短剣,normal,盗賊／機動と片手運用,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+cr1_dagger,毒茸の短剣,weapon,短剣,normal,盗賊／毒・継続削り。短い戦闘では鉄の短剣,2,weapon,1,500,eq3_bloom_mat,1,kill:eq3_bloom,01川沿いの草原（★1敵コモン・採取Ⅰ）＋13 羽音の野原・ヒナバナ,13 羽音の野原の該当敵討伐・素材入手後
+axe_t2,鉄の斧,weapon,斧,normal,戦士／片手の斬撃・斧技能,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+axe_2h_s1,銅の大斧,weapon,斧,normal,戦士・狂戦士／盾を外して両手の高威力,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+spear_t2,鉄の槍,weapon,槍,normal,騎士・狩人／盾と両立する刺突,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+spear_2h_s1,銅の長槍,weapon,槍,normal,狩人・騎士／盾を外して両手刺突,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+bow_t2,鉄の弓,weapon,弓,normal,狩人・盗賊／両手弓の標準,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+cr1_bow,森番の弓,weapon,弓,normal,狩人／弱点と先手への特化,2,weapon,1,500,nut_squirrel_mat,1,kill:nut_squirrel,01川沿いの草原（★1敵コモン・採取Ⅰ）＋01 川沿いの草原・スクル,01 川沿いの草原の該当敵討伐・素材入手後
+hammer_t2,鉄の鎚,weapon,鎚,normal,騎士・武闘家・白魔道士／片手打撃,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+cr1_hammer,石打ちの鎚,weapon,鎚,normal,騎士・武闘家／スタン・物理防御の高い相手,2,weapon,1,500,nut_squirrel_mat,1,kill:nut_squirrel,01川沿いの草原（★1敵コモン・採取Ⅰ）＋01 川沿いの草原・スクル,01 川沿いの草原の該当敵討伐・素材入手後
+u_well_maul,井守の戦鎚,weapon,鎚,upper,騎士・武闘家／グラム後の両手打撃・軟体特効,3,weapon,2,650,map1_well_keeper_mat,1,kill:map1_well_keeper,01川沿いの草原（★1敵コモン・採取Ⅰ）＋02 街道の井戸・井守のグラム,02グラム初討伐・対応素材獲得後。初回に素材が出る保証なし
+fist_t2,鉄の拳,weapon,拳,normal,武闘家／主力の両手拳,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+cr1_fist,早足の拳,weapon,拳,normal,武闘家／先行・連撃・吸収,2,weapon,1,500,map1_aper_mat,1,kill:map1_aper,01川沿いの草原（★1敵コモン・採取Ⅰ）＋13 羽音の野原・アペル,13 羽音の野原の該当敵討伐・素材入手後
+staff_t2,鉄の杖,weapon,杖,normal,白魔道士・黒魔道士／盾と両立する片手杖,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+cr1_staff,癒しゼリーの杖,weapon,杖,upper,白魔道士／固定MND付き片手回復・盾と両立,3,weapon,2,650,slime_rare,1,kill:slime,01川沿いの草原（★1敵コモン・採取Ⅰ）＋01 川沿いの草原・スライム,01のスライムのレア獲得後（＋採取条件）
+cr_rainstaff,慈雨の長杖,weapon,杖,upper,白魔道士／固定MND付き両手回復・余剰回復の障壁化,4,weapon,2,750,slime_rare,1,kill:slime,01川沿いの草原（★1敵コモン・採取Ⅰ）＋01 川沿いの草原・スライム,01のスライムのレア獲得後（＋採取条件）
+tome_t2,鉄の魔導書,weapon,魔導書,normal,黒魔道士／攻撃魔法の標準,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+cr1_tome,紋章の魔導書,weapon,魔導書,normal,黒魔道士／弱点魔法とMP補助,2,weapon,1,500,map1_kobold_mat,1,kill:map1_kobold,01川沿いの草原（★1敵コモン・採取Ⅰ）＋08 古い街道・コボルト,08 古い街道の該当敵討伐・素材入手後
+instrument_t2,鉄の楽器,weapon,楽器,normal,吟遊詩人／標準支援,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+cr1_instrument,妖精の笛,weapon,楽器,normal,吟遊詩人／両手の全体支援・補助回復,2,weapon,1,500,eq3_lantern_fairy_mat,1,kill:eq3_lantern_fairy,01川沿いの草原（★1敵コモン・採取Ⅰ）＋03 木漏れ日の小道・ルーチェ,03 木漏れ日の小道の該当敵討伐・素材入手後
+whip_t2,鉄の鞭,weapon,鞭,normal,踊り子／全体通常攻撃・片手の標準,2,weapon,1,400,,0,rank_e_plus,01川沿いの草原（★1敵コモン・採取Ⅰ）,E+到達後。該当職の納品・初回転職も別途必要
+fan_t2,鉄扇,weapon,扇,normal,吟遊詩人・踊り子／片手の支援・補助攻撃,2,weapon,1,400,,0,start,01川沿いの草原（★1敵コモン・採取Ⅰ）,01初回帰還後（素材が揃えば）
+cr1_fan,月妖精の扇,weapon,扇,normal,吟遊詩人・踊り子／風・片手支援とMP節約。踊り固有処理への適用は別検証,2,weapon,1,500,essence:wind,1,start,01川沿いの草原（★1敵コモン・採取Ⅰ）＋初段風エッセンス（同段階の別種2個からの交換可。草原に直接供給を追加しない）,01帰還後（素材または交換分が揃えば）
+heavy_head_t2,鉄張りの兜,head,重頭,normal,戦士・騎士／重頭の標準,2,armor,1,250,,0,start,01川沿いの草原（★1敵コモン・採取Ⅱ）,01初回帰還後（素材が揃えば）
+affinity_cr1_heavy_head,衛兵の兜,head,重頭,normal,戦士・騎士／打撃耐性と雷弱点,2,armor,1,350,map1_aper_mat,1,kill:map1_aper,01川沿いの草原（★1敵コモン・採取Ⅱ）＋13 羽音の野原・アペル,13 羽音の野原の該当敵討伐・素材入手後
+heavy_body_t2,街兵の胴鎧,body,重胴,normal,戦士・騎士／重胴の標準、前衛を守る,2,armor,1,350,,0,start,01川沿いの草原（★1敵コモン・採取Ⅱ）,01初回帰還後（素材が揃えば）
+affinity_cr1_heavy_body,毛皮張りの鎧,body,重胴,normal,戦士・騎士／打撃・刺突対策と炎弱点,2,armor,1,450,nut_squirrel_mat,1,kill:nut_squirrel,01川沿いの草原（★1敵コモン・採取Ⅱ）＋01 川沿いの草原・スクル,01 川沿いの草原の該当敵討伐・素材入手後
+heavy_arm_t2,歩兵の籠手,arm,重腕,normal,戦士・騎士／重腕の標準,2,armor,1,250,,0,start,01川沿いの草原（★1敵コモン・採取Ⅱ）,01初回帰還後（素材が揃えば）
+medium_head_t2,猟師の革帽,head,中頭,normal,武闘家・盗賊・狩人／中頭の標準,2,armor,1,250,,0,start,01川沿いの草原（★1敵コモン・採取Ⅱ）,01初回帰還後（素材が揃えば）
+medium_body_t2,旅猟師の胴着,body,中胴,normal,武闘家・盗賊・狩人／中胴の標準,2,armor,1,350,,0,start,01川沿いの草原（★1敵コモン・採取Ⅱ）,01初回帰還後（素材が揃えば）
+affinity_cr1_medium_body,蜘蛛糸の革鎧,body,中胴,normal,盗賊・狩人・武闘家／刺突・土対策と炎弱点,2,armor,1,450,essence:earth,1,start,01川沿いの草原（★1敵コモン・採取Ⅱ）＋初段土エッセンス（同段階の別種2個からの交換可。草原に直接供給を追加しない）,01帰還後（素材または交換分が揃えば）
+medium_arm_t2,射手の腕当て,arm,中腕,normal,武闘家・盗賊・狩人／中腕の標準,2,armor,1,250,,0,start,01川沿いの草原（★1敵コモン・採取Ⅱ）,01初回帰還後（素材が揃えば）
+light_head_t2,旅人の布帽,head,軽頭,normal,黒魔道士・白魔道士・吟遊詩人／軽頭の標準,2,armor,1,250,,0,start,01川沿いの草原（★1敵コモン・採取Ⅱ）,01初回帰還後（素材が揃えば）
+light_body_t2,亜麻の長衣,body,軽胴,normal,黒魔道士・白魔道士・吟遊詩人／軽胴の標準,2,armor,1,350,,0,start,01川沿いの草原（★1敵コモン・採取Ⅱ）,01初回帰還後（素材が揃えば）
+affinity_cr1_light_body,妖精織りのローブ,body,軽胴,normal,白魔道士ほか／風・光対策、回復支援、打撃に弱い,2,armor,1,450,essence:wind,1,start,01川沿いの草原（★1敵コモン・採取Ⅱ）＋初段風エッセンス（同段階の別種2個からの交換可。草原に直接供給を追加しない）,01帰還後（素材または交換分が揃えば）
+light_arm_t2,麻糸の手袋,arm,軽腕,normal,黒魔道士・白魔道士・吟遊詩人／軽腕の標準,2,armor,1,250,,0,start,01川沿いの草原（★1敵コモン・採取Ⅱ）,01初回帰還後（素材が揃えば）
+small_shield_t1,銅の小盾,shield,小盾,normal,盗賊・吟遊詩人など／片手と機動を両立,2,armor,1,350,,0,start,01川沿いの草原（★1敵コモン・採取Ⅱ）,01初回帰還後（素材が揃えば）
+u_bounty_almiraj_new,ラピッドガード,shield,小盾,upper,盗賊・片手支援職／機動・初動を取る小盾。ガードだけで標準を上回らせない,3,armor,2,550,map1_almiraj_horn,1,kill:map1_bounty_almiraj,01川沿いの草原（★1敵コモン・採取Ⅱ）＋01 川沿いの草原・アルミラージ,01・03の任意賞金首討伐・レア獲得後
+shield_t1,銅の盾,shield,盾,normal,騎士・戦士／片手とガードを両立,2,armor,1,350,,0,start,01川沿いの草原（★1敵コモン・採取Ⅱ）,01初回帰還後（素材が揃えば）
+cr_ironfang_guard,鉄牙の盾,shield,盾,normal,騎士・戦士／片手で守りと反撃,2,armor,1,450,map1_kobold_mat,1,kill:map1_kobold,01川沿いの草原（★1敵コモン・採取Ⅱ）＋08 古い街道・コボルト,08 古い街道の該当敵討伐・素材入手後
+great_shield_t1,銅の大盾,shield,大盾,normal,騎士／片手槍と合わせて前衛の受け役,2,armor,1,350,,0,start,01川沿いの草原（★1敵コモン・採取Ⅱ）,01初回帰還後（素材が揃えば）
+cloak_t2,旅人の雨外套,cloak,マント,normal,全職／魔法防御・行動順,2,accessory,1,300,,0,start,01川沿いの草原（★1敵コモン・採取Ⅲ）,01初回帰還後（素材が揃えば）
+cr1_cloak,夜翼のマント,cloak,マント,normal,全職／回避・先手の候補。固定化や数値は別検証,2,accessory,1,400,cave_bat_mat,1,kill:cave_bat,01川沿いの草原（★1敵コモン・採取Ⅲ）＋02 街道の井戸・ヴェスパー,02 街道の井戸の該当敵討伐・素材入手後
+ring_t2,赤銅の指輪,accessory,指輪,normal,全職／STR型の標準,2,accessory,1,300,,0,start,01川沿いの草原（★1敵コモン・採取Ⅲ）,01初回帰還後（素材が揃えば）
+craft_resist_elem_res_slash,刃除けの指輪,accessory,指輪,normal,全職／斬撃耐性,2,accessory,1,400,local:map1_grassland,1,visit:map1_grassland,01川沿いの草原（★1敵コモン・採取Ⅲ）＋01川沿いの草原・清流石（固有採取）,01初回帰還から（固有採取成功が必要）
+craft_resist_status_res_blind,明視の指輪,accessory,指輪,normal,武器職／暗闇での命中低下に対策,2,accessory,1,400,map1_phalena_mat,1,kill:map1_phalena,01川沿いの草原（★1敵コモン・採取Ⅲ）＋03 木漏れ日の小道・ファレナ,03 木漏れ日の小道の該当敵討伐・素材入手後
+bracelet_t2,革紐の腕輪,accessory,腕輪,normal,全職／DEX型の標準,2,accessory,1,300,,0,start,01川沿いの草原（★1敵コモン・採取Ⅲ）,01初回帰還後（素材が揃えば）
+craft_resist_elem_res_pierce,刺突守りの腕輪,accessory,腕輪,normal,全職／刺突耐性,2,accessory,1,400,map1_lepus_mat,1,kill:map1_lepus,01川沿いの草原（★1敵コモン・採取Ⅲ）＋01 川沿いの草原・レプス,01 川沿いの草原の該当敵討伐・素材入手後
+craft_resist_status_res_paralysis,しびれ除けの腕輪,accessory,腕輪,normal,全職／麻痺耐性。ポルニル再訪前、春限定素材を不要にする,2,accessory,1,400,local:map1_grassland,1,visit:map1_grassland,01川沿いの草原（★1敵コモン・採取Ⅲ）＋01川沿いの草原・清流石（固有採取）,01初回帰還から（固有採取成功が必要）
+necklace_t2,木珠の首飾り,accessory,首飾り,normal,全職／HP型の標準,2,accessory,1,300,,0,start,01川沿いの草原（★1敵コモン・採取Ⅲ）,01初回帰還後（素材が揃えば）
+craft_resist_elem_res_blunt,打ち守りの首飾り,accessory,首飾り,normal,騎士など／グラムの打撃を受ける候補,2,accessory,1,400,local:map1_grassland,1,visit:map1_grassland,01川沿いの草原（★1敵コモン・採取Ⅲ）＋01川沿いの草原・清流石（固有採取）,01初回帰還から（固有採取成功が必要）
+craft_resist_status_res_poison,毒傘の首飾り,accessory,首飾り,normal,全職／井戸・小道の毒対策。後発ヒナバナから前倒し,2,accessory,1,400,local:map1_grassland,1,visit:map1_grassland,01川沿いの草原（★1敵コモン・採取Ⅲ）＋01川沿いの草原・清流石（固有採取）,01初回帰還から（固有採取成功が必要）
+charm_t2,木彫りの護符,accessory,お守り,normal,全職／MP型の標準,2,accessory,1,300,,0,start,01川沿いの草原（★1敵コモン・採取Ⅲ）,01初回帰還後（素材が揃えば）
+craft_resist_elem_res_dark,闇除けの護符,accessory,お守り,normal,全職／闇耐性,2,accessory,1,400,map1_rascal_mat,1,kill:map1_rascal,01川沿いの草原（★1敵コモン・採取Ⅲ）＋08 古い街道・ラスカル,08 古い街道の該当敵討伐・素材入手後
+craft_resist_status_res_silence,薬師の匂い袋,accessory,お守り,normal,白魔道士・黒魔道士／沈黙に備える,2,accessory,1,400,eq3_lantern_fairy_mat,1,kill:eq3_lantern_fairy,01川沿いの草原（★1敵コモン・採取Ⅲ）＋03 木漏れ日の小道・ルーチェ,03 木漏れ日の小道の該当敵討伐・素材入手後
