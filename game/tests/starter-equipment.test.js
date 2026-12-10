@@ -237,7 +237,7 @@ test('旧遠征は待機と復元元の補填を行わず、踏破帰還・敗�
       resumed.run.battle.result = 'lose';
       resumed.run.battle.allies.forEach((_, i) => { resumed.game.party[i].hp = 0; });
       assert.equal(returnAfterDefeat(data, resumed, town => normalizeGame(data, town)), true);
-      assert.ok(resumed.game.party.every(m => m.hp === 0));
+      assert.ok(resumed.game.party.every(m => m.hp === maxHp(data, m)));
       assert.equal(resumed.game.party[0].equip.head.id, 'heavy_head_t1');
       assert.equal(resumed.game.gold, old.gold + 3000);
     } else {
