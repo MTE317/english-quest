@@ -1,13 +1,13 @@
-import { dropMintDefinition } from './drop-refresh-lineup.js?v=lineup-after-named-1';
-import { NAMED_DROP_GENERATION, namedDropRate } from './drop-refresh-named.js?v=lineup-after-named-1';
+import { dropMintDefinition } from './drop-refresh-lineup.js?v=status-after-mnd-1';
+import { NAMED_DROP_GENERATION, namedDropRate } from './drop-refresh-named.js?v=status-after-mnd-1';
 import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ordinary-rarity-ap-1';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
-import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=lineup-after-named-1';
-import { affixV2CraftRating, AFFIX_V2, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
-import { craftAccess } from './craft-access.js?v=lineup-after-named-1';
-import { makeGear } from './character.js?v=lineup-after-named-1';
-import { rollSet } from './enchantment-roll.js?v=ordinary-rarity-ap-1';
-import { pickWeighted } from './gear-drop-rules.js?v=lineup-after-named-1';
+import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=status-after-mnd-1';
+import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=status-after-mnd-1';
+import { craftAccess } from './craft-access.js?v=status-after-mnd-1';
+import { makeGear } from './character.js?v=status-after-mnd-1';
+import { rollSet } from './enchantment-roll.js?v=status-after-mnd-1';
+import { pickWeighted } from './gear-drop-rules.js?v=status-after-mnd-1';
 
 const bodySlots = new Set(['head','body','arm']);
 const categories = ['weapon','armor','shield','cloak','accessory'];
@@ -121,7 +121,7 @@ export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,gener
     makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0),ordinary,undefined,generations));
 }
 
-function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,onHitGeneration=0}={}) {
+function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,onHitGeneration=0,mndGeneration=0}={}) {
   const config=data.balance.loot_refresh;
   if (!def) throw new Error(`★${star}の装備候補がありません。`);
   const recipe=craftAccess(data,def)?.recipe;
@@ -130,8 +130,10 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,o
   const fixed=roleIdentity?.fixed ? {...identity,...recipe?.fixedEffects,...roleIdentity.fixed}
     : identity ? {...identity,...recipe?.fixedEffects} : recipe?.fixedEffects;
   const standard=withCraftFixedEffects(dropMintDefinition(data,def,candidate?lineupGeneration:0),fixed);
-  const selected=candidate && onHitGeneration===ON_HIT_AFFIX_GENERATION && data.affixV2?.randomOnHit
-    ? {...standard,onHitAffixGeneration:onHitGeneration} : standard;
+  const selected = candidate ? {...standard,
+    ...(onHitGeneration===ON_HIT_AFFIX_GENERATION && data.affixV2?.randomOnHit ? {onHitAffixGeneration:onHitGeneration} : {}),
+    ...(mndGeneration===MND_AFFIX_GENERATION && data.affixV2?.randomMnd ? {mndAffixGeneration:mndGeneration} : {}),
+  } : standard;
   const tier=candidate ? rarityFirstTier(candidate,rng,minimum) : null;
   const slots=tier?.slots ?? rollCraftAffixSlots(data.map1Crafting.affixQuality,rng);
   const mul=config.affixMultiplier;

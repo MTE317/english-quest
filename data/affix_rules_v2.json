@@ -10,7 +10,30 @@
     "weaponWeights": {"dagger": 1.5, "whip": 1.25, "scythe": 1.25, "hammer": 1.1, "instrument": 0.8, "tome": 0.7},
     "essencePreferences": {"fire": ["burn"], "wind": ["bleed"], "water": ["weaken"], "light": ["blind"], "beast_dragon": ["bleed"], "wing_bug": ["poison"], "life": ["poison"]}
   },
+  "randomMnd": {
+    "enabled": true,
+    "generation": 1,
+    "maximumBaseShare": 0.2,
+    "essenceFamilies": ["light", "life"]
+  },
   "families": [
+    {
+      "id": "MND",
+      "name": "MND",
+      "min": 1,
+      "max": 4,
+      "weight": 5,
+      "unit": "flat",
+      "targets": [""],
+      "common": false,
+      "starScale": true,
+      "rarityScale": false,
+      "workshopScale": true,
+      "enhanceScale": false,
+      "twoHandScale": false,
+      "cap": null,
+      "scope": "healing"
+    },
     {
       "id": "HP",
       "name": "HP",
@@ -1183,6 +1206,7 @@
     }
   ],
   "slotWeights": {
+    "MND": {"weapon": 0.6, "armor": 0.35, "shield": 0, "cloak": 0.55, "accessory": 0.8},
     "HP": {
       "weapon": 0.5,
       "shield": 1,
@@ -1631,21 +1655,25 @@
       "MAG": 0.5
     },
     "staff": {
+      "MND": 1.7,
       "STR": 0.5,
       "DEX": 0.5,
       "MAG": 2
     },
     "tome": {
+      "MND": 0.65,
       "STR": 0.5,
       "DEX": 0.5,
       "MAG": 2
     },
     "instrument": {
+      "MND": 1.25,
       "STR": 0.5,
       "DEX": 1,
       "MAG": 2
     },
     "fan": {
+      "MND": 1.25,
       "STR": 0.5,
       "DEX": 1,
       "MAG": 2
@@ -1827,6 +1855,18 @@
     2
   ],
   "priorityChance": 0.65,
+  "onHitStacking": {
+    "enabled": false,
+    "generation": 1,
+    "defaultCapPct": 15,
+    "statusCapsPct": {
+      "poison": 20,
+      "burn": 20,
+      "bleed": 25,
+      "blind": 20,
+      "weaken": 20
+    }
+  },
   "combatLimits": {
     "directDamagePct": 150,
     "maxTypePct": 60,

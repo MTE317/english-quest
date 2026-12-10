@@ -1,12 +1,12 @@
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, equipmentAttackPreview, equipmentPerformance,
-  gearAffixValue, gearDef, gearFixedEffects, legacyEnchantTotals, slotAcceptsGear, STAT_LABEL } from './character.js?v=lineup-after-named-1';
+  gearAffixValue, gearDef, gearFixedEffects, legacyEnchantTotals, slotAcceptsGear, STAT_LABEL } from './character.js?v=status-after-mnd-1';
 import { equippedShieldType } from './skill-equipment.js?v=shield-skills-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
-import { effectiveSkill, skillWeaponBlock } from './growth.js?v=lineup-after-named-1';
+import { effectiveSkill, skillWeaponBlock } from './growth.js?v=status-after-mnd-1';
 import { activeHealingGeneration, DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=mnd-healing-1';
 import { equipmentEffectValue, gearRarity, gearRarityLabel } from './equipment-scaling.js?v=rarity-release-1';
 import { effectDisplay, equipmentPercentDisplay } from './equipment-effects.js?v=rarity-release-1';
-import { affixDisplayRating } from './affix-display-rating.js?v=ordinary-rarity-ap-1';
+import { affixDisplayRating } from './affix-display-rating.js?v=status-after-mnd-1';
 
 export const EQUIPMENT_PAGE_SIZE = 24;
 const rarityOrder = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'artifact', 'origin'];
@@ -66,6 +66,10 @@ export function equipmentEffectRows(data, member, gear) {
   for (const [key,raw] of Object.entries(gear.affixes ?? {})) {
     const value = gearAffixValue(data, gear, def, member, key, raw);
     add(gear.affixOrigins?.[key] === 'unique' ? '固有付与' : '共通付与',key,value,affixDisplayRating(data,def,gear,key));
+    const limit = data.affixV2?.randomMnd?.maximumBaseShare;
+    if (key === 'MND' && gear.affixContext?.mndAffixGeneration && limit != null) {
+      rows.at(-1).note = `ランダムMNDの合計は現在の職とLvの基礎MNDの${equipmentPercentDisplay(limit * 100)}%まで。固定効果は別枠`;
+    }
   }
   for (const [key,value] of Object.entries(legacyEnchantTotals(gear))) add('エンチャント',key,value);
   return rows;

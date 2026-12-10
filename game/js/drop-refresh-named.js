@@ -1,7 +1,7 @@
 // Only rewards from a new expedition use these rates. Authored targets are keyed
 // by both enemy and area ★; encounter level and an unrelated elite prefix never
 // cause the same species to drop equipment at a different tier.
-import { armorAcquisitionDefinition, individualDefinition } from './individual-equipment.js?v=lineup-after-named-1';
+import { armorAcquisitionDefinition, individualDefinition } from './individual-equipment.js?v=status-after-mnd-1';
 
 export const NAMED_DROP_GENERATION = 1;
 export const NAMED_DROP_RATES = Object.freeze({

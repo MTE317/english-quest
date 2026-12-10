@@ -1,4 +1,4 @@
-import { craftAccess } from './craft-access.js?v=lineup-after-named-1';
+import { craftAccess } from './craft-access.js?v=status-after-mnd-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 
 export function installRecipeUnlocks(data, config) {
