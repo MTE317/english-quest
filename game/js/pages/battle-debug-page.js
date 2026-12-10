@@ -4,7 +4,7 @@ import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, loadSettings } from '../storage.js?v=adventure-learning-1';
 import { createBattleView } from '../ui/battle-view.js?v=forest-approach-1';
-import { createEnemyCountDebugSession } from '../debug-battle.js?v=orion-scope-1';
+import { createEnemyCountDebugSession } from '../debug-battle.js?v=late-boss-scope-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 const view = document.getElementById('view');

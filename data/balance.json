@@ -22,6 +22,14 @@
     "floor": 3,
     "targets": 2
   },
+  "late_boss_basic_scopes": {
+    "enabled": true,
+    "revision": 1,
+    "encounters": [
+      { "site": "map4_firmament_altar", "rank": 6, "floor": 6, "enemy": "map4_canopy_caeloth", "targets": 2 },
+      { "site": "map5_sector_zero", "rank": 7, "floor": 5, "enemy": "map5_null_orthez", "targets": 2 }
+    ]
+  },
   "loot_refresh": {
     "essenceRefresh": {"enabled":true,"weights":[1.2,1.5,2,3,4,5,6,7,8],"maxChance":0.9,"drops":{"normal":[0.3,1],"seasonal":[0.5,1],"strong":[0.5,1],"midboss":[0.6,2],"boss":[0.7,3],"bounty":[0.7,3]},"powder":{"normal":1,"strong":2,"midboss":3,"boss":5,"bounty":5}},
     "active": false,

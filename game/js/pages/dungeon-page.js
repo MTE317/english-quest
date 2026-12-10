@@ -14,26 +14,26 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=orion-scope-1';
+} from '../dungeon.js?v=late-boss-scope-1';
 import { backpackSummary, addItem } from '../loot.js?v=status-after-mnd-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=status-after-mnd-1';
 import { createBattleView } from '../ui/battle-view.js?v=forest-approach-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=orion-scope-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=late-boss-scope-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=dungeon-display-1';
-import { showReturnNotices } from '../ui/return-notices.js?v=orion-scope-1';
+import { showReturnNotices } from '../ui/return-notices.js?v=late-boss-scope-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=orion-scope-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=late-boss-scope-1';
 
 import { expeditionScene } from '../ui/scenery.js?v=map5-battle-backgrounds-1';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=orion-scope-1';
+import { calendarOf } from '../town.js?v=late-boss-scope-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=expedition-days-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=orion-scope-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=late-boss-scope-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=departure-cards-1';
 
 const view = document.getElementById('view');

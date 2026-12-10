@@ -27,7 +27,7 @@ import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOf
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=status-after-mnd-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=status-after-mnd-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=status-after-mnd-1';
-import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=orion-scope-1';
+import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=late-boss-scope-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { memberMods } from './growth.js?v=status-after-mnd-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=forest-approach-1';
@@ -211,6 +211,27 @@ function snapshotOrionBasicScope(data) {
   return {orionBasicScope:{revision:rule.revision,site:rule.site,enemy:rule.enemy,floor:rule.floor,targets:rule.targets}};
 }
 
+// Preserve the decision at departure, including travel into another site.
+// Never retrofit these conditions into an ongoing run or a pending retry.
+function snapshotLateBossBasicScopes(data) {
+  const rule=data.balance?.late_boss_basic_scopes;
+  if (!data.worldEnemyRedesign || rule?.enabled!==true || rule.revision!==1) return {};
+  const occupied=new Set();
+  if (!Array.isArray(rule.encounters)||!rule.encounters.length) throw new Error('終盤ボスの通常攻撃設定が不正です。');
+  const encounters=rule.encounters.map(row=>{
+    const {site,rank,floor,enemy,targets}=row??{};
+    const node=data.worldRoutes.nodes.find(n=>n.id===site&&n.rank===rank);
+    const key=site+':'+floor;
+    if (!Number.isInteger(floor)||floor<1||node?.fixedBattles?.[floor]?.boss!==enemy
+        || !data.monsters.get(enemy)?.skillProfile?.skills.some(s=>s.basic&&s.kind==='attack')
+        || ![1,2].includes(targets)||occupied.has(key))
+      throw new Error('終盤ボスの通常攻撃設定が不正です。');
+    occupied.add(key);
+    return {site,floor,enemy,targets};
+  });
+  return {lateBossBasicScopes:{revision:rule.revision,encounters}};
+}
+
 function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId }) {
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const map = ensureWorldJourney(data, session.game);
@@ -233,6 +254,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       ...snapshotForestGateApproach(data),
       ...snapshotThundercrestBasicScope(data),
       ...snapshotOrionBasicScope(data),
+      ...snapshotLateBossBasicScopes(data),
       ...(rarityFirstActive(data) ? {dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
         namedDropGeneration:data.extraNamedDrops?NAMED_DROP_GENERATION:0,
         mndAffixGeneration:randomMndActive(data)?MND_AFFIX_GENERATION:0,
@@ -451,10 +473,14 @@ export function startNextBattle(data, session) {
   const orion=run.orionBasicScope;
   const scope=orion?.revision===1&&orion.site===run.dungeonId&&orion.floor===run.floor
     ? orion : run.thundercrestBasicScope;
-  if (scope?.revision===1&&scope.site===run.dungeonId&&[1,2].includes(scope.targets)) {
+  const late=run.lateBossBasicScopes;
+  const lateScope=late?.revision===1&&Array.isArray(late.encounters)
+    ? late.encounters.find(x=>x?.site===run.dungeonId&&x.floor===run.floor) : null;
+  for (const active of [scope?.revision===1 ? scope : null,lateScope]) {
+    if (!active||active.site!==run.dungeonId||![1,2].includes(active.targets)) continue;
     for (const enemy of enemies) {
-      if (enemy.monsterId!==scope.enemy||!enemy.boss||enemy.bounty||!enemy.skillProfile) continue;
-      enemy.skillProfile.skills=enemy.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:scope.targets}:s);
+      if (enemy.monsterId!==active.enemy||!enemy.boss||enemy.bounty||!enemy.skillProfile) continue;
+      enemy.skillProfile.skills=enemy.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:active.targets}:s);
     }
   }
   if (usesDropRefreshRewards(data, run.dungeonId)) {
