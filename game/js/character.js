@@ -1,14 +1,15 @@
-import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=drop-refresh-1';
-import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix } from './affix-rulebook-v2.js?v=drop-refresh-1';
+import { rarityFirstGear } from './rarity-first.js?v=rarity-first-1';
+import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=rarity-first-1';
+import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix } from './affix-rulebook-v2.js?v=rarity-first-1';
 import { DEX_COMBAT, LEGACY_STATS, activeHealingGeneration, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-1';
 // パーティのキャラ：能力値・装備8枠・レベル。
 // 式は data/balance.json から読む。balance.json に式として書かれていないもの（説明の文だけのもの）は、
 // シミュレーター（sim/core.py）と同じ式を下の SIM_FORMULAS に置いて使う。docs/requests.md で balance.json への追加を依頼済み。
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
-import { accessoryEnhancementProfile, enhancedEquipmentValues, equipmentTier, equipmentBaseMultiplier,
-  equipmentEffectValue, isFlatEquipmentEffect } from './equipment-scaling.js?v=drop-refresh-1';
-import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=drop-refresh-1';
+import { accessoryEnhancementProfile, ceilEquipmentValue, enhancedEquipmentValues, equipmentTier, equipmentBaseMultiplier,
+  equipmentEffectValue, isFlatEquipmentEffect } from './equipment-scaling.js?v=rarity-first-1';
+import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=rarity-first-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = LEGACY_STATS;
@@ -247,11 +248,65 @@ function rawEquipmentBase(data, member, gear, def, generation, includeAptitude) 
   return {};
 }
 
+// 既存装備の個別差を残し、同系列の次★との差だけで補正する。
+const rarityCohorts = new WeakMap();
+function armorCohort(data, def, stat, star) {
+  if(!rarityCohorts.has(data))rarityCohorts.set(data,new Map());
+  const cache=rarityCohorts.get(data);
+  const group=def.slot==='shield'?def.kind:def.armorWeight??'';
+  const key=[def.slot,group,stat,star].join(':');
+  if(!cache.has(key)){
+    const values=[...(data.armorEquipment?.definitions?.values()??[])].filter(d=>
+      d.star===star && d.slot===def.slot && (d.slot==='shield'?d.kind:d.armorWeight??'')===group &&
+      d.armorStatus==='public' && !d.unique).map(d=>d.armorBaseStatsV1?.[stat] ?? d.armorBaseStatsV1?.[stat.toUpperCase()]).filter(x=>x>0).sort((a,b)=>a-b);
+    cache.set(key,values.length ? (values[Math.floor((values.length-1)/2)]+values[Math.floor(values.length/2)])/2 : 0);
+  }
+  return cache.get(key);
+}
+
+function rarityFirstPerformance(data,gear,def,base,fixed) {
+  const star=def.star;
+  const tier=equipmentTier(data,star);
+  const next=equipmentTier(data,star+1);
+  const config=data.balance.loot_refresh.rarityFirst;
+  const rule=(key,fallback)=>Number.isFinite(gear[key])?gear[key]:fallback;
+  const pos=rule('dropRarityFill',0) + (gear.enh??0)*rule('dropRarityEnhance',config?.enhanceGapPerLevel??0);
+  const accessory=accessoryEnhancementProfile(data,def);
+  const resistant=Object.entries(fixed).some(([key,value])=>value>0&&isResistanceAffix(key));
+  const spell=(t)=>(data.basicJobRules?.spell_equipment?.base??3)+(data.basicJobRules?.spell_equipment?.per_level??1.8)*t.spellLevelBase;
+  const values=Object.fromEntries(Object.entries(base).map(([key,value])=>{
+    let from,to;
+    if(key==='weapon'){
+      const ref=star===1?rule('dropRarityStarOneBase',config?.starOneWeaponBase??tier.weaponBase):tier.weaponBase;
+      const authored=def.weaponBase??tier.weaponBase;
+      value*= (authored+ref-tier.weaponBase)/authored;
+      from=ref;to=next.weaponBase;
+    } else if(key==='spell'||key==='scytheSpell'){
+      from=spell(tier);to=spell(next);
+    } else if(accessory?.stat===key){
+      from=accessory.base;
+      const profile=data.balance.accessory_enhancement[def.kind];
+      to=profile.base[star];
+      if(!to&&star===7)to=from+Math.max(0,from-(profile.base[star-2]??from));
+      value=resistant?Math.max(1,Math.floor(from*accessory.rule.resistanceStatMultiplier)):from;
+    } else if(def.slot==='shield'||!def.armorBaseStatsV1){
+      from=tier.armorBase;to=next.armorBase;
+    } else {
+      from=armorCohort(data,def,key,star);to=armorCohort(data,def,key,star+1);
+      if(!to&&star===7&&from>0)to=from+Math.max(0,from-(armorCohort(data,def,key,star-1)||from));
+    }
+    const gap=from>0&&to>from ? value*(to-from)/from : 0;
+    return [key,ceilEquipmentValue(value+gap*pos)];
+  }));
+  return {base:values,fixed:{...fixed,...Object.fromEntries(Object.entries(fixed).filter(([key])=>isFlatEquipmentEffect(key)).map(([key,value])=>[key,ceilEquipmentValue(value)]))},canEnhance:Object.values(base).some(v=>v>0)};
+}
+
 /** 基礎値と固定効果を一緒に評価し、同じ装備に最低上昇を重ねない。 */
 export function equipmentPerformance(data, member, gear, generation = memberCombatGeneration(data, member),
   { includeAptitude = true, def = gearDef(data, gear) } = {}) {
   const base = rawEquipmentBase(data, member, gear, def, generation, includeAptitude);
   const fixed = def.intrinsicEffects ?? {};
+  if(rarityFirstGear(gear)) return rarityFirstPerformance(data,gear,def,base,fixed);
   const flat = Object.entries(fixed).filter(([key]) => isFlatEquipmentEffect(key));
   const raw = { ...base, ...Object.fromEntries(flat) };
   const profile = accessoryEnhancementProfile(data, def);

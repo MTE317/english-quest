@@ -7,7 +7,7 @@ import { availableJobs, effectiveSkill, skillMaxLevel } from '../js/growth.js';
 import { createBattle, makeEnemy, setPending, resolvePending, allyStatusChance, skillMp } from '../js/battle.js';
 import { mysticSpecs } from '../../scripts/additional-jobs-19-21-plans.mjs';
 
-const data = realGameData();
+const data = realGameData({rankJobRules:true});
 function fixture(job = 'necromancer', seed = 143) {
   const specs = defaultPartySpecs(data); specs[0].job = job;
   const game = createNewGame(data, specs);

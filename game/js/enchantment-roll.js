@@ -1,8 +1,9 @@
+import { rarityFirstGear } from './rarity-first.js?v=rarity-first-1';
 import { facilityLevel } from './facilities.js';
-import { AFFIX_V2, usesAffixV2, rollAffixV2, affixWorkshopMultiplier, affixV2CommonBasis, affixV2UniqueBasis, affixV2Sample } from './affix-rulebook-v2.js?v=drop-refresh-1';
+import { AFFIX_V2, usesAffixV2, rollAffixV2, affixWorkshopMultiplier, affixV2CommonBasis, affixV2UniqueBasis, affixV2Sample } from './affix-rulebook-v2.js?v=rarity-first-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { roundEquipmentGold } from './gold.js?v=skill-growth-2';
-import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=drop-refresh-1';
+import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=rarity-first-1';
 
 const round = value => Math.round(value * 10) / 10;
 const between = (rng, min, max) => Math.min(max, Math.floor(rng() * (max - min + 1)) + min);
@@ -212,7 +213,11 @@ function rerollBasisV2(data,def,gear,id) {
     const basis=affixV2UniqueBasis(data,def,id);
     if(basis)return basis;
   }
-  if(origin==='common'&&row.common)return affixV2CommonBasis(data,def,row,gear.craftRating ? 'common' : gear.rarity);
+  if(origin==='common'&&row.common){
+    const basis=affixV2CommonBasis(data,def,row,gear.craftRating || rarityFirstGear(gear) ? 'common' : gear.rarity);
+    if(rarityFirstGear(gear)&&basis.max<=basis.min)throw Error('この効果には抽選の幅がありません。');
+    return basis;
+  }
   throw new Error('この効果の元の抽選表が見つかりません。');
 }
 

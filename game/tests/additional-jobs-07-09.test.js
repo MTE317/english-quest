@@ -13,7 +13,7 @@ import {describeSkillForUI,describeSkillEffect} from '../js/skill-effects.js';
 import { skillUIMessage } from '../js/skill-ui-text.js';
 import {GameSession} from '../js/save.js';
 
-const data=realGameData(),ids=['ascetic','executioner','ninja'];
+const data=realGameData({rankJobRules:true}),ids=['ascetic','executioner','ninja'];
 const spec=JSON.parse(readFileSync(new URL('../../docs/specs/additional-jobs-07-09-skills-v1.json',import.meta.url),'utf8'));
 function fixture(job='ascetic',count=3,seed=51) {
   const specs=defaultPartySpecs(data);specs[0].job=job;

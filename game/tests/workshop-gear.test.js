@@ -1,3 +1,4 @@
+import * as rarityFirst from '../js/rarity-first.js';
 import { readLegacyRulesJson } from './helpers.js';
 import { facilityLevel } from '../js/facilities.js';
 import * as individual from '../js/individual-equipment.js';
@@ -31,7 +32,7 @@ const text = root => typeof root === 'object' ? (root.children ?? []).map(text).
 function view(game, selection = { tab: 'gear' }) {
   const el = (tag, attrs = {}, ...children) => ({ tag, attrs, children: children.flat(Infinity).filter(c => c != null && c !== false), querySelector: () => null, addEventListener() {} });
   const context = vm.createContext({
-    ...affix, ...individual, essenceWeight, gearAffixValue, gearFixedEffects, equipmentBaseRows, gearRarity, gearRarityLabel, storagePage, STORAGE_PAGE_SIZE, SLOT_LABEL, isRecipeUnlocked, catalogPagination: () => null,
+    ...affix, ...individual, ...rarityFirst, essenceWeight, gearAffixValue, gearFixedEffects, equipmentBaseRows, gearRarity, gearRarityLabel, storagePage, STORAGE_PAGE_SIZE, SLOT_LABEL, isRecipeUnlocked, catalogPagination: () => null,
     el, render: (root, ...children) => { root.children = children.flat(Infinity).filter(c => c != null && c !== false); },
     btn: (label, onclick, disabled = false) => el('button', { onclick, disabled }, label),
     equipmentIcon: () => null, uiIcon: () => null,

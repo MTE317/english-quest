@@ -8,7 +8,7 @@ import { createBattle, makeEnemy, setPending, resolvePending } from '../js/battl
 import { civicItems } from '../js/civic-combat.js';
 import { civicSpecs } from '../../scripts/additional-jobs-34-36-plans.mjs';
 
-const data=realGameData();
+const data=realGameData({rankJobRules:true});
 function fixture(job='merchant'){
   const specs=defaultPartySpecs(data);specs[0].job=job;
   const game=createNewGame(data,specs);game.facilities.temple=9;

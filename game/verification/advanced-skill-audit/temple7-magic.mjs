@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { GAME_FILES, buildGameData } from '../../js/gamedata.js';
-import { readCsv, readJson } from '../../tests/helpers.js';
+import { readCsv, readJson, readRankJobRulesJson } from '../../tests/helpers.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { makeGear, maxMp, maxHp, canEquip } from '../../js/character.js';
 import { changeJob, learnSkill, upgradeSkill, equipSkill, jobSkills, effectiveSkill, skillMaxLevel, capacity } from '../../js/growth.js';
@@ -10,7 +10,7 @@ import { actionOptions, battleStats, createBattle, makeEnemy, nextTurn, resolveP
 
 
 const jobs=['alchemist','archaeologist'];
-const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,path])=>[key,path.endsWith('.json')?readJson(path):readCsv(path).rows]));
+const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,path])=>[key,path.endsWith('.json')?readRankJobRulesJson(path):readCsv(path).rows]));
 if(process.argv.includes('--before')) for(const id of ['alchemist_A09','archaeologist_A02','archaeologist_A03']) delete raw.skillRetuning.additional_changes[id];
 export const data=buildGameData({...raw,worldEnemyRedesign:readJson('world_enemy_redesign.json')});
 

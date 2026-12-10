@@ -1,6 +1,7 @@
+import { rarityFirstActive } from '../rarity-first.js?v=rarity-first-1';
 import { el } from '../dom.js?v=skill-growth-2';
-import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=drop-refresh-1';
-import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=drop-refresh-1';
+import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=rarity-first-1';
+import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=rarity-first-1';
 
 const CATEGORY_LABELS = { weapon:'武器', armor:'防具', shield:'盾', cloak:'マント', accessory:'装飾品' };
 const fmtRate = value => (Math.round(value * 1000) / 10) + '%';
@@ -31,12 +32,14 @@ export function dropRefreshMonsterInfo(data, game, monster, dungeonId) {
   if (dungeonId && !stars.length) return null;
   const role = dropRefreshRole(data, { monsterId: monster.id, boss: monster.isBoss, bounty: monster.role === 'bounty',
     rewardProfile: data.rewardProfiles?.[monster.id] });
-  const equipmentChance = data.balance.loot_refresh.equipmentChance[role];
+  const ranked=rarityFirstActive(data);
+  const equipmentChance = (ranked?data.balance.loot_refresh.rarityFirst:data.balance.loot_refresh).equipmentChance[role];
   const rewards = stars.map(star => {
     const named = ['midboss','boss','bounty'].includes(role) ? dropRefreshNamed(data,monster.id,star) : [];
     const totalWeight = named.reduce((n,row)=>n+row.weight,0);
     return {
       star,
+      bonusCommon:ranked&&named.length>0&&['boss','bounty'].includes(role),
       materials: dropRefreshMaterialCandidates(data,monster.id,star,role),
       steal: role==='bounty' ? 'なし' : `魔素 ★${star}`,
       named: named.map(({def,weight})=>({ id:def.id, name:def.name, rate:equipmentChance*weight/totalWeight })),
@@ -51,10 +54,10 @@ export function dropRefreshMonsterDropText(data, info) {
     return (data.materials.get(id)?.name ?? id) + quantity + '（' + fmtRate(chance) + '）';
   };
   const rates = info.role === 'normal' ? '（強敵個体は別）' : '';
-  const lines = info.rewards.map(({star,materials,named,steal}) =>
+  const lines = info.rewards.map(({star,materials,named,steal,bonusCommon}) =>
     `★${star}：${materials.map(displayMaterial).join('・')} ／ `
     + (named.length ? '固有装備 ' + named.map(({name,rate}) => name + '（' + fmtRate(rate) + '）').join('・') : '共通装備')
-    + ' ／ 盗品候補：' + steal);
+    + (bonusCommon ? ' ＋ 共通装備1点' : '') + ' ／ 盗品候補：' + steal);
   return [`装備ドロップ：${fmtRate(info.equipmentChance)}${rates}`, ...lines,
     ...(!lines.length ? ['魔素と装備の★は出現ダンジョンに対応します。'] : [])].join(' ／ ');
 }

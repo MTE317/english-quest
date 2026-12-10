@@ -10,7 +10,7 @@ import { masterDamageBonus, masterCutBonus, ownedBlessing, hpPayment, masterShie
 import { battleConditionLabels } from '../js/ui/battle-view.js';
 import { GameSession } from '../js/save.js';
 
-const data=realGameData(), ids=['paladin','dark_knight','berserker'];
+const data=realGameData({rankJobRules:true}), ids=['paladin','dark_knight','berserker'];
 const spec=JSON.parse(readFileSync(new URL('../../docs/specs/additional-jobs-01-09-skills-v1.json',import.meta.url),'utf8'));
 function fixture(job='paladin', weapon=job==='dark_knight'?'greatsword':job==='berserker'?'axe':'hammer', count=1, seed=51) {
   const specs=defaultPartySpecs(data); specs[0].job=job;

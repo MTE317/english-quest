@@ -1,10 +1,10 @@
-import { manaMaterialId } from './drop-refresh-materials.js?v=drop-refresh-1';
+import { manaMaterialId } from './drop-refresh-materials.js?v=rarity-first-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
-import { maxHp, maxMp } from './character.js?v=drop-refresh-1';
-import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=drop-refresh-1';
-import { usesMap1Loot } from './map1-crafting.js?v=drop-refresh-1';
-import { monsterPool } from './encounter.js?v=drop-refresh-1';
-import { addItem, rollGearDrop } from './loot.js?v=drop-refresh-1';
+import { maxHp, maxMp } from './character.js?v=rarity-first-1';
+import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=rarity-first-1';
+import { usesMap1Loot } from './map1-crafting.js?v=rarity-first-1';
+import { monsterPool } from './encounter.js?v=rarity-first-1';
+import { addItem, rollGearDrop } from './loot.js?v=rarity-first-1';
 
 export function planExploration(config, dungeonId, route, rng) {
   if (!config) return [];

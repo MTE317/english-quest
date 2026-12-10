@@ -1,19 +1,20 @@
-import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=drop-refresh-1';
-import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=drop-refresh-1';
-import { craftAccess } from './craft-access.js?v=drop-refresh-1';
-import { isRecipeUnlocked } from './recipe-unlocks.js?v=drop-refresh-1';
+import { rarityFirstGear, RARITY_FIRST_IDS } from './rarity-first.js?v=rarity-first-1';
+import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=rarity-first-1';
+import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=rarity-first-1';
+import { craftAccess } from './craft-access.js?v=rarity-first-1';
+import { isRecipeUnlocked } from './recipe-unlocks.js?v=rarity-first-1';
 export { craftAccess };
-import { genericCraftNeed, essenceWeight } from './essences.js?v=drop-refresh-1';
+import { genericCraftNeed, essenceWeight } from './essences.js?v=rarity-first-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=drop-refresh-1';
-import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=drop-refresh-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=drop-refresh-1';
+import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=rarity-first-1';
+import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=rarity-first-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=rarity-first-1';
 import { facilityLevel, workshopEnhanceCap } from './facilities.js';
-import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=drop-refresh-1';
-import { consumeMaterials } from './temple.js?v=drop-refresh-1';
-import { describeEffect } from './equipment-effects.js?v=drop-refresh-1';
-import { equipmentTier, gearRarity } from './equipment-scaling.js?v=drop-refresh-1';
+import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-first-1';
+import { consumeMaterials } from './temple.js?v=rarity-first-1';
+import { describeEffect } from './equipment-effects.js?v=rarity-first-1';
+import { equipmentTier, gearRarity } from './equipment-scaling.js?v=rarity-first-1';
 import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
 
 function pay(game, gold, materials = {}) {
@@ -347,12 +348,16 @@ export function reroll(data, game, gear, stat, rng) {
   const def = definitionForInstance(data,gear);
   if (!def || def.star === 0 || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');
   const mul=facilityValueMul(data,game,gear.affixGeneration??0);
-  const value = rerollValue(data, def, gear, stat, rng, mul);
+  let position;
+  const ranked = rarityFirstGear(gear);
+  if(ranked && (gear.rarity==='common'||gear.affixOrigins?.[stat]!=='common'))throw Error('この効果の数値は再抽選できません。');
+  const value = rerollValue(data, def, gear, stat, ranked ? ()=>{position=rng();return position;} : rng, mul);
   const valueContext = { source: 'reroll', workshopMultiplier: mul };
   const rating = gear.craftRating && affixV2CraftRating(data, def, { ...gear.affixes, [stat]: value },
     gear.affixContext?.workshopMultiplier ?? 1, { ...gear.affixValueContext, [stat]: valueContext });
   pay(game, enchantCost(data, def, 'value'), { [ENCHANT_POWDER_ID]: enchantPowderCost(data, 'value') });
   gear.affixes[stat] = value;
+  if (ranked) (gear.affixPositions ??= {})[stat]=position;
   if (gear.effectSchema === AFFIX_V2) (gear.affixValueContext ??= {})[stat] = valueContext;
   if (rating) gear.craftRating = rating;
   clampEquippedVitals(data, game, gear);
@@ -454,15 +459,18 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
   if (!gear.dropRefresh && def.affixV2Unavailable) throw new Error('旧装備の固有候補を保持するため全再付与できません。');
   if (materialId && (!material || !enchantFamilies(data, def, material).length)) throw new Error('この素材では候補を絞れません。');
   const quality = gear.craftRating && data.map1Crafting?.affixQuality;
-  const craftSlots = quality ? Object.keys(gear.affixes ?? {}).length : undefined;
+  const ranked = rarityFirstGear(gear);
+  const craftSlots = ranked ? RARITY_FIRST_IDS.indexOf(gear.rarity)
+    : quality ? Object.keys(gear.affixes ?? {}).length : undefined;
+  if (ranked && craftSlots < 0) throw Error('装備レアリティが不正です。');
   if (craftSlots === 0) throw new Error('エンチャントが0枠のため、全再付与できません。');
   const mul = facilityValueMul(data, game);
-  const rolled = rollSet(data, def, quality ? 'common' : gear.rarity, rng, {
+  const rolled = rollSet(data, def, quality || ranked ? 'common' : gear.rarity, rng, {
     forceUnique: Boolean(gear.crafted), craftSlots,
     preferred: material ? enchantFamilies(data, def, material) : [],
     preferenceWeight: essenceWeight(data, def, material),
     weightedOnly: material?.kind === 'essence',
-    mul, material, source:'workshop',
+    mul, material, source:'workshop', captureQuality:ranked,
   });
   const rating = quality && affixV2CraftRating(data, def, rolled.affixes, mul);
   pay(game, enchantCost(data, def), {
@@ -470,6 +478,7 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
     ...(materialId ? { [materialId]: 1 } : {}),
   });
   gear.affixes = rolled.affixes;
+  if (ranked) gear.affixPositions=rolled.positions;
   gear.affixOrigins = rolled.origins;
   if (rolled.generation) gear.affixGeneration = rolled.generation;
   else delete gear.affixGeneration;

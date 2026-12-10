@@ -1,12 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readCsv, readJson } from '../../tests/helpers.js';
+import { readCsv, readJson, readRankJobRulesJson } from '../../tests/helpers.js';
 import { GAME_FILES, buildGameData } from '../../js/gamedata.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { effectiveSkill, equipSkill, jobSkills, learnSkill, upgradeSkill, changeJob, skillMaxLevel, usedCapacity } from '../../js/growth.js';
 import { canEquip, makeGear, maxHp, maxMp } from '../../js/character.js';
 import { actionOptions, allyStatusChance, createBattle, makeEnemy, nextTurn, setPending, resolvePending, skillMp } from '../../js/battle.js';
-const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([k,f])=>[k,f.endsWith('.json')?readJson(f):readCsv(f).rows]));
+const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([k,f])=>[k,f.endsWith('.json')?readRankJobRulesJson(f):readCsv(f).rows]));
 if(process.argv.includes('--mode=before')) for(const id of ['beastmaster_A06','merchant_A05']) delete raw.skillRetuning.additional_changes[id];
 const data=buildGameData({...raw,worldEnemyRedesign:readJson('world_enemy_redesign.json')});
 const norm= n=>Math.round(n*100)/100;

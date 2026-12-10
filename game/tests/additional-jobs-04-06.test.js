@@ -13,7 +13,7 @@ import {describeSkillEffect} from '../js/skill-effects.js';
 import { skillUIMessage } from '../js/skill-ui-text.js';
 import {GameSession} from '../js/save.js';
 
-const data=realGameData(),ids=['samurai','gladiator','warrior_monk','ascetic','executioner','ninja'];
+const data=realGameData({rankJobRules:true}),ids=['samurai','gladiator','warrior_monk','ascetic','executioner','ninja'];
 const spec=JSON.parse(readFileSync(new URL('../../docs/specs/additional-jobs-04-06-skills-v1.json',import.meta.url),'utf8'));
 function fixture(job='samurai',count=2,seed=51) {
   const specs=defaultPartySpecs(data);specs[0].job=job;

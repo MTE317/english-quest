@@ -1,0 +1,33 @@
+// 新個体だけに適用する装備等級。設定を無効にしても取得済み個体は性能を保持する。
+export const RARITY_FIRST = 1;
+export const RARITY_FIRST_IDS = ['common','uncommon','rare','epic','legendary','artifact','origin'];
+const QUALITY_CUTOFFS = [.35,.60,.78,.90,.97,.995];
+export const rarityFirstGear = gear => gear?.dropRarityGeneration === RARITY_FIRST;
+export const rarityFirstActive = data => data.balance?.loot_refresh?.rarityFirst?.enabled === true;
+export function rarityFirstForRun(data, snapshot) {
+  return snapshot?.worldVersion
+    ? Boolean(data.balance?.loot_refresh?.rarityFirst) && snapshot.dropRarityGeneration === RARITY_FIRST
+    : rarityFirstActive(data);
+}
+export const rarityFirstQuality = position => Number.isFinite(position) && position >= 0 && position <= 1
+  ? RARITY_FIRST_IDS[QUALITY_CUTOFFS.filter(x=>position>=x).length] : undefined;
+
+export function rarityFirstTier(rule,rng) {
+  let upper=0;
+  const roll=rng();
+  const i=rule.weights.findIndex(w=>roll<(upper+=w)/100);
+  if(i<0) throw Error('装備レアリティ抽選値が範囲外です。');
+  return {rarity:RARITY_FIRST_IDS[i],slots:i,fill:rule.gapFill[i]};
+}
+
+export function validateRarityFirst(rule) {
+  if(!rule)return;
+  if (typeof rule.enabled!=='boolean' || !Array.isArray(rule.weights) || rule.weights.length!==7 ||
+      !rule.weights.every(x=>Number.isFinite(x)&&x>=0) || rule.weights.reduce((n,x)=>n+x,0)!==100 ||
+      !Array.isArray(rule.gapFill) || rule.gapFill.length!==7 || rule.gapFill[0]!==0 ||
+      !rule.gapFill.every((x,i)=>Number.isFinite(x)&&x>=0&&(!i||x>=rule.gapFill[i-1])) ||
+      !Number.isFinite(rule.starOneWeaponBase) || rule.starOneWeaponBase<=0 ||
+      !Number.isFinite(rule.enhanceGapPerLevel) || rule.enhanceGapPerLevel<0 ||
+      !['normal','strong','midboss','boss','bounty'].every(k=>Number.isFinite(rule.equipmentChance?.[k])&&rule.equipmentChance[k]>=0&&rule.equipmentChance[k]<=1))
+    throw Error('装備レアリティ先決めの設定が不正です。');
+}
