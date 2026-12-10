@@ -31,6 +31,7 @@ import { buildGameData } from '../js/gamedata.js';
 // Explicit fixture for historical contracts (not the release configuration).
 export function readLegacyRulesJson(name) {
   const data=readJson(name);
+  if(name==='balance.json')return {...data,job_change:{...data.job_change,gold_unlock:{...data.job_change.gold_unlock,active:false}}};
   if(name==='equipment_rules.json')return {...data,activeHandsGeneration:0,activeAffixGeneration:0};
   if(name==='combat_rules.json')return {...data,activeGeneration:0};
   return data;

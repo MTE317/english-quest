@@ -1,5 +1,5 @@
 import { rankForFacilityLevel } from './facilities.js';
-import { rankJobCandidates, rankJobOffering } from './temple.js?v=job-materials-1';
+import { rankJobCandidates, rankJobOffering, goldJobUnlockActive } from './temple.js?v=job-materials-1';
 import { retuneSkill } from './skill-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock, applyShieldBonus } from './skill-equipment.js?v=shield-skills-1';
 import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skill-growth-2';
@@ -362,7 +362,7 @@ export function memberMods(data, member) {
 /** 転職先は基本職とパーティーで解放済みの職。旧ルールのデータではランク解放も扱う。 */
 export function availableJobs(data, game) {
   const unlocked = new Set(game.unlockedJobs ?? []);
-  for (const job of rankJobCandidates(data, game)) {
+  if (!goldJobUnlockActive(data)) for (const job of rankJobCandidates(data, game)) {
     if (!rankJobOffering(data, job.id)) unlocked.add(job.id);
   }
   return data.jobs.filter(job => job.skillsReady !== false && (job.tier === 'base' || unlocked.has(job.id)));
@@ -371,6 +371,7 @@ export function availableJobs(data, game) {
 export function jobChangeFee(data, member, jobId) {
   if (hasVisitedJob(member, jobId)) return 0;
   const prices = data.balance?.job_change;
+  if (goldJobUnlockActive(data)) return prices.gold_unlock.first_fee;
   const unlock = data.jobUnlocks?.get(jobId);
   if (unlock?.method && unlock.method !== '初期') return prices?.first_fee ?? 0;
   const templeLevel = Number(unlock?.temple_level ?? 1);
