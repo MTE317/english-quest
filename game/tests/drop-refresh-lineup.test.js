@@ -61,3 +61,30 @@ test('★ずれ賞金首の4枠は固有の同★品を持つ。他地点向け�
     assert.deepEqual(definitionForInstance(data,gear).intrinsicEffects,def.intrinsicEffects);
   }
 });
+
+test('★2の不足3種には、同★の通常候補と基礎性能を優先する選択肢が残る', () => {
+  const rows=dropRefreshPool(data,2);
+  const minimum={weapon:4,armor:2,shield:2,cloak:3,accessory:4};
+  assert.ok(rows.every(row=>row.defs.length>=minimum[row.category]));
+  for(const [id,base,key,value] of [
+    ['dr2_quarry_axe','axe_t4','TYPE_BONUS:golem',12],
+    ['dr2_earth_gauntlet','heavy_arm_t4','ELEM_RES:earth',12],
+    ['dr2_wind_hood','light_head_t4','ELEM_RES:wind',12],
+  ]){
+    const row=rows.find(r=>r.defs.some(def=>def.id===id));
+    const def=row.defs.find(def=>def.id===id);
+    assert.ok(row.defs.some(def=>def.id===base));
+    assert.equal(def.star,2);
+    assert.equal(def.unique,false);
+    assert.equal(def.intrinsicEffects[key],value);
+    assert.equal(def.dropBaseMultiplier,.89);
+    const draws=[0,0,(row.defs.indexOf(def)+.5)/row.defs.length,.999999];
+    const gear=rollDropRefreshGear(data,{}, {monsterId:'slime'},2,()=>draws.shift()??.37,
+      leaf=>leaf===row?1:0,true);
+    assert.equal(gear.id,id);
+    assert.equal(gear.rarity,'origin');
+    assert.equal(Object.keys(gear.affixes).length,6);
+    assert.ok(!Object.hasOwn(gear.affixes,key));
+    assert.equal(definitionForInstance(data,gear).intrinsicEffects[key],value);
+  }
+});

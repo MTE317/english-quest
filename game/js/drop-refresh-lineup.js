@@ -1,4 +1,4 @@
-// ★1の不足種別と、別★にも出現する賞金首の地点別固有品。
+// 不足している通常装備と、別★にも出現する賞金首の地点別固有品。
 import { craftAccess } from './craft-access.js?v=rarity-release-1';
 import { armorAcquisitionDefinition, individualDefinition } from './individual-equipment.js?v=rarity-release-1';
 
@@ -17,6 +17,22 @@ const NORMAL_ADDITIONS = [
   ['dr1_water_cloak','cloak_t2','水除けの外套',{'ELEM_RES:water':8},'水属性への耐性を持つ外套。'],
   ['dr1_mana_necklace','necklace_t2','清泉の首飾り',{MP:2},'MPを補う首飾り。'],
 ];
+
+const STAR_TWO_ADDITIONS = [
+  // 標準品の基礎性能を少し下げ、特定の敵・属性で選べるようにする。
+  ['dr2_quarry_axe','axe_t4','石割りの斧',{'TYPE_BONUS:golem':12},'基礎威力を抑え、ゴーレムへの攻撃を強める斧。'],
+  ['dr2_earth_gauntlet','heavy_arm_t4','土守りの籠手',{'ELEM_RES:earth':12},'基礎防御を抑え、地属性への耐性を高める重装腕防具。'],
+  ['dr2_wind_hood','light_head_t4','風よけの頭巾',{'ELEM_RES:wind':12},'基礎性能を抑え、風属性への耐性を高める軽装頭防具。'],
+];
+
+// 旧の固有抽選からテーマを1つだけ引継ぐ。新方式で取得する個体にのみ保存する。
+const RARITY_DROP_IDENTITY = {
+  u_bounty_almiraj_new: { FIRST_SPD: 8 },
+  u_bounty_oberon_new: { HEAL_POWER: 4 },
+  u_bounty_grimgar_new: { COUNTER: 4 },
+  u_stone_giant: { ALL_STATUS_RES: 6 },
+  cr1_sword: { 'TYPE_BONUS:humanoid': 13 },
+};
 
 const NAMED_ADDITIONS = [
   // 敵, 元の固有品, 地点★, 名称, 固定効果
@@ -42,9 +58,10 @@ const exclude = (effects,element) => [...Object.keys(effects),...(element ? ['EL
 export function installDropRefreshLineup(data) {
   if (data.dropRefreshNamedOverrides) return;
   const overrides = new Map();
-  for (const [id,source,name,intrinsicEffects,recipeDescription,element] of NORMAL_ADDITIONS) {
+  for (const [star,rows] of [[1,NORMAL_ADDITIONS],[2,STAR_TWO_ADDITIONS]])
+  for (const [id,source,name,intrinsicEffects,recipeDescription,element] of rows) {
     const base = activeDefinition(data,source);
-    if (base?.star!==1 || base.unique) throw new Error('★1追加装備の参照元が不正：'+source);
+    if (base?.star!==star || base.unique) throw new Error(`★${star}追加装備の参照元が不正：${source}`);
     const addedElement = element ?? null;
     const weaponBase = base.slot==='weapon' ? craftAccess(data,base)?.recipe?.weaponBase ?? base.weaponBase : undefined;
     const def = { ...base,id,name,weaponBase,source:'ドロップ',unique:false,recipeId:undefined,recipeDescription,
@@ -66,4 +83,11 @@ export function installDropRefreshLineup(data) {
     overrides.set(source+':'+star,id);
   }
   data.dropRefreshNamedOverrides = overrides;
+  data.dropRefreshFixedIdentity = new Map(Object.entries(RARITY_DROP_IDENTITY));
+  for (const [id,effects] of data.dropRefreshFixedIdentity) {
+    const def=activeDefinition(data,id);
+    if (!def || Object.entries(effects).some(([key,value])=>
+      def.uniquePool?.[key]!==value || Object.hasOwn(def.intrinsicEffects??{},key)))
+      throw new Error('追加装備の個性は既存の固有候補から引き継ぐ：'+id);
+  }
 }
