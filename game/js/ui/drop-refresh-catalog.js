@@ -1,7 +1,8 @@
+import { dropMintDefinition } from '../drop-refresh-lineup.js?v=lineup-v2-1';
 import {essenceRefreshActive} from '../essence-grades.js?v=essence-refresh-1';
 import { rarityFirstActive } from '../rarity-first.js?v=ordinary-rarity-ap-1';
 import { el } from '../dom.js?v=skill-growth-2';
-import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=town-recovery-1';
+import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=lineup-v2-1';
 import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=difficulty-equipment-1';
 
 const CATEGORY_LABELS = { weapon:'武器', armor:'防具', shield:'盾', cloak:'マント', accessory:'装飾品' };
@@ -45,7 +46,7 @@ export function dropRefreshMonsterInfo(data, game, monster, dungeonId) {
       bonusCommon:ranked&&named.length>0&&['boss','bounty'].includes(role),
       materials: dropRefreshMaterialCandidates(data,monster.id,star,role),
       steal: role==='bounty' ? 'なし' : `魔素 ★${star}`,
-      named: named.map(({def,weight})=>({ id:def.id, name:def.name, rate:equipmentChance*weight/totalWeight })),
+      named: named.map(({def,weight})=>({ id:def.id, name:dropMintDefinition(data,def,data.dropRefreshRoleIdentityVersion).name, rate:equipmentChance*weight/totalWeight })),
     };
   });
   const ordinaryWeights=ranked&&['normal','strong'].includes(role)?data.balance.loot_refresh.rarityFirst.normalBattleWeights:null;

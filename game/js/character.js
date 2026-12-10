@@ -1,5 +1,5 @@
 import { rarityFirstGear } from './rarity-first.js?v=ordinary-rarity-ap-1';
-import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=difficulty-equipment-1';
+import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=lineup-v2-1';
 import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
 import { DEX_COMBAT, LEGACY_STATS, activeHealingGeneration, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-1';
@@ -9,7 +9,7 @@ import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { accessoryEnhancementProfile, ceilEquipmentValue, enhancedEquipmentValues, equipmentTier, equipmentBaseMultiplier,
   equipmentEffectValue, isFlatEquipmentEffect } from './equipment-scaling.js?v=rarity-release-1';
-import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=town-recovery-1';
+import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=lineup-v2-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = LEGACY_STATS;
@@ -290,6 +290,8 @@ function rarityFirstPerformance(data,gear,def,base,fixed) {
       to=profile.base[star];
       if(!to&&star===7)to=from+Math.max(0,from-(profile.base[star-2]??from));
       value=resistant?Math.max(1,Math.floor(from*accessory.rule.resistanceStatMultiplier)):from;
+      // 旧個体は従来どおり。第2世代の装飾だけ、個体に保存された銘柄係数を使う。
+      value *= rule('dropLineupAccessoryMultiplier',1);
     } else if(def.slot==='shield'||!def.armorBaseStatsV1){
       from=tier.armorBase;to=next.armorBase;
     } else {

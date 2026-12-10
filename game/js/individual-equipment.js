@@ -214,7 +214,15 @@ export function withCraftFixedEffects(def, effects) {
 export function definitionForInstance(data, gear) {
   const base = resolvedDefinitionForInstance(data, gear);
   const generation = gear.affixContext?.onHitAffixGeneration;
-  const def = base && generation ? {...base,onHitAffixGeneration:generation} : base;
+  const def = base && (generation || gear.dropLineupName || gear.dropLineupElement)
+    ? {...base,
+      ...(generation?{onHitAffixGeneration:generation}:{}),
+      ...(gear.dropLineupName?{name:gear.dropLineupName}:{}),
+      ...(gear.dropLineupElement && data.elements.has(gear.dropLineupElement)?{
+        addedElement:gear.dropLineupElement,
+        excludedCommonIds:[...new Set([...(base.excludedCommonIds??[]),'ELEMENT:'+gear.dropLineupElement])],
+      }:{})}
+    : base;
   return def && gear.starterIssued ? {...def,name:def.name+'（初期装備）'} : def;
 }
 
