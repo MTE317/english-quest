@@ -19,8 +19,19 @@
 
 同じ開始シードに現行／根の拳単体／★2の基礎EXP+50%／両方の4条件、正答率80%、日誌なし、公開ルールの無料町回復と補給あり。増やすのは★2の基礎EXPだけ。敵の数・能力・行動（EXP単独案）、AP・G・装備抽選は変えない。勝敗はゲームの処理で決まり、再戦の有無で乱数消費は分岐する。
 
+| 条件 | 中ボス勝利／対戦 | 森王の門の突破 |
+| --- | ---: | ---: |
+| 現行 | 3/16 | 0/3 |
+| 根の拳のみ単体 | 10/14 | 0/3 |
+| ★2の基礎EXP +50% | 3/15 | 1/3 |
+| 両方 | 10/11 | 3/3 |
+
+[新規開始から1,080戦の結果](campaign.csv)。各条件3系列、90戦上限。EXPを増やさない群では中ボス初回に全員Lv7、増やす群ではLv8。単体化だけでは中ボス勝利が増えても門の攻略まで届かなかった。両方を変えた結果は候補選別に使い、3系列のため百分率や最終値の確定には使わない。とくに★2 EXP +50%の恒久化ではなく、+25%や★2後半だけの小幅な増加、方針を固定した追加系列を先に比較する。ゲーム本体には適用していない。
+
+
 ```sh
 node game/verification/forest-gate-pilot/matched-fight.mjs --write
 node game/verification/difficulty-design/campaign-play.mjs --samples=3 --battles=90 --case=supplyOnly,bulkBasicSingle,xpStar2Plus50,bulkSingleXpStar2Plus50 --rules=combined > /tmp/forest-gate-current.json
+node game/verification/forest-gate-pilot/summarize.mjs /tmp/forest-gate-current.json --write
 node --experimental-vm-modules scripts/check-game-modules.cjs
 ```
