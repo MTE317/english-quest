@@ -101,16 +101,22 @@ for(const [star,lv,site] of sites.filter(([star])=>selectedStars.includes(star))
      b.independentProbe=mode==='independent';
      b.secondaryHalfProbe=mode==='boss_secondary_half';
      b.bossCapProbe=mode==='boss_per_status_cap';
+     const observe=call=>{
+      let ret;
+      for(const h of collectBattleHits(b,()=>{ret=call();}))
+        if(h.target.side==='ally')totals.damage+=h.damage??0;
+      return ret;
+     };
      let asked=0;
      while(!b.result&&asked<180){
-      const turn=nextTurn(d,play,b);
+      const turn=observe(()=>nextTurn(d,play,b));
       if(!turn)break;
-      if(!prepareQuizAction(d,play,b))continue;
+      if(!observe(()=>prepareQuizAction(d,play,b)))continue;
       const idx=b.turn.i, target=b.enemies.findIndex(e=>e.hp>0&&!e.statuses.petrify);
       if(target<0)break;
       const a=actionOptions(d,play,b,idx).landing??{type:'attack',target};
       setPending(b,a,{wordId:'stacking-verification'});
-      for(const h of collectBattleHits(b,()=>resolvePending(d,play,b,answer()<.8)))if(h.target.side==='ally')totals.damage+=h.damage??0;
+      observe(()=>resolvePending(d,play,b,answer()<.8));
       asked++;
      }
      totals.enemyActions+=b.measuredEnemyTurns??0;totals.stops+=b.measuredStops??0;

@@ -1,0 +1,11 @@
+star,site,isBoss,effect,mode,n,wins,questions,rounds,enemyActions,stops,bossTurns,bossStops,applied,burn,damage
+3,map2_forest_king_gate,False,soft,maximum,32,32,318,66,57,0,0,0,15,0,7953
+3,map2_forest_king_gate,False,soft,additive,32,32,323,65,61,0,0,0,17,8,8071
+3,map2_forest_king_gate,False,soft,independent,32,32,323,65,61,0,0,0,17,8,8071
+3,map2_forest_king_gate,False,soft,boss_secondary_half,32,32,323,65,61,0,0,0,17,8,8071
+3,map2_forest_king_gate,False,soft,boss_per_status_cap,32,32,323,65,61,0,0,0,17,8,8071
+3,map2_forest_king_gate,True,soft,maximum,32,12,763,201,191,0,191,0,16,0,112300
+3,map2_forest_king_gate,True,soft,additive,32,22,741,173,154,0,154,0,22,41,100964
+3,map2_forest_king_gate,True,soft,independent,32,22,741,173,154,0,154,0,22,41,100964
+3,map2_forest_king_gate,True,soft,boss_secondary_half,32,17,745,175,160,0,160,0,23,25,105883
+3,map2_forest_king_gate,True,soft,boss_per_status_cap,32,21,741,173,155,0,155,0,19,41,101226
