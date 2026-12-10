@@ -1,0 +1,5 @@
+scenario,series,district_cleared,neris_wins,neris_attempts,palace_boss_reached,palace_cleared,ward_used_series
+"supplyOnly",6,1,1,9,0,0,0
+"districtDarkWard",6,2,2,7,1,0,6
+"districtPrep",6,1,1,12,0,0,0
+"districtPrepWard",6,3,3,7,3,0,5

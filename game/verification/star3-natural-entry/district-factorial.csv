@@ -1,0 +1,5 @@
+scenario,seeds,arrived_map3,cleared_district,zalk_losses,floor5_losses,neris_losses,neris_wins
+"map3Both",2,2,0,1,1,5,0
+"map3LvBand",2,2,0,3,1,3,0
+"map3RoleAp",2,2,0,1,1,5,0
+"supplyOnly",2,2,0,3,1,3,0

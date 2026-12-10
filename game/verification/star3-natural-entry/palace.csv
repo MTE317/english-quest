@@ -1,0 +1,7 @@
+scenario,series,total_fights,district_cleared,palace_cleared,star5_reached,star5_reference_cleared,star6_reached,median_palace_victory_battle,median_palace_victory_questions,median_star5_entry_battle,median_star5_entry_level,median_shop_gold,median_ward_gold
+"districtPrepWard",6,1200,5,1,1,0,0,170,1758,183,14,17090,540
+"palaceRoleAp",6,1200,6,5,5,1,1,140,1536,153,13,18290,720
+"palaceRoleApNoWater",6,1200,6,4,4,0,0,171,1705.5,184,13,17425,360
+"palaceStocked",2,400,2,1,1,0,0,137,1525,150,13,29620,900
+"palaceTownPrep",6,1200,5,2,2,0,0,147.5,1566,160.5,13,17890,540
+"palaceWaterWard",2,400,1,1,1,0,0,148,1580,161,13,17175,900
