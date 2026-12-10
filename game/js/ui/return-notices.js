@@ -1,8 +1,8 @@
 import { el } from '../dom.js?v=skill-growth-2';
 import { workshopEnhanceCap } from '../facilities.js';
-import { itemShopStock } from '../town.js?v=forest-approach-1';
+import { itemShopStock } from '../town.js?v=thundercrest-scope-1';
 import { rankJobCandidates, rankJobOffering } from '../temple.js?v=town-recovery-1';
-import { availableAlchemyRecipes } from '../workshop.js?v=forest-approach-1';
+import { availableAlchemyRecipes } from '../workshop.js?v=thundercrest-scope-1';
 import { facilityValueMul } from '../enchantment-roll.js?v=status-after-mnd-1';
 import { isRecipeUnlocked } from '../recipe-unlocks.js?v=status-after-mnd-1';
 
