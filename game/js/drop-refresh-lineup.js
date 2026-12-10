@@ -25,6 +25,41 @@ const STAR_TWO_ADDITIONS = [
   ['dr2_wind_hood','light_head_t4','風よけの頭巾',{'ELEM_RES:wind':12},'基礎性能を抑え、風属性への耐性を高める軽装頭防具。'],
 ];
 
+// 再利用する同★標準品は変更せず、落ちる選択肢だけ追加する。
+// 属性・状態異常の対策は踏破前にも使える通常品に置く。
+const MID_STAR_ADDITIONS = {
+  3: [
+    ['dr3_beast_greatsword','greatsword_t6','獣狩りの大剣',{'TYPE_BONUS:beast':13},'獣に強い代わりに基礎威力を抑えた大剣。'],
+    ['dr3_highwind_bow','bow_t6','峡風の弓',{HIT:8},'風の強い山道でも狙いやすい弓。'],
+    ['dr3_shell_bow','bow_t6','殻砕きの弓',{DEF_PIERCE:9},'硬い殻や装甲を持つ相手を狙う弓。'],
+    ['dr3_tide_hammer','hammer_t6','潮打ちの鎚',{},'通常攻撃に水属性を加える鎚。','water'],
+    ['dr3_tidal_cuirass','heavy_body_t6','潮壁の胸甲',{'ELEM_RES:water':14},'水属性対策の重装胴防具。'],
+    ['dr3_pass_hood','medium_head_t6','風切りの鉢金',{'ELEM_RES:wind':14},'風属性対策の中装頭防具。'],
+    ['dr3_shell_shield','shield_t3','珊瑚の盾',{'ELEM_RES:pierce':14},'突属性対策の盾。'],
+    ['dr3_rock_bastion','great_shield_t3','崖守りの大盾',{'ELEM_RES:blunt':14},'打属性対策の大盾。'],
+    ['dr3_salt_cloak','cloak_t6','潮除けの外套',{'ELEM_RES:water':14},'水属性対策のマント。'],
+    ['dr3_clear_ring','ring_t6','澄心の指輪',{'STATUS_RES:confusion':18},'混乱耐性を優先した指輪。'],
+    ['dr3_ebb_charm','charm_t6','引き潮のお守り',{'ELEM_RES:water':14},'水属性対策のお守り。'],
+    ['dr3_wake_charm','charm_t6','潮目覚めのお守り',{'STATUS_RES:sleep':18},'睡眠耐性を優先したお守り。'],
+  ],
+  4: [
+    ['dr4_cinder_katana','katana_t8','火花の刀',{},'通常攻撃に火属性を加える刀。','fire'],
+    ['dr4_quiet_staff','staff_t8','静謐の杖',{MP_SAVE:6},'MPを節約し、長い戦闘に備える杖。'],
+    ['dr4_obsidian_tome','tome_t8','黒曜の魔導書',{'ELEM_DMG:earth':12},'地属性の魔法を強める魔導書。'],
+    ['dr4_ash_helm','heavy_head_t8','灰降りの兜',{'ELEM_RES:fire':16},'火属性対策の重装頭防具。'],
+    ['dr4_pressure_mail','heavy_body_t8','水圧守りの甲冑',{'ELEM_RES:water':16},'水属性対策の重装胴防具。'],
+    ['dr4_glass_gauntlet','heavy_arm_t8','硝石の籠手',{'ELEM_RES:slash':16},'斬属性対策の重装腕防具。'],
+    ['dr4_clean_hood','medium_head_t8','煤払いの革兜',{'STATUS_RES:blind':22},'暗闇耐性を優先した中装頭防具。'],
+    ['dr4_glass_bracer','medium_arm_t8','黒玻璃の腕巻き',{'ELEM_RES:earth':16},'地属性対策の中装腕防具。'],
+    ['dr4_echo_hat','light_head_t8','残響の帽子',{'STATUS_RES:silence':22},'沈黙耐性を優先した軽装頭防具。'],
+    ['dr4_spring_gloves','light_arm_t8','泉糸の手袋',{HEAL_RECEIVED:8},'受ける回復を補う軽装腕防具。'],
+    ['dr4_vent_cloak','cloak_t8','火口風のケープ',{'ELEM_RES:fire':16},'火属性対策のマント。'],
+    ['dr4_mist_ring','ring_t8','霞見の指輪',{'STATUS_RES:blind':22},'暗闇耐性を優先した指輪。'],
+    ['dr4_current_bracelet','bracelet_t8','流紋の腕輪',{'ELEM_RES:water':16},'水属性対策の腕輪。'],
+    ['dr4_spark_bracelet','bracelet_t8','散火の腕輪',{'STATUS_RES:burn':22},'火傷耐性を優先した腕輪。'],
+  ],
+};
+
 // 旧の固有抽選からテーマを1つだけ引継ぐ。新方式で取得する個体にのみ保存する。
 const RARITY_DROP_IDENTITY = {
   u_bounty_almiraj_new: { FIRST_SPD: 8 },
@@ -58,7 +93,7 @@ const exclude = (effects,element) => [...Object.keys(effects),...(element ? ['EL
 export function installDropRefreshLineup(data) {
   if (data.dropRefreshNamedOverrides) return;
   const overrides = new Map();
-  for (const [star,rows] of [[1,NORMAL_ADDITIONS],[2,STAR_TWO_ADDITIONS]])
+  for (const [star,rows] of [[1,NORMAL_ADDITIONS],[2,STAR_TWO_ADDITIONS],...Object.entries(MID_STAR_ADDITIONS).map(([key,rows])=>[Number(key),rows])])
   for (const [id,source,name,intrinsicEffects,recipeDescription,element] of rows) {
     const base = activeDefinition(data,source);
     if (base?.star!==star || base.unique) throw new Error(`★${star}追加装備の参照元が不正：${source}`);
