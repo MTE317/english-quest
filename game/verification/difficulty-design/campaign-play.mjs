@@ -39,6 +39,7 @@ const cases={
  journal1:{...base,hours:1}, journal2:{...base,hours:2},
  noIncense:{...base,incense:false}, unenhanced:{...base,craft:false}, fixedJobs:{...base,jobs:false},
  prepared:{...base,min:20,supply:true},preparedJournal1:{...base,min:20,supply:true,hours:1},preparedJournal2:{...base,min:20,supply:true,hours:2},prepared100:{...base,min:20,supply:true,rate:1}, xpPilot:{...base,supply:true,xpPilot:true}, supplyOnly:{...base,supply:true}, gateLight:{...base,supply:true,gateLight:true}, bulkBasicSingle:{...base,supply:true,bulkBasicSingle:true}, bulkStr15:{...base,supply:true,bulkStr15:true},
+ xpStar2Plus50:{...base,supply:true,xpStar2Plus50:true}, bulkSingleXpStar2Plus50:{...base,supply:true,bulkBasicSingle:true,xpStar2Plus50:true},
 
 };
 // Experiment only: keep the live formation and combat stats, replace only the
@@ -368,14 +369,14 @@ function campaign(opts, seed) {
    if(boss)summary.bossAttempts++;
    if(!b.result){a.halt='battle timeout';break;}
    if(b.result==='win'){a.wins++;summary.wins++;if(boss)summary.bossWins++;if(gram)a.gram.wins++;}
-   const rewardMultiplier=opts.xpPilot?({1:2,2:3}[star]??1):1;
+   const rewardMultiplier=opts.xpStar2Plus50&&star===2?1.5:opts.xpPilot?({1:2,2:3}[star]??1):1;
    const rewardData=rewardMultiplier===1?data:{...data,publicMonsterFixedRewards:{...data.publicMonsterFixedRewards,
     ...Object.fromEntries(b.enemies.filter(e=>!e.bounty).flatMap(e=>{
      const reward=publicMonsterReward(data,data.monsters.get(e.monsterId));
-     return reward?[[e.monsterId,{...reward,exp:reward.exp*rewardMultiplier}]]:[];
+     return reward?[[e.monsterId,{...reward,exp:Math.round(reward.exp*rewardMultiplier)}]]:[];
     }))}};
    if(node.id===goalIds[2])a.gateBattles.push({floor:r.floor,foes:b.enemies.map(e=>e.monsterId),asked,rounds:b.round,outcome:b.result,
-     goldBefore:s.game.gold,dead:s.game.party.filter(m=>m.hp<=0).length});
+     goldBefore:s.game.gold, partyLevels:s.game.party.map(m=>m.lv),dead:s.game.party.filter(m=>m.hp<=0).length});
    const res=afterBattle(rewardData,s);
    a.found+=res.loot?.gear?.length??0;
    if(!s.run){
