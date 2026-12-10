@@ -10,7 +10,7 @@ import { afterBattle, chooseWorldBounty, returnItems, returnToTown, useIncense, 
 import { exitChoices, worldEntries } from "../../js/world-journey.js";
 import { actionOptions, nextTurn, prepareQuizAction, resolvePending, setPending } from '../../js/battle.js';
 import { aptitudeGrade, canEquip, equipRecommended, gearDef, maxHp, maxMp, SLOTS } from '../../js/character.js';
-import { availableJobs, changeJob, equipBlock, equipSkill, jobChangeFee, learnAndEquipSkill, learnBlock, learnedSkillLevel, usedSkillLevel, upgradeSkill, upgradeSkillBlock } from '../../js/growth.js';
+import { availableJobs, changeJob, commonBlock, learnCommon, equipBlock, equipSkill, jobChangeFee, learnAndEquipSkill, learnBlock, learnedSkillLevel, usedSkillLevel, upgradeSkill, upgradeSkillBlock } from '../../js/growth.js';
 import { goldJobCandidates, goldJobUnlockFee, unlockJob } from '../../js/temple.js';
 import { availableAlchemyRecipes, brew, canBrew, dismantle, enhance, enhanceQuote, enchant, reroll } from '../../js/workshop.js';
 import { availableStones } from '../../js/workshop-materials.js';
@@ -28,6 +28,8 @@ import { spendRoleAp } from '../star3-natural-entry/skills-pilot.mjs';
 import { equipAltarDefense, orionTacticalAction } from '../star3-natural-entry/altar-defensive-loadout.mjs';
 const data=await loadLiveData();
 // Opt in to the release implementation only when the data and engine include it.
+if(data.balance.late_boss_basic_scopes)
+ data.balance.late_boss_basic_scopes.enabled=process.argv.includes('--live-late-boss-scope');
 if(data.balance.orion_basic_scope)
  data.balance.orion_basic_scope.enabled=process.argv.includes('--live-orion-scope');
 if(data.balance.thundercrest_basic_scope)
@@ -84,6 +86,9 @@ const cases={
  altarBasicTwo:altarTwo,
  caelothPrep,
  caelothTwo,
+ caelothCommon:{...caelothPrep,commonPassives:true},
+ caelothTwoCommon:{...caelothTwo,commonPassives:true},
+ orthezTwo:{...caelothTwo,orthezBasicTargets:2},
  caelothTwoMag85:{...caelothTwo,caelothMag:.85},
  palaceRoleApNoWater:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,map3RoleAp:true},
  palaceStocked:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,palaceWaterWard:true,palaceStocked:true},
@@ -262,6 +267,20 @@ function campaign(opts, seed) {
     if(rule&&m.learned.includes(skillId)&&!upgradeSkillBlock(data,m,rule))upgradeSkill(data,m,skillId);
    }
    equipRecommended(data,g,m);
+  }
+  if(opts.commonPassives){
+   const metrics=a.economy.learnCommon??={};
+   for(const m of g.party){
+    for(const node of data.commonTree){
+     if(commonBlock(data,m,node))continue;
+     const before=m.ap;
+     learnCommon(data,m,node.id);
+     add(metrics,'count',1);
+     add(metrics,'ap',m.ap-before);
+    }
+   }
+   // This is a town policy: the legitimate free recovery includes the new HP cap.
+   recoverTownParty(data,g,s.run);
   }
   if(opts.map3RoleAp&&g.worldJourney.stones.includes('map_stone_3'))spendRoleAp(data,g);
   for(const item of activeSlots()) {
@@ -561,6 +580,10 @@ function campaign(opts, seed) {
     if(caeloth&&opts.caelothBasicTargets)
      caeloth.skillProfile.skills=caeloth.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:opts.caelothBasicTargets}:s);
     if(caeloth&&opts.caelothMag)caeloth.mag=Math.round(caeloth.mag*opts.caelothMag);
+   }
+   if(opts.orthezBasicTargets&&node.id==='map5_sector_zero'&&r.floor===5){
+    const orthez=b.enemies.find(e=>e.monsterId==='map5_null_orthez');
+    if(orthez)orthez.skillProfile.skills=orthez.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:opts.orthezBasicTargets}:s);
    }
    const gram=node.id===goalIds[0]&&boss;
    if(traceEntry){
