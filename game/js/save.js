@@ -413,9 +413,19 @@ export class GameSession {
   leaveDungeon(fn) {
     this.#needRun();
     if (this.state.run.battle) throw new Error('戦闘の途中では帰れない');
-    fn?.(this.state.game, this.state.run);
-    this.state.run = null;
-    this.save();
+    // Keep legacy in-memory behaviour. Current saves must not present an
+    // unsaved settlement after a stale-tab conflict or a quota error.
+    if (this.state.version < SAVE_VERSION) {
+      fn?.(this.state.game, this.state.run);
+      this.state.run = null;
+      this.save();
+      return;
+    }
+    if (!this.store.isCurrent()) throw new Error('別の画面で更新されました。再読み込みしてから帰還してください。');
+    const settled = { ...this.state, game: clone(this.game), run: null, savedAt: this.now() };
+    fn?.(settled.game, { ...this.run, backpack: clone(this.run.backpack) });
+    if (!this.store.write(settled)) throw new Error('保存できなかったため帰還を取り消しました。遠征の戦利品はまだ精算していません。');
+    this.state = settled;
   }
 
   /** 全滅時の状態と成果を反映してから、町での状態を保存する。 */

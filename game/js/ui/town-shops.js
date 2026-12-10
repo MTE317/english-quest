@@ -4,11 +4,11 @@ import { weaponCategoryFeature } from '../individual-equipment.js?v=rarity-relea
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=rarity-release-1';
 import { LOOT_FORMULAS } from '../loot.js?v=rarity-release-1';
-import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=rarity-release-1';
-import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=rarity-release-1';
+import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=drop-surface-1';
+import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=drop-surface-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=facility-investment-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
-import { goldText, shopView } from './shop-view.js?v=rarity-release-1';
+import { goldText, shopView } from './shop-view.js?v=drop-surface-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 
@@ -124,7 +124,7 @@ function sellingCatalog(data, game, act, state) {
         id, price, rarity: rarityId, rarityName: rarity, name: gearName(def, gear), owned: owned.get(def.id) ?? 0,
         icon: () => equipmentIcon(def, data) ?? uiIcon('gear'),
         category: def.slot === 'weapon' || def.slot === 'accessory' ? def.slot : 'armor',
-        description: [stars(star), kind, rarity].filter(Boolean).join(' ／ '),
+        description: [stars(star), kind, rarity, gear.locked?'保護中':null].filter(Boolean).join(' ／ '),
         details: () => equipmentDetails(data, game, def, gear),
         equipped: false,
       };
@@ -135,7 +135,7 @@ function sellingCatalog(data, game, act, state) {
       const price = sellPrice(data, gear);
       return {
         ...entry(def, gear, String(gear.uid), price, def.star),
-        actions: [{
+        actions: gear.locked ? [] : [{
           title: '売却を確認', count: 1, total: price, label: '売却する',
           run: () => act((g) => `${gearName(def, gear)}を売った（+${goldText(sellGear(data, g, gear.uid))}）`),
         }],

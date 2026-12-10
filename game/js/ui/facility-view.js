@@ -5,11 +5,11 @@ import { basicMaterialLabel, basicMaterialPayment } from '../basic-materials.js?
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=rarity-release-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=rarity-release-1';
-import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=rarity-release-1';
+import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=drop-surface-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=rarity-release-1';
 import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v=essence-exchange-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=rarity-release-1';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=drop-surface-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { knownCraftMaterialSources } from '../craft-material-sources.js?v=rarity-release-1';
@@ -17,9 +17,9 @@ import { isRecipeUnlocked } from '../recipe-unlocks.js?v=rarity-release-1';
 import { equipmentBaseRows } from '../equipment-picker-model.js?v=rarity-release-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=rarity-release-1';
-import { equipmentDetails, itemShopView } from './town-shops.js?v=rarity-release-1';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=drop-surface-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=rarity-release-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=drop-surface-1';
 import { goldJobCandidates, goldJobUnlockActive, goldJobUnlockFee, unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=rarity-release-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=rarity-release-1';
@@ -550,7 +550,8 @@ export function workshopView(data, g, act, rng, selection) {
         { lowerBasicCount: basicPayment?.lowerCount })),
         !upgrade?.unlocked || g.gold < upgrade.price || availableStones(g, upgrade.stone) < upgrade.stone.count
         || Boolean(basic && !basicPayment)),
-      inStorage ? btn(`分解する（${salvage}）`, () => {
+      inStorage && item.locked ? el('p',{class:'small muted'},'保護中の装備は分解できません。パーティーの所持品で保護を解除できます。')
+        : inStorage ? btn(`分解する（${salvage}）`, () => {
         if (confirm(`${definition.name}を分解しますか？ ${salvage}を得ます。`))
           act((game) => dismantle(data, game, currentGear(game, item.uid)));
       }) : el('p', { class: 'small muted' }, '装備中のアイテムは分解できません。分解する場合は装備を外してください。'),

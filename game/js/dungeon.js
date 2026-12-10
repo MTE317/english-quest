@@ -23,7 +23,7 @@ import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOf
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=rarity-release-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=rarity-release-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=rarity-release-1';
-import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=rarity-release-1';
+import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=drop-surface-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=rarity-release-1';
 import { memberMods } from './growth.js?v=rarity-release-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=rarity-release-1';
@@ -668,7 +668,7 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
   if (run.state === 'loot') throw new Error('拾った物を先に整理してください');
   if (useItem && !returnItems(data, session.game, run).includes(useItem)) throw new Error('ここでは帰還の道具を使えません');
   if (!useItem && !['return_point', 'cleared'].includes(run.state)) throw new Error('ここからは帰れない（帰還ポイントか帰還の道具が必要）');
-  session.leaveDungeon((game) => {
+  session.leaveDungeon((game, run) => {
     beforeSettlement?.(game);
     if (useItem) {
       game.items[useItem] -= 1;

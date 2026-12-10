@@ -6,10 +6,10 @@ import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { effectDisplay } from '../equipment-effects.js?v=rarity-release-1';
 import { gearAffixValue } from '../character.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=rarity-release-1';
-import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=rarity-release-1';
+import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=drop-surface-1';
 
 // 一覧は最大48個。フィルタ・並べ替え・ページ移動では保存処理を呼ばない。
-export function storageView(data, game, state) {
+export function storageView(data, game, state, { onProtect } = {}) {
   const rarityNames = new Map([...data.rarityTable.map(r => [r.id,r.name]), ['unique',gearRarityLabel(data, 'unique')]]);
   const modes = [{ id:'materials',label:'素材' },{ id:'gear',label:'装備' },{ id:'items',label:'道具' }];
   const root = el('section', { class:'storage-view', 'aria-label':'所持品' });
@@ -63,8 +63,13 @@ export function storageView(data, game, state) {
         el('header',{},icon(entry),el('h2',{},entry.name)),
         el('p',{class:'shop-description'},entry.description),
         el('p',{},'所持数：'+entry.owned+'個'),
+        entry.gear?.locked ? el('p',{class:'small'},'保護中：売却・分解できません。') : null,
+        entry.gear && onProtect ? el('button',{type:'button','data-gear-protection':'true',
+          onclick:()=>onProtect(entry.gear.uid,!entry.gear.locked)},entry.gear.locked?'保護を解除する':'売却・分解から保護する') : null,
         effects.length ? el('div', { class: 'small' }, effects) : null,
-        entry.gear && entry.def && data.balance?.loot_refresh?.active === true ? equipmentJobList(data,entry.def) : null);
+        entry.gear && entry.def && data.balance?.loot_refresh?.active === true ? equipmentJobList(data,entry.def) : null,
+        entry.gear && onProtect && data.balance?.job_change?.gold_unlock?.active === true
+          ? el('a',{href:'index.html?facility=temple&tab=unlock'},'神殿でジョブ解放・転職') : null);
     }
     let filteredEntries = [];
     function drawPage(focusPage) {
@@ -76,7 +81,7 @@ export function storageView(data, game, state) {
         const button=el('button',{type:'button',class:'shop-slot','data-rarity':entry.rarity, title:entry.gear?(rarityNames.get(entry.rarity)??entry.rarity):null,
           'aria-pressed':'false','aria-label':entry.name+'、'+entry.description+'、所持'+entry.owned+'個',
           onclick:()=>select(entry)},icon(entry),el('span',{class:'shop-slot-name'},entry.name),
-          el('span',{class:entry.gear?'shop-slot-count rarity-star':'shop-slot-count'},entry.gear ? '★'+entry.rank
+          el('span',{class:entry.gear?'shop-slot-count rarity-star':'shop-slot-count'},entry.gear ? '★'+entry.rank+(entry.gear.locked?'・保護中':'')
             : mode==='materials'?'★'+entry.rank:''),
           entry.gear?null:el('span',{class:'shop-slot-count'},'×'+entry.owned));
         buttons.set(entry.id,button);return button;
