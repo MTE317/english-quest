@@ -1,5 +1,5 @@
 import { rarityFirstGear, rarityFirstQuality } from './rarity-first.js?v=ordinary-rarity-ap-1';
-import { AFFIX_V2, affixNumericRule, affixV2CommonBasis } from './affix-rulebook-v2.js?v=mnd-after-lineup-1';
+import { AFFIX_V2, affixNumericRule, affixV2CommonBasis } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 
 const TIERS = [
   [0, 'common'],

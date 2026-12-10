@@ -1,14 +1,15 @@
-import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=mnd-after-lineup-1';
-import { recoverTownParty } from './town-recovery.js?v=mnd-after-lineup-1';
-import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=mnd-after-lineup-1';
+import { activeOnHitStacking } from './on-hit-status.js?v=status-after-mnd-1';
+import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=status-after-mnd-1';
+import { recoverTownParty } from './town-recovery.js?v=status-after-mnd-1';
+import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ordinary-rarity-ap-1';
 import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=rarity-release-1';
 import { manaMaterialId } from './drop-refresh-materials.js?v=difficulty-equipment-1';
-import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=mnd-after-lineup-1';
+import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=status-after-mnd-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
-import { usesMap1Loot } from './map1-crafting.js?v=mnd-after-lineup-1';
-import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=mnd-after-lineup-1';
-import { activeRewardProfile } from './monster-rewards.js?v=mnd-after-lineup-1';
+import { usesMap1Loot } from './map1-crafting.js?v=status-after-mnd-1';
+import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=status-after-mnd-1';
+import { activeRewardProfile } from './monster-rewards.js?v=status-after-mnd-1';
 import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=expedition-days-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
@@ -19,17 +20,17 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=mnd-after-lineup-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=status-after-mnd-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-preview-1';
-import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=mnd-after-lineup-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=mnd-after-lineup-1';
-import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=mnd-after-lineup-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=mnd-after-lineup-1';
-import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=mnd-after-lineup-1';
-import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=mnd-after-lineup-1';
+import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=status-after-mnd-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=status-after-mnd-1';
+import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=status-after-mnd-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=status-after-mnd-1';
+import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=status-after-mnd-1';
+import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=status-after-mnd-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
-import { memberMods } from './growth.js?v=mnd-after-lineup-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=mnd-after-lineup-1';
+import { memberMods } from './growth.js?v=status-after-mnd-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=status-after-mnd-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
@@ -91,7 +92,7 @@ export function startRun(data, session, { dungeonId, stoneId, quizState, seed, b
   if (session.game.gold < fee) throw new Error(`遠征費 ${fee} G が必要です。`);
   if (bountyLure && !(session.game.items.bounty_lure > 0)) throw new Error('おびき寄せ香を持っていません。');
   if (dropIncenseId) throw new Error('この遠征では探索香を使用できません。');
-  session.enterDungeon({ dungeonId, stoneId }, (run, game) => {
+  session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
     game.gold -= fee; // 全滅時は支払い前のスナップショットに戻る。
     run.expeditionFee = fee;
     if (bountyLure) {
@@ -183,7 +184,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   if (session.game.gold < fee) throw new Error('遠征費が足りません');
   validateWorldBountyLure(session.game,node,null,bountyLure);
   const dropIncense = selectDropIncense(data, session.game, dropIncenseId);
-  session.enterDungeon({ dungeonId, stoneId }, (run, game) => {
+  session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
     applyDropIncense(game, run, dropIncense);
     game.gold -= fee;
     if (bountyLure && !node.bounties) {
@@ -421,7 +422,7 @@ export function startNextBattle(data, session) {
         enemies: structuredClone(enemies) };
     } else delete run.bossEncounter;
   }
-  const battle = createBattle(data, session.game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0 });
+  const battle = createBattle(data, session.game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0 });
   if (bountyFight) {
     battle.encounterKind='bounty';
     battle.encounterInstanceId=run.bountyEncounter.instanceId;

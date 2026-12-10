@@ -1,4 +1,4 @@
-import { AFFIX_V2, canonicalEffectId, isResistanceAffix, usesAffixV2 } from './affix-rulebook-v2.js?v=mnd-after-lineup-1';
+import { AFFIX_V2, canonicalEffectId, isResistanceAffix, usesAffixV2 } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 
 export const usesIndividualEquipment = (data,generation=activeAffixGeneration(data)) =>

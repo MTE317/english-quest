@@ -1,3 +1,4 @@
+import { ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import {refreshedEssenceWeight} from './essence-grades.js?v=essence-refresh-1';
 // #288. Generation 2 is never selected by the published generation-0 data.
 import { activeAffixGeneration, weaponHandsForGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
@@ -94,6 +95,13 @@ export function installAffixRulebookV2(data, config, materialTable, { fullWorld 
       || Object.entries(onHit.essencePreferences??{}).some(([family,targets])=>!Object.hasOwn(essencePreferences,family)
         || !Array.isArray(targets) || targets.some(target=>!onHit.targets.includes(target))))) {
     throw new Error('通常攻撃の状態付与抽選設定が不正です。');
+  }
+  const stacking=config.onHitStacking;
+  const validCap=value=>positive(value) && value<=config.combatLimits.onHitStatusPct;
+  if(stacking && (typeof stacking.enabled!=='boolean' || stacking.generation!==ON_HIT_STACKING_GENERATION || !validCap(stacking.defaultCapPct)
+    || !stacking.statusCapsPct || Array.isArray(stacking.statusCapsPct) || typeof stacking.statusCapsPct!=='object'
+    || Object.entries(stacking.statusCapsPct).some(([id,cap])=>!registry.has('STATUS_ON_HIT:'+id)||!validCap(cap)))) {
+    throw new Error('通常攻撃の状態付与合算上限が不正です。');
   }
   const mnd = config.randomMnd;
   const mndRow = registry.get('MND');

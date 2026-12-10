@@ -1,6 +1,6 @@
 import { rarityFirstGear } from './rarity-first.js?v=ordinary-rarity-ap-1';
 import { facilityLevel } from './facilities.js';
-import { AFFIX_V2, usesAffixV2, rollAffixV2, affixWorkshopMultiplier, affixV2CommonBasis, affixV2UniqueBasis, affixV2Sample, affixNumericRule } from './affix-rulebook-v2.js?v=mnd-after-lineup-1';
+import { AFFIX_V2, usesAffixV2, rollAffixV2, affixWorkshopMultiplier, affixV2CommonBasis, affixV2UniqueBasis, affixV2Sample, affixNumericRule } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=rarity-release-1';

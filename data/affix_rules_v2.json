@@ -1855,6 +1855,18 @@
     2
   ],
   "priorityChance": 0.65,
+  "onHitStacking": {
+    "enabled": false,
+    "generation": 1,
+    "defaultCapPct": 15,
+    "statusCapsPct": {
+      "poison": 20,
+      "burn": 20,
+      "bleed": 25,
+      "blind": 20,
+      "weaken": 20
+    }
+  },
   "combatLimits": {
     "directDamagePct": 150,
     "maxTypePct": 60,

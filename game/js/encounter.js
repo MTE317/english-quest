@@ -1,8 +1,8 @@
-import { usesAffixV2 } from './affix-rulebook-v2.js?v=mnd-after-lineup-1';
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 // 出てくる敵を決める（ダンジョンと階から）。
-import { makeEnemy } from './battle.js?v=mnd-after-lineup-1';
-import { affixSum } from './character.js?v=mnd-after-lineup-1';
-import { memberMods } from './growth.js?v=mnd-after-lineup-1';
+import { makeEnemy } from './battle.js?v=status-after-mnd-1';
+import { affixSum } from './character.js?v=status-after-mnd-1';
+import { memberMods } from './growth.js?v=status-after-mnd-1';
 import { rollMonsterElite } from './monster-stats.js?v=fixed-monsters-1';
 
 /** そのダンジョンにふだん出るモンスター */

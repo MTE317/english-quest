@@ -1,20 +1,21 @@
-import { recoverTownParty } from '../town-recovery.js?v=mnd-after-lineup-1';
+import { activeOnHitStacking } from '../on-hit-status.js?v=status-after-mnd-1';
+import { recoverTownParty } from '../town-recovery.js?v=status-after-mnd-1';
 import { itemIcon } from '../ui/item-icons.js?v=item-pixel-1';
-import { loadGameData } from '../gamedata.js?v=mnd-after-lineup-1';
+import { loadGameData } from '../gamedata.js?v=status-after-mnd-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=drop-surface-1';
-import { normalizeGame } from '../game-state.js?v=mnd-after-lineup-1';
-import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=mnd-after-lineup-1';
-import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=mnd-after-lineup-1';
-import { checkRankUp } from '../town.js?v=mnd-after-lineup-1';
-import { makeGear, partyCanAct } from '../character.js?v=mnd-after-lineup-1';
-import { rollSet } from '../enchantment-roll.js?v=mnd-after-lineup-1';
+import { normalizeGame } from '../game-state.js?v=status-after-mnd-1';
+import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=status-after-mnd-1';
+import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=status-after-mnd-1';
+import { checkRankUp } from '../town.js?v=status-after-mnd-1';
+import { makeGear, partyCanAct } from '../character.js?v=status-after-mnd-1';
+import { rollSet } from '../enchantment-roll.js?v=status-after-mnd-1';
 import { arenaReviewWords } from '../study.js?v=renown-only-1';
-import { createBattleView } from '../ui/battle-view.js?v=mnd-after-lineup-1';
+import { createBattleView } from '../ui/battle-view.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
@@ -46,7 +47,7 @@ function start(kind, label, battles, pool, extra = {}) {
   recoverTownParty(data, session.game, session.run);
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const stoneId = lex.wordsById.get(pool[0]).stoneId;
-  session.enterDungeon({ challenge: kind, label, battles, questionPool: shuffled(pool), stoneId, ...extra });
+  session.enterDungeon({ challenge: kind, label, battles, questionPool: shuffled(pool), stoneId, onHitStackingGeneration:activeOnHitStacking(data), ...extra });
   draw();
 }
 
@@ -67,7 +68,7 @@ function arena(tier, direction, timed) {
 function startBattle() {
   const run = session.run;
   const enemies = run.battles[run.battlesDone].map((e) => makeEnemy(data, e.id, { lv: e.lv, boss: e.boss }));
-  session.setBattle(createBattle(data, session.game, { enemies, canFlee: false, healingRulesGeneration: run.healingRulesGeneration ?? 0 }));
+  session.setBattle(createBattle(data, session.game, { enemies, canFlee: false, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0 }));
   draw();
 }
 

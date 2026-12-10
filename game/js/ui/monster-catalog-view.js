@@ -1,8 +1,8 @@
-import { essenceConversionTarget } from '../essences.js?v=mnd-after-lineup-1';
-import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=mnd-after-lineup-1';
+import { essenceConversionTarget } from '../essences.js?v=status-after-mnd-1';
+import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks } from '../monster-catalog.js?v=guild-points-1';
-import { dropRefreshMonsterDropText, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=mnd-after-lineup-1';
+import { dropRefreshMonsterDropText, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=status-after-mnd-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
