@@ -1,10 +1,10 @@
-import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validateRarityFirst } from './rarity-first.js?v=rarity-release-1';
+import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ordinary-rarity-ap-1';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
 import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=difficulty-equipment-1';
 import { affixV2CraftRating, AFFIX_V2, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
 import { craftAccess } from './craft-access.js?v=difficulty-equipment-1';
-import { makeGear } from './character.js?v=difficulty-equipment-1';
-import { rollSet } from './enchantment-roll.js?v=difficulty-equipment-1';
+import { makeGear } from './character.js?v=ordinary-rarity-ap-1';
+import { rollSet } from './enchantment-roll.js?v=ordinary-rarity-ap-1';
 import { pickWeighted } from './gear-drop-rules.js?v=difficulty-equipment-1';
 
 const bodySlots = new Set(['head','body','arm']);
@@ -95,8 +95,10 @@ export function rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier
 
 export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,generations={}) {
   const rule=data.balance.loot_refresh.rarityFirst;
+  const weights=generations.ordinaryWeights===undefined ? rule.ordinaryWeights : generations.ordinaryWeights;
+  const ordinary=validRarityWeights(weights)?{...rule,weights}:rule;
   return Array.from({length:ordinaryBattleGearCount(rule,rng)},()=>
-    makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier),rule,undefined,generations));
+    makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier),ordinary,undefined,generations));
 }
 
 function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,onHitGeneration=0}={}) {

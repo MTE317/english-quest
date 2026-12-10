@@ -29,10 +29,13 @@ export function ordinaryBattleGearCount(rule,rng) {
   return bucket+2;
 }
 
+export const validRarityWeights = weights => Array.isArray(weights) && weights.length===7 &&
+  weights.every(value=>Number.isFinite(value)&&value>=0) && weights.reduce((sum,value)=>sum+value,0)===100;
+
 export function validateRarityFirst(rule) {
   if(!rule)return;
-  if (typeof rule.enabled!=='boolean' || !Array.isArray(rule.weights) || rule.weights.length!==7 ||
-      !rule.weights.every(x=>Number.isFinite(x)&&x>=0) || rule.weights.reduce((n,x)=>n+x,0)!==100 ||
+  if (typeof rule.enabled!=='boolean' || !validRarityWeights(rule.weights) ||
+      (rule.ordinaryWeights !== undefined && !validRarityWeights(rule.ordinaryWeights)) ||
       !Array.isArray(rule.normalBattleWeights) || rule.normalBattleWeights.length!==3 ||
       !rule.normalBattleWeights.every(x=>Number.isFinite(x)&&x>=0) || rule.normalBattleWeights.reduce((n,x)=>n+x,0)!==100 ||
       !RARITY_FIRST_IDS.includes(rule.namedMinimum) ||

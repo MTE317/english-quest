@@ -1,9 +1,9 @@
 import { ON_HIT_AFFIX_GENERATION, randomOnHitActive } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
 import {essenceRefreshActive} from './essence-grades.js?v=essence-refresh-1';
-import { rarityFirstForRun } from './rarity-first.js?v=rarity-release-1';
+import { rarityFirstForRun } from './rarity-first.js?v=ordinary-rarity-ap-1';
 import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=difficulty-equipment-1';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=rarity-release-1';
-import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear } from './drop-refresh.js?v=difficulty-equipment-1';
+import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear } from './drop-refresh.js?v=ordinary-rarity-ap-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=difficulty-equipment-1';
 import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
@@ -14,8 +14,8 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear, offhandWeapon } from './character.js?v=difficulty-equipment-1';
-import { rollSet } from './enchantment-roll.js?v=difficulty-equipment-1';
+import { makeGear, offhandWeapon } from './character.js?v=ordinary-rarity-ap-1';
+import { rollSet } from './enchantment-roll.js?v=ordinary-rarity-ap-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';
 import { splitList } from './csv.js?v=skill-growth-2';
 import { GEAR_SLOT_PROFILES, gearDropCount, isStrongGearEnemy, gearDropPool, gearDropProfile, pickGearDefinition, pickWeighted, STRONG_RARITY_WEIGHTS } from './gear-drop-rules.js?v=difficulty-equipment-1';
@@ -266,6 +266,8 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     const ordinary=enemies.length>0&&enemies.every(enemy=>['normal','strong'].includes(dropRefreshRole(data,enemy)));
     const generations={
       lineupGeneration:ruleSnapshot?.worldVersion ? (ruleSnapshot.dropLineupGeneration??0) : (data.dropRefreshRoleIdentityVersion??0),
+      // 開始済み遠征に新しい抽選率を遡及しない。フィールドのない旧保存は基準表。
+      ordinaryWeights:ruleSnapshot?.worldVersion ? (ruleSnapshot.ordinaryRarityWeights??null) : undefined,
       onHitGeneration:ruleSnapshot?.worldVersion ? (ruleSnapshot.onHitAffixGeneration??0) : (randomOnHitActive(data)?ON_HIT_AFFIX_GENERATION:0),
     };
     if(ranked&&ordinary)gear.push(...rollOrdinaryBattleGear(data,game,star,rng,weight,generations));

@@ -1,9 +1,9 @@
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=difficulty-equipment-1';
-import { validateDropRefresh } from './drop-refresh.js?v=difficulty-equipment-1';
+import { validateDropRefresh } from './drop-refresh.js?v=ordinary-rarity-ap-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=difficulty-equipment-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=rarity-release-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=difficulty-equipment-1';
-import { installStartingEquipment } from './starter-equipment.js?v=difficulty-equipment-1';
+import { installStartingEquipment } from './starter-equipment.js?v=ordinary-rarity-ap-1';
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installCombatRulebook } from './combat-rulebook.js?v=mnd-healing-1';

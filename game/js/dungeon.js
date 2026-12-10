@@ -1,8 +1,8 @@
 import { ON_HIT_AFFIX_GENERATION, randomOnHitActive } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
-import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=rarity-release-1';
+import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ordinary-rarity-ap-1';
 import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=rarity-release-1';
 import { manaMaterialId } from './drop-refresh-materials.js?v=difficulty-equipment-1';
-import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=difficulty-equipment-1';
+import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=ordinary-rarity-ap-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
 import { usesMap1Loot } from './map1-crafting.js?v=difficulty-equipment-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=difficulty-equipment-1';
@@ -17,17 +17,17 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=difficulty-equipment-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=ordinary-rarity-ap-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=difficulty-equipment-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=difficulty-equipment-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=ordinary-rarity-ap-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=difficulty-equipment-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=difficulty-equipment-1';
-import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=difficulty-equipment-1';
-import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=difficulty-equipment-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=ordinary-rarity-ap-1';
+import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=ordinary-rarity-ap-1';
+import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=ordinary-rarity-ap-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=difficulty-equipment-1';
-import { memberMods } from './growth.js?v=difficulty-equipment-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=difficulty-equipment-1';
+import { memberMods } from './growth.js?v=ordinary-rarity-ap-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=ordinary-rarity-ap-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
@@ -191,7 +191,8 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...(rarityFirstActive(data) ? {dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
-        onHitAffixGeneration:randomOnHitActive(data)?ON_HIT_AFFIX_GENERATION:0} : {}),
+        onHitAffixGeneration:randomOnHitActive(data)?ON_HIT_AFFIX_GENERATION:0,
+        ordinaryRarityWeights:[...(data.balance.loot_refresh.rarityFirst.ordinaryWeights ?? data.balance.loot_refresh.rarityFirst.weights)]} : {}),
       ...(data.monsterMaterialDrops ? { monsterMaterialDropVersion: data.monsterMaterialDrops.version } : {}),
       ...(data.introCrafting ? { introCraftingVersion: data.introCrafting.version } : {}),
       ...(data.map1Crafting ? { map1CraftingVersion: data.map1Crafting.version } : {}),

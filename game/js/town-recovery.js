@@ -1,7 +1,7 @@
 // 見積もりだけ。所持金や道具、状態異常、セーブを書き換えない。
-import { maxHp, maxMp } from './character.js?v=difficulty-equipment-1';
+import { maxHp, maxMp } from './character.js?v=ordinary-rarity-ap-1';
 import { cureCost } from './temple.js?v=difficulty-equipment-1';
-import { feeTier, reviveCost } from './town.js?v=difficulty-equipment-1';
+import { feeTier, reviveCost } from './town.js?v=ordinary-rarity-ap-1';
 
 export function townRecoveryQuote(data, game) {
   const down = game.party.filter(member => member.hp <= 0);
