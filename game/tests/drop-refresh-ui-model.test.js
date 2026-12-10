@@ -37,12 +37,14 @@ test('図鑑は装備率、魔素、固有候補を実データ通りに出し�
   game.worldJourney.seen.push('01');
   const slime = data.monsters.get('slime');
   const normal = dropRefreshMonsterInfo(data,game,slime);
-  assert.equal(normal.equipmentChance,.15);
+  assert.deepEqual(normal.ordinary,[2,3,4]);
+  assert.equal(normal.equipmentChance,.5); // ボス等の取り巻きだけ個別
   assert.deepEqual(normal.rewards.map(({star})=>star),[1]);
-  assert.match(dropRefreshMonsterDropText(data,normal),/装備ドロップ：15%.*魔素 ★1（100%）.*共通装備/);
+  assert.match(dropRefreshMonsterDropText(data,normal),/通常戦：共通装備2〜4点.*魔素 ★1（100%）.*共通装備/);
   const gram = data.monsters.get('map1_well_keeper');
   const boss = dropRefreshMonsterInfo(data,game,gram,'map1_well');
-  assert.equal(boss.equipmentChance,.6);
+  assert.equal(boss.equipmentChance,1);
+  assert.match(dropRefreshMonsterDropText(data,boss),/レア以上/);
   assert.equal(boss.rewards[0].materials[0].min,3);
   assert.deepEqual(boss.rewards[0].named.map(row=>row.id),dropRefreshNamed(data,gram.id,1).map(({def})=>def.id));
 });

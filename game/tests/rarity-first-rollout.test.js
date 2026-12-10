@@ -16,9 +16,8 @@ import { sellPrice } from '../js/town.js';
 import { goldJobUnlockFee, unlockJob } from '../js/temple.js';
 
 const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
-assert.equal(raw.balance.loot_refresh.rarityFirst.enabled,false);
+assert.equal(raw.balance.loot_refresh.rarityFirst.enabled,true);
 raw.balance.loot_refresh.active=true;
-raw.balance.loot_refresh.rarityFirst.enabled=true;
 const data=buildGameData(raw);
 const rule=data.balance.loot_refresh.rarityFirst;
 const starter=()=>createNewGame(data,defaultPartySpecs(data));

@@ -1,5 +1,5 @@
-import { definitionForInstance } from './individual-equipment.js?v=rarity-first-1';
-import { gearRarity, gearRarityLabel } from './equipment-scaling.js?v=rarity-first-1';
+import { definitionForInstance } from './individual-equipment.js?v=rarity-release-1';
+import { gearRarity, gearRarityLabel } from './equipment-scaling.js?v=rarity-release-1';
 // 表示専用の索引・絞り込み・ページ分割。所持品や保存データを変更しない。
 export const STORAGE_PAGE_SIZE = 48;
 export const STORAGE_SLOTS = [['weapon','武器'],['shield','盾'],['head','頭'],['body','体'],['arm','腕'],['cloak','マント'],['accessory','装飾品']];

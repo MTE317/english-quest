@@ -20,11 +20,19 @@ test('公開45地点の中ボス・ボス・賞金首全59枠に地点★の固�
   for(const node of data.worldRoutes.nodes) for(const entry of node.habitat) {
     const monster=data.monsters.get(entry.id);
     const enemy={monsterId:entry.id,boss:monster.isBoss,bounty:monster.role==='bounty'};
-    if (!['midboss','boss','bounty'].includes(dropRefreshRole(data,enemy))) continue;
+    const role=dropRefreshRole(data,enemy);
+    if (!['midboss','boss','bounty'].includes(role)) continue;
     const named=dropRefreshNamed(data,entry.id,node.rank);
     assert.ok(named.length,node.id+':'+entry.id);
     const result=rollBattleLoot(data,{},node.id,1,[enemy],()=>0);
-    assert.equal(result.gear.length,1);
+    assert.equal(result.gear.length,role==='midboss'?1:2);
+    assert.equal(result.gear[0].rarity,'rare');
+    assert.equal(Object.keys(result.gear[0].affixes).length,2);
+    if(result.gear.length===2){
+      assert.equal(result.gear[1].rarity,'common');
+      assert.equal(definitionForInstance(data,result.gear[1]).unique,false);
+      assert.equal(definitionForInstance(data,result.gear[1]).star,node.rank);
+    }
     assert.equal(result.gear[0].enh,0);
     assert.equal(definitionForInstance(data,result.gear[0]).star,node.rank);
     assert.ok(named.some(({def})=>def.id===result.gear[0].id));
@@ -47,7 +55,8 @@ test('刷新の工房は制作を拒否し、固定効果付きドロップの�
   enchant(data,game,gear,null,seededRng(92));
   assert.equal(Object.keys(gear.affixes).length,count);
   assert.equal(definitionForInstance(data,gear).intrinsicEffects['TYPE_BONUS:amorphous'],12);
-  assert.equal(gear.rarity,'common');
+  assert.equal(gear.rarity,'rare');
+  assert.equal(gear.dropRarityGeneration,1);
   assert.ok(gear.dropRefresh);
 });
 

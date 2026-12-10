@@ -1,6 +1,6 @@
 // 戦闘と同じ付与率を基準にした、通常時の状態異常のかかりやすさ。
-import { allyStatusChance } from './battle.js?v=rarity-first-1';
-import { computeStats } from './character.js?v=rarity-first-1';
+import { allyStatusChance } from './battle.js?v=rarity-release-1';
+import { computeStats } from './character.js?v=rarity-release-1';
 
 export const STATUS_SUSCEPTIBILITY = Object.freeze([
   { symbol: '▲', label: 'かかりやすい', kind: 'weak' },

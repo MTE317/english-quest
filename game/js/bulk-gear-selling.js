@@ -1,5 +1,5 @@
-import { gearRarity } from './equipment-scaling.js?v=rarity-first-1';
-import { sellPrice } from './town.js?v=rarity-first-1';
+import { gearRarity } from './equipment-scaling.js?v=rarity-release-1';
+import { sellPrice } from './town.js?v=rarity-release-1';
 
 /** 所持品のみ。★・レアリティの両方が一致し、装備中と保護対象を除く。 */
 export function bulkSellTargets(data, game, { stars = [], rarities = [], includeEnhanced = false } = {}) {
