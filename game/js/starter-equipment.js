@@ -1,11 +1,40 @@
-import { gearArmorOptions } from './individual-equipment.js?v=intro-crafting-1';
+import { armorDefinitionActive, gearArmorOptions, individualDefinition } from './individual-equipment.js?v=star-zero-1';
 import { activeHandsGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 // 初期装備の配布と、武器・防具屋の廃止に伴う一度限りの引継ぎ。
-import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=mnd-healing-1';
+import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=star-zero-1';
 
 const VERSION = 1;
 const SLOTS = ['weapon', 'head', 'body', 'arm'];
 const rule = data => data.balance?.equipment_transition;
+
+export function installStartingEquipment(data) {
+  const config = data.balance?.new_game?.starting_equipment_v2;
+  if (!config || !armorDefinitionActive(data)) return;
+  const startingEquipment = new Map();
+  for (const job of data.jobs.filter(job => job.tier === 'base')) {
+    const weapon = individualDefinition(data, config.weapons[job.id]);
+    const body = data.armorEquipment.definitions.get(`${job.startArmorWeight}_body_t1`);
+    const bodyStats = config.body_stats[job.startArmorWeight];
+    if (weapon?.individualStatus !== 'starter_only' || weapon.slot !== 'weapon' ||
+        body?.armorStatus !== 'starter_only' || !bodyStats) {
+      throw new Error(`${job.id} の★0初期装備の設定が不正です。`);
+    }
+    const weaponId = `${weapon.kind}_starter`;
+    const bodyId = `${body.armorWeight}_body_starter`;
+    const weaponDef = { ...weapon, id: weaponId, star: 0, itemLv: 1, source: null,
+      recipeDescription: '冒険者に支給される武器。' };
+    data.equipment.set(weaponId, weaponDef);
+    data.individualEquipment.definitions.set(weaponId, weaponDef);
+    if (!data.equipment.has(bodyId)) {
+      const bodyDef = { ...body, id: bodyId, star: 0, itemLv: 1, source: null,
+        armorBaseStatsV1: bodyStats, recipeDescription: '冒険者に支給される胴装備。' };
+      data.equipment.set(bodyId, bodyDef);
+      data.armorEquipment.definitions.set(bodyId, bodyDef);
+    }
+    startingEquipment.set(job.id, { weapon: weaponId, body: bodyId });
+  }
+  data.startingEquipment = startingEquipment;
+}
 
 // 職業マスターの種類と重量から基本品IDを直接指定。★同値品や固有品の並び順に依存しない。
 function preferredGear(data, member, slot) {
@@ -28,15 +57,17 @@ export function issueStartingEquipment(data, game) {
   for (const member of game.party) {
     if (data.jobsById.get(member.job)?.tier !== 'base') continue;
     // 作成画面が確定し、新しいキャラになった時だけ付ける。
-    const overrides = startingEquipment?.[member.job];
-    const slots = overrides?.offhand ? [...SLOTS, 'offhand'] : SLOTS;
+    const starter = data.startingEquipment?.get(member.job);
+    const overrides = starter ?? startingEquipment?.[member.job];
+    const slots = starter ? Object.keys(starter) : overrides?.offhand ? [...SLOTS, 'offhand'] : SLOTS;
+    const star = starter ? 0 : rule(data).starter_star;
     for (const slot of slots) {
       const def = overrides?.[slot] ? data.equipment.get(overrides[slot]) : preferredGear(data, member, slot);
-      if (!def || def.star !== rule(data).starter_star || def.unique || def.recipeId || !canEquip(data, member, slot, def).ok) {
+      if (!def || def.star !== star || def.unique || def.recipeId || !canEquip(data, member, slot, def).ok) {
         throw new Error(`${member.job} の初期装備（${slot}）がデータにありません`);
       }
       const gear = makeGear(game, def.id, { ...options, ...gearArmorOptions(data, def.id, game.armorRulesGeneration) });
-      if (data.introCrafting) gear.starterIssued = true;
+      if (starter || data.introCrafting) gear.starterIssued = true;
       member.equip[slot] = gear;
     }
     member.hp = maxHp(data, member);

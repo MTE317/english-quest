@@ -1,5 +1,5 @@
-import { craftMaterialReservations } from './craft-access.js?v=intro-crafting-1';
-import { usesAffixV2 } from './affix-rulebook-v2.js?v=equipment-enhancement-1';
+import { craftMaterialReservations } from './craft-access.js?v=star-zero-1';
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=star-zero-1';
 // 通常素材の固定対応表と、町での無料変換。既存セーブの在庫は自動変更しない。
 export const essenceStage = star => Math.ceil(Number(star) / 3);
 

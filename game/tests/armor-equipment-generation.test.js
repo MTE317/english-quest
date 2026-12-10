@@ -161,8 +161,8 @@ test('新世代で初期配布と工房を有効にし、町で全再付与し�
   const { seededRng } = await import('./helpers.js');
   const game = createNewGame(active, defaultPartySpecs(active));
   assert.equal(game.armorRulesGeneration, 1);
-  assert.equal(fit(game).equip.head.armorRulesGeneration, 1);
-  assert.equal(fit(game).equip.weapon.armorRulesGeneration, undefined);
+  assert.equal(game.party[0].equip.body.armorRulesGeneration, 1);
+  assert.equal(game.party[0].equip.weapon.armorRulesGeneration, undefined);
   const recipe = active.armorEquipment.recipes.get('cr_rook_mantle');
   assert.equal(recipe.status, 'public');
   const def = active.equipment.get(recipe.itemId);
@@ -278,7 +278,7 @@ test('検証済みの公開候補は新規開始だけ新しい初期防具に�
   const legacy = fresh();
   const worn = structuredClone(legacy.party.map(m => m.equip));
   const g = createNewGame(active, defaultPartySpecs(active));
-  assert.equal(g.party.flatMap(m => Object.values(m.equip)).filter(x => x?.armorRulesGeneration === 1).length, 18);
+  assert.equal(g.party.flatMap(m => Object.values(m.equip)).filter(x => x?.armorRulesGeneration === 1).length, 6);
   assert.ok(g.party.every(m => m.equip.weapon.armorRulesGeneration === undefined));
   normalizeGame(active, legacy);
   assert.equal(legacy.armorRulesGeneration, 1);

@@ -3,12 +3,14 @@ import assert from 'node:assert/strict';
 import { loadData } from '../../sim/balance.mjs';
 import { MemoryStorage, realGameData } from './helpers.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
-import { aptitudeGrade, makeGear, maxHp, maxMp, unequip } from '../js/character.js';
+import { aptitudeGrade, equipFromStorage, gearDef, makeGear, maxHp, maxMp, unequip } from '../js/character.js';
 import { changeJob, learnAndEquipSkill } from '../js/growth.js';
 import { goldScale } from '../js/gold.js';
 import { GameSession } from '../js/save.js';
 import { actionOptions, createBattle, makeEnemy, nextTurn, setPending } from '../js/battle.js';
 import { returnAfterDefeat, returnToTown, startRun } from '../js/dungeon.js';
+import { craftAccess, enchant, enhanceQuote } from '../js/workshop.js';
+import { gearDropPool } from '../js/gear-drop-rules.js';
 
 const data = realGameData({ world: 'map2' });
 const fresh = (job = null) => createNewGame(data, defaultPartySpecs(data).map(spec => job ? { ...spec, job } : spec));
@@ -76,28 +78,65 @@ test('新規は読み込み・転職・全滅復元後も追給なし。元の�
   assertUnique(resumed.game);
 });
 
-test('公開ルールの新規騎士は銅の槍と盾で盾打ちを使え、既存の騎士は読み込み後も元の装備を持つ', () => {
+test('公開ルールの基本8職は★0の武器と胴だけで開始し、保存・再開できる', () => {
+  const live = loadData({ worldLayout: 'map5' });
+  for (const [job, [oldWeapon, weight]] of Object.entries(expected)) {
+    const weaponId = job === 'knight' ? 'spear_starter' : oldWeapon.replace('_t1', '_starter');
+    const game = createNewGame(live, defaultPartySpecs(live).map(spec => ({ ...spec, job })));
+    const storage = new MemoryStorage();
+    new GameSession({ storage }).startNew(game);
+    const resumed = new GameSession({ storage });
+    normalizeGame(live, resumed.game);
+    assert.equal(allGear(resumed.game).length, 12);
+    assert.equal(resumed.game.storage.gear.length, 0);
+    assertUnique(resumed.game);
+    for (const member of resumed.game.party) {
+      assert.deepEqual(pieces(member).map(gear => gear.id), [weaponId, `${weight}_body_starter`]);
+      for (const gear of pieces(member)) {
+        const def = gearDef(live, gear);
+        assert.equal(def.star, 0);
+        assert.match(def.name, /初期装備/);
+        assert.equal(gear.rarity, 'common');
+        assert.equal(gear.enh, 0);
+        assert.deepEqual(gear.affixes, {});
+        assert.equal(craftAccess(live, def), null);
+        assert.equal(enhanceQuote(live, resumed.game, gear).unlocked, false);
+        assert.throws(() => enchant(live, resumed.game, gear), /★0/);
+      }
+      assert.equal(member.hp, maxHp(live, member));
+      assert.equal(member.mp, maxMp(live, member));
+    }
+  }
+  assert.ok(Object.values(gearDropPool(live, 0, 2, 1)).every(items => items.length === 0));
+});
+
+test('新規騎士は槍で開始し、盾を入手すると盾打ちを使える。既存の槍と盾は読み込み後も保持する', () => {
   const live = loadData({ worldLayout: 'map5' });
   const game = createNewGame(live, defaultPartySpecs(live));
   const knightIndex = game.party.findIndex(m => m.job === 'knight');
   const knight = game.party[knightIndex];
-  assert.equal(knight.equip.weapon.id, 'spear_t1');
-  assert.equal(knight.equip.offhand.id, 'shield_t1');
-  assert.equal(knight.equip.offhand.enh, 0);
-  assert.equal(knight.equip.offhand.rarity, 'common');
-  assert.equal(allGear(game).length, 25);
-  assert.equal(game.storage.gear.length, 0);
-  assertUnique(game);
+  assert.equal(knight.equip.weapon.id, 'spear_starter');
+  assert.equal(knight.equip.offhand, null);
 
   assert.equal(knight.ap, 20);
   learnAndEquipSkill(live, knight, 'knight_A01');
   learnAndEquipSkill(live, knight, 'knight_A03');
   assert.equal(knight.ap, 0);
-  const battle = createBattle(live, game, { enemies: [makeEnemy(live, 'slime')], seed: 918 });
-  assert.equal(actionOptions(live, game, battle, knightIndex).skills.find(x => x.skill.id === 'knight_A03')?.reason, '');
+  const shieldBashReason = () => {
+    const battle = createBattle(live, game, { enemies: [makeEnemy(live, 'slime')], seed: 918 });
+    return actionOptions(live, game, battle, knightIndex).skills.find(x => x.skill.id === 'knight_A03').reason;
+  };
+  assert.notEqual(shieldBashReason(), '');
+  const shield = makeGear(game, 'shield_t1');
+  game.storage.gear.push(shield);
+  equipFromStorage(live, game, knight, 'offhand', shield.uid);
+  assert.equal(shieldBashReason(), '');
 
-  const existing = fresh();
+  const previousData = { ...live, startingEquipment: undefined };
+  const existing = createNewGame(previousData, defaultPartySpecs(previousData));
   const oldKnight = existing.party.find(m => m.job === 'knight');
+  assert.equal(oldKnight.equip.weapon.id, 'spear_t1');
+  assert.equal(oldKnight.equip.offhand.id, 'shield_t1');
   const originalEquipment = structuredClone(oldKnight.equip);
   normalizeGame(live, existing);
   assert.deepEqual(oldKnight.equip, originalEquipment);

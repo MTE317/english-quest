@@ -1,9 +1,9 @@
 import { roundGold } from './gold.js?v=skill-growth-2';
-import { maxHp, maxMp } from './character.js?v=mnd-healing-1';
+import { maxHp, maxMp } from './character.js?v=star-zero-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=intro-crafting-1';
-import { usesMap1Loot } from './map1-crafting.js?v=craft-affix-slots-1';
-import { monsterPool } from './encounter.js?v=mnd-healing-1';
-import { addItem, rollGearDrop } from './loot.js?v=intro-crafting-1';
+import { usesMap1Loot } from './map1-crafting.js?v=star-zero-1';
+import { monsterPool } from './encounter.js?v=star-zero-1';
+import { addItem, rollGearDrop } from './loot.js?v=star-zero-1';
 
 export function planExploration(config, dungeonId, route, rng) {
   if (!config) return [];

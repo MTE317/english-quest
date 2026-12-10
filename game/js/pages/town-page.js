@@ -1,27 +1,27 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=intro-crafting-1';
+import { loadGameData } from '../gamedata.js?v=star-zero-1';
 import { GameSession } from '../save.js?v=mnd-healing-1';
-import { normalizeGame } from '../game-state.js?v=intro-crafting-1';
-import { currentRank, seededRng } from '../dungeon.js?v=intro-crafting-1';
+import { normalizeGame } from '../game-state.js?v=star-zero-1';
+import { currentRank, seededRng } from '../dungeon.js?v=star-zero-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, queueRankUpNotice, stayInn, revive, reviveCost,
   feeTier,
-} from '../town.js?v=mnd-healing-1';
-import { maxHp, maxMp, gearDef } from '../character.js?v=mnd-healing-1';
-import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=clear-skill-loadout-1';
+} from '../town.js?v=star-zero-1';
+import { maxHp, maxMp, gearDef } from '../character.js?v=star-zero-1';
+import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=star-zero-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=job-materials-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=intro-crafting-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=star-zero-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=intro-crafting-1';
-import { buyGuildHabitat } from '../guild-habitat.js?v=guild-dungeon-intel-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=guild-dungeon-intel-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=star-zero-1';
+import { buyGuildHabitat } from '../guild-habitat.js?v=star-zero-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=star-zero-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { rankFacilityUnlockList, showReturnNotices } from '../ui/return-notices.js?v=recipe-unlock-notice-1';
+import { rankFacilityUnlockList, showReturnNotices } from '../ui/return-notices.js?v=star-zero-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=study-journal-1';

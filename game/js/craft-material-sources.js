@@ -1,7 +1,7 @@
 import { materialCandidates } from './monster-material-drops.js?v=intro-crafting-1';
-import { essenceConversionTarget } from './essences.js?v=renown-only-1';
-import { materialsForEnemy } from './loot.js?v=intro-crafting-1';
-import { snapshotRewardProfile } from './monster-rewards.js?v=intro-crafting-1';
+import { essenceConversionTarget } from './essences.js?v=star-zero-1';
+import { materialsForEnemy } from './loot.js?v=star-zero-1';
+import { snapshotRewardProfile } from './monster-rewards.js?v=star-zero-1';
 
 const sourceIndexes = new WeakMap();
 

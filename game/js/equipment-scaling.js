@@ -1,5 +1,6 @@
 // 本番の★ごとの基準値は equipment_tiers.csv。
 export function equipmentTier(data, star) {
+  if (star === 0 && data.equipmentTiers?.has(0)) return data.equipmentTiers.get(0);
   const s = Math.max(1, Math.min(12, Number(star) || 1));
   const row = data.equipmentTiers?.get(s);
   if (row) return row;
