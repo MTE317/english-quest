@@ -1,12 +1,13 @@
 import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=rarity-release-1';
 import { equipmentEffectRows } from '../equipment-picker-model.js?v=rarity-release-1';
 import { DEX_COMBAT, activeHealingGeneration, memberCombatGeneration, playerStatKeys } from '../combat-rulebook.js?v=mnd-healing-1';
-import { storageView } from '../ui/storage-view.js?v=rarity-release-1';
+import { setStoredGearProtection } from '../storage-list.js?v=drop-surface-1';
+import { storageView } from '../ui/storage-view.js?v=drop-surface-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=rarity-release-1';
-import { GameSession } from '../save.js?v=mnd-healing-1';
+import { GameSession } from '../save.js?v=drop-surface-1';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=rarity-release-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
@@ -65,7 +66,15 @@ function renderPartyTabs() {
 function showStorage() {
   partyTab = 'storage';
   renderPartyTabs();
-  render(view, el('h2', { class: 'chapter-title' }, '所持品'), storageView(data, session.game, storageSelection));
+  render(view, el('h2', { class: 'chapter-title' }, '所持品'), storageView(data, session.game, storageSelection, {
+    onProtect: session.inDungeon || session.readOnly ? null : (uid,locked) => {
+      try {
+        session.transactTown(game=>setStoredGearProtection(game,uid,locked));
+        showStorage();
+        view.querySelector('[data-gear-protection]')?.focus({preventScroll:true});
+      } catch(error) { alert(error.message); }
+    },
+  }));
 }
 
 const pct = (x) => `${Math.round(x * 1000) / 10}%`;
@@ -727,7 +736,7 @@ function debugTools() {
       onclick: () => {
         session.update((game) => {
           // ★1・★2 の装備を1つずつ所持品へ
-          for (const def of data.equipment.values()) if (def.star <= 2) game.storage.gear.push(makeGear(game, def.id));
+          for (const def of data.equipment.values()) if (def.star >= 1 && def.star <= 2 && !def.starterIssued) game.storage.gear.push(makeGear(game, def.id));
         });
         showParty();
       },

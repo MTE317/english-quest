@@ -8,32 +8,32 @@ import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
-import { GameSession } from '../save.js?v=mnd-healing-1';
+import { GameSession } from '../save.js?v=drop-surface-1';
 import { normalizeGame } from '../game-state.js?v=rarity-release-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=rarity-release-1';
+} from '../dungeon.js?v=drop-surface-1';
 import { backpackSummary, addItem } from '../loot.js?v=rarity-release-1';
 import { maxHp, maxMp, partyCanAct } from '../character.js?v=rarity-release-1';
 import { createBattleView } from '../ui/battle-view.js?v=rarity-release-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=rarity-release-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=drop-surface-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=rarity-release-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=dungeon-display-1';
-import { showReturnNotices } from '../ui/return-notices.js?v=rarity-release-1';
+import { showReturnNotices } from '../ui/return-notices.js?v=drop-surface-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=rarity-release-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=drop-surface-1';
 
 import { expeditionScene } from '../ui/scenery.js?v=map5-battle-backgrounds-1';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=rarity-release-1';
+import { calendarOf } from '../town.js?v=drop-surface-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=expedition-days-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=rarity-release-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=drop-surface-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=departure-cards-1';
 
 const view = document.getElementById('view');
@@ -284,6 +284,17 @@ function map1ExitChoices(routes, run) {
     })));
 }
 
+function settleFromButton(run, item = null) {
+  if (session.run !== run) return;
+  try {
+    const pack = summary(run);
+    returnToTown(data, session, item);
+    showReturned(pack);
+  } catch (error) {
+    alert(error.message);
+  }
+}
+
 function journeyExitActions(run, result) {
   const visit = run.worldVisit;
   const routes = worldDataForRun(data, run);
@@ -336,12 +347,12 @@ function journeyExitActions(run, result) {
     revamped ? el('div', { class: 'journey-utilities', role: 'group', 'aria-label': '町への帰還' },
       el('button', { type: 'button', onclick: () => {
         if (advancing || session.run !== run) return;
-        const pack = summary(run); returnToTown(data, session); showReturned(pack);
+        settleFromButton(run);
       } }, '町に帰る（拾った物は持ち帰る）')) : null,
     el('div', { class: 'journey-utilities' }, recoveryButtons(result),
       ...returnItems(data, session.game, run).map(id => el('button', { onclick: () => {
         if (!confirm(`${data.items.get(id).name}で町に帰りますか？`)) return;
-        const pack = summary(run); returnToTown(data, session, id); showReturned(pack);
+        settleFromButton(run, id);
       } }, `${data.items.get(id).name}で帰る`))),
     recoveryPanel()];
 }
@@ -350,7 +361,7 @@ function debugTools() {
   return el('details', { class: 'panel' },
     el('summary', {}, '動作確認用'),
     el('a', { class: 'btn', href: 'status-debug.html' }, '全員の状態異常を試す'),
-    el('p', { class: 'muted small' }, '本番のゲームにはないボタンです（町の宿屋・道具屋はチェックリスト8・10番で作る）。'),
+    el('p', { class: 'muted small' }, '動作確認専用です。通常の遠征・報酬には影響しません。'),
     el('button', {
       onclick: () => {
         session.update((game) => { for (const id of ['potion', 'ether', 'revive_salts', 'antidote', 'panacea', 'return_feather']) if (data.items.has(id) && (id !== 'return_feather' || data.worldRoutes?.layout === 'map1' || data.worldRoutes?.version !== 2)) addItem(game, id, 3); });
@@ -496,9 +507,7 @@ function showRun(result = null, { recovered = false } = {}) {
       ...returnItems(data, g, run).map((id) => el('button', {
         onclick: () => {
           if (session.run !== run || !confirm(`${data.items.get(id).name}で町に帰りますか？`)) return;
-          const pack = summary(run);
-          returnToTown(data, session, id);
-          showReturned(pack);
+          settleFromButton(run, id);
         },
       }, `${data.items.get(id).name}で帰る（×${g.items[id]}）`)),
     ];
@@ -506,7 +515,7 @@ function showRun(result = null, { recovered = false } = {}) {
     actions = [
       el('div', { class: 'panel small' }, '帰還ポイントに着いた。ここから町に帰れる。'),
       el('button', { class: 'primary', onclick: moveToNextBattle }, '先へ進む'),
-      el('button', { onclick: () => { const pack = summary(run); returnToTown(data, session); showReturned(pack); } }, '町に帰る（拾った物は持ち帰る）'),
+      el('button', { onclick: () => { settleFromButton(run); } }, '町に帰る（拾った物は持ち帰る）'),
       recoveryButtons(result),
       recoveryPanel(),
     ];
@@ -517,7 +526,7 @@ function showRun(result = null, { recovered = false } = {}) {
   } else if (run.state === 'cleared') {
     actions = [
       el('div', { class: 'panel small' }, run.training ? '育成探索を完了した！' : '最後の戦闘を終えた！ 道具なしで町へ帰れます。'),
-      el('button', { class: 'primary', onclick: () => { const pack = summary(run); returnToTown(data, session); showReturned(pack); } }, '町に帰る'),
+      el('button', { class: 'primary', onclick: () => { settleFromButton(run); } }, '町に帰る'),
     ];
   }
   const routes = worldDataForRun(data, run);

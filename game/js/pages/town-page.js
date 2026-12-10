@@ -1,17 +1,17 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=rarity-release-1';
-import { GameSession } from '../save.js?v=mnd-healing-1';
+import { GameSession } from '../save.js?v=drop-surface-1';
 import { normalizeGame } from '../game-state.js?v=rarity-release-1';
-import { currentRank, seededRng } from '../dungeon.js?v=rarity-release-1';
+import { currentRank, seededRng } from '../dungeon.js?v=drop-surface-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, queueRankUpNotice, stayInn, revive, reviveCost,
   feeTier,
-} from '../town.js?v=rarity-release-1';
+} from '../town.js?v=drop-surface-1';
 import { maxHp, maxMp, gearDef } from '../character.js?v=rarity-release-1';
 import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=rarity-release-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=rarity-release-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=rarity-release-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=drop-surface-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -22,7 +22,7 @@ import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=rarity-release-1';
-import { rankFacilityUnlockList, showReturnNotices } from '../ui/return-notices.js?v=rarity-release-1';
+import { rankFacilityUnlockList, showReturnNotices } from '../ui/return-notices.js?v=drop-surface-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=study-journal-1';
@@ -36,7 +36,6 @@ const workshopSelection = {};
 const itemShopSelection = {};
 const templeUnlockSelection = {};
 let flash = null;
-let templeTab = 'recovery';
 let templeMember = 0;
 let templeJob = null;
 let catalogTab = 'monsters';
@@ -46,6 +45,9 @@ const habitatSelection = {};
 const pageParams = new URLSearchParams(window.location.search);
 const guildAliases = new Set(['inn', 'catalog', 'achievements']);
 const facilityParam = pageParams.get('facility');
+const initialTempleTab = pageParams.get('tab');
+let templeTab = facilityParam === 'temple' && ['recovery','jobs','unlock'].includes(initialTempleTab)
+  ? initialTempleTab : 'recovery';
 const legacyGuildTab = facilityParam === 'manage' ? 'fame' : guildAliases.has(facilityParam) ? facilityParam : null;
 const requestedFacility = legacyGuildTab ? 'guild' : facilityParam;
 const guildTabs = [['inn', '宿屋'], ['habitat', 'ダンジョンの生息情報'], ['fame', '名声ポイント'],

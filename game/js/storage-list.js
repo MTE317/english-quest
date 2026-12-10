@@ -56,3 +56,11 @@ export function storagePage(entries, requested = 0) {
   return { page, pages, start, end: Math.min(start+STORAGE_PAGE_SIZE,entries.length),
     entries: entries.slice(start,start+STORAGE_PAGE_SIZE) };
 }
+
+/** 装備個体を明示的に保護する。装備を移動・売却することはない。 */
+export function setStoredGearProtection(game, uid, locked) {
+  const matches = (game.storage?.gear ?? []).filter(gear => gear.uid === uid);
+  if (matches.length !== 1 || typeof locked !== 'boolean') throw new Error('保護する装備を特定できません。');
+  if (locked) matches[0].locked = true;
+  else delete matches[0].locked;
+}
