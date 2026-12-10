@@ -19,12 +19,17 @@ import { drawStudyReward, journalStatus, recordStudy } from '../../js/study-jour
 import { chooseAction } from '../../../sim/balance.mjs';
 import { guildHabitatOffers, buyGuildHabitat } from '../../js/guild-habitat.js';
 import { publicMonsterReward } from '../../js/monster-rewards.js';
+import { facilityLevel, workshopEnhanceCap } from '../../js/facilities.js';
+import { guildPointBase } from '../../js/guild-points.js';
 import { recoverTownParty } from '../../js/town-recovery.js';
 import { rerollBlockReason } from '../../js/enchantment-roll.js';
 import { LOOT_FORMULAS } from '../../js/loot.js';
 import { spendRoleAp } from '../star3-natural-entry/skills-pilot.mjs';
+import { equipAltarDefense, orionTacticalAction } from '../star3-natural-entry/altar-defensive-loadout.mjs';
 const data=await loadLiveData();
 // Opt in to the release implementation only when the data and engine include it.
+if(data.balance.orion_basic_scope)
+ data.balance.orion_basic_scope.enabled=process.argv.includes('--live-orion-scope');
 if(data.balance.thundercrest_basic_scope)
  data.balance.thundercrest_basic_scope.enabled=process.argv.includes('--live-thundercrest-scope');
 // Candidate comparisons deliberately turn off the live route rule and apply
@@ -44,9 +49,13 @@ const perCase=Number(get('samples',8)), limit=Number(get('battles',300)), seedSt
 assert(Number.isSafeInteger(seedStart)&&seedStart>=1);
 assert.ok(Number.isSafeInteger(perCase)&&perCase>=1&&Number.isSafeInteger(limit)&&limit>=1);
 const traceEntry=process.argv.includes('--trace-entry');
+const traceProgression=process.argv.includes('--trace-progression');
 const traceBossState=process.argv.includes('--trace-boss-state');
 const base={rate:.8,hours:0,incense:true,craft:true,jobs:true,recovery:true};
 const roleApPalace={...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,palaceWaterWard:true,map3RoleAp:true};
+const altarTwo={...roleApPalace,altarPrep:true,altarCounter:true,orionBasicTargets:2};
+const caelothPrep={...altarTwo,caelothPrep:true};
+const caelothTwo={...caelothPrep,caelothBasicTargets:2};
 const cases={
  base, rate60:{...base,rate:.6}, rate100:{...base,rate:1},
  journal1:{...base,hours:1}, journal2:{...base,hours:2},
@@ -67,6 +76,15 @@ const cases={
  ridgeEarthThunder:{...roleApPalace,ridgeEarth:true,ridgeThunder:true},
  ridgeBasic2:{...roleApPalace,ridgeBasicTargets:2},
  ridgeBasic1:{...roleApPalace,ridgeBasicTargets:1},
+ altarPrep:{...roleApPalace,altarPrep:true},
+ altarCounter:{...roleApPalace,altarPrep:true,altarCounter:true},
+ altarShield:{...roleApPalace,altarPrep:true,altarCounter:true,altarShield:true},
+ altarShieldBasicTwo:{...roleApPalace,altarPrep:true,altarCounter:true,altarShield:true,orionBasicTargets:2},
+ altarBasicOne:{...roleApPalace,altarPrep:true,altarCounter:true,orionBasicTargets:1},
+ altarBasicTwo:altarTwo,
+ caelothPrep,
+ caelothTwo,
+ caelothTwoMag85:{...caelothTwo,caelothMag:.85},
  palaceRoleApNoWater:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,map3RoleAp:true},
  palaceStocked:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,palaceWaterWard:true,palaceStocked:true},
  nerisBasic2:{...base,supply:true,nerisBasic2:true},
@@ -190,6 +208,14 @@ function campaign(opts, seed) {
  });
  if(traceEntry){a.firstByStar={};a.firstByMap={};a.firstReferenceBoss={};a.correct=0;a.lateTrace=[];}
  if(traceBossState||snapshotSitesArg.length)a.bossStates=[];
+ const captureRank=()=>{
+  if(!traceProgression)return;
+  const g=s.game;
+  a.visitedRanks[g.rank]??={battle:a.battles,questions:a.asked,trips:a.trips,fame:g.rankPoints??0,
+   workshop:facilityLevel(data,g,'workshop'),enhanceCap:workshopEnhanceCap(data,g),
+   alchemy:facilityLevel(data,g,'alchemy'),shop:facilityLevel(data,g,'item_shop')};
+ };
+ captureRank();
  const activeSlots=()=>s.game.party.flatMap(m=>Object.values(m.equip)).filter(Boolean);
  const usable=(item,party=s.game.party)=>party.some(m=>SLOTS.some(slot=>canEquip(data,m,slot,item).ok));
  function town() {
@@ -280,10 +306,39 @@ function campaign(opts, seed) {
     if(recipe){track('brewRidgeWard',()=>brew(data,g,recipe));break;}
    }
   }
+  if(opts.altarCounter&&g.cleared?.map4_thundercrest){
+   for(const m of g.party){
+    const ids=m.job==='black_mage'?['black_mage_A08','black_mage_A09']:m.job==='knight'?['knight_A10']:[];
+    for(const id of ids){
+     const skill=data.skills.get(id);
+     if(!m.learned.includes(id)&&!learnBlock(data,m,skill))learnAndEquipSkill(data,m,id);
+     if(m.learned.includes(id)&&!equipBlock(data,m,skill))equipSkill(data,m,id);
+     if(learnedSkillLevel(m,skill)<3&&!upgradeSkillBlock(data,m,skill))upgradeSkill(data,m,id);
+    }
+    if(ids.length)equipRecommended(data,g,m);
+   }
+  }
+  if(opts.caelothPrep&&g.cleared?.map4_thundercrest){
+   const recipes=availableAlchemyRecipes(data,g);
+   for(const id of ['resist_light_2','resist_light_1']){
+    if(g.items[id])break;
+    const recipe=recipes.find(r=>r.result===id&&canBrew(data,g,r));
+    if(recipe){track('brewCaelothWard',()=>brew(data,g,recipe));break;}
+   }
+   for(const m of g.party.filter(x=>x.job==='black_mage')){
+    const skill=data.skills.get('black_mage_A02');
+    if(!m.learned.includes(skill.id)&&!learnBlock(data,m,skill))learnAndEquipSkill(data,m,skill.id);
+    if(m.learned.includes(skill.id)&&!equipBlock(data,m,skill))equipSkill(data,m,skill.id);
+    while(m.loadout.actions.includes(skill.id)&&learnedSkillLevel(m,skill)<5&&!upgradeSkillBlock(data,m,skill))
+     upgradeSkill(data,m,skill.id);
+   }
+  }
+  if(opts.altarShield&&g.cleared?.map4_thundercrest&&equipAltarDefense(data,g))
+   add(a.economy.altarShield??={}, 'prepared',1);
   if(opts.supply){
    const shop=new Map(itemShopStock(data,g).map(row=>[row.item.id,row]));
    const prep=opts.districtPrep&&g.worldJourney.stones.includes('map_stone_3');
-   const upgradeStock=opts.palaceStocked&&g.worldJourney.stones.includes('map_stone_3')
+   const upgradeStock=(opts.palaceStocked&&g.worldJourney.stones.includes('map_stone_3')||opts.altarPrep&&g.cleared?.map4_thundercrest)
     ? [['hi_potion',6],['hi_ether',5],['healing_incense',3]] : [];
    for(const [id,goal] of [['potion',prep?10:8],['ether',prep?8:5],['revive_salts',prep?5:2],['return_feather',1],...upgradeStock]){
     const offer=shop.get(id);
@@ -360,6 +415,13 @@ function campaign(opts, seed) {
    if(byId.get(forage).rank===target+1)currentGoal=forage;
    else if((starFights[target+1]??0)<5&&target===2&&!g.worldJourney.stones.includes('map_stone_3'))currentGoal='map_stone_3';
    else if((starFights[target+1]??0)<opts.min&&target===2&&g.worldJourney.stones.includes('map_stone_3')&&!g.cleared?.map3_wave_shore)currentGoal='map3_wave_shore';
+  }
+  // Minimal earned preparation, not a granted item: two short detours maximum.
+  if(opts.caelothPrep&&currentGoal==='map4_firmament_altar'&&
+     !['resist_light_2','resist_light_1'].some(id=>g.items[id])&&(a.caelothWardForages??0)<2&&
+     plan(g,'map1_woods')){
+   currentGoal='map1_woods';
+   a.caelothWardForages=(a.caelothWardForages??0)+1;
   }
   let p=plan(g,currentGoal);
   if(!p){a.halt='no legitimate route to '+currentGoal;break;}
@@ -440,14 +502,19 @@ function campaign(opts, seed) {
     const id=['resist_water_2','resist_water_1'].find(id=>s.game.items[id]);
     if(id){track('wardPalace',()=>useIncense(data,s,id));add(a.economy.wardPalace,id,1);}
    }
-   const prepSite=opts.districtPrep&&r.dungeonId==='map3_drowned_quarter'||opts.palaceTownPrep&&r.dungeonId==='map3_ocean_palace';
-   if(opts.palaceStocked&&r.dungeonId==='map3_ocean_palace'&&s.game.items.healing_incense&&
+   if(opts.caelothPrep&&r.dungeonId==='map4_firmament_altar'&&r.floor===6&&r.incense?.element?.key!=='eres:light'){
+    const id=['resist_light_2','resist_light_1'].find(id=>s.game.items[id]);
+    if(id){track('wardCaeloth',()=>useIncense(data,s,id));add(a.economy.wardCaeloth,id,1);}
+   }
+   const prepSite=opts.districtPrep&&r.dungeonId==='map3_drowned_quarter'||
+    opts.palaceTownPrep&&r.dungeonId==='map3_ocean_palace'||opts.altarPrep&&r.dungeonId==='map4_firmament_altar';
+   if((opts.palaceStocked&&r.dungeonId==='map3_ocean_palace'||opts.altarPrep&&r.dungeonId==='map4_firmament_altar')&&s.game.items.healing_incense&&
       s.game.party.filter(m=>m.hp>0).reduce((n,m)=>n+Math.min(300,maxHp(data,m)-m.hp),0)>=600)
     track('useItem',()=>useItemOutsideBattle(data,s.game,'healing_incense',0));
    if(prepSite&&[3,6].includes(r.floor)){
     for(const [i,m] of s.game.party.entries()){
      if(m.hp<=0&&s.game.items.revive_salts)track('useItem',()=>useItemOutsideBattle(data,s.game,'revive_salts',i));
-     const stocked=opts.palaceStocked&&r.dungeonId==='map3_ocean_palace';
+     const stocked=opts.palaceStocked&&r.dungeonId==='map3_ocean_palace'||opts.altarPrep&&r.dungeonId==='map4_firmament_altar';
      const hpKit=stocked?['hi_potion','potion']:['potion'];
      const mpKit=stocked?['hi_ether','ether']:['ether'];
      for(const id of hpKit)while(m.hp>0&&m.hp<maxHp(data,m)*.85&&s.game.items[id])track('useItem',()=>useItemOutsideBattle(data,s.game,id,i));
@@ -485,6 +552,16 @@ function campaign(opts, seed) {
     const enemy=b.enemies.find(e=>e.monsterId===node.bossId);
     enemy.skillProfile.skills=enemy.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:opts.ridgeBasicTargets}:s);
    }
+   if(opts.orionBasicTargets&&node.id==='map4_firmament_altar'&&r.floor===3){
+    const orion=b.enemies.find(e=>e.monsterId==='map4_canopy_orion');
+    if(orion)orion.skillProfile.skills=orion.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:opts.orionBasicTargets}:s);
+   }
+   if((opts.caelothBasicTargets||opts.caelothMag)&&node.id==='map4_firmament_altar'&&r.floor===6){
+    const caeloth=b.enemies.find(e=>e.monsterId==='map4_canopy_caeloth');
+    if(caeloth&&opts.caelothBasicTargets)
+     caeloth.skillProfile.skills=caeloth.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:opts.caelothBasicTargets}:s);
+    if(caeloth&&opts.caelothMag)caeloth.mag=Math.round(caeloth.mag*opts.caelothMag);
+   }
    const gram=node.id===goalIds[0]&&boss;
    if(traceEntry){
     const map=node.id.match(/^map[1-5](?=_)/)?.[0];
@@ -499,7 +576,7 @@ function campaign(opts, seed) {
    }
    if(!a.firstStar2&&star>=2)a.firstStar2={battles:a.battles+1,trips:a.trips};
    if(((traceBossState&&node.id==='map3_drowned_quarter'&&[3,6].includes(r.floor))||
-     (snapshotSitesArg.includes(node.id)&&boss))&&!a.bossStates.some(x=>x.site===node.id&&x.floor===r.floor)){
+     (snapshotSitesArg.includes(node.id)&&b.enemies.some(e=>e.boss&&!e.bounty)))&&!a.bossStates.some(x=>x.site===node.id&&x.floor===r.floor)){
     a.bossStates.push({site:node.id,floor:r.floor,trip:a.trips,battleNumber:a.battles+1,game:structuredClone(s.game),battle:structuredClone(b)});
    }
    const vitals=()=>s.game.party.map((m,i)=>({
@@ -514,7 +591,12 @@ function campaign(opts, seed) {
    while(!b.result&&asked<300&&ticks++<1500){
     if(!nextTurn(data,s.game,b))break;
     if(!prepareQuizAction(data,s.game,b))continue;
-    const action=chooseAction(data,s.game,b,actionOptions(data,s.game,b,b.turn.i));
+    const options=actionOptions(data,s.game,b,b.turn.i);
+    let action=chooseAction(data,s.game,b,options);
+    if(opts.altarCounter&&node.id==='map4_firmament_altar'&&r.floor===3){
+     const j=b.enemies.findIndex(e=>e.monsterId==='map4_canopy_orion'&&e.hp>0);
+     action=orionTacticalAction(b,options,j,{guard:opts.altarShield})??action;
+    }
     if(studyFight)add(studyFight.queued,action.skillId??action.itemId??action.type,1);
     setPending(b,action,{wordId:'synthetic-answer'});
     const correct=answer()<opts.rate;
@@ -544,6 +626,7 @@ function campaign(opts, seed) {
    const completedTrace=studyFight?{...studyFight,outcome:b.result,rounds:b.round,asked,after:vitals(),
     itemsAfter:structuredClone(s.game.items),livingEnemies:b.enemies.filter(e=>e.hp>0).length}:null;
    const res=afterBattle(rewardData,s);
+   captureRank();
    if(completedTrace)a.lateTrace.push({...completedTrace,growth:res.growth,lootGold:res.loot?.gold??0,
     lootCount:res.loot?.gear?.length??0});
    a.found+=res.loot?.gear?.length??0;
@@ -570,6 +653,22 @@ function campaign(opts, seed) {
  }
  if(!s.run&&!a.halt)town();
  a.final=saved();
+ captureRank();
+ if(traceProgression){
+  const defeats=s.game.catalog?.defeats??{};
+  const ids=new Set([...baseOrdinary.values()].flatMap(set=>[...set]));
+  a.bestiary={
+   currentAward:s.game.guildRecords?.bestiary?.length??0,
+   // Shared monster ID across tiers counts once for fame.
+   byThreshold:[1,3,5,10,20,30].map(k=>{
+    const reached=[...ids].filter(id=>(defeats[id]??0)>=k);
+    const bonus=reached.filter(id=>(defeats[id]??0)<30).reduce((sum,id)=>
+     sum+guildPointBase(data,data.monsters.get(id).rank)*(data.balance.guild_points?.bestiary_multiplier??5),0);
+    return {defeats:k,reached:reached.length,total:ids.size,extraFameAtEndpoint:bonus};
+   }),
+   byStar:Object.fromEntries([...baseOrdinary].map(([star,ids])=>[star,Object.fromEntries([...ids].sort().map(id=>[id,defeats[id]??0]))])),
+  };
+ }
  if(checkpoints.includes(a.battles))a.snapshots[a.battles]=a.final;
  a.censor=a.halt??(a.battles>=limit?'battle horizon':'trip horizon');
  a.firstBoss=Object.fromEntries(Object.entries(times));
