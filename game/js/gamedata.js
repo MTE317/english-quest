@@ -1,5 +1,6 @@
+import { installExtraNamedDrops } from './drop-refresh-named.js?v=named-reward-1';
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=difficulty-equipment-1';
-import { validateDropRefresh } from './drop-refresh.js?v=town-recovery-1';
+import { validateDropRefresh } from './drop-refresh.js?v=named-reward-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=difficulty-equipment-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=rarity-release-1';
 import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=difficulty-equipment-1';
@@ -261,7 +262,10 @@ export function buildGameData(raw) {
   installRecipeUnlocks(world, raw.recipeUnlocks);
   installDropRefreshMaterials(world);
   installDropRefreshIncense(world);
-  if (world.balance.loot_refresh?.active === true && fullWorld && world.monsterMaterialDrops) installDropRefreshLineup(world);
+  if (world.balance.loot_refresh?.active === true && fullWorld && world.monsterMaterialDrops) {
+    installDropRefreshLineup(world);
+    installExtraNamedDrops(world);
+  }
   validateDropRefresh(world);
   return world;
 }

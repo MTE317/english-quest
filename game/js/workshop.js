@@ -9,7 +9,7 @@ import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-grow
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
 import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=town-recovery-1';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=ordinary-rarity-ap-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=town-recovery-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=named-reward-1';
 import { facilityLevel, workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
 import { consumeMaterials } from './temple.js?v=town-recovery-1';

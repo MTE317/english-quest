@@ -1,9 +1,10 @@
+import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=named-reward-1';
 import { ON_HIT_AFFIX_GENERATION, randomOnHitActive } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
 import {essenceRefreshActive} from './essence-grades.js?v=essence-refresh-1';
 import { rarityFirstForRun } from './rarity-first.js?v=ordinary-rarity-ap-1';
 import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=difficulty-equipment-1';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=rarity-release-1';
-import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear } from './drop-refresh.js?v=town-recovery-1';
+import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear, rollExtraNamedGear } from './drop-refresh.js?v=named-reward-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=difficulty-equipment-1';
 import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
@@ -265,6 +266,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     const weight=({category,kind})=>dropIncenseWeight(ruleSnapshot,star,category,kind,category==='armor'?kind.split(':')[0]:undefined);
     const ordinary=enemies.length>0&&enemies.every(enemy=>['normal','strong'].includes(dropRefreshRole(data,enemy)));
     const generations={
+      namedGeneration:ruleSnapshot?.worldVersion ? (ruleSnapshot.namedDropGeneration??0) : NAMED_DROP_GENERATION,
       lineupGeneration:ruleSnapshot?.worldVersion ? (ruleSnapshot.dropLineupGeneration??0) : (data.dropRefreshRoleIdentityVersion??0),
       // 開始済み遠征に新しい抽選率を遡及しない。フィールドのない旧保存は基準表。
       ordinaryWeights:ruleSnapshot?.worldVersion ? (ruleSnapshot.ordinaryRarityWeights??null) : undefined,
@@ -272,6 +274,10 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     };
     if(ranked&&ordinary)gear.push(...rollOrdinaryBattleGear(data,game,star,rng,weight,generations));
     else for (const enemy of enemies) gear.push(...rollDropRefreshGearSet(data,game,enemy,star,rng,weight,ranked,true,generations));
+    if (ranked) for (const enemy of enemies) {
+      const named=rollExtraNamedGear(data,game,enemy,star,rng,generations);
+      if (named) gear.push(named);
+    }
     return {gold,materials:Object.entries(mats).map(([id,count])=>({id,count})),gear};
   }
   if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId) || usesMap1Loot(data, ruleSnapshot, dungeonId) || usesRegionalCraftingLoot(data, ruleSnapshot, dungeonId)) {
