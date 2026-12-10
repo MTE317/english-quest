@@ -1,30 +1,30 @@
 import { rarityFirstGear, RARITY_FIRST_IDS } from '../rarity-first.js?v=ordinary-rarity-ap-1';
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
-import { availableJobs } from '../growth.js?v=lineup-after-named-1';
+import { availableJobs } from '../growth.js?v=status-after-mnd-1';
 import { basicMaterialLabel, basicMaterialPayment } from '../basic-materials.js?v=rarity-release-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
-import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=lineup-after-named-1';
-import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=difficulty-equipment-1';
-import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=lineup-after-named-1';
+import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=status-after-mnd-1';
+import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=status-after-mnd-1';
+import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=status-after-mnd-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
-import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=lineup-after-named-1';
+import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=status-after-mnd-1';
 import { essenceExchangeLimit, exchangeEssences, essenceExchangeCost, canExchangeEssence } from '../essence-exchange.js?v=essence-refresh-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=lineup-after-named-1';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
-import { knownCraftMaterialSources } from '../craft-material-sources.js?v=lineup-after-named-1';
-import { isRecipeUnlocked } from '../recipe-unlocks.js?v=lineup-after-named-1';
-import { equipmentBaseRows } from '../equipment-picker-model.js?v=lineup-after-named-1';
+import { knownCraftMaterialSources } from '../craft-material-sources.js?v=status-after-mnd-1';
+import { isRecipeUnlocked } from '../recipe-unlocks.js?v=status-after-mnd-1';
+import { equipmentBaseRows } from '../equipment-picker-model.js?v=status-after-mnd-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
-import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=lineup-after-named-1';
-import { equipmentDetails, itemShopView } from './town-shops.js?v=lineup-after-named-1';
+import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=status-after-mnd-1';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=status-after-mnd-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=lineup-after-named-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=status-after-mnd-1';
 import { goldJobCandidates, goldJobUnlockActive, goldJobUnlockFee, unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=town-recovery-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
-import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=lineup-after-named-1';
+import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=status-after-mnd-1';
 import { availableStones, starStonePlan, starStoneActive, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=difficulty-equipment-1';
-import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=ordinary-rarity-ap-1';
+import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=status-after-mnd-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
@@ -599,11 +599,12 @@ export function workshopView(data, g, act, rng, selection) {
     const showPreview = () => {
       const material = data.materials.get(materialSelect.value);
       const preferred = material ? enchantFamilies(data, def, material) : [];
-      // Show the newly available proc before the list truncates at five effects.
+      // Show the newly available proc and MND before the list truncates at five effects.
       // Display order is independent of the actual weighted roll.
       const preferredDisplay = [
         ...preferred.filter(id => id.startsWith('STATUS_ON_HIT:')),
-        ...preferred.filter(id => !id.startsWith('STATUS_ON_HIT:')),
+        ...preferred.filter(id => id === 'MND'),
+        ...preferred.filter(id => id !== 'MND' && !id.startsWith('STATUS_ON_HIT:')),
       ];
       const guide=modern?affixV2Material(data,def,material):null;
       const probabilities=modern&&(ranked||item.craftRating||!def.uniquePool&&!item.crafted)?commonAffixV2Preview(data,def,material):[];

@@ -1,0 +1,104 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
+import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
+import { MemoryStorage, seededRng } from './helpers.js';
+import { GameSession } from '../js/save.js';
+import { startRun } from '../js/dungeon.js';
+import { rollBattleLoot } from '../js/loot.js';
+import { affixV2CommonBasis, commonAffixV2Preview, affixV2Sample, AFFIX_V2 } from '../js/affix-rulebook-v2.js';
+import { baseStat, computeStats, gearDef, makeGear } from '../js/character.js';
+import { equipmentEffectRows, equipmentProjection } from '../js/equipment-picker-model.js';
+import { enchant, enchantCandidates, reroll } from '../js/workshop.js';
+import { ENCHANT_POWDER_ID } from '../js/workshop-materials.js';
+
+const data = await loadLiveData();
+const initial = () => createNewGame(data, defaultPartySpecs(data));
+const site = 'map1_grassland';
+const slime = {monsterId:'slime'};
+const marker = {mndAffixGeneration:1};
+const light = data.materials.get('essence_light_1');
+const candidate = (slot, kind, extra={}) => ({id:'test',star:1,slot,kind,...marker,...extra});
+
+test('ランダムMNDは旧個体・盾・固定回復杖には出ず、部位・武器種・エッセンスで重みが変わる',()=>{
+  const affix = (def, material) => commonAffixV2Preview(data,def,material).find(x=>x.id==='MND');
+  const staff = candidate('weapon','staff');
+  assert.equal(affix({...staff,mndAffixGeneration:undefined}),undefined);
+  assert.equal(affix(candidate('shield')),undefined);
+  assert.equal(affix({...staff,id:'cr1_staff'}),undefined);
+  assert.equal(affix({...staff,intrinsicEffects:{MND:4}}),undefined);
+  assert.equal(affix({...staff,excludedCommonIds:['MND']}),undefined);
+  assert.deepEqual(['staff','fan','instrument','sword','tome'].map(k=>affix(candidate('weapon',k)).weight.toFixed(2)), ['5.10','3.75','3.75','3.00','1.95']);
+  assert.deepEqual(['head','body','arm','cloak','accessory'].map(k=>affix(candidate(k)).weight),[1.75,1.75,1.75,2.75,4]);
+  assert.ok(affix(staff,light).probability>affix(staff).probability);
+  assert.equal(affix(staff,data.materials.get('essence_life_1')).preferred,true);
+  assert.equal(affix(staff,data.materials.get('essence_fire_1')).preferred,false);
+  const basis = affixV2CommonBasis(data,staff,affix(staff),'origin');
+  assert.deepEqual([basis.min,basis.max,basis.rarity],[1,4,1]);
+  assert.equal(affixV2Sample(basis,()=>1,1),Math.round(40*basis.scale)/10);
+});
+
+test('新規遠征と取得個体のみ対象。再読込、全再付与、数値再抽選で個体・出典を保持する',()=>{
+  const storage=new MemoryStorage(), session=new GameSession({storage});
+  session.startNew(initial());
+  startRun(data,session,{dungeonId:site,stoneId:'00',seed:42});
+  assert.equal(session.run.mndAffixGeneration,1);
+  const loaded = new GameSession({storage});
+  loaded.load(data);
+  assert.equal(loaded.run.mndAffixGeneration,1);
+  const old = {...loaded.run};delete old.mndAffixGeneration;
+  const game=initial();game.gold=1000000;game.storage.materials[ENCHANT_POWDER_ID]=2000;
+  const rng=seededRng(423), oldRng=seededRng(423);
+  const drops = snapshot => rollBattleLoot(data,game,site,1,[slime],snapshot===old?oldRng:rng,{ruleSnapshot:snapshot}).gear;
+  const modern=[], previous=[];
+  for(let i=0;i<300;i++){modern.push(...drops(loaded.run));previous.push(...drops(old));}
+  assert.ok(previous.every(x=>!Object.hasOwn(x.affixes,'MND')&&!x.affixContext.mndAffixGeneration));
+  const gear=modern.find(x=>Object.hasOwn(x.affixes,'MND'));
+  assert.ok(gear);
+  const def=gearDef(data,gear), uid=gear.uid, rarity=gear.rarity, slots=Object.keys(gear.affixes).length;
+  assert.ok(enchantCandidates(data,def).includes('MND'));
+  assert.match(reroll(data,game,gear,'MND',()=>0),/MND/);
+  const raw=gear.affixes.MND;
+  reroll(data,game,gear,'MND',()=>.999);
+  assert.ok(gear.affixes.MND>raw);
+  assert.equal(gear.affixPositions.MND,.999);
+  enchant(data,game,gear,null,rng);
+  assert.equal(gear.uid,uid);
+  assert.equal(gear.rarity,rarity);
+  assert.equal(Object.keys(gear.affixes).length,slots);
+  assert.equal(gear.affixContext.mndAffixGeneration,1);
+  const legacy=previous.find(x=>x.rarity!=='common');
+  enchant(data,game,legacy,null,oldRng);
+  assert.equal(legacy.affixes.MND,undefined);
+  assert.equal(legacy.affixContext.mndAffixGeneration,undefined);
+  game.storage.gear.push(gear,legacy);
+  new GameSession({storage}).startNew(game);
+  const reloaded=new GameSession({storage});reloaded.load(data);
+  assert.deepEqual(reloaded.game.storage.gear.find(x=>x.uid===uid),gear);
+});
+
+test('基礎20%内だけを能力・装備比較へ合算。固定杖・旧個体・強化・職替えと分離する',()=>{
+  const g=initial(), m=g.party[0]; m.job='white_mage';m.lv=10;
+  const makeMnd = (id,raw,context=marker) => ({...makeGear(g,id,{affixes:{MND:raw},affixOrigins:{MND:'common'},
+    effectSchema:AFFIX_V2, affixGeneration:AFFIX_V2, affixContext:context}),dropRefresh:true});
+  const id=[...data.equipment.values()].find(x=>x.slot==='accessory'&&x.star===1&&!x.unique).id;
+  const staff={...makeGear(g,'cr1_staff',{enh:5}),dropRefresh:true};
+  m.equip={weapon:staff};
+  const raw=35.7, accessory=makeMnd(id,raw), previous=makeMnd(id,raw,{});
+  const baseWhite=baseStat(data,m,'mnd'), fixed=gearDef(data,staff).intrinsicEffects.MND;
+  const before=computeStats(data,m).mnd;
+  assert.equal(before,baseWhite+fixed);
+  const change=equipmentProjection(data,m,'accessory1',accessory).rows.find(x=>x.id==='mnd');
+  assert.deepEqual([change.from,change.to],[before,before+Math.floor(baseWhite*.2)]);
+  const visible=equipmentEffectRows(data,m,accessory).find(row=>row.key==='MND');
+  assert.equal(visible.amount,'+36');assert.match(visible.note,/20%/);
+  m.equip.accessory1=accessory;m.equip.accessory2=previous;
+  assert.equal(computeStats(data,m).mnd,change.to);
+  accessory.enh=10;
+  assert.equal(computeStats(data,m).mnd,change.to);
+  m.job='black_mage';
+  const baseBlack=baseStat(data,m,'mnd');
+  assert.equal(computeStats(data,m).mnd,baseBlack+fixed+Math.floor(baseBlack*.2));
+  m.equip.accessory1=previous;delete m.equip.accessory2;
+  assert.equal(computeStats(data,m).mnd,baseBlack+fixed);
+});

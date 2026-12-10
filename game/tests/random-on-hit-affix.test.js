@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { activeOnHitStacking, normalOnHitRates } from '../js/on-hit-status.js';
 import assert from 'node:assert/strict';
 import { buildGameData } from '../js/gamedata.js';
 import { loadRaw } from '../verification/monster-materials-v2/supply.mjs';
@@ -8,7 +9,7 @@ import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { canEquip, gearAffixValue, gearDef, makeGear, maxHp, maxMp } from '../js/character.js';
 import { createBattle, makeEnemy, nextTurn, resolvePending, setPending } from '../js/battle.js';
 import { GameSession } from '../js/save.js';
-import { startRun } from '../js/dungeon.js';
+import { startRun, startNextBattle } from '../js/dungeon.js';
 import { rollBattleLoot } from '../js/loot.js';
 import { dropRefreshPool, rollDropRefreshGearSet } from '../js/drop-refresh.js';
 import { enchant, enchantDefinition, reroll } from '../js/workshop.js';
@@ -18,6 +19,10 @@ import { withCraftFixedEffects } from '../js/individual-equipment.js';
 const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
 raw.balance.loot_refresh.active=true;
 const data=buildGameData(raw);
+const beforePublishing={...data,affixV2:{...data.affixV2,onHitStacking:{...data.affixV2.onHitStacking,enabled:false}}};
+assert.equal(activeOnHitStacking(data),0); // checked current release configuration
+data.affixV2.onHitStacking={...data.affixV2.onHitStacking,enabled:true}; // candidate fixture, not live switch
+
 const leaf=(id,star=1)=>dropRefreshPool(data,star).find(g=>g.defs.some(g=>g.id===id));
 const def=(id,star=1)=>leaf(id,star).defs.find(d=>d.id===id);
 const flags={onHitGeneration:1};
@@ -107,6 +112,7 @@ test('旧遠征は新候補を抽選せず、出発スナップショットと�
  startRun(data,s,{dungeonId:'map1_grassland',stoneId:'00',seed:9});
  const again=new GameSession({storage});again.load(data);
  assert.equal(again.run.onHitAffixGeneration,1);
+ assert.equal(again.run.onHitStackingGeneration,1);
  assert.deepEqual(again.game.storage.gear.find(x=>x.uid===newItem.uid),newItem);
  assert.equal(again.game.storage.gear.find(x=>x.uid===oldItem.uid).affixContext.onHitAffixGeneration,undefined);
  const enemy=makeEnemy(data,'slime',{dungeonId:'map1_grassland'});
@@ -136,7 +142,7 @@ function scene(seed,options={}){
  const e=options.boss?'map1_well_keeper':'slime';
  const enemies=Array.from({length:options.whip?8:1},()=>Object.assign(makeEnemy(data,e,{dungeonId:options.boss?'map1_well':'map1_grassland',boss:!!options.boss}),
    {hp:90000,maxHp:90000,evasion:0,weak:[],strongWeak:[],resist:[],immune:[],...options.enemy}));
- const b=createBattle(data,g,{enemies,seed});
+ const b=createBattle(data,g,{enemies,seed,onHitStackingGeneration:options.generation??0});
  assert.equal(b.affixRulesGeneration,2);
  b.round=1;b.turn={side:'ally',i:0,bleedProcessed:true};b.queue=[];
  if(options.react){
@@ -148,6 +154,7 @@ function scene(seed,options={}){
  setPending(b,options.skill?{type:'skill',skillId:'warrior_A01',target:0}:{type:'attack',target:0},{wordId:'proof'});
  assert.equal(resolvePending(data,g,b,true).blocked,undefined);
  if(options.whip)assert(b.enemies.slice(1).some(e=>e.hp<90000),'全体通常攻撃が命中していない');
+ if(options.record) return b.enemies.map(e=>({...e.statusHits}));
  return b.enemies.map(e=>Object.values(e.statusHits??{}).reduce((a,v)=>a+v,0));
 }
 test('鞭8体・追撃・二刀流・重複装飾で追加抽選せず、技能や耐性無効では発動しない',()=>{
@@ -171,11 +178,58 @@ test('鞭8体・追撃・二刀流・重複装飾で追加抽選せず、技能�
 
 test('反撃が実際に命中しても、武器と装飾からは状態異常を抽選しない',()=>{
  let reactions=0;
- for(let i=1;i<=100;i++){
+ for(let i=1;i<=100;i++)for(const generation of [0,1]){
   const seed=Math.imul(i,0x9e3779b9)>>>0;
-  const out=scene(seed,{weapon:{[poison]:8,COUNTER:100},accessory:{[burn]:5},react:true,enemy:{skillProfile:null,magicRate:0}});
+  const out=scene(seed,{weapon:{[poison]:8,COUNTER:100},accessory:{[burn]:5},generation,react:true,enemy:{skillProfile:null,magicRate:0}});
   assert.deepEqual(out.statuses,[]);
   reactions+=+out.damaged;
  }
  assert(reactions>0,'反撃のダメージが実測できていない');
+});
+
+test('遠征の戦闘ルールはセーブと次の戦闘でも出発時の世代を維持',()=>{
+ for(const mode of ['old','new','pending-release']){
+  const storage=new MemoryStorage(), s=new GameSession({storage});
+  s.startNew(fresh());
+  const rules=mode==='pending-release'?beforePublishing:data;
+  startRun(rules,s,{dungeonId:'map1_grassland',stoneId:'00',seed:99});
+  if(mode==='old')s.updateRun(r=>{ delete r.onHitStackingGeneration; });
+  const reloaded=new GameSession({storage});
+  reloaded.load(rules);
+  startNextBattle(rules,reloaded);
+  assert.equal(reloaded.run.battle.onHitStackingGeneration,mode==='new'?1:undefined);
+  const again=new GameSession({storage});
+  again.load(rules);
+  assert.deepEqual(again.run.battle,reloaded.run.battle);
+ }
+});
+
+test('通常攻撃の加算上限を個別に適用し、既存の単一固定効果を下げない',()=>{
+ const sources=[['poison',.08],['poison',.05],['burn',.05]];
+ const additive={mode:'additive',singleCap:.5,defaultCap:.15,caps:{poison:.20}};
+ assert.deepEqual(normalOnHitRates(sources,additive),[['poison',.13],['burn',.05]]);
+ const max={...additive,mode:'maximum'};
+ assert.deepEqual(normalOnHitRates(sources,max),[['poison',.08]]);
+ assert(Math.abs(normalOnHitRates(sources,{...additive,mode:'independent'})[0][1]-.126)<1e-12);
+ assert.deepEqual(normalOnHitRates([...sources,['poison',.08],['stun',.30],['stun',.10]],additive),
+   [['poison',.20],['burn',.05],['stun',.30]]);
+});
+
+test('新遠征の実戦で同じ状態を加算、異なる状態も個別抽選し、副対象・技能には出ない',()=>{
+ const weapon={[poison]:8}, accessory={[poison]:5}, accessory2={[burn]:5};
+ let before=0, after=0, burns=0, combined=0, bossImmune=0;
+ for(let i=1;i<=700;i++) {
+  const seed=Math.imul(i,0x9e3779b9)>>>0;
+  const opts={weapon,accessory,accessory2,record:true};
+  const [old]=scene(seed,opts), [cur]=scene(seed,{...opts,generation:1});
+  before+=old.poison??0;after+=cur.poison??0;burns+=cur.burn??0;
+  combined+=+(!!cur.poison&&!!cur.burn);
+  const [main,...other]=scene(seed,{...opts,generation:1,whip:true});
+  assert((main.poison??0)<=1&&(main.burn??0)<=1&&other.every(x=>!Object.keys(x).length));
+  const [skill]=scene(seed,{...opts,generation:1,skill:true});
+  assert.deepEqual(skill,{});
+  const [boss]=scene(seed,{...opts,generation:1,boss:true,enemy:{statusAffinity:{poison:'×'}}});
+  bossImmune+=boss.poison??0;
+ }
+ assert(after>before && burns>0 && combined>0 && bossImmune===0);
 });
