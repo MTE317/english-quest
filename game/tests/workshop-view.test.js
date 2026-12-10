@@ -231,10 +231,18 @@ test('工房では武器16種と防具9種を★・製作可否と組み合わ�
   assert.ok(definitions().every(def => def.kind === 'sword' && def.star === 2));
 }));
 
-test('解放した装備は工房Lv1で素材と費用を払って制作・評価・分解できる', async t => {
+test('旧制作プロファイルでは解放した装備を工房Lv1で素材と費用を払って制作・評価・分解できる', async t => {
   t.mock.method(globalThis, 'fetch', async url => {
     const file = new URL(url).pathname.split('/').at(-1);
-    try { return new Response(await readFile(dataPath(file), 'utf8')); }
+    try {
+      const content=await readFile(dataPath(file),'utf8');
+      if(file==='balance.json') {
+        const historical=JSON.parse(content.replace(/^\uFEFF/,''));
+        historical.loot_refresh.publish=false;
+        return new Response(JSON.stringify(historical));
+      }
+      return new Response(content);
+    }
     catch (error) {
       if (error.code !== 'ENOENT') throw error;
       return new Response(null, { status: 404 });

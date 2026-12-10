@@ -1,7 +1,8 @@
-import { essenceConversionTarget } from '../essences.js?v=star-zero-1';
-import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=star-zero-1';
+import { essenceConversionTarget } from '../essences.js?v=drop-refresh-1';
+import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=drop-refresh-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks } from '../monster-catalog.js?v=guild-points-1';
+import { dropRefreshMonsterDropText, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=drop-refresh-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
@@ -41,18 +42,20 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
   const statusText = [...data.statusEffects.values()].map(s =>
     `${s.name} ${monster.isBoss && (data.balance.battle_formulas?.boss_status_immune ?? []).includes(s.id)
       ? '×' : monster.statusAffinity?.[s.id] ?? '〇'}`).join('・');
-  const loot = monsterLootSummary(data, monster, dungeonId);
+  const dropInfo = known.drops ? dropRefreshMonsterInfo(data, game, monster, dungeonId) : null;
+  const dropRefresh = data.balance?.loot_refresh?.active === true;
+  const loot = !dropRefresh || known.drops ? monsterLootSummary(data, monster, dungeonId) : null;
   const displayMaterial = id => data.materials.get(id)?.name ?? id;
-  const drops = loot.materials.map(({ id, min, max, chance }) => {
+  const drops = (loot?.materials ?? []).map(({ id, min, max, chance }) => {
     const quantity = max > 1 ? ' ×' + (min === max ? min : min + '〜' + max) : '';
     const rate = chance == null ? '' : '（' + Math.round(chance * 100) + '%）';
     return displayMaterial(id) + quantity + rate;
   });
-  drops.push(...loot.unique.map(id => data.equipment.get(id)?.name).filter(Boolean));
+  drops.push(...(loot?.unique ?? []).map(id => data.equipment.get(id)?.name).filter(Boolean));
   // Do not look up or render conversion data from a still-locked drop list.
-  const essenceDrops=known.drops ? revealedEssenceDrops(data,game,monster,loot).filter(({ material }) => material).map(({material,essence})=>
+  const essenceDrops=known.drops && !dropRefresh ? revealedEssenceDrops(data,game,monster,loot).filter(({ material }) => material).map(({material,essence})=>
     `${material.name} → ${essence.name}（${data.essences.conversionCount}個で1個）`):[];
-  const stolen = loot.steal.map(displayMaterial).join('・') || 'なし';
+  const stolen = (loot?.steal ?? []).map(displayMaterial).join('・') || 'なし';
   const stats = sample ? `${monster.fixedStats ? '通常個体・固定Lv' : '記録Lv'} ${sample.lv}：MP ${sample.mp}・攻撃 ${Math.round(sample.str)}・魔力 ${Math.round(sample.mag)}・防御 ${Math.round(sample.def)}・魔防 ${Math.round(sample.res)}・素早さ ${Math.round(sample.spd)}`
     : '戦闘での記録なし';
   const reward = publicMonsterReward(data, monster);
@@ -66,7 +69,9 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
       row('攻撃属性相性', known.elements ? elementText : seenElements.length ? `判明済み：${seenElements.join('・')} ／ ${waiting(count, threshold.elements)}` : waiting(count, threshold.elements)),
       row('状態異常相性', unlock('statuses', statusText)),
       row('HP以外の能力・取得経験値/AP', unlock('stats', `${stats}${xp ? ` ／ ${xp}` : ''}`)),
-      row(loot.map1 && !dungeonId ? 'MAP1のドロップ・盗品候補' : 'ドロップ・盗品候補', unlock('drops', `ドロップ：${drops.join('・') || 'なし'}${loot.introVaries ? '（草原・井戸では一部異なる）' : ''} ／ 盗品候補：${stolen}`)),
+      row(dropRefresh ? 'ドロップ候補' : loot?.map1 && !dungeonId ? 'MAP1のドロップ・盗品候補' : 'ドロップ・盗品候補',
+        unlock('drops', dropRefresh ? (dropInfo ? dropRefreshMonsterDropText(data,dropInfo) : '公開ダンジョンの戦利品は未確認です。')
+          : `ドロップ：${drops.join('・') || 'なし'}${loot?.introVaries ? '（草原・井戸では一部異なる）' : ''} ／ 盗品候補：${stolen}`)),
       essenceDrops.length ? row('通常素材の変換先',el('ul',{},essenceDrops.map(value=>el('li',{},value)))):null,
     ),
   ];

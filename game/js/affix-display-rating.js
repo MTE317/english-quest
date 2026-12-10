@@ -1,4 +1,4 @@
-import { AFFIX_V2, affixV2CommonBasis } from './affix-rulebook-v2.js?v=star-zero-1';
+import { AFFIX_V2, affixV2CommonBasis } from './affix-rulebook-v2.js?v=drop-refresh-1';
 
 const TIERS = [
   [0, 'common'],

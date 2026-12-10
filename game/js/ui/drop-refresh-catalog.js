@@ -1,0 +1,84 @@
+import { el } from '../dom.js?v=skill-growth-2';
+import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=drop-refresh-1';
+import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=drop-refresh-1';
+
+const CATEGORY_LABELS = { weapon:'武器', armor:'防具', shield:'盾', cloak:'マント', accessory:'装飾品' };
+const fmtRate = value => (Math.round(value * 1000) / 10) + '%';
+const worldNodes = data => data.worldRoutes?.nodes ?? [];
+const siteRank = (data,node) => data.dungeons.get(node.id)?.rank ?? node.rank;
+
+export function dropRefreshSiteInfo(data, dungeonId) {
+  const node = worldNodes(data).find(row => row.id === dungeonId);
+  if (!dropRefreshActive(data) || !node || node.pending) return null;
+  const star = siteRank(data,node);
+  const pool = dropRefreshPool(data,star);
+  const totals = new Map();
+  for (const { category, weight } of pool) totals.set(category, (totals.get(category) ?? 0) + weight);
+  const sum = [...totals.values()].reduce((a,b) => a+b,0);
+  return {
+    star,
+    categories: [...totals].map(([key,value]) => ({ label:CATEGORY_LABELS[key], rate:value/sum })),
+  };
+}
+
+/** Use only discovered locations in the global bestiary, otherwise show the purchased site's specifics. */
+export function dropRefreshMonsterInfo(data, game, monster, dungeonId) {
+  if (!dropRefreshActive(data)) return null;
+  const visited = new Set([...(game.worldJourney?.seen ?? []), ...(game.worldJourney?.visited ?? [])]);
+  const stars = [...new Set(worldNodes(data).filter(node => !node.pending
+    && (dungeonId ? node.id === dungeonId : visited.has(node.key) || game.cleared?.[node.id] > 0)
+    && (node.habitat ?? []).some(({id})=>id === monster.id)).map(node => siteRank(data,node)))].sort((a,b)=>a-b);
+  if (dungeonId && !stars.length) return null;
+  const role = dropRefreshRole(data, { monsterId: monster.id, boss: monster.isBoss, bounty: monster.role === 'bounty',
+    rewardProfile: data.rewardProfiles?.[monster.id] });
+  const equipmentChance = data.balance.loot_refresh.equipmentChance[role];
+  const rewards = stars.map(star => {
+    const named = ['midboss','boss','bounty'].includes(role) ? dropRefreshNamed(data,monster.id,star) : [];
+    const totalWeight = named.reduce((n,row)=>n+row.weight,0);
+    return {
+      star,
+      materials: dropRefreshMaterialCandidates(data,monster.id,star,role),
+      steal: role==='bounty' ? 'なし' : `魔素 ★${star}`,
+      named: named.map(({def,weight})=>({ id:def.id, name:def.name, rate:equipmentChance*weight/totalWeight })),
+    };
+  });
+  return { role, equipmentChance, rewards };
+}
+
+export function dropRefreshMonsterDropText(data, info) {
+  const displayMaterial = ({ id, min, max, chance }) => {
+    const quantity = min===max ? (min > 1 ? '×'+min : '') : '×'+min+'〜'+max;
+    return (data.materials.get(id)?.name ?? id) + quantity + '（' + fmtRate(chance) + '）';
+  };
+  const rates = info.role === 'normal' ? '（強敵個体は別）' : '';
+  const lines = info.rewards.map(({star,materials,named,steal}) =>
+    `★${star}：${materials.map(displayMaterial).join('・')} ／ `
+    + (named.length ? '固有装備 ' + named.map(({name,rate}) => name + '（' + fmtRate(rate) + '）').join('・') : '共通装備')
+    + ' ／ 盗品候補：' + steal);
+  return [`装備ドロップ：${fmtRate(info.equipmentChance)}${rates}`, ...lines,
+    ...(!lines.length ? ['魔素と装備の★は出現ダンジョンに対応します。'] : [])].join(' ／ ');
+}
+
+export function dropRefreshCollectionRows(data, game) {
+  const targets = new Set([...worldNodes(data).filter(node => !node.pending).map(node=>siteRank(data,node))]);
+  const collected = new Set(game.catalog?.gear ?? []);
+  return [...targets].sort((a,b)=>a-b).flatMap(star => {
+    const ids = new Set(dropRefreshPool(data,star).flatMap(row => row.defs.map(def=>def.id)));
+    return ids.size ? [{star, total:ids.size, collected:[...ids].filter(id=>collected.has(id)).length}] : [];
+  });
+}
+
+export function dropRefreshCollectionView(data, game) {
+  return [
+    el('h2', {}, '装備収集'),
+    el('p', { class:'small muted' }, '無事に持ち帰った共通装備の種類を、★ごとに記録します。固有装備とモンスター図鑑の完成率は別です。'),
+    el('ul', { class:'small' }, dropRefreshCollectionRows(data,game).map(({star,total,collected})=>
+      el('li', {}, `★${star}：${collected} / ${total}種`))),
+  ];
+}
+
+export function showSiteDropRates(info) {
+  if (!info) return null;
+  return el('p', {class:'small muted'}, `入手装備：★${info.star} ／ 共通装備の内訳（探索香なし）：`,
+    info.categories.map(({label,rate})=>label+fmtRate(rate)).join('・'));
+}

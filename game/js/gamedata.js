@@ -1,18 +1,22 @@
-import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=star-zero-1';
-import { installStartingEquipment } from './starter-equipment.js?v=star-zero-1';
-import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=star-zero-1';
+import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=drop-refresh-1';
+import { validateDropRefresh } from './drop-refresh.js?v=drop-refresh-1';
+import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=drop-refresh-1';
+import { installDropRefreshIncense } from './drop-refresh-incense.js?v=drop-refresh-1';
+import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=drop-refresh-1';
+import { installStartingEquipment } from './starter-equipment.js?v=drop-refresh-1';
+import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=drop-refresh-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installCombatRulebook } from './combat-rulebook.js?v=mnd-healing-1';
 import { installWeaponCrafting, weaponCraftingDefinitions } from './weapon-crafting.js';
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
-import { installMaterialCraftRecipes } from './craft-access.js?v=star-zero-1';
-import { installRecipeUnlocks } from './recipe-unlocks.js?v=star-zero-1';
-import { installMonsterMaterialDrops } from './monster-material-drops.js?v=intro-crafting-1';
-import { installEssenceData } from './essences.js?v=star-zero-1';
+import { installMaterialCraftRecipes } from './craft-access.js?v=drop-refresh-1';
+import { installRecipeUnlocks } from './recipe-unlocks.js?v=drop-refresh-1';
+import { installMonsterMaterialDrops } from './monster-material-drops.js?v=drop-refresh-1';
+import { installEssenceData } from './essences.js?v=drop-refresh-1';
 import { installWorldData } from './world-journey.js?v=expedition-days-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
-import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=star-zero-1';
+import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=drop-refresh-1';
 import { denominateGoldData } from './gold.js?v=skill-growth-2';
 // ゲームで使う data/ のファイルをまとめて読み、ID で引ける形にする。
 import { loadCsv, loadJson, loadOptional } from './data.js?v=skill-growth-2';
@@ -91,7 +95,7 @@ const FILES = {
   kokuinSlots: 'kokuin_slots.csv', // 旧セーブの刻印枠費用を返還するためだけに読む。
 };
 
-import { installMap1Crafting } from './map1-crafting.js?v=star-zero-1';
+import { installMap1Crafting } from './map1-crafting.js?v=drop-refresh-1';
 import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=enemy-redesign-step6';
 
 const byId = (rows, key = 'id') => new Map(rows.map((r) => [r[key], r]));
@@ -255,7 +259,12 @@ export function buildGameData(raw) {
   installMap1Crafting(world, map1Crafting, raw.worldMap1?.nodes);
   if (map1Crafting) installWeaponCrafting(world, raw.weaponCrafting);
   installMaterialCraftRecipes(installMonsterMaterialDrops(world, raw.monsterMaterialDrops),raw.materialCraftRecipes);
-  return installRecipeUnlocks(world, raw.recipeUnlocks);
+  installRecipeUnlocks(world, raw.recipeUnlocks);
+  installDropRefreshMaterials(world);
+  installDropRefreshIncense(world);
+  if (world.balance.loot_refresh?.active === true && fullWorld && world.monsterMaterialDrops) installDropRefreshLineup(world);
+  validateDropRefresh(world);
+  return world;
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
@@ -465,6 +474,11 @@ export function loadGameData() {
           raw.materialCraftRecipes = (await loadJson('material_craft_recipes_v2.json')).data;
           raw.recipeUnlocks = (await loadJson('recipe_unlocks.json')).data;
         }
+      }
+      // The browser selects the release profile. Direct buildGameData callers can replay
+      // historical configurations or explicitly opt in to test the replacement rules.
+      if (raw.balance.loot_refresh?.publish === true && raw.monsterMaterialDrops) {
+        raw.balance.loot_refresh = { ...raw.balance.loot_refresh, active: true };
       }
       const retiredJobTables = new Set(['jobsAdvanced', 'jobUnlocks', 'jobWeaponApt', 'jobArmorApt', 'skills', 'jobMastery']);
       for (const key of ['jobsAdvanced', 'jobUnlocks', 'jobWeaponApt', 'jobArmorApt', 'skills', 'uniques', 'monsters', 'dungeons', 'dungeonFloors', 'dropTables', 'materials', 'jobMastery']) {

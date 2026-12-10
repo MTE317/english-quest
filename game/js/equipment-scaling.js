@@ -82,7 +82,7 @@ export function equipmentBaseMultiplier(data, def, gear) {
   if (def?.slot === 'weapon' && Number.isFinite(gear?.craftBaseMultiplier) && gear.craftBaseMultiplier > 0) {
     return gear.craftBaseMultiplier;
   }
-  if (gear?.dropRefresh) return 1;
+  if (gear?.dropRefresh) return gear.dropBaseMultiplier ?? 1;
   return gear?.crafted || def?.recipeId
     ? Number(data.balance?.crafting?.base_multiplier ?? 1)
     : rarityBonus(data, gear?.rarity).base;

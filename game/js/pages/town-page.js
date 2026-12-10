@@ -1,27 +1,28 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=star-zero-1';
+import { loadGameData } from '../gamedata.js?v=drop-refresh-1';
 import { GameSession } from '../save.js?v=mnd-healing-1';
-import { normalizeGame } from '../game-state.js?v=star-zero-1';
-import { currentRank, seededRng } from '../dungeon.js?v=star-zero-1';
+import { normalizeGame } from '../game-state.js?v=drop-refresh-1';
+import { currentRank, seededRng } from '../dungeon.js?v=drop-refresh-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, queueRankUpNotice, stayInn, revive, reviveCost,
   feeTier,
-} from '../town.js?v=star-zero-1';
-import { maxHp, maxMp, gearDef } from '../character.js?v=star-zero-1';
-import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=star-zero-1';
-import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=job-materials-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=star-zero-1';
+} from '../town.js?v=drop-refresh-1';
+import { maxHp, maxMp, gearDef } from '../character.js?v=drop-refresh-1';
+import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=drop-refresh-1';
+import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=drop-refresh-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=drop-refresh-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=star-zero-1';
-import { buyGuildHabitat } from '../guild-habitat.js?v=star-zero-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=star-zero-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=drop-refresh-1';
+import { buyGuildHabitat } from '../guild-habitat.js?v=drop-refresh-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=drop-refresh-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { rankFacilityUnlockList, showReturnNotices } from '../ui/return-notices.js?v=star-zero-1';
+import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=drop-refresh-1';
+import { rankFacilityUnlockList, showReturnNotices } from '../ui/return-notices.js?v=drop-refresh-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=study-journal-1';
@@ -60,7 +61,7 @@ const facilityGroups = [
   ] },
   { title: '買い物・強化', cards: [
     { id: 'items', name: '道具屋', icon: 'items', detail: '道具の購入・所持品の売却・調合・エッセンス交換', show: items },
-    { id: 'workshop', name: '工房', icon: 'workshop', detail: '装備の制作・強化・分解',
+    { id: 'workshop', name: '工房', icon: 'workshop', get detail() { return data?.balance?.loot_refresh?.active === true ? '装備の強化・エンチャント・分解' : '装備の制作・強化・分解'; },
       show: () => workshopView(data, session.game, act, rng, workshopSelection) },
     { href: 'study.html', name: '学習日誌', icon: 'gear', detail: '学習時間の記録・素材ガチャ' },
   ] },
@@ -339,7 +340,7 @@ function achievements() {
 function catalog() {
   const tabs = [
     ['monsters', 'モンスター図鑑', '出会ったモンスターの記録は、ここに表示します。'],
-    ['items', 'アイテム図鑑', '武器・防具・道具・素材などの記録は、ここに表示します。'],
+    ['items', data.balance?.loot_refresh?.active === true ? '装備収集' : 'アイテム図鑑', '武器・防具・道具・素材などの記録は、ここに表示します。'],
   ];
   const content = el('section', { class: 'panel', id: 'catalog-content', role: 'region', 'aria-label': '図鑑の内容' });
   const nav = el('div', { class: 'district-switch', role: 'group', 'aria-label': '図鑑の種類' });
@@ -349,6 +350,7 @@ function catalog() {
     const [, title, description] = tabs.find(([key]) => key === id);
     render(content, id === 'monsters'
       ? monsterCatalogView(data, session.game, monsterCatalogSelection)
+      : data.balance?.loot_refresh?.active === true ? dropRefreshCollectionView(data,session.game)
       : [el('h2', {}, title), el('p', { class: 'muted' }, description)]);
   }
   for (const [id, label] of tabs) {

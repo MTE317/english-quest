@@ -1,14 +1,14 @@
 import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=item-pixel-1';
-import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=star-zero-1';
-import { weaponCategoryFeature } from '../individual-equipment.js?v=star-zero-1';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=drop-refresh-1';
+import { weaponCategoryFeature } from '../individual-equipment.js?v=drop-refresh-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=star-zero-1';
-import { LOOT_FORMULAS } from '../loot.js?v=star-zero-1';
-import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=star-zero-1';
-import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=star-zero-1';
+import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=drop-refresh-1';
+import { LOOT_FORMULAS } from '../loot.js?v=drop-refresh-1';
+import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=drop-refresh-1';
+import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=drop-refresh-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=facility-investment-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
-import { goldText, shopView } from './shop-view.js?v=star-zero-1';
+import { goldText, shopView } from './shop-view.js?v=drop-refresh-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 
@@ -19,12 +19,12 @@ const itemCategories = [
 const gearCategories = [
   { id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' },
 ];
-import { intrinsicEffectLines } from './equipment-effect-display.js?v=star-zero-1';
-import { equipmentPercentDisplay } from '../equipment-effects.js?v=star-zero-1';
+import { equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=drop-refresh-1';
+import { equipmentPercentDisplay } from '../equipment-effects.js?v=drop-refresh-1';
 
 const statLabels = {
   attack: '武器攻撃力', offhandAttack: 'サブ攻撃力', def: '防御力', res: '魔法防御力',
-  hp: 'HP', mp: 'MP', str: 'STR', dex: 'DEX', mag: 'MAG', spd: 'SPD', luk: 'LUK',
+  hp: 'HP', mp: 'MP', str: 'STR', dex: 'DEX', mag: 'MAG', mnd: 'MND', spd: 'SPD', luk: 'LUK',
   crit: '会心率', evasion: '回避率', statusResist: '状態異常耐性',
 };
 const percentStats = ['crit', 'evasion', 'statusResist'];
@@ -90,7 +90,7 @@ export function equipmentDetails(data, game, def, gear, { showWeaponFeature = tr
       return el('details', { class: 'shop-member' },
         el('summary', {}, heading, '　装備可'),
         allowed.map(({ slot }) => {
-          const projected = { ...member, equip: { ...member.equip } };
+          const projected = structuredClone(member);
           equipFromStorage(data, { storage: { gear: [gear] } }, projected, slot, gear.uid);
           const current = member.equip[slot];
           const changes = statChanges(computeStats(data, member), computeStats(data, projected), def.slot === 'shield' ? 'shield' : slot);
@@ -99,7 +99,8 @@ export function equipmentDetails(data, game, def, gear, { showWeaponFeature = tr
             changes.length ? el('ul', {}, changes) : el('div', {}, '能力値の変化なし'),
             member.equip.offhand && !projected.equip.offhand ? el('div', {}, 'サブ装備が外れます') : null);
         }));
-    }));
+    }),
+    data.balance?.loot_refresh?.active === true ? equipmentJobList(data,def) : null);
 }
 
 function gearName(def, gear) {

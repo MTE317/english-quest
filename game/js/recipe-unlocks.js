@@ -1,4 +1,4 @@
-import { craftAccess } from './craft-access.js?v=star-zero-1';
+import { craftAccess } from './craft-access.js?v=drop-refresh-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 
 export function installRecipeUnlocks(data, config) {
@@ -85,12 +85,13 @@ function ensureRecipeProgress(data, game) {
 
 /** 導入前の討伐記録を一度だけ引き継ぎ、地図移行後の訪問・踏破も反映する。 */
 export function migrateRecipeProgress(data, game) {
-  if (!data.recipeUnlocks) return;
+  if (data.balance?.loot_refresh?.active === true || !data.recipeUnlocks) return;
   const progress = ensureRecipeProgress(data, game);
   progress.star = Math.max(progress.star, visitedRecipeStar(data.recipeUnlocks, game));
 }
 
 export function recordRecipeArrival(data, game, siteId) {
+  if (data.balance?.loot_refresh?.active === true) return;
   const site = data.recipeUnlocks?.sites.get(siteId);
   if (!site) return;
   const progress = ensureRecipeProgress(data, game);
@@ -98,7 +99,7 @@ export function recordRecipeArrival(data, game, siteId) {
 }
 
 export function recordRecipeVictory(data, game, enemies) {
-  if (!data.recipeUnlocks) return;
+  if (data.balance?.loot_refresh?.active === true || !data.recipeUnlocks) return;
   const { victories } = ensureRecipeProgress(data, game);
   for (const enemy of enemies) {
     const id = enemy.monsterId;
@@ -132,7 +133,7 @@ function meetsRecipeRule(rules, rule, game) {
 
 /** 帰還時の解放状況を出発前と比べ、未確認の通知と一緒に保存する。 */
 export function queueRecipeUnlockNotice(data, game, beforeRun) {
-  if (!data.recipeUnlocks || !beforeRun) return;
+  if (data.balance?.loot_refresh?.active === true || !data.recipeUnlocks || !beforeRun) return;
   migrateRecipeProgress(data, game);
   const added = [...data.recipeUnlocks.requirements]
     .filter(([, rule]) => meetsRecipeRule(data.recipeUnlocks, rule, game) && !meetsRecipeRule(data.recipeUnlocks, rule, beforeRun))
