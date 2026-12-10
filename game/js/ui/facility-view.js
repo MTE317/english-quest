@@ -598,6 +598,41 @@ export function workshopView(data, g, act, rng, selection) {
 }
 
 export function templeExtras(data, g, act, selection = {}, jobIcon = () => uiIcon('temple')) {
+  if (goldJobUnlockActive(data)) {
+    const opened = new Set(availableJobs(data, g).map(job => job.id));
+    const jobs = goldJobCandidates(data);
+    const selected = jobs.find(job => job.id === selection.job) ?? jobs[0];
+    const detail = el('section', { class: 'shop-detail', 'aria-label': 'ジョブの解放条件' });
+    const nodes = new Map();
+    function choose(job) {
+      selection.job = job.id;
+      for (const [id, node] of nodes) node.setAttribute('aria-pressed', String(id === job.id));
+      const fee = goldJobUnlockFee(data, job.id);
+      const label = fee.toLocaleString('ja-JP') + ' G';
+      render(detail, el('header', {}, jobIcon(job), heading(job.name)),
+        el('p', { class: 'shop-description' }, job.role),
+        el('p', {}, job.tier === 'legendary' ? '伝説職' : '追加職'),
+        opened.has(job.id) ? el('p', {}, '解放済み') :
+          btn('解放する（' + label + '）', () => act(game => unlockJob(data, game, job.id)), g.gold < fee),
+        !opened.has(job.id) && g.gold < fee ? el('p', { class: 'error small' }, 'ゴールドが足りません。') : null);
+    }
+    const grid = el('div', { class: 'shop-grid temple-job-grid', role: 'group', 'aria-label': '解放するジョブ' },
+      jobs.map(job => {
+        const status = opened.has(job.id) ? '解放済み' : goldJobUnlockFee(data, job.id).toLocaleString('ja-JP') + ' G';
+        const node = el('button', {type:'button', class:'shop-slot', 'aria-pressed':'false',
+          'aria-label': job.name + '、' + status, onclick: () => choose(job)},
+          el('span', {class:'shop-item-icon','aria-hidden':'true'}, jobIcon(job)),
+          el('span', {class:'shop-slot-name'}, job.name),
+          el('span', {class:'shop-slot-count'}, status));
+        nodes.set(job.id, node);
+        return node;
+      }));
+    if (selected) choose(selected);
+    return [heading('ジョブ解放 ' + opened.size + ' / ' + data.jobs.filter(job => job.skillsReady !== false).length),
+      el('p', {class:'small muted'}, '基本職は初期解放済み。追加職・伝説職はランクや素材に関係なく、ゴールドで1職ずつパーティー共通で解放できます。'),
+      el('p', {}, '所持金：' + g.gold.toLocaleString('ja-JP') + ' G'),
+      selected ? el('div', {class:'shop-layout'}, grid, detail) : null];
+  }
   const rules = [...data.jobUnlocks.values()].filter(rule => {
     const job = data.jobsById.get(rule.job_id);
     return job && job.skillsReady !== false;

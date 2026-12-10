@@ -1073,6 +1073,7 @@
     "retired_shop_investment_gold": [0, 3000, 6000, 11000, 20000, 34000, 70000, 100000, 300000, 500000, 1000000]
   },
   "job_change": {
+    "gold_unlock": { "active": true, "additional": 3000, "legendary": 12000, "first_fee": 500 },
     "unlock_materials_by_temple_level": {
       "2": { "star": 1, "count": 2 },
       "3": { "star": 1, "count": 2 },
