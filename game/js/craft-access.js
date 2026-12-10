@@ -1,6 +1,6 @@
 import { installIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
-import { armorAcquisitionDefinition, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=rarity-release-1';
-import { usesAffixV2 } from './affix-rulebook-v2.js?v=rarity-release-1';
+import { armorAcquisitionDefinition, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=difficulty-equipment-1';
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 
 /** 公開レシピに既存の地域横断素材と、共通の製作評価を適用する。 */

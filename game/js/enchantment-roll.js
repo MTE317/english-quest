@@ -1,6 +1,6 @@
 import { rarityFirstGear } from './rarity-first.js?v=rarity-release-1';
 import { facilityLevel } from './facilities.js';
-import { AFFIX_V2, usesAffixV2, rollAffixV2, affixWorkshopMultiplier, affixV2CommonBasis, affixV2UniqueBasis, affixV2Sample } from './affix-rulebook-v2.js?v=essence-refresh-1';
+import { AFFIX_V2, usesAffixV2, rollAffixV2, affixWorkshopMultiplier, affixV2CommonBasis, affixV2UniqueBasis, affixV2Sample, randomOnHitCandidate } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=rarity-release-1';
@@ -203,7 +203,7 @@ export function rerollBlockReason(data, def, gear, key) {
 }
 
 function rerollBasisV2(data,def,gear,id) {
-  const row=data.affixV2?.registry.get(id);
+  const row=randomOnHitCandidate(data,def,id) ?? data.affixV2?.registry.get(id);
   if (!row?.numeric || !row.supported || !Object.hasOwn(gear.affixes ?? {},id)
       || Object.hasOwn(def.intrinsicEffects ?? {},id) || (def.excludedCommonIds ?? []).includes(id)) {
     throw new Error('この効果の数値は再抽選できません。');

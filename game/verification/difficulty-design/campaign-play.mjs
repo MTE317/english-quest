@@ -33,7 +33,7 @@ const cases={
  base, rate60:{...base,rate:.6}, rate100:{...base,rate:1},
  journal1:{...base,hours:1}, journal2:{...base,hours:2},
  noIncense:{...base,incense:false}, unenhanced:{...base,craft:false}, fixedJobs:{...base,jobs:false},
- prepared:{...base,min:20,supply:true},preparedJournal1:{...base,min:20,supply:true,hours:1},preparedJournal2:{...base,min:20,supply:true,hours:2},prepared100:{...base,min:20,supply:true,rate:1}, xpPilot:{...base,supply:true,xpPilot:true}, supplyOnly:{...base,supply:true},
+ prepared:{...base,min:20,supply:true},preparedJournal1:{...base,min:20,supply:true,hours:1},preparedJournal2:{...base,min:20,supply:true,hours:2},prepared100:{...base,min:20,supply:true,rate:1}, xpPilot:{...base,supply:true,xpPilot:true}, supplyOnly:{...base,supply:true}, gateLight:{...base,supply:true,gateLight:true},
 
 };
 const selected=String(get('case',['base','journal1','journal2'].join(','))).split(',');
@@ -91,7 +91,7 @@ function campaign(opts, seed) {
  const kept=new Set(), known=new Set(), prestigious=new Map(), found=new Set();
  let target=0, targetFails=0, restocks=0, lastFail='', currentGoal='', path=[];
  const line=[], starFights={}, times={}, chapterFailures={};
- a.retreats=0;
+ a.retreats=0; a.gateBattles=[];
  a.starFights=starFights;a.milestones={};a.byStar={};a.route=line;a.chaptersFailed=chapterFailures;
  const track=(kind,fn)=>{
   const g=s.game, before=stock(g), gold=g.gold;
@@ -327,6 +327,12 @@ function campaign(opts, seed) {
      if(m.hp>0&&m.mp<maxMp(data,m)*.4&&s.game.items.ether)track('useItem',()=>useItemOutsideBattle(data,s.game,'ether',i));
     }
    }
+   if(opts.gateLight&&r.dungeonId===goalIds[2]&&r.floor<=2){
+    const row=r.route.find(f=>f.floor===r.floor);
+    const f=row?.worldEncounter?.formation;
+    if(f)row.worldEncounter={...row.worldEncounter,formation:{...f,counts:{1:70,2:30},patterns:f.patterns.map(p=>
+      ({...p,weight:({'12a-2A':40,'12a-2B':10,'12a-2C':5})[p.id]??p.weight}))}};
+   }
    startNextBattle(data,s);
    if(s.run.state==='bounty_choice')chooseWorldBounty(data,s,'skip',s.run.bountyEncounter.instanceId);
    const b=s.run.battle, node=byId.get(r.dungeonId), star=node.rank;
@@ -362,6 +368,8 @@ function campaign(opts, seed) {
      const reward=publicMonsterReward(data,data.monsters.get(e.monsterId));
      return reward?[[e.monsterId,{...reward,exp:reward.exp*rewardMultiplier}]]:[];
     }))}};
+   if(node.id===goalIds[2])a.gateBattles.push({floor:r.floor,foes:b.enemies.map(e=>e.monsterId),asked,rounds:b.round,outcome:b.result,
+     goldBefore:s.game.gold,dead:s.game.party.filter(m=>m.hp<=0).length});
    const res=afterBattle(rewardData,s);
    a.found+=res.loot?.gear?.length??0;
    if(!s.run){

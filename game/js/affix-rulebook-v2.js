@@ -4,6 +4,7 @@ import { activeAffixGeneration, weaponHandsForGeneration } from './equipment-rul
 import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=rarity-release-1';
 
 export const AFFIX_V2 = 2;
+export const ON_HIT_AFFIX_GENERATION = 1;
 export const affixCategory = slot => ['head','body','arm'].includes(slot) ? 'armor' : slot;
 export const effectFamily = id => id.split(':',1)[0];
 export const isResistanceAffix = id => ['ELEM_RES', 'STATUS_RES', 'ALL_STATUS_RES'].includes(effectFamily(id));
@@ -83,6 +84,16 @@ export function installAffixRulebookV2(data, config, materialTable, { fullWorld 
       throw new Error(`特殊素材の対応が不正です：${material}`);
     }
   }
+  const onHit=config.randomOnHit;
+  if(onHit && (typeof onHit.enabled!=='boolean' || onHit.generation!==ON_HIT_AFFIX_GENERATION
+      || !['weapon','accessory'].every(slot=>range(onHit.ranges?.[slot]) && positive(onHit.weights?.[slot]))
+      || !Array.isArray(onHit.targets) || !onHit.targets.length || new Set(onHit.targets).size!==onHit.targets.length
+      || onHit.targets.some(target=>!registry.has('STATUS_ON_HIT:'+target))
+      || Object.entries(onHit.weaponWeights??{}).some(([kind,weight])=>!data.weaponTypes.has(kind)||!positive(weight))
+      || Object.entries(onHit.essencePreferences??{}).some(([family,targets])=>!Object.hasOwn(essencePreferences,family)
+        || !Array.isArray(targets) || targets.some(target=>!onHit.targets.includes(target))))) {
+    throw new Error('通常攻撃の状態付与抽選設定が不正です。');
+  }
   data.affixV2 = { ...config, registry, materialTable, essencePreferences };
 }
 
@@ -94,12 +105,31 @@ export function usesAffixV2(data, generation = activeAffixGeneration(data)) {
 export function affixWorkshopMultiplier(data, level, generation = activeAffixGeneration(data)) {
   return usesAffixV2(data,generation) ? data.affixV2.workshop[Math.max(0,Math.min(10,Math.trunc(Number(level)||1)-1))] : null;
 }
+export const randomOnHitActive = data => data.affixV2?.randomOnHit?.enabled === true;
+
+export function randomOnHitCandidate(data, def, id) {
+  const rule=data.affixV2?.randomOnHit;
+  const slot=def?.slot;
+  const row=data.affixV2?.registry.get(id);
+  if(!rule || def?.onHitAffixGeneration!==rule.generation || row?.family!=='STATUS_ON_HIT'
+    || !Object.hasOwn(rule.ranges,slot) || !rule.targets.includes(id.slice('STATUS_ON_HIT:'.length))
+    || [...Object.keys(def.intrinsicEffects??{}),...(def.excludedCommonIds??[])].some(key=>effectFamily(key)==='STATUS_ON_HIT'))
+    return null;
+  const [min,max]=rule.ranges[slot];
+  return {...row,common:true,min,max,weight:rule.weights[slot]*(slot==='weapon'?(rule.weaponWeights?.[def.kind]??1):1)/rule.targets.length,
+    starScale:false,rarityScale:false,workshopScale:false,enhanceScale:false,twoHandScale:false};
+}
+
 export function commonAffixV2Candidates(data, def, exclude = []) {
   const { registry, slotWeights, weaponWeights } = data.affixV2;
   const slot = affixCategory(def.slot), excluded = new Set([...exclude,
     ...Object.keys(def.intrinsicEffects ?? {}), ...(def.excludedCommonIds ?? []), ...(def.addedElement ? [`ELEMENT:${def.addedElement}`] : [])].map(canonicalEffectId));
   const rows = [];
   for (const row of registry.values()) {
+    const onHit=randomOnHitCandidate(data,def,row.id);
+    if(onHit && ![...excluded].some(id=>effectFamily(id)==='STATUS_ON_HIT')) {
+      rows.push(onHit);continue;
+    }
     const slotWeight = slotWeights[row.family][slot] ?? 0;
     if (!row.common || !row.supported || !slotWeight || excluded.has(row.id) ||
         (def.fixedResistanceOnly && isResistanceAffix(row.id))) continue;
@@ -121,7 +151,10 @@ export function affixV2Material(data, def, material) {
   }
   if (material.kind === 'essence') {
     const gap = Math.min(3,Math.max(0,Math.ceil(def.star/3)-material.essenceStage));
-    return { preferred:(v.essencePreferences[material.essenceFamily] ?? []).filter(id=>common.has(id)),
+    const onHit=def.onHitAffixGeneration===v.randomOnHit?.generation
+      ? (v.randomOnHit?.essencePreferences?.[material.essenceFamily]??[]).map(target=>'STATUS_ON_HIT:'+target)
+        .filter(id=>randomOnHitCandidate(data,def,id)) : [];
+    return { preferred:[...new Set([...(v.essencePreferences[material.essenceFamily]??[]),...onHit])].filter(id=>common.has(id)),
       weight:refreshedEssenceWeight(data,def,material)??v.essenceWeights[gap],priority:false };
   }
   const { effectIds, slots, materials } = v.materialTable;
@@ -194,7 +227,7 @@ export function affixV2CraftRating(data, def, affixes, workshopMultiplier, value
   // Preserve the original summation order and rounding for existing six-slot pieces.
   let total = count === slots ? slots : 0;
   for (const [id, value] of entries) {
-    const row = data.affixV2.registry.get(id);
+    const row = randomOnHitCandidate(data,def,id) ?? data.affixV2.registry.get(id);
     if (!row?.common || !Number.isFinite(value)) throw new Error('製作品のエンチャントが不正です。');
     if (!row.numeric || row.min === row.max) {
       total += 0.5;
@@ -249,11 +282,12 @@ export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,mat
   }
   return {affixes,origins,generation:AFFIX_V2,effectSchema:AFFIX_V2,
     ...(captureQuality?{positions}:{}),
-    context:{source,workshopMultiplier:mul,rawIncludes:['star','rarity','workshop']}};
+    context:{source,workshopMultiplier:mul,rawIncludes:['star','rarity','workshop'],
+      ...(def.onHitAffixGeneration===ON_HIT_AFFIX_GENERATION?{onHitAffixGeneration:ON_HIT_AFFIX_GENERATION}:{})}};
 }
 
 export function derivedAffixV2Value(data, def, member, id, raw) {
-  const row=data.affixV2?.registry.get(id);
+  const row=randomOnHitCandidate(data,def,id) ?? data.affixV2?.registry.get(id);
   if(!row?.numeric) return raw;
   const rules=data.affixV2;
   const twoHand=row.twoHandScale && def?.slot==='weapon' &&

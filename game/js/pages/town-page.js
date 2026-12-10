@@ -1,28 +1,29 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=essence-refresh-1';
+import { loadGameData } from '../gamedata.js?v=difficulty-equipment-1';
 import { GameSession } from '../save.js?v=drop-surface-1';
-import { normalizeGame } from '../game-state.js?v=rarity-release-1';
-import { currentRank, seededRng } from '../dungeon.js?v=essence-refresh-1';
+import { normalizeGame } from '../game-state.js?v=difficulty-equipment-1';
+import { currentRank, seededRng } from '../dungeon.js?v=difficulty-equipment-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, queueRankUpNotice, stayInn, revive, reviveCost,
   feeTier,
-} from '../town.js?v=drop-surface-1';
-import { maxHp, maxMp, gearDef } from '../character.js?v=essence-refresh-1';
-import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=rarity-release-1';
-import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=rarity-release-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=essence-refresh-1';
+} from '../town.js?v=difficulty-equipment-1';
+import { maxHp, maxMp, gearDef } from '../character.js?v=difficulty-equipment-1';
+import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=difficulty-equipment-1';
+import { cureAtTemple, cureCost, recordStoredMaterials } from '../temple.js?v=difficulty-equipment-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=difficulty-equipment-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
-import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=essence-refresh-1';
-import { buyGuildHabitat } from '../guild-habitat.js?v=rarity-release-1';
-import { guildHabitatView } from '../ui/guild-habitat-view.js?v=rarity-release-1';
+import { monsterCatalogView } from '../ui/monster-catalog-view.js?v=difficulty-equipment-1';
+import { buyGuildHabitat } from '../guild-habitat.js?v=difficulty-equipment-1';
+import { guildHabitatView } from '../ui/guild-habitat-view.js?v=difficulty-equipment-1';
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=essence-refresh-1';
-import { rankFacilityUnlockList, showReturnNotices } from '../ui/return-notices.js?v=drop-surface-1';
+import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=difficulty-equipment-1';
+import { rankFacilityUnlockList, showReturnNotices } from '../ui/return-notices.js?v=difficulty-equipment-1';
+import { townRecoveryQuote } from '../town-recovery.js?v=difficulty-equipment-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
 import { installGameShell, sceneHeader } from '../ui/game-shell.js?v=study-journal-1';
@@ -45,6 +46,7 @@ const habitatSelection = {};
 const pageParams = new URLSearchParams(window.location.search);
 const guildAliases = new Set(['inn', 'catalog', 'achievements']);
 const facilityParam = pageParams.get('facility');
+if (facilityParam === 'items' && pageParams.get('tab') === 'sell') itemShopSelection.mode = 'sell';
 const initialTempleTab = pageParams.get('tab');
 let templeTab = facilityParam === 'temple' && ['recovery','jobs','unlock'].includes(initialTempleTab)
   ? initialTempleTab : 'recovery';
@@ -101,13 +103,25 @@ function townCard({ href, id, name, icon }) {
     el('span', {}, el('strong', {}, name)));
 }
 
-function townActions(g) {
-  const down = g.party.filter((m) => m.hp <= 0).length;
-  const cure = g.party.some((m) => m.persist?.length);
-  const actions = [
-    down || cure ? el('a', { href: facilityLink('temple') }, down ? `戦闘不能 ${down}人・神殿へ` : '状態異常の治療へ') : null,
+const recoveryGold = n => n.toLocaleString('ja-JP') + ' G';
+
+function recoverySummary(g, { showLinks = false } = {}) {
+  const q = townRecoveryQuote(data, g);
+  if (!q.down && !q.afflicted) return null;
+  const parts = [
+    q.down ? `復活${q.down}人：${recoveryGold(q.revival)}` : null,
+    q.afflicted ? `治療${q.afflicted}人：${recoveryGold(q.treatment)}` : null,
+    q.lodging ? `宿：${recoveryGold(q.lodging)}` : null,
   ].filter(Boolean);
-  return actions.length ? el('nav', { class: 'town-actions', 'aria-label': '町でできること' }, actions) : null;
+  return el('section', { class: 'panel small', 'aria-label': '次の遠征に向けた回復費用' },
+    el('p', {}, '施設で全員を回復する場合：', el('strong', {}, recoveryGold(q.total))),
+    el('p', { class: 'muted' }, parts.join(' ／ ')),
+    q.shortfall > 0 ? el('p', { class: 'error' },
+      `全員分にはあと${recoveryGold(q.shortfall)}。復活・治療は仲間ごとに選べます。`) : null,
+    showLinks || q.shortfall > 0 ? el('nav', { class: 'town-actions', 'aria-label': '回復の関連施設' },
+      showLinks ? el('a', { href: facilityLink('temple') }, '神殿で復活・治療') : null,
+      showLinks && q.lodging ? el('a', { href: facilityLink('inn') }, '宿屋でHP・MP回復') : null,
+      q.shortfall > 0 ? el('a', { href: `${facilityLink('items')}&tab=sell` }, '道具屋で所持品を売る') : null) : null);
 }
 
 function townNotices(g) {
@@ -160,7 +174,7 @@ function showHome(g) {
     action: el('div', { class: 'town-hero-actions' },
       heroAction('dungeon.html', '冒険先を選ぶ'),
       heroAction('party.html', 'パーティー')), status: statusBar(g),
-  }), townActions(g), townNotices(g), facilityDirectory());
+  }), recoverySummary(g, { showLinks: true }), townNotices(g), facilityDirectory());
 }
 
 function guild() {
@@ -262,6 +276,7 @@ function temple() {
     const needsCare = g.party.some(m => m.hp <= 0 || m.persist?.length);
     return [switcher,
       el('h2', {}, '復活・状態異常の治療'),
+      recoverySummary(g),
       innPartyPanel(g),
       !needsCare ? el('p', { class: 'muted small' }, '復活・治療が必要な仲間はいません。') : null,
       g.party.map((m, i) => m.hp <= 0 || m.persist?.length
@@ -270,7 +285,7 @@ function temple() {
           m.hp <= 0 ? el('button', { onclick: () => act(gg => `${m.name}が復活した（-${revive(data, gg, i)}）`) },
             `復活（${reviveCost(data, m)} G）`) : null,
           m.persist?.length ? el('button', { onclick: () => act(gg => cureAtTemple(data, gg, gg.party[i])) },
-            '状態異常を治療する') : null)
+            `治療（${recoveryGold(cureCost(data, g))}）`) : null)
         : null),
       el('p', { class: 'muted small' }, 'HP・MPの回復は宿屋で行えます。'),
       el('a', { class: 'btn ghost', href: facilityLink('inn') }, '宿屋へ'),

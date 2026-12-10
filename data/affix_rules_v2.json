@@ -1,6 +1,15 @@
 {
   "schemaVersion": 2,
   "source": "#288",
+  "randomOnHit": {
+    "enabled": true,
+    "generation": 1,
+    "ranges": {"weapon": [5, 8], "accessory": [3, 5]},
+    "weights": {"weapon": 3, "accessory": 1.8},
+    "targets": ["poison", "burn", "bleed", "blind", "weaken"],
+    "weaponWeights": {"dagger": 1.5, "whip": 1.25, "scythe": 1.25, "hammer": 1.1, "instrument": 0.8, "tome": 0.7},
+    "essencePreferences": {"fire": ["burn"], "wind": ["bleed"], "water": ["weaken"], "light": ["blind"], "beast_dragon": ["bleed"], "wing_bug": ["poison"], "life": ["poison"]}
+  },
   "families": [
     {
       "id": "HP",
