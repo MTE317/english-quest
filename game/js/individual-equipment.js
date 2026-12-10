@@ -1,4 +1,4 @@
-import { AFFIX_V2, canonicalEffectId, isResistanceAffix, usesAffixV2 } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
+import { AFFIX_V2, canonicalEffectId, isResistanceAffix, usesAffixV2 } from './affix-rulebook-v2.js?v=mnd-affix-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 
 export const usesIndividualEquipment = (data,generation=activeAffixGeneration(data)) =>
@@ -214,7 +214,10 @@ export function withCraftFixedEffects(def, effects) {
 export function definitionForInstance(data, gear) {
   const base = resolvedDefinitionForInstance(data, gear);
   const generation = gear.affixContext?.onHitAffixGeneration;
-  const def = base && generation ? {...base,onHitAffixGeneration:generation} : base;
+  const mnd = gear.affixContext?.mndAffixGeneration;
+  const def = base && (generation || mnd) ? {...base,
+    ...(generation ? {onHitAffixGeneration:generation} : {}),
+    ...(mnd ? {mndAffixGeneration:mnd} : {})} : base;
   return def && gear.starterIssued ? {...def,name:def.name+'（初期装備）'} : def;
 }
 

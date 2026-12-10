@@ -1,6 +1,6 @@
 import {refreshedEssenceWeight} from './essence-grades.js?v=essence-refresh-1';
-import { craftMaterialReservations } from './craft-access.js?v=difficulty-equipment-1';
-import { usesAffixV2 } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
+import { craftMaterialReservations } from './craft-access.js?v=mnd-affix-1';
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=mnd-affix-1';
 // 通常素材の固定対応表と、町での無料変換。既存セーブの在庫は自動変更しない。
 export const essenceStage = star => Math.ceil(Number(star) / 3);
 

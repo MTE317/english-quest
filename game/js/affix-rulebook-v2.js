@@ -5,6 +5,7 @@ import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=rarity-rele
 
 export const AFFIX_V2 = 2;
 export const ON_HIT_AFFIX_GENERATION = 1;
+export const MND_AFFIX_GENERATION = 1;
 export const affixCategory = slot => ['head','body','arm'].includes(slot) ? 'armor' : slot;
 export const effectFamily = id => id.split(':',1)[0];
 export const isResistanceAffix = id => ['ELEM_RES', 'STATUS_RES', 'ALL_STATUS_RES'].includes(effectFamily(id));
@@ -13,7 +14,7 @@ const NUMERIC = new Set(['flat','percent','pp']);
 const UNITS = new Set([...NUMERIC,'flag','toggle','fixed_coefficient']);
 const SLOTS = ['weapon','shield','armor','cloak','accessory'];
 // Missing trigger contracts are not candidates, including for crafted/unique gear.
-const CONNECTED_HANDLERS = new Set(`HP MP STR DEX MAG DEF RES SPD LUK CRT CRIT_DMG EVA DEF_PIERCE WEAK_DMG FIRST_HIT
+const CONNECTED_HANDLERS = new Set(`HP MP STR DEX MAG MND DEF RES SPD LUK CRT CRIT_DMG EVA DEF_PIERCE WEAK_DMG FIRST_HIT
 NORMAL_SKILL ELEMENT ELEM_DMG ELEM_RES TYPE_BONUS VS_STATUS STATUS_RATE DOT_POWER STATUS_RES PHYS_CUT MAGIC_CUT
 EXTRA_HIT COUNTER EVA_COUNTER HEAL_POWER PARTY_BUFF_POWER MP_SAVE LIFESTEAL MP_ON_HIT CRIT_MP ATTACK_HEAL OVERHEAL_SHIELD
 EXP DROP FLEE FIRST_SPD BOUNTY_CHANCE STATUS_ON_HIT VS_DEBUFFED REGEN ENDURE NORMAL_ALL ALL_STATUS_RES
@@ -94,6 +95,19 @@ export function installAffixRulebookV2(data, config, materialTable, { fullWorld 
         || !Array.isArray(targets) || targets.some(target=>!onHit.targets.includes(target))))) {
     throw new Error('通常攻撃の状態付与抽選設定が不正です。');
   }
+  const mnd = config.randomMnd;
+  const mndRow = registry.get('MND');
+  if (mnd && (typeof mnd.enabled !== 'boolean' || mnd.generation !== MND_AFFIX_GENERATION
+      || !positive(mnd.maximumBaseShare) || mnd.maximumBaseShare > 1
+      || mndRow?.unit !== 'flat' || mndRow.common || !mndRow.starScale || mndRow.rarityScale
+      || !mndRow.workshopScale || mndRow.twoHandScale || mndRow.enhanceScale
+      || !positive(mndRow.min) || mndRow.max <= mndRow.min || !positive(mndRow.weight)
+      || !Array.isArray(mnd.essenceFamilies) || !mnd.essenceFamilies.length
+      || mnd.essenceFamilies.some(family => !Object.hasOwn(essencePreferences, family))
+      || slotWeights.MND.shield !== 0
+      || Object.values(weaponWeights).some(row => row.MND !== undefined && !positive(row.MND)))) {
+    throw new Error('MNDのランダム付与設定が不正です。');
+  }
   data.affixV2 = { ...config, registry, materialTable, essencePreferences };
 }
 
@@ -120,12 +134,36 @@ export function randomOnHitCandidate(data, def, id) {
     starScale:false,rarityScale:false,workshopScale:false,enhanceScale:false,twoHandScale:false};
 }
 
+export const randomMndActive = data => data.affixV2?.randomMnd?.enabled === true;
+
+export function randomMndCandidate(data, def) {
+  const v = data.affixV2, rule = v?.randomMnd;
+  const slot = affixCategory(def?.slot);
+  const row = v?.registry.get('MND'), slotWeight = v?.slotWeights.MND?.[slot];
+  if (!rule || def?.mndAffixGeneration !== rule.generation || !row || !slotWeight
+      || data.healingStaffMnd?.has(def.id) || Object.hasOwn(def.intrinsicEffects ?? {}, 'MND')
+      || (def.excludedCommonIds ?? []).includes('MND')) return null;
+  // The marker pins availability; an already issued MND piece remains valid when new issuance is disabled.
+  return {...row, common:true, weight:row.weight * slotWeight
+    * (slot === 'weapon' ? v.weaponWeights[def.kind]?.MND ?? 1 : 1)};
+}
+
+export function affixNumericRule(data, def, id) {
+  return (id === 'MND' ? randomMndCandidate(data, def) : randomOnHitCandidate(data, def, id))
+    ?? data.affixV2?.registry.get(id);
+}
+
 export function commonAffixV2Candidates(data, def, exclude = []) {
   const { registry, slotWeights, weaponWeights } = data.affixV2;
   const slot = affixCategory(def.slot), excluded = new Set([...exclude,
     ...Object.keys(def.intrinsicEffects ?? {}), ...(def.excludedCommonIds ?? []), ...(def.addedElement ? [`ELEMENT:${def.addedElement}`] : [])].map(canonicalEffectId));
   const rows = [];
   for (const row of registry.values()) {
+    if (row.id === 'MND') {
+      const mnd = randomMndCandidate(data, def);
+      if (mnd && !excluded.has('MND')) rows.push(mnd);
+      continue;
+    }
     const onHit=randomOnHitCandidate(data,def,row.id);
     if(onHit && ![...excluded].some(id=>effectFamily(id)==='STATUS_ON_HIT')) {
       rows.push(onHit);continue;
@@ -154,7 +192,9 @@ export function affixV2Material(data, def, material) {
     const onHit=def.onHitAffixGeneration===v.randomOnHit?.generation
       ? (v.randomOnHit?.essencePreferences?.[material.essenceFamily]??[]).map(target=>'STATUS_ON_HIT:'+target)
         .filter(id=>randomOnHitCandidate(data,def,id)) : [];
-    return { preferred:[...new Set([...(v.essencePreferences[material.essenceFamily]??[]),...onHit])].filter(id=>common.has(id)),
+    return { preferred:[...new Set([...(v.essencePreferences[material.essenceFamily]??[]),...onHit,
+      ...(v.randomMnd?.essenceFamilies.includes(material.essenceFamily) && randomMndCandidate(data,def) ? ['MND'] : [])])]
+      .filter(id=>common.has(id)),
       weight:refreshedEssenceWeight(data,def,material)??v.essenceWeights[gap],priority:false };
   }
   const { effectIds, slots, materials } = v.materialTable;
@@ -227,7 +267,7 @@ export function affixV2CraftRating(data, def, affixes, workshopMultiplier, value
   // Preserve the original summation order and rounding for existing six-slot pieces.
   let total = count === slots ? slots : 0;
   for (const [id, value] of entries) {
-    const row = randomOnHitCandidate(data,def,id) ?? data.affixV2.registry.get(id);
+    const row = affixNumericRule(data,def,id);
     if (!row?.common || !Number.isFinite(value)) throw new Error('製作品のエンチャントが不正です。');
     if (!row.numeric || row.min === row.max) {
       total += 0.5;
@@ -283,7 +323,8 @@ export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,mat
   return {affixes,origins,generation:AFFIX_V2,effectSchema:AFFIX_V2,
     ...(captureQuality?{positions}:{}),
     context:{source,workshopMultiplier:mul,rawIncludes:['star','rarity','workshop'],
-      ...(def.onHitAffixGeneration===ON_HIT_AFFIX_GENERATION?{onHitAffixGeneration:ON_HIT_AFFIX_GENERATION}:{})}};
+      ...(def.onHitAffixGeneration===ON_HIT_AFFIX_GENERATION?{onHitAffixGeneration:ON_HIT_AFFIX_GENERATION}:{}),
+      ...(def.mndAffixGeneration===MND_AFFIX_GENERATION?{mndAffixGeneration:MND_AFFIX_GENERATION}:{})}};
 }
 
 export function derivedAffixV2Value(data, def, member, id, raw) {
