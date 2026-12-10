@@ -1,0 +1,179 @@
+﻿装備ID,★,種別,現行名称,提案名称,判定,理由,現行固定,提案固定,提案追加属性,提案基礎係数（現行×）,注意
+cr1_bracelet,1,bracelet,前歯の腕輪,前歯の腕輪,固定効果・基礎を変更,会心の補助,{},"{""CRT"":2}",,0.98,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+cr_field_satchel,1,charm,薬師の匂い袋,薬師の匂い袋,固定効果・基礎を変更,薬師は被回復役。本体耐性版を沈黙対策用に分離,{},"{""HEAL_RECEIVED"":7}",,0.95,非標準名・固定0 | 装飾主能力の版別係数対応が前提 | 同名別ID
+cr1_charm,1,charm,どんぐりのお守り,どんぐりのお守り,固定効果・基礎を変更,回復の受け手向け,{},"{""HEAL_RECEIVED"":6}",,0.97,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+craft_resist_status_res_silence,1,charm,薬師の匂い袋,薬師の匂い袋・沈黙,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""STATUS_RES:silence"":12}","{""STATUS_RES:silence"":12}",,1,同名別ID
+cr1_necklace,1,necklace,毒傘の首飾り,毒傘の首飾り,固定効果・基礎を変更,毒を受けていない間は標準に譲り、毒を入れた敵に強い,{},"{""VS_STATUS:poison"":7}",,0.97,非標準名・固定0 | 装飾主能力の版別係数対応が前提 | 同名別ID
+craft_resist_status_res_poison,1,necklace,毒傘の首飾り,毒傘の首飾り・毒,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""STATUS_RES:poison"":12}","{""STATUS_RES:poison"":12}",,1,同名別ID
+cr1_ring,1,ring,小鬼の指輪,小鬼の指輪,固定効果・基礎を変更,小鬼の通常攻撃向け,{},"{""NORMAL_DMG"":6}",,0.96,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+affinity_cr1_heavy_arm,1,heavy:arm,小鬼の籠手,小鬼の籠手・斬撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:slash"":10,""ELEM_RES:fire"":-8}","{""ELEM_RES:slash"":10,""ELEM_RES:fire"":-8}",,1,同名別ID
+cr1_heavy_arm,1,heavy:arm,小鬼の籠手,小鬼の籠手,固定効果・基礎を変更,通常反撃の機会。重ね掛けを測る,{},"{""COUNTER"":4}",,0.97,非標準名・固定0 | 同名別ID
+affinity_cr1_heavy_body,1,heavy:body,毛皮張りの鎧,毛皮張りの鎧・打撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:blunt"":16,""ELEM_RES:pierce"":10,""ELEM_RES:fire"":-12}","{""ELEM_RES:blunt"":16,""ELEM_RES:pierce"":10,""ELEM_RES:fire"":-12}",,1,同名別ID
+cr1_heavy_body,1,heavy:body,毛皮張りの鎧,毛皮張りの鎧,固定効果・基礎を変更,被弾を治療で立て直す胴,{},"{""HEAL_RECEIVED"":7}",,0.96,非標準名・固定0 | 同名別ID
+affinity_cr1_heavy_head,1,heavy:head,衛兵の兜,衛兵の兜・打撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:blunt"":10,""ELEM_RES:thunder"":-8}","{""ELEM_RES:blunt"":10,""ELEM_RES:thunder"":-8}",,1,同名別ID
+cr1_heavy_head,1,heavy:head,衛兵の兜,衛兵の兜,固定効果・基礎を変更,衛兵の物理守備。耐性版とは別役,{},"{""PHYS_CUT"":3}",,0.96,非標準名・固定0 | 同名別ID
+affinity_cr1_light_arm,1,light:arm,ぷるぷるの手袋,ぷるぷるの手袋・水,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:water"":10,""ELEM_RES:thunder"":-8}","{""ELEM_RES:water"":10,""ELEM_RES:thunder"":-8}",,1,同名別ID
+cr1_light_arm,1,light:arm,ぷるぷるの手袋,ぷるぷるの手袋,固定効果・基礎を変更,余った回復だけを障壁に回す,{},"{""OVERHEAL_SHIELD"":14}",,0.97,非標準名・固定0 | 同名別ID
+affinity_cr1_light_body,1,light:body,妖精織りのローブ,妖精織りのローブ・風,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:wind"":16,""ELEM_RES:light"":10,""ELEM_RES:blunt"":-12,""HEAL_POWER"":8}","{""ELEM_RES:wind"":16,""ELEM_RES:light"":10,""ELEM_RES:blunt"":-12,""HEAL_POWER"":8}",,1,同名別ID
+cr1_light_body,1,light:body,妖精織りのローブ,妖精織りのローブ,固定効果・基礎を変更,回復用。属性耐性版との用途差,{},"{""HEAL_POWER"":6}",,0.97,非標準名・固定0 | 同名別ID
+affinity_cr1_light_head,1,light:head,月妖精の帽子,月妖精の帽子・風,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:wind"":10,""ELEM_RES:earth"":-8}","{""ELEM_RES:wind"":10,""ELEM_RES:earth"":-8}",,1,同名別ID
+cr1_light_head,1,light:head,月妖精の帽子,月妖精の帽子,固定効果・基礎を変更,妖精の補助魔法用,{},"{""PARTY_BUFF_POWER"":5}",,0.97,非標準名・固定0 | 同名別ID
+affinity_cr1_medium_arm,1,medium:arm,蝙蝠革の手甲,蝙蝠革の手甲・刺突,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:pierce"":10,""ELEM_RES:blunt"":-8}","{""ELEM_RES:pierce"":10,""ELEM_RES:blunt"":-8}",,1,同名別ID
+cr1_medium_arm,1,medium:arm,蝙蝠革の手甲,蝙蝠革の手甲,固定効果・基礎を変更,高回避の敵を狙う手甲,{},"{""HIT"":4}",,0.97,非標準名・固定0 | 同名別ID
+affinity_cr1_medium_body,1,medium:body,蜘蛛糸の革鎧,蜘蛛糸の革鎧・刺突,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:pierce"":16,""ELEM_RES:earth"":10,""ELEM_RES:fire"":-12}","{""ELEM_RES:pierce"":16,""ELEM_RES:earth"":10,""ELEM_RES:fire"":-12}",,1,同名別ID
+cr1_medium_body,1,medium:body,蜘蛛糸の革鎧,蜘蛛糸の革鎧,固定効果・基礎を変更,軽い蜘蛛糸で回避を狙う,{},"{""EVA"":4}",,0.96,非標準名・固定0 | 同名別ID
+affinity_cr1_medium_head,1,medium:head,狼耳の帽子,狼耳の帽子・斬撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:slash"":10,""ELEM_RES:fire"":-8}","{""ELEM_RES:slash"":10,""ELEM_RES:fire"":-8}",,1,同名別ID
+cr1_medium_head,1,medium:head,狼耳の帽子,狼耳の帽子,固定効果・基礎を変更,獣の反応で初動を取る,{},"{""FIRST_SPD"":12}",,0.95,非標準名・固定0 | 同名別ID
+cr1_cloak,1,cloak,夜翼のマント,夜翼のマント,固定効果・基礎を変更,夜翼の初動,{},"{""FIRST_SPD"":12}",,0.96,非標準名・固定0
+cr_beastwall,1,great_shield,野獣の城壁,野獣の城壁,固定効果・基礎を変更,前衛が受けた回復を増やす大盾,{},"{""HEAL_RECEIVED"":7}",,0.97,非標準名・固定0
+cr_ironfang_guard,1,shield,鉄牙の盾,鉄牙の盾,固定効果・基礎を変更,被弾への反撃を選ぶ盾,{},"{""COUNTER"":4}",,0.97,非標準名・固定0
+cr_mirage,1,small_shield,ミラージュ,ミラージュ,固定効果・基礎を変更,小盾で防御より回避,{},"{""EVA"":4}",,0.96,非標準名・固定0
+cr_brute,1,axe,ブルート,ブルート,固定効果・基礎を変更,通常攻撃に絞り、スキルでは標準斧に譲る,{},"{""NORMAL_DMG"":8}",,0.96,非標準名・固定0
+cr1_axe,1,axe,蜘蛛断ちの斧,蜘蛛断ちの斧,固定効果・基礎を変更,蜘蛛を含む虫狩り,{},"{""TYPE_BONUS:insect"":12}",,0.96,非標準名・固定0
+cr1_bow,1,bow,森番の弓,森番の弓,固定効果・基礎を変更,森の獣対策,{},"{""TYPE_BONUS:beast"":10}",,0.96,非標準名・固定0
+cr1_fan,1,fan,月妖精の扇,月妖精の扇,固定効果・基礎を変更,長期の支援。高威力・高耐性とは役割を分ける,{},"{""MP_SAVE"":4}",,0.97,非標準名・固定0
+cr1_fist,1,fist,早足の拳,早足の拳,固定効果・基礎を変更,先手を取り、二巡目以降は標準に譲る,{},"{""FIRST_SPD"":10}",,0.97,非標準名・固定0
+cr1_greatsword,1,greatsword,毛皮巻きの大剣,毛皮巻きの大剣,固定効果・基礎を変更,毛皮で通常の打ち合いを耐える,{},"{""PHYS_CUT"":3}",,0.96,非標準名・固定0
+cr1_gun,1,gun,寄せ集めの短銃,寄せ集めの短銃,固定効果・基礎を変更,照準は長照準の銃、こちらは会心の一発,{},"{""CRT"":3}",,0.98,非標準名・固定0
+cr_fairybell,1,instrument,フェアリーベル,フェアリーベル,固定効果・基礎を変更,味方の立て直しを優先する笛,{},"{""HEAL_POWER"":7}",,0.97,非標準名・固定0
+cr1_instrument,1,instrument,妖精の笛,妖精の笛,固定効果・基礎を変更,回復特化ではなく全体支援を選ぶ,{},"{""PARTY_BUFF_POWER"":6}",,0.97,非標準名・固定0
+cr_oborozuki,1,katana,朧月,朧月,固定効果・基礎を変更,月影をかわす。夜目の刀とは命中対回避,{},"{""EVA"":3}",,0.97,非標準名・固定0
+cr1_katana,1,katana,夜目の刀,夜目の刀,固定効果・基礎を変更,暗所や高回避への安定命中。暗闇無効ではない,{},"{""HIT"":5}",,0.97,非標準名・固定0
+cr1_spear,1,spear,牙突きの槍,牙突きの槍,固定効果・基礎を変更,防御の厚い敵を穿つ,{},"{""DEF_PIERCE"":7}",,0.97,非標準名・固定0
+cr1_tome,1,tome,紋章の魔導書,紋章の魔導書,固定効果・基礎を変更,物理の本殴りより攻撃魔法を優先する,{},"{""MAGIC_DMG"":7}",,0.96,非標準名・固定0
+cr2_charm,2,charm,魔除けのお守り,魔除けのお守り,固定効果・基礎を変更,呪い耐性版とは別に魔法被弾を減らす,{},"{""MAGIC_CUT"":3}",,0.97,非標準名・固定0 | 装飾主能力の版別係数対応が前提 | 同名別ID
+craft_resist_elem_res_fire,2,charm,火袋のお守り,火袋のお守り・炎,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:fire"":12}","{""ELEM_RES:fire"":12}",,1,同名別ID
+craft_resist_status_res_curse,2,charm,魔除けのお守り,魔除けのお守り・呪い,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""STATUS_RES:curse"":14}","{""STATUS_RES:curse"":14}",,1,同名別ID
+cr2_necklace,2,necklace,沼の宝玉の首飾り,沼の宝玉の首飾り,固定効果・基礎を変更,回復と攻撃魔法に共通の長期戦向け,{},"{""MP_SAVE"":5}",,0.96,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+cr2_ring,2,ring,盗賊の指輪,盗賊の指輪,固定効果・基礎を変更,撤退を早める。報酬倍率を付けない,{},"{""FLEE"":9}",,0.95,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+affinity_cr2_heavy_body,2,heavy:body,石像の鎧,石像の鎧・打撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:blunt"":20,""ELEM_RES:slash"":15,""ELEM_RES:thunder"":-17}","{""ELEM_RES:blunt"":20,""ELEM_RES:slash"":15,""ELEM_RES:thunder"":-17}",,1,同名別ID
+affinity_cr2_heavy_body_boss,2,heavy:body,巨人の心臓鎧,巨人の心臓鎧・土,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:earth"":24,""ELEM_RES:blunt"":17,""ELEM_RES:wind"":-19}","{""ELEM_RES:earth"":24,""ELEM_RES:blunt"":17,""ELEM_RES:wind"":-19}",,1,同名別ID
+cr2_heavy_body,2,heavy:body,石像の鎧,石像の鎧,固定効果・基礎を変更,石像の物理耐久,{},"{""PHYS_CUT"":4}",,0.96,非標準名・固定0 | 同名別ID
+affinity_cr2_heavy_head,2,heavy:head,骨冠の兜,骨冠の兜・打撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:blunt"":12,""ELEM_RES:dark"":12,""ELEM_RES:light"":-10}","{""ELEM_RES:blunt"":12,""ELEM_RES:dark"":12,""ELEM_RES:light"":-10}",,1,同名別ID
+affinity_u_stone_giant,2,heavy:head,石の巨人の兜,石の巨人の兜・打撃,名称のみ変更,固有枠・固定テーマを維持。レア保証と別枠。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:blunt"":14,""ELEM_RES:wind"":-10}","{""ELEM_RES:blunt"":14,""ELEM_RES:wind"":-10}",,1,同名別ID
+affinity_cr2_light_arm,2,light:arm,沈み指輪の手袋,沈み指輪の手袋・土,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:earth"":12,""ELEM_RES:wind"":-10}","{""ELEM_RES:earth"":12,""ELEM_RES:wind"":-10}",,1,同名別ID
+cr2_light_arm,2,light:arm,沈み指輪の手袋,沈み指輪の手袋,固定効果・基礎を変更,魔法耐性に押し返されないための小さな補助,{},"{""RES_PIERCE"":6}",,0.97,非標準名・固定0 | 同名別ID
+affinity_cr2_light_body,2,light:body,沼の法衣,沼の法衣・水,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:water"":20,""ELEM_RES:earth"":15,""ELEM_RES:thunder"":-17}","{""ELEM_RES:water"":20,""ELEM_RES:earth"":15,""ELEM_RES:thunder"":-17}",,1,同名別ID
+cr2_light_body,2,light:body,沼の法衣,沼の法衣,固定効果・基礎を変更,沼の長期戦でMPを保つ,{},"{""MP_SAVE"":5}",,0.96,非標準名・固定0 | 同名別ID
+affinity_cr_venom_cuff,2,medium:arm,毒紡ぎの手甲,毒紡ぎの手甲・刺突,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:pierce"":12,""ELEM_RES:fire"":-10,""DOT_POWER:poison"":8}","{""ELEM_RES:pierce"":12,""ELEM_RES:fire"":-10,""DOT_POWER:poison"":8}",,1,同名別ID
+affinity_cr2_medium_arm,2,medium:arm,沼革の手甲,沼革の手甲・水,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:water"":12,""ELEM_RES:thunder"":-10}","{""ELEM_RES:water"":12,""ELEM_RES:thunder"":-10}",,1,同名別ID
+cr_venom_cuff,2,medium:arm,毒紡ぎの手甲,毒紡ぎの手甲,固定効果・基礎を変更,自分が付ける毒などの継続ダメージ用,{},"{""DOT_POWER"":8}",,0.96,非標準名・固定0 | 同名別ID
+affinity_cr2_medium_body,2,medium:body,毒糸の革鎧,毒糸の革鎧・斬撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:slash"":20,""ELEM_RES:water"":15,""ELEM_RES:thunder"":-17}","{""ELEM_RES:slash"":20,""ELEM_RES:water"":15,""ELEM_RES:thunder"":-17}",,1,同名別ID
+cr2_medium_body,2,medium:body,毒糸の革鎧,毒糸の革鎧,固定効果・基礎を変更,毒編成の攻撃支援,{},"{""VS_STATUS:poison"":9}",,0.95,非標準名・固定0 | 同名別ID
+affinity_cr2_medium_head,2,medium:head,野盗の頭巾,野盗の頭巾・刺突,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:pierce"":12,""ELEM_RES:blunt"":-10}","{""ELEM_RES:pierce"":12,""ELEM_RES:blunt"":-10}",,1,同名別ID
+cr2_medium_head,2,medium:head,野盗の頭巾,野盗の頭巾,固定効果・基礎を変更,野盗の奇襲,{},"{""FIRST_SPD"":14}",,0.95,非標準名・固定0 | 同名別ID
+cr_granrock,2,great_shield,グランロック,グランロック,固定効果・基礎を変更,大盾の物理軽減に絞る,{},"{""PHYS_CUT"":4}",,0.96,非標準名・固定0
+u_bounty_gald_new,2,axe,グランファング,グランファング,固定効果・基礎を変更,護りを破る武器。柔らかい敵には標準品,"{""DEF_PIERCE"":5.6}","{""DEF_PIERCE"":8}",,0.97,固有・固定1系統 | 固定案と同一IDはランダム枠から除外
+cr3_bracelet,3,bracelet,暴風の腕輪,暴風の腕輪,固定効果・基礎を変更,風の技能を持つ編成に限定,{},"{""ELEM_DMG:wind"":8}",,0.96,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+cr3_charm_boss,3,charm,嵐の瞳のお守り,嵐の瞳のお守り,固定効果・基礎を変更,被弾からの立て直し,{},"{""HEAL_RECEIVED"":8}",,0.96,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+cr3_necklace,3,necklace,古代文字の首飾り,古代文字の首飾り,固定効果・基礎を変更,支援の伸びを取る,{},"{""PARTY_BUFF_POWER"":6}",,0.96,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+affinity_cr3_heavy_arm,3,heavy:arm,群れ長の籠手,群れ長の籠手・刺突,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:pierce"":14,""ELEM_RES:ice"":-12}","{""ELEM_RES:pierce"":14,""ELEM_RES:ice"":-12}",,1,同名別ID
+cr3_heavy_arm,3,heavy:arm,群れ長の籠手,群れ長の籠手,固定効果・基礎を変更,前線で被弾を反撃に変える,{},"{""COUNTER"":5}",,0.96,非標準名・固定0 | 同名別ID
+affinity_cr3_heavy_head,3,heavy:head,石像の兜,石像の兜・打撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:blunt"":14,""ELEM_RES:water"":-12}","{""ELEM_RES:blunt"":14,""ELEM_RES:water"":-12}",,1,同名別ID
+cr3_heavy_head,3,heavy:head,石像の兜,石像の兜,固定効果・基礎を変更,石像の物理耐久,{},"{""PHYS_CUT"":4}",,0.96,非標準名・固定0 | 同名別ID
+affinity_cr3_light_arm,3,light:arm,封印紙の手袋,封印紙の手袋・闇,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:dark"":14,""ELEM_RES:light"":-12}","{""ELEM_RES:dark"":14,""ELEM_RES:light"":-12}",,1,同名別ID
+cr3_light_arm,3,light:arm,封印紙の手袋,封印紙の手袋,固定効果・基礎を変更,確率の余地がある妨害の補助。無効を突破しない,{},"{""STATUS_RATE"":5}",,0.96,非標準名・固定0 | 同名別ID
+affinity_cr3_light_body,3,light:body,魔術師のローブ,魔術師のローブ・氷,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:ice"":23,""ELEM_RES:thunder"":18,""ELEM_RES:fire"":-19}","{""ELEM_RES:ice"":23,""ELEM_RES:thunder"":18,""ELEM_RES:fire"":-19}",,1,同名別ID
+affinity_cr3_sylvan_guard_armor,3,light:body,樹護りの軽鎧,樹護りの軽鎧・水,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:water"":23,""ELEM_RES:light"":18,""ELEM_RES:thunder"":-19}","{""ELEM_RES:water"":23,""ELEM_RES:light"":18,""ELEM_RES:thunder"":-19}",,1,同名別ID
+cr3_light_body,3,light:body,魔術師のローブ,魔術師のローブ,固定効果・基礎を変更,回復ではなく攻撃魔法寄り,{},"{""MAGIC_DMG"":6}",,0.95,非標準名・固定0 | 同名別ID
+affinity_cr3_light_head,3,light:head,古文の帽子,古文の帽子・氷,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:ice"":14,""ELEM_RES:fire"":-12}","{""ELEM_RES:ice"":14,""ELEM_RES:fire"":-12}",,1,同名別ID
+cr3_light_head,3,light:head,古文の帽子,古文の帽子,固定効果・基礎を変更,古文魔法のMP管理,{},"{""MP_SAVE"":5}",,0.96,非標準名・固定0 | 同名別ID
+affinity_cr_map3_coral_armguard,3,medium:arm,珊瑚の腕甲,珊瑚の腕甲・水,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:water"":14,""ELEM_RES:thunder"":-12}","{""ELEM_RES:water"":14,""ELEM_RES:thunder"":-12}",,1,同名別ID
+affinity_cr3_medium_arm_spring,3,medium:arm,怨嗟の手甲,怨嗟の手甲・斬撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:slash"":14,""ELEM_RES:dark"":-12}","{""ELEM_RES:slash"":14,""ELEM_RES:dark"":-12}",,1,同名別ID
+cr3_medium_arm_spring,3,medium:arm,怨嗟の手甲,怨嗟の手甲,固定効果・基礎を変更,弱体を入れた敵への追撃に絞る,{},"{""VS_DEBUFFED"":7}",,0.96,非標準名・固定0 | 同名別ID
+affinity_cr3_medium_body,3,medium:body,狼皮の革鎧,狼皮の革鎧・打撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:blunt"":23,""ELEM_RES:ice"":18,""ELEM_RES:fire"":-19}","{""ELEM_RES:blunt"":23,""ELEM_RES:ice"":18,""ELEM_RES:fire"":-19}",,1,同名別ID
+cr3_medium_body,3,medium:body,狼皮の革鎧,狼皮の革鎧,固定効果・基礎を変更,狼の身軽さ,{},"{""EVA"":4}",,0.96,非標準名・固定0 | 同名別ID
+cr3_cloak,3,cloak,ハーピー羽のマント,ハーピー羽のマント,固定効果・基礎を変更,ハーピーの初動,{},"{""FIRST_SPD"":16}",,0.95,非標準名・固定0
+u_bounty_grimgar_new,3,great_shield,巨獣の城壁,巨獣の城壁,固定効果・基礎を変更,巨獣の城壁。反撃を明確にするが通常火力を増やさない,"{""COUNTER"":4}","{""COUNTER"":6}",,0.97,固有・固定1系統 | 固定案と同一IDはランダム枠から除外
+u_bounty_aerok_new,3,small_shield,シルフィード,シルフィード,固定効果・基礎を変更,回避に投資した時だけ反撃が活きる,"{""EVA_COUNTER"":3.2}","{""EVA_COUNTER"":5,""EVA"":2}",,0.96,固有・固定1系統 | 固定案と同一IDはランダム枠から除外
+w3_tome_water,3,tome,水紋の魔導書,水紋の魔導書・両手,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_DMG:water"":12}","{""ELEM_DMG:water"":12}",,1,同名別ID
+cr_map3_moon_earring,4,charm,月潮の耳飾り,月潮の耳飾り,固定効果・基礎を変更,月潮は支援用,{},"{""PARTY_BUFF_POWER"":7}",,0.96,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+craft_charm_6_s4,4,charm,知恵の護符,知恵の護符,固定効果・基礎を変更,知恵は長期戦のMP節約,{},"{""MP_SAVE"":6}",,0.96,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+craft_necklace_5_s4,4,necklace,守護の首飾り,守護の首飾り,固定効果・基礎を変更,守護は回復を受ける前衛向け,{},"{""HEAL_RECEIVED"":9}",,0.96,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+craft_ring_4_s4,4,ring,千里眼の指輪,千里眼の指輪,固定効果・基礎を変更,千里眼は精密な照準,{},"{""HIT"":6}",,0.97,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+affinity_cr_map3_drowned_robe,4,light:body,深海のローブ,深海のローブ・闇,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:dark"":26,""ELEM_RES:water"":20,""ELEM_RES:light"":-21}","{""ELEM_RES:dark"":26,""ELEM_RES:water"":20,""ELEM_RES:light"":-21}",,1,同名別ID
+affinity_u_map3_selene_drop,4,light:head,月潮の星冠,月潮の星冠・光,名称のみ変更,固有枠・固定テーマを維持。レア保証と別枠。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:light"":16,""ELEM_RES:dark"":-14}","{""ELEM_RES:light"":16,""ELEM_RES:dark"":-14}",,1,同名別ID
+affinity_cr_map3_tide_chest,4,medium:body,潮鎧の胸当て,潮鎧の胸当て・斬撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:slash"":26,""ELEM_RES:fire"":20,""ELEM_RES:ice"":-21}","{""ELEM_RES:slash"":26,""ELEM_RES:fire"":20,""ELEM_RES:ice"":-21}",,1,同名別ID
+cr_bronzebastion,4,great_shield,ブロンズバスティオン,ブロンズバスティオン,固定効果・基礎を変更,長い物理戦向け,{},"{""PHYS_CUT"":5}",,0.95,非標準名・固定0
+u_leviaguard,4,great_shield,レヴィアガード,レヴィアガード,固定効果・基礎を変更,反撃と復帰で持ちこたえる。魔法・範囲攻撃相手には別盾,"{""COUNTER"":4}","{""COUNTER"":5,""HEAL_RECEIVED"":7}",,0.95,固有・固定1系統 | 固定案と同一IDはランダム枠から除外
+cr_pearlshell,4,shield,パールシェル,パールシェル,固定効果・基礎を変更,被ダメ軽減型とは違う盾,{},"{""HEAL_RECEIVED"":9}",,0.96,非標準名・固定0
+ring_t9,5,ring,魔鋼の指輪,鎮身の指輪,取得候補に再配置,★5の現行通常指輪は1種。受け手用と基礎値用に分ける,,"{""HEAL_RECEIVED"":8}",,0.97,装飾主能力の版別係数対応が前提
+affinity_u_map5_bastion_drop,5,heavy:body,炉心の灼熱甲,炉心の灼熱甲・炎,名称のみ変更,固有枠・固定テーマを維持。レア保証と別枠。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:fire"":29,""ELEM_RES:thunder"":22,""ELEM_RES:ice"":-23}","{""ELEM_RES:fire"":29,""ELEM_RES:thunder"":22,""ELEM_RES:ice"":-23}",,1,同名別ID
+affinity_u_map1_thorn_crown,5,heavy:head,荊冠王の面甲,荊冠王の面甲・打撃,名称のみ変更,固有枠・固定テーマを維持。レア保証と別枠。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:blunt"":18,""ELEM_RES:dark"":18,""ELEM_RES:light"":-16,""VS_STATUS:curse"":8}","{""ELEM_RES:blunt"":18,""ELEM_RES:dark"":18,""ELEM_RES:light"":-16,""VS_STATUS:curse"":8}",,1,同名別ID
+affinity_cr_map4_starweave,5,light:body,星護りの法衣,星護りの法衣・雷,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:thunder"":29,""ELEM_RES:wind"":22,""ELEM_RES:earth"":-23,""HEAL_POWER"":8}","{""ELEM_RES:thunder"":29,""ELEM_RES:wind"":22,""ELEM_RES:earth"":-23,""HEAL_POWER"":8}",,1,同名別ID
+cr_map4_starweave,5,light:body,星護りの法衣,星護りの法衣,固定効果・基礎を変更,状態耐性版と回復量を分ける,{},"{""HEAL_POWER"":7}",,0.97,非標準名・固定0 | 同名別ID
+affinity_u_map4_zaig_drop,5,medium:head,ザイグの雷角冠,ザイグの雷角冠・刺突,名称のみ変更,固有枠・固定テーマを維持。レア保証と別枠。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:pierce"":18,""ELEM_RES:thunder"":18,""ELEM_RES:water"":-16}","{""ELEM_RES:pierce"":18,""ELEM_RES:thunder"":18,""ELEM_RES:water"":-16}",,1,同名別ID
+cr_shadowcrystal,5,small_shield,黒晶の影盾,黒晶の影盾,固定効果・基礎を変更,基礎防御より回避。闇耐性を重ねない,{},"{""EVA"":5}",,0.96,非標準名・固定0
+u_bounty_stellar_new,5,small_shield,ステラ,ステラ,固定効果・基礎を変更,回復ギミックを得た報酬として回復量に限定,"{""HEAL_POWER"":7.2}","{""HEAL_POWER"":9}",,0.97,固有・固定1系統 | 固定案と同一IDはランダム枠から除外
+u_bounty_voldrant_new_s5,5,gun,試式ゼロバレル,試式ゼロバレル,固定効果・基礎を変更,命中と装甲貫通。通常銃の高い基礎威力を超えない,"{""HIT"":6}","{""HIT"":8,""DEF_PIERCE"":5}",,0.94,固有・固定1系統 | 固定案と同一IDはランダム枠から除外
+cr_map5_mechanism_talisman,6,charm,機封じの護符,機封じの護符,固定効果・基礎を変更,機械戦専用の装飾を選ぶ,{},"{""TYPE_BONUS:machine"":10}",,0.96,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+craft_charm_9_s6,6,charm,疾風の護符,疾風の護符,固定効果・基礎を変更,疾風は初動,{},"{""FIRST_SPD"":17}",,0.96,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+craft_necklace_8_s6,6,necklace,賢者の首飾り,賢者の首飾り,固定効果・基礎を変更,賢者はMP効率,{},"{""MP_SAVE"":6}",,0.96,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+craft_ring_7_s6,6,ring,血盟の指輪,血盟の指輪,固定効果・基礎を変更,血盟は連戦中の小回復,{},"{""LIFESTEAL"":3}",,0.96,非標準名・固定0 | 装飾主能力の版別係数対応が前提
+affinity_cr_map4_primordial_mail,6,heavy:body,竜鱗の重鎧,竜鱗の重鎧・打撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:blunt"":32,""ELEM_RES:pierce"":24,""ELEM_RES:ice"":-25}","{""ELEM_RES:blunt"":32,""ELEM_RES:pierce"":24,""ELEM_RES:ice"":-25}",,1,同名別ID
+affinity_cr_map4_canopy_helm,6,heavy:head,天護りの兜,天護りの兜・打撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:blunt"":20,""ELEM_RES:light"":20,""ELEM_RES:dark"":-18}","{""ELEM_RES:blunt"":20,""ELEM_RES:light"":20,""ELEM_RES:dark"":-18}",,1,同名別ID
+light_arm_t11,6,light:arm,星鉄の手袋,水晶の詠護手,取得候補に再配置,★6の軽装腕は1種。補助役向けの選択を足す,,"{""PARTY_BUFF_POWER"":7}",,0.96,
+medium_head_t11,6,medium:head,星鉄の革の帽子,山猫の先駆冠,取得候補に再配置,★6の中装頭は1種。先手補助を足す,,"{""FIRST_SPD"":17}",,0.95,
+craft_cloak_4_s6,6,cloak,影渡りの外套,影渡りの外套,固定効果・基礎を変更,影渡りは回避,{},"{""EVA"":5}",,0.96,非標準名・固定0
+craft_cloak_5_s6,6,cloak,深雪のマント,深雪のマント,固定効果・基礎を変更,吹雪を含む魔法全般を軽減,{},"{""MAGIC_CUT"":4}",,0.96,非標準名・固定0
+craft_cloak_6_s6,6,cloak,護岩のケープ,護岩のケープ,固定効果・基礎を変更,岩の守りで物理に備える,{},"{""PHYS_CUT"":4}",,0.96,非標準名・固定0
+cr_fulgur,6,shield,フルグル,フルグル,固定効果・基礎を変更,雷を扱う職が選ぶ攻撃盾,{},"{""ELEM_DMG:thunder"":8}",,0.96,非標準名・固定0
+u_bounty_kaized_new,6,shield,ドラグニス,ドラグニス,固定効果・基礎を変更,反撃の用途は残すが率は単品7%に抑える,"{""COUNTER"":4.8}","{""COUNTER"":7}",,0.96,固有・固定1系統 | 固定案と同一IDはランダム枠から除外
+cr_logica,6,small_shield,演算盾ロジカ,演算盾ロジカ,固定効果・基礎を変更,演算で精密命中を補助する小盾,{},"{""HIT"":6}",,0.95,非標準名・固定0
+axe_2h_s6,6,axe,竜鋼の大斧,竜鋼の大斧,固定効果・基礎を変更,通常斧と区別する重い武技向け,{},"{""WEAPON_SKILL_DMG"":7}",,0.95,非標準名・固定0 | 高★武器・固定0
+craft_dagger_s6,6,dagger,吸血の短剣,吸血の短剣,固定効果・基礎を変更,攻撃で持ちこたえる短剣。回復職代替にはしない,{},"{""LIFESTEAL"":4}",,0.96,非標準名・固定0 | 高★武器・固定0
+cr_solignis,6,fist,ソル・イグニス,ソル・イグニス,固定効果・基礎を変更,炎が効く相手用。氷向けでは標準,{},"{""ELEM_DMG:fire"":8}",fire,0.94,非標準名・固定0 | 高★武器・固定0
+craft_greatsword_s6,6,greatsword,魔断の大剣,魔断の大剣,固定効果・基礎を変更,悪魔には高威力。その他は晶鋼を選ぶ,{},"{""TYPE_BONUS:demon"":14}",,0.95,非標準名・固定0 | 高★武器・固定0
+craft_gun_s6,6,gun,双星の銃,双星の銃,固定効果・基礎を変更,狙撃の上振れ。標準は安定火力,{},"{""CRT"":3}",,0.98,非標準名・固定0 | 高★武器・固定0
+hammer_2h_s6,6,hammer,竜鋼の大鎚,竜鋼の大鎚,固定効果・基礎を変更,スタンを積まず、防御が高い相手を狙う,{},"{""DEF_PIERCE"":8}",,0.96,非標準名・固定0 | 高★武器・固定0
+instrument_2h_s6,6,instrument,竜鋼のリュート,竜鋼のリュート,固定効果・基礎を変更,支援寄り。片手と盾の枠は失う,{},"{""PARTY_BUFF_POWER"":8}",,0.95,非標準名・固定0 | 高★武器・固定0
+cr_mercurius,6,katana,メルクリウス,メルクリウス,固定効果・基礎を変更,会心と属性の使い分け,{},"{""CRT"":3}",,0.98,非標準名・固定0 | 高★武器・固定0
+craft_katana_s6,6,katana,飛燕丸,飛燕丸,固定効果・基礎を変更,飛燕の初動。会心向けの刀とは別用途,{},"{""FIRST_SPD"":20}",,0.96,非標準名・固定0 | 高★武器・固定0
+katana_2h_s6,6,katana,竜鋼の野太刀,竜鋼の野太刀,固定効果・基礎を変更,盾・二刀流を失う両手刀は会心の見返りを得る,{},"{""CRIT_DMG"":9}",,0.98,非標準名・固定0 | 高★武器・固定0
+cr_map5_drive_spear,6,spear,貫機の槍,貫機の槍,固定効果・基礎を変更,機械を狙い撃つ単機能,{},"{""TYPE_BONUS:machine"":14}",,0.95,非標準名・固定0 | 高★武器・固定0
+craft_spear_s6,6,spear,旋風の槍,旋風の槍,固定効果・基礎を変更,掃討寄りだが命中・追撃増加は重ねない,{},"{""NORMAL_DMG"":9}",,0.96,非標準名・固定0 | 高★武器・固定0
+spear_2h_s6,6,spear,竜鋼の長槍,竜鋼の長槍,固定効果・基礎を変更,波及通常攻撃ではなく武技で差別化,{},"{""WEAPON_SKILL_DMG"":7}",,0.95,非標準名・固定0 | 高★武器・固定0
+craft_staff_s6,6,staff,魔泉の杖,魔泉の杖,固定効果・基礎を変更,基礎回復の癒し杖とは異なりMP効率,{},"{""MP_SAVE"":7}",,0.96,非標準名・固定0 | 高★武器・固定0
+staff_2h_s6,6,staff,竜鋼の長杖,竜鋼の長杖,固定効果・基礎を変更,盾を持てないぶん余剰回復を障壁へ,{},"{""OVERHEAL_SHIELD"":18}",,0.96,非標準名・固定0 | 高★武器・固定0
+sword_t11,6,sword,星鉄の剣,晶鋼の習技剣,取得候補に再配置,剣のMP節約の特徴を武技側に活かす,,"{""WEAPON_SKILL_DMG"":7}",,0.95,高★武器・固定0
+craft_tome_s6,6,tome,魔導循環録,魔導循環録,固定効果・基礎を変更,魔導循環は継戦能力,{},"{""MP_SAVE"":7}",,0.96,非標準名・固定0 | 高★武器・固定0
+bracelet_t13,7,bracelet,竜鱗の腕輪,正鵠の腕輪,取得候補に再配置,高回避敵への対策。基礎性能では星鉄を残す,,"{""HIT"":7}",,0.97,装飾主能力の版別係数対応が前提
+charm_t13,7,charm,竜鱗のお守り,戦陣のお守り,取得候補に再配置,支援役が持つ装飾品,,"{""PARTY_BUFF_POWER"":8}",,0.95,装飾主能力の版別係数対応が前提
+necklace_t13,7,necklace,竜鱗の首飾り,魔泉の首飾り,取得候補に再配置,魔法・回復の長期戦向け,,"{""MP_SAVE"":7}",,0.95,装飾主能力の版別係数対応が前提
+affinity_craft_heavy_arm_s7,7,heavy:arm,鉄壁の籠手,鉄壁の籠手・斬撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:slash"":22,""ELEM_RES:thunder"":-20}","{""ELEM_RES:slash"":22,""ELEM_RES:thunder"":-20}",,1,同名別ID
+craft_heavy_arm_s7,7,heavy:arm,鉄壁の籠手,鉄壁の籠手,固定効果・基礎を変更,恒常耐性ではなく反撃を選ぶ,{},"{""COUNTER"":6}",,0.95,非標準名・固定0 | 同名別ID
+affinity_craft_heavy_body_s7,7,heavy:body,不動の鎧,不動の鎧・斬撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:slash"":35,""ELEM_RES:pierce"":26,""ELEM_RES:thunder"":-28}","{""ELEM_RES:slash"":35,""ELEM_RES:pierce"":26,""ELEM_RES:thunder"":-28}",,1,同名別ID
+craft_heavy_body_s7,7,heavy:body,不動の鎧,不動の鎧,固定効果・基礎を変更,受けた傷を回復で立て直す鎧,{},"{""HEAL_RECEIVED"":10}",,0.95,非標準名・固定0 | 同名別ID
+affinity_craft_heavy_head_s7,7,heavy:head,衛兵王の兜,衛兵王の兜・打撃,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:blunt"":22,""ELEM_RES:earth"":-20}","{""ELEM_RES:blunt"":22,""ELEM_RES:earth"":-20}",,1,同名別ID
+craft_heavy_head_s7,7,heavy:head,衛兵王の兜,衛兵王の兜,固定効果・基礎を変更,恒常の物理守備,{},"{""PHYS_CUT"":5}",,0.95,非標準名・固定0 | 同名別ID
+affinity_craft_light_arm_s7,7,light:arm,神秘の手袋,神秘の手袋・氷,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:ice"":22,""ELEM_RES:fire"":-20}","{""ELEM_RES:ice"":22,""ELEM_RES:fire"":-20}",,1,同名別ID
+craft_light_arm_s7,7,light:arm,神秘の手袋,神秘の手袋,固定効果・基礎を変更,補助魔法向け。聖霊の法衣と組替,{},"{""PARTY_BUFF_POWER"":8}",,0.96,非標準名・固定0 | 同名別ID
+affinity_craft_light_body_s7,7,light:body,聖霊の法衣,聖霊の法衣・光,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:light"":35,""ELEM_RES:ice"":26,""ELEM_RES:dark"":-28}","{""ELEM_RES:light"":35,""ELEM_RES:ice"":26,""ELEM_RES:dark"":-28}",,1,同名別ID
+craft_light_body_s7,7,light:body,聖霊の法衣,聖霊の法衣,固定効果・基礎を変更,回復量向け。法衣の属性耐性版とは別役,{},"{""HEAL_POWER"":8}",,0.96,非標準名・固定0 | 同名別ID
+affinity_craft_light_head_s7,7,light:head,叡智の帽子,叡智の帽子・光,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:light"":22,""ELEM_RES:dark"":-20}","{""ELEM_RES:light"":22,""ELEM_RES:dark"":-20}",,1,同名別ID
+craft_light_head_s7,7,light:head,叡智の帽子,叡智の帽子,固定効果・基礎を変更,長い魔法戦向き,{},"{""MP_SAVE"":6}",,0.96,非標準名・固定0 | 同名別ID
+affinity_craft_medium_arm_s7,7,medium:arm,風斬りの手甲,風斬りの手甲・刺突,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:pierce"":22,""ELEM_RES:earth"":-20}","{""ELEM_RES:pierce"":22,""ELEM_RES:earth"":-20}",,1,同名別ID
+craft_medium_arm_s7,7,medium:arm,風斬りの手甲,風斬りの手甲,固定効果・基礎を変更,風技能を選ぶ中装腕防具,{},"{""ELEM_DMG:wind"":10}",,0.95,非標準名・固定0 | 同名別ID
+affinity_craft_medium_body_s7,7,medium:body,避魔の革鎧,避魔の革鎧・刺突,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:pierce"":35,""ELEM_RES:wind"":26,""ELEM_RES:earth"":-28}","{""ELEM_RES:pierce"":35,""ELEM_RES:wind"":26,""ELEM_RES:earth"":-28}",,1,同名別ID
+craft_medium_body_s7,7,medium:body,避魔の革鎧,避魔の革鎧,固定効果・基礎を変更,避魔は汎用回避。耐性版とは別役,{},"{""EVA"":5}",,0.95,非標準名・固定0 | 同名別ID
+affinity_craft_medium_head_s7,7,medium:head,斥候の帽子,斥候の帽子・刺突,名称のみ変更,現行同種内の役割を維持。変更品と組み合わせて評価。同名の別IDと一覧上で判別できる末尾名を新世代に表示する。,"{""ELEM_RES:pierce"":22,""ELEM_RES:ice"":-20}","{""ELEM_RES:pierce"":22,""ELEM_RES:ice"":-20}",,1,同名別ID
+craft_medium_head_s7,7,medium:head,斥候の帽子,斥候の帽子,固定効果・基礎を変更,斥候が初回の妨害・支援を先行,{},"{""FIRST_SPD"":20}",,0.95,非標準名・固定0 | 同名別ID
+cloak_t13,7,cloak,竜鱗のマント,明け風のマント,取得候補に再配置,属性耐性とは異なる回避型,,"{""EVA"":5}",,0.95,
+eqplan_s7_bastion,7,great_shield,,星鉄の堅陣盾,追加候補,標準大盾は基礎守備、堅陣は長期の物理戦,,"{""PHYS_CUT"":5}",,0.94,
+eqplan_s7_guard_shield,7,shield,,竜鱗の救護盾,追加候補,標準盾より回復の受け手を優先,,"{""HEAL_RECEIVED"":10}",,0.95,
+axe_2h_s7,7,axe,封印鋼の大斧,封印鋼の大斧,固定効果・基礎を変更,通常斧と区別する重い武技向け,{},"{""WEAPON_SKILL_DMG"":9}",,0.95,非標準名・固定0 | 高★武器・固定0
+bow_t13,7,bow,竜鱗の弓,白羽の狙い弓,取得候補に再配置,高回避相手への命中重視（必中ではない）,,"{""HIT"":8}",,0.96,高★武器・固定0
+dagger_t13,7,dagger,竜鱗の短剣,風刻みの短剣,取得候補に再配置,長期戦より開幕を優先,,"{""FIRST_SPD"":17}",,0.97,高★武器・固定0
+fan_t13,7,fan,竜鱗扇,初風の舞扇,取得候補に再配置,回復や攻撃より開幕支援を伸ばす,,"{""PARTY_BUFF_POWER"":9}",,0.96,高★武器・固定0
+fist_t13,7,fist,竜鱗の拳,破岩の連拳,取得候補に再配置,通常攻撃に特化。武技・多段スタンの増強なし,,"{""NORMAL_DMG"":9}",,0.95,高★武器・固定0
+greatsword_t13,7,greatsword,竜鱗の大剣,巨竜払いの大剣,取得候補に再配置,竜がいる戦いに限り有利,,"{""TYPE_BONUS:dragon"":14}",,0.94,高★武器・固定0
+gun_t13,7,gun,竜鱗の銃,刻印の精密銃,取得候補に再配置,★7公開地点に機械がいないため機特効ではなく、高回避に備える,,"{""HIT"":8}",,0.96,高★武器・固定0
+hammer_2h_s7,7,hammer,封印鋼の大鎚,封印鋼の大鎚,固定効果・基礎を変更,スタンを積まず、防御が高い相手を狙う,{},"{""DEF_PIERCE"":10}",,0.96,非標準名・固定0 | 高★武器・固定0
+instrument_2h_s7,7,instrument,封印鋼のリュート,封印鋼のリュート,固定効果・基礎を変更,支援寄り。片手と盾の枠は失う,{},"{""PARTY_BUFF_POWER"":10}",,0.95,非標準名・固定0 | 高★武器・固定0
+katana_2h_s7,7,katana,封印鋼の野太刀,封印鋼の野太刀,固定効果・基礎を変更,盾・二刀流を失う両手刀は会心の見返りを得る,{},"{""CRIT_DMG"":11}",,0.98,非標準名・固定0 | 高★武器・固定0
+scythe_t13,7,scythe,竜鱗の鎌,薄闇の大鎌,取得候補に再配置,闇が通る相手向け。耐性持ちは竜骨の大鎌,,"{""ELEM_DMG:dark"":9}",dark,0.94,高★武器・固定0
+spear_2h_s7,7,spear,封印鋼の長槍,封印鋼の長槍,固定効果・基礎を変更,波及通常攻撃ではなく武技で差別化,{},"{""WEAPON_SKILL_DMG"":9}",,0.95,非標準名・固定0 | 高★武器・固定0
+staff_2h_s7,7,staff,封印鋼の長杖,封印鋼の長杖,固定効果・基礎を変更,盾を持てないぶん余剰回復を障壁へ,{},"{""OVERHEAL_SHIELD"":22}",,0.96,非標準名・固定0 | 高★武器・固定0
+sword_t13,7,sword,竜鱗の剣,竜骨の練武剣,取得候補に再配置,通常攻撃より武技に振る,,"{""WEAPON_SKILL_DMG"":9}",,0.95,高★武器・固定0
+cr_abysscode,7,tome,アビスコード,アビスコード,固定効果・基礎を変更,闇の攻撃魔法向け。通常魔法全般と分ける,{},"{""ELEM_DMG:dark"":12}",,0.95,非標準名・固定0 | 高★武器・固定0
+whip_t13,7,whip,竜鱗の鞭,掃陣の革鞭,取得候補に再配置,群れ掃討の火力用。拘束・対象数は増やさない,,"{""NORMAL_DMG"":8}",,0.95,高★武器・固定0
