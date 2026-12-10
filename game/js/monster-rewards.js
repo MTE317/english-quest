@@ -1,7 +1,7 @@
 import { materialCandidates } from './monster-material-drops.js?v=difficulty-equipment-1';
-import { map1WorkshopDrops } from './map1-crafting.js?v=difficulty-equipment-1';
-import { usesIndividualEquipment } from './individual-equipment.js?v=difficulty-equipment-1';
-import { regionalCraftMaterial, regionalEssenceDrop } from './regional-crafting.js?v=difficulty-equipment-1';
+import { map1WorkshopDrops } from './map1-crafting.js?v=on-hit-stacking-1';
+import { usesIndividualEquipment } from './individual-equipment.js?v=on-hit-stacking-1';
+import { regionalCraftMaterial, regionalEssenceDrop } from './regional-crafting.js?v=on-hit-stacking-1';
 /** 空欄は旧報酬を使う。片方だけ・不正値はマスターの入力ミス。 */
 export function parseMonsterRewards(row) {
   const exp = String(row.base_exp ?? '').trim();

@@ -1,7 +1,7 @@
 import { materialCandidates } from './monster-material-drops.js?v=difficulty-equipment-1';
-import { essenceConversionTarget } from './essences.js?v=difficulty-equipment-1';
-import { materialsForEnemy } from './loot.js?v=town-recovery-1';
-import { snapshotRewardProfile } from './monster-rewards.js?v=difficulty-equipment-1';
+import { essenceConversionTarget } from './essences.js?v=on-hit-stacking-1';
+import { materialsForEnemy } from './loot.js?v=on-hit-stacking-1';
+import { snapshotRewardProfile } from './monster-rewards.js?v=on-hit-stacking-1';
 
 const sourceIndexes = new WeakMap();
 

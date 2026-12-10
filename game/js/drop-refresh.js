@@ -1,11 +1,11 @@
 import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ordinary-rarity-ap-1';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
-import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=difficulty-equipment-1';
-import { affixV2CraftRating, AFFIX_V2, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
-import { craftAccess } from './craft-access.js?v=difficulty-equipment-1';
-import { makeGear } from './character.js?v=town-recovery-1';
-import { rollSet } from './enchantment-roll.js?v=ordinary-rarity-ap-1';
-import { pickWeighted } from './gear-drop-rules.js?v=difficulty-equipment-1';
+import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=on-hit-stacking-1';
+import { affixV2CraftRating, AFFIX_V2, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=on-hit-stacking-1';
+import { craftAccess } from './craft-access.js?v=on-hit-stacking-1';
+import { makeGear } from './character.js?v=on-hit-stacking-1';
+import { rollSet } from './enchantment-roll.js?v=on-hit-stacking-1';
+import { pickWeighted } from './gear-drop-rules.js?v=on-hit-stacking-1';
 
 const bodySlots = new Set(['head','body','arm']);
 const categories = ['weapon','armor','shield','cloak','accessory'];

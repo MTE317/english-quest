@@ -1,22 +1,22 @@
-import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=difficulty-equipment-1';
-import { validateDropRefresh } from './drop-refresh.js?v=town-recovery-1';
+import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=on-hit-stacking-1';
+import { validateDropRefresh } from './drop-refresh.js?v=on-hit-stacking-1';
 import { installDropRefreshMaterials } from './drop-refresh-materials.js?v=difficulty-equipment-1';
 import { installDropRefreshIncense } from './drop-refresh-incense.js?v=rarity-release-1';
-import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=difficulty-equipment-1';
-import { installStartingEquipment } from './starter-equipment.js?v=town-recovery-1';
-import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
+import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=on-hit-stacking-1';
+import { installStartingEquipment } from './starter-equipment.js?v=on-hit-stacking-1';
+import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=on-hit-stacking-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installCombatRulebook } from './combat-rulebook.js?v=mnd-healing-1';
 import { installWeaponCrafting, weaponCraftingDefinitions } from './weapon-crafting.js';
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
-import { installMaterialCraftRecipes } from './craft-access.js?v=difficulty-equipment-1';
-import { installRecipeUnlocks } from './recipe-unlocks.js?v=difficulty-equipment-1';
+import { installMaterialCraftRecipes } from './craft-access.js?v=on-hit-stacking-1';
+import { installRecipeUnlocks } from './recipe-unlocks.js?v=on-hit-stacking-1';
 import { installMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
-import { installEssenceData } from './essences.js?v=difficulty-equipment-1';
+import { installEssenceData } from './essences.js?v=on-hit-stacking-1';
 import { installWorldData } from './world-journey.js?v=expedition-days-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
-import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=difficulty-equipment-1';
+import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=on-hit-stacking-1';
 import { denominateGoldData } from './gold.js?v=skill-growth-2';
 // ゲームで使う data/ のファイルをまとめて読み、ID で引ける形にする。
 import { loadCsv, loadJson, loadOptional } from './data.js?v=skill-growth-2';
@@ -94,7 +94,7 @@ const FILES = {
   kokuinSlots: 'kokuin_slots.csv', // 旧セーブの刻印枠費用を返還するためだけに読む。
 };
 
-import { installMap1Crafting } from './map1-crafting.js?v=difficulty-equipment-1';
+import { installMap1Crafting } from './map1-crafting.js?v=on-hit-stacking-1';
 import { installWorldEnemyRedesign } from './world-enemy-redesign.js?v=enemy-redesign-step6';
 
 const byId = (rows, key = 'id') => new Map(rows.map((r) => [r[key], r]));
