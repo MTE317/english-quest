@@ -97,7 +97,7 @@ test('新規遠征の戦利品は戦闘中や未帰還時に図鑑へ確定せ�
 
 test('共通プールの全銘柄は0〜6枠を取得でき、同じ枠に固定効果が入らない',()=>{
   for(let star=1;star<=7;star++) {
-    const leaves=dropRefreshPool(data,star);
+    const leaves=dropRefreshPool(data,star,0);
     for(const leaf of leaves) for(const [i,def] of leaf.defs.entries()) {
       let draw=0;
       // First roll succeeds, then select this leaf and this exact named item within it.

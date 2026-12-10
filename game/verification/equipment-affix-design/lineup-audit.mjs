@@ -152,7 +152,7 @@ export function buildLineupDesign() {
       sameNameIds:[], poolWeight:null, proposedPoolWeight:null };
   };
   for(let star=1;star<=7;star++){
-    const pool=dropRefreshPool(data,star);
+    const pool=dropRefreshPool(data,star,0);
     const totalWeight=pool.reduce((n,x)=>n+x.weight,0);
     for(const g of pool)for(const def of g.defs){
       const r=record(def); r.poolWeight=g.weight/totalWeight/g.defs.length;
@@ -166,7 +166,7 @@ export function buildLineupDesign() {
     rows.push(record(d,[],{existing:true,name,proposal}));
   }
   for(const [id,[template,name,proposal]] of Object.entries(NEW)){
-    assert(!definition(data,id),'candidate id already exists: '+id);
+    assert(!dropRefreshPool(data,definition(data,template).star,0).some(g=>g.defs.some(x=>x.id===id)),'candidate already in baseline pool: '+id);
     rows.push(record(definition(data,template),[],{existing:false,name,proposal},id));
   }
   for(const patch of Object.keys({...IDENTITY,...NAMED}))assert(rows.some(x=>x.id===patch&&x.proposedOverride?.fixed), 'unused manual patch: '+patch);

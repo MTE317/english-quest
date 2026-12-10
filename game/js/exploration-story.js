@@ -1,4 +1,4 @@
-import { allowedDungeons } from './dungeon.js?v=named-reward-1';
+import { allowedDungeons } from './dungeon.js?v=lineup-after-named-1';
 
 function availableStories(data, game) {
   if (game.worldJourney) return (data.balance.exploration_stories ?? []).filter(story => {

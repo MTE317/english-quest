@@ -1,6 +1,6 @@
 import { materialIcon } from './item-icons.js?v=item-pixel-1';
-import { definitionForInstance } from '../individual-equipment.js?v=difficulty-equipment-1';
-import { gearAffixValue, maxHp, maxMp } from '../character.js?v=town-recovery-1';
+import { definitionForInstance } from '../individual-equipment.js?v=lineup-after-named-1';
+import { gearAffixValue, maxHp, maxMp } from '../character.js?v=lineup-after-named-1';
 import { expeditionScene } from './scenery.js?v=map5-battle-backgrounds-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
@@ -8,10 +8,10 @@ import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
 import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=rarity-release-1';
-import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=town-recovery-1';
+import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=lineup-after-named-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
-import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=town-recovery-1';
-import { equipmentDetails } from './town-shops.js?v=named-reward-1';
+import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=lineup-after-named-1';
+import { equipmentDetails } from './town-shops.js?v=lineup-after-named-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;

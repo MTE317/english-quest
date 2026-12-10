@@ -1,5 +1,5 @@
 import { installIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
-import { armorAcquisitionDefinition, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=difficulty-equipment-1';
+import { armorAcquisitionDefinition, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=lineup-after-named-1';
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 

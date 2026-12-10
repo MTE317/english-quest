@@ -1,4 +1,5 @@
 // English Quest fixed-party benchmarks. This file is never loaded by the game.
+import { pathToFileURL } from 'node:url';
 import assert from 'node:assert/strict';
 import { writeFileSync } from 'node:fs';
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
@@ -404,7 +405,7 @@ function profilesToCsv(path,profiles,includeBosses=true) {
   if(includeBosses)writeFileSync(path+'-boss.csv',csv(bossHeader,boss));
 }
 
-if(isMainThread) {
+if(isMainThread && process.argv[1] && import.meta.url===pathToFileURL(process.argv[1]).href) {
   const args=process.argv.slice(2), get=(flag,d)=>args.find(x=>x.startsWith('--'+flag+'='))?.split('=')[1]??d;
   if(get('stages','')) {
     profilesToCsv(get('stages',''),await stageProfiles(),false);
@@ -437,6 +438,8 @@ if(isMainThread) {
       profilesToCsv(prefix,profiles);
     }
   } else console.log(header.join(',')+'\n'+rows.join('\n'));
-} else {
+} else if (!isMainThread && workerData?.star) {
   parentPort.postMessage(workerData.pace ? await paceStar(workerData.star,workerData.pace) : await oneStar(workerData.star,workerData.samples,workerData.sensitivity,workerData.calibration,workerData.alt));
 }
+
+export { configs, fixture, fight, metrics, seedAt };
