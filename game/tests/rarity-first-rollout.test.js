@@ -6,7 +6,7 @@ import { readJson, MemoryStorage, seededRng } from './helpers.js';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { startRun } from '../js/dungeon.js';
 import { GameSession } from '../js/save.js';
-import { rarityFirstTier, rarityFirstQuality, rarityFirstForRun, RARITY_FIRST_IDS, validateRarityFirst } from '../js/rarity-first.js';
+import { rarityFirstTier, ordinaryBattleGearCount, rarityFirstQuality, rarityFirstForRun, RARITY_FIRST_IDS, validateRarityFirst } from '../js/rarity-first.js';
 import { dropRefreshNamed, dropRefreshPool, rollDropRefreshGearSet } from '../js/drop-refresh.js';
 import { equipmentPerformance, gearDef, weaponPower } from '../js/character.js';
 import { affixDisplayRating } from '../js/affix-display-rating.js';
@@ -40,6 +40,10 @@ test('装備7等級の境界と別軸の個別品質を検証する',()=>{
     assert.equal(Object.keys(pickGear('sword_t2',p).affixes).length,i);
   }
   assert.throws(()=>validateRarityFirst({...rule,weights:[1]}),/不正/);
+  assert.equal(rarityFirstTier(rule,()=>0,rule.namedMinimum).rarity,'rare');
+  assert.equal(rarityFirstTier(rule,()=>.999,rule.namedMinimum).rarity,'origin');
+  assert.equal(rarityFirstTier(rule,()=>0).rarity,'common');
+  assert.throws(()=>validateRarityFirst({...rule,namedMinimum:'fake'}),/不正/);
   assert.equal(rarityFirstQuality(.994999),'artifact');
   assert.equal(rarityFirstQuality(.995),'origin');
   assert.equal(rarityFirstQuality(undefined),undefined);
@@ -52,16 +56,35 @@ test('戦利品を同★から選び、候補のないボスに通常確定を�
   assert.equal(rank0.length,0);
   const named=rollDropRefreshGearSet(data,{},boss,1,()=>.4,undefined,true);
   assert.equal(named.length,1); // 井守のグラムは中ボス
+  assert.equal(named[0].rarity,'rare');
   assert.ok(dropRefreshNamed(data,boss.monsterId,1).some(({def})=>def.id===named[0].id));
   const node=data.worldRoutes.nodes.find(n=>n.habitat.some(({id})=>data.monsters.get(id)?.role==='bounty'));
   const bounty=node.habitat.map(row=>data.monsters.get(row.id)).find(m=>m?.role==='bounty');
   const items=rollDropRefreshGearSet(data,{}, {monsterId:bounty.id,bounty:true},node.rank,()=>.4,undefined,true);
   assert.equal(items.length,2);
+  assert.deepEqual(items.map(item=>item.rarity),['rare','uncommon']);
+  assert.deepEqual(items.map(item=>Object.keys(item.affixes).length),[2,1]);
   assert.equal(items[0].id,dropRefreshNamed(data,bounty.id,node.rank)[0].def.id);
   assert.equal(items.every(item=>gearDef(data,item).star===node.rank && item.enh===0),true);
   assert.equal(gearDef(data,items[1]).unique,false);
   assert.equal(new Set(items.map(it=>it.uid)).size,2);
   assert.equal(rollDropRefreshGearSet(data,{}, {monsterId:'slime',boss:true},1,()=>.4,undefined,true).length,1);
+});
+
+test('雑魚戦は敵1〜8体でも戦闘単位で2〜4点、平均3点になる',()=>{
+  assert.deepEqual([0,.24999,.25,.74999,.75,.999].map(x=>ordinaryBattleGearCount(rule,()=>x)),[2,2,3,3,4,4]);
+  assert.equal(rule.normalBattleWeights.reduce((sum,w,i)=>sum+w*(i+2),0)/100,3);
+  for(const n of [1,2,5,8]){
+    const party={party:[]};
+    for(const [roll,count] of [[0,2],[.3,3],[.8,4]]){
+      const result=rollBattleLoot(data,party,'map1_grassland',1,Array.from({length:n},()=>enemy),()=>roll);
+      assert.equal(result.gear.length,count);
+      assert.ok(result.gear.every(g=>gearDef(data,g).star===1&&!gearDef(data,g).unique));
+      assert.equal(new Set(result.gear.map(g=>g.uid)).size,count);
+    }
+  }
+  const empty=rollBattleLoot(data,{},'map1_grassland',1,[],()=>0);
+  assert.equal(empty.gear.length,0);
 });
 
 test('基礎性能の世代差と強化が表示・戦闘で一致し、固定MNDは既存曲線',()=>{

@@ -18,6 +18,7 @@ export function dropRefreshSiteInfo(data, dungeonId) {
   const sum = [...totals.values()].reduce((a,b) => a+b,0);
   return {
     star,
+    ...(rarityFirstActive(data)?{ordinaryRange:data.balance.loot_refresh.rarityFirst.normalBattleWeights.map((w,i)=>w>0?i+2:null).filter(Boolean)}:{}),
     categories: [...totals].map(([key,value]) => ({ label:CATEGORY_LABELS[key], rate:value/sum })),
   };
 }
@@ -39,13 +40,16 @@ export function dropRefreshMonsterInfo(data, game, monster, dungeonId) {
     const totalWeight = named.reduce((n,row)=>n+row.weight,0);
     return {
       star,
+      rareMinimum:ranked&&named.length>0,
       bonusCommon:ranked&&named.length>0&&['boss','bounty'].includes(role),
       materials: dropRefreshMaterialCandidates(data,monster.id,star,role),
       steal: role==='bounty' ? 'なし' : `魔素 ★${star}`,
       named: named.map(({def,weight})=>({ id:def.id, name:def.name, rate:equipmentChance*weight/totalWeight })),
     };
   });
-  return { role, equipmentChance, rewards };
+  const ordinaryWeights=ranked&&['normal','strong'].includes(role)?data.balance.loot_refresh.rarityFirst.normalBattleWeights:null;
+  const ordinary=ordinaryWeights?.map((w,i)=>w>0?i+2:null).filter(Boolean);
+  return { role, equipmentChance, rewards, ...(ordinary?{ordinary}:{}) };
 }
 
 export function dropRefreshMonsterDropText(data, info) {
@@ -54,11 +58,11 @@ export function dropRefreshMonsterDropText(data, info) {
     return (data.materials.get(id)?.name ?? id) + quantity + '（' + fmtRate(chance) + '）';
   };
   const rates = info.role === 'normal' ? '（強敵個体は別）' : '';
-  const lines = info.rewards.map(({star,materials,named,steal,bonusCommon}) =>
+  const lines = info.rewards.map(({star,materials,named,steal,bonusCommon,rareMinimum}) =>
     `★${star}：${materials.map(displayMaterial).join('・')} ／ `
     + (named.length ? '固有装備 ' + named.map(({name,rate}) => name + '（' + fmtRate(rate) + '）').join('・') : '共通装備')
-    + (bonusCommon ? ' ＋ 共通装備1点' : '') + ' ／ 盗品候補：' + steal);
-  return [`装備ドロップ：${fmtRate(info.equipmentChance)}${rates}`, ...lines,
+    + (rareMinimum ? '（レア以上）' : '') + (bonusCommon ? ' ＋ 共通装備1点' : '') + ' ／ 盗品候補：' + steal);
+  return [info.ordinary ? `通常戦：共通装備${info.ordinary[0]}〜${info.ordinary.at(-1)}点／ボス等の取り巻き：${fmtRate(info.equipmentChance)}` : `装備ドロップ：${fmtRate(info.equipmentChance)}${rates}`, ...lines,
     ...(!lines.length ? ['魔素と装備の★は出現ダンジョンに対応します。'] : [])].join(' ／ ');
 }
 
@@ -83,5 +87,6 @@ export function dropRefreshCollectionView(data, game) {
 export function showSiteDropRates(info) {
   if (!info) return null;
   return el('p', {class:'small muted'}, `入手装備：★${info.star} ／ 共通装備の内訳（探索香なし）：`,
-    info.categories.map(({label,rate})=>label+fmtRate(rate)).join('・'));
+    info.categories.map(({label,rate})=>label+fmtRate(rate)).join('・'),
+    info.ordinaryRange?.length ? ` ／ 通常戦：${info.ordinaryRange[0]}〜${info.ordinaryRange.at(-1)}点` : null);
 }

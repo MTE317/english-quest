@@ -1,4 +1,4 @@
-import { RARITY_FIRST, rarityFirstTier, validateRarityFirst } from './rarity-first.js?v=rarity-first-1';
+import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validateRarityFirst } from './rarity-first.js?v=rarity-first-1';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
 import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=rarity-first-1';
 import { affixV2CraftRating, AFFIX_V2, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=rarity-first-1';
@@ -83,40 +83,50 @@ export function rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier
   const candidate=ranked?config.rarityFirst:null;
   if (rng()>=(candidate??config).equipmentChance[role]) return [];
   const named=['midboss','boss','bounty'].includes(role) ? dropRefreshNamed(data,enemy.monsterId,star) : [];
-  const def=pickWeighted(named,rng,row=>row.weight)?.def ?? selectDropRefreshCommon(data,star,rng,weightMultiplier);
-  const result=[makeDrop(def)];
+  const namedDef=pickWeighted(named,rng,row=>row.weight)?.def;
+  const def=namedDef ?? selectDropRefreshCommon(data,star,rng,weightMultiplier);
+  const result=[makeDrop(data,game,star,rng,def,candidate,namedDef?candidate?.namedMinimum:undefined)];
   // The second item is from the regular pool. Incense never weights the named roll.
-  if(candidate&&bonusCommon&&named.length&&['boss','bounty'].includes(role))result.push(makeDrop(selectDropRefreshCommon(data,star,rng,weightMultiplier)));
-  return result;
-
-  function makeDrop(def) {
-    if (!def) throw new Error(`★${star}の装備候補がありません。`);
-    const recipe=craftAccess(data,def)?.recipe;
-    const fixed=recipe?.fixedEffects;
-    const selected=withCraftFixedEffects(def,fixed);
-    const tier=candidate ? rarityFirstTier(candidate,rng) : null;
-    const slots=tier?.slots ?? rollCraftAffixSlots(data.map1Crafting.affixQuality,rng);
-    const mul=config.affixMultiplier;
-    const rolled=rollSet(data,selected,'common',rng,{generation:AFFIX_V2,craftSlots:slots,mul,source:'drop',captureQuality:Boolean(tier)});
-    const gear=makeGear(game,def.id,{
-      rarity:tier?.rarity,affixes:rolled.affixes,affixOrigins:rolled.origins,affixGeneration:rolled.generation,
-      effectSchema:rolled.effectSchema,affixContext:rolled.context,
-      armorRulesGeneration:def.armorStatus ? ARMOR_DEFINITION_V1 : undefined,
-    });
-    gear.dropRefresh=true;
-    if(tier) {
-      gear.dropRarityGeneration=RARITY_FIRST;
-      gear.dropRarityFill=tier.fill;
-      gear.dropRarityEnhance=candidate.enhanceGapPerLevel;
-      gear.dropRarityStarOneBase=candidate.starOneWeaponBase;
-      gear.affixPositions=rolled.positions;
-    } else gear.craftRating=affixV2CraftRating(data,selected,gear.affixes,mul);
-    if (recipe?.weaponBase != null) gear.craftWeaponBase=recipe.weaponBase;
-    if (def.dropBaseMultiplier != null) gear.dropBaseMultiplier=def.dropBaseMultiplier;
-    if (!tier && recipe?.baseMultiplier != null) gear.craftBaseMultiplier=recipe.baseMultiplier;
-    if (fixed) gear.craftFixedEffects={...fixed};
-    return gear;
+  if(candidate&&bonusCommon&&namedDef&&['boss','bounty'].includes(role)){
+    result.push(makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier),candidate));
   }
+  return result;
+}
+
+export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier) {
+  const rule=data.balance.loot_refresh.rarityFirst;
+  return Array.from({length:ordinaryBattleGearCount(rule,rng)},()=>
+    makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier),rule));
+}
+
+function makeDrop(data,game,star,rng,def,candidate,minimum) {
+  const config=data.balance.loot_refresh;
+  if (!def) throw new Error(`★${star}の装備候補がありません。`);
+  const recipe=craftAccess(data,def)?.recipe;
+  const fixed=recipe?.fixedEffects;
+  const selected=withCraftFixedEffects(def,fixed);
+  const tier=candidate ? rarityFirstTier(candidate,rng,minimum) : null;
+  const slots=tier?.slots ?? rollCraftAffixSlots(data.map1Crafting.affixQuality,rng);
+  const mul=config.affixMultiplier;
+  const rolled=rollSet(data,selected,'common',rng,{generation:AFFIX_V2,craftSlots:slots,mul,source:'drop',captureQuality:Boolean(tier)});
+  const gear=makeGear(game,def.id,{
+    rarity:tier?.rarity,affixes:rolled.affixes,affixOrigins:rolled.origins,affixGeneration:rolled.generation,
+    effectSchema:rolled.effectSchema,affixContext:rolled.context,
+    armorRulesGeneration:def.armorStatus ? ARMOR_DEFINITION_V1 : undefined,
+  });
+  gear.dropRefresh=true;
+  if(tier) {
+    gear.dropRarityGeneration=RARITY_FIRST;
+    gear.dropRarityFill=tier.fill;
+    gear.dropRarityEnhance=candidate.enhanceGapPerLevel;
+    gear.dropRarityStarOneBase=candidate.starOneWeaponBase;
+    gear.affixPositions=rolled.positions;
+  } else gear.craftRating=affixV2CraftRating(data,selected,gear.affixes,mul);
+  if (recipe?.weaponBase != null) gear.craftWeaponBase=recipe.weaponBase;
+  if (def.dropBaseMultiplier != null) gear.dropBaseMultiplier=def.dropBaseMultiplier;
+  if (!tier && recipe?.baseMultiplier != null) gear.craftBaseMultiplier=recipe.baseMultiplier;
+  if (fixed) gear.craftFixedEffects={...fixed};
+  return gear;
 }
 export function validateDropRefresh(data) {
   const config=data.balance?.loot_refresh;

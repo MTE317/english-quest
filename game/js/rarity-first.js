@@ -12,18 +12,30 @@ export function rarityFirstForRun(data, snapshot) {
 export const rarityFirstQuality = position => Number.isFinite(position) && position >= 0 && position <= 1
   ? RARITY_FIRST_IDS[QUALITY_CUTOFFS.filter(x=>position>=x).length] : undefined;
 
-export function rarityFirstTier(rule,rng) {
+export function rarityFirstTier(rule,rng,minimum) {
   let upper=0;
   const roll=rng();
-  const i=rule.weights.findIndex(w=>roll<(upper+=w)/100);
-  if(i<0) throw Error('装備レアリティ抽選値が範囲外です。');
+  const earned=rule.weights.findIndex(w=>roll<(upper+=w)/100);
+  if(earned<0) throw Error('装備レアリティ抽選値が範囲外です。');
+  const i=Math.max(earned,RARITY_FIRST_IDS.indexOf(minimum));
   return {rarity:RARITY_FIRST_IDS[i],slots:i,fill:rule.gapFill[i]};
+}
+
+export function ordinaryBattleGearCount(rule,rng) {
+  let upper=0;
+  const roll=rng();
+  const bucket=rule.normalBattleWeights.findIndex(w=>roll<(upper+=w)/100);
+  if(bucket<0)throw Error('通常戦の装備抽選値が範囲外です。');
+  return bucket+2;
 }
 
 export function validateRarityFirst(rule) {
   if(!rule)return;
   if (typeof rule.enabled!=='boolean' || !Array.isArray(rule.weights) || rule.weights.length!==7 ||
       !rule.weights.every(x=>Number.isFinite(x)&&x>=0) || rule.weights.reduce((n,x)=>n+x,0)!==100 ||
+      !Array.isArray(rule.normalBattleWeights) || rule.normalBattleWeights.length!==3 ||
+      !rule.normalBattleWeights.every(x=>Number.isFinite(x)&&x>=0) || rule.normalBattleWeights.reduce((n,x)=>n+x,0)!==100 ||
+      !RARITY_FIRST_IDS.includes(rule.namedMinimum) ||
       !Array.isArray(rule.gapFill) || rule.gapFill.length!==7 || rule.gapFill[0]!==0 ||
       !rule.gapFill.every((x,i)=>Number.isFinite(x)&&x>=0&&(!i||x>=rule.gapFill[i-1])) ||
       !Number.isFinite(rule.starOneWeaponBase) || rule.starOneWeaponBase<=0 ||
