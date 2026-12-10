@@ -22,6 +22,10 @@ import { publicMonsterReward } from '../../js/monster-rewards.js';
 import { recoverTownParty } from '../../js/town-recovery.js';
 import { rerollBlockReason } from '../../js/enchantment-roll.js';
 const data=await loadLiveData();
+// Candidate comparisons deliberately turn off the live route rule and apply
+// only their selected scenario. The live check opts back into the exact path.
+if(data.balance.forest_gate_approach&&!process.argv.includes('--live-forest-gate'))
+ data.balance.forest_gate_approach.enabled=false;
 // Verification-only control: freshly started expeditions use the prior weights.
 if(process.argv.includes('--legacy-ordinary-rarity'))delete data.balance.loot_refresh.rarityFirst.ordinaryWeights;
 
@@ -31,7 +35,8 @@ const study=readJson('study_rewards.json');
 const checkpoints=[15,20,30,40,50];
 const args=process.argv.slice(2);
 const get=(name,otherwise)=>args.find(x=>x.startsWith('--'+name+'='))?.split('=')[1]??otherwise;
-const perCase=Number(get('samples',8)), limit=Number(get('battles',300));
+const perCase=Number(get('samples',8)), limit=Number(get('battles',300)), seedStart=Number(get('seed-start',1));
+assert(Number.isSafeInteger(seedStart)&&seedStart>=1);
 assert.ok(Number.isSafeInteger(perCase)&&perCase>=1&&Number.isSafeInteger(limit)&&limit>=1);
 const base={rate:.8,hours:0,incense:true,craft:true,jobs:true,recovery:true};
 const cases={
@@ -39,6 +44,8 @@ const cases={
  journal1:{...base,hours:1}, journal2:{...base,hours:2},
  noIncense:{...base,incense:false}, unenhanced:{...base,craft:false}, fixedJobs:{...base,jobs:false},
  prepared:{...base,min:20,supply:true},preparedJournal1:{...base,min:20,supply:true,hours:1},preparedJournal2:{...base,min:20,supply:true,hours:2},prepared100:{...base,min:20,supply:true,rate:1}, xpPilot:{...base,supply:true,xpPilot:true}, supplyOnly:{...base,supply:true}, gateLight:{...base,supply:true,gateLight:true}, bulkBasicSingle:{...base,supply:true,bulkBasicSingle:true}, bulkStr15:{...base,supply:true,bulkStr15:true},
+ bulkSingleXpStar2Plus25:{...base,supply:true,bulkBasicSingle:true,xpStar2Multiplier:1.25},
+ bulkSingleXpLateStar2Plus50:{...base,supply:true,bulkBasicSingle:true,xpStar2Multiplier:1.5,lateStar2Only:true},
  xpStar2Plus50:{...base,supply:true,xpStar2Plus50:true}, bulkSingleXpStar2Plus50:{...base,supply:true,bulkBasicSingle:true,xpStar2Plus50:true},
 
 };
@@ -61,6 +68,8 @@ const categories={mana:/^mana_star_/,stone:/^enhancement_stone_(?:star_)?\d+$/,f
 const add=(m,k,x)=>{if(x)m[k]=(m[k]??0)+x;};
 function stock(g) { return Object.fromEntries(Object.entries(categories).map(([k,re])=>[k,Object.entries(g.storage.materials).filter(([id])=>re.test(id)).reduce((n,[,x])=>n+x,0)])) }
 // One standard reference boss per ★. Gram remains the early introductory objective.
+// Verification-only later ★2 sites: not the initial Sluice/White Quarry.
+const lateStar2=new Set(['map2_old_catacombs','map2_misty_marsh','map2_stoneguard_pass','map2_blue_crystal_cave']);
 const goalIds=['map1_well','map2_stoneguard_pass','map2_forest_king_gate','map3_ocean_palace','map4_thundercrest','map4_firmament_altar','map5_sector_zero'];
 const prerequisites=new Map([
  ['map2_stoneguard_pass','map_stone_2'],
@@ -369,7 +378,9 @@ function campaign(opts, seed) {
    if(boss)summary.bossAttempts++;
    if(!b.result){a.halt='battle timeout';break;}
    if(b.result==='win'){a.wins++;summary.wins++;if(boss)summary.bossWins++;if(gram)a.gram.wins++;}
-   const rewardMultiplier=opts.xpStar2Plus50&&star===2?1.5:opts.xpPilot?({1:2,2:3}[star]??1):1;
+   const rewardMultiplier=star===2&&(!opts.lateStar2Only||lateStar2.has(node.id))
+     ? opts.xpStar2Multiplier??(opts.xpStar2Plus50?1.5:opts.xpPilot?3:1)
+     : opts.xpPilot&&star===1?2:1;
    const rewardData=rewardMultiplier===1?data:{...data,publicMonsterFixedRewards:{...data.publicMonsterFixedRewards,
     ...Object.fromEntries(b.enemies.filter(e=>!e.bounty).flatMap(e=>{
      const reward=publicMonsterReward(data,data.monsters.get(e.monsterId));
@@ -430,10 +441,14 @@ function summary(rows){
   rank:rows.reduce((m,r)=>(add(m,r.rank,1),m),{}),halts:rows.filter(x=>x.halt).map(x=>x.halt)
  };
 }
-const results={limit,perCase,rules,levelPilot,goalIds,results:{}};
+const results={limit,perCase,seedStart,rules,levelPilot,goalIds,results:{}};
 for(const name of selected){
  const rows=[];
- for(let i=0;i<perCase;i++)rows.push(campaign(cases[name],Math.imul(i+1,0x9e3779b1)>>>0));
+ for(let i=0;i<perCase;i++){
+  const seedIndex=i+seedStart, r=campaign(cases[name],Math.imul(seedIndex,0x9e3779b1)>>>0);
+  rows.push(r);
+  if(process.argv.includes('--progress'))console.error(JSON.stringify({name,seedIndex,battles:r.battles,gateClear:r.milestones[3]?.battle??null,endLv:r.final.level,firstBulkLv:r.gateBattles.find(b=>b.foes.includes('map2_gate_bulk'))?.partyLevels?.[0]??null}));
+ }
  results.results[name]={...cases[name],summary:summary(rows),runs:rows};
 }
 console.log(JSON.stringify(results,null,2));

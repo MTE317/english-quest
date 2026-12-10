@@ -20,17 +20,17 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=status-after-mnd-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=forest-approach-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=status-after-mnd-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=status-after-mnd-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=forest-approach-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=status-after-mnd-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=status-after-mnd-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=status-after-mnd-1';
-import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=status-after-mnd-1';
+import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=forest-approach-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { memberMods } from './growth.js?v=status-after-mnd-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=status-after-mnd-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=forest-approach-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
@@ -175,6 +175,21 @@ function enterWorldNode(data, game, run, node, { bountyLure = false } = {}) {
   recordRecipeArrival(data, game, node.id);
 }
 
+// Snapshot the route experiment at departure, like loot generations. Old
+// saves (including a pending boss retry) never use the new rule mid-run.
+function snapshotForestGateApproach(data) {
+  const rule=data.balance?.forest_gate_approach;
+  if (!data.worldEnemyRedesign || rule?.enabled!==true || rule.revision!==1) return {};
+  if (!data.worldRoutes.nodes.some(n=>n.id===rule.site&&n.rank===3)
+    || !data.monsters.get(rule.enemy)?.skillProfile?.skills.some(a=>a.basic&&a.kind==='attack')
+    || !Array.isArray(rule.experienceSites) || !rule.experienceSites.length
+    || rule.experienceSites.some(id=>!data.worldRoutes.nodes.some(n=>n.id===id&&n.rank===2))
+    || !Number.isFinite(rule.experienceMultiplier) || rule.experienceMultiplier<=1 || rule.experienceMultiplier>2)
+    throw new Error('森王の門への育成経路の調整設定が不正です。');
+  return {forestGateApproach:{revision:rule.revision,site:rule.site,enemy:rule.enemy,
+    experienceSites:[...rule.experienceSites],experienceMultiplier:rule.experienceMultiplier}};
+}
+
 function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId }) {
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const map = ensureWorldJourney(data, session.game);
@@ -194,6 +209,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     ensureGuildRecords(data, game);
     Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
+      ...snapshotForestGateApproach(data),
       ...(rarityFirstActive(data) ? {dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
         namedDropGeneration:data.extraNamedDrops?NAMED_DROP_GENERATION:0,
         mndAffixGeneration:randomMndActive(data)?MND_AFFIX_GENERATION:0,
@@ -402,6 +418,13 @@ export function startNextBattle(data, session) {
     boss: isBossBattle(data, run), season, bountyId: bounty, elites: true, maxElites,
     quests: session.game.quests ?? [], rowOverride: runFloorRow(data, run),
   });
+  const approach=run.forestGateApproach?.revision===1 ? run.forestGateApproach : null;
+  if (approach?.site===run.dungeonId) {
+    for (const enemy of enemies) {
+      if (enemy.monsterId!==approach.enemy || !enemy.boss || enemy.bounty || !enemy.skillProfile) continue;
+      enemy.skillProfile.skills=enemy.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:1}:s);
+    }
+  }
   if (usesDropRefreshRewards(data, run.dungeonId)) {
     const material = manaMaterialId(data.dungeons.get(run.dungeonId).rank);
     for (const enemy of enemies) enemy.dropRefreshStealMaterial = enemy.bounty || enemy.bountyUniqueMaterial ? null : material;
@@ -423,6 +446,9 @@ export function startNextBattle(data, session) {
     } else delete run.bossEncounter;
   }
   const battle = createBattle(data, session.game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0 });
+  if (approach?.experienceSites?.includes(run.dungeonId)&&
+     Number.isFinite(approach.experienceMultiplier)&&approach.experienceMultiplier>1&&approach.experienceMultiplier<=2)
+    battle.forestGateExperienceMultiplier=approach.experienceMultiplier;
   if (bountyFight) {
     battle.encounterKind='bounty';
     battle.encounterInstanceId=run.bountyEncounter.instanceId;

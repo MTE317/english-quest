@@ -19,9 +19,9 @@ import {
   commonApCost, commonBlock, isCommonRetired, learnCommon, visibleCommonPassives, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=status-after-mnd-1';
-import { skillMp } from '../battle.js?v=status-after-mnd-1';
-import { elementResistancePanel } from '../ui/element-resistance.js?v=status-after-mnd-1';
-import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=status-after-mnd-1';
+import { skillMp } from '../battle.js?v=forest-approach-1';
+import { elementResistancePanel } from '../ui/element-resistance.js?v=forest-approach-1';
+import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=forest-approach-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=ordinary-rarity-ap-1';
 import { describeCommonSkillForUI, commonLootNoteForUI } from '../skill-ui-copy.js?v=ordinary-rarity-ap-1';
