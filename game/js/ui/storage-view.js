@@ -1,12 +1,12 @@
 import { itemIcon, materialIcon } from './item-icons.js?v=item-pixel-1';
-import { gearRarityLabel } from '../equipment-scaling.js?v=equipment-enhancement-1';
+import { gearRarityLabel } from '../equipment-scaling.js?v=star-zero-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
-import { effectDisplay } from '../equipment-effects.js?v=mnd-healing-1';
-import { gearAffixValue } from '../character.js?v=mnd-healing-1';
-import { equipmentAffixRating, equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=mnd-healing-1';
-import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=legacy-rarity-display-1';
+import { effectDisplay } from '../equipment-effects.js?v=star-zero-1';
+import { gearAffixValue } from '../character.js?v=star-zero-1';
+import { equipmentAffixRating, equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=star-zero-1';
+import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=star-zero-1';
 
 // 一覧は最大48個。フィルタ・並べ替え・ページ移動では保存処理を呼ばない。
 export function storageView(data, game, state) {
@@ -113,7 +113,7 @@ export function storageView(data, game, state) {
       render(subtypeHost,byType.size?selectControl('装備種別','subtype',[['','すべて'],...byType]):null);
     }
     function drawControls() {
-      const stars=[...new Set(entries.map(e=>e.rank).filter(n=>n>0))].sort((a,b)=>a-b);
+      const stars=[...new Set(entries.filter(e=>e.rank>0 || (e.gear && e.def)).map(e=>e.rank))].sort((a,b)=>a-b);
       const rarities=[...rarityNames].filter(([id])=>entries.some(e=>e.rarity===id));
       const slots=STORAGE_SLOTS.filter(([id])=>entries.some(e=>e.slot===id));
       if(mode==='gear') {

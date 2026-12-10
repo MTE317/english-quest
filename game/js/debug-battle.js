@@ -1,11 +1,11 @@
 // 開発用の戦闘と学習記録はメモリにだけ保存する。
 import { GameSession } from './save.js?v=mnd-healing-1';
-import { createBattle, makeEnemy } from './battle.js?v=battle-affinity-preview-1';
-import { floorRow, makeEncounter } from './encounter.js?v=mnd-healing-1';
-import { seededRng } from './dungeon.js?v=intro-crafting-1';
-import { maxHp, maxMp } from './character.js?v=mnd-healing-1';
-import { createNewGame, defaultPartySpecs } from './game-state.js?v=intro-crafting-1';
-import { learnAndEquipSkill, upgradeSkill } from './growth.js?v=clear-skill-loadout-1';
+import { createBattle, makeEnemy } from './battle.js?v=star-zero-1';
+import { floorRow, makeEncounter } from './encounter.js?v=star-zero-1';
+import { seededRng } from './dungeon.js?v=star-zero-1';
+import { maxHp, maxMp } from './character.js?v=star-zero-1';
+import { createNewGame, defaultPartySpecs } from './game-state.js?v=star-zero-1';
+import { learnAndEquipSkill, upgradeSkill } from './growth.js?v=star-zero-1';
 import { learnMonsterElements } from './monster-knowledge.js?v=battle-affinity-preview-1';
 
 export function createDebugBattleSession(data, sourceGame, { dungeonId, stoneId, seed = 317, enemies }) {

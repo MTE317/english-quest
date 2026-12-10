@@ -1,29 +1,29 @@
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
-import { availableJobs } from '../growth.js?v=clear-skill-loadout-1';
+import { availableJobs } from '../growth.js?v=star-zero-1';
 import { basicMaterialPayment } from '../basic-materials.js';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
-import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=intro-crafting-1';
-import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=equipment-enhancement-1';
-import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=legacy-rarity-display-1';
+import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=star-zero-1';
+import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=star-zero-1';
+import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=star-zero-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
-import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=renown-only-1';
+import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=star-zero-1';
 import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v=essence-exchange-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=mnd-healing-1';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=star-zero-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=equipment-enhancement-1';
-import { knownCraftMaterialSources } from '../craft-material-sources.js?v=intro-crafting-1';
-import { isRecipeUnlocked } from '../recipe-unlocks.js?v=intro-crafting-1';
-import { equipmentBaseRows } from '../equipment-picker-model.js?v=mnd-healing-1';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=star-zero-1';
+import { knownCraftMaterialSources } from '../craft-material-sources.js?v=star-zero-1';
+import { isRecipeUnlocked } from '../recipe-unlocks.js?v=star-zero-1';
+import { equipmentBaseRows } from '../equipment-picker-model.js?v=star-zero-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
-import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=mnd-healing-1';
-import { equipmentDetails, itemShopView } from './town-shops.js?v=mnd-healing-1';
+import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=star-zero-1';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=star-zero-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=intro-crafting-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=star-zero-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=job-materials-1';
-import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=mnd-healing-1';
-import { equipmentAffixRating, equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=mnd-healing-1';
+import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=star-zero-1';
+import { equipmentAffixRating, equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=star-zero-1';
 import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
-import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=rank-facilities-1';
+import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=star-zero-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
@@ -528,6 +528,7 @@ export function workshopView(data, g, act, rng, selection) {
   }
 
   function enchantForm(item, def) {
+    if (def.star === 0) return panel('① 全再付与', el('p', { class: 'small muted' }, '★0の初期装備は全再付与できません。'));
     const craftSlots = item.craftRating ? Object.keys(item.affixes ?? {}).length : undefined;
     if (craftSlots === 0) return panel('① 全再付与', el('p', { class: 'small muted' }, 'エンチャントが0枠のため、全再付与できません。'));
     const modern=usesAffixV2(data);

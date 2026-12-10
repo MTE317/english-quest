@@ -88,13 +88,11 @@ test('新規だけ刀・鞭はE+。未所持・未制作の旧Eセーブと通�
   }
 });
 
-test('初期装備の性能は据え置き、★1鉄剣は素材・Gを一度消費し基礎21を保存する', () => {
+test('★0の武器から更新でき、★1鉄剣は素材・Gを一度消費し基礎21を保存する', () => {
   const game=fresh(), m=game.party[0], beforeGold=game.gold;
-  const oldGame=createNewGame(oldData,defaultPartySpecs(oldData));
   assert.equal(m.equip.weapon.starterIssued,true);
-  assert.equal(game.party[1].equip.offhand.starterIssued,true);
-  assert.equal(equipmentPerformance(data,m,m.equip.weapon).base.weapon,
-    equipmentPerformance(oldData,oldGame.party[0],oldGame.party[0].equip.weapon).base.weapon);
+  assert.equal(gearDef(data, m.equip.weapon).star, 0);
+  assert.equal(game.party[1].equip.offhand,null);
   const def=data.equipment.get('sword_t2');
   assert.equal(craftAccess(data,def).recipe.weaponBase,21);
   assert.equal(craftAccess(oldData,oldData.equipment.get(def.id)).recipe.weaponBase ??
@@ -110,7 +108,7 @@ test('初期装備の性能は据え置き、★1鉄剣は素材・Gを一度消
   assert.equal(item.craftWeaponBase,21);
   assert.equal(gearDef(data,item).weaponBase,21);
   assert.ok(equipmentPerformance(data,r.party[0],item).base.weapon>equipmentPerformance(data,r.party[0],r.party[0].equip.weapon).base.weapon);
-  assert.match(gearDef(data,r.party[1].equip.offhand).name,/初期装備/);
+  assert.match(gearDef(data,r.party[1].equip.weapon).name,/初期装備/);
   assert.equal(canCraft(data,r,def),false);
 });
 

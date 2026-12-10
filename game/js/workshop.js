@@ -1,19 +1,19 @@
-import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=intro-crafting-1';
-import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=equipment-enhancement-1';
-import { craftAccess } from './craft-access.js?v=intro-crafting-1';
-import { isRecipeUnlocked } from './recipe-unlocks.js?v=intro-crafting-1';
+import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=star-zero-1';
+import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=star-zero-1';
+import { craftAccess } from './craft-access.js?v=star-zero-1';
+import { isRecipeUnlocked } from './recipe-unlocks.js?v=star-zero-1';
 export { craftAccess };
-import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
+import { genericCraftNeed, essenceWeight } from './essences.js?v=star-zero-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=mnd-healing-1';
-import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=rank-facilities-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=mnd-healing-1';
+import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=star-zero-1';
+import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=star-zero-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=star-zero-1';
 import { facilityLevel, workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js';
 import { consumeMaterials } from './temple.js?v=job-materials-1';
-import { describeEffect } from './equipment-effects.js?v=mnd-healing-1';
-import { equipmentTier, gearRarity } from './equipment-scaling.js?v=equipment-enhancement-1';
+import { describeEffect } from './equipment-effects.js?v=star-zero-1';
+import { equipmentTier, gearRarity } from './equipment-scaling.js?v=star-zero-1';
 import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
 
 function pay(game, gold, materials = {}) {
@@ -172,6 +172,7 @@ function enhanceBasicMaterials(data, game, def, target) {
 export function enhanceQuote(data, game, gear) {
   const def = definitionForInstance(data, gear);
   if (!def) return null;
+  if (def.star === 0) return { def, unlocked: false, reason: '★0の初期装備は強化できません。' };
   if (!equipmentPerformance(data, game, gear, undefined, { def, includeAptitude: false }).canEnhance) {
     return { def, unlocked: false, reason: '強化で上がる性能がありません。' };
   }
@@ -343,7 +344,7 @@ function clampEquippedVitals(data, game, gear) {
 
 export function reroll(data, game, gear, stat, rng) {
   const def = definitionForInstance(data,gear);
-  if (!def || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');
+  if (!def || def.star === 0 || !numericEffect(stat)) throw new Error('この効果の数値は再抽選できません。');
   const mul=facilityValueMul(data,game,gear.affixGeneration??0);
   const value = rerollValue(data, def, gear, stat, rng, mul);
   const valueContext = { source: 'reroll', workshopMultiplier: mul };
@@ -447,6 +448,7 @@ export function enchant(data, game, gear, materialId, rng = Math.random) {
   const def = enchantDefinition(data, gear);
   const material = materialId ? data.materials.get(materialId) : null;
   if (!def) throw new Error('装備がありません。');
+  if (def.star === 0) throw new Error('★0の初期装備は全再付与できません。');
   if(def.affixV2Unavailable)throw new Error('旧装備の固有候補を保持するため全再付与できません。');
   if (materialId && (!material || !enchantFamilies(data, def, material).length)) throw new Error('この素材では候補を絞れません。');
   const quality = gear.craftRating && data.map1Crafting?.affixQuality;

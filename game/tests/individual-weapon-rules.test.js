@@ -53,7 +53,7 @@ test('all 16 categories keep physical/spell/velocity basis and original archived
 
 test('通常の全武器種と既存製作品が、入手時点によらず同★の基礎値を得る', () => {
   const {data, game, m} = fixture('warrior', 'sword');
-  const bases = [16.8, 53, 88, 125, 175, 237, 316, 413, 530, 674, 850, 1075];
+  const bases = [15, 16.8, 53, 88, 125, 175, 237, 316, 413, 530, 674, 850, 1075];
   assert.deepEqual([...data.equipmentTiers.values()].map(row => row.weaponBase), bases);
   for (const kind of data.weaponTypes.keys()) {
     const gear = makeGear(game, kind + '_t4', {affixGeneration: 2, effectSchema: 2});

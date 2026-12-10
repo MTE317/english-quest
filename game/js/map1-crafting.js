@@ -1,6 +1,6 @@
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 import { STONE_STAGES, stoneFragmentId, ENCHANT_POWDER_ID } from './workshop-materials.js?v=total-test-1';
-import { installRegionalCrafting } from './regional-crafting.js';
+import { installRegionalCrafting } from './regional-crafting.js?v=star-zero-1';
 
 const VERSION = 1;
 const PROGRESSION_GATES = new Set(['start', 'three_star1', 'valley_clear', 'castle_clear']);

@@ -1,10 +1,10 @@
 import { el } from '../dom.js?v=skill-growth-2';
 import { workshopEnhanceCap } from '../facilities.js';
-import { itemShopStock } from '../town.js?v=mnd-healing-1';
+import { itemShopStock } from '../town.js?v=star-zero-1';
 import { rankJobCandidates, rankJobOffering } from '../temple.js?v=job-materials-1';
-import { availableAlchemyRecipes } from '../workshop.js?v=intro-crafting-1';
-import { facilityValueMul } from '../enchantment-roll.js?v=rank-facilities-1';
-import { isRecipeUnlocked } from '../recipe-unlocks.js?v=intro-crafting-1';
+import { availableAlchemyRecipes } from '../workshop.js?v=star-zero-1';
+import { facilityValueMul } from '../enchantment-roll.js?v=star-zero-1';
+import { isRecipeUnlocked } from '../recipe-unlocks.js?v=star-zero-1';
 
 function addedEntries(before, after) {
   const previouslyAvailable = new Set(before.map(entry => entry.id));

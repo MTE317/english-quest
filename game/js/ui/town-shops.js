@@ -1,14 +1,14 @@
 import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=item-pixel-1';
-import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=equipment-enhancement-1';
-import { weaponCategoryFeature } from '../individual-equipment.js?v=intro-crafting-1';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=star-zero-1';
+import { weaponCategoryFeature } from '../individual-equipment.js?v=star-zero-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
-import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=mnd-healing-1';
-import { LOOT_FORMULAS } from '../loot.js?v=intro-crafting-1';
-import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=mnd-healing-1';
-import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=mnd-healing-1';
+import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=star-zero-1';
+import { LOOT_FORMULAS } from '../loot.js?v=star-zero-1';
+import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=star-zero-1';
+import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=star-zero-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=facility-investment-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
-import { goldText, shopView } from './shop-view.js?v=item-shop-workbench-1';
+import { goldText, shopView } from './shop-view.js?v=star-zero-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 
@@ -19,8 +19,8 @@ const itemCategories = [
 const gearCategories = [
   { id: 'weapon', label: '武器' }, { id: 'armor', label: '防具' }, { id: 'accessory', label: '装飾品' },
 ];
-import { intrinsicEffectLines } from './equipment-effect-display.js?v=mnd-healing-1';
-import { equipmentPercentDisplay } from '../equipment-effects.js?v=mnd-healing-1';
+import { intrinsicEffectLines } from './equipment-effect-display.js?v=star-zero-1';
+import { equipmentPercentDisplay } from '../equipment-effects.js?v=star-zero-1';
 
 const statLabels = {
   attack: '武器攻撃力', offhandAttack: 'サブ攻撃力', def: '防御力', res: '魔法防御力',

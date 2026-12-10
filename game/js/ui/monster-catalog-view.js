@@ -1,5 +1,5 @@
-import { essenceConversionTarget } from '../essences.js?v=renown-only-1';
-import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=intro-crafting-1';
+import { essenceConversionTarget } from '../essences.js?v=star-zero-1';
+import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=star-zero-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks } from '../monster-catalog.js?v=guild-points-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
