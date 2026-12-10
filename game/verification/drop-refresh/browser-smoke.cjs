@@ -1,6 +1,6 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
-const ranked=process.env.RARITY_FIRST==='1';
+const override=process.env.RARITY_FIRST;
 const base = process.env.BASE_URL || 'http://127.0.0.1:8788';
 (async()=>{
   const {buildGameData}=await import('../../js/gamedata.js');
@@ -12,7 +12,8 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8788';
   const {SAVE_V4_KEY,SAVE_KEY}=await import('../../js/storage.js');
   const raw=loadRaw();
   raw.balance.loot_refresh.active=true;
-  if(ranked)raw.balance.loot_refresh.rarityFirst.enabled=true;
+  if(override!=null)raw.balance.loot_refresh.rarityFirst.enabled=override==='1';
+  const ranked=raw.balance.loot_refresh.rarityFirst.enabled;
   raw.materialCraftRecipes=readJson('material_craft_recipes_v2.json');
   raw.recipeUnlocks=readJson('recipe_unlocks.json');
   const data=buildGameData(raw);
@@ -55,7 +56,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8788';
   try{
     for(const width of [320,390]){
       const context=await browser.newContext({viewport:{width,height:820},hasTouch:true,isMobile:true});
-      if(ranked) await context.route('**/data/balance.json*',r=>r.fulfill({json:raw.balance}));
+      if(override!=null) await context.route('**/data/balance.json*',r=>r.fulfill({json:raw.balance}));
       await context.route(base+'/fixture',r=>r.fulfill({contentType:'text/html',body:'<!doctype html>'}));
       const page=await context.newPage(), errors=[];
       page.setDefaultTimeout(15000);

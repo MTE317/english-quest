@@ -1,4 +1,4 @@
-import { ARMOR_DEFINITION_V1, usesIndividualEquipment } from './individual-equipment.js?v=rarity-first-1';
+import { ARMOR_DEFINITION_V1, usesIndividualEquipment } from './individual-equipment.js?v=rarity-release-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 // 通常装備の個数・品質と部位抽選を独立して管理する。

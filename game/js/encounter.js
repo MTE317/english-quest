@@ -1,8 +1,8 @@
-import { usesAffixV2 } from './affix-rulebook-v2.js?v=rarity-first-1';
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=rarity-release-1';
 // 出てくる敵を決める（ダンジョンと階から）。
-import { makeEnemy } from './battle.js?v=rarity-first-1';
-import { affixSum } from './character.js?v=rarity-first-1';
-import { memberMods } from './growth.js?v=rarity-first-1';
+import { makeEnemy } from './battle.js?v=rarity-release-1';
+import { affixSum } from './character.js?v=rarity-release-1';
+import { memberMods } from './growth.js?v=rarity-release-1';
 import { rollMonsterElite } from './monster-stats.js?v=fixed-monsters-1';
 
 /** そのダンジョンにふだん出るモンスター */

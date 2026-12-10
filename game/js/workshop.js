@@ -1,20 +1,20 @@
-import { rarityFirstGear, RARITY_FIRST_IDS } from './rarity-first.js?v=rarity-first-1';
-import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=rarity-first-1';
-import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=rarity-first-1';
-import { craftAccess } from './craft-access.js?v=rarity-first-1';
-import { isRecipeUnlocked } from './recipe-unlocks.js?v=rarity-first-1';
+import { rarityFirstGear, RARITY_FIRST_IDS } from './rarity-first.js?v=rarity-release-1';
+import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=rarity-release-1';
+import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=rarity-release-1';
+import { craftAccess } from './craft-access.js?v=rarity-release-1';
+import { isRecipeUnlocked } from './recipe-unlocks.js?v=rarity-release-1';
 export { craftAccess };
-import { genericCraftNeed, essenceWeight } from './essences.js?v=rarity-first-1';
+import { genericCraftNeed, essenceWeight } from './essences.js?v=rarity-release-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=rarity-first-1';
-import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=rarity-first-1';
-import { matchesNeed, parseMaterialNeed } from './town.js?v=rarity-first-1';
+import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=rarity-release-1';
+import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=rarity-release-1';
+import { matchesNeed, parseMaterialNeed } from './town.js?v=rarity-release-1';
 import { facilityLevel, workshopEnhanceCap } from './facilities.js';
-import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-first-1';
-import { consumeMaterials } from './temple.js?v=rarity-first-1';
-import { describeEffect } from './equipment-effects.js?v=rarity-first-1';
-import { equipmentTier, gearRarity } from './equipment-scaling.js?v=rarity-first-1';
+import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
+import { consumeMaterials } from './temple.js?v=rarity-release-1';
+import { describeEffect } from './equipment-effects.js?v=rarity-release-1';
+import { equipmentTier, gearRarity } from './equipment-scaling.js?v=rarity-release-1';
 import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
 
 function pay(game, gold, materials = {}) {

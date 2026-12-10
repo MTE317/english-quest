@@ -1,11 +1,11 @@
 import { rankForFacilityLevel } from './facilities.js';
-import { goldJobUnlockActive, rankJobCandidates, rankJobOffering } from './temple.js?v=rarity-first-1';
+import { goldJobUnlockActive, rankJobCandidates, rankJobOffering } from './temple.js?v=rarity-release-1';
 import { retuneSkill } from './skill-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock, applyShieldBonus } from './skill-equipment.js?v=shield-skills-1';
 import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skill-growth-2';
 // 成長：共通AP・技能の修得と強化・装備枠・ジョブチェンジ。
 // data に数として書かれていないものは GROWTH_FORMULAS に置く（docs/requests.md で依頼済み）。
-import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand } from './character.js?v=rarity-first-1';
+import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand } from './character.js?v=rarity-release-1';
 
 export const GROWTH_FORMULAS = Object.freeze({
   action_capacity: 10, // 通常スキルの枠（スキルの cost の合計。sim の cap_a）
