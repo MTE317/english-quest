@@ -1,3 +1,4 @@
+import {essenceRefreshActive,essenceGrade,essenceGradeId,installEssenceGrades} from './essence-grades.js?v=essence-refresh-1';
 import { STAR_STONES, starStoneActive } from './workshop-materials.js?v=star-stones-1';
 import { materialCandidates, rollMonsterMaterials } from './monster-material-drops.js?v=star-stones-1';
 
@@ -10,6 +11,16 @@ const BASIC_INGREDIENT = /^basic_any_(\d+):(\d+)$/;
 /** 元の調合に残る旧素材指定だけを置換する。個数、G、エッセンスは維持。 */
 function manaAlchemyIngredients(data, recipe) {
   const amounts = new Map();
+  const parts=String(recipe.materials ?? '').split('|').filter(Boolean);
+  if(essenceRefreshActive(data)){
+    // 既存の供給対象外（★11以上）は引き続き非公開。
+    if(parts.some(part=>Number((BASIC_INGREDIENT.exec(part)??RANKED_INGREDIENT.exec(part))?.[1])>DROP_REFRESH_MAX_STAR))return null;
+    const stages=parts.map(part=>data.essenceDefs.get(/^([a-z0-9_]+):\d+$/.exec(part)?.[1])?.essenceStage).filter(Boolean);
+    if(stages.length){
+      const stage=Math.max(...stages);
+      return `${manaMaterialId(2*stage-1)}:${stage+1}`;
+    }
+  }
   for (const part of String(recipe.materials ?? '').split('|').filter(Boolean)) {
     const rankMatch = BASIC_INGREDIENT.exec(part) ?? RANKED_INGREDIENT.exec(part);
     const exact = /^([a-z0-9_]+):(\d+)$/.exec(part);
@@ -45,6 +56,7 @@ export function installDropRefreshMaterials(data) {
     data.materials.set(id, { id, name: `魔素 ★${rank}`, rank, kind: 'mana' });
   }
 
+  installEssenceGrades(data);
   const overrides = { ...data.materialAlchemyRecipes };
   const individual = data.individualEquipment?.alchemyMaterials;
   data.alchemyRecipes = (data.alchemyRecipes ?? []).filter(recipe => {
@@ -65,8 +77,25 @@ function guaranteedMana(data, star, role) {
   return { id, count };
 }
 
-/** 魔素のみ地点★を参照。石・粉・エッセンスは既存の供給テーブルに残す。 */
+export function refreshEssenceRow(data,monsterId,star,role) {
+  const old=data.monsterMaterialDrops?.drops.get(monsterId);
+  const family=data.essenceDefs?.get(old?.essence)?.essenceFamily;
+  if(!family)return null;
+  const key=role==='normal'&&old.role==='seasonal'?'seasonal':role;
+  const [chance,count]=data.balance.loot_refresh.essenceRefresh.drops[key];
+  return {id:essenceGradeId(family,essenceGrade(star)),chance,min:count,max:count};
+}
+export function refreshBattlePowder(data,roles) {
+  return Math.max(0,...roles.map(role=>data.balance.loot_refresh.essenceRefresh.powder[role]??0));
+}
+
 export function rollDropRefreshMaterials(data, enemy, star, role, rng, bonus = 0) {
+  if(essenceRefreshActive(data)){
+    const mana=guaranteedMana(data,star,role);
+    const row=refreshEssenceRow(data,enemy.monsterId,star,role);
+    const cap=data.balance.loot_refresh.essenceRefresh.maxChance;
+    return [mana,...(row&&rng()<Math.min(cap,row.chance*Math.max(0,1+bonus))?[{id:row.id,count:row.min}]:[])];
+  }
   return [
     guaranteedMana(data, star, role),
     ...rollMonsterMaterials(data, enemy, rng, bonus, false, { workshopOnly: true, noStone: starStoneActive(data) }),
@@ -76,6 +105,10 @@ export function rollDropRefreshMaterials(data, enemy, star, role, rng, bonus = 0
 /** 図鑑に示す候補は実際の抽選と同じ（装備などによるエッセンス補正を含まない基礎率）。 */
 export function dropRefreshMaterialCandidates(data, monsterId, star, role) {
   const { id, count } = guaranteedMana(data, star, role);
+  if(essenceRefreshActive(data)){
+    const row=refreshEssenceRow(data,monsterId,star,role);
+    return [{id,chance:1,min:count,max:count},...(row?[row]:[])];
+  }
   return [{ id, chance: 1, min: count, max: count },
     ...materialCandidates(data, monsterId, false, { workshopOnly: true, noStone: starStoneActive(data) })];
 }

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildGameData } from '../js/gamedata.js';
-import { installDropRefreshMaterials, rollDropRefreshMaterials, dropRefreshMaterialCandidates } from '../js/drop-refresh-materials.js';
+import { installDropRefreshMaterials, rollDropRefreshMaterials, dropRefreshMaterialCandidates, refreshBattlePowder } from '../js/drop-refresh-materials.js';
 import { basicMaterialLabel, basicMaterialStock, basicMaterialPayment } from '../js/basic-materials.js';
 import { rankJobOfferingQuote, unlockJob } from '../js/temple.js';
 import { effectiveAlchemyRecipe } from '../js/individual-equipment.js';
@@ -30,24 +30,24 @@ test('魔素は地点の★と実際の敵分類に従い、敵固有素材が�
   assert.throws(() => rollDropRefreshMaterials(data, {}, 11, 'normal', () => 0), /報酬が未定義/);
 });
 
-test('強化石は直接落とさず、粉・既存エッセンスは元の敵テーブルを参照する', () => {
+test('エッセンスは敵系統・地点等級、粉は戦闘単位、強化石は直接落ちない', () => {
   const data = dataForRefresh();
   const rows = rollDropRefreshMaterials(data, { monsterId: 'nut_squirrel' }, 7, 'normal', () => 0);
-  assert.deepEqual(rows.map(row => row.id), ['mana_star_7', 'essence_beast_dragon_1', 'enchant_powder']);
+  assert.deepEqual(rows.map(row => row.id), ['mana_star_7', 'essence_v2_beast_dragon_4']);
   assert.ok(rows.every(row => data.materials.has(row.id)));
-  const roll = () => .75;
+  const roll = () => .4;
   assert.ok(!rollDropRefreshMaterials(data, { monsterId: 'nut_squirrel' }, 7, 'normal', roll).some(row => row.id.includes('essence')));
   assert.ok(rollDropRefreshMaterials(data, { monsterId: 'nut_squirrel' }, 7, 'normal', roll, .5).some(row => row.id.includes('essence')));
 });
 
-test('調合素材は同★の魔素へ置換、Gと個数とエッセンスは維持', () => {
+test('調合素材は魔素へ統一、Gと完成個数は維持', () => {
   const data = dataForRefresh();
   const find = id => effectiveAlchemyRecipe(data, data.alchemyRecipes.find(row => row.id === id));
   const feather = find('rc_return_feather');
   assert.equal(feather.materials, 'mana_star_1:5');
   assert.equal(Number(feather.gold), 10000);
-  assert.equal(find('rc_buff_str_3').materials, 'essence_humanoid_demon_3:1|mana_star_7:2');
-  assert.equal(find('rc_buff_str_4').materials, 'essence_beast_dragon_4:1|mana_star_10:3');
+  assert.equal(find('rc_buff_str_3').materials, 'mana_star_5:4');
+  assert.equal(find('rc_buff_str_4').materials, 'mana_star_7:5');
   assert.equal(find('rc_sres_all_1'), undefined);
   const game = { rank: 'E', gold: 20000, items: {}, storage: { materials: { mana_star_1: 6, mana_star_2: 30 } } };
   assert.ok(canBrew(data, game, feather));
@@ -115,7 +115,7 @@ test('公開45地点の通常編成と賞金首の全候補で現行の工房素
       const rows = dropRefreshMaterialCandidates(data, monsterId, star, 'normal');
       assert.ok(rows.some(row => data.essenceDefs.has(row.id)), `${id}: ${monsterId} has no essence`);
       assert.ok(!rows.some(row => row.id.startsWith('enhancement_stone_')), `${id}: ${monsterId} must not drop stones`);
-      assert.ok(rows.some(row => row.id === 'enchant_powder'), `${id}: ${monsterId} has no powder`);
+      assert.ok(!rows.some(row => row.id === 'enchant_powder'), `${id}: ${monsterId} must not give per-enemy powder`);
     }
   }
 });

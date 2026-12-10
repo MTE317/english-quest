@@ -78,6 +78,7 @@ test('雑魚戦は敵1〜8体でも戦闘単位で2〜4点、平均3点になる
     for(const [roll,count] of [[0,2],[.3,3],[.8,4]]){
       const result=rollBattleLoot(data,party,'map1_grassland',1,Array.from({length:n},()=>enemy),()=>roll);
       assert.equal(result.gear.length,count);
+      assert.equal(result.materials.find(m=>m.id==='enchant_powder')?.count,1,'通常戦の粉は敵数によらず1個');
       assert.ok(result.gear.every(g=>gearDef(data,g).star===1&&!gearDef(data,g).unique));
       assert.equal(new Set(result.gear.map(g=>g.uid)).size,count);
     }

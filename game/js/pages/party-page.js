@@ -6,13 +6,13 @@ import { storageView } from '../ui/storage-view.js?v=drop-surface-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
-import { loadGameData } from '../gamedata.js?v=rarity-release-1';
+import { loadGameData } from '../gamedata.js?v=essence-refresh-1';
 import { GameSession } from '../save.js?v=drop-surface-1';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=rarity-release-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
-} from '../character.js?v=rarity-release-1';
+} from '../character.js?v=essence-refresh-1';
 import {
   availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
   commonApCost, commonBlock, learnCommon, isJobMastered,

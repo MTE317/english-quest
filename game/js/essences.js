@@ -1,5 +1,6 @@
+import {refreshedEssenceWeight} from './essence-grades.js?v=essence-refresh-1';
 import { craftMaterialReservations } from './craft-access.js?v=rarity-release-1';
-import { usesAffixV2 } from './affix-rulebook-v2.js?v=rarity-release-1';
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=essence-refresh-1';
 // 通常素材の固定対応表と、町での無料変換。既存セーブの在庫は自動変更しない。
 export const essenceStage = star => Math.ceil(Number(star) / 3);
 
@@ -35,6 +36,8 @@ export function genericCraftNeed(data, star) {
 export function essenceWeight(data, def, material) {
   if (!material) return 1;
   if (material.kind !== 'essence') return 4;
+  const revised=refreshedEssenceWeight(data,def,material);
+  if(revised!=null)return revised;
   const gap = Math.max(0, essenceStage(def.star) - material.essenceStage);
   return data.essences.enchantWeights[Math.min(gap, data.essences.enchantWeights.length - 1)];
 }

@@ -1,7 +1,8 @@
+import {essenceRefreshActive} from '../essence-grades.js?v=essence-refresh-1';
 import { rarityFirstActive } from '../rarity-first.js?v=rarity-release-1';
 import { el } from '../dom.js?v=skill-growth-2';
-import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=rarity-release-1';
-import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=star-stones-1';
+import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=essence-refresh-1';
+import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=essence-refresh-1';
 
 const CATEGORY_LABELS = { weapon:'武器', armor:'防具', shield:'盾', cloak:'マント', accessory:'装飾品' };
 const fmtRate = value => (Math.round(value * 1000) / 10) + '%';
@@ -49,7 +50,7 @@ export function dropRefreshMonsterInfo(data, game, monster, dungeonId) {
   });
   const ordinaryWeights=ranked&&['normal','strong'].includes(role)?data.balance.loot_refresh.rarityFirst.normalBattleWeights:null;
   const ordinary=ordinaryWeights?.map((w,i)=>w>0?i+2:null).filter(Boolean);
-  return { role, equipmentChance, rewards, ...(ordinary?{ordinary}:{}) };
+  return { role, equipmentChance, rewards, ...(essenceRefreshActive(data)?{battlePowder:true}:{}), ...(ordinary?{ordinary}:{}) };
 }
 
 export function dropRefreshMonsterDropText(data, info) {
@@ -63,6 +64,7 @@ export function dropRefreshMonsterDropText(data, info) {
     + (named.length ? '固有装備 ' + named.map(({name,rate}) => name + '（' + fmtRate(rate) + '）').join('・') : '共通装備')
     + (rareMinimum ? '（レア以上）' : '') + (bonusCommon ? ' ＋ 共通装備1点' : '') + ' ／ 盗品候補：' + steal);
   return [info.ordinary ? `通常戦：共通装備${info.ordinary[0]}〜${info.ordinary.at(-1)}点／ボス等の取り巻き：${fmtRate(info.equipmentChance)}` : `装備ドロップ：${fmtRate(info.equipmentChance)}${rates}`, ...lines,
+    ...(info.battlePowder?['粉は戦闘単位で確定：通常1・強敵2・中ボス3・ボス/賞金首5（最も高い分類を1回）']:[]),
     ...(!lines.length ? ['魔素と装備の★は出現ダンジョンに対応します。'] : [])].join(' ／ ');
 }
 

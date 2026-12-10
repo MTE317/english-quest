@@ -4,11 +4,11 @@ import { availableJobs } from '../growth.js?v=rarity-release-1';
 import { basicMaterialLabel, basicMaterialPayment } from '../basic-materials.js?v=rarity-release-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=rarity-release-1';
-import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=rarity-release-1';
+import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=essence-refresh-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=drop-surface-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
-import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=rarity-release-1';
-import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v=essence-exchange-1';
+import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=essence-refresh-1';
+import { essenceExchangeLimit, exchangeEssences, essenceExchangeCost, canExchangeEssence } from '../essence-exchange.js?v=essence-refresh-1';
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=drop-surface-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
@@ -19,12 +19,12 @@ import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=rarity-release-1';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=drop-surface-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=star-stones-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=essence-refresh-1';
 import { goldJobCandidates, goldJobUnlockActive, goldJobUnlockFee, unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=rarity-release-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=rarity-release-1';
 import { availableStones, starStonePlan, starStoneActive, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=star-stones-1';
-import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=rarity-release-1';
+import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=essence-refresh-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
@@ -149,11 +149,11 @@ function materialConversionView(data, g, act) {
 }
 
 function essenceExchangeView(data, g, act, essences, owned) {
-  const cost = data.essences.exchangeCost;
+  const cost = essenceExchangeCost(data);
   const sources = owned.filter(m => essenceExchangeLimit(data, g, m.id) > 0);
   const fields = el('div');
   const section = el('section', { class: 'panel' }, heading('エッセンス交換'),
-    el('p', { class: 'small' }, `同じ種類のエッセンス${cost}個を、同じ段階の別のエッセンス1個に交換できます。無料。`),
+    el('p', { class: 'small' }, data.balance?.loot_refresh?.active && data.balance.loot_refresh.essenceRefresh?.enabled ? `同じ種類のエッセンス${cost}個を、同じ段階の別系統、または新等級の同系統1段上のエッセンス1個に交換できます（旧等級は同段階のみ）。無料。` : `同じ種類のエッセンス${cost}個を、同じ段階の別のエッセンス1個に交換できます。無料。`),
     fields);
   if (!sources.length) {
     render(fields, el('p', { class: 'small muted' }, `同じ種類のエッセンスが${cost}個以上必要です。`));
@@ -164,7 +164,7 @@ function essenceExchangeView(data, g, act, essences, owned) {
   function draw(sourceId, focusSource = false) {
     const source = data.essenceDefs.get(sourceId);
     const max = essenceExchangeLimit(data, g, sourceId);
-    const targets = essences.filter(m => m.id !== sourceId && m.essenceStage === source.essenceStage);
+    const targets = essences.filter(m => canExchangeEssence(data,source,m));
     const targetChoices = [['', '選んでください'], ...targets.map(m =>
       [m.id, `${m.name}（所持 ${g.storage.materials[m.id] ?? 0}個）`])];
     const preview = el('p', { class: 'small', 'aria-live': 'polite' });

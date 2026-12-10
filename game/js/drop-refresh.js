@@ -1,10 +1,10 @@
 import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validateRarityFirst } from './rarity-first.js?v=rarity-release-1';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
 import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=rarity-release-1';
-import { affixV2CraftRating, AFFIX_V2, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=rarity-release-1';
+import { affixV2CraftRating, AFFIX_V2, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=essence-refresh-1';
 import { craftAccess } from './craft-access.js?v=rarity-release-1';
-import { makeGear } from './character.js?v=rarity-release-1';
-import { rollSet } from './enchantment-roll.js?v=rarity-release-1';
+import { makeGear } from './character.js?v=essence-refresh-1';
+import { rollSet } from './enchantment-roll.js?v=essence-refresh-1';
 import { pickWeighted } from './gear-drop-rules.js?v=rarity-release-1';
 
 const bodySlots = new Set(['head','body','arm']);

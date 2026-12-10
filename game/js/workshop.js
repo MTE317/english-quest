@@ -1,14 +1,14 @@
 import { rarityFirstGear, RARITY_FIRST_IDS } from './rarity-first.js?v=rarity-release-1';
 import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=rarity-release-1';
-import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=rarity-release-1';
+import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=essence-refresh-1';
 import { craftAccess } from './craft-access.js?v=rarity-release-1';
 import { isRecipeUnlocked } from './recipe-unlocks.js?v=rarity-release-1';
 export { craftAccess };
-import { genericCraftNeed, essenceWeight } from './essences.js?v=rarity-release-1';
+import { genericCraftNeed, essenceWeight } from './essences.js?v=essence-refresh-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=rarity-release-1';
-import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=rarity-release-1';
+import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=essence-refresh-1';
+import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=essence-refresh-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=drop-surface-1';
 import { facilityLevel, workshopEnhanceCap } from './facilities.js';
 import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v=rarity-release-1';
