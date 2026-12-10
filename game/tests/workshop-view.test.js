@@ -247,7 +247,7 @@ test('解放した装備は工房Lv1で素材と費用を払って制作・評�
     game.storage.materials.nut_squirrel_mat = 5;
     const root = view({ recipe: 'cr1_bow' });
     const mystery = nodes(root).filter(node => node.attrs['aria-label'] === '未解放のレシピ');
-    assert.equal(mystery.length, 5);
+    assert.equal(mystery.length, 7);
     for (const tile of mystery) {
       assert.equal(tile.textContent, '？');
       assert.deepEqual(tile.attrs, { type: 'button', class: 'shop-slot', disabled: '', 'aria-label': '未解放のレシピ' });
@@ -292,11 +292,11 @@ test('解放した装備は工房Lv1で素材と費用を払って制作・評�
     game.gold = 650;
     const selection = { craftCategory: 'weapon', recipe: 'u_well_maul' };
     let root = view(selection);
-    assert.match(root.textContent, /条件に合う制作候補：369件/);
+    assert.match(root.textContent, /条件に合う制作候補：367件/);
     assert.ok(nodes(root).some(node => node.attrs['data-workshop-item'] === 'u_well_maul'));
     assert.doesNotMatch(root.textContent, /解禁：/);
     assert.ok('disabled' in button(root, '制作する').attrs);
-    game.storage.materials = { slime_mat: 1, goblin_boss_mat: 1, essence_humanoid_demon_1: 1 };
+    game.storage.materials = { slime_mat: 3, map1_well_keeper_mat: 1, gather_weapon_1: 2 };
     game.gold--;
     assert.ok('disabled' in button(view(selection), '制作する').attrs);
     game.gold++;

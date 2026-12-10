@@ -1,9 +1,9 @@
 import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=item-pixel-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=equipment-enhancement-1';
-import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
+import { weaponCategoryFeature } from '../individual-equipment.js?v=intro-crafting-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, gearDef, SLOT_LABEL } from '../character.js?v=mnd-healing-1';
-import { LOOT_FORMULAS } from '../loot.js?v=mnd-healing-1';
+import { LOOT_FORMULAS } from '../loot.js?v=intro-crafting-1';
 import { buyItem, itemShopStock, sellGear, sellPrice } from '../town.js?v=mnd-healing-1';
 import { bulkSellTargets, bulkSellQuote, sellGearMany } from '../bulk-gear-selling.js?v=mnd-healing-1';
 import { stackSellStock, sellStack } from '../shop-selling.js?v=facility-investment-1';

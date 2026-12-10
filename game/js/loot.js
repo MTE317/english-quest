@@ -1,8 +1,9 @@
-import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=individual-weapon-rules-1';
-import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js';
+import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
+import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=intro-crafting-1';
+import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=intro-crafting-1';
 import { map1WorkshopDrops, usesMap1Loot } from './map1-crafting.js?v=craft-affix-slots-1';
 import { regionalCraftMaterial, usesRegionalCraftingLoot, regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js';
-import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
+import { activeRewardProfile } from './monster-rewards.js?v=intro-crafting-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
@@ -61,7 +62,7 @@ const countInRange = (rng, min, max = min) => min === max ? min : min + Math.flo
 
 /** 倒した敵1体ぶんの素材 → [{ id, count }] */
 export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0, ruleSnapshot) {
-  if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId)) return rollMonsterMaterials(data,enemy,rng,dropBonus);
+  if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId)) return rollMonsterMaterials(data,enemy,rng,dropBonus,usesIntroCrafting(data,ruleSnapshot,dungeonId));
   const dt = data.dropTables.get(dungeonId);
   const m = data.monsters.get(enemy.monsterId);
   const profile = activeRewardProfile(enemy);
@@ -249,7 +250,8 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     for (const m of materialsForEnemy(data, dungeonId, e, rng, materialBonus, ruleSnapshot)) mats[m.id] = (mats[m.id] ?? 0) + m.count;
   }
   if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId) || usesMap1Loot(data, ruleSnapshot, dungeonId) || usesRegionalCraftingLoot(data, ruleSnapshot, dungeonId)) {
-    return { gold, materials: Object.entries(mats).map(([id, count]) => ({ id, count })), gear };
+    const gathered = enemies.length ? rollIntroGathering(data, ruleSnapshot, dungeonId, rng) : [];
+    return { gold, materials: Object.entries(mats).map(([id, count]) => ({ id, count })), gear, ...(gathered.length ? {gathered} : {}) };
   }
   const armorGeneration = ruleSnapshot?.armorRulesGeneration ?? 0;
   const pool = gearDropPool(data, data.dungeons.get(dungeonId).rank, affixGeneration, armorGeneration);

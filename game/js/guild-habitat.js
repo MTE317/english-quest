@@ -1,5 +1,5 @@
 import { knownWorldDungeons, worldNode } from './world-journey.js?v=expedition-days-1';
-import { isRecipeUnlocked } from './recipe-unlocks.js?v=recipe-unlock-notice-1';
+import { isRecipeUnlocked } from './recipe-unlocks.js?v=intro-crafting-1';
 
 const discovery = game => Array.isArray(game.habitatPurchases) ? game.habitatPurchases : [];
 

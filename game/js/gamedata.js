@@ -1,17 +1,17 @@
-import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { installArmorEquipment, installIndividualEquipment } from './individual-equipment.js?v=intro-crafting-1';
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=equipment-enhancement-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
 import { installCombatRulebook } from './combat-rulebook.js?v=mnd-healing-1';
 import { installWeaponCrafting, weaponCraftingDefinitions } from './weapon-crafting.js';
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
-import { installMaterialCraftRecipes } from './craft-access.js?v=crafting-followup-1';
-import { installRecipeUnlocks } from './recipe-unlocks.js?v=recipe-unlock-notice-1';
-import { installMonsterMaterialDrops } from './monster-material-drops.js';
+import { installMaterialCraftRecipes } from './craft-access.js?v=intro-crafting-1';
+import { installRecipeUnlocks } from './recipe-unlocks.js?v=intro-crafting-1';
+import { installMonsterMaterialDrops } from './monster-material-drops.js?v=intro-crafting-1';
 import { installEssenceData } from './essences.js?v=renown-only-1';
 import { installWorldData } from './world-journey.js?v=expedition-days-1';
 import { installMonsterStats } from './monster-stats.js?v=fixed-monsters-1';
 import { installMonsterSkills } from './monster-skills.js?v=enemy-skills-1';
-import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=comprehensive-audit-1';
+import { installMonsterRewardProfiles, parseMonsterRewards } from './monster-rewards.js?v=intro-crafting-1';
 import { denominateGoldData } from './gold.js?v=skill-growth-2';
 // ゲームで使う data/ のファイルをまとめて読み、ID で引ける形にする。
 import { loadCsv, loadJson, loadOptional } from './data.js?v=skill-growth-2';

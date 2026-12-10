@@ -1,4 +1,5 @@
-import { armorAcquisitionDefinition, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { installIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
+import { armorAcquisitionDefinition, individualDefinition, individualRecipe, usesIndividualEquipment } from './individual-equipment.js?v=intro-crafting-1';
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=equipment-enhancement-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 
@@ -23,18 +24,23 @@ export function craftAccess(data, def) {
 export function installMaterialCraftRecipes(data, config) {
   if (!config) return data;
   if (config.version !== 1 || !data.monsterMaterialDrops || !data.map1Crafting?.affixQuality) throw Error('新素材制作設定が不正です。');
+  installIntroCrafting(data, config.introCrafting);
+  const intro = data.introCrafting;
+  if (intro) intro.oldRecipes = config.recipes;
   const rows=new Map();
-  for (const [id,[materialClass,materials,gold]] of Object.entries(config.recipes)) {
+  for (const [id,[materialClass,materials,gold]] of Object.entries({...config.recipes, ...intro?.recipes})) {
     const def=data.equipment.get(id);
     const parts=parseAmounts(materials);
-    const recognized = key => data.monsterMaterialDrops.materials.has(key) || data.essenceDefs.has(key)
+    const recognized = key => data.monsterMaterialDrops.materials.has(key) || data.essenceDefs.has(key) || intro?.ids.has(key)
       || /^basic_any_[1-7]$|^essence_any_[1-4]$/.test(key);
     const basicRank=key=>Number(/^basic_any_([1-7])$/.exec(key)?.[1] ??
       (data.materials.get(key)?.kind==='common' ? data.materials.get(key).rank : 0));
     if (!previousCraftAccess(data,def) || !Number.isSafeInteger(gold) || gold<0 || !parts.length
       || parts.some(({id,count})=>!recognized(id)||!Number.isSafeInteger(count)||count<1)
       || (def.star <= 5 && !parts.some(({id})=>basicRank(id)===def.star))) throw Error('新素材制作レシピが不正：'+id);
-    rows.set(id,{materialClass,materials,gold});
+    if (Object.hasOwn(intro?.recipes ?? {}, id) && (def.star!==1 || !Object.hasOwn(config.recipes,id))) throw Error('序盤レシピの参照が不正：'+id);
+    const weaponBase = intro?.weaponBases[id];
+    rows.set(id,{materialClass,materials,gold,...(weaponBase==null?{}:{weaponBase})});
   }
   for (const def of data.equipment.values()) {
     if (def.star <= 5 && previousCraftAccess(data,def) && !rows.has(def.id)) throw Error('新素材制作レシピがありません：'+def.id);

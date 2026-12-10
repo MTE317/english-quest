@@ -1,5 +1,5 @@
 import { materialIcon } from './item-icons.js?v=item-pixel-1';
-import { definitionForInstance } from '../individual-equipment.js?v=individual-weapon-rules-1';
+import { definitionForInstance } from '../individual-equipment.js?v=intro-crafting-1';
 import { gearAffixValue, maxHp, maxMp } from '../character.js?v=mnd-healing-1';
 import { expeditionScene } from './scenery.js?v=map5-battle-backgrounds-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -121,7 +121,10 @@ export function createVictoryView({ data, game, dungeon, party, result, backpack
         el('h3', { id: 'victory-rewards-title' }, '戦闘報酬'),
         el('div', { class: 'victory-gold' }, el('span', {}, 'ゴールド'), el('strong', {}, `+${loot.gold}`))),
       el('div', { class: 'victory-drops-title' }, 'ドロップ品'),
-      createLootIcons(data, loot, gearName, game)),
+      createLootIcons(data, loot, gearName, game),
+      loot.gathered?.length ? el('div', {},
+        el('div', { class: 'victory-drops-title' }, '探索で発見'),
+        createLootIcons(data, {materials:loot.gathered}, gearName, game)) : null),
     el('section', { 'aria-labelledby': 'victory-party-title' },
       el('h3', { id: 'victory-party-title' }, 'パーティーの成長'),
       el('ul', { class: 'victory-party' }, party.map((member, index) =>
