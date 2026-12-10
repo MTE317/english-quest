@@ -1,7 +1,7 @@
-import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { ARMOR_DEFINITION_V1, armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment, withCraftFixedEffects } from './individual-equipment.js?v=intro-crafting-1';
 import { AFFIX_V2, usesAffixV2, commonAffixV2Candidates, affixV2Material, affixV2CraftRating, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=equipment-enhancement-1';
-import { craftAccess } from './craft-access.js?v=crafting-followup-1';
-import { isRecipeUnlocked } from './recipe-unlocks.js?v=recipe-unlock-notice-1';
+import { craftAccess } from './craft-access.js?v=intro-crafting-1';
+import { isRecipeUnlocked } from './recipe-unlocks.js?v=intro-crafting-1';
 export { craftAccess };
 import { genericCraftNeed, essenceWeight } from './essences.js?v=renown-only-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';

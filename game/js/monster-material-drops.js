@@ -44,31 +44,33 @@ export function usesMonsterMaterialDrops(data, run, dungeonId = run?.dungeonId) 
   return Boolean(config && run?.monsterMaterialDropVersion === config.version && config.sites.has(dungeonId));
 }
 
-export function monsterMaterialRows(data, monsterId) {
+export function monsterMaterialRows(data, monsterId, intro = false) {
   const config = data.monsterMaterialDrops;
   const drop = config?.drops.get(monsterId);
   if (!drop) return [];
   const ids = {common:drop.common,rare:drop.rare,essence:drop.essence,powder:ENCHANT_POWDER_ID};
   return slots.map(slot => {
-    const [chance,min,max] = config.grades[drop.role][slot];
+    const solid = intro && data.introCrafting?.solidDrops.get(drop.role);
+    const [chance,min,max] = solid && (slot==='common'||slot==='rare')
+      ? [solid[slot==='common'?0:1],1,1] : config.grades[drop.role][slot];
     return {slot,id:ids[slot],chance,min,max,
       ...(slot === 'stone' ? {weights:config.stoneWeights[stoneBand(drop.star)]} : {})};
   });
 }
 
-export function materialCandidates(data, monsterId) {
-  return monsterMaterialRows(data,monsterId).flatMap(({slot,id,chance,min,max,weights}) =>
+export function materialCandidates(data, monsterId, intro = false) {
+  return monsterMaterialRows(data,monsterId,intro).flatMap(({slot,id,chance,min,max,weights}) =>
     slot === 'stone' ? weights.flatMap((weight,i) => weight ? [{id:STONE_STAGES[i].id,chance:chance * weight / 100,min,max}] : [])
       : [{id,chance,min,max}]);
 }
 
-export function rollMonsterMaterials(data, enemy, rng, materialBonus = 0) {
+export function rollMonsterMaterials(data, enemy, rng, materialBonus = 0, intro = false) {
   const result = [];
-  for (const {slot,id,chance,min,max,weights} of monsterMaterialRows(data,enemy.monsterId)) {
+  for (const {slot,id,chance,min,max,weights} of monsterMaterialRows(data,enemy.monsterId,intro)) {
     // 通常エッセンス補正は従来通り。汎用エリート補正は固有レア枠だけ。両方とも上限100%。
     const multiplier = slot === 'essence' ? Math.max(0,1 + materialBonus)
       : slot === 'rare' && enemy.eliteId === 'elite' ? data.monsterElites?.rareMaterialMultiplier ?? 1 : 1;
-    if (rng() >= Math.min(1,chance * multiplier)) continue;
+    if (rng() >= Math.min(intro && (slot==='common'||slot==='rare') ? .99 : 1,chance * multiplier)) continue;
     let material = id;
     if (slot === 'stone') {
       let roll = rng() * 100;

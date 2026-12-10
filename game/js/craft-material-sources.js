@@ -1,7 +1,7 @@
-import { materialCandidates } from './monster-material-drops.js';
+import { materialCandidates } from './monster-material-drops.js?v=intro-crafting-1';
 import { essenceConversionTarget } from './essences.js?v=renown-only-1';
-import { materialsForEnemy } from './loot.js?v=mnd-healing-1';
-import { snapshotRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
+import { materialsForEnemy } from './loot.js?v=intro-crafting-1';
+import { snapshotRewardProfile } from './monster-rewards.js?v=intro-crafting-1';
 
 const sourceIndexes = new WeakMap();
 
@@ -68,6 +68,12 @@ function materialSources(data) {
 export function knownCraftMaterialSources(data, game, materialId) {
   const visited = new Set(game.worldJourney?.visited);
   const seen = new Set(game.catalog?.monsters);
+  if (data.introCrafting?.ids.has(materialId)) {
+    return data.worldRoutes.nodes.flatMap(node=>
+      data.introCrafting.sites.get(node.id)?.some(([id])=>id===materialId) &&
+      (visited.has(node.key) || game.cleared?.[node.id]>0 || node.id==='map1_grassland')
+        ? [{name:node.name,enemies:[],via:null,gathering:true}] : []);
+  }
   if (!seen.size) return [];
   const index = materialSources(data);
   const paths = new Map();

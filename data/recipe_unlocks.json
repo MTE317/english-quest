@@ -7,6 +7,13 @@
     "6": ["map4_primeval_dragon_den", "map5_central_elevator", "map5_corrosion_lab"],
     "7": ["map5_sector_zero"]
   },
+  "introRanks": {"katana_t2":"E+","whip_t2":"E+"},
+  "introVisits": {
+    "craft_resist_elem_res_slash":"map1_grassland",
+    "craft_resist_status_res_paralysis":"map1_grassland",
+    "craft_resist_elem_res_blunt":"map1_grassland",
+    "craft_resist_status_res_poison":"map1_grassland"
+  },
   "primaryMaterials": {
     "u_oathblade": "map1_oathblade_shard",
     "resist_s6_elem_res_thunder": "map4_cloud_nival_mat",

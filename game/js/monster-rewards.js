@@ -1,6 +1,6 @@
-import { materialCandidates } from './monster-material-drops.js';
+import { materialCandidates } from './monster-material-drops.js?v=intro-crafting-1';
 import { map1WorkshopDrops } from './map1-crafting.js?v=craft-affix-slots-1';
-import { usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { usesIndividualEquipment } from './individual-equipment.js?v=intro-crafting-1';
 import { regionalCraftMaterial, regionalEssenceDrop } from './regional-crafting.js';
 /** 空欄は旧報酬を使う。片方だけ・不正値はマスターの入力ミス。 */
 export function parseMonsterRewards(row) {
@@ -85,7 +85,11 @@ export function monsterLootSummary(data, monster, dungeonId) {
   const redesign = data.monsterMaterialDrops;
   const drop = redesign?.drops.get(monster.id);
   if (drop && (!dungeonId || redesign.sites.has(dungeonId))) {
-    return { materials:materialCandidates(data,monster.id),unique:[],steal:drop.role === 'bounty' ? [] : [drop.essence] };
+    const intro = data.introCrafting?.sites.has(dungeonId);
+    const introVaries = !dungeonId && data.worldRoutes?.nodes.some(node =>
+      data.introCrafting?.sites.has(node.id) && node.habitat?.some(entry=>entry.id===monster.id));
+    return { materials:materialCandidates(data,monster.id,intro),unique:[],steal:drop.role === 'bounty' ? [] : [drop.essence],
+      ...(introVaries ? {introVaries:true} : {}) };
   }
   const map1 = data.map1Crafting;
   const direct = map1 && (!dungeonId || map1.sites.has(dungeonId)) && map1.drops.get(monster.id);

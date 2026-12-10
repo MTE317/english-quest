@@ -1,5 +1,5 @@
 import { essenceConversionTarget } from '../essences.js?v=renown-only-1';
-import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=comprehensive-audit-1';
+import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=intro-crafting-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks } from '../monster-catalog.js?v=guild-points-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
@@ -66,7 +66,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
       row('攻撃属性相性', known.elements ? elementText : seenElements.length ? `判明済み：${seenElements.join('・')} ／ ${waiting(count, threshold.elements)}` : waiting(count, threshold.elements)),
       row('状態異常相性', unlock('statuses', statusText)),
       row('HP以外の能力・取得経験値/AP', unlock('stats', `${stats}${xp ? ` ／ ${xp}` : ''}`)),
-      row(loot.map1 && !dungeonId ? 'MAP1のドロップ・盗品候補' : 'ドロップ・盗品候補', unlock('drops', `ドロップ：${drops.join('・') || 'なし'} ／ 盗品候補：${stolen}`)),
+      row(loot.map1 && !dungeonId ? 'MAP1のドロップ・盗品候補' : 'ドロップ・盗品候補', unlock('drops', `ドロップ：${drops.join('・') || 'なし'}${loot.introVaries ? '（草原・井戸では一部異なる）' : ''} ／ 盗品候補：${stolen}`)),
       essenceDrops.length ? row('通常素材の変換先',el('ul',{},essenceDrops.map(value=>el('li',{},value)))):null,
     ),
   ];

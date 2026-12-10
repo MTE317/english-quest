@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildGameData } from '../js/gamedata.js';
 import { loadRaw, measureSupply } from '../verification/monster-materials-v2/supply.mjs';
+import { rollIntroGathering } from '../js/intro-crafting.js';
 import { materialCandidates, monsterMaterialRows, rollMonsterMaterials } from '../js/monster-material-drops.js';
 import { monsterLootSummary } from '../js/monster-rewards.js?v=comprehensive-audit-1';
 import { rollBattleLoot, materialsForEnemy } from '../js/loot.js?v=individual-weapon-rules-1';
@@ -24,14 +25,16 @@ const v2={monsterMaterialDropVersion:1};
 const enemy=monsterId=>({monsterId});
 const comparisons=measureSupply(data);
 const obtainable=new Set(comparisons.flatMap(row=>[...Object.keys(row.supply),...Object.keys(row.bountySupply)]));
+for (const id of data.introCrafting.sites.keys()) for (const material of rollIntroGathering(data,{introCraftingVersion:1},id,()=>0))
+  obtainable.add(material.id);
 const draws=(...list)=>()=>{ assert.ok(list.length,'more draws than expected');return list.shift(); };
 
-test('公開662件に解放条件があり、マスター上の初期43件だけが表示対象',()=>{
+test('公開662件に解放条件があり、E+の刀・鞭は新規開始時に未解放',()=>{
   const game=newGame();
   const rules=[...data.recipeUnlocks.requirements];
   assert.equal(rules.length,662);
-  assert.equal(rules.filter(([,rule])=>rule.monster).length,377);
-  assert.equal(rules.filter(([id])=>isRecipeUnlocked(data,game,id)).length,43);
+  assert.equal(rules.filter(([,rule])=>rule.monster).length,373);
+  assert.equal(rules.filter(([id])=>isRecipeUnlocked(data,game,id)).length,41);
   assert.equal(isRecipeUnlocked(data,game,'w5_sword_ward_ice'),false);
   assert.deepEqual(data.recipeUnlocks.requirements.get('u_oathblade'),{monster:'map1_castle_mordred'});
   assert.deepEqual(data.recipeUnlocks.requirements.get('sword_t14'),{star:7});
@@ -49,6 +52,7 @@ test('指定素材が手元にあっても未解放。勝利時の討伐はド�
   assert.deepEqual(game,before);
   session.startNew(game);
   startRun(data,session,{dungeonId:'map1_grassland',seed:2});
+  session.updateRun(run=>delete run.introCraftingVersion); // 更新前に開始済みの遠征と同じ、既知のドロップなしの種
   startNextBattle(data,session);
   const battle=session.run.battle;
   assert.ok(battle.enemies.some(e=>e.monsterId==='nut_squirrel'));
@@ -80,7 +84,8 @@ test('敗北戦の討伐を図鑑に残してもレシピは解放せず、旧�
   session.run.battle.result='lose';
   assert.equal(afterBattle(data,session).wiped,true);
   const restored=new GameSession({storage}).game;
-  assert.equal(restored.pendingRecipeUnlocks,undefined);
+  assert.ok(!restored.pendingRecipeUnlocks?.includes('cr1_bow'));
+  assert.ok(restored.pendingRecipeUnlocks?.includes('craft_resist_status_res_poison')); // こちらは訪問条件
   assert.equal(restored.catalog.defeats.nut_squirrel,1);
   normalizeGame(data,restored);
   assert.equal(isRecipeUnlocked(data,restored,'cr1_bow'),false);
@@ -204,6 +209,8 @@ test('全公開★1〜5のレシピを同じ素材で照合・実際に制作し
     const needs=craftNeeds(data,d,r);
     const game=newGame();
     game.catalog.recipeProgress={star:7,victories:[...data.recipeUnlocks.sourceMonsters]};
+    game.rank='S';
+    game.worldJourney.visited.push('01');
     const stock={};
     for(const need of needs){
       const id=need.id ?? [...obtainable].find(id=>matchesNeed(data,id,need));

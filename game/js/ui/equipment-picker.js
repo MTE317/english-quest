@@ -1,7 +1,7 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentEffectLine } from './equipment-effect-display.js?v=mnd-healing-1';
 import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=mnd-healing-1';
-import { weaponCategoryFeature } from '../individual-equipment.js?v=individual-weapon-rules-1';
+import { weaponCategoryFeature } from '../individual-equipment.js?v=intro-crafting-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,

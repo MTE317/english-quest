@@ -1,9 +1,9 @@
-import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=intro-crafting-1';
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=equipment-enhancement-1';
 import { DEX_COMBAT, activeHealingGeneration } from './combat-rulebook.js?v=mnd-healing-1';
 import { syncEquipmentGeneration, activeHandsGeneration, activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { ensureWorldJourney } from './world-journey.js?v=expedition-days-1';
-import { migrateRecipeProgress } from './recipe-unlocks.js?v=recipe-unlock-notice-1';
+import { migrateRecipeProgress } from './recipe-unlocks.js?v=intro-crafting-1';
 import { normalizeAp } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）
@@ -14,7 +14,7 @@ import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } 
 import { retireGuildQuests, retireLegacyQuestChains } from './retired-quests.js?v=save-retirement-2';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
-import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=mnd-healing-1';
+import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=intro-crafting-1';
 import { STONE_STAGES, STONE_FRAGMENT_BY_RARITY, stoneFragmentId } from './workshop-materials.js?v=total-test-1';
 
 export const PARTY_SIZE = 6;
@@ -54,6 +54,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     rank: data.ranks?.[0]?.id ?? null, // 冒険者ランク（adventurer_ranks.csv の最初）
     backpackTier: data.backpackTiers?.[0]?.tier ?? 1,
     templeUnlockVersion: 1,
+    ...(data.introCrafting ? { introRecipeGeneration: 1 } : {}),
     ...(data.monsterMaterialDrops ? { rankJobOfferingVersion: JOB_OFFERING_VERSION } : {}),
   };
   if (data.worldRoutes?.version === 2 && data.worldRoutes.layout !== 'map1') delete game.items.return_feather;

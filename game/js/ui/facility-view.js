@@ -2,7 +2,7 @@ import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
 import { availableJobs } from '../growth.js?v=clear-skill-loadout-1';
 import { basicMaterialPayment } from '../basic-materials.js';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
-import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=individual-weapon-rules-1';
+import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=intro-crafting-1';
 import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=equipment-enhancement-1';
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=legacy-rarity-display-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
@@ -11,14 +11,14 @@ import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=mnd-healing-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=equipment-enhancement-1';
-import { knownCraftMaterialSources } from '../craft-material-sources.js?v=mnd-healing-1';
-import { isRecipeUnlocked } from '../recipe-unlocks.js?v=recipe-unlock-notice-1';
+import { knownCraftMaterialSources } from '../craft-material-sources.js?v=intro-crafting-1';
+import { isRecipeUnlocked } from '../recipe-unlocks.js?v=intro-crafting-1';
 import { equipmentBaseRows } from '../equipment-picker-model.js?v=mnd-healing-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
 import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=mnd-healing-1';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=mnd-healing-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=mnd-healing-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=intro-crafting-1';
 import { unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=job-materials-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=mnd-healing-1';
 import { equipmentAffixRating, equipmentEffectLine, intrinsicEffectLines } from './equipment-effect-display.js?v=mnd-healing-1';
@@ -374,7 +374,7 @@ export function workshopView(data, g, act, rng, selection) {
             const sources = knownCraftMaterialSources(data, g, m.id);
             return el('details', { class: 'small' },
               el('summary', { class: 'error' }, balance),
-              sources.length ? el('ul', {}, sources.map(({ name, enemies, via }) => el('li', {}, name + ' ／ ' + enemies.join('・')
+              sources.length ? el('ul', {}, sources.map(({ name, enemies, via, gathering }) => el('li', {}, name + ' ／ ' + (gathering ? '戦闘勝利時の採取' : enemies.join('・'))
                 + (via ? `（${via}を変換）` : ''))))
                 : el('p', { class: 'muted' }, '入手先は未判明です。'));
           }),

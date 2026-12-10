@@ -1,4 +1,4 @@
-import { craftAccess } from './craft-access.js?v=crafting-followup-1';
+import { craftAccess } from './craft-access.js?v=intro-crafting-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 
 export function installRecipeUnlocks(data, config) {
@@ -15,6 +15,8 @@ export function installRecipeUnlocks(data, config) {
     }
   }
 
+  const introRank = new Map(data.introCrafting ? Object.entries(config.introRanks ?? {}) : []);
+  const introVisit = new Map(data.introCrafting ? Object.entries(config.introVisits ?? {}) : []);
   const primaryMaterials = new Map(Object.entries(config.primaryMaterials ?? {}));
   const bossRecipes = new Map(Object.entries(config.bossRecipes ?? {}));
   const bosses = new Set([...publicNodes.values()].flatMap(node =>
@@ -34,13 +36,33 @@ export function installRecipeUnlocks(data, config) {
     if ((!primary && new Set(sources.values()).size > 1) || (primary && !monster)
       || (boss && (monster || !bosses.has(boss))) || (!monster && !boss && !stars.has(def.star)))
       throw new Error(`製作レシピの解放条件が不正：${def.id}`);
-    requirements.set(def.id, monster || boss ? { monster: monster ?? boss } : { star: def.star });
+    const rule = monster || boss ? { monster: monster ?? boss } : { star: def.star };
+    const rank = introRank.get(def.id);
+    if (rank) {
+      rule.rankIndex = data.ranks.findIndex(r=>r.id===rank);
+      if (rule.rankIndex<1 || rule.star!==1) throw Error('序盤レシピのランク条件が不正：'+def.id);
+      introRank.delete(def.id);
+    }
+    const visit = introVisit.get(def.id);
+    if (visit) {
+      const node = publicNodes.get(visit);
+      if (!node || rule.star!==1) throw Error('序盤レシピの訪問条件が不正：'+def.id);
+      rule.visit = {id:visit,key:node.key};
+      const legacy = parseAmounts(data.introCrafting.oldRecipes[def.id]?.[1] ?? '').flatMap(({id})=>{
+        const source = data.monsterMaterialDrops.materials.get(id)?.sourceMonster;
+        return source ? [source] : [];
+      });
+      if (legacy.length) rule.legacyMonster = legacy[0];
+      else rule.legacyStart = true;
+      introVisit.delete(def.id);
+    }
+    requirements.set(def.id, rule);
     primaryMaterials.delete(def.id);
     bossRecipes.delete(def.id);
   }
-  if (primaryMaterials.size || bossRecipes.size) throw new Error('解放設定に未公開の製作レシピがあります。');
-  const sourceMonsters = new Set([...requirements.values()].map(rule => rule.monster).filter(Boolean));
-  data.recipeUnlocks = { requirements, sites, sourceMonsters, layout: data.worldRoutes.layout };
+  if (primaryMaterials.size || bossRecipes.size || introRank.size || introVisit.size) throw new Error('解放設定に未公開の製作レシピがあります。');
+  const sourceMonsters = new Set([...requirements.values()].flatMap(rule => [rule.monster,rule.legacyMonster]).filter(Boolean));
+  data.recipeUnlocks = { requirements, sites, sourceMonsters, ranks:data.ranks.map(r=>r.id), layout: data.worldRoutes.layout };
   return data;
 }
 
@@ -88,14 +110,23 @@ export function isRecipeUnlocked(data, game, equipmentId) {
   if (!data.recipeUnlocks) return true;
   const rule = data.recipeUnlocks.requirements.get(equipmentId);
   if (!rule) return false;
-  return meetsRecipeRule(rule, recipeProgress(data.recipeUnlocks, game));
+  return meetsRecipeRule(data.recipeUnlocks, rule, game);
 }
 
 function recipeProgress(rules, game) {
   return game.catalog?.recipeProgress ?? previousRecipeProgress(rules, game);
 }
 
-function meetsRecipeRule(rule, { star, victories }) {
+function meetsRecipeRule(rules, rule, game) {
+  const {star,victories} = recipeProgress(rules, game);
+  if (rule.rankIndex && game.introRecipeGeneration >= 1 && rules.ranks.indexOf(game.rank)<rule.rankIndex) return false;
+  if (rule.visit) {
+    const visited = (game.worldJourney?.layout === rules.layout && game.worldJourney.visited?.includes(rule.visit.key))
+      || game.cleared?.[rule.visit.id]>0;
+    const grandfathered = !(game.introRecipeGeneration>=1) &&
+      (rule.legacyStart || victories.includes(rule.legacyMonster));
+    if (!visited && !grandfathered) return false;
+  }
   return rule.monster ? victories.includes(rule.monster) : star >= rule.star;
 }
 
@@ -103,10 +134,8 @@ function meetsRecipeRule(rule, { star, victories }) {
 export function queueRecipeUnlockNotice(data, game, beforeRun) {
   if (!data.recipeUnlocks || !beforeRun) return;
   migrateRecipeProgress(data, game);
-  const before = recipeProgress(data.recipeUnlocks, beforeRun);
-  const after = recipeProgress(data.recipeUnlocks, game);
   const added = [...data.recipeUnlocks.requirements]
-    .filter(([, rule]) => meetsRecipeRule(rule, after) && !meetsRecipeRule(rule, before))
+    .filter(([, rule]) => meetsRecipeRule(data.recipeUnlocks, rule, game) && !meetsRecipeRule(data.recipeUnlocks, rule, beforeRun))
     .map(([id]) => id);
   if (added.length) game.pendingRecipeUnlocks = [...new Set([...(game.pendingRecipeUnlocks ?? []), ...added])];
 }

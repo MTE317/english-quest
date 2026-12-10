@@ -4,8 +4,8 @@ import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-grow
 // data に数や式として書かれていないものは、シミュレーター（sim/world.py）と同じ値を TOWN_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
 import { maxHp, maxMp, gearDef } from './character.js?v=mnd-healing-1';
-import { addItem } from './loot.js?v=mnd-healing-1';
-import { currentRank } from './dungeon.js?v=recipe-unlock-notice-1';
+import { addItem } from './loot.js?v=intro-crafting-1';
+import { currentRank } from './dungeon.js?v=intro-crafting-1';
 
 export const TOWN_FORMULAS = Object.freeze({
   days_per_month: 30, // balance.json の calendar.days_per_month があればそちらを使う

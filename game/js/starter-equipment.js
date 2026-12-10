@@ -1,4 +1,4 @@
-import { gearArmorOptions } from './individual-equipment.js?v=individual-weapon-rules-1';
+import { gearArmorOptions } from './individual-equipment.js?v=intro-crafting-1';
 import { activeHandsGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 // 初期装備の配布と、武器・防具屋の廃止に伴う一度限りの引継ぎ。
 import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=mnd-healing-1';
@@ -35,7 +35,9 @@ export function issueStartingEquipment(data, game) {
       if (!def || def.star !== rule(data).starter_star || def.unique || def.recipeId || !canEquip(data, member, slot, def).ok) {
         throw new Error(`${member.job} の初期装備（${slot}）がデータにありません`);
       }
-      member.equip[slot] = makeGear(game, def.id, { ...options, ...gearArmorOptions(data, def.id, game.armorRulesGeneration) });
+      const gear = makeGear(game, def.id, { ...options, ...gearArmorOptions(data, def.id, game.armorRulesGeneration) });
+      if (data.introCrafting) gear.starterIssued = true;
+      member.equip[slot] = gear;
     }
     member.hp = maxHp(data, member);
     member.mp = maxMp(data, member);

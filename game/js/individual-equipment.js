@@ -212,6 +212,11 @@ export function withCraftFixedEffects(def, effects) {
 }
 
 export function definitionForInstance(data, gear) {
+  const def = resolvedDefinitionForInstance(data, gear);
+  return def && gear.starterIssued ? {...def,name:def.name+'（初期装備）'} : def;
+}
+
+function resolvedDefinitionForInstance(data, gear) {
   if (gear.armorRulesGeneration === ARMOR_DEFINITION_V1) {
     const named = data.armorEquipment?.definitions.get(gear.id);
     if (!named) throw Error(`参照できない防具世代です：${gear.id}`);

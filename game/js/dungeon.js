@@ -1,8 +1,8 @@
 import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=mnd-healing-1';
-import { usesMonsterMaterialDrops } from './monster-material-drops.js';
+import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=intro-crafting-1';
 import { usesMap1Loot } from './map1-crafting.js?v=craft-affix-slots-1';
 import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js';
-import { activeRewardProfile } from './monster-rewards.js?v=comprehensive-audit-1';
+import { activeRewardProfile } from './monster-rewards.js?v=intro-crafting-1';
 import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=expedition-days-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
@@ -15,10 +15,10 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
 import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=battle-affinity-preview-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-preview-1';
-import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=recipe-unlock-notice-1';
+import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=intro-crafting-1';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=mnd-healing-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=comprehensive-audit-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=mnd-healing-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=intro-crafting-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=mnd-healing-1';
 import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=mnd-healing-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=job-materials-1';
@@ -181,6 +181,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     Object.assign(run, { worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...(data.monsterMaterialDrops ? { monsterMaterialDropVersion: data.monsterMaterialDrops.version } : {}),
+      ...(data.introCrafting ? { introCraftingVersion: data.introCrafting.version } : {}),
       ...(data.map1Crafting ? { map1CraftingVersion: data.map1Crafting.version } : {}),
       ...(data.regionalCrafting ? { regionalCraftingVersion: data.regionalCrafting.version, regionalEssenceVersion: data.regionalCrafting.essenceVersion } : {}),
       layoutVersion: 2, introRouteVersion: 1, backpack: { gear: [], materials: {} },
@@ -472,7 +473,7 @@ function receiveLoot(data, game, run, loot) {
   run.earned.gold += loot.gold;
   run.pendingLoot.push(...addToBackpack(data, game, run.backpack, [
     ...loot.gear.map((gear) => ({ type: 'gear', gear })),
-    ...loot.materials.map(({ id, count }) => ({ type: 'material', id, count })),
+    ...[...loot.materials, ...(loot.gathered ?? [])].map(({ id, count }) => ({ type: 'material', id, count })),
   ]));
   const catalog = (game.catalog ??= {});
   catalog.gear = [...new Set([...(catalog.gear ?? []), ...loot.gear.map((item) => item.id)])];

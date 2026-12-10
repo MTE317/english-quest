@@ -1,4 +1,4 @@
-import { loadGameData } from '../gamedata.js?v=mnd-healing-1';
+import { loadGameData } from '../gamedata.js?v=intro-crafting-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';

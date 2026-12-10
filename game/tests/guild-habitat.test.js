@@ -105,7 +105,7 @@ test('旧購入記録で討伐レシピの全件数と匿名の目印を表示�
   assert.equal(initial.slots.filter(slot=>slot.hasLockedRecipe).length,3);
   assert.ok(initial.slots.every(slot=>slot.encounteredId===null));
   assert.deepEqual(info(GRASSLAND,'winter').recipes,initial.recipes);
-  assert.deepEqual(info(WELL).recipes,{unlocked:0,total:9});
+  assert.deepEqual(info(WELL).recipes,{unlocked:0,total:8});
 
   encounterMonsters(game,[{monsterId:'slime'}]);
   recordRecipeArrival(data,game,'map5_sector_zero');
@@ -113,7 +113,7 @@ test('旧購入記録で討伐レシピの全件数と匿名の目印を表示�
   assert.equal(info(WELL).slots.find(slot=>slot.encounteredId==='slime').hasLockedRecipe,true);
   recordRecipeVictory(data,game,[{monsterId:'slime',hp:0}]);
   assert.deepEqual(info(GRASSLAND).recipes,{unlocked:4,total:16});
-  assert.deepEqual(info(WELL).recipes,{unlocked:4,total:9});
+  assert.deepEqual(info(WELL).recipes,{unlocked:4,total:8});
   assert.equal(info(GRASSLAND).slots.find(slot=>slot.encounteredId==='slime').hasLockedRecipe,false);
 });
 
