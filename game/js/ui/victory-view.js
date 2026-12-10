@@ -1,16 +1,17 @@
 import { materialIcon } from './item-icons.js?v=item-pixel-1';
-import { definitionForInstance } from '../individual-equipment.js?v=star-zero-1';
-import { gearAffixValue, maxHp, maxMp } from '../character.js?v=star-zero-1';
+import { definitionForInstance } from '../individual-equipment.js?v=drop-refresh-1';
+import { gearAffixValue, maxHp, maxMp } from '../character.js?v=drop-refresh-1';
 import { expeditionScene } from './scenery.js?v=map5-battle-backgrounds-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
-import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=star-zero-1';
-import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=star-zero-1';
-import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=star-zero-1';
-import { equipmentDetails } from './town-shops.js?v=star-zero-1';
+import { effectDisplay, fixedEffectDisplays } from '../equipment-effects.js?v=drop-refresh-1';
+import { equipmentAffixRating, equipmentEffectLine } from './equipment-effect-display.js?v=drop-refresh-1';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=drop-refresh-1';
+import { equipmentBaseRows, equipmentEffectRows } from '../equipment-picker-model.js?v=drop-refresh-1';
+import { equipmentDetails } from './town-shops.js?v=drop-refresh-1';
 
 function resource(label, value, max) {
   const percent = max > 0 ? Math.min(100, Math.max(0, (value / max) * 100)) : 0;
@@ -73,15 +74,26 @@ export function createLootIcons(data, loot, gearName, game) {
     const button = el('button', { type: 'button', class: 'result-icon-tile', 'data-rarity': rarity,
       'aria-label': `${name}、${gearRarityLabel(data, rarity)}の性能`, title: gearRarityLabel(data, rarity), 'aria-pressed': 'false', onclick: () => {
         for (const other of buttons) other.setAttribute('aria-pressed', String(other === button));
+        if (!def) {
+          render(detail, el('h4', {}, name), el('p', {class:'muted small'}, 'この装備の性能を表示できません。'));
+          return;
+        }
+        const modern = data.balance?.loot_refresh?.active === true && game?.party?.[0];
+        const member = game?.party?.[0];
         const fixed = fixedEffectDisplays(data, def).map(effect => equipmentEffectLine(effect, { fixed: true }));
+        const effects = modern ? equipmentEffectRows(data,member,item) : [];
         render(detail, el('h4', {}, name),
           el('p', {}, `${gearRarityLabel(data, rarity)} ／ ★${def.star}${item.enh ? ` ／ 強化 +${item.enh}` : ''}`),
-          el('div', { class: 'small' }, fixed,
+          modern ? el('div', { class:'small' },
+            equipmentBaseRows(data,member,item).map(({label,value})=>equipmentEffectLine({label,amount:String(value)})),
+            effects.map(effect=>equipmentEffectLine(effect, {
+              fixed: ['固定相性','専用効果'].includes(effect.group), rating:equipmentAffixRating(data,def,item,effect.key),
+            }))) : el('div', { class: 'small' }, fixed,
             Object.entries(item.affixes ?? {}).map(([key, value]) => equipmentEffectLine(effectDisplay(data, key, gearAffixValue(data, item, def, game, key, value)), {
               prefix: item.affixOrigins?.[key] === 'unique' ? '固有：' : '',
               rating: def && equipmentAffixRating(data, def, item, key),
             }))),
-          game ? equipmentDetails(data, game, def, item) : null);
+          game ? equipmentDetails(data, game, def, item, { showFixedEffects:!modern }) : null);
         // 最初に装備可能な仲間の実能力値を表示。他の仲間との比較は必要時に開く。
         const firstComparison = detail.querySelector('details');
         if (firstComparison) firstComparison.open = true;

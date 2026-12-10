@@ -1,0 +1,109 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { buildGameData } from '../js/gamedata.js';
+import { installDropRefreshMaterials, rollDropRefreshMaterials, dropRefreshMaterialCandidates } from '../js/drop-refresh-materials.js';
+import { basicMaterialLabel, basicMaterialStock, basicMaterialPayment } from '../js/basic-materials.js';
+import { rankJobOfferingQuote, unlockJob } from '../js/temple.js';
+import { effectiveAlchemyRecipe } from '../js/individual-equipment.js';
+import { brew, canBrew, enhance, enhanceQuote } from '../js/workshop.js';
+import { makeGear } from '../js/character.js';
+import { readJson } from './helpers.js';
+import { loadRaw, measureSupply } from '../verification/monster-materials-v2/supply.mjs';
+
+function dataForRefresh(active = true) {
+  const raw = loadRaw();
+  raw.balance = { ...raw.balance, loot_refresh: { ...raw.balance.loot_refresh, active } };
+  const data = buildGameData({ ...raw, materialCraftRecipes: readJson('material_craft_recipes_v2.json') });
+  // このヘルパーを単独でテストする場合も、gamedataへ組み込んだ場合も同じ条件。
+  return data.dropRefreshMaterialCounts ? data : installDropRefreshMaterials(data);
+}
+
+test('魔素は地点の★と実際の敵分類に従い、敵固有素材が出ない', () => {
+  const data = dataForRefresh();
+  for (const [role, count] of Object.entries({ normal: 1, strong: 2, midboss: 3, boss: 5, bounty: 5 })) {
+    const rows = rollDropRefreshMaterials(data, { monsterId: 'nut_squirrel' }, 3, role, () => .999);
+    assert.deepEqual(rows, [{ id: 'mana_star_3', count }]);
+    assert.deepEqual(dropRefreshMaterialCandidates(data, 'nut_squirrel', 3, role)[0],
+      { id: 'mana_star_3', chance: 1, min: count, max: count });
+  }
+  assert.strictEqual(data.materials.get('mana_star_10').name, '魔素 ★10');
+  assert.throws(() => rollDropRefreshMaterials(data, {}, 11, 'normal', () => 0), /報酬が未定義/);
+});
+
+test('石・粉・既存エッセンスは元の敵テーブルを参照する', () => {
+  const data = dataForRefresh();
+  const rows = rollDropRefreshMaterials(data, { monsterId: 'nut_squirrel' }, 7, 'normal', () => 0);
+  assert.deepEqual(rows.map(row => row.id), ['mana_star_7', 'essence_beast_dragon_1', 'enhancement_stone_1', 'enchant_powder']);
+  assert.ok(rows.every(row => data.materials.has(row.id)));
+  const roll = () => .75;
+  assert.ok(!rollDropRefreshMaterials(data, { monsterId: 'nut_squirrel' }, 7, 'normal', roll).some(row => row.id.includes('essence')));
+  assert.ok(rollDropRefreshMaterials(data, { monsterId: 'nut_squirrel' }, 7, 'normal', roll, .5).some(row => row.id.includes('essence')));
+});
+
+test('調合素材は同★の魔素へ置換、Gと個数とエッセンスは維持', () => {
+  const data = dataForRefresh();
+  const find = id => effectiveAlchemyRecipe(data, data.alchemyRecipes.find(row => row.id === id));
+  const feather = find('rc_return_feather');
+  assert.equal(feather.materials, 'mana_star_1:5');
+  assert.equal(Number(feather.gold), 10000);
+  assert.equal(find('rc_buff_str_3').materials, 'essence_humanoid_demon_3:1|mana_star_7:2');
+  assert.equal(find('rc_buff_str_4').materials, 'essence_beast_dragon_4:1|mana_star_10:3');
+  assert.equal(find('rc_sres_all_1'), undefined);
+  const game = { rank: 'E', gold: 20000, items: {}, storage: { materials: { mana_star_1: 6, mana_star_2: 30 } } };
+  assert.ok(canBrew(data, game, feather));
+  brew(data, game, feather);
+  assert.deepEqual(game.storage.materials, { mana_star_1: 1, mana_star_2: 30 });
+  assert.equal(game.items.return_feather, 1);
+  assert.equal(game.gold, 10000);
+  assert.ok(!canBrew(data, game, feather));
+});
+
+test('納品・武器強化の共通在庫は魔素に切り替え、非公開設定では基の素材を使う', () => {
+  const data = dataForRefresh();
+  const old = dataForRefresh(false);
+  const game = { storage: { materials: { mana_star_1: 5, mana_star_2: 8, nut_squirrel_mat: 9 } } };
+  assert.deepEqual(basicMaterialPayment(basicMaterialStock(data, game, 1), 2), { mana_star_1: 2 });
+  assert.deepEqual(basicMaterialPayment(basicMaterialStock(old, game, 1), 2), { nut_squirrel_mat: 2 });
+  assert.equal(basicMaterialStock(data, game, 2).owned, 8);
+  assert.equal(basicMaterialStock(data, game, 0).owned, 0);
+  assert.equal(old.materials.has('mana_star_1'), false);
+  assert.equal(basicMaterialLabel(data, 2), '魔素 ★2');
+  const rule = data.jobUnlocks.get('samurai');
+  const offering = data.balance.job_change.unlock_materials_by_temple_level[rule.temple_level];
+  const jobGame = { rank: 'E+', gold: 10000, unlockedJobs: [], party: [], storage: { materials: { [`mana_star_${offering.star}`]: offering.count } } };
+  assert.ok(rankJobOfferingQuote(data, jobGame, 'samurai').eligible);
+  unlockJob(data, jobGame, 'samurai');
+  assert.deepEqual(jobGame.unlockedJobs, ['samurai']);
+  assert.deepEqual(jobGame.storage.materials, {});
+});
+
+test('強化で同★または下位★を消費し、強化石の必要数とGは現行のまま', () => {
+  const data = dataForRefresh(), old = dataForRefresh(false);
+  const game = { rank: 'C', party: [], gold: 10000, storage: { materials: {
+    mana_star_1: 6, mana_star_2: 4, enhancement_stone_2: 2,
+  } } };
+  const gear = makeGear(game, 'sword_t4', { enh: 4 });
+  const quote = enhanceQuote(data, game, gear);
+  const baseline = enhanceQuote(old, game, gear);
+  assert.deepEqual(quote.stone, baseline.stone);
+  assert.equal(quote.price, baseline.price);
+  assert.deepEqual(quote.basicMaterials.options.map(option => option.materials), [{ mana_star_2: 1 }, { mana_star_1: 2 }]);
+  enhance(data, game, gear, () => 0, { lowerBasicCount: 2 });
+  assert.equal(gear.enh, 5);
+  assert.equal(game.storage.materials.mana_star_1, 4);
+  assert.equal(game.storage.materials.mana_star_2, 4);
+});
+
+test('公開45地点の通常編成と賞金首の全候補で現行の工房素材供給を引ける', () => {
+  const data = dataForRefresh();
+  const conditions = measureSupply(data);
+  assert.equal(new Set(conditions.map(row => row.id)).size, 45);
+  for (const { id, star, foes, bountyFoes } of conditions) {
+    for (const monsterId of new Set([...Object.keys(foes), ...Object.keys(bountyFoes)])) {
+      const rows = dropRefreshMaterialCandidates(data, monsterId, star, 'normal');
+      assert.ok(rows.some(row => data.essenceDefs.has(row.id)), `${id}: ${monsterId} has no essence`);
+      assert.ok(rows.some(row => row.id.startsWith('enhancement_stone_')), `${id}: ${monsterId} has no stones`);
+      assert.ok(rows.some(row => row.id === 'enchant_powder'), `${id}: ${monsterId} has no powder`);
+    }
+  }
+});

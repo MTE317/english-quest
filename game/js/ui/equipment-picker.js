@@ -1,11 +1,11 @@
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { equipmentEffectLine } from './equipment-effect-display.js?v=star-zero-1';
-import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=star-zero-1';
-import { weaponCategoryFeature } from '../individual-equipment.js?v=star-zero-1';
+import { equipmentEffectLine, equipmentJobList } from './equipment-effect-display.js?v=drop-refresh-1';
+import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=drop-refresh-1';
+import { weaponCategoryFeature } from '../individual-equipment.js?v=drop-refresh-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { equipmentEntries, equipmentPage, equipmentBaseRows, equipmentEffectRows, equipmentMetadata,
-  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=star-zero-1';
+  equipmentProjection, rarityLabel } from '../equipment-picker-model.js?v=drop-refresh-1';
 
 const title = (data,gear) => gear ? gearDef(data,gear).name+(gear.enh ? ` +${gear.enh}`:'') : '未装備';
 const icon = (data,gear) => gear ? equipmentIcon(gearDef(data,gear), data) ?? uiIcon('gear') : uiIcon('gear');
@@ -104,6 +104,7 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
         baseRows.length?comparisonTable(baseRows):el('p',{class:'muted'},'付与効果を比較してください。'),
         el('h3',{},'専用効果・エンチャント・相性'),compareEffects(data,member,current,gear),
         entry.def.slot==='weapon'?el('p',{class:'small'},'候補の武器特性：'+weaponCategoryFeature(data,data.weaponTypes.get(entry.def.kind),member)):null,
+        data.balance?.loot_refresh?.active === true ? equipmentJobList(data,entry.def) : null,
         el('h3',{},`${member.name}が装備した場合`),
         projection?[
           el('p',{class:'small muted'},'適性・セット中のスキルを含む。攻撃などの基礎値は敵の防御・弱点を含みません。'),

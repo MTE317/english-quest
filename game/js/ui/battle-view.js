@@ -1,4 +1,5 @@
-import { usesMap1Loot } from '../map1-crafting.js?v=star-zero-1';
+import { dropIncenseLabel } from '../drop-refresh-incense.js?v=drop-refresh-1';
+import { usesMap1Loot } from '../map1-crafting.js?v=drop-refresh-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { skillEquipmentBlock } from '../skill-equipment.js?v=shield-skills-1';
 // 戦況を表示したまま、下段をコマンド・対象の案内・問題・結果に切り替える。
@@ -8,9 +9,9 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=star-zero-1';
-import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=star-zero-1';
-import { maxHp, maxMp } from '../character.js?v=star-zero-1';
+import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=drop-refresh-1';
+import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=drop-refresh-1';
+import { maxHp, maxMp } from '../character.js?v=drop-refresh-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { expeditionBattleScene } from './scenery.js?v=map5-battle-backgrounds-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
@@ -19,9 +20,9 @@ import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '../battle-sound.js?v=battle-recovery-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
 import { ultimateGauge } from './skill-presentation.js?v=skill-growth-2';
-import { skillIcon } from './skill-icons.js?v=star-zero-1';
+import { skillIcon } from './skill-icons.js?v=drop-refresh-1';
 import { describeSkillForUI, healingSkillReference } from '../skill-effects.js?v=mnd-healing-1';
-import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=star-zero-1';
+import { ownedBlessing, passiveRules, activeDuel, prayerRule, prayerStage } from '../job-combat.js?v=drop-refresh-1';
 import { statusIconId, buffIconId, effectIcon, JOB_EFFECT_ICON } from './effect-icons.js?v=battle-effect-icons-1';
 
 const TARGET_PROMPT = {
@@ -313,6 +314,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         progressLabel ? el('span', { class: 'battle-floor' }, progressLabel) : null),
       enemies),
     log,
+    run.dropIncense ? el('div', { class: 'muted small incense-status', role: 'status' }, dropIncenseLabel(run)) : null,
     panel,
     party,
     encyclopedia, logDialog, allyDialog);
