@@ -1,0 +1,13 @@
+name,horizon,seed,hours,rate,battles,questions,level,gold,enh,wipes,retreats,star4Battles,star5Battles,clear1,clear2,clear3,clear4,clear5,levelClear1,levelClear2,levelClear3,reviveGold,itemGold,studyStone,censor
+rate60,240,2654435761,0,0.6,32,442,6,1330,4,2,1,0,0,15,,,,,4,,,20400,0,0,cant afford recovery
+rate60,240,1013904226,0,0.6,39,518,6,525,2,2,1,0,0,15,,,,,4,,,23700,0,0,cant afford recovery
+xpPilot,45,2654435761,0,0.8,45,524,10,9025,8,1,0,0,0,9,37,,,,4,9,,18000,4370,0,battle horizon
+xpPilot,45,1013904226,0,0.8,45,625,11,36435,8,0,0,0,0,9,37,,,,4,10,,0,3720,0,battle horizon
+supplyOnly,45,2654435761,0,0.8,45,547,7,14855,7,1,0,0,0,9,37,,,,3,7,,12600,4700,0,battle horizon
+supplyOnly,45,1013904226,0,0.8,45,672,7,10700,8,1,0,0,0,9,37,,,,3,7,,16800,5770,0,battle horizon
+prepared100,170,2654435761,0,1,170,1223,12,72510,23,3,0,20,0,27,63,104,,,5,7,10,61200,5530,0,battle horizon
+prepared100,170,1013904226,0,1,170,1191,13,108220,23,2,1,28,0,27,63,104,,,5,8,10,51300,5910,0,battle horizon
+xpPilot,170,2654435761,0,0.8,51,580,11,1375,9,2,0,0,0,9,37,,,,4,9,,34500,4420,0,cant afford recovery
+xpPilot,170,1013904226,0,0.8,54,742,11,2915,9,2,0,0,0,9,37,,,,4,10,,36300,4900,0,cant afford recovery
+supplyOnly,170,2654435761,0,0.8,58,683,8,1955,9,3,0,0,0,9,37,,,,3,7,,36600,5910,0,cant afford recovery
+supplyOnly,170,1013904226,0,0.8,170,1690,12,18595,26,6,1,24,0,9,37,61,,,3,7,9,130200,11970,0,battle horizon
