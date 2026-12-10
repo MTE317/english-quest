@@ -1,0 +1,7 @@
+mode,seed,battles,level,questions,wipes,firstStar2,furthestBoss,gold
+off,1,90,9,1067,4,16,2,55610
+off,2,90,9,953,5,16,2,63085
+clamped_level,1,90,9,1036,5,16,2,52100
+clamped_level,2,90,9,953,5,16,2,62885
+spread_level,1,90,9,1036,5,16,2,52100
+spread_level,2,90,9,953,5,16,2,62885
