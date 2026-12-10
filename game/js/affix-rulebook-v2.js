@@ -1,6 +1,6 @@
 // #288. Generation 2 is never selected by the published generation-0 data.
 import { activeAffixGeneration, weaponHandsForGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
-import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=drop-refresh-1';
+import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=rarity-first-1';
 
 export const AFFIX_V2 = 2;
 export const affixCategory = slot => ['head','body','arm'].includes(slot) ? 'armor' : slot;
@@ -209,10 +209,10 @@ export function affixV2CraftRating(data, def, affixes, workshopMultiplier, value
   return { score, rarity: RARITIES[boundaries.filter(threshold => score >= threshold).length] };
 }
 
-export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,material=null, source='drop', craftSlots} = {}) {
+export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,material=null, source='drop', craftSlots, captureQuality=false} = {}) {
   const { commonCounts, uniqueCounts, uniqueCommonCounts, registry, priorityChance } = data.affixV2;
   const unique = craftSlots == null && (forceUnique || def.unique || def.recipeId || rarity === 'unique');
-  const affixes={}, origins={};
+  const affixes={}, origins={}, positions={};
   const guide=affixV2Material(data,def,material);
   const guidance={...guide, preferred:new Set(guide.preferred),priorityChance};
   const fixed = new Set([...Object.keys(def.intrinsicEffects ?? {}),...(def.excludedCommonIds??[]),
@@ -237,11 +237,17 @@ export function rollAffixV2(data, def, rarity, rng, {forceUnique=false,mul=1,mat
   if(new Set(pool.map(row=>row.family)).size<counts[1])throw new Error(`${def.id} の共通効果候補が不足しています。`);
   for(let i=0,n=craftSlots ?? uniform(rng,...counts);i<n;i++){
     const row=select(pool,rng,guidance);
-    affixes[row.id]=row.numeric ? affixV2Sample(affixV2CommonBasis(data,def,row,unique?'unique':rarity),rng,mul) : row.min;
+    if (row.numeric) {
+      const basis = affixV2CommonBasis(data,def,row,unique?'unique':rarity);
+      const position = rng();
+      affixes[row.id]=affixV2Sample(basis,()=>position,mul);
+      if(captureQuality && basis.max>basis.min)positions[row.id]=position;
+    } else affixes[row.id]=row.min;
     origins[row.id]='common';
     pool=pool.filter(x=>x.family!==row.family);
   }
   return {affixes,origins,generation:AFFIX_V2,effectSchema:AFFIX_V2,
+    ...(captureQuality?{positions}:{}),
     context:{source,workshopMultiplier:mul,rawIncludes:['star','rarity','workshop']}};
 }
 

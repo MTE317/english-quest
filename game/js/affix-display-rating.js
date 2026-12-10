@@ -1,4 +1,5 @@
-import { AFFIX_V2, affixV2CommonBasis } from './affix-rulebook-v2.js?v=drop-refresh-1';
+import { rarityFirstGear, rarityFirstQuality } from './rarity-first.js?v=rarity-first-1';
+import { AFFIX_V2, affixV2CommonBasis } from './affix-rulebook-v2.js?v=rarity-first-1';
 
 const TIERS = [
   [0, 'common'],
@@ -12,6 +13,7 @@ const TIERS = [
 
 /** 製作品の数値付与を、強化前の値が元の抽選範囲で占める位置で表示評価する。 */
 export function affixDisplayRating(data, def, gear, key) {
+  if (rarityFirstGear(gear)) return gear.affixOrigins?.[key]==='common' ? rarityFirstQuality(gear.affixPositions?.[key]) : undefined;
   if (gear.effectSchema !== AFFIX_V2 || !gear.craftRating || gear.affixOrigins?.[key] !== 'common') return;
   const row = data.affixV2?.registry.get(key);
   const raw = gear.affixes?.[key];

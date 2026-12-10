@@ -1,5 +1,6 @@
 const assert = require('node:assert/strict');
 const { chromium } = require('playwright-core');
+const ranked=process.env.RARITY_FIRST==='1';
 const base = process.env.BASE_URL || 'http://127.0.0.1:8788';
 (async()=>{
   const {buildGameData}=await import('../../js/gamedata.js');
@@ -11,6 +12,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8788';
   const {SAVE_V4_KEY,SAVE_KEY}=await import('../../js/storage.js');
   const raw=loadRaw();
   raw.balance.loot_refresh.active=true;
+  if(ranked)raw.balance.loot_refresh.rarityFirst.enabled=true;
   raw.materialCraftRecipes=readJson('material_craft_recipes_v2.json');
   raw.recipeUnlocks=readJson('recipe_unlocks.json');
   const data=buildGameData(raw);
@@ -53,6 +55,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8788';
   try{
     for(const width of [320,390]){
       const context=await browser.newContext({viewport:{width,height:820},hasTouch:true,isMobile:true});
+      if(ranked) await context.route('**/data/balance.json*',r=>r.fulfill({json:raw.balance}));
       await context.route(base+'/fixture',r=>r.fulfill({contentType:'text/html',body:'<!doctype html>'}));
       const page=await context.newPage(), errors=[];
       page.setDefaultTimeout(15000);
@@ -91,11 +94,24 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8788';
       await page.getByText(/共通装備の内訳（探索香なし）/).waitFor();
       assert.equal(await page.getByText(/討伐レシピ|レシピあり/).count(),0);
       await page.getByRole('button',{name:/スライム/}).first().tap();
-      await page.getByText(/装備ドロップ：15%.*魔素 ★1/).waitFor();
+      await page.getByText(ranked ? /装備ドロップ：50%.*魔素 ★1/ : /装備ドロップ：15%.*魔素 ★1/).waitFor();
       await open('index.html?facility=guild&tab=catalog');
       await page.getByRole('button',{name:'装備収集',exact:true}).tap();
       await page.getByText(/★1：[1-9]\d* \/ \d+種/).waitFor();
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await open('index.html?facility=temple');
+      await page.getByRole('button',{name:'ジョブ解放',exact:true}).tap();
+      const unlock=page.getByRole('group',{name:'解放するジョブ'});
+      const paidJob=unlock.getByRole('button',{name:/、3,000 G$/}).first();
+      const job=(await paidJob.getAttribute('aria-label')).split('、')[0];
+      await paidJob.tap();
+      await page.getByRole('button',{name:'解放する（3,000 G）',exact:true}).tap();
+      await unlock.getByRole('button',{name:job+'、解放済み',exact:true}).waitFor();
+      await page.getByRole('button',{name:'ジョブチェンジ',exact:true}).tap();
+      await page.getByRole('group',{name:'転職できるジョブ'}).getByRole('button',{name:job,exact:true}).tap();
+      page.once('dialog',dialog=>dialog.accept());
+      await page.getByRole('button',{name:'このジョブに転職する（500 G）',exact:true}).tap();
+      await page.getByRole('group',{name:'転職できるジョブ'}).getByRole('button',{name:job+'・現在のジョブ',exact:true}).waitFor();
       await open('dungeon.html');
       await page.getByLabel(/探索香（1遠征に1個/).selectOption('drop_incense_sword_1');
       await page.getByRole('button',{name:'出発する',exact:true}).tap();
@@ -103,7 +119,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8788';
       await page.reload();
       await page.getByText(/使用中：剣の探索香 ★1/).first().waitFor();
       assert.deepEqual(errors,[]);
-      console.log(width+'px：戦闘・帰還の装備比較、制作非表示、探索香の調合・出発・再読込、ギルド・図鑑の装備情報');
+      console.log(width+'px：戦闘・帰還の装備比較、制作非表示、探索香の調合・出発・再読込、ギルド・図鑑、神殿3,000G解放と500G転職');
       await context.close();
     }
   }finally{await browser.close();}

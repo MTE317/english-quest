@@ -29,17 +29,23 @@ export const T0 = new Date(2026, 10, 21, 12, 0, 0).getTime();
 import { buildGameData } from '../js/gamedata.js';
 /** data/ から GameData を作る（ブラウザの loadGameData と同じ中身） */
 // Explicit fixture for historical contracts (not the release configuration).
+// Pin job access only, leaving the combat and equipment generation unchanged.
+export function readRankJobRulesJson(name) {
+  const data=readJson(name);
+  return name==='balance.json' ? {...data,job_change:{...data.job_change,gold_unlock:{...data.job_change.gold_unlock,active:false}}} : data;
+}
+
 export function readLegacyRulesJson(name) {
   const data=readJson(name);
-  if(name==='balance.json')return {...data,job_change:{...data.job_change,gold_unlock:{...data.job_change.gold_unlock,active:false}}};
+  if(name==='balance.json')return readRankJobRulesJson(name);
   if(name==='equipment_rules.json')return {...data,activeHandsGeneration:0,activeAffixGeneration:0};
   if(name==='combat_rules.json')return {...data,activeGeneration:0};
   return data;
 }
 
-export function realGameData({ world = false } = {}) {
+export function realGameData({ world = false, rankJobRules = false } = {}) {
   return buildGameData({
-    balance: readJson('balance.json'),
+    balance: (rankJobRules?readRankJobRulesJson:readJson)('balance.json'),
     essences: readJson('essences.json'),
     alchemyRecipes: readCsv('alchemy_recipes.csv').rows,
     worldRoutes: world ? readJson('world_routes.json') : undefined,

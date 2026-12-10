@@ -1,10 +1,11 @@
-import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=drop-refresh-1';
-import { manaMaterialId } from './drop-refresh-materials.js?v=drop-refresh-1';
-import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=drop-refresh-1';
-import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=drop-refresh-1';
-import { usesMap1Loot } from './map1-crafting.js?v=drop-refresh-1';
-import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=drop-refresh-1';
-import { activeRewardProfile } from './monster-rewards.js?v=drop-refresh-1';
+import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=rarity-first-1';
+import { selectDropIncense, applyDropIncense } from './drop-refresh-incense.js?v=rarity-first-1';
+import { manaMaterialId } from './drop-refresh-materials.js?v=rarity-first-1';
+import { affixBattleV2, cappedEquipmentRate, equipmentRate } from './affix-combat-v2.js?v=rarity-first-1';
+import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=rarity-first-1';
+import { usesMap1Loot } from './map1-crafting.js?v=rarity-first-1';
+import { regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=rarity-first-1';
+import { activeRewardProfile } from './monster-rewards.js?v=rarity-first-1';
 import { worldNode, ensureWorldJourney, worldEntries, knownWorldDungeons, exitChoices, revealWorldExits, gainWarpShard, worldDataForRun } from './world-journey.js?v=expedition-days-1';
 import { gainAp } from './ap.js?v=skill-growth-2';
 import { roundGold } from './gold.js?v=skill-growth-2';
@@ -15,17 +16,17 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=drop-refresh-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=rarity-first-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-preview-1';
-import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=drop-refresh-1';
-import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=drop-refresh-1';
-import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=drop-refresh-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=drop-refresh-1';
-import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=drop-refresh-1';
-import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=drop-refresh-1';
-import { discoverJobs, recordStoredMaterials } from './temple.js?v=drop-refresh-1';
-import { memberMods } from './growth.js?v=drop-refresh-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=drop-refresh-1';
+import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=rarity-first-1';
+import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=rarity-first-1';
+import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=rarity-first-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=rarity-first-1';
+import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=rarity-first-1';
+import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=rarity-first-1';
+import { discoverJobs, recordStoredMaterials } from './temple.js?v=rarity-first-1';
+import { memberMods } from './growth.js?v=rarity-first-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=rarity-first-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
@@ -186,7 +187,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       if (!game.items.bounty_lure) delete game.items.bounty_lure;
     }
     ensureGuildRecords(data, game);
-    Object.assign(run, { worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
+    Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...(data.monsterMaterialDrops ? { monsterMaterialDropVersion: data.monsterMaterialDrops.version } : {}),
       ...(data.introCrafting ? { introCraftingVersion: data.introCrafting.version } : {}),

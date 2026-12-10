@@ -1,19 +1,19 @@
 import { itemIcon } from '../ui/item-icons.js?v=item-pixel-1';
-import { loadGameData } from '../gamedata.js?v=drop-refresh-1';
+import { loadGameData } from '../gamedata.js?v=rarity-first-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=mnd-healing-1';
-import { normalizeGame } from '../game-state.js?v=drop-refresh-1';
-import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=drop-refresh-1';
-import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=drop-refresh-1';
-import { checkRankUp } from '../town.js?v=drop-refresh-1';
-import { makeGear, partyCanAct } from '../character.js?v=drop-refresh-1';
-import { rollSet } from '../enchantment-roll.js?v=drop-refresh-1';
+import { normalizeGame } from '../game-state.js?v=rarity-first-1';
+import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=rarity-first-1';
+import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=rarity-first-1';
+import { checkRankUp } from '../town.js?v=rarity-first-1';
+import { makeGear, partyCanAct } from '../character.js?v=rarity-first-1';
+import { rollSet } from '../enchantment-roll.js?v=rarity-first-1';
 import { arenaReviewWords } from '../study.js?v=renown-only-1';
-import { createBattleView } from '../ui/battle-view.js?v=drop-refresh-1';
+import { createBattleView } from '../ui/battle-view.js?v=rarity-first-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 

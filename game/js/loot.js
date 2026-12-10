@@ -1,21 +1,22 @@
-import { rollDropRefreshMaterials } from './drop-refresh-materials.js?v=drop-refresh-1';
-import { dropIncenseWeight } from './drop-refresh-incense.js?v=drop-refresh-1';
-import { dropRefreshActive, dropRefreshRole, rollDropRefreshGear } from './drop-refresh.js?v=drop-refresh-1';
+import { rarityFirstForRun } from './rarity-first.js?v=rarity-first-1';
+import { rollDropRefreshMaterials } from './drop-refresh-materials.js?v=rarity-first-1';
+import { dropIncenseWeight } from './drop-refresh-incense.js?v=rarity-first-1';
+import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet } from './drop-refresh.js?v=rarity-first-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
-import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=drop-refresh-1';
-import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=drop-refresh-1';
-import { map1WorkshopDrops, usesMap1Loot } from './map1-crafting.js?v=drop-refresh-1';
-import { regionalCraftMaterial, usesRegionalCraftingLoot, regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=drop-refresh-1';
-import { activeRewardProfile } from './monster-rewards.js?v=drop-refresh-1';
+import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=rarity-first-1';
+import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=rarity-first-1';
+import { map1WorkshopDrops, usesMap1Loot } from './map1-crafting.js?v=rarity-first-1';
+import { regionalCraftMaterial, usesRegionalCraftingLoot, regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=rarity-first-1';
+import { activeRewardProfile } from './monster-rewards.js?v=rarity-first-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
 // 戦闘の報酬（お金・素材・装備）とバックパック。
 // 式が data にないものは sim/world.py と同じ値を LOOT_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { evaluate } from './expr.js?v=skill-growth-2';
-import { makeGear, offhandWeapon } from './character.js?v=drop-refresh-1';
-import { rollSet } from './enchantment-roll.js?v=drop-refresh-1';
-import { equipmentTier } from './equipment-scaling.js?v=drop-refresh-1';
+import { makeGear, offhandWeapon } from './character.js?v=rarity-first-1';
+import { rollSet } from './enchantment-roll.js?v=rarity-first-1';
+import { equipmentTier } from './equipment-scaling.js?v=rarity-first-1';
 import { splitList } from './csv.js?v=skill-growth-2';
-import { GEAR_SLOT_PROFILES, gearDropCount, isStrongGearEnemy, gearDropPool, gearDropProfile, pickGearDefinition, pickWeighted, STRONG_RARITY_WEIGHTS } from './gear-drop-rules.js?v=drop-refresh-1';
+import { GEAR_SLOT_PROFILES, gearDropCount, isStrongGearEnemy, gearDropPool, gearDropProfile, pickGearDefinition, pickWeighted, STRONG_RARITY_WEIGHTS } from './gear-drop-rules.js?v=rarity-first-1';
 
 export const LOOT_FORMULAS = Object.freeze({
   gold_per_enemy: 'run_income * income_mul * gold_share / reward_budget', // 実際の遠征経路へ一周の基準収入を分配
@@ -258,9 +259,9 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
   if (dropRefreshActive(data) && data.worldRoutes?.nodes.some(node=>node.id===dungeonId)) {
     const star=data.dungeons.get(dungeonId).rank;
     for (const enemy of enemies) {
-      const item=rollDropRefreshGear(data,game,enemy,star,rng,({category,kind})=>
-        dropIncenseWeight(ruleSnapshot,star,category,kind,category==='armor'?kind.split(':')[0]:undefined));
-      if (item) gear.push(item);
+      gear.push(...rollDropRefreshGearSet(data,game,enemy,star,rng,({category,kind})=>
+        dropIncenseWeight(ruleSnapshot,star,category,kind,category==='armor'?kind.split(':')[0]:undefined),
+        rarityFirstForRun(data,ruleSnapshot)));
     }
     return {gold,materials:Object.entries(mats).map(([id,count])=>({id,count})),gear};
   }

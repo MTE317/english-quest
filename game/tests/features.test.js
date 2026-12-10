@@ -62,7 +62,7 @@ test('英作文の○△×はSRSを更新し、転職JPは発生せず、全滅�
   assert.equal(newSession.game.chants, undefined);
   const gold = loaded.gold;
   changeJob(data, loaded, 0, 'black_mage');
-  assert.equal(loaded.gold, gold - 1600);
+  assert.equal(loaded.gold, gold - 500);
 });
 
 test('制作、分解、強化、調合が在庫や資金に反映される', () => {

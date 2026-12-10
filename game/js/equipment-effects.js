@@ -1,4 +1,4 @@
-import { equipmentEffectValue } from './equipment-scaling.js?v=drop-refresh-1';
+import { equipmentEffectValue } from './equipment-scaling.js?v=rarity-first-1';
 
 // 専用制作装備の固定効果を日本語で表示する
 const LABELS = {

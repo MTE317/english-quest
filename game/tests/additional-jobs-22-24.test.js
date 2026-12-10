@@ -7,7 +7,7 @@ import { availableJobs, effectiveSkill, skillMaxLevel } from '../js/growth.js';
 import { createBattle, makeEnemy, setPending, resolvePending, actionOptions, skillMp } from '../js/battle.js';
 import { natureSpecs } from '../../scripts/additional-jobs-22-24-plans.mjs';
 
-const data=realGameData();
+const data=realGameData({rankJobRules:true});
 function fixture(job){
   const specs=defaultPartySpecs(data);specs[0].job=job;
   const game=createNewGame(data,specs);game.facilities.temple=7;

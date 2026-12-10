@@ -58,7 +58,7 @@ test('調合素材は同★の魔素へ置換、Gと個数とエッセンスは�
   assert.ok(!canBrew(data, game, feather));
 });
 
-test('納品・武器強化の共通在庫は魔素に切り替え、非公開設定では基の素材を使う', () => {
+test('武器強化の共通在庫は魔素に切り替え、非公開設定では基の素材を使う', () => {
   const data = dataForRefresh();
   const old = dataForRefresh(false);
   const game = { storage: { materials: { mana_star_1: 5, mana_star_2: 8, nut_squirrel_mat: 9 } } };
@@ -68,13 +68,27 @@ test('納品・武器強化の共通在庫は魔素に切り替え、非公開�
   assert.equal(basicMaterialStock(data, game, 0).owned, 0);
   assert.equal(old.materials.has('mana_star_1'), false);
   assert.equal(basicMaterialLabel(data, 2), '魔素 ★2');
-  const rule = data.jobUnlocks.get('samurai');
-  const offering = data.balance.job_change.unlock_materials_by_temple_level[rule.temple_level];
-  const jobGame = { rank: 'E+', gold: 10000, unlockedJobs: [], party: [], storage: { materials: { [`mana_star_${offering.star}`]: offering.count } } };
-  assert.ok(rankJobOfferingQuote(data, jobGame, 'samurai').eligible);
-  unlockJob(data, jobGame, 'samurai');
-  assert.deepEqual(jobGame.unlockedJobs, ['samurai']);
-  assert.deepEqual(jobGame.storage.materials, {});
+});
+
+test('G制のジョブ解放は魔素を消費せず、旧モードだけ魔素納品を使う', () => {
+  const data=dataForRefresh();
+  const rule=data.jobUnlocks.get('samurai');
+  const offering=data.balance.job_change.unlock_materials_by_temple_level[rule.temple_level];
+  const materials={[`mana_star_${offering.star}`]:offering.count};
+  const initial={rank:'E+',gold:10000,unlockedJobs:[],party:[],storage:{materials}};
+  const goldGame=structuredClone(initial);
+  assert.equal(rankJobOfferingQuote(data,goldGame,'samurai'),null);
+  unlockJob(data,goldGame,'samurai');
+  assert.deepEqual(goldGame.unlockedJobs,['samurai']);
+  assert.deepEqual(goldGame.storage.materials,materials);
+  assert.equal(goldGame.gold,7000);
+  const legacy={...data,balance:{...data.balance,job_change:{...data.balance.job_change,
+    gold_unlock:{...data.balance.job_change.gold_unlock,active:false}}}};
+  const jobGame=structuredClone(initial);
+  assert.ok(rankJobOfferingQuote(legacy,jobGame,'samurai').eligible);
+  unlockJob(legacy,jobGame,'samurai');
+  assert.deepEqual(jobGame.unlockedJobs,['samurai']);
+  assert.deepEqual(jobGame.storage.materials,{});
 });
 
 test('強化で同★または下位★を消費し、強化石の必要数とGは現行のまま', () => {

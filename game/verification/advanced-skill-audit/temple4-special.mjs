@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { GAME_FILES, buildGameData } from '../../js/gamedata.js';
-import { readCsv, readJson } from '../../tests/helpers.js';
+import { readCsv, readJson, readRankJobRulesJson } from '../../tests/helpers.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { makeGear, maxMp, maxHp, canEquip } from '../../js/character.js';
 import { changeJob, learnSkill, upgradeSkill, equipSkill, jobSkills, effectiveSkill, skillMaxLevel, capacity } from '../../js/growth.js';
@@ -20,7 +20,7 @@ export const temple4SpecialChanges={
  summoner_A03:{base_mp:6,effects_by_level:[1.65,1.85,2.05,2.25,2.45].map(power=>({m:power,rules:{nature:{power}},description:`火の契約の呼び出し回数1を消費し、敵1体へ炎属性M${power.toFixed(2)}倍の直接攻撃。別属性の契約では使えない。`})),reason:'準備込みの火精が小精霊の数%の増加に留まる一方、MPを3倍超使う。水・土や残回数には手を加えない。'},
  summoner_A07:{effect_merge:{rules:{nature:{switchRequiresNext:true}},description:'残回数2以上・残り2行動以上の自分の契約を、現在とは異なる炎・土・水の1つに変更する。残回数を1消費し、残り期限を延長しない。'},reason:'期限が今の行動で切れる契約を変更して消費する空振りを防ぐ。'},
 };
-const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,path])=>[key,path.endsWith('.json')?readJson(path):readCsv(path).rows]));
+const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,path])=>[key,path.endsWith('.json')?readRankJobRulesJson(path):readCsv(path).rows]));
 const candidate=process.argv.includes('--mode=candidate');
 if(candidate)Object.assign(raw.skillRetuning.additional_changes,temple4SpecialChanges);
 export const data=buildGameData({...raw,worldEnemyRedesign:readJson('world_enemy_redesign.json')});

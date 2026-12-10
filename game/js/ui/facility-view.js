@@ -1,29 +1,30 @@
+import { rarityFirstGear, RARITY_FIRST_IDS } from '../rarity-first.js?v=rarity-first-1';
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
-import { availableJobs } from '../growth.js?v=drop-refresh-1';
-import { basicMaterialLabel, basicMaterialPayment } from '../basic-materials.js?v=drop-refresh-1';
+import { availableJobs } from '../growth.js?v=rarity-first-1';
+import { basicMaterialLabel, basicMaterialPayment } from '../basic-materials.js?v=rarity-first-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
-import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=drop-refresh-1';
-import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=drop-refresh-1';
-import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=drop-refresh-1';
+import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=rarity-first-1';
+import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '../affix-rulebook-v2.js?v=rarity-first-1';
+import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=rarity-first-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
-import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=drop-refresh-1';
+import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=rarity-first-1';
 import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v=essence-exchange-1';
-import { parseMaterialNeed, matchesNeed } from '../town.js?v=drop-refresh-1';
+import { parseMaterialNeed, matchesNeed } from '../town.js?v=rarity-first-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=drop-refresh-1';
-import { knownCraftMaterialSources } from '../craft-material-sources.js?v=drop-refresh-1';
-import { isRecipeUnlocked } from '../recipe-unlocks.js?v=drop-refresh-1';
-import { equipmentBaseRows } from '../equipment-picker-model.js?v=drop-refresh-1';
+import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-first-1';
+import { knownCraftMaterialSources } from '../craft-material-sources.js?v=rarity-first-1';
+import { isRecipeUnlocked } from '../recipe-unlocks.js?v=rarity-first-1';
+import { equipmentBaseRows } from '../equipment-picker-model.js?v=rarity-first-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
-import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=drop-refresh-1';
-import { equipmentDetails, itemShopView } from './town-shops.js?v=drop-refresh-1';
+import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=rarity-first-1';
+import { equipmentDetails, itemShopView } from './town-shops.js?v=rarity-first-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
-import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=drop-refresh-1';
-import { unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=drop-refresh-1';
-import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=drop-refresh-1';
-import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=drop-refresh-1';
+import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=rarity-first-1';
+import { goldJobCandidates, goldJobUnlockActive, goldJobUnlockFee, unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=rarity-first-1';
+import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-first-1';
+import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=rarity-first-1';
 import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
-import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=drop-refresh-1';
+import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=rarity-first-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 
@@ -524,7 +525,8 @@ export function workshopView(data, g, act, rng, selection) {
         });
       })) : null,
       dropRefresh ? equipmentJobList(data,definition) : null,
-      gains.length ? el('p', { class: 'small' }, `次の強化　${gains.join(' ／ ')}`) : null,
+      gains.length ? el('p', { class: 'small' }, `次の強化　${gains.join(' ／ ')}`)
+        : rarityFirstGear(item) && upgrade?.stone ? el('p',{class:'small muted'},'次の段階では表示値が変わらないことがあります。強化分は以後の段階に反映されます。') : null,
       upgrade?.stone ? el('p', { class: 'small muted' }, (() => {
         const stone = upgrade.stone;
         return `+${item.enh + 1}：${upgrade.price} G・成功率${Math.round(upgrade.odds * 100)}% ／ ${stone.name} ${availableStones(g, stone)}/${stone.count}個分（石${g.storage.materials[stone.id] ?? 0}個・欠片${g.storage.materials[stoneFragmentId(STONE_STAGES.findIndex(row => row.id === stone.id) + 1)] ?? 0}個、欠片3個＝石1個）`;
@@ -556,11 +558,12 @@ export function workshopView(data, g, act, rng, selection) {
 
   function enchantForm(item, def) {
     if (def.star === 0) return panel('① 全再付与', el('p', { class: 'small muted' }, '★0の初期装備は全再付与できません。'));
-    const craftSlots = item.craftRating ? Object.keys(item.affixes ?? {}).length : undefined;
+    const ranked=rarityFirstGear(item);
+    const craftSlots = ranked ? RARITY_FIRST_IDS.indexOf(item.rarity) : item.craftRating ? Object.keys(item.affixes ?? {}).length : undefined;
     if (craftSlots === 0) return panel('① 全再付与', el('p', { class: 'small muted' }, 'エンチャントが0枠のため、全再付与できません。'));
     const modern=usesAffixV2(data);
     if(modern&&def.affixV2Unavailable)return panel('① 全再付与',el('p',{class:'small muted'},'旧装備の効果を保持するため、全再付与はできません。'));
-    if(modern&&!item.craftRating&&(item.rarity==='unique'||item.crafted||def.unique||def.recipeId)&&!def.uniquePool)
+    if(modern&&!ranked&&!item.craftRating&&(item.rarity==='unique'||item.crafted||def.unique||def.recipeId)&&!def.uniquePool)
       return panel('① 全再付与',el('p',{class:'small muted'},'この装備の固有候補は準備中です。既存効果は保持されます。'));
     const mats = [...data.materials.values()].filter((m) =>
       g.storage.materials[m.id] > 0 && (!dropRefresh || data.essenceDefs?.has(m.id)) && enchantFamilies(data, def, m).length);
@@ -573,12 +576,12 @@ export function workshopView(data, g, act, rng, selection) {
       const material = data.materials.get(materialSelect.value);
       const preferred = material ? enchantFamilies(data, def, material) : [];
       const guide=modern?affixV2Material(data,def,material):null;
-      const probabilities=modern&&(item.craftRating||!def.uniquePool&&!item.crafted)?commonAffixV2Preview(data,def,material):[];
+      const probabilities=modern&&(ranked||item.craftRating||!def.uniquePool&&!item.crafted)?commonAffixV2Preview(data,def,material):[];
       const relevant=probabilities.filter(row=>!material||row.preferred).sort((a,b)=>b.probability-a.probability).slice(0,5);
       const direction=guide?.priority?'最初の有効枠だけ65%で優先。残りは通常抽選'
         : `抽選重み${guide?.weight??essenceWeight(data, def, material)}倍・確定ではありません`;
       render(preview,
-        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。工房ランク${facilityLevel(data, g, 'workshop')}（数値倍率${facilityValueMul(data, g)}倍）。${item.craftRating ? `現在の${craftSlots}枠の効果をすべて引き直し、レアリティを再判定します。`
+        `① 全再付与：${price} G・エンチャント粉 ${g.storage.materials[ENCHANT_POWDER_ID] ?? 0}/${powder}個。工房ランク${facilityLevel(data, g, 'workshop')}（数値倍率${facilityValueMul(data, g)}倍）。${ranked ? `現在の${craftSlots}枠を引き直します。装備レアリティは変わりません。` : item.craftRating ? `現在の${craftSlots}枠の効果をすべて引き直し、レアリティを再判定します。`
           : (modern ? '固定相性を除いた抽選効果' : '現在の効果') + 'は消え、個数も引き直します。'}`,
         material ? el('span', {}, ` ${material.name}で出やすい効果：${preferred.slice(0, 5)
           .map((id) => effectLabel(data, id)).join('、')}${preferred.length > 5 ? ` ほか${preferred.length - 5}種` : ''}（${direction}）`) : null,

@@ -1,10 +1,11 @@
+import { RARITY_FIRST, rarityFirstTier, validateRarityFirst } from './rarity-first.js?v=rarity-first-1';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
-import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=drop-refresh-1';
-import { affixV2CraftRating, AFFIX_V2, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=drop-refresh-1';
-import { craftAccess } from './craft-access.js?v=drop-refresh-1';
-import { makeGear } from './character.js?v=drop-refresh-1';
-import { rollSet } from './enchantment-roll.js?v=drop-refresh-1';
-import { pickWeighted } from './gear-drop-rules.js?v=drop-refresh-1';
+import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=rarity-first-1';
+import { affixV2CraftRating, AFFIX_V2, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=rarity-first-1';
+import { craftAccess } from './craft-access.js?v=rarity-first-1';
+import { makeGear } from './character.js?v=rarity-first-1';
+import { rollSet } from './enchantment-roll.js?v=rarity-first-1';
+import { pickWeighted } from './gear-drop-rules.js?v=rarity-first-1';
 
 const bodySlots = new Set(['head','body','arm']);
 const categories = ['weapon','armor','shield','cloak','accessory'];
@@ -72,35 +73,55 @@ export function selectDropRefreshCommon(data,star,rng,weightMultiplier=()=>1) {
   const leaf=pickWeighted(dropRefreshPool(data,star),rng,row=>row.weight*weightMultiplier(row));
   return leaf && uniform(leaf.defs,rng);
 }
-export function rollDropRefreshGear(data,game,enemy,star,rng,weightMultiplier) {
+export function rollDropRefreshGear(data,game,enemy,star,rng,weightMultiplier,ranked=false) {
+  return rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier,ranked,false)[0] ?? null;
+}
+
+export function rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier,ranked=false,bonusCommon=true) {
   const role=dropRefreshRole(data,enemy);
-  if (rng()>=data.balance.loot_refresh.equipmentChance[role]) return null;
+  const config=data.balance.loot_refresh;
+  const candidate=ranked?config.rarityFirst:null;
+  if (rng()>=(candidate??config).equipmentChance[role]) return [];
   const named=['midboss','boss','bounty'].includes(role) ? dropRefreshNamed(data,enemy.monsterId,star) : [];
   const def=pickWeighted(named,rng,row=>row.weight)?.def ?? selectDropRefreshCommon(data,star,rng,weightMultiplier);
-  if (!def) throw new Error(`★${star}の装備候補がありません。`);
-  const recipe=craftAccess(data,def)?.recipe;
-  const fixed=recipe?.fixedEffects;
-  const selected=withCraftFixedEffects(def,fixed);
-  const quality=data.map1Crafting.affixQuality;
-  const slots=rollCraftAffixSlots(quality,rng);
-  const mul=data.balance.loot_refresh.affixMultiplier;
-  const rolled=rollSet(data,selected,'common',rng,{generation:AFFIX_V2,craftSlots:slots,mul,source:'drop'});
-  const gear=makeGear(game,def.id,{
-    affixes:rolled.affixes,affixOrigins:rolled.origins,affixGeneration:rolled.generation,
-    effectSchema:rolled.effectSchema,affixContext:rolled.context,
-    armorRulesGeneration:def.armorStatus ? ARMOR_DEFINITION_V1 : undefined,
-  });
-  gear.dropRefresh=true; // Rating only; no legacy base/affix rarity multiplier.
-  gear.craftRating=affixV2CraftRating(data,selected,gear.affixes,mul);
-  if (recipe?.weaponBase != null) gear.craftWeaponBase=recipe.weaponBase;
-  if (def.dropBaseMultiplier != null) gear.dropBaseMultiplier=def.dropBaseMultiplier;
-  if (recipe?.baseMultiplier != null) gear.craftBaseMultiplier=recipe.baseMultiplier;
-  if (fixed) gear.craftFixedEffects={...fixed};
-  return gear;
+  const result=[makeDrop(def)];
+  // The second item is from the regular pool. Incense never weights the named roll.
+  if(candidate&&bonusCommon&&named.length&&['boss','bounty'].includes(role))result.push(makeDrop(selectDropRefreshCommon(data,star,rng,weightMultiplier)));
+  return result;
+
+  function makeDrop(def) {
+    if (!def) throw new Error(`★${star}の装備候補がありません。`);
+    const recipe=craftAccess(data,def)?.recipe;
+    const fixed=recipe?.fixedEffects;
+    const selected=withCraftFixedEffects(def,fixed);
+    const tier=candidate ? rarityFirstTier(candidate,rng) : null;
+    const slots=tier?.slots ?? rollCraftAffixSlots(data.map1Crafting.affixQuality,rng);
+    const mul=config.affixMultiplier;
+    const rolled=rollSet(data,selected,'common',rng,{generation:AFFIX_V2,craftSlots:slots,mul,source:'drop',captureQuality:Boolean(tier)});
+    const gear=makeGear(game,def.id,{
+      rarity:tier?.rarity,affixes:rolled.affixes,affixOrigins:rolled.origins,affixGeneration:rolled.generation,
+      effectSchema:rolled.effectSchema,affixContext:rolled.context,
+      armorRulesGeneration:def.armorStatus ? ARMOR_DEFINITION_V1 : undefined,
+    });
+    gear.dropRefresh=true;
+    if(tier) {
+      gear.dropRarityGeneration=RARITY_FIRST;
+      gear.dropRarityFill=tier.fill;
+      gear.dropRarityEnhance=candidate.enhanceGapPerLevel;
+      gear.dropRarityStarOneBase=candidate.starOneWeaponBase;
+      gear.affixPositions=rolled.positions;
+    } else gear.craftRating=affixV2CraftRating(data,selected,gear.affixes,mul);
+    if (recipe?.weaponBase != null) gear.craftWeaponBase=recipe.weaponBase;
+    if (def.dropBaseMultiplier != null) gear.dropBaseMultiplier=def.dropBaseMultiplier;
+    if (!tier && recipe?.baseMultiplier != null) gear.craftBaseMultiplier=recipe.baseMultiplier;
+    if (fixed) gear.craftFixedEffects={...fixed};
+    return gear;
+  }
 }
 export function validateDropRefresh(data) {
   const config=data.balance?.loot_refresh;
   if (!config) return;
+  validateRarityFirst(config.rarityFirst);
   if (typeof config.active!=='boolean' || !roles.every(role=>config.equipmentChance[role]>=0 && config.equipmentChance[role]<=1)
     || !categories.every(key=>config.categoryWeights[key]>0) || categories.reduce((s,key)=>s+config.categoryWeights[key],0)!==100
     || !Number.isFinite(config.affixMultiplier) || config.affixMultiplier<=0) throw Error('新戦利品の設定が不正です。');
