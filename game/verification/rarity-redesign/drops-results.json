@@ -1,0 +1,5874 @@
+{
+  "seedCount": 3000,
+  "expeditionFee": 0,
+  "meanOptionalBountiesPerGrassTrip": 0.07291666666666667,
+  "assumptions": [
+    "Known formations resampled, forced wins and safe returns; bounty declined except in the marked grassland scenario. Sluice = first five wins only.",
+    "No player stock, eventual equip upgrades, losses, quest/shop/healing expenses, or learned bonuses simulated.",
+    "The .15 scenario applies core #462 chances but NEW tiers. The legacy current-main observations are separate.",
+    "Only sword weights multiplied ×10; forced use each trip, not self-sustaining on all routes.",
+    "101 on wait quantiles means >100. Sim observations at 0 are not exact mathematical probabilities.",
+    "High quality = independent uniform ≥90th percentile; two rolls is an upper model, no fixed-value effects."
+  ],
+  "order": {
+    "tiers": [
+      "common",
+      "uncommon",
+      "rare",
+      "epic",
+      "legendary",
+      "artifact",
+      "origin"
+    ],
+    "cats": [
+      "weapon",
+      "armor",
+      "shield",
+      "cloak",
+      "accessory"
+    ]
+  },
+  "current": {
+    "map1_grassland": {
+      "mainGearPerTrip": 0,
+      "battleGPerTrip": 1184.11458,
+      "powderPerTrip": 2.07813,
+      "wholeStonePerTrip": 2.01042,
+      "fragmentPerTrip": 0,
+      "roles": {
+        "normal": 7.08333,
+        "strong": 0.04167,
+        "midboss": 0,
+        "boss": 0,
+        "bounty": 0
+      }
+    },
+    "map1_well": {
+      "mainGearPerTrip": 0,
+      "battleGPerTrip": 1807.08333,
+      "powderPerTrip": 2.58854,
+      "wholeStonePerTrip": 2.35938,
+      "fragmentPerTrip": 0,
+      "roles": {
+        "normal": 6.91667,
+        "strong": 0.07813,
+        "midboss": 1,
+        "boss": 0,
+        "bounty": 0
+      }
+    },
+    "map2_sluice_ruins": {
+      "mainGearPerTrip": 0,
+      "battleGPerTrip": 2937.34375,
+      "powderPerTrip": 2.44792,
+      "wholeStonePerTrip": 2.39063,
+      "fragmentPerTrip": 0,
+      "roles": {
+        "normal": 8.35417,
+        "strong": 0,
+        "midboss": 0,
+        "boss": 0,
+        "bounty": 0
+      }
+    }
+  },
+  "jobExample": {
+    "startGold": 10000,
+    "startingJobs": [
+      "warrior",
+      "knight",
+      "white_mage",
+      "thief",
+      "hunter",
+      "black_mage"
+    ],
+    "gunnerFirstFee": 14400
+  },
+  "disposals": {
+    "1": [
+      {
+        "G": 120,
+        "fragments": 1,
+        "fragmentByType": {
+          "強化石I": 1
+        },
+        "powder": 0
+      },
+      {
+        "G": 130,
+        "fragments": 1,
+        "fragmentByType": {
+          "強化石II": 1
+        },
+        "powder": 0
+      },
+      {
+        "G": 145,
+        "fragments": 1,
+        "fragmentByType": {
+          "強化石II": 1
+        },
+        "powder": 0
+      },
+      {
+        "G": 155,
+        "fragments": 1,
+        "fragmentByType": {
+          "強化石II": 1
+        },
+        "powder": 0
+      },
+      {
+        "G": 170,
+        "fragments": 1,
+        "fragmentByType": {
+          "強化石II": 1
+        },
+        "powder": 0
+      },
+      {
+        "G": 180,
+        "fragments": 2,
+        "fragmentByType": {
+          "強化石II": 2
+        },
+        "powder": 0
+      },
+      {
+        "G": 205,
+        "fragments": 3,
+        "fragmentByType": {
+          "強化石II": 3
+        },
+        "powder": 0
+      }
+    ],
+    "2": [
+      {
+        "G": 240,
+        "fragments": 1,
+        "fragmentByType": {
+          "強化石I": 1
+        },
+        "powder": 0
+      },
+      {
+        "G": 265,
+        "fragments": 1,
+        "fragmentByType": {
+          "強化石II": 1
+        },
+        "powder": 0
+      },
+      {
+        "G": 290,
+        "fragments": 1,
+        "fragmentByType": {
+          "強化石III": 1
+        },
+        "powder": 0
+      },
+      {
+        "G": 310,
+        "fragments": 1,
+        "fragmentByType": {
+          "強化石III": 1
+        },
+        "powder": 0
+      },
+      {
+        "G": 335,
+        "fragments": 1,
+        "fragmentByType": {
+          "強化石III": 1
+        },
+        "powder": 0
+      },
+      {
+        "G": 360,
+        "fragments": 2,
+        "fragmentByType": {
+          "強化石III": 2
+        },
+        "powder": 0
+      },
+      {
+        "G": 410,
+        "fragments": 3,
+        "fragmentByType": {
+          "強化石III": 3
+        },
+        "powder": 0
+      }
+    ]
+  },
+  "cost": [
+    {
+      "star": 1,
+      "id": "sword_t2",
+      "steps": [
+        {
+          "to": 1,
+          "price": 40,
+          "expectedAttempts": 1,
+          "cumulativeExpectedG": 40,
+          "stone": {
+            "id": "enhancement_stone_1",
+            "name": "強化石I",
+            "minFacility": 1,
+            "target": 1,
+            "count": 1
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 1
+          },
+          "basicMaterials": null,
+          "permittedAtStart": true
+        },
+        {
+          "to": 2,
+          "price": 55,
+          "expectedAttempts": 1,
+          "cumulativeExpectedG": 95,
+          "stone": {
+            "id": "enhancement_stone_1",
+            "name": "強化石I",
+            "minFacility": 1,
+            "target": 2,
+            "count": 1
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 2
+          },
+          "basicMaterials": null,
+          "permittedAtStart": true
+        },
+        {
+          "to": 3,
+          "price": 60,
+          "expectedAttempts": 1,
+          "cumulativeExpectedG": 155,
+          "stone": {
+            "id": "enhancement_stone_1",
+            "name": "強化石I",
+            "minFacility": 1,
+            "target": 3,
+            "count": 1
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3
+          },
+          "basicMaterials": null,
+          "permittedAtStart": true
+        },
+        {
+          "to": 4,
+          "price": 85,
+          "expectedAttempts": 1,
+          "cumulativeExpectedG": 240,
+          "stone": {
+            "id": "enhancement_stone_2",
+            "name": "強化石II",
+            "minFacility": 2,
+            "target": 4,
+            "count": 2
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 2
+          },
+          "basicMaterials": null,
+          "permittedAtStart": false
+        },
+        {
+          "to": 5,
+          "price": 115,
+          "expectedAttempts": 1,
+          "cumulativeExpectedG": 355,
+          "stone": {
+            "id": "enhancement_stone_2",
+            "name": "強化石II",
+            "minFacility": 2,
+            "target": 5,
+            "count": 2
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 4
+          },
+          "basicMaterials": {
+            "star": 1,
+            "count": 1,
+            "owned": 0,
+            "lowerOwned": 0,
+            "options": []
+          },
+          "permittedAtStart": false
+        },
+        {
+          "to": 6,
+          "price": 130,
+          "expectedAttempts": 1.05,
+          "cumulativeExpectedG": 491.5,
+          "stone": {
+            "id": "enhancement_stone_3",
+            "name": "強化石III",
+            "minFacility": 3,
+            "target": 6,
+            "count": 3
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 4,
+            "enhancement_stone_3": 3.15
+          },
+          "basicMaterials": null,
+          "permittedAtStart": false
+        },
+        {
+          "to": 7,
+          "price": 150,
+          "expectedAttempts": 1.1657,
+          "cumulativeExpectedG": 666.36,
+          "stone": {
+            "id": "enhancement_stone_3",
+            "name": "強化石III",
+            "minFacility": 3,
+            "target": 7,
+            "count": 3
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 4,
+            "enhancement_stone_3": 6.647
+          },
+          "basicMaterials": {
+            "star": 1,
+            "count": 2,
+            "owned": 0,
+            "lowerOwned": 0,
+            "options": []
+          },
+          "permittedAtStart": false
+        },
+        {
+          "to": 8,
+          "price": 190,
+          "expectedAttempts": 1.3083,
+          "cumulativeExpectedG": 914.94,
+          "stone": {
+            "id": "enhancement_stone_4",
+            "name": "強化石IV",
+            "minFacility": 4,
+            "target": 8,
+            "count": 5
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 4,
+            "enhancement_stone_3": 6.647,
+            "enhancement_stone_4": 6.541
+          },
+          "basicMaterials": null,
+          "permittedAtStart": false
+        },
+        {
+          "to": 9,
+          "price": 225,
+          "expectedAttempts": 1.4874,
+          "cumulativeExpectedG": 1249.6,
+          "stone": {
+            "id": "enhancement_stone_4",
+            "name": "強化石IV",
+            "minFacility": 4,
+            "target": 9,
+            "count": 5
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 4,
+            "enhancement_stone_3": 6.647,
+            "enhancement_stone_4": 13.978
+          },
+          "basicMaterials": null,
+          "permittedAtStart": false
+        },
+        {
+          "to": 10,
+          "price": 270,
+          "expectedAttempts": 1.7177,
+          "cumulativeExpectedG": 1713.38,
+          "stone": {
+            "id": "enhancement_stone_5",
+            "name": "強化石V",
+            "minFacility": 5,
+            "target": 10,
+            "count": 8
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 4,
+            "enhancement_stone_3": 6.647,
+            "enhancement_stone_4": 13.978,
+            "enhancement_stone_5": 13.742
+          },
+          "basicMaterials": {
+            "star": 1,
+            "count": 3,
+            "owned": 0,
+            "lowerOwned": 0,
+            "options": []
+          },
+          "permittedAtStart": false
+        }
+      ],
+      "rerolls": {
+        "full": {
+          "G": 70,
+          "powder": 3
+        },
+        "value": {
+          "G": 25,
+          "powder": 1
+        }
+      }
+    },
+    {
+      "star": 2,
+      "id": "sword_t4",
+      "steps": [
+        {
+          "to": 1,
+          "price": 90,
+          "expectedAttempts": 1,
+          "cumulativeExpectedG": 90,
+          "stone": {
+            "id": "enhancement_stone_1",
+            "name": "強化石I",
+            "minFacility": 1,
+            "target": 1,
+            "count": 1
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 1
+          },
+          "basicMaterials": null,
+          "permittedAtStart": true
+        },
+        {
+          "to": 2,
+          "price": 125,
+          "expectedAttempts": 1,
+          "cumulativeExpectedG": 215,
+          "stone": {
+            "id": "enhancement_stone_1",
+            "name": "強化石I",
+            "minFacility": 1,
+            "target": 2,
+            "count": 1
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 2
+          },
+          "basicMaterials": null,
+          "permittedAtStart": true
+        },
+        {
+          "to": 3,
+          "price": 140,
+          "expectedAttempts": 1,
+          "cumulativeExpectedG": 355,
+          "stone": {
+            "id": "enhancement_stone_1",
+            "name": "強化石I",
+            "minFacility": 1,
+            "target": 3,
+            "count": 1
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3
+          },
+          "basicMaterials": null,
+          "permittedAtStart": true
+        },
+        {
+          "to": 4,
+          "price": 195,
+          "expectedAttempts": 1,
+          "cumulativeExpectedG": 550,
+          "stone": {
+            "id": "enhancement_stone_2",
+            "name": "強化石II",
+            "minFacility": 2,
+            "target": 4,
+            "count": 2
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 2
+          },
+          "basicMaterials": null,
+          "permittedAtStart": false
+        },
+        {
+          "to": 5,
+          "price": 265,
+          "expectedAttempts": 1,
+          "cumulativeExpectedG": 815,
+          "stone": {
+            "id": "enhancement_stone_2",
+            "name": "強化石II",
+            "minFacility": 2,
+            "target": 5,
+            "count": 2
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 4
+          },
+          "basicMaterials": {
+            "star": 2,
+            "count": 1,
+            "owned": 0,
+            "lowerOwned": 0,
+            "options": []
+          },
+          "permittedAtStart": false
+        },
+        {
+          "to": 6,
+          "price": 300,
+          "expectedAttempts": 1.05,
+          "cumulativeExpectedG": 1130,
+          "stone": {
+            "id": "enhancement_stone_3",
+            "name": "強化石III",
+            "minFacility": 3,
+            "target": 6,
+            "count": 3
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 4,
+            "enhancement_stone_3": 3.15
+          },
+          "basicMaterials": null,
+          "permittedAtStart": false
+        },
+        {
+          "to": 7,
+          "price": 350,
+          "expectedAttempts": 1.1657,
+          "cumulativeExpectedG": 1538.01,
+          "stone": {
+            "id": "enhancement_stone_3",
+            "name": "強化石III",
+            "minFacility": 3,
+            "target": 7,
+            "count": 3
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 4,
+            "enhancement_stone_3": 6.647
+          },
+          "basicMaterials": {
+            "star": 2,
+            "count": 2,
+            "owned": 0,
+            "lowerOwned": 0,
+            "options": []
+          },
+          "permittedAtStart": false
+        },
+        {
+          "to": 8,
+          "price": 440,
+          "expectedAttempts": 1.3083,
+          "cumulativeExpectedG": 2113.66,
+          "stone": {
+            "id": "enhancement_stone_4",
+            "name": "強化石IV",
+            "minFacility": 4,
+            "target": 8,
+            "count": 5
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 4,
+            "enhancement_stone_3": 6.647,
+            "enhancement_stone_4": 6.541
+          },
+          "basicMaterials": null,
+          "permittedAtStart": false
+        },
+        {
+          "to": 9,
+          "price": 525,
+          "expectedAttempts": 1.4874,
+          "cumulativeExpectedG": 2894.53,
+          "stone": {
+            "id": "enhancement_stone_4",
+            "name": "強化石IV",
+            "minFacility": 4,
+            "target": 9,
+            "count": 5
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 4,
+            "enhancement_stone_3": 6.647,
+            "enhancement_stone_4": 13.978
+          },
+          "basicMaterials": null,
+          "permittedAtStart": false
+        },
+        {
+          "to": 10,
+          "price": 630,
+          "expectedAttempts": 1.7177,
+          "cumulativeExpectedG": 3976.7,
+          "stone": {
+            "id": "enhancement_stone_5",
+            "name": "強化石V",
+            "minFacility": 5,
+            "target": 10,
+            "count": 8
+          },
+          "cumulativeExpectedStones": {
+            "enhancement_stone_1": 3,
+            "enhancement_stone_2": 4,
+            "enhancement_stone_3": 6.647,
+            "enhancement_stone_4": 13.978,
+            "enhancement_stone_5": 13.742
+          },
+          "basicMaterials": {
+            "star": 2,
+            "count": 3,
+            "owned": 0,
+            "lowerOwned": 0,
+            "options": []
+          },
+          "permittedAtStart": false
+        }
+      ],
+      "rerolls": {
+        "full": {
+          "G": 160,
+          "powder": 3
+        },
+        "value": {
+          "G": 55,
+          "powder": 1
+        }
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "site": "map1_grassland",
+      "star": 1,
+      "scenario": [
+        0.15,
+        0.3,
+        0.6,
+        false
+      ],
+      "incense": false,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 1.078,
+          "rarity": [
+            0.383,
+            0.288,
+            0.20467,
+            0.11867,
+            0.054,
+            0.025,
+            0.00467
+          ],
+          "cat": [
+            0.442,
+            0.309,
+            0.05633,
+            0.109,
+            0.16167
+          ],
+          "ge1": 0.08033,
+          "origin": 0.00467,
+          "swordHigh": 0.00267,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.012,
+          "sale": 146.10667,
+          "fragments": 1.11233,
+          "powder": 0,
+          "battleGold": 1185.51,
+          "gearP10": 0,
+          "gearP50": 1,
+          "gearP90": 2,
+          "noGear": 0.31133
+        },
+        "3": {
+          "gear": 3.193,
+          "rarity": [
+            1.129,
+            0.88567,
+            0.57633,
+            0.34867,
+            0.16133,
+            0.074,
+            0.018
+          ],
+          "cat": [
+            1.283,
+            0.94733,
+            0.155,
+            0.32533,
+            0.48233
+          ],
+          "ge1": 0.228,
+          "origin": 0.018,
+          "swordHigh": 0.005,
+          "ironOrigin": 0.00033,
+          "twoHighEffects": 0.03933,
+          "sale": 432.665,
+          "fragments": 3.303,
+          "powder": 0,
+          "battleGold": 3553.22333,
+          "gearP10": 1,
+          "gearP50": 3,
+          "gearP90": 5,
+          "noGear": 0.03667
+        },
+        "5": {
+          "gear": 5.33367,
+          "rarity": [
+            1.875,
+            1.492,
+            0.958,
+            0.58467,
+            0.268,
+            0.12733,
+            0.02867
+          ],
+          "cat": [
+            2.14867,
+            1.59033,
+            0.259,
+            0.52133,
+            0.81433
+          ],
+          "ge1": 0.348,
+          "origin": 0.02733,
+          "swordHigh": 0.01,
+          "ironOrigin": 0.00033,
+          "twoHighEffects": 0.06333,
+          "sale": 722.85,
+          "fragments": 5.51833,
+          "powder": 0,
+          "battleGold": 5922.60333,
+          "gearP10": 3,
+          "gearP50": 5,
+          "gearP90": 8,
+          "noGear": 0.003
+        },
+        "10": {
+          "gear": 10.645,
+          "rarity": [
+            3.81233,
+            2.934,
+            1.91367,
+            1.13233,
+            0.54367,
+            0.255,
+            0.054
+          ],
+          "cat": [
+            4.27567,
+            3.141,
+            0.52467,
+            1.06033,
+            1.64333
+          ],
+          "ge1": 0.57267,
+          "origin": 0.05233,
+          "swordHigh": 0.01867,
+          "ironOrigin": 0.001,
+          "twoHighEffects": 0.10567,
+          "sale": 1441.28667,
+          "fragments": 11.008,
+          "powder": 0,
+          "battleGold": 11841.99333,
+          "gearP10": 7,
+          "gearP50": 10,
+          "gearP90": 15,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 21.29833,
+          "rarity": [
+            7.546,
+            5.92,
+            3.85267,
+            2.26767,
+            1.06933,
+            0.53567,
+            0.107
+          ],
+          "cat": [
+            8.53533,
+            6.32,
+            1.07133,
+            2.12167,
+            3.25
+          ],
+          "ge1": 0.82233,
+          "origin": 0.09933,
+          "swordHigh": 0.038,
+          "ironOrigin": 0.00133,
+          "twoHighEffects": 0.199,
+          "sale": 2885.38667,
+          "fragments": 22.048,
+          "powder": 0,
+          "battleGold": 23687.05,
+          "gearP10": 16,
+          "gearP50": 21,
+          "gearP90": 27,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 53.52667,
+          "rarity": [
+            18.807,
+            14.98467,
+            9.61233,
+            5.83367,
+            2.663,
+            1.34233,
+            0.28367
+          ],
+          "cat": [
+            21.40567,
+            15.94967,
+            2.69367,
+            5.36267,
+            8.115
+          ],
+          "ge1": 0.98433,
+          "origin": 0.24233,
+          "swordHigh": 0.094,
+          "ironOrigin": 0.00333,
+          "twoHighEffects": 0.41467,
+          "sale": 7255.335,
+          "fragments": 55.43633,
+          "powder": 0,
+          "battleGold": 59213.58333,
+          "gearP10": 45,
+          "gearP50": 53,
+          "gearP90": 62,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 107.27933,
+          "rarity": [
+            37.68367,
+            30.01767,
+            19.29867,
+            11.73533,
+            5.32267,
+            2.67167,
+            0.54967
+          ],
+          "cat": [
+            42.95333,
+            31.97767,
+            5.38433,
+            10.733,
+            16.231
+          ],
+          "ge1": 1,
+          "origin": 0.41833,
+          "swordHigh": 0.18467,
+          "ironOrigin": 0.00533,
+          "twoHighEffects": 0.65333,
+          "sale": 14540.055,
+          "fragments": 111.05033,
+          "powder": 0,
+          "battleGold": 118414.34333,
+          "gearP10": 95,
+          "gearP50": 107,
+          "gearP90": 120,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 3,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 24,
+          "p90": 42,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 9,
+          "p90": 27,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.58167
+        },
+        "firstSwordHigh": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.81533
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.99467
+        },
+        "firstTwoHighEffects": {
+          "p50": 64,
+          "p90": 101,
+          "censoredAt100": 0.34667
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 9,
+          "p90": 27,
+          "chance": {
+            "1": 0.08283403,
+            "3": 0.22848601,
+            "5": 0.35100751,
+            "10": 0.57880874,
+            "20": 0.82259793,
+            "50": 0.98674448,
+            "100": 0.99982429
+          }
+        },
+        "origin": {
+          "p50": 129,
+          "p90": 429,
+          "chance": {
+            "1": 0.00536238,
+            "3": 0.01600103,
+            "5": 0.02652589,
+            "10": 0.05234816,
+            "20": 0.101956,
+            "50": 0.23573487,
+            "100": 0.41589881
+          }
+        },
+        "swordLegendary": {
+          "p50": 323,
+          "p90": 1071,
+          "chance": {
+            "1": 0.00214798,
+            "3": 0.00643011,
+            "5": 0.01069386,
+            "10": 0.02127336,
+            "20": 0.04209416,
+            "50": 0.10193648,
+            "100": 0.19348192
+          }
+        },
+        "ironOrigin": {
+          "p50": 10317,
+          "p90": 34271,
+          "chance": {
+            "1": 0.00006719,
+            "3": 0.00020154,
+            "5": 0.00033588,
+            "10": 0.00067165,
+            "20": 0.00134285,
+            "50": 0.00335375,
+            "100": 0.00669626
+          }
+        },
+        "twoHighEffects": {
+          "p50": 64,
+          "p90": 212,
+          "chance": {
+            "1": 0.01080909,
+            "3": 0.03207802,
+            "5": 0.05288964,
+            "10": 0.10298197,
+            "20": 0.19535866,
+            "50": 0.41922775,
+            "100": 0.66270359
+          }
+        }
+      }
+    },
+    {
+      "site": "map1_grassland",
+      "star": 1,
+      "scenario": [
+        0.15,
+        0.3,
+        0.6,
+        false
+      ],
+      "incense": true,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 1.078,
+          "rarity": [
+            0.383,
+            0.288,
+            0.20467,
+            0.11867,
+            0.054,
+            0.025,
+            0.00467
+          ],
+          "cat": [
+            0.56,
+            0.25133,
+            0.03933,
+            0.09533,
+            0.132
+          ],
+          "ge1": 0.08033,
+          "origin": 0.00467,
+          "swordHigh": 0.018,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.012,
+          "sale": 146.10667,
+          "fragments": 1.11233,
+          "powder": 0,
+          "battleGold": 1185.51,
+          "gearP10": 0,
+          "gearP50": 1,
+          "gearP90": 2,
+          "noGear": 0.31133
+        },
+        "3": {
+          "gear": 3.193,
+          "rarity": [
+            1.129,
+            0.88567,
+            0.57633,
+            0.34867,
+            0.16133,
+            0.074,
+            0.018
+          ],
+          "cat": [
+            1.64167,
+            0.76133,
+            0.13667,
+            0.25667,
+            0.39667
+          ],
+          "ge1": 0.228,
+          "origin": 0.018,
+          "swordHigh": 0.048,
+          "ironOrigin": 0.00067,
+          "twoHighEffects": 0.03933,
+          "sale": 432.665,
+          "fragments": 3.303,
+          "powder": 0,
+          "battleGold": 3553.22333,
+          "gearP10": 1,
+          "gearP50": 3,
+          "gearP90": 5,
+          "noGear": 0.03667
+        },
+        "5": {
+          "gear": 5.33367,
+          "rarity": [
+            1.875,
+            1.492,
+            0.958,
+            0.58467,
+            0.268,
+            0.12733,
+            0.02867
+          ],
+          "cat": [
+            2.73967,
+            1.28433,
+            0.212,
+            0.42833,
+            0.66933
+          ],
+          "ge1": 0.348,
+          "origin": 0.02733,
+          "swordHigh": 0.08233,
+          "ironOrigin": 0.00167,
+          "twoHighEffects": 0.06333,
+          "sale": 722.85,
+          "fragments": 5.51833,
+          "powder": 0,
+          "battleGold": 5922.60333,
+          "gearP10": 3,
+          "gearP50": 5,
+          "gearP90": 8,
+          "noGear": 0.003
+        },
+        "10": {
+          "gear": 10.645,
+          "rarity": [
+            3.81233,
+            2.934,
+            1.91367,
+            1.13233,
+            0.54367,
+            0.255,
+            0.054
+          ],
+          "cat": [
+            5.41767,
+            2.57767,
+            0.43433,
+            0.86633,
+            1.349
+          ],
+          "ge1": 0.57267,
+          "origin": 0.05233,
+          "swordHigh": 0.162,
+          "ironOrigin": 0.00367,
+          "twoHighEffects": 0.10567,
+          "sale": 1441.28667,
+          "fragments": 11.008,
+          "powder": 0,
+          "battleGold": 11841.99333,
+          "gearP10": 7,
+          "gearP50": 10,
+          "gearP90": 15,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 21.29833,
+          "rarity": [
+            7.546,
+            5.92,
+            3.85267,
+            2.26767,
+            1.06933,
+            0.53567,
+            0.107
+          ],
+          "cat": [
+            10.82067,
+            5.213,
+            0.882,
+            1.71633,
+            2.66633
+          ],
+          "ge1": 0.82233,
+          "origin": 0.09933,
+          "swordHigh": 0.30267,
+          "ironOrigin": 0.01,
+          "twoHighEffects": 0.199,
+          "sale": 2885.38667,
+          "fragments": 22.048,
+          "powder": 0,
+          "battleGold": 23687.05,
+          "gearP10": 16,
+          "gearP50": 21,
+          "gearP90": 27,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 53.52667,
+          "rarity": [
+            18.807,
+            14.98467,
+            9.61233,
+            5.83367,
+            2.663,
+            1.34233,
+            0.28367
+          ],
+          "cat": [
+            27.21433,
+            13.10367,
+            2.19033,
+            4.394,
+            6.62433
+          ],
+          "ge1": 0.98433,
+          "origin": 0.24233,
+          "swordHigh": 0.587,
+          "ironOrigin": 0.02867,
+          "twoHighEffects": 0.41467,
+          "sale": 7255.335,
+          "fragments": 55.43633,
+          "powder": 0,
+          "battleGold": 59213.58333,
+          "gearP10": 45,
+          "gearP50": 53,
+          "gearP90": 62,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 107.27933,
+          "rarity": [
+            37.68367,
+            30.01767,
+            19.29867,
+            11.73533,
+            5.32267,
+            2.67167,
+            0.54967
+          ],
+          "cat": [
+            54.68833,
+            26.16433,
+            4.40167,
+            8.76867,
+            13.25633
+          ],
+          "ge1": 1,
+          "origin": 0.41833,
+          "swordHigh": 0.81667,
+          "ironOrigin": 0.05267,
+          "twoHighEffects": 0.65333,
+          "sale": 14540.055,
+          "fragments": 111.05033,
+          "powder": 0,
+          "battleGold": 118414.34333,
+          "gearP10": 95,
+          "gearP50": 107,
+          "gearP90": 120,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 3,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 24,
+          "p90": 47,
+          "censoredAt100": 0.001
+        },
+        "firstLegendary": {
+          "p50": 9,
+          "p90": 27,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.58167
+        },
+        "firstSwordHigh": {
+          "p50": 40,
+          "p90": 101,
+          "censoredAt100": 0.18333
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.94733
+        },
+        "firstTwoHighEffects": {
+          "p50": 64,
+          "p90": 101,
+          "censoredAt100": 0.34667
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 9,
+          "p90": 27,
+          "chance": {
+            "1": 0.08283403,
+            "3": 0.22848601,
+            "5": 0.35100751,
+            "10": 0.57880874,
+            "20": 0.82259793,
+            "50": 0.98674448,
+            "100": 0.99982429
+          }
+        },
+        "origin": {
+          "p50": 129,
+          "p90": 429,
+          "chance": {
+            "1": 0.00536238,
+            "3": 0.01600103,
+            "5": 0.02652589,
+            "10": 0.05234816,
+            "20": 0.101956,
+            "50": 0.23573487,
+            "100": 0.41589881
+          }
+        },
+        "swordLegendary": {
+          "p50": 40,
+          "p90": 132,
+          "chance": {
+            "1": 0.01741689,
+            "3": 0.0513459,
+            "5": 0.08410333,
+            "10": 0.16113328,
+            "20": 0.29630263,
+            "50": 0.58460161,
+            "100": 0.82744417
+          }
+        },
+        "ironOrigin": {
+          "p50": 1264,
+          "p90": 4199,
+          "chance": {
+            "1": 0.00054834,
+            "3": 0.00164411,
+            "5": 0.00273868,
+            "10": 0.00546987,
+            "20": 0.01090982,
+            "50": 0.02705178,
+            "100": 0.05337175
+          }
+        },
+        "twoHighEffects": {
+          "p50": 64,
+          "p90": 212,
+          "chance": {
+            "1": 0.01080909,
+            "3": 0.03207802,
+            "5": 0.05288964,
+            "10": 0.10298197,
+            "20": 0.19535866,
+            "50": 0.41922775,
+            "100": 0.66270359
+          }
+        }
+      }
+    },
+    {
+      "site": "map1_grassland",
+      "star": 1,
+      "scenario": [
+        0.3,
+        0.8,
+        1,
+        true
+      ],
+      "incense": false,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 2.17467,
+          "rarity": [
+            0.785,
+            0.59067,
+            0.37633,
+            0.24433,
+            0.11967,
+            0.04767,
+            0.011
+          ],
+          "cat": [
+            0.87167,
+            0.63867,
+            0.10567,
+            0.23333,
+            0.32533
+          ],
+          "ge1": 0.164,
+          "origin": 0.011,
+          "swordHigh": 0.006,
+          "ironOrigin": 0.00033,
+          "twoHighEffects": 0.02433,
+          "sale": 294.605,
+          "fragments": 2.24433,
+          "powder": 0,
+          "battleGold": 1185.51,
+          "gearP10": 1,
+          "gearP50": 2,
+          "gearP90": 4,
+          "noGear": 0.08267
+        },
+        "3": {
+          "gear": 6.49167,
+          "rarity": [
+            2.297,
+            1.813,
+            1.153,
+            0.71567,
+            0.327,
+            0.15167,
+            0.03433
+          ],
+          "cat": [
+            2.59067,
+            1.95133,
+            0.31267,
+            0.65867,
+            0.97833
+          ],
+          "ge1": 0.40533,
+          "origin": 0.034,
+          "swordHigh": 0.014,
+          "ironOrigin": 0.00033,
+          "twoHighEffects": 0.07467,
+          "sale": 879.37167,
+          "fragments": 6.712,
+          "powder": 0,
+          "battleGold": 3553.22333,
+          "gearP10": 4,
+          "gearP50": 6,
+          "gearP90": 9,
+          "noGear": 0.00067
+        },
+        "5": {
+          "gear": 10.77467,
+          "rarity": [
+            3.82867,
+            2.99167,
+            1.94033,
+            1.17367,
+            0.53333,
+            0.25333,
+            0.05367
+          ],
+          "cat": [
+            4.29567,
+            3.251,
+            0.50367,
+            1.10233,
+            1.622
+          ],
+          "ge1": 0.56967,
+          "origin": 0.053,
+          "swordHigh": 0.02,
+          "ironOrigin": 0.00067,
+          "twoHighEffects": 0.11,
+          "sale": 1458.89167,
+          "fragments": 11.13533,
+          "powder": 0,
+          "battleGold": 5922.60333,
+          "gearP10": 7,
+          "gearP50": 11,
+          "gearP90": 14,
+          "noGear": 0
+        },
+        "10": {
+          "gear": 21.55433,
+          "rarity": [
+            7.61767,
+            6.02833,
+            3.84133,
+            2.36433,
+            1.06333,
+            0.53433,
+            0.105
+          ],
+          "cat": [
+            8.56567,
+            6.48,
+            1.062,
+            2.19467,
+            3.252
+          ],
+          "ge1": 0.816,
+          "origin": 0.101,
+          "swordHigh": 0.03933,
+          "ironOrigin": 0.00133,
+          "twoHighEffects": 0.20833,
+          "sale": 2919.74,
+          "fragments": 22.29867,
+          "powder": 0,
+          "battleGold": 11841.99333,
+          "gearP10": 16,
+          "gearP50": 22,
+          "gearP90": 26,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 43.10167,
+          "rarity": [
+            15.18767,
+            12.10367,
+            7.68,
+            4.703,
+            2.136,
+            1.07533,
+            0.216
+          ],
+          "cat": [
+            17.18133,
+            12.92567,
+            2.18033,
+            4.305,
+            6.50933
+          ],
+          "ge1": 0.971,
+          "origin": 0.19833,
+          "swordHigh": 0.07233,
+          "ironOrigin": 0.002,
+          "twoHighEffects": 0.368,
+          "sale": 5839.52167,
+          "fragments": 44.609,
+          "powder": 0,
+          "battleGold": 23687.05,
+          "gearP10": 36,
+          "gearP50": 43,
+          "gearP90": 50,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 107.87667,
+          "rarity": [
+            37.90867,
+            30.27967,
+            19.31167,
+            11.79567,
+            5.33467,
+            2.704,
+            0.54233
+          ],
+          "cat": [
+            43.04067,
+            32.35333,
+            5.428,
+            10.80033,
+            16.25433
+          ],
+          "ge1": 0.99967,
+          "origin": 0.426,
+          "swordHigh": 0.185,
+          "ironOrigin": 0.00467,
+          "twoHighEffects": 0.67333,
+          "sale": 14618.70833,
+          "fragments": 111.66533,
+          "powder": 0,
+          "battleGold": 59213.58333,
+          "gearP10": 96,
+          "gearP50": 108,
+          "gearP90": 119,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 215.98,
+          "rarity": [
+            75.659,
+            60.578,
+            38.75067,
+            23.698,
+            10.81533,
+            5.38133,
+            1.09767
+          ],
+          "cat": [
+            86.344,
+            64.706,
+            10.83833,
+            21.54733,
+            32.54433
+          ],
+          "ge1": 1,
+          "origin": 0.66933,
+          "swordHigh": 0.35033,
+          "ironOrigin": 0.011,
+          "twoHighEffects": 0.89,
+          "sale": 29278.525,
+          "fragments": 223.55667,
+          "powder": 0,
+          "battleGold": 118414.34333,
+          "gearP10": 200,
+          "gearP50": 216,
+          "gearP90": 233,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 1,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 12,
+          "p90": 21,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 5,
+          "p90": 14,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 63,
+          "p90": 101,
+          "censoredAt100": 0.33067
+        },
+        "firstSwordHigh": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.64967
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.989
+        },
+        "firstTwoHighEffects": {
+          "p50": 32,
+          "p90": 101,
+          "censoredAt100": 0.11
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 4,
+          "p90": 14,
+          "chance": {
+            "1": 0.16016814,
+            "3": 0.40765185,
+            "5": 0.58220645,
+            "10": 0.82544855,
+            "20": 0.96953179,
+            "50": 0.99983796,
+            "100": 0.99999997
+          }
+        },
+        "origin": {
+          "p50": 65,
+          "p90": 214,
+          "chance": {
+            "1": 0.01074083,
+            "3": 0.03187764,
+            "5": 0.05256283,
+            "10": 0.10236281,
+            "20": 0.19424747,
+            "50": 0.4172206,
+            "100": 0.66036817
+          }
+        },
+        "swordLegendary": {
+          "p50": 161,
+          "p90": 534,
+          "chance": {
+            "1": 0.00430852,
+            "3": 0.01286995,
+            "5": 0.02135776,
+            "10": 0.04225937,
+            "20": 0.08273289,
+            "50": 0.1941772,
+            "100": 0.35064962
+          }
+        },
+        "ironOrigin": {
+          "p50": 5139,
+          "p90": 17070,
+          "chance": {
+            "1": 0.00013489,
+            "3": 0.00040461,
+            "5": 0.00067426,
+            "10": 0.00134806,
+            "20": 0.0026943,
+            "50": 0.00672215,
+            "100": 0.01339912
+          }
+        },
+        "twoHighEffects": {
+          "p50": 32,
+          "p90": 106,
+          "chance": {
+            "1": 0.02159829,
+            "3": 0.0634055,
+            "5": 0.10342628,
+            "10": 0.19615556,
+            "20": 0.35383412,
+            "50": 0.66437055,
+            "100": 0.88735287
+          }
+        }
+      }
+    },
+    {
+      "site": "map1_grassland",
+      "star": 1,
+      "scenario": [
+        0.3,
+        0.8,
+        1,
+        true
+      ],
+      "incense": true,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 2.17467,
+          "rarity": [
+            0.785,
+            0.59067,
+            0.37633,
+            0.24433,
+            0.11967,
+            0.04767,
+            0.011
+          ],
+          "cat": [
+            1.108,
+            0.52267,
+            0.08833,
+            0.191,
+            0.26467
+          ],
+          "ge1": 0.164,
+          "origin": 0.011,
+          "swordHigh": 0.03633,
+          "ironOrigin": 0.001,
+          "twoHighEffects": 0.02433,
+          "sale": 294.605,
+          "fragments": 2.24433,
+          "powder": 0,
+          "battleGold": 1185.51,
+          "gearP10": 1,
+          "gearP50": 2,
+          "gearP90": 4,
+          "noGear": 0.08267
+        },
+        "3": {
+          "gear": 6.49167,
+          "rarity": [
+            2.297,
+            1.813,
+            1.153,
+            0.71567,
+            0.327,
+            0.15167,
+            0.03433
+          ],
+          "cat": [
+            3.33033,
+            1.56467,
+            0.26,
+            0.53733,
+            0.79933
+          ],
+          "ge1": 0.40533,
+          "origin": 0.034,
+          "swordHigh": 0.09667,
+          "ironOrigin": 0.00233,
+          "twoHighEffects": 0.07467,
+          "sale": 879.37167,
+          "fragments": 6.712,
+          "powder": 0,
+          "battleGold": 3553.22333,
+          "gearP10": 4,
+          "gearP50": 6,
+          "gearP90": 9,
+          "noGear": 0.00067
+        },
+        "5": {
+          "gear": 10.77467,
+          "rarity": [
+            3.82867,
+            2.99167,
+            1.94033,
+            1.17367,
+            0.53333,
+            0.25333,
+            0.05367
+          ],
+          "cat": [
+            5.50267,
+            2.61267,
+            0.44467,
+            0.88267,
+            1.332
+          ],
+          "ge1": 0.56967,
+          "origin": 0.053,
+          "swordHigh": 0.14867,
+          "ironOrigin": 0.005,
+          "twoHighEffects": 0.11,
+          "sale": 1458.89167,
+          "fragments": 11.13533,
+          "powder": 0,
+          "battleGold": 5922.60333,
+          "gearP10": 7,
+          "gearP50": 11,
+          "gearP90": 14,
+          "noGear": 0
+        },
+        "10": {
+          "gear": 21.55433,
+          "rarity": [
+            7.61767,
+            6.02833,
+            3.84133,
+            2.36433,
+            1.06333,
+            0.53433,
+            0.105
+          ],
+          "cat": [
+            10.95233,
+            5.27767,
+            0.89,
+            1.761,
+            2.67333
+          ],
+          "ge1": 0.816,
+          "origin": 0.101,
+          "swordHigh": 0.283,
+          "ironOrigin": 0.01033,
+          "twoHighEffects": 0.20833,
+          "sale": 2919.74,
+          "fragments": 22.29867,
+          "powder": 0,
+          "battleGold": 11841.99333,
+          "gearP10": 16,
+          "gearP50": 22,
+          "gearP90": 26,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 43.10167,
+          "rarity": [
+            15.18767,
+            12.10367,
+            7.68,
+            4.703,
+            2.136,
+            1.07533,
+            0.216
+          ],
+          "cat": [
+            21.93567,
+            10.582,
+            1.74133,
+            3.511,
+            5.33167
+          ],
+          "ge1": 0.971,
+          "origin": 0.19833,
+          "swordHigh": 0.49933,
+          "ironOrigin": 0.024,
+          "twoHighEffects": 0.368,
+          "sale": 5839.52167,
+          "fragments": 44.609,
+          "powder": 0,
+          "battleGold": 23687.05,
+          "gearP10": 36,
+          "gearP50": 43,
+          "gearP90": 50,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 107.87667,
+          "rarity": [
+            37.90867,
+            30.27967,
+            19.31167,
+            11.79567,
+            5.33467,
+            2.704,
+            0.54233
+          ],
+          "cat": [
+            54.86467,
+            26.515,
+            4.421,
+            8.81,
+            13.266
+          ],
+          "ge1": 0.99967,
+          "origin": 0.426,
+          "swordHigh": 0.83967,
+          "ironOrigin": 0.058,
+          "twoHighEffects": 0.67333,
+          "sale": 14618.70833,
+          "fragments": 111.66533,
+          "powder": 0,
+          "battleGold": 59213.58333,
+          "gearP10": 96,
+          "gearP50": 108,
+          "gearP90": 119,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 215.98,
+          "rarity": [
+            75.659,
+            60.578,
+            38.75067,
+            23.698,
+            10.81533,
+            5.38133,
+            1.09767
+          ],
+          "cat": [
+            110.00533,
+            52.97867,
+            8.81933,
+            17.65067,
+            26.526
+          ],
+          "ge1": 1,
+          "origin": 0.66933,
+          "swordHigh": 0.971,
+          "ironOrigin": 0.11067,
+          "twoHighEffects": 0.89,
+          "sale": 29278.525,
+          "fragments": 223.55667,
+          "powder": 0,
+          "battleGold": 118414.34333,
+          "gearP10": 200,
+          "gearP50": 216,
+          "gearP90": 233,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 1,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 12,
+          "p90": 23,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 5,
+          "p90": 14,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 63,
+          "p90": 101,
+          "censoredAt100": 0.33067
+        },
+        "firstSwordHigh": {
+          "p50": 21,
+          "p90": 65,
+          "censoredAt100": 0.029
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.88933
+        },
+        "firstTwoHighEffects": {
+          "p50": 32,
+          "p90": 101,
+          "censoredAt100": 0.11
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 4,
+          "p90": 14,
+          "chance": {
+            "1": 0.16016814,
+            "3": 0.40765185,
+            "5": 0.58220645,
+            "10": 0.82544855,
+            "20": 0.96953179,
+            "50": 0.99983796,
+            "100": 0.99999997
+          }
+        },
+        "origin": {
+          "p50": 65,
+          "p90": 214,
+          "chance": {
+            "1": 0.01074083,
+            "3": 0.03187764,
+            "5": 0.05256283,
+            "10": 0.10236281,
+            "20": 0.19424747,
+            "50": 0.4172206,
+            "100": 0.66036817
+          }
+        },
+        "swordLegendary": {
+          "p50": 20,
+          "p90": 66,
+          "chance": {
+            "1": 0.03469939,
+            "3": 0.10052782,
+            "5": 0.16186709,
+            "10": 0.29753323,
+            "20": 0.50654044,
+            "50": 0.8289477,
+            "100": 0.97074111
+          }
+        },
+        "ironOrigin": {
+          "p50": 630,
+          "p90": 2091,
+          "chance": {
+            "1": 0.00110066,
+            "3": 0.00329835,
+            "5": 0.0054912,
+            "10": 0.01095224,
+            "20": 0.02178453,
+            "50": 0.05357477,
+            "100": 0.10427927
+          }
+        },
+        "twoHighEffects": {
+          "p50": 32,
+          "p90": 106,
+          "chance": {
+            "1": 0.02159829,
+            "3": 0.0634055,
+            "5": 0.10342628,
+            "10": 0.19615556,
+            "20": 0.35383412,
+            "50": 0.66437055,
+            "100": 0.88735287
+          }
+        }
+      }
+    },
+    {
+      "site": "map1_grassland",
+      "star": 1,
+      "scenario": [
+        0.5,
+        0.8,
+        1,
+        true
+      ],
+      "incense": false,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 3.60733,
+          "rarity": [
+            1.29333,
+            0.98367,
+            0.643,
+            0.403,
+            0.186,
+            0.08433,
+            0.014
+          ],
+          "cat": [
+            1.42367,
+            1.10533,
+            0.183,
+            0.37367,
+            0.52167
+          ],
+          "ge1": 0.25267,
+          "origin": 0.014,
+          "swordHigh": 0.008,
+          "ironOrigin": 0.00067,
+          "twoHighEffects": 0.04267,
+          "sale": 488.44667,
+          "fragments": 3.71967,
+          "powder": 0,
+          "battleGold": 1185.51,
+          "gearP10": 2,
+          "gearP50": 4,
+          "gearP90": 5,
+          "noGear": 0.00833
+        },
+        "3": {
+          "gear": 10.72367,
+          "rarity": [
+            3.80433,
+            2.995,
+            1.902,
+            1.182,
+            0.53267,
+            0.25833,
+            0.04933
+          ],
+          "cat": [
+            4.28833,
+            3.24833,
+            0.53433,
+            1.091,
+            1.56167
+          ],
+          "ge1": 0.57667,
+          "origin": 0.04833,
+          "swordHigh": 0.022,
+          "ironOrigin": 0.00067,
+          "twoHighEffects": 0.11467,
+          "sale": 1452.03667,
+          "fragments": 11.08067,
+          "powder": 0,
+          "battleGold": 3553.22333,
+          "gearP10": 8,
+          "gearP50": 11,
+          "gearP90": 14,
+          "noGear": 0
+        },
+        "5": {
+          "gear": 17.848,
+          "rarity": [
+            6.3,
+            5.023,
+            3.17667,
+            1.94433,
+            0.881,
+            0.43733,
+            0.08567
+          ],
+          "cat": [
+            7.13333,
+            5.35067,
+            0.896,
+            1.81167,
+            2.65633
+          ],
+          "ge1": 0.75933,
+          "origin": 0.08333,
+          "swordHigh": 0.03367,
+          "ironOrigin": 0.00167,
+          "twoHighEffects": 0.172,
+          "sale": 2417.03,
+          "fragments": 18.45667,
+          "powder": 0,
+          "battleGold": 5922.60333,
+          "gearP10": 14,
+          "gearP50": 18,
+          "gearP90": 22,
+          "noGear": 0
+        },
+        "10": {
+          "gear": 35.64533,
+          "rarity": [
+            12.48667,
+            10.08,
+            6.35033,
+            3.91567,
+            1.746,
+            0.89533,
+            0.17133
+          ],
+          "cat": [
+            14.312,
+            10.665,
+            1.80267,
+            3.54133,
+            5.32433
+          ],
+          "ge1": 0.93733,
+          "origin": 0.159,
+          "swordHigh": 0.069,
+          "ironOrigin": 0.002,
+          "twoHighEffects": 0.31867,
+          "sale": 4829.63,
+          "fragments": 36.88333,
+          "powder": 0,
+          "battleGold": 11841.99333,
+          "gearP10": 30,
+          "gearP50": 36,
+          "gearP90": 42,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 71.50767,
+          "rarity": [
+            25.10633,
+            20.008,
+            12.832,
+            7.89467,
+            3.50867,
+            1.79967,
+            0.35833
+          ],
+          "cat": [
+            28.58833,
+            21.42267,
+            3.62733,
+            7.14067,
+            10.72867
+          ],
+          "ge1": 0.99667,
+          "origin": 0.30033,
+          "swordHigh": 0.132,
+          "ironOrigin": 0.00433,
+          "twoHighEffects": 0.531,
+          "sale": 9691.985,
+          "fragments": 74.024,
+          "powder": 0,
+          "battleGold": 23687.05,
+          "gearP10": 63,
+          "gearP50": 72,
+          "gearP90": 80,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 178.82967,
+          "rarity": [
+            62.78033,
+            50.09933,
+            32.058,
+            19.695,
+            8.872,
+            4.427,
+            0.898
+          ],
+          "cat": [
+            71.479,
+            53.74533,
+            9.001,
+            17.87433,
+            26.73
+          ],
+          "ge1": 1,
+          "origin": 0.59833,
+          "swordHigh": 0.29533,
+          "ironOrigin": 0.01267,
+          "twoHighEffects": 0.838,
+          "sale": 24236.87833,
+          "fragments": 185.05267,
+          "powder": 0,
+          "battleGold": 59213.58333,
+          "gearP10": 166,
+          "gearP50": 179,
+          "gearP90": 192,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 357.688,
+          "rarity": [
+            125.37467,
+            100.178,
+            64.25067,
+            39.284,
+            17.90333,
+            8.892,
+            1.80533
+          ],
+          "cat": [
+            142.98967,
+            107.368,
+            17.91333,
+            35.87333,
+            53.54367
+          ],
+          "ge1": 1,
+          "origin": 0.83467,
+          "swordHigh": 0.506,
+          "ironOrigin": 0.02433,
+          "twoHighEffects": 0.974,
+          "sale": 48487.68667,
+          "fragments": 370.19067,
+          "powder": 0,
+          "battleGold": 118414.34333,
+          "gearP10": 339,
+          "gearP50": 358,
+          "gearP90": 376,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 1,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 8,
+          "p90": 13,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 3,
+          "p90": 9,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 39,
+          "p90": 101,
+          "censoredAt100": 0.16533
+        },
+        "firstSwordHigh": {
+          "p50": 99,
+          "p90": 101,
+          "censoredAt100": 0.494
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.97567
+        },
+        "firstTwoHighEffects": {
+          "p50": 19,
+          "p90": 64,
+          "censoredAt100": 0.026
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 3,
+          "p90": 8,
+          "chance": {
+            "1": 0.25268951,
+            "3": 0.58264729,
+            "5": 0.76691979,
+            "10": 0.94567362,
+            "20": 0.99704864,
+            "50": 0.99999953,
+            "100": 1
+          }
+        },
+        "origin": {
+          "p50": 39,
+          "p90": 129,
+          "chance": {
+            "1": 0.01773594,
+            "3": 0.05226971,
+            "5": 0.08558937,
+            "10": 0.1638532,
+            "20": 0.30085854,
+            "50": 0.59129246,
+            "100": 0.83295815
+          }
+        },
+        "swordLegendary": {
+          "p50": 97,
+          "p90": 322,
+          "chance": {
+            "1": 0.00712769,
+            "3": 0.02123102,
+            "5": 0.03513402,
+            "10": 0.06903365,
+            "20": 0.13330165,
+            "50": 0.3006897,
+            "100": 0.51096511
+          }
+        },
+        "ironOrigin": {
+          "p50": 3103,
+          "p90": 10306,
+          "chance": {
+            "1": 0.00022342,
+            "3": 0.0006701,
+            "5": 0.00111658,
+            "10": 0.00223191,
+            "20": 0.00445884,
+            "50": 0.01110986,
+            "100": 0.02209628
+          }
+        },
+        "twoHighEffects": {
+          "p50": 20,
+          "p90": 64,
+          "chance": {
+            "1": 0.03555245,
+            "3": 0.10291036,
+            "5": 0.16556394,
+            "10": 0.30371646,
+            "20": 0.51518923,
+            "50": 0.83634448,
+            "100": 0.97321687
+          }
+        }
+      }
+    },
+    {
+      "site": "map1_grassland",
+      "star": 1,
+      "scenario": [
+        0.5,
+        0.8,
+        1,
+        true
+      ],
+      "incense": true,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 3.60733,
+          "rarity": [
+            1.29333,
+            0.98367,
+            0.643,
+            0.403,
+            0.186,
+            0.08433,
+            0.014
+          ],
+          "cat": [
+            1.839,
+            0.895,
+            0.14867,
+            0.28867,
+            0.436
+          ],
+          "ge1": 0.25267,
+          "origin": 0.014,
+          "swordHigh": 0.05667,
+          "ironOrigin": 0.00167,
+          "twoHighEffects": 0.04267,
+          "sale": 488.44667,
+          "fragments": 3.71967,
+          "powder": 0,
+          "battleGold": 1185.51,
+          "gearP10": 2,
+          "gearP50": 4,
+          "gearP90": 5,
+          "noGear": 0.00833
+        },
+        "3": {
+          "gear": 10.72367,
+          "rarity": [
+            3.80433,
+            2.995,
+            1.902,
+            1.182,
+            0.53267,
+            0.25833,
+            0.04933
+          ],
+          "cat": [
+            5.49267,
+            2.64033,
+            0.43733,
+            0.86667,
+            1.28667
+          ],
+          "ge1": 0.57667,
+          "origin": 0.04833,
+          "swordHigh": 0.15333,
+          "ironOrigin": 0.00467,
+          "twoHighEffects": 0.11467,
+          "sale": 1452.03667,
+          "fragments": 11.08067,
+          "powder": 0,
+          "battleGold": 3553.22333,
+          "gearP10": 8,
+          "gearP50": 11,
+          "gearP90": 14,
+          "noGear": 0
+        },
+        "5": {
+          "gear": 17.848,
+          "rarity": [
+            6.3,
+            5.023,
+            3.17667,
+            1.94433,
+            0.881,
+            0.43733,
+            0.08567
+          ],
+          "cat": [
+            9.11133,
+            4.365,
+            0.74,
+            1.448,
+            2.18367
+          ],
+          "ge1": 0.75933,
+          "origin": 0.08333,
+          "swordHigh": 0.248,
+          "ironOrigin": 0.008,
+          "twoHighEffects": 0.172,
+          "sale": 2417.03,
+          "fragments": 18.45667,
+          "powder": 0,
+          "battleGold": 5922.60333,
+          "gearP10": 14,
+          "gearP50": 18,
+          "gearP90": 22,
+          "noGear": 0
+        },
+        "10": {
+          "gear": 35.64533,
+          "rarity": [
+            12.48667,
+            10.08,
+            6.35033,
+            3.91567,
+            1.746,
+            0.89533,
+            0.17133
+          ],
+          "cat": [
+            18.22667,
+            8.73367,
+            1.41567,
+            2.896,
+            4.37333
+          ],
+          "ge1": 0.93733,
+          "origin": 0.159,
+          "swordHigh": 0.44033,
+          "ironOrigin": 0.018,
+          "twoHighEffects": 0.31867,
+          "sale": 4829.63,
+          "fragments": 36.88333,
+          "powder": 0,
+          "battleGold": 11841.99333,
+          "gearP10": 30,
+          "gearP50": 36,
+          "gearP90": 42,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 71.50767,
+          "rarity": [
+            25.10633,
+            20.008,
+            12.832,
+            7.89467,
+            3.50867,
+            1.79967,
+            0.35833
+          ],
+          "cat": [
+            36.48233,
+            17.52233,
+            2.90633,
+            5.828,
+            8.76867
+          ],
+          "ge1": 0.99667,
+          "origin": 0.30033,
+          "swordHigh": 0.69467,
+          "ironOrigin": 0.03767,
+          "twoHighEffects": 0.531,
+          "sale": 9691.985,
+          "fragments": 74.024,
+          "powder": 0,
+          "battleGold": 23687.05,
+          "gearP10": 63,
+          "gearP50": 72,
+          "gearP90": 80,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 178.82967,
+          "rarity": [
+            62.78033,
+            50.09933,
+            32.058,
+            19.695,
+            8.872,
+            4.427,
+            0.898
+          ],
+          "cat": [
+            91.22667,
+            43.913,
+            7.30733,
+            14.55267,
+            21.83
+          ],
+          "ge1": 1,
+          "origin": 0.59833,
+          "swordHigh": 0.94467,
+          "ironOrigin": 0.089,
+          "twoHighEffects": 0.838,
+          "sale": 24236.87833,
+          "fragments": 185.05267,
+          "powder": 0,
+          "battleGold": 59213.58333,
+          "gearP10": 166,
+          "gearP50": 179,
+          "gearP90": 192,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 357.688,
+          "rarity": [
+            125.37467,
+            100.178,
+            64.25067,
+            39.284,
+            17.90333,
+            8.892,
+            1.80533
+          ],
+          "cat": [
+            182.377,
+            87.71567,
+            14.66867,
+            29.23,
+            43.69667
+          ],
+          "ge1": 1,
+          "origin": 0.83467,
+          "swordHigh": 0.99833,
+          "ironOrigin": 0.177,
+          "twoHighEffects": 0.974,
+          "sale": 48487.68667,
+          "fragments": 370.19067,
+          "powder": 0,
+          "battleGold": 118414.34333,
+          "gearP10": 339,
+          "gearP50": 358,
+          "gearP90": 376,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 1,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 8,
+          "p90": 14,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 3,
+          "p90": 9,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 39,
+          "p90": 101,
+          "censoredAt100": 0.16533
+        },
+        "firstSwordHigh": {
+          "p50": 12,
+          "p90": 41,
+          "censoredAt100": 0.00167
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.823
+        },
+        "firstTwoHighEffects": {
+          "p50": 19,
+          "p90": 64,
+          "censoredAt100": 0.026
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 3,
+          "p90": 8,
+          "chance": {
+            "1": 0.25268951,
+            "3": 0.58264729,
+            "5": 0.76691979,
+            "10": 0.94567362,
+            "20": 0.99704864,
+            "50": 0.99999953,
+            "100": 1
+          }
+        },
+        "origin": {
+          "p50": 39,
+          "p90": 129,
+          "chance": {
+            "1": 0.01773594,
+            "3": 0.05226971,
+            "5": 0.08558937,
+            "10": 0.1638532,
+            "20": 0.30085854,
+            "50": 0.59129246,
+            "100": 0.83295815
+          }
+        },
+        "swordLegendary": {
+          "p50": 12,
+          "p90": 40,
+          "chance": {
+            "1": 0.0568996,
+            "3": 0.16117031,
+            "5": 0.25391269,
+            "10": 0.44335373,
+            "20": 0.69014493,
+            "50": 0.9465563,
+            "100": 0.99714377
+          }
+        },
+        "ironOrigin": {
+          "p50": 380,
+          "p90": 1263,
+          "chance": {
+            "1": 0.00182253,
+            "3": 0.00545762,
+            "5": 0.00907947,
+            "10": 0.01807651,
+            "20": 0.03582626,
+            "50": 0.08717349,
+            "100": 0.16674775
+          }
+        },
+        "twoHighEffects": {
+          "p50": 20,
+          "p90": 64,
+          "chance": {
+            "1": 0.03555245,
+            "3": 0.10291036,
+            "5": 0.16556394,
+            "10": 0.30371646,
+            "20": 0.51518923,
+            "50": 0.83634448,
+            "100": 0.97321687
+          }
+        }
+      }
+    },
+    {
+      "site": "map1_grassland",
+      "star": 1,
+      "scenario": [
+        0.7,
+        0.8,
+        1,
+        true
+      ],
+      "incense": false,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 5.00467,
+          "rarity": [
+            1.76933,
+            1.376,
+            0.90367,
+            0.56467,
+            0.24967,
+            0.11767,
+            0.02367
+          ],
+          "cat": [
+            1.97333,
+            1.51233,
+            0.24933,
+            0.51933,
+            0.75033
+          ],
+          "ge1": 0.32667,
+          "origin": 0.023,
+          "swordHigh": 0.01067,
+          "ironOrigin": 0.00033,
+          "twoHighEffects": 0.05667,
+          "sale": 678.23,
+          "fragments": 5.16967,
+          "powder": 0,
+          "battleGold": 1185.51,
+          "gearP10": 3,
+          "gearP50": 5,
+          "gearP90": 7,
+          "noGear": 0.00067
+        },
+        "3": {
+          "gear": 14.988,
+          "rarity": [
+            5.249,
+            4.21233,
+            2.71667,
+            1.627,
+            0.74867,
+            0.37,
+            0.06433
+          ],
+          "cat": [
+            5.94867,
+            4.48533,
+            0.74933,
+            1.53133,
+            2.27333
+          ],
+          "ge1": 0.69867,
+          "origin": 0.063,
+          "swordHigh": 0.03167,
+          "ironOrigin": 0.00167,
+          "twoHighEffects": 0.14367,
+          "sale": 2030.64667,
+          "fragments": 15.48667,
+          "powder": 0,
+          "battleGold": 3553.22333,
+          "gearP10": 12,
+          "gearP50": 15,
+          "gearP90": 18,
+          "noGear": 0
+        },
+        "5": {
+          "gear": 24.94833,
+          "rarity": [
+            8.749,
+            6.98567,
+            4.51333,
+            2.72833,
+            1.24367,
+            0.61267,
+            0.11567
+          ],
+          "cat": [
+            9.86967,
+            7.48433,
+            1.26367,
+            2.53533,
+            3.79533
+          ],
+          "ge1": 0.86667,
+          "origin": 0.11133,
+          "swordHigh": 0.04867,
+          "ironOrigin": 0.003,
+          "twoHighEffects": 0.223,
+          "sale": 3380.75667,
+          "fragments": 25.79233,
+          "powder": 0,
+          "battleGold": 5922.60333,
+          "gearP10": 21,
+          "gearP50": 25,
+          "gearP90": 29,
+          "noGear": 0
+        },
+        "10": {
+          "gear": 49.94533,
+          "rarity": [
+            17.503,
+            14.00333,
+            8.986,
+            5.47167,
+            2.49367,
+            1.23833,
+            0.24933
+          ],
+          "cat": [
+            19.855,
+            14.936,
+            2.551,
+            5.038,
+            7.56533
+          ],
+          "ge1": 0.98333,
+          "origin": 0.224,
+          "swordHigh": 0.092,
+          "ironOrigin": 0.00333,
+          "twoHighEffects": 0.40767,
+          "sale": 6769.80833,
+          "fragments": 51.68233,
+          "powder": 0,
+          "battleGold": 11841.99333,
+          "gearP10": 44,
+          "gearP50": 50,
+          "gearP90": 55,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 99.94267,
+          "rarity": [
+            35.01567,
+            27.99267,
+            18.034,
+            10.919,
+            4.99667,
+            2.47633,
+            0.50833
+          ],
+          "cat": [
+            39.74233,
+            29.95267,
+            5.08733,
+            10.03167,
+            15.12867
+          ],
+          "ge1": 1,
+          "origin": 0.40133,
+          "swordHigh": 0.179,
+          "ironOrigin": 0.00733,
+          "twoHighEffects": 0.64533,
+          "sale": 13547.68333,
+          "fragments": 103.43567,
+          "powder": 0,
+          "battleGold": 23687.05,
+          "gearP10": 92,
+          "gearP50": 100,
+          "gearP90": 108,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 249.82533,
+          "rarity": [
+            87.61833,
+            69.98633,
+            44.98233,
+            27.366,
+            12.43467,
+            6.20567,
+            1.232
+          ],
+          "cat": [
+            99.64133,
+            74.861,
+            12.66633,
+            24.988,
+            37.66867
+          ],
+          "ge1": 1,
+          "origin": 0.703,
+          "swordHigh": 0.40067,
+          "ironOrigin": 0.01667,
+          "twoHighEffects": 0.91567,
+          "sale": 33860.065,
+          "fragments": 258.495,
+          "powder": 0,
+          "battleGold": 59213.58333,
+          "gearP10": 237,
+          "gearP50": 250,
+          "gearP90": 262,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 499.75533,
+          "rarity": [
+            175.16467,
+            139.99967,
+            89.86533,
+            54.85033,
+            24.94167,
+            12.428,
+            2.50567
+          ],
+          "cat": [
+            199.74233,
+            149.91533,
+            25.12733,
+            49.871,
+            75.09933
+          ],
+          "ge1": 1,
+          "origin": 0.92233,
+          "swordHigh": 0.62633,
+          "ironOrigin": 0.03467,
+          "twoHighEffects": 0.99267,
+          "sale": 67742.77667,
+          "fragments": 517.19467,
+          "powder": 0,
+          "battleGold": 118414.34333,
+          "gearP10": 482,
+          "gearP50": 500,
+          "gearP90": 517,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 1,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 6,
+          "p90": 10,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 2,
+          "p90": 6,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 28,
+          "p90": 90,
+          "censoredAt100": 0.07767
+        },
+        "firstSwordHigh": {
+          "p50": 69,
+          "p90": 101,
+          "censoredAt100": 0.37367
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.96533
+        },
+        "firstTwoHighEffects": {
+          "p50": 14,
+          "p90": 47,
+          "censoredAt100": 0.00733
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 2,
+          "p90": 6,
+          "chance": {
+            "1": 0.33619348,
+            "3": 0.7075009,
+            "5": 0.87111346,
+            "10": 0.98338826,
+            "20": 0.99972405,
+            "50": 1,
+            "100": 1
+          }
+        },
+        "origin": {
+          "p50": 28,
+          "p90": 93,
+          "chance": {
+            "1": 0.02468785,
+            "3": 0.07225014,
+            "5": 0.11749299,
+            "10": 0.22118138,
+            "20": 0.39344156,
+            "50": 0.71346239,
+            "100": 0.9178962
+          }
+        },
+        "swordLegendary": {
+          "p50": 70,
+          "p90": 231,
+          "chance": {
+            "1": 0.00993989,
+            "3": 0.02952426,
+            "5": 0.04872123,
+            "10": 0.0950687,
+            "20": 0.18109934,
+            "50": 0.39315462,
+            "100": 0.63173869
+          }
+        },
+        "ironOrigin": {
+          "p50": 2222,
+          "p90": 7381,
+          "chance": {
+            "1": 0.00031194,
+            "3": 0.00093552,
+            "5": 0.00155871,
+            "10": 0.00311499,
+            "20": 0.00622028,
+            "50": 0.01547823,
+            "100": 0.03071688
+          }
+        },
+        "twoHighEffects": {
+          "p50": 14,
+          "p90": 46,
+          "chance": {
+            "1": 0.04933265,
+            "3": 0.14081687,
+            "5": 0.22349742,
+            "10": 0.39704374,
+            "20": 0.63644375,
+            "50": 0.92030537,
+            "100": 0.99364877
+          }
+        }
+      }
+    },
+    {
+      "site": "map1_grassland",
+      "star": 1,
+      "scenario": [
+        0.7,
+        0.8,
+        1,
+        true
+      ],
+      "incense": true,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 5.00467,
+          "rarity": [
+            1.76933,
+            1.376,
+            0.90367,
+            0.56467,
+            0.24967,
+            0.11767,
+            0.02367
+          ],
+          "cat": [
+            2.539,
+            1.22367,
+            0.21033,
+            0.41167,
+            0.62
+          ],
+          "ge1": 0.32667,
+          "origin": 0.023,
+          "swordHigh": 0.07567,
+          "ironOrigin": 0.002,
+          "twoHighEffects": 0.05667,
+          "sale": 678.23,
+          "fragments": 5.16967,
+          "powder": 0,
+          "battleGold": 1185.51,
+          "gearP10": 3,
+          "gearP50": 5,
+          "gearP90": 7,
+          "noGear": 0.00067
+        },
+        "3": {
+          "gear": 14.988,
+          "rarity": [
+            5.249,
+            4.21233,
+            2.71667,
+            1.627,
+            0.74867,
+            0.37,
+            0.06433
+          ],
+          "cat": [
+            7.60167,
+            3.66067,
+            0.617,
+            1.24867,
+            1.86
+          ],
+          "ge1": 0.69867,
+          "origin": 0.063,
+          "swordHigh": 0.21333,
+          "ironOrigin": 0.00933,
+          "twoHighEffects": 0.14367,
+          "sale": 2030.64667,
+          "fragments": 15.48667,
+          "powder": 0,
+          "battleGold": 3553.22333,
+          "gearP10": 12,
+          "gearP50": 15,
+          "gearP90": 18,
+          "noGear": 0
+        },
+        "5": {
+          "gear": 24.94833,
+          "rarity": [
+            8.749,
+            6.98567,
+            4.51333,
+            2.72833,
+            1.24367,
+            0.61267,
+            0.11567
+          ],
+          "cat": [
+            12.62467,
+            6.12133,
+            1.02867,
+            2.06867,
+            3.105
+          ],
+          "ge1": 0.86667,
+          "origin": 0.11133,
+          "swordHigh": 0.33033,
+          "ironOrigin": 0.015,
+          "twoHighEffects": 0.223,
+          "sale": 3380.75667,
+          "fragments": 25.79233,
+          "powder": 0,
+          "battleGold": 5922.60333,
+          "gearP10": 21,
+          "gearP50": 25,
+          "gearP90": 29,
+          "noGear": 0
+        },
+        "10": {
+          "gear": 49.94533,
+          "rarity": [
+            17.503,
+            14.00333,
+            8.986,
+            5.47167,
+            2.49367,
+            1.23833,
+            0.24933
+          ],
+          "cat": [
+            25.33067,
+            12.26167,
+            2.045,
+            4.13633,
+            6.17167
+          ],
+          "ge1": 0.98333,
+          "origin": 0.224,
+          "swordHigh": 0.55633,
+          "ironOrigin": 0.02467,
+          "twoHighEffects": 0.40767,
+          "sale": 6769.80833,
+          "fragments": 51.68233,
+          "powder": 0,
+          "battleGold": 11841.99333,
+          "gearP10": 44,
+          "gearP50": 50,
+          "gearP90": 55,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 99.94267,
+          "rarity": [
+            35.01567,
+            27.99267,
+            18.034,
+            10.919,
+            4.99667,
+            2.47633,
+            0.50833
+          ],
+          "cat": [
+            50.733,
+            24.547,
+            4.10467,
+            8.25367,
+            12.30433
+          ],
+          "ge1": 1,
+          "origin": 0.40133,
+          "swordHigh": 0.80667,
+          "ironOrigin": 0.05067,
+          "twoHighEffects": 0.64533,
+          "sale": 13547.68333,
+          "fragments": 103.43567,
+          "powder": 0,
+          "battleGold": 23687.05,
+          "gearP10": 92,
+          "gearP50": 100,
+          "gearP90": 108,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 249.82533,
+          "rarity": [
+            87.61833,
+            69.98633,
+            44.98233,
+            27.366,
+            12.43467,
+            6.20567,
+            1.232
+          ],
+          "cat": [
+            127.24133,
+            61.19067,
+            10.24667,
+            20.47,
+            30.67667
+          ],
+          "ge1": 1,
+          "origin": 0.703,
+          "swordHigh": 0.98033,
+          "ironOrigin": 0.12467,
+          "twoHighEffects": 0.91567,
+          "sale": 33860.065,
+          "fragments": 258.495,
+          "powder": 0,
+          "battleGold": 59213.58333,
+          "gearP10": 237,
+          "gearP50": 250,
+          "gearP90": 262,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 499.75533,
+          "rarity": [
+            175.16467,
+            139.99967,
+            89.86533,
+            54.85033,
+            24.94167,
+            12.428,
+            2.50567
+          ],
+          "cat": [
+            254.92367,
+            122.39467,
+            20.42467,
+            40.73367,
+            61.27867
+          ],
+          "ge1": 1,
+          "origin": 0.92233,
+          "swordHigh": 1,
+          "ironOrigin": 0.23167,
+          "twoHighEffects": 0.99267,
+          "sale": 67742.77667,
+          "fragments": 517.19467,
+          "powder": 0,
+          "battleGold": 118414.34333,
+          "gearP10": 482,
+          "gearP50": 500,
+          "gearP90": 517,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 1,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 5,
+          "p90": 10,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 2,
+          "p90": 6,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 28,
+          "p90": 90,
+          "censoredAt100": 0.07767
+        },
+        "firstSwordHigh": {
+          "p50": 9,
+          "p90": 29,
+          "censoredAt100": 0
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.76833
+        },
+        "firstTwoHighEffects": {
+          "p50": 14,
+          "p90": 47,
+          "censoredAt100": 0.00733
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 2,
+          "p90": 6,
+          "chance": {
+            "1": 0.33619348,
+            "3": 0.7075009,
+            "5": 0.87111346,
+            "10": 0.98338826,
+            "20": 0.99972405,
+            "50": 1,
+            "100": 1
+          }
+        },
+        "origin": {
+          "p50": 28,
+          "p90": 93,
+          "chance": {
+            "1": 0.02468785,
+            "3": 0.07225014,
+            "5": 0.11749299,
+            "10": 0.22118138,
+            "20": 0.39344156,
+            "50": 0.71346239,
+            "100": 0.9178962
+          }
+        },
+        "swordLegendary": {
+          "p50": 9,
+          "p90": 29,
+          "chance": {
+            "1": 0.07865302,
+            "3": 0.21788674,
+            "5": 0.33607949,
+            "10": 0.55920956,
+            "20": 0.80570379,
+            "50": 0.98335971,
+            "100": 0.9997231
+          }
+        },
+        "ironOrigin": {
+          "p50": 273,
+          "p90": 904,
+          "chance": {
+            "1": 0.00254394,
+            "3": 0.00761241,
+            "5": 0.01265513,
+            "10": 0.02515011,
+            "20": 0.04966769,
+            "50": 0.11958236,
+            "100": 0.22486478
+          }
+        },
+        "twoHighEffects": {
+          "p50": 14,
+          "p90": 46,
+          "chance": {
+            "1": 0.04933265,
+            "3": 0.14081687,
+            "5": 0.22349742,
+            "10": 0.39704374,
+            "20": 0.63644375,
+            "50": 0.92030537,
+            "100": 0.99364877
+          }
+        }
+      }
+    },
+    {
+      "site": "map1_grassland",
+      "star": 1,
+      "scenario": [
+        1,
+        0.8,
+        1,
+        true
+      ],
+      "incense": false,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 7.127,
+          "rarity": [
+            2.50767,
+            2.01333,
+            1.263,
+            0.777,
+            0.365,
+            0.172,
+            0.029
+          ],
+          "cat": [
+            2.83367,
+            2.14467,
+            0.339,
+            0.72367,
+            1.086
+          ],
+          "ge1": 0.43933,
+          "origin": 0.02833,
+          "swordHigh": 0.01567,
+          "ironOrigin": 0.00033,
+          "twoHighEffects": 0.07767,
+          "sale": 965.17833,
+          "fragments": 7.357,
+          "powder": 0,
+          "battleGold": 1185.51,
+          "gearP10": 6,
+          "gearP50": 7,
+          "gearP90": 8,
+          "noGear": 0
+        },
+        "3": {
+          "gear": 21.35567,
+          "rarity": [
+            7.51333,
+            5.97333,
+            3.84667,
+            2.311,
+            1.089,
+            0.522,
+            0.10033
+          ],
+          "cat": [
+            8.521,
+            6.433,
+            1.048,
+            2.13933,
+            3.21433
+          ],
+          "ge1": 0.82633,
+          "origin": 0.09667,
+          "swordHigh": 0.04433,
+          "ironOrigin": 0.00233,
+          "twoHighEffects": 0.20633,
+          "sale": 2893.76333,
+          "fragments": 22.07833,
+          "powder": 0,
+          "battleGold": 3553.22333,
+          "gearP10": 19,
+          "gearP50": 21,
+          "gearP90": 23,
+          "noGear": 0
+        },
+        "5": {
+          "gear": 35.595,
+          "rarity": [
+            12.471,
+            9.97033,
+            6.447,
+            3.85433,
+            1.798,
+            0.88367,
+            0.17067
+          ],
+          "cat": [
+            14.20833,
+            10.73033,
+            1.776,
+            3.498,
+            5.38233
+          ],
+          "ge1": 0.94967,
+          "origin": 0.15933,
+          "swordHigh": 0.071,
+          "ironOrigin": 0.00233,
+          "twoHighEffects": 0.31767,
+          "sale": 4824.60667,
+          "fragments": 36.82,
+          "powder": 0,
+          "battleGold": 5922.60333,
+          "gearP10": 33,
+          "gearP50": 36,
+          "gearP90": 38,
+          "noGear": 0
+        },
+        "10": {
+          "gear": 71.17133,
+          "rarity": [
+            24.97533,
+            19.848,
+            12.84533,
+            7.792,
+            3.58333,
+            1.778,
+            0.34933
+          ],
+          "cat": [
+            28.39,
+            21.47867,
+            3.52767,
+            7.04333,
+            10.73167
+          ],
+          "ge1": 0.99667,
+          "origin": 0.303,
+          "swordHigh": 0.12767,
+          "ironOrigin": 0.00333,
+          "twoHighEffects": 0.53467,
+          "sale": 9648.43333,
+          "fragments": 73.648,
+          "powder": 0,
+          "battleGold": 11841.99333,
+          "gearP10": 68,
+          "gearP50": 71,
+          "gearP90": 75,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 142.35167,
+          "rarity": [
+            49.892,
+            39.86867,
+            25.56567,
+            15.612,
+            7.16433,
+            3.546,
+            0.703
+          ],
+          "cat": [
+            56.95867,
+            42.80667,
+            7.08967,
+            14.141,
+            21.35567
+          ],
+          "ge1": 1,
+          "origin": 0.51633,
+          "swordHigh": 0.24,
+          "ironOrigin": 0.00933,
+          "twoHighEffects": 0.77967,
+          "sale": 19297.18,
+          "fragments": 147.30367,
+          "powder": 0,
+          "battleGold": 23687.05,
+          "gearP10": 137,
+          "gearP50": 142,
+          "gearP90": 147,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 355.85067,
+          "rarity": [
+            124.51867,
+            99.61733,
+            64.046,
+            39.19167,
+            17.812,
+            8.88767,
+            1.77733
+          ],
+          "cat": [
+            142.25467,
+            107.004,
+            17.73633,
+            35.56333,
+            53.29233
+          ],
+          "ge1": 1,
+          "origin": 0.83933,
+          "swordHigh": 0.48433,
+          "ironOrigin": 0.01933,
+          "twoHighEffects": 0.97067,
+          "sale": 48246.045,
+          "fragments": 368.293,
+          "powder": 0,
+          "battleGold": 59213.58333,
+          "gearP10": 348,
+          "gearP50": 356,
+          "gearP90": 363,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 711.66467,
+          "rarity": [
+            249.13833,
+            199.33767,
+            128.05467,
+            78.306,
+            35.54033,
+            17.71167,
+            3.576
+          ],
+          "cat": [
+            284.40567,
+            213.979,
+            35.581,
+            71.13433,
+            106.56467
+          ],
+          "ge1": 1,
+          "origin": 0.96833,
+          "swordHigh": 0.74467,
+          "ironOrigin": 0.04133,
+          "twoHighEffects": 1,
+          "sale": 96478.89,
+          "fragments": 736.52833,
+          "powder": 0,
+          "battleGold": 118414.34333,
+          "gearP10": 701,
+          "gearP50": 711,
+          "gearP90": 722,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 1,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 4,
+          "p90": 7,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 2,
+          "p90": 4,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 20,
+          "p90": 65,
+          "censoredAt100": 0.03167
+        },
+        "firstSwordHigh": {
+          "p50": 53,
+          "p90": 101,
+          "censoredAt100": 0.25533
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.95867
+        },
+        "firstTwoHighEffects": {
+          "p50": 10,
+          "p90": 32,
+          "censoredAt100": 0
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 2,
+          "p90": 4,
+          "chance": {
+            "1": 0.44619525,
+            "3": 0.83014825,
+            "5": 0.94790652,
+            "10": 0.99728627,
+            "20": 0.99999264,
+            "50": 1,
+            "100": 1
+          }
+        },
+        "origin": {
+          "p50": 20,
+          "p90": 65,
+          "chance": {
+            "1": 0.03503522,
+            "3": 0.10146628,
+            "5": 0.16332402,
+            "10": 0.2999733,
+            "20": 0.50996262,
+            "50": 0.83189795,
+            "100": 0.9717417
+          }
+        },
+        "swordLegendary": {
+          "p50": 49,
+          "p90": 162,
+          "chance": {
+            "1": 0.01414517,
+            "3": 0.04183808,
+            "5": 0.06875308,
+            "10": 0.13277918,
+            "20": 0.24792805,
+            "50": 0.50948932,
+            "100": 0.75939927
+          }
+        },
+        "ironOrigin": {
+          "p50": 1559,
+          "p90": 5177,
+          "chance": {
+            "1": 0.00044471,
+            "3": 0.00133352,
+            "5": 0.00222155,
+            "10": 0.00443816,
+            "20": 0.00885663,
+            "50": 0.02199472,
+            "100": 0.04350567
+          }
+        },
+        "twoHighEffects": {
+          "p50": 10,
+          "p90": 32,
+          "chance": {
+            "1": 0.06968081,
+            "3": 0.19481452,
+            "5": 0.30311697,
+            "10": 0.51435404,
+            "20": 0.764148,
+            "50": 0.97298538,
+            "100": 0.99927021
+          }
+        }
+      }
+    },
+    {
+      "site": "map1_grassland",
+      "star": 1,
+      "scenario": [
+        1,
+        0.8,
+        1,
+        true
+      ],
+      "incense": true,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 7.127,
+          "rarity": [
+            2.50767,
+            2.01333,
+            1.263,
+            0.777,
+            0.365,
+            0.172,
+            0.029
+          ],
+          "cat": [
+            3.63467,
+            1.72133,
+            0.295,
+            0.592,
+            0.884
+          ],
+          "ge1": 0.43933,
+          "origin": 0.02833,
+          "swordHigh": 0.112,
+          "ironOrigin": 0.00233,
+          "twoHighEffects": 0.07767,
+          "sale": 965.17833,
+          "fragments": 7.357,
+          "powder": 0,
+          "battleGold": 1185.51,
+          "gearP10": 6,
+          "gearP50": 7,
+          "gearP90": 8,
+          "noGear": 0
+        },
+        "3": {
+          "gear": 21.35567,
+          "rarity": [
+            7.51333,
+            5.97333,
+            3.84667,
+            2.311,
+            1.089,
+            0.522,
+            0.10033
+          ],
+          "cat": [
+            10.898,
+            5.21333,
+            0.88233,
+            1.74433,
+            2.61767
+          ],
+          "ge1": 0.82633,
+          "origin": 0.09667,
+          "swordHigh": 0.30033,
+          "ironOrigin": 0.00933,
+          "twoHighEffects": 0.20633,
+          "sale": 2893.76333,
+          "fragments": 22.07833,
+          "powder": 0,
+          "battleGold": 3553.22333,
+          "gearP10": 19,
+          "gearP50": 21,
+          "gearP90": 23,
+          "noGear": 0
+        },
+        "5": {
+          "gear": 35.595,
+          "rarity": [
+            12.471,
+            9.97033,
+            6.447,
+            3.85433,
+            1.798,
+            0.88367,
+            0.17067
+          ],
+          "cat": [
+            18.20267,
+            8.68533,
+            1.43367,
+            2.87267,
+            4.40067
+          ],
+          "ge1": 0.94967,
+          "origin": 0.15933,
+          "swordHigh": 0.45367,
+          "ironOrigin": 0.013,
+          "twoHighEffects": 0.31767,
+          "sale": 4824.60667,
+          "fragments": 36.82,
+          "powder": 0,
+          "battleGold": 5922.60333,
+          "gearP10": 33,
+          "gearP50": 36,
+          "gearP90": 38,
+          "noGear": 0
+        },
+        "10": {
+          "gear": 71.17133,
+          "rarity": [
+            24.97533,
+            19.848,
+            12.84533,
+            7.792,
+            3.58333,
+            1.778,
+            0.34933
+          ],
+          "cat": [
+            36.33133,
+            17.412,
+            2.89833,
+            5.76167,
+            8.768
+          ],
+          "ge1": 0.99667,
+          "origin": 0.303,
+          "swordHigh": 0.68533,
+          "ironOrigin": 0.02767,
+          "twoHighEffects": 0.53467,
+          "sale": 9648.43333,
+          "fragments": 73.648,
+          "powder": 0,
+          "battleGold": 11841.99333,
+          "gearP10": 68,
+          "gearP50": 71,
+          "gearP90": 75,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 142.35167,
+          "rarity": [
+            49.892,
+            39.86867,
+            25.56567,
+            15.612,
+            7.16433,
+            3.546,
+            0.703
+          ],
+          "cat": [
+            72.723,
+            34.83267,
+            5.817,
+            11.578,
+            17.401
+          ],
+          "ge1": 1,
+          "origin": 0.51633,
+          "swordHigh": 0.90667,
+          "ironOrigin": 0.06867,
+          "twoHighEffects": 0.77967,
+          "sale": 19297.18,
+          "fragments": 147.30367,
+          "powder": 0,
+          "battleGold": 23687.05,
+          "gearP10": 137,
+          "gearP50": 142,
+          "gearP90": 147,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 355.85067,
+          "rarity": [
+            124.51867,
+            99.61733,
+            64.046,
+            39.19167,
+            17.812,
+            8.88767,
+            1.77733
+          ],
+          "cat": [
+            181.56933,
+            87.217,
+            14.52833,
+            29.07833,
+            43.45767
+          ],
+          "ge1": 1,
+          "origin": 0.83933,
+          "swordHigh": 0.999,
+          "ironOrigin": 0.17133,
+          "twoHighEffects": 0.97067,
+          "sale": 48246.045,
+          "fragments": 368.293,
+          "powder": 0,
+          "battleGold": 59213.58333,
+          "gearP10": 348,
+          "gearP50": 356,
+          "gearP90": 363,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 711.66467,
+          "rarity": [
+            249.13833,
+            199.33767,
+            128.05467,
+            78.306,
+            35.54033,
+            17.71167,
+            3.576
+          ],
+          "cat": [
+            363.03467,
+            174.525,
+            29.07233,
+            58.07233,
+            86.96033
+          ],
+          "ge1": 1,
+          "origin": 0.96833,
+          "swordHigh": 1,
+          "ironOrigin": 0.31133,
+          "twoHighEffects": 1,
+          "sale": 96478.89,
+          "fragments": 736.52833,
+          "powder": 0,
+          "battleGold": 118414.34333,
+          "gearP10": 701,
+          "gearP50": 711,
+          "gearP90": 722,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 1,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 4,
+          "p90": 7,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 2,
+          "p90": 4,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 20,
+          "p90": 65,
+          "censoredAt100": 0.03167
+        },
+        "firstSwordHigh": {
+          "p50": 6,
+          "p90": 20,
+          "censoredAt100": 0
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.68867
+        },
+        "firstTwoHighEffects": {
+          "p50": 10,
+          "p90": 32,
+          "censoredAt100": 0
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 2,
+          "p90": 4,
+          "chance": {
+            "1": 0.44619525,
+            "3": 0.83014825,
+            "5": 0.94790652,
+            "10": 0.99728627,
+            "20": 0.99999264,
+            "50": 1,
+            "100": 1
+          }
+        },
+        "origin": {
+          "p50": 20,
+          "p90": 65,
+          "chance": {
+            "1": 0.03503522,
+            "3": 0.10146628,
+            "5": 0.16332402,
+            "10": 0.2999733,
+            "20": 0.50996262,
+            "50": 0.83189795,
+            "100": 0.9717417
+          }
+        },
+        "swordLegendary": {
+          "p50": 6,
+          "p90": 20,
+          "chance": {
+            "1": 0.1104623,
+            "3": 0.29612899,
+            "5": 0.44304284,
+            "10": 0.68979872,
+            "20": 0.90377516,
+            "50": 0.99712778,
+            "100": 0.99999175
+          }
+        },
+        "ironOrigin": {
+          "p50": 191,
+          "p90": 635,
+          "chance": {
+            "1": 0.0036252,
+            "3": 0.01083622,
+            "5": 0.01799505,
+            "10": 0.03566628,
+            "20": 0.07006048,
+            "50": 0.16605625,
+            "100": 0.30453783
+          }
+        },
+        "twoHighEffects": {
+          "p50": 10,
+          "p90": 32,
+          "chance": {
+            "1": 0.06968081,
+            "3": 0.19481452,
+            "5": 0.30311697,
+            "10": 0.51435404,
+            "20": 0.764148,
+            "50": 0.97298538,
+            "100": 0.99927021
+          }
+        }
+      }
+    },
+    {
+      "site": "map1_well",
+      "star": 1,
+      "scenario": [
+        0.3,
+        0.8,
+        1,
+        true
+      ],
+      "incense": false,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 3.14467,
+          "rarity": [
+            1.09767,
+            0.86133,
+            0.57933,
+            0.34833,
+            0.16833,
+            0.076,
+            0.01367
+          ],
+          "cat": [
+            1.85433,
+            0.643,
+            0.09967,
+            0.22767,
+            0.32
+          ],
+          "ge1": 0.233,
+          "origin": 0.01367,
+          "swordHigh": 0.00567,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.031,
+          "sale": 426.78667,
+          "fragments": 3.248,
+          "powder": 0,
+          "battleGold": 1807.28333,
+          "gearP10": 2,
+          "gearP50": 3,
+          "gearP90": 5,
+          "noGear": 0
+        },
+        "3": {
+          "gear": 9.45267,
+          "rarity": [
+            3.364,
+            2.59467,
+            1.73,
+            1.02633,
+            0.47167,
+            0.22133,
+            0.04467
+          ],
+          "cat": [
+            5.59033,
+            1.932,
+            0.311,
+            0.653,
+            0.96633
+          ],
+          "ge1": 0.53433,
+          "origin": 0.044,
+          "swordHigh": 0.01233,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.09967,
+          "sale": 1280.09833,
+          "fragments": 9.76333,
+          "powder": 0,
+          "battleGold": 5422.53,
+          "gearP10": 7,
+          "gearP50": 9,
+          "gearP90": 12,
+          "noGear": 0
+        },
+        "5": {
+          "gear": 15.658,
+          "rarity": [
+            5.57933,
+            4.312,
+            2.83933,
+            1.70633,
+            0.78,
+            0.36733,
+            0.07367
+          ],
+          "cat": [
+            9.24267,
+            3.206,
+            0.51533,
+            1.10767,
+            1.58633
+          ],
+          "ge1": 0.71833,
+          "origin": 0.072,
+          "swordHigh": 0.016,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.15333,
+          "sale": 2120.08667,
+          "fragments": 16.17267,
+          "powder": 0,
+          "battleGold": 9037.00333,
+          "gearP10": 12,
+          "gearP50": 16,
+          "gearP90": 19,
+          "noGear": 0
+        },
+        "10": {
+          "gear": 31.40467,
+          "rarity": [
+            11.03767,
+            8.75733,
+            5.67133,
+            3.45533,
+            1.55933,
+            0.77267,
+            0.151
+          ],
+          "cat": [
+            18.53467,
+            6.42267,
+            1.074,
+            2.17333,
+            3.2
+          ],
+          "ge1": 0.92033,
+          "origin": 0.14233,
+          "swordHigh": 0.03533,
+          "ironOrigin": 0.00067,
+          "twoHighEffects": 0.27567,
+          "sale": 4256.015,
+          "fragments": 32.47933,
+          "powder": 0,
+          "battleGold": 18070.99333,
+          "gearP10": 26,
+          "gearP50": 31,
+          "gearP90": 36,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 62.78633,
+          "rarity": [
+            22,
+            17.58333,
+            11.29833,
+            6.90067,
+            3.134,
+            1.555,
+            0.315
+          ],
+          "cat": [
+            37.09,
+            12.84633,
+            2.156,
+            4.27967,
+            6.41433
+          ],
+          "ge1": 0.995,
+          "origin": 0.26967,
+          "swordHigh": 0.07467,
+          "ironOrigin": 0.002,
+          "twoHighEffects": 0.468,
+          "sale": 8510.95,
+          "fragments": 64.97133,
+          "powder": 0,
+          "battleGold": 36136.44333,
+          "gearP10": 56,
+          "gearP50": 63,
+          "gearP90": 70,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 156.881,
+          "rarity": [
+            55.05667,
+            43.90233,
+            28.197,
+            17.25933,
+            7.80167,
+            3.89467,
+            0.76933
+          ],
+          "cat": [
+            92.66233,
+            32.15367,
+            5.378,
+            10.65467,
+            16.03233
+          ],
+          "ge1": 1,
+          "origin": 0.54,
+          "swordHigh": 0.18333,
+          "ironOrigin": 0.006,
+          "twoHighEffects": 0.79967,
+          "sale": 21262.90167,
+          "fragments": 162.31433,
+          "powder": 0,
+          "battleGold": 90360.35333,
+          "gearP10": 146,
+          "gearP50": 157,
+          "gearP90": 168,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 313.776,
+          "rarity": [
+            109.85967,
+            87.903,
+            56.45367,
+            34.41,
+            15.78367,
+            7.816,
+            1.55
+          ],
+          "cat": [
+            185.56633,
+            64.086,
+            10.68933,
+            21.35767,
+            32.07667
+          ],
+          "ge1": 1,
+          "origin": 0.794,
+          "swordHigh": 0.341,
+          "ironOrigin": 0.01133,
+          "twoHighEffects": 0.96367,
+          "sale": 42537.735,
+          "fragments": 324.692,
+          "powder": 0,
+          "battleGold": 180728.17,
+          "gearP10": 298,
+          "gearP50": 313,
+          "gearP90": 330,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 1,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 12,
+          "p90": 22,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 3,
+          "p90": 10,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 45,
+          "p90": 101,
+          "censoredAt100": 0.206
+        },
+        "firstSwordHigh": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.659
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.98867
+        },
+        "firstTwoHighEffects": {
+          "p50": 23,
+          "p90": 72,
+          "censoredAt100": 0.03633
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 3,
+          "p90": 9,
+          "chance": {
+            "1": 0.22602438,
+            "3": 0.53635899,
+            "5": 0.72226129,
+            "10": 0.92286121,
+            "20": 0.99404961,
+            "50": 0.99999727,
+            "100": 1
+          }
+        },
+        "origin": {
+          "p50": 45,
+          "p90": 147,
+          "chance": {
+            "1": 0.01558438,
+            "3": 0.04602831,
+            "5": 0.07553073,
+            "10": 0.14535657,
+            "20": 0.26958461,
+            "50": 0.54404205,
+            "100": 0.79210235
+          }
+        },
+        "swordLegendary": {
+          "p50": 163,
+          "p90": 539,
+          "chance": {
+            "1": 0.004267,
+            "3": 0.01274645,
+            "5": 0.02115369,
+            "10": 0.04185991,
+            "20": 0.08196756,
+            "50": 0.19249528,
+            "100": 0.34793613
+          }
+        },
+        "ironOrigin": {
+          "p50": 5189,
+          "p90": 17236,
+          "chance": {
+            "1": 0.00013359,
+            "3": 0.0004007,
+            "5": 0.00066775,
+            "10": 0.00133506,
+            "20": 0.00266833,
+            "50": 0.00665748,
+            "100": 0.01327064
+          }
+        },
+        "twoHighEffects": {
+          "p50": 22,
+          "p90": 73,
+          "chance": {
+            "1": 0.03127821,
+            "3": 0.09093024,
+            "5": 0.14690902,
+            "10": 0.27223577,
+            "20": 0.47035923,
+            "50": 0.79584805,
+            "100": 0.95832198
+          }
+        }
+      }
+    },
+    {
+      "site": "map1_well",
+      "star": 1,
+      "scenario": [
+        0.5,
+        0.8,
+        1,
+        true
+      ],
+      "incense": false,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 4.53733,
+          "rarity": [
+            1.592,
+            1.23733,
+            0.81433,
+            0.51033,
+            0.24533,
+            0.11867,
+            0.01933
+          ],
+          "cat": [
+            2.388,
+            1.08333,
+            0.177,
+            0.36467,
+            0.52433
+          ],
+          "ge1": 0.32867,
+          "origin": 0.01933,
+          "swordHigh": 0.008,
+          "ironOrigin": 0.00033,
+          "twoHighEffects": 0.04967,
+          "sale": 616.10333,
+          "fragments": 4.69467,
+          "powder": 0,
+          "battleGold": 1807.28333,
+          "gearP10": 3,
+          "gearP50": 5,
+          "gearP90": 6,
+          "noGear": 0
+        },
+        "3": {
+          "gear": 13.56933,
+          "rarity": [
+            4.79067,
+            3.73667,
+            2.457,
+            1.49367,
+            0.69533,
+            0.33067,
+            0.06533
+          ],
+          "cat": [
+            7.23567,
+            3.17,
+            0.52433,
+            1.08833,
+            1.551
+          ],
+          "ge1": 0.66533,
+          "origin": 0.06433,
+          "swordHigh": 0.021,
+          "ironOrigin": 0.00033,
+          "twoHighEffects": 0.13667,
+          "sale": 1839.55,
+          "fragments": 14.03067,
+          "powder": 0,
+          "battleGold": 5422.53,
+          "gearP10": 10,
+          "gearP50": 14,
+          "gearP90": 17,
+          "noGear": 0
+        },
+        "5": {
+          "gear": 22.535,
+          "rarity": [
+            7.92733,
+            6.29067,
+            4.08167,
+            2.45,
+            1.11733,
+            0.55333,
+            0.11467
+          ],
+          "cat": [
+            11.998,
+            5.247,
+            0.88133,
+            1.794,
+            2.61467
+          ],
+          "ge1": 0.83333,
+          "origin": 0.112,
+          "swordHigh": 0.03767,
+          "ironOrigin": 0.00067,
+          "twoHighEffects": 0.207,
+          "sale": 3053.71167,
+          "fragments": 23.31767,
+          "powder": 0,
+          "battleGold": 9037.00333,
+          "gearP10": 18,
+          "gearP50": 23,
+          "gearP90": 27,
+          "noGear": 0
+        },
+        "10": {
+          "gear": 45.149,
+          "rarity": [
+            15.842,
+            12.645,
+            8.15733,
+            4.929,
+            2.22167,
+            1.12033,
+            0.23367
+          ],
+          "cat": [
+            24.06333,
+            10.508,
+            1.775,
+            3.55433,
+            5.24833
+          ],
+          "ge1": 0.97833,
+          "origin": 0.21067,
+          "swordHigh": 0.07067,
+          "ironOrigin": 0.00067,
+          "twoHighEffects": 0.37867,
+          "sale": 6118.94333,
+          "fragments": 46.73667,
+          "powder": 0,
+          "battleGold": 18070.99333,
+          "gearP10": 39,
+          "gearP50": 45,
+          "gearP90": 51,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 90.40033,
+          "rarity": [
+            31.67933,
+            25.224,
+            16.292,
+            9.89167,
+            4.56733,
+            2.27133,
+            0.47467
+          ],
+          "cat": [
+            48.07967,
+            21.12167,
+            3.51967,
+            7.154,
+            10.52533
+          ],
+          "ge1": 0.99967,
+          "origin": 0.37833,
+          "swordHigh": 0.13233,
+          "ironOrigin": 0.00233,
+          "twoHighEffects": 0.597,
+          "sale": 12258.78167,
+          "fragments": 93.621,
+          "powder": 0,
+          "battleGold": 36136.44333,
+          "gearP10": 82,
+          "gearP50": 90,
+          "gearP90": 98,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 226.00433,
+          "rarity": [
+            79.203,
+            63.37567,
+            40.595,
+            24.79167,
+            11.30067,
+            5.61,
+            1.12833
+          ],
+          "cat": [
+            120.34633,
+            52.765,
+            8.82833,
+            17.72567,
+            26.339
+          ],
+          "ge1": 1,
+          "origin": 0.67933,
+          "swordHigh": 0.292,
+          "ironOrigin": 0.01033,
+          "twoHighEffects": 0.89967,
+          "sale": 30634.40167,
+          "fragments": 233.871,
+          "powder": 0,
+          "battleGold": 90360.35333,
+          "gearP10": 213,
+          "gearP50": 226,
+          "gearP90": 239,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 452.434,
+          "rarity": [
+            158.585,
+            126.75,
+            81.20267,
+            49.643,
+            22.66533,
+            11.302,
+            2.286
+          ],
+          "cat": [
+            240.90833,
+            105.70767,
+            17.63333,
+            35.401,
+            52.78367
+          ],
+          "ge1": 1,
+          "origin": 0.89533,
+          "swordHigh": 0.50833,
+          "ironOrigin": 0.019,
+          "twoHighEffects": 0.99,
+          "sale": 61332.84833,
+          "fragments": 468.308,
+          "powder": 0,
+          "battleGold": 180728.17,
+          "gearP10": 434,
+          "gearP50": 452,
+          "gearP90": 472,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 1,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 8,
+          "p90": 13,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 2,
+          "p90": 7,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 30,
+          "p90": 101,
+          "censoredAt100": 0.10467
+        },
+        "firstSwordHigh": {
+          "p50": 98,
+          "p90": 101,
+          "censoredAt100": 0.49167
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.981
+        },
+        "firstTwoHighEffects": {
+          "p50": 16,
+          "p90": 51,
+          "censoredAt100": 0.01
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 2,
+          "p90": 7,
+          "chance": {
+            "1": 0.30929218,
+            "3": 0.67047898,
+            "5": 0.84279301,
+            "10": 0.97528596,
+            "20": 0.99938922,
+            "50": 0.99999999,
+            "100": 1
+          }
+        },
+        "origin": {
+          "p50": 31,
+          "p90": 102,
+          "chance": {
+            "1": 0.02238144,
+            "3": 0.06565276,
+            "5": 0.1070088,
+            "10": 0.20256672,
+            "20": 0.36410016,
+            "50": 0.67754301,
+            "100": 0.89602149
+          }
+        },
+        "swordLegendary": {
+          "p50": 99,
+          "p90": 327,
+          "chance": {
+            "1": 0.00701995,
+            "3": 0.02091235,
+            "5": 0.03461039,
+            "10": 0.0680229,
+            "20": 0.13141869,
+            "50": 0.29688527,
+            "100": 0.50562967
+          }
+        },
+        "ironOrigin": {
+          "p50": 3150,
+          "p90": 10464,
+          "chance": {
+            "1": 0.00022003,
+            "3": 0.00065995,
+            "5": 0.00109967,
+            "10": 0.00219813,
+            "20": 0.00439143,
+            "50": 0.01094244,
+            "100": 0.02176515
+          }
+        },
+        "twoHighEffects": {
+          "p50": 16,
+          "p90": 51,
+          "chance": {
+            "1": 0.04476919,
+            "3": 0.12838445,
+            "5": 0.20468053,
+            "10": 0.36746694,
+            "20": 0.59990193,
+            "50": 0.89874508,
+            "100": 0.98974744
+          }
+        }
+      }
+    },
+    {
+      "site": "map2_sluice_ruins",
+      "star": 2,
+      "scenario": [
+        0.3,
+        0.8,
+        1,
+        true
+      ],
+      "incense": false,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 2.501,
+          "rarity": [
+            0.89567,
+            0.67833,
+            0.44267,
+            0.28267,
+            0.13,
+            0.057,
+            0.01467
+          ],
+          "cat": [
+            0.99233,
+            0.74933,
+            0.11567,
+            0.26767,
+            0.376
+          ],
+          "ge1": 0.18267,
+          "origin": 0.01467,
+          "swordHigh": 0.006,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.028,
+          "sale": 680.80167,
+          "fragments": 2.58733,
+          "powder": 0,
+          "battleGold": 2937.72667,
+          "gearP10": 1,
+          "gearP50": 2,
+          "gearP90": 4,
+          "noGear": 0.06333
+        },
+        "3": {
+          "gear": 7.51867,
+          "rarity": [
+            2.66,
+            2.07933,
+            1.36867,
+            0.82667,
+            0.36933,
+            0.17633,
+            0.03833
+          ],
+          "cat": [
+            3.02033,
+            2.24767,
+            0.358,
+            0.76267,
+            1.13
+          ],
+          "ge1": 0.449,
+          "origin": 0.03767,
+          "swordHigh": 0.01533,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.08167,
+          "sale": 2045.52667,
+          "fragments": 7.77167,
+          "powder": 0,
+          "battleGold": 8813.31667,
+          "gearP10": 5,
+          "gearP50": 7,
+          "gearP90": 11,
+          "noGear": 0.00033
+        },
+        "5": {
+          "gear": 12.462,
+          "rarity": [
+            4.46233,
+            3.44967,
+            2.23267,
+            1.35333,
+            0.61067,
+            0.29133,
+            0.062
+          ],
+          "cat": [
+            4.98567,
+            3.73567,
+            0.59033,
+            1.272,
+            1.87833
+          ],
+          "ge1": 0.61733,
+          "origin": 0.06133,
+          "swordHigh": 0.02267,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.12367,
+          "sale": 3387.00167,
+          "fragments": 12.87733,
+          "powder": 0,
+          "battleGold": 14683.66333,
+          "gearP10": 9,
+          "gearP50": 12,
+          "gearP90": 16,
+          "noGear": 0
+        },
+        "10": {
+          "gear": 24.98133,
+          "rarity": [
+            8.81267,
+            6.989,
+            4.47733,
+            2.717,
+            1.237,
+            0.626,
+            0.12233
+          ],
+          "cat": [
+            9.97633,
+            7.45667,
+            1.24733,
+            2.52433,
+            3.77667
+          ],
+          "ge1": 0.86333,
+          "origin": 0.116,
+          "swordHigh": 0.04367,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.23,
+          "sale": 6797.73333,
+          "fragments": 25.852,
+          "powder": 0,
+          "battleGold": 29366.03333,
+          "gearP10": 20,
+          "gearP50": 25,
+          "gearP90": 30,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 50.059,
+          "rarity": [
+            17.621,
+            14.03067,
+            8.94533,
+            5.484,
+            2.479,
+            1.24767,
+            0.25133
+          ],
+          "cat": [
+            19.96867,
+            14.98267,
+            2.537,
+            4.99733,
+            7.57333
+          ],
+          "ge1": 0.983,
+          "origin": 0.22567,
+          "swordHigh": 0.087,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.40633,
+          "sale": 13624.025,
+          "fragments": 51.80933,
+          "powder": 0,
+          "battleGold": 58730.61333,
+          "gearP10": 42,
+          "gearP50": 50,
+          "gearP90": 58,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 125.21233,
+          "rarity": [
+            43.98433,
+            35.14833,
+            22.45867,
+            13.65767,
+            6.195,
+            3.13433,
+            0.634
+          ],
+          "cat": [
+            49.96467,
+            37.55567,
+            6.30267,
+            12.45633,
+            18.933
+          ],
+          "ge1": 1,
+          "origin": 0.47333,
+          "swordHigh": 0.21367,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.72067,
+          "sale": 34081.06333,
+          "fragments": 129.61467,
+          "powder": 0,
+          "battleGold": 146849.99667,
+          "gearP10": 112,
+          "gearP50": 125,
+          "gearP90": 138,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 250.68867,
+          "rarity": [
+            87.78667,
+            70.302,
+            45.03467,
+            27.50967,
+            12.55033,
+            6.224,
+            1.28133
+          ],
+          "cat": [
+            100.29833,
+            75.07933,
+            12.52633,
+            25.02133,
+            37.76333
+          ],
+          "ge1": 1,
+          "origin": 0.72,
+          "swordHigh": 0.39533,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.928,
+          "sale": 68257.22833,
+          "fragments": 259.47533,
+          "powder": 0,
+          "battleGold": 293729.24667,
+          "gearP10": 232,
+          "gearP50": 251,
+          "gearP90": 269,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 1,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 10,
+          "p90": 18,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 4,
+          "p90": 12,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 55,
+          "p90": 101,
+          "censoredAt100": 0.28
+        },
+        "firstSwordHigh": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.60467
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 1
+        },
+        "firstTwoHighEffects": {
+          "p50": 27,
+          "p90": 90,
+          "censoredAt100": 0.072
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 4,
+          "p90": 12,
+          "chance": {
+            "1": 0.18322818,
+            "3": 0.45511829,
+            "5": 0.63650059,
+            "10": 0.86786818,
+            "20": 0.98254118,
+            "50": 0.99995972,
+            "100": 1
+          }
+        },
+        "origin": {
+          "p50": 56,
+          "p90": 184,
+          "chance": {
+            "1": 0.01246028,
+            "3": 0.03691699,
+            "5": 0.06076803,
+            "10": 0.1178433,
+            "20": 0.22179956,
+            "50": 0.4657695,
+            "100": 0.71459777
+          }
+        },
+        "swordLegendary": {
+          "p50": 139,
+          "p90": 460,
+          "chance": {
+            "1": 0.00500112,
+            "3": 0.01492845,
+            "5": 0.02475674,
+            "10": 0.04890059,
+            "20": 0.09540991,
+            "50": 0.22173129,
+            "100": 0.39429782
+          }
+        },
+        "ironOrigin": {
+          "p50": null,
+          "p90": null,
+          "chance": {
+            "1": 0,
+            "3": 0,
+            "5": 0,
+            "10": 0,
+            "20": 0,
+            "50": 0,
+            "100": 0
+          }
+        },
+        "twoHighEffects": {
+          "p50": 28,
+          "p90": 91,
+          "chance": {
+            "1": 0.02503145,
+            "3": 0.07323032,
+            "5": 0.11904641,
+            "10": 0.22392077,
+            "20": 0.39770103,
+            "50": 0.71846635,
+            "100": 0.92073881
+          }
+        }
+      }
+    },
+    {
+      "site": "map2_sluice_ruins",
+      "star": 2,
+      "scenario": [
+        0.5,
+        0.8,
+        1,
+        true
+      ],
+      "incense": false,
+      "challenge": false,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 4.197,
+          "rarity": [
+            1.50767,
+            1.14167,
+            0.742,
+            0.47,
+            0.216,
+            0.10333,
+            0.01633
+          ],
+          "cat": [
+            1.65833,
+            1.27533,
+            0.208,
+            0.43967,
+            0.61567
+          ],
+          "ge1": 0.29067,
+          "origin": 0.01633,
+          "swordHigh": 0.009,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.05033,
+          "sale": 1141.51833,
+          "fragments": 4.333,
+          "powder": 0,
+          "battleGold": 2937.72667,
+          "gearP10": 2,
+          "gearP50": 4,
+          "gearP90": 6,
+          "noGear": 0.004
+        },
+        "3": {
+          "gear": 12.53933,
+          "rarity": [
+            4.426,
+            3.52233,
+            2.22867,
+            1.385,
+            0.61933,
+            0.29967,
+            0.05833
+          ],
+          "cat": [
+            5.012,
+            3.78933,
+            0.62867,
+            1.26367,
+            1.84567
+          ],
+          "ge1": 0.63433,
+          "origin": 0.05733,
+          "swordHigh": 0.02367,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.12767,
+          "sale": 3410.595,
+          "fragments": 12.95567,
+          "powder": 0,
+          "battleGold": 8813.31667,
+          "gearP10": 9,
+          "gearP50": 12,
+          "gearP90": 16,
+          "noGear": 0
+        },
+        "5": {
+          "gear": 20.83567,
+          "rarity": [
+            7.345,
+            5.84867,
+            3.71333,
+            2.28567,
+            1.031,
+            0.51233,
+            0.09967
+          ],
+          "cat": [
+            8.321,
+            6.279,
+            1.05033,
+            2.09233,
+            3.093
+          ],
+          "ge1": 0.80633,
+          "origin": 0.09633,
+          "swordHigh": 0.03967,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.19867,
+          "sale": 5668.80833,
+          "fragments": 21.54733,
+          "powder": 0,
+          "battleGold": 14683.66333,
+          "gearP10": 16,
+          "gearP50": 21,
+          "gearP90": 26,
+          "noGear": 0
+        },
+        "10": {
+          "gear": 41.687,
+          "rarity": [
+            14.59867,
+            11.75433,
+            7.459,
+            4.59033,
+            2.02333,
+            1.059,
+            0.20233
+          ],
+          "cat": [
+            16.69067,
+            12.51733,
+            2.10433,
+            4.14967,
+            6.225
+          ],
+          "ge1": 0.959,
+          "origin": 0.185,
+          "swordHigh": 0.07733,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.364,
+          "sale": 11346.705,
+          "fragments": 43.15067,
+          "powder": 0,
+          "battleGold": 29366.03333,
+          "gearP10": 35,
+          "gearP50": 42,
+          "gearP90": 48,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 83.513,
+          "rarity": [
+            29.31533,
+            23.34567,
+            14.977,
+            9.23467,
+            4.10967,
+            2.10533,
+            0.42533
+          ],
+          "cat": [
+            33.44567,
+            24.98067,
+            4.21333,
+            8.353,
+            12.52033
+          ],
+          "ge1": 0.99867,
+          "origin": 0.34633,
+          "swordHigh": 0.15033,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.586,
+          "sale": 22737.40333,
+          "fragments": 86.469,
+          "powder": 0,
+          "battleGold": 58730.61333,
+          "gearP10": 74,
+          "gearP50": 83,
+          "gearP90": 93,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 208.84233,
+          "rarity": [
+            73.244,
+            58.55467,
+            37.45867,
+            22.97433,
+            10.38467,
+            5.18167,
+            1.04433
+          ],
+          "cat": [
+            83.52067,
+            62.71767,
+            10.517,
+            20.88833,
+            31.19867
+          ],
+          "ge1": 1,
+          "origin": 0.64933,
+          "swordHigh": 0.33733,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.87733,
+          "sale": 56853.04333,
+          "fragments": 216.11267,
+          "powder": 0,
+          "battleGold": 146849.99667,
+          "gearP10": 194,
+          "gearP50": 209,
+          "gearP90": 224,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 418.091,
+          "rarity": [
+            146.70067,
+            116.98833,
+            75.06033,
+            45.94533,
+            20.88233,
+            10.41167,
+            2.10233
+          ],
+          "cat": [
+            167.27367,
+            125.43967,
+            20.94267,
+            41.867,
+            62.568
+          ],
+          "ge1": 1,
+          "origin": 0.88033,
+          "swordHigh": 0.55533,
+          "ironOrigin": 0,
+          "twoHighEffects": 0.98233,
+          "sale": 113826.35667,
+          "fragments": 432.70733,
+          "powder": 0,
+          "battleGold": 293729.24667,
+          "gearP10": 397,
+          "gearP50": 418,
+          "gearP90": 439,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 1,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 6,
+          "p90": 11,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 3,
+          "p90": 8,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 33,
+          "p90": 101,
+          "censoredAt100": 0.11967
+        },
+        "firstSwordHigh": {
+          "p50": 85,
+          "p90": 101,
+          "censoredAt100": 0.44467
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 1
+        },
+        "firstTwoHighEffects": {
+          "p50": 16,
+          "p90": 55,
+          "censoredAt100": 0.01767
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 3,
+          "p90": 7,
+          "chance": {
+            "1": 0.28786112,
+            "3": 0.63884462,
+            "5": 0.81684302,
+            "10": 0.96645352,
+            "20": 0.99887463,
+            "50": 0.99999996,
+            "100": 1
+          }
+        },
+        "origin": {
+          "p50": 34,
+          "p90": 111,
+          "chance": {
+            "1": 0.02068872,
+            "3": 0.06079094,
+            "5": 0.099251,
+            "10": 0.18865123,
+            "20": 0.34171318,
+            "50": 0.64840888,
+            "100": 0.87638368
+          }
+        },
+        "swordLegendary": {
+          "p50": 83,
+          "p90": 276,
+          "chance": {
+            "1": 0.00832259,
+            "3": 0.02476054,
+            "5": 0.04092602,
+            "10": 0.08017711,
+            "20": 0.15392585,
+            "50": 0.34155263,
+            "100": 0.56644705
+          }
+        },
+        "ironOrigin": {
+          "p50": null,
+          "p90": null,
+          "chance": {
+            "1": 0,
+            "3": 0,
+            "5": 0,
+            "10": 0,
+            "20": 0,
+            "50": 0,
+            "100": 0
+          }
+        },
+        "twoHighEffects": {
+          "p50": 17,
+          "p90": 55,
+          "chance": {
+            "1": 0.04140191,
+            "3": 0.11913435,
+            "5": 0.19056349,
+            "10": 0.34481253,
+            "20": 0.57072938,
+            "50": 0.87926646,
+            "100": 0.98542341
+          }
+        }
+      }
+    },
+    {
+      "site": "map1_grassland",
+      "star": 1,
+      "scenario": [
+        0.5,
+        0.8,
+        1,
+        true
+      ],
+      "incense": false,
+      "challenge": true,
+      "units": {
+        "sale": "全売却上限",
+        "fragments": "全分解の代替ケース",
+        "twoHighEffects": "独立一様な数値抽選のみの設計用上限（固定値や候補枯渇は未反映）"
+      },
+      "at": {
+        "1": {
+          "gear": 3.668,
+          "rarity": [
+            1.313,
+            1.001,
+            0.65433,
+            0.41133,
+            0.186,
+            0.08833,
+            0.014
+          ],
+          "cat": [
+            1.42333,
+            1.09533,
+            0.22867,
+            0.37433,
+            0.54633
+          ],
+          "ge1": 0.25733,
+          "origin": 0.014,
+          "swordHigh": 0.008,
+          "ironOrigin": 0.00067,
+          "twoHighEffects": 0.04267,
+          "sale": 496.715,
+          "fragments": 3.78433,
+          "powder": 0,
+          "battleGold": 1242.77,
+          "gearP10": 2,
+          "gearP50": 4,
+          "gearP90": 5,
+          "noGear": 0.00733
+        },
+        "3": {
+          "gear": 10.926,
+          "rarity": [
+            3.882,
+            3.04867,
+            1.948,
+            1.197,
+            0.53533,
+            0.26467,
+            0.05033
+          ],
+          "cat": [
+            4.287,
+            3.23667,
+            0.67067,
+            1.08833,
+            1.64333
+          ],
+          "ge1": 0.58367,
+          "origin": 0.04933,
+          "swordHigh": 0.022,
+          "ironOrigin": 0.00067,
+          "twoHighEffects": 0.11833,
+          "sale": 1479.12667,
+          "fragments": 11.29133,
+          "powder": 0,
+          "battleGold": 3725.27333,
+          "gearP10": 8,
+          "gearP50": 11,
+          "gearP90": 14,
+          "noGear": 0
+        },
+        "5": {
+          "gear": 18.17167,
+          "rarity": [
+            6.406,
+            5.11967,
+            3.24533,
+            1.97367,
+            0.89267,
+            0.44733,
+            0.087
+          ],
+          "cat": [
+            7.12533,
+            5.33167,
+            1.12267,
+            1.80667,
+            2.78533
+          ],
+          "ge1": 0.76067,
+          "origin": 0.08467,
+          "swordHigh": 0.03567,
+          "ironOrigin": 0.00167,
+          "twoHighEffects": 0.178,
+          "sale": 2460.87667,
+          "fragments": 18.793,
+          "powder": 0,
+          "battleGold": 6208.67,
+          "gearP10": 14,
+          "gearP50": 18,
+          "gearP90": 22,
+          "noGear": 0
+        },
+        "10": {
+          "gear": 36.28,
+          "rarity": [
+            12.69267,
+            10.24633,
+            6.49233,
+            3.98867,
+            1.76767,
+            0.913,
+            0.17933
+          ],
+          "cat": [
+            14.263,
+            10.637,
+            2.26967,
+            3.542,
+            5.56833
+          ],
+          "ge1": 0.943,
+          "origin": 0.166,
+          "swordHigh": 0.07033,
+          "ironOrigin": 0.002,
+          "twoHighEffects": 0.32833,
+          "sale": 4916.38167,
+          "fragments": 37.55167,
+          "powder": 0,
+          "battleGold": 12417.75333,
+          "gearP10": 30,
+          "gearP50": 36,
+          "gearP90": 42,
+          "noGear": 0
+        },
+        "20": {
+          "gear": 72.675,
+          "rarity": [
+            25.51333,
+            20.34733,
+            13.041,
+            8.00533,
+            3.568,
+            1.82933,
+            0.37067
+          ],
+          "cat": [
+            28.49133,
+            21.32133,
+            4.55433,
+            7.11633,
+            11.19167
+          ],
+          "ge1": 0.997,
+          "origin": 0.31167,
+          "swordHigh": 0.13267,
+          "ironOrigin": 0.004,
+          "twoHighEffects": 0.53933,
+          "sale": 9850.35167,
+          "fragments": 75.24567,
+          "powder": 0,
+          "battleGold": 24837.64333,
+          "gearP10": 64,
+          "gearP50": 73,
+          "gearP90": 81,
+          "noGear": 0
+        },
+        "50": {
+          "gear": 181.65367,
+          "rarity": [
+            63.76333,
+            50.92267,
+            32.55467,
+            19.979,
+            9.00467,
+            4.516,
+            0.91333
+          ],
+          "cat": [
+            71.16867,
+            53.40167,
+            11.324,
+            17.83233,
+            27.927
+          ],
+          "ge1": 1,
+          "origin": 0.60767,
+          "swordHigh": 0.29633,
+          "ironOrigin": 0.01167,
+          "twoHighEffects": 0.847,
+          "sale": 24619.625,
+          "fragments": 187.99633,
+          "powder": 0,
+          "battleGold": 62072.76,
+          "gearP10": 169,
+          "gearP50": 182,
+          "gearP90": 195,
+          "noGear": 0
+        },
+        "100": {
+          "gear": 363.544,
+          "rarity": [
+            127.42033,
+            101.91167,
+            65.20933,
+            39.92033,
+            18.19633,
+            9.05833,
+            1.82767
+          ],
+          "cat": [
+            142.43867,
+            106.83233,
+            22.56667,
+            35.77967,
+            55.92667
+          ],
+          "ge1": 1,
+          "origin": 0.83633,
+          "swordHigh": 0.50533,
+          "ironOrigin": 0.02367,
+          "twoHighEffects": 0.97733,
+          "sale": 49280.51,
+          "fragments": 376.25767,
+          "powder": 0,
+          "battleGold": 124134.97667,
+          "gearP10": 345,
+          "gearP50": 363,
+          "gearP90": 382,
+          "noGear": 0
+        }
+      },
+      "times": {
+        "firstGear": {
+          "p50": 1,
+          "p90": 1,
+          "censoredAt100": 0
+        },
+        "sixApt": {
+          "p50": 8,
+          "p90": 13,
+          "censoredAt100": 0
+        },
+        "firstLegendary": {
+          "p50": 3,
+          "p90": 9,
+          "censoredAt100": 0
+        },
+        "firstOrigin": {
+          "p50": 38,
+          "p90": 101,
+          "censoredAt100": 0.16367
+        },
+        "firstSwordHigh": {
+          "p50": 99,
+          "p90": 101,
+          "censoredAt100": 0.49467
+        },
+        "firstIronOrigin": {
+          "p50": 101,
+          "p90": 101,
+          "censoredAt100": 0.97633
+        },
+        "firstTwoHighEffects": {
+          "p50": 18,
+          "p90": 63,
+          "censoredAt100": 0.02267
+        }
+      },
+      "exactRareTails": {
+        "legendary": {
+          "p50": 3,
+          "p90": 8,
+          "chance": {
+            "1": 0.25631512,
+            "3": 0.58869228,
+            "5": 0.77251919,
+            "10": 0.94825248,
+            "20": 0.99732219,
+            "50": 0.99999963,
+            "100": 1
+          }
+        },
+        "origin": {
+          "p50": 39,
+          "p90": 127,
+          "chance": {
+            "1": 0.01802313,
+            "3": 0.05310075,
+            "5": 0.08692535,
+            "10": 0.16629468,
+            "20": 0.30493544,
+            "50": 0.59722467,
+            "100": 0.83777204
+          }
+        },
+        "swordLegendary": {
+          "p50": 98,
+          "p90": 324,
+          "chance": {
+            "1": 0.00709878,
+            "3": 0.02114553,
+            "5": 0.03499355,
+            "10": 0.06876254,
+            "20": 0.1327968,
+            "50": 0.29967089,
+            "100": 0.50953914
+          }
+        },
+        "ironOrigin": {
+          "p50": 3115,
+          "p90": 10348,
+          "chance": {
+            "1": 0.0002225,
+            "3": 0.00066736,
+            "5": 0.00111203,
+            "10": 0.00222282,
+            "20": 0.0044407,
+            "50": 0.01106479,
+            "100": 0.02200715
+          }
+        },
+        "twoHighEffects": {
+          "p50": 19,
+          "p90": 63,
+          "chance": {
+            "1": 0.03612363,
+            "3": 0.10450327,
+            "5": 0.16803191,
+            "10": 0.30782909,
+            "20": 0.52089943,
+            "50": 0.84112092,
+            "100": 0.97475744
+          }
+        }
+      }
+    }
+  ]
+}
