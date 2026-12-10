@@ -33,7 +33,7 @@ const cases={
  base, rate60:{...base,rate:.6}, rate100:{...base,rate:1},
  journal1:{...base,hours:1}, journal2:{...base,hours:2},
  noIncense:{...base,incense:false}, unenhanced:{...base,craft:false}, fixedJobs:{...base,jobs:false},
- prepared:{...base,min:20,supply:true},preparedJournal1:{...base,min:20,supply:true,hours:1},preparedJournal2:{...base,min:20,supply:true,hours:2},prepared100:{...base,min:20,supply:true,rate:1}, xpPilot:{...base,supply:true,xpPilot:true}, supplyOnly:{...base,supply:true}, gateLight:{...base,supply:true,gateLight:true},
+ prepared:{...base,min:20,supply:true},preparedJournal1:{...base,min:20,supply:true,hours:1},preparedJournal2:{...base,min:20,supply:true,hours:2},prepared100:{...base,min:20,supply:true,rate:1}, xpPilot:{...base,supply:true,xpPilot:true}, supplyOnly:{...base,supply:true}, gateLight:{...base,supply:true,gateLight:true}, bulkBasicSingle:{...base,supply:true,bulkBasicSingle:true}, bulkStr15:{...base,supply:true,bulkStr15:true},
 
 };
 const selected=String(get('case',['base','journal1','journal2'].join(','))).split(',');
@@ -336,6 +336,10 @@ function campaign(opts, seed) {
    startNextBattle(data,s);
    if(s.run.state==='bounty_choice')chooseWorldBounty(data,s,'skip',s.run.bountyEncounter.instanceId);
    const b=s.run.battle, node=byId.get(r.dungeonId), star=node.rank;
+   if(r.dungeonId===goalIds[2]&&r.floor===3)for(const enemy of b.enemies)if(enemy.monsterId==='map2_gate_bulk'){
+    if(opts.bulkBasicSingle) enemy.skillProfile.skills=enemy.skillProfile.skills.map(skill=>skill.basic?{...skill,targets:1}:skill);
+    if(opts.bulkStr15) enemy.str=Math.round(enemy.str*.85);
+   }
    const boss=b.enemies.some(e=>e.monsterId===node.bossId);
    const gram=node.id===goalIds[0]&&boss;
    if(boss){

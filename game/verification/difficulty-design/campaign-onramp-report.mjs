@@ -15,4 +15,4 @@ function summarize(name) {
     exhausted: runs.filter(r => r.censor === 'cant afford recovery').length,
   };
 }
-console.log(JSON.stringify(Object.fromEntries(['supplyOnly','gateLight'].map(n=>[n,summarize(n)])), null, 2));
+console.log(JSON.stringify(Object.fromEntries(Object.keys(doc.results).map(n=>[n,summarize(n)])), null, 2));

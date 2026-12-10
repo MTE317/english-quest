@@ -27,3 +27,20 @@ node --test game/tests/town-recovery-quote.test.js
 ```
 
 Chromium 320px／390pxで、復活2人・治療1人・MP消耗と100Gのテストセーブから、町の見積もり→神殿→再読込→道具屋の売却タブまで確認。実機未確認。ローカルHTTPサーバーを起動し、BASE_URL と Playwright のパスを指定して campaign-recovery-smoke.cjs を再実行できる。
+
+## 次工程の候補を比較：中ボスの通常全体攻撃
+
+第1段階の統合作業ブランチ `3d3f094` と同じ本編で、**森王の門3戦目だけ**を対象に追加試算。各4同一開始シード、正答率80%、日誌なし、76戦上限。序盤2戦は現状のまま。本編に候補値を組み込まず、検証内の出現個体だけに適用した。
+
+| 比較 | 3戦目の勝利／対戦 | 門の突破系列 | 回復費不足で終了 |
+|---|---:|---:|---:|
+| 第1段階・敵そのまま | 1/9 | 0/4 | 4/4 |
+| ブルクの通常攻撃のみ単体化（薙ぎ払いは全体のまま） | 6/10 | 1/4 | 3/4 |
+| 代替：ブルクのSTRのみ15%減 | 5/11 | 1/4 | 3/4 |
+
+全体攻撃をなくす案ではなく、通常と特殊の使い分けを明瞭にする最初の候補。中ボス単戦では改善が見えたが、遠征全体の突破は各案1/4。個別戦の試行は同じ系列の再戦を含み独立ではないので、率の精密な推定には使わない。**敵データは変更せず**、次は通常単体化を第一候補として、全体斬撃を対策できる編成と育成度で、76戦より長い通しを同条件で比較する。
+
+```sh
+node game/verification/difficulty-design/campaign-play.mjs --samples=4 --battles=76 --case=supplyOnly,bulkBasicSingle,bulkStr15 >/tmp/forest-bulk.json
+node game/verification/difficulty-design/campaign-onramp-report.mjs /tmp/forest-bulk.json
+```
