@@ -153,7 +153,7 @@ function essenceExchangeView(data, g, act, essences, owned) {
   const sources = owned.filter(m => essenceExchangeLimit(data, g, m.id) > 0);
   const fields = el('div');
   const section = el('section', { class: 'panel' }, heading('エッセンス交換'),
-    el('p', { class: 'small' }, `同じ種類のエッセンス${cost}個を、同じ段階の別系統、または新等級の同系統1段上のエッセンス1個に交換できます（旧等級は同段階のみ）。無料。`),
+    el('p', { class: 'small' }, data.balance?.loot_refresh?.active && data.balance.loot_refresh.essenceRefresh?.enabled ? `同じ種類のエッセンス${cost}個を、同じ段階の別系統、または新等級の同系統1段上のエッセンス1個に交換できます（旧等級は同段階のみ）。無料。` : `同じ種類のエッセンス${cost}個を、同じ段階の別のエッセンス1個に交換できます。無料。`),
     fields);
   if (!sources.length) {
     render(fields, el('p', { class: 'small muted' }, `同じ種類のエッセンスが${cost}個以上必要です。`));

@@ -21,7 +21,7 @@ export function refreshedEssenceWeight(data,def,material) {
 }
 export function studyEssenceWeights(data,table) {
   if(!essenceRefreshActive(data))return table.essenceWeights;
-  // 学習報酬全面見直しまで旧4等級の下限★に対応。新IIIは戦闘・交換で入手。
+  // 学習報酬の数量と旧等級合計確率は維持。旧II（★4〜6）を新II・IIIへ均等配分。
   const [a,b,c,d]=table.essenceWeights;
-  return [a,b,0,c,d];
+  return [a,b/2,b/2,c,d];
 }

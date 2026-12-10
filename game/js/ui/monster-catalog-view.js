@@ -1,8 +1,8 @@
-import { essenceConversionTarget } from '../essences.js?v=rarity-release-1';
+import { essenceConversionTarget } from '../essences.js?v=essence-refresh-1';
 import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=rarity-release-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { catalogMonsters, monsterUnlocks } from '../monster-catalog.js?v=guild-points-1';
-import { dropRefreshMonsterDropText, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=rarity-release-1';
+import { dropRefreshMonsterDropText, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=essence-refresh-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
 
 const waiting = (count, threshold) => `未解放（討伐 ${count}/${threshold}）`;
