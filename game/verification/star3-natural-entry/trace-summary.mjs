@@ -28,6 +28,9 @@ for(const file of process.argv.slice(2)){
     districtTrips:new Set(district.map(b=>b.trip)).size, districtWipes:district.filter(b=>b.outcome==='lose').length,
     districtCleared:district.some(b=>b.outcome==='win'&&b.foes.some(e=>e.id==='map3_city_neris')),
     wardUses:r.economy.wardDistrict??{}, wardBrew:r.economy.brewDistrictWard??{},
+    palaceWardUses:r.economy.wardPalace??{},palaceWardBrew:r.economy.brewPalaceWard??{},
+    purchaseGold:-(r.economy.buyItems?.gold??0),endGold:r.final.gold,
+    star5First:r.firstByStar[5]?.battle??null, star5FirstLv:r.firstByStar[5]?.party.map(m=>m.lv)??[],
     palaceFights:palace.length,palaceBossFought:palace.some(b=>b.foes.some(e=>e.id==='map3_palace_neptos')),
     endLevel:r.final.level, questions:r.asked,wipes:r.wipes,retreats:r.retreats});
    for(const b of r.lateTrace)all.fights.push({...b,seed});

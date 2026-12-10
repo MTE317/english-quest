@@ -55,6 +55,11 @@ const cases={
  districtPrep:{...base,supply:true,districtPrep:true},
  districtDarkWard:{...base,supply:true,districtDarkWard:true},
  districtPrepWard:{...base,supply:true,districtPrep:true,districtDarkWard:true},
+ palaceTownPrep:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true},
+ palaceWaterWard:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,palaceWaterWard:true},
+ palaceRoleAp:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,palaceWaterWard:true,map3RoleAp:true},
+ palaceRoleApNoWater:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,map3RoleAp:true},
+ palaceStocked:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,palaceWaterWard:true,palaceStocked:true},
  nerisBasic2:{...base,supply:true,nerisBasic2:true},
  nerisMag85:{...base,supply:true,nerisMag85:true},
  bulkSingleXpLateStar2Plus50:{...base,supply:true,bulkBasicSingle:true,xpStar2Multiplier:1.5,lateStar2Only:true},
@@ -69,7 +74,9 @@ const levelRows = parseCsv(readFileSync(new URL('../enemy-band-phase1/placements
 const levelsFor = key => new Map(levelRows.map(row=>[row.site+'|'+row.id,Number(row[key])]));
 const experimentLevels = levelPilot==='off' ? null : levelsFor(levelPilot);
 const map3Levels = levelsFor('spread_level');
-const tracedSites = new Set(['map3_drowned_quarter','map3_ocean_palace']);
+const traceSitesArg=String(get('trace-sites','')).split(',').filter(Boolean);
+const tracedSites = new Set(['map3_drowned_quarter','map3_ocean_palace',...traceSitesArg]);
+assert(!traceSitesArg.length||traceEntry,'--trace-sites requires --trace-entry');
 const rules=get('rules','combined');
 assert(['current','lineup','mnd','combined'].includes(rules));
 if(['current','mnd'].includes(rules))data.dropRefreshRoleIdentityVersion=1;
@@ -93,6 +100,7 @@ const prerequisites=new Map([
 ]);
 const nodes=new Map(data.worldRoutes.nodes.map(n=>[n.key,n]));
 const byId=new Map(data.worldRoutes.nodes.map(n=>[n.id,n]));
+assert.ok(traceSitesArg.every(site=>byId.has(site)),'unknown traced site');
 const baseOrdinary=new Map();
 for(const n of data.worldRoutes.nodes){
  const slots=(n.habitat??[]).filter(e=>{
@@ -228,10 +236,20 @@ function campaign(opts, seed) {
     if(recipe){track('brewDistrictWard',()=>brew(data,g,recipe));break;}
    }
   }
+  if(opts.palaceWaterWard&&g.worldJourney.stones.includes('map_stone_3')){
+   const recipes=availableAlchemyRecipes(data,g);
+   for(const id of ['resist_water_2','resist_water_1']){
+    if(g.items[id])break;
+    const recipe=recipes.find(r=>r.result===id&&canBrew(data,g,r));
+    if(recipe){track('brewPalaceWard',()=>brew(data,g,recipe));break;}
+   }
+  }
   if(opts.supply){
    const shop=new Map(itemShopStock(data,g).map(row=>[row.item.id,row]));
    const prep=opts.districtPrep&&g.worldJourney.stones.includes('map_stone_3');
-   for(const [id,goal] of [['potion',prep?10:8],['ether',prep?8:5],['revive_salts',prep?5:2],['return_feather',1]]){
+   const upgradeStock=opts.palaceStocked&&g.worldJourney.stones.includes('map_stone_3')
+    ? [['hi_potion',6],['hi_ether',5],['healing_incense',3]] : [];
+   for(const [id,goal] of [['potion',prep?10:8],['ether',prep?8:5],['revive_salts',prep?5:2],['return_feather',1],...upgradeStock]){
     const offer=shop.get(id);
     if(!offer)continue;
     const price=offer.price;
@@ -378,11 +396,22 @@ function campaign(opts, seed) {
     const id=['resist_dark_2','resist_dark_1'].find(id=>s.game.items[id]);
     if(id){track('wardDistrict',()=>useIncense(data,s,id));add(a.economy.wardDistrict,id,1);}
    }
-   if(opts.districtPrep&&r.dungeonId==='map3_drowned_quarter'&&[3,6].includes(r.floor)){
+   if(opts.palaceWaterWard&&r.dungeonId==='map3_ocean_palace'&&[4,6].includes(r.floor)&&r.incense?.element?.key!=='eres:water'){
+    const id=['resist_water_2','resist_water_1'].find(id=>s.game.items[id]);
+    if(id){track('wardPalace',()=>useIncense(data,s,id));add(a.economy.wardPalace,id,1);}
+   }
+   const prepSite=opts.districtPrep&&r.dungeonId==='map3_drowned_quarter'||opts.palaceTownPrep&&r.dungeonId==='map3_ocean_palace';
+   if(opts.palaceStocked&&r.dungeonId==='map3_ocean_palace'&&s.game.items.healing_incense&&
+      s.game.party.filter(m=>m.hp>0).reduce((n,m)=>n+Math.min(300,maxHp(data,m)-m.hp),0)>=600)
+    track('useItem',()=>useItemOutsideBattle(data,s.game,'healing_incense',0));
+   if(prepSite&&[3,6].includes(r.floor)){
     for(const [i,m] of s.game.party.entries()){
      if(m.hp<=0&&s.game.items.revive_salts)track('useItem',()=>useItemOutsideBattle(data,s.game,'revive_salts',i));
-     while(m.hp>0&&m.hp<maxHp(data,m)*.85&&s.game.items.potion)track('useItem',()=>useItemOutsideBattle(data,s.game,'potion',i));
-     while(m.hp>0&&m.mp<maxMp(data,m)*.65&&s.game.items.ether)track('useItem',()=>useItemOutsideBattle(data,s.game,'ether',i));
+     const stocked=opts.palaceStocked&&r.dungeonId==='map3_ocean_palace';
+     const hpKit=stocked?['hi_potion','potion']:['potion'];
+     const mpKit=stocked?['hi_ether','ether']:['ether'];
+     for(const id of hpKit)while(m.hp>0&&m.hp<maxHp(data,m)*.85&&s.game.items[id])track('useItem',()=>useItemOutsideBattle(data,s.game,id,i));
+     for(const id of mpKit)while(m.hp>0&&m.mp<maxMp(data,m)*.65&&s.game.items[id])track('useItem',()=>useItemOutsideBattle(data,s.game,id,i));
     }
    }
    if(opts.gateLight&&r.dungeonId===goalIds[2]&&r.floor<=2){
@@ -467,9 +496,11 @@ function campaign(opts, seed) {
     }))}};
    if(node.id===goalIds[2])a.gateBattles.push({floor:r.floor,foes:b.enemies.map(e=>e.monsterId),asked,rounds:b.round,outcome:b.result,
      goldBefore:s.game.gold, partyLevels:s.game.party.map(m=>m.lv),dead:s.game.party.filter(m=>m.hp<=0).length});
-   if(studyFight)a.lateTrace.push({...studyFight,outcome:b.result,rounds:b.round,asked,after:vitals(),
-    itemsAfter:structuredClone(s.game.items), livingEnemies:b.enemies.filter(e=>e.hp>0).length});
+   const completedTrace=studyFight?{...studyFight,outcome:b.result,rounds:b.round,asked,after:vitals(),
+    itemsAfter:structuredClone(s.game.items),livingEnemies:b.enemies.filter(e=>e.hp>0).length}:null;
    const res=afterBattle(rewardData,s);
+   if(completedTrace)a.lateTrace.push({...completedTrace,growth:res.growth,lootGold:res.loot?.gold??0,
+    lootCount:res.loot?.gear?.length??0});
    a.found+=res.loot?.gear?.length??0;
    if(!s.run){
     a.wipes++;if(a.trips===1)a.firstGrass=false;
