@@ -15,7 +15,7 @@ import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v
 import { consumeMaterials } from './temple.js?v=rarity-release-1';
 import { describeEffect } from './equipment-effects.js?v=rarity-release-1';
 import { equipmentTier, gearRarity } from './equipment-scaling.js?v=rarity-release-1';
-import { STONE_STAGES, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
+import { STONE_STAGES, STAR_STONES, starStoneActive, starStoneForGear, starStoneId, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
 
 function pay(game, gold, materials = {}) {
   if (!Number.isSafeInteger(gold) || gold < 0) throw new Error('支払い金額が不正です。');
@@ -179,7 +179,7 @@ export function enhanceQuote(data, game, gear) {
     return { def, unlocked: false, reason: '強化で上がる性能がありません。' };
   }
   const row = data.enhanceRates.find(r => Number(r.from_level) === gear.enh);
-  const stone = stoneRequirement(data, gear.enh);
+  const stone = stoneRequirement(data, gear.enh, def.star);
   if (!row || !stone) return null;
   const cap = workshopEnhanceCap(data, game);
   const pricing = data.balance?.equipment_economy;
@@ -189,13 +189,13 @@ export function enhanceQuote(data, game, gear) {
   const base = rule ? income * rule.goldIncomeRatios[gear.enh]
     : goldScale(data) * equipmentTier(data, def.star).enhanceBase * Number(data.balance.enhance_cost_growth ?? 1.8) ** gear.enh;
   const price = rule ? roundEquipmentGold(base * slotMul) : roundGold(data, base * slotMul, 'ceil');
-  const odds = Math.min(1, Number(row.success_rate) + (rule?.pityPerFailure ?? 0.05) * (gear.enhanceFailures ?? 0));
+  const odds = stone.star ? 1 : Math.min(1, Number(row.success_rate) + (rule?.pityPerFailure ?? 0.05) * (gear.enhanceFailures ?? 0));
   const unlocked = Number(row.to_level) <= cap;
-  const basicMaterials = enhanceBasicMaterials(data, game, def, Number(row.to_level));
+  const basicMaterials = stone.star ? null : enhanceBasicMaterials(data, game, def, Number(row.to_level));
   return { def, row, stone, price, odds, unlocked, basicMaterials };
 }
 
-export function enhance(data, game, gear, rng, { lowerBasicCount } = {}) {
+export function enhance(data, game, gear, rng, { lowerBasicCount, expectedStonePayment } = {}) {
   const quote = enhanceQuote(data, game, gear);
   if (!quote?.unlocked) throw new Error(quote?.reason ?? 'この工房での強化上限に達しています。');
   const {def, row, stone, price, odds, basicMaterials} = quote;
@@ -203,6 +203,20 @@ export function enhance(data, game, gear, rng, { lowerBasicCount } = {}) {
     : basicMaterials?.options.find(option => option.lowerCount === lowerBasicCount);
   if (basicMaterials && !basicPayment) throw new Error('強化に必要な基本素材が足りません。');
   const payment = stonePayment(game, stone);
+  if (stone.star) {
+    if (expectedStonePayment && !sameRefund(payment, expectedStonePayment)) throw new Error('強化石の消費内容が変わりました。もう一度確認してください。');
+    const history={...gear.enhancePaidStarStones};
+    for (const [id,count] of Object.entries(payment)) {
+      const total=(history[id] ?? 0)+count;
+      if (!Number.isSafeInteger(total) || total<count) throw new Error('強化の投入履歴が不正です。');
+      history[id]=total;
+    }
+    pay(game,price,payment);
+    gear.enhancePaidStarStones=history;
+    gear.enh=Number(row.to_level);
+    gear.enhanceFailures=0;
+    return `${def.name}を +${gear.enh} に強化した。`;
+  }
   const index = STONE_STAGES.findIndex(x => x.id === stone.id) + 1;
   const actual = 3 * (payment[stone.id] ?? 0) + (payment[stoneFragmentId(index)] ?? 0);
   const history = gear.enhancePaidFragments ?? {};
@@ -241,7 +255,7 @@ function disposeGear(data, game, gears) {
   const retained = [];
   for (const gear of storage) {
     if (!uids.has(gear.uid)) { retained.push(gear); continue; }
-    if (!selected.delete(gear) || equipped.has(gear.uid) || gear.locked || !data.equipment.has(gear.id)) {
+    if (!selected.delete(gear) || equipped.has(gear.uid) || gear.locked || !data.equipment.has(gear.id) || (starStoneActive(data) && data.equipment.get(gear.id).star === 0)) {
       throw new Error('分解できる装備を所持品に入れてください。');
     }
     found++;
@@ -253,6 +267,7 @@ function disposeGear(data, game, gears) {
     const qty = quote.fragments[name];
     if (qty) add(stoneFragmentId(i + 1), qty);
   }
+  for (const [id,qty] of Object.entries(quote.stones ?? {})) add(id,qty);
   if (quote.powder) add(ENCHANT_POWDER_ID, quote.powder);
   for (const [id, qty] of Object.entries(quote.craftRefund ?? {})) add(id, qty);
   game.storage.gear = retained;
@@ -277,7 +292,7 @@ export function bulkDismantleTargets(data, game, { stars = [], rarities = [], in
   return (game.storage?.gear ?? []).filter((gear) => {
     const def = data.equipment.get(gear.id);
     if (gear.locked || equipped.has(gear.uid)) return false;
-    if (!def || !starSet.has(Number(def.star ?? 1))) return false;
+    if (!def || (starStoneActive(data) && def.star === 0) || !starSet.has(Number(def.star ?? 1))) return false;
     if (!raritySet.has(gearRarity(gear))) return false;
     return includeEnhanced || !(gear.enh > 0);
   });
@@ -286,11 +301,19 @@ export function bulkDismantleTargets(data, game, { stars = [], rarities = [], in
 /** まとめて分解したときに得る素材（欠片の段階ごとの個数と粉の合計） */
 export function bulkDismantleYield(data, gears) {
   const fragments = {};
+  const stones = {};
   const craftRefund = {};
   let powder = 0;
   for (const gear of gears) {
-    const stage = dismantleFragment(data, gear);
-    fragments[stage.name] = (fragments[stage.name] ?? 0) + dismantleFragmentCount(data, gear);
+    const star=Number(data.equipment.get(gear.id)?.star ?? 0);
+    if (starStoneForGear(data,star)) {
+      const id=starStoneId(star);
+      const counts=data.balance.equipment_economy.starStones.salvage;
+      stones[id]=(stones[id] ?? 0)+(counts[gearRarity(gear)] ?? 1);
+    } else if (!starStoneActive(data) || star!==0) {
+      const stage = dismantleFragment(data, gear);
+      fragments[stage.name] = (fragments[stage.name] ?? 0) + dismantleFragmentCount(data, gear);
+    }
     powder += dismantlePowder(gear);
     const fraction = data.balance?.equipment_economy?.dismantle_refund_fraction;
     if (fraction) for (const [i, stage] of STONE_STAGES.entries()) {
@@ -299,16 +322,21 @@ export function bulkDismantleYield(data, gears) {
       const give = Math.floor(paid * fraction);
       if (give) fragments[stage.name] = (fragments[stage.name] ?? 0) + give;
     }
+    for (const [id,paid] of Object.entries(gear.enhancePaidStarStones ?? {})) {
+      if (!STAR_STONES.some(row=>row.id===id) || !Number.isSafeInteger(paid) || paid<=0) continue;
+      const give=Math.floor(paid*(fraction ?? 0));
+      if (give) stones[id]=(stones[id] ?? 0)+give;
+    }
     for (const [id, paid] of Object.entries(gear.craftPaidMaterials ?? {})) {
       if (id === ENCHANT_POWDER_ID || !data.materials.has(id) || !Number.isSafeInteger(paid) || paid < 2) continue;
       craftRefund[id] = (craftRefund[id] ?? 0) + Math.floor(paid / 2);
     }
   }
-  return { count: gears.length, fragments, powder, ...(Object.keys(craftRefund).length ? { craftRefund } : {}) };
+  return { count: gears.length, fragments, powder, ...(Object.keys(stones).length ? {stones} : {}), ...(Object.keys(craftRefund).length ? { craftRefund } : {}) };
 }
 
-export function bulkDismantleText({ fragments, powder, craftRefund }, data) {
-  return [...STONE_STAGES.filter(({name}) => fragments[name]).map(({name}) => `${name}の欠片${fragments[name]}個`),
+export function bulkDismantleText({ fragments, powder, craftRefund, stones }, data) {
+  return [...STAR_STONES.filter(({id})=>stones?.[id]).map(({id,name})=>`${name}${stones[id]}個`), ...STONE_STAGES.filter(({name}) => fragments[name]).map(({name}) => `${name}の欠片${fragments[name]}個`),
     powder ? `エンチャント粉${powder}個` : null,
     ...Object.entries(craftRefund ?? {}).map(([id, qty]) => (data?.materials.get(id)?.name ?? id) + qty + '個')]
     .filter(Boolean).join('・');
@@ -328,7 +356,7 @@ export function dismantleMany(data, game, filter, expected = null) {
     if (uids.size !== targets.length || targets.some(gear => !uids.has(gear.uid))
       || now.powder !== expected.powder || STONE_STAGES.some(({name}) =>
         (now.fragments[name] ?? 0) !== (expected.fragments[name] ?? 0))
-      || !sameRefund(now.craftRefund, expected.craftRefund)) {
+      || !sameRefund(now.craftRefund, expected.craftRefund) || !sameRefund(now.stones, expected.stones)) {
       throw new Error('分解の対象か報酬が変わりました。もう一度確認してください。');
     }
   }

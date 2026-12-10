@@ -1,3 +1,4 @@
+import {starStoneActive} from '../workshop-materials.js?v=star-stones-1';
 import { spriteIcon } from '../ui/item-icons.js?v=item-pixel-1';
 import { loadGameData } from '../gamedata.js?v=rarity-release-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
@@ -113,7 +114,7 @@ function rewardPanel(status) {
     }, el('strong', {}, label), el('small', {}, `${table.base[kind]}〜${table.base[kind] * 5}個`), el('span', {}, '1回引く')))),
     el('details', {}, el('summary', {}, '抽選確率を見る'),
       el('p', {}, config.tiers.map(tier => `${tier.name} ${tier.weight}%（数量×${tier.multiplier}）`).join(' ／ ')),
-      el('p', {}, '強化石：' + table.stoneWeights.map((weight, i) => `第${i + 1}段階 ${weight}%`).join(' ／ ')),
+      el('p', {}, '強化石：' + table.stoneWeights.map((weight, i) => `${starStoneActive(data)?'★'+(i+1):'第'+(i+1)+'段階'} ${weight}%`).join(' ／ ')),
       el('p', {}, 'エッセンス：' + table.essenceWeights.map((weight, i) => `${data.essences.stages[i].name} ${weight}%`).join(' ／ ')),
       el('p', {}, `エッセンスの系統は全${data.essences.families.length}種類から均等に抽選します。等級と数量は別々に抽選します。`)),
     journalOf(session.game).draws.length ? el('details', {}, el('summary', {}, '最近の獲得素材'),

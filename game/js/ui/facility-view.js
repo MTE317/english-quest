@@ -23,7 +23,7 @@ import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew
 import { goldJobCandidates, goldJobUnlockActive, goldJobUnlockFee, unlockJob, jobDiscoveryProgress, offeringRevealed, rankJobCandidates, rankJobOffering, rankJobOfferingQuote } from '../temple.js?v=rarity-release-1';
 import { effectDisplay, effectLabel, describeEffect } from '../equipment-effects.js?v=rarity-release-1';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=rarity-release-1';
-import { availableStones, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
+import { availableStones, starStonePlan, starStoneActive, stoneFragmentId, STONE_STAGES, ENCHANT_POWDER_ID, enchantPowderCost } from '../workshop-materials.js?v=total-test-1';
 import { uniqueCandidates, numericEffect, rerollBlockReason, enchantCost, facilityValueMul } from '../enchantment-roll.js?v=rarity-release-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
@@ -500,6 +500,8 @@ export function workshopView(data, g, act, rng, selection) {
         if(changes.length){laterGain={level,changes};break;}
       }
     }
+    const stonePlan=upgrade?.stone?.star ? starStonePlan(g,upgrade.stone) : null;
+    const stonePlanText=stonePlan ? materialPaymentText(data,stonePlan.payment) : '';
     const basic = upgrade?.basicMaterials;
     let basicPayment = basic?.options[0];
     const paymentText = el('p', { class: 'small' }, basicPayment
@@ -543,14 +545,21 @@ export function workshopView(data, g, act, rng, selection) {
           : '強化上限までに表示値は上がりません。') : null,
       upgrade?.stone ? el('p', { class: 'small muted' }, (() => {
         const stone = upgrade.stone;
+        if (stone.star) return `+${item.enh + 1}：${upgrade.price} G・成功率100% ／ ${stone.name} ${stone.count}個必要（同★所持${g.storage.materials[stone.id] ?? 0}個、下位★3対1代用可）`;
         return `+${item.enh + 1}：${upgrade.price} G・成功率${Math.round(upgrade.odds * 100)}% ／ ${stone.name} ${availableStones(g, stone)}/${stone.count}個分（石${g.storage.materials[stone.id] ?? 0}個・欠片${g.storage.materials[stoneFragmentId(STONE_STAGES.findIndex(row => row.id === stone.id) + 1)] ?? 0}個、欠片3個＝石1個）`;
       })()) : el('p', { class: 'small muted' }, upgrade?.reason ?? '強化上限 +10'),
+      stonePlan ? el('p',{class:stonePlan.missing?'error small':'small'},stonePlan.missing
+        ? `強化石があと${stonePlan.missing}個分足りません。` : `消費：${stonePlanText}`) : null,
       basicMaterials,
-      btn('強化する', () => act((game) => enhance(data, game, currentGear(game, item.uid), rng(),
-        { lowerBasicCount: basicPayment?.lowerCount })),
+      btn('強化する', () => {
+        if (stonePlan && Object.keys(stonePlan.payment).some(id=>id!==upgrade.stone.id)
+          && !confirm(`下位★の強化石を含め、${stonePlanText}を消費しますか？`)) return;
+        act((game) => enhance(data, game, currentGear(game, item.uid), rng(),
+          { lowerBasicCount: basicPayment?.lowerCount, expectedStonePayment:stonePlan?.payment }));
+      },
         !upgrade?.unlocked || g.gold < upgrade.price || availableStones(g, upgrade.stone) < upgrade.stone.count
         || Boolean(basic && !basicPayment)),
-      inStorage && item.locked ? el('p',{class:'small muted'},'保護中の装備は分解できません。パーティーの所持品で保護を解除できます。')
+      inStorage && starStoneActive(data) && definition.star===0 ? el('p',{class:'small muted'},'★0の初期装備は分解できません。') : inStorage && item.locked ? el('p',{class:'small muted'},'保護中の装備は分解できません。パーティーの所持品で保護を解除できます。')
         : inStorage ? btn(`分解する（${salvage}）`, () => {
         if (confirm(`${definition.name}を分解しますか？ ${salvage}を得ます。`))
           act((game) => dismantle(data, game, currentGear(game, item.uid)));

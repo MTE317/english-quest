@@ -1,3 +1,4 @@
+import { STAR_STONES, starStoneActive } from './workshop-materials.js?v=star-stones-1';
 import { materialCandidates, rollMonsterMaterials } from './monster-material-drops.js?v=rarity-release-1';
 
 export const DROP_REFRESH_MAX_STAR = 10;
@@ -32,6 +33,13 @@ export function installDropRefreshMaterials(data) {
     if (!Number.isSafeInteger(counts[role]) || counts[role] < 1) throw new Error('魔素の獲得個数が不正：' + role);
   }
   data.dropRefreshMaterialCounts = counts;
+  if (starStoneActive(data)) {
+    const rule=data.balance.equipment_economy.starStones;
+    if (rule.lowerRatio!==3 || rule.costs.length!==10 || rule.costs.some(n=>!Number.isSafeInteger(n)||n<1)
+      || ['common','uncommon','rare','epic','legendary','artifact','origin'].some(key=>!Number.isSafeInteger(rule.salvage[key])||rule.salvage[key]<1))
+      throw new Error('★別強化石の設定が不正です。');
+    for (const stone of STAR_STONES) data.materials.set(stone.id,{id:stone.id,name:stone.name,rank:stone.star,kind:'workshop'});
+  }
   for (let rank = 1; rank <= DROP_REFRESH_MAX_STAR; rank++) {
     const id = manaMaterialId(rank);
     data.materials.set(id, { id, name: `魔素 ★${rank}`, rank, kind: 'mana' });
@@ -61,7 +69,7 @@ function guaranteedMana(data, star, role) {
 export function rollDropRefreshMaterials(data, enemy, star, role, rng, bonus = 0) {
   return [
     guaranteedMana(data, star, role),
-    ...rollMonsterMaterials(data, enemy, rng, bonus, false, { workshopOnly: true }),
+    ...rollMonsterMaterials(data, enemy, rng, bonus, false, { workshopOnly: true, noStone: starStoneActive(data) }),
   ];
 }
 
@@ -69,5 +77,5 @@ export function rollDropRefreshMaterials(data, enemy, star, role, rng, bonus = 0
 export function dropRefreshMaterialCandidates(data, monsterId, star, role) {
   const { id, count } = guaranteedMana(data, star, role);
   return [{ id, chance: 1, min: count, max: count },
-    ...materialCandidates(data, monsterId, false, { workshopOnly: true })];
+    ...materialCandidates(data, monsterId, false, { workshopOnly: true, noStone: starStoneActive(data) })];
 }

@@ -1349,6 +1349,7 @@
     "_battle_gold_note": "戦闘で入るゴールドの倍率。2026-11-29 にクエスト報酬の廃止分と強化費用を補うため1.0から1.2へ"
   },
   "equipment_economy": {
+    "starStones": { "enabled": true, "lowerRatio": 3, "costs": [2,3,4,4,5,5,6,7,8,10], "salvage": {"common":1,"uncommon":1,"rare":2,"epic":2,"legendary":3,"artifact":3,"origin":5,"unique":2} },
     "workshopIncomeByStar": [1500, 3500, 6300, 12100, 19600, 22900, 31000, 45000, 60000, 80000, 105000, 135000],
     "enhance": {
       "goldIncomeRatios": [0.025, 0.035, 0.04, 0.055, 0.075, 0.085, 0.1, 0.125, 0.15, 0.18],

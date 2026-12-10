@@ -30,10 +30,10 @@ test('魔素は地点の★と実際の敵分類に従い、敵固有素材が�
   assert.throws(() => rollDropRefreshMaterials(data, {}, 11, 'normal', () => 0), /報酬が未定義/);
 });
 
-test('石・粉・既存エッセンスは元の敵テーブルを参照する', () => {
+test('強化石は直接落とさず、粉・既存エッセンスは元の敵テーブルを参照する', () => {
   const data = dataForRefresh();
   const rows = rollDropRefreshMaterials(data, { monsterId: 'nut_squirrel' }, 7, 'normal', () => 0);
-  assert.deepEqual(rows.map(row => row.id), ['mana_star_7', 'essence_beast_dragon_1', 'enhancement_stone_1', 'enchant_powder']);
+  assert.deepEqual(rows.map(row => row.id), ['mana_star_7', 'essence_beast_dragon_1', 'enchant_powder']);
   assert.ok(rows.every(row => data.materials.has(row.id)));
   const roll = () => .75;
   assert.ok(!rollDropRefreshMaterials(data, { monsterId: 'nut_squirrel' }, 7, 'normal', roll).some(row => row.id.includes('essence')));
@@ -91,21 +91,19 @@ test('G制のジョブ解放は魔素を消費せず、旧モードだけ魔素�
   assert.deepEqual(jobGame.storage.materials,{});
 });
 
-test('強化で同★または下位★を消費し、強化石の必要数とGは現行のまま', () => {
-  const data = dataForRefresh(), old = dataForRefresh(false);
-  const game = { rank: 'C', party: [], gold: 10000, storage: { materials: {
-    mana_star_1: 6, mana_star_2: 4, enhancement_stone_2: 2,
-  } } };
-  const gear = makeGear(game, 'sword_t4', { enh: 4 });
-  const quote = enhanceQuote(data, game, gear);
-  const baseline = enhanceQuote(old, game, gear);
-  assert.deepEqual(quote.stone, baseline.stone);
-  assert.equal(quote.price, baseline.price);
-  assert.deepEqual(quote.basicMaterials.options.map(option => option.materials), [{ mana_star_2: 1 }, { mana_star_1: 2 }]);
-  enhance(data, game, gear, () => 0, { lowerBasicCount: 2 });
-  assert.equal(gear.enh, 5);
-  assert.equal(game.storage.materials.mana_star_1, 4);
-  assert.equal(game.storage.materials.mana_star_2, 4);
+test('新強化は同★の石と下位★の代用だけで確定成功、魔素は消費しない', () => {
+  const data=dataForRefresh(), old=dataForRefresh(false);
+  const game={rank:'C',party:[],gold:10000,storage:{materials:{mana_star_2:4,enhancement_stone_star_2:2,enhancement_stone_star_1:9}}};
+  const gear=makeGear(game,'sword_t4',{enh:4});
+  const quote=enhanceQuote(data,game,gear);
+  assert.equal(quote.stone.count,5);
+  assert.equal(quote.price,enhanceQuote(old,game,gear).price);
+  assert.equal(quote.basicMaterials,null);
+  assert.equal(quote.odds,1);
+  enhance(data,game,gear,()=>{throw Error('確定成功は抽選しない');});
+  assert.equal(gear.enh,5);
+  assert.deepEqual(game.storage.materials,{mana_star_2:4});
+  assert.deepEqual(gear.enhancePaidStarStones,{enhancement_stone_star_2:2,enhancement_stone_star_1:9});
 });
 
 test('公開45地点の通常編成と賞金首の全候補で現行の工房素材供給を引ける', () => {
@@ -116,7 +114,7 @@ test('公開45地点の通常編成と賞金首の全候補で現行の工房素
     for (const monsterId of new Set([...Object.keys(foes), ...Object.keys(bountyFoes)])) {
       const rows = dropRefreshMaterialCandidates(data, monsterId, star, 'normal');
       assert.ok(rows.some(row => data.essenceDefs.has(row.id)), `${id}: ${monsterId} has no essence`);
-      assert.ok(rows.some(row => row.id.startsWith('enhancement_stone_')), `${id}: ${monsterId} has no stones`);
+      assert.ok(!rows.some(row => row.id.startsWith('enhancement_stone_')), `${id}: ${monsterId} must not drop stones`);
       assert.ok(rows.some(row => row.id === 'enchant_powder'), `${id}: ${monsterId} has no powder`);
     }
   }
