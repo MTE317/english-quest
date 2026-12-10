@@ -1,6 +1,6 @@
 // 追加31〜33職の戦闘内資源。技能実行は battle.js の共通命中・回復処理を使う。
-import { passiveRules, grantMasterEffect, masterShieldRoom } from './job-combat.js?v=star-zero-1';
-import { maxHp, maxMp } from './character.js?v=star-zero-1';
+import { passiveRules, grantMasterEffect, masterShieldRoom } from './job-combat.js?v=drop-refresh-1';
+import { maxHp, maxMp } from './character.js?v=drop-refresh-1';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 
 const at = (values, level) => values[Math.min(values.length-1, Math.max(0, level-1))];

@@ -1,5 +1,5 @@
 import { knownWorldDungeons, worldNode } from './world-journey.js?v=expedition-days-1';
-import { isRecipeUnlocked } from './recipe-unlocks.js?v=star-zero-1';
+import { isRecipeUnlocked } from './recipe-unlocks.js?v=drop-refresh-1';
 
 const discovery = game => Array.isArray(game.habitatPurchases) ? game.habitatPurchases : [];
 
@@ -51,7 +51,7 @@ export function guildHabitatInfo(data, game, dungeonId, currentSeason) {
   }
   const recipes = { unlocked: 0, total: 0 };
   const lockedRecipeMonsters = new Set();
-  for (const [equipmentId, rule] of data.recipeUnlocks?.requirements ?? []) {
+  for (const [equipmentId, rule] of (data.balance?.loot_refresh?.active ? [] : data.recipeUnlocks?.requirements ?? [])) {
     if (!available.has(rule.monster)) continue;
     recipes.total += 1;
     if (isRecipeUnlocked(data, game, equipmentId)) recipes.unlocked += 1;
