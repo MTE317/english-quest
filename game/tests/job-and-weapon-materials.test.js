@@ -14,42 +14,25 @@ const data = buildGameData(loadRaw());
 const fresh = () => createNewGame(data, defaultPartySpecs(data));
 const jobIds = game => availableJobs(data, game).map(job => job.id);
 
-test('昇格は追加職の納品候補を増やし、必要な素材★と個数は職の解放段階で決まる', () => {
+test('全42追加・伝説職はランクEからゴールドで解放候補になる', () => {
   const game = fresh();
-  const stages = [['E', 0], ['E+', 6, 1, 2], ['D', 12, 1, 2], ['D+', 18, 2, 3],
-    ['C', 24, 2, 3], ['C+', 30, 3, 4], ['B', 36, 3, 4], ['S', 36]];
-  for (const [rank, candidates, star, count] of stages) {
+  for (const rank of ['E','D','B','S']) {
     game.rank = rank;
-    assert.equal(rankJobCandidates(data, game).length, candidates);
+    assert.equal(rankJobCandidates(data, game).length, 42);
     assert.equal(jobIds(game).length, 8);
-    if (!star) continue;
-    const requiredLevel = data.ranks.find(row => row.id === rank).facilityCap;
-    const newJobs = rankJobCandidates(data, game)
-      .filter(job => Number(data.jobUnlocks.get(job.id).temple_level) === requiredLevel);
-    assert.equal(newJobs.length, 6);
-    for (const job of newJobs) {
-      const quote = rankJobOfferingQuote(data, game, job.id);
-      assert.deepEqual([quote.star, quote.count, quote.eligible], [star, count, true]);
-    }
   }
 });
 
-test('ジョブ納品は全員共通で一度、転職料は仲間ごとの初回に発生する', () => {
+test('解放はパーティー共通で一度、転職料は仲間ごとの初回のみ', () => {
   const game = fresh();
   game.gold = 20_000;
-  game.storage.materials = { slime_mat: 1, nut_squirrel_mat: 1, slime_rare: 3, goblin_mat: 3 };
-  const before = structuredClone(game);
-  assert.throws(() => unlockJob(data, game, 'samurai'), /冒険者ランク/);
-  assert.deepEqual(game, before);
-  game.rank = 'E+';
+  game.storage.materials = { slime_mat: 1, goblin_mat: 3 };
   assert.throws(() => changeJob(data, game, 0, 'samurai'), /まだ選べない/);
-  assert.throws(() => unlockJob(data, game, 'dragoon'), /冒険者ランク/);
   const missing = structuredClone(game);
-  delete missing.storage.materials.slime_mat;
-  const missingBefore = structuredClone(missing);
-  assert.throws(() => unlockJob(data, missing, 'samurai'), /基本素材が足りません/);
-  assert.deepEqual(missing, missingBefore);
-
+  missing.gold = 2999;
+  const before = structuredClone(missing);
+  assert.throws(() => unlockJob(data, missing, 'samurai'), /ゴールド/);
+  assert.deepEqual(missing, before);
   const storage = new MemoryStorage();
   const session = new GameSession({ storage });
   session.startNew(game);
@@ -57,36 +40,34 @@ test('ジョブ納品は全員共通で一度、転職料は仲間ごとの初�
   const restored = new GameSession({ storage }).game;
   normalizeGame(data, restored);
   assert.deepEqual(restored.unlockedJobs, ['samurai']);
-  assert.deepEqual(restored.storage.materials, { slime_rare: 3, goblin_mat: 3 });
-  assert.equal(restored.gold, 20_000);
-  assert.equal(restored.party[0].job, 'warrior');
+  assert.deepEqual(restored.storage.materials, { slime_mat: 1, goblin_mat: 3 });
+  assert.equal(restored.gold, 17_000);
   assert.throws(() => unlockJob(data, restored, 'samurai'), /解放済み/);
-  assert.equal(changeJob(data, restored, 0, 'samurai'), 3600);
-  assert.equal(changeJob(data, restored, 1, 'samurai'), 3600);
+  assert.equal(changeJob(data, restored, 0, 'samurai'), 500);
+  assert.equal(changeJob(data, restored, 1, 'samurai'), 500);
   assert.equal(changeJob(data, restored, 0, 'warrior'), 0);
   assert.equal(changeJob(data, restored, 0, 'samurai'), 0);
-  assert.equal(restored.gold, 12_800);
+  assert.equal(restored.gold, 16_000);
+  unlockJob(data, restored, 'sage');
+  assert.equal(restored.gold, 4000);
+  assert.ok(jobIds(restored).includes('sage'));
+  assert.throws(() => unlockJob(data, restored, 'hero'), /ゴールド/);
 });
 
-test('旧セーブでランクや神殿Lvによって開いていた職と、転職履歴を引き継ぐ', () => {
+test('既存の解放済み職と転職履歴を維持し、現行セーブの未購入職は自動解放しない', () => {
   const game = fresh();
-  delete game.rankJobOfferingVersion;
-  game.rank = 'D';
-  game.facilities.temple = 4;
+  game.rank = 'S';
   game.unlockedJobs = ['sage'];
   game.party[0].visitedJobs.push('alchemist');
-  const stock = structuredClone(game.storage.materials);
   normalizeGame(data, game);
+  assert.ok(jobIds(game).includes('alchemist'));
+  assert.ok(jobIds(game).includes('sage'));
+  assert.equal(jobIds(game).length, 10);
   const previous = jobIds(game);
-  assert.equal(previous.length, 28);
-  assert.ok(previous.includes('samurai') && previous.includes('alchemist') && previous.includes('sage'));
-  assert.deepEqual(game.storage.materials, stock);
-  game.rank = 'C';
-  assert.ok(rankJobCandidates(data, game).some(job => job.id === 'spellblade'));
   normalizeGame(data, game);
   assert.deepEqual(jobIds(game), previous);
 });
-
+ 
 test('武器の+5・+7・+10で素材が必要になり、1つ下の★を2対1で混ぜられる', () => {
   const game = fresh();
   game.rank = 'C';

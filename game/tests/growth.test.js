@@ -10,7 +10,9 @@ import {
 import { computeStats, maxHp, canEquip, makeGear, equipFromStorage, gainXp, weaponPower } from '../js/character.js';
 import { realGameData } from './helpers.js';
 
+// These historical fee/skill tests use the prior rules; new fees are covered by job-and-weapon-materials.
 const data = realGameData();
+data.balance = {...data.balance,job_change:{...data.balance.job_change,gold_unlock:{...data.balance.job_change.gold_unlock,active:false}}};
 const party = ['warrior', 'knight', 'black_mage', 'white_mage', 'thief', 'bard'].map((job) => ({ name: job, job, icon: 'x' }));
 const fresh = () => createNewGame(data, party);
 

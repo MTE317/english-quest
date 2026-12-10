@@ -3,8 +3,24 @@ import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js';
 import { facilityLevel } from './facilities.js';
 
 export const JOB_OFFERING_VERSION = 1;
+export const goldJobUnlockActive = data => data.balance?.job_change?.gold_unlock?.active === true;
+export function goldJobUnlockFee(data, jobId) {
+  if (!goldJobUnlockActive(data)) return null;
+  const job = data.jobsById.get(jobId);
+  if (!job || job.skillsReady === false) return null;
+  const fee = data.balance.job_change.gold_unlock[job.tier];
+  return ['additional','legendary'].includes(job.tier) && Number.isSafeInteger(fee) && fee > 0 ? fee : null;
+}
+export function goldJobCandidates(data) {
+  return data.jobs.filter(job => goldJobUnlockFee(data, job.id) != null);
+}
+
 
 export function rankJobCandidates(data, game) {
+  if (goldJobUnlockActive(data)) return goldJobCandidates(data);
+  return legacyRankJobCandidates(data, game);
+}
+function legacyRankJobCandidates(data, game) {
   const level = facilityLevel(data, game, 'temple');
   return data.jobs.filter(job => {
     const rule = data.jobUnlocks?.get(job.id);
@@ -13,6 +29,10 @@ export function rankJobCandidates(data, game) {
 }
 
 export function rankJobOffering(data, jobId) {
+  if (goldJobUnlockActive(data)) return null;
+  return legacyRankJobOffering(data, jobId);
+}
+function legacyRankJobOffering(data, jobId) {
   const rule = data.jobUnlocks?.get(jobId);
   if (!data.monsterMaterialDrops || rule?.method !== '初期' || data.jobsById.get(jobId)?.tier !== 'additional') return null;
   return data.balance?.job_change?.unlock_materials_by_temple_level?.[rule.temple_level] ?? null;
@@ -27,6 +47,18 @@ export function rankJobOfferingQuote(data, game, jobId) {
 }
 
 export function migrateRankJobOfferings(data, game) {
+  if (goldJobUnlockActive(data)) {
+    const jobs = new Set(game.unlockedJobs ?? []);
+    const visited = (game.party ?? []).flatMap(member => [member.job, ...(member.visitedJobs ?? [])]);
+    for (const id of visited) if (goldJobUnlockFee(data, id) != null) jobs.add(id);
+    // Only pre-offering saves received rank jobs for free; never grant newly visible jobs.
+    if (game.rankJobOfferingVersion !== JOB_OFFERING_VERSION) {
+      for (const job of legacyRankJobCandidates(data, game)) if (goldJobUnlockFee(data, job.id) != null) jobs.add(job.id);
+    }
+    game.unlockedJobs = [...jobs];
+    game.rankJobOfferingVersion = JOB_OFFERING_VERSION;
+    return;
+  }
   if (!data.monsterMaterialDrops || game.rankJobOfferingVersion === JOB_OFFERING_VERSION) return;
   // 更新前のランクで選べた職と、仲間が実際に経験した追加職を引き継ぐ。
   const jobs = new Set(game.unlockedJobs ?? []);
@@ -67,6 +99,14 @@ export function unlockJob(data, game, jobId) {
   if (!job || job.skillsReady === false) throw new Error('このジョブはまだ解放できません。');
   const rule = data.jobUnlocks.get(jobId);
   if (game.unlockedJobs?.includes(jobId)) throw new Error('このジョブは解放済みです。');
+  if (goldJobUnlockActive(data)) {
+    const fee = goldJobUnlockFee(data, jobId);
+    if (fee == null) throw new Error('このジョブは解放できません。');
+    if ((game.gold ?? 0) < fee) throw new Error('ジョブ解放に必要なゴールドが足りません。');
+    game.gold -= fee;
+    (game.unlockedJobs ??= []).push(jobId);
+    return `${job.name}を解放した！`;
+  }
   const offering = rankJobOfferingQuote(data, game, jobId);
   let payment;
   if (offering) {
@@ -96,6 +136,7 @@ export function jobDiscoveryProgress(data, game, jobId) {
 }
 
 export function discoverJobs(data, game, dungeonId, rng = Math.random) {
+  if (goldJobUnlockActive(data)) return;
   game.unlockedJobs ??= [];
   game.notices ??= [];
   for (const rule of data.jobUnlocks.values()) {
