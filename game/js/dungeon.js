@@ -1,3 +1,4 @@
+import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=named-reward-1';
 import { recoverTownParty } from './town-recovery.js?v=town-recovery-1';
 import { ON_HIT_AFFIX_GENERATION, randomOnHitActive } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ordinary-rarity-ap-1';
@@ -23,12 +24,12 @@ import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-p
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=difficulty-equipment-1';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=town-recovery-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=difficulty-equipment-1';
-import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=town-recovery-1';
+import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=named-reward-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=town-recovery-1';
-import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=town-recovery-1';
+import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=named-reward-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { memberMods } from './growth.js?v=town-recovery-1';
-import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=town-recovery-1';
+import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=named-reward-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 
 /** 乱数の種から 0〜1 の乱数を返す関数（状態は obj[key] に入れて保存できる） */
@@ -193,6 +194,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...(rarityFirstActive(data) ? {dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
+        namedDropGeneration:data.extraNamedDrops?NAMED_DROP_GENERATION:0,
         onHitAffixGeneration:randomOnHitActive(data)?ON_HIT_AFFIX_GENERATION:0,
         ordinaryRarityWeights:[...(data.balance.loot_refresh.rarityFirst.ordinaryWeights ?? data.balance.loot_refresh.rarityFirst.weights)]} : {}),
       ...(data.monsterMaterialDrops ? { monsterMaterialDropVersion: data.monsterMaterialDrops.version } : {}),

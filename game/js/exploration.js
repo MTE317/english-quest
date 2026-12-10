@@ -4,7 +4,7 @@ import { maxHp, maxMp } from './character.js?v=town-recovery-1';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
 import { usesMap1Loot } from './map1-crafting.js?v=difficulty-equipment-1';
 import { monsterPool } from './encounter.js?v=town-recovery-1';
-import { addItem, rollGearDrop } from './loot.js?v=town-recovery-1';
+import { addItem, rollGearDrop } from './loot.js?v=named-reward-1';
 
 export function planExploration(config, dungeonId, route, rng) {
   if (!config) return [];
