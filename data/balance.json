@@ -6,6 +6,8 @@
       "enabled": false,
       "weights": [35, 28, 18, 11, 5, 2.5, 0.5],
       "gapFill": [0, 0.15, 0.35, 0.60, 0.85, 1, 1.2],
+      "normalBattleWeights": [25, 50, 25],
+      "namedMinimum": "rare",
       "starOneWeaponBase": 30,
       "enhanceGapPerLevel": 0.06,
       "equipmentChance": { "normal": 0.5, "strong": 0.8, "midboss": 1, "boss": 1, "bounty": 1 }

@@ -1,7 +1,7 @@
 import { rarityFirstForRun } from './rarity-first.js?v=rarity-first-1';
 import { rollDropRefreshMaterials } from './drop-refresh-materials.js?v=rarity-first-1';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=rarity-first-1';
-import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet } from './drop-refresh.js?v=rarity-first-1';
+import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear } from './drop-refresh.js?v=rarity-first-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=rarity-first-1';
 import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=rarity-first-1';
@@ -258,11 +258,11 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
   }
   if (dropRefreshActive(data) && data.worldRoutes?.nodes.some(node=>node.id===dungeonId)) {
     const star=data.dungeons.get(dungeonId).rank;
-    for (const enemy of enemies) {
-      gear.push(...rollDropRefreshGearSet(data,game,enemy,star,rng,({category,kind})=>
-        dropIncenseWeight(ruleSnapshot,star,category,kind,category==='armor'?kind.split(':')[0]:undefined),
-        rarityFirstForRun(data,ruleSnapshot)));
-    }
+    const ranked=rarityFirstForRun(data,ruleSnapshot);
+    const weight=({category,kind})=>dropIncenseWeight(ruleSnapshot,star,category,kind,category==='armor'?kind.split(':')[0]:undefined);
+    const ordinary=enemies.length>0&&enemies.every(enemy=>['normal','strong'].includes(dropRefreshRole(data,enemy)));
+    if(ranked&&ordinary)gear.push(...rollOrdinaryBattleGear(data,game,star,rng,weight));
+    else for (const enemy of enemies) gear.push(...rollDropRefreshGearSet(data,game,enemy,star,rng,weight,ranked));
     return {gold,materials:Object.entries(mats).map(([id,count])=>({id,count})),gear};
   }
   if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId) || usesMap1Loot(data, ruleSnapshot, dungeonId) || usesRegionalCraftingLoot(data, ruleSnapshot, dungeonId)) {

@@ -478,16 +478,28 @@ export function workshopView(data, g, act, rng, selection) {
     const affordable = g.gold >= price && (g.storage.materials[ENCHANT_POWDER_ID] ?? 0) >= powder;
     const upgrade = enhanceQuote(data, g, item);
     const baseRows = equipmentBaseRows(data, subject, item);
-    const next = upgrade?.row ? { ...item, enh: Number(upgrade.row.to_level) } : null;
-    const nextBase = new Map((next ? equipmentBaseRows(data, subject, next) : []).map(row => [row.id, row.value]));
     const fixed = gearFixedEffects(data, item, definition, subject);
-    const nextFixed = next ? gearFixedEffects(data, next, definitionForInstance(data, next), subject) : {};
-    const gains = [
-      ...baseRows.filter(row => nextBase.get(row.id) > row.value)
-        .map(row => `${row.label} ${row.value} → ${nextBase.get(row.id)}`),
-      ...Object.entries(fixed).filter(([key, value]) => nextFixed[key] > value)
-        .map(([key, value]) => `${effectLabel(data, key)} ${effectDisplay(data, key, value).amount} → ${effectDisplay(data, key, nextFixed[key]).amount}`),
-    ];
+    const visibleGains = level => {
+      const next = { ...item, enh:level };
+      const nextBase = new Map(equipmentBaseRows(data, subject, next).map(row => [row.id, row.value]));
+      const nextFixed = gearFixedEffects(data, next, definitionForInstance(data, next), subject);
+      return [
+        ...baseRows.filter(row => nextBase.get(row.id) > row.value)
+          .map(row => `${row.label} ${row.value} → ${nextBase.get(row.id)}`),
+        ...Object.entries(fixed).filter(([key, value]) => nextFixed[key] > value)
+          .map(([key, value]) => `${effectLabel(data, key)} ${effectDisplay(data, key, value).amount} → ${effectDisplay(data, key, nextFixed[key]).amount}`),
+      ];
+    };
+    const gains = upgrade?.row ? visibleGains(Number(upgrade.row.to_level)) : [];
+    let laterGain;
+    if(rarityFirstGear(item)&&upgrade?.row&&!gains.length){
+      for(const {to_level} of data.enhanceRates){
+        const level=Number(to_level);
+        if(level<=Number(upgrade.row.to_level))continue;
+        const changes=visibleGains(level);
+        if(changes.length){laterGain={level,changes};break;}
+      }
+    }
     const basic = upgrade?.basicMaterials;
     let basicPayment = basic?.options[0];
     const paymentText = el('p', { class: 'small' }, basicPayment
@@ -526,7 +538,9 @@ export function workshopView(data, g, act, rng, selection) {
       })) : null,
       dropRefresh ? equipmentJobList(data,definition) : null,
       gains.length ? el('p', { class: 'small' }, `次の強化　${gains.join(' ／ ')}`)
-        : rarityFirstGear(item) && upgrade?.stone ? el('p',{class:'small muted'},'次の段階では表示値が変わらないことがあります。強化分は以後の段階に反映されます。') : null,
+        : rarityFirstGear(item) && upgrade?.stone ? el('p',{class:'small muted'},laterGain
+          ? `次に数値が上がる段階：+${laterGain.level}（${laterGain.changes.join(' ／ ')}）`
+          : '強化上限までに表示値は上がりません。') : null,
       upgrade?.stone ? el('p', { class: 'small muted' }, (() => {
         const stone = upgrade.stone;
         return `+${item.enh + 1}：${upgrade.price} G・成功率${Math.round(upgrade.odds * 100)}% ／ ${stone.name} ${availableStones(g, stone)}/${stone.count}個分（石${g.storage.materials[stone.id] ?? 0}個・欠片${g.storage.materials[stoneFragmentId(STONE_STAGES.findIndex(row => row.id === stone.id) + 1)] ?? 0}個、欠片3個＝石1個）`;

@@ -94,7 +94,7 @@ const base = process.env.BASE_URL || 'http://127.0.0.1:8788';
       await page.getByText(/共通装備の内訳（探索香なし）/).waitFor();
       assert.equal(await page.getByText(/討伐レシピ|レシピあり/).count(),0);
       await page.getByRole('button',{name:/スライム/}).first().tap();
-      await page.getByText(ranked ? /装備ドロップ：50%.*魔素 ★1/ : /装備ドロップ：15%.*魔素 ★1/).waitFor();
+      await page.getByText(ranked ? /通常戦：共通装備2〜4点.*魔素 ★1/ : /装備ドロップ：15%.*魔素 ★1/).waitFor();
       await open('index.html?facility=guild&tab=catalog');
       await page.getByRole('button',{name:'装備収集',exact:true}).tap();
       await page.getByText(/★1：[1-9]\d* \/ \d+種/).waitFor();
