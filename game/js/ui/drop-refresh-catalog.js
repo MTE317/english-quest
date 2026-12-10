@@ -1,8 +1,8 @@
 import {essenceRefreshActive} from '../essence-grades.js?v=essence-refresh-1';
 import { rarityFirstActive } from '../rarity-first.js?v=rarity-release-1';
 import { el } from '../dom.js?v=skill-growth-2';
-import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=essence-refresh-1';
-import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=essence-refresh-1';
+import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=difficulty-equipment-1';
+import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=difficulty-equipment-1';
 
 const CATEGORY_LABELS = { weapon:'武器', armor:'防具', shield:'盾', cloak:'マント', accessory:'装飾品' };
 const fmtRate = value => (Math.round(value * 1000) / 10) + '%';

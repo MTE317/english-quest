@@ -1,4 +1,4 @@
-import { allowedDungeons } from './dungeon.js?v=drop-surface-1';
+import { allowedDungeons } from './dungeon.js?v=difficulty-equipment-1';
 
 function availableStories(data, game) {
   if (game.worldJourney) return (data.balance.exploration_stories ?? []).filter(story => {

@@ -1,4 +1,4 @@
-import { craftAccess } from './craft-access.js?v=rarity-release-1';
+import { craftAccess } from './craft-access.js?v=difficulty-equipment-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
 
 export function installRecipeUnlocks(data, config) {

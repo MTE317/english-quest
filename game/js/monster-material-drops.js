@@ -1,4 +1,4 @@
-import { ENCHANT_POWDER_ID, STONE_STAGES } from './workshop-materials.js?v=total-test-1';
+import { ENCHANT_POWDER_ID, STONE_STAGES } from './workshop-materials.js?v=difficulty-equipment-1';
 
 const slots = ['common','rare','essence','stone','powder'];
 const roles = ['normal','strong','seasonal','midboss','regionalBoss','optionalBoss','bounty'];

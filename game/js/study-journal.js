@@ -1,5 +1,5 @@
 import {essenceRefreshActive,essenceGradeId,studyEssenceWeights} from './essence-grades.js?v=essence-refresh-1';
-import {starStoneActive,starStoneId} from './workshop-materials.js?v=star-stones-1';
+import {starStoneActive,starStoneId} from './workshop-materials.js?v=difficulty-equipment-1';
 // 現実の学習時間と報酬台帳。ゲーム内の日付・名声・単語習熟度とは独立。
 export function localDate(date = new Date()) {
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;

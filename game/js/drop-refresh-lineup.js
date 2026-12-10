@@ -1,6 +1,6 @@
 // 不足している通常装備と、別★にも出現する賞金首の地点別固有品。
-import { craftAccess } from './craft-access.js?v=rarity-release-1';
-import { armorAcquisitionDefinition, individualDefinition } from './individual-equipment.js?v=rarity-release-1';
+import { craftAccess } from './craft-access.js?v=difficulty-equipment-1';
+import { armorAcquisitionDefinition, individualDefinition } from './individual-equipment.js?v=difficulty-equipment-1';
 
 const NORMAL_ADDITIONS = [
   // id, 標準装備ID, 名称, 固定効果, 説明, 通常攻撃の追加属性
@@ -33,6 +33,24 @@ const RARITY_DROP_IDENTITY = {
   u_stone_giant: { ALL_STATUS_RES: 6 },
   cr1_sword: { 'TYPE_BONUS:humanoid': 13 },
 };
+
+// #479 の初回導入。既存の通常装備から選ぶ経路・ID・名称は変えず、
+// 新世代の遠征で取得する個体だけに基礎係数と固定効果を保存する。
+const ROLE_IDENTITY_GENERATION = 1;
+const ROLE_IDENTITY = [
+  // 装備ID, ★, 基礎係数, 固定効果
+  ['craft_greatsword_s6',6,.95,{'TYPE_BONUS:demon':14}],
+  ['craft_katana_s6',6,.96,{FIRST_SPD:20}],
+  ['craft_dagger_s6',6,.96,{LIFESTEAL:4}],
+  ['craft_spear_s6',6,.96,{NORMAL_DMG:9}],
+  ['craft_staff_s6',6,.96,{MP_SAVE:7}],
+  ['craft_gun_s6',6,.98,{CRT:3}],
+  ['craft_cloak_4_s6',6,.94,{EVA:5}],
+  ['craft_cloak_6_s6',6,.94,{PHYS_CUT:4}],
+  ['craft_heavy_head_s7',7,.95,{PHYS_CUT:5}],
+  ['craft_medium_head_s7',7,.95,{FIRST_SPD:20}],
+  ['craft_light_body_s7',7,.96,{HEAL_POWER:8}],
+];
 
 const NAMED_ADDITIONS = [
   // 敵, 元の固有品, 地点★, 名称, 固定効果
@@ -90,4 +108,21 @@ export function installDropRefreshLineup(data) {
       def.uniquePool?.[key]!==value || Object.hasOwn(def.intrinsicEffects??{},key)))
       throw new Error('追加装備の個性は既存の固有候補から引き継ぐ：'+id);
   }
+  const roleIdentity = new Map();
+  for (const [id,star,baseMultiplier,fixed] of ROLE_IDENTITY) {
+    const def=activeDefinition(data,id);
+    const key=Object.keys(fixed)[0];
+    // 上書きせず、属性・固定を持たない既存の通常品だけに役割を足す。
+    if (roleIdentity.has(id) || !def || def.star!==star || def.unique || def.starterIssued || def.affixV2Unavailable ||
+        !['weapon','cloak','head','body','arm','shield'].includes(def.slot) || def.addedElement ||
+        (def.armorStatus ?? def.individualStatus)!=='public' ||
+        Object.keys(def.intrinsicEffects??{}).length || Object.keys(craftAccess(data,def)?.recipe?.fixedEffects??{}).length ||
+        Object.keys(fixed).length!==1 || !Number.isFinite(fixed[key]) || fixed[key]<=0 ||
+        !data.affixV2?.registry.get(key)?.supported || !Number.isFinite(baseMultiplier) ||
+        baseMultiplier<=0 || baseMultiplier>=1)
+      throw new Error('通常装備の新世代の個性が不正：'+id);
+    roleIdentity.set(id,{fixed,baseMultiplier});
+  }
+  data.dropRefreshRoleIdentity=roleIdentity;
+  data.dropRefreshRoleIdentityVersion=ROLE_IDENTITY_GENERATION;
 }
