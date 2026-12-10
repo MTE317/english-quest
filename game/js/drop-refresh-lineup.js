@@ -134,6 +134,7 @@ const NEW_SHIELDS = {eqplan_s7_guard_shield:'shield_t7',eqplan_s7_bastion:'great
 function installLineupV2(data,prior) {
   const next = new Map();
   const added = new Set();
+  const addedStars = new Set();
   for (const [id,star,baseMultiplier,fixed,name,element,placement] of LINEUP_V2) {
     const template = placement==='new' ? NEW_SHIELDS[id] : id;
     let def = activeDefinition(data,template);
@@ -152,6 +153,7 @@ function installLineupV2(data,prior) {
         register(data,def,destination(data,def));
       }
       added.add(id);
+      addedStars.add(star);
     }
     const v1 = prior.get(id);
     next.set(id,{
@@ -160,6 +162,7 @@ function installLineupV2(data,prior) {
     });
   }
   data.dropRefreshLineupAdditions = added;
+  data.dropRefreshLineupAdditionStars = addedStars;
   return next;
 }
 

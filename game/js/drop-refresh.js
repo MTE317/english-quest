@@ -31,8 +31,8 @@ export function dropRefreshRole(data,enemy) {
 export function dropRefreshPool(data,star,lineupGeneration=data.dropRefreshRoleIdentityVersion) {
   if (!cache.has(data)) cache.set(data,new Map());
   const pools=cache.get(data);
-  const advanced=lineupGeneration===2;
-  const key=star+':'+advanced;
+  const advanced=lineupGeneration===2 && data.dropRefreshLineupAdditionStars?.has(star);
+  const key=star+':'+Boolean(advanced);
   if (pools.has(key)) return pools.get(key);
   const byCategory=new Map(categories.map(category=>[category,new Map()]));
   for (const base of data.equipment.values()) {
