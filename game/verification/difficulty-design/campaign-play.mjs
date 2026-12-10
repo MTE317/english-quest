@@ -9,15 +9,15 @@ import { exitChoices, worldEntries } from "../../js/world-journey.js";
 import { actionOptions, nextTurn, prepareQuizAction, resolvePending, setPending } from '../../js/battle.js';
 import { aptitudeGrade, canEquip, equipRecommended, gearDef, maxHp, maxMp, SLOTS } from '../../js/character.js';
 import { availableJobs, changeJob, learnAndEquipSkill, learnBlock, upgradeSkill, upgradeSkillBlock } from '../../js/growth.js';
-import { cureAtTemple, goldJobCandidates, goldJobUnlockFee, unlockJob } from '../../js/temple.js';
+import { goldJobCandidates, goldJobUnlockFee, unlockJob } from '../../js/temple.js';
 import { availableAlchemyRecipes, brew, canBrew, dismantle, enhance, enhanceQuote, enchant, reroll } from '../../js/workshop.js';
 import { availableStones } from '../../js/workshop-materials.js';
-import { buyItem, feeTier, itemShopStock, revive, reviveCost, sellGear, sellPrice, stayInn } from '../../js/town.js';
+import { buyItem, itemShopStock, sellGear, sellPrice } from '../../js/town.js';
 import { drawStudyReward, journalStatus, recordStudy } from '../../js/study-journal.js';
 import { chooseAction } from '../../../sim/balance.mjs';
 import { guildHabitatOffers, buyGuildHabitat } from '../../js/guild-habitat.js';
 import { publicMonsterReward } from '../../js/monster-rewards.js';
-import { stackSellPrice, sellStack } from '../../js/shop-selling.js';
+import { recoverTownParty } from '../../js/town-recovery.js';
 import { rerollBlockReason } from '../../js/enchantment-roll.js';
 const data=await loadLiveData();
 // Verification-only control: freshly started expeditions use the prior weights.
@@ -39,6 +39,12 @@ const cases={
  prepared:{...base,min:20,supply:true},preparedJournal1:{...base,min:20,supply:true,hours:1},preparedJournal2:{...base,min:20,supply:true,hours:2},prepared100:{...base,min:20,supply:true,rate:1}, xpPilot:{...base,supply:true,xpPilot:true}, supplyOnly:{...base,supply:true}, gateLight:{...base,supply:true,gateLight:true}, bulkBasicSingle:{...base,supply:true,bulkBasicSingle:true}, bulkStr15:{...base,supply:true,bulkStr15:true},
 
 };
+const rules=get('rules','combined');
+assert(['current','lineup','mnd','combined'].includes(rules));
+if(['current','mnd'].includes(rules))data.dropRefreshRoleIdentityVersion=1;
+if(rules!=='combined')data.extraNamedDrops=null;
+if(['current','lineup'].includes(rules)&&data.affixV2?.randomMnd)
+  data.affixV2.randomMnd.enabled=false;
 const selected=String(get('case',['base','journal1','journal2'].join(','))).split(',');
 assert.ok(selected.every(x=>x in cases));
 const categories={mana:/^mana_star_/,stone:/^enhancement_stone_(?:star_)?\d+$/,fragment:/^enhancement_stone_fragment_/,powder:/^enchant_powder$/,essence:/^essence_/};
@@ -120,31 +126,7 @@ function campaign(opts, seed) {
  const usable=(item,party=s.game.party)=>party.some(m=>SLOTS.some(slot=>canEquip(data,m,slot,item).ok));
  function town() {
   const g=s.game;
-  function affordable(cost){
-   while(opts.recovery&&g.gold<cost){
-    const reserve=g.storage.gear.filter(it=>!it.enh&&!it.locked&&gearDef(data,it).star>0&&!activeSlots().some(x=>x.uid===it.uid))
-      .sort((a,b)=>sellPrice(data,b)-sellPrice(data,a)||a.uid-b.uid)[0];
-    if(reserve){track('reserveSale',()=>sellGear(data,g,reserve.uid));a.sold++;continue;}
-    const stack=Object.entries(g.storage.materials).filter(([id,count])=>count>1&&/^(mana_star_|essence_)/.test(id))
-      .map(([id,count])=>({id,count,price:stackSellPrice(data,'material',id)})).filter(x=>x.price>0)
-      .sort((x,y)=>y.price-x.price||x.id.localeCompare(y.id))[0];
-    if(!stack)break;
-    track('materialSale',()=>sellStack(data,g,'material',stack.id,Math.min(stack.count-1,Math.ceil((cost-g.gold)/stack.price))));
-   }
-   return g.gold>=cost;
-  }
-  for(const [i,m] of g.party.entries())if(m.hp<=0){
-   if(!affordable(reviveCost(data,m)))return false;
-   track('revive',()=>revive(data,g,i));
-  }
-  for(const m of g.party) if(m.persist?.length) {
-   try{track('cure',()=>cureAtTemple(data,g,m));}
-   catch(error){if(!/ゴールド|治療には.*G/.test(error.message))throw error;else return false;}
-  }
-  if(g.party.some(m=>m.hp<maxHp(data,m)||m.mp<maxMp(data,m))) {
-   if(!affordable(data.economy.get(feeTier(data,g)).inn_cheap))return false;
-   track('inn',()=>stayInn(data,g,false));
-  }
+  recoverTownParty(data,g,s.run);
   // Compare gear with recommendation routine; no duplicate items across members.
   if(opts.jobs&&!a.firstUnlock&&a.trips>=1&&g.gold>=4500){
    const open=new Set(availableJobs(data,g).map(j=>j.id));
@@ -230,7 +212,10 @@ function campaign(opts, seed) {
   const memo=a.economy.battleRewards??={};
   add(memo,'gold',s.run.earned.gold??0);
   for(const [key,re] of Object.entries(categories))add(memo,key,Object.entries(bag.materials).filter(([id])=>re.test(id)).reduce((n,[,q])=>n+q,0));
+  const gets2=bag.gear.some(item=>gearDef(data,item).star===2&&usable(item));
   returnToTown(data,s,item);
+  if(gets2&&a.firstWipe&&!a.firstUsableTwoAfterWipe)a.firstUsableTwoAfterWipe={
+    battles:a.battles-a.firstWipe.battles,questions:a.asked-a.firstWipe.questions,trips:a.trips-a.firstWipe.trips};
  }
  function targetFind(g){
   if(target>=goalIds.length)return null;
@@ -250,7 +235,7 @@ function campaign(opts, seed) {
  };
  let firstSuccessfulGrass=false;
  for(let loops=0;a.battles<limit&&loops<limit*3;loops++){
-  if(!town()){a.halt='cant afford recovery';break;}
+  town();
   a.trips++;
   journal();
   const g=s.game;
@@ -381,6 +366,8 @@ function campaign(opts, seed) {
    a.found+=res.loot?.gear?.length??0;
    if(!s.run){
     a.wipes++;if(a.trips===1)a.firstGrass=false;
+    assert(s.game.party.every(m=>m.hp===maxHp(data,m)&&m.mp===maxMp(data,m)&&!m.persist?.length),'wipe must fully recover');
+    a.firstWipe??={battles:a.battles,questions:a.asked,trips:a.trips};
     lastFail=node.id;
     line.at(-1).result='wipe';line.at(-1).failed=lastFail;
     add(chapterFailures,target+1,1);
@@ -428,7 +415,7 @@ function summary(rows){
   rank:rows.reduce((m,r)=>(add(m,r.rank,1),m),{}),halts:rows.filter(x=>x.halt).map(x=>x.halt)
  };
 }
-const results={limit,perCase,goalIds,results:{}};
+const results={limit,perCase,rules,goalIds,results:{}};
 for(const name of selected){
  const rows=[];
  for(let i=0;i<perCase;i++)rows.push(campaign(cases[name],Math.imul(i+1,0x9e3779b1)>>>0));

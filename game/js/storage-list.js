@@ -1,4 +1,4 @@
-import { definitionForInstance } from './individual-equipment.js?v=lineup-v2-1';
+import { definitionForInstance } from './individual-equipment.js?v=lineup-after-named-1';
 import { gearRarity, gearRarityLabel } from './equipment-scaling.js?v=rarity-release-1';
 // 表示専用の索引・絞り込み・ページ分割。所持品や保存データを変更しない。
 export const STORAGE_PAGE_SIZE = 48;

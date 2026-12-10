@@ -1,12 +1,13 @@
-import { dropMintDefinition } from './drop-refresh-lineup.js?v=lineup-v2-1';
+import { dropMintDefinition } from './drop-refresh-lineup.js?v=lineup-after-named-1';
+import { NAMED_DROP_GENERATION, namedDropRate } from './drop-refresh-named.js?v=lineup-after-named-1';
 import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ordinary-rarity-ap-1';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
-import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=lineup-v2-1';
+import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=lineup-after-named-1';
 import { affixV2CraftRating, AFFIX_V2, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
-import { craftAccess } from './craft-access.js?v=lineup-v2-1';
-import { makeGear } from './character.js?v=lineup-v2-1';
+import { craftAccess } from './craft-access.js?v=lineup-after-named-1';
+import { makeGear } from './character.js?v=lineup-after-named-1';
 import { rollSet } from './enchantment-roll.js?v=ordinary-rarity-ap-1';
-import { pickWeighted } from './gear-drop-rules.js?v=lineup-v2-1';
+import { pickWeighted } from './gear-drop-rules.js?v=lineup-after-named-1';
 
 const bodySlots = new Set(['head','body','arm']);
 const categories = ['weapon','armor','shield','cloak','accessory'];
@@ -58,7 +59,7 @@ export function dropRefreshNamed(data,monsterId,star) {
   const seen = new Map();
   const add = (id,weight) => {
     const def = definition(data,id);
-    if (usable(def) && def.unique && def.star===star && !seen.has(id)) seen.set(id,{def,weight});
+    if (usable(def) && def.unique && def.star===star && !seen.has(id) && data.extraNamedDrops?.get(monsterId+':'+star)?.def.id!==id) seen.set(id,{def,weight});
   };
   const replacement=data.dropRefreshNamedOverrides?.get(monsterId+':'+star);
   if (replacement) {
@@ -92,7 +93,9 @@ export function rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier
   const candidate=ranked?config.rarityFirst:null;
   if (rng()>=(candidate??config).equipmentChance[role]) return [];
   const named=['midboss','boss','bounty'].includes(role) ? dropRefreshNamed(data,enemy.monsterId,star) : [];
-  const namedDef=pickWeighted(named,rng,row=>row.weight)?.def;
+  const newNamed=Boolean(candidate && generations.namedGeneration===NAMED_DROP_GENERATION && data.extraNamedDrops);
+  const hasNamedRoll=named.length>0 && (!newNamed || rng()<namedDropRate(role,enemy.monsterId));
+  const namedDef=hasNamedRoll ? pickWeighted(named,rng,row=>row.weight)?.def : undefined;
   const def=namedDef ?? selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0);
   const result=[makeDrop(data,game,star,rng,def,candidate,namedDef?candidate?.namedMinimum:undefined,generations)];
   // The second item is from the regular pool. Incense never weights the named roll.
@@ -100,6 +103,14 @@ export function rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier
     result.push(makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0),candidate,undefined,generations));
   }
   return result;
+}
+
+export function rollExtraNamedGear(data,game,enemy,star,rng,generations) {
+  if(generations.namedGeneration!==NAMED_DROP_GENERATION) return null;
+  const target=data.extraNamedDrops?.get(enemy.monsterId+':'+star);
+  if(!target || !['normal','strong'].includes(dropRefreshRole(data,enemy)) || rng()>=namedDropRate(target.role,enemy.monsterId)) return null;
+  const rule=data.balance.loot_refresh.rarityFirst;
+  return makeDrop(data,game,star,rng,target.def,rule,rule.namedMinimum,generations);
 }
 
 export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,generations={}) {
