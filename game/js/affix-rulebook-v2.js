@@ -1,3 +1,4 @@
+import {refreshedEssenceWeight} from './essence-grades.js?v=essence-refresh-1';
 // #288. Generation 2 is never selected by the published generation-0 data.
 import { activeAffixGeneration, weaponHandsForGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { equipmentTier, rarityBonus } from './equipment-scaling.js?v=rarity-release-1';
@@ -121,7 +122,7 @@ export function affixV2Material(data, def, material) {
   if (material.kind === 'essence') {
     const gap = Math.min(3,Math.max(0,Math.ceil(def.star/3)-material.essenceStage));
     return { preferred:(v.essencePreferences[material.essenceFamily] ?? []).filter(id=>common.has(id)),
-      weight:v.essenceWeights[gap],priority:false };
+      weight:refreshedEssenceWeight(data,def,material)??v.essenceWeights[gap],priority:false };
   }
   const { effectIds, slots, materials } = v.materialTable;
   return { preferred:(materials[material.id]?.[slots.indexOf(slot)] ?? []).map(k=>effectIds[k]).filter(id=>common.has(id)),

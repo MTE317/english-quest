@@ -8,7 +8,7 @@ import { AFFIX_V2, usesAffixV2, affixV2Material, commonAffixV2Preview } from '..
 import { storagePage, STORAGE_PAGE_SIZE } from '../storage-list.js?v=drop-surface-1';
 import { catalogPagination } from './catalog-pagination.js?v=inventory-transactions-1';
 import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } from '../essences.js?v=rarity-release-1';
-import { essenceExchangeLimit, exchangeEssences } from '../essence-exchange.js?v=essence-exchange-1';
+import { essenceExchangeLimit, exchangeEssences, essenceExchangeCost, canExchangeEssence } from '../essence-exchange.js?v=essence-exchange-1';
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=drop-surface-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
@@ -149,11 +149,11 @@ function materialConversionView(data, g, act) {
 }
 
 function essenceExchangeView(data, g, act, essences, owned) {
-  const cost = data.essences.exchangeCost;
+  const cost = essenceExchangeCost(data);
   const sources = owned.filter(m => essenceExchangeLimit(data, g, m.id) > 0);
   const fields = el('div');
   const section = el('section', { class: 'panel' }, heading('エッセンス交換'),
-    el('p', { class: 'small' }, `同じ種類のエッセンス${cost}個を、同じ段階の別のエッセンス1個に交換できます。無料。`),
+    el('p', { class: 'small' }, `同じ種類のエッセンス${cost}個を、同じ段階の別系統、または新等級の同系統1段上のエッセンス1個に交換できます（旧等級は同段階のみ）。無料。`),
     fields);
   if (!sources.length) {
     render(fields, el('p', { class: 'small muted' }, `同じ種類のエッセンスが${cost}個以上必要です。`));
@@ -164,7 +164,7 @@ function essenceExchangeView(data, g, act, essences, owned) {
   function draw(sourceId, focusSource = false) {
     const source = data.essenceDefs.get(sourceId);
     const max = essenceExchangeLimit(data, g, sourceId);
-    const targets = essences.filter(m => m.id !== sourceId && m.essenceStage === source.essenceStage);
+    const targets = essences.filter(m => canExchangeEssence(data,source,m));
     const targetChoices = [['', '選んでください'], ...targets.map(m =>
       [m.id, `${m.name}（所持 ${g.storage.materials[m.id] ?? 0}個）`])];
     const preview = el('p', { class: 'small', 'aria-live': 'polite' });

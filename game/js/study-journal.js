@@ -1,3 +1,4 @@
+import {essenceRefreshActive,essenceGradeId,studyEssenceWeights} from './essence-grades.js?v=essence-refresh-1';
 import {starStoneActive,starStoneId} from './workshop-materials.js?v=star-stones-1';
 // 現実の学習時間と報酬台帳。ゲーム内の日付・名声・単語習熟度とは独立。
 export function localDate(date = new Date()) {
@@ -69,7 +70,8 @@ export function drawStudyReward(game, data, config, kind, rng = Math.random) {
   if (kind === 'essence') {
     const families = data.essences.families;
     const family = families[weighted(families.map(() => 1), rng)];
-    id = `essence_${family.id}_${weighted(table.essenceWeights, rng) + 1}`;
+    const grade=weighted(studyEssenceWeights(data,table),rng)+1;
+    id=essenceRefreshActive(data)?essenceGradeId(family.id,grade):`essence_${family.id}_${grade}`;
   }
   const material = data.materials.get(id);
   if (!material) throw new Error('報酬素材が見つかりません。');

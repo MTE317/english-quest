@@ -1,5 +1,6 @@
+import {essenceRefreshActive} from './essence-grades.js?v=essence-refresh-1';
 import { rarityFirstForRun } from './rarity-first.js?v=rarity-release-1';
-import { rollDropRefreshMaterials } from './drop-refresh-materials.js?v=star-stones-1';
+import { rollDropRefreshMaterials, refreshBattlePowder } from './drop-refresh-materials.js?v=star-stones-1';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=rarity-release-1';
 import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear } from './drop-refresh.js?v=rarity-release-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
@@ -258,6 +259,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
   }
   if (dropRefreshActive(data) && data.worldRoutes?.nodes.some(node=>node.id===dungeonId)) {
     const star=data.dungeons.get(dungeonId).rank;
+    if(essenceRefreshActive(data)&&enemies.length) mats.enchant_powder=refreshBattlePowder(data,enemies.map(e=>dropRefreshRole(data,e)));
     const ranked=rarityFirstForRun(data,ruleSnapshot);
     const weight=({category,kind})=>dropIncenseWeight(ruleSnapshot,star,category,kind,category==='armor'?kind.split(':')[0]:undefined);
     const ordinary=enemies.length>0&&enemies.every(enemy=>['normal','strong'].includes(dropRefreshRole(data,enemy)));
