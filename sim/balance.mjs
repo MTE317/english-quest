@@ -139,7 +139,7 @@ function fragileControlValue(data, game, b, status, enemyIndex) {
 }
 
 /** 未来の乱数を読まない固定ルールの方策。人間の最適操作を表すものではない。 */
-export function chooseAction(data, game, b, options = actionOptions(data, game, b, b.turn.i)) {
+export function chooseAction(data, game, b, options = actionOptions(data, game, b, b.turn.i), {supportAware=false} = {}) {
   const i = b.turn.i, member = game.party[i];
   const skills = options.skills.filter(x => !x.reason).map(x => x.skill);
   const alive = game.party.map((m, j) => ({ j, m, missing: maxHp(data, m) - m.hp, ratio: m.hp / maxHp(data, m) })).filter(x => x.m.hp > 0).sort((a, z) => a.ratio - z.ratio);
@@ -172,13 +172,27 @@ export function chooseAction(data, game, b, options = actionOptions(data, game, 
   }
   for (const target of alive) {
     const statuses = Object.keys(b.allies[target.j].statuses);
-    if (statuses.some(id => ['petrify', 'paralysis', 'sleep', 'silence', 'freeze'].includes(id))) {
+    const urgent=['petrify','paralysis','sleep','silence','freeze'];
+    if(supportAware)urgent.push('confusion','fear','bind','seal');
+    if (statuses.some(id => urgent.includes(id))) {
       const cure = skills.find(s => ['cure_all', 'cure'].includes(s.kind)
-        && statuses.some(id => curedBy(data.statusEffects.get(id), s.name)));
+        && statuses.some(id => supportAware && s.effect.master
+          ? id !== 'petrify' && !b.allies[target.j].statuses.petrify && s.effect.rules?.cure_statuses?.includes(id)
+          : curedBy(data.statusEffects.get(id), s.name)));
       if (cure) return { type: 'skill', skillId: cure.id, target: target.j };
       const item = items.find(it => it.effect === 'cure_status'
         && statuses.some(id => curedBy(data.statusEffects.get(id), it.name)));
       if (item) return { type: 'item', itemId: item.id, target: target.j };
+    }
+  }
+  if (supportAware && !catalog) {
+    const donors=options.skills.filter(x=>!x.reason&&x.skill.kind==='mp_give');
+    const lowMp=alive.filter(x=>x.j!==i&&!b.allies[x.j].statuses.petrify&&x.m.mp<maxMp(data,x.m)*.3)
+      .sort((a,z)=>a.m.mp/maxMp(data,a.m)-z.m.mp/maxMp(data,z.m));
+    for(const {skill,allyTargetReasons} of donors){
+      const recipient=lowMp.find(x=>!allyTargetReasons?.[x.j]);
+      if(recipient&&member.mp>maxMp(data,member)*.45+skillMp(data,member,skill,{battle:b,actor:i}))
+        return {type:'skill',skillId:skill.id,target:recipient.j};
     }
   }
   const living = b.enemies.map((e, j) => ({ e, j })).filter(x => x.e.hp > 0);
@@ -227,8 +241,15 @@ export function chooseAction(data, game, b, options = actionOptions(data, game, 
   const imbue = skills.find(s => s.kind === 'imbue' && s.elements[0] !== b.allies[i].imbue
     && durable.some(x => x.e.weak.includes(s.elements[0])));
   if (imbue && (boss || living.length >= 3)) return { type: 'skill', skillId: imbue.id, target: i };
-  const buff = skills.find(s => s.kind === 'party_buff' && Object.entries(s.effect.buff ?? {}).some(([k]) => !b.partyBuffs[k])
-    && (boss || ['bard', 'dancer'].includes(member.job)) && b.round <= 5);
+  const buff = skills.find(s => {
+    if(s.kind!=='party_buff'||!(boss||['bard','dancer'].includes(member.job))||b.round>5)return false;
+    if(!supportAware||!s.effect.master)return Object.keys(s.effect.buff??{}).some(k=>!b.partyBuffs[k]);
+    const hasStats=Object.keys(s.effect.buff??{}).length>0;
+    const canRegenerate=Boolean(s.effect.rules?.regen)&&alive.filter(x=>x.ratio<.9).length>=2;
+    const targets=alive.filter(x=>!b.allies[x.j].statuses.petrify);
+    return (hasStats||canRegenerate)&&targets.length>0&&
+      targets.filter(x=>!b.allies[x.j].masterEffects?.[s.id]?.remaining).length>=Math.ceil(targets.length/2);
+  });
   if (buff) return { type: 'skill', skillId: buff.id, target: i };
   const counter = skills.find(s => s.kind === 'self_buff' && s.effect.buff?.counter && !b.allies[i].buffs.counter && boss);
   if (counter) return { type: 'skill', skillId: counter.id, target: i };

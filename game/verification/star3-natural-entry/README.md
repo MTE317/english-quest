@@ -93,3 +93,5 @@ node game/verification/star3-natural-entry/trace-summary.mjs /tmp/eq-district-ev
 [続き：海王の宮殿から★5への到達](palace.md)。
 
 [続き：雷鳴の稜線と★5〜7の自然進行](high-star.md)。
+
+[続き：零号アズラヴェルまでの6系列と、正答率・編成の感度](azravel.md) · [終盤の装備資源・図鑑・ランク](late-economy-notes.md)。
