@@ -1,5 +1,7 @@
 // Reproducible campaign using actual game rules; never changes release flags or saves.
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { parseCsv } from '../../js/csv.js';
 import { loadLiveData } from './live-data.mjs';
 import { MemoryStorage, readJson, seededRng } from '../../tests/helpers.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
@@ -39,6 +41,13 @@ const cases={
  prepared:{...base,min:20,supply:true},preparedJournal1:{...base,min:20,supply:true,hours:1},preparedJournal2:{...base,min:20,supply:true,hours:2},prepared100:{...base,min:20,supply:true,rate:1}, xpPilot:{...base,supply:true,xpPilot:true}, supplyOnly:{...base,supply:true}, gateLight:{...base,supply:true,gateLight:true}, bulkBasicSingle:{...base,supply:true,bulkBasicSingle:true}, bulkStr15:{...base,supply:true,bulkStr15:true},
 
 };
+// Experiment only: keep the live formation and combat stats, replace only the
+// enemy level before the action/reward path. Never write this to a game master.
+const levelPilot=get('level-pilot','off');
+assert(['off','clamped_level','spread_level'].includes(levelPilot));
+const experimentLevels = levelPilot==='off' ? null :
+  new Map(parseCsv(readFileSync(new URL('../enemy-band-phase1/placements.csv',import.meta.url),'utf8')).rows
+    .map(row=>[row.site+'|'+row.id,Number(row[levelPilot])]));
 const rules=get('rules','combined');
 assert(['current','lineup','mnd','combined'].includes(rules));
 if(['current','mnd'].includes(rules))data.dropRefreshRoleIdentityVersion=1;
@@ -324,6 +333,11 @@ function campaign(opts, seed) {
    startNextBattle(data,s);
    if(s.run.state==='bounty_choice')chooseWorldBounty(data,s,'skip',s.run.bountyEncounter.instanceId);
    const b=s.run.battle, node=byId.get(r.dungeonId), star=node.rank;
+   if(experimentLevels)for(const enemy of b.enemies){
+    const lv=experimentLevels.get(r.dungeonId+'|'+enemy.monsterId);
+    assert(Number.isSafeInteger(lv),r.dungeonId+'|'+enemy.monsterId);
+    enemy.lv=lv;
+   }
    if(r.dungeonId===goalIds[2]&&r.floor===3)for(const enemy of b.enemies)if(enemy.monsterId==='map2_gate_bulk'){
     if(opts.bulkBasicSingle) enemy.skillProfile.skills=enemy.skillProfile.skills.map(skill=>skill.basic?{...skill,targets:1}:skill);
     if(opts.bulkStr15) enemy.str=Math.round(enemy.str*.85);
@@ -415,7 +429,7 @@ function summary(rows){
   rank:rows.reduce((m,r)=>(add(m,r.rank,1),m),{}),halts:rows.filter(x=>x.halt).map(x=>x.halt)
  };
 }
-const results={limit,perCase,rules,goalIds,results:{}};
+const results={limit,perCase,rules,levelPilot,goalIds,results:{}};
 for(const name of selected){
  const rows=[];
  for(let i=0;i<perCase;i++)rows.push(campaign(cases[name],Math.imul(i+1,0x9e3779b1)>>>0));
