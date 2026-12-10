@@ -4,7 +4,7 @@ import { makeGear } from '../js/character.js';
 import assert from 'node:assert/strict';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { makeBoard, fillBoard, refreshBoard, acceptQuest, countKills, canReport, reportQuest, boardSize, canExpandBackpack, expandBackpack, questRankPoints, questBoardAreas, selectQuestBoardArea } from '../verification/legacy-town/legacy-town.mjs';
-import { calendarOf, nextRankStatus, stayInn, revive, reviveCost, itemShopStock, buyItem, sellGear, sellPrice, parseMaterialNeed, matchesNeed, TOWN_FORMULAS } from '../js/town.js';
+import { calendarOf, nextRankStatus, itemShopStock, buyItem, sellGear, sellPrice, parseMaterialNeed, matchesNeed, TOWN_FORMULAS } from '../js/town.js';
 import { makeEnemy } from '../js/battle.js';
 import { monsterPool } from '../js/encounter.js';
 import { seededRng } from '../js/dungeon.js';
@@ -133,29 +133,6 @@ test('ランク：旧依頼報告後も名声だけで昇格し、Dの追加条�
   const st = nextRankStatus(data, g);
   assert.equal(st.next.id, 'D');
   assert.deepEqual(st.needs, []);
-});
-
-test('宿屋：HP・MP が全回復。良い部屋は最大HPが増える（倒れた人は起きない）', () => {
-  const g = fresh();
-  g.gold = 1000;
-  g.party[0].hp = 1; g.party[1].hp = 0;
-  const base = maxHp(data, g.party[0]);
-  stayInn(data, g, true);
-  const fx = readCsv('inn_rooms.csv').rows[0];
-  assert.equal(maxHp(data, g.party[0]), Math.round(base * (1 + Number(fx.max_hp_pct) / 100)));
-  assert.equal(g.party[0].hp, maxHp(data, g.party[0]));
-  assert.equal(g.party[1].hp, 0);
-  assert.equal(g.gold, 1000 - data.economy.get(1).inn_good);
-  assert.ok(computeStats(data, g.party[0]).hp > base);
-});
-
-test('神殿の復活：30×レベル', () => {
-  const g = fresh();
-  g.party[2].hp = 0; g.gold = 1000;
-  assert.equal(reviveCost(data, g.party[2]), 300);
-  revive(data, g, 2);
-  assert.equal(g.party[2].hp, maxHp(data, g.party[2]));
-  assert.equal(g.gold, 700);
 });
 
 test('道具屋：ランク1の品ぞろえ・割引・10個まで', () => {

@@ -15,8 +15,7 @@ import { realGameData, realLexicon, readJson, readCsv, MemoryStorage, T0 } from 
 import { planExploration } from '../js/exploration.js';
 import { buildWorldMap } from '../js/world-map.js';
 import { acceptQuest, canReport, makeBoard, reportQuest } from '../verification/legacy-town/legacy-town.mjs';
-import { checkRankUp, revive, sellGear, stayInn } from '../js/town.js';
-import { cureAtTemple } from '../js/temple.js';
+import { checkRankUp, sellGear } from '../js/town.js';
 import { QuestionPicker } from '../js/picker.js';
 import { Scheduler } from '../js/srs.js';
 import { LearningStore } from '../js/storage.js';
@@ -47,12 +46,11 @@ test('全滅では遠征費が戻り、出発時に使った香は戻らない�
   finishWithoutTurns(data, resumed, 'lose');
   assert.equal(resumed.game.gold, gold);
   assert.equal(resumed.game.items.bounty_lure, undefined);
-  revive(data, resumed.game, 0);
-  const goldAfterRevive = resumed.game.gold;
+  const goldAfterReturn = resumed.game.gold;
   startRun(data, resumed, options);
   resumed.updateRun(run => { run.state = 'return_point'; });
   returnToTown(data, resumed);
-  assert.equal(resumed.game.gold, goldAfterRevive - fee);
+  assert.equal(resumed.game.gold, goldAfterReturn - fee);
   resumed.game.gold = 0;
   assert.throws(() => startRun(data, resumed, options), /遠征費/);
   assert.equal(resumed.run, null);
@@ -122,7 +120,7 @@ test('★2の冒険先も踏破で発見すればR01のまま既存教材で遠�
   assert.ok(session.game.cleared.ruined_fort > 0);
 });
 
-test('全滅して再読込すると、HP0で町に戻り、戦利品を失っても経験値・APは残る', () => {
+test('全滅して再読込すると、全回復で町に戻り、戦利品を失っても経験値・APは残る', () => {
   const storage = new MemoryStorage();
   const s = newSession(storage);
   const before = structuredClone(s.game);
@@ -145,11 +143,12 @@ test('全滅して再読込すると、HP0で町に戻り、戦利品を失っ�
   assert.deepEqual(resumed.game.storage, before.storage);
   assert.deepEqual(resumed.game.party.map(({ equip }) => equip), before.party.map(({ equip }) => equip));
   assert.deepEqual(resumed.game.party.map(({ lv, xp, ap }) => ({ lv, xp, ap })), growth);
-  assert.ok(resumed.game.party.every(({ hp }) => hp === 0));
+  assert.ok(resumed.game.party.every(m => m.hp === maxHp(data, m) && m.mp === maxMp(data, m)));
+  assert.ok(resumed.game.party.every(m => !m.persist.length && !m.persistState));
   assert.ok(resumed.game.catalog.monsters.length > 0);
 });
 
-test('最終試験で死亡と石化が混在して全滅したあと、余り装備を売り1人を復活させて再出発できる', () => {
+test('死亡と石化が混在した全滅でも、無料で全員を回復して再出発できる', () => {
   const storage = new MemoryStorage();
   const session = newSession(storage);
   session.game.jp = 42;
@@ -174,24 +173,10 @@ test('最終試験で死亡と石化が混在して全滅したあと、余り�
   assert.equal(town.run, null);
   assert.equal(game.finalRetryDay, 20);
   assert.equal(game.jp, 42);
-  assert.equal(game.party[0].hp, 0);
-  assert.ok(game.party.slice(1).every((member) => member.hp > 0 && member.persist.includes('petrify')));
-  stayInn(data, game, false);
-  assert.equal(game.party[0].hp, 0);
-  assert.deepEqual(game.party[1].persistState.petrify, { turns: 99, n: 1 });
-  assert.throws(() => startRun(data, town, expedition), /神殿/);
-  assert.equal(town.run, null);
-
+  assert.ok(game.party.every(m => m.hp === maxHp(data, m) && m.mp === maxMp(data, m)));
+  assert.ok(game.party.every(m => !m.persist.length && !m.persistState));
+  assert.deepEqual(game.storage.gear, spareGear);
   game.gold = 0;
-  assert.throws(() => revive(data, game, 0), /足りない/);
-  assert.throws(() => cureAtTemple(data, game, game.party[1]), /必要/);
-  for (const gear of spareGear) assert.equal(sellGear(data, game, gear.uid), 120);
-  assert.equal(revive(data, game, 0), 300);
-  assert.equal(game.gold, 60);
-  assert.equal(game.party.filter(member => member.hp > 0 && !member.persist.includes('petrify')).length, 1);
-  const gameForCure = { ...structuredClone(game), gold: data.balance.new_game.gold };
-  cureAtTemple(data, gameForCure, gameForCure.party[1]);
-  assert.ok(!gameForCure.party[1].persist.includes('petrify'));
   startRun(data, town, expedition);
   assert.ok(town.inDungeon);
 });

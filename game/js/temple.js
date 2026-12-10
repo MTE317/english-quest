@@ -151,18 +151,3 @@ export function discoverJobs(data, game, dungeonId, rng = Math.random) {
   }
 }
 
-export function cureCost(data, game) {
-  return data.balance.temple?.cure_gold ?? data.economy.get(Math.max(1, ...Object.keys(game.cleared ?? {}).map((id) => data.dungeons.get(id)?.rank ?? 1))).curse_cure;
-}
-
-export function cureAtTemple(data, game, member) {
-  if (!member.persist?.length) throw new Error('治療する状態異常がありません。');
-  const cost = cureCost(data, game);
-  if (game.gold < cost) throw new Error(`治療には ${cost} G が必要です。`);
-  game.gold -= cost;
-  member.persist = [];
-  delete member.persistState;
-  return `状態異常を治療した（${cost} G）。`;
-}
-
-

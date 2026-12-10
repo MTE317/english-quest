@@ -1,19 +1,20 @@
+import { recoverTownParty } from '../town-recovery.js?v=town-recovery-1';
 import { itemIcon } from '../ui/item-icons.js?v=item-pixel-1';
-import { loadGameData } from '../gamedata.js?v=ordinary-rarity-ap-1';
+import { loadGameData } from '../gamedata.js?v=town-recovery-1';
 import { loadJson, loadOptional } from '../data.js?v=skill-growth-2';
 import { splitList } from '../csv.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=drop-surface-1';
-import { normalizeGame } from '../game-state.js?v=ordinary-rarity-ap-1';
-import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=ordinary-rarity-ap-1';
-import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=ordinary-rarity-ap-1';
-import { checkRankUp } from '../town.js?v=ordinary-rarity-ap-1';
-import { makeGear, partyCanAct } from '../character.js?v=ordinary-rarity-ap-1';
+import { normalizeGame } from '../game-state.js?v=town-recovery-1';
+import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=town-recovery-1';
+import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=town-recovery-1';
+import { checkRankUp } from '../town.js?v=town-recovery-1';
+import { makeGear, partyCanAct } from '../character.js?v=town-recovery-1';
 import { rollSet } from '../enchantment-roll.js?v=ordinary-rarity-ap-1';
 import { arenaReviewWords } from '../study.js?v=renown-only-1';
-import { createBattleView } from '../ui/battle-view.js?v=ordinary-rarity-ap-1';
+import { createBattleView } from '../ui/battle-view.js?v=town-recovery-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
@@ -42,7 +43,8 @@ function shuffled(values) {
 function start(kind, label, battles, pool, extra = {}) {
   if (!pool.length) throw new Error('教材を学習してから挑戦してください。');
   if (!battles.length || battles.some((row) => !row.length || row.some((e) => !data.monsters.has(e.id) || !Number.isFinite(e.lv)))) throw new Error('対戦相手のデータを確認してください。');
-  if (!partyCanAct(session.game)) throw new Error('全員が死亡または石化しています。神殿で治療してください。');
+  recoverTownParty(data, session.game, session.run);
+  if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const stoneId = lex.wordsById.get(pool[0]).stoneId;
   session.enterDungeon({ challenge: kind, label, battles, questionPool: shuffled(pool), stoneId, ...extra });
   draw();
@@ -88,6 +90,7 @@ function completeArena() {
     addTitle(game, arenaReward.title);
     if (timeLimit && !timedOut) addTitle(game, arenaReward.timedTitle);
     if (direction === 'ja2en') addTitle(game, arenaReward.directionTitle);
+    recoverTownParty(data, game);
   });
   message = '闘技場の勝ち抜き達成！';
   draw();
@@ -95,7 +98,7 @@ function completeArena() {
 
 function settleDefeat() {
   const wiped = returnAfterDefeat(data, session, (game) => normalizeGame(data, game));
-  message = wiped ? '全滅した状態で町に帰還しました。仲間は神殿で治療できます。' : '敗退。挑戦前の状態に戻りました。';
+  message = wiped ? '町に帰還し、全員が復活・全回復しました。' : '敗退。挑戦前の状態に戻りました。';
 }
 
 function endBattle(result) {

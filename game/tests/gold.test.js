@@ -6,7 +6,7 @@ import { roundGold } from '../js/gold.js';
 import { GameSession, LEGACY_SAVE_VERSION } from '../js/save.js';
 import { MemoryStorage, readCsv } from './helpers.js';
 import { fillBoard, acceptQuest, reportQuest, questAbandonRefund } from '../verification/legacy-town/legacy-town.mjs';
-import { itemShopStock, buyItem, stayInn } from '../js/town.js';
+import { itemShopStock, buyItem } from '../js/town.js';
 const data=loadData({rules:'legacy'}),fresh=()=>createNewGame(data,defaultPartySpecs(data));
 delete data.worldRoutes; // 旧契約の通貨移行を旧地図の掲示で検証する。
 
@@ -64,7 +64,7 @@ test('既存未受注53Gは530G、新規掲示も同じ単位。換算済みの�
  const q=n.board.find(q=>q.type==='bounty');const start=n.gold;acceptQuest(data,n,q.uid,()=>.3);assert.equal(start-n.gold,q.depositPaid);
 });
 
-test('★1・3・6で良い部屋と同時期の回復薬2種・調合1個が地点収入の10〜15%に収まる', () => {
+test('宿代を廃止しても回復薬2種・調合1個の価格は変わらない', () => {
   const cases = [
     [1, 1, 1700, 'potion', 'ether', 'rc_buff_str_1', 250],
     [3, 4, 6950, 'hi_potion', 'hi_ether', 'rc_resist_fire_1', 840],
@@ -76,12 +76,10 @@ test('★1・3・6で良い部屋と同時期の回復薬2種・調合1個が地
     g.cleared = { [dungeon.id]: 1 };
     g.facilities.item_shop = shopLevel;
     const before = g.gold;
-    stayInn(data, g, true);
     buyItem(data, g, hp);
     buyItem(data, g, mp);
     const recipe = data.alchemyRecipes.find(row => row.id === recipeId);
     const total = before - g.gold + Number(recipe.gold) / Number(recipe.qty);
-    assert.equal(total, expected, '★' + star);
-    assert.ok(total >= income * 0.10 && total <= income * 0.15, '★' + star);
+    assert.equal(total, expected - data.economy.get(star).inn_good, '★' + star);
   }
 });

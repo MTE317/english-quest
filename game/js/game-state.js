@@ -1,3 +1,4 @@
+import { recoverTownParty } from './town-recovery.js?v=town-recovery-1';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=difficulty-equipment-1';
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=difficulty-equipment-1';
 import { DEX_COMBAT, activeHealingGeneration } from './combat-rulebook.js?v=mnd-healing-1';
@@ -7,14 +8,14 @@ import { migrateRecipeProgress } from './recipe-unlocks.js?v=difficulty-equipmen
 import { normalizeAp } from './ap.js?v=skill-growth-2';
 import { migrateGold, goldVersion } from './gold.js?v=skill-growth-2';
 // 新しいゲームの進み具合（セーブの game の中身）
-import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=ordinary-rarity-ap-1';
-import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=ordinary-rarity-ap-1';
+import { createMember, maxHp, maxMp, levelCap, partyCanAct, reconcileOffhand } from './character.js?v=town-recovery-1';
+import { ensureLoadout, jobSkills, isLearned, normalizeSkillLevels, migrateInitialSkills } from './growth.js?v=town-recovery-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
-import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=difficulty-equipment-1';
+import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { retireGuildQuests, retireLegacyQuestChains } from './retired-quests.js?v=difficulty-equipment-1';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
-import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=ordinary-rarity-ap-1';
+import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=town-recovery-1';
 import { STONE_STAGES, STONE_FRAGMENT_BY_RARITY, stoneFragmentId } from './workshop-materials.js?v=difficulty-equipment-1';
 
 export const PARTY_SIZE = 6;
@@ -150,7 +151,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   preserveMasteredJobs(data, game);
   const retiredMembers = retireRuneBonuses(data, game);
   for (const m of game.party ?? []) {
-    m.persist = m.persist ?? []; m.room = m.room ?? null; normalizeAp(data, m);
+    m.persist = m.persist ?? []; normalizeAp(data, m);
     m.learned = m.learned ?? []; m.common = m.common ?? [];
     // 廃止した武器熟練度は初期化・加算しない。旧セーブの mastery は未参照のまま保持する。
     m.masteredJobs ??= [];
@@ -208,6 +209,8 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     ensureWorldJourney(data, game);
   }
   migrateRecipeProgress(data, game);
+  // 遠征の復元用スナップショットは町の現在値ではない。
+  if (worldMigration) recoverTownParty(data, game, run);
   return game;
 }
 

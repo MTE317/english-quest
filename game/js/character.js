@@ -9,7 +9,7 @@ import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { accessoryEnhancementProfile, ceilEquipmentValue, enhancedEquipmentValues, equipmentTier, equipmentBaseMultiplier,
   equipmentEffectValue, isFlatEquipmentEffect } from './equipment-scaling.js?v=rarity-release-1';
-import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=ordinary-rarity-ap-1';
+import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=town-recovery-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = LEGACY_STATS;
@@ -198,14 +198,14 @@ function persistHpFactor(data, member) {
 
 export function maxHp(data, member, generation = memberCombatGeneration(data, member)) {
   const mods = memberMods(data, member);
-  return Math.max(1, Math.round((baseStat(data, member, 'hp', generation) + (memberArmorStats(data, member).hp ?? 0) + affixSum(member, 'HP', data, { includeFixed:false })) * persistHpFactor(data, member) * (1 + (member.room?.hp ?? 0) + (mods.hp ?? 0))));
+  return Math.max(1, Math.round((baseStat(data, member, 'hp', generation) + (memberArmorStats(data, member).hp ?? 0) + affixSum(member, 'HP', data, { includeFixed:false })) * persistHpFactor(data, member) * (1 + (mods.hp ?? 0))));
 }
 export function maxMp(data, member, generation = memberCombatGeneration(data, member)) {
   const mods = memberMods(data, member);
   const gear = member.equip?.weapon;
   const rules = stagedWeaponBalance(data, data.equipment.get(gear?.id)?.kind, generation, individualWeaponRules(data,member));
   const bonus = rules?.mpFromSpell ? spellPower(data, member, gear, generation) * rules.mpFromSpell : 0;
-  return Math.max(0, Math.round((baseStat(data, member, 'mp', generation) + (memberArmorStats(data, member).mp ?? 0) + affixSum(member, 'MP', data, { includeFixed:false }) + bonus) * (1 + (member.room?.mp ?? 0) + (mods.mp ?? 0))));
+  return Math.max(0, Math.round((baseStat(data, member, 'mp', generation) + (memberArmorStats(data, member).mp ?? 0) + affixSum(member, 'MP', data, { includeFixed:false }) + bonus) * (1 + (mods.mp ?? 0))));
 }
 
 function accessoryBase(data, gear, def) {
@@ -464,7 +464,7 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   // 装備の効果（CRT・EVA・STATUS_RES は % の値）
   out.crit = evaluate(formula(data, 'crit'), env) + affixSum(member, 'CRT', data, { includeFixed:false }) / 100 + (mods.crt ?? 0);
   out.evasion = evaluate(formula(data, 'evasion'), env) + affixSum(member, 'EVA', data, { includeFixed:false }) / 100 + (mods.eva ?? 0);
-  out.statusResist = evaluate(formula(data, 'status_resist'), env) + affixSum(member, 'STATUS_RES', data, { includeFixed:false }) / 100 + (member.room?.sres ?? 0) + (mods.sres ?? 0);
+  out.statusResist = evaluate(formula(data, 'status_resist'), env) + affixSum(member, 'STATUS_RES', data, { includeFixed:false }) / 100 + (mods.sres ?? 0);
   const caps = data.balance.battle_formulas ?? {};
   out.crit = Math.max(0, Math.min(caps.crit_cap ?? 0.85, out.crit));
   out.evasion = Math.max(0, Math.min(caps.evasion_cap ?? 0.6, out.evasion));
