@@ -1,6 +1,6 @@
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
-import { loadGameData } from '../gamedata.js?v=rarity-release-1';
+import { loadGameData } from '../gamedata.js?v=star-stones-1';
 import { GameSession } from '../save.js?v=drop-surface-1';
 import { normalizeGame } from '../game-state.js?v=rarity-release-1';
 import { currentRank, seededRng } from '../dungeon.js?v=drop-surface-1';
@@ -11,7 +11,7 @@ import {
 import { maxHp, maxMp, gearDef } from '../character.js?v=rarity-release-1';
 import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=rarity-release-1';
 import { cureAtTemple, recordStoredMaterials } from '../temple.js?v=rarity-release-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=drop-surface-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=star-stones-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -21,7 +21,7 @@ import { guildHabitatView } from '../ui/guild-habitat-view.js?v=rarity-release-1
 import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=rarity-release-1';
+import { dropRefreshCollectionView } from '../ui/drop-refresh-catalog.js?v=star-stones-1';
 import { rankFacilityUnlockList, showReturnNotices } from '../ui/return-notices.js?v=drop-surface-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 

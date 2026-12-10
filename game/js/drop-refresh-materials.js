@@ -1,5 +1,5 @@
 import { STAR_STONES, starStoneActive } from './workshop-materials.js?v=star-stones-1';
-import { materialCandidates, rollMonsterMaterials } from './monster-material-drops.js?v=rarity-release-1';
+import { materialCandidates, rollMonsterMaterials } from './monster-material-drops.js?v=star-stones-1';
 
 export const DROP_REFRESH_MAX_STAR = 10;
 export const manaMaterialId = star => `mana_star_${star}`;

@@ -1,10 +1,10 @@
 import { rarityFirstForRun } from './rarity-first.js?v=rarity-release-1';
-import { rollDropRefreshMaterials } from './drop-refresh-materials.js?v=rarity-release-1';
+import { rollDropRefreshMaterials } from './drop-refresh-materials.js?v=star-stones-1';
 import { dropIncenseWeight } from './drop-refresh-incense.js?v=rarity-release-1';
 import { dropRefreshActive, dropRefreshRole, rollDropRefreshGearSet, rollOrdinaryBattleGear } from './drop-refresh.js?v=rarity-release-1';
 import { rollIntroGathering, usesIntroCrafting } from './intro-crafting.js?v=intro-crafting-1';
 import { ARMOR_DEFINITION_V1, individualDefinition, individualDropProfile, usesIndividualEquipment, individualWeaponRules } from './individual-equipment.js?v=rarity-release-1';
-import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=rarity-release-1';
+import { rollMonsterMaterials, usesMonsterMaterialDrops } from './monster-material-drops.js?v=star-stones-1';
 import { map1WorkshopDrops, usesMap1Loot } from './map1-crafting.js?v=rarity-release-1';
 import { regionalCraftMaterial, usesRegionalCraftingLoot, regionalEssenceDrop, usesRegionalEssenceLoot } from './regional-crafting.js?v=rarity-release-1';
 import { activeRewardProfile } from './monster-rewards.js?v=rarity-release-1';

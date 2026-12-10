@@ -15,7 +15,7 @@ import { basicMaterialPayment, basicMaterialStock } from './basic-materials.js?v
 import { consumeMaterials } from './temple.js?v=rarity-release-1';
 import { describeEffect } from './equipment-effects.js?v=rarity-release-1';
 import { equipmentTier, gearRarity } from './equipment-scaling.js?v=rarity-release-1';
-import { STONE_STAGES, STAR_STONES, starStoneActive, starStoneForGear, starStoneId, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=total-test-1';
+import { STONE_STAGES, STAR_STONES, starStoneActive, starStoneForGear, starStoneId, stoneRequirement, stonePayment, dismantleFragment, dismantleFragmentCount, stoneFragmentId, ENCHANT_POWDER_ID, enchantPowderCost } from './workshop-materials.js?v=star-stones-1';
 
 function pay(game, gold, materials = {}) {
   if (!Number.isSafeInteger(gold) || gold < 0) throw new Error('支払い金額が不正です。');
