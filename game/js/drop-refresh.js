@@ -103,7 +103,8 @@ function makeDrop(data,game,star,rng,def,candidate,minimum) {
   const config=data.balance.loot_refresh;
   if (!def) throw new Error(`★${star}の装備候補がありません。`);
   const recipe=craftAccess(data,def)?.recipe;
-  const fixed=recipe?.fixedEffects;
+  const identity=candidate?data.dropRefreshFixedIdentity?.get(def.id):undefined;
+  const fixed=identity?{...identity,...recipe?.fixedEffects}:recipe?.fixedEffects;
   const selected=withCraftFixedEffects(def,fixed);
   const tier=candidate ? rarityFirstTier(candidate,rng,minimum) : null;
   const slots=tier?.slots ?? rollCraftAffixSlots(data.map1Crafting.affixQuality,rng);
