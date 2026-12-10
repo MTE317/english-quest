@@ -3754,6 +3754,10 @@ export function battleRewards(data, game, b, { dungeonId } = {}) {
     let sum = 0;
     for (const [index, e] of b.enemies.entries()) {
       let x = fixed?.[index]?.exp ?? evaluate(f(data, 'xp_per_enemy'), { enemyLv: e.lv }) * (isLegacyBoss(e) ? f(data, 'boss_xp_mul') : 1);
+      // Only fixed, non-bounty XP on an eligible encounter. The multiplier
+      // was saved at encounter start, so old mid-battle saves stay unchanged.
+      if (fixed?.[index]&&!e.bounty && b.forestGateExperienceMultiplier>1 && b.forestGateExperienceMultiplier<=2)
+        x=Math.round(x*b.forestGateExperienceMultiplier);
       if (e.eliteId && !(e.bounty && fixed?.[index] && activeRewardProfile(e))) {
         x *= data.elitePrefixes.find((p) => p.id === e.eliteId)?.rewardMul ?? 1;
       }

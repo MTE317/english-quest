@@ -1,4 +1,12 @@
 ﻿{
+  "forest_gate_approach": {
+    "enabled": true,
+    "revision": 1,
+    "site": "map2_forest_king_gate",
+    "enemy": "map2_gate_bulk",
+    "experienceMultiplier": 1.5,
+    "experienceSites": ["map2_old_catacombs", "map2_misty_marsh", "map2_stoneguard_pass", "map2_blue_crystal_cave"]
+  },
   "loot_refresh": {
     "essenceRefresh": {"enabled":true,"weights":[1.2,1.5,2,3,4,5,6,7,8],"maxChance":0.9,"drops":{"normal":[0.3,1],"seasonal":[0.5,1],"strong":[0.5,1],"midboss":[0.6,2],"boss":[0.7,3],"bounty":[0.7,3]},"powder":{"normal":1,"strong":2,"midboss":3,"boss":5,"bounty":5}},
     "active": false,
