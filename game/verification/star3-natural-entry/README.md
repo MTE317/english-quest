@@ -91,3 +91,5 @@ node game/verification/star3-natural-entry/trace-summary.mjs /tmp/eq-district-ev
 - 併用条件では海王の宮殿の3階（中ボス）と6階（海王ネプトス）に次の壁がある。3階3勝／7戦、6階0勝／3戦。次工程では水没街区と宮殿を一括で弱体化せず、現行の対策を宮殿まで広げ、戦闘前の消耗とボスの行動を分ける。
 
 [続き：海王の宮殿から★5への到達](palace.md)。
+
+[続き：雷鳴の稜線と★5〜7の自然進行](high-star.md)。

@@ -10,7 +10,7 @@ import { afterBattle, chooseWorldBounty, returnItems, returnToTown, useIncense, 
 import { exitChoices, worldEntries } from "../../js/world-journey.js";
 import { actionOptions, nextTurn, prepareQuizAction, resolvePending, setPending } from '../../js/battle.js';
 import { aptitudeGrade, canEquip, equipRecommended, gearDef, maxHp, maxMp, SLOTS } from '../../js/character.js';
-import { availableJobs, changeJob, learnAndEquipSkill, learnBlock, learnedSkillLevel, usedSkillLevel, upgradeSkill, upgradeSkillBlock } from '../../js/growth.js';
+import { availableJobs, changeJob, equipBlock, equipSkill, jobChangeFee, learnAndEquipSkill, learnBlock, learnedSkillLevel, usedSkillLevel, upgradeSkill, upgradeSkillBlock } from '../../js/growth.js';
 import { goldJobCandidates, goldJobUnlockFee, unlockJob } from '../../js/temple.js';
 import { availableAlchemyRecipes, brew, canBrew, dismantle, enhance, enhanceQuote, enchant, reroll } from '../../js/workshop.js';
 import { availableStones } from '../../js/workshop-materials.js';
@@ -24,6 +24,9 @@ import { rerollBlockReason } from '../../js/enchantment-roll.js';
 import { LOOT_FORMULAS } from '../../js/loot.js';
 import { spendRoleAp } from '../star3-natural-entry/skills-pilot.mjs';
 const data=await loadLiveData();
+// Opt in to the release implementation only when the data and engine include it.
+if(data.balance.thundercrest_basic_scope)
+ data.balance.thundercrest_basic_scope.enabled=process.argv.includes('--live-thundercrest-scope');
 // Candidate comparisons deliberately turn off the live route rule and apply
 // only their selected scenario. The live check opts back into the exact path.
 if(data.balance.forest_gate_approach&&!process.argv.includes('--live-forest-gate'))
@@ -43,6 +46,7 @@ assert.ok(Number.isSafeInteger(perCase)&&perCase>=1&&Number.isSafeInteger(limit)
 const traceEntry=process.argv.includes('--trace-entry');
 const traceBossState=process.argv.includes('--trace-boss-state');
 const base={rate:.8,hours:0,incense:true,craft:true,jobs:true,recovery:true};
+const roleApPalace={...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,palaceWaterWard:true,map3RoleAp:true};
 const cases={
  base, rate60:{...base,rate:.6}, rate100:{...base,rate:1},
  journal1:{...base,hours:1}, journal2:{...base,hours:2},
@@ -57,7 +61,12 @@ const cases={
  districtPrepWard:{...base,supply:true,districtPrep:true,districtDarkWard:true},
  palaceTownPrep:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true},
  palaceWaterWard:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,palaceWaterWard:true},
- palaceRoleAp:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,palaceWaterWard:true,map3RoleAp:true},
+ palaceRoleAp:roleApPalace,
+ ridgeThunder:{...roleApPalace,ridgeThunder:true},
+ ridgeEarth:{...roleApPalace,ridgeEarth:true},
+ ridgeEarthThunder:{...roleApPalace,ridgeEarth:true,ridgeThunder:true},
+ ridgeBasic2:{...roleApPalace,ridgeBasicTargets:2},
+ ridgeBasic1:{...roleApPalace,ridgeBasicTargets:1},
  palaceRoleApNoWater:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,map3RoleAp:true},
  palaceStocked:{...base,supply:true,districtPrep:true,districtDarkWard:true,palaceTownPrep:true,palaceWaterWard:true,palaceStocked:true},
  nerisBasic2:{...base,supply:true,nerisBasic2:true},
@@ -75,6 +84,7 @@ const levelsFor = key => new Map(levelRows.map(row=>[row.site+'|'+row.id,Number(
 const experimentLevels = levelPilot==='off' ? null : levelsFor(levelPilot);
 const map3Levels = levelsFor('spread_level');
 const traceSitesArg=String(get('trace-sites','')).split(',').filter(Boolean);
+const snapshotSitesArg=String(get('snapshot-sites','')).split(',').filter(Boolean);
 const tracedSites = new Set(['map3_drowned_quarter','map3_ocean_palace',...traceSitesArg]);
 assert(!traceSitesArg.length||traceEntry,'--trace-sites requires --trace-entry');
 const rules=get('rules','combined');
@@ -101,6 +111,7 @@ const prerequisites=new Map([
 const nodes=new Map(data.worldRoutes.nodes.map(n=>[n.key,n]));
 const byId=new Map(data.worldRoutes.nodes.map(n=>[n.id,n]));
 assert.ok(traceSitesArg.every(site=>byId.has(site)),'unknown traced site');
+assert.ok(snapshotSitesArg.every(site=>byId.has(site)),'unknown snapshot site');
 const baseOrdinary=new Map();
 for(const n of data.worldRoutes.nodes){
  const slots=(n.habitat??[]).filter(e=>{
@@ -178,7 +189,7 @@ function campaign(opts, seed) {
   }))
  });
  if(traceEntry){a.firstByStar={};a.firstByMap={};a.firstReferenceBoss={};a.correct=0;a.lateTrace=[];}
- if(traceBossState)a.bossStates=[];
+ if(traceBossState||snapshotSitesArg.length)a.bossStates=[];
  const activeSlots=()=>s.game.party.flatMap(m=>Object.values(m.equip)).filter(Boolean);
  const usable=(item,party=s.game.party)=>party.some(m=>SLOTS.some(slot=>canEquip(data,m,slot,item).ok));
  function town() {
@@ -197,6 +208,23 @@ function campaign(opts, seed) {
     track('changeJob',()=>changeJob(data,g,3,candidate.job.id));
     a.changedUse=g.storage.gear.filter(x=>!before.has(x.uid)&&['S','A'].includes(aptitudeGrade(data,candidate.job.id,gearDef(data,x)))&&canEquip(data,g.party[3],'weapon',x).ok).length;
     a.firstUnlock=a.battles;
+   }
+  }
+  if(opts.ridgeEarth&&g.worldJourney.stones.includes('map_stone_4')){
+   const index=3, m=g.party[index], job='elementalist';
+   if(m.job!==job){
+    const opened=availableJobs(data,g).some(j=>j.id===job);
+    const unlockFee=opened?0:goldJobUnlockFee(data,job);
+    if(unlockFee!==null&&g.gold>=500+unlockFee+jobChangeFee(data,m,job)){
+     if(!opened)track('ridgeEarthUnlock',()=>unlockJob(data,g,job));
+     if(availableJobs(data,g).some(j=>j.id===job))track('ridgeEarthSwitch',()=>changeJob(data,g,index,job));
+    }
+   }
+   if(m.job===job)for(const id of ['elementalist_A04','elementalist_A05']){
+    const skill=data.skills.get(id);
+    if(!m.learned.includes(id)&&!learnBlock(data,m,skill))learnAndEquipSkill(data,m,id);
+    if(m.learned.includes(id)&&!equipBlock(data,m,skill))equipSkill(data,m,id);
+    if(learnedSkillLevel(m,skill)<3&&!upgradeSkillBlock(data,m,skill))upgradeSkill(data,m,id);
    }
   }
   for(const m of g.party){
@@ -242,6 +270,14 @@ function campaign(opts, seed) {
     if(g.items[id])break;
     const recipe=recipes.find(r=>r.result===id&&canBrew(data,g,r));
     if(recipe){track('brewPalaceWard',()=>brew(data,g,recipe));break;}
+   }
+  }
+  if(opts.ridgeThunder&&g.worldJourney.stones.includes('map_stone_4')){
+   const recipes=availableAlchemyRecipes(data,g);
+   for(const id of ['resist_thunder_2','resist_thunder_1']){
+    if(g.items[id])break;
+    const recipe=recipes.find(r=>r.result===id&&canBrew(data,g,r));
+    if(recipe){track('brewRidgeWard',()=>brew(data,g,recipe));break;}
    }
   }
   if(opts.supply){
@@ -392,6 +428,10 @@ function campaign(opts, seed) {
      if(m.hp>0&&m.mp<maxMp(data,m)*.4&&s.game.items.ether)track('useItem',()=>useItemOutsideBattle(data,s.game,'ether',i));
     }
    }
+   if(opts.ridgeThunder&&r.dungeonId==='map4_thundercrest'&&[2,4].includes(r.floor)&&r.incense?.element?.key!=='eres:thunder'){
+    const id=['resist_thunder_2','resist_thunder_1'].find(id=>s.game.items[id]);
+    if(id){track('wardRidge',()=>useIncense(data,s,id));add(a.economy.wardRidge,id,1);}
+   }
    if(opts.districtDarkWard&&r.dungeonId==='map3_drowned_quarter'&&[4,6].includes(r.floor)&&!r.incense?.element){
     const id=['resist_dark_2','resist_dark_1'].find(id=>s.game.items[id]);
     if(id){track('wardDistrict',()=>useIncense(data,s,id));add(a.economy.wardDistrict,id,1);}
@@ -441,6 +481,10 @@ function campaign(opts, seed) {
     if(opts.nerisMag85)enemy.mag=Math.round(enemy.mag*.85);
    }
    const boss=b.enemies.some(e=>e.monsterId===node.bossId);
+   if(opts.ridgeBasicTargets&&node.id==='map4_thundercrest'&&boss){
+    const enemy=b.enemies.find(e=>e.monsterId===node.bossId);
+    enemy.skillProfile.skills=enemy.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:opts.ridgeBasicTargets}:s);
+   }
    const gram=node.id===goalIds[0]&&boss;
    if(traceEntry){
     const map=node.id.match(/^map[1-5](?=_)/)?.[0];
@@ -454,7 +498,8 @@ function campaign(opts, seed) {
     times[node.id]??=a.battles+1;
    }
    if(!a.firstStar2&&star>=2)a.firstStar2={battles:a.battles+1,trips:a.trips};
-   if(traceBossState&&node.id==='map3_drowned_quarter'&&[3,6].includes(r.floor)&&!a.bossStates.some(x=>x.floor===r.floor)){
+   if(((traceBossState&&node.id==='map3_drowned_quarter'&&[3,6].includes(r.floor))||
+     (snapshotSitesArg.includes(node.id)&&boss))&&!a.bossStates.some(x=>x.site===node.id&&x.floor===r.floor)){
     a.bossStates.push({site:node.id,floor:r.floor,trip:a.trips,battleNumber:a.battles+1,game:structuredClone(s.game),battle:structuredClone(b)});
    }
    const vitals=()=>s.game.party.map((m,i)=>({
