@@ -121,7 +121,7 @@ export function sellPrice(data, gear) {
   const sale = data.balance?.equipment_economy?.sale;
   if (sale) {
     const star = Math.min(sale.baseByStar.length, Math.max(1, def.star));
-    const rarity = def.unique || gear.crafted ? 'unique' : gear.rarity;
+    const rarity = gear.dropRefresh ? gear.craftRating?.rarity ?? gear.rarity : def.unique || gear.crafted ? 'unique' : gear.rarity;
     const raw = sale.baseByStar[star - 1] * (sale.rarityMultipliers[rarity] ?? sale.rarityMultipliers.common);
     return roundEquipmentGold(raw);
   }

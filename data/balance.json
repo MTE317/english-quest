@@ -1,4 +1,10 @@
 ﻿{
+  "loot_refresh": {
+    "active": false,
+    "equipmentChance": { "normal": 0.15, "strong": 0.30, "midboss": 0.60, "boss": 1, "bounty": 1 },
+    "categoryWeights": { "weapon": 40, "armor": 30, "shield": 5, "cloak": 10, "accessory": 15 },
+    "affixMultiplier": 1
+  },
   "gold_economy": {
     "version": 1,
     "scale": 10,
