@@ -1,0 +1,207 @@
+{
+  "covered": {
+    "normal": 670,
+    "named": 61,
+    "placements": 59,
+    "duplicateNames": 51,
+    "namedZero": 0,
+    "namedOne": 43,
+    "namedLow": 22,
+    "armorResist": 65,
+    "armorTotal": 160,
+    "accessoryResist": 61,
+    "accessoryTotal": 109,
+    "armorResistAfter": 65,
+    "armorTotalAfter": 162,
+    "accessoryResistAfter": 61,
+    "accessoryTotalAfter": 113
+  },
+  "elements": [
+    {
+      "star": 1,
+      "before": {
+        "water": 1
+      },
+      "after": {
+        "water": 1
+      }
+    },
+    {
+      "star": 2,
+      "before": {
+        "dark": 1,
+        "earth": 2,
+        "fire": 1,
+        "ice": 1,
+        "light": 2,
+        "thunder": 2,
+        "wind": 1
+      },
+      "after": {
+        "dark": 1,
+        "earth": 2,
+        "fire": 1,
+        "ice": 1,
+        "light": 2,
+        "thunder": 2,
+        "wind": 1
+      }
+    },
+    {
+      "star": 3,
+      "before": {
+        "fire": 1,
+        "thunder": 1,
+        "wind": 3
+      },
+      "after": {
+        "fire": 1,
+        "thunder": 1,
+        "wind": 3
+      }
+    },
+    {
+      "star": 4,
+      "before": {
+        "dark": 1,
+        "fire": 4,
+        "ice": 6,
+        "light": 2,
+        "thunder": 2,
+        "water": 2,
+        "wind": 1
+      },
+      "after": {
+        "dark": 1,
+        "fire": 4,
+        "ice": 6,
+        "light": 2,
+        "thunder": 2,
+        "water": 2,
+        "wind": 1
+      }
+    },
+    {
+      "star": 5,
+      "before": {
+        "ice": 1,
+        "light": 1,
+        "thunder": 1,
+        "wind": 1
+      },
+      "after": {
+        "ice": 1,
+        "light": 1,
+        "thunder": 1,
+        "wind": 1
+      }
+    },
+    {
+      "star": 6,
+      "before": {
+        "dark": 1,
+        "thunder": 3,
+        "wind": 4
+      },
+      "after": {
+        "dark": 1,
+        "fire": 1,
+        "thunder": 3,
+        "wind": 4
+      }
+    },
+    {
+      "star": 7,
+      "before": {},
+      "after": {
+        "dark": 1
+      }
+    }
+  ],
+  "comparisons": {
+    "beforeEqual": 96,
+    "beforeDominated": 0,
+    "afterEqual": 0,
+    "afterDominated": 0
+  },
+  "decisionCounts": {
+    "維持": 572,
+    "固定効果・基礎を変更": 108,
+    "名称のみ変更": 51,
+    "取得候補に再配置": 17,
+    "追加候補": 2
+  },
+  "warnings": [],
+  "stars": [
+    {
+      "star": 1,
+      "ordinaryBefore": 106,
+      "ordinaryAfter": 106,
+      "named": 4,
+      "weaponKindsWithThemeBefore": 12,
+      "weaponKindsWithThemeAfter": 16,
+      "kinds": 33,
+      "pulledBelowMinimum": []
+    },
+    {
+      "star": 2,
+      "ordinaryBefore": 138,
+      "ordinaryAfter": 138,
+      "named": 6,
+      "weaponKindsWithThemeBefore": 16,
+      "weaponKindsWithThemeAfter": 16,
+      "kinds": 33,
+      "pulledBelowMinimum": []
+    },
+    {
+      "star": 3,
+      "ordinaryBefore": 106,
+      "ordinaryAfter": 106,
+      "named": 9,
+      "weaponKindsWithThemeBefore": 16,
+      "weaponKindsWithThemeAfter": 16,
+      "kinds": 33,
+      "pulledBelowMinimum": []
+    },
+    {
+      "star": 4,
+      "ordinaryBefore": 97,
+      "ordinaryAfter": 97,
+      "named": 10,
+      "weaponKindsWithThemeBefore": 16,
+      "weaponKindsWithThemeAfter": 16,
+      "kinds": 33,
+      "pulledBelowMinimum": []
+    },
+    {
+      "star": 5,
+      "ordinaryBefore": 82,
+      "ordinaryAfter": 83,
+      "named": 18,
+      "weaponKindsWithThemeBefore": 16,
+      "weaponKindsWithThemeAfter": 16,
+      "kinds": 33,
+      "pulledBelowMinimum": []
+    },
+    {
+      "star": 6,
+      "ordinaryBefore": 78,
+      "ordinaryAfter": 81,
+      "named": 11,
+      "weaponKindsWithThemeBefore": 10,
+      "weaponKindsWithThemeAfter": 16,
+      "kinds": 33,
+      "pulledBelowMinimum": []
+    },
+    {
+      "star": 7,
+      "ordinaryBefore": 63,
+      "ordinaryAfter": 78,
+      "named": 3,
+      "weaponKindsWithThemeBefore": 1,
+      "weaponKindsWithThemeAfter": 16,
+      "kinds": 33,
+      "pulledBelowMinimum": []
+    }
+  ]
+}
