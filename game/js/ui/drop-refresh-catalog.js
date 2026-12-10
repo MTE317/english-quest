@@ -1,7 +1,9 @@
+import { dropMintDefinition } from '../drop-refresh-lineup.js?v=status-after-mnd-1';
+import { namedDropRate } from '../drop-refresh-named.js?v=status-after-mnd-1';
 import {essenceRefreshActive} from '../essence-grades.js?v=essence-refresh-1';
 import { rarityFirstActive } from '../rarity-first.js?v=ordinary-rarity-ap-1';
 import { el } from '../dom.js?v=skill-growth-2';
-import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=on-hit-stacking-1';
+import { dropRefreshActive, dropRefreshNamed, dropRefreshPool, dropRefreshRole } from '../drop-refresh.js?v=status-after-mnd-1';
 import { dropRefreshMaterialCandidates } from '../drop-refresh-materials.js?v=difficulty-equipment-1';
 
 const CATEGORY_LABELS = { weapon:'武器', armor:'防具', shield:'盾', cloak:'マント', accessory:'装飾品' };
@@ -37,15 +39,22 @@ export function dropRefreshMonsterInfo(data, game, monster, dungeonId) {
   const ranked=rarityFirstActive(data);
   const equipmentChance = (ranked?data.balance.loot_refresh.rarityFirst:data.balance.loot_refresh).equipmentChance[role];
   const rewards = stars.map(star => {
-    const named = ['midboss','boss','bounty'].includes(role) ? dropRefreshNamed(data,monster.id,star) : [];
+    const source=['midboss','boss','bounty'].includes(role);
+    const extra=ranked && data.extraNamedDrops?.get(monster.id+':'+star);
+    const named = source ? dropRefreshNamed(data,monster.id,star) : extra ? [{def:extra.def,weight:1}] : [];
     const totalWeight = named.reduce((n,row)=>n+row.weight,0);
+    // The ordinary-source slot is independent of the standard equipment roll.
+    const rate = extra ? namedDropRate(extra.role,monster.id)
+      : ranked && data.extraNamedDrops && source ? equipmentChance*namedDropRate(role,monster.id) : equipmentChance;
     return {
       star,
       rareMinimum:ranked&&named.length>0,
       bonusCommon:ranked&&named.length>0&&['boss','bounty'].includes(role),
+      commonFallback:ranked&&role==='midboss'&&named.length>0&&rate<equipmentChance,
+      extraNamed:Boolean(extra),
       materials: dropRefreshMaterialCandidates(data,monster.id,star,role),
       steal: role==='bounty' ? 'なし' : `魔素 ★${star}`,
-      named: named.map(({def,weight})=>({ id:def.id, name:def.name, rate:equipmentChance*weight/totalWeight })),
+      named: named.map(({def,weight})=>({ id:def.id, name:dropMintDefinition(data,def,data.dropRefreshRoleIdentityVersion).name, rate:rate*weight/totalWeight })),
     };
   });
   const ordinaryWeights=ranked&&['normal','strong'].includes(role)?data.balance.loot_refresh.rarityFirst.normalBattleWeights:null;
@@ -59,10 +68,10 @@ export function dropRefreshMonsterDropText(data, info) {
     return (data.materials.get(id)?.name ?? id) + quantity + '（' + fmtRate(chance) + '）';
   };
   const rates = info.role === 'normal' ? '（強敵個体は別）' : '';
-  const lines = info.rewards.map(({star,materials,named,steal,bonusCommon,rareMinimum}) =>
+  const lines = info.rewards.map(({star,materials,named,steal,bonusCommon,rareMinimum,commonFallback,extraNamed}) =>
     `★${star}：${materials.map(displayMaterial).join('・')} ／ `
-    + (named.length ? '固有装備 ' + named.map(({name,rate}) => name + '（' + fmtRate(rate) + '）').join('・') : '共通装備')
-    + (rareMinimum ? '（レア以上）' : '') + (bonusCommon ? ' ＋ 共通装備1点' : '') + ' ／ 盗品候補：' + steal);
+    + (named.length ? (extraNamed?'別枠・敵1体あたりの固有装備 ':'固有装備 ') + named.map(({name,rate}) => name + '（' + fmtRate(rate) + '）').join('・') : '共通装備')
+    + (rareMinimum ? '（レア以上）' : '') + (bonusCommon ? ' ＋ 共通装備1点' : '') + (commonFallback ? '（外れた場合は共通装備1点）' : '') + ' ／ 盗品候補：' + steal);
   return [info.ordinary ? `通常戦：共通装備${info.ordinary[0]}〜${info.ordinary.at(-1)}点／ボス等の取り巻き：${fmtRate(info.equipmentChance)}` : `装備ドロップ：${fmtRate(info.equipmentChance)}${rates}`, ...lines,
     ...(info.battlePowder?['粉は戦闘単位で確定：通常1・強敵2・中ボス3・ボス/賞金首5（最も高い分類を1回）']:[]),
     ...(!lines.length ? ['魔素と装備の★は出現ダンジョンに対応します。'] : [])].join(' ／ ');

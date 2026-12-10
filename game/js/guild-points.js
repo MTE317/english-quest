@@ -1,4 +1,4 @@
-import { activeRewardProfile } from './monster-rewards.js?v=on-hit-stacking-1';
+import { activeRewardProfile } from './monster-rewards.js?v=status-after-mnd-1';
 // 名声ポイント：クエストの代わりに、遠征での「初めて」と強敵の討伐で入る。
 // 倍率は data/balance.json の guild_points、★ごとの基本値は base_by_star。
 // 旧遠征では巻き戻し、新しい地域の遠征では名声と付与済み記録を同時に残す。

@@ -18,14 +18,14 @@ const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2
 assert.equal(raw.balance.loot_refresh.publish,true); // Same gate as loadGameData.
 raw.balance.loot_refresh.active=true;
 const data=buildGameData(raw);
-const version=data.dropRefreshRoleIdentityVersion;
+const version=1;
 const createGame=()=>createNewGame(data,defaultPartySpecs(data));
 const sequence=(...rolls)=>()=>rolls.shift()??.4;
 const enemy={monsterId:'slime'};
 const base=(item)=>equipmentPerformance(data,null,item,undefined,{includeAptitude:false}).base;
 const normalized=(gear)=>Object.fromEntries(Object.entries(gear).filter(([key])=>key!=='uid'));
 function fixture(id, star) {
-  const leaf=dropRefreshPool(data,star).find(row=>row.defs.some(def=>def.id===id));
+  const leaf=dropRefreshPool(data,star,version).find(row=>row.defs.some(def=>def.id===id));
   assert.ok(leaf,id);
   const index=leaf.defs.findIndex(def=>def.id===id);
   return {select:(index+.5)/leaf.defs.length, weight:row=>Number(row===leaf)};
@@ -48,7 +48,7 @@ test('★6・7の既存通常11品にだけ役割を付け、旧個体・現行�
     assert.ok([6,7].includes(master.star),id);
     const old=roll(game,id,master.star,0);
     const next=roll(game,id,master.star,version);
-    const unknown=roll(game,id,master.star,version+1);
+    const unknown=roll(game,id,master.star,99);
     assert.deepEqual(normalized(unknown),normalized(old),id);
     assert.equal(old.id,next.id);
     assert.notEqual(old.uid,next.uid);
@@ -97,7 +97,8 @@ test('新規遠征だけ新世代を保存し、同じ★6勝利でも旧遠征�
   const game=createGame();
   session.startNew(game);
   startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed:5});
-  assert.equal(session.run.dropLineupGeneration,version);
+  assert.equal(session.run.dropLineupGeneration,data.dropRefreshRoleIdentityVersion);
+  session.updateRun(run=>{ run.dropLineupGeneration=version; });
   const restored=new GameSession({storage});
   restored.load(data);
   assert.equal(restored.run.dropLineupGeneration,version);
@@ -108,7 +109,7 @@ test('新規遠征だけ新世代を保存し、同じ★6勝利でも旧遠征�
   // from consuming different counts between branches.
   const tuningId='craft_spear_s6';
   const {select}=fixture(tuningId,6);
-  const pool=dropRefreshPool(data,6);
+  const pool=dropRefreshPool(data,6,version);
   const leaf=pool.find(row=>row.defs.some(d=>d.id===tuningId));
   const total=pool.reduce((n,row)=>n+row.weight,0);
   const start=pool.slice(0,pool.indexOf(leaf)).reduce((n,row)=>n+row.weight,0);

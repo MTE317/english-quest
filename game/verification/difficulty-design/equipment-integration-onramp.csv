@@ -1,0 +1,5 @@
+rule,series,battles,questions,wipes,first_wipe_battle,next_usable_2_questions,next_usable_2_battles,next_usable_2_departures,furthest_boss_star,gold
+current,1,70,779,3,44,25,4,1,2,43880
+current,2,70,912,4,37,59,4,1,2,36555
+combined,1,70,873,3,44,42,4,1,2,42035
+combined,2,70,782,4,44,27,4,1,2,46710

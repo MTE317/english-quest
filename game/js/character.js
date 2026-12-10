@@ -1,6 +1,6 @@
 import { rarityFirstGear } from './rarity-first.js?v=ordinary-rarity-ap-1';
-import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=on-hit-stacking-1';
-import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix } from './affix-rulebook-v2.js?v=on-hit-stacking-1';
+import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=status-after-mnd-1';
+import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix, randomMndCandidate } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 import { DEX_COMBAT, LEGACY_STATS, activeHealingGeneration, memberCombatGeneration, playerStatKeys, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-1';
 // パーティのキャラ：能力値・装備8枠・レベル。
@@ -9,7 +9,7 @@ import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { accessoryEnhancementProfile, ceilEquipmentValue, enhancedEquipmentValues, equipmentTier, equipmentBaseMultiplier,
   equipmentEffectValue, isFlatEquipmentEffect } from './equipment-scaling.js?v=rarity-release-1';
-import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=on-hit-stacking-1';
+import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=status-after-mnd-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = LEGACY_STATS;
@@ -130,7 +130,7 @@ export function gearAffixValue(data, gear, def, member, key, raw) {
     ? derivedAffixV2Value(data, gear.affixContext?.onHitAffixGeneration && key.startsWith('STATUS_ON_HIT:')
       ? {...def,onHitAffixGeneration:gear.affixContext.onHitAffixGeneration} : def, member, key, raw)
     : raw;
-  return equipmentEffectValue(key, value);
+  return key === 'MND' ? ceilEquipmentValue(value) : equipmentEffectValue(key, value);
 }
 
 export function legacyEnchantTotals(gear) {
@@ -290,6 +290,8 @@ function rarityFirstPerformance(data,gear,def,base,fixed) {
       to=profile.base[star];
       if(!to&&star===7)to=from+Math.max(0,from-(profile.base[star-2]??from));
       value=resistant?Math.max(1,Math.floor(from*accessory.rule.resistanceStatMultiplier)):from;
+      // 旧個体は従来どおり。第2世代の装飾だけ、個体に保存された銘柄係数を使う。
+      value *= rule('dropLineupAccessoryMultiplier',1);
     } else if(def.slot==='shield'||!def.armorBaseStatsV1){
       from=tier.armorBase;to=next.armorBase;
     } else {
@@ -397,6 +399,19 @@ export function equipmentHealingBonus(data, member, modern) {
   return Math.max(0, Math.min(value, cap == null ? Infinity : cap / 100));
 }
 
+/** ランダムMNDだけを現在の職・Lvの基礎MNDで制限する。固定杖は既存の別口。 */
+export function equippedRandomMnd(data, member, baseMnd) {
+  const ceiling = Math.floor(baseMnd * (data.affixV2?.randomMnd?.maximumBaseShare ?? 0));
+  let amount = 0;
+  for (const gear of Object.values(member.equip ?? {})) {
+    if (gear?.effectSchema !== AFFIX_V2 || gear.affixOrigins?.MND !== 'common'
+        || !Number.isFinite(gear.affixes?.MND) || gear.affixes.MND <= 0) continue;
+    const def = definitionForInstance(data, gear);
+    if (randomMndCandidate(data, def)) amount += gearAffixValue(data, gear, def, member, 'MND', gear.affixes.MND);
+  }
+  return Math.min(ceiling, amount);
+}
+
 /** 鎌術だけに使う術装備補助。通常の鎌の物理威力は加算しない。 */
 export function scytheSpellPower(data, member) {
   const gear = member.equip?.weapon;
@@ -411,9 +426,10 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   const armorBase = memberArmorStats(data, member);
   const mainDef = member.equip.weapon ? gearDef(data, member.equip.weapon) : null;
   for (const s of stats) {
-    const equipmentBonus = s === 'mnd' ? mainDef?.intrinsicEffects?.MND ?? 0
+    const base = baseStat(data, member, s, generation);
+    const equipmentBonus = s === 'mnd' ? (mainDef?.intrinsicEffects?.MND ?? 0) + equippedRandomMnd(data, member, base)
       : affixSum(member, s.toUpperCase(), data, { includeFixed:s==='dex' });
-    out[s] = baseStat(data, member, s, generation) + (armorBase[s] ?? 0) + equipmentBonus;
+    out[s] = base + (armorBase[s] ?? 0) + equipmentBonus;
   }
   out.hp = maxHp(data, member, generation);
 
@@ -635,7 +651,7 @@ function recommendationScore(data, member, profile, skills) {
 
 // 上の評価式に入っていない追加効果・エンチャント（弱点ダメージ・状態異常付与・特効など）は、
 // 種類を見ずに数値の合計で比べる。ビルドを細かく組むときはプレイヤーが自分で選ぶ前提の目安。
-const SCORED_EFFECTS = new Set(['STR', 'MAG', 'DEF', 'RES', 'HP', 'MP', 'SPD', 'LUK', 'CRT', 'EVA', 'STATUS_RES',
+const SCORED_EFFECTS = new Set(['STR', 'MAG', 'MND', 'DEF', 'RES', 'HP', 'MP', 'SPD', 'LUK', 'CRT', 'EVA', 'STATUS_RES',
   'CRIT_DMG', 'DEF_PIERCE', 'EXTRA_HIT', 'HEAL_POWER', 'PHYS_CUT', 'MAGIC_CUT', 'MP_SAVE']);
 const OTHER_EFFECT_WEIGHT = 0.3;
 function otherEffectTotal(data, member) {
