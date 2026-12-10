@@ -1,7 +1,7 @@
-import { AFFIX_V2 } from './affix-rulebook-v2.js?v=mnd-affix-1';
+import { AFFIX_V2 } from './affix-rulebook-v2.js?v=mnd-after-lineup-1';
 import { parseAmounts } from './csv.js?v=skill-growth-2';
-import { gearDropPool } from './gear-drop-rules.js?v=mnd-affix-1';
-import { ARMOR_DEFINITION_V1 } from './individual-equipment.js?v=mnd-affix-1';
+import { gearDropPool } from './gear-drop-rules.js?v=mnd-after-lineup-1';
+import { ARMOR_DEFINITION_V1 } from './individual-equipment.js?v=mnd-after-lineup-1';
 
 export function installRegionalCrafting(data, config) {
   if (!config) return;

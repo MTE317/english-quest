@@ -1,11 +1,13 @@
+import { dropMintDefinition } from './drop-refresh-lineup.js?v=mnd-after-lineup-1';
+import { NAMED_DROP_GENERATION, namedDropRate } from './drop-refresh-named.js?v=mnd-after-lineup-1';
 import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ordinary-rarity-ap-1';
 // ★共通戦利品。部位・種別の抽選と装備名の抽選を分離する。
-import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=mnd-affix-1';
-import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=mnd-affix-1';
-import { craftAccess } from './craft-access.js?v=mnd-affix-1';
-import { makeGear } from './character.js?v=mnd-affix-1';
-import { rollSet } from './enchantment-roll.js?v=mnd-affix-1';
-import { pickWeighted } from './gear-drop-rules.js?v=mnd-affix-1';
+import { armorAcquisitionDefinition, ARMOR_DEFINITION_V1, individualDefinition, withCraftFixedEffects } from './individual-equipment.js?v=mnd-after-lineup-1';
+import { affixV2CraftRating, AFFIX_V2, MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, rollCraftAffixSlots } from './affix-rulebook-v2.js?v=mnd-after-lineup-1';
+import { craftAccess } from './craft-access.js?v=mnd-after-lineup-1';
+import { makeGear } from './character.js?v=mnd-after-lineup-1';
+import { rollSet } from './enchantment-roll.js?v=mnd-after-lineup-1';
+import { pickWeighted } from './gear-drop-rules.js?v=mnd-after-lineup-1';
 
 const bodySlots = new Set(['head','body','arm']);
 const categories = ['weapon','armor','shield','cloak','accessory'];
@@ -27,16 +29,19 @@ export function dropRefreshRole(data,enemy) {
   if (enemy.eliteId || role === 'strong') return 'strong';
   return 'normal';
 }
-export function dropRefreshPool(data,star) {
+export function dropRefreshPool(data,star,lineupGeneration=data.dropRefreshRoleIdentityVersion) {
   if (!cache.has(data)) cache.set(data,new Map());
   const pools=cache.get(data);
-  if (pools.has(star)) return pools.get(star);
+  const advanced=lineupGeneration===2 && data.dropRefreshLineupAdditionStars?.has(star);
+  const key=star+':'+Boolean(advanced);
+  if (pools.has(key)) return pools.get(key);
   const byCategory=new Map(categories.map(category=>[category,new Map()]));
   for (const base of data.equipment.values()) {
     if (base.star!==star) continue;
     const def=definition(data,base.id);
-    if (!usable(def) || def.unique) continue;
-    if (!def.armorStatus && !def.individualStatus && !craftAccess(data,def) && !def.source?.includes('ドロップ')) continue;
+    const reissued=advanced && data.dropRefreshLineupAdditions?.has(base.id);
+    if ((!reissued && !usable(def)) || def?.unique) continue;
+    if (!reissued && !def.armorStatus && !def.individualStatus && !craftAccess(data,def) && !def.source?.includes('ドロップ')) continue;
     const map=byCategory.get(nameCategory(def));
     if (!map) continue;
     const key=subtype(def);
@@ -47,14 +52,14 @@ export function dropRefreshPool(data,star) {
   const rows=[...byCategory].flatMap(([category,types])=>[...types].map(([kind,defs])=>({
     category,kind,defs,weight:weights[category]/types.size,
   })));
-  pools.set(star,rows);
+  pools.set(key,rows);
   return rows;
 }
 export function dropRefreshNamed(data,monsterId,star) {
   const seen = new Map();
   const add = (id,weight) => {
     const def = definition(data,id);
-    if (usable(def) && def.unique && def.star===star && !seen.has(id)) seen.set(id,{def,weight});
+    if (usable(def) && def.unique && def.star===star && !seen.has(id) && data.extraNamedDrops?.get(monsterId+':'+star)?.def.id!==id) seen.set(id,{def,weight});
   };
   const replacement=data.dropRefreshNamedOverrides?.get(monsterId+':'+star);
   if (replacement) {
@@ -69,12 +74,17 @@ export function dropRefreshNamed(data,monsterId,star) {
   }
   return [...seen.values()];
 }
-export function selectDropRefreshCommon(data,star,rng,weightMultiplier=()=>1) {
-  const leaf=pickWeighted(dropRefreshPool(data,star),rng,row=>row.weight*weightMultiplier(row));
-  return leaf && uniform(leaf.defs,rng);
+// 同種別内で再配置・新規候補は標準の半分。既存の指名狙いへの影響を抑える。
+export const dropRefreshBrandWeight = (data,def,generation) =>
+  generation===2 && data.dropRefreshLineupAdditions?.has(def.id) ? .5 : 1;
+
+export function selectDropRefreshCommon(data,star,rng,weightMultiplier=()=>1,lineupGeneration=data.dropRefreshRoleIdentityVersion) {
+  const leaf=pickWeighted(dropRefreshPool(data,star,lineupGeneration),rng,row=>row.weight*weightMultiplier(row));
+  if (!leaf) return undefined;
+  return lineupGeneration===2 ? pickWeighted(leaf.defs,rng,d=>dropRefreshBrandWeight(data,d,lineupGeneration)) : uniform(leaf.defs,rng);
 }
 export function rollDropRefreshGear(data,game,enemy,star,rng,weightMultiplier,ranked=false) {
-  return rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier,ranked,false)[0] ?? null;
+  return rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier,ranked,false,{lineupGeneration:ranked?data.dropRefreshRoleIdentityVersion:0})[0] ?? null;
 }
 
 export function rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier,ranked=false,bonusCommon=true,generations={}) {
@@ -83,14 +93,24 @@ export function rollDropRefreshGearSet(data,game,enemy,star,rng,weightMultiplier
   const candidate=ranked?config.rarityFirst:null;
   if (rng()>=(candidate??config).equipmentChance[role]) return [];
   const named=['midboss','boss','bounty'].includes(role) ? dropRefreshNamed(data,enemy.monsterId,star) : [];
-  const namedDef=pickWeighted(named,rng,row=>row.weight)?.def;
-  const def=namedDef ?? selectDropRefreshCommon(data,star,rng,weightMultiplier);
+  const newNamed=Boolean(candidate && generations.namedGeneration===NAMED_DROP_GENERATION && data.extraNamedDrops);
+  const hasNamedRoll=named.length>0 && (!newNamed || rng()<namedDropRate(role,enemy.monsterId));
+  const namedDef=hasNamedRoll ? pickWeighted(named,rng,row=>row.weight)?.def : undefined;
+  const def=namedDef ?? selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0);
   const result=[makeDrop(data,game,star,rng,def,candidate,namedDef?candidate?.namedMinimum:undefined,generations)];
   // The second item is from the regular pool. Incense never weights the named roll.
   if(candidate&&bonusCommon&&namedDef&&['boss','bounty'].includes(role)){
-    result.push(makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier),candidate,undefined,generations));
+    result.push(makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0),candidate,undefined,generations));
   }
   return result;
+}
+
+export function rollExtraNamedGear(data,game,enemy,star,rng,generations) {
+  if(generations.namedGeneration!==NAMED_DROP_GENERATION) return null;
+  const target=data.extraNamedDrops?.get(enemy.monsterId+':'+star);
+  if(!target || !['normal','strong'].includes(dropRefreshRole(data,enemy)) || rng()>=namedDropRate(target.role,enemy.monsterId)) return null;
+  const rule=data.balance.loot_refresh.rarityFirst;
+  return makeDrop(data,game,star,rng,target.def,rule,rule.namedMinimum,generations);
 }
 
 export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,generations={}) {
@@ -98,7 +118,7 @@ export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,gener
   const weights=generations.ordinaryWeights===undefined ? rule.ordinaryWeights : generations.ordinaryWeights;
   const ordinary=validRarityWeights(weights)?{...rule,weights}:rule;
   return Array.from({length:ordinaryBattleGearCount(rule,rng)},()=>
-    makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier),ordinary,undefined,generations));
+    makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0),ordinary,undefined,generations));
 }
 
 function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,onHitGeneration=0,mndGeneration=0}={}) {
@@ -106,11 +126,10 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,o
   if (!def) throw new Error(`★${star}の装備候補がありません。`);
   const recipe=craftAccess(data,def)?.recipe;
   const identity=candidate?data.dropRefreshFixedIdentity?.get(def.id):undefined;
-  const roleIdentity=candidate && lineupGeneration===data.dropRefreshRoleIdentityVersion
-    ? data.dropRefreshRoleIdentity?.get(def.id) : undefined;
-  const fixed=roleIdentity ? {...identity,...recipe?.fixedEffects,...roleIdentity.fixed}
+  const roleIdentity=candidate ? data.dropRefreshLineups?.get(lineupGeneration)?.get(def.id) : undefined;
+  const fixed=roleIdentity?.fixed ? {...identity,...recipe?.fixedEffects,...roleIdentity.fixed}
     : identity ? {...identity,...recipe?.fixedEffects} : recipe?.fixedEffects;
-  const standard=withCraftFixedEffects(def,fixed);
+  const standard=withCraftFixedEffects(dropMintDefinition(data,def,candidate?lineupGeneration:0),fixed);
   const selected = candidate ? {...standard,
     ...(onHitGeneration===ON_HIT_AFFIX_GENERATION && data.affixV2?.randomOnHit ? {onHitAffixGeneration:onHitGeneration} : {}),
     ...(mndGeneration===MND_AFFIX_GENERATION && data.affixV2?.randomMnd ? {mndAffixGeneration:mndGeneration} : {}),
@@ -135,6 +154,12 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,o
   if (recipe?.weaponBase != null) gear.craftWeaponBase=recipe.weaponBase;
   const baseMultiplier=roleIdentity?(def.dropBaseMultiplier??1)*roleIdentity.baseMultiplier:def.dropBaseMultiplier;
   if (baseMultiplier != null) gear.dropBaseMultiplier=baseMultiplier;
+  if (lineupGeneration===2 && roleIdentity) {
+    if (roleIdentity.name) gear.dropLineupName=roleIdentity.name;
+    if (roleIdentity.element) gear.dropLineupElement=roleIdentity.element;
+    if (def.slot==='accessory' && roleIdentity.baseMultiplier!==1)
+      gear.dropLineupAccessoryMultiplier=roleIdentity.baseMultiplier;
+  }
   if (!tier && recipe?.baseMultiplier != null) gear.craftBaseMultiplier=recipe.baseMultiplier;
   if (fixed) gear.craftFixedEffects={...fixed};
   return gear;

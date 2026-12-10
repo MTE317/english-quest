@@ -1,0 +1,88 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
+import { evaluate, mint } from '../verification/equipment-lineup-release/audit.mjs';
+import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
+import { dropRefreshPool } from '../js/drop-refresh.js';
+import { equipmentPerformance, gearDef, weaponPower } from '../js/character.js';
+import { equipmentBaseRows, equipmentEffectRows } from '../js/equipment-picker-model.js';
+import { returnToTown, startRun } from '../js/dungeon.js';
+import { GameSession } from '../js/save.js';
+import { enchant, reroll, dismantle, enhance } from '../js/workshop.js';
+import { starStoneId } from '../js/workshop-materials.js';
+import { sellGear, sellPrice } from '../js/town.js';
+import { storageEntries } from '../js/storage-list.js';
+import { MemoryStorage, seededRng } from './helpers.js';
+
+const data=await loadLiveData();
+const game=()=>createNewGame(data,defaultPartySpecs(data));
+const version=data.dropRefreshRoleIdentityVersion;
+const uid=(g)=>g.uid;
+const starCounts=g=>Array.from({length:7},(_,i)=>dropRefreshPool(data,i+1,g).flatMap(row=>row.defs).length);
+
+test('全750品の現行銘柄と実抽選・基礎／固定、97更新・19追加を確認。旧プールは据え置き',()=>{
+  assert.equal(version,2);
+  const old=[106,138,106,97,82,78,63];
+  assert.deepEqual(starCounts(0),old);
+  assert.deepEqual(starCounts(1),old);
+  assert.deepEqual(starCounts(999),old);
+  assert.deepEqual(starCounts(2),[106,138,106,97,83,81,78]);
+  const {rows}=evaluate(data);
+  assert.equal(rows.length,750);
+  assert.equal(rows.filter(r=>r.pool==='named').length,61);
+  assert.equal(rows.filter(r=>r.before_name && (r.before_base!==r.after_base||r.before_fixed!==r.after_fixed||r.before_element!==r.after_element)).length,97);
+  assert.equal(rows.filter(r=>r.before_name&&r.before_name!==r.after_name).length,51);
+});
+
+test('旧遠征と新遠征、旧ID再配置、追加属性、強化・再付与・売却・分解の実処理',()=>{
+  const g=game(); g.gold=1e7; g.storage.materials.enchant_powder=99; g.storage.materials[starStoneId(6)]=99;
+  const storage=new MemoryStorage(), s=new GameSession({storage});
+  const make=(id,star,v,rarity)=>({...mint(data,id,star,v,rarity),uid:g.nextUid++});
+  const old=make('cr_solignis',6,1,'origin'), current=make('cr_solignis',6,2,'origin');
+  const oldSpear=make('craft_spear_s6',6,1,'origin'), currentSpear=make('craft_spear_s6',6,2,'origin');
+  const reissued=make('whip_t13',7,2,'origin'), shield=make('eqplan_s7_bastion',7,2,'origin');
+  const renamed=make('craft_resist_status_res_silence',1,2,'origin');
+  g.storage.gear.push(old,current,oldSpear,currentSpear,reissued,shield,renamed);
+  assert.equal(gearDef(data,old).addedElement,null);
+  assert.equal(gearDef(data,current).addedElement,'fire');
+  assert.equal(gearDef(data,renamed).name,'薬師の匂い袋・沈黙');
+  assert.equal(gearDef(data,reissued).name,'掃陣の革鞭');
+  assert.equal(gearDef(data,shield).name,'星鉄の堅陣盾');
+  assert.equal(equipmentPerformance(data,null,shield).fixed.PHYS_CUT,5);
+  for(const enh of [0,3,5,7,10]) {
+    assert.equal(weaponPower(data,null,{...oldSpear,enh}),weaponPower(data,null,{...currentSpear,enh}));
+    assert.deepEqual(gearDef(data,oldSpear).intrinsicEffects,gearDef(data,currentSpear).intrinsicEffects);
+  }
+  const oldClone=structuredClone(old);
+  s.startNew(g);
+  startRun(data,s,{dungeonId:'map1_grassland',stoneId:'00',seed:29});
+  assert.equal(s.run.dropLineupGeneration,version);
+  s.updateRun(run=>{run.dropLineupGeneration=1;});
+  const reloaded=new GameSession({storage});
+  reloaded.load(data);
+  assert.equal(reloaded.run.dropLineupGeneration,1);
+  reloaded.updateRun(run=>{run.state='cleared';});
+  returnToTown(data,reloaded);
+  const before=g.storage.gear.length;
+  s.load(data);
+  assert.equal(s.game.storage.gear.length,before);
+  assert.deepEqual(s.game.storage.gear.find(x=>uid(x)===uid(old)),oldClone);
+  const item=s.game.storage.gear.find(x=>uid(x)===uid(current));
+  enchant(data,s.game,item,null,seededRng(81));
+  reroll(data,s.game,item,Object.keys(item.affixes)[0],seededRng(17));
+  assert.equal(Object.keys(item.affixes).length,6);
+  assert(!Object.keys(item.affixes).some(k=>['ELEM_DMG:fire','ELEMENT:fire'].includes(k)));
+  assert.equal(gearDef(data,item).addedElement,'fire');
+  const fixed=Object.fromEntries(equipmentEffectRows(data,null,item).filter(x=>x.group==='専用効果').map(r=>[r.key,r.value]));
+  assert.equal(fixed['ELEM_DMG:fire'],8);
+  const shown=Object.fromEntries(equipmentBaseRows(data,null,item).map(row=>[row.id,row.value]));
+  assert.deepEqual(shown,equipmentPerformance(data,null,item,undefined,{includeAptitude:false}).base);
+  enhance(data,s.game,item,()=>0);
+  assert.equal(item.enh,1);
+  assert(storageEntries(data,s.game,'gear').some(x=>x.name==='掃陣の革鞭'));
+  const gold=s.game.gold, price=sellPrice(data,shield);
+  assert.equal(sellGear(data,s.game,uid(shield)),price);
+  assert.equal(s.game.gold,gold+price);
+  dismantle(data,s.game,s.game.storage.gear.find(x=>uid(x)===uid(reissued)));
+  assert(!s.game.storage.gear.some(x=>uid(x)===uid(reissued)));
+});

@@ -2,38 +2,38 @@ import { itemIcon, materialIcon } from '../ui/item-icons.js?v=item-pixel-1';
 import { dropIncenseChoices, dropIncenseLabel } from '../drop-refresh-incense.js?v=rarity-release-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 // ダンジョンの画面：行き先とルーンストーンを選ぶ → 階を進む → 戦闘 → 帰還ポイント・ボス → 町へ
-import { loadGameData } from '../gamedata.js?v=mnd-affix-1';
+import { loadGameData } from '../gamedata.js?v=mnd-after-lineup-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=drop-surface-1';
-import { normalizeGame } from '../game-state.js?v=mnd-affix-1';
+import { normalizeGame } from '../game-state.js?v=mnd-after-lineup-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=mnd-affix-1';
-import { backpackSummary, addItem } from '../loot.js?v=mnd-affix-1';
-import { maxHp, maxMp, partyCanAct } from '../character.js?v=mnd-affix-1';
-import { createBattleView } from '../ui/battle-view.js?v=mnd-affix-1';
-import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=mnd-affix-1';
-import { hasGuildHabitat } from '../guild-habitat.js?v=mnd-affix-1';
+} from '../dungeon.js?v=mnd-after-lineup-1';
+import { backpackSummary, addItem } from '../loot.js?v=mnd-after-lineup-1';
+import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=mnd-after-lineup-1';
+import { createBattleView } from '../ui/battle-view.js?v=mnd-after-lineup-1';
+import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=mnd-after-lineup-1';
+import { hasGuildHabitat } from '../guild-habitat.js?v=mnd-after-lineup-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { buildWorldMap, newDiscoveries } from '../world-map.js?v=canyon-public-1';
 import { createWorldMapView } from '../ui/world-map-view.js?v=dungeon-display-1';
-import { showReturnNotices } from '../ui/return-notices.js?v=mnd-affix-1';
+import { showReturnNotices } from '../ui/return-notices.js?v=mnd-after-lineup-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
-import { autoRecover, recoverySummary } from '../auto-recovery.js?v=mnd-affix-1';
+import { autoRecover, recoverySummary } from '../auto-recovery.js?v=mnd-after-lineup-1';
 
 import { expeditionScene } from '../ui/scenery.js?v=map5-battle-backgrounds-1';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
-import { calendarOf } from '../town.js?v=mnd-affix-1';
+import { calendarOf } from '../town.js?v=mnd-after-lineup-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=expedition-days-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=mnd-affix-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=mnd-after-lineup-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=departure-cards-1';
 
 const view = document.getElementById('view');
@@ -61,7 +61,7 @@ function dropIncenseStatus(run) {
   return label ? el('p', { class: 'muted small incense-status', role: 'status' }, label) : null;
 }
 
-const gearName = (g) => `${data.equipment.get(g.id).name}${g.rarity && g.rarity !== 'common' ? `（${data.rarityTable.find((r) => r.id === g.rarity)?.name ?? '固有'}）` : ''}`;
+const gearName = (g) => `${gearDef(data,g).name}${g.rarity && g.rarity !== 'common' ? `（${data.rarityTable.find((r) => r.id === g.rarity)?.name ?? '固有'}）` : ''}`;
 
 function partyPanel() {
   const resource = (label, value, max, kind) => el('span', { class: `expedition-resource ${kind}` },

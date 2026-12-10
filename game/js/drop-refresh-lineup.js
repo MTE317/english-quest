@@ -1,6 +1,7 @@
+import { LINEUP_V2 } from './drop-lineup-v2-data.js?v=lineup-after-named-1';
 // 不足している通常装備と、別★にも出現する賞金首の地点別固有品。
-import { craftAccess } from './craft-access.js?v=mnd-affix-1';
-import { armorAcquisitionDefinition, individualDefinition } from './individual-equipment.js?v=mnd-affix-1';
+import { craftAccess } from './craft-access.js?v=mnd-after-lineup-1';
+import { armorAcquisitionDefinition, individualDefinition } from './individual-equipment.js?v=mnd-after-lineup-1';
 
 const NORMAL_ADDITIONS = [
   // id, 標準装備ID, 名称, 固定効果, 説明, 通常攻撃の追加属性
@@ -124,5 +125,54 @@ export function installDropRefreshLineup(data) {
     roleIdentity.set(id,{fixed,baseMultiplier});
   }
   data.dropRefreshRoleIdentity=roleIdentity;
-  data.dropRefreshRoleIdentityVersion=ROLE_IDENTITY_GENERATION;
+  data.dropRefreshRoleIdentityVersion=2;
+  data.dropRefreshLineups = new Map([[ROLE_IDENTITY_GENERATION,roleIdentity],[2,installLineupV2(data,roleIdentity)]]);
+}
+
+const NEW_SHIELDS = {eqplan_s7_guard_shield:'shield_t7',eqplan_s7_bastion:'great_shield_t7'};
+
+function installLineupV2(data,prior) {
+  const next = new Map();
+  const added = new Set();
+  const addedStars = new Set();
+  for (const [id,star,baseMultiplier,fixed,name,element,placement] of LINEUP_V2) {
+    const template = placement==='new' ? NEW_SHIELDS[id] : id;
+    let def = activeDefinition(data,template);
+    if (next.has(id) || def?.star!==star || def.starterIssued || def.affixV2Unavailable ||
+        !Number.isFinite(baseMultiplier) || baseMultiplier<=0 || baseMultiplier>1 ||
+        (name!==null && !name?.trim()) ||
+        (element && (def.slot!=='weapon' || !data.elements.has(element))) ||
+        Object.entries(fixed??{}).some(([key,value])=>!Number.isFinite(value) || !data.affixV2?.registry.get(key)?.supported))
+      throw new Error('銘柄の第2世代データが不正：'+id);
+    if (placement) {
+      if (def.unique || (placement==='reissue' && !['legacy_only','deferred'].includes(def.armorStatus??def.individualStatus)))
+        throw new Error('銘柄の追加・再配置が不正：'+id);
+      if (placement==='new') {
+        // 保存参照には登録しても旧抽選や従来の基礎コホートには加えない。
+        def={...def,id,name,source:null,recipeId:undefined,uniquePool:undefined,armorStatus:'deferred'};
+        register(data,def,destination(data,def));
+      }
+      added.add(id);
+      addedStars.add(star);
+    }
+    const v1 = prior.get(id);
+    next.set(id,{
+      ...(fixed?{fixed:v1?.fixed??fixed}:{}),
+      baseMultiplier:v1?.baseMultiplier??baseMultiplier,name,element,
+    });
+  }
+  data.dropRefreshLineupAdditions = added;
+  data.dropRefreshLineupAdditionStars = addedStars;
+  return next;
+}
+
+// New minting only. Old owned gear uses its saved modifiers and the
+// original underlying master even when its ID is reintroduced into a pool.
+export function dropMintDefinition(data,def,generation) {
+  const role=data.dropRefreshLineups?.get(generation)?.get(def?.id);
+  return !role ? def : {...def,
+    name:role.name??def.name,
+    addedElement:role.element??def.addedElement,
+    excludedCommonIds:[...new Set([...(def.excludedCommonIds??[]),...(role.element?['ELEMENT:'+role.element]:[])])],
+  };
 }

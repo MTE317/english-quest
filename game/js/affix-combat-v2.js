@@ -1,5 +1,5 @@
-import { usesAffixV2 } from './affix-rulebook-v2.js?v=mnd-affix-1';
-import { affixSum } from './character.js?v=mnd-affix-1';
+import { usesAffixV2 } from './affix-rulebook-v2.js?v=mnd-after-lineup-1';
+import { affixSum } from './character.js?v=mnd-after-lineup-1';
 
 export const affixBattleV2 = (data, battle) => usesAffixV2(data, battle.affixRulesGeneration ?? 0);
 export const affixBattleLimit = (data, key) => data.affixV2.combatLimits[key] / 100;
