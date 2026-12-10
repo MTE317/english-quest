@@ -3,7 +3,7 @@
 4択の英語問題に答えて戦う、ブラウザ向けの学習RPGです。[ゲームを開く](https://mte317.github.io/english-quest/game/) · [現行仕様索引](docs/specs/README.md)
 
 - **冒険**：新規は6人で川沿いの草原から。MAP1〜5の45地点を実装。MAP2〜5はMAP1から分岐し、番号順の全踏破は不要です。[MAPと遠征](docs/specs/dungeon-flow-ui.md)
-- **育成**：全50職の技能を実装。基本8職と、昇格後に神殿で素材を納品して解放する追加36職が通常プレイの対象。伝説6職の通常解放条件は未定です。[戦闘と育成](docs/specs/combat-and-jobs.md)
+- **育成**：基本8職は開始時に解放済み。追加36職と伝説6職は、開始直後から神殿でゴールドを払って解放できます。[戦闘と育成](docs/specs/combat-and-jobs.md)
 - **装備**：戦闘で武器・盾・防具・マント・装飾品を獲得。工房で強化・再付与・分解し、魔素で探索香などを調合できます。[装備と工房](docs/specs/equipment-crafting.md)
 - **学習**：冒険では単語・熟語の4択と復習、町では外部学習を学習日誌に記録して素材ガチャを引けます。[単語学習](docs/specs/adventure-learning.md) · [学習日誌](docs/specs/study-journal.md)
 
