@@ -27,7 +27,7 @@ import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOf
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=status-after-mnd-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=status-after-mnd-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=status-after-mnd-1';
-import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=thundercrest-scope-1';
+import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=orion-scope-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { memberMods } from './growth.js?v=status-after-mnd-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=forest-approach-1';
@@ -200,6 +200,17 @@ function snapshotThundercrestBasicScope(data) {
   return {thundercrestBasicScope:{revision:rule.revision,site:rule.site,enemy:rule.enemy,targets:rule.targets}};
 }
 
+// A pending expedition keeps the original midboss even after upgrading.
+function snapshotOrionBasicScope(data) {
+  const rule=data.balance?.orion_basic_scope;
+  if (!data.worldEnemyRedesign||rule?.enabled!==true||rule.revision!==1) return {};
+  const node=data.worldRoutes.nodes.find(n=>n.id===rule.site&&n.rank===6);
+  if (!Number.isInteger(rule.floor)||rule.floor<1||node?.fixedBattles?.[rule.floor]?.boss!==rule.enemy
+      || !data.monsters.get(rule.enemy)?.skillProfile?.skills.some(s=>s.basic&&s.kind==='attack')
+      || ![1,2].includes(rule.targets)) throw new Error('天蓋の祭壇の通常攻撃設定が不正です。');
+  return {orionBasicScope:{revision:rule.revision,site:rule.site,enemy:rule.enemy,floor:rule.floor,targets:rule.targets}};
+}
+
 function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId }) {
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const map = ensureWorldJourney(data, session.game);
@@ -221,6 +232,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       worldEncounterRevision: data.worldRoutes.encounterRevision, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...snapshotForestGateApproach(data),
       ...snapshotThundercrestBasicScope(data),
+      ...snapshotOrionBasicScope(data),
       ...(rarityFirstActive(data) ? {dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
         namedDropGeneration:data.extraNamedDrops?NAMED_DROP_GENERATION:0,
         mndAffixGeneration:randomMndActive(data)?MND_AFFIX_GENERATION:0,
@@ -436,7 +448,9 @@ export function startNextBattle(data, session) {
       enemy.skillProfile.skills=enemy.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:1}:s);
     }
   }
-  const scope=run.thundercrestBasicScope;
+  const orion=run.orionBasicScope;
+  const scope=orion?.revision===1&&orion.site===run.dungeonId&&orion.floor===run.floor
+    ? orion : run.thundercrestBasicScope;
   if (scope?.revision===1&&scope.site===run.dungeonId&&[1,2].includes(scope.targets)) {
     for (const enemy of enemies) {
       if (enemy.monsterId!==scope.enemy||!enemy.boss||enemy.bounty||!enemy.skillProfile) continue;
