@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { attackReference, affinityAverage, defenseFactor, normalizeAttackElements, readCombatFormula, splitAffinityLabel, splitDamage, weaponSkillElements } from '../js/combat-formula.js';
-import { attackProfile, battleStats, collectBattleHits, createBattle, makeEnemy, nextTurn, resolvePending, setPending, skillAffinityTargets } from '../js/battle.js';
-import { commonWeaponSupport, makeGear, maxHp, maxMp } from '../js/character.js';
+import { attackReference, affinityAverage, defenseFactor, normalizeAttackElements, readCombatFormula, splitAffinityLabel, splitDamage, weaponSkillElements, weaponSkillShares } from '../js/combat-formula.js';
+import { actionOptions, attackProfile, battleStats, collectBattleHits, createBattle, makeEnemy, nextTurn, resolvePending, setPending, skillAffinityTargets } from '../js/battle.js';
+import { canEquip, commonWeaponSupport, makeGear, maxHp, maxMp } from '../js/character.js';
 import { learnMonsterElements } from '../js/monster-knowledge.js';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { defaultPartySpecs } from '../js/game-state.js';
@@ -182,4 +182,111 @@ test('属性ダメージ装備は別属性の持分を増やさない',()=>{
   };
   const plain=run(0), boosted=run(30);
   assert.ok(Math.abs(boosted-plain*1.15)<1.5,`${boosted} vs ${plain}`);
+});
+
+test('C改は武器・技能の各50%を配分し、重複属性は合算する',()=>{
+  for (const [weapon, skill, expected] of [
+    [['slash'],['fire'],{slash:.5,fire:.5}],
+    [['slash','fire','fire'],['fire'],{slash:.25,fire:.75}],
+    [['slash','thunder'],['fire'],{slash:.25,thunder:.25,fire:.5}],
+    [['slash','pierce','thunder'],['fire'],{slash:1/6,pierce:1/6,thunder:1/6,fire:.5}],
+    [['slash','fire'],['fire','thunder'],{slash:.25,fire:.5,thunder:.25}],
+    [['none'],['fire'],{fire:1}],
+    [['slash'],['none'],{slash:1}],
+    [['none'],['none'],{none:1}],
+  ]) {
+    const shares=weaponSkillShares(weapon,skill);
+    assert.deepEqual(Object.fromEntries(shares),expected);
+    assert.ok(Math.abs([...shares.values()].reduce((a,b)=>a+b,0) - 1) < 1e-12);
+  }
+  const weights=weaponSkillShares(['slash','thunder'],['fire']);
+  const rate=id=>({slash:1,thunder:2,fire:0})[id];
+  const ids=[...weights.keys()];
+  assert.equal(affinityAverage(ids,rate,weights),.75);
+  assert.ok(Math.abs(splitDamage(300,ids,(id,phys)=>rate(id)*defenseFactor(phys?200:50),weights)-125)<1e-9);
+});
+
+test('C改の加重相性が実戦の判定と判明済みの敵選択表示に使われる',()=>{
+  const run=variant=>{
+    const c=scene('spellblade');
+    c.b.combatFormula=mode(variant);
+    const id='spellblade_A04';
+    const source=c.data.skills.get(id);
+    c.data.skills=new Map(c.data.skills).set(id,{...source,elements:['fire'],effect:{...source.effect,element:'fire'}});
+    c.data.skillRetuning=null;
+    c.member.equip.weapon=makeGear(c.game,'sword_t1',{affixes:{'ELEMENT:thunder':1}});
+    c.member.learned.push(id);c.member.loadout.actions.push(id);
+    c.enemy.strongWeak=['thunder','slash'];
+    c.enemy.immune=[]; c.enemy.resist=['fire']; c.enemy.tactics='ward';
+    const action={type:'skill',skillId:id,target:0};
+    learnMonsterElements(c.game,c.enemy,['slash','thunder']);
+    assert.equal(skillAffinityTargets(c.data,c.game,c.b,0,action,[0]).size,0);
+    learnMonsterElements(c.game,c.enemy,['fire']);
+    const preview=skillAffinityTargets(c.data,c.game,c.b,0,action,[0]);
+    const [event]=hit(c,action);
+    assert.ok(event);
+    return {tag:event.effectiveness, preview:preview.get(0), damage:event.damage, rng:c.b.rng, ward:c.enemy.lastWeakElement};
+  };
+  const [a,b,c,rev]=['A','B','C','C50'].map(run);
+  assert.deepEqual([a.tag,b.tag,c.tag,rev.tag],['resist','normal','weak','normal']);
+  assert.deepEqual([a.preview,b.preview,c.preview,rev.preview],['resist',undefined,'weak',undefined]);
+  assert.ok(a.damage>0 && a.damage<rev.damage);
+  assert.ok(c.damage>rev.damage);
+  assert.equal(c.rng,rev.rng);
+  assert.equal(c.ward,'thunder');
+  assert.equal(rev.ward,undefined);
+});
+
+test('C改の二刀流は武器技に副手を混ぜず、魔法剣の専用付与と攻撃魔法は既存の属性を使う',()=>{
+  const c=scene('spellblade');
+  const {data,member:m,enemy}=c, ally=c.b.allies[0], f=mode('C50');
+  m.equip.weapon=makeGear(c.game,'sword_t1',{affixes:{'ELEMENT:thunder':1}});
+  m.equip.offhand=makeGear(c.game,'dagger_t1',{affixes:{'ELEMENT:ice':1}});
+  const base=data.skills.get('spellblade_A04');
+  const fixed={...base,effect:{...base.effect,element:'fire'}};
+  const profile=(skill,offhand=false)=>attackProfile(data,m,ally,enemy,skill,offhand,undefined,f);
+  assert.deepEqual(Object.fromEntries(profile(fixed).elementShares),{slash:.25,thunder:.25,fire:.5});
+  assert.deepEqual(profile(null,true).elements,['slash','pierce','ice']);
+  assert.deepEqual(profile(data.skills.get('black_mage_A02')).elements,['ice']);
+  ally.weaponEnchant={remaining:3,element:'water'};
+  assert.deepEqual(profile(null).elements,['water']);
+  assert.deepEqual(profile(base).elements,['water']);
+  assert.equal(profile(base).elementShares,undefined);
+});
+
+test('混合能力の参照には補助を明示し、定義キーの順序で威力を変えない',()=>{
+  const stats={str:100,mag:100}, support={common:100,spell:60};
+  for(const weights of [{str:.5,mag:.5},{mag:.5,str:.5}]) {
+    assert.throws(()=>attackReference({weights},stats,support),/explicit equipment support/);
+    assert.equal(attackReference({weights,equipment:['common',.75]},stats,support),175);
+    assert.equal(attackReference({weights,equipment:['spell',0]},stats,support),100);
+  }
+  assert.equal(attackReference({weights:{mag:0,str:1}},stats,support),175);
+});
+
+test('C改の無属性側除外は装備可能な魔導書と連携突破でも相性の違いを作る',()=>{
+  function resolveWith(enemyId, enchanted) {
+    const data=live;
+    const specs=defaultPartySpecs(data);
+    specs[0].job='strategist'; specs[1].job='black_mage';
+    const game=equippedGame(data,specs);
+    for (const m of game.party) { m.lv=20; m.hp=maxHp(data,m); m.mp=maxMp(data,m); }
+    const [strategist,mage]=game.party;
+    const id='strategist_A05';
+    strategist.learned.push(id); strategist.loadout.actions.push(id);
+    const tome=makeGear(game,'tome_t2',{rarity:'uncommon',affixes:enchanted?{'ELEMENT:thunder':1}:{}});
+    assert.ok(canEquip(data,mage,'weapon',tome).ok);
+    mage.equip.weapon=tome;
+    const b=createBattle(data,game,{enemies:[makeEnemy(data,enemyId,{lv:10})],seed:5});
+    b.combatFormula=mode('C50');
+    const command=actionOptions(data,game,b,0).skills.find(({skill})=>skill.id===id);
+    assert.ok(command && !command.reason);
+    const hits=hit({data,game,b},{type:'skill',skillId:id,target:0,sourceTarget:1,secondaryTarget:0});
+    assert.equal(hits.length,1);
+    return hits[0];
+  }
+  const [slime,slimeThunder,statue,statueThunder]=['slime','stone_statue'].flatMap(id=>[resolveWith(id,false),resolveWith(id,true)]);
+  assert.deepEqual([slime,slimeThunder,statue,statueThunder].map(hit=>hit.effectiveness),['weak','normal','resist','normal']);
+  assert.ok(slime.damage>slimeThunder.damage);
+  assert.ok(statue.damage<statueThunder.damage);
 });
