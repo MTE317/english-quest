@@ -1,3 +1,4 @@
+import { validateWeightRules } from './equipment-weight.js';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=status-after-mnd-1';
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=status-after-mnd-1';
 import { validateDropRefresh } from './drop-refresh.js?v=status-after-mnd-1';
@@ -255,6 +256,7 @@ export function buildGameData(raw) {
   installIndividualEquipment(data, weaponData, { fullWorld });
   installArmorEquipment(data, armorData, { fullWorld });
   installStartingEquipment(data);
+  validateWeightRules(data);
   const world = installWorldEnemyRedesign(installMonsterRewardProfiles(data, profiles), raw.worldEnemyRedesign);
   installMap1Crafting(world, map1Crafting, raw.worldMap1?.nodes);
   if (map1Crafting) installWeaponCrafting(world, raw.weaponCrafting);

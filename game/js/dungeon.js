@@ -1,3 +1,4 @@
+import { assertExpeditionWeight } from './equipment-weight.js';
 import { activeOnHitStacking } from './on-hit-status.js?v=status-after-mnd-1';
 import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=status-after-mnd-1';
 import { recoverTownParty } from './town-recovery.js?v=status-after-mnd-1';
@@ -82,6 +83,7 @@ export function allowedStones(lex) {
  * @param quizState QuestionPicker の toState()（出題の状態）
  */
 export function startRun(data, session, { dungeonId, stoneId, quizState, seed, bountyLure = false, worldStoneId, dropIncenseId }) {
+  assertExpeditionWeight(data, session.game, session.run);
   recoverTownParty(data, session.game, session.run);
   if (worldNode(data, dungeonId)) return startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId, bountyLure, dropIncenseId });
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');

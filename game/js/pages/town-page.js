@@ -1,14 +1,15 @@
+import { usesEquipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=status-after-mnd-1';
 import { GameSession } from '../save.js?v=drop-surface-1';
-import { normalizeGame } from '../game-state.js?v=status-after-mnd-1';
+import { normalizeSessionGame } from '../game-state.js?v=status-after-mnd-1';
 import { currentRank, seededRng } from '../dungeon.js?v=late-boss-scope-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, queueRankUpNotice,
 } from '../town.js?v=late-boss-scope-1';
 import { gearDef } from '../character.js?v=status-after-mnd-1';
-import { availableJobs, changeJob, jobChangeFee } from '../growth.js?v=status-after-mnd-1';
+import { availableJobs, changeJob, jobChangeFee, jobWeightPlan } from '../growth.js?v=status-after-mnd-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
 import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=late-boss-scope-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
@@ -250,17 +251,22 @@ function temple() {
       },
     }, templeJobIcon(job), el('span', { class: 'shop-slot-name' }, job.name),
     job.id === member.job ? el('span', { class: 'shop-slot-count' }, '現在のジョブ') : null)));
+  const mass = selected ? jobWeightPlan(data, member, selected.id) : null;
   const detail = selected ? el('section', { class: 'shop-detail temple-job-detail', 'aria-label': '選んだジョブ' },
     el('header', {}, templeJobIcon(selected), el('h2', {}, selected.name)),
     el('p', { class: 'shop-description' }, selected.role),
     selected.weakness ? el('p', { class: 'small muted' }, `苦手：${selected.weakness}`) : null,
     el('p', {}, `${member.name}：${data.jobsById.get(member.job).name} → ${selected.name}`),
     el('p', { class: 'small' }, `残りAP（全ジョブ共通）：${availableAp(data, member)}`),
-    el('button', { class: 'primary', disabled: current || g.gold < fee, onclick: () => {
+    mass ? el('p',{class:'small'},`装備重量：${weightLabel(mass.before)} → ${weightLabel(mass.target)}`) : null,
+    mass?.removed.length ? el('p',{class:'equipment-warning'},`外して所持品に戻す：${mass.removed.map(x=>x.name).join('、')}。変更後：${weightLabel(mass.after)}`) : null,
+    mass?.blocked.length ? el('p',{class:'equipment-warning'},`使えなくなる技能：${mass.blocked.join('、')}`) : null,
+    mass && !mass.after ? el('p',{class:'error'},'固定している装備を見直すか、先に装備を外してください。') : null,
+    el('button', { class: 'primary', disabled: current || g.gold < fee || Boolean(mass && !mass.after), onclick: () => {
       const index = templeMember;
-      if (!confirm(`${member.name}を${selected.name}に転職しますか？（${feeLabel}）`)) return;
+      if (!confirm(`${member.name}を${selected.name}に転職しますか？（${feeLabel}）${mass?.removed.length ? '\n所持品に戻す装備：'+mass.removed.map(x=>x.name).join('、') : ''}`)) return;
       act(gg => {
-        const paid = changeJob(data, gg, index, selected.id);
+        const paid = changeJob(data, gg, index, selected.id, {removeUids:mass?.removed.map(x=>x.uid) ?? []});
         return `${member.name}は${selected.name}になった${paid ? `（-${paid} G）` : ''}`;
       });
     } }, current ? '現在のジョブ' : `このジョブに転職する（${feeLabel}）`),
@@ -268,7 +274,7 @@ function temple() {
   return [switcher,
     el('h2', {}, '転職する仲間'),
     chooseMember,
-    el('p', { class: 'muted small' }, '仲間ごとに、初めて就くジョブだけ転職料がかかります。装備できなくなる物は所持品へ戻り、習得スキルとAPは残ります。'),
+    el('p', { class: 'muted small' }, usesEquipmentWeight(member) ? '初回だけ転職料がかかります。重量を超える場合は、装備を外してから転職します。習得スキルとAPは残ります。' : '仲間ごとに、初めて就くジョブだけ転職料がかかります。装備できなくなる物は所持品へ戻り、習得スキルとAPは残ります。'),
     el('div', { class: 'shop-layout temple-job-layout' }, grid, detail),
   ];
 }
@@ -334,7 +340,7 @@ function draw() {
 
 function refresh() {
   if (session.game && !session.readOnly) {
-    normalizeGame(data, session.game, session.run);
+    normalizeSessionGame(data, session);
     if (session.game.party && !session.inDungeon) {
       const previous = session.game.rank;
       checkRankUp(data, session.game);

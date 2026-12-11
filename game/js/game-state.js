@@ -1,3 +1,4 @@
+import { syncWeightGeneration, WEIGHT_C } from './equipment-weight.js';
 import { recoverTownParty } from './town-recovery.js?v=status-after-mnd-1';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=status-after-mnd-1';
 import { AFFIX_V2, usesAffixV2 } from './affix-rulebook-v2.js?v=status-after-mnd-1';
@@ -78,7 +79,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
  * 専用制作の固定効果は現行マスタへそろえる。廃止したルーン能力と枠を移行する。
  * 遠征中は全滅時の復元元にも適用する。
  */
-export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true } = {}) {
+export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
   if (!game) return game;
   registerActiveIndividualAdditions(data);
   if (!run && worldMigration) {
@@ -208,10 +209,22 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     }
     ensureWorldJourney(data, game);
   }
+  syncWeightGeneration(data, game, run, { town: !run && weightMigration });
   migrateRecipeProgress(data, game);
   // 遠征の復元用スナップショットは町の現在値ではない。
   if (worldMigration) recoverTownParty(data, game, run);
   return game;
+}
+
+// Town adoption is atomic: on quota, backup or competing-session failure the
+// original in-memory and persisted equipment remain playable with the old rules.
+export function normalizeSessionGame(data, session) {
+  if (!session.run && session.game && !session.readOnly && data.balance.equipment_weight?.enabled === true
+      && session.game.equipmentWeightGeneration !== WEIGHT_C) {
+    session.transactTown(game => normalizeGame(data, game));
+    return session.game;
+  }
+  return normalizeGame(data, session.game, session.run);
 }
 
 /** 町にいる旧4〜5人のセーブだけに仲間を補い、既存キャラと所持品を維持する。 */

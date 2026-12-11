@@ -1,3 +1,4 @@
+import { equipmentWeight, usesEquipmentWeight } from './equipment-weight.js';
 import { rankForFacilityLevel } from './facilities.js';
 import { goldJobUnlockActive, rankJobCandidates, rankJobOffering } from './temple.js?v=town-recovery-1';
 import { retuneSkill } from './skill-rulebook.js?v=mnd-healing-1';
@@ -388,22 +389,56 @@ export function jobChangeFee(data, member, jobId) {
   return prices?.first_fee_by_unlock_rank?.[unlockRank] ?? prices?.first_fee ?? 0;
 }
 
-/**
- * ジョブを変える。新しいジョブで装備できない（適正×）物は所持品へ。
- * 修得済みの技能と奥義の装着は転職後も保持する。
- */
-export function changeJob(data, game, index, jobId) {
+/** Enumerate at most 31 removal plans without changing equipment or fees. */
+export function jobWeightPlan(data, m, jobId) {
+  const before = equipmentWeight(data, m);
+  const target = equipmentWeight(data, m, m.equip, jobId);
+  if (!target) return null;
+  if (target.ok) return { before, target, after: target, removed: [], blocked: [] };
+  const slots = ['weapon','offhand','head','body','arm'].filter(slot => m.equip[slot]);
+  const ids = [...(m.loadout?.actions ?? []), ...(m.loadout?.passives ?? []), m.loadout?.ultimate].filter(Boolean);
+  const skills = [...new Set(ids)].map(id=>data.skills.get(id)).filter(Boolean)
+    .filter(s=>!skillWeaponBlock(data,m,s));
+  const options = [];
+  for (let bits=1; bits<(1<<slots.length); bits++) {
+    const drop = slots.filter((_,i)=>bits & (1<<i));
+    if (drop.includes('weapon') && m.equip.offhand && !drop.includes('offhand')) continue;
+    if (drop.some(slot=>m.equipmentLocks?.[slot])) continue;
+    const equip={...m.equip,...Object.fromEntries(drop.map(slot=>[slot,null]))};
+    const after=equipmentWeight(data,m,equip,jobId);
+    if (!after.ok) continue;
+    const probe={...m,job:jobId,equip};
+    const blocked=skills.filter(s=>skillWeaponBlock(data,probe,s)).map(s=>s.name);
+    options.push({ before,target,after,blocked,removed:drop.map(slot=>{
+      const gear=m.equip[slot];
+      return {slot,uid:gear.uid,name:gearDef(data,gear).name};
+    }) });
+  }
+  options.sort((a,b)=>Number(a.removed.some(x=>x.slot==='weapon'))-Number(b.removed.some(x=>x.slot==='weapon'))
+    || a.blocked.length-b.blocked.length || a.removed.length-b.removed.length || b.after.total-a.after.total);
+  return options[0] ?? { before,target,after:null,blocked:[],removed:[] };
+}
+
+/** Change jobs only after validating the approved equipment and entry fee. */
+export function changeJob(data, game, index, jobId, {removeUids = []} = {}) {
   const m = game.party[index];
   if (!availableJobs(data, game).some((j) => j.id === jobId)) throw new Error('そのジョブはまだ選べない');
   if (m.job === jobId) throw new Error('今のジョブと同じ');
   const fee = jobChangeFee(data, m, jobId);
   if (fee > 0 && (game.gold ?? 0) < fee) throw new Error('転職に必要なゴールドが足りません。');
+  const plan = jobWeightPlan(data, m, jobId);
+  if (plan?.target.ok === false) {
+    const approved = plan.removed.map(x=>x.uid);
+    if (!plan.after || approved.length !== removeUids.length || approved.some((uid,i)=>removeUids[i]!==uid))
+      throw new Error(`${plan.target.reason}。先に装備を外すか、転職時の解除内容を確認してください。`);
+  } else if (removeUids.length) throw new Error('装備が変わっています。転職の内容を選び直してください。');
   normalizeAp(data, m);
   m.job = jobId;
+  for (const {slot} of plan?.removed ?? []) unequip(data, game, m, slot);
   if (!m.visitedJobs.includes(jobId)) m.visitedJobs.push(jobId);
   for (const slot of ['offhand', 'weapon', 'head', 'body', 'arm']) {
     const g = m.equip[slot];
-    if (g && aptitudeMul(data, jobId, gearDef(data, g)) == null) unequip(data, game, m, slot);
+    if (g && !usesEquipmentWeight(m) && aptitudeMul(data, jobId, gearDef(data, g)) == null) unequip(data, game, m, slot);
   }
   ensureLoadout(data, m);
   reconcileOffhand(data, game, m);

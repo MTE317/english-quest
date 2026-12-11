@@ -538,7 +538,7 @@ export function workshopView(data, g, act, rng, selection) {
           rating: equipmentAffixRating(data, definition, item, key),
         });
       })) : null,
-      dropRefresh ? equipmentJobList(data,definition) : null,
+      dropRefresh ? equipmentJobList(data,definition,g) : null,
       gains.length ? el('p', { class: 'small' }, `次の強化　${gains.join(' ／ ')}`)
         : rarityFirstGear(item) && upgrade?.stone ? el('p',{class:'small muted'},laterGain
           ? `次に数値が上がる段階：+${laterGain.level}（${laterGain.changes.join(' ／ ')}）`

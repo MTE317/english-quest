@@ -9,7 +9,7 @@ import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=drop-surface-1';
-import { normalizeGame } from '../game-state.js?v=status-after-mnd-1';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=status-after-mnd-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
@@ -86,7 +86,7 @@ function partyPanel() {
 function showDeparture(message = null) {
   setSceneMusic('dungeon');
   if (session.game && !session.readOnly && !session.inDungeon) {
-    normalizeGame(data, session.game);
+    normalizeSessionGame(data, session);
     session.save();
   }
   const g = session.game;
@@ -557,7 +557,7 @@ function summary(run) {
 
 function showReturned(pack, arrival) {
   setSceneMusic('town');
-  normalizeGame(data, session.game);
+  normalizeSessionGame(data, session);
   session.save();
   const arrivalNotice = arrival?.stoneId ? arrival.message?.replace(/町に(?:到着|帰還)した。$/, '') : '';
   render(view,
@@ -658,7 +658,7 @@ function battleView() {
     view, data, lex, scheduler, store, session,
     floorLabel: dungeonFloorLabel(session.run),
     settings: loadSettings(),
-    onDefeat: () => { defeat = afterBattle(data, session, (game) => normalizeGame(data, game)); },
+    onDefeat: () => { defeat = afterBattle(data, session, (game) => normalizeGame(data, game, null, { weightMigration: false })); },
     onEnd: (result) => {
       if (result === 'lose') {
         render(view,
@@ -687,7 +687,7 @@ function battleView() {
     scheduler = new Scheduler(srs);
     lex = catalog.lexicon;
     store = new LearningStore();
-    if (session.game && !session.readOnly) { normalizeGame(data, session.game, session.run);
+    if (session.game && !session.readOnly) { normalizeSessionGame(data, session);
       session.save(); }
     if (session.inDungeon && session.run.backpack) showRun();
     else if (session.inDungeon) { session.leaveDungeon(); showDeparture(); } // 古い形の遠征（セーブの確認画面で始めたもの）は終わらせる

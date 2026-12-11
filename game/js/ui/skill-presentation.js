@@ -1,3 +1,4 @@
+import { usesEquipmentWeight } from '../equipment-weight.js';
 import { shieldConditionText, SHIELD_NAMES } from '../skill-equipment.js?v=shield-skills-1';
 // 習得・装備・戦闘の画面で共通に使う、技能の分類と表示。
 export const SKILL_CATEGORIES = ['攻撃', '回復・治療', '防御・支援', '妨害・調査', 'パッシブ', '奥義'];
@@ -60,12 +61,13 @@ export function prerequisiteText(data, member, skill) {
   return entries.join('・') || 'なし';
 }
 
-export function jobProfileRows(data, job) {
+export function jobProfileRows(data, job, subject) {
   if (!job) return [];
   const weaponNames = ids => (ids ?? []).map(id => data.weaponTypes.get(id)?.name ?? id).join('・');
   const elementNames = ids => (ids ?? []).map(id => data.elements.get(id)?.name ?? id).join('・');
   return [
-    ['役割', job.role], ['得意武器S', weaponNames(job.sWeapons)], ['得意武器A', weaponNames(job.aWeapons)],
+    ['役割', job.role], ...(usesEquipmentWeight(subject) ? [['主な武器',weaponNames(job.sWeapons)]]
+      : [['得意武器S', weaponNames(job.sWeapons)], ['得意武器A', weaponNames(job.aWeapons)]]),
     ['主力属性', elementNames(job.elements) || '―'], ['補助属性', elementNames(job.supportElements) || '―'],
     ['戦い方', job.style],
   ].filter(([, value]) => value);

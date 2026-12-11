@@ -22,8 +22,9 @@ export const SAVE_VERSION = 4;
 export const LEGACY_SAVE_VERSION = 3;
 // v4 is the compatibility barrier for the integrated individual gear + affix schema.
 // Partial previews (hands or combat alone) still use the legacy envelope.
-const requiresV4 = (game) => (game?.affixRulesGeneration ?? 0) >= 2 || game?.armorRulesGeneration === 1;
+const requiresV4 = (game) => (game?.affixRulesGeneration ?? 0) >= 2 || game?.armorRulesGeneration === 1 || game?.equipmentWeightGeneration === 1;
 const CHANT_BACKUP_KEY = 'englishQuest.chantBackup.v2';
+export const WEIGHT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeEquipmentWeight`;
 const COMBAT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeCombatGeneration`;
 const EQUIPMENT_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeEquipmentGeneration`;
 const V4_MIGRATION_BACKUP_KEY = `${SAVE_KEY}.beforeV4`;
@@ -104,6 +105,7 @@ export class SaveStore {
     this.lastVersion = 0;
     this.lastEquipmentGeneration = 0;
     this.lastCombatGeneration = 0;
+    this.lastWeightGeneration = 0;
   }
 
   #active() {
@@ -130,6 +132,7 @@ export class SaveStore {
     this.lastVersion = 0;
     this.lastEquipmentGeneration = 0;
     this.lastCombatGeneration = 0;
+    this.lastWeightGeneration = 0;
     if (raw===null) return { status: 'none' };
     let data;
     try {
@@ -156,6 +159,7 @@ export class SaveStore {
     this.lastVersion = data.version;
     this.lastEquipmentGeneration = data.game.equipmentRulesGeneration ?? 0;
     this.lastCombatGeneration = data.game.combatRulesGeneration ?? 0;
+    this.lastWeightGeneration = data.game.equipmentWeightGeneration ?? 0;
     if (data.version > SAVE_VERSION) return { status: 'newer', data };
     // v1・v2 の外枠は v3 と同じ。内容の補完は正式なデータを読んでから行う。
     if (data.version < LEGACY_SAVE_VERSION) data.version = LEGACY_SAVE_VERSION;
@@ -180,6 +184,9 @@ export class SaveStore {
     const raw = serializeSave(data,version);
     const generation = data.game?.equipmentRulesGeneration ?? 0;
     const combatGeneration = data.game?.combatRulesGeneration ?? 0;
+    const weightGeneration = data.game?.equipmentWeightGeneration ?? 0;
+    if (!data.run && this.lastRaw && weightGeneration > this.lastWeightGeneration
+      && !writeStorage(this.storage, WEIGHT_MIGRATION_BACKUP_KEY, this.lastRaw, 'equipment-weight-backup')) return false;
     if (this.lastRaw && version === SAVE_VERSION && this.lastVersion < SAVE_VERSION) {
       // One exact original covers all simultaneous generation changes. Older
       // backups are left intact; a failed live write can reuse this checkpoint.
@@ -208,6 +215,7 @@ export class SaveStore {
     this.lastVersion = version;
     this.lastEquipmentGeneration = generation;
     this.lastCombatGeneration = combatGeneration;
+    this.lastWeightGeneration = weightGeneration;
     return true;
   }
 
@@ -231,7 +239,7 @@ export class SaveStore {
     catch (e) { reportStorageError('save-clear', e); return false; }
     this.lastRaw = null;
     this.lastKey=SAVE_KEY;
-    this.lastVersion = this.lastEquipmentGeneration = this.lastCombatGeneration = 0;
+    this.lastVersion = this.lastEquipmentGeneration = this.lastCombatGeneration = this.lastWeightGeneration = 0;
     return true;
   }
 
@@ -355,6 +363,7 @@ export class GameSession {
     this.state.run = {
       dungeonId,
       goldVersion: this.game.goldVersion,
+      ...(this.game.equipmentWeightGeneration == null ? {} : { equipmentWeightGeneration: this.game.equipmentWeightGeneration }),
       ...(this.game.equipmentRulesGeneration == null ? {} : { equipmentRulesGeneration: this.game.equipmentRulesGeneration }),
       ...(this.game.affixRulesGeneration == null ? {} : { affixRulesGeneration: this.game.affixRulesGeneration }),
       ...(this.game.armorRulesGeneration == null ? {} : { armorRulesGeneration: this.game.armorRulesGeneration }),

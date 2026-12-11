@@ -1,3 +1,4 @@
+import { usesEquipmentWeight } from '../equipment-weight.js';
 import { itemIcon, itemIconKey, materialIcon } from './item-icons.js?v=item-pixel-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=status-after-mnd-1';
@@ -83,7 +84,7 @@ export function equipmentDetails(data, game, def, gear, { showWeaponFeature = tr
     game.party.map((member) => {
       const checks = slots.map((slot) => ({ slot, ...canEquip(data, member, slot, gear) }));
       const allowed = checks.filter(({ ok }) => ok);
-      const grade = aptitudeGrade(data, member.job, def);
+      const grade = usesEquipmentWeight(member) ? null : aptitudeGrade(data, member.job, def);
       const heading = el('span', { class: 'shop-member-heading' }, portraitIcon(member.icon, { small: true }),
         ` ${member.name}${grade ? `（適正 ${grade}）` : ''}`);
       if (!allowed.length) return el('p', { class: 'shop-member muted' }, heading, ` — ${checks[0].reason}`);
@@ -100,7 +101,7 @@ export function equipmentDetails(data, game, def, gear, { showWeaponFeature = tr
             member.equip.offhand && !projected.equip.offhand ? el('div', {}, 'サブ装備が外れます') : null);
         }));
     }),
-    data.balance?.loot_refresh?.active === true ? equipmentJobList(data,def) : null);
+    data.balance?.loot_refresh?.active === true ? equipmentJobList(data,def,game) : null);
 }
 
 function gearName(def, gear) {

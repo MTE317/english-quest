@@ -1,3 +1,4 @@
+import { usesEquipmentWeight, weightLabel } from '../equipment-weight.js';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentEffectLine, equipmentJobList } from './equipment-effect-display.js?v=status-after-mnd-1';
 import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=status-after-mnd-1';
@@ -100,14 +101,16 @@ export function equipmentPicker({data,game,member,slot,state,onEquip,onUnequip,r
           to:el('div',{},icon(data,gear),el('strong',{},title(data,gear)))},
           {label:'種類・品質',from:equipmentMetadata(data,member,current),to:equipmentMetadata(data,member,gear)}]),
         el('h3',{},'装備そのものの性能'),
-        el('p',{class:'small muted'},'強化込み・適性を除いた値'),
+        el('p',{class:'small muted'},usesEquipmentWeight(member)?'強化込みの値':'強化込み・適性を除いた値'),
         baseRows.length?comparisonTable(baseRows):el('p',{class:'muted'},'付与効果を比較してください。'),
         el('h3',{},'専用効果・エンチャント・相性'),compareEffects(data,member,current,gear),
         entry.def.slot==='weapon'?el('p',{class:'small'},'候補の武器特性：'+weaponCategoryFeature(data,data.weaponTypes.get(entry.def.kind),member)):null,
-        data.balance?.loot_refresh?.active === true ? equipmentJobList(data,entry.def) : null,
+        data.balance?.loot_refresh?.active === true ? equipmentJobList(data,entry.def,member) : null,
         el('h3',{},`${member.name}が装備した場合`),
+        check.weight ? el('p',{class:check.ok?'small':'equipment-warning'},
+          `変更後の装備重量：${weightLabel(check.weight)}`) : null,
         projection?[
-          el('p',{class:'small muted'},'適性・セット中のスキルを含む。攻撃などの基礎値は敵の防御・弱点を含みません。'),
+          el('p',{class:'small muted'},usesEquipmentWeight(member)?'セット中のスキルを含みます。敵の防御・弱点は含みません。':'適性・セット中のスキルを含む。攻撃などの基礎値は敵の防御・弱点を含みません。'),
           projection.offhandRemoved?el('section',{class:'equipment-warning'},
             el('p',{},`サブ装備「${title(data,member.equip.offhand)}」も所持品に戻ります。以下はサブが外れた状態での比較です。`),
             el('strong',{},'サブ装備から失う効果'),effectsList(data, equipmentEffectRows(data,member,member.equip.offhand))):null,

@@ -4,7 +4,7 @@ import { spriteIcon } from '../ui/item-icons.js?v=item-pixel-1';
 import { loadGameData } from '../gamedata.js?v=status-after-mnd-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { GameSession } from '../save.js?v=drop-surface-1';
-import { normalizeGame } from '../game-state.js?v=status-after-mnd-1';
+import { normalizeSessionGame } from '../game-state.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { installGameShell } from '../ui/game-shell.js?v=study-journal-1';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
@@ -205,7 +205,7 @@ function draw() {
   try {
     const [gd, rewards] = await Promise.all([loadGameData(), loadJson('study_rewards.json')]);
     data = gd; config = rewards.data;
-    if (session.game && !session.readOnly && !session.inDungeon) normalizeGame(data, session.game, session.run);
+    if (session.game && !session.readOnly && !session.inDungeon) normalizeSessionGame(data, session);
     draw();
   } catch (error) { render(view, el('p', { class: 'error' }, `読み込みに失敗：${error.message}`)); }
 })();

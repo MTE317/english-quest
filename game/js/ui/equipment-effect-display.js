@@ -1,3 +1,4 @@
+import { definitionWeight, usesEquipmentWeight } from '../equipment-weight.js';
 import { el } from '../dom.js?v=skill-growth-2';
 import { intrinsicEffectDisplays } from '../equipment-effects.js?v=rarity-release-1';
 import { affixDisplayRating } from '../affix-display-rating.js?v=status-after-mnd-1';
@@ -36,7 +37,9 @@ export function equipmentJobGrades(data, def) {
   return [...groups].sort(([a],[b]) => multiplier(b)-multiplier(a));
 }
 
-export function equipmentJobList(data, def) {
+export function equipmentJobList(data, def, subject) {
+  if (usesEquipmentWeight(subject) || (!subject && data.balance?.equipment_weight?.enabled === true))
+    return el('p',{class:'small shop-member'},`装備重量：${definitionWeight(data,def)}${def.slot==='shield'?'（片手武器と併用可）':''}`);
   const groups = equipmentJobGrades(data,def);
   const all = groups.length === 1 && groups[0][0] == null;
   return el('details', { class:'shop-member' },
