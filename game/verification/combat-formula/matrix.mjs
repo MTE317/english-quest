@@ -6,7 +6,7 @@ import * as engine from '../../js/battle.js';
 import { maxHp, maxMp, computeStats, gearDef, canEquip, aptitudeGrade, makeGear } from '../../js/character.js';
 import { makeEncounter } from '../../js/encounter.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
-import { learnAndEquipSkill, learnBlock } from '../../js/growth.js';
+import { equipBlock, equipSkill, learnAndEquipSkill, learnBlock, learnSkill, learnedSkillLevel, upgradeSkill } from '../../js/growth.js';
 import { dropRefreshPool } from '../../js/drop-refresh.js';
 import { loadLiveData } from '../difficulty-design/live-data.mjs';
 import { configs, fixture, seedAt } from '../difficulty-design/fixed.mjs';
@@ -17,7 +17,7 @@ const options = new Map(process.argv.slice(2).filter(a=>a.startsWith('--')).map(
   return p<0?[arg.slice(2),true]:[arg.slice(2,p),arg.slice(p+1)];
 }));
 const flags = new Map(Object.entries({
-  legacy:null, A:{}, B:{}, C:{},
+  legacy:null, A:{}, B:{}, C:{}, C50:{},
   'B-enemy':{enemySplit:true}, 'B-old-refs':{referenceMode:'legacy'},
   'B-old-affinity':{affinityMode:'legacy'},
 }));
@@ -40,6 +40,9 @@ const stages=String(options.get('stages')??'entry,middle,boss').split(',');
 const enhancements=String(options.get('enhancements')??'0,3,5,7,10').split(',').map(Number);
 const n=Number(options.get('n')??4);
 const accuracy=Number(options.get('accuracy')??.8);
+const policy=options.get('policy')??'standard';
+assert(['standard','active-fixed'].includes(policy));
+const fixedSkillId='hunter_A05';
 const encounters=String(options.get('encounters')??'normal,boss').split(',');
 assert(Number.isSafeInteger(n)&&n>0&&Number.isFinite(accuracy)&&accuracy>=0&&accuracy<=1);
 assert(stars.every(v=>Number.isInteger(v)&&v>=1&&v<=7)
@@ -51,10 +54,11 @@ const mean=xs=>xs.length ? +(xs.reduce((sum,val)=>sum+val,0)/xs.length).toFixed(
 function modeBattle(b,mode) {
   delete b.combatFormula;
   if(mode==='legacy')return;
-  b.combatFormula={mode:'split',equipmentElements:mode[0],enemySplit:false,...flags.get(mode)};
+  const equipmentElements=mode==='C50' ? mode : mode[0];
+  b.combatFormula={mode:'split',equipmentElements,enemySplit:false,...flags.get(mode)};
   const read=readCombatFormula(b);
   assert.equal(read?.mode,'split', 'Runtime did not activate split mode');
-  assert.equal(read.equipmentElements,mode[0],'Requested A/B/C toggle was not enabled');
+  assert.equal(read.equipmentElements,equipmentElements,'Requested equipment-element toggle was not enabled');
   assert.equal(Boolean(read.enemySplit),mode==='B-enemy','Enemy switch was not enabled as requested');
   if(mode==='B-old-refs')assert.equal(read.referenceMode,'legacy');
   if(mode==='B-old-affinity')assert.equal(read.affinityMode,'legacy');
@@ -80,11 +84,18 @@ function battleResult(g,b,seed,mode){
   const result={win:false,questions:0,correct:0,rounds:0,dealt:0,taken:0,healed:0,mpSpent:0,enemyActions:0,weakHits:0,remainingMp:0,endKo:0,timeout:false};
   const roles=g.party.map(m=>({job:m.job,dealt:0,taken:0,healed:0,mpSpent:0,commands:0}));
   const actions={};
+  let fixedSkillHits=0,fixedSkillDamage=0,observedFixedAction=null;
   function observe(fn) {
     for(const hit of engine.collectBattleHits(b,fn,{recoveries:true})) {
       if(hit.target.side==='enemy'){
         result.dealt+=hit.damage??0;
-        if(hit.source?.side==='ally')roles[hit.source.i].dealt+=hit.damage??0;
+        if(hit.source?.side==='ally') {
+          roles[hit.source.i].dealt+=hit.damage??0;
+          if(hit.source.i===observedFixedAction && hit.damage>0){
+            fixedSkillHits++;
+            fixedSkillDamage+=hit.damage;
+          }
+        }
         if(['weak','strongWeak'].includes(hit.effectiveness))result.weakHits++;
       } else if(hit.target.side==='ally'){
         result.taken+=hit.damage??0;
@@ -101,12 +112,19 @@ function battleResult(g,b,seed,mode){
     observe(()=>{ready=engine.prepareQuizAction(data,g,b);});
     if(!ready)continue;
     const actor=b.turn.i, m=g.party[actor], allowed=engine.actionOptions(data,g,b,actor);
-    const action=chooseAction(data,g,b,allowed,{supportAware:true});
+    const fixedChoice=policy==='active-fixed' && allowed.skills.some(s=>s.skill.id===fixedSkillId&&!s.reason);
+    const target=fixedChoice ? b.enemies.flatMap((e,i)=>e.hp>0?[{hp:e.hp,i}]:[])
+      .sort((a,z)=>a.hp-z.hp||a.i-z.i)[0]?.i : null;
+    const action=fixedChoice&&target!=null
+      ? {type:'skill',skillId:fixedSkillId,target}
+      : chooseAction(data,g,b,allowed,{supportAware:true});
     // One fixed tactical policy (the existing chooser, not re-optimized for the split model).
     const beforeMp=m.mp, correct=answers()<accuracy;
     engine.setPending(b,action,{wordId:'matrix-fixed-answer'});
     let resolved;
+    observedFixedAction=action.skillId===fixedSkillId ? actor : null;
     observe(()=>{resolved=engine.resolvePending(data,g,b,correct);});
+    observedFixedAction=null;
     if(resolved.blocked)throw Error('Verification policy selected blocked '+(action.skillId??action.type)+': '+resolved.blocked);
     result.questions++;result.correct+=Number(correct);
     roles[actor].commands++;
@@ -117,7 +135,8 @@ function battleResult(g,b,seed,mode){
     }
   }
   return {...result,win:b.result==='win',rounds:b.round,endKo:g.party.filter(m=>m.hp<=0).length,
-    remainingMp:g.party.reduce((sum,m)=>sum+m.mp,0), timeout:!b.result||b.result==='timeout',roles,actions};
+    remainingMp:g.party.reduce((sum,m)=>sum+m.mp,0), timeout:!b.result||b.result==='timeout',roles,actions,
+    fixedSkillHits,fixedSkillDamage};
 }
 function summarize(meta,results){
   const wins=results.filter(r=>r.win);
@@ -134,6 +153,9 @@ function summarize(meta,results){
     roles:Object.fromEntries(Object.entries(roles).map(([job,rs])=>[job,Object.fromEntries(
       ['dealt','taken','healed','mpSpent','commands'].map(x=>[x,mean(rs.map(r=>r[x]))]))])),
     actionCounts:Object.fromEntries(commonActions.map(x=>[x,results.reduce((s,r)=>s+(r.actions[x]??0),0)])),
+    fixedSkillCommands:results.reduce((s,r)=>s+(r.actions[fixedSkillId]??0),0),
+    fixedSkillHits:results.reduce((s,r)=>s+r.fixedSkillHits,0),
+    fixedSkillDamage:results.reduce((s,r)=>s+r.fixedSkillDamage,0),
     // Retain pairs (seed index), not simply independent win ratios.
     outcomes:results.map(r=>r.win?'W':r.timeout?'T':'L').join('')};
 }
@@ -150,6 +172,21 @@ if(!options.has('snapshot')&&!options.has('probes')&&!options.has('roster'))for(
     const prepared=fixture(data,star,bossBase,2,lineup,stage);
     const monk=prepared.g.party[0], qigong=data.skills.get('monk_A03');
     if(!learnBlock(data,monk,qigong))learnAndEquipSkill(data,monk,qigong.id);
+    if(policy==='active-fixed'){
+      // Deliberate workload fixture, not a claim that early progression earns this AP.
+      const hunter=prepared.g.party.find(m=>m.job==='hunter');
+      const fixed=data.skills.get(fixedSkillId), prerequisite=data.skills.get('hunter_A01');
+      hunter.ap=Math.max(100,hunter.ap);
+      if(!learnedSkillLevel(hunter,prerequisite))learnSkill(data,hunter,prerequisite.id);
+      if(learnedSkillLevel(hunter,prerequisite)<2)upgradeSkill(data,hunter,prerequisite.id);
+      if(!learnedSkillLevel(hunter,fixed))learnSkill(data,hunter,fixed.id);
+      delete hunter.skillLevels?.[fixed.id];
+      hunter.loadout.actions=hunter.loadout.actions.filter(id=>id!==fixed.id);
+      // Preserve the original selection whenever the added active skill fits.
+      while(hunter.loadout.actions.length && equipBlock(data,hunter,fixed))
+        hunter.loadout.actions.pop();
+      equipSkill(data,hunter,fixed.id);
+    }
     for(const enhancement of enhancements) {
       const g=structuredClone(prepared.g);
       for(const m of g.party) {
@@ -183,7 +220,7 @@ if(!options.has('snapshot')&&!options.has('probes')&&!options.has('roster'))for(
             const b=engine.createBattle(data,copy,{enemies:structuredClone(foes),seed,firstBattle:true,canFlee:false});
             return battleResult(copy,b,seed,mode);
           });
-          rows.push(summarize({source:'controlled',star,stage,enhancement,site,floor,kind,mode,accuracy,
+          rows.push(summarize({source:'controlled',policy,star,stage,enhancement,site,floor,kind,mode,accuracy,
             inputKey:`${star}/${stage}/${enhancement}/${kind}`,party,
             opponents:inputs.map(({foes})=>foes.map(e=>[e.monsterId,e.lv]))},rs));
         }
@@ -376,9 +413,9 @@ if(options.has('roster'))for(const star of stars){
 assert(rows.length);
 assert.equal(new Set(rows.map(row=>row.mode)).size,modes.length);
 if(options.has('csv')){
-  const k=['source','inputKey','star','stage','enhancement','site','floor','kind','mode','accuracy','n','wins','timeouts',
+  const k=['source','policy','inputKey','star','stage','enhancement','site','floor','kind','mode','accuracy','n','wins','timeouts',
     'skill','job','load','weapon','aptitude','hp','mp','def','res','mnd','outcomes','rounds','questions','winRounds','winQuestions','dealt','taken','healed','mpSpent','enemyActions',
-    'weakHits','remainingMp','endKo'];
+    'weakHits','remainingMp','endKo','fixedSkillCommands','fixedSkillHits','fixedSkillDamage'];
   const cell=x=>x==null?'':/[,"\n]/.test(String(x))?'"'+String(x).replaceAll('"','""')+'"':String(x);
   console.log([k.join(','),...rows.map(x=>k.map(y=>cell(x[y])).join(','))].join('\n'));
 } else console.log(JSON.stringify({n,accuracy,modes,stars,stages,enhancements,rows},null,2));

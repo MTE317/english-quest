@@ -1,3 +1,4 @@
+import { readCombatFormula } from '../combat-formula.js';
 import { dropIncenseLabel } from '../drop-refresh-incense.js?v=rarity-release-1';
 import { usesMap1Loot } from '../map1-crafting.js?v=status-after-mnd-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
@@ -33,8 +34,8 @@ const TARGET_PROMPT = {
 const AFFINITY_LABELS = { weak: '弱点', resist: '耐性' };
 const SPLIT_AFFINITY_LABELS = { strongWeak: '大弱点！', weak: '弱点！', resist: '耐性あり', immune: '無効' };
 function affinityLabelFor(battle, tag) {
-  return (battle?.combatFormula?.mode === 'split' && ['A','B','C'].includes(battle.combatFormula.equipmentElements)
-    && battle.combatFormula.affinityMode !== 'legacy' ? SPLIT_AFFINITY_LABELS : AFFINITY_LABELS)[tag];
+  const rule = readCombatFormula(battle);
+  return (rule && rule.affinityMode !== 'legacy' ? SPLIT_AFFINITY_LABELS : AFFINITY_LABELS)[tag];
 }
 
 /** 状態異常に加え、残っている障壁と次の行動に有効な準備を表示する。 */

@@ -8,10 +8,10 @@ import { weaponAbilityContribution } from '../../js/combat-rulebook.js';
 import { dropRefreshPool } from '../../js/drop-refresh.js';
 import { commonAffixV2Candidates } from '../../js/affix-rulebook-v2.js';
 import { makeEnemy, elementMul, attackProfile } from '../../js/battle.js';
-import { affinityAverage, attackReference, defenseFactor, splitDamage } from '../../js/combat-formula.js';
+import { affinityAverage, attackReference, defenseFactor, splitAffinityLabel, splitDamage } from '../../js/combat-formula.js';
 import { craftAccess } from '../../js/craft-access.js';
 
-const modes = ['A', 'B', 'C'];
+const modes = ['A', 'B', 'C', 'C50'];
 const cases = [
   { id: 'normal', label: '通常攻撃', job: 'warrior', kind: 'sword', add: 'thunder' },
   { id: 'weapon', label: '武器属性依存技', skill: 'warrior_A01', kind: 'sword', add: 'thunder' },
@@ -21,6 +21,7 @@ const cases = [
   { id: 'spell', label: '純粋な攻撃魔法', skill: 'black_mage_A01', kind: 'tome', add: 'thunder' },
   { id: 'stat', label: '能力依存攻撃', skill: 'monk_A03', kind: 'fist', add: 'thunder' },
   { id: 'imbue', label: '魔法剣士の属性付与', skill: 'spellblade_A04', kind: 'sword', add: 'thunder', buff: 'spellblade_A01' },
+  { id: 'imbue-normal', label: '魔法剣士の属性付与中の通常攻撃（追加照合）', job: 'spellblade', kind: 'sword', add: 'thunder', buff: 'spellblade_A01' },
   { id: 'multi-weapon', label: '複数属性武器', job: 'thief', kind: 'dagger' },
   { id: 'affix', label: '属性追加エンチャント', skill: 'ninja_A03', kind: 'dagger', add: 'thunder', compareNoAffix: true },
   { id: 'dual', label: '二刀流', job: 'ninja', kind: 'sword', add: 'thunder', offhand: ['dagger', 'fire'] },
@@ -118,10 +119,14 @@ function resolve(strikes, enemy, mode) {
   const formula = { mode: 'split', equipmentElements: mode };
   return strikes.map(({ m, skill, offhand, state, basePower }) => {
     const rate = id => elementMul(data, enemy, id);
-    const { elements } = attackProfile(data, m, state, enemy, skill, offhand, rate, formula);
-    const value = splitDamage(basePower, elements,(id, physical) => rate(id) * defenseFactor(physical ? enemy.def : enemy.res));
+    const { elements, elementShares } = attackProfile(data, m, state, enemy, skill, offhand, rate, formula);
+    const share = id => elementShares?.get(id) ?? 1/elements.length;
+    const value = splitDamage(basePower, elements,(id, physical) => rate(id) * defenseFactor(physical ? enemy.def : enemy.res),elementShares);
+    const affinity = affinityAverage(elements, rate, elementShares);
+    const parts = elements.map(id => ({ id, share: share(id) }));
+    assert(Math.abs(parts.reduce((sum,x) => sum+x.share,0)-1)<1e-9);
     return { weapon: (offhand ? m.equip.offhand : m.equip.weapon).id, skill: skill?.id ?? 'attack',
-      elements, basePower: round(basePower), affinity: round(affinityAverage(elements, rate)), damage: round(value) };
+      elements, parts, basePower: round(basePower), affinity: round(affinity), affinityLabel: splitAffinityLabel(affinity), damage: round(value) };
   });
 }
 const allEnemies = new Map(Array.from({length: 7}, (_,i) => [i+1,groupEnemyIds(i+1)]));
@@ -141,6 +146,7 @@ for (let star = 1; star <= 7; star++) for (const test of cases) {
     if (['normal','weapon','spell','stat','multi-weapon','dual','neutral'].includes(test.id)) {
       assert.deepEqual(row.A, row.B, test.id + ': A/B');
       assert.deepEqual(row.A, row.C, test.id + ': A/C');
+      assert.deepEqual(row.A, row.C50, test.id + ': A/C50');
     }
     rows.push(row);
   }
@@ -150,7 +156,7 @@ for (let star = 1; star <= 7; star++) for (const test of cases) {
   const value = (r,key) => r[key].reduce((sum, strike) => sum + strike.damage, 0);
   const wins = Object.fromEntries(modes.map(m => [m, rows.filter(x => modes.filter(n=>n!==m)
     .every(n=>value(x,m)>value(x,n)+.01)).length]));
-  const comparisons = Object.fromEntries(['B','C'].map(m => [m, {
+  const comparisons = Object.fromEntries(modes.slice(1).map(m => [m, {
     improve: rows.filter(x=>value(x,m)>value(x,'A')+.01).length,
     worsen: rows.filter(x=>value(x,m)+.01<value(x,'A')).length,
     max: round(Math.max(...rows.map(x=>value(x,m)-value(x,'A')))),
@@ -158,15 +164,23 @@ for (let star = 1; star <= 7; star++) for (const test of cases) {
   }]));
   const mean = key => round(rows.reduce((sum,r)=>sum+value(r,key),0)/rows.length);
   const shares = Object.fromEntries(modes.map(m=>[m,rows[0][m].map(x=>x.elements.join('+')).join(' / ')]));
-  summary.push({ star, case: test.id, label: test.label, targets: rows.length, shares, uniqueBest: wins, comparisons,
+  const weightShares = rows[0].C50.map(x=>x.parts.map(p=>p.id+':'+round(p.share*100)+'%').join('+')).join(' / ');
+  if (test.id === 'physical-fixed') assert.equal(rows[0].C50[0].parts.find(p=>p.id==='slash')?.share,.75,
+    'C50 fixed slash × dagger must make slash 75%');
+  if (test.id === 'imbue' || test.id === 'imbue-normal') assert.deepEqual(rows[0].C50[0].parts,[{id:'fire',share:1}],
+    'C50 temporary runes preserve explicit fire replacement');
+  const c50ClassChanged = rows.filter(x=>x.C50.some((s,i)=>s.affinityLabel!==x.C[i].affinityLabel)).length;
+  const c50VsC = { improve: rows.filter(x=>value(x,'C50')>value(x,'C')+.01).length,
+    worsen: rows.filter(x=>value(x,'C50')+.01<value(x,'C')).length, affinityLabelChanged: c50ClassChanged };
+  summary.push({ star, case: test.id, label: test.label, targets: rows.length, shares, C50Weights: weightShares, uniqueBest: wins, comparisons, c50VsC,
     mean: Object.fromEntries(modes.map(m=>[m,mean(m)])),
     noAffix: no ? Object.fromEntries(modes.map(m=>[m,mean(m+'NoAffix')])) : undefined });
 }
 if (process.argv.includes('--csv')) {
-  console.log('star,case,targets,A_elements,B_elements,C_elements,A_mean,B_mean,C_mean,B_up,B_down,C_up,C_down,A_no_affix,B_no_affix,C_no_affix');
+  console.log('star,case,targets,A_elements,B_elements,C_elements,C50_elements,C50_weights,A_mean,B_mean,C_mean,C50_mean,B_up,B_down,C_up,C_down,C50_up,C50_down,C50_vs_C_up,C50_vs_C_down,C50_vs_C_affinity_label_changed,A_no_affix,B_no_affix,C_no_affix,C50_no_affix');
   for (const x of summary) {
-    console.log([x.star,x.case,x.targets,...modes.map(m=>x.shares[m]),...modes.map(m=>x.mean[m]),
-      x.comparisons.B.improve,x.comparisons.B.worsen,x.comparisons.C.improve,x.comparisons.C.worsen,
-      ...modes.map(m=>x.noAffix?.[m] ?? '')].join(','));
+    console.log([x.star,x.case,x.targets,...modes.map(m=>x.shares[m]),x.C50Weights,...modes.map(m=>x.mean[m]),
+      ...modes.slice(1).flatMap(m=>[x.comparisons[m].improve,x.comparisons[m].worsen]),
+      x.c50VsC.improve,x.c50VsC.worsen,x.c50VsC.affinityLabelChanged,...modes.map(m=>x.noAffix?.[m] ?? '')].join(','));
   }
 } else console.log(JSON.stringify(process.argv.includes('--details') ? {summary,detail} : summary,null,2));

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { attackReference, affinityAverage, defenseFactor, normalizeAttackElements, readCombatFormula, splitAffinityLabel, splitDamage, weaponSkillElements } from '../js/combat-formula.js';
+import { attackReference, affinityAverage, defenseFactor, normalizeAttackElements, readCombatFormula, splitAffinityLabel, splitDamage, weaponSkillElements, weaponSkillShares } from '../js/combat-formula.js';
 import { attackProfile, battleStats, collectBattleHits, createBattle, makeEnemy, nextTurn, resolvePending, setPending, skillAffinityTargets } from '../js/battle.js';
 import { commonWeaponSupport, makeGear, maxHp, maxMp } from '../js/character.js';
 import { learnMonsterElements } from '../js/monster-knowledge.js';
@@ -182,4 +182,74 @@ test('属性ダメージ装備は別属性の持分を増やさない',()=>{
   };
   const plain=run(0), boosted=run(30);
   assert.ok(Math.abs(boosted-plain*1.15)<1.5,`${boosted} vs ${plain}`);
+});
+
+test('C改は武器・技能の各50%を配分し、重複属性は合算する',()=>{
+  for (const [weapon, skill, expected] of [
+    [['slash'],['fire'],{slash:.5,fire:.5}],
+    [['slash','fire','fire'],['fire'],{slash:.25,fire:.75}],
+    [['slash','thunder'],['fire'],{slash:.25,thunder:.25,fire:.5}],
+    [['slash','pierce','thunder'],['fire'],{slash:1/6,pierce:1/6,thunder:1/6,fire:.5}],
+    [['slash','fire'],['fire','thunder'],{slash:.25,fire:.5,thunder:.25}],
+    [['none'],['fire'],{fire:1}],
+    [['slash'],['none'],{slash:1}],
+    [['none'],['none'],{none:1}],
+  ]) {
+    const shares=weaponSkillShares(weapon,skill);
+    assert.deepEqual(Object.fromEntries(shares),expected);
+    assert.ok(Math.abs([...shares.values()].reduce((a,b)=>a+b,0) - 1) < 1e-12);
+  }
+  const weights=weaponSkillShares(['slash','thunder'],['fire']);
+  const rate=id=>({slash:1,thunder:2,fire:0})[id];
+  const ids=[...weights.keys()];
+  assert.equal(affinityAverage(ids,rate,weights),.75);
+  assert.ok(Math.abs(splitDamage(300,ids,(id,phys)=>rate(id)*defenseFactor(phys?200:50),weights)-125)<1e-9);
+});
+
+test('C改の加重相性が実戦の判定と判明済みの敵選択表示に使われる',()=>{
+  const run=variant=>{
+    const c=scene('spellblade');
+    c.b.combatFormula=mode(variant);
+    const id='spellblade_A04';
+    const source=c.data.skills.get(id);
+    c.data.skills=new Map(c.data.skills).set(id,{...source,elements:['fire'],effect:{...source.effect,element:'fire'}});
+    c.data.skillRetuning=null;
+    c.member.equip.weapon=makeGear(c.game,'sword_t1',{affixes:{'ELEMENT:thunder':1}});
+    c.member.learned.push(id);c.member.loadout.actions.push(id);
+    c.enemy.strongWeak=['thunder','slash'];
+    c.enemy.immune=[]; c.enemy.resist=['fire']; c.enemy.tactics='ward';
+    const action={type:'skill',skillId:id,target:0};
+    learnMonsterElements(c.game,c.enemy,['slash','thunder']);
+    assert.equal(skillAffinityTargets(c.data,c.game,c.b,0,action,[0]).size,0);
+    learnMonsterElements(c.game,c.enemy,['fire']);
+    const preview=skillAffinityTargets(c.data,c.game,c.b,0,action,[0]);
+    const [event]=hit(c,action);
+    assert.ok(event);
+    return {tag:event.effectiveness, preview:preview.get(0), damage:event.damage, rng:c.b.rng, ward:c.enemy.lastWeakElement};
+  };
+  const [a,b,c,rev]=['A','B','C','C50'].map(run);
+  assert.deepEqual([a.tag,b.tag,c.tag,rev.tag],['resist','normal','weak','normal']);
+  assert.deepEqual([a.preview,b.preview,c.preview,rev.preview],['resist',undefined,'weak',undefined]);
+  assert.ok(a.damage>0 && a.damage<rev.damage);
+  assert.ok(c.damage>rev.damage);
+  assert.equal(c.rng,rev.rng);
+  assert.equal(c.ward,'thunder');
+  assert.equal(rev.ward,undefined);
+});
+
+test('C改の二刀流は武器技に副手を混ぜず、魔法剣の専用付与と攻撃魔法は既存の属性を使う',()=>{
+  const c=scene('spellblade');
+  const {data,member:m,enemy}=c, ally=c.b.allies[0], f=mode('C50');
+  m.equip.weapon=makeGear(c.game,'sword_t1',{affixes:{'ELEMENT:thunder':1}});
+  m.equip.offhand=makeGear(c.game,'dagger_t1',{affixes:{'ELEMENT:ice':1}});
+  const base=data.skills.get('spellblade_A04');
+  const fixed={...base,effect:{...base.effect,element:'fire'}};
+  const profile=(skill,offhand=false)=>attackProfile(data,m,ally,enemy,skill,offhand,undefined,f);
+  assert.deepEqual(Object.fromEntries(profile(fixed).elementShares),{slash:.25,thunder:.25,fire:.5});
+  assert.deepEqual(profile(null,true).elements,['slash','pierce','ice']);
+  assert.deepEqual(profile(data.skills.get('black_mage_A02')).elements,['ice']);
+  ally.weaponEnchant={remaining:3,element:'water'};
+  assert.deepEqual(profile(null).elements,['water']);
+  assert.deepEqual(profile(base).elements,['water']);
+  assert.equal(profile(base).elementShares,undefined);
 });
