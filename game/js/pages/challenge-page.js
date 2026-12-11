@@ -1,3 +1,4 @@
+import { assertExpeditionWeight } from '../equipment-weight.js';
 import { activeOnHitStacking } from '../on-hit-status.js?v=status-after-mnd-1';
 import { recoverTownParty } from '../town-recovery.js?v=status-after-mnd-1';
 import { itemIcon } from '../ui/item-icons.js?v=item-pixel-1';
@@ -8,7 +9,7 @@ import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
 import { GameSession } from '../save.js?v=drop-surface-1';
-import { normalizeGame } from '../game-state.js?v=status-after-mnd-1';
+import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=status-after-mnd-1';
 import { createBattle, makeEnemy, finishBattle } from '../battle.js?v=forest-approach-1';
 import { returnAfterDefeat, useItemOutsideBattle, FIELD_ITEM_EFFECTS } from '../dungeon.js?v=late-boss-scope-1';
 import { checkRankUp } from '../town.js?v=late-boss-scope-1';
@@ -44,6 +45,7 @@ function shuffled(values) {
 function start(kind, label, battles, pool, extra = {}) {
   if (!pool.length) throw new Error('教材を学習してから挑戦してください。');
   if (!battles.length || battles.some((row) => !row.length || row.some((e) => !data.monsters.has(e.id) || !Number.isFinite(e.lv)))) throw new Error('対戦相手のデータを確認してください。');
+  assertExpeditionWeight(data, session.game, session.run);
   recoverTownParty(data, session.game, session.run);
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const stoneId = lex.wordsById.get(pool[0]).stoneId;
@@ -98,7 +100,7 @@ function completeArena() {
 }
 
 function settleDefeat() {
-  const wiped = returnAfterDefeat(data, session, (game) => normalizeGame(data, game));
+  const wiped = returnAfterDefeat(data, session, (game) => normalizeGame(data, game, null, { weightMigration: false }));
   message = wiped ? '町に帰還し、全員が復活・全回復しました。' : '敗退。挑戦前の状態に戻りました。';
 }
 
@@ -127,7 +129,7 @@ function showItems() {
 
 function draw() {
   if (session.game && !session.readOnly && !session.inDungeon) {
-    normalizeGame(data, session.game);
+    normalizeSessionGame(data, session);
     session.save();
   }
   const game = session.game;
@@ -187,7 +189,7 @@ function draw() {
   data = gd; catalog = learning; lex = catalog.lexicon; scheduler = new Scheduler(srs.data); config = arenaFile.data;
   tiers = t?.rows ?? []; matches = m?.rows ?? []; shop = s?.rows ?? [];
   if (session.game && !session.readOnly) {
-    normalizeGame(data, session.game, session.run);
+    normalizeSessionGame(data, session);
     if (session.run?.challenge === 'final') {
       session.rollbackRun(game => checkRankUp(data, game));
       message = '昇格試験の廃止に伴い、挑戦前の状態に戻りました。冒険者ランクは名声ポイントで自動的に上がります。';

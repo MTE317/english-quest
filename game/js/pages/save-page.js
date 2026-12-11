@@ -1,5 +1,5 @@
 import { goldScale } from '../gold.js?v=skill-growth-2';
-import { normalizeGame } from '../game-state.js?v=status-after-mnd-1';
+import { normalizeSessionGame } from '../game-state.js?v=status-after-mnd-1';
 // 動作確認用：自動保存・ダンジョンの途中からの再開・全滅状態での帰還を試す画面
 // 戦闘とダンジョンはまだないので、報酬（お金・素材・装備・経験値）は「仮」の値を足すだけ
 import { GameSession } from '../save.js?v=drop-surface-1';
@@ -123,7 +123,7 @@ function draw() {
 (async () => {
   try {
     data = await loadGameData();
-    if (session.game && !session.readOnly) { normalizeGame(data, session.game, session.run); session.save(); }
+    if (session.game && !session.readOnly) { normalizeSessionGame(data, session); session.save(); }
     draw();
   } catch (e) {
     render(view, el('p', { class: 'error' }, `読み込みに失敗：${e.message}`));

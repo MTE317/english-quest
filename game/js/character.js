@@ -1,3 +1,4 @@
+import { definitionWeight, equipmentWeight, usesEquipmentWeight } from './equipment-weight.js';
 import { rarityFirstGear } from './rarity-first.js?v=ordinary-rarity-ap-1';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=status-after-mnd-1';
 import { AFFIX_V2, derivedAffixV2Value, isResistanceAffix, randomMndCandidate } from './affix-rulebook-v2.js?v=status-after-mnd-1';
@@ -88,10 +89,10 @@ export function slotAcceptsGear(slot, def) {
 }
 
 /** 適性と主・サブの手の占有を含む装備判定。 */
-export function canEquip(data, member, slot, gear) {
+function canUseSlot(data, member, slot, gear) {
   const def = gearDef(data, gear);
   if (!slotAcceptsGear(slot, def)) return { ok: false, reason: `${SLOT_LABEL[slot]}の枠にはつけられない` };
-  if (aptitudeMul(data, member.job, def) == null) return { ok: false, reason: 'このジョブでは装備できない（適正×）' };
+  if (!usesEquipmentWeight(member) && aptitudeMul(data, member.job, def) == null) return { ok: false, reason: 'このジョブでは装備できない（適正×）' };
   if (slot === 'offhand') {
     const main = data.equipment.get(member.equip?.weapon?.id);
     const wt = main?.slot === 'weapon' && data.weaponTypes.get(main.kind);
@@ -102,14 +103,31 @@ export function canEquip(data, member, slot, gear) {
   return { ok: true, reason: '' };
 }
 
+// Side-effect-free preview of the exact layout that an equipment transaction commits.
+export function equipPlan(data, member, slot, gear) {
+  const check = canUseSlot(data, member, slot, gear);
+  if (!check.ok || !usesEquipmentWeight(member)) return check;
+  const equip = { ...member.equip, [slot]: gear };
+  const probe = { ...member, equip };
+  const returned = slot === 'weapon' && equip.offhand
+    && !canUseSlot(data, probe, 'offhand', equip.offhand).ok ? equip.offhand : null;
+  if (returned) equip.offhand = null;
+  const weight = equipmentWeight(data, member, equip);
+  return { ...check, ...weight, weight, returned };
+}
+
+export function canEquip(data, member, slot, gear) {
+  return equipPlan(data, member, slot, gear);
+}
+
 export function offhandWeapon(data, member) {
   const gear = member.equip?.offhand;
-  return gear && data.equipment.get(gear.id)?.slot === 'weapon' && canEquip(data, member, 'offhand', gear).ok ? gear : null;
+  return gear && data.equipment.get(gear.id)?.slot === 'weapon' && canUseSlot(data, member, 'offhand', gear).ok ? gear : null;
 }
 
 export function reconcileOffhand(data, game, member) {
   const gear = member.equip?.offhand;
-  if (!gear || !data.equipment.has(gear.id) || canEquip(data, member, 'offhand', gear).ok) return false;
+  if (!gear || !data.equipment.has(gear.id) || canUseSlot(data, member, 'offhand', gear).ok) return false;
   unequip(data, game, member, 'offhand');
   return true;
 }
@@ -217,7 +235,7 @@ function accessoryBase(data, gear, def) {
 }
 
 function rawEquipmentBase(data, member, gear, def, generation, includeAptitude) {
-  const aptitude = includeAptitude && member?.job ? aptitudeMul(data, member.job, def) ?? 0 : 1;
+  const aptitude = includeAptitude && member?.job && !usesEquipmentWeight(member) ? aptitudeMul(data, member.job, def) ?? 0 : 1;
   const scale = equipmentBaseMultiplier(data, def, gear) * aptitude;
   const tier = equipmentTier(data, def.star);
   if (def.slot === 'weapon') {
@@ -372,7 +390,7 @@ export function weaponPower(data, member, gear, generation = memberCombatGenerat
 export function commonWeaponSupport(data, member, gear, {discipline} = {}) {
   if (!gear) return 0;
   const def = gearDef(data, gear);
-  if (def.slot !== 'weapon' || !['S','A','B'].includes(aptitudeGrade(data, member.job, def))) return 0;
+  if (def.slot !== 'weapon' || (!usesEquipmentWeight(member) && !['S','A','B'].includes(aptitudeGrade(data, member.job, def)))) return 0;
   if (discipline === 'qigong' && !['fist','staff','spear','hammer','whip'].includes(def.kind)) return 0;
   const tier = equipmentTier(data, def.star);
   if (def.star < 1) return 0;
@@ -466,7 +484,7 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   }
   const sub = member.equip.offhand;
   const subDef = sub && data.equipment.get(sub.id);
-  const shield = subDef?.slot === 'shield' && canEquip(data, member, 'offhand', sub).ok
+  const shield = subDef?.slot === 'shield' && canUseSlot(data, member, 'offhand', sub).ok
     ? data.shieldTypes?.get(subDef.kind) : null;
   const shieldBalance = shield && balance ? balance.shields[{ small_shield: 'small', shield: 'standard', great_shield: 'large' }[subDef.kind]] : null;
   if (shield) {
@@ -699,7 +717,8 @@ export function equipRecommended(data, game, member) {
   const profile = recommendationProfile(data, member, skills);
   let best = { ...original };
   probe.equip = best;
-  let score = recommendationScore(data, probe, profile, skills) + shieldRecommendationBonus(data, probe, skills);
+  const evaluate = () => recommendationScore(data, probe, profile, skills) + shieldRecommendationBonus(data, probe, skills);
+  let score = equipmentWeight(data, probe)?.ok === false ? -Infinity : evaluate();
   const consider = equip => {
     const used = new Set();
     probe.equip = equip;
@@ -707,29 +726,84 @@ export function equipRecommended(data, game, member) {
       const gear = equip[slot];
       if (locks[slot] && gear?.uid !== original[slot]?.uid) return;
       if (!gear) continue;
-      if (used.has(gear.uid) || !canEquip(data, probe, slot, gear).ok) return;
+      if (used.has(gear.uid) || !canUseSlot(data, probe, slot, gear).ok) return;
       used.add(gear.uid);
     }
-    if (protectedSkills.some(skill => skillWeaponBlock(data, probe, skill))) return;
-    const next = recommendationScore(data, probe, profile, skills) + shieldRecommendationBonus(data, probe, skills);
+    if (equipmentWeight(data, probe)?.ok === false || protectedSkills.some(skill => skillWeaponBlock(data, probe, skill))) return;
+    const next = evaluate();
     // 同点では変更しない。再実行でも同じ装備に落ち着く。
     if (next > score + 1e-8) { score = next; best = { ...equip }; }
   };
   const candidates = slot => locks[slot] ? [original[slot]]
     : [best[slot], null, ...pool.filter(gear => slotAcceptsGear(slot, gearDef(data, gear)))];
-  // 主武器・サブ装備とアクセサリーはペア評価。他の枠は改善がなくなるまで反復。
-  let previous;
-  do {
-    previous = score;
-    for (const [a, b] of [['weapon', 'offhand'], ['accessory1', 'accessory2']]) {
-      for (const first of candidates(a)) for (const second of candidates(b)) {
-        consider({ ...best, [a]: first, [b]: second });
+  if (usesEquipmentWeight(member)) {
+    // Beam by budget, so a lighter slot can unlock another slot's upgrade.
+    // Keep representatives by class/weight, and preserve different weapon roles
+    // until the offhand (and the weapon-dependent skill checks) are known.
+    const weighted = ['weapon','offhand','head','body','arm'];
+    const cap = equipmentWeight(data, probe)?.cap;
+    const weightOf = gear => gear ? definitionWeight(data, gearDef(data, gear)) : 0;
+    const seed = { ...original, ...Object.fromEntries(weighted.map(slot => [slot, null])) };
+    let beam = [{equip:seed, subtotal:0, score:0}];
+    const width = 8;
+    for (const slot of weighted) {
+      const groups = new Map();
+      // A bounded candidate pool per relevant hand/class/weight. Scoring once
+      // per item with the original loadout avoids a large-warehouse cross join.
+      for (const gear of candidates(slot)) {
+        if (!gear) continue;
+        const def = gearDef(data, gear);
+        const kind = def.kind ?? def.armorWeight ?? '';
+        const hands = weaponHands(data, def, member.equipmentRulesGeneration) ?? '';
+        probe.equip = { ...original, [slot]: gear };
+        const key = `${weightOf(gear)}:${kind}:${hands}`;
+        const rows = groups.get(key) ?? [];
+        rows.push({ gear, score:evaluate() });
+        rows.sort((a,b) => b.score-a.score || a.gear.uid-b.gear.uid);
+        if (rows.length > 3) rows.pop();
+        groups.set(key, rows);
       }
+      const expanded = new Map();
+      const choices = locks[slot] ? [original[slot]]
+        : [...new Set([original[slot], null, ...[...groups.values()].flat().map(row=>row.gear)])];
+      for (const {equip,subtotal} of beam) for (const gear of choices) {
+        if (gear && Object.values(equip).some(old => old?.uid === gear.uid)) continue;
+        const nextTotal = subtotal + weightOf(gear);
+        if (nextTotal > cap) continue;
+        const next = { ...equip,[slot]:gear };
+        probe.equip = next;
+        if (gear && !canUseSlot(data, probe, slot, gear).ok) continue;
+        const main = slot === 'weapon' && gear ? gearDef(data, gear) : null;
+        const key = main ? `${nextTotal}:${main.kind}:${weaponHands(data, main, member.equipmentRulesGeneration)}` : String(nextTotal);
+        const rows = expanded.get(key) ?? [];
+        rows.push({equip:next,subtotal:nextTotal,score:evaluate()});
+        expanded.set(key, rows);
+      }
+      beam = [...expanded.values()].flatMap(rows=>rows.sort((a,b)=>b.score-a.score).slice(0,width));
     }
-    for (const slot of ['head', 'body', 'arm', 'cloak']) {
-      for (const gear of candidates(slot)) consider({ ...best, [slot]: gear });
+    beam.sort((a,b)=>b.score-a.score || SLOTS.filter(k=>a.equip[k]?.uid!==original[k]?.uid).length
+      - SLOTS.filter(k=>b.equip[k]?.uid!==original[k]?.uid).length);
+    for (const row of beam) consider(row.equip);
+    if (!Number.isFinite(score)) throw new Error('固定枠と技能を保ったまま重量内に収まりません。装備を手動で外してください。');
+    // Finish with a local pass over zero-weight slots, without relaxing the cap.
+    for (const slot of ['cloak','accessory1','accessory2']) {
+      for (const gear of candidates(slot)) consider({ ...best, [slot]:gear });
     }
-  } while (score > previous + 1e-8);
+  } else {
+    // 主武器・サブ装備とアクセサリーはペア評価。他の枠は改善がなくなるまで反復。
+    let previous;
+    do {
+      previous = score;
+      for (const [a, b] of [['weapon', 'offhand'], ['accessory1', 'accessory2']]) {
+        for (const first of candidates(a)) for (const second of candidates(b)) {
+          consider({ ...best, [a]: first, [b]: second });
+        }
+      }
+      for (const slot of ['head', 'body', 'arm', 'cloak']) {
+        for (const gear of candidates(slot)) consider({ ...best, [slot]: gear });
+      }
+    } while (score > previous + 1e-8);
+  }
   const changed = SLOTS.filter(slot => best[slot]?.uid !== original[slot]?.uid).length;
   if (changed) {
     const equipped = new Set(Object.values(best).filter(Boolean).map(gear => gear.uid));

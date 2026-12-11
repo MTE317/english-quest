@@ -1,3 +1,4 @@
+import { definitionWeight, equipmentWeight, usesEquipmentWeight, weightLabel } from '../equipment-weight.js';
 import { recoverTownParty } from '../town-recovery.js?v=status-after-mnd-1';
 import { equipmentEffectContent, equipmentPicker } from '../ui/equipment-picker.js?v=status-after-mnd-1';
 import { equipmentEffectRows } from '../equipment-picker-model.js?v=status-after-mnd-1';
@@ -9,7 +10,7 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=status-after-mnd-1';
 import { GameSession } from '../save.js?v=drop-surface-1';
-import { createNewGame, defaultPartySpecs, normalizeGame } from '../game-state.js?v=status-after-mnd-1';
+import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=status-after-mnd-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
@@ -48,7 +49,8 @@ const partyNavigation = document.getElementById('party-navigation');
 let partyTab = new URLSearchParams(location.search).get('tab') === 'storage' ? 'storage' : 'members';
 
 function updateParty(fn) {
-  session.update(game => {
+  const update = session.game?.equipmentWeightGeneration === 1 && !session.inDungeon ? 'transactTown' : 'update';
+  session[update](game => {
     fn(game);
     recoverTownParty(data, game, session.run);
   });
@@ -199,11 +201,11 @@ function showParty() {
 }
 
 // ---------------- 1人の詳しい画面 ----------------
-function gearLabel(gear, jobId) {
+function gearLabel(gear, member) {
   const def = gearDef(data, gear);
-  const apt = aptitudeGrade(data, jobId, def);
+  const apt = usesEquipmentWeight(member) ? null : aptitudeGrade(data, member.job, def);
   const enh = gear.enh ? `+${gear.enh}` : '';
-  return `${def.name}${enh}（★${def.star}${apt ? `・適正${apt}` : ''}）`;
+  return `${def.name}${enh}（★${def.star}${apt ? `・適正${apt}` : usesEquipmentWeight(member) ? `・重量${definitionWeight(data,def)}` : ''}）`;
 }
 
 const slotIcons = { weapon: '⚔', offhand: '†', accessory1: '✦', accessory2: '✧' };
@@ -282,8 +284,8 @@ function jobAptitudeChart(job, generation) {
   const labels = stats.map(key => `${STAT_LABEL[key]} ${jobGrades?.[key] ?? '―'}`);
   const chart = svgNode('svg', {
     viewBox: '0 0 360 360', class: 'job-aptitude-chart', role: 'img',
-    'aria-label': `${job?.name ?? ''}の能力適性：${labels.join('、')}`,
-  }, svgNode('title', {}, `${job?.name ?? ''}の能力適性`));
+    'aria-label': `${job?.name ?? ''}の能力成長：${labels.join('、')}`,
+  }, svgNode('title', {}, `${job?.name ?? ''}の能力成長`));
   for (let ring = 1; ring <= 5; ring++) chart.append(svgNode('polygon', {
     points: polygon(110 * ring / 5), class: 'aptitude-radar-grid',
   }));
@@ -363,7 +365,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
         statGrid('戦闘能力', combatRows),
         effectPanel(),
         el('details', { class: 'panel aptitude-toggle' },
-          el('summary', {}, '能力適性'),
+          el('summary', {}, usesEquipmentWeight(m) ? '能力成長' : '能力適性'),
           jobAptitudeChart(data.jobsById.get(m.job), generation)),
         shieldSkillStatus(m, true));
     }
@@ -377,21 +379,39 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
     selectMode(modes.some(([id]) => id === abilityMode) ? abilityMode : 'stats');
     return [nav, body];
   }
+  const recommendationError = el('p',{class:'error small',role:'status'});
   render(view,
     memberNavigation(index, tab, tab === 'equipment' ? undefined : next =>
       showMember(next, tab, null, { abilityMode })),
     tab === 'equipment' ? [
     el('button', { type: 'button', class: 'primary', disabled: session.inDungeon,
       onclick: () => {
-        updateParty(game => {
-          const member = game.party[index];
-          delete member.equipmentLocks;
-          equipRecommended(data, game, member);
-        });
-        showMember(index, 'equipment', null, { scroll: false });
+        try {
+          if (usesEquipmentWeight(m)) {
+            const after=structuredClone(session.game);
+            const candidate=after.party[index];
+            equipRecommended(data,after,candidate);
+            const changes=SLOTS.filter(slot=>candidate.equip[slot]?.uid!==m.equip[slot]?.uid);
+            if (!changes.length) { recommendationError.textContent='現在の構成から変更はありません。'; return; }
+            const names=changes.map(slot=>`${SLOT_LABEL[slot]}：${m.equip[slot]?gearDef(data,m.equip[slot]).name:'なし'} → ${candidate.equip[slot]?gearDef(data,candidate.equip[slot]).name:'なし'}`);
+            if (!confirm([...names,`変更後の装備重量：${weightLabel(equipmentWeight(data,candidate))}`].join('\n'))) return;
+            updateParty(game=>{
+              game.party[index]=candidate;
+              game.storage.gear=after.storage.gear;
+            });
+          } else updateParty(game => {
+            const member = game.party[index];
+            delete member.equipmentLocks;
+            equipRecommended(data, game, member);
+          });
+          showMember(index, 'equipment', null, { scroll: false });
+        } catch(e) { recommendationError.textContent=e.message; }
       },
     }, 'おまかせ装備'),
+    recommendationError,
     el('h2', {}, '装備'),
+    usesEquipmentWeight(m) ? el('p',{class:equipmentWeight(data,m).ok?'small':'equipment-warning'},
+      `装備重量：${weightLabel(equipmentWeight(data,m))}`) : null,
     el('ul', { class: 'equipment-slots' },
       SLOTS.map((slot) => {
         const gear = m.equip[slot];
@@ -402,7 +422,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
           el('span', { class: 'equipment-slot-label' },
             icon ?? el('span', { 'aria-hidden': 'true' }, slotIcons[slot]),
             SLOT_LABEL[slot]),
-          el('span', { class: 'equipment-slot-name' }, gear ? gearLabel(gear, m.job) : '未装備'));
+          el('span', { class: 'equipment-slot-name' }, gear ? gearLabel(gear, m) : '未装備'));
         slotButtons.set(slot, button);
         return el('li', {}, button);
       })),
@@ -766,7 +786,7 @@ function debugTools() {
 (async () => {
   try {
     data = await loadGameData();
-    if (session.game?.party && !session.readOnly) { normalizeGame(data, session.game, session.run); session.save(); }
+    if (session.game?.party && !session.readOnly) { normalizeSessionGame(data, session); session.save(); }
     if (session.hasSave && session.game?.party) {
       if (partyTab === 'storage') showStorage(); else showParty();
     }

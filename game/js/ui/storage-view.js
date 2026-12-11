@@ -67,7 +67,7 @@ export function storageView(data, game, state, { onProtect } = {}) {
         entry.gear && onProtect ? el('button',{type:'button','data-gear-protection':'true',
           onclick:()=>onProtect(entry.gear.uid,!entry.gear.locked)},entry.gear.locked?'保護を解除する':'売却・分解から保護する') : null,
         effects.length ? el('div', { class: 'small' }, effects) : null,
-        entry.gear && entry.def && data.balance?.loot_refresh?.active === true ? equipmentJobList(data,entry.def) : null,
+        entry.gear && entry.def && data.balance?.loot_refresh?.active === true ? equipmentJobList(data,entry.def,game) : null,
         entry.gear && onProtect && data.balance?.job_change?.gold_unlock?.active === true
           ? el('a',{href:'index.html?facility=temple&tab=unlock'},'神殿でジョブ解放・転職') : null);
     }

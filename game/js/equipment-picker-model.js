@@ -1,3 +1,4 @@
+import { definitionWeight, usesEquipmentWeight } from './equipment-weight.js';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, equipmentAttackPreview, equipmentPerformance,
   gearAffixValue, gearDef, gearFixedEffects, legacyEnchantTotals, slotAcceptsGear, STAT_LABEL } from './character.js?v=status-after-mnd-1';
 import { equippedShieldType } from './skill-equipment.js?v=shield-skills-1';
@@ -76,9 +77,9 @@ export function equipmentEffectRows(data, member, gear) {
 }
 export function equipmentMetadata(data, member, gear) {
   if (!gear) return '未装備';
-  const def = gearDef(data,gear), grade = aptitudeGrade(data,member.job,def);
+  const def = gearDef(data,gear), grade = usesEquipmentWeight(member) ? null : aptitudeGrade(data,member.job,def);
   return [rarityLabel(data,rarityOf(gear)),`★${def.star}`,`強化 +${gear.enh || 0}`,equipmentType(data,def),
-    def.slot === 'weapon' ? (weaponHands(data,def,member.equipmentRulesGeneration)===2?'両手':'片手') : '', grade?`適性 ${grade}`:''].filter(Boolean).join(' ／ ');
+    def.slot === 'weapon' ? (weaponHands(data,def,member.equipmentRulesGeneration)===2?'両手':'片手') : '', grade?`適性 ${grade}`:usesEquipmentWeight(member)?`重量 ${definitionWeight(data,def)}`:''].filter(Boolean).join(' ／ ');
 }
 const attackRows = [['normal','攻撃力'],['subNormal','サブ攻撃力'],['weaponBase','武技力'],['spell','魔力'],['heal','回復力']];
 export function equipmentProjection(data, member, slot, gear) {

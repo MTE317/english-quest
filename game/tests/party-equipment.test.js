@@ -1,3 +1,4 @@
+import * as weight from '../js/equipment-weight.js';
 import { recoverTownParty } from '../js/town-recovery.js';
 import { equipmentEffectContent, equipmentPicker } from '../js/ui/equipment-picker.js';
 import { equipmentEffectRows } from '../js/equipment-picker-model.js';
@@ -73,7 +74,7 @@ test('装備一覧を保って枠・所持品アイコン・比較・変更・�
       section('const attackPreviewLabels', '// ---------------- 動作確認用'),
     ].join('\n');
     const context = vm.createContext({
-      recoverTownParty, ...character, ...combat, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
+      recoverTownParty, ...weight, ...character, ...combat, weaponCategoryFeature, el, render, equipmentIcon, armorIcon, uiIcon, describeFixedEffects, describeIntrinsicEffects,
       data, session, view, window, structuredClone, equipmentPicker, equipmentEffectContent, equipmentEffectRows, equipmentSelection: new Map(),
       pct: value => String(value),
       memberNavigation: index => el('nav', {}, game.party[index].name),
@@ -226,7 +227,7 @@ test('二刀流パッシブ解除のクリックで装備返却を通知し、�
     const source=readFileSync(new URL('../js/pages/party-page.js',import.meta.url),'utf8');
     const section=(start,end)=>source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
     const context=vm.createContext({
-      recoverTownParty, ...character, ...combat,...growth,...presentation,weaponCategoryFeature,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
+      recoverTownParty, ...weight, ...character, ...combat,...growth,...presentation,weaponCategoryFeature,el,render,equipmentIcon,armorIcon,uiIcon,describeFixedEffects,describeIntrinsicEffects,
       describeSkillForUI,healingSkillReference,data,session,view,structuredClone,equipmentPicker,
       equipmentSelection:new Map([[`${member.id}:offhand`,{showUnavailable:true}]]),
       window:{scrollTo(){}},memberNavigation:()=>[],skillIcon:()=>el('span'),jobName:id=>data.jobsById.get(id)?.name,
