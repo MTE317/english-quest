@@ -101,6 +101,7 @@ const cases={
  finalAffinityPrep:{...finalPrep,azravelAffinity:true},
  finalAffinityMain:{...finalPrep,azravelAffinity:true,orionBasicTargets:null,caelothBasicTargets:null,orthezBasicTargets:null},
  finalAffinityMain65:{...finalPrep,azravelAffinity:true,orionBasicTargets:null,caelothBasicTargets:null,orthezBasicTargets:null,rate:.65},
+ finalAffinityTiming65:{...finalPrep,azravelAffinity:true,orionBasicTargets:null,caelothBasicTargets:null,orthezBasicTargets:null,rate:.65,azravelBasicTargets:2,azravelSweepFrom:3},
  finalAffinityMain95:{...finalPrep,azravelAffinity:true,orionBasicTargets:null,caelothBasicTargets:null,orthezBasicTargets:null,rate:.95},
  finalAffinityMainFixed:{...finalPrep,azravelAffinity:true,orionBasicTargets:null,caelothBasicTargets:null,orthezBasicTargets:null,jobs:false},
  finalAffinityStock:{...finalPrep,azravelAffinity:true,orionBasicTargets:null,caelothBasicTargets:null,orthezBasicTargets:null,finalStockDetours:3,favorSalvage:true},
