@@ -55,10 +55,13 @@ export function legendaryAccuracy(data,g,b,i,skill){
  return result;
 }
 export function legendaryAttackUsed(b,i){delete b.allies[i].swordFocus;}
+export function legendaryElementCut(data,m,element){
+ return ['dark','fire'].includes(element) ? [0,.05,.08,.10][rank(data,m,'demon_lord_P05')] ?? 0 : 0;
+}
 export function legendaryIncomingCut(data,g,b,i,element){
  const a=b.allies[i],m=g.party[i];let cut=0;
  if(a.demonForm?.remaining)cut+=.05+([0,.04,.06,.08][rank(data,m,'demon_lord_P03')]??0);
- if(['dark','fire'].includes(element))cut+=[0,.05,.08,.10][rank(data,m,'demon_lord_P05')]??0;
+ cut+=legendaryElementCut(data,m,element);
  if(a.swordGuard){
   cut+=a.swordGuard;
   if(battleCombatGeneration(data,b)!==DEX_COMBAT||a.swordGuard>.05)a.swordGuardApplied=a.swordGuard;

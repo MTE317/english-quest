@@ -182,7 +182,7 @@ export function masterEvasionBonus(data, game, b, actor) {
   }
   return rate;
 }
-export function masterCutBonus(data, game, b, actor, magic, enemy = null) {
+export function masterCutBonus(data, game, b, actor, magic, enemy = null, attackElements = undefined) {
   let rate = 0;
   if(b.allies.some(a=>a.strategistOrder?.source===actor&&a.strategistOrder.remaining>0))
     rate+=ruleNumber(data,game.party[actor],'order_self_cut');
@@ -194,7 +194,7 @@ export function masterCutBonus(data, game, b, actor, magic, enemy = null) {
   const duel = activeDuel(game, b, actor);
   if (duel && enemy != null) rate += duel.target === enemy ? -duel.received : ruleNumber(data, game.party[actor], 'outside_duel_cut');
   const source = b.enemies[enemy];
-  const elements=Array.isArray(source?.attackElement)?source.attackElement:String(source?.attackElement??'').split('|');
+  const elements=attackElements ?? (Array.isArray(source?.attackElement)?source.attackElement:String(source?.attackElement??'').split('|'));
   const field=activeField(game,b);
   if (magic && field?.source===actor)rate+=ruleNumber(data,game.party[actor],'own_field_magic_cut');
   if (magic && b.allies[actor].familiar?.uses>0)rate+=ruleNumber(data,game.party[actor],'familiar_magic_cut');

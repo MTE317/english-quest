@@ -367,6 +367,21 @@ export function weaponPower(data, member, gear, generation = memberCombatGenerat
   return def.slot === 'weapon' ? equipmentPerformance(data, member, gear, generation, { includeAptitude, def }).base.weapon : 0;
 }
 
+/** Prototype: same ★/quality/enhancement path; excludes weapon-type/hand/aptitude multipliers.
+ *  Eligibility, not scaling: C/D aptitude and empty hand give no borrowed equipment power. */
+export function commonWeaponSupport(data, member, gear, {discipline} = {}) {
+  if (!gear) return 0;
+  const def = gearDef(data, gear);
+  if (def.slot !== 'weapon' || !['S','A','B'].includes(aptitudeGrade(data, member.job, def))) return 0;
+  if (discipline === 'qigong' && !['fist','staff','spear','hammer','whip'].includes(def.kind)) return 0;
+  const tier = equipmentTier(data, def.star);
+  if (def.star < 1) return 0;
+  const base = { weapon: tier.weaponBase * equipmentBaseMultiplier(data, def, gear) };
+  const normalized = { ...def, weaponBase: tier.weaponBase };
+  return (rarityFirstGear(gear) ? rarityFirstPerformance(data, gear, normalized, base, {}).base
+    : enhancedEquipmentValues(data, base, gear.enh ?? 0, 'weapon')).weapon;
+}
+
 export function dexWeaponReference(data, member, gear, stats, { magicMultiplier = 1, hybridMagRate = 0, mods } = {}) {
   const def = gear ? gearDef(data, gear) : null;
   const type = def?.slot === 'weapon' ? data.weaponTypes.get(def.kind) : null;

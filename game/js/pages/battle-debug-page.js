@@ -1,3 +1,4 @@
+import { COMBAT_FORMULA_MODES } from '../combat-formula.js';
 import { loadGameData } from '../gamedata.js?v=status-after-mnd-1';
 import { loadJson } from '../data.js?v=skill-growth-2';
 import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-examples-2';
@@ -19,6 +20,11 @@ try {
   ]);
   const stoneId = lex.stones.find(stone => stone.id === '00')?.id ?? lex.stones[0].id;
   const session = createEnemyCountDebugSession(data, { count, stoneId, weaknessPreview });
+  const equipmentElements = params.get('combatFormula');
+  if (COMBAT_FORMULA_MODES.includes(equipmentElements)) {
+    // Debug uses in-memory saves; this cannot activate the experiment in a real expedition.
+    session.run.battle.combatFormula = { mode: 'split', equipmentElements, enemySplit: params.has('enemySplit') };
+  }
   createBattleView({
     view, data, lex, session,
     scheduler: new Scheduler(srsFile.data),
