@@ -1,8 +1,9 @@
+import { readCombatFormula, normalizeAttackElements, weaponSkillElements, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, REFERENCE_DEFAULTS, attackReference } from './combat-formula.js';
 import { activeOnHitStacking, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=status-after-mnd-1';
 import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=status-after-mnd-1';
 import { AFFIX_V2, randomOnHitCandidate } from './affix-rulebook-v2.js?v=status-after-mnd-1';
-import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance } from './combat-rulebook.js?v=mnd-healing-1';
+import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGeneration, normalizedFleeBase, stagedWeaponBalance, weaponAbilityContribution } from './combat-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';
 import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=status-after-mnd-1';
@@ -22,13 +23,13 @@ import { trioItems, trioResourceChoices, trioModeChoices, trioBlock, trioTargetB
 import { natureResources, natureBlock, natureTargetBlock, natureMpSave, natureEvasion, natureIncomingCut,
   natureAttackBonus, clearNature, finishNature, runNature } from './nature-combat.js?v=status-after-mnd-1';
 import { legendaryTarget, legendaryBlock, legendaryTargetBlock, legendaryMpSave, legendaryAttackBonus, legendaryAccuracy,
- legendaryAttackUsed, legendaryIncomingCut, legendaryAfterDamage, legendaryOnCover, legendaryOnHit,
+ legendaryAttackUsed, legendaryIncomingCut, legendaryElementCut, legendaryAfterDamage, legendaryOnCover, legendaryOnHit,
  clearLegendary, finishLegendaryOpportunity, runLegendary } from './legendary-combat.js?v=status-after-mnd-1';
 import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplier,finalIncomingCut,finalBeforeFatal,
  finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=status-after-mnd-1';
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
   civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=status-after-mnd-1';
-import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=status-after-mnd-1';
+import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=status-after-mnd-1';
 import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growth.js?v=status-after-mnd-1';
 import { monsterUnlocks } from './monster-catalog.js?v=guild-points-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness, knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
@@ -305,7 +306,7 @@ export function collectBattleHits(b, advance, { recoveries = false } = {}) {
 }
 
 function recordHit(b, side, i, damage, source, effectiveness = 'normal') {
-  if (damage > 0) hitCollectors.get(b)?.push({ target: { side, i }, source, damage, effectiveness });
+  if (damage > 0 || effectiveness === 'immune') hitCollectors.get(b)?.push({ target: { side, i }, source, damage, effectiveness });
 }
 
 function recordRecovery(b, side, i, amount, resource = 'HP') {
@@ -1377,11 +1378,19 @@ function forcedAllyAttack(data, game, b, i, charmed) {
   }
   const st = battleStats(data, game, b, i);
   const magic = skill?.effect.base === 'mag';
-  const power = magic ? st.mag + spellPower(data, member) : st.str + st.attack;
+  const formula = readCombatFormula(b);
+  const split = formula && formula.affinityMode !== 'legacy';
+  const profile = formula ? attackProfile(data,member,b.allies[i],null,skill,false,()=>1,split ? formula : null) : null;
+  const legacy = magic ? st.mag + spellPower(data, member) : st.str + st.attack;
+  const power = formula && formula.referenceMode !== 'legacy'
+    ? experimentalAttackReference(data,member,b.allies[i],st,profile,skill,battleCombatGeneration(data,b),undefined,formula) : legacy;
   const victims = skill?.effect.tgt === 'all' ? allyTargets.sort((a,c)=>Number(c===target)-Number(a===target)).slice(0,skill.effect.target_limit??8) : [target];
   for (const victim of victims) {
     const defense = battleStats(data, game, b, victim.i);
-    const damage = power * (skill?.effect.m ?? 1) * f(data, 'confused_self_hit') * 100 / (100 + (magic ? defense.res : defense.def));
+    const attack = power * (skill?.effect.m ?? 1) * f(data, 'confused_self_hit');
+    const damage = split ? splitDamage(attack,profile.elements,(id,physical) =>
+      defenseFactor(physical?defense.def:defense.res) * allyElementMultiplier(data,game,b,victim.i,id,!physical))
+      : attack * 100 / (100 + (magic ? defense.res : defense.def));
     damageAlly(data, game, b, victim.i, damage, member.name + 'は' + game.party[victim.i].name + 'を攻撃！', { side: 'ally', i });
   }
 }
@@ -1394,7 +1403,7 @@ function attackTargets(b, kind, target) {
 }
 
 // 武器属性・属性付与・スキルによる置き換えを、実際の攻撃と相性表示で揃える。
-function attackProfile(data, member, ally, enemy, skill, offhand = false, elementRate = id => elementMul(data, enemy, id)) {
+export function attackProfile(data, member, ally, enemy, skill, offhand = false, elementRate = id => elementMul(data, enemy, id), formula = null) {
   const weapon = offhand ? member.equip.offhand : member.equip.weapon;
   const wdef = weapon ? gearDef(data, weapon) : null;
   const base = skill?.effect.base ?? 'weapon';
@@ -1420,6 +1429,29 @@ function attackProfile(data, member, ally, enemy, skill, offhand = false, elemen
   if (skill?.effect.rules?.secondary_element)
     elements = [...new Set([...elements, skill.effect.rules.secondary_element])];
   if (skill?.effect.rules?.choose_best_weapon_element && elements.length > 1) elements = [bestElement(elements)];
+  if (formula) {
+    const fixed = skill?.effect.element;
+    const adaptive = ally.weaponEnchant?.remaining > 0 && kind === 'phys' && skill?.effect.rules?.adaptive_enchant ? ally.weaponEnchant.element : null;
+    const own = fixed === 'best' || skill?.effect.rules?.choose_best_weapon_element ? elements
+      : fixed ? [adaptive ?? fixed, ...(skill?.effect.rules?.secondary_element ? [skill.effect.rules.secondary_element] : [])]
+      : skill?.effect.rules?.secondary_element ? [...(skill.elements ?? []), skill.effect.rules.secondary_element] : [];
+    if (base === 'weapon' && own.length && (fixed || skill?.effect.rules?.secondary_element)) {
+      const native = wt?.elements ?? ['blunt'];
+      const extra = [
+        wdef?.addedElement,
+        ...Object.keys(weapon ? battleGearEffects(data, member, weapon) : {}).filter(x => x.startsWith('ELEMENT:')).map(x => x.slice(8)),
+        imbued ? ally.imbue : null,
+        adaptive,
+      ].filter(Boolean);
+      elements = weaponSkillElements(formula.equipmentElements, own, extra, native);
+    } else if (base === 'weapon' && !fixed && !skill?.effect.rules?.choose_best_weapon_element) {
+      // An imbue adds to the weapon's own/native attributes in the experiment.
+      elements = normalizeAttackElements([...(wt?.elements ?? ['blunt']), wdef?.addedElement,
+        ...Object.keys(weapon ? battleGearEffects(data, member, weapon) : {}).filter(x => x.startsWith('ELEMENT:')).map(x => x.slice(8)),
+        imbued ? ally.imbue : null, ally.weaponEnchant?.remaining > 0 && kind === 'phys' && (!skill || skill.effect.rules?.adaptive_enchant) ? ally.weaponEnchant.element : null]);
+    }
+    elements = normalizeAttackElements(elements);
+  }
   if (!elements.length && kind === 'mag') elements = ['none'];
   return { weapon, wt, base, kind, elements, imbued };
 }
@@ -1432,17 +1464,21 @@ function skillWithSelectedElement(skill, element) {
 /** 行動・乱数・図鑑を変更せず、指定された敵の判明済みの相性を確認する。 */
 export function skillAffinityTargets(data, game, battle, actor, action, indices) {
   const affinities = new Map();
-  if (!indices.length || (action?.type !== 'skill' && action?.type !== 'landing')) return affinities;
+  const opt = readCombatFormula(battle);
+  const formula = opt?.affinityMode !== 'legacy' ? opt : null;
+  const normal = formula && action?.type === 'attack';
+  if (!indices.length || (!normal && action?.type !== 'skill' && action?.type !== 'landing')) return affinities;
   const member = game.party[actor];
   const ally = battle.allies[actor];
+  const authored = action.type === 'skill' ? data.skills.get(action.skillId) : null;
   let skill = action.type === 'landing' ? ally.landingReady?.skill
-    : effectiveSkill(data, member, data.skills.get(action.skillId), { generation: battleCombatGeneration(data, battle) });
-  if (skill?.kind !== 'attack') return affinities;
-  const rules = skill.effect.rules;
+    : authored ? effectiveSkill(data, member, authored, { generation: battleCombatGeneration(data, battle) }) : null;
+  if (!normal && skill?.kind !== 'attack') return affinities;
+  const rules = skill?.effect.rules;
   // 独自の攻撃処理で属性を決める技能は、定義の属性だけで相性を予告しない。
   if (rules?.nature || rules?.legendary || rules?.legendary_final || rules?.trio || rules?.civic || rules?.proxy_attack)
     return affinities;
-  const choices = rules?.choose_element ?? skill.effect.choose_element;
+  const choices = rules?.choose_element ?? skill?.effect.choose_element;
   if (choices?.includes(action.element) && !rules?.choose_mode) skill = skillWithSelectedElement(skill, action.element);
   if (rules?.gamble && !skill.effect.element) skill = skillWithSelectedElement(skill, 'pierce');
   for (const index of indices) {
@@ -1451,12 +1487,53 @@ export function skillAffinityTargets(data, game, battle, actor, action, indices)
     const known = knownMonsterAffinities(game, enemy);
     if (!known.size) continue;
     // 複合属性で未判明の属性が残るときは、その属性で耐性を回避できる可能性を残す。
-    const knownRate = id => known.has(id) ? elementMul(data, enemy, id) : 1;
-    const { elements } = attackProfile(data, member, ally, enemy, skill, false, knownRate);
-    const affinity = hitEffectiveness(attackElementMultiplier(elements, knownRate, skill));
+    let unknownChoice = false;
+    const knownRate = id => {
+      if (id === 'none' || known.has(id)) return elementMul(data, enemy, id);
+      unknownChoice = true;
+      return 1;
+    };
+    const { elements } = attackProfile(data, member, ally, enemy, skill, false, knownRate, formula);
+    // Don't reveal any partial classification: all contributing elements must be known.
+    if (formula && (unknownChoice || elements.some(id => id !== 'none' && !known.has(id)))) continue;
+    const affinity = formula ? splitAffinityLabel(affinityAverage(elements, knownRate))
+      : hitEffectiveness(attackElementMultiplier(elements, knownRate, skill));
     if (affinity !== 'normal') affinities.set(index, affinity);
   }
   return affinities;
+}
+
+function experimentalAttackReference(data, member, ally, stats, {weapon,wt,base}, skill, generation, actualWeaponPower, formula) {
+  const rules = skill?.effect.rules;
+  const qigong = masterTags(skill).includes('qigong');
+  const weight = base === 'phys' ? 'str' : base;
+  const hybrid = rules?.hybrid_mag_rate > 0;
+  const fallback = rules?.nature_snapshot || rules?.nature_beast ? { weights: { mag: 1 } }
+    : hybrid ? { weights: { weaponAbility: .5, mag: .5 }, equipment: ['weapon', 1] }
+    : rules?.companion_attack || skill?.id === 'blessing_reaction' ? { weights: { str: 1 }, equipment: ['common',0] }
+    : qigong && base==='phys' ? { weights: { str: 1 } }
+    : base === 'weapon' ? { weights: { weaponAbility: 1 }, equipment: ['weapon', 1] }
+    : { weights: { [weight]: 1 } };
+  const profile = formula.referenceProfiles?.[skill?.id] ?? rules?.attack_reference ?? fallback;
+  const current = {...stats};
+  if (profile.weights.weaponAbility) {
+    current.weaponAbility = weaponAbilityContribution(data,stats,wt);
+    // Character passives modify the base reference, not the authored dependency proportions.
+    if (wt?.attackStat === 'mag') current.weaponAbility *= 1 + bval(ally.buffs,'magb');
+    else current.weaponAbility += stats.mag * (memberMods(data,member).mag2phys ?? 0);
+  }
+  if (profile.weights.hp) current.hp = maxHp(data,member,generation)/10;
+  if (profile.weights.mp) current.mp = maxMp(data,member,generation);
+  if (profile.weights.mag) current.mag = rules?.nature_snapshot?.mag ?? stats.mag * (1 + bval(ally.buffs, 'magb'));
+  const [type, rate] = profile.equipment ?? REFERENCE_DEFAULTS[Object.keys(profile.weights)[0]] ?? [];
+  let value = 0;
+  if (rate > 0) {
+    if (type === 'weapon') value = actualWeaponPower ?? weaponPower(data,member,weapon,generation);
+    if (type === 'spell') value = rules?.nature_snapshot?.spell ?? spellPower(data,member,member.equip.weapon,generation)
+      + (rules?.scythe_spell ? scytheSpellPower(data,member) : 0);
+    if (type === 'common') value = commonWeaponSupport(data,member,member.equip.weapon,{discipline:qigong?'qigong':null});
+  }
+  return attackReference(profile, current, ['weapon','spell','common'].includes(type) ? {[type]:value} : {}) + (rules?.companion_attack ? Math.floor(maxHp(data,member,generation)*.08) : 0);
 }
 
 function attackElementMultiplier(elements, rate, skill) {
@@ -1473,7 +1550,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const a = b.allies[i];
   const st = battleStats(data, game, b, i);
   const enemy = b.enemies[e];
-  const { weapon, wt, base, kind, elements: els, imbued } = attackProfile(data, m, a, enemy, skill, offhand);
+  const formula = readCombatFormula(b);
+  const split = formula && formula.affinityMode !== 'legacy';
+  const { weapon, wt, base, kind, elements: els, imbued } = attackProfile(data, m, a, enemy, skill, offhand, undefined, split ? formula : null);
   const generation = battleCombatGeneration(data, b);
   const baseOnly=individualWeaponRules(data,b);
   const staged = stagedWeaponBalance(data, wt?.id, generation,baseOnly);
@@ -1510,22 +1589,22 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     : base==='mag' && kind==='mag' && !skill.effect.rules?.nature_beast ? 'MAGIC_DMG' : null) : null;
   const masterBonus=masterDamageBonus(data,game,b,i,e,skill,els);
   pm += masterBonus;
-  pm += mysticDamageBonus(data, game, b, i, skill, els);
+  if (!split) pm += mysticDamageBonus(data, game, b, i, skill, els);
   pm += civicAttackBonus(data,game,b,i,e,skill);
   pm += natureAttackBonus(data,game,b,i,skill,els);
-  pm += legendaryAttackBonus(data,game,b,i,skill,e,els,kind);
-  if (els.some(el => elementMul(data, enemy, el) > 1)) pm += skill?.effect.rules?.weak_damage ?? 0;
+  if (!split) pm += legendaryAttackBonus(data,game,b,i,skill,e,els,kind);
+  if (!split && els.some(el => elementMul(data, enemy, el) > 1)) pm += skill?.effect.rules?.weak_damage ?? 0;
   for (const [names, v] of mods.wdmg ?? []) if (base === 'weapon' && wt && names.some((n) => nameIs(data.weaponTypes, wt.id, n))) pm += v;
-  for (const [name, v] of mods.edmg ?? []) if (els.some((el) => nameIs(data.elements, el, name))) pm += v;
+  for (const [name, v] of mods.edmg ?? []) if (!split && els.some((el) => nameIs(data.elements, el, name))) pm += v;
   // 複合属性でも装備による属性攻撃強化は最大の1系統だけ使う。
   const elementDamage=Math.max(0, ...els.map((el) => battleAffix(data,m, `ELEM_DMG:${el}`) / 100));
-  if (!modernAffixes) pm+=elementDamage;
+  if (!modernAffixes && !split) pm+=elementDamage;
   for (const [names, v] of mods.tdmg ?? []) if (enemy.types.some((t) => names.some((n) => nameIs(data.monsterTypes, t, n)))) pm += v;
   const typeDamage=enemy.types.map(type=>((weapon ? battleGearEffects(data,m,weapon)['特効:' + type] ?? 0 : 0)
     + battleAffix(data,m, 'TYPE_BONUS:' + type)) / 100);
   if(!modernAffixes)pm+=typeDamage.reduce((sum,value)=>sum+value,0);
   if (wt?.id === 'gun' && base === 'phys' && skill) pm += mods.bullet ?? 0;
-  if (els.some((id) => ['wind', 'earth', 'water'].includes(id) && enemy.weak.includes(id))) pm += mods.weak_wew ?? 0;
+  if (!split && els.some((id) => ['wind', 'earth', 'water'].includes(id) && enemy.weak.includes(id))) pm += mods.weak_wew ?? 0;
   const affected=Object.keys(enemy.debuffs).length || Object.keys(enemy.statuses).length ||
     (modernAffixes && Object.keys(enemy.masterDebuffs??{}).length);
   if (affected) pm += mods.vs_debuffed ?? 0;
@@ -1539,13 +1618,17 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     if (element && !els.includes(element)) continue;
     skillStatusDamage += [...new Set(ids)].filter(id => enemy.statuses[id]).length * rate;
   }
+  let elementalAffixHeadroom = Infinity;
   if (modernAffixes) {
     const down=Object.keys(enemy.debuffs).length||Object.keys(enemy.masterDebuffs??{}).length ? equipmentRate(data,m,'VS_STATUS:statdown') : 0;
     const bestStatus=Math.min(affixBattleLimit(data,'maxStatusPct'),Math.max(0,down,debuffedDamage,...statusRates));
     const bestType=Math.min(affixBattleLimit(data,'maxTypePct'),Math.max(0,...typeDamage));
     const bestElement=Math.min(affixBattleLimit(data,'maxTypePct'),elementDamage);
     const specific=directBonus ? cappedEquipmentRate(data,m,directBonus) : 0;
-    pm += Math.min(affixBattleLimit(data,'directDamagePct'),bestStatus+bestType+bestElement+specific+actionBonus)
+    const commonAffix = bestStatus+bestType+specific+actionBonus;
+    const directCap = affixBattleLimit(data,'directDamagePct');
+    elementalAffixHeadroom = Math.max(0, directCap - commonAffix);
+    pm += Math.min(directCap, commonAffix + (split ? 0 : bestElement))
       + Math.min(f(data,'status_damage_cap'),skillStatusDamage);
   } else {
     pm += debuffedDamage + Math.min(f(data,'status_damage_cap'),statusRates.reduce((sum,v)=>sum+v,legacyDown)+skillStatusDamage) + actionBonus;
@@ -1554,23 +1637,48 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   if (!skill) pm += mods.normal_damage ?? 0;
   if (kind === 'mag') pm += mods.magic_damage ?? 0;
   if (mods.lowhp_dmg && m.hp < maxHp(data, m) * 0.5) pm += mods.lowhp_dmg;
-  const attackBase = (statVal + (base === 'weapon' || kind === 'mag' || skill?.effect.rules?.nature_beast ? wpow : wpow * 0.8)) * mult * cm * dm * imb;
-  const pierce = kind === 'phys'
+  const legacyReference = statVal + (base === 'weapon' || kind === 'mag' || skill?.effect.rules?.nature_beast ? wpow : wpow * 0.8);
+  const reference = formula && formula.referenceMode !== 'legacy'
+    ? experimentalAttackReference(data,m,a,st,{weapon,wt,base},skill,generation,dexWeapon?.power,formula) : legacyReference;
+  const attackBase = reference * mult * cm * dm * imb;
+  const pierce = (split || kind === 'phys')
     ? Math.min(data.basicJobRules?.caps?.def_ignore ?? .9, (qigong || base === 'def' ? 0 : staged ? (base === 'weapon' ? staged.pierce : 0) : baseOnly ? 0 : wt?.defPierce ?? 0) + (skill?.effect.defign ?? 0)
       + tacticalDefIgnore(b, i, skill) + pursuitDefIgnore(b,i,e,skill) + battleAffix(data,m, 'DEF_PIERCE') / 100
       + (base==='weapon' && wt?.id==='gun' ? ruleNumber(data,m,'gun_def_ignore') : 0)) : 0;
-  const magicalPierce=modernAffixes && kind==='mag'
+  const magicalPierce=modernAffixes && (split || kind==='mag')
     ? cappedEquipmentRate(data,m,'RES_PIERCE') : 0;
   const defense = kind === 'phys' ? enemy.def * (1 - pierce) : enemy.res * (1-magicalPierce);
   const df = defense * statModifier(data, bval(enemy.buffs ?? {}, kind === 'phys' ? 'def' : 'res'),
     enemyStatDebuff(data, enemy, kind === 'phys' ? 'def' : 'res'), enemy.boss);
-  let em = attackElementMultiplier(els, el => elementMul(data, enemy, el), skill);
-  if(directMagic(skill) && em>1 && els.some(el=>['wind','earth','water'].includes(el)))
-    pm+=ruleNumber(data,m,'field_weak_magic');
-  if (em > 1) em *= skill?.effect.wb ?? 1;
-  if (em > 1 && mods.weak_all) em *= 1 + mods.weak_all;
-  if (base === 'weapon' && em > 1) em *= traits.weak_damage_mul ?? 1;
-  if (em > 1) em *= 1 + Math.min(0.6, battleAffix(data,m, 'WEAK_DMG') / 100);
+  const rate = el => elementMul(data, enemy, el);
+  let em = split ? affinityAverage(els, rate) : attackElementMultiplier(els, rate, skill);
+  if (!split) {
+    if(directMagic(skill) && em>1 && els.some(el=>['wind','earth','water'].includes(el)))
+      pm+=ruleNumber(data,m,'field_weak_magic');
+    if (em > 1) em *= skill?.effect.wb ?? 1;
+    if (em > 1 && mods.weak_all) em *= 1 + mods.weak_all;
+    if (base === 'weapon' && em > 1) em *= traits.weak_damage_mul ?? 1;
+    if (em > 1) em *= 1 + Math.min(0.6, battleAffix(data,m, 'WEAK_DMG') / 100);
+  }
+  const partFactor = (el, physical) => {
+    const raw = rate(el), weak = raw >= 1.5;
+    const defenseKind = physical ? 'def' : 'res';
+    const partDf = enemy[defenseKind] * (1-(physical ? pierce : magicalPierce))
+      * statModifier(data, bval(enemy.buffs ?? {}, defenseKind), enemyStatDebuff(data, enemy, defenseKind), enemy.boss);
+    const floorResist = skill?.effect.noresist && raw > 0 ? Math.max(1, raw) : raw;
+    return floorResist * defenseFactor(partDf) * (weak ? (skill?.effect.wb ?? 1) * (1 + (mods.weak_all ?? 0))
+      * (base === 'weapon' ? traits.weak_damage_mul ?? 1 : 1) * (1 + Math.min(.6, battleAffix(data,m,'WEAK_DMG') / 100)) : 1);
+  };
+  const partBonus = el => {
+    const weakness = rate(el) >= 1.5;
+    const field = ['wind','earth','water'].includes(el);
+    const elem = Math.max(0, battleAffix(data,m,'ELEM_DMG:'+el)/100);
+    return (mods.edmg ?? []).reduce((sum,[name,value]) => sum + (nameIs(data.elements, el, name) ? value : 0),0)
+      + (modernAffixes ? Math.min(elem, elementalAffixHeadroom, affixBattleLimit(data,'maxTypePct')) : elem)
+      + (weakness ? skill?.effect.rules?.weak_damage ?? 0 : 0)
+      + (weakness && field && directMagic(skill) ? ruleNumber(data,m,'field_weak_magic') : 0)
+      + (field && enemy.weak.includes(el) ? mods.weak_wew ?? 0 : 0);
+  };
   const critBase = st.crit + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
   const accuracy = (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
@@ -1591,35 +1699,41 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const crit = chance(b, Math.min(f(data,'crit_cap'),critBase+specialistCrit(b,i,e,skill,hpBefore)+conditionalTargetCrit(data,game,b,i,e,skill)
       +(a.winCrit && (!skill||skill.job==='gambler'&&(!skill.effect.rules?.gamble||!a.advancedAction?.gambleRisk)) ? a.winCrit.rate : 0)));
     if (crit) crits += 1;
-    total += h * evaluate(f(data, 'ally_damage'), {
-      atk:attackBase*(pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore)), em, df, crit: crit ? Math.min(f(data, 'crit_multiplier_cap'), data.balance.battle.crit_mult + (mods.crit_dmg ?? 0)
-        + (mods.crit_damage ?? 0) + battleAffix(data,m, 'CRIT_DMG') / 100) : 1, r: between(b, f(data, 'ally_rand')),
-    });
+    const criticalFactor = crit ? Math.min(f(data, 'crit_multiplier_cap'), data.balance.battle.crit_mult + (mods.crit_dmg ?? 0)
+        + (mods.crit_damage ?? 0) + battleAffix(data,m, 'CRIT_DMG') / 100) : 1;
+    const variance = between(b, f(data, 'ally_rand'));
+    const perHitPm = pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore);
+    total += h * (split ? splitDamage(attackBase * criticalFactor * variance, els, (el, physical) =>
+      (pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,[el],hpBefore)
+        +mysticDamageBonus(data,game,b,i,skill,[el])+legendaryAttackBonus(data,game,b,i,skill,e,[el],kind)+partBonus(el)) * partFactor(el, physical) * finalDamageMultiplier(data,game,b,i,skill,physical ? 'phys' : 'mag'))
+      : evaluate(f(data, 'ally_damage'), {atk:attackBase*perHitPm, em, df, crit:criticalFactor, r:variance}));
+
   }
   if (a.advancedAction && !masterTags(skill).some(tag => ['reaction','trap'].includes(tag))) a.advancedAction.elements = [...new Set([...(a.advancedAction.elements ?? []), ...els])];
   legendaryAttackUsed(b,i);
-  return { damage: Math.round(total*finalDamageMultiplier(data,game,b,i,skill,kind)), crits, misses, landed: misses < hits.length, em, elements: els };
+  return { damage: Math.round(total*(split ? 1 : finalDamageMultiplier(data,game,b,i,skill,kind))), crits, misses, landed: misses < hits.length, em, elements: els, ...(split ? { effectiveness: splitAffinityLabel(em) } : {}) };
 }
 
-function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements = [], landed = damage > 0, primaryAction = false, allowKillEffects = true } = {}) {
+function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements = [], landed = damage > 0, primaryAction = false, allowKillEffects = true, effectiveness } = {}) {
   const enemy = b.enemies[e];
   if (!landed || enemy.hp <= 0) return;
   const wasAlive = enemy.hp > 0;
   if (damage === 0) {
     learnMonsterElements(game, enemy, elements);
-    if (em === 0) log(b, enemy.name + 'には効かなかった');
+    if (em === 0) { log(b, enemy.name + (effectiveness === 'immune' ? 'には無効' : 'には効かなかった'));
+      if (effectiveness === 'immune') recordHit(b,'enemy',e,0,i == null ? undefined : {side:'ally',i},effectiveness); }
     return;
   }
   if (wasAlive) {
     learnMonsterElements(game, enemy, elements);
-    if (em > 1 && enemy.tactics === 'ward') {
+    if ((effectiveness ? em >= 1.5 : em > 1) && enemy.tactics === 'ward') {
       enemy.lastWeakElement = elements.find((id) => elementMul(data, enemy, id) > 1) ?? enemy.lastWeakElement;
     }
-    recordHit(b, 'enemy', e, damage, i == null ? undefined : { side: 'ally', i }, hitEffectiveness(em));
+    recordHit(b, 'enemy', e, damage, i == null ? undefined : { side: 'ally', i }, effectiveness ?? hitEffectiveness(em));
   }
   enemy.hp = Math.max(0, enemy.hp - damage);
   if(i!=null&&game.party[i])finalOnHit(data,game,b,i,damage,primaryAction);
-  if(i!=null&&game.party[i])legendaryOnHit(data,game,b,i,e,{landed,em},b.allies[i]?.advancedAction?.skillId ? data.skills.get(b.allies[i].advancedAction.skillId) : null,damage);
+  if(i!=null&&game.party[i])legendaryOnHit(data,game,b,i,e,{landed,em:effectiveness && em<1.5 ? 1 : em},b.allies[i]?.advancedAction?.skillId ? data.skills.get(b.allies[i].advancedAction.skillId) : null,damage);
   if(i!=null&&game.party[i])civicOnHit(data,game,b,i,e,primaryAction);
   if (wasAlive && enemy.hp <= 0 && game.party[i]) {
     const m = game.party[i];
@@ -1639,9 +1753,11 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
   if (enemy.hp <= 0) log(b, `${enemy.name}を倒した！`);
 }
 
-function describeHit({ crits, em, misses }) {
-  const effectiveness = hitEffectiveness(em);
-  return [crits ? '会心！' : '', effectiveness === 'weak' ? '弱点！' : effectiveness === 'resist' ? '効きにくい…' : '', misses ? 'はずれた…' : ''].join('');
+function describeHit({ crits, em, misses, effectiveness }) {
+  const tag = effectiveness ?? hitEffectiveness(em);
+  const label = tag === 'strongWeak' ? '大弱点！' : tag === 'weak' ? '弱点！'
+    : tag === 'resist' ? (effectiveness ? '耐性あり' : '効きにくい…') : '';
+  return [crits ? '会心！' : '', label, misses ? 'はずれた…' : ''].join('');
 }
 
 function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = false, spentMp = 0, selectedTargets = null, secondaryTarget = null } = {}) {
@@ -1690,7 +1806,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     if (dealt <= 0) return;
     actualDamage += dealt;
     const weakMp = ruleNumber(data, m, 'normal_weak_mp');
-    if (!skill && primary && cm === 1 && hit.em > 1 && weakMp > 0 && !weakMpGranted) {
+    if (!skill && primary && cm === 1 && (hit.effectiveness ? hit.em >= 1.5 : hit.em > 1) && weakMp > 0 && !weakMpGranted) {
       grantMp(Math.ceil(maxMp(data, m) * weakMp), '弱点を捉えた！');
       weakMpGranted = true;
     }
@@ -1941,6 +2057,15 @@ function arcaneReactionAllowed(game,b,actor){
   return game.party[actor]?.hp>0 && !['petrify','sleep','freeze','stun','paralysis','confusion','charm']
     .some(id=>b.allies[actor]?.statuses?.[id]);
 }
+function indirectMagicDamage(data, b, enemy, attack) {
+  const defense = enemy.res * statModifier(data, bval(enemy.buffs ?? {}, 'res'), enemyStatDebuff(data, enemy, 'res'), enemy.boss);
+  const variance = between(b, f(data,'ally_rand'));
+  const formula = readCombatFormula(b);
+  return Math.max(0, Math.round(formula && formula.affinityMode !== 'legacy'
+    ? splitDamage(attack * variance, ['none'], () => defenseFactor(defense))
+    : evaluate(f(data,'ally_damage'), {atk:attack,em:1,df:defense,crit:1,r:variance})));
+}
+
 function resolveFamiliar(data,game,b,actor,skill,cm,target,hits,followupUsed){
   const ally=b.allies[actor],familiar=ally.familiar;
   if(!familiar?.uses || !familiar.remaining || skill?.id==='witch_U01' || !ally.advancedAction?.executed
@@ -1952,9 +2077,7 @@ function resolveFamiliar(data,game,b,actor,skill,cm,target,hits,followupUsed){
   if(familiar.mode==='pursuit'){
     const bonus=passiveRules(data,game.party[actor]).find(p=>p.familiar_condition)?.familiar_condition;
     const enhanced=bonus?.statuses.some(id=>ally.advancedAction.familiarStatuses?.[target]?.includes(id));
-    const defense=enemy.res*statModifier(data,bval(enemy.buffs??{},'res'),enemyStatDebuff(data,enemy,'res'),enemy.boss);
-    const damage=Math.max(0,Math.round(evaluate(f(data,'ally_damage'),{
-      atk:familiar.power*familiar.m*familiar.cm*cm*(1+(enhanced?bonus.rate:0)),em:1,df:defense,crit:1,r:between(b,f(data,'ally_rand'))})));
+    const damage=indirectMagicDamage(data,b,enemy,familiar.power*familiar.m*familiar.cm*cm*(1+(enhanced?bonus.rate:0)));
     hitEnemy(data,game,b,actor,target,damage,{prefix:'使い魔の追撃！',elements:['none'],allowKillEffects:false});
   }else if(chance(b,enemyStatusChance(data,enemy,b.round,'statdown',familiar.mischiefRate*familiar.cm*cm))){
     enemy.masterDebuffs??={};const key='witch_familiar:'+actor,old=enemy.masterDebuffs[key];
@@ -2414,17 +2537,23 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
         : equipmentTier(data, 1).fixedDamageBase;
       for (const t of livingEnemies(b)) {
         const en = b.enemies[t];
-        const elements = s.elements.length ? s.elements : ['none'];
-        const em = Math.max(...elements.map((el) => elementMul(data, en, el)));
-        const damage = Math.round(evaluate(f(data, 'fixed_damage'), { baseDamage, em, RES: en.res }) * cm * between(b, f(data, 'enemy_rand')));
-        hitEnemy(data, game, b, i, t, damage, { em, elements, landed: true });
+        const opt=readCombatFormula(b);
+        const split=opt && opt.affinityMode!=='legacy';
+        const elements = split ? normalizeAttackElements(s.elements) : s.elements.length ? s.elements : ['none'];
+        const rate = el => elementMul(data,en,el);
+        const em = split ? affinityAverage(elements,rate) : Math.max(...elements.map(rate));
+        const variance=between(b, f(data,'enemy_rand'));
+        const damage = Math.round(split ? splitDamage(baseDamage*cm*variance,elements,
+          (el,physical)=>rate(el)*defenseFactor(physical?en.def:en.res))
+          : evaluate(f(data, 'fixed_damage'), { baseDamage, em, RES: en.res }) * cm * variance);
+        hitEnemy(data, game, b, i, t, damage, { em, elements, landed: true, ...(split ? {effectiveness:splitAffinityLabel(em)} : {}) });
       }
       break;
     }
     case 'delayed':
       for (const t of livingEnemies(b)) {
         const r = attackDamage(data, game, b, i, t, { ...s, effect: { ...e, base: 'mag' } }, cm);
-        b.delayed.push({ turns: e.delay ?? 1, target: t, actor: i, damage: r.damage, em: r.em, elements: r.elements, landed: r.landed });
+        b.delayed.push({ turns: e.delay ?? 1, target: t, actor: i, damage: r.damage, em: r.em, elements: r.elements, landed: r.landed, ...(r.effectiveness ? {effectiveness:r.effectiveness} : {}) });
       }
       log(b, `${e.delay ?? 1}ターン後に発動する`);
       break;
@@ -3237,10 +3366,7 @@ function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physic
       mark.uses--;
       let effective=false;
       if(mark.variant==='bitter'){
-        const before=enemy.hp,defense=enemy.res*statModifier(data,bval(enemy.buffs??{},'res'),
-          enemyStatDebuff(data,enemy,'res'),enemy.boss);
-        const damage=Math.max(0,Math.round(evaluate(f(data,'ally_damage'),{
-          atk:mark.power*mark.m*mark.cm,em:1,df:defense,crit:1,r:between(b,f(data,'ally_rand'))})));
+        const before=enemy.hp, damage=indirectMagicDamage(data,b,enemy,mark.power*mark.m*mark.cm);
         hitEnemy(data,game,b,actor,index,damage,{prefix:'苦呪印の反応！',elements:['none'],allowKillEffects:false});
         effective=enemy.hp<before;
       }else{
@@ -3583,32 +3709,52 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         enemyStatDebuff(data, enemy, magic ? 'mag' : 'str') + (1 - burn), enemy.boss)
       * (enemy.statuses.fear ? 0.8 : 1);
     const df = magic ? ts.res : ts.def;
-    const gearCut = battleAffix(data,target, magic ? 'MAGIC_CUT' : 'PHYS_CUT') / 100;
+
     const counterStance = !magic && !isAirborne(b,t) && ta.masterCounter && !ta.masterCounterUsed
       && (ta.masterCounter.target == null || ta.masterCounter.target === e) ? ta.masterCounter : null;
     const incomingElements = Array.isArray(attackElement) ? attackElement : String(attackElement ?? '').split('|');
     const orderCut=!intent.sweep&&t===original?Math.max(ta.strategistOrder?.type==='guard'?ta.strategistOrder.rate:0,
       ta.strategistUltimate?.guard??0):0;
     for (const effect of Object.values(ta.masterEffects ?? {})) if (effect.consumeDirect) effect.consumedClock = b.enemyActionClock;
-    const accumulatedCut = bval(b.partyBuffs, 'cut') + bval(ta.buffs, 'cut')
-      + (memberMods(data, target).damage_cut ?? 0) + gearCut + (magic ? 0 : bval(ta.buffs, 'pcut'))
-      + masterBuff(data, game, b, t, 'cut') + masterBuff(data, game, b, t, magic ? 'mcut' : 'pcut')
-      + masterCutBonus(data, game, b, t, magic, e) + mysticCut(data, game, b, t, magic, incomingElements)
-      + (counterStance?.cut ?? 0) + readGuardCut(b, t, magic, incomingElements)
-      + (masterCover && t !== original ? masterCover.cover.cut ?? 0 : 0)+orderCut+civicIncomingCut(data,game,b,t,e)+natureIncomingCut(data,game,b,t)
-      +legendaryIncomingCut(data,game,b,t,incomingElements[0])+finalIncomingCut(data,game,b,t,incomingElements);
-    const cut = 1 - Math.min(f(data,'damage_cut_cap'),accumulatedCut);
-    const ecut = allyElementMultiplier(data, game, b, t, attackElement, magic);
+    const opt = readCombatFormula(b);
+    const splitIncoming = opt?.enemySplit === true && opt.affinityMode !== 'legacy';
+    // One-shot guards are consumed once, not per element (nor by the comparison without a guard).
+    const legendCut = splitIncoming ? legendaryIncomingCut(data,game,b,t,null) : null;
+    const defenseCut = (typeMagic, elements) => {
+      const gearCut = battleAffix(data,target, typeMagic ? 'MAGIC_CUT' : 'PHYS_CUT') / 100;
+      return bval(b.partyBuffs, 'cut') + bval(ta.buffs, 'cut')
+        + (memberMods(data, target).damage_cut ?? 0) + gearCut + (typeMagic ? 0 : bval(ta.buffs, 'pcut'))
+        + masterBuff(data, game, b, t, 'cut') + masterBuff(data, game, b, t, typeMagic ? 'mcut' : 'pcut')
+        + masterCutBonus(data, game, b, t, typeMagic, e, splitIncoming ? elements : undefined) + mysticCut(data, game, b, t, typeMagic, elements)
+        + (counterStance?.cut ?? 0) + readGuardCut(b, t, typeMagic, elements)
+        + (masterCover && t !== original ? masterCover.cover.cut ?? 0 : 0)+orderCut+civicIncomingCut(data,game,b,t,e)+natureIncomingCut(data,game,b,t)
+        +(splitIncoming ? legendCut+legendaryElementCut(data,target,elements[0]) : legendaryIncomingCut(data,game,b,t,elements[0]))+finalIncomingCut(data,game,b,t,elements);
+    };
     const guardCut = ta.redesignGuard?.through >= b.round ? ta.redesignGuard.cut : 0;
-    const dmg = evaluate(f(data, 'enemy_damage'), { atk, df, r: between(b, f(data, 'enemy_rand')) })
-      * Math.max(f(data, 'minimum_damage_share'), cover * cut * ecut)
-      * (1 - guardCut)
-      * (activeField(game,b) && incomingElements.includes(b.field.element)?1+b.field.rate:1);
+    const ratio = (cut, resist) => Math.max(f(data,'minimum_damage_share'),
+      cover * (1 - Math.min(f(data,'damage_cut_cap'), cut)) * resist);
+    const fieldFactor = elements => activeField(game,b) && elements.includes(b.field.element) ? 1+b.field.rate : 1;
+    const variance = between(b, f(data, 'enemy_rand'));
     const beforeHp = target.hp;
-    if(battleCombatGeneration(data,b)===DEX_COMBAT && ta.swordGuardApplied){
-      const plainCut=1-Math.min(f(data,'damage_cut_cap'),accumulatedCut-ta.swordGuardApplied);
-      if(Math.max(f(data,'minimum_damage_share'),cover*plainCut*ecut)
-          <=Math.max(f(data,'minimum_damage_share'),cover*cut*ecut))delete ta.swordGuardApplied;
+    const guardAppliedForAction = () => battleCombatGeneration(data,b)===DEX_COMBAT ? ta.swordGuardApplied : 0;
+    let dmg, plainDmg;
+    if (splitIncoming) {
+      const cuts = new Map(normalizeAttackElements(incomingElements).map(el=>[el,defenseCut(!isPhysicalElement(el),[el])]));
+      const calc = guardReduction => splitDamage(atk, incomingElements, (el, physical) =>
+        evaluate(f(data, 'enemy_damage'), { atk: 1, df: Math.max(0, physical ? ts.def : ts.res), r: variance })
+        * ratio(cuts.get(el) - guardReduction, allyElementMultiplier(data,game,b,t,el,!physical)) * fieldFactor([el]));
+      dmg = calc(0) * (1 - guardCut);
+      const guardApplied = guardAppliedForAction();
+      if (guardApplied) {
+        plainDmg = calc(guardApplied) * (1 - guardCut);
+        if (plainDmg <= dmg) delete ta.swordGuardApplied;
+      }
+    } else {
+      const accumulatedCut = defenseCut(magic, incomingElements);
+      const ecut = allyElementMultiplier(data, game, b, t, attackElement, magic);
+      dmg = evaluate(f(data, 'enemy_damage'), { atk, df, r: variance }) * ratio(accumulatedCut, ecut) * (1 - guardCut) * fieldFactor(incomingElements);
+      const guardApplied = guardAppliedForAction();
+      if (guardApplied && ratio(accumulatedCut-guardApplied, ecut) <= ratio(accumulatedCut, ecut)) delete ta.swordGuardApplied;
     }
     if(orderCut>0){if(ta.strategistOrder?.type==='guard')delete ta.strategistOrder;
       if(ta.strategistUltimate)delete ta.strategistUltimate.guard;}

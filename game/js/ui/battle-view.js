@@ -31,6 +31,11 @@ const TARGET_PROMPT = {
   ko_ally: '倒れた味方を選ぶ',
 };
 const AFFINITY_LABELS = { weak: '弱点', resist: '耐性' };
+const SPLIT_AFFINITY_LABELS = { strongWeak: '大弱点！', weak: '弱点！', resist: '耐性あり', immune: '無効' };
+function affinityLabelFor(battle, tag) {
+  return (battle?.combatFormula?.mode === 'split' && ['A','B','C'].includes(battle.combatFormula.equipmentElements)
+    && battle.combatFormula.affinityMode !== 'legacy' ? SPLIT_AFFINITY_LABELS : AFFINITY_LABELS)[tag];
+}
 
 /** 状態異常に加え、残っている障壁と次の行動に有効な準備を表示する。 */
 export function battleConditionLabels(data, unit) {
@@ -407,7 +412,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     if (recoveryPopups.length) playBattleRecoverySound();
     const impacts = new Map();
     for (const { target, source, damage, effectiveness } of hits) {
-      if (!(damage > 0)) continue;
+      if (!(damage > 0) && effectiveness !== 'immune') continue;
       const card = cardFor(target);
       // 二刀流や連続した敵の攻撃は、受けたカードごとに合計して表示する。
       const impact = impacts.get(card) ?? { damage: 0, effects: new Set() };
@@ -421,8 +426,8 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const played = new Set();
     return recoveryPopups.concat(Array.from(impacts, ([card, { damage, effects }]) => {
       const fromAttack = effects.size > 0;
-      const effect = effects.has('weak') ? 'weak' : effects.has('resist') ? 'resist' : 'normal';
-      const label = effect === 'weak' ? '弱点' : effect === 'resist' ? '耐性' : null;
+      const effect = ['strongWeak', 'weak', 'resist'].find(tag => effects.has(tag)) ?? (!damage && effects.has('immune') ? 'immune' : 'normal');
+      const label = affinityLabelFor(b, effect);
       card.classList.add('battle-hit');
       if (fromAttack) card.classList.add('battle-attack-hit');
       if (fromAttack) card.dataset.impact = effect;
@@ -432,7 +437,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         onanimationstart: fromAttack ? () => {
           for (const category of effects) {
             if (played.has(category)) continue;
-            playBattleHitSound(category, played.size * 0.06);
+            playBattleHitSound(category === 'strongWeak' ? 'weak' : category === 'immune' ? 'resist' : category, played.size * 0.06);
             played.add(category);
           }
         } : null,
@@ -441,7 +446,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
           card.classList.remove('battle-hit', 'battle-attack-hit');
           delete card.dataset.impact;
         },
-      }, fromAttack && label ? el('small', {}, label) : null, `−${damage}`);
+      }, fromAttack && label ? el('small', {}, label) : null, damage > 0 ? `−${damage}` : null);
       card.append(popup);
       return popup;
     }));
@@ -535,7 +540,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         || (b.turn?.side === 'enemy' && b.turn.i === index);
       const intentCue = enemy.hp > 0 && (intent.warning || (intent.sweep && pendingEnemyTurn)) ? intent.cue : '';
       const affinity = affinities.get(index);
-      const affinityLabel = AFFINITY_LABELS[affinity];
+      const affinityLabel = affinityLabelFor(b, affinity);
       const art = battleEnemyArt(run.dungeonId, enemy);
       return el('button', {
         style: `order: ${displayOrders[index]}`,
@@ -883,7 +888,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const enemyTargets = kind === 'enemy' ? el('div', { class: 'battle-targets' }, enemyIndices.map(index => {
       const enemy = b.enemies[index];
       const reason = targetReasons[index];
-      const affinity = AFFINITY_LABELS[affinities.get(index)];
+      const affinity = affinityLabelFor(b, affinities.get(index));
       return el('button', { disabled: !!reason, 'aria-label': affinity ? `${enemy.name}、${affinity}` : null,
         onclick: () => select(index) }, `${enemy.name}${reason ? `・${reason}` : ''}`);
     })) : null;

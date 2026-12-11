@@ -164,7 +164,7 @@ body:has(.battle-screen) { background: #10171e; }
   white-space: nowrap;
   pointer-events: none;
 }
-.battle-skill-affinity[data-affinity="resist"] {
+.battle-skill-affinity:is([data-affinity="resist"], [data-affinity="immune"]) {
   border-color: #9ccdfc;
   background: #172d49;
   color: #bbdcff;
@@ -608,18 +608,18 @@ body:has(.battle-screen) { background: #10171e; }
 }
 .battle-known-weak { color: #ffdb87; font-size: .9rem; }
 .battle-hit-number small { display: inline-block; margin-right: 4px; font-size: .69em; }
-.battle-screen .battle-hit[data-impact="weak"] {
+.battle-screen .battle-hit:is([data-impact="weak"], [data-impact="strongWeak"]) {
   --impact-bg: #55421e;
   --impact-border: #ffd67c;
   --impact-glow: #ffb845;
 }
-.battle-screen .battle-hit[data-impact="resist"] {
+.battle-screen .battle-hit:is([data-impact="resist"], [data-impact="immune"]) {
   --impact-bg: #233953;
   --impact-border: #a0c9ed;
   --impact-glow: #81b5e4;
 }
-.battle-hit[data-impact="weak"] .battle-hit-number { border-color: #ffd67c; color: #fff0bb; }
-.battle-hit[data-impact="resist"] .battle-hit-number { border-color: #a0c9ed; background: #202c41; color: #d0eaff; }
+.battle-hit:is([data-impact="weak"], [data-impact="strongWeak"]) .battle-hit-number { border-color: #ffd67c; color: #fff0bb; }
+.battle-hit:is([data-impact="resist"], [data-impact="immune"]) .battle-hit-number { border-color: #a0c9ed; background: #202c41; color: #d0eaff; }
 
 .battle-encyclopedia {
   width: min(92vw, 380px);
