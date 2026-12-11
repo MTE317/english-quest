@@ -1,4 +1,4 @@
-import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weaponSkillShares, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, REFERENCE_DEFAULTS, attackReference } from './combat-formula.js';
+import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weaponSkillShares, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, referenceEquipment, attackReference } from './combat-formula.js';
 import { activeOnHitStacking, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=status-after-mnd-1';
 import { affixBattleV2, affixBattleLimit, equipmentRate, cappedEquipmentRate, generatedShieldAmount, receivedSpellHealing } from './affix-combat-v2.js?v=status-after-mnd-1';
@@ -1534,7 +1534,7 @@ function experimentalAttackReference(data, member, ally, stats, {weapon,wt,base}
   if (profile.weights.hp) current.hp = maxHp(data,member,generation)/10;
   if (profile.weights.mp) current.mp = maxMp(data,member,generation);
   if (profile.weights.mag) current.mag = rules?.nature_snapshot?.mag ?? stats.mag * (1 + bval(ally.buffs, 'magb'));
-  const [type, rate] = profile.equipment ?? REFERENCE_DEFAULTS[Object.keys(profile.weights)[0]] ?? [];
+  const [type, rate] = referenceEquipment(profile);
   let value = 0;
   if (rate > 0) {
     if (type === 'weapon') value = actualWeaponPower ?? weaponPower(data,member,weapon,generation);

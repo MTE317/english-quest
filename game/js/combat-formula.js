@@ -50,6 +50,12 @@ export const REFERENCE_DEFAULTS = Object.freeze({
   def: ['common', 0], res: ['common', 0], spd: ['common', .5], luk: ['common', .5],
   hp: ['common', 0], mp: ['common', 0],
 });
+export function referenceEquipment({ weights = {}, equipment }) {
+  if (equipment != null) return equipment;
+  const used = Object.keys(weights).filter(key => weights[key] > 0);
+  if (used.length > 1) throw new TypeError('Mixed attack abilities require explicit equipment support');
+  return REFERENCE_DEFAULTS[used[0]] ?? [];
+}
 export function attackReference(profile, stats, supplemental) {
   const { weights = {} } = profile;
   if (Object.keys(weights).some(key => !Object.hasOwn(REFERENCE_DEFAULTS, key) && key !== 'weaponAbility')
@@ -58,7 +64,7 @@ export function attackReference(profile, stats, supplemental) {
     throw new TypeError('Invalid attack ability weights');
   }
   const referenced = Object.entries(weights).reduce((sum, [stat, ratio]) => sum + ratio * (stats[stat] ?? 0), 0);
-  const [type, share] = profile.equipment ?? REFERENCE_DEFAULTS[Object.keys(weights)[0]] ?? [];
+  const [type, share] = referenceEquipment(profile);
   if (!Object.hasOwn(supplemental, type) || !Number.isFinite(share) || share < 0) throw new TypeError('Invalid equipment support');
   return referenced + supplemental[type] * share;
 }

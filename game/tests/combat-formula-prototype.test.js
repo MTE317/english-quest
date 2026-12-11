@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { attackReference, affinityAverage, defenseFactor, normalizeAttackElements, readCombatFormula, splitAffinityLabel, splitDamage, weaponSkillElements, weaponSkillShares } from '../js/combat-formula.js';
-import { attackProfile, battleStats, collectBattleHits, createBattle, makeEnemy, nextTurn, resolvePending, setPending, skillAffinityTargets } from '../js/battle.js';
-import { commonWeaponSupport, makeGear, maxHp, maxMp } from '../js/character.js';
+import { actionOptions, attackProfile, battleStats, collectBattleHits, createBattle, makeEnemy, nextTurn, resolvePending, setPending, skillAffinityTargets } from '../js/battle.js';
+import { canEquip, commonWeaponSupport, makeGear, maxHp, maxMp } from '../js/character.js';
 import { learnMonsterElements } from '../js/monster-knowledge.js';
 import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { defaultPartySpecs } from '../js/game-state.js';
@@ -252,4 +252,41 @@ test('C改の二刀流は武器技に副手を混ぜず、魔法剣の専用付�
   assert.deepEqual(profile(null).elements,['water']);
   assert.deepEqual(profile(base).elements,['water']);
   assert.equal(profile(base).elementShares,undefined);
+});
+
+test('混合能力の参照には補助を明示し、定義キーの順序で威力を変えない',()=>{
+  const stats={str:100,mag:100}, support={common:100,spell:60};
+  for(const weights of [{str:.5,mag:.5},{mag:.5,str:.5}]) {
+    assert.throws(()=>attackReference({weights},stats,support),/explicit equipment support/);
+    assert.equal(attackReference({weights,equipment:['common',.75]},stats,support),175);
+    assert.equal(attackReference({weights,equipment:['spell',0]},stats,support),100);
+  }
+  assert.equal(attackReference({weights:{mag:0,str:1}},stats,support),175);
+});
+
+test('C改の無属性側除外は装備可能な魔導書と連携突破でも相性の違いを作る',()=>{
+  function resolveWith(enemyId, enchanted) {
+    const data=live;
+    const specs=defaultPartySpecs(data);
+    specs[0].job='strategist'; specs[1].job='black_mage';
+    const game=equippedGame(data,specs);
+    for (const m of game.party) { m.lv=20; m.hp=maxHp(data,m); m.mp=maxMp(data,m); }
+    const [strategist,mage]=game.party;
+    const id='strategist_A05';
+    strategist.learned.push(id); strategist.loadout.actions.push(id);
+    const tome=makeGear(game,'tome_t2',{rarity:'uncommon',affixes:enchanted?{'ELEMENT:thunder':1}:{}});
+    assert.ok(canEquip(data,mage,'weapon',tome).ok);
+    mage.equip.weapon=tome;
+    const b=createBattle(data,game,{enemies:[makeEnemy(data,enemyId,{lv:10})],seed:5});
+    b.combatFormula=mode('C50');
+    const command=actionOptions(data,game,b,0).skills.find(({skill})=>skill.id===id);
+    assert.ok(command && !command.reason);
+    const hits=hit({data,game,b},{type:'skill',skillId:id,target:0,sourceTarget:1,secondaryTarget:0});
+    assert.equal(hits.length,1);
+    return hits[0];
+  }
+  const [slime,slimeThunder,statue,statueThunder]=['slime','stone_statue'].flatMap(id=>[resolveWith(id,false),resolveWith(id,true)]);
+  assert.deepEqual([slime,slimeThunder,statue,statueThunder].map(hit=>hit.effectiveness),['weak','normal','resist','normal']);
+  assert.ok(slime.damage>slimeThunder.damage);
+  assert.ok(statue.damage<statueThunder.damage);
 });
