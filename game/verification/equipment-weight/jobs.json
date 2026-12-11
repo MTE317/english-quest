@@ -1,0 +1,3504 @@
+[
+  {
+    "id": "warrior",
+    "name": "戦士",
+    "tier": "base",
+    "unlock": "開始時から選択可",
+    "jobUnlockGold": 0,
+    "primaryRole": "汎用の物理攻撃",
+    "secondaryRole": "防御崩し・範囲処理",
+    "strengths": [
+      "STR"
+    ],
+    "style": "強打・範囲・防御崩しを使い分け、少ない準備で対応",
+    "cap": 21,
+    "bracket": "A",
+    "sensitivityCap": 21,
+    "reason": "盾持ちの標準と大剣火力を切替。防護役と違い最重量の盾は選択コスト。",
+    "standard": {
+      "main": "sword",
+      "offhand": "shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 21,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_sword",
+        "cr_ironfang_guard",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "剣＋盾 / 重重重"
+    },
+    "alternative": {
+      "main": "greatsword",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 21,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_greatsword",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "大剣 / 重重重"
+    },
+    "alternativeFocus": "近接主力",
+    "blockedByWeight": {
+      "main": "sword",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_sword",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "剣＋大盾 / 重重重"
+    },
+    "specialBuilds": [
+      {
+        "main": "tome",
+        "offhand": null,
+        "armor": "HHH",
+        "hands": 2,
+        "total": 18,
+        "earliestCommonPoolStar": 1,
+        "sampleEquipmentIds": [
+          "cr1_tome",
+          "affinity_cr1_heavy_head",
+          "affinity_cr1_heavy_body",
+          "affinity_cr1_heavy_arm"
+        ],
+        "name": "魔導書 / 重重重",
+        "admissible": true,
+        "question": "魔導書を持つ戦士。MAG成長と武器条件を維持したまま、継承魔法との差を確認。"
+      }
+    ]
+  },
+  {
+    "id": "knight",
+    "name": "騎士",
+    "tier": "base",
+    "unlock": "開始時から選択可",
+    "jobUnlockGold": 0,
+    "primaryRole": "護衛・物理防御",
+    "secondaryRole": "防護・反撃",
+    "strengths": [
+      "HP",
+      "DEF"
+    ],
+    "style": "守る仲間を指定し、引き受けた攻撃を守勢や反撃へ変える",
+    "cap": 25,
+    "bracket": "S",
+    "sensitivityCap": 24,
+    "reason": "最大の盾と鎧を使える専門。速度型でもかばうを活かす。",
+    "standard": {
+      "main": "sword",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_sword",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "剣＋大盾 / 重重重"
+    },
+    "alternative": {
+      "main": "spear",
+      "offhand": "small_shield",
+      "armor": "LLL",
+      "hands": 1,
+      "total": 11,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_spear",
+        "cr_mirage",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "槍＋小盾 / 軽軽軽"
+    },
+    "alternativeFocus": "速度優先の護衛",
+    "blockedByWeight": null,
+    "specialBuilds": []
+  },
+  {
+    "id": "monk",
+    "name": "武闘家",
+    "tier": "base",
+    "unlock": "開始時から選択可",
+    "jobUnlockGold": 0,
+    "primaryRole": "連撃・技の連携",
+    "secondaryRole": "無属性の気功・封印",
+    "strengths": [
+      "HP",
+      "STR"
+    ],
+    "style": "異なる武器技をつなぎ、締めの技を強化",
+    "cap": 18,
+    "bracket": "B",
+    "sensitivityCap": 16,
+    "reason": "拳を軽くして中装の連撃を標準、重装では先手と回避を手放す。",
+    "standard": {
+      "main": "fist",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 2,
+      "total": 10,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fist",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "拳 / 中中中"
+    },
+    "alternative": {
+      "main": "fist",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 17,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fist",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "拳 / 重重重"
+    },
+    "alternativeFocus": "重装武闘家",
+    "blockedByWeight": {
+      "main": "gun",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 25,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_gun",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "銃＋大盾 / 重重重"
+    },
+    "specialBuilds": [
+      {
+        "main": "staff",
+        "offhand": "small_shield",
+        "armor": "MMM",
+        "hands": 1,
+        "total": 13,
+        "earliestCommonPoolStar": 1,
+        "sampleEquipmentIds": [
+          "cr1_staff",
+          "cr_mirage",
+          "affinity_cr1_medium_head",
+          "affinity_cr1_medium_body",
+          "affinity_cr1_medium_arm"
+        ],
+        "name": "杖＋小盾 / 中中中",
+        "admissible": true,
+        "question": "杖を持つ物理職。拳条件の連撃を失うことと、回復・引継ぎ気功を別評価。"
+      }
+    ]
+  },
+  {
+    "id": "thief",
+    "name": "盗賊",
+    "tier": "base",
+    "unlock": "開始時から選択可",
+    "jobUnlockGold": 0,
+    "primaryRole": "盗み・先手・妨害",
+    "secondaryRole": "毒・煙による妨害",
+    "strengths": [
+      "SPD",
+      "LUK"
+    ],
+    "style": "消耗品を盗み、煙や毒と素早さで戦況を整える",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "軽い武器で枠を配分。二刀流は短剣パッシブを習得・セット後。",
+    "standard": {
+      "main": "dagger",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "短剣＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "dagger",
+      "offhand": "dagger",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr1_dagger",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "短剣＋短剣 / 中中中",
+      "requiresLearnedEquippedDualWieldFor": [
+        "dagger"
+      ]
+    },
+    "alternativeFocus": "短剣二刀流",
+    "blockedByWeight": {
+      "main": "dagger",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 22,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "短剣＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "hunter",
+    "name": "狩人",
+    "tier": "base",
+    "unlock": "開始時から選択可",
+    "jobUnlockGold": 0,
+    "primaryRole": "種族・弱点への対策",
+    "secondaryRole": "罠・対標的支援",
+    "strengths": [
+      "DEX"
+    ],
+    "style": "敵を調べ、種族対策・矢・罠を選ぶ",
+    "cap": 18,
+    "bracket": "B",
+    "sensitivityCap": 18,
+    "reason": "弓・罠の標準と片手槍の対策を両立。大盾＋全重装は不可。",
+    "standard": {
+      "main": "bow",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 2,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "bow_t2",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "弓 / 中中中"
+    },
+    "alternative": {
+      "main": "spear",
+      "offhand": "shield",
+      "armor": "MMH",
+      "hands": 1,
+      "total": 18,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_spear",
+        "cr_ironfang_guard",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "槍＋盾 / 中中重"
+    },
+    "alternativeFocus": "槍と盾で前衛補助",
+    "blockedByWeight": {
+      "main": "bow",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 19,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "bow_t2",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "弓 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "black_mage",
+    "name": "黒魔道士",
+    "tier": "base",
+    "unlock": "開始時から選択可",
+    "jobUnlockGold": 0,
+    "primaryRole": "即時の属性魔法火力",
+    "secondaryRole": "範囲処理",
+    "strengths": [
+      "MP",
+      "MAG",
+      "RES"
+    ],
+    "style": "単体・全体・属性を選び、MP投入で直接火力を高める",
+    "cap": 12,
+    "bracket": "D",
+    "sensitivityCap": 12,
+    "reason": "胴だけ重装で12に達する。剣＋中装11や銃＋軽装9も合法だが必要な技能は別。",
+    "standard": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "LLL",
+      "hands": 2,
+      "total": 7,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "魔導書 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "LHL",
+      "hands": 2,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "魔導書 / 軽重軽"
+    },
+    "alternativeFocus": "重い胴を選ぶ黒魔道士",
+    "blockedByWeight": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 18,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "魔導書 / 重重重"
+    },
+    "specialBuilds": [
+      {
+        "main": "sword",
+        "offhand": "small_shield",
+        "armor": "LML",
+        "hands": 1,
+        "total": 11,
+        "earliestCommonPoolStar": 1,
+        "sampleEquipmentIds": [
+          "cr1_sword",
+          "cr_mirage",
+          "affinity_cr1_light_head",
+          "affinity_cr1_medium_body",
+          "affinity_cr1_light_arm"
+        ],
+        "name": "剣＋小盾 / 軽中軽",
+        "admissible": true,
+        "question": "剣＋盾。魔導書を外すことで失う魔法補助と、継承した武器条件技を別計測。"
+      },
+      {
+        "main": "gun",
+        "offhand": null,
+        "armor": "LLL",
+        "hands": 1,
+        "total": 9,
+        "earliestCommonPoolStar": 1,
+        "sampleEquipmentIds": [
+          "cr1_gun",
+          "affinity_cr1_light_head",
+          "affinity_cr1_light_body",
+          "affinity_cr1_light_arm"
+        ],
+        "name": "銃 / 軽軽軽",
+        "admissible": true,
+        "question": "銃を持つ術者。通常火力・命中と攻撃魔法／回復補助の不利益を確認。"
+      },
+      {
+        "main": "fan",
+        "offhand": "great_shield",
+        "armor": "LML",
+        "hands": 1,
+        "total": 13,
+        "earliestCommonPoolStar": 1,
+        "sampleEquipmentIds": [
+          "cr1_fan",
+          "cr_beastwall",
+          "affinity_cr1_light_head",
+          "affinity_cr1_medium_body",
+          "affinity_cr1_light_arm"
+        ],
+        "name": "扇＋大盾 / 軽中軽",
+        "admissible": false,
+        "question": "大盾防御と支援／術火力の両立を狙う境界。合計13で上限12を超える。"
+      }
+    ]
+  },
+  {
+    "id": "white_mage",
+    "name": "白魔道士",
+    "tier": "base",
+    "unlock": "開始時から選択可",
+    "jobUnlockGold": 0,
+    "primaryRole": "回復・治療・立て直し",
+    "secondaryRole": "治療・蘇生",
+    "strengths": [
+      "MP",
+      "MAG",
+      "RES",
+      "MND"
+    ],
+    "style": "即時回復・治療・継続回復・蘇生を使い分ける",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "片手杖で大盾を持てるが、残りの防具は抑える。盾SPDと回復順を実測。",
+    "standard": {
+      "main": "staff",
+      "offhand": "small_shield",
+      "armor": "LLL",
+      "hands": 1,
+      "total": 9,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_mirage",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "杖＋小盾 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "staff",
+      "offhand": "great_shield",
+      "armor": "LML",
+      "hands": 1,
+      "total": 14,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_beastwall",
+        "affinity_cr1_light_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "杖＋大盾 / 軽中軽"
+    },
+    "alternativeFocus": "大盾の白魔道士",
+    "blockedByWeight": {
+      "main": "staff",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "杖＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "bard",
+    "name": "吟遊詩人",
+    "tier": "base",
+    "unlock": "開始時から選択可",
+    "jobUnlockGold": 0,
+    "primaryRole": "継続的な全体支援",
+    "secondaryRole": "行動順・継戦支援",
+    "strengths": [
+      "MP",
+      "SPD"
+    ],
+    "style": "歌を維持・切替し、味方全体の能力を底上げ",
+    "cap": 12,
+    "bracket": "D",
+    "sensitivityCap": 12,
+    "reason": "両手楽器で歌／扇＋盾で先手と耐久。中装＋片手楽器＋小盾は13で不可。",
+    "standard": {
+      "main": "instrument",
+      "offhand": null,
+      "armor": "LLL",
+      "hands": 2,
+      "total": 8,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_instrument",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "楽器 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "fan",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fan",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "扇＋小盾 / 中中中"
+    },
+    "alternativeFocus": "速度と制圧耐性を優先",
+    "blockedByWeight": {
+      "main": "instrument",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 24,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr_fairybell",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "楽器＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "paladin",
+    "name": "聖騎士",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "事前防護・加護",
+    "secondaryRole": "回復・反撃",
+    "strengths": [
+      "HP",
+      "DEF",
+      "RES"
+    ],
+    "style": "消費型の加護を付け、消費時に回復や反撃を起こす",
+    "cap": 25,
+    "bracket": "S",
+    "sensitivityCap": 24,
+    "reason": "加護を守る重装大盾を成立させる。杖型は攻撃技の条件を失う。",
+    "standard": {
+      "main": "hammer",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 24,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_hammer",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "鎚＋大盾 / 重重重"
+    },
+    "alternative": {
+      "main": "staff",
+      "offhand": "shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 14,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_ironfang_guard",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "杖＋盾 / 中中中"
+    },
+    "alternativeFocus": "杖による補助回復",
+    "blockedByWeight": null,
+    "specialBuilds": []
+  },
+  {
+    "id": "dark_knight",
+    "name": "暗黒騎士",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "HP消費・吸収攻撃",
+    "secondaryRole": "自己維持",
+    "strengths": [
+      "HP",
+      "STR"
+    ],
+    "style": "HPを攻撃へ投資し、吸収のタイミングを選んで回収",
+    "cap": 21,
+    "bracket": "A",
+    "sensitivityCap": 21,
+    "reason": "大剣＋全重装を許すが重盾との併用や行動順で代償。",
+    "standard": {
+      "main": "greatsword",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 21,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_greatsword",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "大剣 / 重重重"
+    },
+    "alternative": {
+      "main": "scythe",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 2,
+      "total": 13,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_scythe",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "鎌 / 中中中"
+    },
+    "alternativeFocus": "吸収と出血の切替",
+    "blockedByWeight": {
+      "main": "gun",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 25,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_gun",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "銃＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "berserker",
+    "name": "狂戦士",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "攻撃継続・短期火力",
+    "secondaryRole": "範囲掃討・自己制御",
+    "strengths": [
+      "HP",
+      "STR"
+    ],
+    "style": "攻撃継続で怒りを蓄え、火力と被ダメージが増す。鎮心も選べる",
+    "cap": 21,
+    "bracket": "A",
+    "sensitivityCap": 21,
+    "reason": "斧二刀で火力を取り得るが盾を失う。専用パッシブを前提とする。",
+    "standard": {
+      "main": "axe",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 2,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "axe_2h_s1",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "斧 / 中中中"
+    },
+    "alternative": {
+      "main": "axe",
+      "offhand": "axe",
+      "armor": "HMM",
+      "hands": 1,
+      "total": 18,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "axe_t2",
+        "axe_t2",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "斧＋斧 / 重中中",
+      "requiresLearnedEquippedDualWieldFor": [
+        "axe"
+      ]
+    },
+    "alternativeFocus": "怒りの二刀流",
+    "blockedByWeight": {
+      "main": "axe",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 24,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "axe_t2",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "斧＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "samurai",
+    "name": "侍",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "構え・先読み",
+    "secondaryRole": "受け流し・雷属性",
+    "strengths": [
+      "STR",
+      "DEX"
+    ],
+    "style": "攻め・受け流しの構えを切り替え、次の展開に備える",
+    "cap": 18,
+    "bracket": "B",
+    "sensitivityCap": 18,
+    "reason": "二刀／片手＋盾／両手刀を役割別に選ぶ。二刀は刀パッシブが必要。",
+    "standard": {
+      "main": "katana",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 13,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_katana",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "刀＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "katana",
+      "offhand": "katana",
+      "armor": "MHM",
+      "hands": 1,
+      "total": 17,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_katana",
+        "cr1_katana",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "刀＋刀 / 中重中",
+      "requiresLearnedEquippedDualWieldFor": [
+        "katana"
+      ]
+    },
+    "alternativeFocus": "重胴で受け流し",
+    "blockedByWeight": {
+      "main": "katana",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_katana",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "刀＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "gladiator",
+    "name": "剣闘士",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "決闘・受け流し・反撃",
+    "secondaryRole": "単体反撃・誘導",
+    "strengths": [
+      "STR",
+      "DEF"
+    ],
+    "style": "敵1体を挑発し、その相手との攻防を有利に進める",
+    "cap": 21,
+    "bracket": "A",
+    "sensitivityCap": 21,
+    "reason": "決闘に必要な受けと攻めを成立させるが、大盾＋全重装は武器が軽い場合のみ。",
+    "standard": {
+      "main": "greatsword",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 2,
+      "total": 14,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_greatsword",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "大剣 / 中中中"
+    },
+    "alternative": {
+      "main": "sword",
+      "offhand": "sword",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 21,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_sword",
+        "cr1_sword",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "剣＋剣 / 重重重",
+      "requiresLearnedEquippedDualWieldFor": [
+        "sword"
+      ]
+    },
+    "alternativeFocus": "剣二刀の決闘",
+    "blockedByWeight": {
+      "main": "sword",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_sword",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "剣＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "warrior_monk",
+    "name": "僧兵",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "祈りと武器攻撃の往復",
+    "secondaryRole": "RES防護",
+    "strengths": [
+      "STR",
+      "RES"
+    ],
+    "style": "祈りや支援で力を蓄え、武器技で放つ",
+    "cap": 18,
+    "bracket": "B",
+    "sensitivityCap": 18,
+    "reason": "祈りから槍撃へ移る中装型。鎚や杖で打撃・回復に寄せる余地。",
+    "standard": {
+      "main": "spear",
+      "offhand": "shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 16,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_spear",
+        "cr_ironfang_guard",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "槍＋盾 / 中中中"
+    },
+    "alternative": {
+      "main": "staff",
+      "offhand": "small_shield",
+      "armor": "LHM",
+      "hands": 1,
+      "total": 15,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_mirage",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "杖＋小盾 / 軽重中"
+    },
+    "alternativeFocus": "片手杖で加護",
+    "blockedByWeight": {
+      "main": "spear",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 25,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_spear",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "槍＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "ascetic",
+    "name": "修験者",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "自己維持・気功・逆境耐久",
+    "secondaryRole": "耐性・自己立て直し",
+    "strengths": [
+      "HP",
+      "STR",
+      "RES"
+    ],
+    "style": "攻撃と調息を交互に使い、異常や消耗の中でも粘る",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "調息による自己維持が軸。拳＋全重装は17で不可、重胴だけは選べる。",
+    "standard": {
+      "main": "fist",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 2,
+      "total": 10,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fist",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "拳 / 中中中"
+    },
+    "alternative": {
+      "main": "staff",
+      "offhand": "small_shield",
+      "armor": "LHM",
+      "hands": 1,
+      "total": 15,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_mirage",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "杖＋小盾 / 軽重中"
+    },
+    "alternativeFocus": "気功と杖を併用",
+    "blockedByWeight": {
+      "main": "fist",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 17,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fist",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "拳 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "executioner",
+    "name": "処刑人",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "低HPの敵の仕留め",
+    "secondaryRole": "出血・撃破時の余勢",
+    "strengths": [
+      "STR",
+      "LUK"
+    ],
+    "style": "出血などで削られた敵を見極め、重い一撃で仕留める",
+    "cap": 18,
+    "bracket": "B",
+    "sensitivityCap": 18,
+    "reason": "重い攻撃武器を許し、全身最高防御と処刑火力の同時成立を抑える。",
+    "standard": {
+      "main": "axe",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 14,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "axe_t2",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "斧＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "scythe",
+      "offhand": null,
+      "armor": "MHM",
+      "hands": 2,
+      "total": 16,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_scythe",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "鎌 / 中重中"
+    },
+    "alternativeFocus": "出血から仕留め",
+    "blockedByWeight": {
+      "main": "axe",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 24,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "axe_t2",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "斧＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "ninja",
+    "name": "忍者",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "分身・回避・忍術",
+    "secondaryRole": "忍術・反撃",
+    "strengths": [
+      "SPD"
+    ],
+    "style": "分身を回避・反撃・忍術強化にどう使うか選ぶ",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "分身と行動順が主。片手＋盾や軽い二刀を許すが、刀＋全重装は18で不可。",
+    "standard": {
+      "main": "katana",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 2,
+      "total": 11,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr_oborozuki",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "刀 / 中中中"
+    },
+    "alternative": {
+      "main": "dagger",
+      "offhand": "dagger",
+      "armor": "LLL",
+      "hands": 1,
+      "total": 8,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr1_dagger",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "短剣＋短剣 / 軽軽軽",
+      "requiresLearnedEquippedDualWieldFor": [
+        "dagger"
+      ]
+    },
+    "alternativeFocus": "継承二刀と回避",
+    "blockedByWeight": {
+      "main": "katana",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_katana",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "刀＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "assassin",
+    "name": "暗殺者",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "状態異常・隙への一撃",
+    "secondaryRole": "先手妨害",
+    "strengths": [
+      "DEX",
+      "SPD"
+    ],
+    "style": "仲間の妨害や状態異常が作った好機を利用",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "短剣で速度と弱体連携、弓では重量を払い射撃を選択する。",
+    "standard": {
+      "main": "dagger",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "短剣＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "bow",
+      "offhand": null,
+      "armor": "LHM",
+      "hands": 2,
+      "total": 14,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "bow_t2",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "弓 / 軽重中"
+    },
+    "alternativeFocus": "遠距離から追い打ち",
+    "blockedByWeight": {
+      "main": "dagger",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 22,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "短剣＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "bounty_hunter",
+    "name": "賞金稼ぎ",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "特定標的の追跡・拘束",
+    "secondaryRole": "妨害・対標的支援",
+    "strengths": [
+      "DEX"
+    ],
+    "style": "標的を指定し、追い続けるほど攻撃や拘束を強化",
+    "cap": 18,
+    "bracket": "B",
+    "sensitivityCap": 18,
+    "reason": "追跡・拘束の長引く戦いに中装を許す。射撃＋全重装は20で不可。",
+    "standard": {
+      "main": "bow",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 2,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "bow_t2",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "弓 / 中中中"
+    },
+    "alternative": {
+      "main": "gun",
+      "offhand": "shield",
+      "armor": "LHM",
+      "hands": 1,
+      "total": 18,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_gun",
+        "cr_ironfang_guard",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "銃＋盾 / 軽重中"
+    },
+    "alternativeFocus": "銃で拘束役",
+    "blockedByWeight": {
+      "main": "bow",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 19,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "bow_t2",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "弓 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "dragoon",
+    "name": "竜騎士",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "跳躍・槍・対竜",
+    "secondaryRole": "大技回避・竜対策",
+    "strengths": [
+      "HP",
+      "STR"
+    ],
+    "style": "跳躍で大技を避け、着地で強襲。竜特攻と対竜防御も持つ",
+    "cap": 21,
+    "bracket": "A",
+    "sensitivityCap": 21,
+    "reason": "跳躍用の槍と前衛耐久は両立。片手と両手の槍は別の実物を使う。",
+    "standard": {
+      "main": "spear",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 20,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "spear_2h_s1",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "槍 / 重重重"
+    },
+    "alternative": {
+      "main": "spear",
+      "offhand": "shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 16,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_spear",
+        "cr_ironfang_guard",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "槍＋盾 / 中中中"
+    },
+    "alternativeFocus": "片手槍で耐久支援",
+    "blockedByWeight": {
+      "main": "spear",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 25,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_spear",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "槍＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "gunner",
+    "name": "銃士",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "特殊弾・物理射撃",
+    "secondaryRole": "属性・妨害弾",
+    "strengths": [
+      "SPD",
+      "LUK"
+    ],
+    "style": "通常射撃と限られた属性・妨害用の特殊弾を撃ち分ける",
+    "cap": 18,
+    "bracket": "B",
+    "sensitivityCap": 17,
+    "reason": "標準18で銃二丁＋全中装がちょうど成立。盾・重装を欲しければ片手に戻す。",
+    "standard": {
+      "main": "gun",
+      "offhand": "shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 16,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_gun",
+        "cr_ironfang_guard",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "銃＋盾 / 中中中"
+    },
+    "alternative": {
+      "main": "gun",
+      "offhand": "gun",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 18,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_gun",
+        "cr1_gun",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "銃＋銃 / 中中中",
+      "requiresLearnedEquippedDualWieldFor": [
+        "gun"
+      ]
+    },
+    "alternativeFocus": "銃二丁",
+    "blockedByWeight": {
+      "main": "gun",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 25,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_gun",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "銃＋大盾 / 重重重"
+    },
+    "specialBuilds": [
+      {
+        "main": "gun",
+        "offhand": "great_shield",
+        "armor": "LLL",
+        "hands": 1,
+        "total": 14,
+        "earliestCommonPoolStar": 1,
+        "sampleEquipmentIds": [
+          "cr1_gun",
+          "cr_beastwall",
+          "affinity_cr1_light_head",
+          "affinity_cr1_light_body",
+          "affinity_cr1_light_arm"
+        ],
+        "name": "銃＋大盾 / 軽軽軽",
+        "admissible": true,
+        "question": "片手銃＋盾と二丁を比較。盾で手数を買えるか。"
+      },
+      {
+        "main": "gun",
+        "offhand": "gun",
+        "armor": "HMM",
+        "hands": 1,
+        "total": 20,
+        "earliestCommonPoolStar": 1,
+        "sampleEquipmentIds": [
+          "cr1_gun",
+          "cr1_gun",
+          "affinity_cr1_heavy_head",
+          "affinity_cr1_medium_body",
+          "affinity_cr1_medium_arm"
+        ],
+        "name": "銃＋銃 / 重中中",
+        "requiresLearnedEquippedDualWieldFor": [
+          "gun"
+        ],
+        "admissible": false,
+        "question": "銃二丁＋重頭は上限18を2超過。軽頭腕と重胴なら19で1超過。"
+      }
+    ]
+  },
+  {
+    "id": "pirate",
+    "name": "海賊",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "開幕強襲・撃破の勢い",
+    "secondaryRole": "撃破起点の味方支援",
+    "strengths": [
+      "HP",
+      "STR"
+    ],
+    "style": "開幕や撃破直後の勢いを利用して攻め続ける",
+    "cap": 18,
+    "bracket": "B",
+    "sensitivityCap": 18,
+    "reason": "開幕速度と盾のSPDにトレードオフ。全重装の斧は19で不可。",
+    "standard": {
+      "main": "axe",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 14,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "axe_t2",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "斧＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "sword",
+      "offhand": "shield",
+      "armor": "MHM",
+      "hands": 1,
+      "total": 17,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_sword",
+        "cr_ironfang_guard",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "剣＋盾 / 中重中"
+    },
+    "alternativeFocus": "盾付き斬り込み",
+    "blockedByWeight": {
+      "main": "axe",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 24,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "axe_t2",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "斧＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "spellblade",
+    "name": "魔法剣士",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "属性付与・物理魔法複合",
+    "secondaryRole": "属性弱点の対策",
+    "strengths": [
+      "STR"
+    ],
+    "style": "武器へ1属性を付与し、相性を読んで武器技を強化",
+    "cap": 18,
+    "bracket": "B",
+    "sensitivityCap": 18,
+    "reason": "属性を付与する前衛の中装を保証。剣＋大盾＋全重装は23で不可。",
+    "standard": {
+      "main": "sword",
+      "offhand": "shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 14,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_sword",
+        "cr_ironfang_guard",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "剣＋盾 / 中中中"
+    },
+    "alternative": {
+      "main": "katana",
+      "offhand": "small_shield",
+      "armor": "MHM",
+      "hands": 1,
+      "total": 16,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_katana",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "刀＋小盾 / 中重中"
+    },
+    "alternativeFocus": "刀で混合属性を狙う",
+    "blockedByWeight": {
+      "main": "sword",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_sword",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "剣＋大盾 / 重重重"
+    },
+    "specialBuilds": [
+      {
+        "main": "sword",
+        "offhand": "small_shield",
+        "armor": "LHM",
+        "hands": 1,
+        "total": 15,
+        "earliestCommonPoolStar": 1,
+        "sampleEquipmentIds": [
+          "cr1_sword",
+          "cr_mirage",
+          "affinity_cr1_light_head",
+          "affinity_cr1_heavy_body",
+          "affinity_cr1_medium_arm"
+        ],
+        "name": "剣＋小盾 / 軽重中",
+        "admissible": true,
+        "question": "物理と魔法を両立。現行の専用付与と検証C50を独立に測り、無条件の50:50合成はしない。"
+      }
+    ]
+  },
+  {
+    "id": "elementalist",
+    "name": "精霊術士",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "属性の場・継続的な優位",
+    "secondaryRole": "属性耐性・防護",
+    "strengths": [
+      "MP",
+      "MAG",
+      "RES"
+    ],
+    "style": "属性の場を1つ展開し、敵味方への影響を読んで切り替える",
+    "cap": 12,
+    "bracket": "D",
+    "sensitivityCap": 12,
+    "reason": "属性の場とMAGが軸。重胴は片手盾を手放す場合に成立。",
+    "standard": {
+      "main": "staff",
+      "offhand": "small_shield",
+      "armor": "LLL",
+      "hands": 1,
+      "total": 9,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_mirage",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "杖＋小盾 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "LHL",
+      "hands": 2,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "魔導書 / 軽重軽"
+    },
+    "alternativeFocus": "重胴の場術",
+    "blockedByWeight": {
+      "main": "staff",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "杖＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "witch",
+    "name": "魔女",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "使い魔・氷闇の術・妨害",
+    "secondaryRole": "使い魔の追撃",
+    "strengths": [
+      "MP",
+      "MAG"
+    ],
+    "style": "自分の魔法に使い魔が反応し、妨害や追撃を行う",
+    "cap": 12,
+    "bracket": "D",
+    "sensitivityCap": 12,
+    "reason": "鎌術と魔法を分ける。鎌＋全中装13を避けるなら一部軽装。",
+    "standard": {
+      "main": "scythe",
+      "offhand": null,
+      "armor": "LLL",
+      "hands": 2,
+      "total": 9,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_scythe",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "鎌 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 2,
+      "total": 11,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "魔導書 / 中中中"
+    },
+    "alternativeFocus": "魔導書で使い魔特化",
+    "blockedByWeight": {
+      "main": "scythe",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 20,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_scythe",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "鎌 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "hexer",
+    "name": "呪術師",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "敵行動への呪印・弱体",
+    "secondaryRole": "弱体・状態異常",
+    "strengths": [
+      "MP",
+      "MAG",
+      "RES"
+    ],
+    "style": "敵行動を条件に呪印を発動。敵側の状態異常も活用",
+    "cap": 12,
+    "bracket": "D",
+    "sensitivityCap": 12,
+    "reason": "鞭を持ててもSTR側の通常攻撃との相性は別。妨害と通常掃討の混成案。",
+    "standard": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "LLL",
+      "hands": 2,
+      "total": 7,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "魔導書 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "whip",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 1,
+      "total": 11,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_whip",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "鞭 / 中中中"
+    },
+    "alternativeFocus": "鞭と呪印",
+    "blockedByWeight": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 18,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "魔導書 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "necromancer",
+    "name": "死霊術師",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "魂の蓄積・亡霊・吸収",
+    "secondaryRole": "魂による吸収・遅延",
+    "strengths": [
+      "MP",
+      "MAG",
+      "RES"
+    ],
+    "style": "ダメージや撃破などから魂を蓄え、亡霊や吸収へ使う",
+    "cap": 12,
+    "bracket": "D",
+    "sensitivityCap": 12,
+    "reason": "鎌＋全中装は13。鎌術を残す場合は中装と軽装を混ぜる。",
+    "standard": {
+      "main": "scythe",
+      "offhand": null,
+      "armor": "LLL",
+      "hands": 2,
+      "total": 9,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_scythe",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "鎌 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 2,
+      "total": 11,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "魔導書 / 中中中"
+    },
+    "alternativeFocus": "鎌を手放して耐久",
+    "blockedByWeight": {
+      "main": "scythe",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 20,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_scythe",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "鎌 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "onmyoji",
+    "name": "陰陽師",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "光闇の交互使用・符術",
+    "secondaryRole": "結界・妨害対策",
+    "strengths": [
+      "MP",
+      "MAG",
+      "RES"
+    ],
+    "style": "陰と陽の術を交互に使い、術や結界を強める",
+    "cap": 12,
+    "bracket": "D",
+    "sensitivityCap": 12,
+    "reason": "符術の順番とRESを支援。重い胴による速度低下との比較が重要。",
+    "standard": {
+      "main": "fan",
+      "offhand": "small_shield",
+      "armor": "LLL",
+      "hands": 1,
+      "total": 8,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fan",
+        "cr_mirage",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "扇＋小盾 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "fan",
+      "offhand": null,
+      "armor": "LHL",
+      "hands": 1,
+      "total": 11,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fan",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "扇 / 軽重軽"
+    },
+    "alternativeFocus": "重胴と符術",
+    "blockedByWeight": {
+      "main": "fan",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 22,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fan",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "扇＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "shrine_maiden",
+    "name": "巫女",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "異常予防・浄化・神楽",
+    "secondaryRole": "継続回復・防護",
+    "strengths": [
+      "MP",
+      "RES"
+    ],
+    "style": "厄除け・防護・再生の神楽を選び、災厄に備える",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "治療役として耐久の代替を許す。速度に寄せる神楽と選択が分かれる。",
+    "standard": {
+      "main": "fan",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fan",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "扇＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "staff",
+      "offhand": "great_shield",
+      "armor": "LML",
+      "hands": 1,
+      "total": 14,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_beastwall",
+        "affinity_cr1_light_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "杖＋大盾 / 軽中軽"
+    },
+    "alternativeFocus": "盾で神楽を維持",
+    "blockedByWeight": {
+      "main": "fan",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 22,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fan",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "扇＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "summoner",
+    "name": "召喚士",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "契約先選択・一時的な大効果",
+    "secondaryRole": "一時防護・回復召喚",
+    "strengths": [
+      "MP",
+      "MAG",
+      "RES"
+    ],
+    "style": "攻撃・防護・回復の契約先を選んで呼ぶ。常設相棒とは区別",
+    "cap": 12,
+    "bracket": "D",
+    "sensitivityCap": 12,
+    "reason": "一度の大効果を出す準備を保つ中軽装の混成。全重装は不可。",
+    "standard": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "LLL",
+      "hands": 2,
+      "total": 7,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "魔導書 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "staff",
+      "offhand": "shield",
+      "armor": "LML",
+      "hands": 1,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_ironfang_guard",
+        "affinity_cr1_light_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "杖＋盾 / 軽中軽"
+    },
+    "alternativeFocus": "盾で召喚ターンを確保",
+    "blockedByWeight": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 18,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "魔導書 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "druid",
+    "name": "ドルイド",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "植物の成長・変身",
+    "secondaryRole": "拘束・全体回復",
+    "strengths": [
+      "MP",
+      "MAG",
+      "RES"
+    ],
+    "style": "育つ植物を仕込み、人型の術と獣化を使い分ける",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "設置後の継続戦闘を許すが、杖＋大盾＋全中装は16で不可。",
+    "standard": {
+      "main": "staff",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 13,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "杖＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "scythe",
+      "offhand": null,
+      "armor": "LHL",
+      "hands": 2,
+      "total": 14,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_scythe",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "鎌 / 軽重軽"
+    },
+    "alternativeFocus": "鎌で獣化・設置",
+    "blockedByWeight": {
+      "main": "staff",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "杖＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "astrologer",
+    "name": "占星術師",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "予兆・遅延発動・先読み",
+    "secondaryRole": "遅延防護",
+    "strengths": [
+      "MP",
+      "MAG",
+      "RES"
+    ],
+    "style": "未来のターンへ攻撃や加護を予約し、発動時刻を組み立てる",
+    "cap": 12,
+    "bracket": "D",
+    "sensitivityCap": 12,
+    "reason": "遅延の仕込みに速度か耐久を選ぶ。低重量扇でも全重装は不可。",
+    "standard": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "LLL",
+      "hands": 2,
+      "total": 7,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "魔導書 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "fan",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fan",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "扇＋小盾 / 中中中"
+    },
+    "alternativeFocus": "先手で予兆を仕込む",
+    "blockedByWeight": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 18,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "魔導書 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "beastmaster",
+    "name": "魔獣使い",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "相棒との継続連携",
+    "secondaryRole": "相棒の立て直し",
+    "strengths": [
+      "HP",
+      "STR",
+      "DEX"
+    ],
+    "style": "相棒1体と戦い、命令や連携を選ぶ。属性技もSTR参照可",
+    "cap": 18,
+    "bracket": "B",
+    "sensitivityCap": 18,
+    "reason": "相棒の保守と主人の装甲を配分。鞭＋全重装は可能だが盾は追加不可。",
+    "standard": {
+      "main": "whip",
+      "offhand": "shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 14,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_whip",
+        "cr_ironfang_guard",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "鞭＋盾 / 中中中"
+    },
+    "alternative": {
+      "main": "spear",
+      "offhand": "small_shield",
+      "armor": "MHM",
+      "hands": 1,
+      "total": 18,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_spear",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "槍＋小盾 / 中重中"
+    },
+    "alternativeFocus": "槍で相棒と前衛",
+    "blockedByWeight": {
+      "main": "whip",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_whip",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "鞭＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "puppeteer",
+    "name": "人形師",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "人形の手動操作・身代わり",
+    "secondaryRole": "人形修繕・攻撃",
+    "strengths": [
+      "MP",
+      "MAG",
+      "DEF"
+    ],
+    "style": "音や弦で人形の姿勢を切り替え、攻撃・防御・修繕を選ぶ",
+    "cap": 12,
+    "bracket": "D",
+    "sensitivityCap": 12,
+    "reason": "自身の高DEF成長と装甲が人形へ相乗するため、低い上限で監視。",
+    "standard": {
+      "main": "instrument",
+      "offhand": null,
+      "armor": "LLL",
+      "hands": 1,
+      "total": 8,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr_fairybell",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "楽器 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "LHL",
+      "hands": 2,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "魔導書 / 軽重軽"
+    },
+    "alternativeFocus": "重胴で身代わりを試す",
+    "blockedByWeight": {
+      "main": "instrument",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 24,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr_fairybell",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "楽器＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "dancer",
+    "name": "踊り子",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "舞の順番・即応支援・魅了",
+    "secondaryRole": "治療・妨害",
+    "strengths": [
+      "SPD"
+    ],
+    "style": "舞の順番で、次の支援や妨害に追加効果",
+    "cap": 12,
+    "bracket": "D",
+    "sensitivityCap": 12,
+    "reason": "支援速度を重視しつつ、素早い短剣や耐性防具を選択できる。",
+    "standard": {
+      "main": "fan",
+      "offhand": "small_shield",
+      "armor": "LLL",
+      "hands": 1,
+      "total": 8,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fan",
+        "cr_mirage",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "扇＋小盾 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "dagger",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "短剣＋小盾 / 中中中"
+    },
+    "alternativeFocus": "短剣で即応支援",
+    "blockedByWeight": {
+      "main": "fan",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 22,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fan",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "扇＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "strategist",
+    "name": "軍師",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "次の行動の強化・行動順",
+    "secondaryRole": "先手補助・防護",
+    "strengths": [
+      "SPD"
+    ],
+    "style": "特定の仲間の次の行動を強化し、攻防のタイミングを整える",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "火力を直接MAGで伸ばす職ではない。速度と護身で重量を配分。",
+    "standard": {
+      "main": "fan",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fan",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "扇＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "sword",
+      "offhand": "shield",
+      "armor": "LHL",
+      "hands": 1,
+      "total": 15,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_sword",
+        "cr_ironfang_guard",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "剣＋盾 / 軽重軽"
+    },
+    "alternativeFocus": "前線の号令役",
+    "blockedByWeight": {
+      "main": "fan",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 22,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_fan",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "扇＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "jester",
+    "name": "道化師",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "囮・手品・敵行動の誘導",
+    "secondaryRole": "囮・安全確保",
+    "strengths": [
+      "SPD",
+      "LUK"
+    ],
+    "style": "仕掛けを選んで狙いや行動を誘導。賭博師より結果を選びやすい",
+    "cap": 12,
+    "bracket": "D",
+    "sensitivityCap": 12,
+    "reason": "主に誘導と速度。重装・盾の両立はできず、味方への役割分担が残る。",
+    "standard": {
+      "main": "instrument",
+      "offhand": null,
+      "armor": "LLL",
+      "hands": 2,
+      "total": 8,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_instrument",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "楽器 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "dagger",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "短剣＋小盾 / 中中中"
+    },
+    "alternativeFocus": "短剣で囮と回避",
+    "blockedByWeight": {
+      "main": "instrument",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 24,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr_fairybell",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "楽器＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "gambler",
+    "name": "賭博師",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "確率と見返りの選択",
+    "secondaryRole": "失敗時の最低効果",
+    "strengths": [
+      "SPD",
+      "LUK"
+    ],
+    "style": "安定した効果と大きな賭けを選び、外れた際の補助も持つ",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "銃＋中装13は成立、標準盾を加えると16。高火力銃の重装化を抑える。",
+    "standard": {
+      "main": "gun",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 1,
+      "total": 13,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_gun",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "銃 / 中中中"
+    },
+    "alternative": {
+      "main": "dagger",
+      "offhand": "great_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 15,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr_beastwall",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "短剣＋大盾 / 中中中"
+    },
+    "alternativeFocus": "大盾で賭けを支える",
+    "blockedByWeight": {
+      "main": "gun",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 25,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_gun",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "銃＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "apothecary",
+    "name": "薬師",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "薬による即応・毒・治療",
+    "secondaryRole": "予防・毒",
+    "strengths": [
+      "SPD",
+      "MND"
+    ],
+    "style": "薬を選んで回復・治療・予防・毒を使い分ける",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "薬は職固有性能が中心。火力武器＋重装を無償で得ないようにする。",
+    "standard": {
+      "main": "dagger",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "短剣＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "staff",
+      "offhand": "shield",
+      "armor": "LHL",
+      "hands": 1,
+      "total": 15,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_ironfang_guard",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "杖＋盾 / 軽重軽"
+    },
+    "alternativeFocus": "重胴で薬の手番を確保",
+    "blockedByWeight": {
+      "main": "dagger",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 22,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "短剣＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "alchemist",
+    "name": "錬金術師",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "素材の組み合わせ・薬品攻撃",
+    "secondaryRole": "調合支援・石化",
+    "strengths": [
+      "MP",
+      "MAG"
+    ],
+    "style": "素材や触媒を組み合わせて属性攻撃・石化薬・支援薬を作る",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "銃射出とMAGを別々に伸ばす選択。大盾・銃を同時に使うと中装は収まらない。",
+    "standard": {
+      "main": "gun",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 15,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_gun",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "銃＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "LHM",
+      "hands": 2,
+      "total": 13,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "魔導書 / 軽重中"
+    },
+    "alternativeFocus": "魔導書で属性攻撃",
+    "blockedByWeight": {
+      "main": "gun",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 25,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_gun",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "銃＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "machinist",
+    "name": "機工士",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "設置・改造・整備",
+    "secondaryRole": "装置整備・継戦",
+    "strengths": [
+      "STR"
+    ],
+    "style": "機械を設置し、改造や整備で継続稼働させる",
+    "cap": 18,
+    "bracket": "B",
+    "sensitivityCap": 18,
+    "reason": "設置前衛として中装と盾を保証。武器重量が重い構成は全重装不可。",
+    "standard": {
+      "main": "hammer",
+      "offhand": "shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 15,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_hammer",
+        "cr_ironfang_guard",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "鎚＋盾 / 中中中"
+    },
+    "alternative": {
+      "main": "gun",
+      "offhand": "small_shield",
+      "armor": "MHM",
+      "hands": 1,
+      "total": 18,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_gun",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "銃＋小盾 / 中重中"
+    },
+    "alternativeFocus": "銃で機械と役割分担",
+    "blockedByWeight": {
+      "main": "hammer",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 24,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_hammer",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "鎚＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "merchant",
+    "name": "商人",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "物資補給・在庫の融通",
+    "secondaryRole": "戦闘中の攻防補給",
+    "strengths": [
+      "LUK"
+    ],
+    "style": "戦闘用在庫を選び、補給・交換・一括配送で支える",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "補給効果はそのまま。軽装・銃を許すが全重装での同時火力は不可。",
+    "standard": {
+      "main": "dagger",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "短剣＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "gun",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 15,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_gun",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "銃＋小盾 / 中中中"
+    },
+    "alternativeFocus": "銃で物資役を護身",
+    "blockedByWeight": {
+      "main": "dagger",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 22,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "短剣＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "cook",
+    "name": "料理人",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "準備して得る持続支援",
+    "secondaryRole": "軽食・回復",
+    "strengths": [
+      "HP",
+      "MP"
+    ],
+    "style": "仕込みの完成を見越し、料理と軽食を使い分ける",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "仕込み中の被弾対策に胴だけ重装を許す。全重装は不可。",
+    "standard": {
+      "main": "dagger",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 12,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "短剣＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "hammer",
+      "offhand": "small_shield",
+      "armor": "LHL",
+      "hands": 1,
+      "total": 15,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_hammer",
+        "cr_mirage",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "鎚＋小盾 / 軽重軽"
+    },
+    "alternativeFocus": "鎚で仕込み後に前衛補助",
+    "blockedByWeight": {
+      "main": "dagger",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 22,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_dagger",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "短剣＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "archaeologist",
+    "name": "考古学者",
+    "tier": "additional",
+    "unlock": "神殿で 3,000Gで解放、初回転職500G",
+    "jobUnlockGold": 3000,
+    "primaryRole": "鑑定・遺物の使い分け",
+    "secondaryRole": "敵情報・防護",
+    "strengths": [
+      "MAG"
+    ],
+    "style": "敵情報を一部調べ、状況に合う遺物を起動する",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "探索の遺物運用を維持。軽い装備で衣類と鞭の入替に意味を持たせる。",
+    "standard": {
+      "main": "whip",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 13,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_whip",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "鞭＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "LHM",
+      "hands": 2,
+      "total": 13,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_light_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "魔導書 / 軽重中"
+    },
+    "alternativeFocus": "研究役の高耐久胴",
+    "blockedByWeight": {
+      "main": "whip",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_whip",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "鞭＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "hero",
+    "name": "勇者",
+    "tier": "legendary",
+    "unlock": "神殿で 12,000Gで解放、初回転職500G",
+    "jobUnlockGold": 12000,
+    "primaryRole": "危機からの反攻・救援",
+    "secondaryRole": "護衛・弱点攻略",
+    "strengths": [
+      "HP",
+      "STR"
+    ],
+    "style": "弱点攻撃・護衛・危機の克服から勇気を得て攻勢へつなぐ",
+    "cap": 21,
+    "bracket": "A",
+    "sensitivityCap": 21,
+    "reason": "攻撃と救援の両立。騎士の全重装大盾23には届かず、同職を上書きしない。",
+    "standard": {
+      "main": "sword",
+      "offhand": "shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 21,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_sword",
+        "cr_ironfang_guard",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "剣＋盾 / 重重重"
+    },
+    "alternative": {
+      "main": "spear",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 15,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_spear",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "槍＋小盾 / 中中中"
+    },
+    "alternativeFocus": "槍で援護する軽装前衛",
+    "blockedByWeight": {
+      "main": "sword",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_sword",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "剣＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "demon_lord",
+    "name": "魔王",
+    "tier": "legendary",
+    "unlock": "神殿で 12,000Gで解放、初回転職500G",
+    "jobUnlockGold": 12000,
+    "primaryRole": "高消費の権能・強力な変身",
+    "secondaryRole": "変身・武器攻撃",
+    "strengths": [
+      "HP",
+      "MP",
+      "MAG"
+    ],
+    "style": "大きなMP消費に見合う権能で圧倒し、魔王化へつなげる",
+    "cap": 18,
+    "bracket": "B",
+    "sensitivityCap": 17,
+    "reason": "大剣＋全重装21は不可。一方で書＋全重装18が成立するので、攻撃魔法と耐久の監視対象。",
+    "standard": {
+      "main": "greatsword",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 2,
+      "total": 14,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_greatsword",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "大剣 / 中中中"
+    },
+    "alternative": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 18,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "魔導書 / 重重重"
+    },
+    "alternativeFocus": "書と重装で魔王化を試す",
+    "blockedByWeight": {
+      "main": "greatsword",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 21,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_greatsword",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "大剣 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "sword_saint",
+    "name": "剣聖",
+    "tier": "legendary",
+    "unlock": "神殿で 12,000Gで解放、初回転職500G",
+    "jobUnlockGold": 12000,
+    "primaryRole": "同じ技を極める武器攻撃",
+    "secondaryRole": "燃費・高精度",
+    "strengths": [
+      "STR",
+      "DEX",
+      "SPD"
+    ],
+    "style": "同じ武器技の継続使用で、威力・精度・燃費を高める",
+    "cap": 18,
+    "bracket": "B",
+    "sensitivityCap": 18,
+    "reason": "剣技の専門性を技能で表す。重量は騎士・戦士未満、二刀はマスターを習得・セット後。",
+    "standard": {
+      "main": "katana",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 2,
+      "total": 11,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr_oborozuki",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "刀 / 中中中"
+    },
+    "alternative": {
+      "main": "katana",
+      "offhand": "sword",
+      "armor": "MHM",
+      "hands": 1,
+      "total": 17,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_katana",
+        "cr1_sword",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "刀＋剣 / 中重中",
+      "requiresLearnedEquippedDualWieldFor": [
+        "katana",
+        "sword"
+      ]
+    },
+    "alternativeFocus": "二刀流マスターの混成",
+    "blockedByWeight": {
+      "main": "katana",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_katana",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "刀＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "sage",
+    "name": "賢者",
+    "tier": "legendary",
+    "unlock": "神殿で 12,000Gで解放、初回転職500G",
+    "jobUnlockGold": 12000,
+    "primaryRole": "魔法の記憶・組み合わせ",
+    "secondaryRole": "属性対応・術式再準備",
+    "strengths": [
+      "MP",
+      "MAG",
+      "RES"
+    ],
+    "style": "魔法1つを記憶し、別の魔法と組み合わせて発動する",
+    "cap": 12,
+    "bracket": "D",
+    "sensitivityCap": 12,
+    "reason": "伝説でも純魔法の重量枠は黒魔道士と同等。火力と重装を同時強化しない。",
+    "standard": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "LLL",
+      "hands": 2,
+      "total": 7,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_light_head",
+        "affinity_cr1_light_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "魔導書 / 軽軽軽"
+    },
+    "alternative": {
+      "main": "staff",
+      "offhand": "small_shield",
+      "armor": "LML",
+      "hands": 1,
+      "total": 11,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_mirage",
+        "affinity_cr1_light_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "杖＋小盾 / 軽中軽"
+    },
+    "alternativeFocus": "盾と記憶魔法",
+    "blockedByWeight": {
+      "main": "tome",
+      "offhand": null,
+      "armor": "HHH",
+      "hands": 2,
+      "total": 18,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_tome",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "魔導書 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "saint",
+    "name": "聖者",
+    "tier": "legendary",
+    "unlock": "神殿で 12,000Gで解放、初回転職500G",
+    "jobUnlockGold": 12000,
+    "primaryRole": "壊滅からの救済・奇跡",
+    "secondaryRole": "蘇生・致命傷対策",
+    "strengths": [
+      "MP",
+      "MAG",
+      "RES",
+      "MND"
+    ],
+    "style": "大きな救済効果と致命傷への備え。日常回復は専門職と分担",
+    "cap": 15,
+    "bracket": "C",
+    "sensitivityCap": 15,
+    "reason": "白魔道士と同枠。差は救済効果・AP・MPで、重量を上位報酬にしない。",
+    "standard": {
+      "main": "staff",
+      "offhand": "small_shield",
+      "armor": "MMM",
+      "hands": 1,
+      "total": 13,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_mirage",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "杖＋小盾 / 中中中"
+    },
+    "alternative": {
+      "main": "staff",
+      "offhand": "great_shield",
+      "armor": "LML",
+      "hands": 1,
+      "total": 14,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_beastwall",
+        "affinity_cr1_light_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_light_arm"
+      ],
+      "name": "杖＋大盾 / 軽中軽"
+    },
+    "alternativeFocus": "大盾で救済ターンを確保",
+    "blockedByWeight": {
+      "main": "staff",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 23,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_staff",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "杖＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  },
+  {
+    "id": "overlord",
+    "name": "覇王",
+    "tier": "legendary",
+    "unlock": "神殿で 12,000Gで解放、初回転職500G",
+    "jobUnlockGold": 12000,
+    "primaryRole": "仲間の攻勢を束ねる前衛",
+    "secondaryRole": "集中火力・防護",
+    "strengths": [
+      "HP",
+      "STR",
+      "DEF"
+    ],
+    "style": "仲間の攻撃行動から覇気を蓄え、自身の大技へ集約",
+    "cap": 21,
+    "bracket": "A",
+    "sensitivityCap": 21,
+    "reason": "他の攻撃前衛と同枠。盾役の最重量域にはせず仲間の攻勢を束ねる。",
+    "standard": {
+      "main": "axe",
+      "offhand": "small_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 21,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "axe_t2",
+        "cr_mirage",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "斧＋小盾 / 重重重"
+    },
+    "alternative": {
+      "main": "greatsword",
+      "offhand": null,
+      "armor": "MMM",
+      "hands": 2,
+      "total": 14,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "cr1_greatsword",
+        "affinity_cr1_medium_head",
+        "affinity_cr1_medium_body",
+        "affinity_cr1_medium_arm"
+      ],
+      "name": "大剣 / 中中中"
+    },
+    "alternativeFocus": "覇気の大剣型",
+    "blockedByWeight": {
+      "main": "axe",
+      "offhand": "great_shield",
+      "armor": "HHH",
+      "hands": 1,
+      "total": 24,
+      "earliestCommonPoolStar": 1,
+      "sampleEquipmentIds": [
+        "axe_t2",
+        "cr_beastwall",
+        "affinity_cr1_heavy_head",
+        "affinity_cr1_heavy_body",
+        "affinity_cr1_heavy_arm"
+      ],
+      "name": "斧＋大盾 / 重重重"
+    },
+    "specialBuilds": []
+  }
+]
