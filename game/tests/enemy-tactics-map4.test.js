@@ -103,3 +103,18 @@ test('リュザンは後半に雷通常、沈黙なら原鱗の牙へ戻して�
   assert.deepEqual(choices.filter(o=>o.skill.basic).map(o=>[o.skill.name,o.skill.magic]),[['原鱗の牙',false]]);
   assert.equal(choices.some(o=>o.skill.kind==='charge'),false);
 });
+
+test('世代6の新行動も、公開済みのオリオン・ザイグ・カエロス通常攻撃対象2のルールを保持',()=>{
+  for(const [site,floor,id] of [[firm,3,'map4_canopy_orion'],['map4_thundercrest',4,'map4_ridge_zaig'],[firm,6,'map4_canopy_caeloth']]){
+    const storage=new MemoryStorage(),s=new GameSession({storage});
+    s.startNew(fresh());startRun(d,s,{dungeonId:'map1_grassland',stoneId:'00',seed:7});
+    s.updateRun(r=>{
+      Object.assign(r,{dungeonId:site,floor,battleIndex:0,state:'ready',route:structuredClone(d.dungeonFloors.filter(f=>f.dungeonId===site))});
+      delete r.bounty;
+    });
+    startNextBattle(d,s);
+    const e=new GameSession({storage}).run.battle.enemies.find(e=>e.monsterId===id);
+    const authored=unit(id,site).skillProfile.skills;
+    assert.deepEqual(e.skillProfile.skills,authored.map(a=>a.basic?{...a,targets:2}:a));
+  }
+});
