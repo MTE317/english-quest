@@ -1,0 +1,96 @@
+{
+  "star": 2,
+  "site": "map2_sluice_ruins",
+  "referenceLevel": 10,
+  "enemyRevision": 7,
+  "results": [
+    {
+      "name": "★1+3",
+      "wins": 12,
+      "samples": 12,
+      "questions": 13.25,
+      "rounds": 2.83,
+      "hpUsed": 235.17,
+      "mpUsed": 46.25,
+      "defender": {
+        "def": 107,
+        "res": 81
+      },
+      "weaponPower": 35,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    },
+    {
+      "name": "★1+5",
+      "wins": 12,
+      "samples": 12,
+      "questions": 12.92,
+      "rounds": 2.83,
+      "hpUsed": 235.33,
+      "mpUsed": 45.33,
+      "defender": {
+        "def": 108,
+        "res": 82
+      },
+      "weaponPower": 37,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    },
+    {
+      "name": "★1+10",
+      "wins": 12,
+      "samples": 12,
+      "questions": 12.33,
+      "rounds": 2.58,
+      "hpUsed": 217.08,
+      "mpUsed": 47.67,
+      "defender": {
+        "def": 112,
+        "res": 85
+      },
+      "weaponPower": 44,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    },
+    {
+      "name": "★2+0",
+      "wins": 12,
+      "samples": 12,
+      "questions": 11.67,
+      "rounds": 2.33,
+      "hpUsed": 205.17,
+      "mpUsed": 47.58,
+      "defender": {
+        "def": 116,
+        "res": 86
+      },
+      "weaponPower": 53,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    }
+  ]
+}

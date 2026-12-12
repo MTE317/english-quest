@@ -2,7 +2,8 @@
 const routeIds=new Set(['map1_grassland','map1_well']);
 export const INTRO_EQUIPMENT_V1=1;
 export const introTrialActive=data=>data.introEquipmentTrial?.enabled===true;
-export const introTrialRoute=(run,id)=>run?.introEquipmentTrial===INTRO_EQUIPMENT_V1&&routeIds.has(id);
+export const introTrialRoute=(run,id,star)=>run?.introEquipmentTrial===INTRO_EQUIPMENT_V1
+  && (star===1 ? routeIds.has(id) : star>=2 && star<=(run.introEquipmentTrialMaxStar??1));
 export const introTrialRow=(data,id)=>data.introEquipmentTrial?.rows.get(id);
 export const introArmor=(gear,def)=>gear?.introEquipmentTrial===INTRO_EQUIPMENT_V1&&def?.slot!=='weapon';
 
@@ -10,26 +11,37 @@ const weaponSpeed={dagger:[.15,.15],fist:[.1,.1],fan:[.1,.1],katana:[.05,0],staf
   whip:[.05,.05],axe:[-.1,-.15],hammer:[-.05,-.1],scythe:[-.05,-.05],greatsword:[-.15,-.15]};
 const shieldSpeed={small_shield:0,shield:-.05,great_shield:-.1};
 
-export function installIntroEquipmentTrial(data,packed){
+export function installIntroEquipmentTrial(data,packed,upper=[]){
   if(!packed)return;
+  const configs=[packed,...upper.filter(x=>x?.enabled)];
+  const rows=new Map();
+  let maxStar=0;
+  for(const config of configs){
+    if(!config.enabled){if(config===packed&&upper.some(x=>x?.enabled))throw Error('★1の試遊を先に有効にしてください');continue;}
+    const star=config.star??1;
+    if(star!==maxStar+1||star>7)throw Error('装備試遊は★1から順番に有効にしてください');
+    validateCohort(data,config,star,rows);
+    maxStar=star;
+  }
+  if(maxStar>0)data.introEquipmentTrial={enabled:true,rows,maxStar};
+}
+
+function validateCohort(data,packed,star,rows){
   if(packed.version!==INTRO_EQUIPMENT_V1||typeof packed.enabled!=='boolean'||!Array.isArray(packed.items))
     throw Error('初期装備試遊の定義が不正です');
-  // The disabled preview must not require any catalog rows in released or historical profiles.
-  if(!packed.enabled)return;
-  const rows=new Map();
+  // Disabled profiles do not cross-validate against historical master data.
   for(const [id,slot,category,weight,hands,base,fixed,addedElement] of packed.items){
     const def=data.armorEquipment?.definitions.get(id)??data.individualEquipment?.definitions.get(id)??data.equipment.get(id);
     const weapon=slot==='weapon',kind=['head','body','arm'].includes(slot)?def?.armorWeight:def?.kind;
-    if(rows.has(id)||def?.slot!==slot||kind!==category||def?.star!==1||!Number.isInteger(weight)||weight<1
+    if(rows.has(id)||def?.slot!==slot||kind!==category||def?.star!==star||!Number.isInteger(weight)||weight<1
       ||(weapon?![1,2].includes(hands):hands!==null)
       ||!Object.keys(base).every(k=>(weapon?['weapon','spell','scytheSpell']:['def','res','hp','mp']).includes(k))
       ||!Object.values(base).every(x=>Number.isFinite(x)&&x>=0)
       ||(weapon&&!(base.weapon>0))||(!weapon&&!(base.def>0))
       ||Object.entries(fixed).some(([id,v])=>!data.affixV2?.registry.get(id)?.supported||!Number.isFinite(v))
       ||(addedElement&&(!weapon||!data.elements.has(addedElement))))throw Error('初期装備試遊の銘柄が不正：'+id);
-    rows.set(id,{weight,hands,base,fixed,addedElement,spd:weapon?weaponSpeed[category]?.[hands-1]??0:shieldSpeed[category]});
+    rows.set(id,{star,weight,hands,base,fixed,addedElement,spd:weapon?weaponSpeed[category]?.[hands-1]??0:shieldSpeed[category]});
   }
-  data.introEquipmentTrial={enabled:packed.enabled,rows};
 }
 
 export function introTrialDefinition(def,row){

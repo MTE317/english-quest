@@ -50,7 +50,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     gold: start.gold ?? 0,
     goldVersion: goldVersion(data),
     nextUid: 1,
-    ...(introTrialActive(data)?{introEquipmentTrial:INTRO_EQUIPMENT_V1,equipmentWeightGeneration:WEIGHT_C}:{}),
+    ...(introTrialActive(data)?{introEquipmentTrial:INTRO_EQUIPMENT_V1,equipmentWeightGeneration:WEIGHT_C,...(data.introEquipmentTrial.maxStar>1&&{introEquipmentTrialMaxStar:data.introEquipmentTrial.maxStar})}:{}),
     ...(data.skillRefresh ? { skillRefreshVersion: data.skillRefresh.version } : {}),
     ...(armorDefinitionActive(data) ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}),
     party: [],
@@ -86,7 +86,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
  */
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
   if (!game) return game;
-  if(game.introEquipmentTrial===INTRO_EQUIPMENT_V1&&!introTrialActive(data))throw Error('このセーブを開くには序盤装備の試遊設定が必要です');
+  if(game.introEquipmentTrial===INTRO_EQUIPMENT_V1&&(!introTrialActive(data)||(game.introEquipmentTrialMaxStar??1)>(data.introEquipmentTrial.maxStar??1)))throw Error('このセーブを開くには序盤装備の試遊設定が必要です');
   if (skillRefreshVersion(game) && !usesSkillRefresh(data, game)) {
     throw new Error('このセーブを開くには刷新技能の試遊設定が必要です');
   }
