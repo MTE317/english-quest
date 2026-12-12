@@ -73,6 +73,18 @@ test('authored common +0, heavier shield and preserved drop UID feed native batt
   const loaded=new GameSession({storage}).game;
   assert.equal(loaded.party[0].equip.offhand.uid,shield.uid);
   assert.equal(gearDef(data,loaded.party[0].equip.offhand).introEquipmentDefinition.weight,5);
+
+  const healer=game.party.find(m=>m.job==='white_mage');
+  const heavy=makeCommon(actual.get('heavy_body_t2')),light=makeCommon(actual.get('cr_mirage')),beast=makeCommon(actual.get('cr_beastwall'));
+  game.storage.gear.push(heavy,light,beast);
+  equipFromStorage(data,game,healer,'body',heavy.uid);
+  assert.deepEqual({total:equipmentWeight(data,healer).total,cap:equipmentWeight(data,healer).cap},{total:10,cap:15});
+  assert.equal(canEquip(data,healer,'offhand',beast).weight.excess,1);
+  assert.throws(()=>equipFromStorage(data,game,healer,'offhand',beast.uid),/重量/);
+  assert(game.storage.gear.some(g=>g.uid===beast.uid));
+  equipFromStorage(data,game,healer,'offhand',light.uid);
+  assert.equal(equipmentWeight(data,healer).total,11);
+
 });
 function makeCommon(gear){
   assert(gear);
