@@ -1,9 +1,11 @@
 // Test-only equipment instances under synthetic IDs: no overwrite of live gear,
-// no change to random roll, quality, enhancement, drop, or save data.
+// optional quality/strength fixtures use current curves, not roll/loot/save changes.
 import { canEquip, gearDef, makeGear, maxHp, maxMp, weaponPower } from '../../js/character.js';
 import { memberCombatGeneration, DEX_COMBAT, stagedWeaponBalance } from '../../js/combat-rulebook.js';
 import { weaponHands } from '../../js/dual-wield.js';
 import { definitionWeight } from '../../js/equipment-weight.js';
+import { RARITY_FIRST, RARITY_FIRST_IDS } from '../../js/rarity-first.js';
+import { equipmentTier } from '../../js/equipment-scaling.js';
 import { AFFIX_V2 } from '../../js/affix-rulebook-v2.js';
 import { ARMOR_DEFINITION_V1 } from '../../js/individual-equipment.js';
 import { STAGE7_GENERATION } from './runtime.mjs';
@@ -42,14 +44,40 @@ export function stage7EquipmentCoverage(data,row,member) {
 }
 
 export function equipStage7Common(session, member, slot, row) {
+  return equipCandidate(session, member, slot, row);
+}
+
+/** Benchmark a prepared rarity/enhancement individual; no acquisition or affix-roll guarantee. */
+export function equipStage7Progression(session, member, slot, row, {rarity = 'common', enhancement = 0} = {}) {
+  return equipCandidate(session, member, slot, row, {rarity, enhancement});
+}
+
+function equipCandidate(session, member, slot, row, progression) {
   if(session.generation!==STAGE7_GENERATION||!session.game.party.includes(member)||memberCombatGeneration(session.data,member)!==DEX_COMBAT)
     throw new Error('Only an explicit Stage 7 verification member may equip a candidate');
   const errors=stage7EquipmentCoverage(session.data,row,member);
   if(errors.length) throw new Error(`${row?.id??'gear'}: ${errors.join('; ')}`);
   const {data,game}=session, original=data.equipment.get(row.id);
-  const syntheticId='__stage7_common_' + row.id;
+  let stats;
+  if(progression){
+    const {rarity,enhancement}=progression, rank=RARITY_FIRST_IDS.indexOf(rarity);
+    if(rank<0||!Number.isSafeInteger(enhancement)||enhancement<0||enhancement>10)
+      throw new Error('Invalid Stage 7 fixture rarity or enhancement');
+    const settings=data.balance.loot_refresh?.rarityFirst;
+    if(!settings||![settings.gapFill?.[rank],settings.enhanceGapPerLevel,settings.starOneWeaponBase].every(Number.isFinite))
+      throw new Error('Missing rarity-first performance curves');
+    stats={rarity,enhancement,fill:settings.gapFill[rank],step:settings.enhanceGapPerLevel,starOne:settings.starOneWeaponBase};
+  }
+  const syntheticId=(progression?'__stage7_progression_':'__stage7_common_') + row.id;
   const fixed=Object.fromEntries((row.fixedEffects??[]).map(e=>[e.id,e.amount]));
+  const stable=obj=>Object.entries(obj).sort(([a],[b])=>a.localeCompare(b));
+  const signature=JSON.stringify([row.name,row.weight,row.hands,row.addedElement??null,stable(row.base),stable(fixed)]);
+  const previous=data.equipment.get(syntheticId);
+  if(previous&&previous.stage7FixtureSignature!==signature)
+    throw new Error('Conflicting definitions for one Stage 7 fixture ID');
   const def={...original,id:syntheticId,name:row.name,recipeId:undefined,addedElement:row.addedElement??undefined,
+    // Never bias the live reference cohorts with these synthetic items.
+    armorStatus:'stage7-fixture',stage7FixtureSignature:signature,
     intrinsicEffects:fixed,armorBaseStatsV1:row.slot==='weapon'?undefined:{...row.base}};
   const working={...data,equipment:new Map(data.equipment),armorEquipment:{...data.armorEquipment,
     definitions:new Map(data.armorEquipment?.definitions)}};
@@ -63,17 +91,30 @@ export function equipStage7Common(session, member, slot, row) {
   }
   const tempSequence={nextUid:game.nextUid};
   const instance=makeGear(tempSequence,syntheticId,{effectSchema:AFFIX_V2,
+    ...(stats&&{rarity:stats.rarity,enh:stats.enhancement}),
     armorRulesGeneration:row.slot==='weapon'?0:ARMOR_DEFINITION_V1});
   // Intentional neutral base scale: the proposal is already the final
   // common/+0 integer weapon power (#514), not a pre-weapon-kind multiplier.
   instance.dropRefresh=true;
   instance.dropBaseMultiplier=1;
+  if(stats)Object.assign(instance,{dropRarityGeneration:RARITY_FIRST,dropRarityFill:stats.fill,
+    dropRarityEnhance:stats.step,dropRarityStarOneBase:stats.starOne});
   if(row.slot==='weapon') {
     const type=working.weaponTypes.get(def.kind);
     const staged=stagedWeaponBalance(working,def.kind,DEX_COMBAT);
     const hands=row.hands===2?working.combatRulebook.weaponBalance.twoHandBase:1;
-    instance.craftWeaponBase=row.base.weaponPower/((staged?.power??type.powerMul)*hands);
-    if(weaponPower(working,member,instance)!==row.base.weaponPower)
+    const factor=(staged?.power??type.powerMul)*hands;
+    if(stats){
+      const nativeBase=equipmentTier(data,row.star).weaponBase;
+      const curveBase=row.star===1?stats.starOne:nativeBase;
+      // Raw effective common +0 is already authored; only the existing rarity
+      // gap is applied by the reader. Keeping the native authored tier here
+      // avoids adding the existing ★1 rebase as a second baseline bonus.
+      instance.craftWeaponBase=nativeBase;
+      instance.dropBaseMultiplier=row.base.weaponPower/(curveBase*factor);
+    }else instance.craftWeaponBase=row.base.weaponPower/factor;
+    const neutral=stats?{...instance,enh:0,dropRarityFill:0}:instance;
+    if(weaponPower(working,member,neutral)!==row.base.weaponPower)
       throw new Error('Authored weapon power was not preserved by engine');
   }
   const check=canEquip(working,member,slot,instance);
