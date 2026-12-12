@@ -27,3 +27,7 @@ node game/verification/intro-equipment-trial/replay.mjs 32 --80-only --town-only
 ## ★4の範囲
 
 通常81・固有10。 [同敵条件での比較](results/star4.json)は map2_sealed_reservoir、Lv23・正答率80%。 ★3+10→★4+0で剣威力111→125、平均問題数11.33→11、勝利12/12→12/12。
+
+## ★5の範囲
+
+通常72・固有16。 [同敵条件での比較](results/star5.json)は map3_abyssal_trench、Lv30・正答率80%。 ★4+10→★5+0で剣威力155→175、平均問題数13.33→12.83、勝利12/12→12/12。
