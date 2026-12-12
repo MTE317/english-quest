@@ -14,8 +14,18 @@ const star = Number(starText);
 assert(path && Number.isInteger(star) && star >= 3 && star <= 7,'usage: replay.mjs snapshot.json 3..7 [--updated] [--control-only]');
 const kind = flags.includes('--updated') ? 'updated' : 'entry';
 const runs = JSON.parse(readFileSync(path,'utf8')).results.public80.runs;
-const fixtures = runs.map(run => run.starEntrySnapshots?.[star]?.[kind]).filter(Boolean);
 const live = await loadLiveData();
+const fallback=flags.find(flag=>flag.startsWith('--updated-from='))?.slice(15);
+assert(fallback===undefined || (kind==='updated'&&Number.isInteger(Number(fallback))&&Number(fallback)>star&&Number(fallback)<=7),
+  '--updated-from requires --updated and a later ★');
+const fixtures = runs.map(run => {
+  const captures=run.starEntrySnapshots;
+  const primary=captures?.[star]?.[kind];
+  if(primary||fallback===undefined)return primary;
+  const later=captures?.[fallback]?.entry;
+  if(!later?.game.party.some(m=>Object.values(m.equip??{}).some(g=>g&&gearDef(live,g)?.star===star)))return undefined;
+  return later;
+}).filter(Boolean);
 const only=flags.find(flag=>flag.startsWith('--only='))?.slice(7);
 const sites = live.worldRoutes.nodes.filter(node => node.rank === star && (only===undefined||node.id===only));
 assert(sites.length,'no site for the requested ★');

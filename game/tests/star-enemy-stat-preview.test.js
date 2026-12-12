@@ -87,7 +87,8 @@ test('saved expedition retains its exact revision after changing the active one'
   const old=readEnemyStatPreview(3);
   const next=structuredClone(old);next.revision=old.revision+1;
   const sample='map1_valley_burrower';next.profiles[sample].hp+=10;
-  const newTrial=installEncounterStatPreview({...live},[{...old,enabled:false},next]);
+  const others=stars.filter(star=>star!==3).map(star=>readEnemyStatPreview(star));
+  const newTrial=installEncounterStatPreview({...live},[{...old,enabled:false},next,...others]);
   const storage=new MemoryStorage(), s=new GameSession({storage});
   s.startNew(createNewGame(live,defaultPartySpecs(live)));
   startRun(trial,s,{dungeonId:'map1_grassland',stoneId:'00',worldStoneId:'map_stone_origin',seed:201});
