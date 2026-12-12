@@ -3,9 +3,14 @@ import {test} from 'node:test';
 import {execFileSync} from 'node:child_process';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
-import {maxHp,maxMp} from '../../js/character.js';
+import {gainXp,maxHp,maxMp,makeGear,canEquip} from '../../js/character.js';
 import {combinedNormalBleed} from '../../js/on-hit-status.js';
-import {battleStats,collectBattleHits,makeEnemy,nextTurn,skillMp} from '../../js/battle.js';
+import {gainAp} from '../../js/ap.js';
+import {makeEncounter} from '../../js/encounter.js';
+import {rngFor} from '../../../sim/balance.mjs';
+import {changeJob,jobChangeFee,jobWeightPlan} from '../../js/growth.js';
+import {recoverAfterBattle} from "../../js/dungeon.js";
+import {finishBattle,battleRewards,battleStats,collectBattleHits,makeEnemy,nextTurn,skillMp} from '../../js/battle.js';
 import {equipStage7,purchaseStage7,stage7Options,startStage7Battle,effectiveSkill,ultimateGate} from './runtime.mjs';
 import {createWarriorLab,resolveWarriorLab,warriorId,WAR_SKILLS} from './warrior-skill-lab.mjs';
 
@@ -206,4 +211,72 @@ test('裂傷の刃 uses one bleed roll after a real normal hit, preserving cap s
   assert.equal(b.b.enemies[0].statuses.bleed,undefined);
   const miss=fixture({count:1});learn(miss,'P06',5);miss.b.enemies[0].evasion=1;
   hit(miss);assert.equal(miss.b.enemies[0].hp,5000);assert.equal(miss.b.enemies[0].statuses.bleed,undefined);
+});
+
+
+test('warrior active, passive and ultimate remain usable after a paid real job change',()=>{
+  const f=fixture({count:2});
+  learn(f,'A01',3);learn(f,'A02',3,false);learn(f,'P01',3);
+  assert(ultimateGate(f.s,f.m,'warrior').ok);
+  learn(f,'U01');
+  const ap=f.m.ap, gold=f.game.gold, fee=jobChangeFee(f.data,f.m,'knight');
+  const plan=jobWeightPlan(f.data,f.m,'knight');
+  assert.equal(changeJob(f.data,f.game,f.i,'knight',{removeUids:plan?.removed.map(x=>x.uid)??[]}),fee);
+  assert.equal(f.game.gold,gold-fee);assert.equal(f.m.ap,ap);assert.equal(f.m.job,'knight');
+  assert(f.m.loadout.actions.includes(warriorId('A01')));
+  assert(f.m.loadout.passives.includes(warriorId('P01')));
+  assert(f.m.stage7.ultimates.includes(warriorId('U01')));
+  f.b=startStage7Battle(f.s,{seed:41,enemies:f.b.enemies});
+  assert(act(f,'A01')[0][1]>0);
+  f.m.ultimateGauge=100;
+  assert.equal(act(f,'U01').length,2);
+  assert.equal(f.m.ultimateGauge,0);
+});
+
+test('held legal weight does not make a technique usable with an incompatible weapon',()=>{
+  const f=fixture();
+  learn(f,'A07',1);
+  const tome=makeGear(f.game,'tome_t1');
+  // Both are real gear definitions. A tome fits the weight system but this
+  // technique uses the legacy weapon allowlist pending final design.
+  assert.equal(canEquip(f.data,f.m,'weapon',tome).ok,true);
+  f.m.equip.weapon=tome;f.m.equip.offhand=null;
+  f.b=startStage7Battle(f.s,{seed:41,enemies:f.b.enemies});
+  turn(f);
+  const opt=stage7Options(f.s,f.b,f.i).skills.find(x=>x.skill.id===warriorId('A07'));
+  assert(opt.reason);
+  const mp=f.m.mp;
+  assert.throws(()=>resolveWarriorLab(f.s,f.b,{type:'skill',skillId:warriorId('A07'),target:0},null,true));
+  assert.equal(f.m.mp,mp);
+});
+
+
+test('starter warrior needs earned early AP before buying a third skill',()=>{
+  const s=create(),{data,game}=s,i=game.party.findIndex(x=>x.job==='warrior'),m=game.party[i];
+  const ids=['A01','A03','P02'].map(warriorId);
+  assert.equal(m.ap,20);
+  for(const id of ids.slice(0,2)){assert.equal(purchaseStage7(s,m,id),10);equipStage7(s,m,id);}
+  assert.equal(m.ap,0);
+  assert.throws(()=>purchaseStage7(s,m,ids[2]),/AP/);
+  const price=data.skills.get(ids[2]).apToLearn;
+  let fights=0, earned=0;
+  for(let seed=10;m.ap<price&&seed<22;seed++){
+    const b=startStage7Battle(s,{seed,enemies:makeEncounter(data,'map1_grassland',1,rngFor(seed),{season:'spring'})});
+    assert(b.enemies.length>0);
+    for(let count=0;count<60&&!b.result;count++){
+      if(!nextTurn(data,game,b))break;
+      resolveWarriorLab(s,b,{type:'attack',target:b.enemies.findIndex(e=>e.hp>0)},null,true);
+    }
+    assert.equal(b.result,'win');
+    finishBattle(data,game,b);
+    const award=battleRewards(data,game,b,{dungeonId:'map1_grassland'});
+    earned+=award.ap[i];fights++;
+    for(const [n,member] of game.party.entries()){gainAp(data,member,award.ap[n]);gainXp(data,member,award.xp[n]);}
+    recoverAfterBattle(data,game);
+    if(m.ap<price)assert.throws(()=>purchaseStage7(s,m,ids[2]),/AP/);
+  }
+  assert(earned>=price);
+  assert(fights>1,'one first-route fixture does not fund the third skill by itself');
+  const paid=purchaseStage7(s,m,ids[2]);
+  assert.equal(m.ap,earned-paid);
 });
