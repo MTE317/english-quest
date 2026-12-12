@@ -11,7 +11,7 @@ import {GameSession} from '../js/save.js';
 import {startRun} from '../js/dungeon.js';
 import {installIntroEquipmentTrial} from '../js/intro-equipment-trial.js';
 import {MemoryStorage,seededRng,readJson} from './helpers.js';
-const data=await loadLiveData();
+const data=await loadLiveData({publishEquipment:false});
 const legacy=createNewGame(data,defaultPartySpecs(data));
 assert.equal(data.introEquipmentTrial,undefined);
 installIntroEquipmentTrial(data,{...readJson('intro_equipment_trial.json'),enabled:true});

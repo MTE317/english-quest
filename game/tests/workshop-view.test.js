@@ -248,7 +248,7 @@ test('旧制作プロファイルでは解放した装備を工房Lv1で素材�
       return new Response(null, { status: 404 });
     }
   });
-  const modern = await loadGameData();
+  const modern = await loadGameData({publishEquipment:false}); // The historical crafting fixture has no modern drop equipment.
   assert.equal(modern.map1Crafting.recipes.size, 295);
   const unlockAll = game => { game.catalog.recipeProgress = { star: 7, victories: [...modern.recipeUnlocks.sourceMonsters] }; };
   fixture(({ game, view }) => {
