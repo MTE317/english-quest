@@ -1,3 +1,5 @@
+import {legendFirst,legendValue,legendTarget,legendTargetBlock,legendBlock,firstLegendMpSave,firstLegendMpCost,
+  legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js';
 import {industryRule,industryMachine,repairable,industryGuardActive,industryTargetBlock,transformIndustry,industryDamage,industryPart,industryPartyDamage,industryPartyAccuracy,resolveIndustrySupport,industryAffinity,finishIndustryEnemy} from './industry-skill-refresh.js';
 import {soulCondition,soulSkillMultiplier,soulOutgoingBonus,beginSoulAction,finishSoulEnemy,grantSoul,canGhostStrike} from './soul-skill-refresh.js';
 import {horizonRule,horizonChoices,horizonTarget,horizonBlock,horizonTargetBlock,horizonAtRound,horizonAtAlly,
@@ -366,6 +368,7 @@ export function battleStats(data, game, b, i) {
   const down = Boolean(a.statuses.statdown);
   for (const k of playerAbilityKeys(data, b)) {
     const buff = bval(b.partyBuffs, k) + bval(a.buffs, k) + masterBuff(data, game, b, i, k)
+      + (k==='mag'?a.legendForm?.mag??0:0)
       + (k === 'res' && b.round <= 3 ? partyPassive(data, game, b, 'start_res') : 0);
     const debuff = bval(a.buffs, 'down:' + k) + masterBuff(data, game, b, i, 'down:' + k) + (down ? OLD_DOWN_RATE : 0)
       + (k === 'str' && has(a, 'dot_strdown', data) ? OLD_DOWN_RATE : 0);
@@ -382,6 +385,7 @@ export function allyElementMultiplier(data, game, b, index, element, magic = fal
   const resist = element
     ? Object.values(b.allies[index].masterEffects??{}).reduce((sum,effect)=>sum+(effect.enchantGuard?.attributeResistance&&effect.enchantGuard.element===element?effect.enchantGuard.rate:0),0)
       + (element==='dark'?ruleNumber(data,target,'soul_dark_resist'):0)
+      + (['dark','fire'].includes(element)?legendValue(data,target,'darkFireResist'):0)
       + passiveRules(data,target).reduce((sum,p)=>sum+(p.sea_resist?.elements.includes(element)?p.sea_resist.rate:0),0)
       + passiveRules(data,target).reduce((total,p)=>total+(p.arcana_resist?.elements.includes(element)?p.arcana_resist.rate:0),0) + bval(b.partyBuffs, `eres:${element}`) + bval(b.incenseBuffs ?? {}, `eres:${element}`) + bval(b.allies[index].buffs, `eres:${element}`) + battleAffix(data,target, `ELEM_RES:${element}`, data) / 100 + partyPassive(data, game, b, 'party_eres')
       + masterBuff(data,game,b,index,`eres:${element}`)+supportFieldResist(game,b,element)
@@ -444,6 +448,7 @@ function endRound(data, game, b, onEnemyAction) {
       finishTrioOpportunity(b,i);
       finishCivicOpportunity(data,game,b,i);
       finishNature(data,game,b,i,natureContext(data,game,b,i));
+      legendFinish(data,game,b,i,null,false);
       finishLegendaryOpportunity(b,i,null,false,data);
       finishFinalOpportunity(data,game,b,i);
     }
@@ -544,6 +549,7 @@ export function nextTurn(data, game, b, { onEnemyAction } = {}) {
     finishTrioOpportunity(b,u.i);
     finishCivicOpportunity(data,game,b,u.i);
     finishNature(data,game,b,u.i,natureContext(data,game,b,u.i));
+    legendFinish(data,game,b,u.i,null,false);
     finishLegendaryOpportunity(b,u.i,null,false,data);
     finishFinalOpportunity(data,game,b,u.i);
   }
@@ -636,6 +642,7 @@ export function prepareQuizAction(data, game, b) {
   finishTrioOpportunity(b,i);
   finishCivicOpportunity(data,game,b,i);
   finishNature(data,game,b,i,natureContext(data,game,b,i));
+  legendFinish(data,game,b,i,null,false);
   finishLegendaryOpportunity(b,i,null,false,data);
   finishFinalOpportunity(data,game,b,i);
   b.turn = null;
@@ -696,6 +703,7 @@ function koAlly(game, b, i) {
   b.allies[i].masterEffects = {};
   delete b.allies[i].familiar;
   delete b.allies[i].companion;
+  for(const key of ['legendForm','legendChain','legendPreparation','legendCoverTicket','legendUsedWeapon'])delete b.allies[i][key];
   delete b.allies[i].horizonGuide;delete b.allies[i].horizonTicket;
   if(b.horizonForecasts)b.horizonForecasts=b.horizonForecasts.filter(row=>row.actor!==i&&(row.when!=='ally'||row.target!==i));
   delete b.allies[i].puppet;
@@ -771,7 +779,7 @@ export function skillMp(data, member, skill, { battle = null, actor = null } = {
     + master.rate + supportMpRate(data,member,skill,battle) + natureMpSave(data,member,skill,battle,actor)
     + legendaryMpSave(data,member,skill,battle,actor)
     + finalMpSave(data,member,skill,battle,actor)
-    + horizonMpSave(data,member,skill,battle,actor));
+    + horizonMpSave(data,member,skill,battle,actor)+firstLegendMpSave(data,member,skill,battle,actor));
   if(skill.id==='druid_A07'&&actor!=null&&battle?.allies[actor]?.beast)return 0;
   const weaponSkill = skill.kind === 'attack' && (skill.effect?.base ?? 'weapon') === 'weapon';
   const weaponMul = weaponSkill ? weaponTraits(data, member.equip?.weapon, battle??member).weapon_skill_mp_mul ?? 1 : 1;
@@ -787,7 +795,7 @@ export function skillMp(data, member, skill, { battle = null, actor = null } = {
     const rate=passiveRules(data,member).reduce((a,p)=>Math.max(a,p.arcana_overcast?.cost??0),0);
     if(rate>0)value+=Math.ceil(value*rate);
   }
-  return skill.mp > 0 && !skill.isFinal ? Math.max(data.basicJobRules?.rounding?.minimum_mp ?? 1, value) : value;
+  return skill.mp > 0 && !skill.isFinal ? firstLegendMpCost(data,member,skill,battle,actor,Math.max(data.basicJobRules?.rounding?.minimum_mp ?? 1, value)) : value;
 }
 
 function ownedSongs(b, actor, target) {
@@ -1138,7 +1146,7 @@ function skillBlock(data, game, b, i, s) {
   if(industry?.partyAccuracy&&!livingEnemies(b).some(t=>industryAnalyzed(data,game,b.enemies[t])))return '鑑定済みの敵がいない';
   const advancedBlock = stagecraftReason || gardenBlock(b,i,s) || preparationTargetBlock(data, game, b, i, s) || advancedSkillBlock(data, game, b, i, s);
   if (advancedBlock) return advancedBlock;
-  const horizonReason=horizonBlock(data,game,b,i,s);
+  const horizonReason=legendBlock(data,game,b,i,s)||horizonBlock(data,game,b,i,s);
   if(horizonReason)return horizonReason;
   if(s.effect.rules?.arcana_poison_amp&&!b.enemies.some(e=>enemyCanAct(e)&&arcanaAmpTarget(e))) return '増幅できる毒・猛毒がない';
   const cure=s.effect.rules?.arcana_cure;
@@ -1230,6 +1238,7 @@ export function actionOptions(data, game, b, i) {
     const allyTargetReasons = industryRepairReasons??( s.id === 'merchant_A03' || isMpTransfer(s) ? Object.fromEntries(game.party.map((_, index) => [index,
       mpTransferTargetBlock(data, game, b, i, index)])) : {});
     if(stagecraftRule(s)?.decoyMove) for(let t=0;t<game.party.length;t++) allyTargetReasons[t]=stagecraftTargetBlock(b,i,s,t,canAct(game,b,t));
+    if(legendTarget(s)==='ally') for(let t=0;t<game.party.length;t++) allyTargetReasons[t]=legendTargetBlock(data,game,b,i,s,t);
     if(gardenRule(s)?.cultivate) for(let t=0;t<game.party.length;t++) allyTargetReasons[t]=usefulGardenTarget(b,s,t)?'':'継続回復中ではない';
     if(s.effect.rules?.blessing?.refresh)for(let target=0;target<game.party.length;target++){
       allyTargetReasons[target]=b.allies[target].masterEffects?.blessing?.shield?'':'更新対象の加護がない';
@@ -1313,6 +1322,7 @@ export function targetKind(data, action, member = null, battle = null) {
   const s = member ? effectiveSkill(data, member, data.skills.get(action.skillId)) : data.skills.get(action.skillId);
   const tgt = s.effect.tgt;
   if (stagecraftTarget(s)) return stagecraftTarget(s);
+  if (legendTarget(s)) return legendTarget(s);
   if (gardenTargetKind(s)) return gardenTargetKind(s);
   if(horizonRule(s))return battle?horizonTarget(null,battle,battle.turn?.i??0,s,action):horizonRule(s).target;
   if (s.effect.rules?.trio) return s.effect.rules.trio.targetKind;
@@ -1399,7 +1409,7 @@ export function resolvePending(data, game, b, correct) {
     if (!authored) { b.pending = null; return { blocked: 'このスキルは使えない' }; }
     const skill = effectiveSkill(data, m, authored, { generation:battleCombatGeneration(data, b) });
     const selected = refreshSkillAction(data, game, b, i, skill, p.action);
-    const reason = selected.blocked || horizonBlock(data,game,b,i,skill)
+    const reason = selected.blocked || legendTargetBlock(data,game,b,i,skill,p.action.target) || horizonBlock(data,game,b,i,skill)
       || horizonTargetBlock(data,game,b,i,skill,p.action,skillMp(data,m,skill,{battle:b,actor:i}))
       || skillEquipmentBlock(data, m, skill) || songEndBlock(game, b, i, skill)
       || shrineNoEffectBlock(data, game, b, i, skill) || berserkerNoEffectBlock(data, b, i, skill)
@@ -1444,6 +1454,7 @@ export function resolvePending(data, game, b, correct) {
     finishTrioOpportunity(b,i);
     finishCivicOpportunity(data,game,b,i);
     finishNature(data,game,b,i,natureContext(data,game,b,i));
+    legendFinish(data,game,b,i,null,false);
     finishLegendaryOpportunity(b,i,null,false,data);
     finishFinalOpportunity(data,game,b,i);
     if (b.queue.length) checkEnd(game, b);
@@ -1485,6 +1496,7 @@ export function resolvePending(data, game, b, correct) {
   else if (act.type === 'item') { a.advancedAction.executed = true; doItem(data, game, b, i, data.items.get(act.itemId), act.target, cm); }
   else if (act.type === 'flee'&&!a.beast) { a.advancedAction.executed = true; doFlee(data, game, b, correct, i); }
   if(b.enemies.some(e=>e.skillProfile?.version===2)) b.redesignPlayerActions=(b.redesignPlayerActions??0)+1;
+  legendFinish(data,game,b,i,chosenSkill,Boolean(a.advancedAction?.executed));
   delete b.voluntaryActor;
   if(horizonActor){delete b.horizonActionActor;horizonOpportunityDone(b,i);}
   const performed = a.advancedAction?.executed;
@@ -1892,7 +1904,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const legacyReference = statVal + (base === 'weapon' || kind === 'mag' || skill?.effect.rules?.nature_beast ? wpow : wpow * 0.8);
   const reference = formula && formula.referenceMode !== 'legacy'
     ? experimentalAttackReference(data,m,a,st,{weapon,wt,base},skill,generation,dexWeapon?.power,formula) : legacyReference;
-  const attackBase = reference * mult * cm * dm * imb;
+  const freshLegend=m.skillRefreshVersion>=14?legendDamage(data,game,b,i,e,skill):{bonus:0,scale:1};
+  pm+=freshLegend.bonus;
+  const attackBase = reference * mult * cm * dm * imb * freshLegend.scale;
   const pierce = (split || kind === 'phys')
     ? Math.min(data.basicJobRules?.caps?.def_ignore ?? .9, (qigong || base === 'def' ? 0 : staged ? (base === 'weapon' ? staged.pierce : 0) : baseOnly ? 0 : wt?.defPierce ?? 0) + (skill?.effect.defign ?? 0) + tactics.penetration
       + tacticalDefIgnore(b, i, skill) + pursuitDefIgnore(b,i,e,skill) + battleAffix(data,m, 'DEF_PIERCE') / 100
@@ -1941,7 +1955,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const critBase = st.crit + (seaPrep?.crit??0) + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
   const accuracy = (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
-    + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + specialistAccuracy(b,i,skill,{selectedNormal,reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
+    + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + legendValue(data,m,'accuracy') + masterBuff(data,game,b,i,'hit') + specialistAccuracy(b,i,skill,{selectedNormal,reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
   const refreshPenalty=usesSkillRefresh(data,m) ? ruleNumber(data,m,'refresh_accuracy_penalty') : 0;
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
   let total = 0;
@@ -1969,6 +1983,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
       + (!split ? els.reduce((sum,el)=>sum+arcanaElementPart(data,m,skill,el),0)/Math.max(1,els.length):0);
     total += h * (split ? splitDamage(attackBase * criticalFactor * variance, els, (el, physical) =>
       (pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,[el],hpBefore)
+        +(el==='dark'&&base==='mag'&&skill?.kind==='attack'?legendValue(data,m,'darkMagic'):0)
         +mysticDamageBonus(data,game,b,i,skill,[el])+legendaryAttackBonus(data,game,b,i,skill,e,[el],kind)+partBonus(el)) * equipmentElementFactor(el) * partFactor(el, physical) * finalDamageMultiplier(data,game,b,i,skill,physical ? 'phys' : 'mag'), elementShares)
       : evaluate(f(data, 'ally_damage'), {atk:attackBase*perHitPm, em, df, crit:criticalFactor, r:variance}));
 
@@ -2813,7 +2828,18 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     if(full)s={...s,effect:{...s.effect,m:(s.effect.m??1)*1.10}};
     delete a.decoy;
   }
-  if(horizonRule(s)){a.advancedAction.executed=true;runHorizon(data,game,b,i,s,target,cm,action,horizonContext(data,game,b));}
+  const firstLegend=legendFirst(s);
+  if(firstLegend?.target){a.advancedAction.executed=true;runLegendFirst(data,game,b,i,s,target,cm,{
+    heal:(t,scale)=>healAlly(data,game,b,t,scaledDirectHealing(data,game,b,i,s,scale,cm,legacyHealingBonuses())),
+    revive:(t,rate)=>{const ally=game.party[t];ally.hp=Math.max(1,Math.round(maxHp(data,ally)*rate*cm));recordRecovery(b,'ally',t,ally.hp);},
+    shield:(t,scale,magic)=>{const raw=(10+.5*m.lv+battleStats(data,game,b,i).res)*scale*cm;
+      const amount=Math.floor(Math.min(masterShieldRoom(data,game,b,t,s.id),generatedShieldAmount(data,b,m,raw),maxHp(data,game.party[t])*.5));
+      if(amount>0)grantMasterEffect(b,t,s.id,{shield:amount,...(magic&&{shieldScope:{scope:'magic'}}),remaining:3,source:i,skillId:s.id});},
+    status:(t,id,rate)=>{if(!inflictByActor(data,game,b,i,t,[id,rate],cm))return;
+      b.enemies[t].statuses[id].turns=3;
+      if(id==='doom')b.enemies[t].statuses[id].soulTargetCountdown=true;},
+  });}
+  else if(horizonRule(s)){a.advancedAction.executed=true;runHorizon(data,game,b,i,s,target,cm,action,horizonContext(data,game,b));}
   else if(e.rules?.nature){a.advancedAction.executed=true;runNature(data,game,b,i,s,target,cm,action,natureContext(data,game,b,i,cm,s));}
   else if(e.rules?.legendary){a.advancedAction.executed=true;runLegendary(data,game,b,i,s,target,cm,action,{
     correct, stats:()=>battleStats(data,game,b,i),elementMultiplier:(enemy,element)=>elementMul(data,enemy,element),
@@ -2908,6 +2934,8 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
         const hit=attackDamage(data,game,b,source,enemy,proxy,cm);
         hitEnemy(data,game,b,i,enemy,hit.damage,{...hit,prefix:`${game.party[source].name}との連携！`});
       }else doAttack(data, game, b, i, s, target, cm, { normalSkillReady, spentMp, selectedTargets: action.targets ?? null, secondaryTarget: action.secondaryTarget ?? null });
+      if(firstLegend?.afterPartyHeal)for(const j of allies())if(!isPetrified(b,j))
+        healAlly(data,game,b,j,scaledDirectHealing(data,game,b,i,s,firstLegend.afterPartyHeal,cm,legacyHealingBonuses()));
       break;
     case 'heal': {
       const t = e.tgt==='self' ? i : game.party[target]?.hp > 0 ? target : i;
@@ -3258,6 +3286,8 @@ function applyMasterAttackAfter(data, game, b, actor, target, skill, cm, result)
   const rules = skill?.effect?.rules;
   if (!skill?.effect.master || !rules || !b.enemies[target]) return;
   const enemy = b.enemies[target];
+  if (rules.legendFirst?.drain && result.landed && result.dealt>0)
+    healAlly(data,game,b,actor,result.dealt*rules.legendFirst.drain);
   if (rules.cleanse_defense && result.landed) {
     const keys = Object.entries(enemy.buffs ?? {}).map(([key,state],index)=>({key,state,index}))
       .filter(({key,state})=>['def','pcut','cut'].includes(key) && Array.isArray(state) && state[0] > 0 && state[1] > 0)
@@ -4613,7 +4643,8 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     // One-shot guards are consumed once, not per element (nor by the comparison without a guard).
     const legendCut = splitIncoming ? legendaryIncomingCut(data,game,b,t,null) : null;
     const defenseCut = (typeMagic, elements) => {
-      const gearCut = battleAffix(data,target, typeMagic ? 'MAGIC_CUT' : 'PHYS_CUT') / 100;
+      const gearCut = battleAffix(data,target, typeMagic ? 'MAGIC_CUT' : 'PHYS_CUT') / 100
+        + (typeMagic?legendValue(data,target,'magicCut'):0);
       return bval(b.partyBuffs, 'cut') + bval(ta.buffs, 'cut')
         + (memberMods(data, target).damage_cut ?? 0) + gearCut + (typeMagic ? 0 : bval(ta.buffs, 'pcut'))
         + masterBuff(data, game, b, t, 'cut') + masterBuff(data, game, b, t, typeMagic ? 'mcut' : 'pcut')
@@ -4679,6 +4710,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     legendaryAfterDamage(data,game,b,t,beforeHp);
     if (masterCover && t !== original) {
       if(target.hp<beforeHp)onMasterCover(data,game,b,t,true);
+      if(remaining>0)legendOnCover(data,game,b,t,masterCover.cover);
       if(target.hp<beforeHp || battleCombatGeneration(data,b)===DEX_COMBAT&&remaining>0&&ta.heroCover)
         legendaryOnCover(data,game,b,t,true);
     }
