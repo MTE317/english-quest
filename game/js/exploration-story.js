@@ -1,4 +1,4 @@
-import { allowedDungeons } from './dungeon.js?v=late-boss-scope-1';
+import { allowedDungeons } from './dungeon.js?v=enemy-tactics-map1-1';
 
 function availableStories(data, game) {
   if (game.worldJourney) return (data.balance.exploration_stories ?? []).filter(story => {

@@ -1,0 +1,90 @@
+// MAP1第1弾。設計原本 #526 / #522 / #520。戦闘生成後の行動テーブルだけを置換する。
+export const currentEnemyTacticsRevision = 1;
+export const enemyTacticsSitesV1 = {
+  "map1_grassland": [
+    "slime",
+    "nut_squirrel",
+    "map1_carabus",
+    "map1_lepus",
+    "pollen_bug",
+    "snow_hare",
+    "map1_bounty_almiraj"
+  ],
+  "map1_well": [
+    "slime",
+    "cave_rat",
+    "cave_bat",
+    "map1_carabus",
+    "m01_001",
+    "eq3_lamp_bug",
+    "map1_well_keeper"
+  ]
+};
+export const enemyTacticsActionsV1 = {
+  slime: [
+    {"id":"basic","name":"体当たり","kind":"attack","type":"physical","element":"blunt","targets":1,"power":0.9,"weight":100,"mp":0,"cooldown":0},
+  ],
+  nut_squirrel: [
+    {"id":"basic","name":"ひっかき","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.85,"weight":72,"mp":0,"cooldown":0},
+    {"id":"nuts","name":"木の実投げ","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.46,"weight":28,"mp":1,"cooldown":1,"when":{"minPlayerTargets":2}},
+  ],
+  map1_carabus: [
+    {"id":"basic","name":"小角突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.9,"weight":65,"mp":0,"cooldown":0},
+    {"id":"cover","name":"殻かばい","kind":"cover","type":"physical","targets":"otherEnemy","weight":35,"mp":1,"cooldown":1,"selector":"lowestHpRatio","when":{"excludeEnemyIds":["map1_carabus"],"uncoveredTarget":true},"effect":{"intercepts":1}},
+  ],
+  map1_lepus: [
+    {"id":"basic","name":"跳ね蹴り","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1,"weight":100,"mp":0,"cooldown":0},
+  ],
+  pollen_bug: [
+    {"id":"basic","name":"花羽の風","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.75,"weight":72,"mp":0,"cooldown":0},
+    {"id":"pollen","name":"しびれ花粉","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.52,"weight":28,"mp":2,"cooldown":2,"ailments":[{"id":"paralysis","rate":0.24}],"when":{"targetLacks":"paralysis"}},
+  ],
+  snow_hare: [
+    {"id":"basic","name":"冷たい息","kind":"attack","type":"magic","element":"ice","targets":2,"power":0.49,"weight":67,"mp":0,"cooldown":0},
+    {"id":"snowball","name":"雪玉蹴り","kind":"attack","type":"physical","element":"ice","targets":1,"power":1.02,"weight":33,"mp":2,"cooldown":1},
+  ],
+  cave_rat: [
+    {"id":"basic","name":"かみつき","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1,"weight":70,"mp":0,"cooldown":0},
+    {"id":"pounce","name":"飛びかかり","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.15,"weight":30,"mp":2,"cooldown":1,"selector":"lowestHpRatio","when":{"targetHpAtMost":60}},
+  ],
+  cave_bat: [
+    {"id":"basic","name":"反響波","kind":"attack","type":"magic","element":"wind","targets":2,"power":0.52,"weight":59,"mp":0,"cooldown":0},
+    {"id":"blind","name":"目くらましの羽音","kind":"attack","type":"magic","element":"wind","targets":1,"power":0.6,"weight":18,"mp":2,"cooldown":1,"ailments":[{"id":"blind","rate":0.3}],"when":{"targetLacks":"blind"}},
+    {"id":"heal","name":"洞鳴きの癒し","kind":"heal","type":"magic","element":"wind","targets":"otherEnemy","weight":23,"mp":3,"cooldown":2,"selector":"lowestHpRatio","when":{"targetHpAtMost":60},"effect":{"maxHpRate":0.2},"maxUses":2},
+  ],
+  m01_001: [
+    {"id":"basic","name":"毒牙","kind":"attack","type":"physical","element":"pierce","targets":1,"power":0.92,"weight":50,"mp":0,"cooldown":0,"ailments":[{"id":"poison","rate":0.32}]},
+    {"id":"web","name":"張り糸","kind":"attack","type":"physical","element":"blunt","targets":3,"power":0.38,"weight":23,"mp":2,"cooldown":1,"ailments":[{"id":"bind","rate":0.2}],"when":{"minPlayerTargets":2}},
+    {"id":"follow","name":"追毒の牙","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1,"weight":27,"mp":2,"cooldown":1,"selector":"lowestHpRatio","when":{"targetHasAny":["poison","toxic"],"afterPlayerCommandSinceAilment":true},"effect":{"powerIfHitTargetHasAny":{"ailments":["poison","toxic"],"multiplier":1.4}}},
+  ],
+  eq3_lamp_bug: [
+    {"id":"basic","name":"火弾","kind":"attack","type":"magic","element":"fire","targets":1,"power":0.82,"weight":60,"mp":0,"cooldown":0},
+    {"id":"signature","name":"火粉","kind":"attack","type":"magic","element":"fire","targets":1,"power":0.82,"weight":40,"mp":2,"cooldown":1,"ailments":[{"id":"burn","rate":0.4}],"when":{"targetLacks":"burn"}},
+  ],
+  map1_well_keeper: [
+    {"id":"basic","name":"石盾打ち","kind":"attack","type":"physical","element":"blunt","power":0.9,"weight":60,"mp":0,"cooldown":0,"targets":1},
+    {"id":"splash","name":"井戸水はね","kind":"attack","type":"magic","element":"water","power":0.85,"weight":25,"mp":2,"cooldown":1,"targets":3,"when":{"minPlayerTargets":2}},
+    {"id":"strike","name":"井戸底の一撃","kind":"charge","type":"physical","element":"blunt","power":1.6,"weight":15,"mp":4,"cooldown":2,"targets":1,"when":{"fromRound":2},"selector":"lowestHpRatio","showTarget":true},
+    {"id":"torrent","name":"水脈の奔流","kind":"charge","type":"magic","element":"water","power":1.05,"weight":0,"mp":4,"cooldown":2,"targets":"all","when":{"fromRound":2,"selfHpAtMost":70},"priority":1,"maxUses":1,"showTarget":true},
+  ],
+  map1_bounty_almiraj: [
+    {"id":"basic","name":"角で突く","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1,"weight":55,"mp":0,"cooldown":0},
+    {"id":"horn","name":"鋭角突き","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1.27,"weight":30,"mp":2,"cooldown":1},
+    {"id":"defend","name":"身構え","kind":"buff","type":"physical","targets":"self","weight":15,"mp":2,"cooldown":2,"stat":"def","rate":0.22,"turns":2,"when":{"unbuffedStat":"def"}},
+  ],
+};
+
+export function applyEnemyTacticsForRun(run, enemies) {
+  // 旧遠征の保存にこの値はない。対象外地点では同一の敵IDでも従来行動。
+  if (run.enemyTacticsRevision !== 1) return;
+  const ids = enemyTacticsSitesV1[run.dungeonId];
+  if (!ids) return;
+  for (const enemy of enemies) {
+    if (!ids.includes(enemy.monsterId) || enemy.skillProfile?.version !== 2) continue;
+    enemy.skillProfile = {...enemy.skillProfile, skills: enemyTacticsActionsV1[enemy.monsterId].map((action, i) => {
+      const a = structuredClone(action);
+      return {...a, id: enemy.monsterId + '_' + a.id, basic: i === 0, magic: a.type === 'magic',
+        ...(a.kind === 'heal' ? {rate: a.effect.maxHpRate} : {})};
+    })};
+  }
+}

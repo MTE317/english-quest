@@ -22,9 +22,10 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=forest-approach-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=enemy-tactics-map1-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=status-after-mnd-1';
+import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=1';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=forest-approach-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=status-after-mnd-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=status-after-mnd-1';
@@ -255,7 +256,9 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     }
     ensureGuildRecords(data, game);
     Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
-      worldEncounterRevision: data.worldRoutes.encounterRevision, worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
+      worldEncounterRevision: data.worldRoutes.encounterRevision,
+      ...(data.worldRoutes.encounterRevision === 'world-enemy-v2' ? {enemyTacticsRevision:currentEnemyTacticsRevision} : {}),
+      worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...snapshotForestGateApproach(data),
       ...snapshotThundercrestBasicScope(data),
       ...snapshotOrionBasicScope(data),
@@ -451,6 +454,7 @@ export function startNextBattle(data, session) {
   const season = run.worldSeason ?? calendarOf(data, session.game.day).season?.id;
   if (scheduled?.optional && !run.bountyEncounter) {
     const option=makeWorldBountyOffer(data,run.dungeonId,runFloorRow(data,run),scheduled,season,rng);
+    applyEnemyTacticsForRun(run, option.enemies);
     session.updateRun(r=>{
       r.bountyEncounter={...option,instanceId:`${r.enteredAt}:${r.worldVisit}:${r.floor}:${scheduled.id}`,state:'offered'};
       r.bounty.state='offered';
@@ -468,6 +472,7 @@ export function startNextBattle(data, session) {
     boss: isBossBattle(data, run), season, bountyId: bounty, elites: true, maxElites,
     quests: session.game.quests ?? [], rowOverride: runFloorRow(data, run),
   });
+  if (!bountyFight && !retryBoss) applyEnemyTacticsForRun(run, enemies);
   const approach=run.forestGateApproach?.revision===1 ? run.forestGateApproach : null;
   if (approach?.site===run.dungeonId) {
     for (const enemy of enemies) {
