@@ -1,0 +1,5333 @@
+{
+  "base": "dfa7d801f134be73ea74db251d0cb7a49f56b3e9",
+  "designOnly": true,
+  "bosses": [
+    {
+      "id": "map1_well_keeper",
+      "theme": "予告・防御の入門",
+      "counter": "斬・炎、暗闇、予告対象の防御、ヴェスパーの回復を止める",
+      "affinityChanges": "—",
+      "mechanic": "既存の単体・全体予告を維持。全体大技は1戦1回、取り巻き現行維持。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "石盾打ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 0.9,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "splash",
+          "name": "井戸水はね",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "target": 3,
+          "power": 0.85,
+          "weight": 25,
+          "mp": 2,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "strike",
+          "name": "井戸底の一撃",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.6,
+          "weight": 15,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "2巡以降",
+          "effect": "最低HP割合、対象固定",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "torrent",
+          "name": "水脈の奔流",
+          "kind": "charge",
+          "type": "magic",
+          "element": "water",
+          "target": "all",
+          "power": 1.05,
+          "weight": 0,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "2巡以降・自己HP70%以下",
+          "effect": "予告、単体ためと共有枠",
+          "maxUses": 1,
+          "priority": "1"
+        }
+      ],
+      "name": "井守のグラム",
+      "grade": "midboss",
+      "location": {
+        "id": "map1_well",
+        "name": "街道の井戸",
+        "star": 1,
+        "floor": "3",
+        "enemies": [
+          "map1_well_keeper",
+          "slime",
+          "cave_bat"
+        ]
+      },
+      "currentStats": {
+        "hp": 1450,
+        "str": 80,
+        "mag": 120,
+        "def": 21,
+        "res": 19,
+        "spd": 25,
+        "mp": 22
+      },
+      "currentLevel": 4,
+      "weak": [
+        "slash",
+        "fire"
+      ],
+      "resist": [],
+      "currentStatusAffinity": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "◎",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "石盾打ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.9,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "splash",
+          "name": "井戸水はね",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "targets": 3,
+          "power": 0.85,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1
+        },
+        {
+          "id": "strike",
+          "name": "井戸底の一撃",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.6,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "fromRound": 2
+          },
+          "release": "endOfNextRound",
+          "chargeGroup": "charge"
+        },
+        {
+          "id": "torrent",
+          "name": "水脈の奔流",
+          "kind": "charge",
+          "type": "magic",
+          "element": "water",
+          "targets": "all",
+          "power": 1.05,
+          "weight": 80,
+          "mp": 4,
+          "cooldown": 2,
+          "when": {
+            "fromRound": 2,
+            "selfHpAtMost": 70
+          },
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 1
+        }
+      ]
+    },
+    {
+      "id": "map1_castle_mordred",
+      "theme": "重甲と防御崩し",
+      "counter": "打・光、DEF低下、解除、スタン、護衛役より回復役を優先する選択も可",
+      "affinityChanges": "—",
+      "mechanic": "重甲は通常の解除可能DEFバフ。予告は重甲がなくても候補に残す。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "重斬",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 3,
+          "power": 0.817,
+          "weight": 45,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "guard",
+          "name": "重甲の構え",
+          "kind": "buff",
+          "type": "physical",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 3,
+          "condition": "DEFバフなし",
+          "effect": "DEF+30%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "横薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": "all",
+          "power": 0.588,
+          "weight": 15,
+          "mp": 3,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "charge",
+          "name": "城門の断撃",
+          "kind": "charge",
+          "type": "physical",
+          "element": "slash",
+          "target": "all",
+          "power": 1.056,
+          "weight": 10,
+          "mp": 5,
+          "cooldown": 3,
+          "condition": "2巡以降",
+          "effect": "予告",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "モルドレッド",
+      "grade": "midboss",
+      "location": {
+        "id": "map1_castle",
+        "name": "荊冠の古城",
+        "star": 5,
+        "floor": "5",
+        "enemies": [
+          "map1_castle_mordred",
+          "map1_nycter",
+          "map1_vesti"
+        ]
+      },
+      "currentStats": {
+        "hp": 3956,
+        "str": 900,
+        "mag": 392,
+        "def": 107,
+        "res": 87,
+        "spd": 73,
+        "mp": 50
+      },
+      "currentLevel": 26,
+      "weak": [
+        "blunt",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "slash"
+      ],
+      "currentStatusAffinity": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "△",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "◎",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "重斬",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 3,
+          "power": 0.817,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "sweep",
+          "name": "横薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 0.588,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "guard",
+          "name": "重甲の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "weight": 16,
+          "mp": 3,
+          "cooldown": 3,
+          "selector": "self",
+          "when": {
+            "unbuffedStat": "def"
+          },
+          "effect": {
+            "stat": "def",
+            "rate": 0.23,
+            "duration": 2
+          }
+        },
+        {
+          "id": "charge",
+          "name": "城門の断撃",
+          "kind": "charge",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 24,
+          "mp": 5,
+          "cooldown": 3,
+          "when": {
+            "fromRound": 2
+          },
+          "release": "endOfNextRound",
+          "chargeGroup": "charge"
+        }
+      ]
+    },
+    {
+      "id": "map1_castle_lord",
+      "theme": "荊冠と呪い連携",
+      "counter": "突・光、封印、呪い治療、範囲攻撃で取り巻きを倒す",
+      "affinityChanges": "—",
+      "mechanic": "取り巻き4体をそのまま活用。新たな召喚なし。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "荊冠の一閃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 2,
+          "power": 0.75,
+          "weight": 35,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "briar",
+          "name": "荊鎖",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 3,
+          "power": 0.664,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "束縛45%・2対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "edict",
+          "name": "黒冠の勅令",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "target": 1,
+          "power": 0.906,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "呪いのない対象",
+          "effect": "呪い65%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "punish",
+          "name": "黒冠の断罪",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.1,
+          "weight": 15,
+          "mp": 5,
+          "cooldown": 2,
+          "condition": "呪い中・付与後に味方コマンド1回以上",
+          "effect": "実被弾者が呪いなら威力1.5倍、最低HP割合",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "荊冠王",
+      "grade": "optionalBoss",
+      "location": {
+        "id": "map1_castle",
+        "name": "荊冠の古城",
+        "star": 5,
+        "floor": "9",
+        "enemies": [
+          "map1_castle_lord",
+          "m04_007",
+          "cursed_idol",
+          "map1_nycter",
+          "map1_vesti"
+        ]
+      },
+      "currentStats": {
+        "hp": 7607,
+        "str": 1022,
+        "mag": 1022,
+        "def": 100,
+        "res": 84,
+        "spd": 100,
+        "mp": 57
+      },
+      "currentLevel": 30,
+      "weak": [
+        "pierce",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "blunt"
+      ],
+      "currentStatusAffinity": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "荊冠の一閃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 0.627,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "briar",
+          "name": "荊鎖",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 0.664,
+          "weight": 60,
+          "mp": 4,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "bleed",
+              "rate": 0.21
+            }
+          ],
+          "when": {
+            "minPlayerTargets": 2
+          }
+        },
+        {
+          "id": "edict",
+          "name": "黒冠の勅令",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 0.906,
+          "weight": 19,
+          "mp": 4,
+          "cooldown": 1
+        },
+        {
+          "id": "strike",
+          "name": "王墓砕き",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.555,
+          "weight": 24,
+          "mp": 6,
+          "cooldown": 3,
+          "selector": "lowestHpRatio",
+          "when": {
+            "fromRound": 2
+          },
+          "release": "endOfNextRound",
+          "chargeGroup": "charge"
+        },
+        {
+          "id": "torrent",
+          "name": "夜冠の奔流",
+          "kind": "charge",
+          "type": "magic",
+          "element": "dark",
+          "targets": "all",
+          "power": 1.076,
+          "weight": 24,
+          "mp": 7,
+          "cooldown": 3,
+          "when": {
+            "fromRound": 3,
+            "selfHpAtMost": 55
+          },
+          "release": "endOfNextRound",
+          "chargeGroup": "charge",
+          "maxUses": 2
+        }
+      ]
+    },
+    {
+      "id": "map2_catacombs_verm",
+      "theme": "骨鐘の重装",
+      "counter": "斬・光、DEF低下、スタン、物理耐性",
+      "affinityChanges": "—",
+      "mechanic": "ためを外して防御強化への対策を学ぶ。DEF強化は解除可能。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "鐘盾の打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 0.95,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "guard",
+          "name": "骨鐘の守り",
+          "kind": "buff",
+          "type": "physical",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 3,
+          "condition": "DEFバフなし",
+          "effect": "DEF+35%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "骨鐘薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 3,
+          "power": 0.65,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "骨鐘のヴェルム",
+      "grade": "midboss",
+      "location": {
+        "id": "map2_old_catacombs",
+        "name": "古い地下墓地",
+        "star": 2,
+        "floor": "3",
+        "enemies": [
+          "map2_catacombs_verm"
+        ]
+      },
+      "currentStats": {
+        "hp": 2618,
+        "str": 255,
+        "mag": 108,
+        "def": 40,
+        "res": 22,
+        "spd": 27,
+        "mp": 22
+      },
+      "currentLevel": 7,
+      "weak": [
+        "slash",
+        "light"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "currentStatusAffinity": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "△",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "◎",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "鐘盾の打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.735,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "骨鐘の重槌",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 0.565,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        }
+      ]
+    },
+    {
+      "id": "map2_catacombs_nox",
+      "theme": "高消費魔法と節約",
+      "counter": "斬・氷、火傷、沈黙、魔力漏出、闇耐性",
+      "affinityChanges": "—",
+      "mechanic": "自己MPを回復する新技は持たせず、MP不足で物理代替通常攻撃へ。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "闇弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "target": 2,
+          "power": 0.65,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "沈黙時は燭台打ち（物理・打・単体0.65）に代替",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "冥火の波",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "target": "all",
+          "power": 0.39,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "focus",
+          "name": "冥燭の詠唱",
+          "kind": "buff",
+          "type": "magic",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 3,
+          "condition": "MAGバフなし",
+          "effect": "MAG+30%・2対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "signature",
+          "name": "冥燭の夜",
+          "kind": "charge",
+          "type": "magic",
+          "element": "dark",
+          "target": "all",
+          "power": 0.764,
+          "weight": 15,
+          "mp": 7,
+          "cooldown": 3,
+          "condition": "2巡以降",
+          "effect": "予告",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "冥燭のノクス",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map2_old_catacombs",
+        "name": "古い地下墓地",
+        "star": 2,
+        "floor": "6",
+        "enemies": [
+          "map2_catacombs_nox"
+        ]
+      },
+      "currentStats": {
+        "hp": 4456,
+        "str": 167,
+        "mag": 349,
+        "def": 30,
+        "res": 44,
+        "spd": 39,
+        "mp": 38
+      },
+      "currentLevel": 9,
+      "weak": [
+        "slash",
+        "ice"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "currentStatusAffinity": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "〇",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "闇弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 3,
+          "power": 0.541,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "冥燭の夜",
+          "kind": "charge",
+          "type": "magic",
+          "element": "dark",
+          "targets": "all",
+          "power": 0.764,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い闇弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": "all",
+          "power": 0.39,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "self",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "冥燭の夜・決戦",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.608,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map2_pass_grondel",
+      "theme": "単体大技と瀕死狙い",
+      "counter": "突・雷、出血、挑発、防御、護衛、STR低下",
+      "affinityChanges": "—",
+      "mechanic": "単体大技を中心にする。全体攻撃は外す。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "岩拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1,
+          "weight": 45,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "signature",
+          "name": "岩砕きの大拳",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.306,
+          "weight": 30,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "2巡以降",
+          "effect": "最低HP割合、予告対象固定",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "finisher",
+          "name": "追い砕き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.15,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 2,
+          "condition": "対象HP40%以下",
+          "effect": "最低HP割合",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "グランドル",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map2_stoneguard_pass",
+        "name": "石守りの峠",
+        "star": 2,
+        "floor": "4",
+        "enemies": [
+          "map2_pass_grondel"
+        ]
+      },
+      "currentStats": {
+        "hp": 3781,
+        "str": 320,
+        "mag": 426,
+        "def": 52,
+        "res": 35,
+        "spd": 28,
+        "mp": 38
+      },
+      "currentLevel": 10,
+      "weak": [
+        "pierce",
+        "thunder"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "currentStatusAffinity": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "岩拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.762,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "岩砕きの大拳",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.306,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 0.653,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "岩砕きの大拳・決戦",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.653,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map2_trail_valstorm",
+      "theme": "速度と即時強襲",
+      "counter": "突・雷、出血、束縛、SPD低下、風耐性",
+      "affinityChanges": "—",
+      "mechanic": "ためなし・追加手番なし。SPDは行動順のみ。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "風刃",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "target": 2,
+          "power": 0.855,
+          "weight": 45,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "沈黙時は翼打ち（物理・打・単体0.65）に代替",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "tailwind",
+          "name": "追い風",
+          "kind": "buff",
+          "type": "magic",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 3,
+          "condition": "SPDバフなし",
+          "effect": "SPD+35%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "rush",
+          "name": "疾風の急降下",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 1.2,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "常時",
+          "effect": "最低HP割合",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "spellFan",
+          "name": "風刃の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "target": "all",
+          "power": 0.733,
+          "weight": 10,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "ヴァルストーム",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map2_windward_trail",
+        "name": "風鳴りの山道",
+        "star": 3,
+        "floor": "4",
+        "enemies": [
+          "map2_trail_valstorm"
+        ]
+      },
+      "currentStats": {
+        "hp": 3601,
+        "str": 589,
+        "mag": 482,
+        "def": 40,
+        "res": 47,
+        "spd": 63,
+        "mp": 42
+      },
+      "currentLevel": 12,
+      "weak": [
+        "pierce",
+        "thunder"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "currentStatusAffinity": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "風刃",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 3,
+          "power": 0.855,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "嵐の翼",
+          "kind": "charge",
+          "type": "magic",
+          "element": "wind",
+          "targets": "all",
+          "power": 0.773,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "spellFan",
+          "name": "風刃の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": "all",
+          "power": 0.733,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "self",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "嵐の翼・決戦",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.733,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map2_gate_bulk",
+      "theme": "樹皮の装甲と束縛",
+      "counter": "打・氷、火傷・麻痺、DEF低下・解除",
+      "affinityChanges": "—",
+      "mechanic": "単独戦。自己防御と束縛が主題、ためなし。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "根の拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 2,
+          "power": 0.944,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "signature",
+          "name": "樹皮の鎧",
+          "kind": "buff",
+          "type": "physical",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "condition": "DEFバフなし",
+          "effect": "DEF+30%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "roots",
+          "name": "根絡み",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "target": 3,
+          "power": 0.65,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "束縛60%・2対象行動",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "樹門のバルク",
+      "grade": "midboss",
+      "location": {
+        "id": "map2_forest_king_gate",
+        "name": "森王の門",
+        "star": 3,
+        "floor": "3",
+        "enemies": [
+          "map2_gate_bulk"
+        ]
+      },
+      "currentStats": {
+        "hp": 3418,
+        "str": 384,
+        "mag": 133,
+        "def": 54,
+        "res": 39,
+        "spd": 29,
+        "mp": 24
+      },
+      "currentLevel": 11,
+      "weak": [
+        "blunt",
+        "ice"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "currentStatusAffinity": {
+        "poison": "×",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "◎",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "根の拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "樹皮の鎧",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "def",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "targetNotBuffed": "def"
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "major",
+          "name": "樹皮の鎧・大技",
+          "kind": "charge",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "map2_gate_sylvan",
+      "theme": "再生と回復阻害",
+      "counter": "突・炎、火傷、呪い、沈黙、集中攻撃",
+      "affinityChanges": "blind:〇→△;curse:△→◎",
+      "mechanic": "自己回復は1戦2回。火傷で回復量半減は追加機構候補。呪いは現行nohealで無効。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "森王の拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 2,
+          "power": 0.875,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "roots",
+          "name": "森王の根",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "target": 3,
+          "power": 0.75,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "束縛45%・2対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "bark",
+          "name": "深緑の樹皮",
+          "kind": "buff",
+          "type": "magic",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 15,
+          "mp": 3,
+          "cooldown": 3,
+          "condition": "DEFバフなし",
+          "effect": "DEF+25%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "regrowth",
+          "name": "生命の芽吹き",
+          "kind": "heal",
+          "type": "magic",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 20,
+          "mp": 6,
+          "cooldown": 3,
+          "condition": "自己HP60%以下・回復可能",
+          "effect": "最大HP15%回復、火傷時半減候補",
+          "maxUses": 2,
+          "priority": null
+        }
+      ],
+      "name": "森王シルヴァン",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map2_forest_king_gate",
+        "name": "森王の門",
+        "star": 3,
+        "floor": "6",
+        "enemies": [
+          "map2_gate_sylvan"
+        ]
+      },
+      "currentStats": {
+        "hp": 5242,
+        "str": 411,
+        "mag": 392,
+        "def": 48,
+        "res": 48,
+        "spd": 36,
+        "mp": 40
+      },
+      "currentLevel": 14,
+      "weak": [
+        "pierce",
+        "fire"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "currentStatusAffinity": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "森王の拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.875,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "森王の震撃",
+          "kind": "charge",
+          "type": "physical",
+          "element": "earth",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "森王の震撃・決戦",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map3_coral_shelka",
+      "theme": "殻を崩す・単体圧力",
+      "counter": "打・氷、暗闇、DEF低下、貫通",
+      "affinityChanges": "—",
+      "mechanic": "殻は解除可能DEF強化。ためは単体のみ。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "珊瑚槌",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.05,
+          "weight": 45,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "shell",
+          "name": "珊瑚の甲殻",
+          "kind": "buff",
+          "type": "physical",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 30,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "DEFバフなし",
+          "effect": "DEF+40%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "signature",
+          "name": "珊瑚槌崩し",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.5,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "2巡以降",
+          "effect": "最低HP割合、予告",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "珊瑚甲のシェルカ",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map3_coral_shoals",
+        "name": "珊瑚の浅瀬",
+        "star": 3,
+        "floor": "3",
+        "enemies": [
+          "map3_coral_shelka"
+        ]
+      },
+      "currentStats": {
+        "hp": 5133,
+        "str": 358,
+        "mag": 305,
+        "def": 53,
+        "res": 37,
+        "spd": 34,
+        "mp": 23
+      },
+      "currentLevel": 12,
+      "weak": [
+        "blunt",
+        "ice"
+      ],
+      "resist": [
+        "water"
+      ],
+      "currentStatusAffinity": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "◎",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "珊瑚槌",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.875,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "珊瑚槌崩し",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "珊瑚槌崩し・決戦",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map3_city_zalk",
+      "theme": "瀕死者を狙う狙撃",
+      "counter": "打・光、スタン、護衛・挑発・回復",
+      "affinityChanges": "—",
+      "mechanic": "通常攻撃も単体中心。ためなし。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "沈門剣",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 1,
+          "power": 0.95,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "snipe",
+          "name": "沈門の追撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 1.35,
+          "weight": 35,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "対象HP50%以下",
+          "effect": "最低HP割合",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "沈門の横薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 2,
+          "power": 0.75,
+          "weight": 15,
+          "mp": 3,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "沈門のザルク",
+      "grade": "midboss",
+      "location": {
+        "id": "map3_drowned_quarter",
+        "name": "水没街区",
+        "star": 4,
+        "floor": "3",
+        "enemies": [
+          "map3_city_zalk"
+        ]
+      },
+      "currentStats": {
+        "hp": 4263,
+        "str": 476,
+        "mag": 246,
+        "def": 57,
+        "res": 36,
+        "spd": 38,
+        "mp": 22
+      },
+      "currentLevel": 14,
+      "weak": [
+        "blunt",
+        "light"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "currentStatusAffinity": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "△",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "◎",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "沈門剣",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 0.708,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "沈門の破砕",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        }
+      ]
+    },
+    {
+      "id": "map3_city_neris",
+      "theme": "呪いと魔法連携",
+      "counter": "打・光、解呪、異常予防、沈黙・魔力漏出",
+      "affinityChanges": "—",
+      "mechanic": "呪い付与と追撃に味方の対処機会を設ける。ためなし。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "闇弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "target": 2,
+          "power": 0.95,
+          "weight": 35,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "沈黙時は霊拳（物理・打・単体0.65）に代替",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "curse",
+          "name": "沈都の呪印",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "target": 2,
+          "power": 0.6,
+          "weight": 30,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "呪いのない対象",
+          "effect": "呪い65%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "punish",
+          "name": "沈都の鎮魂",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "target": 1,
+          "power": 1.1,
+          "weight": 25,
+          "mp": 5,
+          "cooldown": 1,
+          "condition": "呪い中・付与後に味方コマンド1回以上",
+          "effect": "実被弾者が呪いなら威力1.5倍、最低HP割合",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "沈都の闇波",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "target": "all",
+          "power": 0.65,
+          "weight": 10,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "沈都のネリス",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map3_drowned_quarter",
+        "name": "水没街区",
+        "star": 4,
+        "floor": "6",
+        "enemies": [
+          "map3_city_neris"
+        ]
+      },
+      "currentStats": {
+        "hp": 6829,
+        "str": 313,
+        "mag": 528,
+        "def": 50,
+        "res": 58,
+        "spd": 53,
+        "mp": 43
+      },
+      "currentLevel": 17,
+      "weak": [
+        "blunt",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "pierce"
+      ],
+      "currentStatusAffinity": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "〇",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "闇弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 3,
+          "power": 1.167,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "沈都の鎮魂",
+          "kind": "charge",
+          "type": "magic",
+          "element": "dark",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い闇弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "self",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "沈都の鎮魂・決戦",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 1,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map3_altar_selene",
+      "theme": "光と雷の強化",
+      "counter": "突・炎、出血、沈黙、MAG強化解除、光雷耐性",
+      "affinityChanges": "—",
+      "mechanic": "属性切替は実際の使用技による。耐性の形態変化までは行わない。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "target": 2,
+          "power": 0.9,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "沈黙時は月杖打ち（物理・打・単体0.65）に代替",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "blessing",
+          "name": "月潮の祝福",
+          "kind": "buff",
+          "type": "magic",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "MAGバフなし",
+          "effect": "MAG+35%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "thunder",
+          "name": "月潮の天雷",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "target": 3,
+          "power": 0.85,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "麻痺25%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "月光の波",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "target": "all",
+          "power": 0.75,
+          "weight": 10,
+          "mp": 5,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "月潮のセレーネ",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map3_moontide_altar",
+        "name": "月潮の祭壇",
+        "star": 4,
+        "floor": "4",
+        "enemies": [
+          "map3_altar_selene"
+        ]
+      },
+      "currentStats": {
+        "hp": 6721,
+        "str": 329,
+        "mag": 559,
+        "def": 48,
+        "res": 62,
+        "spd": 60,
+        "mp": 45
+      },
+      "currentLevel": 18,
+      "weak": [
+        "pierce",
+        "fire"
+      ],
+      "resist": [
+        "light"
+      ],
+      "currentStatusAffinity": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "〇",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "〇",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 3,
+          "power": 1.167,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "月潮の天雷",
+          "kind": "charge",
+          "type": "magic",
+          "element": "thunder",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "self",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "月潮の天雷・決戦",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 1,
+          "power": 1,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map3_palace_triton",
+      "theme": "連撃と被害軽減",
+      "counter": "斬・氷、火傷、暗闇候補、物理軽減・護衛",
+      "affinityChanges": "bind:〇→△;blind:△→〇",
+      "mechanic": "同じ対象への連撃は合計倍率。追加異常の判定は1行動1回。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "潮門の槍突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 0.95,
+          "weight": 45,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "triple",
+          "name": "潮門三叉槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 1.35,
+          "weight": 35,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "常時",
+          "effect": "3ヒット（合計倍率）、最低HP割合",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "潮門の薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 3,
+          "power": 0.75,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "潮門のトリトン",
+      "grade": "midboss",
+      "location": {
+        "id": "map3_ocean_palace",
+        "name": "海王の宮殿",
+        "star": 4,
+        "floor": "3",
+        "enemies": [
+          "map3_palace_triton"
+        ]
+      },
+      "currentStats": {
+        "hp": 4949,
+        "str": 568,
+        "mag": 291,
+        "def": 63,
+        "res": 45,
+        "spd": 48,
+        "mp": 25
+      },
+      "currentLevel": 18,
+      "weak": [
+        "slash",
+        "ice"
+      ],
+      "resist": [
+        "water"
+      ],
+      "currentStatusAffinity": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "潮門の槍突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": "all",
+          "power": 0.708,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "潮門三叉槍",
+          "kind": "charge",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        }
+      ]
+    },
+    {
+      "id": "map3_palace_neptos",
+      "theme": "物理から津波への移行",
+      "counter": "突・雷、暗闇、水耐性、魔法軽減、全体防護",
+      "affinityChanges": "—",
+      "mechanic": "HP60%以下で津波候補が解禁。HP閾値を跨ぐと強制予告1回、以後は重み抽選。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "海王の三叉槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 3,
+          "power": 0.875,
+          "weight": 45,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "海王の横薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": "all",
+          "power": 0.66,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "tide",
+          "name": "潮流弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "target": 2,
+          "power": 0.8,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "自己HP60%以下",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "signature",
+          "name": "海王の大津波",
+          "kind": "charge",
+          "type": "magic",
+          "element": "water",
+          "target": "all",
+          "power": 1.056,
+          "weight": 10,
+          "mp": 7,
+          "cooldown": 3,
+          "condition": "2巡以降・自己HP60%以下",
+          "effect": "初回の有効手番で優先、以後は抽選",
+          "maxUses": null,
+          "priority": "1回のみ"
+        }
+      ],
+      "name": "海王ネプトス",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map3_ocean_palace",
+        "name": "海王の宮殿",
+        "star": 4,
+        "floor": "6",
+        "enemies": [
+          "map3_palace_neptos"
+        ]
+      },
+      "currentStats": {
+        "hp": 8596,
+        "str": 633,
+        "mag": 623,
+        "def": 59,
+        "res": 58,
+        "spd": 59,
+        "mp": 57
+      },
+      "currentLevel": 20,
+      "weak": [
+        "pierce",
+        "thunder"
+      ],
+      "resist": [
+        "water",
+        "ice"
+      ],
+      "currentStatusAffinity": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "◎",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "海王の三叉槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 3,
+          "power": 0.875,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "海王の大津波",
+          "kind": "charge",
+          "type": "magic",
+          "element": "water",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.66,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "海王の大津波・決戦",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map4_ridge_zaig",
+      "theme": "麻痺を利用した雷連携",
+      "counter": "突・土、毒、麻痺耐性・治療、雷耐性",
+      "affinityChanges": "—",
+      "mechanic": "麻痺付与後に対処機会。現行麻痺は完全行動不能でなく30%行動失敗。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雷角突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 2,
+          "power": 0.9,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "setup",
+          "name": "雷角の帯電",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "target": 2,
+          "power": 0.6,
+          "weight": 30,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "麻痺のない対象",
+          "effect": "麻痺50%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "follow",
+          "name": "雷角の震天",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 1.1,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "麻痺中・付与後に味方コマンド1回以上",
+          "effect": "実被弾者が麻痺なら威力1.5倍",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "雷角放電",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "target": "all",
+          "power": 0.7,
+          "weight": 10,
+          "mp": 5,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "雷角のザイグ",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map4_thundercrest",
+        "name": "雷鳴の稜線",
+        "star": 5,
+        "floor": "4",
+        "enemies": [
+          "map4_ridge_zaig"
+        ]
+      },
+      "currentStats": {
+        "hp": 7753,
+        "str": 1143,
+        "mag": 1125,
+        "def": 66,
+        "res": 62,
+        "spd": 63,
+        "mp": 60
+      },
+      "currentLevel": 32,
+      "weak": [
+        "pierce",
+        "earth"
+      ],
+      "resist": [
+        "thunder",
+        "blunt"
+      ],
+      "currentStatusAffinity": {
+        "poison": "◎",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "雷角突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": "all",
+          "power": 0.708,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "雷角の震天",
+          "kind": "charge",
+          "type": "magic",
+          "element": "thunder",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "雷角の震天・決戦",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map4_spring_aster",
+      "theme": "星泉の回復と魔力強化",
+      "counter": "斬・闇、毒、沈黙・呪い、強化解除",
+      "affinityChanges": "bind:〇→△;curse:△→〇",
+      "mechanic": "自己回復1戦2回。シルヴァンとはMAG強化と光魔法で差別化。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "target": 2,
+          "power": 0.944,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "沈黙時は星杖打ち（物理・打・単体0.65）に代替",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "focus",
+          "name": "星泉の輝き",
+          "kind": "buff",
+          "type": "magic",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "MAGバフなし",
+          "effect": "MAG+30%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "heal",
+          "name": "星泉の再生",
+          "kind": "heal",
+          "type": "magic",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 20,
+          "mp": 7,
+          "cooldown": 3,
+          "condition": "自己HP50%以下・回復可能",
+          "effect": "最大HP18%回復",
+          "maxUses": 2,
+          "priority": null
+        },
+        {
+          "id": "rain",
+          "name": "星泉の光雨",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "target": "all",
+          "power": 0.85,
+          "weight": 15,
+          "mp": 5,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "星泉のアステル",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map4_starfall_spring",
+        "name": "星降る泉",
+        "star": 5,
+        "floor": "3",
+        "enemies": [
+          "map4_spring_aster"
+        ]
+      },
+      "currentStats": {
+        "hp": 7316,
+        "str": 439,
+        "mag": 1083,
+        "def": 59,
+        "res": 70,
+        "spd": 65,
+        "mp": 57
+      },
+      "currentLevel": 31,
+      "weak": [
+        "slash",
+        "dark"
+      ],
+      "resist": [
+        "light"
+      ],
+      "currentStatusAffinity": {
+        "poison": "◎",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "〇",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "星泉の光雨",
+          "kind": "charge",
+          "type": "magic",
+          "element": "light",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "self",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "星泉の光雨・決戦",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 1,
+          "power": 1,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map4_canopy_orion",
+      "theme": "障壁の破壊",
+      "counter": "打・雷、麻痺・凍結、障壁解除候補、集中火力",
+      "affinityChanges": "—",
+      "mechanic": "敵障壁は新機構候補。代替比較は現行DEF+35%バフ。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "星門槌",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 2,
+          "power": 0.944,
+          "weight": 45,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "barrier",
+          "name": "星門の障壁",
+          "kind": "barrier",
+          "type": "magic",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 35,
+          "mp": 5,
+          "cooldown": 3,
+          "condition": "自己障壁なし",
+          "effect": "最大HP12%障壁・3対象行動、同種更新のみ",
+          "maxUses": 2,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "星門の反撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 3,
+          "power": 0.85,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "星門のオリオン",
+      "grade": "midboss",
+      "location": {
+        "id": "map4_firmament_altar",
+        "name": "天蓋の祭壇",
+        "star": 6,
+        "floor": "3",
+        "enemies": [
+          "map4_canopy_orion"
+        ]
+      },
+      "currentStats": {
+        "hp": 8296,
+        "str": 1211,
+        "mag": 457,
+        "def": 84,
+        "res": 67,
+        "spd": 46,
+        "mp": 47
+      },
+      "currentLevel": 32,
+      "weak": [
+        "blunt",
+        "thunder"
+      ],
+      "resist": [
+        "light",
+        "slash"
+      ],
+      "currentStatusAffinity": {
+        "poison": "×",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "◎",
+        "freeze": "◎",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "星門槌",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "星門の障壁",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "def",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "targetNotBuffed": "def"
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "major",
+          "name": "星門の障壁・大技",
+          "kind": "charge",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "map4_canopy_caeloth",
+      "theme": "属性相性の変化",
+      "counter": "突・氷、火傷、複数属性、光雷風耐性",
+      "affinityChanges": "—",
+      "mechanic": "新機構：HP60%以下で天蓋モードを一度切替。元の弱点2種類は維持、光耐性を風耐性に置換、雷耐性維持。切替前後の耐性情報は既知分だけ更新。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "天蓋の光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "target": 3,
+          "power": 0.85,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "沈黙時は天蓋杖打ち（物理・打・単体0.65）に代替。後半は風に変更",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "光翼の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "target": "all",
+          "power": 0.7,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "後半は風属性に変更",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "thunder",
+          "name": "星界の雷",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "target": 2,
+          "power": 1,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "signature",
+          "name": "天蓋の星嵐",
+          "kind": "charge",
+          "type": "magic",
+          "element": "wind",
+          "target": "all",
+          "power": 1.056,
+          "weight": 15,
+          "mp": 7,
+          "cooldown": 3,
+          "condition": "2巡以降・後半モード",
+          "effect": "予告",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "天蓋主カエロス",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map4_firmament_altar",
+        "name": "天蓋の祭壇",
+        "star": 6,
+        "floor": "6",
+        "enemies": [
+          "map4_canopy_caeloth"
+        ]
+      },
+      "currentStats": {
+        "hp": 12013,
+        "str": 551,
+        "mag": 1322,
+        "def": 73,
+        "res": 77,
+        "spd": 65,
+        "mp": 65
+      },
+      "currentLevel": 35,
+      "weak": [
+        "pierce",
+        "ice"
+      ],
+      "resist": [
+        "light",
+        "thunder"
+      ],
+      "currentStatusAffinity": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "天蓋の星嵐",
+          "kind": "charge",
+          "type": "magic",
+          "element": "wind",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "self",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "天蓋の星嵐・決戦",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 1,
+          "power": 1,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map4_den_baruk",
+      "theme": "火傷と条件追撃",
+      "counter": "打・氷、出血、火傷治療・耐性、火耐性",
+      "affinityChanges": "—",
+      "mechanic": "火傷連携は既存の条件機構。ためなし。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "灰竜の爪",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 2,
+          "power": 0.85,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "setup",
+          "name": "灰竜の火息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "target": 3,
+          "power": 0.65,
+          "weight": 30,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "火傷のない対象",
+          "effect": "火傷65%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "follow",
+          "name": "焦痕を裂く爪",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 1,
+          "power": 1.1,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "火傷中・付与後に味方コマンド1回以上",
+          "effect": "実被弾者が火傷なら威力1.5倍",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "灰竜の尾",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": "all",
+          "power": 0.66,
+          "weight": 10,
+          "mp": 3,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "灰竜バルーク",
+      "grade": "midboss",
+      "location": {
+        "id": "map4_primeval_dragon_den",
+        "name": "原初の竜窟",
+        "star": 6,
+        "floor": "5",
+        "enemies": [
+          "map4_den_baruk"
+        ]
+      },
+      "currentStats": {
+        "hp": 7155,
+        "str": 1488,
+        "mag": 1461,
+        "def": 78,
+        "res": 72,
+        "spd": 58,
+        "mp": 64
+      },
+      "currentLevel": 36,
+      "weak": [
+        "blunt",
+        "ice"
+      ],
+      "resist": [
+        "fire",
+        "slash"
+      ],
+      "currentStatusAffinity": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "灰竜の爪",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 0.623,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "灰竜の紅蓮",
+          "kind": "charge",
+          "type": "magic",
+          "element": "fire",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.66,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        }
+      ]
+    },
+    {
+      "id": "map4_den_ryuzan",
+      "theme": "原竜の二形態",
+      "counter": "突・水、火傷・出血、雷火耐性、奥義防護",
+      "affinityChanges": "—",
+      "mechanic": "新機構：HP50%以下で物理形態→雷魔法形態。能力値・HPリセットなし。物理形態の火耐性は後半も維持。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "原鱗の牙",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 2,
+          "power": 0.9,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "後半は雷魔法・2体0.75。沈黙時は原鱗の牙に代替",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "原竜の尾",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": "all",
+          "power": 0.75,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "fire",
+          "name": "原竜の火息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "target": 3,
+          "power": 0.75,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "常時",
+          "effect": "火傷35%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "signature",
+          "name": "原竜の天変",
+          "kind": "charge",
+          "type": "magic",
+          "element": "thunder",
+          "target": "all",
+          "power": 1.056,
+          "weight": 15,
+          "mp": 8,
+          "cooldown": 3,
+          "condition": "2巡以降・後半モード",
+          "effect": "予告、初回有効手番で優先",
+          "maxUses": null,
+          "priority": "1回のみ"
+        }
+      ],
+      "name": "原竜リュザン",
+      "grade": "optionalBoss",
+      "location": {
+        "id": "map4_primeval_dragon_den",
+        "name": "原初の竜窟",
+        "star": 6,
+        "floor": "9",
+        "enemies": [
+          "map4_den_ryuzan"
+        ]
+      },
+      "currentStats": {
+        "hp": 13072,
+        "str": 1585,
+        "mag": 1557,
+        "def": 84,
+        "res": 81,
+        "spd": 60,
+        "mp": 68
+      },
+      "currentLevel": 40,
+      "weak": [
+        "pierce",
+        "water"
+      ],
+      "resist": [
+        "fire",
+        "dark"
+      ],
+      "currentStatusAffinity": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "原鱗の牙",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": "all",
+          "power": 0.708,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "原竜の天変",
+          "kind": "charge",
+          "type": "magic",
+          "element": "thunder",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "原竜の天変・決戦",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map5_foundry_bastion",
+      "theme": "炉心蓄積・解除",
+      "counter": "打・水、麻痺・魔力漏出、解除、短期火力",
+      "affinityChanges": "—",
+      "mechanic": "新機構：炉心出力0～2。出力技で+1、解除または麻痺による行動失敗で0。出力2で次の有効手番は暴走予告、MP不足時は出力維持。予告開始時に2消費。中断でも返さない。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "炉心の臂鎚",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 2,
+          "power": 0.817,
+          "weight": 45,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "output",
+          "name": "炉心出力上昇",
+          "kind": "resource",
+          "type": "physical",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "出力2未満",
+          "effect": "出力+1、表示可能な解除対象",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "炉心の横薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": "all",
+          "power": 0.588,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "signature",
+          "name": "炉心暴走",
+          "kind": "charge",
+          "type": "magic",
+          "element": "fire",
+          "target": "all",
+          "power": 1.056,
+          "weight": 0,
+          "mp": 7,
+          "cooldown": 3,
+          "condition": "出力2・2巡以降",
+          "effect": "出力2消費、予告",
+          "maxUses": null,
+          "priority": "1"
+        }
+      ],
+      "name": "炉心機バスティオン",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map5_abandoned_foundry",
+        "name": "廃棄された工廠",
+        "star": 5,
+        "floor": "4",
+        "enemies": [
+          "map5_foundry_bastion"
+        ]
+      },
+      "currentStats": {
+        "hp": 8155,
+        "str": 1143,
+        "mag": 1125,
+        "def": 77,
+        "res": 61,
+        "spd": 49,
+        "mp": 60
+      },
+      "currentLevel": 32,
+      "weak": [
+        "blunt",
+        "water"
+      ],
+      "resist": [
+        "fire",
+        "pierce"
+      ],
+      "currentStatusAffinity": {
+        "poison": "×",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "◎",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "炉心の臂鎚",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.817,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "炉心暴走",
+          "kind": "charge",
+          "type": "magic",
+          "element": "fire",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 0.588,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "炉心暴走・決戦",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map5_seal_gramus",
+      "theme": "封印と物理圧力",
+      "counter": "斬・光、封印耐性、治療、魔法攻撃",
+      "affinityChanges": "—",
+      "mechanic": "封印は物理技能のみ制限。封印中の対象への物理連携は対象選択の自由を残す。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "封門の大刃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 2,
+          "power": 0.85,
+          "weight": 45,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "seal",
+          "name": "封門の刻印",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "target": 2,
+          "power": 0.6,
+          "weight": 35,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "封印のない対象",
+          "effect": "封印65%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "follow",
+          "name": "封門の断撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.1,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "封印中・付与後に味方コマンド1回以上",
+          "effect": "実被弾者が封印なら威力1.4倍",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "封門のグラムス",
+      "grade": "midboss",
+      "location": {
+        "id": "map5_sealed_corridor",
+        "name": "封印回廊",
+        "star": 5,
+        "floor": "4",
+        "enemies": [
+          "map5_seal_gramus"
+        ]
+      },
+      "currentStats": {
+        "hp": 5664,
+        "str": 1230,
+        "mag": 1210,
+        "def": 70,
+        "res": 73,
+        "spd": 52,
+        "mp": 60
+      },
+      "currentLevel": 34,
+      "weak": [
+        "slash",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "blunt"
+      ],
+      "currentStatusAffinity": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "△",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "封門の大刃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 0.708,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "封門の黒波",
+          "kind": "charge",
+          "type": "magic",
+          "element": "dark",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        }
+      ]
+    },
+    {
+      "id": "map5_tower_arkon",
+      "theme": "重力と行動順",
+      "counter": "打・土、暗闇・魔力漏出、SPD強化・解除",
+      "affinityChanges": "—",
+      "mechanic": "敵SPD低下技は追加候補。ターン数は増減させず行動順にのみ作用。新たな重力異常は作らない。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "昇降塔の押槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 2,
+          "power": 0.75,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "gravity",
+          "name": "重力圧",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "target": 3,
+          "power": 0.65,
+          "weight": 30,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "SPD-30%・3対象行動、基礎付与率85%",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "昇降塔の掃討",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": "all",
+          "power": 0.54,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "signature",
+          "name": "昇降機の重力波",
+          "kind": "charge",
+          "type": "magic",
+          "element": "thunder",
+          "target": "all",
+          "power": 1.056,
+          "weight": 10,
+          "mp": 6,
+          "cooldown": 3,
+          "condition": "2巡以降",
+          "effect": "予告",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "昇降機アーコン",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map5_central_elevator",
+        "name": "中枢昇降塔",
+        "star": 6,
+        "floor": "4",
+        "enemies": [
+          "map5_tower_arkon"
+        ]
+      },
+      "currentStats": {
+        "hp": 13031,
+        "str": 1440,
+        "mag": 1414,
+        "def": 84,
+        "res": 70,
+        "spd": 55,
+        "mp": 64
+      },
+      "currentLevel": 37,
+      "weak": [
+        "blunt",
+        "earth"
+      ],
+      "resist": [
+        "thunder",
+        "slash"
+      ],
+      "currentStatusAffinity": {
+        "poison": "×",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "〇",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "◎",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "昇降塔の押槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.75,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "昇降機の重力波",
+          "kind": "charge",
+          "type": "magic",
+          "element": "thunder",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 0.54,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "昇降機の重力波・決戦",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map5_core_vertig",
+      "theme": "防護切替",
+      "counter": "打・雷、麻痺・暗闇、防御低下・解除",
+      "affinityChanges": "—",
+      "mechanic": "物理と魔法のDEF/RESバフを切替。新機構不要な候補として同時維持を許す比較も残す。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "城核の穿針",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 2,
+          "power": 0.944,
+          "weight": 35,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "phys",
+          "name": "城核の物理防護",
+          "kind": "buff",
+          "type": "physical",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "DEFバフなし",
+          "effect": "DEF+40%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "magic",
+          "name": "城核の術式防護",
+          "kind": "buff",
+          "type": "magic",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "RESバフなし",
+          "effect": "RES+40%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "城核の掃討",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 3,
+          "power": 0.85,
+          "weight": 15,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "城核のヴェルティグ",
+      "grade": "midboss",
+      "location": {
+        "id": "map5_ancient_city_heart",
+        "name": "古代都市の心臓",
+        "star": 6,
+        "floor": "3",
+        "enemies": [
+          "map5_core_vertig"
+        ]
+      },
+      "currentStats": {
+        "hp": 8806,
+        "str": 1488,
+        "mag": 512,
+        "def": 99,
+        "res": 67,
+        "spd": 48,
+        "mp": 50
+      },
+      "currentLevel": 36,
+      "weak": [
+        "blunt",
+        "thunder"
+      ],
+      "resist": [
+        "pierce",
+        "slash"
+      ],
+      "currentStatusAffinity": {
+        "poison": "×",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "◎",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "◎",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "城核の穿針",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.944,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "城核障壁",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "def",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "targetNotBuffed": "def"
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 1,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "major",
+          "name": "城核障壁・大技",
+          "kind": "charge",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "map5_core_lumegis",
+      "theme": "MP消耗と高消費魔法",
+      "counter": "斬・雷・光、麻痺・魔力漏出、MP支援、無属性攻撃への防護",
+      "affinityChanges": "—",
+      "mechanic": "敵自身MP回復なし。魔力漏出は現行状態異常、味方MPを直接奪う新経路は作らない。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雷弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "target": 2,
+          "power": 0.875,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "沈黙時は核の衝突（物理・打・単体0.65）に代替",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "drain",
+          "name": "魔力侵蝕",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "target": 2,
+          "power": 0.65,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "魔力漏出のない対象",
+          "effect": "魔力漏出60%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "雷弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "target": "all",
+          "power": 0.75,
+          "weight": 20,
+          "mp": 5,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "signature",
+          "name": "都市核の崩壊波",
+          "kind": "charge",
+          "type": "magic",
+          "element": "none",
+          "target": "all",
+          "power": 1.056,
+          "weight": 15,
+          "mp": 9,
+          "cooldown": 3,
+          "condition": "2巡以降",
+          "effect": "予告",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "都心核ルメギス",
+      "grade": "regionalBoss",
+      "location": {
+        "id": "map5_ancient_city_heart",
+        "name": "古代都市の心臓",
+        "star": 6,
+        "floor": "7",
+        "enemies": [
+          "map5_core_lumegis"
+        ]
+      },
+      "currentStats": {
+        "hp": 15730,
+        "str": 609,
+        "mag": 1557,
+        "def": 83,
+        "res": 84,
+        "spd": 58,
+        "mp": 72
+      },
+      "currentLevel": 40,
+      "weak": [
+        "slash",
+        "thunder",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "earth",
+        "pierce"
+      ],
+      "currentStatusAffinity": {
+        "poison": "×",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "◎",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "◎",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "雷弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 3,
+          "power": 0.875,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "都市核の崩壊波",
+          "kind": "charge",
+          "type": "magic",
+          "element": "none",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い雷弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": "all",
+          "power": 0.75,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "self",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "都市核の崩壊波・決戦",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    },
+    {
+      "id": "map5_null_orthez",
+      "theme": "出血と狙撃",
+      "counter": "打・氷、出血、出血治療、護衛、物理軽減",
+      "affinityChanges": "—",
+      "mechanic": "出血連携の対象は治療・護衛で変えられる。ためなし。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "封骸の黒腕",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 2,
+          "power": 0.8,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "setup",
+          "name": "封骸の裂傷",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 2,
+          "power": 0.65,
+          "weight": 30,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "出血のない対象",
+          "effect": "出血70%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "follow",
+          "name": "封骸の破壊拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.2,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "出血中・付与後に味方コマンド1回以上",
+          "effect": "実被弾者が出血なら威力1.5倍",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "封骸の薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": "all",
+          "power": 0.69,
+          "weight": 10,
+          "mp": 3,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        }
+      ],
+      "name": "封骸オルテス",
+      "grade": "midboss",
+      "location": {
+        "id": "map5_sector_zero",
+        "name": "零号封印区",
+        "star": 7,
+        "floor": "5",
+        "enemies": [
+          "map5_null_orthez"
+        ]
+      },
+      "currentStats": {
+        "hp": 9180,
+        "str": 1932,
+        "mag": 642,
+        "def": 84,
+        "res": 93,
+        "spd": 54,
+        "mp": 69
+      },
+      "currentLevel": 44,
+      "weak": [
+        "blunt",
+        "ice"
+      ],
+      "resist": [
+        "dark",
+        "pierce"
+      ],
+      "currentStatusAffinity": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "封骸の黒腕",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.651,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "封骸の破壊拳",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.5,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": "all",
+          "power": 0.69,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "stat": "str",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        }
+      ]
+    },
+    {
+      "id": "map5_null_azravel",
+      "theme": "三段階の総合戦",
+      "counter": "斬・炎、火傷・出血、解呪、属性防護、MP管理・奥義",
+      "affinityChanges": "—",
+      "mechanic": "新機構：HP70%以下で中盤、35%以下で終盤。HP・MP・状態異常・CDは保持。閾値跨ぎは現在HPに合う形態へ一度切替、無料攻撃なし。終盤予告1回のみ優先。",
+      "actions": [
+        {
+          "id": "basic",
+          "name": "零界の魔弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "target": 2,
+          "power": 0.85,
+          "weight": 35,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "沈黙時は零界の拳（物理・打・単体0.65）に代替",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "barrier",
+          "name": "零界の殻",
+          "kind": "barrier",
+          "type": "magic",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 20,
+          "mp": 5,
+          "cooldown": 3,
+          "condition": "序盤・障壁なし",
+          "effect": "最大HP10%障壁・3対象行動",
+          "maxUses": 2,
+          "priority": null
+        },
+        {
+          "id": "curse",
+          "name": "零界の刻印",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "target": 2,
+          "power": 0.7,
+          "weight": 20,
+          "mp": 5,
+          "cooldown": 2,
+          "condition": "中盤以降・呪いのない対象",
+          "effect": "呪い55%・3対象行動",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "sweep",
+          "name": "虚無の波動",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "target": "all",
+          "power": 0.69,
+          "weight": 15,
+          "mp": 5,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null,
+          "priority": null
+        },
+        {
+          "id": "signature",
+          "name": "零界の終焉",
+          "kind": "charge",
+          "type": "magic",
+          "element": "dark",
+          "target": "all",
+          "power": 1.056,
+          "weight": 10,
+          "mp": 9,
+          "cooldown": 3,
+          "condition": "2巡以降・終盤",
+          "effect": "初回の有効手番で優先、以後抽選",
+          "maxUses": null,
+          "priority": "1回のみ"
+        }
+      ],
+      "name": "零号アズラヴェル",
+      "grade": "optionalBoss",
+      "location": {
+        "id": "map5_sector_zero",
+        "name": "零号封印区",
+        "star": 7,
+        "floor": "10",
+        "enemies": [
+          "map5_null_azravel"
+        ]
+      },
+      "currentStats": {
+        "hp": 17626,
+        "str": 601,
+        "mag": 2060,
+        "def": 94,
+        "res": 108,
+        "spd": 61,
+        "mp": 82
+      },
+      "currentLevel": 48,
+      "weak": [
+        "slash",
+        "fire"
+      ],
+      "resist": [
+        "dark",
+        "thunder"
+      ],
+      "currentStatusAffinity": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "△",
+        "doom": "×"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "魔弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": "all",
+          "power": 0.651,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "零界の終焉",
+          "kind": "charge",
+          "type": "magic",
+          "element": "dark",
+          "targets": "all",
+          "power": 1.056,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い魔弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": "all",
+          "power": 0.69,
+          "weight": 60,
+          "mp": 3,
+          "cooldown": 1
+        },
+        {
+          "id": "resolve",
+          "name": "決戦の構え",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "self",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "selfHpAtMost": 55
+          },
+          "maxUses": 1
+        },
+        {
+          "id": "finisher",
+          "name": "零界の終焉・決戦",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 1,
+          "power": 0.69,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "selfHpAtMost": 40
+          }
+        }
+      ]
+    }
+  ]
+}
