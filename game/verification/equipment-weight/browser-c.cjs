@@ -38,7 +38,7 @@ const types = { html:'text/html', js:'application/javascript', css:'text/css', j
       await page.getByRole('button',{name:'この6人で冒険をはじめる',exact:true}).click();
       await page.locator('#facility-list').waitFor();
       const oldUid=await page.evaluate(async()=>{
-        const {GameSession}=await import('/game/js/save.js?v=drop-surface-1');
+        const {GameSession}=await import('/game/js/save.js?v=battle-settlement-1');
         const {makeGear}=await import('/game/js/character.js?v=status-after-mnd-1');
         let uid;
         new GameSession().transactTown(g=>{
@@ -66,7 +66,7 @@ const types = { html:'text/html', js:'application/javascript', css:'text/css', j
       await gearTab();
       assert.match(await page.locator('#view').innerText(), /装備重量：13 \/ 21/);
       const saved=await page.evaluate(async uid=>{
-        const {GameSession}=await import('/game/js/save.js?v=drop-surface-1');
+        const {GameSession}=await import('/game/js/save.js?v=battle-settlement-1');
         const g=new GameSession().game;
         return {generation:g.equipmentWeightGeneration,weapon:g.party[0].equip.weapon.id,
           returned:g.storage.gear.filter(x=>x.uid===uid).length};

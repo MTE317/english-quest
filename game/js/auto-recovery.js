@@ -17,7 +17,7 @@
 //   効き目の半分以上が無駄になる時は使わない（宝箱などで得た上位品は温存する）。
 import { createBattle, makeEnemy, setPending, resolvePending, finishBattle, actionOptions, targetKind } from './battle.js?v=enemy-tactics-map5-1';
 import { maxHp, maxMp } from './character.js?v=status-after-mnd-1';
-import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=enemy-tactics-map5-1';
+import { FIELD_ITEM_EFFECTS, useItemOutsideBattle } from './dungeon.js?v=battle-settlement-1';
 import { itemShopStock } from './town.js?v=late-boss-scope-1';
 
 export const AUTO_RECOVERY_MAX_STEPS = 200;
