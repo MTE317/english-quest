@@ -4,6 +4,8 @@ import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {collectBattleHits,nextTurn,prepareQuizAction} from '../../js/battle.js';
+import {finishBattle} from '../../js/battle.js';
+import {recoverAfterBattle} from '../../js/dungeon.js';
 import {gearDef} from '../../js/character.js';
 import {equipBlock,equipSkill,learnBlock,learnedSkillLevel,skillWeaponBlock,unequipSkill} from '../../js/growth.js';
 import {chooseAction,rngFor} from '../../../sim/balance.mjs';
@@ -43,7 +45,7 @@ function prepareTownLoadout(session, lead, mode){
   return {budget,remainingAP:m.ap,bought,unavailable,trimmed};
 }
 
-export function replay(data, master, snapshot, {mode,accuracy,seed}){
+function initializeReplay(data, master, snapshot, mode){
   assert(['control','candidate'].includes(mode));
   const raw=structuredClone(snapshot.game);
   const lead=raw.party.findIndex(m=>m.job==='warrior');
@@ -56,6 +58,13 @@ export function replay(data, master, snapshot, {mode,accuracy,seed}){
     .filter(([,g])=>g).map(([slot,g])=>[slot,{id:g.id,uid:g.uid,star:gearDef(session.data,g).star,enh:g.enh,rarity:g.rarity}]))),
     resources:game.party.map(x=>[x.lv,x.hp,x.mp]),gold:game.gold,
     foes:snapshot.battle.enemies.map(x=>[x.monsterId,x.lv,x.hp,x.maxHp])};
+  return {session,lead,prep,start};
+}
+
+function fight(initial,snapshot,{mode,accuracy,seed,carry=false}){
+  const {session,lead}=initial,{game}=session,m=game.party[lead];
+  const entry=()=>({hp:game.party.map(x=>x.hp),mp:game.party.map(x=>x.mp),ex:game.party.map(x=>x.ultimateGauge??0)});
+  const beforeFight=entry();
   // Rebuild engine objects under the same opted-in C50 rules, no healed/reset
   // party, granted EX, dropped equipment reroll, monster substitution or edit.
   const battle=startStage7Battle(session,{enemies:structuredClone(snapshot.battle.enemies),seed,
@@ -63,9 +72,16 @@ export function replay(data, master, snapshot, {mode,accuracy,seed}){
   assert.equal(battle.combatFormula.equipmentElements,'C50');
   const answer=rngFor(seed^0x48268ff3), metrics={questions:0,correct:0,leadActions:{},leadDamage:0,
     leadMpSpent:0,leadRecovery:0,teamDamageTaken:0};
+  const mp={normal:0,actionOther:0,turn:0,turnLost:0,after:0,spent:0,denied:0,denials:{},correctNormal:0,
+    wrongNormal:0,wrongNormalGain:0};
+  let ko=0;
+  const countKo=before=>{ko+=game.party.filter((x,i)=>x.hp<=0&&before[i]>0).length;};
   for(let ticks=0;ticks<750&&!battle.result;ticks++){
+    const beforeTurn=m.mp, beforeTurnHp=game.party.map(x=>x.hp);
     for(const event of collectBattleHits(battle,()=>nextTurn(session.data,game,battle)))
       if(event.target.side==='ally')metrics.teamDamageTaken+=event.damage??0;
+    countKo(beforeTurnHp);
+    mp.turn+=Math.max(0,m.mp-beforeTurn);mp.turnLost+=Math.max(0,beforeTurn-m.mp);
     if(!battle.turn||!prepareQuizAction(session.data,game,battle))continue;
     const actor=battle.turn.i;
     const opts=stage7Options(session,battle,actor);
@@ -75,8 +91,12 @@ export function replay(data, master, snapshot, {mode,accuracy,seed}){
       const boss=alive.find(i=>battle.enemies[i].boss&&!battle.enemies[i].bounty);
       const id=mode==='candidate'?warriorId:runtimeId;
       const skill=(suffix)=>opts.skills.find(x=>x.skill.id===id(suffix)&&!x.reason)?.skill;
-      const main=alive.length>=2?skill('A02'):boss!=null&&!battle.enemies[boss].masterDebuffs?.[id('A03')+':def']
-        ?skill('A03'):null;
+      const preferred=alive.length>=2?'A02':boss!=null&&!battle.enemies[boss].masterDebuffs?.[id('A03')+':def']
+        ?'A03':null;
+      const main=preferred?skill(preferred):null;
+      const denied=[...(preferred?[preferred]:[]),...(!main?['A01']:[])]
+        .filter(suffix=>opts.skills.find(x=>x.skill.id===id(suffix))?.reason==='MP が足りない');
+      if(denied.length){mp.denied++;for(const suffix of denied)add(mp.denials,suffix);}
       const pick=main??skill('A01');
       if(pick&&alive.length){
         const targets=alive.slice(0,pick.effect.target_limit??1);
@@ -84,9 +104,16 @@ export function replay(data, master, snapshot, {mode,accuracy,seed}){
           ...(pick.id===id('A02')?{targets}:{})};
       }
     }
-    const before=game.party[actor].mp, correct=answer()<accuracy;
+    const before=game.party[actor].mp, leadBefore=m.mp, beforeActionHp=game.party.map(x=>x.hp), correct=answer()<accuracy;
     const run=mode==='candidate'?resolveWarriorLab:stage7Resolve;
     const events=collectBattleHits(battle,()=>run(session,battle,cmd,{wordId:'synthetic-answer'},correct));
+    countKo(beforeActionHp);
+    const leadChange=m.mp-leadBefore;
+    mp.spent+=Math.max(0,-leadChange);
+    if(actor===lead&&cmd.type==='attack'){
+      if(correct){mp.correctNormal++;mp.normal+=Math.max(0,leadChange);}
+      else{mp.wrongNormal++;mp.wrongNormalGain+=Math.max(0,leadChange);}
+    }else mp.actionOther+=Math.max(0,leadChange);
     metrics.questions++;if(correct)metrics.correct++;
     for(const event of events)if(event.target.side==='ally')metrics.teamDamageTaken+=event.damage??0;
     if(actor===lead){
@@ -96,7 +123,41 @@ export function replay(data, master, snapshot, {mode,accuracy,seed}){
       metrics.leadMpSpent+=Math.max(0,mpChange);metrics.leadRecovery+=Math.max(0,-mpChange);
     }
   }
-  return {prep,start,...metrics,rounds:battle.round,outcome:battle.result??'timeout',hp:game.party.map(x=>x.hp),mp:m.mp};
+  const result={...metrics,rounds:battle.round,outcome:battle.result??'timeout',hp:game.party.map(x=>x.hp),mp:m.mp};
+  if(carry){
+    const close=entry();
+    if(battle.result==='win'){
+      const before=m.mp;finishBattle(session.data,game,battle);recoverAfterBattle(session.data,game);
+      mp.after=m.mp-before;
+    }
+    assert.equal(m.mp,beforeFight.mp[lead]+mp.normal+mp.wrongNormalGain+mp.actionOther+mp.turn-mp.turnLost+mp.after-mp.spent,
+      'Warrior MP ledger must reconcile to actual held MP');
+    return {...result,site:snapshot.site,floor:snapshot.floor,naturalBattle:snapshot.battleNumber,
+      boss:snapshot.battle.enemies.some(x=>x.boss&&!x.bounty),before:beforeFight,close,after:entry(),mpFlow:mp,ko};
+  }
+  return result;
+}
+
+export function replay(data,master,snapshot,options){
+  const init=initializeReplay(data,master,snapshot,options.mode);
+  if(init.missing)return init;
+  return {prep:init.prep,start:init.start,...fight(init,snapshot,options)};
+}
+
+export function replayCarry(data,master,snapshots,{mode,accuracy,naturalSeed}){
+  assert(snapshots.length>=2);
+  const init=initializeReplay(data,master,snapshots[0],mode);
+  if(init.missing)return init;
+  const rows=[];
+  for(const snapshot of snapshots){
+    const seed=(Math.imul(naturalSeed,0x9e3779b1)^snapshot.battleNumber)>>>0;
+    const r=fight(init,snapshot,{mode,accuracy,seed,carry:true});
+    if(rows.length)assert.deepEqual(r.before,rows.at(-1).after,'whole party HP/MP/EX must carry between encounters');
+    rows.push(r);
+    if(r.outcome!=='win')break;
+  }
+  return {prep:init.prep,start:init.start,rows,bossReached:rows.at(-1).boss,
+    bossWon:rows.at(-1).boss&&rows.at(-1).outcome==='win'};
 }
 
 export async function report(master, paths){
