@@ -1,0 +1,96 @@
+{
+  "star": 3,
+  "site": "map1_valley",
+  "referenceLevel": 16,
+  "enemyRevision": 7,
+  "results": [
+    {
+      "name": "★2+3",
+      "wins": 12,
+      "samples": 12,
+      "questions": 11.08,
+      "rounds": 2.25,
+      "hpUsed": 141,
+      "mpUsed": 34.08,
+      "defender": {
+        "def": 158,
+        "res": 118
+      },
+      "weaponPower": 60,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    },
+    {
+      "name": "★2+5",
+      "wins": 12,
+      "samples": 12,
+      "questions": 10.67,
+      "rounds": 2.25,
+      "hpUsed": 137.92,
+      "mpUsed": 34.42,
+      "defender": {
+        "def": 159,
+        "res": 118
+      },
+      "weaponPower": 64,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    },
+    {
+      "name": "★2+10",
+      "wins": 12,
+      "samples": 12,
+      "questions": 9.92,
+      "rounds": 2.25,
+      "hpUsed": 128.58,
+      "mpUsed": 32.92,
+      "defender": {
+        "def": 163,
+        "res": 121
+      },
+      "weaponPower": 74,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    },
+    {
+      "name": "★3+0",
+      "wins": 12,
+      "samples": 12,
+      "questions": 9.25,
+      "rounds": 2.08,
+      "hpUsed": 99.58,
+      "mpUsed": 26.75,
+      "defender": {
+        "def": 167,
+        "res": 122
+      },
+      "weaponPower": 88,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    }
+  ]
+}

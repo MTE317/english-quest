@@ -27,6 +27,16 @@ import { loadCsv, loadJson, loadOptional } from './data.js?v=skill-growth-2';
 import { toNumber, splitList } from './csv.js?v=skill-growth-2';
 import { STONE_STAGES, stoneFragmentId, ENCHANT_POWDER_ID } from './workshop-materials.js?v=difficulty-equipment-1';
 
+const EQUIPMENT_TRIAL_FILES = {
+  star2EquipmentTrial: 'star2_equipment_trial.json',
+  star3EquipmentTrial: 'star3_equipment_trial.json',
+  star4EquipmentTrial: 'star4_equipment_trial.json',
+  star5EquipmentTrial: 'star5_equipment_trial.json',
+  star6EquipmentTrial: 'star6_equipment_trial.json',
+  star7EquipmentTrial: 'star7_equipment_trial.json',
+  cloakAccessoryTrial: 'cloak_accessory_equipment_trial.json',
+};
+
 const FILES = {
   balance: 'balance.json',
   essences: 'essences.json',
@@ -58,7 +68,6 @@ const FILES = {
   weaponCrafting: 'weapon_crafting.json',
   armorEquipment: 'armor_equipment_v1.json',
   introEquipmentTrial: 'intro_equipment_trial.json',
-  star2EquipmentTrial: 'star2_equipment_trial.json',
   affixMaterialsV2: 'affix_material_preferences_v2.json',
   skillRetuning: 'skill_retuning.json',
   legacyEquipmentAffixes: 'equipment_affix_legacy.json',
@@ -288,7 +297,7 @@ export function buildGameData(raw) {
     installDropRefreshLineup(world);
     installExtraNamedDrops(world);
   }
-  installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial]);
+  installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial,raw.star3EquipmentTrial,raw.star4EquipmentTrial,raw.star5EquipmentTrial,raw.star6EquipmentTrial,raw.star7EquipmentTrial],raw.cloakAccessoryTrial);
   validateDropRefresh(world);
   return world;
 }
@@ -481,11 +490,27 @@ let cached = null;
 export function loadGameData() {
   if (!cached) {
     cached = (async () => {
-      const entries = await Promise.all(Object.entries(FILES).map(async ([key, name]) => {
+      // Cohorts are deliberately absent from the public boot path. The local
+      // server declares the contiguous set it exposes in its intro response.
+      const intro = loadJson(FILES.introEquipmentTrial).then(async ({data: config}) => {
+        if (config.enabled !== true) return { introEquipmentTrial: config };
+        const maxStar = config.maxStar ?? 1;
+        if (!Number.isInteger(maxStar) || maxStar < 1 || maxStar > 7) throw Error('装備試遊の★指定が不正です');
+        const keys = Array.from({length:maxStar-1}, (_, i) => `star${i+2}EquipmentTrial`);
+        if (config.decorators === true) keys.push('cloakAccessoryTrial');
+        const cohorts = await Promise.all(keys.map(async key => {
+          const {data: cohort} = await loadJson(EQUIPMENT_TRIAL_FILES[key]);
+          if (cohort.enabled !== true) throw Error(`${EQUIPMENT_TRIAL_FILES[key]} が試遊用に有効化されていません`);
+          return [key, cohort];
+        }));
+        return { introEquipmentTrial: config, ...Object.fromEntries(cohorts) };
+      });
+      const core = Promise.all(Object.entries(FILES).filter(([key]) => key !== 'introEquipmentTrial').map(async ([key, name]) => {
         const f = name.endsWith('.json') ? (await loadJson(name)).data : (await loadCsv(name)).rows;
         return [key, f];
       }));
-      const raw = Object.fromEntries(entries);
+      const [entries, trial] = await Promise.all([core, intro]);
+      const raw = { ...Object.fromEntries(entries), ...trial };
       const expansion = (await loadOptional('extra_game_data.json'))?.data;
       if (raw.worldMap5) {
         const world = await loadOptional('world_enemy_redesign.json');
@@ -513,12 +538,13 @@ export function loadGameData() {
       }
       return buildGameData(raw);
     })();
+    cached.catch(() => { cached = null; });
   }
   return cached;
 }
 
 // テストや旧版比較は、実ゲームで取得しなくなったマスターも明示的に読める。
-export const GAME_FILES = { ...FILES, quests: 'quests.csv', questTypes: 'quest_types.csv' };
+export const GAME_FILES = { ...FILES, ...EQUIPMENT_TRIAL_FILES, quests: 'quests.csv', questTypes: 'quest_types.csv' };
 
 
 

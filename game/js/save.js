@@ -369,6 +369,7 @@ export class GameSession {
     this.state.run = {
       dungeonId,
       ...(this.game.introEquipmentTrial==null?{}:{introEquipmentTrial:this.game.introEquipmentTrial,
+        ...(this.game.cloakAccessoryTrial==null?{}:{cloakAccessoryTrial:this.game.cloakAccessoryTrial}),
         ...(this.game.introEquipmentTrialMaxStar==null?{}:{introEquipmentTrialMaxStar:this.game.introEquipmentTrialMaxStar})}),
       goldVersion: this.game.goldVersion,
       ...(this.game.equipmentWeightGeneration == null ? {} : { equipmentWeightGeneration: this.game.equipmentWeightGeneration }),

@@ -10,6 +10,7 @@ ROOT = Path(__file__).resolve().parents[3]
 parser = argparse.ArgumentParser()
 parser.add_argument("--port", type=int, default=8892)
 parser.add_argument("--stars", type=int, default=1, choices=range(1, 8))
+parser.add_argument("--cloaks-accessories", action="store_true")
 args = parser.parse_args()
 if args.stars > 1 and not (ROOT / f"data/star{args.stars}_equipment_trial.json").is_file():
     parser.error("This branch does not contain the requested star")
@@ -21,10 +22,15 @@ class Trial(http.server.SimpleHTTPRequestHandler):
         trial_paths = {"/data/intro_equipment_trial.json", *(
             f"/data/star{star}_equipment_trial.json" for star in range(2, args.stars + 1)
         )}
+        if args.cloaks_accessories:
+            trial_paths.add("/data/cloak_accessory_equipment_trial.json")
         if path not in trial_paths:
             return super().do_GET()
         data = json.loads((ROOT / path[1:]).read_text())
-        payload = json.dumps({**data, "enabled": True}).encode()
+        config = {**data, "enabled": True}
+        if path == "/data/intro_equipment_trial.json":
+            config.update(maxStar=args.stars, decorators=args.cloaks_accessories)
+        payload = json.dumps(config).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
         self.send_header("Cache-Control", "no-store")
