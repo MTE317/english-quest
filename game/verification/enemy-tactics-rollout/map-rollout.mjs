@@ -16,7 +16,7 @@ const sites=(process.env.TACTICS_SITES??'map1_highway,map1_field,map1_valley,map
 const source=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');
 const startFloor=Number(process.env.TACTICS_FLOOR??1), floorOnly=process.env.TACTICS_ONE_BATTLE==='1';
 const seasons=['spring','summer','autumn','winter'];
-const n=Number(process.argv[2]??8);
+const n=Number(process.argv[2]??8), siteOffset=Number(process.env.TACTICS_SITE_SEED_OFFSET??0);
 const bounties=process.argv.includes('--bounty');
 const mean=a=>a.length?Math.round(100*a.reduce((s,x)=>s+x,0)/a.length)/100:null;
 function run(site,season,accuracy,seed,revision){
@@ -97,7 +97,7 @@ function run(site,season,accuracy,seed,revision){
 }
 const results=[];
 for(const [location,site] of sites.entries())for(const accuracy of [.65,.8,.95])for(const [k,season] of seasons.entries())for(let i=0;i<n;i++)for(const revision of [rolloutRevision-1,rolloutRevision]){
-  results.push(run(site,season,accuracy,180131+i*3947+k*31+location*71,revision));
+  results.push(run(site,season,accuracy,180131+i*3947+k*31+(location+siteOffset)*71,revision));
 }
 const summary=[];
 for(const site of sites)for(const accuracy of [.65,.8,.95])for(const revision of [rolloutRevision-1,rolloutRevision]){

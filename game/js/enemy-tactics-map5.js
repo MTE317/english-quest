@@ -178,8 +178,8 @@ export const enemyTacticsActionsV7 = {
     {"id":"spellFan","name":"闇弾の拡散","kind":"attack","type":"magic","element":"dark","targets":3,"power":0.57,"weight":18,"mp":3,"cooldown":1,"when":{"minPlayerTargets":2}},
   ],
   map5_seal_gramus: [
-    {"id":"basic","name":"封門の大刃","kind":"attack","type":"physical","element":"slash","power":0.85,"weight":45,"mp":0,"cooldown":0,"targets":2},
-    {"id":"seal","name":"封門の刻印","kind":"attack","type":"magic","element":"dark","power":0.6,"weight":35,"mp":4,"cooldown":2,"targets":2,"ailments":[{"id":"seal","rate":0.65,"turns":3}],"when":{"targetLacks":"seal"}},
+    {"id":"basic","name":"封門の大刃","kind":"attack","type":"physical","element":"slash","power":1.15,"weight":45,"mp":0,"cooldown":0,"targets":2},
+    {"id":"seal","name":"封門の刻印","kind":"attack","type":"magic","element":"dark","power":0.9,"weight":35,"mp":4,"cooldown":2,"targets":2,"ailments":[{"id":"seal","rate":0.65,"turns":3}],"when":{"targetLacks":"seal"}},
     {"id":"follow","name":"封門の断撃","kind":"attack","type":"physical","element":"blunt","power":1.1,"weight":20,"mp":4,"cooldown":1,"targets":1,"selector":"lowestHpRatio","when":{"targetHasAny":["seal"],"afterPlayerCommandSinceAilment":true},"effect":{"powerIfHitTargetHasAny":{"ailments":["seal"],"multiplier":1.4}}},
   ],
   map5_bounty_asmod: [
