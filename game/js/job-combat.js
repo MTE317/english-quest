@@ -2,6 +2,7 @@ import {soulCondition,finishSoulAction} from './soul-skill-refresh.js';
 import {tacticsCondition, tacticsHealBonus, finishTacticsOpportunity} from './tactics-skill-refresh.js';
 import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js';
 import { gardenBeast, gardenMaxHp, gardenRule, gardenValue } from './garden-skill-refresh.js';
+import { directStagecraftAttack, stagecraftRule, stagecraftValue, tickStagecraft } from './stagecraft-skill-refresh.js';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 import { generatedShieldAmount } from './affix-combat-v2.js?v=status-after-mnd-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
@@ -178,6 +179,11 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
   }
   for (const effect of Object.values(b.enemies[target]?.masterMarks ?? {})) rate += effect.rate ?? 0;
   rate += pursuitJumpDamage(data, game, b, actor, target, skill);
+  if(member.skillRefreshVersion>=12 && a.advancedAction?.executed && directStagecraftAttack(skill)){
+    const stagecraft=stagecraftRule(skill);
+    rate+=a.stagecraftMomentum??0;
+    if(stagecraft?.puppetAttack)rate+=stagecraftValue(passiveRules(data,member),'puppetDamage')+(a.puppet?.stagecraftEmpower?.attack??0);
+  }
   if(member.skillRefreshVersion>=9&&!reactionSkill(skill)&&(!skill||skill.kind==='attack')) {
     const passives=passiveRules(data,member);
     rate+=gardenValue(passives,'directDamage');
@@ -418,6 +424,11 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
   if (a.companion && a.companion.grantedClock!==b.actionClock && --a.companion.remaining<=0) delete a.companion;
   if (a.puppet && a.puppet.grantedClock!==b.actionClock && --a.puppet.remaining<=0) delete a.puppet;
   if (a.puppetQuick && a.puppetQuick.grantedClock!==b.actionClock && --a.puppetQuick.remaining<=0) delete a.puppetQuick;
+  if (member.skillRefreshVersion>=12) {
+    tickStagecraft(a,b.actionClock,voluntary&&performed);
+    a.stagecraftLastLoss=Boolean(voluntary&&performed&&a.advancedAction?.stagecraftOutcome&&!a.advancedAction.stagecraftOutcome.won);
+    if(!(member.hp>0)){delete a.stagecraftInsurance;delete a.stagecraftMomentum;delete a.stagecraftLastLoss;}
+  }
   for (const key of ['ghost', 'mysticNext', 'mysticDark', 'mysticGuard']) {
     if (a[key] && a[key].grantedClock !== b.actionClock && --a[key].remaining <= 0) delete a[key];
   }
