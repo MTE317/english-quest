@@ -147,3 +147,51 @@ test('weapon chain boosts repeated real skill, discount uses previous same ID, a
   cast(f,b,prep);assert(!b.allies[0].legendChain);assert(b.allies[0].legendPreparation);
   cast(f,b,a,0);assert(!b.allies[0].legendPreparation);
 });
+function enemyTurn(f,b,profile){
+  b.enemies[0].skillProfile={version:2,skills:[profile]};b.enemies[0].mp=20;
+  b.turn=null;b.queue=[{side:'enemy',i:0},{side:'ally',i:0}];
+  nextTurn(preview,f.game,b);
+}
+const tap={id:'fixture',name:'検証攻撃',kind:'attack',basic:true,element:'blunt',magic:false,power:.2,weight:10,targets:'all',mp:0,cooldown:0};
+test('magic wall is not consumed by an actual physical attack, and is consumed by actual magic',()=>{
+  const f=candidate('demon_lord'),wall=equip(f,'A03'),b=testBattle(f);
+  cast(f,b,wall,0);
+  const shield=b.allies[0].masterEffects[wall].shield;
+  enemyTurn(f,b,tap);assert.equal(b.allies[0].masterEffects[wall].shield,shield);
+  enemyTurn(f,b,{...tap,element:'fire',magic:true});assert((b.allies[0].masterEffects[wall]?.shield??0)<shield);
+});
+test('prepared counter reacts once to native direct attacks without a follow-up question',()=>{
+  const f=candidate('sword_saint'),counter=equip(f,'A02'),b=testBattle(f);
+  cast(f,b,counter,0);
+  enemyTurn(f,b,tap);assert(b.enemies[0].hp<5000);const hp=b.enemies[0].hp;
+  assert.equal(b.pending,null);
+  enemyTurn(f,b,tap);assert.equal(b.enemies[0].hp,hp);
+});
+test('guts shares the native once-per-battle survival slot',()=>{
+  const f=candidate('hero'),b=testBattle(f);
+  equip(f,'P04');f.member.hp=1;
+  enemyTurn(f,b,tap);assert.equal(f.member.hp,Math.floor(maxHp(preview,f.member)*.1));
+  const heavy={...tap,power:50,element:'fire',magic:true};
+  // Only the Hero remains a legitimate target; the next lethal attack spends no second charge.
+  for(const m of f.game.party.slice(1))m.hp=0;
+  b.enemies[0].sureHit=true;
+  enemyTurn(f,b,heavy);assert.equal(f.member.hp,0,JSON.stringify({log:b.log,enemy:b.enemies[0].skillProfile,ended:b.result}));assert.equal(b.result,'lose');
+});
+test('hero covers the selected ally only once per round, gains a weapon ticket, and stops after the third target action',()=>{
+  const f=candidate('hero'),cover=equip(f,'A02'),weapon=equip(f,'A01'),b=testBattle(f);
+  equip(f,'P03');
+  cast(f,b,cover,1);
+  const ally=f.game.party[1], before=ally.hp;
+  const single={...tap,targets:1,magic:true,element:'fire'};
+  b.enemies[0].statuses.taunt={actor:1,turns:3};b.enemies[0].sureHit=true;
+  enemyTurn(f,b,single);
+  assert.equal(ally.hp,before);
+  assert.equal(b.allies[0].legendCoverTicket,.3,JSON.stringify({log:b.log,cover:b.allies[0].masterCover}));
+  enemyTurn(f,b,single);assert(ally.hp<before);
+  cast(f,b,weapon,0);assert.equal(b.allies[0].legendCoverTicket,undefined);
+  for(let n=0;n<3;n++){
+    b.turn={side:'ally',i:1,bleedProcessed:true};
+    setPending(b,{type:'attack',target:0},{answerIndex:0});resolvePending(preview,f.game,b,true);
+  }
+  assert(!b.allies[0].masterCover);
+});
