@@ -309,15 +309,15 @@ function rarityFirstPerformance(data,gear,def,base,fixed) {
       from=ref;to=next.weaponBase;
     } else if(key==='spell'||key==='scytheSpell'){
       from=spell(tier);to=spell(next);
-    } else if(accessory?.stat===key){
+    } else if(accessory&&(accessory.stat===key||def.introEquipmentDefinition?.decor)){
       from=accessory.base;
       const profile=data.balance.accessory_enhancement[def.kind];
       to=profile.base[star];
       if(!to&&star===7)to=from+Math.max(0,from-(profile.base[star-2]??from));
-      value=resistant?Math.max(1,Math.floor(from*accessory.rule.resistanceStatMultiplier)):from;
+      if(!def.introEquipmentDefinition?.decor) value=resistant?Math.max(1,Math.floor(from*accessory.rule.resistanceStatMultiplier)):from;
       // 旧個体は従来どおり。第2世代の装飾だけ、個体に保存された銘柄係数を使う。
-      value *= rule('dropLineupAccessoryMultiplier',1);
-    } else if(def.slot==='shield'||!def.armorBaseStatsV1){
+      if(!def.introEquipmentDefinition?.decor) value *= rule('dropLineupAccessoryMultiplier',1);
+    } else if(def.slot==='shield'||def.introEquipmentDefinition?.decor||!def.armorBaseStatsV1){
       from=tier.armorBase;to=next.armorBase;
     } else {
       from=armorCohort(data,def,key,star);to=armorCohort(data,def,key,star+1);
@@ -498,7 +498,7 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
     if (sub.armorRulesGeneration !== ARMOR_DEFINITION_V1 && !introArmor(sub,subDef)) out.def += equipmentArmorStats(data, member, sub, generation).def;
     if (!balance) out.spd += shield.spd;
   }
-  if (member.equip.cloak && member.equip.cloak.armorRulesGeneration !== ARMOR_DEFINITION_V1) {
+  if (member.equip.cloak && member.equip.cloak.armorRulesGeneration !== ARMOR_DEFINITION_V1 && !introArmor(member.equip.cloak,gearDef(data,member.equip.cloak))) {
     out.res += equipmentArmorStats(data, member, member.equip.cloak, generation).res;
   }
   const wt = mainDef ? data.weaponTypes.get(mainDef.kind) : null;
