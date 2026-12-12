@@ -140,6 +140,7 @@ const experimentLevels = levelPilot==='off' ? null : levelsFor(levelPilot);
 const map3Levels = levelsFor('spread_level');
 const traceSitesArg=String(get('trace-sites','')).split(',').filter(Boolean);
 const snapshotSitesArg=String(get('snapshot-sites','')).split(',').filter(Boolean);
+const repeatSnapshots=args.includes('--snapshot-repeat');
 const tracedSites = new Set(['map3_drowned_quarter','map3_ocean_palace',...traceSitesArg]);
 assert(!traceSitesArg.length||traceEntry,'--trace-sites requires --trace-entry');
 const rules=get('rules','combined');
@@ -742,7 +743,7 @@ function campaign(opts, seed) {
    }
    if(!a.firstStar2&&star>=2)a.firstStar2={battles:a.battles+1,trips:a.trips};
    if(((traceBossState&&node.id==='map3_drowned_quarter'&&[3,6].includes(r.floor))||
-     (snapshotSitesArg.includes(node.id)&&b.enemies.some(e=>e.boss&&!e.bounty)))&&!a.bossStates.some(x=>x.site===node.id&&x.floor===r.floor)){
+     (snapshotSitesArg.includes(node.id)&&b.enemies.some(e=>e.boss&&!e.bounty)))&&(repeatSnapshots||!a.bossStates.some(x=>x.site===node.id&&x.floor===r.floor))){
     a.bossStates.push({site:node.id,floor:r.floor,trip:a.trips,battleNumber:a.battles+1,game:structuredClone(s.game),battle:structuredClone(b)});
    }
    const vitals=()=>s.game.party.map((m,i)=>({
