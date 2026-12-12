@@ -63,7 +63,7 @@ test('付け替えは戻る盾を先に除外し、境界ちょうどは許可�
   assert.deepEqual(computeStats(data,m),computeStats(data,projection.afterMember));
 });
 test('超過したまま再開しても装備効果を無効化せず、旧遠征だけを維持して出発前に止める', () => {
-  const old=fresh(current), storage=new MemoryStorage(); let m=old.party[0];
+  const old=fresh({...current,skillRefresh:undefined}), storage=new MemoryStorage(); let m=old.party[0];
   place(old,0,{...heavy(old),weapon:gear(old,'dagger_t2'),offhand:gear(old,'dagger_t2')});
   m.job='black_mage';m.learned=['thief_P06'];m.loadout.passives=['thief_P06'];
   const originalUids=Object.values(m.equip).filter(Boolean).map(x=>x.uid).sort();

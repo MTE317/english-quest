@@ -9,7 +9,7 @@ import { bindBattleMpBudget,closeBattleMpBudget,createBattleMpBudget,deliverBatt
 const data=await loadLiveData();
 function fixture(job='merchant') {
   const specs=defaultPartySpecs(data); specs[0].job=job;
-  const game=createNewGame(data,specs);
+  const game=createNewGame({...data,skillRefresh:undefined},specs);
   for (const m of game.party) {
     m.lv=25;m.combatRulesGeneration=1;m.hp=maxHp(data,m);m.mp=maxMp(data,m);
   }

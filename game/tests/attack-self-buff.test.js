@@ -12,7 +12,7 @@ function fixture({targets='all', dodge=0, invalid=false}={}){
   skills.set(id,{...orig,id,effect:{...orig.effect,tgt:targets,rules:{attack_self_buff:{
     values:invalid?{unknown:.2}:{def:.2},turns:3}}}});
   const data={...base,skills};
-  const game=equippedGame(data,defaultPartySpecs(data));
+  const game=equippedGame({...data,skillRefresh:undefined},defaultPartySpecs(data));
   const actor=game.party[0];
   actor.learned.push(id);actor.loadout.actions.push(id);actor.mp=40;
   const enemies=[0,1].map(()=>Object.assign(makeEnemy(data,'slime',{lv:4}),{hp:99999,maxHp:99999,evasion:dodge}));

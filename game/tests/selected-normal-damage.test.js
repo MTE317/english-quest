@@ -16,7 +16,7 @@ function fixture(enable){
   skills.set(id,{id,job:'warrior',name:id,kind:'passive',path:'lab',stage:1,apToLearn:1,cost:1,mp:0,
     effect:{master:true,rules:{selected_normal_damage:.2}}});
   const data={...base,skills,balance};
-  const game=equippedGame(data,defaultPartySpecs(data));
+  const game=equippedGame({...data,skillRefresh:undefined},defaultPartySpecs(data));
   const m=game.party[0];
   m.equip.weapon.affixes={COUNTER:1000};
   if(enable){m.learned.push(id);m.loadout.passives.push(id);}
