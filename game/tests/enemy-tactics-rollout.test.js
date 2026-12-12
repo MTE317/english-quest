@@ -6,7 +6,7 @@ import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {startRun,startNextBattle,chooseWorldBounty} from '../js/dungeon.js';
 import {createBattle,makeEnemy,nextTurn,enemyChargeTargetLabel,enemyIntent,setPending,resolvePending} from '../js/battle.js';
-import {applyEnemyTacticsForRun,enemyTacticsSitesV1,enemyTacticsActionsV1} from '../js/enemy-tactics-rollout.js';
+import {applyEnemyTacticsForRun,currentEnemyTacticsRevision,enemyTacticsSitesV1,enemyTacticsActionsV1} from '../js/enemy-tactics-rollout.js';
 
 const data=await loadLiveData(), well='map1_well', meadow='map1_grassland', gram='map1_well_keeper';
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
@@ -54,7 +54,7 @@ test('新遠征の通常・春冬季節と井戸固定戦だけが更新され�
     for(const e of normal.enemies)assert.deepEqual(e.skillProfile,profiles(meadow).find(x=>x.monsterId===e.monsterId).skillProfile);
   }
   const {session,storage}=starting(), old=starting().session;
-  assert.equal(session.run.enemyTacticsRevision,1);
+  assert.equal(session.run.enemyTacticsRevision,currentEnemyTacticsRevision);
   putAtWellBoss(session);putAtWellBoss(old);old.updateRun(r=>delete r.enemyTacticsRevision);
   const battle=startNextBattle(data,new GameSession({storage})), previous=startNextBattle(data,old);
   assert.deepEqual(battle.enemies.map(e=>e.monsterId),[gram,'slime','cave_bat']);
