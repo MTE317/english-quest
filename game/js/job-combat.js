@@ -234,7 +234,7 @@ export function masterCutBonus(data, game, b, actor, magic, enemy = null, attack
   if (elements.includes('water')) rate+=ruleNumber(data,game.party[actor],'water_cut');
   if (magic && b.allies[actor].weaponEnchant?.remaining>0) rate+=ruleNumber(data,game.party[actor],'enchanted_magic_cut');
   if (Object.values(b.allies[actor].masterEffects??{}).some(effect=>effect.enchantGuard && elements.includes(effect.enchantGuard.element)))
-    rate+=Object.values(b.allies[actor].masterEffects).reduce((sum,effect)=>sum+(effect.enchantGuard && elements.includes(effect.enchantGuard.element)?effect.enchantGuard.rate:0),0);
+    rate+=Object.values(b.allies[actor].masterEffects).reduce((sum,effect)=>sum+(effect.enchantGuard && !effect.enchantGuard.attributeResistance && elements.includes(effect.enchantGuard.element)?effect.enchantGuard.rate:0),0);
   for (const rule of passiveRules(data, game.party[actor])) {
     if (source && rule.low_hp_source_cut && source.hp <= source.maxHp * rule.low_hp_source_cut.threshold) rate += rule.low_hp_source_cut.rate;
     if (b.allies[actor].familiar?.uses>0&&b.allies[actor].familiar?.remaining>0) rate += rule.refresh_familiar_cut??0;
@@ -557,6 +557,8 @@ export function advancedSkillBlock(data, game, b, actor, skill) {
     return '自分の呪印が必要';
   if (rules.ammo && (ally.loaded??0)<rules.ammo) return '装填数が足りない';
   if (rules.reload && (ally.loaded??0)>=3) return '装填数が上限';
+  if (rules.sea_first_round && b.round>1) return '初巡にのみ使用できる';
+  if (rules.sea_release_enchant && !(ally.weaponEnchant?.remaining>0)) return '武器属性付与が必要';
   if (rules.spend_momentum && !ally.masterEffects?.pirate_P01?.momentum) return '勝鬨の余勢が必要';
   if ((rules.enchant_guard || rules.release_enchant) && !(ally.weaponEnchant?.remaining>0)) return '武器属性付与が必要';
   if (skill.effect.rules?.requires_mark && !activeMark(game, b, actor)) return '自分の追跡札が付いた生存敵が必要';
@@ -695,7 +697,8 @@ export function applyFirearmSeaArcaneRules(data, game, b, actor, skill, cm, livi
   if (rule.enchant || rule.ultimate_enchant) {
     const incoming=rule.enchant?.element??skill.effect.element;
     const previous=ally.weaponEnchant?.remaining>0?ally.weaponEnchant.element:null;
-    ally.weaponEnchant={element:incoming,remaining:(rule.enchant??rule.ultimate_enchant).turns,grantedClock:b.actionClock};
+    const extend=rule.sea_enchant?ruleNumber(data,game.party[actor],'sea_enchant_extend'):0;
+    ally.weaponEnchant={element:incoming,remaining:(rule.enchant??rule.ultimate_enchant).turns+extend,grantedClock:b.actionClock};
     if (rule.enchant && previous && previous!==incoming && ruleNumber(data,game.party[actor],'switch_enchant_mp'))
       grantMasterEffect(b,actor,'spellblade_P01',{skillId:'spellblade_P01',
         switchMp:{rate:ruleNumber(data,game.party[actor],'switch_enchant_mp')},remaining:2});
@@ -703,7 +706,13 @@ export function applyFirearmSeaArcaneRules(data, game, b, actor, skill, cm, livi
       enchantWeaponDamage:rule.ultimate_enchant.rate,remaining:rule.ultimate_enchant.turns});
   }
   if (rule.enchant_guard) grantMasterEffect(b,actor,skill.id,{skillId:skill.id,
-    enchantGuard:{element:ally.weaponEnchant.element,rate:rule.enchant_guard.rate*cm},remaining:rule.enchant_guard.turns});
+    enchantGuard:{element:ally.weaponEnchant.element,rate:rule.enchant_guard.rate*cm,
+      attributeResistance:rule.enchant_guard.attributeResistance===true},remaining:rule.enchant_guard.turns});
+  if (rule.sea_release_enchant) delete ally.weaponEnchant;
+  if (rule.sea_preparation) ally.seaPrep={m:1+(rule.sea_preparation.m-1)*cm,crit:rule.sea_preparation.crit*cm,clock:b.actionClock};
+  if (rule.sea_party_weapon) for(const target of living) if(game.party[target].hp>0&&!b.allies[target].statuses.petrify)
+    grantMasterEffect(b,target,skill.id,{skillId:skill.id,source:actor,party:true,
+      weaponDamage:rule.sea_party_weapon.rate*cm,remaining:rule.sea_party_weapon.turns});
   if (rule.release_enchant) {
     delete ally.weaponEnchant;
     grantMasterEffect(b,actor,skill.id,{skillId:skill.id,nextDamage:{tag:'weapon',rate:rule.release_enchant.rate*cm},remaining:rule.release_enchant.turns});
