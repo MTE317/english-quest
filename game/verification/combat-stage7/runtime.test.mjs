@@ -144,3 +144,13 @@ test('Stage 7 incoming split has a matched real enemy action while the old game 
   assert.equal(run('legacy',true).formula,undefined);
   assert.throws(()=>startStage7Battle(stage(),{enemies:[],seed:1},{enemySplit:'true'}),TypeError);
 });
+
+test('explicit equipment-element comparison is isolated from default and pre-Stage 7 battles',()=>{
+  for(const s of [stage(),stage({run:{snapshot:live}})]) {
+    const options={enemies:[makeEnemy(s.data,'m01_001',{lv:1})],seed:10};
+    const normal=startStage7Battle(s,options);
+    const lab=startStage7Battle(s,options,{equipmentElementGroup:true});
+    assert.equal(normal.combatFormula?.outgoingElementGroup,undefined);
+    assert.equal(lab.combatFormula?.outgoingElementGroup,s.generation?'equipment-v1':undefined);
+  }
+});

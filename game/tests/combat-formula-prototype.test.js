@@ -290,3 +290,72 @@ test('C改の無属性側除外は装備可能な魔導書と連携突破でも�
   assert.ok(slime.damage>slimeThunder.damage);
   assert.ok(statue.damage<statueThunder.damage);
 });
+
+function elementTrial({trial=true, thunder=0, slash=0, direct=0, dual=false, tradeoff=false, legacy=false, loss=0}={}) {
+  const c=scene(tradeoff?'dark_knight':dual?'sword_saint':'warrior');
+  const {data,game,member:m,b}=c;
+  b.affixRulesGeneration=legacy?0:2;
+  b.combatFormula=mode('C50',trial?{outgoingElementGroup:'equipment-v1'}:{});
+  c.enemy.strongWeak=[];
+  c.enemy.weak=[];
+  const affixes={'ELEM_DMG:thunder':thunder,'ELEM_DMG:slash':slash,'NORMAL_DMG':direct};
+  if (tradeoff) {
+    m.equip.weapon=makeGear(game,'greatsword_t1',{affixes:{...affixes,'ELEMENT:thunder':1}});
+    assert.ok(canEquip(data,m,'weapon',m.equip.weapon).ok);
+    m.learned.push('dark_knight_A01');
+    m.loadout.actions.push('dark_knight_A01');
+  } else {
+    m.equip.weapon=makeGear(game,'sword_t1',{affixes:{...affixes,'ELEMENT:thunder':1}});
+    if(dual) {
+      m.learned.push('sword_saint_P06');
+      m.loadout.passives.push('sword_saint_P06');
+      m.equip.offhand=makeGear(game,'sword_t1',{affixes:{'ELEMENT:ice':1}});
+      assert.ok(canEquip(data,m,'offhand',m.equip.offhand).ok);
+    }else m.equip.offhand=null;
+  }
+  if(loss)b.partyBuffs.dmg=[-loss,2];
+  const profile=attackProfile(data,m,b.allies[0],c.enemy,null,false,undefined,b.combatFormula);
+  assert.deepEqual(profile.elements,['slash','thunder']);
+  const before=m.hp;
+  const a=tradeoff?{type:'skill',skillId:'dark_knight_A01',target:0}:{type:'attack',target:0};
+  assert(!tradeoff||!actionOptions(data,game,b,0).skills.find(o=>o.skill.id===a.skillId)?.reason);
+  const damage=hit(c,a).filter(x=>x.target.side==='enemy').map(x=>x.damage);
+  return {damage,rng:b.rng,paidHp:before-m.hp};
+}
+
+test('opt-in ELEM_DMG is counted once and only on its matching mixed portion, capped at 150%',()=>{
+  const control=elementTrial({trial:false,direct:70});
+  const base=elementTrial({direct:70});
+  assert.deepEqual(base,control);
+  const old=elementTrial({trial:false,thunder:150,direct:70});
+  const opted=elementTrial({thunder:150,direct:70});
+  assert.ok(opted.damage[0]>old.damage[0]);
+  const capped=elementTrial({thunder:300,direct:70});
+  assert.deepEqual(capped,opted);
+  assert.equal(base.rng,opted.rng);
+  // A separate native portion may receive its own allowance.
+  const slashBoth=elementTrial({thunder:150,slash:150,direct:70});
+  assert.ok(slashBoth.damage[0]>opted.damage[0]);
+  assert.ok(Math.abs(slashBoth.damage[0]-2.5*base.damage[0])<=2);
+  assert.deepEqual(elementTrial({legacy:true,trial:false,thunder:90}),elementTrial({legacy:true,thunder:90}));
+});
+
+test('main-hand thunder never bonuses the ice off-hand and does not increase RNG draws',()=>{
+  const base=elementTrial({dual:true});
+  const t=elementTrial({dual:true,thunder:150});
+  assert.equal(base.damage.length,2);
+  assert.ok(t.damage[0]>base.damage[0]);
+  assert.equal(t.damage[1],base.damage[1]);
+  assert.equal(t.rng,base.rng);
+});
+
+test('attribute group preserves actual Dark Knight HP payment and signed damage penalty',()=>{
+  const control=elementTrial({trial:false,tradeoff:true,slash:150});
+  const enhanced=elementTrial({tradeoff:true,slash:150});
+  const debuffed=elementTrial({tradeoff:true,slash:150,loss:.25});
+  assert.ok(control.paidHp>0);
+  assert.equal(enhanced.paidHp,control.paidHp);
+  assert.equal(debuffed.paidHp,control.paidHp);
+  assert.ok(Math.abs(debuffed.damage[0]-.75*enhanced.damage[0])<=1);
+  assert.equal(enhanced.rng,debuffed.rng);
+});
