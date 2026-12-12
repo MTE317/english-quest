@@ -4,6 +4,7 @@ import { applySupportSkill, supportElementAffinity, supportElementPart, supportE
   supportTargetBlock } from './support-skill-refresh.js';
 import { battleMpBudgetActive, deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
 import { refreshSkillAvailable, usesSkillRefresh } from './skill-refresh.js';
+import { applyGardenSkill, gardenBeast, gardenBlock, gardenMaxHp, gardenRule, gardenTargetKind, gardenValue, usefulGardenTarget } from './garden-skill-refresh.js';
 import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weaponSkillShares, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, referenceEquipment, attackReference } from './combat-formula.js';
 import { activeOnHitStacking, combinedNormalBleed, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=status-after-mnd-1';
@@ -397,10 +398,13 @@ const enemyStatDebuff = (data, enemy, key) => Math.min(enemy.boss ? 0.3 : f(data
 
 function startRound(data, game, b) {
   b.round += 1;
+  for(const q of b.gardenMealQueue??[]) if(q.round===b.round && canAct(game,b,q.actor))
+    for(const [i,m] of game.party.entries()) if(m.hp>0&&!isPetrified(b,i)) healAlly(data,game,b,i,q.amount);
+  if(b.gardenMealQueue) b.gardenMealQueue=b.gardenMealQueue.filter(q=>q.round>b.round);
   const units = [];
   game.party.forEach((m, i) => {
     if (m.hp <= 0) return;
-    let spd = battleStats(data, game, b, i).spd * (1 + (b.round === 1 ? (affixBattleV2(data,b)?cappedEquipmentRate(data,m,'FIRST_SPD'):equipmentRate(data,m,'FIRST_SPD')) + ruleNumber(data, m, 'first_spd') + ruleNumber(data,m,'tactics_first_speed') : 0));
+    let spd = battleStats(data, game, b, i).spd * (1 + (b.round === 1 ? (affixBattleV2(data,b)?cappedEquipmentRate(data,m,'FIRST_SPD'):equipmentRate(data,m,'FIRST_SPD')) + ruleNumber(data, m, 'first_spd') + ruleNumber(data,m,'tactics_first_speed') + (game.skillRefreshVersion>=9?gardenValue(passiveRules(data,m),'openingSpeed'):0) : 0));
     if (b.allies[i].tacticsNextSpeed) {spd *= 1 + b.allies[i].tacticsNextSpeed; delete b.allies[i].tacticsNextSpeed;}
     if (b.round === 1 && memberMods(data, m).first) spd += 1e6; // 早撃ち：1ターン目は必ず先に動く
     units.push({ side: 'ally', i, spd });
@@ -701,13 +705,14 @@ function koAlly(game, b, i) {
   b.allies[i].normalSkillReady = false;
   log(b, `${m.name}は倒れた`);
 }
+export const battleMaxHp=(data,game,b,i)=>gardenMaxHp(maxHp(data,game.party[i]),b.allies[i]);
 function healAlly(data, game, b, i, amount, overhealRate = 0, shieldCaster = null) {
   const m = game.party[i];
   if (m.hp <= 0) return 0;
   if (has(b.allies[i], 'noheal', data)) { log(b, `${m.name}は呪いで回復できない`); return 0; }
   amount *= 1 + Math.max(0, bval(b.allies[i].buffs, 'receive_heal'));
   const before = m.hp;
-  const maximum = maxHp(data, m);
+  const maximum = battleMaxHp(data,game,b,i);
   m.hp = Math.min(maximum, Math.round(m.hp + amount));
   if (overhealRate > 0) {
     const excess = Math.max(0, Math.round(amount) - (m.hp - before));
@@ -1112,7 +1117,7 @@ function skillBlock(data, game, b, i, s) {
   if (tacticsReason) return tacticsReason;
   const supportReason=temple7SupportBlock(data,game,b,i,s);
   if (supportReason) return supportReason;
-  const advancedBlock = preparationTargetBlock(data, game, b, i, s) || advancedSkillBlock(data, game, b, i, s);
+  const advancedBlock = gardenBlock(b,i,s) || preparationTargetBlock(data, game, b, i, s) || advancedSkillBlock(data, game, b, i, s);
   if (advancedBlock) return advancedBlock;
   if(s.effect.rules?.arcana_poison_amp&&!b.enemies.some(e=>enemyCanAct(e)&&arcanaAmpTarget(e))) return '増幅できる毒・猛毒がない';
   const cure=s.effect.rules?.arcana_cure;
@@ -1195,6 +1200,7 @@ export function actionOptions(data, game, b, i) {
     if (['archaeologist_A05', 'archaeologist_A08'].includes(s.id)) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((enemy, index) => [index, enemy.civicMarks?.[i] ? '' : '鑑定印がない'])));
     const allyTargetReasons = s.id === 'merchant_A03' || isMpTransfer(s) ? Object.fromEntries(game.party.map((_, index) => [index,
       mpTransferTargetBlock(data, game, b, i, index)])) : {};
+    if(gardenRule(s)?.cultivate) for(let t=0;t<game.party.length;t++) allyTargetReasons[t]=usefulGardenTarget(b,s,t)?'':'継続回復中ではない';
     if(s.effect.rules?.blessing?.refresh)for(let target=0;target<game.party.length;target++){
       allyTargetReasons[target]=b.allies[target].masterEffects?.blessing?.shield?'':'更新対象の加護がない';
     }
@@ -1276,6 +1282,7 @@ export function targetKind(data, action, member = null, battle = null) {
   }
   const s = member ? effectiveSkill(data, member, data.skills.get(action.skillId)) : data.skills.get(action.skillId);
   const tgt = s.effect.tgt;
+  if (gardenTargetKind(s)) return gardenTargetKind(s);
   if (s.effect.rules?.trio) return s.effect.rules.trio.targetKind;
   if (s.effect.rules?.civic) return s.effect.rules.civic.targetKind;
   if (s.effect.rules?.arcana_trinity) return action.element==='fire'?'enemies':'allies';
@@ -1364,6 +1371,7 @@ export function resolvePending(data, game, b, correct) {
       || (skill.id === 'shrine_maiden_A02' && battleCombatGeneration(data, b) === DEX_COMBAT
         ? shrineCureTargetBlock(data, game, b, p.action.target, skill) : '')
       || apothecaryEffectTargetBlock(data, game, b, skill, p.action.target)
+      || (gardenRule(skill)?.cultivate && !usefulGardenTarget(b,skill,p.action.target)?'継続回復中ではない':'')
       || preparationTargetBlock(data, game, b, i, skill) || temple3PendingBlock(data, game, b, i, skill, p.action)
       || temple4AllyTargetBlock(data, game, b, p.action.target, skill)
       || temple4SelectedEnemyBlock(data,b,skill,p.action.target) || weaponSetupBlock(data,game,b,i,skill)
@@ -1722,6 +1730,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     * (skill?.effect.rules?.blessed_multiplier && a.masterEffects?.blessing?.shield > 0 ? skill.effect.rules.blessed_multiplier : 1)
     * (a.stance ? skill?.effect.rules?.stance_multiplier ?? (a.stance.mode==='attack'?skill?.effect.rules?.attack_stance_multiplier:1) ?? 1 : 1)
     * (skill?.effect.rules?.spend_anger_multiplier ? a.advancedAction?.angerMultiplier ?? 1 : 1)
+    * (gardenBeast(a)?gardenRule(skill)?.beastMultiplier??1:1)
     * (skill?.effect.rules?.previous_support_multiplier && ['heal','support'].includes(a.disciplineLastAction) ? skill.effect.rules.previous_support_multiplier : 1)
     * (skill?.effect.rules?.skill_multiplier_when && masterCondition(data,game,b,i,e,skill.effect.rules.skill_multiplier_when,skill)
       ? skill.effect.rules.skill_multiplier_when.m : 1);
@@ -2590,6 +2599,10 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   const boost = action.boost ? skillMpBoost(data, game, b, i, s) : null;
   const spentMp = skillMp(data, m, s, { battle: b, actor: i }) + (boost?.mp ?? 0);
   if (m.mp < spentMp) { log(b, '追加分のMPが足りない'); return; }
+  const garden=gardenRule(s);
+  if(garden?.target==='ally' && (!(game.party[target]?.hp>0) || isPetrified(b,target) || !usefulGardenTarget(b,s,target))) {
+    log(b, '対象の味方には使えない'); return;
+  }
   const supportBefore = s.kind !== 'attack' && !s.effect.rules?.stance ? supportSnapshot(data, game, b) : null;
   const preparationBefore = preparationSnapshot(a);
   if (boost) a.currentBoost = boost;
@@ -2712,7 +2725,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       return result;
     },
   });
-  else switch (s.kind) {
+  else if (!garden?.target) switch (s.kind) {
     case 'jump': break; // 準備だけ。武器攻撃の資源と命中処理は着地時に一度だけ。
     case 'utility': {
       if (e.master) break;
@@ -2909,6 +2922,18 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       return Math.max(0,Math.floor(Math.min(masterShieldRoom(data,game,b,t,s.id),generatedShieldAmount(data,b,m,base*rate))));
     },
   });
+  if(garden?.target)applyGardenSkill(game,b,i,s,target,action,cm,{
+    passives:passiveRules(data,m),
+    eligible:j=>game.party[j].hp>0 && !isPetrified(b,j),
+    enemyEligible:j=>enemyCanAct(b.enemies[j]),
+    grant:(j,key,state)=>grantMasterEffect(b,j,key,state),
+    mag:()=>battleStats(data,game,b,i).mag,
+    healing:power=>scaledDirectHealing(data,game,b,i,s,power,cm),
+    heal:(j,amount)=>{const healed=healAlly(data,game,b,j,receivedSpellHealing(data,b,game.party[j],amount));
+      a.advancedAction.disciplineHeal=(a.advancedAction.disciplineHeal??0)+healed;return healed;},
+    status:(j,id,rate,turns)=>applyAttackStatuses(data,game,b,i,j,{st:[id,rate],status_turns:turns},cm),
+    roll:(j,rate)=>chance(b,enemyStatusChance(data,b.enemies[j],b.round,'statdown',rate*cm)),
+  });
   if (e.master) applyMasterSkillRules(data, game, b, i, s, target, cm, action);
   consumeTacticsHeal(b,i,s);
   applyRefreshArcana(data,game,b,i,s,target,cm,allies);
@@ -3080,6 +3105,10 @@ function applyMasterAttackAfter(data, game, b, actor, target, skill, cm, result)
       grantMasterEffect(b, actor, `${skill.id}:stolen`, { values: { [key]: value }, remaining: turns });
       log(b, `${enemy.name}の強化を奪った`);
     }
+  }
+  if(rules.garden?.beastFear && gardenBeast(b.allies[actor])) {
+    const fear=rules.garden.beastFear;
+    applyAttackStatuses(data,game,b,actor,target,{st:['fear',fear.rate],status_turns:fear.turns},cm);
   }
   const after = rules.attack_after;
   if (after && chance(b, enemyStatusChance(data, enemy, b.round, 'statdown', after.rate * cm))) {
@@ -3899,6 +3928,18 @@ function finishEnemyTurn(enemy, data, b) {
 
 function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physical=false,physicalAttack=false}={}){
   const enemy=b.enemies[index];
+  let room=enemy.gardenDotRoom??Math.max(1,Math.round(enemy.maxHp*f(data,'dot_tick_cap')));
+  delete enemy.gardenDotRoom;
+  for(const [source,mark] of Object.entries(enemy.gardenMarks??{})) {
+    const actor=Number(source);
+    if(enemy.hp>0 && game.party[actor]?.hp>0) {
+      const res=enemy.res*statModifier(data,bval(enemy.buffs??{},'res'),enemyStatDebuff(data,enemy,'res'),enemy.boss);
+      const amount=Math.min(room,Math.max(0,Math.round(mark.amount*elementMul(data,enemy,'dark')*defenseFactor(res))));
+      if(amount) hitEnemy(data,game,b,actor,index,amount,{prefix:'苦呪印が発動！',elements:['dark'],allowKillEffects:false});
+      room-=amount;
+    }
+    if(--mark.remaining<=0 || enemy.hp<=0 || !(game.party[actor]?.hp>0)) delete enemy.gardenMarks[source];
+  }
   for(const [owner,mark] of Object.entries(enemy.curseMarks??{})){
     const actor=Number(owner),ready=performed && enemy.hp>0 && mark.uses>0
       && arcaneReactionAllowed(game,b,actor) && b.allies[actor].counteredEnemyClock!==b.enemyActionClock;
@@ -4000,15 +4041,18 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   enemy.mp ??= enemy.maxMp;
   // 複数の継続ダメージを合わせた上限。特化は強いが割合ダメージだけの即殺を防ぐ。
   let dotRoom = Math.max(1, Math.round(enemy.maxHp * f(data, 'dot_tick_cap')));
+  const gardenMarkPresent=Object.keys(enemy.gardenMarks??{}).length>0;
+  if(gardenMarkPresent) enemy.gardenDotRoom=dotRoom;
   for (const [id, state] of Object.entries(enemy.statuses)) {
     const st = data.statusEffects.get(id);
     if (START_DOT.has(st?.kind)) {
       const desired = Math.round(enemy.maxHp * st.value * (enemy.boss ? f(data, 'boss_dot_mul') : 1)
-        * (state.n ?? 1) * (state.potency ?? 1));
+        * (state.n ?? 1) * (state.potency ?? 1) * (1 + (game.party[state.actor]?.skillRefreshVersion>=9 ? gardenValue(passiveRules(data,game.party[state.actor]),'dotPower') : 0)));
       const dealt = Math.min(enemy.hp, dotRoom, desired);
       if (dealt > 0) recordHit(b, 'enemy', e, dealt, state.actor == null ? undefined : { side: 'ally', i: state.actor });
       enemy.hp = Math.max(0, enemy.hp - dealt);
       dotRoom -= dealt;
+      if(gardenMarkPresent) enemy.gardenDotRoom=dotRoom;
       if (st.kind === 'dot_rising') state.n = Math.min(3, (state.n ?? 1) + 1);
       if (dealt > 0) log(b, `${enemy.name}は${st.name}で ${dealt}のダメージ`);
       if (enemy.hp <= 0) {
@@ -4056,6 +4100,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       recordHit(b, 'enemy', e, damage);
       log(b, `${enemy.name}は出血で ${damage}のダメージ`);
     }
+    if(gardenMarkPresent) enemy.gardenDotRoom=dotRoom-damage;
     const owner = game.party[state.actor];
     if (enemy.hp === 0 && owner) {
       owner.mp = Math.min(maxMp(data, owner), owner.mp + (memberMods(data, owner).kill_mp ?? 0));
@@ -4448,7 +4493,8 @@ export function finishBattle(data, game, b) {
   });
   b.partyBuffs = {};
   delete b.field;
-  for(const enemy of b.enemies)delete enemy.curseMarks;
+  for(const enemy of b.enemies){delete enemy.curseMarks;delete enemy.gardenMarks;}
+  delete b.gardenMealQueue;
   b.delayed = [];
   return b.result;
 }

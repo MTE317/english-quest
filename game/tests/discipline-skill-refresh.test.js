@@ -11,7 +11,7 @@ import {MemoryStorage,readCsv,readJson} from './helpers.js';
 
 const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,file])=>[key,file.endsWith('.json')?readJson(file):readCsv(file).rows]));
 const enabled={...raw.warriorSkillRefresh,enabled:true};
-const preview=buildGameData({...raw,seaSteelSkillRefresh:undefined,tacticsAdditionalSkillRefresh:undefined,warriorSkillRefresh:enabled,arcanaSkillRefresh:{}});
+const preview=buildGameData({...raw,gardenSkillRefresh:undefined,seaSteelSkillRefresh:undefined,tacticsAdditionalSkillRefresh:undefined,warriorSkillRefresh:enabled,arcanaSkillRefresh:{}});
 const released=buildGameData(raw);
 const jobs={dark_knight:17,warrior_monk:16,ninja:15,dragoon:16};
 const newGame=data=>createNewGame(data,defaultPartySpecs(data));
