@@ -10,7 +10,7 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { battleMaxHp, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyChargeTargetLabel, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-tactics-map4-1';
+import { battleMaxHp, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyChargeTargetLabel, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-tactics-map5-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=status-after-mnd-1';
 import { maxHp, maxMp } from '../character.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -46,6 +46,9 @@ export function battleConditionLabels(data, unit) {
   if (unit.hp != null && unit.hp <= 0) return names;
   const [barrier, turns] = unit.buffs?.barrier ?? [];
   if (Number.isFinite(barrier) && barrier > 0 && turns > 0) names.push(`障壁 ${barrier} HP`);
+  for(const [key,e] of Object.entries(unit.masterEffects??{}))if(key.startsWith('enemy:')&&e.label&&e.remaining>0)
+    names.push(`${e.label}・残り${e.remaining}行動`);
+  if (unit.buffs?.coreOutput?.[0]>0) names.push(`炉心出力 ${unit.buffs.coreOutput[0]}/2`);
   if (unit.normalSkillReady) names.push('次の攻撃技能を強化');
   if (unit.anger > 0) names.push(`怒気 ${unit.anger}/3`);
   const blessing=unit.masterEffects?.blessing;

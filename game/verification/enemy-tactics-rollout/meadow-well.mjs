@@ -6,7 +6,7 @@ import {MemoryStorage} from '../../tests/helpers.js';
 import {jobSkills,learnAndEquipSkill,learnBlock} from '../../js/growth.js';
 import {afterBattle,chooseWorldBounty,flushPendingLoot,startNextBattle,startRun,travelWorldExit,returnToTown} from '../../js/dungeon.js';
 import {nextTurn,setPending,resolvePending} from '../../js/battle.js';
-import {enemyTacticsActionsV1} from '../../js/enemy-tactics-rollout.js?v=6';
+import {enemyTacticsActionsV1} from '../../js/enemy-tactics-rollout.js?v=7';
 import {maxHp,maxMp} from '../../js/character.js';
 
 const data=await loadLiveData();
