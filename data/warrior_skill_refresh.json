@@ -291,7 +291,7 @@
       "cost": 0,
       "apToLearn": 60,
       "mp": 0,
-      "description": "EX100を消費して敵全体に武器攻撃。命中すると一定確率で対象のDEFを3行動下げる。",
+      "description": "敵全体に武器攻撃。命中すると一定確率で対象のDEFを3行動下げる。",
       "effect": {"weapons":["sword","greatsword","katana","dagger","axe","spear","bow","hammer","fist","gun","whip","scythe"],"tgt":"all","m":2.8,"rules":{"attack_after":{"debuff":{"def":0.3},"rate":0.85,"turns":3}}},
       "levels": []
     }
