@@ -2153,6 +2153,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     return;
   }
   const targets = (allMul ? livingEnemies(b) : selectedTargets ?? attackTargets(b, kind, target)).slice(0,skill?.effect.target_limit??b.enemies.length);
+  if(b.horizonActionActor===i&&a.advancedAction)a.advancedAction.horizonMultiTargets=new Set(targets).size;
   if (a.advancedAction && (selectedNormal||weaponSkill(skill)) && targets.some(j=>b.enemies[j]&&enemyCanAct(b.enemies[j]))) a.advancedAction.attackLegal=true;
   if(kind==='enemy'&&!allMul&&targets.length===1){const requested=targets[0],protector=redesignCoverFor(b,requested);
     if(protector>=0){delete b.enemies[protector].redesignCover;targets[0]=primaryTarget=protector;log(b,b.enemies[protector].name+'が'+b.enemies[requested].name+'をかばった！');}}

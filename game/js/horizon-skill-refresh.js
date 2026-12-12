@@ -64,6 +64,7 @@ export function horizonBlock(data,game,b,i,skill){
   }
   if(r.mp==='generate'){
     if(!b.horizonMpBudget)return '遠征のMP生成枠がない';
+    if(b.horizonMpBudget.closed)return '遠征中のMP生成枠を使い切った';
     const reason=generationBudgetBlock(book(b));if(reason)return reason;
   }
   if((r.mp==='generate'||r.mp==='transfer')&&!mpTargets(data,game,b,i,r).length)return '補給できる味方がいない';
@@ -126,7 +127,7 @@ export function horizonAttackBonus(data,game,b,i,target,skill,base){
   return (r?.horizon_pet_strike?ruleNumber(data,m,'horizon_pet_damage'):0)
     +(direct&&a.horizonGuide?.clock!==b.actionClock?(a.horizonGuide?.rate??0):0)
     +(e?.redesignCharge?ruleNumber(data,m,'horizon_telegraphed_damage'):0)
-    +(direct&&base==='weapon'&&(r?.horizon_multi||skill?.effect?.tgt==='all')&&(a.advancedAction?.weaponTargets?.length??0)>1?ruleNumber(data,m,'horizon_multi_damage'):0);
+    +(direct&&base==='weapon'&&(a.advancedAction?.horizonMultiTargets??0)>1?ruleNumber(data,m,'horizon_multi_damage'):0);
 }
 export function runHorizon(data,game,b,i,skill,target,cm,action,ctx){
   const r=horizonRule(skill),member=game.party[i],a=b.allies[i], clock=b.actionClock;

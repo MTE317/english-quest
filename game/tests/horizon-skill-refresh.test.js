@@ -153,3 +153,72 @@ test('real pending quiz consumes executioner preparation and applies the next we
   }
   assert(run(true)>run(false));
 });
+test('budgeted generation drains only the last available MP and blocks another use even after reload',()=>{
+  const f=candidate('merchant'), gift=equip(f,'A01'), b=testBattle(f);
+  b.horizonMpBudget.spent=b.horizonMpBudget.initial-2;
+  f.game.party[1].mp=0;
+  cast(f,b,gift,1);
+  assert.equal(f.game.party[1].mp,2);
+  assert.equal(b.horizonMpBudget.spent,b.horizonMpBudget.initial);
+  const reloaded=JSON.parse(JSON.stringify(b));
+  open(reloaded,f);
+  assert.match(actionOptions(preview,f.game,reloaded,0).skills.find(s=>s.skill.id===gift).reason,/生成枠/);
+});
+test('merchant ticket previews half cost and survives a zero-MP normal attack, then consumes once',()=>{
+  const f=candidate('merchant'), ticket=equip(f,'A05'), attack=equip(f,'A06'), b=testBattle(f);
+  const fee=()=>skillMp(preview,f.member,preview.skills.get(attack),{battle:b,actor:0});
+  const original=fee();cast(f,b,ticket,0);
+  assert.equal(fee(),Math.ceil(original*.5));
+  open(b,f);setPending(b,{type:'attack',target:0},{answerIndex:0});resolvePending(preview,f.game,b,true);
+  assert(b.allies[0].horizonTicket);
+  const before=f.member.mp, reduced=fee();cast(f,b,attack,0);
+  assert.equal(f.member.mp,before-reduced);
+  assert.equal(fee(),original);
+});
+test('all 25 active skills and 3 ultimate skills reach native turn resolution',()=>{
+  let active=0,ultimate=0;
+  for(const job of Object.keys(jobs)){
+    for(const row of jobSkills(preview,job,candidate(job).member).filter(s=>s.kind!=='passive')){
+      const f=candidate(job), key=row.isFinal?learnUltimate(f):equip(f,row.id.slice(-3));
+      const b=testBattle(f,3),r=row.effect.rules?.horizon??{};
+      if(r.accelerate||r.redirect){equip(f,'A01');cast(f,b,id(job,'A01'),0);}
+      if(r.petHeal||r.petGuard||row.effect.rules?.requires_companion){
+        equip(f,'A01');cast(f,b,id(job,'A01'),0);
+        if(r.petHeal)b.allies[0].companion.hp-=1;
+      }
+      const target=r.redirect?1:r.target==='ally'?1:0;
+      f.game.party[1].mp=0;f.game.party[1].hp=10;
+      f.member.mp=maxMp(preview,f.member);
+      const before=f.member.mp, fee=skillMp(preview,f.member,row,{battle:b,actor:0});
+      cast(f,b,key,target,undefined,0);
+      if(r.mp==='transfer')assert.equal(f.member.mp,before-fee-f.game.party[1].mp,key);
+      else if(r.mp==='generate'&&r.target==='allies')assert.equal(f.member.mp,Math.min(maxMp(preview,f.member),before-fee+Math.floor(maxMp(preview,f.member)*r.rate)),key);
+      else assert.equal(f.member.mp,before-fee,key);
+      assert(b.log.some(line=>line.includes('の'+row.name+'！')),key);
+      if(row.isFinal){assert.equal(f.member.ultimateGauge,0,key);ultimate++;}else active++;
+    }
+  }
+  assert.deepEqual([active,ultimate],[25,3]);
+});
+test('next-round meteor resolves once before anybody receives a new action',()=>{
+  const f=candidate('astrologer'), meteor=equip(f,'A01'), b=testBattle(f,2);
+  b.round=1;cast(f,b,meteor,1);
+  assert.equal(b.horizonForecasts[0].due,2);assert.equal(b.enemies[1].hp,5000);
+  nextTurn(preview,f.game,b);
+  assert.equal(b.round,2);assert.equal(b.horizonForecasts.length,0);
+  assert.equal(b.enemies[0].hp,5000);assert(b.enemies[1].hp<5000);
+});
+test('companion guard takes only one real hit per round and can guard again in the next',()=>{
+  const f=candidate('beastmaster'), pet=equip(f,'A01'), guard=equip(f,'A05'), b=testBattle(f,2);
+  b.round=1;cast(f,b,pet);cast(f,b,guard,1);
+  for(const foe of b.enemies){
+    foe.skillProfile=null;foe.sureHit=true;foe.str=55;foe.mag=55;foe.magicRate=0;
+    foe.statuses.taunt={actor:1,turns:3};foe.attackElement='blunt';
+  }
+  const charge=()=>{b.turn=null;b.queue=[{side:'enemy',i:0},{side:'enemy',i:1},{side:'ally',i:0}];nextTurn(preview,f.game,b);};
+  const hp=f.game.party[1].hp;
+  charge();assert.equal(b.log.filter(s=>s.includes('引き受けた')).length,1);
+  assert(f.game.party[1].hp<hp);
+  b.round=2;
+  charge();assert.equal(b.log.filter(s=>s.includes('引き受けた')).length,2);
+});
