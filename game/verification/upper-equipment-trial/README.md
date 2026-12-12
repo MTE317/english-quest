@@ -23,3 +23,7 @@ node game/verification/intro-equipment-trial/replay.mjs 32 --80-only --town-only
 ## ★3の範囲
 
 通常91・現行取得できる固有9。#507台帳上の `u_bulk_bark` は現行★3の取得候補にないため台帳参照だけを保持し、新しい入手機会を追加しない。[獣群の谷の比較](results/star3.json)では★2+10→★3+0で剣威力74→88、平均問題数9.92→9.25（各12/12勝）。ブラウザ検証は、試遊サーバーを `--stars 3` で起動し、`TRIAL_STAR=3 node game/verification/upper-equipment-trial/browser-smoke.mjs`。
+
+## ★4の範囲
+
+通常81・固有10。 [同敵条件での比較](results/star4.json)は map2_sealed_reservoir、Lv23・正答率80%。 ★3+10→★4+0で剣威力111→125、平均問題数11.33→11、勝利12/12→12/12。
