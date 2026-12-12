@@ -59,6 +59,7 @@ const FILES = {
   armorEquipment: 'armor_equipment_v1.json',
   introEquipmentTrial: 'intro_equipment_trial.json',
   star2EquipmentTrial: 'star2_equipment_trial.json',
+  star3EquipmentTrial: 'star3_equipment_trial.json',
   affixMaterialsV2: 'affix_material_preferences_v2.json',
   skillRetuning: 'skill_retuning.json',
   legacyEquipmentAffixes: 'equipment_affix_legacy.json',
@@ -288,7 +289,7 @@ export function buildGameData(raw) {
     installDropRefreshLineup(world);
     installExtraNamedDrops(world);
   }
-  installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial]);
+  installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial,raw.star3EquipmentTrial]);
   validateDropRefresh(world);
   return world;
 }
