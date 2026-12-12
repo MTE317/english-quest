@@ -28,10 +28,25 @@ import { guildPointBase } from '../../js/guild-points.js';
 import { recoverTownParty } from '../../js/town-recovery.js';
 import { rerollBlockReason } from '../../js/enchantment-roll.js';
 import { LOOT_FORMULAS } from '../../js/loot.js';
+import { installIntroEquipmentTrial } from '../../js/intro-equipment-trial.js';
+import { equipmentWeight } from '../../js/equipment-weight.js';
 import { spendRoleAp } from '../star3-natural-entry/skills-pilot.mjs';
 import { equipAltarDefense, orionTacticalAction } from '../star3-natural-entry/altar-defensive-loadout.mjs';
 const data=await loadLiveData();
 const publicAudit=process.argv.includes('--public-audit');
+const equipmentAudit=process.argv.find(x=>x.startsWith('--equipment-audit='))?.split('=')[1];
+if(equipmentAudit){
+ assert(publicAudit && ['current','weight','refresh'].includes(equipmentAudit),'choose current, weight or refresh in the public campaign');
+ assert(!data.introEquipmentTrial,'checked-in public release must be the current-equipment control');
+ if(equipmentAudit==='weight') data.balance.equipment_weight.enabled=true;
+ if(equipmentAudit==='refresh'){
+  const enabled=name=>({...readJson(name),enabled:true});
+  installIntroEquipmentTrial(data,enabled('intro_equipment_trial.json'),
+   [2,3,4,5,6,7].map(star=>enabled(`star${star}_equipment_trial.json`)),
+   enabled('cloak_accessory_equipment_trial.json'));
+  assert.equal(data.introEquipmentTrial.rows.size,758);
+ }
+}
 const latePrepAudit=publicAudit&&process.argv.includes('--public-sector-prep');
 const lateCounterAudit=publicAudit&&process.argv.includes('--public-sector-counter');
 const catalog=publicAudit?await loadLiveLearning():null;
@@ -209,7 +224,7 @@ function plan(g,target,from=null,season=null){
 function campaign(opts, seed) {
  const storage=new MemoryStorage();
  let s=new GameSession({storage});
- const rng=seededRng(seed^0x948219cf), answer=seededRng(seed^0x1e64c297), studyRng=seededRng(seed^0xda588b65);
+ const rng=seededRng(seed^0x948219cf), workshopRng=equipmentAudit?seededRng(seed^0x8073fa49):rng, answer=seededRng(seed^0x1e64c297), studyRng=seededRng(seed^0xda588b65);
  s.startNew(createNewGame(data,defaultPartySpecs(data)));
  const initGold=s.game.gold;
  const lex=catalog?.lexicon;
@@ -224,11 +239,21 @@ function campaign(opts, seed) {
  let target=0, targetFails=0, restocks=0, lastFail='', currentGoal='', path=[];
  const line=[], starFights={}, times={}, chapterFailures={};
  a.retreats=0; a.gateBattles=[];
- if(publicAudit){a.publicAudit={firstUpdate:null,firstUpdateByStar:{},bosses:[],reloads:[],visits:[]}; assert.ok(!s.game.introEquipmentTrial, 'public audit must not activate preview gear');}
+ if(publicAudit){a.publicAudit={firstUpdate:null,firstUpdateByStar:{},bosses:[],reloads:[],visits:[]};
+  assert.equal(Boolean(s.game.introEquipmentTrial),equipmentAudit==='refresh','only the explicit refresh arm may activate preview gear');}
+ if(equipmentAudit)a.equipmentAudit={firstRetained:{},firstRefreshedEquip:{},upgrades:[],weightDiffs:[],spendByMaterial:{},firstBossGear:{},lastWeight:[]};
+ const equipmentRow=gear=>{
+  if(!gear)return null;
+  const def=gearDef(data,gear);
+  return {id:gear.id,uid:gear.uid,star:def.star,slot:def.slot,rarity:gear.rarity,enh:gear.enh,refreshed:Boolean(gear.introEquipmentTrial)};
+ };
  a.starFights=starFights;a.milestones={};a.byStar={};a.route=line;a.chaptersFailed=chapterFailures;
  const track=(kind,fn)=>{
   const g=s.game, before=stock(g), gold=g.gold;
+  const materials=equipmentAudit&&kind==='enhance'?structuredClone(g.storage.materials):null;
   const x=fn(), after=stock(s.game);
+  if(materials)for(const [id,n] of Object.entries(materials))
+   add(a.equipmentAudit.spendByMaterial,id,n-(s.game.storage.materials[id]??0));
   const m=a.economy[kind]??={};
   add(m,'gold',s.game.gold-gold);
   for(const k of Object.keys(before))add(m,k,after[k]-before[k]);
@@ -324,7 +349,37 @@ function campaign(opts, seed) {
     if(rule&&!m.learned.includes(skillId)&&!learnBlock(data,m,rule))learnAndEquipSkill(data,m,skillId);
     if(rule&&m.learned.includes(skillId)&&!upgradeSkillBlock(data,m,rule))upgradeSkill(data,m,skillId);
    }
-   equipRecommended(data,g,m);
+   if(equipmentAudit&&m.equipmentWeightGeneration){
+    const amended={...data,balance:{...data.balance,equipment_weight:{
+     ...data.balance.equipment_weight,caps:{...data.balance.equipment_weight.caps,[m.job]:999}
+    }}};
+    const twin=structuredClone(g), shadow=twin.party.find(x=>x.id===m.id);
+    equipRecommended(amended,twin,shadow);
+    const withCap=equipmentWeight(data,shadow);
+    const before=Object.fromEntries(Object.entries(m.equip).map(([slot,item])=>[slot,equipmentRow(item)]));
+    equipRecommended(data,g,m);
+    if(withCap?.excess>0){
+     const actual=equipmentWeight(data,m);
+     const differing=Object.entries(shadow.equip)
+      .filter(([slot,gear])=>gear?.uid!==m.equip[slot]?.uid)
+      .map(([slot,gear])=>({slot,uncapped:equipmentRow(gear),actual:equipmentRow(m.equip[slot])}));
+     if(differing.length)a.equipmentAudit.weightDiffs.push({battle:a.battles,member:m.id,job:m.job,
+      excess:withCap.excess,cap:withCap.cap,uncappedTotal:withCap.total,actualTotal:actual.total,differing});
+    }
+    for(const [slot,gear] of Object.entries(m.equip)){
+     const old=before[slot],next=equipmentRow(gear);
+     if(old?.enh>0 && next?.enh===0 && next.star===old.star+1)
+      a.equipmentAudit.upgrades.push({battle:a.battles,member:m.id,job:m.job,slot,old,next});
+    }
+   } else {
+    const before=equipmentAudit?Object.fromEntries(Object.entries(m.equip).map(([slot,item])=>[slot,equipmentRow(item)])):null;
+    equipRecommended(data,g,m);
+    if(before)for(const [slot,gear] of Object.entries(m.equip)){
+     const old=before[slot],next=equipmentRow(gear);
+     if(old?.enh>0 && next?.enh===0 && next.star===old.star+1)
+      a.equipmentAudit.upgrades.push({battle:a.battles,member:m.id,job:m.job,slot,old,next});
+    }
+   }
   }
   if(publicAudit&&!a.battles)assert.ok(g.party.every(m=>m.loadout.actions.length>0),'current-generation starter skills must be equipped');
   if(opts.commonPassives){
@@ -345,6 +400,8 @@ function campaign(opts, seed) {
   for(const item of activeSlots()) {
    if(found.has(item.uid)&&!kept.has(item.uid)){
     kept.add(item.uid);a.equipped++;
+    if(equipmentAudit&&item.introEquipmentTrial)
+     a.equipmentAudit.firstRefreshedEquip[gearDef(data,item).star]??={battle:a.battles,trip:a.trips,...equipmentRow(item)};
     if(publicAudit){const star=gearDef(data,item).star;
      a.publicAudit.firstUpdateByStar[star]??={battle:a.battles,completedTrips:a.trips,id:item.id,rarity:item.rarity};}
    }
@@ -468,13 +525,13 @@ function campaign(opts, seed) {
    for(const item of chosen){
     const q=enhanceQuote(data,g,item);
     if(q?.unlocked&&item.enh<(target>=2?5:3)&&g.gold-q.price>=500&&wanted>=1&&availableStones(g,q.stone)>=q.stone.count
-       &&(!q.basicMaterials||q.basicMaterials.options.length))track('enhance',()=>enhance(data,g,item,rng));
+       &&(!q.basicMaterials||q.basicMaterials.options.length))track('enhance',()=>enhance(data,g,item,workshopRng));
    }
    const first=chosen.find(item=>Object.keys(item.affixes??{}).length&&item.dropRarityGeneration&&g.gold>=650&&g.storage.materials.enchant_powder>=3);
    if(first){
     const valid=Object.keys(first.affixes).find(key=>!rerollBlockReason(data,gearDef(data,first),first,key));
-    if(a.trips%3===0)track('enchant',()=>enchant(data,g,first,null,rng));
-    else if(valid)track('reroll',()=>reroll(data,g,first,valid,rng));
+    if(a.trips%3===0)track('enchant',()=>enchant(data,g,first,null,workshopRng));
+    else if(valid)track('reroll',()=>reroll(data,g,first,valid,workshopRng));
    }
   }
   return true;
@@ -491,6 +548,10 @@ function campaign(opts, seed) {
  function settle(item=null){
   const bag=s.run.backpack;
   if(traceNamedLoot)a.namedLoot.retained.push(...namedItems(bag.gear).map(item=>({...item,trip:a.trips,battle:a.battles})));
+  if(equipmentAudit)for(const item of bag.gear){
+   const row=equipmentRow(item);
+   a.equipmentAudit.firstRetained[row.star]??={battle:a.battles,trip:a.trips,...row};
+  }
   for(const item of bag.gear){a.carries++;found.add(item.uid);if(usable(item))a.eligible++;known.add(item.id);}
   const memo=a.economy.battleRewards??={};
   add(memo,'gold',s.run.earned.gold??0);
@@ -763,6 +824,8 @@ function campaign(opts, seed) {
    }:null;
    const actualBoss=publicAudit&&b.enemies.find(e=>e.boss&&!e.bounty);
    const bossArrival=actualBoss?{id:actualBoss.monsterId,site:node.id,floor:r.floor,battle:a.battles+1,trip:a.trips,party:vitals(),levels:s.game.party.map(m=>m.lv),gold:s.game.gold,ap:s.game.party.map(m=>m.ap)}:null;
+   if(equipmentAudit&&bossArrival&&!a.equipmentAudit.firstBossGear[bossArrival.id])
+    a.equipmentAudit.firstBossGear[bossArrival.id]=s.game.party.map(m=>({job:m.job,gear:Object.values(m.equip).filter(Boolean).map(equipmentRow)}));
    const counterTrace=lateCounterAudit&&['map5_seal_gramus','map5_null_orthez'].includes(actualBoss?.monsterId)
       ? {actions:{},observedTurns:0,stockedTurns:0,used:0} : null;
    const observedEnemyAction=counterTrace?(i,name)=>{
@@ -847,6 +910,8 @@ function campaign(opts, seed) {
    const record=gram?a.gram:!boss?a.ordinary:null;
    if(record){record.count++;record.questions+=asked;record.rounds+=b.round;}
    a.battles++;a.asked+=asked;
+   if(equipmentAudit&&args.includes('--progress')&&a.battles%30===0)
+    console.error(JSON.stringify({arm:equipmentAudit,seed,battle:a.battles,site:node.id,trips:a.trips,hp:s.game.party.map(m=>m.hp)}));
    add(starFights,star,1);
    const summary=a.byStar[star]??={checkpoints:{},bossAttempts:0,bossWins:0,rounds:[],questions:[],wins:0};
    summary.rounds.push(b.round);summary.questions.push(asked);
@@ -895,6 +960,7 @@ function campaign(opts, seed) {
   }
  }
  if(!s.run&&!a.halt)town();
+ if(equipmentAudit)a.equipmentAudit.lastWeight=s.game.party.map(m=>equipmentWeight(data,m)?.total??null);
  a.final=saved();
  captureRank();
  if(traceProgression){
@@ -940,7 +1006,7 @@ function summary(rows){
   rank:rows.reduce((m,r)=>(add(m,r.rank,1),m),{}),halts:rows.filter(x=>x.halt).map(x=>x.halt)
  };
 }
-const results={limit,perCase,seedStart,rules,levelPilot,publicAudit,branchAudit,goalIds:routeGoals,results:{}};
+const results={limit,perCase,seedStart,rules,levelPilot,publicAudit,branchAudit,equipmentAudit,goalIds:routeGoals,results:{}};
 for(const name of selected){
  const rows=[];
  for(let i=0;i<perCase;i++){
