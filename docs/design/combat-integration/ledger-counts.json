@@ -1,0 +1,25 @@
+{
+  "affixFamilies": 56,
+  "authoredEffectIds": 181,
+  "legacyAggregateAliases": 2,
+  "fixedSourceRows": 5834,
+  "fixedIds": 147,
+  "designSkills": 850,
+  "designKinds": {
+    "アクティブ": 461,
+    "パッシブ": 338,
+    "奥義": 50,
+    "共通": 1
+  },
+  "loadedSkillIds": 764,
+  "matching": {
+    "same_id_name": 645,
+    "unique_same_job_name": 53,
+    "ambiguous": 0,
+    "id_renamed_unconfirmed": 56,
+    "no_match": 96
+  },
+  "mappedRuntimeIds": 698,
+  "unconfirmedRuntimeIds": 66,
+  "accounting": "Counts are data coverage, not execution coverage or proof that every current effect is functional."
+}
