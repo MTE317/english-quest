@@ -1,5 +1,5 @@
 import { normalizeAp } from './ap.js?v=skill-growth-2';
-import { warriorSkillAvailable } from './warrior-skill-refresh.js';
+import { refreshSkillAvailable } from './skill-refresh.js';
 
 export const JOB_MASTER_VERSION = 1;
 
@@ -83,7 +83,7 @@ export function migrateJobMaster(data, game, run = null) {
     member.skillLevels = Object.fromEntries(Object.entries(member.skillLevels ?? {}).filter(([id]) => keep.includes(id)));
     delete member.skillUseLevels;
     member.masteredJobs = (member.masteredJobs ?? []).filter((id) => {
-      const skills = [...data.skills.values()].filter((s) => s.job === id && warriorSkillAvailable(member, s));
+      const skills = [...data.skills.values()].filter((s) => s.job === id && refreshSkillAvailable(data, member, s));
       return skills.length > 0 && skills.every((s) => keep.includes(s.id));
     });
     member.ultimateGauge = Math.max(0, Math.min(data.basicJobRules?.ultimate?.gauge_max ?? 100, Number(member.ultimateGauge) || 0));

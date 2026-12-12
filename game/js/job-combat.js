@@ -4,6 +4,7 @@ import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 // 職業の技能効果。数値は技能マスタ、蓄積は戦闘オブジェクトへ保存する。
 import { effectiveSkill } from './growth.js?v=status-after-mnd-1';
 import { gearDef, maxHp, maxMp } from './character.js?v=status-after-mnd-1';
+import { refreshSkillAvailable, usesSkillRefresh } from './skill-refresh.js';
 
 export const masterTags = (skill) => skill?.effect?.tags ?? [];
 export const weaponSkill = (skill) => Boolean(skill && !skill.isFinal
@@ -16,7 +17,8 @@ export function weaponAllowed(data, member, skill) {
 }
 export function passiveRules(data, member) {
   return (member.loadout?.passives ?? []).filter(id => (member.learned ?? []).includes(id)).map(id => data.skills.get(id)).filter(Boolean)
-    .map(skill => effectiveSkill(data, member, skill)).filter(skill => weaponAllowed(data, member, skill) && skill.effect?.rules)
+    .filter(skill => refreshSkillAvailable(data, member, skill)).map(skill => effectiveSkill(data, member, skill))
+    .filter(skill => weaponAllowed(data, member, skill) && skill.effect?.rules)
     .map(skill => ({ skill, ...skill.effect.rules }));
 }
 export const ruleNumber = (data, member, key) => passiveRules(data, member).reduce((sum, rule) => sum + (Number(rule[key]) || 0), 0);
@@ -27,6 +29,7 @@ export function matchesTag(skill, tag) {
   if (!skill || skill.isFinal || reactionSkill(skill)) return false;
   if (tag === 'active' || !tag) return skill.kind !== 'passive';
   if (tag === 'weapon') return weaponSkill(skill);
+  if (tag === 'weapon_or_qigong') return weaponSkill(skill) || masterTags(skill).includes('qigong');
   if (tag === 'heal') return ['heal','heal_all'].includes(skill.kind);
   if (tag === 'healing') return healingSkill(skill);
   return masterTags(skill).includes(tag);
@@ -48,6 +51,7 @@ export function masterCondition(data, game, b, actor, target, condition = {}, sk
     case 'target_def_buff': return Boolean(enemy?.buffs?.def?.[0] > 0 || enemy?.buffs?.pcut?.[0] > 0 || enemy?.buffs?.cut?.[0] > 0);
     case 'self_status': return testStatus(a);
     case 'target_status': return testStatus(enemy);
+    case 'target_unacted': return Boolean(enemy && enemy.lastOpportunityRound !== b.round);
     case 'any_enemy_status': return a.conditionSnapshot
       ? a.conditionSnapshot.enemy.some(ids => condition.statuses?.length ? condition.statuses.some(id => ids.includes(id)) : ids.length > 0)
       : b.enemies.some(unit => unit.hp > 0 && testStatus(unit));
@@ -70,6 +74,7 @@ export function scopeMatches(skill, scope) {
   if (!scope || scope === 'all') return true;
   if (scope === 'weapon') return !skill || masterTags(skill).includes('weapon') || skill.effect?.base === 'weapon';
   if (scope === 'weapon_or_qigong') return scopeMatches(skill, 'weapon') || masterTags(skill).includes('qigong');
+  if (scope === 'qigong_or_multi_hit') return masterTags(skill).some(tag => tag === 'qigong' || tag === 'multi_hit');
   if (scope === 'active_weapon_or_qigong') return !skill?.isFinal && Boolean(skill) && (weaponSkill(skill) || masterTags(skill).includes('active') && masterTags(skill).includes('qigong'));
   if (scope === 'weapon_or_phys') return scopeMatches(skill, 'weapon') || skill?.effect?.base === 'phys';
   if (scope === 'magic') return skill?.effect?.base === 'mag' && skill.kind === 'attack';
@@ -78,6 +83,8 @@ export function scopeMatches(skill, scope) {
 export function masterDamageBonus(data, game, b, actor, target, skill, elements = skill?.elements ?? [], targetHp = null) {
   const member = game.party[actor], a = b.allies[actor];
   let rate = 0;
+  if (skill?.effect.rules?.combo_finish && a.previousWeaponSkill)
+    rate += skill.effect.rules.combo_finish * Math.min(1, ((a.comboStage ?? 0) + 1) / 3);
   if (skill?.effect?.rules?.companion_attack) {
     rate += ruleNumber(data,member,'companion_command_damage');
     const fear=b.enemies[target]?.statuses?.fear;
@@ -315,7 +322,7 @@ export function beginMasterAction(data, game, b, actor, skill) {
     ally: b.allies.filter((_, i) => game.party[i].hp > 0).map(unit => Object.keys(unit.statuses ?? {}).filter(id => id !== 'taunt')) };
   const combo = passiveRules(data, game.party[actor]).find(rule => rule.combo)?.combo;
   if (weaponSkill(skill)) a.comboStage = combo && a.previousWeaponSkill && a.previousWeaponSkill !== skill.id ? Math.min(combo.max, (a.comboStage ?? 0) + 1) : 0;
-  else a.comboStage = 0;
+  else if (!skill?.effect.rules?.combo_finish) a.comboStage = 0;
 }
 export function startMasterOpportunity(data, game, b, actor, ctx) {
   const a = b.allies[actor];
@@ -333,8 +340,24 @@ export function startMasterOpportunity(data, game, b, actor, ctx) {
 function masterRegenAmount(data, game, b, target, effect) {
   let amount = (effect.regen.amount ?? 0) * (1 + sourceSongBonus(data, game, b, effect));
   const caster = game.party[effect.source];
-  if (caster) for (const rule of passiveRules(data, caster)) if (rule.regen_status?.statuses?.some(id => b.allies[target].statuses[id])) amount *= 1 + rule.regen_status.rate;
+  if (caster) for (const rule of passiveRules(data, caster)) {
+    if (rule.regen_status?.statuses?.some(id => b.allies[target].statuses[id])) amount *= 1 + rule.regen_status.rate;
+    if (rule.regen_power) amount *= 1 + rule.regen_power;
+  }
   return amount;
+}
+
+export function applySongFinale(data, game, battle, source, heal) {
+  const member = game.party[source];
+  const ally = battle.allies[source];
+  if (!usesSkillRefresh(data, member) || !(member?.hp > 0) || ally.statuses?.petrify) return;
+  const rate = ruleNumber(data, member, 'song_finale_heal');
+  const opportunity = ally.jobOpportunities ?? 0;
+  if (!rate || ally.lastSongFinaleOpportunity === opportunity) return;
+  ally.lastSongFinaleOpportunity = opportunity;
+  for (const [index, target] of game.party.entries()) {
+    if (target.hp > 0 && !battle.allies[index].statuses?.petrify) heal(index, maxHp(data, target) * rate);
+  }
 }
 export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null, voluntary = true) {
   const a = b.allies[actor], member = game.party[actor];
@@ -372,6 +395,10 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
     if (--effect.remaining <= 0) {
       delete a.masterEffects[key];
       if (effect.blessing && effect.shield > 0) expireBlessing(data, game, b, actor, effect);
+      if (effect.song && !b.allies.some(unit => Object.values(unit.masterEffects ?? {}).some(other =>
+        other.song && other.source === effect.source && other.skillId === effect.skillId))) {
+        applySongFinale(data, game, b, effect.source, ctx.heal);
+      }
     }
   }
   if (a.weaponEnchant?.remaining>0 && (a.weaponEnchant.grantedClock!==b.actionClock || !voluntary)
@@ -1005,8 +1032,13 @@ export function pursuitAccuracy(data, game, b, actor, target, skill) {
     +(rule.marked_accuracy && stage>=rule.marked_accuracy.threshold ? rule.marked_accuracy.rate : 0),0);
 }
 export function conditionalTargetCrit(data, game, b, actor, target, skill) {
-  return (!skill || skill.effect?.base==='weapon') && targetStatDown(b.enemies[target])
-    ? ruleNumber(data,game.party[actor],'target_stat_down_crit') : 0;
+  const member = game.party[actor];
+  const bonus = (!skill || skill.effect?.base==='weapon') && targetStatDown(b.enemies[target])
+    ? ruleNumber(data,member,'target_stat_down_crit') : 0;
+  if (!usesSkillRefresh(data, member)) return bonus;
+  return bonus + passiveRules(data, member).reduce((sum, rule) => sum + (rule.condition_target_crit ?? [])
+    .filter(condition => masterCondition(data, game, b, actor, target, condition, skill))
+    .reduce((rate, condition) => rate + condition.rate, 0), 0);
 }
 export function pursuitDefIgnore(b, actor, target, skill) {
   let rate=0;

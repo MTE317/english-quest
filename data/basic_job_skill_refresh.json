@@ -1,0 +1,2208 @@
+{
+  "grades": {
+    "warrior": {"hp": "B", "mp": "C", "str": "A", "dex": "B", "mag": "D", "mnd": "D", "def": "B", "res": "D", "spd": "B", "luk": "C"},
+    "knight": {"hp": "A", "mp": "C", "str": "B", "dex": "C", "mag": "D", "mnd": "D", "def": "A", "res": "B", "spd": "D", "luk": "C"},
+    "monk": {"hp": "A", "mp": "C", "str": "A", "dex": "B", "mag": "D", "mnd": "D", "def": "C", "res": "D", "spd": "B", "luk": "C"},
+    "thief": {"hp": "C", "mp": "C", "str": "C", "dex": "A", "mag": "D", "mnd": "D", "def": "C", "res": "D", "spd": "A", "luk": "A"},
+    "hunter": {"hp": "B", "mp": "C", "str": "B", "dex": "A", "mag": "D", "mnd": "D", "def": "C", "res": "C", "spd": "B", "luk": "C"},
+    "black_mage": {"hp": "C", "mp": "A", "str": "D", "dex": "D", "mag": "A", "mnd": "D", "def": "D", "res": "B", "spd": "B", "luk": "C"},
+    "white_mage": {"hp": "C", "mp": "A", "str": "D", "dex": "D", "mag": "B", "mnd": "A", "def": "C", "res": "A", "spd": "C", "luk": "B"},
+    "bard": {"hp": "C", "mp": "A", "str": "D", "dex": "B", "mag": "B", "mnd": "C", "def": "D", "res": "B", "spd": "A", "luk": "C"}
+  },
+  "skills": [
+    {
+      "id": "V2-knight-A01",
+      "name": "護衛",
+      "kind": "ally_buff",
+      "stage": 1,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 6,
+      "description": "選んだ味方への単体直接攻撃を3行動まで引き受ける。",
+      "effect": {"tags": ["active"], "rules": {"cover": {"target": "selected", "rate": 1, "turns": 3, "limit": 1, "cut": 0, "physical_only": false}}},
+      "levels": []
+    },
+    {
+      "id": "V2-knight-A02",
+      "name": "守りの号令",
+      "kind": "party_buff",
+      "stage": 2,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 15,
+      "description": "味方全員のDEFを3行動上げる。",
+      "effect": {"tags": ["active"], "buff": {"def": 0.2}, "turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"buff": {"def": 0.22}, "turns": 3}},
+        {"ap": 15, "effect": {"buff": {"def": 0.24}, "turns": 3}},
+        {"ap": 25, "effect": {"buff": {"def": 0.26}, "turns": 3}},
+        {"ap": 35, "effect": {"buff": {"def": 0.3}, "turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-knight-A03",
+      "name": "盾打ち",
+      "kind": "attack",
+      "stage": 3,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 6,
+      "description": "盾で敵1体を打撃し、スタンを狙う。",
+      "effect": {"tags": ["active"], "base": "phys", "element": "blunt", "offhand_types": ["small_shield", "shield", "great_shield"], "m": 1.0, "st": ["stun", 0.3], "status_turns": 1},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1, "st": ["stun", 0.3], "status_turns": 1}},
+        {"ap": 15, "effect": {"m": 1.2, "st": ["stun", 0.3], "status_turns": 1}},
+        {"ap": 25, "effect": {"m": 1.3, "st": ["stun", 0.3], "status_turns": 1}},
+        {"ap": 35, "effect": {"m": 1.5, "st": ["stun", 0.3], "status_turns": 1}}
+      ]
+    },
+    {
+      "id": "V2-knight-A04",
+      "name": "反撃の構え",
+      "kind": "self_buff",
+      "stage": 4,
+      "cost": 4,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "3行動の間、直接物理攻撃を受けると反撃する。",
+      "effect": {"tags": ["active"], "rules": {"counter": {"m": 0.4, "turns": 3, "limit": 1}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"counter": {"m": 0.44, "turns": 3, "limit": 1}}}},
+        {"ap": 15, "effect": {"rules": {"counter": {"m": 0.48, "turns": 3, "limit": 1}}}},
+        {"ap": 25, "effect": {"rules": {"counter": {"m": 0.52, "turns": 3, "limit": 1}}}},
+        {"ap": 35, "effect": {"rules": {"counter": {"m": 0.6, "turns": 3, "limit": 1}}}}
+      ]
+    },
+    {
+      "id": "V2-knight-A05",
+      "name": "堅守",
+      "kind": "self_buff",
+      "stage": 5,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 7,
+      "description": "自身の直接被害を3行動軽減する。",
+      "effect": {"tags": ["active"], "buff": {"cut": 0.2}, "turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"buff": {"cut": 0.22}, "turns": 3}},
+        {"ap": 15, "effect": {"buff": {"cut": 0.24}, "turns": 3}},
+        {"ap": 25, "effect": {"buff": {"cut": 0.26}, "turns": 3}},
+        {"ap": 35, "effect": {"buff": {"cut": 0.3}, "turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-knight-A06",
+      "name": "挑発",
+      "kind": "status",
+      "stage": 6,
+      "cost": 2,
+      "apToLearn": 25,
+      "mp": 3,
+      "description": "敵1体を2行動挑発し、単体攻撃を自身へ向ける。",
+      "effect": {"tags": ["active"], "rules": {"taunt": true}, "st": ["taunt", 0.9], "status_turns": 2},
+      "levels": []
+    },
+    {
+      "id": "V2-knight-A07",
+      "name": "足止め突き",
+      "kind": "attack",
+      "stage": 7,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "敵1体を攻撃し、SPD低下を狙う。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "weapons": ["spear"], "m": 1.0, "rules": {"attack_after": {"debuff": {"spd": 0.2}, "rate": 0.85, "turns": 3}}},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1, "rules": {"attack_after": {"debuff": {"spd": 0.22}, "rate": 0.85, "turns": 3}}}},
+        {"ap": 15, "effect": {"m": 1.2, "rules": {"attack_after": {"debuff": {"spd": 0.24}, "rate": 0.85, "turns": 3}}}},
+        {"ap": 25, "effect": {"m": 1.3, "rules": {"attack_after": {"debuff": {"spd": 0.26}, "rate": 0.85, "turns": 3}}}},
+        {"ap": 35, "effect": {"m": 1.5, "rules": {"attack_after": {"debuff": {"spd": 0.3}, "rate": 0.85, "turns": 3}}}}
+      ]
+    },
+    {
+      "id": "V2-knight-A08",
+      "name": "報復の一撃",
+      "kind": "attack",
+      "stage": 8,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 12,
+      "description": "敵1体を攻撃。直前に味方をかばっていると威力が上がる。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "weapons": ["sword", "greatsword", "katana", "dagger", "axe", "spear", "bow", "hammer", "fist", "gun", "whip", "scythe"], "m": 1.2, "rules": {"covered_attack_bonus": 0.6}},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32, "rules": {"covered_attack_bonus": 0.7392}}},
+        {"ap": 15, "effect": {"m": 1.44, "rules": {"covered_attack_bonus": 0.9072}}},
+        {"ap": 25, "effect": {"m": 1.56, "rules": {"covered_attack_bonus": 1.0764}}},
+        {"ap": 35, "effect": {"m": 1.8, "rules": {"covered_attack_bonus": 1.35}}}
+      ]
+    },
+    {
+      "id": "V2-knight-A09",
+      "name": "城塞の構え",
+      "kind": "self_buff",
+      "stage": 9,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 12,
+      "description": "自身のDEF・RESを3行動上げる。",
+      "effect": {"tags": ["active"], "buff": {"def": 0.3, "res": 0.3}, "turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"buff": {"def": 0.33, "res": 0.33}, "turns": 3}},
+        {"ap": 15, "effect": {"buff": {"def": 0.36, "res": 0.36}, "turns": 3}},
+        {"ap": 25, "effect": {"buff": {"def": 0.39, "res": 0.39}, "turns": 3}},
+        {"ap": 35, "effect": {"buff": {"def": 0.45, "res": 0.45}, "turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-knight-P01",
+      "name": "守護者",
+      "kind": "passive",
+      "stage": 1,
+      "cost": 4,
+      "apToLearn": 10,
+      "mp": 0,
+      "description": "HP30%以下の味方を1巡に1回かばう。",
+      "effect": {"tags": ["passive"], "rules": {"cover": {"target": "all_low_hp", "rate": 1, "hp_threshold": 0.3, "limit": 1, "physical_only": false}}},
+      "levels": []
+    },
+    {
+      "id": "V2-knight-P02",
+      "name": "守備の心得",
+      "kind": "passive",
+      "stage": 2,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "自身のDEFと最大HPを上げる。",
+      "effect": {"tags": ["passive"], "mod": {"def": 0.1, "hp": 0.1}},
+      "levels": [
+        {"ap": 10, "effect": {"mod": {"def": 0.11, "hp": 0.11}}},
+        {"ap": 15, "effect": {"mod": {"def": 0.12, "hp": 0.12}}},
+        {"ap": 25, "effect": {"mod": {"def": 0.13, "hp": 0.13}}},
+        {"ap": 35, "effect": {"mod": {"def": 0.15, "hp": 0.15}}}
+      ]
+    },
+    {
+      "id": "V2-knight-P03",
+      "name": "守勢",
+      "kind": "passive",
+      "stage": 3,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "味方をかばうたび自身のDEFを上げる。3段階まで。",
+      "effect": {"tags": ["passive"], "rules": {"on_cover": {"max": 3, "turns": 3, "def": 0.1}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"on_cover": {"max": 3, "turns": 3, "def": 0.11}}}},
+        {"ap": 15, "effect": {"rules": {"on_cover": {"max": 3, "turns": 3, "def": 0.12}}}},
+        {"ap": 25, "effect": {"rules": {"on_cover": {"max": 3, "turns": 3, "def": 0.13}}}},
+        {"ap": 35, "effect": {"rules": {"on_cover": {"max": 3, "turns": 3, "def": 0.15}}}}
+      ]
+    },
+    {
+      "id": "V2-knight-P04",
+      "name": "救援の決意",
+      "kind": "passive",
+      "stage": 4,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "味方をかばう時に受ける直接ダメージを減らす。",
+      "effect": {"tags": ["passive"], "rules": {"cover_damage_cut": 0.2}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"cover_damage_cut": 0.22}}},
+        {"ap": 15, "effect": {"rules": {"cover_damage_cut": 0.24}}},
+        {"ap": 25, "effect": {"rules": {"cover_damage_cut": 0.26}}},
+        {"ap": 35, "effect": {"rules": {"cover_damage_cut": 0.3}}}
+      ]
+    },
+    {
+      "id": "V2-knight-P05",
+      "name": "不屈",
+      "kind": "passive",
+      "stage": 5,
+      "cost": 4,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "一戦に一度、致命的な直接攻撃を受けても耐える。",
+      "effect": {"tags": ["passive"], "rules": {"endure": {"hp_frac": 0.1}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"endure": {"hp_frac": 0.11}}}},
+        {"ap": 15, "effect": {"rules": {"endure": {"hp_frac": 0.12}}}},
+        {"ap": 25, "effect": {"rules": {"endure": {"hp_frac": 0.13}}}},
+        {"ap": 35, "effect": {"rules": {"endure": {"hp_frac": 0.15}}}}
+      ]
+    },
+    {
+      "id": "V2-knight-P06",
+      "name": "大盾の心得",
+      "kind": "passive",
+      "stage": 6,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "大盾を装備中、直接物理ダメージを減らす。",
+      "effect": {"tags": ["passive"], "offhand_types": ["great_shield"], "rules": {"condition_cut": [{"scope": "physical", "rate": 0.2}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_cut": [{"scope": "physical", "rate": 0.22}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_cut": [{"scope": "physical", "rate": 0.24}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_cut": [{"scope": "physical", "rate": 0.26}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_cut": [{"scope": "physical", "rate": 0.3}]}}}
+      ]
+    },
+    {
+      "id": "V2-knight-U01",
+      "name": "万軍の守護",
+      "kind": "party_buff",
+      "stage": 1,
+      "cost": 0,
+      "apToLearn": 60,
+      "mp": 0,
+      "description": "EX100で味方全員の直接被害を3行動軽減し、発動者が味方をかばう。",
+      "effect": {"tags": ["ultimate"], "buff": {"cut": 0.35}, "turns": 3, "rules": {"cover": {"target": "all", "rate": 1, "turns": 3, "limit": 1, "physical_only": false}}},
+      "levels": []
+    },
+    {
+      "id": "V2-monk-A01",
+      "name": "発勁",
+      "kind": "attack",
+      "stage": 1,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 6,
+      "description": "敵1体に武器・打撃の複合属性で攻撃。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "element": "blunt", "weapons": ["none", "fist"], "m": 1.2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32}},
+        {"ap": 15, "effect": {"m": 1.44}},
+        {"ap": 25, "effect": {"m": 1.56}},
+        {"ap": 35, "effect": {"m": 1.8}}
+      ]
+    },
+    {
+      "id": "V2-monk-A02",
+      "name": "連打",
+      "kind": "attack",
+      "stage": 2,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "敵1体へ2連撃。",
+      "effect": {"tags": ["active", "multi_hit", "weapon"], "base": "weapon", "weapons": ["none", "fist"], "hits": [0.5, 0.5], "m": 1.2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32}},
+        {"ap": 15, "effect": {"m": 1.44}},
+        {"ap": 25, "effect": {"m": 1.56}},
+        {"ap": 35, "effect": {"m": 1.8}}
+      ]
+    },
+    {
+      "id": "V2-monk-A03",
+      "name": "気功弾",
+      "kind": "attack",
+      "stage": 3,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 6,
+      "description": "STRを使い、敵1体に無属性の気功攻撃。",
+      "effect": {"tags": ["active", "qigong"], "base": "phys", "element": "none", "rules": {"no_weapon_power": true}, "m": 1.2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32}},
+        {"ap": 15, "effect": {"m": 1.44}},
+        {"ap": 25, "effect": {"m": 1.56}},
+        {"ap": 35, "effect": {"m": 1.8}}
+      ]
+    },
+    {
+      "id": "V2-monk-A04",
+      "name": "練気",
+      "kind": "self_buff",
+      "stage": 4,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 4,
+      "description": "次の武器技・気功を強化する。他の行動で効果が切れる。",
+      "effect": {"tags": ["active"], "rules": {"next_damage": {"tag": "weapon_or_qigong", "rate": 0.8, "turns": 1}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"next_damage": {"tag": "weapon_or_qigong", "rate": 0.85, "turns": 1}}}},
+        {"ap": 15, "effect": {"rules": {"next_damage": {"tag": "weapon_or_qigong", "rate": 0.9, "turns": 1}}}},
+        {"ap": 25, "effect": {"rules": {"next_damage": {"tag": "weapon_or_qigong", "rate": 0.95, "turns": 1}}}},
+        {"ap": 35, "effect": {"rules": {"next_damage": {"tag": "weapon_or_qigong", "rate": 1.0, "turns": 1}}}}
+      ]
+    },
+    {
+      "id": "V2-monk-A05",
+      "name": "受け流し",
+      "kind": "self_buff",
+      "stage": 5,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 4,
+      "description": "自身の回避を3行動上げる。",
+      "effect": {"tags": ["active"], "buff": {"eva": 0.1}, "turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"buff": {"eva": 0.11}, "turns": 3}},
+        {"ap": 15, "effect": {"buff": {"eva": 0.12}, "turns": 3}},
+        {"ap": 25, "effect": {"buff": {"eva": 0.13}, "turns": 3}},
+        {"ap": 35, "effect": {"buff": {"eva": 0.15}, "turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-monk-A06",
+      "name": "崩し蹴り",
+      "kind": "attack",
+      "stage": 6,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 8,
+      "description": "武器と打撃の複合攻撃。DEF低下を狙う。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "element": "blunt", "weapons": ["none", "fist"], "m": 1.0, "rules": {"attack_after": {"debuff": {"def": 0.2}, "rate": 0.85, "turns": 3}}},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1, "rules": {"attack_after": {"debuff": {"def": 0.22}, "rate": 0.85, "turns": 3}}}},
+        {"ap": 15, "effect": {"m": 1.2, "rules": {"attack_after": {"debuff": {"def": 0.24}, "rate": 0.85, "turns": 3}}}},
+        {"ap": 25, "effect": {"m": 1.3, "rules": {"attack_after": {"debuff": {"def": 0.26}, "rate": 0.85, "turns": 3}}}},
+        {"ap": 35, "effect": {"m": 1.5, "rules": {"attack_after": {"debuff": {"def": 0.3}, "rate": 0.85, "turns": 3}}}}
+      ]
+    },
+    {
+      "id": "V2-monk-A07",
+      "name": "封じ手",
+      "kind": "attack",
+      "stage": 7,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "武器と打撃の複合攻撃。封印を狙う。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "element": "blunt", "weapons": ["none", "fist"], "m": 1.0, "st": ["seal", 0.4], "status_turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1, "st": ["seal", 0.4], "status_turns": 3}},
+        {"ap": 15, "effect": {"m": 1.2, "st": ["seal", 0.4], "status_turns": 3}},
+        {"ap": 25, "effect": {"m": 1.3, "st": ["seal", 0.4], "status_turns": 3}},
+        {"ap": 35, "effect": {"m": 1.5, "st": ["seal", 0.4], "status_turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-monk-A08",
+      "name": "気合いの一喝",
+      "kind": "cure",
+      "stage": 8,
+      "cost": 1,
+      "apToLearn": 15,
+      "mp": 4,
+      "description": "自身の恐怖や混乱などの精神系異常を治す。",
+      "effect": {"tags": ["active"], "tgt": "self", "rules": {"cure_statuses": ["fear", "confusion", "sleep", "charm"]}},
+      "levels": []
+    },
+    {
+      "id": "V2-monk-A09",
+      "name": "崩山拳",
+      "kind": "attack",
+      "stage": 9,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 12,
+      "description": "敵1体へ武器・打撃の複合攻撃。直前に別の武器技を使うと強くなる。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "element": "blunt", "weapons": ["none", "fist"], "m": 1.6, "rules": {"condition_damage": [{"rate": 0.4, "scope": "weapon", "when": "previous_other_weapon_skill"}]}},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.76, "rules": {"condition_damage": [{"rate": 0.45, "scope": "weapon", "when": "previous_other_weapon_skill"}]}}},
+        {"ap": 15, "effect": {"m": 1.92, "rules": {"condition_damage": [{"rate": 0.5, "scope": "weapon", "when": "previous_other_weapon_skill"}]}}},
+        {"ap": 25, "effect": {"m": 2.08, "rules": {"condition_damage": [{"rate": 0.55, "scope": "weapon", "when": "previous_other_weapon_skill"}]}}},
+        {"ap": 35, "effect": {"m": 2.4, "rules": {"condition_damage": [{"rate": 0.6, "scope": "weapon", "when": "previous_other_weapon_skill"}]}}}
+      ]
+    },
+    {
+      "id": "V2-monk-P01",
+      "name": "連携",
+      "kind": "passive",
+      "stage": 1,
+      "cost": 3,
+      "apToLearn": 10,
+      "mp": 0,
+      "description": "異なる武器技を連続で使うと攻撃を強化する。最大3段階。",
+      "effect": {"tags": ["passive"], "rules": {"combo": {"step": 0.12, "max": 3}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"combo": {"step": 0.132, "max": 3}}}},
+        {"ap": 15, "effect": {"rules": {"combo": {"step": 0.14400000000000002, "max": 3}}}},
+        {"ap": 25, "effect": {"rules": {"combo": {"step": 0.156, "max": 3}}}},
+        {"ap": 35, "effect": {"rules": {"combo": {"step": 0.18, "max": 3}}}}
+      ]
+    },
+    {
+      "id": "V2-monk-P02",
+      "name": "拳の心得",
+      "kind": "passive",
+      "stage": 2,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "拳・素手の武器攻撃ダメージを増やす。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"rate": 0.2, "scope": "weapon", "when": "weapon_type", "weapons": ["none", "fist"]}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.22, "scope": "weapon", "when": "weapon_type", "weapons": ["none", "fist"]}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.24, "scope": "weapon", "when": "weapon_type", "weapons": ["none", "fist"]}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.26, "scope": "weapon", "when": "weapon_type", "weapons": ["none", "fist"]}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.3, "scope": "weapon", "when": "weapon_type", "weapons": ["none", "fist"]}]}}}
+      ]
+    },
+    {
+      "id": "V2-monk-P03",
+      "name": "逆境の闘気",
+      "kind": "passive",
+      "stage": 3,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "自身が状態異常の時、武器技・気功が強くなる。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"rate": 0.3, "scope": "weapon_or_qigong", "when": "self_status"}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.33, "scope": "weapon_or_qigong", "when": "self_status"}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.36, "scope": "weapon_or_qigong", "when": "self_status"}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.39, "scope": "weapon_or_qigong", "when": "self_status"}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.45, "scope": "weapon_or_qigong", "when": "self_status"}]}}}
+      ]
+    },
+    {
+      "id": "V2-monk-P04",
+      "name": "気の節約",
+      "kind": "passive",
+      "stage": 4,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "気功技の消費MPを減らす。",
+      "effect": {"tags": ["passive"], "rules": {"mp_save": [{"tag": "qigong", "rate": 0.2}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"mp_save": [{"tag": "qigong", "rate": 0.21}]}}},
+        {"ap": 15, "effect": {"rules": {"mp_save": [{"tag": "qigong", "rate": 0.22}]}}},
+        {"ap": 25, "effect": {"rules": {"mp_save": [{"tag": "qigong", "rate": 0.24}]}}},
+        {"ap": 35, "effect": {"rules": {"mp_save": [{"tag": "qigong", "rate": 0.25}]}}}
+      ]
+    },
+    {
+      "id": "V2-monk-P05",
+      "name": "不屈の体",
+      "kind": "passive",
+      "stage": 5,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "自身の最大HPを上げる。",
+      "effect": {"tags": ["passive"], "mod": {"hp": 0.15}},
+      "levels": [
+        {"ap": 10, "effect": {"mod": {"hp": 0.165}}},
+        {"ap": 15, "effect": {"mod": {"hp": 0.18}}},
+        {"ap": 25, "effect": {"mod": {"hp": 0.195}}},
+        {"ap": 35, "effect": {"mod": {"hp": 0.225}}}
+      ]
+    },
+    {
+      "id": "V2-monk-P06",
+      "name": "連撃の極意",
+      "kind": "passive",
+      "stage": 6,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "多段攻撃のダメージを増やす。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"rate": 0.2, "scope": "multi_hit"}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.22, "scope": "multi_hit"}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.24, "scope": "multi_hit"}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.26, "scope": "multi_hit"}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.3, "scope": "multi_hit"}]}}}
+      ]
+    },
+    {
+      "id": "V2-monk-P07",
+      "name": "二刀流（鎚）",
+      "kind": "passive",
+      "stage": 7,
+      "cost": 1,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "片手の鎚を二刀流に使えるようにする。",
+      "effect": {"tags": ["passive"], "dual_wield_types": ["hammer"]},
+      "levels": []
+    },
+    {
+      "id": "V2-monk-P08",
+      "name": "打撃の心得",
+      "kind": "passive",
+      "stage": 8,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "打撃属性部分のダメージを増やす。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"rate": 0.2, "elements": ["blunt"]}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.22, "elements": ["blunt"]}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.24, "elements": ["blunt"]}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.26, "elements": ["blunt"]}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.3, "elements": ["blunt"]}]}}}
+      ]
+    },
+    {
+      "id": "V2-monk-P09",
+      "name": "連拳",
+      "kind": "passive",
+      "stage": 9,
+      "cost": 4,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "通常攻撃命中後、1回だけ追撃する。",
+      "effect": {"tags": ["passive"], "rules": {"normal_follow_up": {"multiplier": 0.25}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"normal_follow_up": {"multiplier": 0.275}}}},
+        {"ap": 15, "effect": {"rules": {"normal_follow_up": {"multiplier": 0.3}}}},
+        {"ap": 25, "effect": {"rules": {"normal_follow_up": {"multiplier": 0.325}}}},
+        {"ap": 35, "effect": {"rules": {"normal_follow_up": {"multiplier": 0.375}}}}
+      ]
+    },
+    {
+      "id": "V2-monk-P10",
+      "name": "闘気暴走",
+      "kind": "passive",
+      "stage": 10,
+      "cost": 4,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "気功・多段技が強くなる。使うと最大HPの5%を消費する。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"scope": "qigong_or_multi_hit", "rate": 0.4}], "tag_hp_cost": {"scope": "qigong_or_multi_hit", "rate": 0.05}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"scope": "qigong_or_multi_hit", "rate": 0.44}], "tag_hp_cost": {"scope": "qigong_or_multi_hit", "rate": 0.05}}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"scope": "qigong_or_multi_hit", "rate": 0.48}], "tag_hp_cost": {"scope": "qigong_or_multi_hit", "rate": 0.05}}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"scope": "qigong_or_multi_hit", "rate": 0.52}], "tag_hp_cost": {"scope": "qigong_or_multi_hit", "rate": 0.05}}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"scope": "qigong_or_multi_hit", "rate": 0.6}], "tag_hp_cost": {"scope": "qigong_or_multi_hit", "rate": 0.05}}}}
+      ]
+    },
+    {
+      "id": "V2-monk-U01",
+      "name": "百裂天衝",
+      "kind": "attack",
+      "stage": 1,
+      "cost": 0,
+      "apToLearn": 60,
+      "mp": 0,
+      "description": "EX100で敵1体に4連撃。武器技の連携で威力が上がる。",
+      "effect": {"tags": ["ultimate", "multi_hit", "weapon"], "base": "weapon", "weapons": ["none", "fist", "hammer"], "m": 3.6, "hits": [0.25, 0.25, 0.25, 0.25], "rules": {"combo_finish": 0.4}},
+      "levels": []
+    },
+    {
+      "id": "V2-thief-A01",
+      "name": "早業",
+      "kind": "attack",
+      "stage": 1,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "敵1体を攻撃。まだ行動していない敵には威力が上がる。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "weapons": ["dagger", "bow"], "m": 1.2, "rules": {"condition_damage": [{"rate": 0.3, "scope": "weapon", "when": "target_unacted"}]}},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32, "rules": {"condition_damage": [{"rate": 0.35, "scope": "weapon", "when": "target_unacted"}]}}},
+        {"ap": 15, "effect": {"m": 1.44, "rules": {"condition_damage": [{"rate": 0.4, "scope": "weapon", "when": "target_unacted"}]}}},
+        {"ap": 25, "effect": {"m": 1.56, "rules": {"condition_damage": [{"rate": 0.45, "scope": "weapon", "when": "target_unacted"}]}}},
+        {"ap": 35, "effect": {"m": 1.8, "rules": {"condition_damage": [{"rate": 0.5, "scope": "weapon", "when": "target_unacted"}]}}}
+      ]
+    },
+    {
+      "id": "V2-thief-A02",
+      "name": "盗魔の刃",
+      "kind": "attack",
+      "stage": 2,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 6,
+      "description": "敵1体に攻撃し、解除可能な強化を1つ消す。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "weapons": ["dagger", "bow"], "rules": {"cleanse_buffs": {"count": 1, "requires_damage": true}}, "m": 1.0},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1}},
+        {"ap": 15, "effect": {"m": 1.2}},
+        {"ap": 25, "effect": {"m": 1.3}},
+        {"ap": 35, "effect": {"m": 1.5}}
+      ]
+    },
+    {
+      "id": "V2-thief-A03",
+      "name": "煙玉",
+      "kind": "status",
+      "stage": 3,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 7,
+      "description": "敵を最大4体選び、暗闇を狙う。",
+      "effect": {"tags": ["active"], "tgt": "all", "select_targets": true, "allow_partial_targets": true, "target_limit": 4, "st": ["blind", 0.9], "status_turns": 3},
+      "levels": []
+    },
+    {
+      "id": "V2-thief-A04",
+      "name": "毒刃",
+      "kind": "attack",
+      "stage": 4,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "敵1体を攻撃し、毒を狙う。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "weapons": ["dagger"], "m": 1.0, "st": ["poison", 0.4], "status_turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1, "st": ["poison", 0.4], "status_turns": 3}},
+        {"ap": 15, "effect": {"m": 1.2, "st": ["poison", 0.4], "status_turns": 3}},
+        {"ap": 25, "effect": {"m": 1.3, "st": ["poison", 0.4], "status_turns": 3}},
+        {"ap": 35, "effect": {"m": 1.5, "st": ["poison", 0.4], "status_turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-thief-A05",
+      "name": "影縫い",
+      "kind": "attack",
+      "stage": 5,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "敵1体を攻撃し、束縛を狙う。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "weapons": ["dagger", "bow"], "m": 1.0, "st": ["bind", 0.5], "status_turns": 2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1, "st": ["bind", 0.5], "status_turns": 2}},
+        {"ap": 15, "effect": {"m": 1.2, "st": ["bind", 0.5], "status_turns": 2}},
+        {"ap": 25, "effect": {"m": 1.3, "st": ["bind", 0.5], "status_turns": 2}},
+        {"ap": 35, "effect": {"m": 1.5, "st": ["bind", 0.5], "status_turns": 2}}
+      ]
+    },
+    {
+      "id": "V2-thief-A06",
+      "name": "眠り薬",
+      "kind": "status",
+      "stage": 6,
+      "cost": 2,
+      "apToLearn": 25,
+      "mp": 8,
+      "description": "敵1体を眠らせる。",
+      "effect": {"tags": ["active"], "st": ["sleep", 0.6], "status_turns": 2},
+      "levels": []
+    },
+    {
+      "id": "V2-thief-A07",
+      "name": "急所突き",
+      "kind": "attack",
+      "stage": 7,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 8,
+      "description": "敵1体への会心が出やすい攻撃。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "weapons": ["dagger", "bow"], "m": 1.2, "crt": 0.15},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32, "crt": 0.16}},
+        {"ap": 15, "effect": {"m": 1.44, "crt": 0.17}},
+        {"ap": 25, "effect": {"m": 1.56, "crt": 0.18}},
+        {"ap": 35, "effect": {"m": 1.8, "crt": 0.2}}
+      ]
+    },
+    {
+      "id": "V2-thief-A08",
+      "name": "身かわし",
+      "kind": "self_buff",
+      "stage": 8,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 4,
+      "description": "自身の回避を3行動上げる。",
+      "effect": {"tags": ["active"], "buff": {"eva": 0.1}, "turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"buff": {"eva": 0.11}, "turns": 3}},
+        {"ap": 15, "effect": {"buff": {"eva": 0.12}, "turns": 3}},
+        {"ap": 25, "effect": {"buff": {"eva": 0.13}, "turns": 3}},
+        {"ap": 35, "effect": {"buff": {"eva": 0.15}, "turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-thief-A09",
+      "name": "強奪",
+      "kind": "attack",
+      "stage": 9,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 10,
+      "description": "敵1体を攻撃し、解除可能な強化を残り時間ごと奪う。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "weapons": ["dagger", "bow"], "rules": {"take_enemy_buff": true}, "m": 1.0},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1}},
+        {"ap": 15, "effect": {"m": 1.2}},
+        {"ap": 25, "effect": {"m": 1.3}},
+        {"ap": 35, "effect": {"m": 1.5}}
+      ]
+    },
+    {
+      "id": "V2-thief-P01",
+      "name": "機先",
+      "kind": "passive",
+      "stage": 1,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 0,
+      "description": "最初の行動順が早くなる。",
+      "effect": {"tags": ["passive"], "rules": {"first_spd": 0.45}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"first_spd": 0.495}}},
+        {"ap": 15, "effect": {"rules": {"first_spd": 0.54}}},
+        {"ap": 25, "effect": {"rules": {"first_spd": 0.585}}},
+        {"ap": 35, "effect": {"rules": {"first_spd": 0.675}}}
+      ]
+    },
+    {
+      "id": "V2-thief-P02",
+      "name": "先制の刃",
+      "kind": "passive",
+      "stage": 2,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "未行動の敵への武器ダメージを増やす。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"rate": 0.25, "scope": "weapon", "when": "target_unacted"}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.275, "scope": "weapon", "when": "target_unacted"}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.3, "scope": "weapon", "when": "target_unacted"}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.325, "scope": "weapon", "when": "target_unacted"}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.375, "scope": "weapon", "when": "target_unacted"}]}}}
+      ]
+    },
+    {
+      "id": "V2-thief-P03",
+      "name": "薄闇の利",
+      "kind": "passive",
+      "stage": 3,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "暗闇中の敵への会心率を上げる。",
+      "effect": {"tags": ["passive"], "rules": {"condition_target_crit": [{"when": "target_status", "statuses": ["blind"], "rate": 0.1}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_target_crit": [{"when": "target_status", "statuses": ["blind"], "rate": 0.105}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_target_crit": [{"when": "target_status", "statuses": ["blind"], "rate": 0.11}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_target_crit": [{"when": "target_status", "statuses": ["blind"], "rate": 0.12}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_target_crit": [{"when": "target_status", "statuses": ["blind"], "rate": 0.125}]}}}
+      ]
+    },
+    {
+      "id": "V2-thief-P04",
+      "name": "逃げ足",
+      "kind": "passive",
+      "stage": 4,
+      "cost": 4,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "自身のSPDが上がり、DEFが下がる。",
+      "effect": {"tags": ["passive"], "mod": {"spd": 0.4, "def": -0.25}},
+      "levels": [
+        {"ap": 10, "effect": {"mod": {"spd": 0.44, "def": -0.25}}},
+        {"ap": 15, "effect": {"mod": {"spd": 0.48, "def": -0.25}}},
+        {"ap": 25, "effect": {"mod": {"spd": 0.52, "def": -0.25}}},
+        {"ap": 35, "effect": {"mod": {"spd": 0.6, "def": -0.25}}}
+      ]
+    },
+    {
+      "id": "V2-thief-P05",
+      "name": "軽業",
+      "kind": "passive",
+      "stage": 5,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "自身の回避率を上げる。",
+      "effect": {"tags": ["passive"], "mod": {"eva": 0.1}},
+      "levels": [
+        {"ap": 10, "effect": {"mod": {"eva": 0.105}}},
+        {"ap": 15, "effect": {"mod": {"eva": 0.11}}},
+        {"ap": 25, "effect": {"mod": {"eva": 0.12}}},
+        {"ap": 35, "effect": {"mod": {"eva": 0.125}}}
+      ]
+    },
+    {
+      "id": "V2-thief-P06",
+      "name": "毒の刃",
+      "kind": "passive",
+      "stage": 6,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "通常攻撃の命中時に毒を狙う。",
+      "effect": {"tags": ["passive"], "rules": {"normal_hit_status": {"id": "poison", "rate": 0.2, "turns": 3}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"normal_hit_status": {"id": "poison", "rate": 0.22, "turns": 3}}}},
+        {"ap": 15, "effect": {"rules": {"normal_hit_status": {"id": "poison", "rate": 0.24, "turns": 3}}}},
+        {"ap": 25, "effect": {"rules": {"normal_hit_status": {"id": "poison", "rate": 0.26, "turns": 3}}}},
+        {"ap": 35, "effect": {"rules": {"normal_hit_status": {"id": "poison", "rate": 0.3, "turns": 3}}}}
+      ]
+    },
+    {
+      "id": "V2-thief-P07",
+      "name": "二刀流（短剣）",
+      "kind": "passive",
+      "stage": 7,
+      "cost": 1,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "片手の短剣を二刀流に使えるようにする。",
+      "effect": {"tags": ["passive"], "dual_wield_types": ["dagger"]},
+      "levels": []
+    },
+    {
+      "id": "V2-thief-P08",
+      "name": "軽盾の心得",
+      "kind": "passive",
+      "stage": 8,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "小盾を装備中、回避が上がり物理被害が減る。",
+      "effect": {"tags": ["passive"], "offhand_types": ["small_shield"], "mod": {"eva": 0.05}, "rules": {"condition_cut": [{"scope": "physical", "rate": 0.05}]}},
+      "levels": [
+        {"ap": 10, "effect": {"mod": {"eva": 0.0525}, "rules": {"condition_cut": [{"scope": "physical", "rate": 0.05}]}}},
+        {"ap": 15, "effect": {"mod": {"eva": 0.055}, "rules": {"condition_cut": [{"scope": "physical", "rate": 0.05}]}}},
+        {"ap": 25, "effect": {"mod": {"eva": 0.06}, "rules": {"condition_cut": [{"scope": "physical", "rate": 0.05}]}}},
+        {"ap": 35, "effect": {"mod": {"eva": 0.0625}, "rules": {"condition_cut": [{"scope": "physical", "rate": 0.05}]}}}
+      ]
+    },
+    {
+      "id": "V2-thief-P09",
+      "name": "短剣術の心得",
+      "kind": "passive",
+      "stage": 9,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "短剣で未行動の敵を攻撃すると、武器ダメージを増やす。",
+      "effect": {"tags": ["passive"], "weapons": ["dagger"], "rules": {"condition_damage": [{"rate": 0.25, "scope": "weapon", "when": "target_unacted"}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.275, "scope": "weapon", "when": "target_unacted"}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.3, "scope": "weapon", "when": "target_unacted"}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.325, "scope": "weapon", "when": "target_unacted"}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.375, "scope": "weapon", "when": "target_unacted"}]}}}
+      ]
+    },
+    {
+      "id": "V2-thief-U01",
+      "name": "千影の収奪",
+      "kind": "attack",
+      "stage": 1,
+      "cost": 0,
+      "apToLearn": 60,
+      "mp": 0,
+      "description": "EX100で敵全体を攻撃して強化を各1つ解除し、自身の回避を上げる。",
+      "effect": {"tags": ["ultimate", "weapon"], "base": "weapon", "m": 2.5, "tgt": "all", "rules": {"cleanse_buffs": {"count": 1, "requires_damage": true}, "attack_self_buff": {"values": {"eva": 0.15}, "turns": 3}}},
+      "levels": []
+    },
+    {
+      "id": "V2-hunter-A01",
+      "name": "狙い撃ち",
+      "kind": "attack",
+      "stage": 1,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 6,
+      "description": "命中しやすい武器攻撃。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "weapons": ["bow"], "m": 1.2, "accuracy": 0.1},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32, "accuracy": 0.11}},
+        {"ap": 15, "effect": {"m": 1.44, "accuracy": 0.12}},
+        {"ap": 25, "effect": {"m": 1.56, "accuracy": 0.13}},
+        {"ap": 35, "effect": {"m": 1.8, "accuracy": 0.15}}
+      ]
+    },
+    {
+      "id": "V2-hunter-A02",
+      "name": "見極め",
+      "kind": "utility",
+      "stage": 2,
+      "cost": 1,
+      "apToLearn": 10,
+      "mp": 3,
+      "description": "敵1体の弱点と耐性を調べる。",
+      "effect": {"tags": ["active"], "rules": {"inspect": {"count": 99}}},
+      "levels": []
+    },
+    {
+      "id": "V2-hunter-A03",
+      "name": "足止めの矢",
+      "kind": "attack",
+      "stage": 3,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "武器・刺突の複合攻撃。束縛を狙う。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "element": "pierce", "weapons": ["bow"], "m": 1.0, "st": ["bind", 0.5], "status_turns": 2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1, "st": ["bind", 0.5], "status_turns": 2}},
+        {"ap": 15, "effect": {"m": 1.2, "st": ["bind", 0.5], "status_turns": 2}},
+        {"ap": 25, "effect": {"m": 1.3, "st": ["bind", 0.5], "status_turns": 2}},
+        {"ap": 35, "effect": {"m": 1.5, "st": ["bind", 0.5], "status_turns": 2}}
+      ]
+    },
+    {
+      "id": "V2-hunter-A04",
+      "name": "眠り矢",
+      "kind": "attack",
+      "stage": 4,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 8,
+      "description": "武器・刺突の複合攻撃。睡眠を狙う。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "element": "pierce", "weapons": ["bow"], "m": 0.9, "st": ["sleep", 0.3], "status_turns": 2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 0.99, "st": ["sleep", 0.3], "status_turns": 2}},
+        {"ap": 15, "effect": {"m": 1.08, "st": ["sleep", 0.3], "status_turns": 2}},
+        {"ap": 25, "effect": {"m": 1.17, "st": ["sleep", 0.3], "status_turns": 2}},
+        {"ap": 35, "effect": {"m": 1.35, "st": ["sleep", 0.3], "status_turns": 2}}
+      ]
+    },
+    {
+      "id": "V2-hunter-A05",
+      "name": "風切り矢",
+      "kind": "attack",
+      "stage": 5,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "武器・風の複合属性で敵1体を攻撃。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "element": "wind", "weapons": ["bow"], "m": 1.2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32}},
+        {"ap": 15, "effect": {"m": 1.44}},
+        {"ap": 25, "effect": {"m": 1.56}},
+        {"ap": 35, "effect": {"m": 1.8}}
+      ]
+    },
+    {
+      "id": "V2-hunter-A06",
+      "name": "乱れ撃ち",
+      "kind": "attack",
+      "stage": 6,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 12,
+      "description": "敵を最大4体選び、弓で攻撃。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "weapons": ["bow"], "tgt": "all", "select_targets": true, "allow_partial_targets": true, "target_limit": 4, "m": 1.1},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.21}},
+        {"ap": 15, "effect": {"m": 1.32}},
+        {"ap": 25, "effect": {"m": 1.43}},
+        {"ap": 35, "effect": {"m": 1.65}}
+      ]
+    },
+    {
+      "id": "V2-hunter-A07",
+      "name": "仕掛け罠",
+      "kind": "attack",
+      "stage": 7,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "DEXを使った罠で敵1体を打撃し、束縛を狙う。",
+      "effect": {"tags": ["active", "trap"], "base": "dex", "element": "blunt", "m": 1.0, "st": ["bind", 0.5], "status_turns": 2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1, "st": ["bind", 0.5], "status_turns": 2}},
+        {"ap": 15, "effect": {"m": 1.2, "st": ["bind", 0.5], "status_turns": 2}},
+        {"ap": 25, "effect": {"m": 1.3, "st": ["bind", 0.5], "status_turns": 2}},
+        {"ap": 35, "effect": {"m": 1.5, "st": ["bind", 0.5], "status_turns": 2}}
+      ]
+    },
+    {
+      "id": "V2-hunter-A08",
+      "name": "狩猟撃",
+      "kind": "attack",
+      "stage": 8,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 8,
+      "description": "獣・鳥に強い武器攻撃。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "weapons": ["bow", "spear"], "m": 1.2, "rules": {"condition_damage": [{"rate": 0.3, "scope": "weapon", "when": "target_type", "types": ["beast", "bird"]}]}},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32, "rules": {"condition_damage": [{"rate": 0.33, "scope": "weapon", "when": "target_type", "types": ["beast", "bird"]}]}}},
+        {"ap": 15, "effect": {"m": 1.44, "rules": {"condition_damage": [{"rate": 0.36, "scope": "weapon", "when": "target_type", "types": ["beast", "bird"]}]}}},
+        {"ap": 25, "effect": {"m": 1.56, "rules": {"condition_damage": [{"rate": 0.39, "scope": "weapon", "when": "target_type", "types": ["beast", "bird"]}]}}},
+        {"ap": 35, "effect": {"m": 1.8, "rules": {"condition_damage": [{"rate": 0.45, "scope": "weapon", "when": "target_type", "types": ["beast", "bird"]}]}}}
+      ]
+    },
+    {
+      "id": "V2-hunter-A09",
+      "name": "貫通散射",
+      "kind": "attack",
+      "stage": 9,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 16,
+      "description": "弓で最大4体を攻撃し、DEFの一部を無視する。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "element": "pierce", "weapons": ["bow"], "tgt": "all", "select_targets": true, "allow_partial_targets": true, "target_limit": 4, "m": 1.0, "defign": 0.2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1, "defign": 0.22}},
+        {"ap": 15, "effect": {"m": 1.2, "defign": 0.24}},
+        {"ap": 25, "effect": {"m": 1.3, "defign": 0.26}},
+        {"ap": 35, "effect": {"m": 1.5, "defign": 0.3}}
+      ]
+    },
+    {
+      "id": "V2-hunter-A10",
+      "name": "脚狙い",
+      "kind": "attack",
+      "stage": 10,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "敵1体への武器攻撃。SPD低下を狙う。",
+      "effect": {"tags": ["active", "weapon"], "base": "weapon", "weapons": ["bow"], "m": 1.0, "rules": {"attack_after": {"debuff": {"spd": 0.2}, "rate": 0.85, "turns": 3}}},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1, "rules": {"attack_after": {"debuff": {"spd": 0.22}, "rate": 0.85, "turns": 3}}}},
+        {"ap": 15, "effect": {"m": 1.2, "rules": {"attack_after": {"debuff": {"spd": 0.24}, "rate": 0.85, "turns": 3}}}},
+        {"ap": 25, "effect": {"m": 1.3, "rules": {"attack_after": {"debuff": {"spd": 0.26}, "rate": 0.85, "turns": 3}}}},
+        {"ap": 35, "effect": {"m": 1.5, "rules": {"attack_after": {"debuff": {"spd": 0.3}, "rate": 0.85, "turns": 3}}}}
+      ]
+    },
+    {
+      "id": "V2-hunter-P01",
+      "name": "野生の知識",
+      "kind": "passive",
+      "stage": 1,
+      "cost": 3,
+      "apToLearn": 10,
+      "mp": 0,
+      "description": "獣・鳥へのダメージを増やす。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"rate": 0.25, "when": "target_type", "types": ["beast", "bird"]}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.275, "when": "target_type", "types": ["beast", "bird"]}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.3, "when": "target_type", "types": ["beast", "bird"]}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.325, "when": "target_type", "types": ["beast", "bird"]}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.375, "when": "target_type", "types": ["beast", "bird"]}]}}}
+      ]
+    },
+    {
+      "id": "V2-hunter-P02",
+      "name": "弱点の心得",
+      "kind": "passive",
+      "stage": 2,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "弱点を突いた属性部分のダメージを増やす。",
+      "effect": {"tags": ["passive"], "rules": {"weak_attribute_damage": 0.2}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"weak_attribute_damage": 0.22}}},
+        {"ap": 15, "effect": {"rules": {"weak_attribute_damage": 0.24}}},
+        {"ap": 25, "effect": {"rules": {"weak_attribute_damage": 0.26}}},
+        {"ap": 35, "effect": {"rules": {"weak_attribute_damage": 0.3}}}
+      ]
+    },
+    {
+      "id": "V2-hunter-P03",
+      "name": "罠の追い打ち",
+      "kind": "passive",
+      "stage": 3,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "束縛された敵へのダメージを増やす。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"rate": 0.3, "when": "target_status", "statuses": ["bind"]}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.33, "when": "target_status", "statuses": ["bind"]}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.36, "when": "target_status", "statuses": ["bind"]}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.39, "when": "target_status", "statuses": ["bind"]}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.45, "when": "target_status", "statuses": ["bind"]}]}}}
+      ]
+    },
+    {
+      "id": "V2-hunter-P04",
+      "name": "狩場の余裕",
+      "kind": "passive",
+      "stage": 4,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "罠のダメージを増やす。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"rate": 0.35, "scope": "trap"}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.385, "scope": "trap"}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.42, "scope": "trap"}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.455, "scope": "trap"}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.525, "scope": "trap"}]}}}
+      ]
+    },
+    {
+      "id": "V2-hunter-P05",
+      "name": "狩猟の呼吸",
+      "kind": "passive",
+      "stage": 5,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "通常攻撃で弱点を突くと、自身のMPを追加回復する。",
+      "effect": {"tags": ["passive"], "rules": {"normal_weak_mp": 0.03}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"normal_weak_mp": 0.033}}},
+        {"ap": 15, "effect": {"rules": {"normal_weak_mp": 0.036000000000000004}}},
+        {"ap": 25, "effect": {"rules": {"normal_weak_mp": 0.039}}},
+        {"ap": 35, "effect": {"rules": {"normal_weak_mp": 0.045}}}
+      ]
+    },
+    {
+      "id": "V2-hunter-P06",
+      "name": "精密射撃",
+      "kind": "passive",
+      "stage": 6,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "弓の命中率を上げる。",
+      "effect": {"tags": ["passive"], "weapons": ["bow"], "mod": {"accuracy": 0.1}},
+      "levels": [
+        {"ap": 10, "effect": {"mod": {"accuracy": 0.11}}},
+        {"ap": 15, "effect": {"mod": {"accuracy": 0.12}}},
+        {"ap": 25, "effect": {"mod": {"accuracy": 0.13}}},
+        {"ap": 35, "effect": {"mod": {"accuracy": 0.15}}}
+      ]
+    },
+    {
+      "id": "V2-hunter-P07",
+      "name": "刺突の心得",
+      "kind": "passive",
+      "stage": 7,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "刺突属性部分のダメージを増やす。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"rate": 0.2, "elements": ["pierce"]}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.22, "elements": ["pierce"]}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.24, "elements": ["pierce"]}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.26, "elements": ["pierce"]}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.3, "elements": ["pierce"]}]}}}
+      ]
+    },
+    {
+      "id": "V2-hunter-P08",
+      "name": "弱点追撃",
+      "kind": "passive",
+      "stage": 8,
+      "cost": 4,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "通常攻撃で弱点を突くと、一回追撃する。",
+      "effect": {"tags": ["passive"], "rules": {"normal_follow_up": {"multiplier": 0.4, "weak": true}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"normal_follow_up": {"multiplier": 0.44, "weak": true}}}},
+        {"ap": 15, "effect": {"rules": {"normal_follow_up": {"multiplier": 0.48, "weak": true}}}},
+        {"ap": 25, "effect": {"rules": {"normal_follow_up": {"multiplier": 0.52, "weak": true}}}},
+        {"ap": 35, "effect": {"rules": {"normal_follow_up": {"multiplier": 0.6, "weak": true}}}}
+      ]
+    },
+    {
+      "id": "V2-hunter-U01",
+      "name": "狩猟解禁",
+      "kind": "utility",
+      "stage": 1,
+      "cost": 0,
+      "apToLearn": 60,
+      "mp": 0,
+      "description": "EX100で敵1体を標的にし、味方の対標的ダメージを3行動上げる。弱点・耐性も調べる。",
+      "effect": {"tags": ["ultimate"], "rules": {"party_target_damage": {"rate": 0.4, "turns": 3, "inspect": 99}}},
+      "levels": []
+    },
+    {
+      "id": "V2-black_mage-A01",
+      "name": "炎弾",
+      "kind": "attack",
+      "stage": 1,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 6,
+      "description": "敵1体に炎魔法。",
+      "effect": {"tags": ["active", "magic"], "base": "mag", "element": "fire", "m": 1.2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32}},
+        {"ap": 15, "effect": {"m": 1.44}},
+        {"ap": 25, "effect": {"m": 1.56}},
+        {"ap": 35, "effect": {"m": 1.8}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-A02",
+      "name": "氷槍",
+      "kind": "attack",
+      "stage": 2,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "敵1体に氷魔法。",
+      "effect": {"tags": ["active", "magic"], "base": "mag", "element": "ice", "m": 1.2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32}},
+        {"ap": 15, "effect": {"m": 1.44}},
+        {"ap": 25, "effect": {"m": 1.56}},
+        {"ap": 35, "effect": {"m": 1.8}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-A03",
+      "name": "雷鳴",
+      "kind": "attack",
+      "stage": 3,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 6,
+      "description": "敵1体に雷魔法。",
+      "effect": {"tags": ["active", "magic"], "base": "mag", "element": "thunder", "m": 1.2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32}},
+        {"ap": 15, "effect": {"m": 1.44}},
+        {"ap": 25, "effect": {"m": 1.56}},
+        {"ap": 35, "effect": {"m": 1.8}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-A04",
+      "name": "焔の渦",
+      "kind": "attack",
+      "stage": 4,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 20,
+      "description": "敵全体に炎魔法。火傷を狙う。",
+      "effect": {"tags": ["active", "magic"], "base": "mag", "element": "fire", "tgt": "all", "m": 1.1, "st": ["burn", 0.4], "status_turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.21, "st": ["burn", 0.4], "status_turns": 3}},
+        {"ap": 15, "effect": {"m": 1.32, "st": ["burn", 0.4], "status_turns": 3}},
+        {"ap": 25, "effect": {"m": 1.43, "st": ["burn", 0.4], "status_turns": 3}},
+        {"ap": 35, "effect": {"m": 1.65, "st": ["burn", 0.4], "status_turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-A05",
+      "name": "吹雪",
+      "kind": "attack",
+      "stage": 5,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 20,
+      "description": "敵全体に氷魔法。凍結を狙う。",
+      "effect": {"tags": ["active", "magic"], "base": "mag", "element": "ice", "tgt": "all", "m": 0.9, "st": ["freeze", 0.25], "status_turns": 2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 0.99, "st": ["freeze", 0.25], "status_turns": 2}},
+        {"ap": 15, "effect": {"m": 1.08, "st": ["freeze", 0.25], "status_turns": 2}},
+        {"ap": 25, "effect": {"m": 1.17, "st": ["freeze", 0.25], "status_turns": 2}},
+        {"ap": 35, "effect": {"m": 1.35, "st": ["freeze", 0.25], "status_turns": 2}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-A06",
+      "name": "雷雲",
+      "kind": "attack",
+      "stage": 6,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 20,
+      "description": "敵全体に雷魔法。麻痺を狙う。",
+      "effect": {"tags": ["active", "magic"], "base": "mag", "element": "thunder", "tgt": "all", "m": 0.95, "st": ["paralysis", 0.3], "status_turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.045, "st": ["paralysis", 0.3], "status_turns": 3}},
+        {"ap": 15, "effect": {"m": 1.14, "st": ["paralysis", 0.3], "status_turns": 3}},
+        {"ap": 25, "effect": {"m": 1.235, "st": ["paralysis", 0.3], "status_turns": 3}},
+        {"ap": 35, "effect": {"m": 1.425, "st": ["paralysis", 0.3], "status_turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-A07",
+      "name": "灼熱火球",
+      "kind": "attack",
+      "stage": 7,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 16,
+      "description": "敵1体に炎魔法。火傷を狙う。",
+      "effect": {"tags": ["active", "magic"], "base": "mag", "element": "fire", "m": 1.6, "st": ["burn", 0.4], "status_turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.76, "st": ["burn", 0.4], "status_turns": 3}},
+        {"ap": 15, "effect": {"m": 1.92, "st": ["burn", 0.4], "status_turns": 3}},
+        {"ap": 25, "effect": {"m": 2.08, "st": ["burn", 0.4], "status_turns": 3}},
+        {"ap": 35, "effect": {"m": 2.4, "st": ["burn", 0.4], "status_turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-A08",
+      "name": "凍てつく枷",
+      "kind": "attack",
+      "stage": 8,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 8,
+      "description": "敵1体に氷魔法。凍結を狙う。",
+      "effect": {"tags": ["active", "magic"], "base": "mag", "element": "ice", "m": 1.0, "st": ["freeze", 0.3], "status_turns": 2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1, "st": ["freeze", 0.3], "status_turns": 2}},
+        {"ap": 15, "effect": {"m": 1.2, "st": ["freeze", 0.3], "status_turns": 2}},
+        {"ap": 25, "effect": {"m": 1.3, "st": ["freeze", 0.3], "status_turns": 2}},
+        {"ap": 35, "effect": {"m": 1.5, "st": ["freeze", 0.3], "status_turns": 2}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-A09",
+      "name": "雷の追い打ち",
+      "kind": "attack",
+      "stage": 9,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 9,
+      "description": "敵1体への雷魔法。麻痺中の敵には威力が上がる。",
+      "effect": {"tags": ["active", "magic"], "base": "mag", "element": "thunder", "m": 1.2, "rules": {"condition_damage": [{"rate": 0.5, "scope": "magic", "when": "target_status", "statuses": ["paralysis"]}]}},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32, "rules": {"condition_damage": [{"rate": 0.54, "scope": "magic", "when": "target_status", "statuses": ["paralysis"]}]}}},
+        {"ap": 15, "effect": {"m": 1.44, "rules": {"condition_damage": [{"rate": 0.57, "scope": "magic", "when": "target_status", "statuses": ["paralysis"]}]}}},
+        {"ap": 25, "effect": {"m": 1.56, "rules": {"condition_damage": [{"rate": 0.61, "scope": "magic", "when": "target_status", "statuses": ["paralysis"]}]}}},
+        {"ap": 35, "effect": {"m": 1.8, "rules": {"condition_damage": [{"rate": 0.65, "scope": "magic", "when": "target_status", "statuses": ["paralysis"]}]}}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-A10",
+      "name": "魔力解放",
+      "kind": "self_buff",
+      "stage": 10,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 7,
+      "description": "自身のMAGを3行動上げる。",
+      "effect": {"tags": ["active", "magic"], "buff": {"mag": 0.3}, "turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"buff": {"mag": 0.33}, "turns": 3}},
+        {"ap": 15, "effect": {"buff": {"mag": 0.36}, "turns": 3}},
+        {"ap": 25, "effect": {"buff": {"mag": 0.39}, "turns": 3}},
+        {"ap": 35, "effect": {"buff": {"mag": 0.45}, "turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-P01",
+      "name": "魔力集中",
+      "kind": "passive",
+      "stage": 1,
+      "cost": 3,
+      "apToLearn": 10,
+      "mp": 0,
+      "description": "追加MPを払うと、奥義以外の攻撃魔法を強化できる。",
+      "effect": {"tags": ["passive"], "rules": {"mp_boost": {"mp_ratio": 0.2, "damage": 0.25}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"mp_boost": {"mp_ratio": 0.2, "damage": 0.275}}}},
+        {"ap": 15, "effect": {"rules": {"mp_boost": {"mp_ratio": 0.2, "damage": 0.3}}}},
+        {"ap": 25, "effect": {"rules": {"mp_boost": {"mp_ratio": 0.2, "damage": 0.325}}}},
+        {"ap": 35, "effect": {"rules": {"mp_boost": {"mp_ratio": 0.2, "damage": 0.35}}}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-P02",
+      "name": "炎氷雷の学理",
+      "kind": "passive",
+      "stage": 2,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "炎・氷・雷魔法の該当属性部分のダメージを増やす。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"rate": 0.15, "scope": "magic", "elements": ["fire", "ice", "thunder"]}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.165, "scope": "magic", "elements": ["fire", "ice", "thunder"]}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.18, "scope": "magic", "elements": ["fire", "ice", "thunder"]}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.195, "scope": "magic", "elements": ["fire", "ice", "thunder"]}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.225, "scope": "magic", "elements": ["fire", "ice", "thunder"]}]}}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-P03",
+      "name": "災禍との共鳴",
+      "kind": "passive",
+      "stage": 3,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "火傷・凍結・麻痺中の敵への魔法ダメージを増やす。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"rate": 0.3, "scope": "magic", "when": "target_status", "statuses": ["burn", "freeze", "paralysis"]}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.33, "scope": "magic", "when": "target_status", "statuses": ["burn", "freeze", "paralysis"]}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.36, "scope": "magic", "when": "target_status", "statuses": ["burn", "freeze", "paralysis"]}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.39, "scope": "magic", "when": "target_status", "statuses": ["burn", "freeze", "paralysis"]}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.45, "scope": "magic", "when": "target_status", "statuses": ["burn", "freeze", "paralysis"]}]}}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-P04",
+      "name": "魔法障壁の心得",
+      "kind": "passive",
+      "stage": 4,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "自身のMPが75%以上の間、魔法被害を減らす。",
+      "effect": {"tags": ["passive"], "rules": {"condition_cut": [{"scope": "magic", "rate": 0.15, "when": "mp_threshold", "threshold": 0.75}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_cut": [{"scope": "magic", "rate": 0.165, "when": "mp_threshold", "threshold": 0.75}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_cut": [{"scope": "magic", "rate": 0.18, "when": "mp_threshold", "threshold": 0.75}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_cut": [{"scope": "magic", "rate": 0.195, "when": "mp_threshold", "threshold": 0.75}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_cut": [{"scope": "magic", "rate": 0.225, "when": "mp_threshold", "threshold": 0.75}]}}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-P05",
+      "name": "逆境の魔力",
+      "kind": "passive",
+      "stage": 5,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "自身が継続ダメージの異常にかかると魔法ダメージを増やす。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"rate": 0.3, "scope": "magic", "when": "self_status", "statuses": ["poison", "toxic", "burn", "bleed"]}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.33, "scope": "magic", "when": "self_status", "statuses": ["poison", "toxic", "burn", "bleed"]}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.36, "scope": "magic", "when": "self_status", "statuses": ["poison", "toxic", "burn", "bleed"]}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.39, "scope": "magic", "when": "self_status", "statuses": ["poison", "toxic", "burn", "bleed"]}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.45, "scope": "magic", "when": "self_status", "statuses": ["poison", "toxic", "burn", "bleed"]}]}}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-P06",
+      "name": "炎術の心得",
+      "kind": "passive",
+      "stage": 6,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "炎属性部分のダメージを増やす。火傷の付与率も上がる。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"elements": ["fire"], "rate": 0.2}], "status_rate": [{"statuses": ["burn"], "rate": 0.15}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"elements": ["fire"], "rate": 0.22}], "status_rate": [{"statuses": ["burn"], "rate": 0.15}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"elements": ["fire"], "rate": 0.24}], "status_rate": [{"statuses": ["burn"], "rate": 0.15}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"elements": ["fire"], "rate": 0.26}], "status_rate": [{"statuses": ["burn"], "rate": 0.15}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"elements": ["fire"], "rate": 0.3}], "status_rate": [{"statuses": ["burn"], "rate": 0.15}]}}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-P07",
+      "name": "氷術の心得",
+      "kind": "passive",
+      "stage": 7,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "氷属性部分のダメージを増やす。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"elements": ["ice"], "rate": 0.2}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"elements": ["ice"], "rate": 0.22}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"elements": ["ice"], "rate": 0.24}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"elements": ["ice"], "rate": 0.26}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"elements": ["ice"], "rate": 0.3}]}}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-P08",
+      "name": "雷術の心得",
+      "kind": "passive",
+      "stage": 8,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "雷属性部分のダメージを増やす。麻痺の付与率も上がる。",
+      "effect": {"tags": ["passive"], "rules": {"condition_damage": [{"elements": ["thunder"], "rate": 0.2}], "status_rate": [{"statuses": ["paralysis"], "rate": 0.15}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"elements": ["thunder"], "rate": 0.22}], "status_rate": [{"statuses": ["paralysis"], "rate": 0.15}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"elements": ["thunder"], "rate": 0.24}], "status_rate": [{"statuses": ["paralysis"], "rate": 0.15}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"elements": ["thunder"], "rate": 0.26}], "status_rate": [{"statuses": ["paralysis"], "rate": 0.15}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"elements": ["thunder"], "rate": 0.3}], "status_rate": [{"statuses": ["paralysis"], "rate": 0.15}]}}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-P09",
+      "name": "魔導書の心得",
+      "kind": "passive",
+      "stage": 9,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "魔導書を装備中、攻撃魔法を強化する。",
+      "effect": {"tags": ["passive"], "weapons": ["tome"], "rules": {"condition_damage": [{"rate": 0.15, "scope": "magic"}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"condition_damage": [{"rate": 0.165, "scope": "magic"}]}}},
+        {"ap": 15, "effect": {"rules": {"condition_damage": [{"rate": 0.18, "scope": "magic"}]}}},
+        {"ap": 25, "effect": {"rules": {"condition_damage": [{"rate": 0.195, "scope": "magic"}]}}},
+        {"ap": 35, "effect": {"rules": {"condition_damage": [{"rate": 0.225, "scope": "magic"}]}}}
+      ]
+    },
+    {
+      "id": "V2-black_mage-U01",
+      "name": "星墜とし",
+      "kind": "attack",
+      "stage": 1,
+      "cost": 0,
+      "apToLearn": 60,
+      "mp": 0,
+      "description": "EX100で、選んだ炎・氷・雷の魔法を敵全体へ放つ。",
+      "effect": {"tags": ["ultimate", "magic"], "base": "mag", "element": "fire", "m": 3, "tgt": "all", "rules": {"choose_element": ["fire", "ice", "thunder"]}},
+      "levels": []
+    },
+    {
+      "id": "V2-white_mage-A01",
+      "name": "癒しの光",
+      "kind": "heal",
+      "stage": 1,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 6,
+      "description": "味方1人のHPを回復する。",
+      "effect": {"tags": ["active", "magic", "heal", "healing"], "m": 1.0},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.1}},
+        {"ap": 15, "effect": {"m": 1.2}},
+        {"ap": 25, "effect": {"m": 1.3}},
+        {"ap": 35, "effect": {"m": 1.5}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-A02",
+      "name": "祝福の雨",
+      "kind": "heal_all",
+      "stage": 2,
+      "cost": 3,
+      "apToLearn": 10,
+      "mp": 18,
+      "description": "味方全員のHPを回復する。",
+      "effect": {"tags": ["active", "magic", "heal", "healing"], "tgt": "all", "m": 0.85},
+      "levels": [
+        {"ap": 10, "effect": {"m": 0.935}},
+        {"ap": 15, "effect": {"m": 1.02}},
+        {"ap": 25, "effect": {"m": 1.105}},
+        {"ap": 35, "effect": {"m": 1.275}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-A03",
+      "name": "清めの光",
+      "kind": "cure",
+      "stage": 3,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 4,
+      "description": "味方1人の一般状態異常を1種類治す。",
+      "effect": {"tags": ["active", "magic", "cure", "healing"], "rules": {"cure_statuses": ["poison", "toxic", "burn", "bleed", "sleep", "blind", "paralysis", "freeze", "bind", "fear", "confusion", "silence", "seal"], "cure_limit": 1}},
+      "levels": [
+        {"ap": 10, "effect": {}},
+        {"ap": 15, "effect": {}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-A04",
+      "name": "目覚めの祈り",
+      "kind": "revive",
+      "stage": 4,
+      "cost": 2,
+      "apToLearn": 35,
+      "mp": 14,
+      "description": "倒れた味方1人を蘇生する。",
+      "effect": {"tags": ["active", "magic", "revive", "healing"], "frac": 0.35},
+      "levels": [
+        {"ap": 10, "effect": {"frac": 0.4}},
+        {"ap": 15, "effect": {"frac": 0.45}},
+        {"ap": 25, "effect": {"frac": 0.5}},
+        {"ap": 35, "effect": {"frac": 0.6}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-A05",
+      "name": "再生の祈り",
+      "kind": "ally_buff",
+      "stage": 5,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "味方1人に3行動の継続回復を付与する。",
+      "effect": {"tags": ["active", "magic", "heal", "healing"], "rules": {"regen": {"m": 0.4, "turns": 3, "trigger": "start"}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"regen": {"m": 0.44, "turns": 3, "trigger": "start"}}}},
+        {"ap": 15, "effect": {"rules": {"regen": {"m": 0.48, "turns": 3, "trigger": "start"}}}},
+        {"ap": 25, "effect": {"rules": {"regen": {"m": 0.52, "turns": 3, "trigger": "start"}}}},
+        {"ap": 35, "effect": {"rules": {"regen": {"m": 0.6, "turns": 3, "trigger": "start"}}}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-A06",
+      "name": "守りの祝福",
+      "kind": "ally_buff",
+      "stage": 6,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 9,
+      "description": "味方1人の直接被害を3行動軽減する。",
+      "effect": {"tags": ["active", "magic"], "buff": {"cut": 0.2}, "turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"buff": {"cut": 0.22}, "turns": 3}},
+        {"ap": 15, "effect": {"buff": {"cut": 0.24}, "turns": 3}},
+        {"ap": 25, "effect": {"buff": {"cut": 0.26}, "turns": 3}},
+        {"ap": 35, "effect": {"buff": {"cut": 0.3}, "turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-A07",
+      "name": "聖弾",
+      "kind": "attack",
+      "stage": 7,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "敵1体へ光魔法。",
+      "effect": {"tags": ["active", "magic"], "base": "mag", "element": "light", "m": 1.2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32}},
+        {"ap": 15, "effect": {"m": 1.44}},
+        {"ap": 25, "effect": {"m": 1.56}},
+        {"ap": 35, "effect": {"m": 1.8}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-A08",
+      "name": "退魔の光",
+      "kind": "attack",
+      "stage": 8,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 8,
+      "description": "アンデッド・悪魔に強い光魔法。",
+      "effect": {"tags": ["active", "magic"], "base": "mag", "element": "light", "m": 1.2, "rules": {"condition_damage": [{"rate": 0.3, "scope": "magic", "when": "target_type", "types": ["undead", "demon"]}]}},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32, "rules": {"condition_damage": [{"rate": 0.33, "scope": "magic", "when": "target_type", "types": ["undead", "demon"]}]}}},
+        {"ap": 15, "effect": {"m": 1.44, "rules": {"condition_damage": [{"rate": 0.36, "scope": "magic", "when": "target_type", "types": ["undead", "demon"]}]}}},
+        {"ap": 25, "effect": {"m": 1.56, "rules": {"condition_damage": [{"rate": 0.39, "scope": "magic", "when": "target_type", "types": ["undead", "demon"]}]}}},
+        {"ap": 35, "effect": {"m": 1.8, "rules": {"condition_damage": [{"rate": 0.45, "scope": "magic", "when": "target_type", "types": ["undead", "demon"]}]}}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-A09",
+      "name": "大癒しの光",
+      "kind": "heal",
+      "stage": 9,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 18,
+      "description": "味方1人のHPを大きく回復する。",
+      "effect": {"tags": ["active", "magic", "heal", "healing"], "m": 2.2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 2.42}},
+        {"ap": 15, "effect": {"m": 2.64}},
+        {"ap": 25, "effect": {"m": 2.86}},
+        {"ap": 35, "effect": {"m": 3.3}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-A10",
+      "name": "解呪",
+      "kind": "cure",
+      "stage": 10,
+      "cost": 1,
+      "apToLearn": 15,
+      "mp": 4,
+      "description": "味方1人の呪いなどの解呪対象を治す。",
+      "effect": {"tags": ["active", "magic", "cure", "healing"], "rules": {"cure_statuses": ["curse", "noheal", "weaken"]}},
+      "levels": []
+    },
+    {
+      "id": "V2-white_mage-A11",
+      "name": "浄化の雨",
+      "kind": "cure_all",
+      "stage": 11,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 15,
+      "description": "味方全員の一般状態異常をそれぞれ1種類治す。",
+      "effect": {"tags": ["active", "magic", "cure", "healing"], "rules": {"cure_statuses": ["poison", "toxic", "burn", "bleed", "sleep", "blind", "paralysis", "freeze", "bind", "fear", "confusion", "silence", "seal"], "cure_limit": 1}},
+      "levels": [
+        {"ap": 10, "effect": {}},
+        {"ap": 15, "effect": {}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-A12",
+      "name": "信仰の祈り",
+      "kind": "self_buff",
+      "stage": 12,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 7,
+      "description": "自身のMNDを3行動上げる。",
+      "effect": {"tags": ["active", "magic"], "buff": {"mnd": 0.3}, "turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"buff": {"mnd": 0.33}, "turns": 3}},
+        {"ap": 15, "effect": {"buff": {"mnd": 0.36}, "turns": 3}},
+        {"ap": 25, "effect": {"buff": {"mnd": 0.39}, "turns": 3}},
+        {"ap": 35, "effect": {"buff": {"mnd": 0.45}, "turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-A13",
+      "name": "石化解除",
+      "kind": "cure",
+      "stage": 13,
+      "cost": 1,
+      "apToLearn": 15,
+      "mp": 8,
+      "description": "味方1人の石化を解除する。",
+      "effect": {"tags": ["active", "magic", "cure", "healing"], "rules": {"cure_statuses": ["petrify"]}},
+      "levels": []
+    },
+    {
+      "id": "V2-white_mage-P01",
+      "name": "回復術の心得",
+      "kind": "passive",
+      "stage": 1,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 0,
+      "description": "HP回復量を増やす。",
+      "effect": {"tags": ["passive"], "mod": {"healp": 0.15}},
+      "levels": [
+        {"ap": 10, "effect": {"mod": {"healp": 0.165}}},
+        {"ap": 15, "effect": {"mod": {"healp": 0.18}}},
+        {"ap": 25, "effect": {"mod": {"healp": 0.195}}},
+        {"ap": 35, "effect": {"mod": {"healp": 0.225}}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-P02",
+      "name": "清めの心得",
+      "kind": "passive",
+      "stage": 2,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "状態異常の治療に成功した味方のHPを回復する。",
+      "effect": {"tags": ["passive"], "rules": {"cure_heal_frac": 0.05}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"cure_heal_frac": 0.06}}},
+        {"ap": 15, "effect": {"rules": {"cure_heal_frac": 0.07}}},
+        {"ap": 25, "effect": {"rules": {"cure_heal_frac": 0.08}}},
+        {"ap": 35, "effect": {"rules": {"cure_heal_frac": 0.1}}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-P03",
+      "name": "救護の決意",
+      "kind": "passive",
+      "stage": 3,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "HP30%以下の味方への回復量を増やす。",
+      "effect": {"tags": ["passive"], "rules": {"low_hp_healing": {"threshold": 0.3, "rate": 0.3}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"low_hp_healing": {"threshold": 0.3, "rate": 0.33}}}},
+        {"ap": 15, "effect": {"rules": {"low_hp_healing": {"threshold": 0.3, "rate": 0.36}}}},
+        {"ap": 25, "effect": {"rules": {"low_hp_healing": {"threshold": 0.3, "rate": 0.39}}}},
+        {"ap": 35, "effect": {"rules": {"low_hp_healing": {"threshold": 0.3, "rate": 0.45}}}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-P04",
+      "name": "祈りの守り",
+      "kind": "passive",
+      "stage": 4,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "HPが回復した味方の直接被害を次の1行動軽減する。",
+      "effect": {"tags": ["passive"], "rules": {"on_target_healing": {"cut": 0.1, "turns": 1}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"on_target_healing": {"cut": 0.11, "turns": 1}}}},
+        {"ap": 15, "effect": {"rules": {"on_target_healing": {"cut": 0.12, "turns": 1}}}},
+        {"ap": 25, "effect": {"rules": {"on_target_healing": {"cut": 0.13, "turns": 1}}}},
+        {"ap": 35, "effect": {"rules": {"on_target_healing": {"cut": 0.15, "turns": 1}}}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-P05",
+      "name": "祈りの節約",
+      "kind": "passive",
+      "stage": 5,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "回復技能の消費MPを減らす。",
+      "effect": {"tags": ["passive"], "rules": {"mp_save": [{"tag": "heal", "rate": 0.15}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"mp_save": [{"tag": "heal", "rate": 0.158}]}}},
+        {"ap": 15, "effect": {"rules": {"mp_save": [{"tag": "heal", "rate": 0.166}]}}},
+        {"ap": 25, "effect": {"rules": {"mp_save": [{"tag": "heal", "rate": 0.174}]}}},
+        {"ap": 35, "effect": {"rules": {"mp_save": [{"tag": "heal", "rate": 0.19}]}}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-P06",
+      "name": "信仰の心得",
+      "kind": "passive",
+      "stage": 6,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "自身のMNDを上げる。",
+      "effect": {"tags": ["passive"], "mod": {"mnd": 0.1}},
+      "levels": [
+        {"ap": 10, "effect": {"mod": {"mnd": 0.11}}},
+        {"ap": 15, "effect": {"mod": {"mnd": 0.12}}},
+        {"ap": 25, "effect": {"mod": {"mnd": 0.13}}},
+        {"ap": 35, "effect": {"mod": {"mnd": 0.15}}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-P07",
+      "name": "慈愛への献身",
+      "kind": "passive",
+      "stage": 7,
+      "cost": 5,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "回復量が増え、与ダメージが下がる。",
+      "effect": {"tags": ["passive"], "mod": {"healp": 0.5}, "rules": {"outgoing_damage_penalty": 0.4}},
+      "levels": [
+        {"ap": 10, "effect": {"mod": {"healp": 0.53}, "rules": {"outgoing_damage_penalty": 0.4}}},
+        {"ap": 15, "effect": {"mod": {"healp": 0.56}, "rules": {"outgoing_damage_penalty": 0.4}}},
+        {"ap": 25, "effect": {"mod": {"healp": 0.59}, "rules": {"outgoing_damage_penalty": 0.4}}},
+        {"ap": 35, "effect": {"mod": {"healp": 0.65}, "rules": {"outgoing_damage_penalty": 0.4}}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-P08",
+      "name": "聖杖の心得",
+      "kind": "passive",
+      "stage": 8,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "杖を装備中、回復量を増やす。",
+      "effect": {"tags": ["passive"], "weapons": ["staff"], "mod": {"healp": 0.15}},
+      "levels": [
+        {"ap": 10, "effect": {"mod": {"healp": 0.165}}},
+        {"ap": 15, "effect": {"mod": {"healp": 0.18}}},
+        {"ap": 25, "effect": {"mod": {"healp": 0.195}}},
+        {"ap": 35, "effect": {"mod": {"healp": 0.225}}}
+      ]
+    },
+    {
+      "id": "V2-white_mage-U01",
+      "name": "再生の聖域",
+      "kind": "heal_all",
+      "stage": 1,
+      "cost": 0,
+      "apToLearn": 60,
+      "mp": 0,
+      "description": "EX100で味方全員を回復し、継続回復を3回付与する。",
+      "effect": {"tags": ["ultimate", "magic", "heal", "healing"], "tgt": "all", "m": 2.5, "rules": {"regen": {"m": 0.4, "turns": 3, "trigger": "end"}}},
+      "levels": []
+    },
+    {
+      "id": "V2-bard-A01",
+      "name": "守りの歌",
+      "kind": "party_buff",
+      "stage": 1,
+      "cost": 3,
+      "apToLearn": 10,
+      "mp": 24,
+      "description": "歌で味方全員のDEF・RESを3行動上げる。",
+      "effect": {"tags": ["active", "song", "magic"], "buff": {"def": 0.2, "res": 0.2}, "turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"buff": {"def": 0.22, "res": 0.22}, "turns": 3}},
+        {"ap": 15, "effect": {"buff": {"def": 0.24, "res": 0.24}, "turns": 3}},
+        {"ap": 25, "effect": {"buff": {"def": 0.26, "res": 0.26}, "turns": 3}},
+        {"ap": 35, "effect": {"buff": {"def": 0.3, "res": 0.3}, "turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-bard-A02",
+      "name": "力の歌",
+      "kind": "party_buff",
+      "stage": 2,
+      "cost": 3,
+      "apToLearn": 10,
+      "mp": 15,
+      "description": "歌で味方全員のSTRを3行動上げる。",
+      "effect": {"tags": ["active", "song", "magic"], "buff": {"str": 0.2}, "turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"buff": {"str": 0.22}, "turns": 3}},
+        {"ap": 15, "effect": {"buff": {"str": 0.24}, "turns": 3}},
+        {"ap": 25, "effect": {"buff": {"str": 0.26}, "turns": 3}},
+        {"ap": 35, "effect": {"buff": {"str": 0.3}, "turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-bard-A03",
+      "name": "疾風の歌",
+      "kind": "party_buff",
+      "stage": 3,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 15,
+      "description": "歌で味方全員のSPDを3行動上げる。",
+      "effect": {"tags": ["active", "song", "magic"], "buff": {"spd": 0.2}, "turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"buff": {"spd": 0.22}, "turns": 3}},
+        {"ap": 15, "effect": {"buff": {"spd": 0.24}, "turns": 3}},
+        {"ap": 25, "effect": {"buff": {"spd": 0.26}, "turns": 3}},
+        {"ap": 35, "effect": {"buff": {"spd": 0.3}, "turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-bard-A04",
+      "name": "癒しの旋律",
+      "kind": "party_buff",
+      "stage": 4,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 15,
+      "description": "歌で味方全員に3行動の継続回復を付与する。",
+      "effect": {"tags": ["active", "song", "magic", "heal", "healing"], "rules": {"regen": {"m": 0.34, "turns": 3, "trigger": "end"}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"regen": {"m": 0.374, "turns": 3, "trigger": "end"}}}},
+        {"ap": 15, "effect": {"rules": {"regen": {"m": 0.408, "turns": 3, "trigger": "end"}}}},
+        {"ap": 25, "effect": {"rules": {"regen": {"m": 0.442, "turns": 3, "trigger": "end"}}}},
+        {"ap": 35, "effect": {"rules": {"regen": {"m": 0.51, "turns": 3, "trigger": "end"}}}}
+      ]
+    },
+    {
+      "id": "V2-bard-A05",
+      "name": "励まし",
+      "kind": "ally_buff",
+      "stage": 5,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 5,
+      "description": "味方1人の恐怖を治し、次の直接攻撃を強化する。",
+      "effect": {"tags": ["active"], "rules": {"encourage": {"rate": 0.2, "turns": 1}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"encourage": {"rate": 0.22, "turns": 1}}}},
+        {"ap": 15, "effect": {"rules": {"encourage": {"rate": 0.24, "turns": 1}}}},
+        {"ap": 25, "effect": {"rules": {"encourage": {"rate": 0.26, "turns": 1}}}},
+        {"ap": 35, "effect": {"rules": {"encourage": {"rate": 0.3, "turns": 1}}}}
+      ]
+    },
+    {
+      "id": "V2-bard-A06",
+      "name": "子守歌",
+      "kind": "status",
+      "stage": 6,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 17,
+      "description": "敵を最大4体選び、睡眠を狙う。",
+      "effect": {"tags": ["active", "magic"], "tgt": "all", "select_targets": true, "allow_partial_targets": true, "target_limit": 4, "st": ["sleep", 0.45], "status_turns": 2},
+      "levels": []
+    },
+    {
+      "id": "V2-bard-A07",
+      "name": "不協和音",
+      "kind": "debuff",
+      "stage": 7,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 20,
+      "description": "敵全体のMAG・RES低下を狙う。",
+      "effect": {"tags": ["active", "magic"], "tgt": "all", "rules": {"attack_after": {"debuff": {"mag": 0.1, "res": 0.1}, "rate": 0.85, "turns": 3}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"attack_after": {"debuff": {"mag": 0.11, "res": 0.11}, "rate": 0.85, "turns": 3}}}},
+        {"ap": 15, "effect": {"rules": {"attack_after": {"debuff": {"mag": 0.12, "res": 0.12}, "rate": 0.85, "turns": 3}}}},
+        {"ap": 25, "effect": {"rules": {"attack_after": {"debuff": {"mag": 0.13, "res": 0.13}, "rate": 0.85, "turns": 3}}}},
+        {"ap": 35, "effect": {"rules": {"attack_after": {"debuff": {"mag": 0.15, "res": 0.15}, "rate": 0.85, "turns": 3}}}}
+      ]
+    },
+    {
+      "id": "V2-bard-A08",
+      "name": "光の詩",
+      "kind": "attack",
+      "stage": 8,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "敵1体に光魔法。",
+      "effect": {"tags": ["active", "magic"], "base": "mag", "element": "light", "m": 1.2},
+      "levels": [
+        {"ap": 10, "effect": {"m": 1.32}},
+        {"ap": 15, "effect": {"m": 1.44}},
+        {"ap": 25, "effect": {"m": 1.56}},
+        {"ap": 35, "effect": {"m": 1.8}}
+      ]
+    },
+    {
+      "id": "V2-bard-A09",
+      "name": "終曲",
+      "kind": "party_buff",
+      "stage": 9,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 6,
+      "description": "自身が維持する歌を1曲終え、味方全員を回復する。",
+      "effect": {"tags": ["active", "heal", "healing"], "rules": {"song_end": {"heal": 0.6}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"song_end": {"heal": 0.66}}}},
+        {"ap": 15, "effect": {"rules": {"song_end": {"heal": 0.72}}}},
+        {"ap": 25, "effect": {"rules": {"song_end": {"heal": 0.78}}}},
+        {"ap": 35, "effect": {"rules": {"song_end": {"heal": 0.9}}}}
+      ]
+    },
+    {
+      "id": "V2-bard-A10",
+      "name": "魔力の旋律",
+      "kind": "party_buff",
+      "stage": 10,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 15,
+      "description": "歌で味方全員のMAGを3行動上げる。",
+      "effect": {"tags": ["active", "song", "magic"], "buff": {"mag": 0.2}, "turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"buff": {"mag": 0.22}, "turns": 3}},
+        {"ap": 15, "effect": {"buff": {"mag": 0.24}, "turns": 3}},
+        {"ap": 25, "effect": {"buff": {"mag": 0.26}, "turns": 3}},
+        {"ap": 35, "effect": {"buff": {"mag": 0.3}, "turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-bard-A11",
+      "name": "安らぎの歌",
+      "kind": "party_buff",
+      "stage": 11,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 12,
+      "description": "歌で味方全員の技能消費MPを3行動減らす。",
+      "effect": {"tags": ["active", "song", "magic"], "turns": 3, "rules": {"mp_save": [{"tag": "active", "rate": 0.15}]}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"mp_save": [{"tag": "active", "rate": 0.17}]}}},
+        {"ap": 15, "effect": {"rules": {"mp_save": [{"tag": "active", "rate": 0.19}]}}},
+        {"ap": 25, "effect": {"rules": {"mp_save": [{"tag": "active", "rate": 0.21}]}}},
+        {"ap": 35, "effect": {"rules": {"mp_save": [{"tag": "active", "rate": 0.25}]}}}
+      ]
+    },
+    {
+      "id": "V2-bard-A12",
+      "name": "技巧の歌",
+      "kind": "party_buff",
+      "stage": 12,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 15,
+      "description": "歌で味方全員のDEXを3行動上げる。",
+      "effect": {"tags": ["active", "song", "magic"], "buff": {"dex": 0.2}, "turns": 3},
+      "levels": [
+        {"ap": 10, "effect": {"buff": {"dex": 0.22}, "turns": 3}},
+        {"ap": 15, "effect": {"buff": {"dex": 0.24}, "turns": 3}},
+        {"ap": 25, "effect": {"buff": {"dex": 0.26}, "turns": 3}},
+        {"ap": 35, "effect": {"buff": {"dex": 0.3}, "turns": 3}}
+      ]
+    },
+    {
+      "id": "V2-bard-P01",
+      "name": "余韻",
+      "kind": "passive",
+      "stage": 1,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 0,
+      "description": "自身の歌の持続を延ばす。",
+      "effect": {"tags": ["passive"], "rules": {"song_extend": 1}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"song_extend": 1}}},
+        {"ap": 15, "effect": {"rules": {"song_extend": 2}}}
+      ]
+    },
+    {
+      "id": "V2-bard-P02",
+      "name": "合唱の心得",
+      "kind": "passive",
+      "stage": 2,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "別の歌を維持中、次の歌の効果を上げる。",
+      "effect": {"tags": ["passive"], "rules": {"song_combo": {"count": 1, "rate": 0.2}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"song_combo": {"count": 1, "rate": 0.22}}}},
+        {"ap": 15, "effect": {"rules": {"song_combo": {"count": 1, "rate": 0.24}}}},
+        {"ap": 25, "effect": {"rules": {"song_combo": {"count": 1, "rate": 0.26}}}},
+        {"ap": 35, "effect": {"rules": {"song_combo": {"count": 1, "rate": 0.3}}}}
+      ]
+    },
+    {
+      "id": "V2-bard-P03",
+      "name": "献身の歌声",
+      "kind": "passive",
+      "stage": 3,
+      "cost": 4,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "歌の効果が上がり、自身のDEFとRESが下がる。",
+      "effect": {"tags": ["passive"], "mod": {"res": -0.25, "def": -0.25}, "rules": {"song_power": 0.3}},
+      "levels": [
+        {"ap": 10, "effect": {"mod": {"res": -0.25, "def": -0.25}, "rules": {"song_power": 0.33}}},
+        {"ap": 15, "effect": {"mod": {"res": -0.25, "def": -0.25}, "rules": {"song_power": 0.36}}},
+        {"ap": 25, "effect": {"mod": {"res": -0.25, "def": -0.25}, "rules": {"song_power": 0.39}}},
+        {"ap": 35, "effect": {"mod": {"res": -0.25, "def": -0.25}, "rules": {"song_power": 0.45}}}
+      ]
+    },
+    {
+      "id": "V2-bard-P04",
+      "name": "支える声",
+      "kind": "passive",
+      "stage": 4,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "自身が付与する継続回復の回復量を増やす。",
+      "effect": {"tags": ["passive"], "rules": {"regen_power": 0.25}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"regen_power": 0.275}}},
+        {"ap": 15, "effect": {"rules": {"regen_power": 0.3}}},
+        {"ap": 25, "effect": {"rules": {"regen_power": 0.325}}},
+        {"ap": 35, "effect": {"rules": {"regen_power": 0.375}}}
+      ]
+    },
+    {
+      "id": "V2-bard-P05",
+      "name": "楽器の心得",
+      "kind": "passive",
+      "stage": 5,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "楽器を装備中、歌の効果を上げる。",
+      "effect": {"tags": ["passive"], "weapons": ["instrument"], "rules": {"instrument": {"song": 0.15}}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"instrument": {"song": 0.165}}}},
+        {"ap": 15, "effect": {"rules": {"instrument": {"song": 0.18}}}},
+        {"ap": 25, "effect": {"rules": {"instrument": {"song": 0.195}}}},
+        {"ap": 35, "effect": {"rules": {"instrument": {"song": 0.225}}}}
+      ]
+    },
+    {
+      "id": "V2-bard-P06",
+      "name": "終演の祝福",
+      "kind": "passive",
+      "stage": 6,
+      "cost": 3,
+      "apToLearn": 25,
+      "mp": 0,
+      "description": "歌が終わると味方全員のHPを回復する。自分の1行動につき一度。",
+      "effect": {"tags": ["passive"], "rules": {"song_finale_heal": 0.05}},
+      "levels": [
+        {"ap": 10, "effect": {"rules": {"song_finale_heal": 0.055}}},
+        {"ap": 15, "effect": {"rules": {"song_finale_heal": 0.06}}},
+        {"ap": 25, "effect": {"rules": {"song_finale_heal": 0.065}}},
+        {"ap": 35, "effect": {"rules": {"song_finale_heal": 0.075}}}
+      ]
+    },
+    {
+      "id": "V2-bard-U01",
+      "name": "英雄の凱歌",
+      "kind": "party_buff",
+      "stage": 1,
+      "cost": 0,
+      "apToLearn": 60,
+      "mp": 0,
+      "description": "EX100で味方全員のSTR・MAG・DEF・RESを3行動上げる。",
+      "effect": {"tags": ["ultimate", "magic"], "buff": {"str": 0.35, "mag": 0.35, "def": 0.35, "res": 0.35}, "turns": 3},
+      "levels": []
+    }
+  ]
+}
