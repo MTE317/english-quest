@@ -64,7 +64,39 @@ export async function carryReport(master,inputs){
   assert.deepEqual(data.balance,live);
   return {rows,missing};
 }
+
+export async function reserveReport(master, inputs, reserveMp) {
+  if (!Number.isSafeInteger(reserveMp) || reserveMp <= 0) throw new RangeError('Reserve MP must be a positive integer');
+  const data = await loadLiveData();
+  const rows = [];
+  const missing = [];
+  for (const input of inputs) {
+    const captured = contiguousRoutes(input);
+    missing.push(...captured.missing);
+    for (const { stops, ...route } of captured.routes) {
+      for (const replaySeed of [route.naturalSeed, route.naturalSeed + 100, route.naturalSeed + 200]) {
+        const options = { ...route, mode: 'candidate', replaySeed };
+        const normal = replayCarry(data, master, stops, options);
+        const reserve = replayCarry(data, master, stops, { ...options, reserveMp });
+        if (normal.missing || reserve.missing) {
+          missing.push({ ...route, replaySeed, reason: normal.missing ?? reserve.missing });
+          continue;
+        }
+        assert.deepEqual(normal.start, reserve.start);
+        assert.deepEqual(normal.prep, reserve.prep);
+        rows.push({ ...route, replaySeed, normal: view(normal), reserve: view(reserve) });
+      }
+    }
+  }
+  assert(rows.length);
+  return { reserveMp, rows, missing };
+}
+
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const [manifest,...paths]=process.argv.slice(2),read=p=>JSON.parse(readFileSync(p,'utf8'));
-  console.log(JSON.stringify(await carryReport(read(manifest),paths.map(read)),null,2));
+  const flag = paths[0]?.startsWith('--reserve-mp=') ? paths.shift() : null;
+  const master = read(manifest);
+  const inputs = paths.map(read);
+  const report = flag ? await reserveReport(master, inputs, Number(flag.split('=')[1])) : await carryReport(master, inputs);
+  console.log(JSON.stringify(report, null, 2));
 }

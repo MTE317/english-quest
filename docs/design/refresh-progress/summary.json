@@ -1,5 +1,5 @@
 {
-  "base": "f08020f91a003d218deac52384de6b6a23c24366",
+  "base": "8646c9567d05f8d82e478ce287a2c25d3f36ab27",
   "criteria": "新設計全体の統合のみ完了。tested/firedは各行に示した範囲のみ",
   "counts": {
     "job": {
@@ -14,7 +14,7 @@
         "設計矛盾・判断待ち": 0
       },
       "implemented_complete": 0,
-      "tested": 0,
+      "tested": 1,
       "fired": 0,
       "published": 0,
       "remaining": 50
@@ -22,51 +22,51 @@
     "active": {
       "total": 461,
       "states": {
-        "未実装": 451,
-        "部分実装": 5,
+        "未実装": 444,
+        "部分実装": 4,
         "実装済み・未検証": 0,
         "実装済み・テスト済み": 0,
-        "実戦発動確認済み": 5,
+        "実戦発動確認済み": 13,
         "本番反映済み": 0,
         "設計矛盾・判断待ち": 0
       },
       "implemented_complete": 0,
-      "tested": 5,
-      "fired": 5,
+      "tested": 13,
+      "fired": 13,
       "published": 0,
       "remaining": 461
     },
     "passive": {
       "total": 338,
       "states": {
-        "未実装": 338,
+        "未実装": 330,
         "部分実装": 0,
         "実装済み・未検証": 0,
         "実装済み・テスト済み": 0,
-        "実戦発動確認済み": 0,
+        "実戦発動確認済み": 8,
         "本番反映済み": 0,
         "設計矛盾・判断待ち": 0
       },
       "implemented_complete": 0,
-      "tested": 0,
-      "fired": 0,
+      "tested": 8,
+      "fired": 8,
       "published": 0,
       "remaining": 338
     },
     "ultimate": {
       "total": 50,
       "states": {
-        "未実装": 50,
+        "未実装": 49,
         "部分実装": 0,
         "実装済み・未検証": 0,
         "実装済み・テスト済み": 0,
-        "実戦発動確認済み": 0,
+        "実戦発動確認済み": 1,
         "本番反映済み": 0,
         "設計矛盾・判断待ち": 0
       },
       "implemented_complete": 0,
-      "tested": 0,
-      "fired": 0,
+      "tested": 1,
+      "fired": 1,
       "published": 0,
       "remaining": 50
     },

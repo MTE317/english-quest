@@ -48,6 +48,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     gold: start.gold ?? 0,
     goldVersion: goldVersion(data),
     nextUid: 1,
+    ...(data.warriorSkillRefresh ? { warriorSkillVersion: data.warriorSkillRefresh.version } : {}),
     ...(armorDefinitionActive(data) ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}),
     party: [],
     storage: { gear: [], materials: {} },
@@ -82,6 +83,9 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
  */
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
   if (!game) return game;
+  if (game.warriorSkillVersion != null && game.warriorSkillVersion !== data.warriorSkillRefresh?.version) {
+    throw new Error('このセーブを開くには戦士技能の試遊設定が必要です');
+  }
   registerActiveIndividualAdditions(data);
   if (!run && worldMigration) {
     if (armorDefinitionActive(data)) game.armorRulesGeneration = ARMOR_DEFINITION_V1;

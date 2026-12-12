@@ -26,6 +26,7 @@ EXACT_SKILLS = {
     "V2-elementalist-A11": ("#535", "敵全体・水MAG・Lv/APと実消費"),
     "V2-summoner-A09": ("#535", "水MAG・命中／無効・SPD低下・3対象行動・MP/AP"),
 }
+WARRIOR_PLAYTEST = "REFRESH-RESUME-ROADMAP.md#戦士の試遊実装"
 NUMERIC_ONLY = {"warrior_A01", "hunter_A01", "hunter_A05", "black_mage_A01", "white_mage_A01"}
 AFFIX_ADDITIONS = {
     "ELEM_DMG:slash": ("#533", "斬撃部分の倍率・混合・HP支払い"),
@@ -52,11 +53,23 @@ def inventory(master, gear):
         raise ValueError("refresh master is no longer public-OFF")
     rows = []
     for k in master["jobs"]:
-        rows.append(row("job", k, "部分実装", evidence="#518", scope="候補成長の実行入口あり。全技能・継承・装備を合わせた職単位合格なし"))
+        if k == "warrior":
+            rows.append(row("job", k, "部分実装", evidence=WARRIOR_PLAYTEST, test=True,
+                            scope="新規試遊セーブの通常画面・戦闘に全17技能を接続。武器条件の最終確定と統合調整は残件"))
+        else:
+            rows.append(row("job", k, "部分実装", evidence="#518", scope="候補成長の実行入口あり。全技能・継承・装備を合わせた職単位合格なし"))
+    warrior_skills = json.loads((ROOT / "data/warrior_skill_refresh.json").read_text(encoding="utf-8"))["skills"]
+    warrior_ids = {skill["id"] for skill in warrior_skills}
+    if warrior_ids != {skill["designId"] for skill in master["skills"] if skill["jobId"] == "warrior"}:
+        raise ValueError("warrior playtest IDs do not match the design master")
     for s in master["skills"]:
         id_, kind, job = s["designId"], s["kind"], s["jobId"]
         old = s["legacyEvidence"]["runtimeId"]
-        if id_ in EXACT_SKILLS:
+        if id_ in warrior_ids:
+            rows.append(row(kind, id_, "実戦発動確認済み", job=job, evidence=f"#541 / {WARRIOR_PLAYTEST}",
+                            scope="効果発動は#541で個別確認。試遊版の正規経路へ接続し、実行値・APとLvを照合。武器条件は暫定",
+                            test=True, fired=True))
+        elif id_ in EXACT_SKILLS:
             ref, scope = EXACT_SKILLS[id_]
             rows.append(row(kind, id_, "実戦発動確認済み", job=job, evidence=ref, scope=scope+"。隔離での個別確認のみ", test=True, fired=True))
         elif old in NUMERIC_ONLY:

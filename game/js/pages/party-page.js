@@ -578,7 +578,7 @@ function showLoadout(index, kind = 'actions', message = '', skillId = '', positi
       onclick: clearLoadout }, 'このタブのスキルをすべて外す'),
     skills.length ? el('div', { class: 'shop-layout skill-shop-layout skill-loadout-layout' }, detail, grid)
       : el('section', { class: 'shop-detail skill-shop-empty' },
-        el('p', { class: 'muted' }, isUltimateKind ? '習得済みの奥義はありません。同じ職の非奥義10種類を覚えると解禁されます。' : '習得済みのスキルはありません。'),
+        el('p', { class: 'muted' }, isUltimateKind ? '習得済みの奥義はありません。習得条件は上の「習得」で確認できます。' : '習得済みのスキルはありません。'),
         el('p', { class: 'small muted' }, '上の「習得」からスキルを覚えられます。')));
   if (selected) selectSkill(selected);
   if (position) {
@@ -594,9 +594,11 @@ function showSkills(index, jobId, skillId, message = '') {
   const member = session.game.party[index];
   const jobs = [member.job, ...(member.visitedJobs ?? []).filter((id) => id !== member.job && data.jobsById.has(id))];
   const job = jobs.includes(jobId) ? jobId : member.job;
-  const basic = [...jobPaths(data,job).values()].flat().every(skill=>skill.effect.master);
-  let paths = basic ? SKILL_CATEGORIES.map(name => [name, []]) : [...jobPaths(data, job).entries()];
-  if (basic) for (const skill of [...jobPaths(data, job).values()].flat()) {
+  const jobBranches = jobPaths(data, job, member);
+  const jobSkills = [...jobBranches.values()].flat();
+  const basic = jobSkills.every(skill=>skill.effect.master);
+  let paths = basic ? SKILL_CATEGORIES.map(name => [name, []]) : [...jobBranches.entries()];
+  if (basic) for (const skill of jobSkills) {
     paths.find(([name]) => name === skillCategory(skill))[1].push(skill);
   }
   if (basic) paths = paths.filter(([, skills]) => skills.length);

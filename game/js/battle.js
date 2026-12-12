@@ -1,4 +1,5 @@
 import { battleMpBudgetActive, deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
+import { warriorSkillAvailable } from './warrior-skill-refresh.js';
 import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weaponSkillShares, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, referenceEquipment, attackReference } from './combat-formula.js';
 import { activeOnHitStacking, combinedNormalBleed, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=status-after-mnd-1';
@@ -260,6 +261,8 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
 export function createBattle(data, game, { enemies, seed = Date.now(), canFlee = true, firstBattle = false, healingRulesGeneration = game.healingRulesGeneration, onHitStackingGeneration = activeOnHitStacking(data) } = {}) {
   encounterMonsters(game, enemies);
   const b = {
+    ...(data.warriorSkillRefresh && game.warriorSkillVersion === data.warriorSkillRefresh.version
+      ? { combatFormula: { mode: 'split', equipmentElements: 'C50' } } : {}),
     ...(game.affixRulesGeneration === AFFIX_V2 ? { affixRulesGeneration:AFFIX_V2 } : {}),
     ...(onHitStackingGeneration === ON_HIT_STACKING_GENERATION ? { onHitStackingGeneration } : {}),
     ...(individualWeaponRules(data,game) ? { individualWeaponRules:true } : {}),
@@ -1266,6 +1269,29 @@ export function setPending(b, action, question) {
   b.pending = { actor: b.turn.i, action, question };
 }
 
+function warriorSkillAction(data, game, battle, actor, skill, action) {
+  const member = game.party[actor];
+  if (!warriorSkillAvailable(member, skill)) return { blocked: 'このスキルは使えない' };
+  if (!skill.warriorSkillVersion) return { action };
+  const equipped = skill.isFinal ? member.loadout?.ultimate === skill.id : member.loadout?.actions?.includes(skill.id);
+  if (!equipped) return { blocked: 'スキルを装備してください' };
+  const reason = skillBlock(data, game, battle, actor, skill);
+  if (reason) return { blocked: reason };
+  if (skill.kind !== 'attack') return { action };
+  const living = livingEnemies(battle);
+  if (skill.effect.select_targets) {
+    const targets = action.targets ?? [action.target];
+    if (!Array.isArray(targets) || !targets.length || targets.length > skill.effect.target_limit
+      || new Set(targets).size !== targets.length || targets.some(target => !living.includes(target))) {
+      return { blocked: `生存している敵を最大${skill.effect.target_limit}体まで選んでください` };
+    }
+    return { action: { ...action, target: targets[0], targets } };
+  }
+  if (skill.effect.tgt === 'all' && living.length) return { action: { ...action, target: living[0], targets: living } };
+  if (living.includes(action.target)) return { action: { ...action, targets: undefined } };
+  return { blocked: '生存している敵を選んでください' };
+}
+
 /**
  * 答えの結果で行動する（正解なら全力、不正解なら wrong_answer_mult の範囲で弱くなる）
  * @returns { cm } 効果の倍率
@@ -1277,8 +1303,11 @@ export function resolvePending(data, game, b, correct) {
   const m = game.party[i];
   const a = b.allies[i];
   if (p.action.type === 'skill') {
-    const skill = effectiveSkill(data, m, data.skills.get(p.action.skillId), { generation:battleCombatGeneration(data, b) });
-    const reason = skillEquipmentBlock(data, m, skill) || songEndBlock(game, b, i, skill)
+    const authored = data.skills.get(p.action.skillId);
+    if (!authored) { b.pending = null; return { blocked: 'このスキルは使えない' }; }
+    const skill = effectiveSkill(data, m, authored, { generation:battleCombatGeneration(data, b) });
+    const selected = warriorSkillAction(data, game, b, i, skill, p.action);
+    const reason = selected.blocked || skillEquipmentBlock(data, m, skill) || songEndBlock(game, b, i, skill)
       || shrineNoEffectBlock(data, game, b, i, skill) || berserkerNoEffectBlock(data, b, i, skill)
       || ((skill.id === 'elementalist_A07' || skill.id === 'elementalist_A08') && battleCombatGeneration(data,b) === DEX_COMBAT
         ? advancedSkillBlock(data,game,b,i,skill) : '')
@@ -1301,6 +1330,7 @@ export function resolvePending(data, game, b, correct) {
       || (isMpTransfer(skill) ? mpTransferTargetBlock(data, game, b, i, p.action.target)
         || mpTransferFundingBlock(data, game, b, i, skill) : '');
     if (reason) { b.pending = null; return { blocked: reason }; }
+    p.action = selected.action;
   }
   // 通常攻撃の準備は次の選択行動だけに持ち越す。失敗・道具・回復で温存しない。
   const normalSkillReady = a.normalSkillReady ?? false;

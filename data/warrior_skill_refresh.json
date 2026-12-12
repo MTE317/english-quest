@@ -1,0 +1,298 @@
+{
+  "enabled": false,
+  "version": 1,
+  "capacity": {
+    "actions": 15,
+    "passives": 15
+  },
+  "ultimate": {
+    "minimumAp": 80,
+    "minimumSkills": 3
+  },
+  "skills": [
+    {
+      "id": "V2-warrior-A01",
+      "name": "剛断ち",
+      "kind": "attack",
+      "stage": 1,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 6,
+      "description": "敵1体に武器攻撃。",
+      "effect": {"weapons":["sword","greatsword","katana","dagger","axe","spear","bow","hammer","fist","gun","whip","scythe"],"m":1.2},
+      "levels": [
+        {"ap":10,"effect":{"m":1.32}},
+        {"ap":15,"effect":{"m":1.44}},
+        {"ap":25,"effect":{"m":1.56}},
+        {"ap":35,"effect":{"m":1.8}}
+      ]
+    },
+    {
+      "id": "V2-warrior-A02",
+      "name": "旋風斬",
+      "kind": "attack",
+      "stage": 2,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 12,
+      "description": "選んだ敵を最大4体まで武器で攻撃。",
+      "effect": {"weapons":["sword","greatsword","katana","dagger","axe","spear","hammer","fist","whip","scythe"],"tgt":"all","target_limit":4,"m":1.1,"select_targets":true,"allow_partial_targets":true},
+      "levels": [
+        {"ap":10,"effect":{"m":1.21}},
+        {"ap":15,"effect":{"m":1.32}},
+        {"ap":25,"effect":{"m":1.43}},
+        {"ap":35,"effect":{"m":1.65}}
+      ]
+    },
+    {
+      "id": "V2-warrior-A03",
+      "name": "崩し打ち",
+      "kind": "attack",
+      "stage": 3,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 8,
+      "description": "敵1体に武器攻撃。命中すると一定確率で対象のDEFを3行動下げる。",
+      "effect": {"weapons":["sword","greatsword","katana","dagger","axe","spear","bow","hammer","fist","gun","whip","scythe"],"m":1,"rules":{"attack_after":{"debuff":{"def":0.2},"rate":0.85,"turns":3}}},
+      "levels": [
+        {"ap":10,"effect":{"m":1.1,"rules":{"attack_after":{"debuff":{"def":0.22},"rate":0.85,"turns":3}}}},
+        {"ap":15,"effect":{"m":1.2,"rules":{"attack_after":{"debuff":{"def":0.24},"rate":0.85,"turns":3}}}},
+        {"ap":25,"effect":{"m":1.3,"rules":{"attack_after":{"debuff":{"def":0.26},"rate":0.85,"turns":3}}}},
+        {"ap":35,"effect":{"m":1.5,"rules":{"attack_after":{"debuff":{"def":0.3},"rate":0.85,"turns":3}}}}
+      ]
+    },
+    {
+      "id": "V2-warrior-A04",
+      "name": "牽制斬り",
+      "kind": "attack",
+      "stage": 4,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 8,
+      "description": "敵1体に武器攻撃。命中すると一定確率で対象のSTRを3行動下げる。",
+      "effect": {"weapons":["sword","greatsword","katana","dagger","axe","spear","bow","hammer","fist","gun","whip","scythe"],"m":1,"rules":{"attack_after":{"debuff":{"str":0.2},"rate":0.85,"turns":3}}},
+      "levels": [
+        {"ap":10,"effect":{"m":1.1,"rules":{"attack_after":{"debuff":{"str":0.22},"rate":0.85,"turns":3}}}},
+        {"ap":15,"effect":{"m":1.2,"rules":{"attack_after":{"debuff":{"str":0.24},"rate":0.85,"turns":3}}}},
+        {"ap":25,"effect":{"m":1.3,"rules":{"attack_after":{"debuff":{"str":0.26},"rate":0.85,"turns":3}}}},
+        {"ap":35,"effect":{"m":1.5,"rules":{"attack_after":{"debuff":{"str":0.3},"rate":0.85,"turns":3}}}}
+      ]
+    },
+    {
+      "id": "V2-warrior-A05",
+      "name": "血風",
+      "kind": "attack",
+      "stage": 5,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 6,
+      "description": "敵1体に武器攻撃。命中すると一定確率で対象を3行動の出血にする。",
+      "effect": {"weapons":["sword","greatsword","katana","dagger","axe","spear","hammer","fist","whip","scythe"],"m":1,"st":["bleed",0.3],"status_turns":3},
+      "levels": [
+        {"ap":10,"effect":{"m":1.1,"st":["bleed",0.33],"status_turns":3}},
+        {"ap":15,"effect":{"m":1.2,"st":["bleed",0.35],"status_turns":3}},
+        {"ap":25,"effect":{"m":1.3,"st":["bleed",0.38],"status_turns":3}},
+        {"ap":35,"effect":{"m":1.5,"st":["bleed",0.4],"status_turns":3}}
+      ]
+    },
+    {
+      "id": "V2-warrior-A06",
+      "name": "戦意集中",
+      "kind": "self_buff",
+      "stage": 6,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 4,
+      "description": "自身の次の3行動のSTRを上げる。",
+      "effect": {"weapons":[],"tgt":"self","buff":{"str":0.2},"turns":3},
+      "levels": [
+        {"ap":10,"effect":{"buff":{"str":0.22},"turns":3}},
+        {"ap":15,"effect":{"buff":{"str":0.24},"turns":3}},
+        {"ap":25,"effect":{"buff":{"str":0.26},"turns":3}},
+        {"ap":35,"effect":{"buff":{"str":0.3},"turns":3}}
+      ]
+    },
+    {
+      "id": "V2-warrior-A07",
+      "name": "破甲撃",
+      "kind": "attack",
+      "stage": 7,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 12,
+      "description": "敵1体に武器と打撃の複合属性で攻撃。対象のDEFの一部を無視する。",
+      "effect": {"weapons":["sword","greatsword","katana","dagger","axe","spear","bow","hammer","fist","gun","whip","scythe"],"m":1.4,"element":"blunt","defign":0.2},
+      "levels": [
+        {"ap":10,"effect":{"m":1.54,"element":"blunt","defign":0.22}},
+        {"ap":15,"effect":{"m":1.68,"element":"blunt","defign":0.24}},
+        {"ap":25,"effect":{"m":1.82,"element":"blunt","defign":0.27}},
+        {"ap":35,"effect":{"m":2.1,"element":"blunt","defign":0.3}}
+      ]
+    },
+    {
+      "id": "V2-warrior-A08",
+      "name": "攻守一体",
+      "kind": "attack",
+      "stage": 8,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 8,
+      "description": "敵1体に武器攻撃し、次の3行動まで自身のDEFを上げる。",
+      "effect": {"weapons":[],"m":1,"rules":{"attack_self_buff":{"values":{"def":0.2},"turns":3}}},
+      "levels": [
+        {"ap":10,"effect":{"m":1.1,"rules":{"attack_self_buff":{"values":{"def":0.22},"turns":3}}}},
+        {"ap":15,"effect":{"m":1.2,"rules":{"attack_self_buff":{"values":{"def":0.24},"turns":3}}}},
+        {"ap":25,"effect":{"m":1.3,"rules":{"attack_self_buff":{"values":{"def":0.26},"turns":3}}}},
+        {"ap":35,"effect":{"m":1.5,"rules":{"attack_self_buff":{"values":{"def":0.3},"turns":3}}}}
+      ]
+    },
+    {
+      "id": "V2-warrior-P01",
+      "name": "戦技の心得",
+      "kind": "passive",
+      "stage": 1,
+      "cost": 2,
+      "apToLearn": 10,
+      "mp": 0,
+      "description": "武器攻撃技能の消費MPを減らす。",
+      "effect": {"weapons":[],"rules":{"mp_save":[{"tag":"weapon","rate":0.15}]}},
+      "levels": [
+        {"ap":10,"effect":{"rules":{"mp_save":[{"tag":"weapon","rate":0.158}]}}},
+        {"ap":15,"effect":{"rules":{"mp_save":[{"tag":"weapon","rate":0.166}]}}},
+        {"ap":25,"effect":{"rules":{"mp_save":[{"tag":"weapon","rate":0.174}]}}},
+        {"ap":35,"effect":{"rules":{"mp_save":[{"tag":"weapon","rate":0.19}]}}}
+      ]
+    },
+    {
+      "id": "V2-warrior-P02",
+      "name": "武芸の基礎",
+      "kind": "passive",
+      "stage": 2,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "自身のSTRと最大HPを上げる。",
+      "effect": {"weapons":[],"mod":{"str":0.1,"hp":0.1}},
+      "levels": [
+        {"ap":10,"effect":{"mod":{"str":0.11,"hp":0.11}}},
+        {"ap":15,"effect":{"mod":{"str":0.12,"hp":0.12}}},
+        {"ap":25,"effect":{"mod":{"str":0.13,"hp":0.13}}},
+        {"ap":35,"effect":{"mod":{"str":0.15,"hp":0.15}}}
+      ]
+    },
+    {
+      "id": "V2-warrior-P03",
+      "name": "手堅い攻め",
+      "kind": "passive",
+      "stage": 3,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "DEFが下がった敵への武器ダメージを増やす。",
+      "effect": {"weapons":[],"rules":{"condition_damage":[{"when":"target_def_down","scope":"weapon","rate":0.25}]}},
+      "levels": [
+        {"ap":10,"effect":{"rules":{"condition_damage":[{"when":"target_def_down","scope":"weapon","rate":0.275}]}}},
+        {"ap":15,"effect":{"rules":{"condition_damage":[{"when":"target_def_down","scope":"weapon","rate":0.3}]}}},
+        {"ap":25,"effect":{"rules":{"condition_damage":[{"when":"target_def_down","scope":"weapon","rate":0.325}]}}},
+        {"ap":35,"effect":{"rules":{"condition_damage":[{"when":"target_def_down","scope":"weapon","rate":0.375}]}}}
+      ]
+    },
+    {
+      "id": "V2-warrior-P04",
+      "name": "突破の心得",
+      "kind": "passive",
+      "stage": 4,
+      "cost": 3,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "防御が強化された敵への武器ダメージを増やす。",
+      "effect": {"weapons":[],"rules":{"condition_damage":[{"when":"target_def_buff","scope":"weapon","rate":0.3}]}},
+      "levels": [
+        {"ap":10,"effect":{"rules":{"condition_damage":[{"when":"target_def_buff","scope":"weapon","rate":0.33}]}}},
+        {"ap":15,"effect":{"rules":{"condition_damage":[{"when":"target_def_buff","scope":"weapon","rate":0.36}]}}},
+        {"ap":25,"effect":{"rules":{"condition_damage":[{"when":"target_def_buff","scope":"weapon","rate":0.39}]}}},
+        {"ap":35,"effect":{"rules":{"condition_damage":[{"when":"target_def_buff","scope":"weapon","rate":0.45}]}}}
+      ]
+    },
+    {
+      "id": "V2-warrior-P05",
+      "name": "剣術の心得",
+      "kind": "passive",
+      "stage": 5,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "剣での武器ダメージを増やす。",
+      "effect": {"weapons":[],"rules":{"condition_damage":[{"when":"weapon_type","scope":"weapon","rate":0.15,"weapons":["sword"]}]}},
+      "levels": [
+        {"ap":10,"effect":{"rules":{"condition_damage":[{"when":"weapon_type","scope":"weapon","rate":0.165,"weapons":["sword"]}]}}},
+        {"ap":15,"effect":{"rules":{"condition_damage":[{"when":"weapon_type","scope":"weapon","rate":0.18,"weapons":["sword"]}]}}},
+        {"ap":25,"effect":{"rules":{"condition_damage":[{"when":"weapon_type","scope":"weapon","rate":0.195,"weapons":["sword"]}]}}},
+        {"ap":35,"effect":{"rules":{"condition_damage":[{"when":"weapon_type","scope":"weapon","rate":0.225,"weapons":["sword"]}]}}}
+      ]
+    },
+    {
+      "id": "V2-warrior-P06",
+      "name": "裂傷の刃",
+      "kind": "passive",
+      "stage": 6,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "通常攻撃が命中すると一定確率で対象を3行動の出血にする。",
+      "effect": {"weapons":[],"rules":{"selected_normal_bleed":{"rate":0.2,"turns":3}}},
+      "levels": [
+        {"ap":10,"effect":{"rules":{"selected_normal_bleed":{"rate":0.22,"turns":3}}}},
+        {"ap":15,"effect":{"rules":{"selected_normal_bleed":{"rate":0.24,"turns":3}}}},
+        {"ap":25,"effect":{"rules":{"selected_normal_bleed":{"rate":0.26,"turns":3}}}},
+        {"ap":35,"effect":{"rules":{"selected_normal_bleed":{"rate":0.3,"turns":3}}}}
+      ]
+    },
+    {
+      "id": "V2-warrior-P07",
+      "name": "斬撃の心得",
+      "kind": "passive",
+      "stage": 7,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "攻撃の斬撃属性部分のダメージを増やす。",
+      "effect": {"weapons":[],"rules":{"condition_damage":[{"elements":["slash"],"rate":0.2}]}},
+      "levels": [
+        {"ap":10,"effect":{"rules":{"condition_damage":[{"elements":["slash"],"rate":0.22}]}}},
+        {"ap":15,"effect":{"rules":{"condition_damage":[{"elements":["slash"],"rate":0.24}]}}},
+        {"ap":25,"effect":{"rules":{"condition_damage":[{"elements":["slash"],"rate":0.26}]}}},
+        {"ap":35,"effect":{"rules":{"condition_damage":[{"elements":["slash"],"rate":0.3}]}}}
+      ]
+    },
+    {
+      "id": "V2-warrior-P08",
+      "name": "武撃の極意",
+      "kind": "passive",
+      "stage": 8,
+      "cost": 2,
+      "apToLearn": 15,
+      "mp": 0,
+      "description": "通常攻撃のダメージを増やす。",
+      "effect": {"weapons":[],"rules":{"selected_normal_damage":0.2}},
+      "levels": [
+        {"ap":10,"effect":{"rules":{"selected_normal_damage":0.22}}},
+        {"ap":15,"effect":{"rules":{"selected_normal_damage":0.24}}},
+        {"ap":25,"effect":{"rules":{"selected_normal_damage":0.26}}},
+        {"ap":35,"effect":{"rules":{"selected_normal_damage":0.3}}}
+      ]
+    },
+    {
+      "id": "V2-warrior-U01",
+      "name": "天裂き",
+      "kind": "attack",
+      "stage": 1,
+      "cost": 0,
+      "apToLearn": 60,
+      "mp": 0,
+      "description": "EX100を消費して敵全体に武器攻撃。命中すると一定確率で対象のDEFを3行動下げる。",
+      "effect": {"weapons":["sword","greatsword","katana","dagger","axe","spear","bow","hammer","fist","gun","whip","scythe"],"tgt":"all","m":2.8,"rules":{"attack_after":{"debuff":{"def":0.3},"rate":0.85,"turns":3}}},
+      "levels": []
+    }
+  ]
+}

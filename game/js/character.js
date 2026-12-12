@@ -841,6 +841,7 @@ export function createMember(data, game, spec, index) {
   if (!data.jobsById.has(spec.job)) throw new Error(`ジョブ ${spec.job} がない`);
   const member = {
     ...(data.combatRulebook?.activeGeneration === DEX_COMBAT ? { combatRulesGeneration: DEX_COMBAT } : {}),
+    ...(game.warriorSkillVersion ? { warriorSkillVersion: game.warriorSkillVersion } : {}),
     id: `m${index + 1}`, name: spec.name, icon: spec.icon, job: spec.job,
     lv: 1, xp: 0, hp: 0, mp: 0, ap: data.basicJobRules?.starting_ap ?? 30, apVersion: 1, skillAcquisitionVersion: 1, visitedJobs: [spec.job], persist: [], learned: [], common: [], loadout: null,
     equip: Object.fromEntries(SLOTS.map((s) => [s, null])),

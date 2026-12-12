@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
-import {collectBattleHits,nextTurn,prepareQuizAction} from '../../js/battle.js';
+import {collectBattleHits,nextTurn,prepareQuizAction,skillMp} from '../../js/battle.js';
 import {finishBattle} from '../../js/battle.js';
 import {recoverAfterBattle} from '../../js/dungeon.js';
 import {gearDef} from '../../js/character.js';
@@ -61,7 +61,7 @@ function initializeReplay(data, master, snapshot, mode){
   return {session,lead,prep,start};
 }
 
-function fight(initial,snapshot,{mode,accuracy,seed,carry=false}){
+function fight(initial,snapshot,{mode,accuracy,seed,carry=false,reserveMp=0}){
   const {session,lead}=initial,{game}=session,m=game.party[lead];
   const entry=()=>({hp:game.party.map(x=>x.hp),mp:game.party.map(x=>x.mp),ex:game.party.map(x=>x.ultimateGauge??0)});
   const beforeFight=entry();
@@ -100,8 +100,10 @@ function fight(initial,snapshot,{mode,accuracy,seed,carry=false}){
       const pick=main??skill('A01');
       if(pick&&alive.length){
         const targets=alive.slice(0,pick.effect.target_limit??1);
-        cmd={type:'skill',skillId:pick.id,target:pick===main&&pick.id===id('A03')?boss:targets[0],
-          ...(pick.id===id('A02')?{targets}:{})};
+        const target=pick===main&&pick.id===id('A03')?boss:targets[0];
+        cmd=reserveMp>0 && boss==null && m.mp-skillMp(session.data,m,pick,{battle,actor})<reserveMp
+          ? {type:'attack',target}
+          : {type:'skill',skillId:pick.id,target,...(pick.id===id('A02')?{targets}:{})};
       }
     }
     const before=game.party[actor].mp, leadBefore=m.mp, beforeActionHp=game.party.map(x=>x.hp), correct=answer()<accuracy;
@@ -144,14 +146,14 @@ export function replay(data,master,snapshot,options){
   return {prep:init.prep,start:init.start,...fight(init,snapshot,options)};
 }
 
-export function replayCarry(data,master,snapshots,{mode,accuracy,naturalSeed}){
+export function replayCarry(data,master,snapshots,{mode,accuracy,naturalSeed,replaySeed=naturalSeed,reserveMp=0}){
   assert(snapshots.length>=2);
   const init=initializeReplay(data,master,snapshots[0],mode);
   if(init.missing)return init;
   const rows=[];
   for(const snapshot of snapshots){
-    const seed=(Math.imul(naturalSeed,0x9e3779b1)^snapshot.battleNumber)>>>0;
-    const r=fight(init,snapshot,{mode,accuracy,seed,carry:true});
+    const seed=(Math.imul(replaySeed,0x9e3779b1)^snapshot.battleNumber)>>>0;
+    const r=fight(init,snapshot,{mode,accuracy,seed,carry:true,reserveMp});
     if(rows.length)assert.deepEqual(r.before,rows.at(-1).after,'whole party HP/MP/EX must carry between encounters');
     rows.push(r);
     if(r.outcome!=='win')break;

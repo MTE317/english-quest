@@ -1,4 +1,4 @@
-// Versioned verification rules. No normal game entry point supplies this configuration.
+// Versioned rules for controlled comparisons and the opt-in warrior playtest.
 export const COMBAT_FORMULA_MODES = Object.freeze(['A', 'B', 'C', 'C50']);
 const PHYSICAL = new Set(['slash', 'pierce', 'blunt']);
 export const isPhysicalElement = id => PHYSICAL.has(id);
