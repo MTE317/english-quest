@@ -1,0 +1,72 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
+import {createNewGame,defaultPartySpecs,normalizeGame} from '../js/game-state.js';
+import {rollBattleLoot} from '../js/loot.js';
+import {dropRefreshPool,dropRefreshNamed} from '../js/drop-refresh.js';
+import {gearDef,weaponPower,spellPower,equipmentArmorStats,canEquip,maxHp,equipFromStorage} from '../js/character.js';
+import {equipmentWeight} from '../js/equipment-weight.js';
+import {GameSession} from '../js/save.js';
+import {startRun} from '../js/dungeon.js';
+import {MemoryStorage,seededRng} from './helpers.js';
+const data=await loadLiveData();
+const legacy=createNewGame(data,defaultPartySpecs(data));
+data.introEquipmentTrial.enabled=true;
+const preview=createNewGame(data,defaultPartySpecs(data));
+const plain=[{monsterId:'slime'}];
+function roll(game,id,seed,foes=plain,snapshot=game){
+  return rollBattleLoot(data,game,id,1,foes,seededRng(seed),{ruleSnapshot:snapshot});
+}
+function sample(id,foes=plain){
+  const out=new Map();
+  const game=structuredClone(preview);
+  for(let i=1;i<=1200;i++)for(const g of roll(game,id,Math.imul(i,0x9e3779b9),foes).gear)if(!out.has(g.id))out.set(g.id,g);
+  return out;
+}
+test('release config stays off; only fresh opt-in save starts with #506 weight; old save stays unchanged',()=>{
+  assert.equal(legacy.introEquipmentTrial,undefined);
+  assert.equal(legacy.equipmentWeightGeneration,undefined);
+  assert.equal(normalizeGame(data,structuredClone(legacy)).introEquipmentTrial,undefined);
+  assert.equal(preview.introEquipmentTrial,1);
+  assert(preview.party.every(m=>equipmentWeight(data,m).ok));
+  assert.deepEqual(legacy.party.map(m=>m.equip),preview.party.map(m=>m.equip));
+  const s=new GameSession({storage:new MemoryStorage()});s.startNew(preview);
+  startRun(data,s,{dungeonId:'map1_grassland',stoneId:'00',quizState:{asked:0},seed:21});
+  assert.equal(s.run.introEquipmentTrial,1);
+  assert.equal(s.run.equipmentWeightGeneration,1);
+  assert.throws(()=>normalizeGame({...data,introEquipmentTrial:{...data.introEquipmentTrial,enabled:false}},structuredClone(preview)),/試遊設定/);
+});
+test('actual ordinary pools and named Well reward use #507 only on both scoped routes, not other ★1 routes',()=>{
+  const pool=dropRefreshPool(data,1).flatMap(r=>r.defs).filter(d=>['weapon','shield','head','body','arm'].includes(d.slot));
+  const actual=sample('map1_grassland');
+  assert.equal(pool.length,85);assert(pool.every(d=>data.introEquipmentTrial.rows.has(d.id)));
+  assert(actual.size>=83);
+  for(const [id,g] of actual)assert.equal(g.introEquipmentTrial,data.introEquipmentTrial.rows.has(id)?1:undefined,id);
+  const boss={monsterId:'map1_well_keeper',boss:true};
+  assert(dropRefreshNamed(data,boss.monsterId,1).some(row=>row.def.id==='u_well_maul'));
+  assert.equal(sample('map1_well',[boss]).get('u_well_maul').introEquipmentTrial,1);
+  assert([...sample('map1_woods').values()].every(g=>!g.introEquipmentTrial));
+  assert(!roll(legacy,'map1_grassland',15).gear.some(g=>g.introEquipmentTrial));
+});
+test('authored common +0, heavier shield and preserved drop UID feed native battle stats and equipment checks',()=>{
+  const actual=sample('map1_grassland'),w=preview.party[0];
+  const baseline=makeCommon(actual.get('sword_t2'));
+  assert.equal(weaponPower(data,w,baseline),30);
+  assert.equal(spellPower(data,w,makeCommon(actual.get('staff_t2'))),13);
+  const shield=makeCommon(actual.get('great_shield_t1'));
+  assert.deepEqual(equipmentArmorStats(data,w,shield),{def:9,res:2,hp:5,mp:0});
+  const game=structuredClone(preview),m=game.party[0];
+  game.storage.gear.push(shield);
+  assert(canEquip(data,m,'offhand',shield).ok);
+  const priorHP=maxHp(data,m);
+  equipFromStorage(data,game,m,'offhand',shield.uid);
+  assert.equal(maxHp(data,m),priorHP+5);
+  const storage=new MemoryStorage();const s=new GameSession({storage});s.startNew(game);
+  const loaded=new GameSession({storage}).game;
+  assert.equal(loaded.party[0].equip.offhand.uid,shield.uid);
+  assert.equal(gearDef(data,loaded.party[0].equip.offhand).introEquipmentDefinition.weight,5);
+});
+function makeCommon(gear){
+  assert(gear);
+  return {...gear,enh:0,rarity:'common',dropRarityFill:0,affixes:{},affixOrigins:{}};
+}

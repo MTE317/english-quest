@@ -1,3 +1,4 @@
+import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js';
 import { dropMintDefinition } from './drop-refresh-lineup.js?v=status-after-mnd-1';
 import { NAMED_DROP_GENERATION, namedDropRate } from './drop-refresh-named.js?v=status-after-mnd-1';
 import { RARITY_FIRST, ordinaryBattleGearCount, rarityFirstTier, validRarityWeights, validateRarityFirst } from './rarity-first.js?v=ordinary-rarity-ap-1';
@@ -121,7 +122,7 @@ export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,gener
     makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0),ordinary,undefined,generations));
 }
 
-function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,onHitGeneration=0,mndGeneration=0}={}) {
+function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,onHitGeneration=0,mndGeneration=0,introEquipmentTrial=false}={}) {
   const config=data.balance.loot_refresh;
   if (!def) throw new Error(`★${star}の装備候補がありません。`);
   const recipe=craftAccess(data,def)?.recipe;
@@ -130,7 +131,9 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,o
   const fixed=roleIdentity?.fixed ? {...identity,...recipe?.fixedEffects,...roleIdentity.fixed}
     : identity ? {...identity,...recipe?.fixedEffects} : recipe?.fixedEffects;
   const standard=withCraftFixedEffects(dropMintDefinition(data,def,candidate?lineupGeneration:0),fixed);
-  const selected = candidate ? {...standard,
+  const trial=candidate&&star===1&&introEquipmentTrial?introTrialRow(data,def.id):null;
+  const source=trial?introTrialDefinition(standard,trial):standard;
+  const selected = candidate ? {...source,
     ...(onHitGeneration===ON_HIT_AFFIX_GENERATION && data.affixV2?.randomOnHit ? {onHitAffixGeneration:onHitGeneration} : {}),
     ...(mndGeneration===MND_AFFIX_GENERATION && data.affixV2?.randomMnd ? {mndAffixGeneration:mndGeneration} : {}),
   } : standard;
@@ -144,6 +147,7 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,o
     armorRulesGeneration:def.armorStatus ? ARMOR_DEFINITION_V1 : undefined,
   });
   gear.dropRefresh=true;
+  if(trial)gear.introEquipmentTrial=INTRO_EQUIPMENT_V1;
   if(tier) {
     gear.dropRarityGeneration=RARITY_FIRST;
     gear.dropRarityFill=tier.fill;
@@ -151,17 +155,17 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,o
     gear.dropRarityStarOneBase=candidate.starOneWeaponBase;
     gear.affixPositions=rolled.positions;
   } else gear.craftRating=affixV2CraftRating(data,selected,gear.affixes,mul);
-  if (recipe?.weaponBase != null) gear.craftWeaponBase=recipe.weaponBase;
+  if (!trial && recipe?.weaponBase != null) gear.craftWeaponBase=recipe.weaponBase;
   const baseMultiplier=roleIdentity?(def.dropBaseMultiplier??1)*roleIdentity.baseMultiplier:def.dropBaseMultiplier;
-  if (baseMultiplier != null) gear.dropBaseMultiplier=baseMultiplier;
-  if (lineupGeneration===2 && roleIdentity) {
+  if (!trial && baseMultiplier != null) gear.dropBaseMultiplier=baseMultiplier;
+  if (!trial && lineupGeneration===2 && roleIdentity) {
     if (roleIdentity.name) gear.dropLineupName=roleIdentity.name;
     if (roleIdentity.element) gear.dropLineupElement=roleIdentity.element;
     if (def.slot==='accessory' && roleIdentity.baseMultiplier!==1)
       gear.dropLineupAccessoryMultiplier=roleIdentity.baseMultiplier;
   }
   if (!tier && recipe?.baseMultiplier != null) gear.craftBaseMultiplier=recipe.baseMultiplier;
-  if (fixed) gear.craftFixedEffects={...fixed};
+  if (!trial && fixed) gear.craftFixedEffects={...fixed};
   return gear;
 }
 export function validateDropRefresh(data) {

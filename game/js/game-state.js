@@ -1,3 +1,4 @@
+import {introTrialActive,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js';
 import { skillRefreshVersion, usesSkillRefresh } from './skill-refresh.js';
 import { archiveManaAfterglow, retireManaAfterglow } from './mana-afterglow-retirement.js';
 import { syncWeightGeneration, WEIGHT_C } from './equipment-weight.js';
@@ -49,6 +50,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     gold: start.gold ?? 0,
     goldVersion: goldVersion(data),
     nextUid: 1,
+    ...(introTrialActive(data)?{introEquipmentTrial:INTRO_EQUIPMENT_V1,equipmentWeightGeneration:WEIGHT_C}:{}),
     ...(data.skillRefresh ? { skillRefreshVersion: data.skillRefresh.version } : {}),
     ...(armorDefinitionActive(data) ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}),
     party: [],
@@ -84,6 +86,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
  */
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
   if (!game) return game;
+  if(game.introEquipmentTrial===INTRO_EQUIPMENT_V1&&!introTrialActive(data))throw Error('このセーブを開くには序盤装備の試遊設定が必要です');
   if (skillRefreshVersion(game) && !usesSkillRefresh(data, game)) {
     throw new Error('このセーブを開くには刷新技能の試遊設定が必要です');
   }

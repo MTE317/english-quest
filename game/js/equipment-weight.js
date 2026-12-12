@@ -1,3 +1,4 @@
+import {introTrialRow,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js';
 // Generation 1: limit the completed loadout, never individual battle effects.
 export const WEIGHT_C = 1;
 
@@ -7,6 +8,7 @@ export function usesEquipmentWeight(member) {
 
 export function definitionWeight(data, def) {
   if (!def) return null;
+  if(def.introEquipmentDefinition)return def.introEquipmentDefinition.weight;
   const rules = data.balance.equipment_weight;
   if (!rules) return null;
   if (def.slot === 'weapon') return rules.weapons[def.kind] ?? null;
@@ -21,7 +23,7 @@ export function equipmentWeight(data, member, equip = member.equip, job = member
   let total = 0;
   for (const gear of Object.values(equip ?? {})) {
     if (!gear) continue;
-    const weight = definitionWeight(data, data.equipment.get(gear.id));
+    const weight = (gear.introEquipmentTrial===INTRO_EQUIPMENT_V1?introTrialRow(data,gear.id)?.weight:null) ?? definitionWeight(data, data.equipment.get(gear.id));
     if (weight == null) return { total: null, cap, ok: false, reason: '重量を確認できない装備を外してください。' };
     total += weight;
   }

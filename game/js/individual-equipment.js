@@ -1,3 +1,4 @@
+import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from './intro-equipment-trial.js';
 import { AFFIX_V2, canonicalEffectId, isResistanceAffix, usesAffixV2 } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 
@@ -212,7 +213,11 @@ export function withCraftFixedEffects(def, effects) {
 }
 
 export function definitionForInstance(data, gear) {
-  const base = resolvedDefinitionForInstance(data, gear);
+  const raw = resolvedDefinitionForInstance(data, gear);
+  const row=gear.introEquipmentTrial===INTRO_EQUIPMENT_V1?introTrialRow(data,gear.id):null;
+  const base=row?introTrialDefinition(raw,row):raw;
+  // Preserve the existing enhancement-aware fixed MND on healing staves.
+  if(row&&raw.intrinsicEffects?.MND!=null){base.intrinsicEffects.MND=raw.intrinsicEffects.MND;base.excludedCommonIds.push('MND');}
   const generation = gear.affixContext?.onHitAffixGeneration;
   const mnd = gear.affixContext?.mndAffixGeneration;
   const def = base && (generation || mnd || gear.dropLineupName || gear.dropLineupElement)

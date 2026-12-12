@@ -1,3 +1,4 @@
+import {introArmor} from './intro-equipment-trial.js';
 import { skillRefreshJobGrades, skillRefreshVersion } from './skill-refresh.js';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight } from './equipment-weight.js';
 import { rarityFirstGear } from './rarity-first.js?v=ordinary-rarity-ap-1';
@@ -240,6 +241,10 @@ function rawEquipmentBase(data, member, gear, def, generation, includeAptitude) 
   const aptitude = includeAptitude && member?.job && !usesEquipmentWeight(member) ? aptitudeMul(data, member.job, def) ?? 0 : 1;
   const scale = equipmentBaseMultiplier(data, def, gear) * aptitude;
   const tier = equipmentTier(data, def.star);
+  if(def.introEquipmentDefinition){
+    const base=Object.fromEntries(Object.entries(def.introEquipmentDefinition.base).map(([k,v])=>[k,v*aptitude]));
+    return base;
+  }
   if (def.slot === 'weapon') {
     const type = data.weaponTypes.get(def.kind);
     const staged = stagedWeaponBalance(data, def.kind, generation);
@@ -300,7 +305,7 @@ function rarityFirstPerformance(data,gear,def,base,fixed) {
     if(key==='weapon'){
       const ref=star===1?rule('dropRarityStarOneBase',config?.starOneWeaponBase??tier.weaponBase):tier.weaponBase;
       const authored=def.weaponBase??tier.weaponBase;
-      value*= (authored+ref-tier.weaponBase)/authored;
+      if(!def.introEquipmentDefinition)value*= (authored+ref-tier.weaponBase)/authored;
       from=ref;to=next.weaponBase;
     } else if(key==='spell'||key==='scytheSpell'){
       from=spell(tier);to=spell(next);
@@ -355,7 +360,7 @@ export function gearFixedEffects(data, gear, def, member = null) {
 /** 個別防具とアクセサリーをキャラクターの能力に足す。 */
 export function individualArmorBaseStats(data, gear, member = null) {
   if (!gear) return null;
-  const authored = gear.armorRulesGeneration === ARMOR_DEFINITION_V1;
+  const authored = gear.armorRulesGeneration === ARMOR_DEFINITION_V1 || introArmor(gear,gearDef(data,gear));
   if (!authored && data.equipment.get(gear.id)?.slot !== 'accessory') return null;
   const def = gearDef(data, gear);
   if (!authored && !accessoryBase(data, gear, def)) return null;
@@ -474,7 +479,7 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   for (const slot of ARMOR_SLOTS) {
     const gear = member.equip[slot];
     if (!gear) continue;
-    if (gear.armorRulesGeneration !== ARMOR_DEFINITION_V1) {
+    if (gear.armorRulesGeneration !== ARMOR_DEFINITION_V1 && !introArmor(gear,gearDef(data,gear))) {
       const protection = equipmentArmorStats(data, member, gear, generation);
       out.def += protection.def;
       out.res += protection.res;
@@ -485,12 +490,12 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
     armorEva += w.evasionBonus;
   }
   const sub = member.equip.offhand;
-  const subDef = sub && data.equipment.get(sub.id);
+  const subDef = sub && gearDef(data,sub);
   const shield = subDef?.slot === 'shield' && canUseSlot(data, member, 'offhand', sub).ok
     ? data.shieldTypes?.get(subDef.kind) : null;
   const shieldBalance = shield && balance ? balance.shields[{ small_shield: 'small', shield: 'standard', great_shield: 'large' }[subDef.kind]] : null;
   if (shield) {
-    if (sub.armorRulesGeneration !== ARMOR_DEFINITION_V1) out.def += equipmentArmorStats(data, member, sub, generation).def;
+    if (sub.armorRulesGeneration !== ARMOR_DEFINITION_V1 && !introArmor(sub,subDef)) out.def += equipmentArmorStats(data, member, sub, generation).def;
     if (!balance) out.spd += shield.spd;
   }
   if (member.equip.cloak && member.equip.cloak.armorRulesGeneration !== ARMOR_DEFINITION_V1) {
@@ -500,7 +505,7 @@ export function computeStats(data, member, generation = memberCombatGeneration(d
   const stagedWeapon = stagedWeaponBalance(data, wt?.id, generation, individualWeaponRules(data,member));
   if (balance) {
     const speed = balance.speed;
-    const equipmentRate = 1 + armorSpd / speed.armorDivisor + (stagedWeapon?.spd ?? 0) + (shieldBalance?.spd ?? 0);
+    const equipmentRate = 1 + armorSpd / speed.armorDivisor + (mainDef?.introEquipmentDefinition?.spd ?? stagedWeapon?.spd ?? 0) + (shield ? subDef?.introEquipmentDefinition?.spd ?? shieldBalance?.spd ?? 0 : 0);
     out.spd *= Math.max(speed.equipmentFloor, Math.min(speed.equipmentCeiling, equipmentRate));
     if (stagedWeapon?.resFromSpell) out.res += spellPower(data, member, member.equip.weapon, generation) * stagedWeapon.resFromSpell;
   } else out.spd += armorSpd / ARMOR_SLOTS.length + (wt?.spdMod ?? 0);
