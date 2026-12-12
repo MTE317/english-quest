@@ -10,7 +10,7 @@ import {readCsv,readJson} from './helpers.js';
 
 const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,file])=>[key,file.endsWith('.json')?readJson(file):readCsv(file).rows]));
 const enabled={...raw.warriorSkillRefresh,enabled:true};
-const preview=buildGameData({...raw,warriorSkillRefresh:enabled});
+const preview=buildGameData({...raw,tacticsAdditionalSkillRefresh:undefined,warriorSkillRefresh:enabled});
 const released=buildGameData(raw);
 const jobs={witch:18,apothecary:18,onmyoji:19,summoner:17};
 const newGame=data=>createNewGame(data,defaultPartySpecs(data));

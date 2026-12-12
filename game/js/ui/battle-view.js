@@ -785,7 +785,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       return;
     }
     if(rule.proxy_attack && action.sourceTarget==null){
-      const indices=g.party.flatMap((m,index)=>m.hp>0&&!['petrify','sleep','freeze','stun','paralysis','confusion','charm'].some(id=>b.allies[index].statuses[id])?[index]:[]);
+      const indices=g.party.flatMap((m,index)=>m.hp>0&&(!rule.tactics_proxy||index!==b.turn.i&&m.equip.weapon)&&!['petrify','sleep','freeze','stun','paralysis','confusion','charm'].some(id=>b.allies[index].statuses[id])?[index]:[]);
       const select=sourceTarget=>chooseTarget({...action,sourceTarget},sub,targetReasons);
       drawField(b.turn.i,{kind:'ally',indices,select});
       showPanel(skill.name,[el('p',{class:'battle-target-prompt'},'連携する味方を選ぶ')],{back:()=>showCommand(sub)});

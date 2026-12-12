@@ -1,3 +1,4 @@
+import {tacticsCondition, tacticsHealBonus, finishTacticsOpportunity} from './tactics-skill-refresh.js';
 import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 import { generatedShieldAmount } from './affix-combat-v2.js?v=status-after-mnd-1';
@@ -70,7 +71,7 @@ export function masterCondition(data, game, b, actor, target, condition = {}, sk
     case 'mp_threshold': return member.mp >= maxMp(data, member) * (condition.threshold ?? .5);
     case 'mp_half': return member.mp >= maxMp(data, member) * .5;
     case 'hp_below': return member.hp <= maxHp(data, member) * condition.threshold;
-    default: return !condition.when;
+    default: return tacticsCondition(b,actor,target,condition.when) ?? !condition.when;
   }
 }
 export function scopeMatches(skill, scope) {
@@ -308,8 +309,8 @@ export function masterMpSave(data, member, skill, b = null, actor = null) {
   return { rate, minimum };
 }
 export function masterHealingBonus(data, game, b, actor, skill) {
-  let rate = b.allies[actor].disciplineLastAction==='attack' && ['heal','heal_all'].includes(skill.kind)
-    ? ruleNumber(data,game.party[actor],'alternate_attack_heal') : 0;
+  let rate = tacticsHealBonus(b,actor,skill) + (b.allies[actor].disciplineLastAction==='attack' && ['heal','heal_all'].includes(skill.kind)
+    ? ruleNumber(data,game.party[actor],'alternate_attack_heal') : 0);
   for (const rule of passiveRules(data, game.party[actor])) for (const condition of rule.condition_heal ?? []) {
     if (masterCondition(data, game, b, actor, null, condition, skill)) rate += condition.rate ?? 0;
   }
@@ -451,6 +452,7 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
   }
   if (a.masterCounter && !a.masterCounter.untilHit && (a.masterCounter.grantedClock !== b.actionClock || !voluntary) && --a.masterCounter.remaining <= 0) delete a.masterCounter;
   a.lastOpportunityRound = b.round;
+  finishTacticsOpportunity(b,actor);
   finishTacticalOpportunity(data, game, b, actor, skill, voluntary && performed, voluntary);
   finishSpecialistOpportunity(data, game, b, actor, skill, voluntary && performed, voluntary);
   finishPursuitJumpOpportunity(data, game, b, actor, skill, voluntary && performed);
@@ -540,6 +542,10 @@ export function advancedSkillBlock(data, game, b, actor, skill) {
     if (['puppeteer_A03','puppeteer_A04','puppeteer_A05','puppeteer_A09'].includes(skill.id)
         && ally.puppet?.remaining<=1) return 'この行動のあと人形が消える';
   }
+  if (rules.requires_shield && !(game.party[actor].equip.offhand && gearDef(data,game.party[actor].equip.offhand).slot==='shield')) return '盾の装備が必要';
+  if (rules.tactics_proxy && !game.party.some((m,i)=>i!==actor && m.hp>0 && m.equip.weapon
+    && !['petrify','sleep','freeze','stun','paralysis','confusion','charm'].some(id=>b.allies[i]?.statuses?.[id]))) return '武器を装備した行動可能な味方が必要';
+  if (rules.tactics_target_edges && !tacticsCondition(b,actor,b.allies[actor].tacticsTarget?.target,'designated_target')) return '標的の指定が必要';
   if (rules.field_guard && !activeField(game,b))return '属性の場が必要';
   if (rules.release_field && activeField(game,b)?.source!==actor)return '自分の属性の場が必要';
   if ((rules.familiar_mode||rules.familiar_shield||rules.release_familiar) && !(ally.familiar?.uses>0&&ally.familiar?.remaining>0))
@@ -570,6 +576,7 @@ export function advancedTargetBlock(data, game, b, actor, skill, target, action)
   if (!skill.effect.additional) return '';
   const rule=skill.effect.rules??{};
   if (rule.gamble && rule.choose_mode && !['safe','risk'].includes(action.element)) return '堅実か大勝負を選んでください';
+  if (rule.tactics_proxy && (action.sourceTarget===actor || !(game.party[action.sourceTarget]?.equip.weapon))) return '武器を装備した別の味方を選んでください';
   if (rule.proxy_attack && (!game.party[action.sourceTarget]?.hp||
     ['petrify','sleep','freeze','stun','paralysis','confusion','charm'].some(id=>b.allies[action.sourceTarget]?.statuses?.[id]))) return '行動できる味方を選んでください';
   if ((rule.order?.enemy||rule.proxy_attack) && !(b.enemies[action.secondaryTarget]?.hp>0)) return '生存している敵を選んでください';
@@ -861,7 +868,7 @@ export function clearDefeatedTacticalTargets(b) {
   }
 }
 export function resetTacticalState(ally) {
-  for (const key of ['stance', 'duel', 'distance', 'readGuard', 'clones', 'substitute', 'breathReady',
+  for (const key of ['stance', 'duel', 'distance', 'tacticsTarget', 'tacticsNextSpeed', 'readGuard', 'clones', 'substitute', 'breathReady',
     'previousSelfRecovery', 'cloneDefense', 'cloneEnemySnapshot', 'mark', 'pursuit', 'jump', 'landingReady', 'previousPreparation', 'previousLanding']) delete ally[key];
   ally.prayer = 0;
   // 決着の余裕の一戦1回フラグは、蘇生しても戻さない。
