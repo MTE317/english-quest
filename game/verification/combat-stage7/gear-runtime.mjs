@@ -24,12 +24,18 @@ function verifiedElementResistance(data, id) {
   return element!=='none'&&data.elements.has(element)&&rule?.numeric===true&&rule.supported===true;
 }
 
+/** Effect-level allowlist only; slot, registry rule, build and budget checks still apply at equip time. */
+export function stage7EffectFixtureSupport(data,id) {
+  const elemental=verifiedElementResistance(data,id);
+  return {fixed:supportedFixed.has(id)||elemental,prepared:supportedPreparedAffix.has(id)||elemental};
+}
+
 export function stage7EquipmentCoverage(data,row,member) {
   if(!row) return ['missing manifest row'];
   const reasons=[], live=data.equipment.get(row.id);
   if(!live || live.slot!==row.slot || live.star!==row.star) return ['no same-slot and same-star live definition'];
   const fixed=row.fixedEffects??[];
-  if(fixed.some(x=>x.registryStatus!=='linked'||!(supportedFixed.has(x.id)||verifiedElementResistance(data,x.id))||!Number.isFinite(x.amount)))
+  if(fixed.some(x=>x.registryStatus!=='linked'||!stage7EffectFixtureSupport(data,x.id).fixed||!Number.isFinite(x.amount)))
     reasons.push('fixed effect absent from verified pass-through allowlist');
   if(new Set(fixed.map(x=>x.id)).size!==fixed.length) reasons.push('duplicate fixed effect');
   if(row.addedElement!=null&&!data.elements.has(row.addedElement)) reasons.push('unknown element');
@@ -115,7 +121,7 @@ function equipCandidate(session, member, slot, row, progression) {
       const eligible=new Map(commonAffixV2Candidates(working,def).map(rule=>[rule.id,rule]));
       for(const [id,position] of Object.entries(positions)){
         const rule=eligible.get(id);
-        if(!(supportedPreparedAffix.has(id)||verifiedElementResistance(data,id))||!rule?.numeric||!Number.isFinite(position)||position<0||position>1)
+        if(!stage7EffectFixtureSupport(data,id).prepared||!rule?.numeric||!Number.isFinite(position)||position<0||position>1)
           throw new Error('Unsupported Stage 7 fixture affix: '+id);
         prepared[id]=affixV2Sample(affixV2CommonBasis(working,def,rule,'common'),()=>position,multiplier);
       }
