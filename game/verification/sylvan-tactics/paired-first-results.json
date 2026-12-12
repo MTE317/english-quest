@@ -1,0 +1,1797 @@
+[
+  {
+    "seed": 1,
+    "rate": 0.8,
+    "battleNumber": 59,
+    "previous": 720,
+    "jobs": [
+      "warrior",
+      "knight",
+      "white_mage",
+      "thief",
+      "hunter",
+      "black_mage"
+    ],
+    "startingItems": {
+      "ether": 2
+    },
+    "rows": [
+      {
+        "mode": "baseline",
+        "outcome": "lose",
+        "rounds": 4,
+        "questions": 11,
+        "correct": 9,
+        "entry": [
+          347,
+          398,
+          0,
+          0,
+          362,
+          128
+        ],
+        "mpAtEntry": [
+          52,
+          60,
+          82,
+          28,
+          37,
+          33
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          2539
+        ],
+        "remainingMp": [
+          40,
+          60,
+          82,
+          28,
+          22,
+          28
+        ],
+        "choices": {
+          "hunter_A01": 3,
+          "black_mage_A01": 1,
+          "warrior_A01": 3,
+          "attack": 3,
+          "white_mage_U01": 1
+        },
+        "enemyActions": {
+          "森王の拳": 2,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "guard",
+        "outcome": "lose",
+        "rounds": 6,
+        "questions": 13,
+        "correct": 10,
+        "entry": [
+          347,
+          398,
+          0,
+          0,
+          362,
+          128
+        ],
+        "mpAtEntry": [
+          52,
+          60,
+          82,
+          28,
+          37,
+          33
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          2650
+        ],
+        "remainingMp": [
+          40,
+          60,
+          82,
+          28,
+          27,
+          28
+        ],
+        "choices": {
+          "hunter_A01": 2,
+          "black_mage_A01": 1,
+          "warrior_A01": 3,
+          "attack": 4,
+          "redesignGuard": 2,
+          "white_mage_U01": 1
+        },
+        "enemyActions": {
+          "森王の拳": 3,
+          "力をためている": 1,
+          "森王の震撃": 1,
+          "薙ぎ払い斬撃": 1
+        }
+      },
+      {
+        "mode": "earlyHeal",
+        "outcome": "lose",
+        "rounds": 4,
+        "questions": 11,
+        "correct": 9,
+        "entry": [
+          347,
+          398,
+          0,
+          0,
+          362,
+          128
+        ],
+        "mpAtEntry": [
+          52,
+          60,
+          82,
+          28,
+          37,
+          33
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          2539
+        ],
+        "remainingMp": [
+          40,
+          60,
+          82,
+          28,
+          22,
+          28
+        ],
+        "choices": {
+          "hunter_A01": 3,
+          "black_mage_A01": 1,
+          "warrior_A01": 3,
+          "attack": 3,
+          "white_mage_U01": 1
+        },
+        "enemyActions": {
+          "森王の拳": 2,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "coverHealer",
+        "outcome": "lose",
+        "rounds": 4,
+        "questions": 11,
+        "correct": 9,
+        "entry": [
+          347,
+          398,
+          0,
+          0,
+          362,
+          128
+        ],
+        "mpAtEntry": [
+          52,
+          60,
+          82,
+          28,
+          37,
+          33
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          2539
+        ],
+        "remainingMp": [
+          40,
+          60,
+          82,
+          28,
+          22,
+          28
+        ],
+        "choices": {
+          "hunter_A01": 3,
+          "black_mage_A01": 1,
+          "warrior_A01": 3,
+          "attack": 3,
+          "white_mage_U01": 1
+        },
+        "enemyActions": {
+          "森王の拳": 2,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "holdDefenseEX",
+        "outcome": "lose",
+        "rounds": 8,
+        "questions": 15,
+        "correct": 12,
+        "entry": [
+          347,
+          398,
+          0,
+          0,
+          362,
+          128
+        ],
+        "mpAtEntry": [
+          52,
+          60,
+          82,
+          28,
+          37,
+          33
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          1019
+        ],
+        "remainingMp": [
+          24,
+          60,
+          82,
+          28,
+          22,
+          28
+        ],
+        "choices": {
+          "hunter_A01": 3,
+          "black_mage_A01": 1,
+          "warrior_A01": 7,
+          "attack": 3,
+          "knight_U01": 1
+        },
+        "enemyActions": {
+          "森王の拳": 4,
+          "力をためている": 1,
+          "森王の震撃": 1,
+          "薙ぎ払い斬撃": 2
+        }
+      },
+      {
+        "mode": "combined",
+        "outcome": "lose",
+        "rounds": 7,
+        "questions": 15,
+        "correct": 12,
+        "entry": [
+          347,
+          398,
+          0,
+          0,
+          362,
+          128
+        ],
+        "mpAtEntry": [
+          52,
+          60,
+          82,
+          28,
+          37,
+          33
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          2057
+        ],
+        "remainingMp": [
+          36,
+          60,
+          82,
+          28,
+          27,
+          28
+        ],
+        "choices": {
+          "hunter_A01": 2,
+          "black_mage_A01": 1,
+          "warrior_A01": 4,
+          "attack": 5,
+          "redesignGuard": 2,
+          "knight_U01": 1
+        },
+        "enemyActions": {
+          "森王の拳": 4,
+          "力をためている": 1,
+          "森王の震撃": 1,
+          "薙ぎ払い斬撃": 1
+        }
+      }
+    ]
+  },
+  {
+    "seed": 3,
+    "rate": 0.95,
+    "battleNumber": 94,
+    "previous": 1014,
+    "jobs": [
+      "warrior",
+      "knight",
+      "white_mage",
+      "thief",
+      "hunter",
+      "black_mage"
+    ],
+    "startingItems": {
+      "return_feather": 1,
+      "ether": 5,
+      "potion": 3
+    },
+    "rows": [
+      {
+        "mode": "baseline",
+        "outcome": "lose",
+        "rounds": 4,
+        "questions": 8,
+        "correct": 7,
+        "entry": [
+          448,
+          500,
+          253,
+          222,
+          0,
+          0
+        ],
+        "mpAtEntry": [
+          58,
+          58,
+          119,
+          40,
+          32,
+          62
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          4374
+        ],
+        "remainingMp": [
+          53,
+          58,
+          119,
+          37,
+          32,
+          62
+        ],
+        "choices": {
+          "thief_A01": 1,
+          "attack": 2,
+          "warrior_A01": 1,
+          "white_mage_U01": 1,
+          "potion": 3
+        },
+        "enemyActions": {
+          "薙ぎ払い斬撃": 2,
+          "森王の拳": 2
+        }
+      },
+      {
+        "mode": "guard",
+        "outcome": "lose",
+        "rounds": 4,
+        "questions": 8,
+        "correct": 7,
+        "entry": [
+          448,
+          500,
+          253,
+          222,
+          0,
+          0
+        ],
+        "mpAtEntry": [
+          58,
+          58,
+          119,
+          40,
+          32,
+          62
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          4374
+        ],
+        "remainingMp": [
+          53,
+          58,
+          119,
+          37,
+          32,
+          62
+        ],
+        "choices": {
+          "thief_A01": 1,
+          "attack": 2,
+          "warrior_A01": 1,
+          "white_mage_U01": 1,
+          "potion": 3
+        },
+        "enemyActions": {
+          "薙ぎ払い斬撃": 2,
+          "森王の拳": 2
+        }
+      },
+      {
+        "mode": "earlyHeal",
+        "outcome": "lose",
+        "rounds": 4,
+        "questions": 8,
+        "correct": 7,
+        "entry": [
+          448,
+          500,
+          253,
+          222,
+          0,
+          0
+        ],
+        "mpAtEntry": [
+          58,
+          58,
+          119,
+          40,
+          32,
+          62
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          4374
+        ],
+        "remainingMp": [
+          53,
+          58,
+          119,
+          37,
+          32,
+          62
+        ],
+        "choices": {
+          "thief_A01": 1,
+          "attack": 2,
+          "warrior_A01": 1,
+          "white_mage_U01": 1,
+          "potion": 3
+        },
+        "enemyActions": {
+          "薙ぎ払い斬撃": 2,
+          "森王の拳": 2
+        }
+      },
+      {
+        "mode": "coverHealer",
+        "outcome": "lose",
+        "rounds": 4,
+        "questions": 8,
+        "correct": 7,
+        "entry": [
+          448,
+          500,
+          253,
+          222,
+          0,
+          0
+        ],
+        "mpAtEntry": [
+          58,
+          58,
+          119,
+          40,
+          32,
+          62
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          4374
+        ],
+        "remainingMp": [
+          53,
+          58,
+          119,
+          37,
+          32,
+          62
+        ],
+        "choices": {
+          "thief_A01": 1,
+          "attack": 2,
+          "warrior_A01": 1,
+          "white_mage_U01": 1,
+          "potion": 3
+        },
+        "enemyActions": {
+          "薙ぎ払い斬撃": 2,
+          "森王の拳": 2
+        }
+      },
+      {
+        "mode": "holdDefenseEX",
+        "outcome": "lose",
+        "rounds": 4,
+        "questions": 8,
+        "correct": 7,
+        "entry": [
+          448,
+          500,
+          253,
+          222,
+          0,
+          0
+        ],
+        "mpAtEntry": [
+          58,
+          58,
+          119,
+          40,
+          32,
+          62
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          4374
+        ],
+        "remainingMp": [
+          53,
+          58,
+          119,
+          37,
+          32,
+          62
+        ],
+        "choices": {
+          "thief_A01": 1,
+          "attack": 2,
+          "warrior_A01": 1,
+          "white_mage_U01": 1,
+          "potion": 3
+        },
+        "enemyActions": {
+          "薙ぎ払い斬撃": 2,
+          "森王の拳": 2
+        }
+      },
+      {
+        "mode": "combined",
+        "outcome": "lose",
+        "rounds": 4,
+        "questions": 8,
+        "correct": 7,
+        "entry": [
+          448,
+          500,
+          253,
+          222,
+          0,
+          0
+        ],
+        "mpAtEntry": [
+          58,
+          58,
+          119,
+          40,
+          32,
+          62
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          4374
+        ],
+        "remainingMp": [
+          53,
+          58,
+          119,
+          37,
+          32,
+          62
+        ],
+        "choices": {
+          "thief_A01": 1,
+          "attack": 2,
+          "warrior_A01": 1,
+          "white_mage_U01": 1,
+          "potion": 3
+        },
+        "enemyActions": {
+          "薙ぎ払い斬撃": 2,
+          "森王の拳": 2
+        }
+      }
+    ]
+  },
+  {
+    "seed": 3,
+    "rate": 0.95,
+    "battleNumber": 108,
+    "previous": 1152,
+    "jobs": [
+      "warrior",
+      "knight",
+      "white_mage",
+      "thief",
+      "hunter",
+      "black_mage"
+    ],
+    "startingItems": {
+      "return_feather": 1,
+      "ether": 4,
+      "potion": 4,
+      "revive_salts": 1
+    },
+    "rows": [
+      {
+        "mode": "baseline",
+        "outcome": "lose",
+        "rounds": 5,
+        "questions": 24,
+        "correct": 23,
+        "entry": [
+          452,
+          521,
+          313,
+          255,
+          403,
+          292
+        ],
+        "mpAtEntry": [
+          93,
+          70,
+          117,
+          48,
+          46,
+          70
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          1295
+        ],
+        "remainingMp": [
+          78,
+          70,
+          107,
+          39,
+          28,
+          55
+        ],
+        "choices": {
+          "thief_A01": 3,
+          "hunter_A01": 3,
+          "attack": 4,
+          "black_mage_A01": 3,
+          "warrior_A01": 3,
+          "white_mage_A01": 3,
+          "white_mage_U01": 1,
+          "revive_salts": 1,
+          "potion": 3
+        },
+        "enemyActions": {
+          "森王の拳": 2,
+          "薙ぎ払い斬撃": 1,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "guard",
+        "outcome": "lose",
+        "rounds": 6,
+        "questions": 26,
+        "correct": 25,
+        "entry": [
+          452,
+          521,
+          313,
+          255,
+          403,
+          292
+        ],
+        "mpAtEntry": [
+          93,
+          70,
+          117,
+          48,
+          46,
+          70
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          1968
+        ],
+        "remainingMp": [
+          78,
+          70,
+          112,
+          42,
+          34,
+          60
+        ],
+        "choices": {
+          "thief_A01": 2,
+          "hunter_A01": 2,
+          "attack": 3,
+          "black_mage_A01": 2,
+          "warrior_A01": 3,
+          "white_mage_A01": 2,
+          "white_mage_U01": 1,
+          "revive_salts": 1,
+          "potion": 4,
+          "redesignGuard": 6
+        },
+        "enemyActions": {
+          "森王の拳": 2,
+          "薙ぎ払い斬撃": 2,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "earlyHeal",
+        "outcome": "lose",
+        "rounds": 5,
+        "questions": 24,
+        "correct": 23,
+        "entry": [
+          452,
+          521,
+          313,
+          255,
+          403,
+          292
+        ],
+        "mpAtEntry": [
+          93,
+          70,
+          117,
+          48,
+          46,
+          70
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          1120
+        ],
+        "remainingMp": [
+          78,
+          70,
+          115,
+          42,
+          28,
+          55
+        ],
+        "choices": {
+          "thief_A01": 2,
+          "hunter_A01": 3,
+          "white_mage_A01": 3,
+          "black_mage_A01": 3,
+          "warrior_A01": 3,
+          "revive_salts": 1,
+          "potion": 4,
+          "knight_U01": 1,
+          "attack": 4
+        },
+        "enemyActions": {
+          "森王の拳": 2,
+          "力をためている": 1,
+          "森王の震撃": 1,
+          "薙ぎ払い斬撃": 1
+        }
+      },
+      {
+        "mode": "coverHealer",
+        "outcome": "lose",
+        "rounds": 7,
+        "questions": 24,
+        "correct": 23,
+        "entry": [
+          452,
+          521,
+          313,
+          255,
+          403,
+          292
+        ],
+        "mpAtEntry": [
+          93,
+          70,
+          117,
+          48,
+          46,
+          70
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          1754
+        ],
+        "remainingMp": [
+          83,
+          70,
+          107,
+          42,
+          28,
+          60
+        ],
+        "choices": {
+          "thief_A01": 2,
+          "hunter_A01": 3,
+          "attack": 4,
+          "black_mage_A01": 2,
+          "warrior_A01": 2,
+          "white_mage_A01": 3,
+          "white_mage_U01": 1,
+          "knight_A01": 2,
+          "revive_salts": 1,
+          "potion": 4
+        },
+        "enemyActions": {
+          "森王の拳": 2,
+          "薙ぎ払い斬撃": 2,
+          "決戦の構え": 1,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "holdDefenseEX",
+        "outcome": "lose",
+        "rounds": 5,
+        "questions": 24,
+        "correct": 23,
+        "entry": [
+          452,
+          521,
+          313,
+          255,
+          403,
+          292
+        ],
+        "mpAtEntry": [
+          93,
+          70,
+          117,
+          48,
+          46,
+          70
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          1295
+        ],
+        "remainingMp": [
+          78,
+          70,
+          107,
+          39,
+          28,
+          55
+        ],
+        "choices": {
+          "thief_A01": 3,
+          "hunter_A01": 3,
+          "attack": 4,
+          "black_mage_A01": 3,
+          "warrior_A01": 3,
+          "white_mage_A01": 3,
+          "white_mage_U01": 1,
+          "revive_salts": 1,
+          "potion": 3
+        },
+        "enemyActions": {
+          "森王の拳": 2,
+          "薙ぎ払い斬撃": 1,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "combined",
+        "outcome": "win",
+        "rounds": 8,
+        "questions": 39,
+        "correct": 38,
+        "entry": [
+          452,
+          521,
+          313,
+          255,
+          403,
+          292
+        ],
+        "mpAtEntry": [
+          93,
+          70,
+          117,
+          48,
+          46,
+          70
+        ],
+        "hp": [
+          176,
+          240,
+          35,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          0
+        ],
+        "remainingMp": [
+          58,
+          58,
+          87,
+          42,
+          16,
+          50
+        ],
+        "choices": {
+          "thief_A01": 2,
+          "hunter_A01": 5,
+          "white_mage_A01": 6,
+          "black_mage_A01": 4,
+          "warrior_A01": 7,
+          "revive_salts": 1,
+          "potion": 4,
+          "attack": 1,
+          "redesignGuard": 5,
+          "knight_U01": 1,
+          "knight_A01": 3
+        },
+        "enemyActions": {
+          "森王の拳": 3,
+          "力をためている": 1,
+          "森王の震撃": 1,
+          "薙ぎ払い斬撃": 1,
+          "決戦の構え": 1
+        }
+      }
+    ]
+  },
+  {
+    "seed": 3,
+    "rate": 0.95,
+    "battleNumber": 122,
+    "previous": 1299,
+    "jobs": [
+      "warrior",
+      "knight",
+      "white_mage",
+      "thief",
+      "hunter",
+      "black_mage"
+    ],
+    "startingItems": {
+      "return_feather": 1,
+      "ether": 5,
+      "potion": 3
+    },
+    "rows": [
+      {
+        "mode": "baseline",
+        "outcome": "lose",
+        "rounds": 7,
+        "questions": 20,
+        "correct": 19,
+        "entry": [
+          355,
+          445,
+          368,
+          292,
+          0,
+          262
+        ],
+        "mpAtEntry": [
+          115,
+          70,
+          104,
+          59,
+          40,
+          58
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          2122
+        ],
+        "remainingMp": [
+          100,
+          70,
+          99,
+          56,
+          40,
+          48
+        ],
+        "choices": {
+          "thief_A01": 1,
+          "black_mage_A01": 2,
+          "warrior_A01": 3,
+          "attack": 7,
+          "potion": 3,
+          "white_mage_A01": 3,
+          "white_mage_U01": 1
+        },
+        "enemyActions": {
+          "森王の拳": 4,
+          "薙ぎ払い斬撃": 1,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "guard",
+        "outcome": "lose",
+        "rounds": 7,
+        "questions": 21,
+        "correct": 20,
+        "entry": [
+          355,
+          445,
+          368,
+          292,
+          0,
+          262
+        ],
+        "mpAtEntry": [
+          115,
+          70,
+          104,
+          59,
+          40,
+          58
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          2337
+        ],
+        "remainingMp": [
+          100,
+          70,
+          84,
+          56,
+          40,
+          48
+        ],
+        "choices": {
+          "thief_A01": 1,
+          "black_mage_A01": 2,
+          "warrior_A01": 3,
+          "attack": 5,
+          "potion": 3,
+          "white_mage_A01": 4,
+          "white_mage_U01": 1,
+          "redesignGuard": 2
+        },
+        "enemyActions": {
+          "森王の拳": 4,
+          "薙ぎ払い斬撃": 1,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "earlyHeal",
+        "outcome": "lose",
+        "rounds": 6,
+        "questions": 16,
+        "correct": 16,
+        "entry": [
+          355,
+          445,
+          368,
+          292,
+          0,
+          262
+        ],
+        "mpAtEntry": [
+          115,
+          70,
+          104,
+          59,
+          40,
+          58
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          2926
+        ],
+        "remainingMp": [
+          95,
+          70,
+          84,
+          56,
+          40,
+          48
+        ],
+        "choices": {
+          "thief_A01": 1,
+          "black_mage_A01": 2,
+          "warrior_A01": 4,
+          "white_mage_A01": 4,
+          "attack": 1,
+          "potion": 3,
+          "white_mage_U01": 1
+        },
+        "enemyActions": {
+          "森王の拳": 5,
+          "薙ぎ払い斬撃": 1
+        }
+      },
+      {
+        "mode": "coverHealer",
+        "outcome": "lose",
+        "rounds": 8,
+        "questions": 21,
+        "correct": 20,
+        "entry": [
+          355,
+          445,
+          368,
+          292,
+          0,
+          262
+        ],
+        "mpAtEntry": [
+          115,
+          70,
+          104,
+          59,
+          40,
+          58
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          2310
+        ],
+        "remainingMp": [
+          100,
+          70,
+          84,
+          56,
+          40,
+          48
+        ],
+        "choices": {
+          "thief_A01": 1,
+          "black_mage_A01": 2,
+          "warrior_A01": 3,
+          "attack": 6,
+          "potion": 3,
+          "white_mage_A01": 4,
+          "knight_A01": 1,
+          "white_mage_U01": 1
+        },
+        "enemyActions": {
+          "森王の拳": 3,
+          "薙ぎ払い斬撃": 3,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "holdDefenseEX",
+        "outcome": "lose",
+        "rounds": 9,
+        "questions": 23,
+        "correct": 22,
+        "entry": [
+          355,
+          445,
+          368,
+          292,
+          0,
+          262
+        ],
+        "mpAtEntry": [
+          115,
+          70,
+          104,
+          59,
+          40,
+          58
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          1590
+        ],
+        "remainingMp": [
+          95,
+          70,
+          84,
+          56,
+          40,
+          48
+        ],
+        "choices": {
+          "thief_A01": 1,
+          "black_mage_A01": 2,
+          "warrior_A01": 4,
+          "attack": 8,
+          "potion": 3,
+          "white_mage_A01": 4,
+          "knight_U01": 1
+        },
+        "enemyActions": {
+          "森王の拳": 4,
+          "薙ぎ払い斬撃": 2,
+          "力をためている": 1,
+          "森王の震撃": 1,
+          "決戦の構え": 1
+        }
+      },
+      {
+        "mode": "combined",
+        "outcome": "lose",
+        "rounds": 5,
+        "questions": 15,
+        "correct": 15,
+        "entry": [
+          355,
+          445,
+          368,
+          292,
+          0,
+          262
+        ],
+        "mpAtEntry": [
+          115,
+          70,
+          104,
+          59,
+          40,
+          58
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          3074
+        ],
+        "remainingMp": [
+          100,
+          70,
+          89,
+          56,
+          40,
+          48
+        ],
+        "choices": {
+          "thief_A01": 1,
+          "black_mage_A01": 2,
+          "warrior_A01": 3,
+          "white_mage_A01": 3,
+          "attack": 2,
+          "knight_A01": 1,
+          "potion": 3
+        },
+        "enemyActions": {
+          "森王の拳": 4,
+          "薙ぎ払い斬撃": 1
+        }
+      }
+    ]
+  },
+  {
+    "seed": 3,
+    "rate": 0.95,
+    "battleNumber": 136,
+    "previous": 1426,
+    "jobs": [
+      "warrior",
+      "knight",
+      "white_mage",
+      "thief",
+      "hunter",
+      "black_mage"
+    ],
+    "startingItems": {
+      "return_feather": 1,
+      "ether": 4,
+      "revive_salts": 1
+    },
+    "rows": [
+      {
+        "mode": "baseline",
+        "outcome": "lose",
+        "rounds": 8,
+        "questions": 23,
+        "correct": 22,
+        "entry": [
+          380,
+          443,
+          363,
+          228,
+          209,
+          341
+        ],
+        "mpAtEntry": [
+          96,
+          92,
+          97,
+          52,
+          58,
+          65
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          972
+        ],
+        "remainingMp": [
+          76,
+          92,
+          94,
+          40,
+          46,
+          50
+        ],
+        "choices": {
+          "thief_A01": 5,
+          "hunter_A01": 2,
+          "black_mage_A01": 3,
+          "warrior_A01": 4,
+          "white_mage_A01": 5,
+          "revive_salts": 1,
+          "attack": 3
+        },
+        "enemyActions": {
+          "森王の拳": 3,
+          "森王の震撃・決戦": 2,
+          "薙ぎ払い斬撃": 1,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "guard",
+        "outcome": "lose",
+        "rounds": 8,
+        "questions": 23,
+        "correct": 22,
+        "entry": [
+          380,
+          443,
+          363,
+          228,
+          209,
+          341
+        ],
+        "mpAtEntry": [
+          96,
+          92,
+          97,
+          52,
+          58,
+          65
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          1007
+        ],
+        "remainingMp": [
+          76,
+          92,
+          94,
+          40,
+          46,
+          50
+        ],
+        "choices": {
+          "thief_A01": 5,
+          "hunter_A01": 2,
+          "black_mage_A01": 3,
+          "warrior_A01": 4,
+          "white_mage_A01": 5,
+          "revive_salts": 1,
+          "attack": 2,
+          "redesignGuard": 1
+        },
+        "enemyActions": {
+          "森王の拳": 4,
+          "森王の震撃・決戦": 1,
+          "薙ぎ払い斬撃": 1,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "earlyHeal",
+        "outcome": "lose",
+        "rounds": 6,
+        "questions": 22,
+        "correct": 21,
+        "entry": [
+          380,
+          443,
+          363,
+          228,
+          209,
+          341
+        ],
+        "mpAtEntry": [
+          96,
+          92,
+          97,
+          52,
+          58,
+          65
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          1106
+        ],
+        "remainingMp": [
+          76,
+          92,
+          67,
+          37,
+          46,
+          50
+        ],
+        "choices": {
+          "thief_A01": 6,
+          "hunter_A01": 2,
+          "black_mage_A01": 3,
+          "warrior_A01": 4,
+          "white_mage_A01": 6,
+          "revive_salts": 1
+        },
+        "enemyActions": {
+          "森王の拳": 4,
+          "森王の震撃・決戦": 1,
+          "薙ぎ払い斬撃": 1
+        }
+      },
+      {
+        "mode": "coverHealer",
+        "outcome": "lose",
+        "rounds": 8,
+        "questions": 23,
+        "correct": 22,
+        "entry": [
+          380,
+          443,
+          363,
+          228,
+          209,
+          341
+        ],
+        "mpAtEntry": [
+          96,
+          92,
+          97,
+          52,
+          58,
+          65
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          972
+        ],
+        "remainingMp": [
+          76,
+          92,
+          94,
+          40,
+          46,
+          50
+        ],
+        "choices": {
+          "thief_A01": 5,
+          "hunter_A01": 2,
+          "black_mage_A01": 3,
+          "warrior_A01": 4,
+          "white_mage_A01": 5,
+          "revive_salts": 1,
+          "attack": 3
+        },
+        "enemyActions": {
+          "森王の拳": 3,
+          "森王の震撃・決戦": 2,
+          "薙ぎ払い斬撃": 1,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "holdDefenseEX",
+        "outcome": "lose",
+        "rounds": 8,
+        "questions": 23,
+        "correct": 22,
+        "entry": [
+          380,
+          443,
+          363,
+          228,
+          209,
+          341
+        ],
+        "mpAtEntry": [
+          96,
+          92,
+          97,
+          52,
+          58,
+          65
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          972
+        ],
+        "remainingMp": [
+          76,
+          92,
+          94,
+          40,
+          46,
+          50
+        ],
+        "choices": {
+          "thief_A01": 5,
+          "hunter_A01": 2,
+          "black_mage_A01": 3,
+          "warrior_A01": 4,
+          "white_mage_A01": 5,
+          "revive_salts": 1,
+          "attack": 3
+        },
+        "enemyActions": {
+          "森王の拳": 3,
+          "森王の震撃・決戦": 2,
+          "薙ぎ払い斬撃": 1,
+          "力をためている": 1,
+          "森王の震撃": 1
+        }
+      },
+      {
+        "mode": "combined",
+        "outcome": "lose",
+        "rounds": 6,
+        "questions": 22,
+        "correct": 21,
+        "entry": [
+          380,
+          443,
+          363,
+          228,
+          209,
+          341
+        ],
+        "mpAtEntry": [
+          96,
+          92,
+          97,
+          52,
+          58,
+          65
+        ],
+        "hp": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "remainingEnemy": [
+          1106
+        ],
+        "remainingMp": [
+          76,
+          92,
+          67,
+          37,
+          46,
+          50
+        ],
+        "choices": {
+          "thief_A01": 6,
+          "hunter_A01": 2,
+          "black_mage_A01": 3,
+          "warrior_A01": 4,
+          "white_mage_A01": 6,
+          "revive_salts": 1
+        },
+        "enemyActions": {
+          "森王の拳": 4,
+          "森王の震撃・決戦": 1,
+          "薙ぎ払い斬撃": 1
+        }
+      }
+    ]
+  }
+]

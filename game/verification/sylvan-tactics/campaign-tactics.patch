@@ -1,0 +1,62 @@
+--- a/game/verification/difficulty-design/campaign-play.mjs
++++ b/game/verification/difficulty-design/campaign-play.mjs
+@@ -9,7 +9,7 @@
+ import { GameSession } from '../../js/save.js';
+ import { afterBattle, chooseWorldBounty, returnItems, returnToTown, useIncense, useItemOutsideBattle, startNextBattle, startRun, travelWorldExit } from '../../js/dungeon.js';
+ import { exitChoices, worldEntries } from "../../js/world-journey.js";
+-import { actionOptions, nextTurn, prepareQuizAction, resolvePending, setPending } from '../../js/battle.js';
++import { actionOptions, enemyIntent, nextTurn, prepareQuizAction, resolvePending, setPending } from '../../js/battle.js';
+ import { aptitudeGrade, canEquip, equipRecommended, gearDef, maxHp, maxMp, SLOTS } from '../../js/character.js';
+ import { availableJobs, changeJob, commonBlock, learnCommon, equipBlock, equipSkill, jobChangeFee, learnAndEquipSkill, learnBlock, learnedSkillLevel, usedSkillLevel, unequipSkill, upgradeSkill, upgradeSkillBlock } from '../../js/growth.js';
+ import { goldJobCandidates, goldJobUnlockFee, unlockJob } from '../../js/temple.js';
+@@ -32,6 +32,7 @@
+ import { WEIGHT_C } from '../../js/equipment-weight.js';
+ const liveData=await loadLiveData();
+ let data=liveData;
++const gateTactics=process.env.EQ_SYLVAN_TACTICS ?? "baseline";
+ const stageMode=process.env.EQ_STAGE7_ROUTE ?? 'live';
+ assert(['live','single','three'].includes(stageMode));
+ const stageSources=process.env.EQ_STAGE7_MASTER ? JSON.parse(readFileSync(process.env.EQ_STAGE7_MASTER,'utf8')) : undefined;
+@@ -633,6 +634,17 @@
+     if(f)row.worldEncounter={...row.worldEncounter,formation:{...f,counts:{1:70,2:30},patterns:f.patterns.map(p=>
+       ({...p,weight:({'12a-2A':40,'12a-2B':10,'12a-2C':5})[p.id]??p.weight}))}};
+    }
++   const prepareGate=['supply','both'].includes(gateTactics)&&r.dungeonId===goalIds[2]&&r.floor>=3;
++   if(prepareGate){
++    const indices=s.game.party.map((_,i)=>i).sort((a,b)=>Number(s.game.party[b].job==='white_mage')-Number(s.game.party[a].job==='white_mage'));
++    for(const i of indices){
++     const m=s.game.party[i];
++     if(m.hp<=0&&s.game.items.revive_salts)track('gateRevive',()=>useItemOutsideBattle(data,s.game,'revive_salts',i));
++     for(const id of ['hi_potion','potion'])
++      while(m.hp>0&&m.hp<maxHp(data,m)*.7&&s.game.items[id])
++       track('gateHeal',()=>useItemOutsideBattle(data,s.game,id,i));
++    }
++   }
+    startNextBattle(data,s);
+    if(s.run.state==='bounty_choice')chooseWorldBounty(data,s,'skip',s.run.bountyEncounter.instanceId);
+    const b=s.run.battle, node=byId.get(r.dungeonId), star=node.rank;
+@@ -703,7 +715,7 @@
+    }
+    if(!a.firstStar2&&star>=2)a.firstStar2={battles:a.battles+1,trips:a.trips};
+    if(((traceBossState&&node.id==='map3_drowned_quarter'&&[3,6].includes(r.floor))||
+-     (snapshotSitesArg.includes(node.id)&&b.enemies.some(e=>e.boss&&!e.bounty)))&&!a.bossStates.some(x=>x.site===node.id&&x.floor===r.floor)){
++     (snapshotSitesArg.includes(node.id)&&b.enemies.some(e=>e.boss&&!e.bounty)))&&(!a.bossStates.some(x=>x.site===node.id&&x.floor===r.floor)||process.env.EQ_SYLVAN_ALL==='1')){
+     a.bossStates.push({site:node.id,floor:r.floor,trip:a.trips,battleNumber:a.battles+1,game:structuredClone(s.game),battle:structuredClone(b)});
+    }
+    const vitals=()=>s.game.party.map((m,i)=>({
+@@ -746,10 +758,13 @@
+      const optionsReady=options.ultimates.filter(o=>!o.reason);
+      for(const o of optionsReady) a.stage7.availability[o.skill.id]??={battle:a.battles+1,questions:a.asked+asked,trip:a.trips,star};
+      const weak=s.game.party.some(m=>m.hp>0&&m.hp/maxHp(data,m)<.5);
+-     const preferred=weak?'white_mage_U01':boss?'knight_U01':'warrior_U01';
++     const targetBoss=b.enemies.find(e=>e.monsterId==='map2_gate_sylvan'&&e.hp>0);
++     const hold=Boolean(targetBoss&&['hold','both'].includes(gateTactics));
++     const warned=hold&&enemyIntent(data,targetBoss,b.round).warning;
++     const preferred=warned?'knight_U01':weak?'white_mage_U01':boss?'knight_U01':'warrior_U01';
+      const pick=optionsReady.find(o=>o.skill.id===preferred)??optionsReady.find(o=>o.skill.id==='warrior_U01');
+      const enemy=b.enemies.findIndex(e=>e.hp>0);
+-     if(pick&&enemy>=0)action={type:'skill',skillId:pick.skill.id,target:enemy};
++     if(pick&&enemy>=0&&(!hold||warned||weak))action={type:'skill',skillId:pick.skill.id,target:enemy};
+     }
+     if(!trial)setPending(b,action,{wordId:'synthetic-answer'});
+     const correct=answer()<opts.rate;nCorrect+=Number(correct);

@@ -1,20 +1,21 @@
 // Test-only equipment instances under synthetic IDs: no overwrite of live gear,
 // optional quality/strength fixtures use current curves, not roll/loot/save changes.
-import { canEquip, gearDef, makeGear, maxHp, maxMp, weaponPower } from '../../js/character.js';
+import { canEquip, equipmentArmorStats, gearDef, makeGear, maxHp, maxMp, weaponPower } from '../../js/character.js';
 import { memberCombatGeneration, DEX_COMBAT, stagedWeaponBalance } from '../../js/combat-rulebook.js';
 import { weaponHands } from '../../js/dual-wield.js';
 import { definitionWeight } from '../../js/equipment-weight.js';
 import { RARITY_FIRST, RARITY_FIRST_IDS } from '../../js/rarity-first.js';
-import { equipmentTier } from '../../js/equipment-scaling.js';
-import { AFFIX_V2 } from '../../js/affix-rulebook-v2.js';
+import { accessoryEnhancementProfile, equipmentTier } from '../../js/equipment-scaling.js';
+import { AFFIX_V2, affixV2CommonBasis, affixV2Sample, commonAffixV2Candidates } from '../../js/affix-rulebook-v2.js';
 import { ARMOR_DEFINITION_V1 } from '../../js/individual-equipment.js';
 import { STAGE7_GENERATION } from './runtime.mjs';
 
-const designedArmorSlots=new Set(['head','body','arm','shield','cloak']); // accessory fixed scale is separate
+const designedArmorSlots=new Set(['head','body','arm','shield','cloak']);
 const armorStats=new Set(['HP','MP','STR','DEX','MAG','DEF','RES','SPD','LUK']);
 // Only stat and resistance IDs with existing concrete readers. Leave custom
 // triggers, aliases, and bespoke rules out until each is implementation-audited.
-const supportedFixed=new Set(['HP','MP','STR','DEX','MAG','DEF','RES','SPD','LUK','CRT','EVA','HIT']);
+const supportedPreparedAffix=new Set(['HP','MP','STR','DEX','MAG','DEF','RES','SPD','LUK','NORMAL_DMG']);
+const supportedFixed=new Set(['HP','MP','STR','DEX','MAG','DEF','RES','SPD','LUK','CRT','EVA','HIT','NORMAL_DMG']);
 
 export function stage7EquipmentCoverage(data,row,member) {
   if(!row) return ['missing manifest row'];
@@ -33,7 +34,13 @@ export function stage7EquipmentCoverage(data,row,member) {
     if(Object.keys(row.base).length!==1||!Number.isFinite(row.base.weaponPower)||row.base.weaponPower<=0)
       reasons.push('unusable weapon power definition');
   } else {
-    if(!designedArmorSlots.has(row.slot)) reasons.push('unsupported armor/accessory slot');
+    if(row.slot==='accessory') {
+      const profile=accessoryEnhancementProfile(data,live);
+      if(!profile||live.kind!==row.category) reasons.push('accessory class has no corresponding live curve');
+      if(!profile||Object.keys(row.base).length!==1||!Number.isInteger(row.base[profile.stat.toUpperCase()])
+        ||row.base[profile.stat.toUpperCase()]<=0)
+        reasons.push('only native accessory primary stats are supported');
+    } else if(!designedArmorSlots.has(row.slot)) reasons.push('unsupported armor/accessory slot');
     if(['head','body','arm'].includes(row.slot)&&live.armorWeight!==row.category) reasons.push('armor class mismatch');
     if(row.slot==='shield'&&live.kind!==row.category) reasons.push('shield class mismatch');
     if(!Object.keys(row.base).length||Object.entries(row.base).some(([stat,n])=>!armorStats.has(stat)||!Number.isFinite(n)||n<0))
@@ -48,8 +55,8 @@ export function equipStage7Common(session, member, slot, row) {
 }
 
 /** Benchmark a prepared rarity/enhancement individual; no acquisition or affix-roll guarantee. */
-export function equipStage7Progression(session, member, slot, row, {rarity = 'common', enhancement = 0} = {}) {
-  return equipCandidate(session, member, slot, row, {rarity, enhancement});
+export function equipStage7Progression(session, member, slot, row, {rarity = 'common', enhancement = 0, affixPositions = {}} = {}) {
+  return equipCandidate(session, member, slot, row, {rarity, enhancement, affixPositions});
 }
 
 function equipCandidate(session, member, slot, row, progression) {
@@ -66,7 +73,7 @@ function equipCandidate(session, member, slot, row, progression) {
     const settings=data.balance.loot_refresh?.rarityFirst;
     if(!settings||![settings.gapFill?.[rank],settings.enhanceGapPerLevel,settings.starOneWeaponBase].every(Number.isFinite))
       throw new Error('Missing rarity-first performance curves');
-    stats={rarity,enhancement,fill:settings.gapFill[rank],step:settings.enhanceGapPerLevel,starOne:settings.starOneWeaponBase};
+    stats={rarity,rank,enhancement,fill:settings.gapFill[rank],step:settings.enhanceGapPerLevel,starOne:settings.starOneWeaponBase};
   }
   const syntheticId=(progression?'__stage7_progression_':'__stage7_common_') + row.id;
   const fixed=Object.fromEntries((row.fixedEffects??[]).map(e=>[e.id,e.amount]));
@@ -89,9 +96,30 @@ function equipCandidate(session, member, slot, row, progression) {
     working.equipmentRules.handsGenerations[generation]={...data.equipmentRules?.handsGenerations?.[generation],
       [syntheticId]:row.hands};
   }
+  const prepared={};
+  const positions=progression?.affixPositions;
+  if(positions!=null) {
+    if(Object.getPrototypeOf(positions)!==Object.prototype||Object.keys(positions).length>stats.rank)
+      throw new Error('Invalid Stage 7 fixture affix slot count');
+    if(Object.keys(positions).length) {
+      const multiplier=data.balance.loot_refresh?.affixMultiplier;
+      if(!data.affixV2||!Number.isFinite(multiplier)||multiplier<=0)
+        throw new Error('Missing current affix generation settings');
+      const eligible=new Map(commonAffixV2Candidates(working,def).map(rule=>[rule.id,rule]));
+      for(const [id,position] of Object.entries(positions)){
+        const rule=eligible.get(id);
+        if(!supportedPreparedAffix.has(id)||!rule?.numeric||!Number.isFinite(position)||position<0||position>1)
+          throw new Error('Unsupported Stage 7 fixture affix: '+id);
+        prepared[id]=affixV2Sample(affixV2CommonBasis(working,def,rule,'common'),()=>position,multiplier);
+      }
+    }
+  }
   const tempSequence={nextUid:game.nextUid};
   const instance=makeGear(tempSequence,syntheticId,{effectSchema:AFFIX_V2,
     ...(stats&&{rarity:stats.rarity,enh:stats.enhancement}),
+    ...(Object.keys(prepared).length&&{affixes:prepared,affixOrigins:Object.fromEntries(Object.keys(prepared).map(id=>[id,'common'])),
+      affixGeneration:AFFIX_V2,affixContext:{source:'drop',workshopMultiplier:data.balance.loot_refresh.affixMultiplier,
+        rawIncludes:['star','rarity','workshop']}}),
     armorRulesGeneration:row.slot==='weapon'?0:ARMOR_DEFINITION_V1});
   // Intentional neutral base scale: the proposal is already the final
   // common/+0 integer weapon power (#514), not a pre-weapon-kind multiplier.
@@ -99,6 +127,14 @@ function equipCandidate(session, member, slot, row, progression) {
   instance.dropBaseMultiplier=1;
   if(stats)Object.assign(instance,{dropRarityGeneration:RARITY_FIRST,dropRarityFill:stats.fill,
     dropRarityEnhance:stats.step,dropRarityStarOneBase:stats.starOne});
+  if(row.slot==='accessory') {
+    const profile=accessoryEnhancementProfile(working,def);
+    const authored=row.base[profile.stat.toUpperCase()];
+    if(stats) instance.dropLineupAccessoryMultiplier=authored/profile.base;
+    const zero={...instance,enh:0,dropRarityFill:0};
+    if(equipmentArmorStats(working,member,zero)[profile.stat]!==authored)
+      throw new Error('Authored accessory base was not preserved by engine');
+  }
   if(row.slot==='weapon') {
     const type=working.weaponTypes.get(def.kind);
     const staged=stagedWeaponBalance(working,def.kind,DEX_COMBAT);
