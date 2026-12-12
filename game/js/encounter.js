@@ -1,6 +1,6 @@
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 // 出てくる敵を決める（ダンジョンと階から）。
-import { makeEnemy } from './battle.js?v=enemy-tactics-map1-3';
+import { makeEnemy } from './battle.js?v=enemy-tactics-map2-1';
 import { affixSum } from './character.js?v=status-after-mnd-1';
 import { memberMods } from './growth.js?v=status-after-mnd-1';
 import { rollMonsterElite } from './monster-stats.js?v=fixed-monsters-1';
