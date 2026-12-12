@@ -1,0 +1,1367 @@
+{
+  "baseline": "87c91398bea5f11db2e48ca9c8da6579b4349c4c",
+  "factorial": {
+    "inputs": {
+      "stars": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "scopes": [
+        "expedition"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "samples": 2,
+      "quality": "rare",
+      "enhancement": 0,
+      "mpDetail": true
+    },
+    "factors": [
+      "weight",
+      "c50",
+      "growth",
+      "skillMp",
+      "skillPower"
+    ],
+    "casesPerArm": 14,
+    "trials": 462,
+    "battles": 1386,
+    "perArm": [
+      {
+        "clear": 1,
+        "questions": 30.714285714285715,
+        "uses": 22.428571428571427,
+        "quotes": 116.85714285714286,
+        "grossPaid": 116.85714285714286,
+        "paidEvents": 22.428571428571427,
+        "actorSpentNet": 116.85714285714286,
+        "normalActions": 8.285714285714286,
+        "normalNet": 23.571428571428573,
+        "skillPartyNet": -116.85714285714286,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 617.8571428571429,
+        "endMinusStart": -93.28571428571429
+      },
+      {
+        "clear": 1,
+        "questions": 33.142857142857146,
+        "uses": 24.357142857142858,
+        "quotes": 132.71428571428572,
+        "grossPaid": 132.71428571428572,
+        "paidEvents": 24.357142857142858,
+        "actorSpentNet": 132.71428571428572,
+        "normalActions": 8.785714285714286,
+        "normalNet": 28.142857142857142,
+        "skillPartyNet": -132.71428571428572,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 599.7142857142857,
+        "endMinusStart": -104.57142857142857
+      },
+      {
+        "clear": 1,
+        "questions": 34.57142857142857,
+        "uses": 25,
+        "quotes": 136.28571428571428,
+        "grossPaid": 136.28571428571428,
+        "paidEvents": 25,
+        "actorSpentNet": 136.28571428571428,
+        "normalActions": 9.571428571428571,
+        "normalNet": 29.357142857142858,
+        "skillPartyNet": -136.28571428571428,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 604.2142857142857,
+        "endMinusStart": -106.92857142857143
+      },
+      {
+        "clear": 1,
+        "questions": 36.92857142857143,
+        "uses": 26.857142857142858,
+        "quotes": 149.21428571428572,
+        "grossPaid": 149.21428571428572,
+        "paidEvents": 26.857142857142858,
+        "actorSpentNet": 149.21428571428572,
+        "normalActions": 10.071428571428571,
+        "normalNet": 36.5,
+        "skillPartyNet": -149.21428571428572,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 591.5714285714286,
+        "endMinusStart": -112.71428571428571
+      },
+      {
+        "clear": 1,
+        "questions": 29.357142857142858,
+        "uses": 21.928571428571427,
+        "quotes": 115.85714285714286,
+        "grossPaid": 115.85714285714286,
+        "paidEvents": 21.928571428571427,
+        "actorSpentNet": 115.85714285714286,
+        "normalActions": 7.428571428571429,
+        "normalNet": 23.928571428571427,
+        "skillPartyNet": -115.85714285714286,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 619.2142857142857,
+        "endMinusStart": -91.92857142857143
+      },
+      {
+        "clear": 1,
+        "questions": 31.642857142857142,
+        "uses": 24.071428571428573,
+        "quotes": 128.92857142857142,
+        "grossPaid": 128.92857142857142,
+        "paidEvents": 24.071428571428573,
+        "actorSpentNet": 128.92857142857142,
+        "normalActions": 7.571428571428571,
+        "normalNet": 27.785714285714285,
+        "skillPartyNet": -128.92857142857142,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 603.1428571428571,
+        "endMinusStart": -101.14285714285714
+      },
+      {
+        "clear": 1,
+        "questions": 33.714285714285715,
+        "uses": 24.642857142857142,
+        "quotes": 135.42857142857142,
+        "grossPaid": 135.42857142857142,
+        "paidEvents": 24.642857142857142,
+        "actorSpentNet": 135.42857142857142,
+        "normalActions": 9.071428571428571,
+        "normalNet": 27.714285714285715,
+        "skillPartyNet": -135.42857142857142,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 603.4285714285714,
+        "endMinusStart": -107.71428571428571
+      },
+      {
+        "clear": 1,
+        "questions": 36.285714285714285,
+        "uses": 26.642857142857142,
+        "quotes": 149.78571428571428,
+        "grossPaid": 149.78571428571428,
+        "paidEvents": 26.642857142857142,
+        "actorSpentNet": 149.78571428571428,
+        "normalActions": 9.642857142857142,
+        "normalNet": 32.214285714285715,
+        "skillPartyNet": -149.78571428571428,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 586.7142857142857,
+        "endMinusStart": -117.57142857142857
+      },
+      {
+        "clear": 1,
+        "questions": 30.785714285714285,
+        "uses": 22.357142857142858,
+        "quotes": 168.35714285714286,
+        "grossPaid": 168.35714285714286,
+        "paidEvents": 22.357142857142858,
+        "actorSpentNet": 168.35714285714286,
+        "normalActions": 8.428571428571429,
+        "normalNet": 27.142857142857142,
+        "skillPartyNet": -168.35714285714286,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 569.9285714285714,
+        "endMinusStart": -141.21428571428572
+      },
+      {
+        "clear": 1,
+        "questions": 33.214285714285715,
+        "uses": 24.285714285714285,
+        "quotes": 189.78571428571428,
+        "grossPaid": 189.78571428571428,
+        "paidEvents": 24.285714285714285,
+        "actorSpentNet": 189.78571428571428,
+        "normalActions": 8.928571428571429,
+        "normalNet": 30.785714285714285,
+        "skillPartyNet": -189.78571428571428,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 545.2857142857143,
+        "endMinusStart": -159
+      },
+      {
+        "clear": 1,
+        "questions": 34.57142857142857,
+        "uses": 25,
+        "quotes": 196.78571428571428,
+        "grossPaid": 196.78571428571428,
+        "paidEvents": 25,
+        "actorSpentNet": 196.78571428571428,
+        "normalActions": 9.571428571428571,
+        "normalNet": 31.5,
+        "skillPartyNet": -196.78571428571428,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 545.8571428571429,
+        "endMinusStart": -165.28571428571428
+      },
+      {
+        "clear": 1,
+        "questions": 36.92857142857143,
+        "uses": 26.857142857142858,
+        "quotes": 214.35714285714286,
+        "grossPaid": 214.35714285714286,
+        "paidEvents": 26.857142857142858,
+        "actorSpentNet": 214.35714285714286,
+        "normalActions": 10.071428571428571,
+        "normalNet": 40.142857142857146,
+        "skillPartyNet": -214.35714285714286,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 530.0714285714286,
+        "endMinusStart": -174.21428571428572
+      },
+      {
+        "clear": 1,
+        "questions": 29.142857142857142,
+        "uses": 21.928571428571427,
+        "quotes": 166.92857142857142,
+        "grossPaid": 166.92857142857142,
+        "paidEvents": 21.928571428571427,
+        "actorSpentNet": 166.92857142857142,
+        "normalActions": 7.214285714285714,
+        "normalNet": 25,
+        "skillPartyNet": -166.92857142857142,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 569.2142857142857,
+        "endMinusStart": -141.92857142857142
+      },
+      {
+        "clear": 1,
+        "questions": 31.714285714285715,
+        "uses": 24.071428571428573,
+        "quotes": 185.85714285714286,
+        "grossPaid": 185.85714285714286,
+        "paidEvents": 24.071428571428573,
+        "actorSpentNet": 185.85714285714286,
+        "normalActions": 7.642857142857143,
+        "normalNet": 29.428571428571427,
+        "skillPartyNet": -185.85714285714286,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 547.8571428571429,
+        "endMinusStart": -156.42857142857142
+      },
+      {
+        "clear": 1,
+        "questions": 33.785714285714285,
+        "uses": 24.642857142857142,
+        "quotes": 194.57142857142858,
+        "grossPaid": 194.57142857142858,
+        "paidEvents": 24.642857142857142,
+        "actorSpentNet": 194.57142857142858,
+        "normalActions": 9.142857142857142,
+        "normalNet": 29.071428571428573,
+        "skillPartyNet": -194.57142857142858,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 545.6428571428571,
+        "endMinusStart": -165.5
+      },
+      {
+        "clear": 1,
+        "questions": 36.5,
+        "uses": 26.571428571428573,
+        "quotes": 213.14285714285714,
+        "grossPaid": 213.14285714285714,
+        "paidEvents": 26.571428571428573,
+        "actorSpentNet": 213.14285714285714,
+        "normalActions": 9.928571428571429,
+        "normalNet": 35.714285714285715,
+        "skillPartyNet": -213.14285714285714,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 526.8571428571429,
+        "endMinusStart": -177.42857142857142
+      },
+      {
+        "clear": 1,
+        "questions": 31.142857142857142,
+        "uses": 22.571428571428573,
+        "quotes": 119.78571428571429,
+        "grossPaid": 119.78571428571429,
+        "paidEvents": 22.571428571428573,
+        "actorSpentNet": 119.78571428571429,
+        "normalActions": 8.571428571428571,
+        "normalNet": 24.714285714285715,
+        "skillPartyNet": -119.78571428571429,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 616.0714285714286,
+        "endMinusStart": -95.07142857142857
+      },
+      {
+        "clear": 1,
+        "questions": 33.714285714285715,
+        "uses": 24.571428571428573,
+        "quotes": 132.35714285714286,
+        "grossPaid": 132.35714285714286,
+        "paidEvents": 24.571428571428573,
+        "actorSpentNet": 132.35714285714286,
+        "normalActions": 9.142857142857142,
+        "normalNet": 27.071428571428573,
+        "skillPartyNet": -132.35714285714286,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 599,
+        "endMinusStart": -105.28571428571429
+      },
+      {
+        "clear": 1,
+        "questions": 34.92857142857143,
+        "uses": 25,
+        "quotes": 134.85714285714286,
+        "grossPaid": 134.85714285714286,
+        "paidEvents": 25,
+        "actorSpentNet": 134.85714285714286,
+        "normalActions": 9.928571428571429,
+        "normalNet": 29.571428571428573,
+        "skillPartyNet": -134.85714285714286,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 605.8571428571429,
+        "endMinusStart": -105.28571428571429
+      },
+      {
+        "clear": 1,
+        "questions": 37.142857142857146,
+        "uses": 27,
+        "quotes": 152.35714285714286,
+        "grossPaid": 152.35714285714286,
+        "paidEvents": 27,
+        "actorSpentNet": 152.35714285714286,
+        "normalActions": 10.142857142857142,
+        "normalNet": 34.214285714285715,
+        "skillPartyNet": -152.35714285714286,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 586.1428571428571,
+        "endMinusStart": -118.14285714285714
+      },
+      {
+        "clear": 1,
+        "questions": 29.857142857142858,
+        "uses": 22.5,
+        "quotes": 117.21428571428571,
+        "grossPaid": 117.21428571428571,
+        "paidEvents": 22.5,
+        "actorSpentNet": 117.21428571428571,
+        "normalActions": 7.357142857142857,
+        "normalNet": 25,
+        "skillPartyNet": -117.21428571428571,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 618.9285714285714,
+        "endMinusStart": -92.21428571428571
+      },
+      {
+        "clear": 1,
+        "questions": 31.785714285714285,
+        "uses": 24.071428571428573,
+        "quotes": 128.92857142857142,
+        "grossPaid": 128.92857142857142,
+        "paidEvents": 24.071428571428573,
+        "actorSpentNet": 128.92857142857142,
+        "normalActions": 7.714285714285714,
+        "normalNet": 27.642857142857142,
+        "skillPartyNet": -128.92857142857142,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 603,
+        "endMinusStart": -101.28571428571429
+      },
+      {
+        "clear": 1,
+        "questions": 33.92857142857143,
+        "uses": 24.714285714285715,
+        "quotes": 136,
+        "grossPaid": 136,
+        "paidEvents": 24.714285714285715,
+        "actorSpentNet": 136,
+        "normalActions": 9.214285714285714,
+        "normalNet": 28.428571428571427,
+        "skillPartyNet": -136,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 603.5714285714286,
+        "endMinusStart": -107.57142857142857
+      },
+      {
+        "clear": 1,
+        "questions": 36.285714285714285,
+        "uses": 26.642857142857142,
+        "quotes": 147.07142857142858,
+        "grossPaid": 147.07142857142858,
+        "paidEvents": 26.642857142857142,
+        "actorSpentNet": 147.07142857142858,
+        "normalActions": 9.642857142857142,
+        "normalNet": 35.714285714285715,
+        "skillPartyNet": -147.07142857142858,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 592.9285714285714,
+        "endMinusStart": -111.35714285714286
+      },
+      {
+        "clear": 1,
+        "questions": 31.142857142857142,
+        "uses": 22.571428571428573,
+        "quotes": 175.35714285714286,
+        "grossPaid": 175.35714285714286,
+        "paidEvents": 22.571428571428573,
+        "actorSpentNet": 175.35714285714286,
+        "normalActions": 8.571428571428571,
+        "normalNet": 28.714285714285715,
+        "skillPartyNet": -175.35714285714286,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 564.5,
+        "endMinusStart": -146.64285714285714
+      },
+      {
+        "clear": 1,
+        "questions": 33.785714285714285,
+        "uses": 24.5,
+        "quotes": 194.5,
+        "grossPaid": 194.5,
+        "paidEvents": 24.5,
+        "actorSpentNet": 194.5,
+        "normalActions": 9.285714285714286,
+        "normalNet": 30.428571428571427,
+        "skillPartyNet": -194.5,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 540.2142857142857,
+        "endMinusStart": -164.07142857142858
+      },
+      {
+        "clear": 1,
+        "questions": 34.92857142857143,
+        "uses": 25,
+        "quotes": 198.57142857142858,
+        "grossPaid": 198.57142857142858,
+        "paidEvents": 25,
+        "actorSpentNet": 198.57142857142858,
+        "normalActions": 9.928571428571429,
+        "normalNet": 32.357142857142854,
+        "skillPartyNet": -198.57142857142858,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 544.9285714285714,
+        "endMinusStart": -166.21428571428572
+      },
+      {
+        "clear": 1,
+        "questions": 37.142857142857146,
+        "uses": 26.928571428571427,
+        "quotes": 221,
+        "grossPaid": 221,
+        "paidEvents": 26.928571428571427,
+        "actorSpentNet": 221,
+        "normalActions": 10.214285714285714,
+        "normalNet": 38.214285714285715,
+        "skillPartyNet": -221,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 521.5,
+        "endMinusStart": -182.78571428571428
+      },
+      {
+        "clear": 1,
+        "questions": 29.642857142857142,
+        "uses": 22.357142857142858,
+        "quotes": 172.14285714285714,
+        "grossPaid": 172.14285714285714,
+        "paidEvents": 22.357142857142858,
+        "actorSpentNet": 172.14285714285714,
+        "normalActions": 7.285714285714286,
+        "normalNet": 28.571428571428573,
+        "skillPartyNet": -172.14285714285714,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 567.5714285714286,
+        "endMinusStart": -143.57142857142858
+      },
+      {
+        "clear": 1,
+        "questions": 31.714285714285715,
+        "uses": 24.071428571428573,
+        "quotes": 189,
+        "grossPaid": 189,
+        "paidEvents": 24.071428571428573,
+        "actorSpentNet": 189,
+        "normalActions": 7.642857142857143,
+        "normalNet": 29,
+        "skillPartyNet": -189,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 544.2857142857143,
+        "endMinusStart": -160
+      },
+      {
+        "clear": 1,
+        "questions": 33.92857142857143,
+        "uses": 24.714285714285715,
+        "quotes": 198.42857142857142,
+        "grossPaid": 198.42857142857142,
+        "paidEvents": 24.714285714285715,
+        "actorSpentNet": 198.42857142857142,
+        "normalActions": 9.214285714285714,
+        "normalNet": 30.571428571428573,
+        "skillPartyNet": -198.42857142857142,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 711.1428571428571,
+        "endMp": 543.2857142857143,
+        "endMinusStart": -167.85714285714286
+      },
+      {
+        "clear": 1,
+        "questions": 36.357142857142854,
+        "uses": 26.571428571428573,
+        "quotes": 214.78571428571428,
+        "grossPaid": 214.78571428571428,
+        "paidEvents": 26.571428571428573,
+        "actorSpentNet": 214.78571428571428,
+        "normalActions": 9.785714285714286,
+        "normalNet": 37.357142857142854,
+        "skillPartyNet": -214.78571428571428,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 526.8571428571429,
+        "endMinusStart": -177.42857142857142
+      },
+      {
+        "clear": 1,
+        "questions": 36.357142857142854,
+        "uses": 26.571428571428573,
+        "quotes": 214.78571428571428,
+        "grossPaid": 214.78571428571428,
+        "paidEvents": 26.571428571428573,
+        "actorSpentNet": 214.78571428571428,
+        "normalActions": 9.785714285714286,
+        "normalNet": 37.357142857142854,
+        "skillPartyNet": -214.78571428571428,
+        "otherCommandNet": 0,
+        "turnNet": 0,
+        "postWinNet": 0,
+        "startMp": 704.2857142857143,
+        "endMp": 526.8571428571429,
+        "endMinusStart": -177.42857142857142
+      }
+    ],
+    "priorDifference": {
+      "clear": 0,
+      "questions": 0,
+      "uses": 0,
+      "quotes": 0,
+      "grossPaid": 0,
+      "paidEvents": 0,
+      "actorSpentNet": 0,
+      "normalActions": 0,
+      "normalNet": 0,
+      "skillPartyNet": 0,
+      "otherCommandNet": 0,
+      "turnNet": 0,
+      "postWinNet": 0,
+      "startMp": 0,
+      "endMp": 0,
+      "endMinusStart": 0
+    },
+    "residualCases": 0,
+    "impacts": {
+      "clear": {
+        "weight": 0,
+        "c50": 0,
+        "growth": 0,
+        "skillMp": 0,
+        "skillPower": 0
+      },
+      "questions": {
+        "weight": 2.397619047619047,
+        "c50": 4.141666666666666,
+        "growth": -1.1559523809523828,
+        "skillMp": 0.028571428571427644,
+        "skillPower": 0.23095238095238046
+      },
+      "uses": {
+        "weight": 1.9119047619047627,
+        "c50": 2.5190476190476194,
+        "growth": -0.3559523809523803,
+        "skillMp": -0.0464285714285707,
+        "skillPower": 0.11428571428571518
+      },
+      "quotes": {
+        "weight": 16.196428571428573,
+        "c50": 22.434523809523803,
+        "growth": -2.8511904761904825,
+        "skillMp": 59.845238095238095,
+        "skillPower": 2.3035714285714293
+      },
+      "grossPaid": {
+        "weight": 16.196428571428573,
+        "c50": 22.434523809523803,
+        "growth": -2.8511904761904825,
+        "skillMp": 59.845238095238095,
+        "skillPower": 2.3035714285714293
+      },
+      "paidEvents": {
+        "weight": 1.9119047619047627,
+        "c50": 2.5190476190476194,
+        "growth": -0.3559523809523803,
+        "skillMp": -0.0464285714285707,
+        "skillPower": 0.11428571428571518
+      },
+      "actorSpentNet": {
+        "weight": 16.196428571428573,
+        "c50": 22.434523809523803,
+        "growth": -2.8511904761904825,
+        "skillMp": 59.845238095238095,
+        "skillPower": 2.3035714285714293
+      },
+      "normalActions": {
+        "weight": 0.4857142857142861,
+        "c50": 1.622619047619047,
+        "growth": -0.8,
+        "skillMp": 0.07500000000000023,
+        "skillPower": 0.11666666666666645
+      },
+      "normalNet": {
+        "weight": 5.017857142857142,
+        "c50": 6.1726190476190474,
+        "growth": -0.8928571428571443,
+        "skillMp": 2.63095238095238,
+        "skillPower": 0.8571428571428565
+      },
+      "skillPartyNet": {
+        "weight": -16.196428571428573,
+        "c50": -22.434523809523803,
+        "growth": 2.8511904761904825,
+        "skillMp": -59.845238095238095,
+        "skillPower": -2.3035714285714293
+      },
+      "otherCommandNet": {
+        "weight": 0,
+        "c50": 0,
+        "growth": 0,
+        "skillMp": 0,
+        "skillPower": 0
+      },
+      "turnNet": {
+        "weight": 0,
+        "c50": 0,
+        "growth": 0,
+        "skillMp": 0,
+        "skillPower": 0
+      },
+      "postWinNet": {
+        "weight": 0,
+        "c50": 0,
+        "growth": 0,
+        "skillMp": 0,
+        "skillPower": 0
+      },
+      "startMp": {
+        "weight": -6.857142857142778,
+        "c50": 0,
+        "growth": 0,
+        "skillMp": 0,
+        "skillPower": 0
+      },
+      "endMp": {
+        "weight": -18.0357142857143,
+        "c50": -16.261904761904773,
+        "growth": 1.9583333333333317,
+        "skillMp": -57.214285714285694,
+        "skillPower": -1.4464285714285665
+      },
+      "endMinusStart": {
+        "weight": -11.178571428571423,
+        "c50": -16.26190476190476,
+        "growth": 1.958333333333338,
+        "skillMp": -57.21428571428571,
+        "skillPower": -1.4464285714285723
+      }
+    },
+    "bySkill": [
+      {
+        "id": "hunter_A01",
+        "live": {
+          "uses": 52,
+          "quotes": 288,
+          "net": 288,
+          "grossPaid": 288,
+          "paidEvents": 52
+        },
+        "full": {
+          "uses": 80,
+          "quotes": 838,
+          "net": 838,
+          "grossPaid": 838,
+          "paidEvents": 80
+        },
+        "avgUses": [
+          3.7142857142857144,
+          5.714285714285714
+        ],
+        "avgNetCost": [
+          5.538461538461538,
+          10.475
+        ],
+        "avgDeltaNet": 39.285714285714285,
+        "usageContribution": 16.013461538461538,
+        "priceContribution": 23.272252747252747
+      },
+      {
+        "id": "warrior_A01",
+        "live": {
+          "uses": 68,
+          "quotes": 303,
+          "net": 303,
+          "grossPaid": 303,
+          "paidEvents": 68
+        },
+        "full": {
+          "uses": 68,
+          "quotes": 656,
+          "net": 656,
+          "grossPaid": 656,
+          "paidEvents": 68
+        },
+        "avgUses": [
+          4.857142857142857,
+          4.857142857142857
+        ],
+        "avgNetCost": [
+          4.455882352941177,
+          9.647058823529411
+        ],
+        "avgDeltaNet": 25.214285714285715,
+        "usageContribution": 0,
+        "priceContribution": 25.21428571428571
+      },
+      {
+        "id": "black_mage_A01",
+        "live": {
+          "uses": 35,
+          "quotes": 181,
+          "net": 181,
+          "grossPaid": 181,
+          "paidEvents": 35
+        },
+        "full": {
+          "uses": 39,
+          "quotes": 381,
+          "net": 381,
+          "grossPaid": 381,
+          "paidEvents": 39
+        },
+        "avgUses": [
+          2.5,
+          2.7857142857142856
+        ],
+        "avgNetCost": [
+          5.171428571428572,
+          9.76923076923077
+        ],
+        "avgDeltaNet": 14.285714285714286,
+        "usageContribution": 2.134379905808477,
+        "priceContribution": 12.151334379905808
+      },
+      {
+        "id": "white_mage_A02",
+        "live": {
+          "uses": 6,
+          "quotes": 115,
+          "net": 115,
+          "grossPaid": 115,
+          "paidEvents": 6
+        },
+        "full": {
+          "uses": 12,
+          "quotes": 245,
+          "net": 245,
+          "grossPaid": 245,
+          "paidEvents": 12
+        },
+        "avgUses": [
+          0.42857142857142855,
+          0.8571428571428571
+        ],
+        "avgNetCost": [
+          19.166666666666668,
+          20.416666666666668
+        ],
+        "avgDeltaNet": 9.285714285714286,
+        "usageContribution": 8.482142857142858,
+        "priceContribution": 0.8035714285714286
+      },
+      {
+        "id": "thief_A01",
+        "live": {
+          "uses": 84,
+          "quotes": 311,
+          "net": 311,
+          "grossPaid": 311,
+          "paidEvents": 84
+        },
+        "full": {
+          "uses": 95,
+          "quotes": 353,
+          "net": 353,
+          "grossPaid": 353,
+          "paidEvents": 95
+        },
+        "avgUses": [
+          6,
+          6.785714285714286
+        ],
+        "avgNetCost": [
+          3.7023809523809526,
+          3.7157894736842105
+        ],
+        "avgDeltaNet": 3,
+        "usageContribution": 2.914281238811314,
+        "priceContribution": 0.08571876118868495
+      },
+      {
+        "id": "white_mage_A01",
+        "live": {
+          "uses": 3,
+          "quotes": 15,
+          "net": 15,
+          "grossPaid": 15,
+          "paidEvents": 3
+        },
+        "full": {
+          "uses": 6,
+          "quotes": 55,
+          "net": 55,
+          "grossPaid": 55,
+          "paidEvents": 6
+        },
+        "avgUses": [
+          0.21428571428571427,
+          0.42857142857142855
+        ],
+        "avgNetCost": [
+          5,
+          9.166666666666666
+        ],
+        "avgDeltaNet": 2.857142857142857,
+        "usageContribution": 1.5178571428571428,
+        "priceContribution": 1.339285714285714
+      },
+      {
+        "id": "knight_A02",
+        "live": {
+          "uses": 17,
+          "quotes": 173,
+          "net": 173,
+          "grossPaid": 173,
+          "paidEvents": 17
+        },
+        "full": {
+          "uses": 20,
+          "quotes": 206,
+          "net": 206,
+          "grossPaid": 206,
+          "paidEvents": 20
+        },
+        "avgUses": [
+          1.2142857142857142,
+          1.4285714285714286
+        ],
+        "avgNetCost": [
+          10.176470588235293,
+          10.3
+        ],
+        "avgDeltaNet": 2.357142857142857,
+        "usageContribution": 2.1939075630252103,
+        "priceContribution": 0.16323529411764884
+      },
+      {
+        "id": "knight_A03",
+        "live": {
+          "uses": 6,
+          "quotes": 39,
+          "net": 39,
+          "grossPaid": 39,
+          "paidEvents": 6
+        },
+        "full": {
+          "uses": 10,
+          "quotes": 63,
+          "net": 63,
+          "grossPaid": 63,
+          "paidEvents": 10
+        },
+        "avgUses": [
+          0.42857142857142855,
+          0.7142857142857143
+        ],
+        "avgNetCost": [
+          6.5,
+          6.3
+        ],
+        "avgDeltaNet": 1.7142857142857142,
+        "usageContribution": 1.8285714285714287,
+        "priceContribution": -0.1142857142857144
+      },
+      {
+        "id": "black_mage_A03",
+        "live": {
+          "uses": 36,
+          "quotes": 177,
+          "net": 177,
+          "grossPaid": 177,
+          "paidEvents": 36
+        },
+        "full": {
+          "uses": 35,
+          "quotes": 176,
+          "net": 176,
+          "grossPaid": 176,
+          "paidEvents": 35
+        },
+        "avgUses": [
+          2.5714285714285716,
+          2.5
+        ],
+        "avgNetCost": [
+          4.916666666666667,
+          5.0285714285714285
+        ],
+        "avgDeltaNet": -0.07142857142857142,
+        "usageContribution": -0.355187074829932,
+        "priceContribution": 0.28375850340135955
+      },
+      {
+        "id": "black_mage_A02",
+        "live": {
+          "uses": 7,
+          "quotes": 34,
+          "net": 34,
+          "grossPaid": 34,
+          "paidEvents": 7
+        },
+        "full": {
+          "uses": 7,
+          "quotes": 34,
+          "net": 34,
+          "grossPaid": 34,
+          "paidEvents": 7
+        },
+        "avgUses": [
+          0.5,
+          0.5
+        ],
+        "avgNetCost": [
+          4.857142857142857,
+          4.857142857142857
+        ],
+        "avgDeltaNet": 0,
+        "usageContribution": 0,
+        "priceContribution": 0
+      }
+    ]
+  },
+  "preparedSensitivity": {
+    "inputs": {
+      "stars": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "scopes": [
+        "expedition"
+      ],
+      "accuracy": [
+        0.65,
+        0.8,
+        0.95
+      ],
+      "samples": 2,
+      "quality": "rare",
+      "enhancement": 0,
+      "mpDetail": true
+    },
+    "rows": [
+      {
+        "scale": 0,
+        "total": {
+          "clear": 1,
+          "questions": 37.30952380952381,
+          "uses": 27.642857142857142,
+          "quotes": 156.07142857142858,
+          "grossPaid": 156.07142857142858,
+          "paidEvents": 27.642857142857142,
+          "actorSpentNet": 156.07142857142858,
+          "normalActions": 9.666666666666666,
+          "normalNet": 33.404761904761905,
+          "skillPartyNet": -156.07142857142858,
+          "otherCommandNet": 0,
+          "turnNet": 0,
+          "postWinNet": 0,
+          "startMp": 704.2857142857143,
+          "endMp": 581.6190476190476,
+          "endMinusStart": -122.66666666666667
+        },
+        "cases": 42,
+        "minEndMp": 219
+      },
+      {
+        "scale": 0.5,
+        "total": {
+          "clear": 1,
+          "questions": 37.30952380952381,
+          "uses": 27.642857142857142,
+          "quotes": 191.3095238095238,
+          "grossPaid": 191.3095238095238,
+          "paidEvents": 27.642857142857142,
+          "actorSpentNet": 191.3095238095238,
+          "normalActions": 9.666666666666666,
+          "normalNet": 34.642857142857146,
+          "skillPartyNet": -191.3095238095238,
+          "otherCommandNet": 0,
+          "turnNet": 0,
+          "postWinNet": 0,
+          "startMp": 704.2857142857143,
+          "endMp": 547.6190476190476,
+          "endMinusStart": -156.66666666666666
+        },
+        "cases": 42,
+        "minEndMp": 198
+      },
+      {
+        "scale": 1,
+        "total": {
+          "clear": 1,
+          "questions": 37.333333333333336,
+          "uses": 27.571428571428573,
+          "quotes": 225.33333333333334,
+          "grossPaid": 225.33333333333334,
+          "paidEvents": 27.571428571428573,
+          "actorSpentNet": 225.33333333333334,
+          "normalActions": 9.761904761904763,
+          "normalNet": 35.285714285714285,
+          "skillPartyNet": -225.33333333333334,
+          "otherCommandNet": 0,
+          "turnNet": 0,
+          "postWinNet": 0,
+          "startMp": 704.2857142857143,
+          "endMp": 514.2380952380952,
+          "endMinusStart": -190.04761904761904
+        },
+        "cases": 42,
+        "minEndMp": 180
+      }
+    ]
+  },
+  "early": [
+    {
+      "scale": 0,
+      "seed": 1,
+      "battleLimit": 45,
+      "accuracy": 0.8,
+      "battles": 45,
+      "wins": 44,
+      "wipes": 1,
+      "trips": 8,
+      "asked": 567,
+      "retreats": 0,
+      "bosses": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 45
+        }
+      ],
+      "ults": [
+        {
+          "battle": 15,
+          "trip": 3,
+          "questions": 148,
+          "member": 0,
+          "kind": "equip",
+          "id": "warrior_U01",
+          "cost": 0,
+          "gold": 15530,
+          "ap": 70
+        },
+        {
+          "battle": 29,
+          "trip": 5,
+          "questions": 333,
+          "member": 0,
+          "kind": "equip",
+          "id": "knight_U01",
+          "cost": 0,
+          "gold": 22975,
+          "ap": 80
+        },
+        {
+          "battle": 41,
+          "trip": 7,
+          "questions": 501,
+          "member": 0,
+          "kind": "equip",
+          "id": "white_mage_U01",
+          "cost": 0,
+          "gold": 24795,
+          "ap": 30
+        }
+      ],
+      "firstCast": {
+        "warrior_U01": {
+          "id": "warrior_U01",
+          "battle": 16,
+          "questions": 151,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "id": "knight_U01",
+          "battle": 37,
+          "questions": 416,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "id": "white_mage_U01",
+          "battle": 43,
+          "questions": 527,
+          "trip": 8,
+          "star": 2
+        }
+      }
+    },
+    {
+      "scale": 0.5,
+      "seed": 1,
+      "battleLimit": 45,
+      "accuracy": 0.8,
+      "battles": 45,
+      "wins": 44,
+      "wipes": 1,
+      "trips": 8,
+      "asked": 542,
+      "retreats": 0,
+      "bosses": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 45
+        }
+      ],
+      "ults": [
+        {
+          "battle": 15,
+          "trip": 3,
+          "questions": 148,
+          "member": 0,
+          "kind": "equip",
+          "id": "warrior_U01",
+          "cost": 0,
+          "gold": 15470,
+          "ap": 70
+        },
+        {
+          "battle": 29,
+          "trip": 5,
+          "questions": 329,
+          "member": 0,
+          "kind": "equip",
+          "id": "knight_U01",
+          "cost": 0,
+          "gold": 22855,
+          "ap": 80
+        },
+        {
+          "battle": 41,
+          "trip": 7,
+          "questions": 470,
+          "member": 0,
+          "kind": "equip",
+          "id": "white_mage_U01",
+          "cost": 0,
+          "gold": 24385,
+          "ap": 30
+        }
+      ],
+      "firstCast": {
+        "warrior_U01": {
+          "id": "warrior_U01",
+          "battle": 16,
+          "questions": 151,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "id": "knight_U01",
+          "battle": 45,
+          "questions": 514,
+          "trip": 8,
+          "star": 2
+        }
+      }
+    },
+    {
+      "scale": 1,
+      "seed": 1,
+      "battleLimit": 45,
+      "accuracy": 0.8,
+      "battles": 45,
+      "wins": 43,
+      "wipes": 2,
+      "trips": 8,
+      "asked": 566,
+      "retreats": 0,
+      "bosses": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        }
+      ],
+      "ults": [
+        {
+          "battle": 15,
+          "trip": 3,
+          "questions": 151,
+          "member": 0,
+          "kind": "equip",
+          "id": "warrior_U01",
+          "cost": 0,
+          "gold": 15300,
+          "ap": 70
+        },
+        {
+          "battle": 29,
+          "trip": 5,
+          "questions": 355,
+          "member": 0,
+          "kind": "equip",
+          "id": "knight_U01",
+          "cost": 0,
+          "gold": 22435,
+          "ap": 80
+        },
+        {
+          "battle": 41,
+          "trip": 7,
+          "questions": 502,
+          "member": 0,
+          "kind": "equip",
+          "id": "white_mage_U01",
+          "cost": 0,
+          "gold": 24005,
+          "ap": 30
+        }
+      ],
+      "firstCast": {
+        "warrior_U01": {
+          "id": "warrior_U01",
+          "battle": 16,
+          "questions": 154,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "id": "knight_U01",
+          "battle": 45,
+          "questions": 541,
+          "trip": 8,
+          "star": 2
+        }
+      }
+    }
+  ]
+}

@@ -4,12 +4,12 @@ import { pathToFileURL } from 'node:url';
 import { loadLiveData } from '../difficulty-design/live-data.mjs';
 import { configs, fixture, seedAt } from '../difficulty-design/fixed.mjs';
 import { actionOptions, collectBattleHits, createBattle, finishBattle, makeEnemy, nextTurn,
-  prepareQuizAction, resolvePending, setPending } from '../../js/battle.js';
+  prepareQuizAction, resolvePending, setPending, skillMp } from '../../js/battle.js';
 import { makeEncounter, makeWorldBountyOffer } from '../../js/encounter.js';
 import { recoverAfterBattle } from '../../js/dungeon.js';
 import { chooseAction, rngFor } from '../../../sim/balance.mjs';
 
-const engine = { actionOptions, collectBattleHits, createBattle, finishBattle, nextTurn,
+const engine = { skillMp, actionOptions, collectBattleHits, createBattle, finishBattle, nextTurn,
   prepareQuizAction, resolvePending, setPending, recoverAfterBattle, chooseAction };
 const modes = ['normal','count1','count2','count4','count8','midboss','boss','bounty','expedition'];
 const CONTROL = new Set(['sleep','paralysis','stun','freeze','petrify','confusion','fear']);
@@ -92,7 +92,27 @@ function step(h,g,b,stats,advance) {
   });
   return value;
 }
-function replay(fixtureInfo, scenario, {seed,accuracy,adapter,hooks=engine}) {
+// The live engine deletes advancedAction at action-end. In this opt-in
+// harness, retain the newly created object by reference without changing its
+// fields, or restoring it after the engine deletes it.
+function observeCommand(b,actor,advance){
+  const unit=b.allies[actor];
+  const prop='advancedAction';
+  const prior=Object.getOwnPropertyDescriptor(unit,prop);
+  assert(!prior||('value' in prior && prior.configurable),'unexpected action object descriptor');
+  let state=unit[prop], captured=null;
+  const get=()=>state;
+  Object.defineProperty(unit,prop,{configurable:true,enumerable:prior?.enumerable??true,get,
+    set(value){state=value;captured=value;}});
+  try{return {result:advance(),record:captured};}
+  finally{
+    if(Object.getOwnPropertyDescriptor(unit,prop)?.get===get){
+      if(prior||captured)Object.defineProperty(unit,prop,{configurable:true,enumerable:prior?.enumerable??true,writable:true,value:state});
+      else delete unit[prop];
+    }
+  }
+}
+function replay(fixtureInfo, scenario, {seed,accuracy,adapter,hooks=engine,mpDetail=false}) {
   const {data,g:source}=fixtureInfo, g=structuredClone(source);
   assert.equal(g.party.length,6,'expected six members');
   const battleRows=[], mpStart=mp(g), hpStart=hp(g);
@@ -107,20 +127,46 @@ function replay(fixtureInfo, scenario, {seed,accuracy,adapter,hooks=engine}) {
     const s={foes:foes.map(e=>e.monsterId),questions:0,correct:0,actions:0,enemyActions:0,
       damage:0,damageFirstTenQuizActions:0,damageTaken:0,weakHits:0,healed:0,recoveredMp:0,spentMpNet:0,exNetGains:0,
       controlNew:0,statusNew:{},skills:{},ultimateCasts:{},commandBlocks:{},blocked:null};
+    if(mpDetail)s.mpDetail={battleStart:mp(g), normalActions:0, correctNormals:0, nonSkillActions:0,
+      normalCommandNetMp:0, otherCommandNetMp:0, skillCommandNetMp:0, turnBoundaryNetMp:0,
+      postWinNetMp:0, skill:Object.create(null)};
     let ticks=0;
     while(!b.result && s.questions<240 && ticks++<1600) {
-      if(!step(hooks,g,b,s,()=>hooks.nextTurn(data,g,b,{onEnemyAction:()=>s.enemyActions++})))break;
-      if(!step(hooks,g,b,s,()=>hooks.prepareQuizAction(data,g,b)))continue;
+      const phaseBefore=mpDetail?mp(g):0;
+      const advanced=step(hooks,g,b,s,()=>hooks.nextTurn(data,g,b,{onEnemyAction:()=>s.enemyActions++}));
+      const ready=advanced&&step(hooks,g,b,s,()=>hooks.prepareQuizAction(data,g,b));
+      if(mpDetail)s.mpDetail.turnBoundaryNetMp+=mp(g)-phaseBefore;
+      if(!advanced)break;
+      if(!ready)continue;
       const actor=b.turn.i, options=hooks.actionOptions(data,g,b,actor);
       for (const opt of [...options.skills,...(options.ultimates??(options.ultimate?[options.ultimate]:[]))]) {
         if(opt.reason) s.commandBlocks[opt.reason]=(s.commandBlocks[opt.reason]??0)+1;
       }
       const move=hooks.chooseAction(data,g,b,options,{supportAware:true});
       const before=g.party[actor].mp, d=s.damage, correct=quiz()<accuracy;
+      const cmdBefore=mpDetail?mp(g):0, clockBefore=b.actionClock;
+      const quote=mpDetail&&move.skillId?hooks.skillMp(data,g.party[actor],data.skills.get(move.skillId),{battle:b,actor}):0;
       const question={wordId:'phase7-replay'};
-      const result=step(hooks,g,b,s,()=>hooks.resolveAction
+      const resolve=()=>step(hooks,g,b,s,()=>hooks.resolveAction
         ? hooks.resolveAction(data,g,b,move,question,correct)
         : (hooks.setPending(b,move,question),hooks.resolvePending(data,g,b,correct)));
+      const {result,record}=mpDetail&&move.skillId
+        ? observeCommand(b,actor,resolve) : {result:resolve()};
+      if(mpDetail){
+        const net=mp(g)-cmdBefore, ledger=s.mpDetail;
+        if(move.skillId){
+          const x=ledger.skill[move.skillId]??={quotes:0,attempts:0,uses:0,actorNetSpent:0,grossPaid:0,paidEvents:0};
+          x.attempts++; x.quotes+=quote; x.actorNetSpent+=Math.max(0,before-g.party[actor].mp);
+          if(!result?.blocked)x.uses++;
+          if(b.actionClock!==clockBefore&&record?.skillId===move.skillId&&Number.isFinite(record.mpPaid)){
+            x.grossPaid+=record.mpPaid;
+            x.paidEvents++;
+          }
+          ledger.skillCommandNetMp+=net;
+        }else if(move.type==='attack'){
+          ledger.normalActions++;ledger.correctNormals+=Number(correct);ledger.normalCommandNetMp+=net;
+        }else{ledger.nonSkillActions++;ledger.otherCommandNetMp+=net;}
+      }
       if(result?.blocked){s.blocked=String(result.reason??result.blocked);break;}
       s.questions++;s.correct+=Number(correct);s.actions++;
       if(s.actions<=10)s.damageFirstTenQuizActions+=s.damage-d;
@@ -131,7 +177,11 @@ function replay(fixtureInfo, scenario, {seed,accuracy,adapter,hooks=engine}) {
       }
     }
     const status=b.result??(s.blocked?'blocked':'timeout');
-    if(status==='win'){hooks.finishBattle(data,g,b);hooks.recoverAfterBattle(data,g);}
+    if(status==='win'){
+      const prev=mpDetail?mp(g):0;
+      hooks.finishBattle(data,g,b);hooks.recoverAfterBattle(data,g);
+      if(mpDetail)s.mpDetail.postWinNetMp=mp(g)-prev;
+    }
     else end=status;
     battleRows.push({...s,result:status,rounds:b.round,hpEnd:hp(g),mpEnd:mp(g),exEnd:ex(g)});
     if(end!=='clear')break;
@@ -139,7 +189,7 @@ function replay(fixtureInfo, scenario, {seed,accuracy,adapter,hooks=engine}) {
   return {outcome:end,start:{hp:hpStart,mp:mpStart},end:{hp:hp(g),mp:mp(g),ex:ex(g)},battles:battleRows};
 }
 export async function run({stars=[1],scopes:sc=['normal','boss','expedition'],accuracy=[1],quality='rare',
-  enhancement=0,samples=1,baseSeed=0x39f71189,adapter=null,buildId=null}={}) {
+  enhancement=0,samples=1,baseSeed=0x39f71189,adapter=null,buildId=null,mpDetail=false}={}) {
   assert(stars.every(x=>Number.isInteger(x)&&x>=1&&x<=7));
   assert(sc.every(x=>modes.includes(x)));
   assert(accuracy.every(x=>x>=0&&x<=1) && [0,5,10].includes(enhancement));
@@ -156,7 +206,7 @@ export async function run({stars=[1],scopes:sc=['normal','boss','expedition'],ac
     // Always draw opponents from the unchanged live snapshot, never from the adapter.
     const params={star,seed,boss:structuredClone(scenario.boss),quality,enhancement,buildId,liveFixture};
     const setup=await (adapter?.fixture??liveFixture)(data,params);
-    const play=replay(setup,scenario,{seed,accuracy:acc,adapter,hooks:{...engine,...adapter?.engine}});
+    const play=replay(setup,scenario,{seed,accuracy:acc,adapter,mpDetail,hooks:{...engine,...adapter?.engine}});
     result.push({star,scope,site:scenario.site,syntheticCount:scenario.synthetic,seed,accuracy:acc,
       requestedQuality:quality,enhancement,buildId,applied:setup.applied,loadout:setup.loadout??null,
       enemies:scenario.encounters.map(es=>es.map(e=>e.monsterId)),...play});
