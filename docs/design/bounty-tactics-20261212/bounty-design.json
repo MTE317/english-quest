@@ -1,0 +1,3014 @@
+{
+  "base": "09886d11afdc00cfb9b0a1950b206671c2d38cce",
+  "designOnly": true,
+  "bounties": [
+    {
+      "id": "map1_bounty_almiraj",
+      "name": "アルミラージ",
+      "level": 3,
+      "theme": "単体突撃と守り",
+      "counter": "斬・突・炎、暗闇、防御、物理と魔法の使い分け",
+      "notes": "序盤の単独戦。現行の基本構造を維持し、強化中の再使用を禁止。",
+      "locations": [
+        {
+          "siteId": "map1_grassland",
+          "siteName": "川沿いの草原",
+          "siteStar": 1,
+          "id": "map1_bounty_almiraj",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardGold": 1000,
+          "material": "map1_almiraj_horn"
+        },
+        {
+          "siteId": "map1_woods",
+          "siteName": "木漏れ日の小道",
+          "siteStar": 1,
+          "id": "map1_bounty_almiraj",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardGold": 1000,
+          "material": "map1_almiraj_horn"
+        }
+      ],
+      "currentStats": {
+        "hp": 819,
+        "str": 49,
+        "mag": 25,
+        "def": 17,
+        "res": 12,
+        "spd": 24,
+        "mp": 14
+      },
+      "weak": [
+        "slash",
+        "pierce",
+        "fire"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "statusAffinity": {
+        "blind": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "角で突く",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "horn",
+          "name": "鋭角突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.27,
+          "weight": 30,
+          "mp": 2,
+          "cooldown": 1
+        },
+        {
+          "id": "defend",
+          "name": "身構え",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "weight": 15,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "self",
+          "when": {
+            "unbuffedStat": "def"
+          },
+          "effect": {
+            "stat": "def",
+            "rate": 0.22,
+            "duration": 2
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "角で突く",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 1,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "horn",
+          "name": "鋭角突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 1.27,
+          "weight": 30,
+          "mp": 2,
+          "cooldown": 1,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "defend",
+          "name": "身構え",
+          "kind": "buff",
+          "type": "physical",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 15,
+          "mp": 2,
+          "cooldown": 2,
+          "condition": "DEFバフなし",
+          "effect": "DEF+22%・2対象行動",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map1_bounty_oberon",
+      "name": "オベロン",
+      "level": 7,
+      "theme": "取り巻き回復",
+      "counter": "斬・雷・闇、暗闇、回復役を集中撃破、沈黙または範囲攻撃",
+      "notes": "取り巻き1～3体を活用。自己回復なし。仲間がいなくなれば回復技は候補外。",
+      "locations": [
+        {
+          "siteId": "map1_hill",
+          "siteName": "花咲く丘",
+          "siteStar": 1,
+          "id": "map1_bounty_oberon",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "1": 30,
+            "2": 50,
+            "3": 20
+          },
+          "rewardGold": 3000,
+          "material": "map1_oberon_crystal"
+        },
+        {
+          "siteId": "map1_field",
+          "siteName": "羽音の野原",
+          "siteStar": 1,
+          "id": "map1_bounty_oberon",
+          "floors": [
+            2,
+            3,
+            4
+          ],
+          "escortCounts": {
+            "1": 30,
+            "2": 50,
+            "3": 20
+          },
+          "rewardGold": 3000,
+          "material": "map1_oberon_crystal"
+        }
+      ],
+      "currentStats": {
+        "hp": 1160,
+        "str": 58,
+        "mag": 104,
+        "def": 26,
+        "res": 32,
+        "spd": 37,
+        "mp": 22
+      },
+      "weak": [
+        "slash",
+        "thunder",
+        "dark"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "statusAffinity": {
+        "blind": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "花風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.88,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "wind",
+          "name": "花園の旋風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 3,
+          "power": 0.43,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 2,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        },
+        {
+          "id": "heal",
+          "name": "花の祝福",
+          "kind": "heal",
+          "type": "magic",
+          "element": "light",
+          "targets": "otherEnemy",
+          "weight": 35,
+          "mp": 4,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 55
+          },
+          "effect": {
+            "maxHpRate": 0.24
+          },
+          "maxUses": 2
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "花風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "target": 1,
+          "power": 0.88,
+          "weight": 45,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "沈黙時は杖打ち（打撃・単体0.65倍）候補",
+          "maxUses": null
+        },
+        {
+          "id": "wind",
+          "name": "花園の旋風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "target": 3,
+          "power": 0.43,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "heal",
+          "name": "花の祝福",
+          "kind": "heal",
+          "type": "magic",
+          "element": "light",
+          "target": "otherEnemy",
+          "power": null,
+          "weight": 35,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "生存仲間HP55%以下・回復可能",
+          "effect": "最低HP割合の仲間を最大HP24%回復",
+          "maxUses": 2
+        }
+      ]
+    },
+    {
+      "id": "map1_bounty_grimgar",
+      "name": "グリムガル",
+      "level": 12,
+      "theme": "出血と追牙",
+      "counter": "突・打・炎、暗闇、出血治療・護衛",
+      "notes": "出血からの追撃を主題にし、全体ためは外す。取り巻き有無で成立。",
+      "locations": [
+        {
+          "siteId": "map1_valley",
+          "siteName": "獣群の谷",
+          "siteStar": 3,
+          "id": "map1_bounty_grimgar",
+          "floors": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "escortCounts": {
+            "0": 70,
+            "2": 30
+          },
+          "rewardGold": 8000,
+          "material": "map1_grimgar_fang"
+        }
+      ],
+      "currentStats": {
+        "hp": 2184,
+        "str": 172,
+        "mag": 143,
+        "def": 50,
+        "res": 44,
+        "spd": 44,
+        "mp": 27
+      },
+      "weak": [
+        "pierce",
+        "blunt",
+        "fire"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "statusAffinity": {
+        "blind": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "巨牙",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.87,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "rend",
+          "name": "裂牙",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1.16,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "bleed",
+              "rate": 0.36
+            }
+          ]
+        },
+        {
+          "id": "sweep",
+          "name": "谷砕きの薙ぎ払い",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.52,
+          "weight": 22,
+          "mp": 5,
+          "cooldown": 3,
+          "when": {
+            "fromRound": 2
+          },
+          "release": "endOfNextRound",
+          "chargeGroup": "charge"
+        },
+        {
+          "id": "howl",
+          "name": "咆哮",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "weight": 18,
+          "mp": 3,
+          "cooldown": 3,
+          "selector": "self",
+          "when": {
+            "unbuffedStat": "str"
+          },
+          "effect": {
+            "stat": "str",
+            "rate": 0.22,
+            "duration": 2
+          }
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "巨牙",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 0.87,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "rend",
+          "name": "裂牙",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 1,
+          "power": 1,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "出血のない対象",
+          "effect": "出血50%・3対象行動",
+          "maxUses": null
+        },
+        {
+          "id": "follow",
+          "name": "血牙の追い討ち",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 1.1,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "出血中・付与後に味方コマンド1回以上",
+          "effect": "最低HP割合、実被弾者が出血なら1.45倍",
+          "maxUses": null
+        },
+        {
+          "id": "howl",
+          "name": "咆哮",
+          "kind": "buff",
+          "type": "physical",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 10,
+          "mp": 3,
+          "cooldown": 3,
+          "condition": "STRバフなし",
+          "effect": "STR+22%・2対象行動",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map2_bounty_morvan",
+      "name": "墓灯のモルヴァン",
+      "level": 10,
+      "theme": "呪いからの単体追撃",
+      "counter": "打・炎・氷、スタン、解呪・護衛",
+      "notes": "既存連携を維持。呪い3行動案はボス#520と共通の技別持続処理が必要。",
+      "locations": [
+        {
+          "siteId": "map2_old_catacombs",
+          "siteName": "古い地下墓地",
+          "siteStar": 2,
+          "id": "map2_bounty_morvan",
+          "floors": [
+            2,
+            5
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardStar": 2,
+          "rewardGold": 3000,
+          "material": "skeleton_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 1602,
+        "str": 154,
+        "mag": 156,
+        "def": 35,
+        "res": 35,
+        "spd": 43,
+        "mp": 19
+      },
+      "weak": [
+        "blunt",
+        "fire",
+        "ice"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "statusAffinity": {
+        "stun": "◎",
+        "fear": "△"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "骨灯の一撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "setup",
+          "name": "墓灯刈り・前兆",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.78,
+          "weight": 28,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "curse",
+              "rate": 0.3
+            }
+          ],
+          "when": {
+            "targetLacks": "curse"
+          }
+        },
+        {
+          "id": "signature",
+          "name": "墓灯刈り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1,
+          "weight": 42,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHas": "curse",
+            "afterPlayerActionSinceStatus": "curse"
+          },
+          "conditionalPower": {
+            "status": "curse",
+            "multiplier": 1.55
+          },
+          "designNote": "付与後にプレイヤーが1手使えること。実被弾者で倍率を判定。"
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "骨灯の一撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 1,
+          "power": 1,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "setup",
+          "name": "墓灯刈り・前兆",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 1,
+          "power": 0.78,
+          "weight": 30,
+          "mp": 2,
+          "cooldown": 1,
+          "condition": "呪いのない対象",
+          "effect": "呪い30%・3対象行動候補",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "墓灯刈り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 1,
+          "power": 1,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "呪い中・付与後に味方コマンド1回以上",
+          "effect": "最低HP割合、実被弾者が呪いなら1.55倍",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map2_bounty_gald",
+      "name": "晶殻のガルド",
+      "level": 11,
+      "theme": "晶殻と単体大技",
+      "counter": "打・氷・土、暗闇、DEF低下・強化解除・予告対象の防御",
+      "notes": "毒・出血無効は維持。殻強化は解除可能、ためは現行を活用。",
+      "locations": [
+        {
+          "siteId": "map2_white_quarry",
+          "siteName": "白石の採石場",
+          "siteStar": 2,
+          "id": "map2_bounty_gald",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 2,
+          "rewardGold": 3000,
+          "material": "stone_statue_mat"
+        },
+        {
+          "siteId": "map2_blue_crystal_cave",
+          "siteName": "青晶の洞窟",
+          "siteStar": 2,
+          "id": "map2_bounty_gald",
+          "floors": [
+            1,
+            2
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 2,
+          "rewardGold": 3000,
+          "material": "stone_statue_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 2978,
+        "str": 194,
+        "mag": 117,
+        "def": 61,
+        "res": 32,
+        "spd": 29,
+        "mp": 16
+      },
+      "weak": [
+        "blunt",
+        "ice",
+        "earth"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "blind": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "石拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.04,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "晶殻落とし",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.82,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "石拳",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.04,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "shell",
+          "name": "晶殻の硬化",
+          "kind": "buff",
+          "type": "physical",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 3,
+          "condition": "DEFバフなし",
+          "effect": "DEF+30%・3対象行動",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "晶殻落とし",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.82,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "2巡以降",
+          "effect": "最低HP割合・予告対象固定",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map2_bounty_naglas",
+      "name": "底渦のナグラス",
+      "level": 23,
+      "theme": "水圧と全体予告",
+      "counter": "斬・氷・雷、麻痺、水耐性・全体防護",
+      "notes": "通常攻撃は2人。大波を残し、水属性攻撃の対策価値を高める。",
+      "locations": [
+        {
+          "siteId": "map2_sealed_reservoir",
+          "siteName": "封じられた貯水殿",
+          "siteStar": 4,
+          "id": "map2_bounty_naglas",
+          "floors": [
+            5,
+            7
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardStar": 4,
+          "rewardGold": 12000,
+          "material": "map2_reservoir_varnaga_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 3165,
+        "str": 301,
+        "mag": 238,
+        "def": 70,
+        "res": 62,
+        "spd": 65,
+        "mp": 31
+      },
+      "weak": [
+        "slash",
+        "ice",
+        "thunder"
+      ],
+      "resist": [
+        "water"
+      ],
+      "statusAffinity": {
+        "paralysis": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "渦潮の頭突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.6,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "底渦大波",
+          "kind": "charge",
+          "type": "magic",
+          "element": "water",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "渦潮の頭突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 2,
+          "power": 0.6,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "current",
+          "name": "底渦の水流",
+          "kind": "attack",
+          "type": "magic",
+          "element": "water",
+          "target": 3,
+          "power": 0.65,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "底渦大波",
+          "kind": "charge",
+          "type": "magic",
+          "element": "water",
+          "target": "all",
+          "power": 0.8,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "2巡以降",
+          "effect": "全体予告",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map2_bounty_aerok",
+      "name": "裂風のアエロク",
+      "level": 15,
+      "theme": "高速狙撃",
+      "counter": "突・土・雷、束縛、挑発・護衛・HP維持",
+      "notes": "現行の瀕死狙いを維持。自己SPD強化や追加手番は増やさない。",
+      "locations": [
+        {
+          "siteId": "map2_windward_trail",
+          "siteName": "風鳴りの山道",
+          "siteStar": 3,
+          "id": "map2_bounty_aerok",
+          "floors": [
+            1,
+            2
+          ],
+          "escortCounts": {
+            "0": 35,
+            "1": 65
+          },
+          "rewardStar": 3,
+          "rewardGold": 8000,
+          "material": "owl_sage_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 1893,
+        "str": 201,
+        "mag": 169,
+        "def": 39,
+        "res": 44,
+        "spd": 69,
+        "mp": 21
+      },
+      "weak": [
+        "pierce",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "statusAffinity": {
+        "bind": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "裂風の爪突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "裂風の急降下",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.4,
+          "weight": 40,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 65
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "裂風の爪突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 1,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "裂風の急降下",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 1.4,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "対象HP65%以下",
+          "effect": "最低HP割合",
+          "maxUses": null
+        },
+        {
+          "id": "sweep",
+          "name": "裂風の翼",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 2,
+          "power": 0.7,
+          "weight": 10,
+          "mp": 3,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map3_bounty_barl",
+      "name": "潮牙のバルル",
+      "level": 12,
+      "theme": "出血連携と取り巻き",
+      "counter": "斬・突・風、麻痺、出血治療・取り巻き撃破",
+      "notes": "グリムガルと異なり自己強化なし、既存出血連携中心。",
+      "locations": [
+        {
+          "siteId": "map3_wave_shore",
+          "siteName": "白波の浜",
+          "siteStar": 3,
+          "id": "map3_bounty_barl",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 65,
+            "1": 35
+          },
+          "rewardStar": 3,
+          "rewardGold": 8000,
+          "material": "map3_shore_kail_mat"
+        },
+        {
+          "siteId": "map3_pearl_cove",
+          "siteName": "真珠の入り江",
+          "siteStar": 3,
+          "id": "map3_bounty_barl",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 65,
+            "1": 35
+          },
+          "rewardStar": 3,
+          "rewardGold": 8000,
+          "material": "map3_shore_kail_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 1803,
+        "str": 174,
+        "mag": 158,
+        "def": 38,
+        "res": 38,
+        "spd": 50,
+        "mp": 20
+      },
+      "weak": [
+        "slash",
+        "pierce",
+        "wind"
+      ],
+      "resist": [
+        "water"
+      ],
+      "statusAffinity": {
+        "paralysis": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "潮牙の連撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "setup",
+          "name": "血潮の追牙・前兆",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.78,
+          "weight": 28,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "bleed",
+              "rate": 0.62
+            }
+          ],
+          "when": {
+            "targetLacks": "bleed"
+          }
+        },
+        {
+          "id": "signature",
+          "name": "血潮の追牙",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 42,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHas": "bleed",
+            "afterPlayerActionSinceStatus": "bleed"
+          },
+          "conditionalPower": {
+            "status": "bleed",
+            "multiplier": 1.55
+          },
+          "designNote": "付与後にプレイヤーが1手使えること。実被弾者で倍率を判定。"
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "潮牙の連撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 1,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "setup",
+          "name": "血潮の追牙・前兆",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 0.78,
+          "weight": 30,
+          "mp": 2,
+          "cooldown": 1,
+          "condition": "出血のない対象",
+          "effect": "出血62%・3対象行動",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "血潮の追牙",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 1,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "出血中・付与後に味方コマンド1回以上",
+          "effect": "最低HP割合、実被弾者が出血なら1.55倍",
+          "maxUses": null
+        },
+        {
+          "id": "sweep",
+          "name": "潮牙の薙ぎ",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 3,
+          "power": 0.7,
+          "weight": 10,
+          "mp": 3,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map3_bounty_caelum",
+      "name": "潮翼のカエルム",
+      "level": 15,
+      "theme": "高速支援・風の分散攻撃",
+      "counter": "突・土・雷、束縛、SPD低下、風耐性",
+      "notes": "ためを外す。取り巻きがいるときだけ仲間の速度強化、単独時は攻撃。",
+      "locations": [
+        {
+          "siteId": "map3_seabreeze_cliffs",
+          "siteName": "潮風の断崖",
+          "siteStar": 3,
+          "id": "map3_bounty_caelum",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 45,
+            "1": 55
+          },
+          "rewardStar": 3,
+          "rewardGold": 8000,
+          "material": "owl_sage_mat"
+        },
+        {
+          "siteId": "map3_surfsong_cave",
+          "siteName": "潮騒の洞窟",
+          "siteStar": 3,
+          "id": "map3_bounty_caelum",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 45,
+            "1": 55
+          },
+          "rewardStar": 3,
+          "rewardGold": 8000,
+          "material": "owl_sage_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 1994,
+        "str": 195,
+        "mag": 168,
+        "def": 38,
+        "res": 43,
+        "spd": 76,
+        "mp": 21
+      },
+      "weak": [
+        "pierce",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "statusAffinity": {
+        "bind": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "潮翼の切り返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "潮翼の暴風",
+          "kind": "charge",
+          "type": "magic",
+          "element": "wind",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "潮翼の切り返し",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 1,
+          "power": 1,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "support",
+          "name": "潮翼の追い風",
+          "kind": "buff",
+          "type": "magic",
+          "element": null,
+          "target": "otherEnemy",
+          "power": null,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 2,
+          "condition": "生存仲間1体以上・SPDバフなし",
+          "effect": "仲間1体SPD+30%・3対象行動",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "潮翼の暴風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "target": 3,
+          "power": 0.65,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map3_bounty_delgis",
+      "name": "沈鐘のデルギス",
+      "level": 20,
+      "theme": "氷と魔法妨害",
+      "counter": "打・風・光、沈黙、凍結治療・氷耐性",
+      "notes": "単体凍結を主題にする。出血無効維持。全体ためは外す。",
+      "locations": [
+        {
+          "siteId": "map3_drowned_quarter",
+          "siteName": "水没街区",
+          "siteStar": 4,
+          "id": "map3_bounty_delgis",
+          "floors": [
+            2,
+            5
+          ],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardStar": 4,
+          "rewardGold": 12000,
+          "material": "map3_moon_wisp_mat"
+        },
+        {
+          "siteId": "map3_moontide_altar",
+          "siteName": "月潮の祭壇",
+          "siteStar": 4,
+          "id": "map3_bounty_delgis",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardStar": 4,
+          "rewardGold": 12000,
+          "material": "map3_moon_wisp_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 2419,
+        "str": 187,
+        "mag": 288,
+        "def": 43,
+        "res": 65,
+        "spd": 60,
+        "mp": 35
+      },
+      "weak": [
+        "blunt",
+        "wind",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "pierce"
+      ],
+      "statusAffinity": {
+        "bleed": "×",
+        "silence": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "闇弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "沈鐘の氷葬",
+          "kind": "charge",
+          "type": "magic",
+          "element": "ice",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "spellFan",
+          "name": "闇弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 0.57,
+          "weight": 22,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "闇弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "target": 1,
+          "power": 1,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "沈黙時は鐘打ち（打撃・単体0.65倍）候補",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "沈鐘の氷葬",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "target": 1,
+          "power": 0.85,
+          "weight": 30,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "凍結のない対象",
+          "effect": "凍結40%・2対象行動",
+          "maxUses": null
+        },
+        {
+          "id": "spellFan",
+          "name": "闇弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "target": 2,
+          "power": 0.57,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map3_bounty_morla",
+      "name": "深淵のモルラ",
+      "level": 29,
+      "theme": "無属性・回復圧力",
+      "counter": "斬・風・光、火傷、魔法軽減・全体回復",
+      "notes": "無属性魔法と闇の全体予告。耐性だけで全攻撃を防げない。",
+      "locations": [
+        {
+          "siteId": "map3_abyssal_trench",
+          "siteName": "深淵の海溝",
+          "siteStar": 5,
+          "id": "map3_bounty_morla",
+          "floors": [
+            5,
+            7
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map3_trench_meruk_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 4243,
+        "str": 303,
+        "mag": 337,
+        "def": 68,
+        "res": 74,
+        "spd": 60,
+        "mp": 42
+      },
+      "weak": [
+        "slash",
+        "wind",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "water"
+      ],
+      "statusAffinity": {
+        "burn": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "魔弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "暗海の圧潰",
+          "kind": "charge",
+          "type": "magic",
+          "element": "dark",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い魔弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "魔弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "target": 1,
+          "power": 1,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "沈黙時は深海の打撃（打撃・単体0.65倍）候補",
+          "maxUses": null
+        },
+        {
+          "id": "sweep",
+          "name": "深淵の魔弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "target": 3,
+          "power": 0.7,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "暗海の圧潰",
+          "kind": "charge",
+          "type": "magic",
+          "element": "dark",
+          "target": "all",
+          "power": 0.8,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "2巡以降",
+          "effect": "全体予告",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map4_bounty_ashkarn",
+      "name": "灰翼のアシュカン",
+      "level": 28,
+      "theme": "火傷と攻撃力低下",
+      "counter": "突・氷・水、出血、火傷耐性・治療・火耐性",
+      "notes": "現行火傷はSTR低下を伴う。連携倍率は追加せず、即時範囲技にする。",
+      "locations": [
+        {
+          "siteId": "map4_ash_foothills",
+          "siteName": "灰の山麓",
+          "siteStar": 4,
+          "id": "map4_bounty_ashkarn",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 4,
+          "rewardGold": 12000,
+          "material": "map4_ash_drake_mat"
+        },
+        {
+          "siteId": "map4_scorching_ascent",
+          "siteName": "灼熱の登山道",
+          "siteStar": 5,
+          "id": "map4_bounty_ashkarn",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 4,
+          "rewardGold": 12000,
+          "material": "map4_ash_drake_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 4243,
+        "str": 308,
+        "mag": 286,
+        "def": 65,
+        "res": 59,
+        "spd": 59,
+        "mp": 42
+      },
+      "weak": [
+        "pierce",
+        "ice",
+        "water"
+      ],
+      "resist": [
+        "fire"
+      ],
+      "statusAffinity": {
+        "bleed": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "灰翼の爪",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "灰翼炎嵐",
+          "kind": "charge",
+          "type": "magic",
+          "element": "fire",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "灰翼の爪",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 1,
+          "power": 1,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "灰翼炎嵐",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "target": 3,
+          "power": 0.65,
+          "weight": 35,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "火傷55%・3対象行動",
+          "maxUses": null
+        },
+        {
+          "id": "sweep",
+          "name": "灰翼の尾",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 2,
+          "power": 0.7,
+          "weight": 15,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map4_bounty_obsidurn",
+      "name": "黒晶のオブシルン",
+      "level": 31,
+      "theme": "重撃と地震",
+      "counter": "打・雷・水、出血、物理軽減・土耐性・全体防護",
+      "notes": "現行の重撃とためを残し、通常範囲技を外す。重撃は最もHP割合が低い対象。",
+      "locations": [
+        {
+          "siteId": "map4_obsidian_crags",
+          "siteName": "黒曜の岩場",
+          "siteStar": 4,
+          "id": "map4_bounty_obsidurn",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 70,
+            "1": 30
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map4_obsid_sord_mat"
+        },
+        {
+          "siteId": "map4_meltcrystal_cavern",
+          "siteName": "熔晶の洞穴",
+          "siteStar": 5,
+          "id": "map4_bounty_obsidurn",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 70,
+            "1": 30
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map4_obsid_sord_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 5766,
+        "str": 347,
+        "mag": 214,
+        "def": 89,
+        "res": 56,
+        "spd": 42,
+        "mp": 27
+      },
+      "weak": [
+        "blunt",
+        "thunder",
+        "water"
+      ],
+      "resist": [
+        "earth"
+      ],
+      "statusAffinity": {
+        "bleed": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "黒晶鎚",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.04,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "黒晶地震",
+          "kind": "charge",
+          "type": "physical",
+          "element": "earth",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "heavy",
+          "name": "打撃の重撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.42,
+          "weight": 25,
+          "mp": 2,
+          "cooldown": 1
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "黒晶鎚",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.04,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "heavy",
+          "name": "黒晶の重撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.42,
+          "weight": 30,
+          "mp": 2,
+          "cooldown": 1,
+          "condition": "常時",
+          "effect": "最低HP割合",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "黒晶地震",
+          "kind": "charge",
+          "type": "physical",
+          "element": "earth",
+          "target": "all",
+          "power": 0.8,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "2巡以降",
+          "effect": "全体予告",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map4_bounty_stellar",
+      "name": "星爪のステラヴ",
+      "level": 34,
+      "theme": "光の支援・狙撃",
+      "counter": "突・打・風、束縛、強化解除・護衛・光耐性",
+      "notes": "取り巻きがいる時だけMAG強化。単独時も光魔法と物理攻撃で成立。",
+      "locations": [
+        {
+          "siteId": "map4_cloudcrest_ridge",
+          "siteName": "雲上の尾根",
+          "siteStar": 5,
+          "id": "map4_bounty_stellar",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map4_cloud_lumiel_mat"
+        },
+        {
+          "siteId": "map4_starfall_spring",
+          "siteName": "星降る泉",
+          "siteStar": 5,
+          "id": "map4_bounty_stellar",
+          "floors": [
+            1,
+            2
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map4_cloud_lumiel_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 5096,
+        "str": 359,
+        "mag": 368,
+        "def": 73,
+        "res": 74,
+        "spd": 62,
+        "mp": 46
+      },
+      "weak": [
+        "pierce",
+        "blunt",
+        "wind"
+      ],
+      "resist": [
+        "light"
+      ],
+      "statusAffinity": {
+        "bind": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "星爪",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "星爪の光陣",
+          "kind": "charge",
+          "type": "magic",
+          "element": "light",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "星爪",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 1,
+          "power": 1,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "support",
+          "name": "星爪の祝光",
+          "kind": "buff",
+          "type": "magic",
+          "element": null,
+          "target": "otherEnemy",
+          "power": null,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 3,
+          "condition": "生存仲間1体以上・MAGバフなし",
+          "effect": "仲間1体MAG+30%・3対象行動",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "星爪の光陣",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "target": 2,
+          "power": 0.9,
+          "weight": 30,
+          "mp": 4,
+          "cooldown": 1,
+          "condition": "常時",
+          "effect": "最低HP割合順",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map4_bounty_kaized",
+      "name": "炉喰いのカイゼド",
+      "level": 43,
+      "theme": "火と打撃の重圧",
+      "counter": "突・打・水、出血、火耐性・物理軽減、強化解除",
+      "notes": "自己STR強化と全体ための二択。最大HP回復や形態は追加しない。",
+      "locations": [
+        {
+          "siteId": "map4_primeval_dragon_den",
+          "siteName": "原初の竜窟",
+          "siteStar": 6,
+          "id": "map4_bounty_kaized",
+          "floors": [
+            7,
+            8
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map4_den_rhodra_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 8350,
+        "str": 461,
+        "mag": 356,
+        "def": 98,
+        "res": 76,
+        "spd": 54,
+        "mp": 36
+      },
+      "weak": [
+        "pierce",
+        "blunt",
+        "water"
+      ],
+      "resist": [
+        "fire",
+        "dark"
+      ],
+      "statusAffinity": {
+        "bleed": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "炉喰いの頭突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.04,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "炉喰いの大炎",
+          "kind": "charge",
+          "type": "magic",
+          "element": "fire",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "heavy",
+          "name": "打撃の重撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.42,
+          "weight": 25,
+          "mp": 2,
+          "cooldown": 1
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "炉喰いの頭突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.04,
+          "weight": 45,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "heavy",
+          "name": "炉喰いの重撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "target": 1,
+          "power": 1.42,
+          "weight": 25,
+          "mp": 2,
+          "cooldown": 1,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "heat",
+          "name": "炉喰いの熱気",
+          "kind": "buff",
+          "type": "physical",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 15,
+          "mp": 3,
+          "cooldown": 3,
+          "condition": "STRバフなし",
+          "effect": "STR+30%・3対象行動",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "炉喰いの大炎",
+          "kind": "charge",
+          "type": "magic",
+          "element": "fire",
+          "target": "all",
+          "power": 0.8,
+          "weight": 15,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "2巡以降",
+          "effect": "全体予告",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map5_bounty_gearwulf",
+      "name": "歯輪獣ギアヴルフ",
+      "level": 33,
+      "theme": "高速切断と物理連撃",
+      "counter": "打・氷・雷、麻痺、護衛、物理軽減",
+      "notes": "ためを外して単体即時連撃。毒・出血無効を維持。",
+      "locations": [
+        {
+          "siteId": "map5_transport",
+          "siteName": "地下搬送路",
+          "siteStar": 5,
+          "id": "map5_bounty_gearwulf",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map5_trans_orx_mat"
+        },
+        {
+          "siteId": "map5_alloy_vault",
+          "siteName": "合金の貯蔵庫",
+          "siteStar": 5,
+          "id": "map5_bounty_gearwulf",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 55,
+            "1": 45
+          },
+          "rewardStar": 5,
+          "rewardGold": 18000,
+          "material": "map5_trans_orx_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 3192,
+        "str": 377,
+        "mag": 238,
+        "def": 70,
+        "res": 52,
+        "spd": 68,
+        "mp": 28
+      },
+      "weak": [
+        "blunt",
+        "ice",
+        "thunder"
+      ],
+      "resist": [
+        "pierce",
+        "slash"
+      ],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "paralysis": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "歯輪の切刃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "歯輪の大切断",
+          "kind": "charge",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1.82,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "歯輪の切刃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 1,
+          "power": 1,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "歯輪の大切断",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 1,
+          "power": 1.45,
+          "weight": 35,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "常時",
+          "effect": "2ヒット合計、最低HP割合",
+          "maxUses": null
+        },
+        {
+          "id": "accelerate",
+          "name": "歯輪加速",
+          "kind": "buff",
+          "type": "physical",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 15,
+          "mp": 3,
+          "cooldown": 3,
+          "condition": "SPDバフなし",
+          "effect": "SPD+30%・3対象行動",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map5_bounty_voldrant",
+      "name": "自律王ヴォルドラント",
+      "level": 38,
+      "theme": "電磁砲と防御強化",
+      "counter": "打・土・水、凍結、雷耐性、強化解除・魔法軽減",
+      "notes": "機械系の毒・出血無効を保持。ためは残さず、電磁砲は即時2人攻撃。",
+      "locations": [
+        {
+          "siteId": "map5_autonomous_district",
+          "siteName": "自律機関区",
+          "siteStar": 5,
+          "id": "map5_bounty_voldrant",
+          "floors": [
+            2,
+            4
+          ],
+          "escortCounts": {
+            "0": 65,
+            "1": 35
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map5_auto_veklon_mat"
+        },
+        {
+          "siteId": "map5_central_elevator",
+          "siteName": "中枢昇降塔",
+          "siteStar": 6,
+          "id": "map5_bounty_voldrant",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 65,
+            "1": 35
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map5_auto_veklon_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 5387,
+        "str": 385,
+        "mag": 413,
+        "def": 85,
+        "res": 73,
+        "spd": 59,
+        "mp": 49
+      },
+      "weak": [
+        "blunt",
+        "earth",
+        "water"
+      ],
+      "resist": [
+        "thunder",
+        "slash"
+      ],
+      "statusAffinity": {
+        "poison": "×",
+        "bleed": "×",
+        "freeze": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "自律核の槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "自律王の電磁砲",
+          "kind": "charge",
+          "type": "magic",
+          "element": "thunder",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "自律核の槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "target": 1,
+          "power": 1,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "guard",
+          "name": "自律核の防護",
+          "kind": "buff",
+          "type": "physical",
+          "element": null,
+          "target": "self",
+          "power": null,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "RESバフなし",
+          "effect": "RES+35%・3対象行動",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "自律王の電磁砲",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "target": 2,
+          "power": 1.05,
+          "weight": 30,
+          "mp": 5,
+          "cooldown": 2,
+          "condition": "常時",
+          "effect": "麻痺30%・3対象行動",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map5_bounty_asmod",
+      "name": "侵蝕のアスモド",
+      "level": 40,
+      "theme": "呪いと広範囲侵蝕",
+      "counter": "斬・風・光、封印、解呪・全体治療・護衛",
+      "notes": "モルヴァンより付与対象を広げる。呪い3行動案は#520との共通処理待ち。",
+      "locations": [
+        {
+          "siteId": "map5_sealed_corridor",
+          "siteName": "封印回廊",
+          "siteStar": 5,
+          "id": "map5_bounty_asmod",
+          "floors": [
+            2,
+            3
+          ],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map5_seal_velgra_mat"
+        },
+        {
+          "siteId": "map5_corrosion_lab",
+          "siteName": "侵蝕実験棟",
+          "siteStar": 6,
+          "id": "map5_bounty_asmod",
+          "floors": [
+            3,
+            5
+          ],
+          "escortCounts": {
+            "0": 75,
+            "1": 25
+          },
+          "rewardStar": 6,
+          "rewardGold": 26000,
+          "material": "map5_seal_velgra_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 4530,
+        "str": 400,
+        "mag": 411,
+        "def": 72,
+        "res": 79,
+        "spd": 65,
+        "mp": 44
+      },
+      "weak": [
+        "slash",
+        "wind",
+        "light"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "statusAffinity": {
+        "seal": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "侵蝕刃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "setup",
+          "name": "侵蝕の断罪・前兆",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.78,
+          "weight": 28,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "curse",
+              "rate": 0.3
+            }
+          ],
+          "when": {
+            "targetLacks": "curse"
+          }
+        },
+        {
+          "id": "signature",
+          "name": "侵蝕の断罪",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1,
+          "weight": 42,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHas": "curse",
+            "afterPlayerActionSinceStatus": "curse"
+          },
+          "conditionalPower": {
+            "status": "curse",
+            "multiplier": 1.55
+          },
+          "designNote": "付与後にプレイヤーが1手使えること。実被弾者で倍率を判定。"
+        },
+        {
+          "id": "groupSetup",
+          "name": "牽制の斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 2,
+          "power": 0.54,
+          "weight": 18,
+          "mp": 2,
+          "cooldown": 2
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "侵蝕刃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 1,
+          "power": 1,
+          "weight": 40,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "—",
+          "maxUses": null
+        },
+        {
+          "id": "setup",
+          "name": "侵蝕の断罪・前兆",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 2,
+          "power": 0.65,
+          "weight": 30,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "呪いのない対象",
+          "effect": "呪い40%・3対象行動候補",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "侵蝕の断罪",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 1,
+          "power": 1,
+          "weight": 25,
+          "mp": 3,
+          "cooldown": 1,
+          "condition": "呪い中・付与後に味方コマンド1回以上",
+          "effect": "最低HP割合、実被弾者が呪いなら1.55倍",
+          "maxUses": null
+        },
+        {
+          "id": "groupSetup",
+          "name": "牽制の斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "target": 2,
+          "power": 0.54,
+          "weight": 5,
+          "mp": 2,
+          "cooldown": 2,
+          "condition": "味方2人以上",
+          "effect": "—",
+          "maxUses": null
+        }
+      ]
+    },
+    {
+      "id": "map5_bounty_nullox",
+      "name": "零界のヌロクス",
+      "level": 50,
+      "theme": "無属性魔法と魔力漏出",
+      "counter": "斬・風・雷、火傷、MP管理・魔法軽減・魔力漏出治療",
+      "notes": "最終★の賞金首。形態なし、無属性全体ためとMP消耗の一つの主題。",
+      "locations": [
+        {
+          "siteId": "map5_sector_zero",
+          "siteName": "零号封印区",
+          "siteStar": 7,
+          "id": "map5_bounty_nullox",
+          "floors": [
+            8,
+            9
+          ],
+          "escortCounts": {
+            "0": 100
+          },
+          "rewardStar": 7,
+          "rewardGold": 36000,
+          "material": "map5_null_eyris_mat"
+        }
+      ],
+      "currentStats": {
+        "hp": 6386,
+        "str": 462,
+        "mag": 493,
+        "def": 93,
+        "res": 103,
+        "spd": 64,
+        "mp": 53
+      },
+      "weak": [
+        "slash",
+        "wind",
+        "thunder"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "statusAffinity": {
+        "burn": "◎"
+      },
+      "currentActions": [
+        {
+          "id": "basic",
+          "name": "魔弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "虚無の零衝",
+          "kind": "charge",
+          "type": "magic",
+          "element": "none",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 34,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "sweep",
+          "name": "薙ぎ払い魔弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 3,
+          "power": 0.7,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 1
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "魔弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "target": 1,
+          "power": 1,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0,
+          "condition": "常時",
+          "effect": "沈黙時は虚無の拳（打撃・単体0.65倍）候補",
+          "maxUses": null
+        },
+        {
+          "id": "drain",
+          "name": "零界の侵蝕",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "target": 2,
+          "power": 0.65,
+          "weight": 30,
+          "mp": 4,
+          "cooldown": 2,
+          "condition": "魔力漏出のない対象",
+          "effect": "魔力漏出50%・3対象行動",
+          "maxUses": null
+        },
+        {
+          "id": "signature",
+          "name": "虚無の零衝",
+          "kind": "charge",
+          "type": "magic",
+          "element": "none",
+          "target": "all",
+          "power": 0.8,
+          "weight": 20,
+          "mp": 4,
+          "cooldown": 3,
+          "condition": "2巡以降",
+          "effect": "全体予告",
+          "maxUses": null
+        }
+      ]
+    }
+  ]
+}
