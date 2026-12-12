@@ -22,10 +22,10 @@ import { roundGold } from './gold.js?v=skill-growth-2';
 //   'loot'         … 拾ったものがバックパックに入りきらない（入れ替えるかあきらめるかを選ぶ）
 //   'return_point' … 帰還ポイント（帰るか先へ進むかを選ぶ）
 //   'cleared'      … 最終戦を終えた（新経路は出口3択、旧経路は帰還）
-import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=enemy-tactics-map3-1';
+import { createBattle, finishBattle, battleRewards, curedBy, INCENSE_EFFECTS } from './battle.js?v=enemy-tactics-map4-1';
 import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=status-after-mnd-1';
-import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=5';
+import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=6';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=forest-approach-1';
 import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=status-after-mnd-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=status-after-mnd-1';

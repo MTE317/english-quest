@@ -22,7 +22,7 @@ import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGenerat
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';
 import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=status-after-mnd-1';
-import { redesignChoices, redesignCoverFor, chargeForbidden, conditionalPower } from './enemy-actions-v2.js?v=enemy-tactics-map2-1';
+import { redesignChoices, redesignCoverFor, chargeForbidden, conditionalPower, advanceRedesignPhase } from './enemy-actions-v2.js?v=enemy-tactics-map4-1';
 import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill, enemyBuffTarget } from './monster-skills.js?v=enemy-skills-1';
 // 戦闘：行動順・通常攻撃とスキル・1行動ごとに1問・属性・状態異常・道具・逃げる。
 //
@@ -2083,6 +2083,13 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
   const enemy = b.enemies[e];
   if (!landed || enemy.hp <= 0) return;
   const wasAlive = enemy.hp > 0;
+  const barrier=enemy.buffs?.barrier;
+  if (damage>0 && barrier?.[0]>0 && barrier[1]>0) {
+    const absorbed=Math.min(damage,barrier[0]);
+    damage-=absorbed;barrier[0]-=absorbed;
+    if(barrier[0]<=0)delete enemy.buffs.barrier;
+    log(b,`${enemy.name}の障壁が${absorbed}のダメージを防いだ`);
+  }
   if (damage === 0) {
     learnMonsterElements(game, enemy, elements);
     if (em === 0) { log(b, enemy.name + (effectiveness === 'immune' ? 'には無効' : 'には効かなかった'));
@@ -2097,6 +2104,7 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
     recordHit(b, 'enemy', e, damage, i == null ? undefined : { side: 'ally', i }, effectiveness ?? hitEffectiveness(em));
   }
   enemy.hp = Math.max(0, enemy.hp - damage);
+  if(advanceRedesignPhase(enemy))log(b,`${enemy.name}の戦い方が変わった`);
   if(i!=null&&game.party[i])finalOnHit(data,game,b,i,damage,primaryAction);
   if(i!=null&&game.party[i])legendaryOnHit(data,game,b,i,e,{landed,em:effectiveness && !['weak','strongWeak'].includes(effectiveness) ? 1 : em},b.allies[i]?.advancedAction?.skillId ? data.skills.get(b.allies[i].advancedAction.skillId) : null,damage);
   if(i!=null&&game.party[i])civicOnHit(data,game,b,i,e,primaryAction);
@@ -4599,6 +4607,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   if (!alive.length) { finish(); return; }
   const intent = redesigned ? {sweep:false,power:1} : enemyIntent(data, enemy, b.round);
   const eligibleV2=alive.filter(i=>(enemy.sureHit||!isAirborne(b,i))&&!b.allies[i].statuses?.petrify);
+  if (redesigned && advanceRedesignPhase(enemy)) log(b,`${enemy.name}の戦い方が変わった`);
   const options=redesigned&&!charge?redesignChoices(data,game,b,e,eligibleV2,maxHp):[];
   const priority=options.filter(x=>x.skill.priority>0&&(!x.skill.priorityOnce||!enemy.redesignPrioritiesUsed?.[x.skill.id])).sort((a,c)=>a.skill.priority-c.skill.priority)[0];
   const weightedOptions=options.filter(x=>x.skill.weight>0);
@@ -4646,6 +4655,11 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       friend.hp += amount;
       recordRecovery(b, 'enemy', b.enemies.indexOf(friend), amount);
       log(b,`${enemy.name}の${skill.name}！ ${friend.name}のHPが${amount}回復した`);
+    } else if (redesigned && skill.kind === 'barrier') {
+      const ally=b.enemies[selected.friend];
+      const hp=Math.max(1,Math.round(ally.maxHp*skill.rate));
+      putBuff(ally.buffs ??={},'barrier',hp,skill.turns+Number(ally===enemy));
+      log(b,`${enemy.name}の${skill.name}！ ${ally.name}に障壁${hp} HP`);
     } else if (skill.kind === 'buff') {
       const ally=redesigned?b.enemies[selected.friend]:enemyBuffTarget(enemy,skill,b.enemies);
       putBuff(ally.buffs ??= {},skill.stat,skill.rate,redesigned?(skill.turns??3)+Number(ally===enemy):3);

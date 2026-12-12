@@ -1,9 +1,10 @@
+import { enemyTacticsSitesV6, enemyTacticsActionsV6 } from './enemy-tactics-map4.js?v=1';
 import { enemyTacticsSitesV5, enemyTacticsActionsV5 } from './enemy-tactics-map3.js?v=1';
 import { enemyTacticsSitesV4, enemyTacticsActionsV4 } from './enemy-tactics-map2.js?v=1';
 import { enemyTacticsSitesV3, enemyTacticsActionsV3 } from './enemy-tactics-map1-complete.js?v=1';
 import { enemyTacticsSitesV2, enemyTacticsActionsV2 } from './enemy-tactics-map1-woods-road-hill.js?v=1';
 // MAP1第1弾。設計原本 #526 / #522 / #520。戦闘生成後の行動テーブルだけを置換する。
-export const currentEnemyTacticsRevision = 5;
+export const currentEnemyTacticsRevision = 6;
 export const enemyTacticsSitesV1 = {
   "map1_grassland": [
     "slime",
@@ -89,17 +90,20 @@ export function applyEnemyTacticsForRun(run, enemies) {
     [enemyTacticsSitesV3,enemyTacticsActionsV3],
     [enemyTacticsSitesV4,enemyTacticsActionsV4],
     [enemyTacticsSitesV5,enemyTacticsActionsV5],
+    [enemyTacticsSitesV6,enemyTacticsActionsV6],
   ];
   const row=tables.slice(0,revision).find(([sites])=>sites[id]);
   if (!row) return;
   const ids=row[0][id];
   for (const enemy of enemies) {
     if (!ids.includes(enemy.monsterId) || enemy.skillProfile?.version !== 2) continue;
-    enemy.skillProfile = {...enemy.skillProfile, skills: (row[1][enemy.monsterId] ?? enemyTacticsActionsV1[enemy.monsterId] ?? enemyTacticsActionsV2[enemy.monsterId]).map((action, i) => {
+    const skills=(row[1][enemy.monsterId] ?? enemyTacticsActionsV1[enemy.monsterId] ?? enemyTacticsActionsV2[enemy.monsterId]).map((action, i) => {
       const a = structuredClone(action);
       return {...a, id: enemy.monsterId + '_' + a.id, basic: i === 0, magic: a.type === 'magic',
         ...(a.kind === 'heal' ? {rate: a.rate ?? a.effect?.maxHpRate} : {}),
         ...(a.kind === 'buff' ? {stat: a.stat ?? a.effect?.stat, rate: a.rate ?? a.effect?.rate, turns: a.turns ?? a.effect?.duration} : {})};
-    })};
+    });
+    const phases=skills.find(s=>s.basic)?.phaseThresholds;
+    enemy.skillProfile={...enemy.skillProfile,skills,...(phases ? {redesignPhaseThresholds:phases} : {})};
   }
 }

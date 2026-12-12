@@ -17,6 +17,8 @@ function start(data,{site,floor,old=false}){
  session.startNew(createNewGame(data,defaultPartySpecs(data)));
  startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed:386});
  session.updateRun(run=>{
+  // このテストは新行動公開前の遠征で、対象数ルールだけを分離して比較する。
+  run.enemyTacticsRevision=5;
   run.dungeonId=site;
   run.floor=floor;
   run.battleIndex=0;

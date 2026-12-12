@@ -16,6 +16,8 @@ function start(config=data,{siteId=site,floor=3,legacy=false}={}){
  session.startNew(createNewGame(config,defaultPartySpecs(config)));
  startRun(config,session,{dungeonId:'map1_grassland',stoneId:'00',seed:373});
  session.updateRun(run=>{
+  // このテストは新行動公開前の遠征で、対象数ルールだけを分離して比較する。
+  run.enemyTacticsRevision=5;
   run.dungeonId=siteId;run.floor=floor;run.battleIndex=0;run.state='ready';
   run.route=structuredClone(config.dungeonFloors.filter(f=>f.dungeonId===siteId));
   delete run.bounty;
