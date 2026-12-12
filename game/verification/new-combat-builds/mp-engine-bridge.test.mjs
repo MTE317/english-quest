@@ -38,15 +38,13 @@ function act(engine,game,b,i,action,correct=true) {
 const give=(target)=>({type:'skill',skillId:bard,target});
 const prayer={type:'skill',skillId:shrine,target:null};
 
-test('unattached copy matches the current engine on a real source',()=>{
-  const run=(e)=>{
-    const game=party(), b=start(e,game);game.party[2].mp=0;
-    const before=sum(game);
-    assert(!act(e,game,b,0,prayer)?.blocked);
-    assert(game.party[2].mp>0);
-    return {delta:sum(game)-before, target:game.party[2].mp, caster:game.party[0].mp};
-  };
-  assert.deepEqual(run(trial), run(live));
+test('unbound live prayer preserves the existing per-target receipt and fee',()=>{
+  const game=party(), b=start(live,game);
+  const target=game.party[2], maximum=maxMp(data,target), top=game.party[0].mp;
+  target.mp=maximum-1;
+  assert(!act(live,game,b,0,prayer)?.blocked);
+  assert.equal(target.mp,maximum);
+  assert.equal(game.party[0].mp,top-9);
 });
 
 test('prayer spends shared delivered-only MP budget across battle boundaries; support transfer is conserved',()=>{
