@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { loadLiveData } from '../difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { baseStat, maxMp } from '../../js/character.js';
-import { makeEnemy, nextTurn } from '../../js/battle.js';
+import { battleStats, makeEnemy, nextTurn } from '../../js/battle.js';
 import { capacity, effectiveSkill, createStage7, startStage7Battle, purchaseStage7,
   equipStage7, stage7Options, stage7Resolve, ultimateGate, STAGE7_PUBLIC_ENABLED } from './runtime.mjs';
 
@@ -114,4 +114,33 @@ test('prototype JSON roundtrip retains its explicit state; untagged expedition r
   const old=createStage7(data,live,{verification:true,sources,run:{dungeonId:'mossy_cave'}});
   assert.equal(old.generation,0);
   assert.deepEqual(old.game,live);
+});
+
+test('Stage 7 incoming split has a matched real enemy action while the old game stays untagged',()=>{
+  const run=(mode,enemySplit)=>{
+    const s=mode==='legacy'?stage({run:{snapshot:live}}):stage();
+    // Only one active target, one deterministic non-profile physical/thunder attack.
+    const m=s.game.party[1];
+    for (const ally of s.game.party) if(ally!==m) ally.hp=0;
+    const fixture={...s.data,balance:{...s.data.balance,battle_formulas:{...s.data.balance.battle_formulas,enemy_rand:[1,1]}}};
+    s.data=fixture;
+    const enemy=Object.assign(makeEnemy(s.data,'goblin',{lv:3}),{
+      skillProfile:null,sureHit:true,str:35,magicRate:0,attackElement:'slash|thunder',
+    });
+    const b=startStage7Battle(s,{enemies:[enemy],seed:5},enemySplit===undefined?undefined:{enemySplit});
+    const hp=m.hp, stats=battleStats(s.data,s.game,b,1);
+    assert.notEqual(stats.def,stats.res);
+    b.round=1;b.turn=null;b.queue=[{side:'enemy',i:0},{side:'ally',i:1}];
+    nextTurn(s.data,s.game,b);
+    return {lost:hp-m.hp,rng:b.rng,formula:b.combatFormula,stats};
+  };
+  const baseline=run('isolated'), control=run('isolated',false), alternative=run('isolated',true);
+  assert.deepEqual(baseline,control);
+  assert.equal(alternative.formula.equipmentElements,'C50');
+  assert.equal(alternative.formula.enemySplit,true);
+  assert.equal(control.rng,alternative.rng);
+  assert.notEqual(control.lost,alternative.lost);
+  assert.deepEqual(run('legacy',false),run('legacy',true));
+  assert.equal(run('legacy',true).formula,undefined);
+  assert.throws(()=>startStage7Battle(stage(),{enemies:[],seed:1},{enemySplit:'true'}),TypeError);
 });

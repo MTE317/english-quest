@@ -60,14 +60,15 @@ export function sourcePair(base,args) {
   cache.set(key,result);return result;
 }
 const session=(data,game)=>({...sessions.get(data),game});
-export function makePairedAdapter(mode) {
+export function makePairedAdapter(mode, {enemySplit=false}={}) {
   assert(partialModes.includes(mode),mode);
+  assert(typeof enemySplit==='boolean'&&!(mode==='control'&&enemySplit),'enemy split requires the isolated Stage 7 arm');
   if(mode==='control')return {label:'paired-live-control',fixture:(base,args)=>sourcePair(base,args).control,
     isIntegratedBattle:({b})=>b.stage7Generation==null};
-  return {label:'stage7-partial-bridge',fixture:(base,args)=>sourcePair(base,args).partial,
-    isIntegratedBattle:({b})=>b.stage7Generation===STAGE7_GENERATION&&b.combatFormula?.equipmentElements==='C50',
+  return {label:enemySplit?'stage7-partial-incoming-split':'stage7-partial-bridge',fixture:(base,args)=>sourcePair(base,args).partial,
+    isIntegratedBattle:({b})=>b.stage7Generation===STAGE7_GENERATION&&b.combatFormula?.equipmentElements==='C50'&&b.combatFormula.enemySplit===enemySplit,
     engine:{
-      createBattle:(data,game,options)=>startStage7Battle(session(data,game),options),
+      createBattle:(data,game,options)=>startStage7Battle(session(data,game),options,{enemySplit}),
       actionOptions:(data,game,b,i)=>stage7Options(session(data,game),b,i),
       resolveAction:(data,game,b,cmd,question,correct)=>stage7Resolve(session(data,game),b,cmd,question,correct),
       chooseAction
