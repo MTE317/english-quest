@@ -1,0 +1,3994 @@
+{
+  "base": "ca3d1a619f430cd24a266e085d4b29d2883008ea",
+  "designOnly": true,
+  "sections": [
+    {
+      "site": "map5_transport",
+      "name": "地下搬送路",
+      "map": 5,
+      "star": 5,
+      "section": "37a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "patterns": [
+          {
+            "id": "37a-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "map5_trans_orx"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "37a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map4_obsid_quarn"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "37a-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_trans_mill"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "37a-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map5_trans_orx",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "37a-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map4_obsid_quarn",
+              "map5_trans_mill"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "37a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map4_obsid_quarn",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map5_trans_orx"
+        ],
+        "lowSupport": [
+          "map5_trans_mill",
+          "eq3_fan_giant"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "patterns": [
+          {
+            "id": "37a-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "map5_trans_orx"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "37a-1B",
+            "count": 1,
+            "weight": 12,
+            "enemies": [
+              "map4_obsid_quarn"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "37a-1C",
+            "count": 1,
+            "weight": 18,
+            "enemies": [
+              "map5_trans_mill"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "37a-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map5_trans_orx",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "37a-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map4_obsid_quarn",
+              "map5_trans_mill"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "37a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map4_obsid_quarn",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map5_trans_orx"
+        ],
+        "lowSupport": [
+          "map5_trans_mill",
+          "eq3_fan_giant"
+        ]
+      },
+      "before": {
+        "hp": 4003.3,
+        "atk": 444.95,
+        "count": 1.4000000000000001,
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "species": {
+          "map5_trans_orx": 40,
+          "map4_obsid_quarn": 45,
+          "map5_trans_mill": 30,
+          "eq3_fan_giant": 25
+        },
+        "soloSupport": 0.44999999999999996,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.4,
+        "heals": 0,
+        "covers": 0.85
+      },
+      "after": {
+        "hp": 3992.98,
+        "atk": 447.77,
+        "count": 1.4000000000000001,
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "species": {
+          "map5_trans_orx": 40,
+          "map4_obsid_quarn": 42,
+          "map5_trans_mill": 33,
+          "eq3_fan_giant": 25
+        },
+        "soloSupport": 0.42,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.4,
+        "heals": 0,
+        "covers": 0.8200000000000001
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "37a-1B",
+          "to": "37a-1C",
+          "weight": 3,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map5_transport",
+      "name": "地下搬送路",
+      "map": 5,
+      "star": 5,
+      "section": "37b",
+      "floors": [
+        3,
+        4
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "patterns": [
+          {
+            "id": "37b-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map5_trans_orx"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "37b-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "37b-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_trans_mill"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "37b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_trans_voltis",
+              "map5_trans_mill"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "37b-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_trans_voltis",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "37b-2C",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "map5_trans_orx",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map5_trans_orx"
+        ],
+        "lowSupport": [
+          "map5_trans_voltis",
+          "map5_trans_mill",
+          "eq3_fan_giant"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "patterns": [
+          {
+            "id": "37b-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map5_trans_orx"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "37b-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "37b-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_trans_mill"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "37b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_trans_voltis",
+              "map5_trans_mill"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "37b-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_trans_voltis",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "37b-2C",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "map5_trans_orx",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map5_trans_orx"
+        ],
+        "lowSupport": [
+          "map5_trans_voltis",
+          "map5_trans_mill",
+          "eq3_fan_giant"
+        ]
+      },
+      "before": {
+        "hp": 3532.7999999999997,
+        "atk": 512.8,
+        "count": 1.4000000000000001,
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "species": {
+          "map5_trans_orx": 30,
+          "map5_trans_voltis": 55,
+          "map5_trans_mill": 35,
+          "eq3_fan_giant": 20
+        },
+        "soloSupport": 0.25,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.3,
+        "heals": 0,
+        "covers": 0.3
+      },
+      "after": {
+        "hp": 3532.7999999999997,
+        "atk": 512.8,
+        "count": 1.4000000000000001,
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "species": {
+          "map5_trans_orx": 30,
+          "map5_trans_voltis": 55,
+          "map5_trans_mill": 35,
+          "eq3_fan_giant": 20
+        },
+        "soloSupport": 0.25,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.3,
+        "heals": 0,
+        "covers": 0.3
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map5_abandoned_foundry",
+      "name": "廃棄された工廠",
+      "map": 5,
+      "star": 5,
+      "section": "38a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "38a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_foundry_vulk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "38a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_foundry_riol"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "38a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_foundry_vulk",
+              "map4_melt_shara"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "38a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_foundry_vulk",
+              "map5_foundry_riol"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "38a-2C",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_foundry_riol",
+              "map4_melt_shara"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_foundry_riol",
+          "map4_melt_shara"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "38a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_foundry_vulk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "38a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_foundry_riol"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "38a-2A",
+            "count": 2,
+            "weight": 16,
+            "enemies": [
+              "map5_foundry_vulk",
+              "map4_melt_shara"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "38a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_foundry_vulk",
+              "map5_foundry_riol"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "38a-2C",
+            "count": 2,
+            "weight": 24,
+            "enemies": [
+              "map5_foundry_riol",
+              "map4_melt_shara"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_foundry_riol",
+          "map4_melt_shara"
+        ]
+      },
+      "before": {
+        "hp": 3415.8,
+        "atk": 515.4000000000001,
+        "count": 1.6,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "map5_foundry_vulk": 60,
+          "map5_foundry_riol": 60,
+          "map4_melt_shara": 40
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0.2,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 3408.24,
+        "atk": 513.44,
+        "count": 1.6,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "map5_foundry_vulk": 56,
+          "map5_foundry_riol": 64,
+          "map4_melt_shara": 40
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0.16,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "38a-2A",
+          "to": "38a-2C",
+          "weight": 4,
+          "reason": "範囲攻撃の同時圧力を少し分散"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map5_abandoned_foundry",
+      "name": "廃棄された工廠",
+      "map": 5,
+      "star": 5,
+      "section": "38b",
+      "floors": [
+        3
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "38b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_foundry_castor"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "38b-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_foundry_riol"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "38b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map5_foundry_castor",
+              "map5_foundry_riol"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "38b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_foundry_castor",
+              "map5_foundry_vulk"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "38b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_foundry_riol",
+              "map4_melt_shara"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_foundry_riol",
+          "map5_foundry_vulk",
+          "map4_melt_shara"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "38b-1A",
+            "count": 1,
+            "weight": 16,
+            "enemies": [
+              "map5_foundry_castor"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "38b-1B",
+            "count": 1,
+            "weight": 24,
+            "enemies": [
+              "map5_foundry_riol"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "38b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map5_foundry_castor",
+              "map5_foundry_riol"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "38b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_foundry_castor",
+              "map5_foundry_vulk"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "38b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_foundry_riol",
+              "map4_melt_shara"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_foundry_riol",
+          "map5_foundry_vulk",
+          "map4_melt_shara"
+        ]
+      },
+      "before": {
+        "hp": 4337.7,
+        "atk": 498.7,
+        "count": 1.6,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "map5_foundry_castor": 65,
+          "map5_foundry_riol": 60,
+          "map5_foundry_vulk": 20,
+          "map4_melt_shara": 15
+        },
+        "soloSupport": 0.2,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.65
+      },
+      "after": {
+        "hp": 4281.299999999999,
+        "atk": 497.06,
+        "count": 1.6,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "map5_foundry_castor": 61,
+          "map5_foundry_riol": 64,
+          "map5_foundry_vulk": 20,
+          "map4_melt_shara": 15
+        },
+        "soloSupport": 0.16,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.6100000000000001
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "38b-1A",
+          "to": "38b-1B",
+          "weight": 4,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map5_autonomous_district",
+      "name": "自律機関区",
+      "map": 5,
+      "star": 5,
+      "section": "39a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "patterns": [
+          {
+            "id": "39a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_auto_trixel"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "39a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_auto_plating"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "39a-1C",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "eq3_auto_ranger"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "39a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_auto_trixel",
+              "map5_auto_plating"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "39a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_auto_plating",
+              "eq3_auto_ranger"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_auto_trixel",
+          "eq3_auto_ranger"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "patterns": [
+          {
+            "id": "39a-1A",
+            "count": 1,
+            "weight": 24,
+            "enemies": [
+              "map5_auto_trixel"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "39a-1B",
+            "count": 1,
+            "weight": 16,
+            "enemies": [
+              "map5_auto_plating"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "39a-1C",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "eq3_auto_ranger"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "39a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_auto_trixel",
+              "map5_auto_plating"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "39a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_auto_plating",
+              "eq3_auto_ranger"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_auto_trixel",
+          "eq3_auto_ranger"
+        ]
+      },
+      "before": {
+        "hp": 3524.8,
+        "atk": 493.40000000000003,
+        "count": 1.4,
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "species": {
+          "map5_auto_trixel": 40,
+          "map5_auto_plating": 60,
+          "eq3_auto_ranger": 40
+        },
+        "soloSupport": 0.2,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.6000000000000001
+      },
+      "after": {
+        "hp": 3472.4,
+        "atk": 496.68,
+        "count": 1.4,
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "species": {
+          "map5_auto_trixel": 44,
+          "map5_auto_plating": 56,
+          "eq3_auto_ranger": 40
+        },
+        "soloSupport": 0.16,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.56
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "39a-1B",
+          "to": "39a-1A",
+          "weight": 4,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map5_autonomous_district",
+      "name": "自律機関区",
+      "map": 5,
+      "star": 5,
+      "section": "39b",
+      "floors": [
+        3,
+        4,
+        5
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "39b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "39b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "eq3_auto_ranger"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "39b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map5_auto_veklon",
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "39b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_auto_plating",
+              "eq3_auto_ranger"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "39b-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map5_auto_plating",
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "39b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map5_auto_veklon",
+              "map5_trans_voltis",
+              "eq3_auto_ranger"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_auto_veklon",
+          "map5_trans_voltis",
+          "eq3_auto_ranger"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "39b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "39b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "eq3_auto_ranger"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "39b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map5_auto_veklon",
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "39b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_auto_plating",
+              "eq3_auto_ranger"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "39b-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map5_auto_plating",
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "39b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map5_auto_veklon",
+              "map5_trans_voltis",
+              "eq3_auto_ranger"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_auto_veklon",
+          "map5_trans_voltis",
+          "eq3_auto_ranger"
+        ]
+      },
+      "before": {
+        "hp": 4139.4,
+        "atk": 657.8000000000001,
+        "count": 1.75,
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "species": {
+          "map5_trans_voltis": 65,
+          "eq3_auto_ranger": 45,
+          "map5_auto_veklon": 35,
+          "map5_auto_plating": 30
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.30000000000000004
+      },
+      "after": {
+        "hp": 4139.4,
+        "atk": 657.8000000000001,
+        "count": 1.75,
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "species": {
+          "map5_trans_voltis": 65,
+          "eq3_auto_ranger": 45,
+          "map5_auto_veklon": 35,
+          "map5_auto_plating": 30
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.30000000000000004
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map5_sealed_corridor",
+      "name": "封印回廊",
+      "map": 5,
+      "star": 5,
+      "section": "40a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 70,
+          "2": 30
+        },
+        "patterns": [
+          {
+            "id": "40a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map1_castle_knight"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_seal_velgra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40a-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_seal_shivra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40a-1D",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "eq3_seal_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40a-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map1_castle_knight",
+              "map5_seal_velgra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "40a-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map1_castle_knight",
+              "eq3_seal_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_seal_velgra"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 70,
+          "2": 30
+        },
+        "patterns": [
+          {
+            "id": "40a-1A",
+            "count": 1,
+            "weight": 17,
+            "enemies": [
+              "map1_castle_knight"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_seal_velgra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40a-1C",
+            "count": 1,
+            "weight": 18,
+            "enemies": [
+              "map5_seal_shivra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40a-1D",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "eq3_seal_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40a-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map1_castle_knight",
+              "map5_seal_velgra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "40a-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map1_castle_knight",
+              "eq3_seal_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_seal_velgra"
+        ]
+      },
+      "before": {
+        "hp": 3414.3999999999996,
+        "atk": 492.2,
+        "count": 1.3,
+        "counts": {
+          "1": 70,
+          "2": 30
+        },
+        "species": {
+          "map1_castle_knight": 50,
+          "map5_seal_velgra": 35,
+          "map5_seal_shivra": 15,
+          "eq3_seal_ghost": 30
+        },
+        "soloSupport": 0.2,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.5
+      },
+      "after": {
+        "hp": 3392.4399999999996,
+        "atk": 491.54,
+        "count": 1.3,
+        "counts": {
+          "1": 70,
+          "2": 30
+        },
+        "species": {
+          "map1_castle_knight": 47,
+          "map5_seal_velgra": 35,
+          "map5_seal_shivra": 18,
+          "eq3_seal_ghost": 30
+        },
+        "soloSupport": 0.17,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.47
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "40a-1A",
+          "to": "40a-1C",
+          "weight": 3,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map5_sealed_corridor",
+      "name": "封印回廊",
+      "map": 5,
+      "star": 5,
+      "section": "40b",
+      "floors": [
+        3
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 50,
+          "2": 50
+        },
+        "patterns": [
+          {
+            "id": "40b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_seal_malvora"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_seal_shivra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40b-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "eq3_seal_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_seal_malvora",
+              "map1_castle_knight"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "40b-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_seal_malvora",
+              "eq3_seal_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "40b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map1_castle_knight",
+              "map5_seal_velgra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_seal_velgra"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 50,
+          "2": 50
+        },
+        "patterns": [
+          {
+            "id": "40b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_seal_malvora"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_seal_shivra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40b-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "eq3_seal_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "40b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_seal_malvora",
+              "map1_castle_knight"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "40b-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_seal_malvora",
+              "eq3_seal_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "40b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map1_castle_knight",
+              "map5_seal_velgra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_seal_velgra"
+        ]
+      },
+      "before": {
+        "hp": 4133.2,
+        "atk": 605.4,
+        "count": 1.5,
+        "counts": {
+          "1": 50,
+          "2": 50
+        },
+        "species": {
+          "map5_seal_malvora": 55,
+          "map5_seal_shivra": 15,
+          "eq3_seal_ghost": 30,
+          "map1_castle_knight": 35,
+          "map5_seal_velgra": 15
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.35
+      },
+      "after": {
+        "hp": 4133.2,
+        "atk": 605.4,
+        "count": 1.5,
+        "counts": {
+          "1": 50,
+          "2": 50
+        },
+        "species": {
+          "map5_seal_malvora": 55,
+          "map5_seal_shivra": 15,
+          "eq3_seal_ghost": 30,
+          "map1_castle_knight": 35,
+          "map5_seal_velgra": 15
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.35
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map5_alloy_vault",
+      "name": "合金の貯蔵庫",
+      "map": 5,
+      "star": 5,
+      "section": "41a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 85,
+          "2": 15
+        },
+        "patterns": [
+          {
+            "id": "41a-1A",
+            "count": 1,
+            "weight": 35,
+            "enemies": [
+              "map4_melt_volk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "41a-1B",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "map5_alloy_bruk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "41a-1C",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "41a-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map4_melt_volk",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "41a-2B",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "map5_alloy_bruk",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map4_melt_volk",
+          "map5_alloy_bruk"
+        ],
+        "lowSupport": [
+          "eq3_fan_giant"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 85,
+          "2": 15
+        },
+        "patterns": [
+          {
+            "id": "41a-1A",
+            "count": 1,
+            "weight": 35,
+            "enemies": [
+              "map4_melt_volk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "41a-1B",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "map5_alloy_bruk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "41a-1C",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "41a-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map4_melt_volk",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "41a-2B",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "map5_alloy_bruk",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map4_melt_volk",
+          "map5_alloy_bruk"
+        ],
+        "lowSupport": [
+          "eq3_fan_giant"
+        ]
+      },
+      "before": {
+        "hp": 3737.4,
+        "atk": 435.7,
+        "count": 1.15,
+        "counts": {
+          "1": 85,
+          "2": 15
+        },
+        "species": {
+          "map4_melt_volk": 45,
+          "map5_alloy_bruk": 35,
+          "eq3_fan_giant": 35
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.7999999999999999,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 3737.4,
+        "atk": 435.7,
+        "count": 1.15,
+        "counts": {
+          "1": 85,
+          "2": 15
+        },
+        "species": {
+          "map4_melt_volk": 45,
+          "map5_alloy_bruk": 35,
+          "eq3_fan_giant": 35
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.7999999999999999,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map5_alloy_vault",
+      "name": "合金の貯蔵庫",
+      "map": 5,
+      "star": 5,
+      "section": "41b",
+      "floors": [
+        3,
+        4
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 75,
+          "2": 25
+        },
+        "patterns": [
+          {
+            "id": "41b-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "map5_alloy_bruk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "41b-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map4_melt_volk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "41b-1C",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_alloy_jargo"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "41b-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_alloy_jargo",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "41b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map5_alloy_jargo",
+              "map5_alloy_bruk"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map5_alloy_bruk",
+          "map4_melt_volk"
+        ],
+        "lowSupport": [
+          "eq3_fan_giant"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 75,
+          "2": 25
+        },
+        "patterns": [
+          {
+            "id": "41b-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "map5_alloy_bruk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "41b-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map4_melt_volk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "41b-1C",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_alloy_jargo"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "41b-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_alloy_jargo",
+              "eq3_fan_giant"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "41b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map5_alloy_jargo",
+              "map5_alloy_bruk"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map5_alloy_bruk",
+          "map4_melt_volk"
+        ],
+        "lowSupport": [
+          "eq3_fan_giant"
+        ]
+      },
+      "before": {
+        "hp": 4447.849999999999,
+        "atk": 449.90000000000003,
+        "count": 1.25,
+        "counts": {
+          "1": 75,
+          "2": 25
+        },
+        "species": {
+          "map5_alloy_bruk": 40,
+          "map4_melt_volk": 25,
+          "map5_alloy_jargo": 45,
+          "eq3_fan_giant": 15
+        },
+        "soloSupport": 0.2,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.65,
+        "heals": 0,
+        "covers": 0.44999999999999996
+      },
+      "after": {
+        "hp": 4447.849999999999,
+        "atk": 449.90000000000003,
+        "count": 1.25,
+        "counts": {
+          "1": 75,
+          "2": 25
+        },
+        "species": {
+          "map5_alloy_bruk": 40,
+          "map4_melt_volk": 25,
+          "map5_alloy_jargo": 45,
+          "eq3_fan_giant": 15
+        },
+        "soloSupport": 0.2,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.65,
+        "heals": 0,
+        "covers": 0.44999999999999996
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map5_central_elevator",
+      "name": "中枢昇降塔",
+      "map": 5,
+      "star": 6,
+      "section": "42a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "patterns": [
+          {
+            "id": "42a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "42a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_tower_taldor"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "42a-1C",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "eq3_tower_falcon"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "42a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_trans_voltis",
+              "map5_tower_taldor"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "42a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_tower_taldor",
+              "eq3_tower_falcon"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_trans_voltis",
+          "eq3_tower_falcon"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "patterns": [
+          {
+            "id": "42a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "42a-1B",
+            "count": 1,
+            "weight": 16,
+            "enemies": [
+              "map5_tower_taldor"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "42a-1C",
+            "count": 1,
+            "weight": 24,
+            "enemies": [
+              "eq3_tower_falcon"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "42a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_trans_voltis",
+              "map5_tower_taldor"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "42a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_tower_taldor",
+              "eq3_tower_falcon"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_trans_voltis",
+          "eq3_tower_falcon"
+        ]
+      },
+      "before": {
+        "hp": 4084.6000000000004,
+        "atk": 545,
+        "count": 1.4,
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "species": {
+          "map5_trans_voltis": 40,
+          "map5_tower_taldor": 60,
+          "eq3_tower_falcon": 40
+        },
+        "soloSupport": 0.2,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.6000000000000001
+      },
+      "after": {
+        "hp": 4014.3999999999996,
+        "atk": 552.04,
+        "count": 1.4,
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "species": {
+          "map5_trans_voltis": 40,
+          "map5_tower_taldor": 56,
+          "eq3_tower_falcon": 44
+        },
+        "soloSupport": 0.16,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.56
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "42a-1B",
+          "to": "42a-1C",
+          "weight": 4,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map5_central_elevator",
+      "name": "中枢昇降塔",
+      "map": 5,
+      "star": 6,
+      "section": "42b",
+      "floors": [
+        3
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "patterns": [
+          {
+            "id": "42b-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map5_tower_volkrax"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "42b-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "42b-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "eq3_tower_falcon"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "42b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_tower_volkrax",
+              "eq3_tower_falcon"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "42b-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_trans_voltis",
+              "map5_tower_taldor"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "42b-2C",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "map5_tower_volkrax",
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_tower_volkrax",
+          "map5_trans_voltis",
+          "eq3_tower_falcon"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 60,
+          "2": 37,
+          "3": 3
+        },
+        "patterns": [
+          {
+            "id": "42b-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map5_tower_volkrax"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "42b-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "42b-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "eq3_tower_falcon"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "42b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_tower_volkrax",
+              "eq3_tower_falcon"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "42b-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_trans_voltis",
+              "map5_tower_taldor"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "42b-2C",
+            "count": 2,
+            "weight": 2,
+            "enemies": [
+              "map5_tower_volkrax",
+              "map5_trans_voltis"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "42b-3N",
+            "count": 3,
+            "weight": 3,
+            "enemies": [
+              "map5_trans_voltis",
+              "eq3_tower_falcon",
+              "map5_tower_taldor"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_tower_volkrax",
+          "map5_trans_voltis",
+          "eq3_tower_falcon"
+        ]
+      },
+      "before": {
+        "hp": 3501.8500000000004,
+        "atk": 604.2,
+        "count": 1.4000000000000001,
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "species": {
+          "map5_tower_volkrax": 50,
+          "map5_trans_voltis": 40,
+          "eq3_tower_falcon": 35,
+          "map5_tower_taldor": 15
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.15
+      },
+      "after": {
+        "hp": 3607.42,
+        "atk": 614.9100000000001,
+        "count": 1.4300000000000002,
+        "counts": {
+          "1": 60,
+          "2": 37,
+          "3": 3
+        },
+        "species": {
+          "map5_tower_volkrax": 47,
+          "map5_trans_voltis": 40,
+          "eq3_tower_falcon": 38,
+          "map5_tower_taldor": 18
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.18
+      },
+      "logs": [
+        {
+          "kind": "add",
+          "id": "42b-3N",
+          "from": "42b-2C",
+          "weight": 3,
+          "reason": "同時狙撃2体の一部を狙撃・強襲・護衛の3体混成に変更"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map5_corrosion_lab",
+      "name": "侵蝕実験棟",
+      "map": 5,
+      "star": 6,
+      "section": "43a",
+      "floors": [
+        1,
+        2,
+        3
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 30,
+          "2": 70
+        },
+        "patterns": [
+          {
+            "id": "43a-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_seal_shivra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "43a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_lab_frith"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "43a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_lab_noedra",
+              "eq3_lab_vine"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "43a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "eq3_lab_vine",
+              "eq3_lab_moth"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "43a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_seal_shivra",
+              "map5_lab_noedra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "43a-2D",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_lab_frith",
+              "eq3_lab_moth"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "eq3_lab_moth"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 30,
+          "2": 70
+        },
+        "patterns": [
+          {
+            "id": "43a-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_seal_shivra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "43a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_lab_frith"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "43a-2A",
+            "count": 2,
+            "weight": 16,
+            "enemies": [
+              "map5_lab_noedra",
+              "eq3_lab_vine"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "43a-2B",
+            "count": 2,
+            "weight": 24,
+            "enemies": [
+              "eq3_lab_vine",
+              "eq3_lab_moth"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "43a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_seal_shivra",
+              "map5_lab_noedra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "43a-2D",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_lab_frith",
+              "eq3_lab_moth"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "eq3_lab_moth"
+        ]
+      },
+      "before": {
+        "hp": 4489.25,
+        "atk": 632.65,
+        "count": 1.7000000000000002,
+        "counts": {
+          "1": 30,
+          "2": 70
+        },
+        "species": {
+          "map5_seal_shivra": 30,
+          "map5_lab_frith": 30,
+          "map5_lab_noedra": 35,
+          "eq3_lab_vine": 40,
+          "eq3_lab_moth": 35
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.2,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 4475.85,
+        "atk": 635.3299999999999,
+        "count": 1.7000000000000002,
+        "counts": {
+          "1": 30,
+          "2": 70
+        },
+        "species": {
+          "map5_seal_shivra": 30,
+          "map5_lab_frith": 30,
+          "map5_lab_noedra": 31,
+          "eq3_lab_vine": 40,
+          "eq3_lab_moth": 39
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.16,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "43a-2A",
+          "to": "43a-2B",
+          "weight": 4,
+          "reason": "同じ異常の重複を抑える"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map5_corrosion_lab",
+      "name": "侵蝕実験棟",
+      "map": 5,
+      "star": 6,
+      "section": "43b",
+      "floors": [
+        4,
+        5
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 25,
+          "2": 75
+        },
+        "patterns": [
+          {
+            "id": "43b-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_lab_zemorg"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "43b-1B",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "map5_lab_noedra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "43b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map5_lab_zemorg",
+              "eq3_lab_vine"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "43b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_lab_zemorg",
+              "map5_lab_noedra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "43b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_seal_shivra",
+              "eq3_lab_moth"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "43b-2D",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "eq3_lab_vine",
+              "eq3_lab_moth"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "eq3_lab_vine",
+          "eq3_lab_moth"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 25,
+          "2": 75
+        },
+        "patterns": [
+          {
+            "id": "43b-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_lab_zemorg"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "43b-1B",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "map5_lab_noedra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "43b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map5_lab_zemorg",
+              "eq3_lab_vine"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "43b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_lab_zemorg",
+              "map5_lab_noedra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "43b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_seal_shivra",
+              "eq3_lab_moth"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "43b-2D",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "eq3_lab_vine",
+              "eq3_lab_moth"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "eq3_lab_vine",
+          "eq3_lab_moth"
+        ]
+      },
+      "before": {
+        "hp": 5044.4,
+        "atk": 694.7500000000001,
+        "count": 1.75,
+        "counts": {
+          "1": 25,
+          "2": 75
+        },
+        "species": {
+          "map5_lab_zemorg": 60,
+          "map5_lab_noedra": 30,
+          "eq3_lab_vine": 40,
+          "map5_seal_shivra": 15,
+          "eq3_lab_moth": 30
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.45,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 5044.4,
+        "atk": 694.7500000000001,
+        "count": 1.75,
+        "counts": {
+          "1": 25,
+          "2": 75
+        },
+        "species": {
+          "map5_lab_zemorg": 60,
+          "map5_lab_noedra": 30,
+          "eq3_lab_vine": 40,
+          "map5_seal_shivra": 15,
+          "eq3_lab_moth": 30
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.45,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map5_ancient_city_heart",
+      "name": "古代都市の心臓",
+      "map": 5,
+      "star": 6,
+      "section": "44a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 35,
+          "2": 65
+        },
+        "patterns": [
+          {
+            "id": "44a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_alloy_jargo"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "44a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_core_naxel"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "44a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_alloy_jargo",
+              "eq3_core_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "44a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_alloy_jargo",
+              "map5_core_naxel"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "44a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_core_naxel",
+              "map5_core_vohld"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "44a-2D",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "eq3_core_spirit",
+              "map5_core_vohld"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "eq3_core_spirit",
+          "map5_core_vohld"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 35,
+          "2": 65
+        },
+        "patterns": [
+          {
+            "id": "44a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map5_alloy_jargo"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "44a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_core_naxel"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "44a-2A",
+            "count": 2,
+            "weight": 16,
+            "enemies": [
+              "map5_alloy_jargo",
+              "eq3_core_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "44a-2B",
+            "count": 2,
+            "weight": 19,
+            "enemies": [
+              "map5_alloy_jargo",
+              "map5_core_naxel"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "44a-2C",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_core_naxel",
+              "map5_core_vohld"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "44a-2D",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "eq3_core_spirit",
+              "map5_core_vohld"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "eq3_core_spirit",
+          "map5_core_vohld"
+        ]
+      },
+      "before": {
+        "hp": 5255.85,
+        "atk": 614.15,
+        "count": 1.65,
+        "counts": {
+          "1": 35,
+          "2": 65
+        },
+        "species": {
+          "map5_alloy_jargo": 60,
+          "map5_core_naxel": 50,
+          "eq3_core_spirit": 30,
+          "map5_core_vohld": 25
+        },
+        "soloSupport": 0.35,
+        "supportOnly": 0.4,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0.5,
+        "covers": 0.6000000000000001
+      },
+      "after": {
+        "hp": 5207.11,
+        "atk": 618.56,
+        "count": 1.6499999999999997,
+        "counts": {
+          "1": 35,
+          "2": 65
+        },
+        "species": {
+          "map5_alloy_jargo": 55,
+          "map5_core_naxel": 54,
+          "eq3_core_spirit": 26,
+          "map5_core_vohld": 30
+        },
+        "soloSupport": 0.35,
+        "supportOnly": 0.35,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0.54,
+        "covers": 0.55
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "44a-2A",
+          "to": "44a-2C",
+          "weight": 4,
+          "reason": "支援役だけの組合せを減らす"
+        },
+        {
+          "kind": "weight",
+          "from": "44a-2B",
+          "to": "44a-2C",
+          "weight": 1,
+          "reason": "支援役だけの組合せを減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map5_ancient_city_heart",
+      "name": "古代都市の心臓",
+      "map": 5,
+      "star": 6,
+      "section": "44b",
+      "floors": [
+        4,
+        5,
+        6
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 30,
+          "2": 55,
+          "3": 15
+        },
+        "patterns": [
+          {
+            "id": "44b-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_core_vohld"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "44b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_alloy_jargo"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "44b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_core_vohld",
+              "eq3_core_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "44b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map5_core_zenith",
+              "map5_alloy_jargo"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "44b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map5_alloy_jargo",
+              "map5_core_naxel"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "44b-3A",
+            "count": 3,
+            "weight": 15,
+            "enemies": [
+              "map5_core_vohld",
+              "map5_core_zenith",
+              "map5_core_naxel"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_core_vohld",
+          "eq3_core_spirit"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 30,
+          "2": 55,
+          "3": 15
+        },
+        "patterns": [
+          {
+            "id": "44b-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_core_vohld"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "44b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_alloy_jargo"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "44b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map5_core_vohld",
+              "eq3_core_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "44b-2B",
+            "count": 2,
+            "weight": 16,
+            "enemies": [
+              "map5_core_zenith",
+              "map5_alloy_jargo"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "44b-2C",
+            "count": 2,
+            "weight": 14,
+            "enemies": [
+              "map5_alloy_jargo",
+              "map5_core_naxel"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "44b-3A",
+            "count": 3,
+            "weight": 15,
+            "enemies": [
+              "map5_core_vohld",
+              "map5_core_zenith",
+              "map5_core_naxel"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map5_core_vohld",
+          "eq3_core_spirit"
+        ]
+      },
+      "before": {
+        "hp": 5853.1,
+        "atk": 700.3,
+        "count": 1.85,
+        "counts": {
+          "1": 30,
+          "2": 55,
+          "3": 15
+        },
+        "species": {
+          "map5_core_vohld": 50,
+          "map5_alloy_jargo": 50,
+          "eq3_core_spirit": 20,
+          "map5_core_zenith": 35,
+          "map5_core_naxel": 30
+        },
+        "soloSupport": 0.15,
+        "supportOnly": 0.35,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0.3,
+        "covers": 0.5
+      },
+      "after": {
+        "hp": 5779.61,
+        "atk": 702.83,
+        "count": 1.85,
+        "counts": {
+          "1": 30,
+          "2": 55,
+          "3": 15
+        },
+        "species": {
+          "map5_core_vohld": 55,
+          "map5_alloy_jargo": 45,
+          "eq3_core_spirit": 25,
+          "map5_core_zenith": 31,
+          "map5_core_naxel": 29
+        },
+        "soloSupport": 0.15,
+        "supportOnly": 0.30000000000000004,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0.29000000000000004,
+        "covers": 0.45
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "44b-2B",
+          "to": "44b-2A",
+          "weight": 4,
+          "reason": "支援役だけの組合せを減らす"
+        },
+        {
+          "kind": "weight",
+          "from": "44b-2C",
+          "to": "44b-2A",
+          "weight": 1,
+          "reason": "支援役だけの組合せを減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map5_sector_zero",
+      "name": "零号封印区",
+      "map": 5,
+      "star": 7,
+      "section": "45a",
+      "floors": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 82,
+          "2": 18
+        },
+        "patterns": [
+          {
+            "id": "45a-1A",
+            "count": 1,
+            "weight": 14,
+            "enemies": [
+              "map5_null_rheza"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45a-1B",
+            "count": 1,
+            "weight": 12,
+            "enemies": [
+              "map5_null_eyris"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45a-1C",
+            "count": 1,
+            "weight": 8,
+            "enemies": [
+              "map4_future_berio"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45a-1D",
+            "count": 1,
+            "weight": 19,
+            "enemies": [
+              "eq3_sealed_dragon"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45a-1E",
+            "count": 1,
+            "weight": 14,
+            "enemies": [
+              "eq3_sealed_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45a-1F",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "eq3_sealed_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45a-2A",
+            "count": 2,
+            "weight": 8,
+            "enemies": [
+              "map5_null_rheza",
+              "eq3_sealed_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "45a-2B",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "map5_null_eyris",
+              "eq3_sealed_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "45a-2C",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "eq3_sealed_dragon",
+              "eq3_sealed_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map4_future_berio"
+        ],
+        "lowSupport": [
+          "map5_null_rheza",
+          "eq3_sealed_spirit"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 82,
+          "2": 18
+        },
+        "patterns": [
+          {
+            "id": "45a-1A",
+            "count": 1,
+            "weight": 14,
+            "enemies": [
+              "map5_null_rheza"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45a-1B",
+            "count": 1,
+            "weight": 12,
+            "enemies": [
+              "map5_null_eyris"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45a-1C",
+            "count": 1,
+            "weight": 8,
+            "enemies": [
+              "map4_future_berio"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45a-1D",
+            "count": 1,
+            "weight": 22,
+            "enemies": [
+              "eq3_sealed_dragon"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45a-1E",
+            "count": 1,
+            "weight": 11,
+            "enemies": [
+              "eq3_sealed_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45a-1F",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "eq3_sealed_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45a-2A",
+            "count": 2,
+            "weight": 8,
+            "enemies": [
+              "map5_null_rheza",
+              "eq3_sealed_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "45a-2B",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "map5_null_eyris",
+              "eq3_sealed_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "45a-2C",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "eq3_sealed_dragon",
+              "eq3_sealed_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map4_future_berio"
+        ],
+        "lowSupport": [
+          "map5_null_rheza",
+          "eq3_sealed_spirit"
+        ]
+      },
+      "before": {
+        "hp": 5648.76,
+        "atk": 641.6999999999999,
+        "count": 1.1800000000000002,
+        "counts": {
+          "1": 82,
+          "2": 18
+        },
+        "species": {
+          "map5_null_rheza": 22,
+          "map5_null_eyris": 17,
+          "map4_future_berio": 8,
+          "eq3_sealed_dragon": 24,
+          "eq3_sealed_golem": 24,
+          "eq3_sealed_spirit": 23
+        },
+        "soloSupport": 0.14,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.08,
+        "heals": 0,
+        "covers": 0.24
+      },
+      "after": {
+        "hp": 5674.32,
+        "atk": 646.9799999999999,
+        "count": 1.1800000000000002,
+        "counts": {
+          "1": 82,
+          "2": 18
+        },
+        "species": {
+          "map5_null_rheza": 22,
+          "map5_null_eyris": 17,
+          "map4_future_berio": 8,
+          "eq3_sealed_dragon": 27,
+          "eq3_sealed_golem": 21,
+          "eq3_sealed_spirit": 23
+        },
+        "soloSupport": 0.11,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.08,
+        "heals": 0,
+        "covers": 0.21000000000000002
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "45a-1E",
+          "to": "45a-1D",
+          "weight": 3,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map5_sector_zero",
+      "name": "零号封印区",
+      "map": 5,
+      "star": 7,
+      "section": "45b",
+      "floors": [
+        6,
+        7,
+        8,
+        9
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 74,
+          "2": 26
+        },
+        "patterns": [
+          {
+            "id": "45b-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_null_lyssa"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_null_zenrak"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45b-1C",
+            "count": 1,
+            "weight": 7,
+            "enemies": [
+              "map4_future_berio"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45b-1D",
+            "count": 1,
+            "weight": 9,
+            "enemies": [
+              "map5_null_eyris"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45b-1E",
+            "count": 1,
+            "weight": 16,
+            "enemies": [
+              "eq3_sealed_moth"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45b-1F",
+            "count": 1,
+            "weight": 12,
+            "enemies": [
+              "eq3_sealed_tree"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45b-2A",
+            "count": 2,
+            "weight": 8,
+            "enemies": [
+              "map5_null_zenrak",
+              "eq3_sealed_moth"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "45b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map5_null_lyssa",
+              "eq3_sealed_tree"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "45b-2C",
+            "count": 2,
+            "weight": 8,
+            "enemies": [
+              "eq3_sealed_moth",
+              "eq3_sealed_tree"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map4_future_berio"
+        ],
+        "lowSupport": [
+          "map5_null_zenrak"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 74,
+          "2": 26
+        },
+        "patterns": [
+          {
+            "id": "45b-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_null_lyssa"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map5_null_zenrak"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45b-1C",
+            "count": 1,
+            "weight": 7,
+            "enemies": [
+              "map4_future_berio"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45b-1D",
+            "count": 1,
+            "weight": 9,
+            "enemies": [
+              "map5_null_eyris"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45b-1E",
+            "count": 1,
+            "weight": 19,
+            "enemies": [
+              "eq3_sealed_moth"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45b-1F",
+            "count": 1,
+            "weight": 9,
+            "enemies": [
+              "eq3_sealed_tree"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "45b-2A",
+            "count": 2,
+            "weight": 8,
+            "enemies": [
+              "map5_null_zenrak",
+              "eq3_sealed_moth"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "45b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map5_null_lyssa",
+              "eq3_sealed_tree"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "45b-2C",
+            "count": 2,
+            "weight": 8,
+            "enemies": [
+              "eq3_sealed_moth",
+              "eq3_sealed_tree"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map4_future_berio"
+        ],
+        "lowSupport": [
+          "map5_null_zenrak"
+        ]
+      },
+      "before": {
+        "hp": 4704.89,
+        "atk": 651.76,
+        "count": 1.26,
+        "counts": {
+          "1": 74,
+          "2": 26
+        },
+        "species": {
+          "map5_null_lyssa": 25,
+          "map5_null_zenrak": 23,
+          "map4_future_berio": 7,
+          "map5_null_eyris": 9,
+          "eq3_sealed_moth": 32,
+          "eq3_sealed_tree": 30
+        },
+        "soloSupport": 0.12,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.07,
+        "heals": 0.3,
+        "covers": 0
+      },
+      "after": {
+        "hp": 4718.09,
+        "atk": 648.37,
+        "count": 1.2599999999999998,
+        "counts": {
+          "1": 74,
+          "2": 26
+        },
+        "species": {
+          "map5_null_lyssa": 25,
+          "map5_null_zenrak": 23,
+          "map4_future_berio": 7,
+          "map5_null_eyris": 9,
+          "eq3_sealed_moth": 35,
+          "eq3_sealed_tree": 27
+        },
+        "soloSupport": 0.09,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.07,
+        "heals": 0.27,
+        "covers": 0
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "45b-1F",
+          "to": "45b-1E",
+          "weight": 3,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    }
+  ]
+}

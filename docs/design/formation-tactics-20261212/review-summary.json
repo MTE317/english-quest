@@ -1,0 +1,709 @@
+{
+  "sites": 45,
+  "sections": 86,
+  "oldPatterns": 518,
+  "newPatterns": 521,
+  "changedSections": 43,
+  "changedSites": 31,
+  "changedPatterns": 89,
+  "add": [
+    {
+      "section": "22a",
+      "kind": "add",
+      "id": "22a-3N",
+      "from": "22a-2D",
+      "weight": 3,
+      "reason": "水・物理・風の3体混成を少数追加"
+    },
+    {
+      "section": "35a",
+      "kind": "add",
+      "id": "35a-3N",
+      "from": "35a-2C",
+      "weight": 3,
+      "reason": "魔法・狙撃・RES支援の3体混成"
+    },
+    {
+      "section": "42b",
+      "kind": "add",
+      "id": "42b-3N",
+      "from": "42b-2C",
+      "weight": 3,
+      "reason": "同時狙撃2体の一部を狙撃・強襲・護衛の3体混成に変更"
+    }
+  ],
+  "defers": [],
+  "weightMoves": 45,
+  "seasonalSections": 5,
+  "stars": {
+    "1": {
+      "floors": 21,
+      "before": {
+        "count": 2.6671428571428573,
+        "hp": 771.6552380952382,
+        "atk": 86.1842857142857,
+        "soloSupport": 0,
+        "supportOnly": 0.014285714285714285,
+        "control": 0,
+        "range": 0,
+        "dup": 0.024761904761904763,
+        "strong": 0,
+        "heals": 0.10238095238095238,
+        "covers": 0.16428571428571428
+      },
+      "after": {
+        "count": 2.6671428571428573,
+        "hp": 771.4923809523809,
+        "atk": 86.28142857142859,
+        "soloSupport": 0,
+        "supportOnly": 0.011428571428571429,
+        "control": 0,
+        "range": 0,
+        "dup": 0.019047619047619046,
+        "strong": 0,
+        "heals": 0.09952380952380951,
+        "covers": 0.16428571428571428
+      },
+      "countBefore": {
+        "2": 1075,
+        "3": 745,
+        "4": 216,
+        "5": 40,
+        "6": 20,
+        "8": 4
+      },
+      "countAfter": {
+        "2": 1075,
+        "3": 745,
+        "4": 216,
+        "5": 40,
+        "6": 20,
+        "8": 4
+      }
+    },
+    "2": {
+      "floors": 23,
+      "before": {
+        "count": 1.567391304347826,
+        "hp": 1705.3717391304347,
+        "atk": 199.98478260869564,
+        "soloSupport": 0.10869565217391304,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.013043478260869565,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.2021739130434783
+      },
+      "after": {
+        "count": 1.567391304347826,
+        "hp": 1704.2934782608693,
+        "atk": 200.81608695652176,
+        "soloSupport": 0.09304347826086955,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.010434782608695651,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.1865217391304348
+      },
+      "countBefore": {
+        "1": 1130,
+        "2": 1035,
+        "3": 135
+      },
+      "countAfter": {
+        "1": 1130,
+        "2": 1035,
+        "3": 135
+      }
+    },
+    "3": {
+      "floors": 32,
+      "before": {
+        "count": 2.0640625000000004,
+        "hp": 1866.2624999999998,
+        "atk": 262.034375,
+        "soloSupport": 0.014062499999999999,
+        "supportOnly": 0.0125,
+        "control": 0,
+        "range": 0,
+        "dup": 0.0078125,
+        "strong": 0.078125,
+        "heals": 0.13437500000000002,
+        "covers": 0.1140625
+      },
+      "after": {
+        "count": 2.0659375000000004,
+        "hp": 1868.2253124999997,
+        "atk": 262.2546875,
+        "soloSupport": 0.01125,
+        "supportOnly": 0.01125,
+        "control": 0,
+        "range": 0,
+        "dup": 0.0078125,
+        "strong": 0.078125,
+        "heals": 0.1315625,
+        "covers": 0.1140625
+      },
+      "countBefore": {
+        "1": 930,
+        "2": 1375,
+        "3": 725,
+        "4": 100,
+        "5": 70
+      },
+      "countAfter": {
+        "1": 930,
+        "2": 1369,
+        "3": 731,
+        "4": 100,
+        "5": 70
+      }
+    },
+    "4": {
+      "floors": 26,
+      "before": {
+        "count": 1.5826923076923076,
+        "hp": 2784.75,
+        "atk": 403.7307692307693,
+        "soloSupport": 0.12307692307692308,
+        "supportOnly": 0.019230769230769232,
+        "control": 0,
+        "range": 0,
+        "dup": 0.07692307692307693,
+        "strong": 0.07692307692307693,
+        "heals": 0.03076923076923077,
+        "covers": 0.28076923076923077
+      },
+      "after": {
+        "count": 1.5826923076923076,
+        "hp": 2774.216923076923,
+        "atk": 404.7638461538462,
+        "soloSupport": 0.1053846153846154,
+        "supportOnly": 0.019230769230769232,
+        "control": 0,
+        "range": 0,
+        "dup": 0.07692307692307693,
+        "strong": 0.07692307692307693,
+        "heals": 0.02846153846153846,
+        "covers": 0.2653846153846154
+      },
+      "countBefore": {
+        "1": 1225,
+        "2": 1235,
+        "3": 140
+      },
+      "countAfter": {
+        "1": 1225,
+        "2": 1235,
+        "3": 140
+      }
+    },
+    "5": {
+      "floors": 52,
+      "before": {
+        "count": 1.529807692307692,
+        "hp": 3612.9500000000003,
+        "atk": 551.2288461538463,
+        "soloSupport": 0.10865384615384618,
+        "supportOnly": 0.005769230769230769,
+        "control": 0.00576923076923077,
+        "range": 0.05384615384615385,
+        "dup": 0.027884615384615383,
+        "strong": 0.14326923076923076,
+        "heals": 0.04807692307692308,
+        "covers": 0.28076923076923077
+      },
+      "after": {
+        "count": 1.529807692307692,
+        "hp": 3602.034230769231,
+        "atk": 552.3738461538462,
+        "soloSupport": 0.09538461538461539,
+        "supportOnly": 0.004615384615384615,
+        "control": 0.00576923076923077,
+        "range": 0.05,
+        "dup": 0.027884615384615383,
+        "strong": 0.14326923076923076,
+        "heals": 0.046538461538461535,
+        "covers": 0.2690384615384615
+      },
+      "countBefore": {
+        "1": 2545,
+        "2": 2565,
+        "3": 80,
+        "4": 10
+      },
+      "countAfter": {
+        "1": 2545,
+        "2": 2565,
+        "3": 80,
+        "4": 10
+      }
+    },
+    "6": {
+      "floors": 24,
+      "before": {
+        "count": 1.5145833333333334,
+        "hp": 4811.185416666666,
+        "atk": 640.95,
+        "soloSupport": 0.07708333333333332,
+        "supportOnly": 0.07708333333333332,
+        "control": 0,
+        "range": 0.020833333333333332,
+        "dup": 0.0625,
+        "strong": 0.2208333333333333,
+        "heals": 0.07916666666666666,
+        "covers": 0.16875000000000004
+      },
+      "after": {
+        "count": 1.5183333333333333,
+        "hp": 4801.48875,
+        "atk": 644.1341666666666,
+        "soloSupport": 0.07125,
+        "supportOnly": 0.06666666666666667,
+        "control": 0,
+        "range": 0.020833333333333332,
+        "dup": 0.057499999999999996,
+        "strong": 0.2208333333333333,
+        "heals": 0.08125,
+        "covers": 0.15625000000000003
+      },
+      "countBefore": {
+        "1": 1230,
+        "2": 1105,
+        "3": 65
+      },
+      "countAfter": {
+        "1": 1230,
+        "2": 1096,
+        "3": 74
+      }
+    },
+    "7": {
+      "floors": 8,
+      "before": {
+        "count": 1.2200000000000002,
+        "hp": 5176.825000000001,
+        "atk": 646.73,
+        "soloSupport": 0.13,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.07500000000000001,
+        "heals": 0.15,
+        "covers": 0.12
+      },
+      "after": {
+        "count": 1.22,
+        "hp": 5196.205,
+        "atk": 647.675,
+        "soloSupport": 0.1,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.07500000000000001,
+        "heals": 0.135,
+        "covers": 0.10500000000000001
+      },
+      "countBefore": {
+        "1": 624,
+        "2": 176
+      },
+      "countAfter": {
+        "1": 624,
+        "2": 176
+      }
+    }
+  },
+  "logs": [
+    {
+      "section": "02a",
+      "kind": "weight",
+      "from": "02a-2C",
+      "to": "02a-2D",
+      "weight": 3,
+      "reason": "支援役だけの組合せを減らす"
+    },
+    {
+      "section": "13a",
+      "kind": "weight",
+      "from": "13a-3C",
+      "to": "13a-3B",
+      "weight": 3,
+      "reason": "同じ異常の重複を抑える"
+    },
+    {
+      "section": "15b",
+      "kind": "weight",
+      "from": "15b-1B",
+      "to": "15b-1A",
+      "weight": 2,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "15c",
+      "kind": "weight",
+      "from": "15c-1A",
+      "to": "15c-1C",
+      "weight": 4,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "15c",
+      "kind": "weight",
+      "from": "15c-1B",
+      "to": "15c-1C",
+      "weight": 1,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "10b",
+      "kind": "weight",
+      "from": "10b-1A",
+      "to": "10b-1B",
+      "weight": 4,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "09b",
+      "kind": "weight",
+      "from": "09b-1A",
+      "to": "09b-1B",
+      "weight": 4,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "16a",
+      "kind": "weight",
+      "from": "16a-2D",
+      "to": "16a-2C",
+      "weight": 3,
+      "reason": "同じ異常の重複を抑える"
+    },
+    {
+      "section": "07a",
+      "kind": "weight",
+      "from": "07a-1D",
+      "to": "07a-1C",
+      "weight": 2,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "07b",
+      "kind": "weight",
+      "from": "07b-1A",
+      "to": "07b-1C",
+      "weight": 4,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "17a",
+      "kind": "weight",
+      "from": "17a-1A",
+      "to": "17a-1B",
+      "weight": 4,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "18b",
+      "kind": "weight",
+      "from": "18b-1B",
+      "to": "18b-1A",
+      "weight": 3,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "18c",
+      "kind": "weight",
+      "from": "18c-1B",
+      "to": "18c-1A",
+      "weight": 2,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "11b",
+      "kind": "weight",
+      "from": "11b-1B",
+      "to": "11b-1A",
+      "weight": 3,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "21a",
+      "kind": "weight",
+      "from": "21a-2C",
+      "to": "21a-2A",
+      "weight": 2,
+      "reason": "同一個体だけの編成を少し減らす"
+    },
+    {
+      "section": "21b",
+      "kind": "weight",
+      "from": "21b-1A",
+      "to": "21b-1B",
+      "weight": 3,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "22a",
+      "kind": "add",
+      "id": "22a-3N",
+      "from": "22a-2D",
+      "weight": 3,
+      "reason": "水・物理・風の3体混成を少数追加"
+    },
+    {
+      "section": "23a",
+      "kind": "weight",
+      "from": "23a-2C",
+      "to": "23a-2B",
+      "weight": 2,
+      "reason": "支援役だけの組合せを減らす"
+    },
+    {
+      "section": "24a",
+      "kind": "weight",
+      "from": "24a-1A",
+      "to": "24a-1B",
+      "weight": 4,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "24a",
+      "kind": "weight",
+      "from": "24a-1C",
+      "to": "24a-1B",
+      "weight": 1,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "24b",
+      "kind": "weight",
+      "from": "24b-1A",
+      "to": "24b-1C",
+      "weight": 3,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "25a",
+      "kind": "weight",
+      "from": "25a-1A",
+      "to": "25a-1B",
+      "weight": 3,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "26a",
+      "kind": "weight",
+      "from": "26a-1B",
+      "to": "26a-1A",
+      "weight": 4,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "26b",
+      "kind": "weight",
+      "from": "26b-1A",
+      "to": "26b-1C",
+      "weight": 3,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "28a",
+      "kind": "weight",
+      "from": "28a-2C",
+      "to": "28a-2A",
+      "weight": 3,
+      "reason": "同じ異常の重複を抑える"
+    },
+    {
+      "section": "30a",
+      "kind": "weight",
+      "from": "30a-2C",
+      "to": "30a-2B",
+      "weight": 2,
+      "reason": "範囲攻撃の同時圧力を少し分散"
+    },
+    {
+      "section": "30b",
+      "kind": "weight",
+      "from": "30b-2B",
+      "to": "30b-2C",
+      "weight": 4,
+      "reason": "範囲攻撃の同時圧力を少し分散"
+    },
+    {
+      "section": "31a",
+      "kind": "weight",
+      "from": "31a-1B",
+      "to": "31a-1C",
+      "weight": 4,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "32a",
+      "kind": "weight",
+      "from": "32a-1A",
+      "to": "32a-1B",
+      "weight": 4,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "32b",
+      "kind": "weight",
+      "from": "32b-1C",
+      "to": "32b-1B",
+      "weight": 3,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "33a",
+      "kind": "weight",
+      "from": "33a-1C",
+      "to": "33a-1B",
+      "weight": 3,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "34a",
+      "kind": "weight",
+      "from": "34a-2C",
+      "to": "34a-2B",
+      "weight": 3,
+      "reason": "支援役だけの組合せを減らす"
+    },
+    {
+      "section": "35a",
+      "kind": "add",
+      "id": "35a-3N",
+      "from": "35a-2C",
+      "weight": 3,
+      "reason": "魔法・狙撃・RES支援の3体混成"
+    },
+    {
+      "section": "35a",
+      "kind": "weight",
+      "from": "35a-1B",
+      "to": "35a-1A",
+      "weight": 3,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "37a",
+      "kind": "weight",
+      "from": "37a-1B",
+      "to": "37a-1C",
+      "weight": 3,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "38a",
+      "kind": "weight",
+      "from": "38a-2A",
+      "to": "38a-2C",
+      "weight": 4,
+      "reason": "範囲攻撃の同時圧力を少し分散"
+    },
+    {
+      "section": "38b",
+      "kind": "weight",
+      "from": "38b-1A",
+      "to": "38b-1B",
+      "weight": 4,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "39a",
+      "kind": "weight",
+      "from": "39a-1B",
+      "to": "39a-1A",
+      "weight": 4,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "40a",
+      "kind": "weight",
+      "from": "40a-1A",
+      "to": "40a-1C",
+      "weight": 3,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "42a",
+      "kind": "weight",
+      "from": "42a-1B",
+      "to": "42a-1C",
+      "weight": 4,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "42b",
+      "kind": "add",
+      "id": "42b-3N",
+      "from": "42b-2C",
+      "weight": 3,
+      "reason": "同時狙撃2体の一部を狙撃・強襲・護衛の3体混成に変更"
+    },
+    {
+      "section": "43a",
+      "kind": "weight",
+      "from": "43a-2A",
+      "to": "43a-2B",
+      "weight": 4,
+      "reason": "同じ異常の重複を抑える"
+    },
+    {
+      "section": "44a",
+      "kind": "weight",
+      "from": "44a-2A",
+      "to": "44a-2C",
+      "weight": 4,
+      "reason": "支援役だけの組合せを減らす"
+    },
+    {
+      "section": "44a",
+      "kind": "weight",
+      "from": "44a-2B",
+      "to": "44a-2C",
+      "weight": 1,
+      "reason": "支援役だけの組合せを減らす"
+    },
+    {
+      "section": "44b",
+      "kind": "weight",
+      "from": "44b-2B",
+      "to": "44b-2A",
+      "weight": 4,
+      "reason": "支援役だけの組合せを減らす"
+    },
+    {
+      "section": "44b",
+      "kind": "weight",
+      "from": "44b-2C",
+      "to": "44b-2A",
+      "weight": 1,
+      "reason": "支援役だけの組合せを減らす"
+    },
+    {
+      "section": "45a",
+      "kind": "weight",
+      "from": "45a-1E",
+      "to": "45a-1D",
+      "weight": 3,
+      "reason": "単独支援役の出現を少し減らす"
+    },
+    {
+      "section": "45b",
+      "kind": "weight",
+      "from": "45b-1F",
+      "to": "45b-1E",
+      "weight": 3,
+      "reason": "単独支援役の出現を少し減らす"
+    }
+  ]
+}

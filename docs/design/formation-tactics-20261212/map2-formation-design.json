@@ -1,0 +1,4829 @@
+{
+  "base": "ca3d1a619f430cd24a266e085d4b29d2883008ea",
+  "designOnly": true,
+  "sections": [
+    {
+      "site": "map2_sluice_ruins",
+      "name": "水門の遺跡",
+      "map": 2,
+      "star": 2,
+      "section": "10a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 50,
+          "2": 40,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "10a-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "mud_slime"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "10a-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "10a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "marsh_frog",
+              "mud_slime"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "10a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "marsh_frog",
+              "wisp_dragonfly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "10a-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "marsh_frog",
+              "marsh_frog",
+              "wisp_dragonfly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "marsh_frog",
+          "wisp_dragonfly"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 50,
+          "2": 40,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "10a-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "mud_slime"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "10a-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "10a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "marsh_frog",
+              "mud_slime"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "10a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "marsh_frog",
+              "wisp_dragonfly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "10a-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "marsh_frog",
+              "marsh_frog",
+              "wisp_dragonfly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "marsh_frog",
+          "wisp_dragonfly"
+        ]
+      },
+      "before": {
+        "hp": 1738.3000000000002,
+        "atk": 173.65,
+        "count": 1.6,
+        "counts": {
+          "1": 50,
+          "2": 40,
+          "3": 10
+        },
+        "species": {
+          "mud_slime": 45,
+          "marsh_frog": 85,
+          "wisp_dragonfly": 30
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1738.3000000000002,
+        "atk": 173.65,
+        "count": 1.6,
+        "counts": {
+          "1": 50,
+          "2": 40,
+          "3": 10
+        },
+        "species": {
+          "mud_slime": 45,
+          "marsh_frog": 85,
+          "wisp_dragonfly": 30
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map2_sluice_ruins",
+      "name": "水門の遺跡",
+      "map": 2,
+      "star": 2,
+      "section": "10b",
+      "floors": [
+        3,
+        4,
+        5
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 35,
+          "2": 60,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "10b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "10b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "paper_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "10b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "wisp_dragonfly",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "10b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "wisp_dragonfly",
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "10b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "paper_golem",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "10b-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "wisp_dragonfly",
+              "stone_statue",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "wisp_dragonfly",
+          "paper_golem",
+          "marsh_frog"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 35,
+          "2": 60,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "10b-1A",
+            "count": 1,
+            "weight": 16,
+            "enemies": [
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "10b-1B",
+            "count": 1,
+            "weight": 19,
+            "enemies": [
+              "paper_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "10b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "wisp_dragonfly",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "10b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "wisp_dragonfly",
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "10b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "paper_golem",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "10b-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "wisp_dragonfly",
+              "stone_statue",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "wisp_dragonfly",
+          "paper_golem",
+          "marsh_frog"
+        ]
+      },
+      "before": {
+        "hp": 1853.6,
+        "atk": 195.2,
+        "count": 1.7000000000000002,
+        "counts": {
+          "1": 35,
+          "2": 60,
+          "3": 5
+        },
+        "species": {
+          "stone_statue": 45,
+          "paper_golem": 30,
+          "wisp_dragonfly": 50,
+          "marsh_frog": 45
+        },
+        "soloSupport": 0.2,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.45
+      },
+      "after": {
+        "hp": 1841.9199999999998,
+        "atk": 196.88,
+        "count": 1.7000000000000002,
+        "counts": {
+          "1": 35,
+          "2": 60,
+          "3": 5
+        },
+        "species": {
+          "stone_statue": 41,
+          "paper_golem": 34,
+          "wisp_dragonfly": 50,
+          "marsh_frog": 45
+        },
+        "soloSupport": 0.16,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.41
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "10b-1A",
+          "to": "10b-1B",
+          "weight": 4,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map2_old_catacombs",
+      "name": "古い地下墓地",
+      "map": 2,
+      "star": 2,
+      "section": "05a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 45,
+          "2": 45,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "05a-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "skeleton"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "05a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "poison_spider"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "05a-2A",
+            "count": 2,
+            "weight": 30,
+            "enemies": [
+              "skeleton",
+              "poison_spider"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "05a-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "skeleton",
+              "eq3_road_wisp"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "05a-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "skeleton",
+              "skeleton",
+              "eq3_road_wisp"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "skeleton",
+          "poison_spider",
+          "eq3_road_wisp"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 45,
+          "2": 45,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "05a-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "skeleton"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "05a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "poison_spider"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "05a-2A",
+            "count": 2,
+            "weight": 30,
+            "enemies": [
+              "skeleton",
+              "poison_spider"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "05a-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "skeleton",
+              "eq3_road_wisp"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "05a-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "skeleton",
+              "skeleton",
+              "eq3_road_wisp"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "skeleton",
+          "poison_spider",
+          "eq3_road_wisp"
+        ]
+      },
+      "before": {
+        "hp": 1575.3999999999999,
+        "atk": 185.59999999999997,
+        "count": 1.65,
+        "counts": {
+          "1": 45,
+          "2": 45,
+          "3": 10
+        },
+        "species": {
+          "skeleton": 95,
+          "poison_spider": 45,
+          "eq3_road_wisp": 25
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1575.3999999999999,
+        "atk": 185.59999999999997,
+        "count": 1.65,
+        "counts": {
+          "1": 45,
+          "2": 45,
+          "3": 10
+        },
+        "species": {
+          "skeleton": 95,
+          "poison_spider": 45,
+          "eq3_road_wisp": 25
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map2_old_catacombs",
+      "name": "古い地下墓地",
+      "map": 2,
+      "star": 2,
+      "section": "05b",
+      "floors": [
+        4,
+        5
+      ],
+      "seasonal": true,
+      "old": {
+        "counts": {
+          "1": 60,
+          "2": 35,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "05b-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "bog_zombie"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "単独"
+          },
+          {
+            "id": "05b-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "skeleton"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "単独"
+          },
+          {
+            "id": "05b-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "bog_zombie",
+              "skeleton"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "05b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "bog_zombie",
+              "eq3_road_wisp"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "05b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "skeleton",
+              "eq3_road_wisp"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "05b-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "skeleton",
+              "poison_spider",
+              "eq3_road_wisp"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 1,
+                "from": "poison_spider",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 1,
+                "from": "poison_spider",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 1,
+                "from": "poison_spider",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "05b-1C",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "poison_spider"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "poison_spider",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "poison_spider",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 0,
+                "from": "poison_spider",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 0,
+                "from": "poison_spider",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "fire_lizard",
+          "dark_crow",
+          "skeleton",
+          "poison_spider",
+          "eq3_road_wisp"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 60,
+          "2": 35,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "05b-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "bog_zombie"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "単独"
+          },
+          {
+            "id": "05b-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "skeleton"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "単独"
+          },
+          {
+            "id": "05b-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "bog_zombie",
+              "skeleton"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "05b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "bog_zombie",
+              "eq3_road_wisp"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 0,
+                "from": "bog_zombie",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "05b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "skeleton",
+              "eq3_road_wisp"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "05b-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "skeleton",
+              "poison_spider",
+              "eq3_road_wisp"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "skeleton",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 1,
+                "from": "poison_spider",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 1,
+                "from": "poison_spider",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 1,
+                "from": "poison_spider",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "05b-1C",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "poison_spider"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "poison_spider",
+                "to": "wandering_armor",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "poison_spider",
+                "to": "fire_lizard",
+                "chance": 0.5
+              },
+              "autumn": {
+                "slot": 0,
+                "from": "poison_spider",
+                "to": "dark_crow",
+                "chance": 0.5
+              },
+              "winter": {
+                "slot": 0,
+                "from": "poison_spider",
+                "to": "ice_ghost",
+                "chance": 0.5
+              }
+            },
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "fire_lizard",
+          "dark_crow",
+          "skeleton",
+          "poison_spider",
+          "eq3_road_wisp"
+        ]
+      },
+      "before": {
+        "hp": 1579.9000000000003,
+        "atk": 173.5,
+        "count": 1.4500000000000002,
+        "counts": {
+          "1": 60,
+          "2": 35,
+          "3": 5
+        },
+        "species": {
+          "bog_zombie": 45,
+          "skeleton": 55,
+          "eq3_road_wisp": 30,
+          "poison_spider": 15
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1579.9000000000003,
+        "atk": 173.5,
+        "count": 1.4500000000000002,
+        "counts": {
+          "1": 60,
+          "2": 35,
+          "3": 5
+        },
+        "species": {
+          "bog_zombie": 45,
+          "skeleton": 55,
+          "eq3_road_wisp": 30,
+          "poison_spider": 15
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "季節置換の出現率を維持"
+    },
+    {
+      "site": "map2_white_quarry",
+      "name": "白石の採石場",
+      "map": 2,
+      "star": 2,
+      "section": "09a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 75,
+          "2": 25
+        },
+        "patterns": [
+          {
+            "id": "09a-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "goblin"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "09a-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "m01_002"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "09a-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "goblin",
+              "m01_002"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "09a-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "m01_002",
+              "eq3_spark_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "09a-1C",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "eq3_spark_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "m01_002"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 75,
+          "2": 25
+        },
+        "patterns": [
+          {
+            "id": "09a-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "goblin"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "09a-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "m01_002"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "09a-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "goblin",
+              "m01_002"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "09a-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "m01_002",
+              "eq3_spark_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "09a-1C",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "eq3_spark_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "m01_002"
+        ]
+      },
+      "before": {
+        "hp": 1016.55,
+        "atk": 126,
+        "count": 1.25,
+        "counts": {
+          "1": 75,
+          "2": 25
+        },
+        "species": {
+          "goblin": 45,
+          "m01_002": 50,
+          "eq3_spark_golem": 30
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1016.55,
+        "atk": 126,
+        "count": 1.25,
+        "counts": {
+          "1": 75,
+          "2": 25
+        },
+        "species": {
+          "goblin": 45,
+          "m01_002": 50,
+          "eq3_spark_golem": 30
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map2_white_quarry",
+      "name": "白石の採石場",
+      "map": 2,
+      "star": 2,
+      "section": "09b",
+      "floors": [
+        3,
+        4
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 80,
+          "2": 20
+        },
+        "patterns": [
+          {
+            "id": "09b-1A",
+            "count": 1,
+            "weight": 45,
+            "enemies": [
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "09b-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "eq3_spark_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "09b-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "stone_statue",
+              "goblin"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "09b-2B",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "stone_statue",
+              "eq3_spark_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "09b-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "goblin"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": []
+      },
+      "next": {
+        "counts": {
+          "1": 80,
+          "2": 20
+        },
+        "patterns": [
+          {
+            "id": "09b-1A",
+            "count": 1,
+            "weight": 41,
+            "enemies": [
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "09b-1B",
+            "count": 1,
+            "weight": 24,
+            "enemies": [
+              "eq3_spark_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "09b-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "stone_statue",
+              "goblin"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "09b-2B",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "stone_statue",
+              "eq3_spark_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "09b-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "goblin"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": []
+      },
+      "before": {
+        "hp": 1609.1,
+        "atk": 144.45,
+        "count": 1.2,
+        "counts": {
+          "1": 80,
+          "2": 20
+        },
+        "species": {
+          "stone_statue": 65,
+          "eq3_spark_golem": 25,
+          "goblin": 30
+        },
+        "soloSupport": 0.45,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.65
+      },
+      "after": {
+        "hp": 1618.0599999999997,
+        "atk": 146.73,
+        "count": 1.2,
+        "counts": {
+          "1": 80,
+          "2": 20
+        },
+        "species": {
+          "stone_statue": 61,
+          "eq3_spark_golem": 29,
+          "goblin": 30
+        },
+        "soloSupport": 0.41,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.61
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "09b-1A",
+          "to": "09b-1B",
+          "weight": 4,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map2_misty_marsh",
+      "name": "霧深い湿原",
+      "map": 2,
+      "star": 2,
+      "section": "16a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "2": 80,
+          "3": 20
+        },
+        "patterns": [
+          {
+            "id": "16a-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "mud_slime",
+              "wisp_dragonfly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "wisp_dragonfly",
+              "poison_spider"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16a-2C",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "wisp_dragonfly",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16a-2D",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "poison_spider",
+              "poison_cap"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16a-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "mud_slime",
+              "wisp_dragonfly",
+              "poison_cap"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16a-3B",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "wisp_dragonfly",
+              "wisp_dragonfly",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "wisp_dragonfly",
+          "marsh_frog",
+          "poison_cap"
+        ]
+      },
+      "next": {
+        "counts": {
+          "2": 80,
+          "3": 20
+        },
+        "patterns": [
+          {
+            "id": "16a-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "mud_slime",
+              "wisp_dragonfly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "wisp_dragonfly",
+              "poison_spider"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16a-2C",
+            "count": 2,
+            "weight": 23,
+            "enemies": [
+              "wisp_dragonfly",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16a-2D",
+            "count": 2,
+            "weight": 12,
+            "enemies": [
+              "poison_spider",
+              "poison_cap"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16a-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "mud_slime",
+              "wisp_dragonfly",
+              "poison_cap"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16a-3B",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "wisp_dragonfly",
+              "wisp_dragonfly",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "wisp_dragonfly",
+          "marsh_frog",
+          "poison_cap"
+        ]
+      },
+      "before": {
+        "hp": 2060,
+        "atk": 236.05,
+        "count": 2.2,
+        "counts": {
+          "2": 80,
+          "3": 20
+        },
+        "species": {
+          "mud_slime": 35,
+          "wisp_dragonfly": 95,
+          "poison_spider": 35,
+          "marsh_frog": 30,
+          "poison_cap": 25
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.15,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 2066.66,
+        "atk": 236.95,
+        "count": 2.2,
+        "counts": {
+          "2": 80,
+          "3": 20
+        },
+        "species": {
+          "mud_slime": 35,
+          "wisp_dragonfly": 98,
+          "poison_spider": 32,
+          "marsh_frog": 33,
+          "poison_cap": 22
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.12,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "16a-2D",
+          "to": "16a-2C",
+          "weight": 3,
+          "reason": "同じ異常の重複を抑える"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map2_misty_marsh",
+      "name": "霧深い湿原",
+      "map": 2,
+      "star": 2,
+      "section": "16b",
+      "floors": [
+        3
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 20,
+          "2": 60,
+          "3": 20
+        },
+        "patterns": [
+          {
+            "id": "16b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "m02_001"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "16b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "m02_001",
+              "wisp_dragonfly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "wisp_dragonfly",
+              "poison_spider"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "mud_slime",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "m02_001",
+              "poison_spider",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16b-3B",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "wisp_dragonfly",
+              "marsh_frog",
+              "poison_cap"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "wisp_dragonfly",
+          "poison_spider",
+          "marsh_frog",
+          "poison_cap"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 20,
+          "2": 60,
+          "3": 20
+        },
+        "patterns": [
+          {
+            "id": "16b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "m02_001"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "16b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "m02_001",
+              "wisp_dragonfly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "wisp_dragonfly",
+              "poison_spider"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "mud_slime",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "m02_001",
+              "poison_spider",
+              "marsh_frog"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "16b-3B",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "wisp_dragonfly",
+              "marsh_frog",
+              "poison_cap"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "wisp_dragonfly",
+          "poison_spider",
+          "marsh_frog",
+          "poison_cap"
+        ]
+      },
+      "before": {
+        "hp": 1954.8500000000004,
+        "atk": 227.9,
+        "count": 2,
+        "counts": {
+          "1": 20,
+          "2": 60,
+          "3": 20
+        },
+        "species": {
+          "m02_001": 55,
+          "wisp_dragonfly": 55,
+          "poison_spider": 30,
+          "mud_slime": 15,
+          "marsh_frog": 35,
+          "poison_cap": 10
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1954.8500000000004,
+        "atk": 227.9,
+        "count": 2,
+        "counts": {
+          "1": 20,
+          "2": 60,
+          "3": 20
+        },
+        "species": {
+          "m02_001": 55,
+          "wisp_dragonfly": 55,
+          "poison_spider": 30,
+          "mud_slime": 15,
+          "marsh_frog": 35,
+          "poison_cap": 10
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map2_stoneguard_pass",
+      "name": "石守りの峠",
+      "map": 2,
+      "star": 2,
+      "section": "07a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 65,
+          "2": 35
+        },
+        "patterns": [
+          {
+            "id": "07a-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "skeleton"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "07a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "fort_bandit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "07a-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "skeleton",
+              "eq3_stone_young"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "07a-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "fort_bandit",
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "07a-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "fort_bandit",
+              "eq3_stone_young"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "07a-2D",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "skeleton",
+              "fort_bandit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "07a-1C",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "eq3_stone_young"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "07a-1D",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "skeleton",
+          "fort_bandit"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 65,
+          "2": 35
+        },
+        "patterns": [
+          {
+            "id": "07a-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "skeleton"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "07a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "fort_bandit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "07a-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "skeleton",
+              "eq3_stone_young"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "07a-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "fort_bandit",
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "07a-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "fort_bandit",
+              "eq3_stone_young"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "07a-2D",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "skeleton",
+              "fort_bandit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "07a-1C",
+            "count": 1,
+            "weight": 27,
+            "enemies": [
+              "eq3_stone_young"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "07a-1D",
+            "count": 1,
+            "weight": 8,
+            "enemies": [
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "skeleton",
+          "fort_bandit"
+        ]
+      },
+      "before": {
+        "hp": 1824.35,
+        "atk": 212.45000000000002,
+        "count": 1.35,
+        "counts": {
+          "1": 65,
+          "2": 35
+        },
+        "species": {
+          "skeleton": 30,
+          "fort_bandit": 40,
+          "eq3_stone_young": 45,
+          "stone_statue": 20
+        },
+        "soloSupport": 0.1,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.2
+      },
+      "after": {
+        "hp": 1831.3700000000001,
+        "atk": 213.79000000000002,
+        "count": 1.35,
+        "counts": {
+          "1": 65,
+          "2": 35
+        },
+        "species": {
+          "skeleton": 30,
+          "fort_bandit": 40,
+          "eq3_stone_young": 47,
+          "stone_statue": 18
+        },
+        "soloSupport": 0.08,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.18
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "07a-1D",
+          "to": "07a-1C",
+          "weight": 2,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map2_stoneguard_pass",
+      "name": "石守りの峠",
+      "map": 2,
+      "star": 2,
+      "section": "07b",
+      "floors": [
+        3
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 80,
+          "2": 20
+        },
+        "patterns": [
+          {
+            "id": "07b-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "07b-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "eq3_stone_young"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "07b-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "stone_statue",
+              "paper_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "07b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "eq3_stone_young",
+              "skeleton"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "07b-1C",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "paper_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "paper_golem",
+          "skeleton"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 80,
+          "2": 20
+        },
+        "patterns": [
+          {
+            "id": "07b-1A",
+            "count": 1,
+            "weight": 26,
+            "enemies": [
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "07b-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "eq3_stone_young"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "07b-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "stone_statue",
+              "paper_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "07b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "eq3_stone_young",
+              "skeleton"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "07b-1C",
+            "count": 1,
+            "weight": 29,
+            "enemies": [
+              "paper_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "paper_golem",
+          "skeleton"
+        ]
+      },
+      "before": {
+        "hp": 1796.05,
+        "atk": 180.35,
+        "count": 1.2,
+        "counts": {
+          "1": 80,
+          "2": 20
+        },
+        "species": {
+          "stone_statue": 40,
+          "eq3_stone_young": 35,
+          "paper_golem": 35,
+          "skeleton": 10
+        },
+        "soloSupport": 0.3,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.4
+      },
+      "after": {
+        "hp": 1784.3700000000001,
+        "atk": 182.03,
+        "count": 1.2,
+        "counts": {
+          "1": 80,
+          "2": 20
+        },
+        "species": {
+          "stone_statue": 36,
+          "eq3_stone_young": 35,
+          "paper_golem": 39,
+          "skeleton": 10
+        },
+        "soloSupport": 0.26,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.36
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "07b-1A",
+          "to": "07b-1C",
+          "weight": 4,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map2_blue_crystal_cave",
+      "name": "青晶の洞窟",
+      "map": 2,
+      "star": 2,
+      "section": "17a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "17a-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "paper_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17a-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "stone_statue",
+              "eq3_crystal_fae"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "17a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "paper_golem",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "17a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "eq3_crystal_fae",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "paper_golem",
+          "eq3_crystal_fae",
+          "wind_spirit"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "17a-1A",
+            "count": 1,
+            "weight": 21,
+            "enemies": [
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17a-1B",
+            "count": 1,
+            "weight": 19,
+            "enemies": [
+              "paper_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17a-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "stone_statue",
+              "eq3_crystal_fae"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "17a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "paper_golem",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "17a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "eq3_crystal_fae",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "paper_golem",
+          "eq3_crystal_fae",
+          "wind_spirit"
+        ]
+      },
+      "before": {
+        "hp": 1893.2499999999998,
+        "atk": 261.95,
+        "count": 1.6,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "stone_statue": 50,
+          "paper_golem": 35,
+          "eq3_crystal_fae": 40,
+          "wind_spirit": 35
+        },
+        "soloSupport": 0.25,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.5
+      },
+      "after": {
+        "hp": 1881.57,
+        "atk": 263.63,
+        "count": 1.6,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "stone_statue": 46,
+          "paper_golem": 39,
+          "eq3_crystal_fae": 40,
+          "wind_spirit": 35
+        },
+        "soloSupport": 0.21,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.45999999999999996
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "17a-1A",
+          "to": "17a-1B",
+          "weight": 4,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map2_blue_crystal_cave",
+      "name": "青晶の洞窟",
+      "map": 2,
+      "star": 2,
+      "section": "17b",
+      "floors": [
+        3
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "17b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "living_tome"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17b-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "paper_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "living_tome",
+              "eq3_crystal_fae"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "17b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "paper_golem",
+              "eq3_crystal_fae"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "17b-2C",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "living_tome",
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "paper_golem",
+          "eq3_crystal_fae"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "17b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "living_tome"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17b-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "paper_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "living_tome",
+              "eq3_crystal_fae"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "17b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "paper_golem",
+              "eq3_crystal_fae"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "17b-2C",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "living_tome",
+              "stone_statue"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "paper_golem",
+          "eq3_crystal_fae"
+        ]
+      },
+      "before": {
+        "hp": 1791.2000000000003,
+        "atk": 272,
+        "count": 1.6,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "living_tome": 60,
+          "paper_golem": 40,
+          "eq3_crystal_fae": 40,
+          "stone_statue": 20
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.2
+      },
+      "after": {
+        "hp": 1791.2000000000003,
+        "atk": 272,
+        "count": 1.6,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "living_tome": 60,
+          "paper_golem": 40,
+          "eq3_crystal_fae": 40,
+          "stone_statue": 20
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.2
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map2_blue_crystal_cave",
+      "name": "青晶の洞窟",
+      "map": 2,
+      "star": 2,
+      "section": "17c",
+      "floors": [
+        4
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 55,
+          "2": 35,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "17c-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "rogue_mage"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17c-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17c-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "eq3_crystal_fae"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17c-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "rogue_mage",
+              "eq3_crystal_fae"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "17c-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "wind_spirit",
+              "eq3_crystal_fae"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "17c-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "rogue_mage",
+              "eq3_crystal_fae",
+              "paper_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "rogue_mage",
+          "wind_spirit",
+          "eq3_crystal_fae"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 55,
+          "2": 35,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "17c-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "rogue_mage"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17c-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17c-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "eq3_crystal_fae"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "17c-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "rogue_mage",
+              "eq3_crystal_fae"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "17c-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "wind_spirit",
+              "eq3_crystal_fae"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "17c-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "rogue_mage",
+              "eq3_crystal_fae",
+              "paper_golem"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "rogue_mage",
+          "wind_spirit",
+          "eq3_crystal_fae"
+        ]
+      },
+      "before": {
+        "hp": 1526.95,
+        "atk": 306.5,
+        "count": 1.55,
+        "counts": {
+          "1": 55,
+          "2": 35,
+          "3": 10
+        },
+        "species": {
+          "rogue_mage": 45,
+          "wind_spirit": 40,
+          "eq3_crystal_fae": 60,
+          "paper_golem": 10
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1526.95,
+        "atk": 306.5,
+        "count": 1.55,
+        "counts": {
+          "1": 55,
+          "2": 35,
+          "3": 10
+        },
+        "species": {
+          "rogue_mage": 45,
+          "wind_spirit": 40,
+          "eq3_crystal_fae": 60,
+          "paper_golem": 10
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map2_sealed_reservoir",
+      "name": "封じられた貯水殿",
+      "map": 2,
+      "star": 4,
+      "section": "18a",
+      "floors": [
+        1,
+        2,
+        3
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "patterns": [
+          {
+            "id": "18a-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "m03_001"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "exp_moonlit_lake_2"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18a-1C",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "m03_002"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18a-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "m03_001",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "exp_moonlit_lake_2",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18a-2C",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "m03_002",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "eq3_reservoir_jelly"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "patterns": [
+          {
+            "id": "18a-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "m03_001"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "exp_moonlit_lake_2"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18a-1C",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "m03_002"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18a-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "m03_001",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "exp_moonlit_lake_2",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18a-2C",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "m03_002",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "eq3_reservoir_jelly"
+        ]
+      },
+      "before": {
+        "hp": 2024.9,
+        "atk": 320.15000000000003,
+        "count": 1.4,
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "species": {
+          "m03_001": 45,
+          "exp_moonlit_lake_2": 40,
+          "m03_002": 15,
+          "eq3_reservoir_jelly": 40
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 2024.9,
+        "atk": 320.15000000000003,
+        "count": 1.4,
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "species": {
+          "m03_001": 45,
+          "exp_moonlit_lake_2": 40,
+          "m03_002": 15,
+          "eq3_reservoir_jelly": 40
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map2_sealed_reservoir",
+      "name": "封じられた貯水殿",
+      "map": 2,
+      "star": 4,
+      "section": "18b",
+      "floors": [
+        4,
+        5
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 50,
+          "2": 45,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "18b-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "map2_reservoir_varnaga"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map2_reservoir_aquaguard"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map2_reservoir_varnaga",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map2_reservoir_aquaguard",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map2_reservoir_varnaga",
+              "map2_reservoir_aquaguard"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18b-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "map2_reservoir_varnaga",
+              "eq3_reservoir_jelly",
+              "exp_moonlit_lake_2"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18b-1C",
+            "count": 1,
+            "weight": 5,
+            "enemies": [
+              "exp_moonlit_lake_2"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map2_reservoir_varnaga",
+          "eq3_reservoir_jelly"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 50,
+          "2": 45,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "18b-1A",
+            "count": 1,
+            "weight": 33,
+            "enemies": [
+              "map2_reservoir_varnaga"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18b-1B",
+            "count": 1,
+            "weight": 12,
+            "enemies": [
+              "map2_reservoir_aquaguard"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map2_reservoir_varnaga",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map2_reservoir_aquaguard",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map2_reservoir_varnaga",
+              "map2_reservoir_aquaguard"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18b-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "map2_reservoir_varnaga",
+              "eq3_reservoir_jelly",
+              "exp_moonlit_lake_2"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18b-1C",
+            "count": 1,
+            "weight": 5,
+            "enemies": [
+              "exp_moonlit_lake_2"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map2_reservoir_varnaga",
+          "eq3_reservoir_jelly"
+        ]
+      },
+      "before": {
+        "hp": 2777.0999999999995,
+        "atk": 395.40000000000003,
+        "count": 1.55,
+        "counts": {
+          "1": 50,
+          "2": 45,
+          "3": 5
+        },
+        "species": {
+          "map2_reservoir_varnaga": 70,
+          "map2_reservoir_aquaguard": 40,
+          "eq3_reservoir_jelly": 35,
+          "exp_moonlit_lake_2": 10
+        },
+        "soloSupport": 0.15,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.4
+      },
+      "after": {
+        "hp": 2750.1599999999994,
+        "atk": 396.39000000000004,
+        "count": 1.55,
+        "counts": {
+          "1": 50,
+          "2": 45,
+          "3": 5
+        },
+        "species": {
+          "map2_reservoir_varnaga": 73,
+          "map2_reservoir_aquaguard": 37,
+          "eq3_reservoir_jelly": 35,
+          "exp_moonlit_lake_2": 10
+        },
+        "soloSupport": 0.12,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.37
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "18b-1B",
+          "to": "18b-1A",
+          "weight": 3,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map2_sealed_reservoir",
+      "name": "封じられた貯水殿",
+      "map": 2,
+      "star": 4,
+      "section": "18c",
+      "floors": [
+        6,
+        7
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 35,
+          "2": 50,
+          "3": 15
+        },
+        "patterns": [
+          {
+            "id": "18c-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map2_reservoir_mirage_wraith"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18c-1B",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "map2_reservoir_aquaguard"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18c-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map2_reservoir_mirage_wraith",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18c-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map2_reservoir_varnaga",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18c-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map2_reservoir_varnaga",
+              "map2_reservoir_aquaguard"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18c-3A",
+            "count": 3,
+            "weight": 15,
+            "enemies": [
+              "map2_reservoir_mirage_wraith",
+              "map2_reservoir_varnaga",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map2_reservoir_varnaga",
+          "eq3_reservoir_jelly"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 35,
+          "2": 50,
+          "3": 15
+        },
+        "patterns": [
+          {
+            "id": "18c-1A",
+            "count": 1,
+            "weight": 27,
+            "enemies": [
+              "map2_reservoir_mirage_wraith"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18c-1B",
+            "count": 1,
+            "weight": 8,
+            "enemies": [
+              "map2_reservoir_aquaguard"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "18c-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map2_reservoir_mirage_wraith",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18c-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map2_reservoir_varnaga",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18c-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map2_reservoir_varnaga",
+              "map2_reservoir_aquaguard"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "18c-3A",
+            "count": 3,
+            "weight": 15,
+            "enemies": [
+              "map2_reservoir_mirage_wraith",
+              "map2_reservoir_varnaga",
+              "eq3_reservoir_jelly"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map2_reservoir_varnaga",
+          "eq3_reservoir_jelly"
+        ]
+      },
+      "before": {
+        "hp": 2822.6000000000004,
+        "atk": 447.85,
+        "count": 1.7999999999999998,
+        "counts": {
+          "1": 35,
+          "2": 50,
+          "3": 15
+        },
+        "species": {
+          "map2_reservoir_mirage_wraith": 60,
+          "map2_reservoir_aquaguard": 20,
+          "eq3_reservoir_jelly": 55,
+          "map2_reservoir_varnaga": 45
+        },
+        "soloSupport": 0.1,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.2
+      },
+      "after": {
+        "hp": 2801.9200000000005,
+        "atk": 448.05000000000007,
+        "count": 1.7999999999999998,
+        "counts": {
+          "1": 35,
+          "2": 50,
+          "3": 15
+        },
+        "species": {
+          "map2_reservoir_mirage_wraith": 62,
+          "map2_reservoir_aquaguard": 18,
+          "eq3_reservoir_jelly": 55,
+          "map2_reservoir_varnaga": 45
+        },
+        "soloSupport": 0.08,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.18
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "18c-1B",
+          "to": "18c-1A",
+          "weight": 2,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map2_windward_trail",
+      "name": "風鳴りの山道",
+      "map": 2,
+      "star": 3,
+      "section": "11a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 45,
+          "2": 55
+        },
+        "patterns": [
+          {
+            "id": "11a-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "canyon_wolf"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "11a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "11a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "canyon_wolf",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "11a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "harpy",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "11a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "canyon_wolf",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "canyon_wolf",
+          "harpy"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 45,
+          "2": 55
+        },
+        "patterns": [
+          {
+            "id": "11a-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "canyon_wolf"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "11a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "11a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "canyon_wolf",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "11a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "harpy",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "11a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "canyon_wolf",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "canyon_wolf",
+          "harpy"
+        ]
+      },
+      "before": {
+        "hp": 1587.05,
+        "atk": 284.15000000000003,
+        "count": 1.55,
+        "counts": {
+          "1": 45,
+          "2": 55
+        },
+        "species": {
+          "canyon_wolf": 60,
+          "harpy": 60,
+          "wind_spirit": 35
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1587.05,
+        "atk": 284.15000000000003,
+        "count": 1.55,
+        "counts": {
+          "1": 45,
+          "2": 55
+        },
+        "species": {
+          "canyon_wolf": 60,
+          "harpy": 60,
+          "wind_spirit": 35
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map2_windward_trail",
+      "name": "風鳴りの山道",
+      "map": 2,
+      "star": 3,
+      "section": "11b",
+      "floors": [
+        3
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "11b-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "11b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "owl_sage"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "11b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "wind_spirit",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "11b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "owl_sage",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "11b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "owl_sage",
+              "canyon_wolf"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "wind_spirit",
+          "harpy",
+          "canyon_wolf"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "11b-1A",
+            "count": 1,
+            "weight": 28,
+            "enemies": [
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "11b-1B",
+            "count": 1,
+            "weight": 12,
+            "enemies": [
+              "owl_sage"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "11b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "wind_spirit",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "11b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "owl_sage",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "11b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "owl_sage",
+              "canyon_wolf"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "wind_spirit",
+          "harpy",
+          "canyon_wolf"
+        ]
+      },
+      "before": {
+        "hp": 1769.15,
+        "atk": 309.3,
+        "count": 1.6,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "wind_spirit": 50,
+          "owl_sage": 50,
+          "harpy": 45,
+          "canyon_wolf": 15
+        },
+        "soloSupport": 0.15,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0.5,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1761.9800000000002,
+        "atk": 308.37,
+        "count": 1.6,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "wind_spirit": 53,
+          "owl_sage": 47,
+          "harpy": 45,
+          "canyon_wolf": 15
+        },
+        "soloSupport": 0.12,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0.47,
+        "covers": 0
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "11b-1B",
+          "to": "11b-1A",
+          "weight": 3,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map2_forest_king_gate",
+      "name": "森王の門",
+      "map": 2,
+      "star": 3,
+      "section": "12a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 45,
+          "2": 55
+        },
+        "patterns": [
+          {
+            "id": "12a-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "canyon_wolf"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "12a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "12a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "canyon_wolf",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "12a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "canyon_wolf",
+              "rock_troll"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "12a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "wind_spirit",
+              "rock_troll"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "canyon_wolf",
+          "wind_spirit"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 45,
+          "2": 55
+        },
+        "patterns": [
+          {
+            "id": "12a-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "canyon_wolf"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "12a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "12a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "canyon_wolf",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "12a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "canyon_wolf",
+              "rock_troll"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "12a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "wind_spirit",
+              "rock_troll"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "canyon_wolf",
+          "wind_spirit"
+        ]
+      },
+      "before": {
+        "hp": 1839.6999999999998,
+        "atk": 288.15000000000003,
+        "count": 1.55,
+        "counts": {
+          "1": 45,
+          "2": 55
+        },
+        "species": {
+          "canyon_wolf": 65,
+          "wind_spirit": 55,
+          "rock_troll": 35
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1839.6999999999998,
+        "atk": 288.15000000000003,
+        "count": 1.55,
+        "counts": {
+          "1": 45,
+          "2": 55
+        },
+        "species": {
+          "canyon_wolf": 65,
+          "wind_spirit": 55,
+          "rock_troll": 35
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map2_forest_king_gate",
+      "name": "森王の門",
+      "map": 2,
+      "star": 3,
+      "section": "12b",
+      "floors": [
+        4,
+        5
+      ],
+      "seasonal": true,
+      "old": {
+        "counts": {
+          "1": 50,
+          "2": 50
+        },
+        "patterns": [
+          {
+            "id": "12b-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "rock_troll"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "単独"
+          },
+          {
+            "id": "12b-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "rock_troll",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "12b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "owl_sage",
+              "map3_pearl_lamella"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 1,
+                "from": "map3_pearl_lamella",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 1,
+                "from": "map3_pearl_lamella",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "12b-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "rock_troll",
+              "canyon_wolf"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 1,
+                "from": "canyon_wolf",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "12b-2D",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "wind_spirit",
+              "map3_pearl_lamella"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 1,
+                "from": "map3_pearl_lamella",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 1,
+                "from": "map3_pearl_lamella",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "12b-2E",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "rock_troll",
+              "owl_sage"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "12b-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "wind_spirit"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "wind_spirit",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "wind_spirit",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "kamaitachi",
+          "wind_spirit",
+          "canyon_wolf"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 50,
+          "2": 50
+        },
+        "patterns": [
+          {
+            "id": "12b-1A",
+            "count": 1,
+            "weight": 30,
+            "enemies": [
+              "rock_troll"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "単独"
+          },
+          {
+            "id": "12b-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "rock_troll",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "12b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "owl_sage",
+              "map3_pearl_lamella"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 1,
+                "from": "map3_pearl_lamella",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 1,
+                "from": "map3_pearl_lamella",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "12b-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "rock_troll",
+              "canyon_wolf"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 1,
+                "from": "canyon_wolf",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "12b-2D",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "wind_spirit",
+              "map3_pearl_lamella"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 1,
+                "from": "map3_pearl_lamella",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 1,
+                "from": "map3_pearl_lamella",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "12b-2E",
+            "count": 2,
+            "weight": 5,
+            "enemies": [
+              "rock_troll",
+              "owl_sage"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "rock_troll",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "混成"
+          },
+          {
+            "id": "12b-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "wind_spirit"
+            ],
+            "seasonal_variants": {
+              "spring": {
+                "slot": 0,
+                "from": "wind_spirit",
+                "to": "kamaitachi",
+                "chance": 0.5
+              },
+              "summer": {
+                "slot": 0,
+                "from": "wind_spirit",
+                "to": "thunderbird",
+                "chance": 0.5
+              }
+            },
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "kamaitachi",
+          "wind_spirit",
+          "canyon_wolf"
+        ]
+      },
+      "before": {
+        "hp": 2099.0499999999997,
+        "atk": 289.05,
+        "count": 1.5,
+        "counts": {
+          "1": 50,
+          "2": 50
+        },
+        "species": {
+          "rock_troll": 60,
+          "wind_spirit": 45,
+          "owl_sage": 15,
+          "map3_pearl_lamella": 20,
+          "canyon_wolf": 10
+        },
+        "soloSupport": 0,
+        "supportOnly": 0.1,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0.15000000000000002,
+        "covers": 0
+      },
+      "after": {
+        "hp": 2099.0499999999997,
+        "atk": 289.05,
+        "count": 1.5,
+        "counts": {
+          "1": 50,
+          "2": 50
+        },
+        "species": {
+          "rock_troll": 60,
+          "wind_spirit": 45,
+          "owl_sage": 15,
+          "map3_pearl_lamella": 20,
+          "canyon_wolf": 10
+        },
+        "soloSupport": 0,
+        "supportOnly": 0.1,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0.15000000000000002,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "季節置換の出現率を維持"
+    }
+  ]
+}

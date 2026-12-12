@@ -1,0 +1,3856 @@
+{
+  "base": "ca3d1a619f430cd24a266e085d4b29d2883008ea",
+  "designOnly": true,
+  "sections": [
+    {
+      "site": "map3_wave_shore",
+      "name": "白波の浜",
+      "map": 3,
+      "star": 3,
+      "section": "19a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 35,
+          "2": 60,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "19a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_coral_momu"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "19a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "19a-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_coral_momu",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "19a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_coral_momu",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "19a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "harpy",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "19a-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "map3_coral_momu",
+              "map3_coral_momu",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_coral_momu",
+          "harpy",
+          "map3_shore_kail"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 35,
+          "2": 60,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "19a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_coral_momu"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "19a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "19a-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_coral_momu",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "19a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_coral_momu",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "19a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "harpy",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "19a-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "map3_coral_momu",
+              "map3_coral_momu",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_coral_momu",
+          "harpy",
+          "map3_shore_kail"
+        ]
+      },
+      "before": {
+        "hp": 1693.0500000000002,
+        "atk": 228.15,
+        "count": 1.7000000000000002,
+        "counts": {
+          "1": 35,
+          "2": 60,
+          "3": 5
+        },
+        "species": {
+          "map3_coral_momu": 75,
+          "map3_shore_kail": 50,
+          "harpy": 45
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.05,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1693.0500000000002,
+        "atk": 228.15,
+        "count": 1.7000000000000002,
+        "counts": {
+          "1": 35,
+          "2": 60,
+          "3": 5
+        },
+        "species": {
+          "map3_coral_momu": 75,
+          "map3_shore_kail": 50,
+          "harpy": 45
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.05,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map3_wave_shore",
+      "name": "白波の浜",
+      "map": 3,
+      "star": 3,
+      "section": "19b",
+      "floors": [
+        3
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 30,
+          "2": 65,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "19b-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "19b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_coral_momu"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "19b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_shore_kail",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "19b-2B",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_shore_kail",
+              "map3_coral_momu"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "19b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_coral_momu",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "19b-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "map3_coral_momu",
+              "map3_coral_momu",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_shore_kail",
+          "map3_coral_momu",
+          "harpy"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 30,
+          "2": 65,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "19b-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "19b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_coral_momu"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "19b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_shore_kail",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "19b-2B",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_shore_kail",
+              "map3_coral_momu"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "19b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_coral_momu",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "19b-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "map3_coral_momu",
+              "map3_coral_momu",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_shore_kail",
+          "map3_coral_momu",
+          "harpy"
+        ]
+      },
+      "before": {
+        "hp": 1810.85,
+        "atk": 243.04999999999998,
+        "count": 1.75,
+        "counts": {
+          "1": 30,
+          "2": 65,
+          "3": 5
+        },
+        "species": {
+          "map3_shore_kail": 65,
+          "map3_coral_momu": 65,
+          "harpy": 45
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.05,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1810.85,
+        "atk": 243.04999999999998,
+        "count": 1.75,
+        "counts": {
+          "1": 30,
+          "2": 65,
+          "3": 5
+        },
+        "species": {
+          "map3_shore_kail": 65,
+          "map3_coral_momu": 65,
+          "harpy": 45
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.05,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map3_coral_shoals",
+      "name": "珊瑚の浅瀬",
+      "map": 3,
+      "star": 3,
+      "section": "20a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 30,
+          "2": 65,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "20a-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_coral_momu"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "20a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "20a-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_coral_momu",
+              "map3_coral_cerula"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "20a-2B",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_shore_kail",
+              "map3_coral_cerula"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "20a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_coral_momu",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "20a-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "map3_coral_momu",
+              "map3_coral_momu",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_coral_momu",
+          "map3_shore_kail"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 30,
+          "2": 65,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "20a-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_coral_momu"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "20a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "20a-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_coral_momu",
+              "map3_coral_cerula"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "20a-2B",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_shore_kail",
+              "map3_coral_cerula"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "20a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_coral_momu",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "20a-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "map3_coral_momu",
+              "map3_coral_momu",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_coral_momu",
+          "map3_shore_kail"
+        ]
+      },
+      "before": {
+        "hp": 2099.1,
+        "atk": 223.35000000000002,
+        "count": 1.75,
+        "counts": {
+          "1": 30,
+          "2": 65,
+          "3": 5
+        },
+        "species": {
+          "map3_coral_momu": 65,
+          "map3_shore_kail": 60,
+          "map3_coral_cerula": 50
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.05,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.5
+      },
+      "after": {
+        "hp": 2099.1,
+        "atk": 223.35000000000002,
+        "count": 1.75,
+        "counts": {
+          "1": 30,
+          "2": 65,
+          "3": 5
+        },
+        "species": {
+          "map3_coral_momu": 65,
+          "map3_shore_kail": 60,
+          "map3_coral_cerula": 50
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.05,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.5
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map3_seabreeze_cliffs",
+      "name": "潮風の断崖",
+      "map": 3,
+      "star": 3,
+      "section": "21a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "21a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "21a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "21a-2A",
+            "count": 2,
+            "weight": 30,
+            "enemies": [
+              "harpy",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "21a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "harpy",
+              "map3_glint_lira"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "21a-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "wind_spirit",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "同種の群れ"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "harpy",
+          "wind_spirit"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "21a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "21a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "21a-2A",
+            "count": 2,
+            "weight": 32,
+            "enemies": [
+              "harpy",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "21a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "harpy",
+              "map3_glint_lira"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "21a-2C",
+            "count": 2,
+            "weight": 8,
+            "enemies": [
+              "wind_spirit",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "同種の群れ"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "harpy",
+          "wind_spirit"
+        ]
+      },
+      "before": {
+        "hp": 1726.2,
+        "atk": 299.5,
+        "count": 1.5999999999999999,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "harpy": 70,
+          "wind_spirit": 70,
+          "map3_glint_lira": 20
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1727.68,
+        "atk": 299.71999999999997,
+        "count": 1.5999999999999999,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "harpy": 72,
+          "wind_spirit": 68,
+          "map3_glint_lira": 20
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "21a-2C",
+          "to": "21a-2A",
+          "weight": 2,
+          "reason": "同一個体だけの編成を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map3_seabreeze_cliffs",
+      "name": "潮風の断崖",
+      "map": 3,
+      "star": 3,
+      "section": "21b",
+      "floors": [
+        3,
+        4
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "21b-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "owl_sage"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "21b-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "21b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_glint_lira",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "21b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "owl_sage",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "21b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "wind_spirit",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "21b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_glint_lira",
+              "wind_spirit",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "wind_spirit",
+          "harpy"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "21b-1A",
+            "count": 1,
+            "weight": 12,
+            "enemies": [
+              "owl_sage"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "21b-1B",
+            "count": 1,
+            "weight": 23,
+            "enemies": [
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "21b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_glint_lira",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "21b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "owl_sage",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "21b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "wind_spirit",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "21b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_glint_lira",
+              "wind_spirit",
+              "harpy"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "wind_spirit",
+          "harpy"
+        ]
+      },
+      "before": {
+        "hp": 1968.8000000000002,
+        "atk": 335.85,
+        "count": 1.75,
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "species": {
+          "owl_sage": 35,
+          "wind_spirit": 65,
+          "map3_glint_lira": 30,
+          "harpy": 45
+        },
+        "soloSupport": 0.15,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0.35,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1961.63,
+        "atk": 334.92,
+        "count": 1.75,
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "species": {
+          "owl_sage": 32,
+          "wind_spirit": 68,
+          "map3_glint_lira": 30,
+          "harpy": 45
+        },
+        "soloSupport": 0.12,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0.32,
+        "covers": 0
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "21b-1A",
+          "to": "21b-1B",
+          "weight": 3,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map3_surfsong_cave",
+      "name": "潮騒の洞窟",
+      "map": 3,
+      "star": 3,
+      "section": "22a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 25,
+          "2": 75
+        },
+        "patterns": [
+          {
+            "id": "22a-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_tide_nera"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "22a-1B",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "22a-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map3_tide_nera",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "22a-2B",
+            "count": 2,
+            "weight": 30,
+            "enemies": [
+              "wind_spirit",
+              "eq3_tide_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "22a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_shore_kail",
+              "eq3_tide_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "22a-2D",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_tide_nera",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_tide_nera",
+          "map3_shore_kail",
+          "wind_spirit"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 25,
+          "2": 72,
+          "3": 3
+        },
+        "patterns": [
+          {
+            "id": "22a-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_tide_nera"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "22a-1B",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "22a-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map3_tide_nera",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "22a-2B",
+            "count": 2,
+            "weight": 30,
+            "enemies": [
+              "wind_spirit",
+              "eq3_tide_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "22a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_shore_kail",
+              "eq3_tide_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "22a-2D",
+            "count": 2,
+            "weight": 17,
+            "enemies": [
+              "map3_tide_nera",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "22a-3N",
+            "count": 3,
+            "weight": 3,
+            "enemies": [
+              "map3_tide_nera",
+              "map3_shore_kail",
+              "wind_spirit"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_tide_nera",
+          "map3_shore_kail",
+          "wind_spirit"
+        ]
+      },
+      "before": {
+        "hp": 1888.85,
+        "atk": 341.75,
+        "count": 1.75,
+        "counts": {
+          "1": 25,
+          "2": 75
+        },
+        "species": {
+          "map3_tide_nera": 45,
+          "map3_shore_kail": 35,
+          "wind_spirit": 50,
+          "eq3_tide_ghost": 45
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1927.37,
+        "atk": 346.43,
+        "count": 1.7800000000000002,
+        "counts": {
+          "1": 25,
+          "2": 72,
+          "3": 3
+        },
+        "species": {
+          "map3_tide_nera": 45,
+          "map3_shore_kail": 38,
+          "wind_spirit": 50,
+          "eq3_tide_ghost": 45
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [
+        {
+          "kind": "add",
+          "id": "22a-3N",
+          "from": "22a-2D",
+          "weight": 3,
+          "reason": "水・物理・風の3体混成を少数追加"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map3_surfsong_cave",
+      "name": "潮騒の洞窟",
+      "map": 3,
+      "star": 3,
+      "section": "22b",
+      "floors": [
+        3,
+        4
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 50,
+          "2": 45,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "22b-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map3_rime_syl"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "22b-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "eq3_tide_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "22b-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map3_tide_nera",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "22b-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_rime_syl",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "22b-2C",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "eq3_tide_ghost",
+              "map3_tide_nera"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "22b-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "map3_rime_syl",
+              "map3_tide_nera",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_tide_nera",
+          "map3_shore_kail"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 50,
+          "2": 45,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "22b-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map3_rime_syl"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "22b-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "eq3_tide_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "22b-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map3_tide_nera",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "22b-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_rime_syl",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "22b-2C",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "eq3_tide_ghost",
+              "map3_tide_nera"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "22b-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "map3_rime_syl",
+              "map3_tide_nera",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_tide_nera",
+          "map3_shore_kail"
+        ]
+      },
+      "before": {
+        "hp": 1755.4500000000003,
+        "atk": 311.55,
+        "count": 1.5499999999999998,
+        "counts": {
+          "1": 50,
+          "2": 45,
+          "3": 5
+        },
+        "species": {
+          "map3_rime_syl": 45,
+          "eq3_tide_ghost": 45,
+          "map3_tide_nera": 35,
+          "map3_shore_kail": 30
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 1755.4500000000003,
+        "atk": 311.55,
+        "count": 1.5499999999999998,
+        "counts": {
+          "1": 50,
+          "2": 45,
+          "3": 5
+        },
+        "species": {
+          "map3_rime_syl": 45,
+          "eq3_tide_ghost": 45,
+          "map3_tide_nera": 35,
+          "map3_shore_kail": 30
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map3_pearl_cove",
+      "name": "真珠の入り江",
+      "map": 3,
+      "star": 3,
+      "section": "23a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 40,
+          "2": 50,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "23a-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map3_pearl_klav"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "23a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "23a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_pearl_klav",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "23a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_pearl_niad",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "23a-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map3_pearl_niad",
+              "map3_pearl_lamella"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "23a-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_pearl_klav",
+              "map3_shore_kail",
+              "map3_pearl_lamella"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map3_pearl_klav"
+        ],
+        "lowSupport": [
+          "map3_shore_kail",
+          "map3_pearl_lamella"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 40,
+          "2": 50,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "23a-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map3_pearl_klav"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "23a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "23a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_pearl_klav",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "23a-2B",
+            "count": 2,
+            "weight": 22,
+            "enemies": [
+              "map3_pearl_niad",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "23a-2C",
+            "count": 2,
+            "weight": 8,
+            "enemies": [
+              "map3_pearl_niad",
+              "map3_pearl_lamella"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "23a-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_pearl_klav",
+              "map3_shore_kail",
+              "map3_pearl_lamella"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map3_pearl_klav"
+        ],
+        "lowSupport": [
+          "map3_shore_kail",
+          "map3_pearl_lamella"
+        ]
+      },
+      "before": {
+        "hp": 2297.6000000000004,
+        "atk": 283.40000000000003,
+        "count": 1.7000000000000002,
+        "counts": {
+          "1": 40,
+          "2": 50,
+          "3": 10
+        },
+        "species": {
+          "map3_pearl_klav": 55,
+          "map3_shore_kail": 65,
+          "map3_pearl_niad": 30,
+          "map3_pearl_lamella": 20
+        },
+        "soloSupport": 0,
+        "supportOnly": 0.1,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.55,
+        "heals": 0.30000000000000004,
+        "covers": 0
+      },
+      "after": {
+        "hp": 2299.76,
+        "atk": 283.42,
+        "count": 1.7,
+        "counts": {
+          "1": 40,
+          "2": 50,
+          "3": 10
+        },
+        "species": {
+          "map3_pearl_klav": 55,
+          "map3_shore_kail": 67,
+          "map3_pearl_niad": 30,
+          "map3_pearl_lamella": 18
+        },
+        "soloSupport": 0,
+        "supportOnly": 0.08,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.55,
+        "heals": 0.3,
+        "covers": 0
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "23a-2C",
+          "to": "23a-2B",
+          "weight": 2,
+          "reason": "支援役だけの組合せを減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map3_pearl_cove",
+      "name": "真珠の入り江",
+      "map": 3,
+      "star": 3,
+      "section": "23b",
+      "floors": [
+        3,
+        4
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "23b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_pearl_klav"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "23b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "23b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_pearl_lamella",
+              "map3_pearl_klav"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "23b-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_pearl_klav",
+              "map3_pearl_niad"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "23b-2C",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_pearl_lamella",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "23b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_pearl_lamella",
+              "map3_pearl_niad",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map3_pearl_klav"
+        ],
+        "lowSupport": [
+          "map3_pearl_lamella",
+          "map3_shore_kail"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "23b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_pearl_klav"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "23b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "23b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_pearl_lamella",
+              "map3_pearl_klav"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "23b-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_pearl_klav",
+              "map3_pearl_niad"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "23b-2C",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_pearl_lamella",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "23b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_pearl_lamella",
+              "map3_pearl_niad",
+              "map3_shore_kail"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [
+          "map3_pearl_klav"
+        ],
+        "lowSupport": [
+          "map3_pearl_lamella",
+          "map3_shore_kail"
+        ]
+      },
+      "before": {
+        "hp": 2334.9,
+        "atk": 289.29999999999995,
+        "count": 1.7500000000000002,
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "species": {
+          "map3_pearl_klav": 55,
+          "map3_shore_kail": 45,
+          "map3_pearl_lamella": 50,
+          "map3_pearl_niad": 25
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.55,
+        "heals": 0.25,
+        "covers": 0
+      },
+      "after": {
+        "hp": 2334.9,
+        "atk": 289.29999999999995,
+        "count": 1.7500000000000002,
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "species": {
+          "map3_pearl_klav": 55,
+          "map3_shore_kail": 45,
+          "map3_pearl_lamella": 50,
+          "map3_pearl_niad": 25
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0.55,
+        "heals": 0.25,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map3_drowned_quarter",
+      "name": "水没街区",
+      "map": 3,
+      "star": 4,
+      "section": "24a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 50,
+          "2": 50
+        },
+        "patterns": [
+          {
+            "id": "24a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_drowned_ossia"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "24a-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_drowned_velis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "24a-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "eq3_drowned_marshal"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "24a-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map3_coral_cerula",
+              "map3_drowned_velis"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_drowned_ossia",
+              "map3_drowned_velis"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24a-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "eq3_drowned_marshal",
+              "eq3_tide_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24a-2D",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map3_drowned_velis",
+              "eq3_tide_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_drowned_velis"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 50,
+          "2": 50
+        },
+        "patterns": [
+          {
+            "id": "24a-1A",
+            "count": 1,
+            "weight": 16,
+            "enemies": [
+              "map3_drowned_ossia"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "24a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_drowned_velis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "24a-1C",
+            "count": 1,
+            "weight": 14,
+            "enemies": [
+              "eq3_drowned_marshal"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "24a-2A",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map3_coral_cerula",
+              "map3_drowned_velis"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_drowned_ossia",
+              "map3_drowned_velis"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24a-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "eq3_drowned_marshal",
+              "eq3_tide_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24a-2D",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map3_drowned_velis",
+              "eq3_tide_ghost"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_drowned_velis"
+        ]
+      },
+      "before": {
+        "hp": 2253.9,
+        "atk": 253.8,
+        "count": 1.5,
+        "counts": {
+          "1": 50,
+          "2": 50
+        },
+        "species": {
+          "map3_drowned_ossia": 40,
+          "map3_drowned_velis": 55,
+          "eq3_drowned_marshal": 25,
+          "map3_coral_cerula": 10,
+          "eq3_tide_ghost": 20
+        },
+        "soloSupport": 0.35,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.7499999999999999
+      },
+      "after": {
+        "hp": 2222.62,
+        "atk": 257.1,
+        "count": 1.5,
+        "counts": {
+          "1": 50,
+          "2": 50
+        },
+        "species": {
+          "map3_drowned_ossia": 36,
+          "map3_drowned_velis": 60,
+          "eq3_drowned_marshal": 24,
+          "map3_coral_cerula": 10,
+          "eq3_tide_ghost": 20
+        },
+        "soloSupport": 0.30000000000000004,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.7000000000000001
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "24a-1A",
+          "to": "24a-1B",
+          "weight": 4,
+          "reason": "単独支援役の出現を少し減らす"
+        },
+        {
+          "kind": "weight",
+          "from": "24a-1C",
+          "to": "24a-1B",
+          "weight": 1,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map3_drowned_quarter",
+      "name": "水没街区",
+      "map": 3,
+      "star": 4,
+      "section": "24b",
+      "floors": [
+        4,
+        5
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 40,
+          "2": 50,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "24b-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_drowned_ossia"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "24b-1B",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "map3_drowned_velis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "24b-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_drowned_serag"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "24b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_drowned_velis",
+              "map3_drowned_serag"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "eq3_drowned_marshal",
+              "map3_drowned_krall"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24b-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map3_drowned_ossia",
+              "map3_drowned_neval"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24b-2D",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "m03_006",
+              "map3_drowned_velis"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_drowned_krall",
+              "map3_drowned_serag",
+              "map3_drowned_ossia"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_drowned_neval",
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_drowned_velis"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 40,
+          "2": 50,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "24b-1A",
+            "count": 1,
+            "weight": 12,
+            "enemies": [
+              "map3_drowned_ossia"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "24b-1B",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "map3_drowned_velis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "24b-1C",
+            "count": 1,
+            "weight": 18,
+            "enemies": [
+              "map3_drowned_serag"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "24b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_drowned_velis",
+              "map3_drowned_serag"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24b-2B",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "eq3_drowned_marshal",
+              "map3_drowned_krall"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24b-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map3_drowned_ossia",
+              "map3_drowned_neval"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24b-2D",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "m03_006",
+              "map3_drowned_velis"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "24b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_drowned_krall",
+              "map3_drowned_serag",
+              "map3_drowned_ossia"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_drowned_neval",
+          "map3_drowned_krall",
+          "map3_drowned_serag",
+          "map3_drowned_velis"
+        ]
+      },
+      "before": {
+        "hp": 2523.8500000000004,
+        "atk": 295.1,
+        "count": 1.7,
+        "counts": {
+          "1": 40,
+          "2": 50,
+          "3": 10
+        },
+        "species": {
+          "map3_drowned_ossia": 35,
+          "map3_drowned_velis": 40,
+          "map3_drowned_serag": 45,
+          "eq3_drowned_marshal": 10,
+          "map3_drowned_krall": 20,
+          "map3_drowned_neval": 10,
+          "m03_006": 10
+        },
+        "soloSupport": 0.15,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.2,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.44999999999999996
+      },
+      "after": {
+        "hp": 2515.9000000000005,
+        "atk": 296.96000000000004,
+        "count": 1.7,
+        "counts": {
+          "1": 40,
+          "2": 50,
+          "3": 10
+        },
+        "species": {
+          "map3_drowned_ossia": 32,
+          "map3_drowned_velis": 40,
+          "map3_drowned_serag": 48,
+          "eq3_drowned_marshal": 10,
+          "map3_drowned_krall": 20,
+          "map3_drowned_neval": 10,
+          "m03_006": 10
+        },
+        "soloSupport": 0.12,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.2,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.42000000000000004
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "24b-1A",
+          "to": "24b-1C",
+          "weight": 3,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map3_moontide_altar",
+      "name": "月潮の祭壇",
+      "map": 3,
+      "star": 4,
+      "section": "25a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "25a-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_moon_aurea"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "25a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_moon_zephyr"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "25a-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_moon_aurea",
+              "map3_moon_zephyr"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "25a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_moon_zephyr",
+              "map3_moon_selun"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "25a-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map3_moon_zephyr",
+              "eq3_moon_guard"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "25a-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_moon_zephyr",
+              "map3_moon_selun",
+              "eq3_moon_guard"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_moon_zephyr",
+          "eq3_moon_guard"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "25a-1A",
+            "count": 1,
+            "weight": 12,
+            "enemies": [
+              "map3_moon_aurea"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "25a-1B",
+            "count": 1,
+            "weight": 23,
+            "enemies": [
+              "map3_moon_zephyr"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "25a-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_moon_aurea",
+              "map3_moon_zephyr"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "25a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_moon_zephyr",
+              "map3_moon_selun"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "25a-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map3_moon_zephyr",
+              "eq3_moon_guard"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "25a-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_moon_zephyr",
+              "map3_moon_selun",
+              "eq3_moon_guard"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_moon_zephyr",
+          "eq3_moon_guard"
+        ]
+      },
+      "before": {
+        "hp": 2304.3,
+        "atk": 386.75,
+        "count": 1.75,
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "species": {
+          "map3_moon_aurea": 40,
+          "map3_moon_zephyr": 85,
+          "map3_moon_selun": 30,
+          "eq3_moon_guard": 20
+        },
+        "soloSupport": 0.15,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0.4,
+        "covers": 0
+      },
+      "after": {
+        "hp": 2305.41,
+        "atk": 388.16,
+        "count": 1.75,
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "species": {
+          "map3_moon_aurea": 37,
+          "map3_moon_zephyr": 88,
+          "map3_moon_selun": 30,
+          "eq3_moon_guard": 20
+        },
+        "soloSupport": 0.12,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0.37,
+        "covers": 0
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "25a-1A",
+          "to": "25a-1B",
+          "weight": 3,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map3_moontide_altar",
+      "name": "月潮の祭壇",
+      "map": 3,
+      "star": 4,
+      "section": "25b",
+      "floors": [
+        3
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "25b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_moon_nimbis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "25b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_moon_wisp"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "25b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_moon_nimbis",
+              "map3_moon_selun"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "25b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_moon_wisp",
+              "eq3_moon_guard"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "25b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_moon_nimbis",
+              "eq3_moon_guard"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "25b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_moon_nimbis",
+              "map3_moon_wisp",
+              "map3_moon_zephyr"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "eq3_moon_guard",
+          "map3_moon_zephyr"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "25b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_moon_nimbis"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "25b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_moon_wisp"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "25b-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_moon_nimbis",
+              "map3_moon_selun"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "25b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_moon_wisp",
+              "eq3_moon_guard"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "25b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_moon_nimbis",
+              "eq3_moon_guard"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "25b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_moon_nimbis",
+              "map3_moon_wisp",
+              "map3_moon_zephyr"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "eq3_moon_guard",
+          "map3_moon_zephyr"
+        ]
+      },
+      "before": {
+        "hp": 2508.1000000000004,
+        "atk": 364.55,
+        "count": 1.75,
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "species": {
+          "map3_moon_nimbis": 65,
+          "map3_moon_wisp": 45,
+          "map3_moon_selun": 20,
+          "eq3_moon_guard": 35,
+          "map3_moon_zephyr": 10
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 2508.1000000000004,
+        "atk": 364.55,
+        "count": 1.75,
+        "counts": {
+          "1": 35,
+          "2": 55,
+          "3": 10
+        },
+        "species": {
+          "map3_moon_nimbis": 65,
+          "map3_moon_wisp": 45,
+          "map3_moon_selun": 20,
+          "eq3_moon_guard": 35,
+          "map3_moon_zephyr": 10
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map3_ocean_palace",
+      "name": "海王の宮殿",
+      "map": 3,
+      "star": 4,
+      "section": "26a",
+      "floors": [
+        1,
+        2
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 40,
+          "2": 55,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "26a-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_palace_glacien"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "26a-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_palace_silex"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "26a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_palace_glacien",
+              "map3_palace_silex"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "26a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_palace_silex",
+              "map3_palace_pyra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "26a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_palace_silex",
+              "map3_palace_vespa"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "26a-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "map3_palace_glacien",
+              "map3_palace_pyra",
+              "map3_palace_vespa"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_palace_glacien",
+          "map3_palace_pyra",
+          "map3_palace_vespa"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 40,
+          "2": 55,
+          "3": 5
+        },
+        "patterns": [
+          {
+            "id": "26a-1A",
+            "count": 1,
+            "weight": 24,
+            "enemies": [
+              "map3_palace_glacien"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "26a-1B",
+            "count": 1,
+            "weight": 16,
+            "enemies": [
+              "map3_palace_silex"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "26a-2A",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_palace_glacien",
+              "map3_palace_silex"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "26a-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_palace_silex",
+              "map3_palace_pyra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "26a-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_palace_silex",
+              "map3_palace_vespa"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "26a-3A",
+            "count": 3,
+            "weight": 5,
+            "enemies": [
+              "map3_palace_glacien",
+              "map3_palace_pyra",
+              "map3_palace_vespa"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_palace_glacien",
+          "map3_palace_pyra",
+          "map3_palace_vespa"
+        ]
+      },
+      "before": {
+        "hp": 2745.55,
+        "atk": 369.4,
+        "count": 1.6500000000000004,
+        "counts": {
+          "1": 40,
+          "2": 55,
+          "3": 5
+        },
+        "species": {
+          "map3_palace_glacien": 45,
+          "map3_palace_silex": 75,
+          "map3_palace_pyra": 25,
+          "map3_palace_vespa": 20
+        },
+        "soloSupport": 0.2,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.7500000000000001
+      },
+      "after": {
+        "hp": 2709.75,
+        "atk": 371.44,
+        "count": 1.6500000000000004,
+        "counts": {
+          "1": 40,
+          "2": 55,
+          "3": 5
+        },
+        "species": {
+          "map3_palace_glacien": 49,
+          "map3_palace_silex": 71,
+          "map3_palace_pyra": 25,
+          "map3_palace_vespa": 20
+        },
+        "soloSupport": 0.16,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.7100000000000001
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "26a-1B",
+          "to": "26a-1A",
+          "weight": 4,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map3_ocean_palace",
+      "name": "海王の宮殿",
+      "map": 3,
+      "star": 4,
+      "section": "26b",
+      "floors": [
+        4,
+        5
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 50,
+          "2": 40,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "26b-1A",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_palace_brass"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "26b-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_palace_vespa"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "26b-1C",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map2_reservoir_varnaga"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "26b-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_palace_brass",
+              "map2_reservoir_varnaga"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "26b-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_palace_vespa",
+              "map2_reservoir_varnaga"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "26b-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map2_reservoir_varnaga",
+              "map3_palace_silex"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "26b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_palace_vespa",
+              "map2_reservoir_varnaga",
+              "map3_palace_silex"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_palace_vespa",
+          "map2_reservoir_varnaga"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 50,
+          "2": 40,
+          "3": 10
+        },
+        "patterns": [
+          {
+            "id": "26b-1A",
+            "count": 1,
+            "weight": 12,
+            "enemies": [
+              "map3_palace_brass"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "26b-1B",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_palace_vespa"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "26b-1C",
+            "count": 1,
+            "weight": 18,
+            "enemies": [
+              "map2_reservoir_varnaga"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "26b-2A",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_palace_brass",
+              "map2_reservoir_varnaga"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "26b-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_palace_vespa",
+              "map2_reservoir_varnaga"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "26b-2C",
+            "count": 2,
+            "weight": 10,
+            "enemies": [
+              "map2_reservoir_varnaga",
+              "map3_palace_silex"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "26b-3A",
+            "count": 3,
+            "weight": 10,
+            "enemies": [
+              "map3_palace_vespa",
+              "map2_reservoir_varnaga",
+              "map3_palace_silex"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_palace_vespa",
+          "map2_reservoir_varnaga"
+        ]
+      },
+      "before": {
+        "hp": 2837.2000000000003,
+        "atk": 415,
+        "count": 1.6,
+        "counts": {
+          "1": 50,
+          "2": 40,
+          "3": 10
+        },
+        "species": {
+          "map3_palace_brass": 30,
+          "map3_palace_vespa": 45,
+          "map2_reservoir_varnaga": 65,
+          "map3_palace_silex": 20
+        },
+        "soloSupport": 0.15,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.5
+      },
+      "after": {
+        "hp": 2822.41,
+        "atk": 417.94,
+        "count": 1.6,
+        "counts": {
+          "1": 50,
+          "2": 40,
+          "3": 10
+        },
+        "species": {
+          "map3_palace_brass": 27,
+          "map3_palace_vespa": 45,
+          "map2_reservoir_varnaga": 68,
+          "map3_palace_silex": 20
+        },
+        "soloSupport": 0.12,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0.47
+      },
+      "logs": [
+        {
+          "kind": "weight",
+          "from": "26b-1A",
+          "to": "26b-1C",
+          "weight": 3,
+          "reason": "単独支援役の出現を少し減らす"
+        }
+      ],
+      "reason": "既存の役割と供給を守った限定調整"
+    },
+    {
+      "site": "map3_abyssal_trench",
+      "name": "深淵の海溝",
+      "map": 3,
+      "star": 5,
+      "section": "27a",
+      "floors": [
+        1,
+        2,
+        3
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "patterns": [
+          {
+            "id": "27a-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map3_trench_meruk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "27a-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map3_trench_moray"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "27a-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_trench_meruk",
+              "map3_trench_moray"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "27a-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_trench_moray",
+              "map3_trench_nevra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "27a-1C",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "map3_trench_nevra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_trench_nevra"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "patterns": [
+          {
+            "id": "27a-1A",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map3_trench_meruk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "27a-1B",
+            "count": 1,
+            "weight": 25,
+            "enemies": [
+              "map3_trench_moray"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "27a-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_trench_meruk",
+              "map3_trench_moray"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "27a-2B",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_trench_moray",
+              "map3_trench_nevra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "27a-1C",
+            "count": 1,
+            "weight": 10,
+            "enemies": [
+              "map3_trench_nevra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_trench_nevra"
+        ]
+      },
+      "before": {
+        "hp": 3256.75,
+        "atk": 473.40000000000003,
+        "count": 1.4000000000000001,
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "species": {
+          "map3_trench_meruk": 50,
+          "map3_trench_moray": 65,
+          "map3_trench_nevra": 25
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.15,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 3256.75,
+        "atk": 473.40000000000003,
+        "count": 1.4000000000000001,
+        "counts": {
+          "1": 60,
+          "2": 40
+        },
+        "species": {
+          "map3_trench_meruk": 50,
+          "map3_trench_moray": 65,
+          "map3_trench_nevra": 25
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.15,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    },
+    {
+      "site": "map3_abyssal_trench",
+      "name": "深淵の海溝",
+      "map": 3,
+      "star": 5,
+      "section": "27b",
+      "floors": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "seasonal": false,
+      "old": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "27b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_trench_nevra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "27b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_trench_moray"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "27b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_trench_moray",
+              "map3_trench_nevra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "27b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_trench_moray",
+              "map3_trench_meruk"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "27b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_trench_nevra",
+              "map3_trench_meruk"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "27b-1C",
+            "count": 1,
+            "weight": 5,
+            "enemies": [
+              "map3_trench_meruk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_trench_nevra"
+        ]
+      },
+      "next": {
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "patterns": [
+          {
+            "id": "27b-1A",
+            "count": 1,
+            "weight": 20,
+            "enemies": [
+              "map3_trench_nevra"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "27b-1B",
+            "count": 1,
+            "weight": 15,
+            "enemies": [
+              "map3_trench_moray"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          },
+          {
+            "id": "27b-2A",
+            "count": 2,
+            "weight": 25,
+            "enemies": [
+              "map3_trench_moray",
+              "map3_trench_nevra"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "27b-2B",
+            "count": 2,
+            "weight": 20,
+            "enemies": [
+              "map3_trench_moray",
+              "map3_trench_meruk"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "27b-2C",
+            "count": 2,
+            "weight": 15,
+            "enemies": [
+              "map3_trench_nevra",
+              "map3_trench_meruk"
+            ],
+            "seasonal_variants": {},
+            "type": "混成"
+          },
+          {
+            "id": "27b-1C",
+            "count": 1,
+            "weight": 5,
+            "enemies": [
+              "map3_trench_meruk"
+            ],
+            "seasonal_variants": {},
+            "type": "単独"
+          }
+        ],
+        "strong": [],
+        "lowSupport": [
+          "map3_trench_nevra"
+        ]
+      },
+      "before": {
+        "hp": 3808.2,
+        "atk": 543.2,
+        "count": 1.6,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "map3_trench_nevra": 60,
+          "map3_trench_moray": 60,
+          "map3_trench_meruk": 40
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.25,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "after": {
+        "hp": 3808.2,
+        "atk": 543.2,
+        "count": 1.6,
+        "counts": {
+          "1": 40,
+          "2": 60
+        },
+        "species": {
+          "map3_trench_nevra": 60,
+          "map3_trench_moray": 60,
+          "map3_trench_meruk": 40
+        },
+        "soloSupport": 0,
+        "supportOnly": 0,
+        "control": 0,
+        "range": 0,
+        "dup": 0.25,
+        "strong": 0,
+        "heals": 0,
+        "covers": 0
+      },
+      "logs": [],
+      "reason": "現行の役割・出現頻度を維持"
+    }
+  ]
+}
