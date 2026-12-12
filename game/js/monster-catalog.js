@@ -21,10 +21,10 @@ export function monsterBattleVisibility(data, game, enemy) {
 export function monsterUnlocks(monster, defeats = 0, discovery = {}) {
   const boss = monster.isBoss;
   return {
-    elements: defeats >= (boss ? 2 : 3),
+    elements: defeats >= (boss ? 2 : 3) || discovery.industryElements===true,
     hp: defeats >= 1 || Boolean(discovery.hp || discovery.scanned),
     types: defeats >= (boss ? 1 : 2),
-    statuses: defeats >= (boss ? 3 : 10),
+    statuses: defeats >= (boss ? 3 : 10) || discovery.statuses===true,
     stats: defeats >= (boss ? 4 : 20),
     drops: defeats >= (boss ? 5 : 30),
   };
