@@ -629,7 +629,6 @@ export function afterBattle(data, session, updateTown) {
   const recipeData = data;
   data = worldDataForRun(data, session.run);
   const b = session.run.battle;
-  const game = session.game;
   if (!b || !['win', 'fled', 'lose'].includes(b.result)) throw new Error('戦闘はまだ終わっていません');
   if (b.result === 'lose') {
     const wiped = returnAfterDefeat(recipeData, session, town => {
@@ -639,11 +638,12 @@ export function afterBattle(data, session, updateTown) {
     });
     return { result: 'lose', wiped, growth: [], loot: null };
   }
-  migrateRecipeProgress(recipeData, game);
-  finishBattle(data, game, b);
   const growth = [];
   let loot = null;
   session.endBattle((g, run) => {
+    const b = run.battle;
+    migrateRecipeProgress(recipeData, g);
+    finishBattle(data, g, b);
     spendIncense(run);
     run.guildPoints = [];
     run.rankUps = [];
