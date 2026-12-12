@@ -31,3 +31,7 @@ node game/verification/intro-equipment-trial/replay.mjs 32 --80-only --town-only
 ## ★5の範囲
 
 通常72・固有16。 [同敵条件での比較](results/star5.json)は map3_abyssal_trench、Lv30・正答率80%。 ★4+10→★5+0で剣威力155→175、平均問題数13.33→12.83、勝利12/12→12/12。
+
+## ★6の範囲
+
+通常65・取得可能な固有9。 #507台帳上の `u_baruk_cinder` は現行★6で入手できないため、新たなドロップは追加しない。 [同敵条件での比較](results/star6.json)は map5_corrosion_lab、Lv38・正答率80%。 ★5+10→★6+0で剣威力213→237、平均問題数13.92→13.67、勝利12/12→12/12。
