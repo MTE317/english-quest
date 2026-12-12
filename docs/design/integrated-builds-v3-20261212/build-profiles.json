@@ -1,0 +1,1079 @@
+[
+  {
+    "id": "normal",
+    "name": "通常攻撃",
+    "job": "warrior",
+    "jobName": "戦士",
+    "weightCap": 21,
+    "kind": "sword",
+    "hands": 1,
+    "off": "none",
+    "armor": "mmm",
+    "accessories": [
+      "ring",
+      "ring"
+    ],
+    "preferredFixed": "NORMAL_DMG",
+    "affixProfile": [
+      "NORMAL_DMG",
+      "STR",
+      "SPD",
+      "NORMAL_DMG"
+    ],
+    "active": [
+      "warrior-A01",
+      "warrior-A02",
+      "warrior-A03",
+      "warrior-A05",
+      "warrior-A06",
+      "warrior-A07"
+    ],
+    "passive": [
+      "sword_saint-P07",
+      "warrior-P08",
+      "warrior-P05",
+      "warrior-P07",
+      "monk-P09"
+    ],
+    "ultimate": [
+      "warrior-U01",
+      "hunter-U01",
+      "white_mage-U01"
+    ],
+    "activeCost": 13,
+    "passiveCost": 15,
+    "apLearnSelected": 335,
+    "apMaxSelected": 1270,
+    "jobsUsed": [
+      "warrior",
+      "sword_saint",
+      "monk",
+      "hunter",
+      "white_mage"
+    ],
+    "jobTiers": [
+      "base",
+      "legendary",
+      "base",
+      "base",
+      "base"
+    ],
+    "note": "通常攻撃→低MPで継戦。剣・斬撃部分・追撃。",
+    "metric": "normal"
+  },
+  {
+    "id": "dual",
+    "name": "二刀流",
+    "job": "thief",
+    "jobName": "盗賊",
+    "weightCap": 15,
+    "kind": "dagger",
+    "hands": 1,
+    "off": "same",
+    "armor": "mmm",
+    "accessories": [
+      "bracelet",
+      "bracelet"
+    ],
+    "preferredFixed": "STATUS_ON_HIT:poison",
+    "affixProfile": [
+      "NORMAL_DMG",
+      "DEX",
+      "EVA",
+      "CRT"
+    ],
+    "active": [
+      "thief-A01",
+      "thief-A02",
+      "thief-A04",
+      "thief-A05",
+      "thief-A06",
+      "thief-A07",
+      "thief-A09"
+    ],
+    "passive": [
+      "thief-P07",
+      "thief-P09",
+      "thief-P02",
+      "thief-P06",
+      "warrior-P08",
+      "thief-P05"
+    ],
+    "ultimate": [
+      "thief-U01",
+      "assassin-U01",
+      "hunter-U01"
+    ],
+    "activeCost": 14,
+    "passiveCost": 13,
+    "apLearnSelected": 380,
+    "apMaxSelected": 1315,
+    "jobsUsed": [
+      "thief",
+      "warrior",
+      "assassin",
+      "hunter"
+    ],
+    "jobTiers": [
+      "base",
+      "base",
+      "additional",
+      "base"
+    ],
+    "note": "短剣二刀流解放必須。副手50%と同一異常判定を比較。",
+    "metric": "normal"
+  },
+  {
+    "id": "twohand",
+    "name": "両手武器",
+    "job": "warrior",
+    "jobName": "戦士",
+    "weightCap": 21,
+    "kind": "greatsword",
+    "hands": 2,
+    "off": "none",
+    "armor": "hhh",
+    "accessories": [
+      "ring",
+      "ring"
+    ],
+    "preferredFixed": "",
+    "affixProfile": [
+      "WEAPON_SKILL_DMG",
+      "STR",
+      "DEF",
+      "STR"
+    ],
+    "active": [
+      "warrior-A01",
+      "warrior-A02",
+      "warrior-A03",
+      "warrior-A05",
+      "warrior-A06",
+      "warrior-A07"
+    ],
+    "passive": [
+      "berserker-P03",
+      "warrior-P02",
+      "warrior-P01",
+      "warrior-P03",
+      "berserker-P02",
+      "warrior-P07"
+    ],
+    "ultimate": [
+      "warrior-U01",
+      "berserker-U01",
+      "hunter-U01"
+    ],
+    "activeCost": 13,
+    "passiveCost": 13,
+    "apLearnSelected": 345,
+    "apMaxSelected": 1365,
+    "jobsUsed": [
+      "warrior",
+      "berserker",
+      "hunter"
+    ],
+    "jobTiers": [
+      "base",
+      "additional",
+      "base"
+    ],
+    "note": "片手盾比較と同職・同★・同防具、同一スキル。剛断ち基準。",
+    "metric": "weapon"
+  },
+  {
+    "id": "shield",
+    "name": "片手＋盾",
+    "job": "warrior",
+    "jobName": "戦士",
+    "weightCap": 21,
+    "kind": "sword",
+    "hands": 1,
+    "off": "shield",
+    "armor": "hhh",
+    "accessories": [
+      "ring",
+      "ring"
+    ],
+    "preferredFixed": "",
+    "affixProfile": [
+      "WEAPON_SKILL_DMG",
+      "STR",
+      "DEF",
+      "STR"
+    ],
+    "active": [
+      "warrior-A01",
+      "warrior-A02",
+      "warrior-A03",
+      "warrior-A05",
+      "warrior-A06",
+      "warrior-A07"
+    ],
+    "passive": [
+      "warrior-P05",
+      "warrior-P02",
+      "warrior-P01",
+      "warrior-P03",
+      "berserker-P02",
+      "warrior-P07"
+    ],
+    "ultimate": [
+      "warrior-U01",
+      "berserker-U01",
+      "hunter-U01"
+    ],
+    "activeCost": 13,
+    "passiveCost": 13,
+    "apLearnSelected": 345,
+    "apMaxSelected": 1365,
+    "jobsUsed": [
+      "warrior",
+      "berserker",
+      "hunter"
+    ],
+    "jobTiers": [
+      "base",
+      "additional",
+      "base"
+    ],
+    "note": "両手構成と同職・同防具・同一技、専用武器パッシブだけ差替え。",
+    "metric": "weapon"
+  },
+  {
+    "id": "crit",
+    "name": "会心特化",
+    "job": "samurai",
+    "jobName": "侍",
+    "weightCap": 18,
+    "kind": "katana",
+    "hands": 1,
+    "off": "none",
+    "armor": "mmm",
+    "accessories": [
+      "bracelet",
+      "ring"
+    ],
+    "preferredFixed": "CRT",
+    "affixProfile": [
+      "CRT",
+      "STR",
+      "EVA",
+      "CRIT_DMG"
+    ],
+    "active": [
+      "samurai-A01",
+      "samurai-A02",
+      "samurai-A03",
+      "samurai-A04",
+      "samurai-A06",
+      "samurai-A08"
+    ],
+    "passive": [
+      "samurai-P02",
+      "samurai-P05",
+      "gambler-P06",
+      "sword_saint-P04",
+      "gambler-P02"
+    ],
+    "ultimate": [
+      "samurai-U01",
+      "sword_saint-U01",
+      "warrior-U01"
+    ],
+    "activeCost": 14,
+    "passiveCost": 14,
+    "apLearnSelected": 335,
+    "apMaxSelected": 1270,
+    "jobsUsed": [
+      "samurai",
+      "gambler",
+      "sword_saint",
+      "warrior"
+    ],
+    "jobTiers": [
+      "additional",
+      "additional",
+      "legendary",
+      "base"
+    ],
+    "note": "居合斬と会心。非会心-25%・命中-10ptを評価。",
+    "metric": "weapon"
+  },
+  {
+    "id": "fire",
+    "name": "単属性魔法",
+    "job": "black_mage",
+    "jobName": "黒魔道士",
+    "weightCap": 12,
+    "kind": "tome",
+    "hands": 2,
+    "off": "none",
+    "armor": "lll",
+    "accessories": [
+      "charm",
+      "charm"
+    ],
+    "preferredFixed": "MAGIC_DMG",
+    "affixProfile": [
+      "ELEM_DMG:fire",
+      "MAG",
+      "RES",
+      "ELEM_DMG:fire"
+    ],
+    "active": [
+      "black_mage-A01",
+      "black_mage-A02",
+      "black_mage-A03",
+      "black_mage-A04",
+      "black_mage-A07",
+      "black_mage-A10"
+    ],
+    "passive": [
+      "black_mage-P01",
+      "black_mage-P06",
+      "black_mage-P02",
+      "black_mage-P09",
+      "witch-P02",
+      "black_mage-P03"
+    ],
+    "ultimate": [
+      "black_mage-U01",
+      "demon_lord-U01",
+      "sage-U01"
+    ],
+    "activeCost": 13,
+    "passiveCost": 14,
+    "apLearnSelected": 355,
+    "apMaxSelected": 1375,
+    "jobsUsed": [
+      "black_mage",
+      "witch",
+      "demon_lord",
+      "sage"
+    ],
+    "jobTiers": [
+      "base",
+      "additional",
+      "legendary",
+      "legendary"
+    ],
+    "note": "炎の魔法部分特化。異常特効・追加MP・耐性。",
+    "metric": "magic"
+  },
+  {
+    "id": "mixed",
+    "name": "複合属性魔法",
+    "job": "sage",
+    "jobName": "賢者",
+    "weightCap": 12,
+    "kind": "tome",
+    "hands": 2,
+    "off": "none",
+    "armor": "lll",
+    "accessories": [
+      "charm",
+      "charm"
+    ],
+    "preferredFixed": "MAGIC_DMG",
+    "affixProfile": [
+      "MAGIC_DMG",
+      "MAG",
+      "RES",
+      "MP_SAVE"
+    ],
+    "active": [
+      "sage-A01",
+      "sage-A02",
+      "sage-A03",
+      "sage-A04",
+      "sage-A06",
+      "sage-A08",
+      "sage-A09"
+    ],
+    "passive": [
+      "sage-P01",
+      "sage-P02",
+      "sage-P03",
+      "sage-P06",
+      "sage-P08"
+    ],
+    "ultimate": [
+      "sage-U01",
+      "black_mage-U01",
+      "summoner-U01"
+    ],
+    "activeCost": 15,
+    "passiveCost": 13,
+    "apLearnSelected": 355,
+    "apMaxSelected": 1375,
+    "jobsUsed": [
+      "sage",
+      "black_mage",
+      "summoner"
+    ],
+    "jobTiers": [
+      "legendary",
+      "base",
+      "additional"
+    ],
+    "note": "有効な複合属性持分、単属性代償、異属性履歴。",
+    "metric": "magic"
+  },
+  {
+    "id": "first",
+    "name": "先制特化",
+    "job": "thief",
+    "jobName": "盗賊",
+    "weightCap": 15,
+    "kind": "dagger",
+    "hands": 1,
+    "off": "small_shield",
+    "armor": "mmm",
+    "accessories": [
+      "bracelet",
+      "bracelet"
+    ],
+    "preferredFixed": "FIRST_SPD",
+    "affixProfile": [
+      "FIRST_HIT",
+      "SPD",
+      "SPD",
+      "DEX"
+    ],
+    "active": [
+      "thief-A01",
+      "thief-A02",
+      "thief-A03",
+      "thief-A04",
+      "thief-A07",
+      "thief-A08",
+      "thief-A09"
+    ],
+    "passive": [
+      "thief-P01",
+      "thief-P02",
+      "thief-P09",
+      "ninja-P05",
+      "thief-P05"
+    ],
+    "ultimate": [
+      "thief-U01",
+      "assassin-U01",
+      "hunter-U01"
+    ],
+    "activeCost": 14,
+    "passiveCost": 14,
+    "apLearnSelected": 345,
+    "apMaxSelected": 1280,
+    "jobsUsed": [
+      "thief",
+      "ninja",
+      "assassin",
+      "hunter"
+    ],
+    "jobTiers": [
+      "base",
+      "additional",
+      "additional",
+      "base"
+    ],
+    "note": "未行動判定は実SPD順。短剣と追撃。",
+    "metric": "weapon"
+  },
+  {
+    "id": "bleed",
+    "name": "出血・処刑",
+    "job": "executioner",
+    "jobName": "処刑人",
+    "weightCap": 18,
+    "kind": "scythe",
+    "hands": 2,
+    "off": "none",
+    "armor": "mmm",
+    "accessories": [
+      "ring",
+      "bracelet"
+    ],
+    "preferredFixed": "VS_STATUS:bleed|STATUS_ON_HIT:bleed",
+    "affixProfile": [
+      "VS_STATUS:bleed",
+      "STR",
+      "RES",
+      "VS_STATUS:bleed"
+    ],
+    "active": [
+      "executioner-A01",
+      "executioner-A02",
+      "executioner-A03",
+      "executioner-A04",
+      "executioner-A07",
+      "executioner-A08"
+    ],
+    "passive": [
+      "executioner-P01",
+      "executioner-P03",
+      "executioner-P05",
+      "executioner-P06",
+      "warrior-P06"
+    ],
+    "ultimate": [
+      "executioner-U01",
+      "dark_knight-U01",
+      "hunter-U01"
+    ],
+    "activeCost": 15,
+    "passiveCost": 15,
+    "apLearnSelected": 330,
+    "apMaxSelected": 1265,
+    "jobsUsed": [
+      "executioner",
+      "warrior",
+      "dark_knight",
+      "hunter"
+    ],
+    "jobTiers": [
+      "additional",
+      "base",
+      "additional",
+      "base"
+    ],
+    "note": "出血とHP30%以下の成立を分離。追撃・状態異常特効上限。",
+    "metric": "weapon"
+  },
+  {
+    "id": "toxic",
+    "name": "毒・猛毒",
+    "job": "apothecary",
+    "jobName": "薬師",
+    "weightCap": 15,
+    "kind": "dagger",
+    "hands": 1,
+    "off": "small_shield",
+    "armor": "mmm",
+    "accessories": [
+      "bracelet",
+      "necklace"
+    ],
+    "preferredFixed": "STATUS_ON_HIT:poison|STATUS_ON_HIT:toxic",
+    "affixProfile": [
+      "DOT_POWER:toxic",
+      "DEX",
+      "RES",
+      "STATUS_RATE:toxic"
+    ],
+    "active": [
+      "apothecary-A01",
+      "apothecary-A02",
+      "apothecary-A05",
+      "apothecary-A06",
+      "apothecary-A08",
+      "apothecary-A10"
+    ],
+    "passive": [
+      "apothecary-P02",
+      "apothecary-P06",
+      "assassin-P05",
+      "assassin-P06",
+      "thief-P06"
+    ],
+    "ultimate": [
+      "apothecary-U01",
+      "white_mage-U01",
+      "assassin-U01"
+    ],
+    "activeCost": 11,
+    "passiveCost": 12,
+    "apLearnSelected": 355,
+    "apMaxSelected": 1120,
+    "jobsUsed": [
+      "apothecary",
+      "assassin",
+      "thief",
+      "white_mage"
+    ],
+    "jobTiers": [
+      "additional",
+      "additional",
+      "base",
+      "base"
+    ],
+    "note": "猛毒付与とDoT。ボス耐性・回復も評価。",
+    "metric": "status"
+  },
+  {
+    "id": "highmagic",
+    "name": "高消費魔法",
+    "job": "demon_lord",
+    "jobName": "魔王",
+    "weightCap": 18,
+    "kind": "tome",
+    "hands": 2,
+    "off": "none",
+    "armor": "mmm",
+    "accessories": [
+      "charm",
+      "charm"
+    ],
+    "preferredFixed": "MAGIC_DMG|ELEM_DMG:dark",
+    "affixProfile": [
+      "MAGIC_DMG",
+      "MAG",
+      "RES",
+      "MP_SAVE"
+    ],
+    "active": [
+      "demon_lord-A01",
+      "demon_lord-A04",
+      "demon_lord-A05",
+      "demon_lord-A07",
+      "demon_lord-A09"
+    ],
+    "passive": [
+      "demon_lord-P06",
+      "demon_lord-P04",
+      "demon_lord-P01",
+      "demon_lord-P02",
+      "black_mage-P09"
+    ],
+    "ultimate": [
+      "demon_lord-U01",
+      "black_mage-U01",
+      "sage-U01"
+    ],
+    "activeCost": 12,
+    "passiveCost": 15,
+    "apLearnSelected": 320,
+    "apMaxSelected": 1170,
+    "jobsUsed": [
+      "demon_lord",
+      "black_mage",
+      "sage"
+    ],
+    "jobTiers": [
+      "legendary",
+      "base",
+      "legendary"
+    ],
+    "note": "覇道の断罪、魔王化と高位詠唱、実MP支払。",
+    "metric": "magic"
+  },
+  {
+    "id": "evade",
+    "name": "回避特化",
+    "job": "ninja",
+    "jobName": "忍者",
+    "weightCap": 15,
+    "kind": "dagger",
+    "hands": 1,
+    "off": "small_shield",
+    "armor": "lll",
+    "accessories": [
+      "bracelet",
+      "bracelet"
+    ],
+    "preferredFixed": "EVA",
+    "affixProfile": [
+      "EVA",
+      "EVA",
+      "EVA",
+      "EVA"
+    ],
+    "active": [
+      "ninja-A01",
+      "ninja-A02",
+      "ninja-A03",
+      "ninja-A04",
+      "ninja-A05",
+      "ninja-A07",
+      "ninja-A08"
+    ],
+    "passive": [
+      "ninja-P02",
+      "ninja-P04",
+      "thief-P05",
+      "thief-P08",
+      "ninja-P06",
+      "dancer-P06"
+    ],
+    "ultimate": [
+      "ninja-U01",
+      "thief-U01",
+      "knight-U01"
+    ],
+    "activeCost": 15,
+    "passiveCost": 15,
+    "apLearnSelected": 365,
+    "apMaxSelected": 1325,
+    "jobsUsed": [
+      "ninja",
+      "thief",
+      "dancer",
+      "knight"
+    ],
+    "jobTiers": [
+      "additional",
+      "base",
+      "additional",
+      "base"
+    ],
+    "note": "回避・分身・反撃共有枠、小盾条件。",
+    "metric": "evade"
+  },
+  {
+    "id": "guard",
+    "name": "護衛・防御",
+    "job": "knight",
+    "jobName": "騎士",
+    "weightCap": 25,
+    "kind": "sword",
+    "hands": 1,
+    "off": "great_shield",
+    "armor": "hhh",
+    "accessories": [
+      "necklace",
+      "necklace"
+    ],
+    "preferredFixed": "",
+    "affixProfile": [
+      "DEF",
+      "DEF",
+      "ELEM_RES:slash",
+      "PHYS_CUT"
+    ],
+    "active": [
+      "knight-A01",
+      "knight-A02",
+      "knight-A03",
+      "knight-A05",
+      "knight-A06",
+      "knight-A08",
+      "knight-A09"
+    ],
+    "passive": [
+      "knight-P01",
+      "knight-P02",
+      "knight-P03",
+      "knight-P04",
+      "knight-P06",
+      "paladin-P03"
+    ],
+    "ultimate": [
+      "knight-U01",
+      "paladin-U01",
+      "white_mage-U01"
+    ],
+    "activeCost": 15,
+    "passiveCost": 14,
+    "apLearnSelected": 380,
+    "apMaxSelected": 1230,
+    "jobsUsed": [
+      "knight",
+      "paladin",
+      "white_mage"
+    ],
+    "jobTiers": [
+      "base",
+      "additional",
+      "base"
+    ],
+    "note": "大盾・重装・護衛共通上限。防御コマンド別枠。",
+    "metric": "guard"
+  },
+  {
+    "id": "counter",
+    "name": "反撃特化",
+    "job": "gladiator",
+    "jobName": "剣闘士",
+    "weightCap": 21,
+    "kind": "sword",
+    "hands": 1,
+    "off": "shield",
+    "armor": "hmm",
+    "accessories": [
+      "necklace",
+      "ring"
+    ],
+    "preferredFixed": "COUNTER",
+    "affixProfile": [
+      "COUNTER",
+      "DEF",
+      "EVA",
+      "COUNTER"
+    ],
+    "active": [
+      "gladiator-A01",
+      "gladiator-A02",
+      "gladiator-A03",
+      "gladiator-A04",
+      "gladiator-A09"
+    ],
+    "passive": [
+      "gladiator-P03",
+      "gladiator-P05",
+      "gladiator-P06",
+      "thief-P05"
+    ],
+    "ultimate": [
+      "gladiator-U01",
+      "knight-U01",
+      "warrior-U01"
+    ],
+    "activeCost": 14,
+    "passiveCost": 15,
+    "apLearnSelected": 305,
+    "apMaxSelected": 985,
+    "jobsUsed": [
+      "gladiator",
+      "thief",
+      "knight",
+      "warrior"
+    ],
+    "jobTiers": [
+      "additional",
+      "base",
+      "base",
+      "base"
+    ],
+    "note": "回避反撃と被弾反撃の共有枠、自発-30%。",
+    "metric": "counter"
+  },
+  {
+    "id": "heal",
+    "name": "即時回復",
+    "job": "white_mage",
+    "jobName": "白魔道士",
+    "weightCap": 15,
+    "kind": "staff",
+    "hands": 1,
+    "off": "small_shield",
+    "armor": "mmm",
+    "accessories": [
+      "charm",
+      "necklace"
+    ],
+    "preferredFixed": "HEAL_POWER",
+    "affixProfile": [
+      "HEAL_POWER",
+      "MP",
+      "RES",
+      "HEAL_POWER"
+    ],
+    "active": [
+      "white_mage-A01",
+      "white_mage-A02",
+      "white_mage-A03",
+      "white_mage-A04",
+      "white_mage-A09",
+      "white_mage-A11"
+    ],
+    "passive": [
+      "white_mage-P07",
+      "white_mage-P01",
+      "white_mage-P08",
+      "white_mage-P03",
+      "white_mage-P06"
+    ],
+    "ultimate": [
+      "white_mage-U01",
+      "saint-U01",
+      "apothecary-U01"
+    ],
+    "activeCost": 14,
+    "passiveCost": 14,
+    "apLearnSelected": 360,
+    "apMaxSelected": 1175,
+    "jobsUsed": [
+      "white_mage",
+      "saint",
+      "apothecary"
+    ],
+    "jobTiers": [
+      "base",
+      "legendary",
+      "additional"
+    ],
+    "note": "MND A・回復杖・即時回復と治療。",
+    "metric": "heal"
+  },
+  {
+    "id": "regen",
+    "name": "継続回復",
+    "job": "druid",
+    "jobName": "ドルイド",
+    "weightCap": 15,
+    "kind": "staff",
+    "hands": 1,
+    "off": "small_shield",
+    "armor": "mmm",
+    "accessories": [
+      "charm",
+      "necklace"
+    ],
+    "preferredFixed": "HEAL_POWER",
+    "affixProfile": [
+      "HEAL_POWER",
+      "MP",
+      "RES",
+      "HEAL_POWER"
+    ],
+    "active": [
+      "druid-A01",
+      "druid-A02",
+      "druid-A04",
+      "druid-A05",
+      "druid-A06",
+      "druid-A10",
+      "white_mage-A03"
+    ],
+    "passive": [
+      "druid-P07",
+      "druid-P04",
+      "druid-P01",
+      "white_mage-P01"
+    ],
+    "ultimate": [
+      "druid-U01",
+      "white_mage-U01",
+      "saint-U01"
+    ],
+    "activeCost": 15,
+    "passiveCost": 14,
+    "apLearnSelected": 345,
+    "apMaxSelected": 1075,
+    "jobsUsed": [
+      "druid",
+      "white_mage",
+      "saint"
+    ],
+    "jobTiers": [
+      "additional",
+      "base",
+      "legendary"
+    ],
+    "note": "回数+2と継続回復強化、過剰回復。",
+    "metric": "regen"
+  },
+  {
+    "id": "mp",
+    "name": "MP支援",
+    "job": "merchant",
+    "jobName": "商人",
+    "weightCap": 15,
+    "kind": "fan",
+    "hands": 1,
+    "off": "small_shield",
+    "armor": "mmm",
+    "accessories": [
+      "charm",
+      "charm"
+    ],
+    "preferredFixed": "MP_SAVE",
+    "affixProfile": [
+      "MP_SAVE",
+      "MP",
+      "RES",
+      "MP_SAVE"
+    ],
+    "active": [
+      "merchant-A01",
+      "merchant-A02",
+      "merchant-A03",
+      "merchant-A04",
+      "merchant-A05",
+      "merchant-A06"
+    ],
+    "passive": [
+      "merchant-P05",
+      "merchant-P01",
+      "merchant-P03",
+      "merchant-P06"
+    ],
+    "ultimate": [
+      "merchant-U01",
+      "bard-U01",
+      "strategist-U01"
+    ],
+    "activeCost": 14,
+    "passiveCost": 14,
+    "apLearnSelected": 335,
+    "apMaxSelected": 1100,
+    "jobsUsed": [
+      "merchant",
+      "bard",
+      "strategist"
+    ],
+    "jobTiers": [
+      "additional",
+      "base",
+      "additional"
+    ],
+    "note": "生成/譲渡分離・遠征予算。",
+    "metric": "mp"
+  },
+  {
+    "id": "control",
+    "name": "状態異常特化",
+    "job": "witch",
+    "jobName": "魔女",
+    "weightCap": 12,
+    "kind": "tome",
+    "hands": 2,
+    "off": "none",
+    "armor": "mmm",
+    "accessories": [
+      "charm",
+      "bracelet"
+    ],
+    "preferredFixed": "MAGIC_DMG",
+    "affixProfile": [
+      "STATUS_RATE:freeze",
+      "MP",
+      "RES",
+      "STATUS_RATE:freeze"
+    ],
+    "active": [
+      "witch-A01",
+      "witch-A02",
+      "witch-A03",
+      "witch-A04",
+      "witch-A06",
+      "witch-A08"
+    ],
+    "passive": [
+      "witch-P05",
+      "witch-P07",
+      "assassin-P05",
+      "onmyoji-P06",
+      "jester-P03"
+    ],
+    "ultimate": [
+      "witch-U01",
+      "hexer-U01",
+      "shrine_maiden-U01"
+    ],
+    "activeCost": 15,
+    "passiveCost": 15,
+    "apLearnSelected": 355,
+    "apMaxSelected": 1120,
+    "jobsUsed": [
+      "witch",
+      "assassin",
+      "onmyoji",
+      "jester",
+      "hexer",
+      "shrine_maiden"
+    ],
+    "jobTiers": [
+      "additional",
+      "additional",
+      "additional",
+      "additional",
+      "additional",
+      "additional"
+    ],
+    "note": "単体凍結・連続拘束・敵耐性。",
+    "metric": "status"
+  }
+]
