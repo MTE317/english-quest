@@ -381,37 +381,63 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
     return [nav, body];
   }
   const recommendationError = el('p',{class:'error small',role:'status'});
+  const weighted = usesEquipmentWeight(m);
+  const skillStatuses = member => ['actions', 'passives', 'ultimate']
+    .flatMap(kind => equippedSkillIds(member, kind)).map(id => data.skills.get(id)).filter(Boolean)
+    .map(skill => ({ skill, reason: skillWeaponBlock(data, member, skill) }));
+  const skillAvailability = tab === 'equipment' && weighted ? skillStatuses(m) : [];
+  const blockedJobSkills = skillAvailability.filter(({ skill, reason }) =>
+    reason && skill.job === m.job && skill.kind !== 'passive');
+  function recommendEquipment(prioritizeJobSkills = false) {
+    try {
+      if (weighted) {
+        const after = structuredClone(session.game);
+        const candidate = after.party[index];
+        equipRecommended(data, after, candidate, { prioritizeJobSkills });
+        const changes = SLOTS.filter(slot => candidate.equip[slot]?.uid !== m.equip[slot]?.uid);
+        const priorReasons = new Map(skillAvailability.map(({ skill, reason }) => [skill.id, reason]));
+        const changedSkills = skillStatuses(candidate).filter(({ skill, reason }) =>
+          priorReasons.has(skill.id) && Boolean(priorReasons.get(skill.id)) !== Boolean(reason));
+        const enabled = changedSkills.filter(({ reason }) => !reason).map(({ skill }) => skill.name);
+        const restoresJobSkill = changedSkills.some(({ skill, reason }) =>
+          !reason && blockedJobSkills.some(blocked => blocked.skill.id === skill.id));
+        if (!changes.length || (prioritizeJobSkills && !restoresJobSkill)) {
+          recommendationError.textContent = prioritizeJobSkills
+            ? '所持品・重量上限・固定枠の条件内で、現職の技能を使える装備候補が見つかりません。'
+            : '現在の構成から変更はありません。';
+          return;
+        }
+        const names = changes.map(slot => `${SLOT_LABEL[slot]}：${m.equip[slot] ? gearDef(data, m.equip[slot]).name : 'なし'} → ${candidate.equip[slot] ? gearDef(data, candidate.equip[slot]).name : 'なし'}`);
+        const blocked = changedSkills.filter(({ reason }) => reason).map(({ skill, reason }) => `${skill.name}（${reason}）`);
+        const summary = [...names, `変更後の装備重量：${weightLabel(equipmentWeight(data, candidate))}`];
+        if (enabled.length) summary.push(`使えるようになる技能：${enabled.join('、')}`);
+        if (blocked.length) summary.push(`使えなくなる技能：${blocked.join('、')}`);
+        if (!confirm(summary.join('\n'))) return;
+        updateParty(game => {
+          game.party[index] = candidate;
+          game.storage.gear = after.storage.gear;
+        });
+      } else updateParty(game => {
+        const member = game.party[index];
+        delete member.equipmentLocks;
+        equipRecommended(data, game, member);
+      });
+      showMember(index, 'equipment', null, { scroll: false });
+    } catch(e) { recommendationError.textContent = e.message; }
+  }
   render(view,
     memberNavigation(index, tab, tab === 'equipment' ? undefined : next =>
       showMember(next, tab, null, { abilityMode })),
     tab === 'equipment' ? [
     el('button', { type: 'button', class: 'primary', disabled: session.inDungeon,
-      onclick: () => {
-        try {
-          if (usesEquipmentWeight(m)) {
-            const after=structuredClone(session.game);
-            const candidate=after.party[index];
-            equipRecommended(data,after,candidate);
-            const changes=SLOTS.filter(slot=>candidate.equip[slot]?.uid!==m.equip[slot]?.uid);
-            if (!changes.length) { recommendationError.textContent='現在の構成から変更はありません。'; return; }
-            const names=changes.map(slot=>`${SLOT_LABEL[slot]}：${m.equip[slot]?gearDef(data,m.equip[slot]).name:'なし'} → ${candidate.equip[slot]?gearDef(data,candidate.equip[slot]).name:'なし'}`);
-            if (!confirm([...names,`変更後の装備重量：${weightLabel(equipmentWeight(data,candidate))}`].join('\n'))) return;
-            updateParty(game=>{
-              game.party[index]=candidate;
-              game.storage.gear=after.storage.gear;
-            });
-          } else updateParty(game => {
-            const member = game.party[index];
-            delete member.equipmentLocks;
-            equipRecommended(data, game, member);
-          });
-          showMember(index, 'equipment', null, { scroll: false });
-        } catch(e) { recommendationError.textContent=e.message; }
-      },
-    }, 'おまかせ装備'),
+      onclick: () => recommendEquipment() }, 'おまかせ装備'),
+    blockedJobSkills.length ? el('p', { class: 'equipment-warning small' },
+      `現在の装備で使えない現職の技能：${blockedJobSkills.map(({ skill, reason }) => `${skill.name}（${reason}）`).join('、')}`) : null,
+    blockedJobSkills.length ? el('button', { type: 'button', disabled: session.inDungeon,
+      onclick: () => recommendEquipment(true) }, '現職のスキルを優先して装備') : null,
     recommendationError,
     el('h2', {}, '装備'),
-    usesEquipmentWeight(m) ? el('p',{class:equipmentWeight(data,m).ok?'small':'equipment-warning'},
+    weighted ? el('p',{class:equipmentWeight(data,m).ok?'small':'equipment-warning'},
       `装備重量：${weightLabel(equipmentWeight(data,m))}`) : null,
     el('ul', { class: 'equipment-slots' },
       SLOTS.map((slot) => {

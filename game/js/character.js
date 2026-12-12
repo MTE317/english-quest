@@ -705,8 +705,16 @@ function otherEffectTotal(data, member) {
   return total;
 }
 
-/** 現在装備と所持品から選ぶ。他メンバーの装備・固定枠・使用可能な技能を保護する。 */
-export function equipRecommended(data, game, member) {
+/** セット中の技能と、現在の装備で発動できない理由。 */
+function equipmentSkillAvailability(data, member) {
+  const { actions = [], passives = [], ultimate } = member.loadout ?? {};
+  return [...new Set([...actions, ...passives, ultimate].filter(Boolean))]
+    .map(id => data.skills.get(id)).filter(Boolean)
+    .map(skill => ({ skill, reason: skillWeaponBlock(data, member, skill) }));
+}
+
+/** 現在装備と所持品から選ぶ。現職技能の優先はプレイヤーが選択した場合だけ適用する。 */
+export function equipRecommended(data, game, member, { prioritizeJobSkills = false } = {}) {
   const before = { ...member.equip };
   // 旧セーブやスキル変更後の不適合は固定枠より優先して返却する。
   ensureLoadout(data, member);
@@ -717,14 +725,20 @@ export function equipRecommended(data, game, member) {
   const pool = [...new Map([...Object.values(original), ...game.storage.gear]
     .filter(Boolean).map(gear => [gear.uid, gear])).values()];
   const locks = member.equipmentLocks ?? {};
-  const ids = [...(member.loadout?.actions ?? []), ...(member.loadout?.passives ?? []), member.loadout?.ultimate];
-  const skills = [...new Set(ids.filter(Boolean))].map(id => data.skills.get(id)).filter(Boolean)
-    .map(skill => effectiveSkill(data, probe, skill));
-  const protectedSkills = skills.filter(skill => !skillWeaponBlock(data, probe, skill));
+  const availability = equipmentSkillAvailability(data, probe);
+  const skills = availability.map(({ skill }) => effectiveSkill(data, probe, skill));
+  const prioritize = prioritizeJobSkills && usesEquipmentWeight(member);
+  const preferredSkills = prioritize ? availability.filter(({ skill, reason }) =>
+    reason && skill.job === member.job && skill.kind !== 'passive').map(({ skill }) => skill) : [];
+  if (prioritize && !preferredSkills.length) return 0;
+  const protectedSkills = availability.filter(({ skill, reason }) =>
+    !reason && (!prioritize || skill.job === member.job)).map(({ skill }) => skill);
   const profile = recommendationProfile(data, member, skills);
   let best = { ...original };
   probe.equip = best;
   const evaluate = () => recommendationScore(data, probe, profile, skills) + shieldRecommendationBonus(data, probe, skills);
+  const enabledPriority = () => preferredSkills.filter(skill => !skillWeaponBlock(data, probe, skill)).length;
+  let enabled = 0;
   let score = equipmentWeight(data, probe)?.ok === false ? -Infinity : evaluate();
   const consider = equip => {
     const used = new Set();
@@ -737,9 +751,15 @@ export function equipRecommended(data, game, member) {
       used.add(gear.uid);
     }
     if (equipmentWeight(data, probe)?.ok === false || protectedSkills.some(skill => skillWeaponBlock(data, probe, skill))) return;
+    const nextEnabled = enabledPriority();
+    if ((prioritize && nextEnabled === 0) || nextEnabled < enabled) return;
     const next = evaluate();
     // 同点では変更しない。再実行でも同じ装備に落ち着く。
-    if (next > score + 1e-8) { score = next; best = { ...equip }; }
+    if (nextEnabled > enabled || next > score + 1e-8) {
+      enabled = nextEnabled;
+      score = next;
+      best = { ...equip };
+    }
   };
   const candidates = slot => locks[slot] ? [original[slot]]
     : [best[slot], null, ...pool.filter(gear => slotAcceptsGear(slot, gearDef(data, gear)))];
@@ -783,14 +803,15 @@ export function equipRecommended(data, game, member) {
         const main = slot === 'weapon' && gear ? gearDef(data, gear) : null;
         const key = main ? `${nextTotal}:${main.kind}:${weaponHands(data, main, member.equipmentRulesGeneration)}` : String(nextTotal);
         const rows = expanded.get(key) ?? [];
-        rows.push({equip:next,subtotal:nextTotal,score:evaluate()});
+        rows.push({equip:next,subtotal:nextTotal,score:evaluate(),enabled:enabledPriority()});
         expanded.set(key, rows);
       }
-      beam = [...expanded.values()].flatMap(rows=>rows.sort((a,b)=>b.score-a.score).slice(0,width));
+      beam = [...expanded.values()].flatMap(rows=>rows.sort((a,b)=>b.enabled-a.enabled || b.score-a.score).slice(0,width));
     }
-    beam.sort((a,b)=>b.score-a.score || SLOTS.filter(k=>a.equip[k]?.uid!==original[k]?.uid).length
+    beam.sort((a,b)=>b.enabled-a.enabled || b.score-a.score || SLOTS.filter(k=>a.equip[k]?.uid!==original[k]?.uid).length
       - SLOTS.filter(k=>b.equip[k]?.uid!==original[k]?.uid).length);
     for (const row of beam) consider(row.equip);
+    if (prioritize && enabled === 0) return 0;
     if (!Number.isFinite(score)) throw new Error('固定枠と技能を保ったまま重量内に収まりません。装備を手動で外してください。');
     // Finish with a local pass over zero-weight slots, without relaxing the cap.
     for (const slot of ['cloak','accessory1','accessory2']) {
