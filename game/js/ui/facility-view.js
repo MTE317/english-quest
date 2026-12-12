@@ -252,18 +252,16 @@ export function workshopView(data, g, act, rng, selection) {
   }
 
   function redraw(focusPage) {
-    const tabs = dropRefresh ? [['gear', '装備強化・エンチャント・分解']] : [['craft', '制作'], ['gear', '装備強化・分解']];
+    const tabs = [...(dropRefresh ? [] : [['craft', '制作']]), ['gear', '装備強化'], ['enchant', 'エンチャント'], ['dismantle', '分解']];
     if (!tabs.some(([id]) => id === selection.tab)) selection.tab = tabs[0][0];
-    const switcher = dropRefresh
-      ? el('p', { class: 'small muted' }, '冒険で手に入れた装備を強化・エンチャント・分解できます。')
-      : el('div', { class: 'district-switch workshop-tabs', role: 'group', 'aria-label': '工房の窓口' },
+    const switcher = el('div', { class: `district-switch workshop-tabs${dropRefresh ? '' : ' workshop-tabs-with-craft'}`, role: 'group', 'aria-label': '工房の窓口' },
       tabs.map(([id, title]) => el('button', { type: 'button', 'data-workshop-tab': id,
         'aria-pressed': String(selection.tab === id), onclick: () => {
           selection.tab = id; redraw();
           deck.querySelector('.workshop-tabs [aria-pressed="true"]')?.focus({ preventScroll: true });
         },
       }, title)));
-    if (selection.tab === 'gear') {
+    if (selection.tab !== 'craft') {
       const entries = gearList ??= gearEntries();
       if (selection.gearPage == null && selection.gear != null) {
         // 最初に詳細から来た場合、指定した個体があるページを開く。
@@ -274,8 +272,8 @@ export function workshopView(data, g, act, rng, selection) {
       selection.gearPage = page.page;
       const gear = page.entries.find(({ item }) => item.uid === selection.gear)?.item ?? page.entries[0]?.item;
       selection.gear = gear?.uid;
-      if (bulkPanel === undefined) bulkPanel = bulkDismantlePanel();
-      render(deck, switcher, bulkPanel,
+      if (selection.tab === 'dismantle' && bulkPanel === undefined) bulkPanel = bulkDismantlePanel();
+      render(deck, switcher, selection.tab === 'dismantle' ? bulkPanel : null,
         page.pages > 1 ? el('p', { class: 'small muted', 'aria-live': 'polite' },
           `全${entries.length}件 ／ ${page.start + 1}〜${page.end}件`) : null,
         catalogPagination(page, '工房の装備ページ', (n, focus) => { selection.gearPage = n; redraw(focus); }),
@@ -286,7 +284,7 @@ export function workshopView(data, g, act, rng, selection) {
           return { id: String(item.uid), name: `${def?.name ?? item.id}${item.enh > 0 ? ' +' + item.enh : ''}`,
             rarity, rarityName, caption: `★${def?.star ?? '?'} ／ ${location}`, icon: () => equipmentIcon(def, data) ?? uiIcon('gear') };
         }), gear ? String(gear.uid) : '', id => { selection.gear = page.entries.find(({ item }) => String(item.uid) === id)?.item.uid; },
-        gear ? gearOptions(gear) : [], '強化・分解できる装備がありません。'));
+        gear ? gearOptions(gear) : [], '対象の装備がありません。'));
       if (focusPage) (deck.querySelector(`[data-catalog-page="${focusPage}"]:not([disabled])`)
         ?? deck.querySelector('.workshop-grid [aria-pressed="true"]'))?.focus({ preventScroll: true });
       return;
@@ -539,6 +537,7 @@ export function workshopView(data, g, act, rng, selection) {
         });
       })) : null,
       dropRefresh ? equipmentJobList(data,definition,g) : null,
+      ...(selection.tab === 'gear' ? [
       gains.length ? el('p', { class: 'small' }, `次の強化　${gains.join(' ／ ')}`)
         : rarityFirstGear(item) && upgrade?.stone ? el('p',{class:'small muted'},laterGain
           ? `次に数値が上がる段階：+${laterGain.level}（${laterGain.changes.join(' ／ ')}）`
@@ -559,11 +558,13 @@ export function workshopView(data, g, act, rng, selection) {
       },
         !upgrade?.unlocked || g.gold < upgrade.price || availableStones(g, upgrade.stone) < upgrade.stone.count
         || Boolean(basic && !basicPayment)),
-      inStorage && starStoneActive(data) && definition.star===0 ? el('p',{class:'small muted'},'★0の初期装備は分解できません。') : inStorage && item.locked ? el('p',{class:'small muted'},'保護中の装備は分解できません。パーティーの所持品で保護を解除できます。')
+      ] : []),
+      selection.tab === 'dismantle' ? (inStorage && starStoneActive(data) && definition.star===0 ? el('p',{class:'small muted'},'★0の初期装備は分解できません。') : inStorage && item.locked ? el('p',{class:'small muted'},'保護中の装備は分解できません。パーティーの所持品で保護を解除できます。')
         : inStorage ? btn(`分解する（${salvage}）`, () => {
         if (confirm(`${definition.name}を分解しますか？ ${salvage}を得ます。`))
           act((game) => dismantle(data, game, currentGear(game, item.uid)));
-      }) : el('p', { class: 'small muted' }, '装備中のアイテムは分解できません。分解する場合は装備を外してください。'),
+      }) : el('p', { class: 'small muted' }, '装備中のアイテムは分解できません。分解する場合は装備を外してください。')) : null,
+      ...(selection.tab === 'enchant' ? [
       enchantForm(item, enchantDefinition(data, item) ?? definition),
       stats.some(([key]) => hasNumber(key)) ? panel('② 数値だけ再抽選',
         el('p', { class: 'small muted' }, `選んだ効果の種類は変わりません。${price} G・粉${powder}個。数値が下がることもあります。`),
@@ -577,6 +578,7 @@ export function workshopView(data, g, act, rng, selection) {
               () => act(game => reroll(data, game, currentGear(game, item.uid), key, rng())), !affordable || Boolean(reason)),
             reason ? el('p', { class: 'small muted' }, reason) : null);
         })) : null,
+      ] : []),
     ];
   }
 
