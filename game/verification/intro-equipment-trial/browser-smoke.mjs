@@ -2,7 +2,8 @@ import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 const require=createRequire(import.meta.url);
 const {chromium}=require('playwright-core');
-const bundled=process.env.CHROME_BIN?null:require('@sparticuz/chromium');
+const bundleModule=process.env.CHROME_BIN?null:require('@sparticuz/chromium');
+const bundled=bundleModule?.default??bundleModule;
 const browser=await chromium.launch({executablePath:process.env.CHROME_BIN??await bundled.executablePath(),
  args:['--no-sandbox','--disable-dev-shm-usage','--disable-gpu','--single-process','--disable-software-rasterizer','--disable-features=Vulkan'],
  ignoreDefaultArgs:['--enable-unsafe-swiftshader']});
