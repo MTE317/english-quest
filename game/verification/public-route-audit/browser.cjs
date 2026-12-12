@@ -20,6 +20,7 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8855';
   await btn('出発する').click();
   let questions=0,correct=0,reloaded=false;
   for(let step=0;step<700;step++){
+   if(await page.locator('.dungeon-entrance').isVisible()){await page.waitForTimeout(150);continue;}
    if(await btn('町に帰る（拾った物は持ち帰る）').isVisible()){
     assert.equal((await read()).run.dungeonId,'map1_grassland');
     assert.equal((await read()).run.battlesDone,3);
@@ -39,7 +40,11 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8855';
    }else if(await btn('次へ').isVisible())await btn('次へ').click();
    else if(await btn(/^(通常)?攻撃/).isVisible())await btn(/^(通常)?攻撃/).click();
    else if(await page.locator('.battle-enemy.targetable').first().isVisible())await page.locator('.battle-enemy.targetable').first().click();
-   else if(await btn('先へ進む').isVisible())await btn('先へ進む').click();
+   else if(await btn('先へ進む').isVisible()){
+    try {await btn('先へ進む').click({timeout:1200});}
+    catch(error){if(error.name!=='TimeoutError')throw error;}
+    await page.waitForTimeout(150);
+   }
    else await page.waitForTimeout(100);
   }
   const returned=await read();

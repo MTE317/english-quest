@@ -222,7 +222,7 @@ function campaign(opts, seed) {
  let target=0, targetFails=0, restocks=0, lastFail='', currentGoal='', path=[];
  const line=[], starFights={}, times={}, chapterFailures={};
  a.retreats=0; a.gateBattles=[];
- if(publicAudit){a.publicAudit={firstUpdate:null,bosses:[],reloads:[],visits:[]}; assert.ok(!s.game.introEquipmentTrial, 'public audit must not activate preview gear');}
+ if(publicAudit){a.publicAudit={firstUpdate:null,firstUpdateByStar:{},bosses:[],reloads:[],visits:[]}; assert.ok(!s.game.introEquipmentTrial, 'public audit must not activate preview gear');}
  a.starFights=starFights;a.milestones={};a.byStar={};a.route=line;a.chaptersFailed=chapterFailures;
  const track=(kind,fn)=>{
   const g=s.game, before=stock(g), gold=g.gold;
@@ -341,7 +341,11 @@ function campaign(opts, seed) {
   }
   if(opts.map3RoleAp&&g.worldJourney.stones.includes('map_stone_3'))spendRoleAp(data,g);
   for(const item of activeSlots()) {
-   if(found.has(item.uid)&&!kept.has(item.uid)){kept.add(item.uid);a.equipped++;}
+   if(found.has(item.uid)&&!kept.has(item.uid)){
+    kept.add(item.uid);a.equipped++;
+    if(publicAudit){const star=gearDef(data,item).star;
+     a.publicAudit.firstUpdateByStar[star]??={battle:a.battles,completedTrips:a.trips,id:item.id,rarity:item.rarity};}
+   }
    if(['legendary','artifact','origin'].includes(item.rarity)&&!prestigious.has(item.uid))prestigious.set(item.uid,a.battles);
   }
   if(publicAudit&&a.equipped>0&&!a.publicAudit.firstUpdate)a.publicAudit.firstUpdate={battles:a.battles,trips:a.trips,items:a.equipped,gear:activeSlots().filter(x=>kept.has(x.uid)).map(x=>({id:x.id,rarity:x.rarity,star:gearDef(data,x).star}))};
@@ -897,7 +901,7 @@ for(const name of selected){
  for(let i=0;i<perCase;i++){
   const seedIndex=i+seedStart, r=campaign(cases[name],Math.imul(seedIndex,0x9e3779b1)>>>0);
   rows.push(r);
-  if(process.argv.includes('--progress'))console.error(JSON.stringify({name,seedIndex,battles:r.battles,gateClear:r.milestones[3]?.battle??null,endLv:r.final.level,firstBulkLv:r.gateBattles.find(b=>b.foes.includes('map2_gate_bulk'))?.partyLevels?.[0]??null}));
+  if(process.argv.includes('--progress'))console.error(JSON.stringify({name,seedIndex,battles:r.battles,thirdMilestone:r.milestones[3]?.battle??null,endLv:r.final.level,firstBulkLv:r.gateBattles.find(b=>b.foes.includes('map2_gate_bulk'))?.partyLevels?.[0]??null}));
  }
  results.results[name]={...cases[name],summary:summary(rows),runs:rows};
 }
