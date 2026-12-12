@@ -1,0 +1,33 @@
+{
+  "2": {
+    "bog_zombie": {"level": 15, "hp": 1786, "str": 172, "mag": 108, "def": 36, "res": 21, "spd": 22, "mp": 9},
+    "dark_crow": {"level": 16, "hp": 989, "str": 132, "mag": 159, "def": 28, "res": 34, "spd": 54, "mp": 13},
+    "eq3_crystal_fae": {"level": 16, "hp": 949, "str": 89, "mag": 217, "def": 20, "res": 43, "spd": 41, "mp": 17},
+    "eq3_road_wisp": {"level": 11, "hp": 288, "str": 29, "mag": 40, "def": 10, "res": 14, "spd": 36, "mp": 9},
+    "eq3_spark_golem": {"level": 15, "hp": 1879, "str": 182, "mag": 81, "def": 41, "res": 20, "spd": 23, "mp": 8},
+    "eq3_stone_young": {"level": 16, "hp": 2016, "str": 192, "mag": 85, "def": 45, "res": 25, "spd": 24, "mp": 9},
+    "fire_lizard": {"level": 15, "hp": 1096, "str": 107, "mag": 179, "def": 22, "res": 32, "spd": 36, "mp": 13},
+    "fort_bandit": {"level": 15, "hp": 966, "str": 178, "mag": 119, "def": 24, "res": 24, "spd": 43, "mp": 11},
+    "goblin": {"level": 13, "hp": 667, "str": 82, "mag": 52, "def": 25, "res": 19, "spd": 22, "mp": 8},
+    "ice_ghost": {"level": 16, "hp": 1130, "str": 125, "mag": 200, "def": 25, "res": 38, "spd": 39, "mp": 14},
+    "living_tome": {"level": 17, "hp": 1164, "str": 148, "mag": 175, "def": 28, "res": 42, "spd": 55, "mp": 14},
+    "m01_002": {"level": 13, "hp": 448, "str": 65, "mag": 77, "def": 17, "res": 23, "spd": 35, "mp": 11},
+    "m02_001": {"level": 16, "hp": 1176, "str": 133, "mag": 137, "def": 29, "res": 32, "spd": 42, "mp": 12},
+    "map2_bounty_gald": {"level": 19, "hp": 3157, "str": 199, "mag": 120, "def": 61, "res": 32, "spd": 29, "mp": 16},
+    "map2_bounty_morvan": {"level": 18, "hp": 1698, "str": 158, "mag": 160, "def": 35, "res": 35, "spd": 43, "mp": 19},
+    "map2_catacombs_nox": {"level": 20, "hp": 4634, "str": 170, "mag": 356, "def": 30, "res": 44, "spd": 39, "mp": 38},
+    "map2_catacombs_verm": {"level": 17, "hp": 2749, "str": 261, "mag": 111, "def": 40, "res": 22, "spd": 27, "mp": 22},
+    "map2_pass_grondel": {"level": 20, "hp": 3932, "str": 326, "mag": 435, "def": 52, "res": 35, "spd": 28, "mp": 38},
+    "marsh_frog": {"level": 13, "hp": 971, "str": 91, "mag": 91, "def": 22, "res": 22, "spd": 30, "mp": 9},
+    "mud_slime": {"level": 14, "hp": 1707, "str": 151, "mag": 92, "def": 37, "res": 18, "spd": 23, "mp": 9},
+    "paper_golem": {"level": 16, "hp": 1322, "str": 138, "mag": 166, "def": 27, "res": 35, "spd": 45, "mp": 13},
+    "poison_cap": {"level": 11, "hp": 428, "str": 38, "mag": 39, "def": 13, "res": 14, "spd": 26, "mp": 8},
+    "poison_spider": {"level": 14, "hp": 1138, "str": 130, "mag": 133, "def": 25, "res": 24, "spd": 42, "mp": 11},
+    "rogue_mage": {"level": 17, "hp": 1131, "str": 135, "mag": 214, "def": 25, "res": 46, "spd": 47, "mp": 16},
+    "skeleton": {"level": 14, "hp": 1143, "str": 128, "mag": 128, "def": 29, "res": 23, "spd": 34, "mp": 10},
+    "stone_statue": {"level": 16, "hp": 1637, "str": 123, "mag": 105, "def": 54, "res": 31, "spd": 28, "mp": 12},
+    "wandering_armor": {"level": 16, "hp": 1626, "str": 130, "mag": 112, "def": 47, "res": 36, "spd": 33, "mp": 12},
+    "wind_spirit": {"level": 17, "hp": 1096, "str": 120, "mag": 188, "def": 29, "res": 46, "spd": 45, "mp": 16},
+    "wisp_dragonfly": {"level": 14, "hp": 831, "str": 112, "mag": 109, "def": 21, "res": 20, "spd": 44, "mp": 8}
+  }
+}

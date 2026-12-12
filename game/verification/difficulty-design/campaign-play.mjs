@@ -1,3 +1,4 @@
+import { withStar2EnemyStats } from '../star2-enemy-stats/pilot.mjs';
 // Reproducible campaign using actual game rules; never changes release flags or saves.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -35,7 +36,10 @@ import { equipAltarDefense, orionTacticalAction } from '../star3-natural-entry/a
 const publicAudit=process.argv.includes('--public-audit');
 const equipmentAudit=process.argv.find(x=>x.startsWith('--equipment-audit='))?.split('=')[1];
 // A/B arms reproduce their declared controls after the equipment launch as well.
-const data=await loadLiveData({publishEquipment:!equipmentAudit});
+const star2StatsPilot=process.argv.includes('--star2-stat-pilot');
+assert(!star2StatsPilot||publicAudit&&!equipmentAudit,'★2 stats pilot uses live equipment and campaign rules');
+const liveData=await loadLiveData({publishEquipment:!equipmentAudit});
+const data=star2StatsPilot?withStar2EnemyStats(liveData):liveData;
 if(equipmentAudit){
  assert(publicAudit && ['current','weight','refresh'].includes(equipmentAudit),'choose current, weight or refresh in the public campaign');
  assert(!data.introEquipmentTrial,'A/B analysis starts from the explicit unpublished equipment control');
@@ -745,6 +749,9 @@ function campaign(opts, seed) {
    if(s.run.state==='bounty_choice')chooseWorldBounty(data,s,publicAudit?'challenge':'skip',s.run.bountyEncounter.instanceId);
    let b=s.run.battle;
    const node=byId.get(r.dungeonId), star=node.rank;
+   if (star === 2 && args.includes('--star2-entry-snapshot') && !a.star2EntrySnapshot) {
+    a.star2EntrySnapshot = { seed, site: node.id, season: r.worldSeason, game: structuredClone(s.game) };
+   }
    if(publicAudit&&!a.publicAudit.visits.some(v=>v.id===node.id))a.publicAudit.visits.push({id:node.id,battle:a.battles+1,trip:a.trips,season:r.worldSeason});
    const map3Trial=opts.map3LvBand&&node.id.startsWith('map3_');
    const selectedLevels=map3Trial?map3Levels:experimentLevels;
@@ -1016,7 +1023,7 @@ function summary(rows){
   rank:rows.reduce((m,r)=>(add(m,r.rank,1),m),{}),halts:rows.filter(x=>x.halt).map(x=>x.halt)
  };
 }
-const results={limit,perCase,seedStart,rules,levelPilot,publicAudit,branchAudit,equipmentAudit,goalIds:routeGoals,results:{}};
+const results={limit,perCase,seedStart,rules,levelPilot,star2StatsPilot,publicAudit,branchAudit,equipmentAudit,goalIds:routeGoals,results:{}};
 for(const name of selected){
  const rows=[];
  for(let i=0;i<perCase;i++){
