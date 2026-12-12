@@ -1,8 +1,9 @@
+import { enemyTacticsSitesV5, enemyTacticsActionsV5 } from './enemy-tactics-map3.js?v=1';
 import { enemyTacticsSitesV4, enemyTacticsActionsV4 } from './enemy-tactics-map2.js?v=1';
 import { enemyTacticsSitesV3, enemyTacticsActionsV3 } from './enemy-tactics-map1-complete.js?v=1';
 import { enemyTacticsSitesV2, enemyTacticsActionsV2 } from './enemy-tactics-map1-woods-road-hill.js?v=1';
 // MAP1第1弾。設計原本 #526 / #522 / #520。戦闘生成後の行動テーブルだけを置換する。
-export const currentEnemyTacticsRevision = 4;
+export const currentEnemyTacticsRevision = 5;
 export const enemyTacticsSitesV1 = {
   "map1_grassland": [
     "slime",
@@ -87,6 +88,7 @@ export function applyEnemyTacticsForRun(run, enemies) {
     [enemyTacticsSitesV2,enemyTacticsActionsV2],
     [enemyTacticsSitesV3,enemyTacticsActionsV3],
     [enemyTacticsSitesV4,enemyTacticsActionsV4],
+    [enemyTacticsSitesV5,enemyTacticsActionsV5],
   ];
   const row=tables.slice(0,revision).find(([sites])=>sites[id]);
   if (!row) return;

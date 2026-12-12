@@ -4,7 +4,7 @@ import { availableAp } from '../ap.js?v=skill-growth-2';
 import { loadGameData } from '../gamedata.js?v=status-after-mnd-1';
 import { GameSession } from '../save.js?v=drop-surface-1';
 import { normalizeSessionGame } from '../game-state.js?v=status-after-mnd-1';
-import { currentRank, seededRng } from '../dungeon.js?v=enemy-tactics-map2-1';
+import { currentRank, seededRng } from '../dungeon.js?v=enemy-tactics-map3-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, queueRankUpNotice,
 } from '../town.js?v=late-boss-scope-1';
