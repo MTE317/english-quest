@@ -1,3 +1,5 @@
+import {horizonRule,horizonChoices,horizonTarget,horizonBlock,horizonTargetBlock,horizonAtRound,horizonAtAlly,
+  horizonThrift,horizonPartyMpSave,horizonMpSave,horizonOpportunityDone,horizonAttackBonus,runHorizon} from './horizon-skill-refresh.js';
 import {tacticsOffense,tacticsCut,tacticsEvasion,tacticsEvadeCounter,consumeTacticsGuard,tacticsAttackSpent,consumeTacticsHeal,finishTacticsEnemy} from './tactics-skill-refresh.js';
 import { applySupportSkill, supportElementAffinity, supportElementPart, supportEntry, supportFieldResist,
   supportMpRate, supportPrevented, supportRule, supportSkillBlock, supportSkillPower, supportStatusRate,
@@ -263,9 +265,10 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
  * @param enemies makeEnemy で作った敵の配列
  * @param seed 乱数の種（整数）
  */
-export function createBattle(data, game, { enemies, seed = Date.now(), canFlee = true, firstBattle = false, healingRulesGeneration = game.healingRulesGeneration, onHitStackingGeneration = activeOnHitStacking(data) } = {}) {
+export function createBattle(data, game, { enemies, seed = Date.now(), canFlee = true, firstBattle = false, healingRulesGeneration = game.healingRulesGeneration, onHitStackingGeneration = activeOnHitStacking(data), horizonMpBudget = null } = {}) {
   encounterMonsters(game, enemies);
   const b = {
+    ...(usesSkillRefresh(data,game)&&game.skillRefreshVersion>=11&&horizonMpBudget?{horizonMpBudget:structuredClone(horizonMpBudget)}:{}),
     ...(usesSkillRefresh(data, game)
       ? { combatFormula: { mode: 'split', equipmentElements: 'C50' } } : {}),
     ...(game.affixRulesGeneration === AFFIX_V2 ? { affixRulesGeneration:AFFIX_V2 } : {}),
@@ -291,6 +294,7 @@ export function createBattle(data, game, { enemies, seed = Date.now(), canFlee =
     }
   }
   if (usesSkillRefresh(data,game)) supportEntry(data,game,b);
+  horizonPartyMpSave(data,game,b);
   const curse = partyPassive(data, game, b, 'open_curse');
   if (curse) for (const enemy of b.enemies) {
     enemy.debuffs.def = [curse, f(data, 'max_rounds')];
@@ -397,6 +401,7 @@ const enemyStatDebuff = (data, enemy, key) => Math.min(enemy.boss ? 0.3 : f(data
 
 function startRound(data, game, b) {
   b.round += 1;
+  if(b.horizonForecasts?.length)horizonAtRound(data,game,b,horizonContext(data,game,b));
   const units = [];
   game.party.forEach((m, i) => {
     if (m.hp <= 0) return;
@@ -580,6 +585,8 @@ function allyTurnStart(data, game, b, i) {
   const a = b.allies[i];
   const mx = maxHp(data, m);
   const statuses = a.statuses;
+  if(b.horizonForecasts?.length)horizonAtAlly(data,game,b,i,horizonContext(data,game,b));
+  horizonPartyMpSave(data,game,b);
   startMasterOpportunity(data, game, b, i, masterContext(data, game, b));
   for (const [id, state] of Object.entries(statuses)) {
     const st = data.statusEffects.get(id);
@@ -680,6 +687,8 @@ function koAlly(game, b, i) {
   b.allies[i].masterEffects = {};
   delete b.allies[i].familiar;
   delete b.allies[i].companion;
+  delete b.allies[i].horizonGuide;delete b.allies[i].horizonTicket;
+  if(b.horizonForecasts)b.horizonForecasts=b.horizonForecasts.filter(row=>row.actor!==i&&(row.when!=='ally'||row.target!==i));
   delete b.allies[i].puppet;
   delete b.allies[i].puppetQuick;
   delete b.allies[i].decoy;
@@ -751,7 +760,8 @@ export function skillMp(data, member, skill, { battle = null, actor = null } = {
     + (neutralMagic ? memberMods(data, member).neutral_magic_mp_save ?? 0 : 0)
     + master.rate + supportMpRate(data,member,skill,battle) + natureMpSave(data,member,skill,battle,actor)
     + legendaryMpSave(data,member,skill,battle,actor)
-    + finalMpSave(data,member,skill,battle,actor));
+    + finalMpSave(data,member,skill,battle,actor)
+    + horizonMpSave(data,member,skill,battle,actor));
   if(skill.id==='druid_A07'&&actor!=null&&battle?.allies[actor]?.beast)return 0;
   const weaponSkill = skill.kind === 'attack' && (skill.effect?.base ?? 'weapon') === 'weapon';
   const weaponMul = weaponSkill ? weaponTraits(data, member.equip?.weapon, battle??member).weapon_skill_mp_mul ?? 1 : 1;
@@ -1114,6 +1124,8 @@ function skillBlock(data, game, b, i, s) {
   if (supportReason) return supportReason;
   const advancedBlock = preparationTargetBlock(data, game, b, i, s) || advancedSkillBlock(data, game, b, i, s);
   if (advancedBlock) return advancedBlock;
+  const horizonReason=horizonBlock(data,game,b,i,s);
+  if(horizonReason)return horizonReason;
   if(s.effect.rules?.arcana_poison_amp&&!b.enemies.some(e=>enemyCanAct(e)&&arcanaAmpTarget(e))) return '増幅できる毒・猛毒がない';
   const cure=s.effect.rules?.arcana_cure;
   if(cure && s.kind==='cure' && !b.allies.some((a,t)=>game.party[t].hp>0&&!isPetrified(b,t)&&arcanaCureIds(data,a,cure).length))
@@ -1246,7 +1258,7 @@ export function actionOptions(data, game, b, i) {
       optionalHaki: s.id==='overlord_A08' && (b.allies[i].overlordHaki??0)>0,
       itemChoices: trioItems(data, game, s),
       civicItems: civicItems(data, game, s),
-      natureChoices: [...natureResources(b,i,s,data),...trioResourceChoices(data,b,i,s)],
+      natureChoices: [...natureResources(b,i,s,data),...trioResourceChoices(data,b,i,s),...horizonChoices(game,b,i,s)],
       elements };
   };
   const skills = knownSkills(data, game.party[i]).map(entry);
@@ -1276,6 +1288,7 @@ export function targetKind(data, action, member = null, battle = null) {
   }
   const s = member ? effectiveSkill(data, member, data.skills.get(action.skillId)) : data.skills.get(action.skillId);
   const tgt = s.effect.tgt;
+  if(horizonRule(s))return battle?horizonTarget(null,battle,battle.turn?.i??0,s,action):horizonRule(s).target;
   if (s.effect.rules?.trio) return s.effect.rules.trio.targetKind;
   if (s.effect.rules?.civic) return s.effect.rules.civic.targetKind;
   if (s.effect.rules?.arcana_trinity) return action.element==='fire'?'enemies':'allies';
@@ -1357,7 +1370,9 @@ export function resolvePending(data, game, b, correct) {
     if (!authored) { b.pending = null; return { blocked: 'このスキルは使えない' }; }
     const skill = effectiveSkill(data, m, authored, { generation:battleCombatGeneration(data, b) });
     const selected = refreshSkillAction(data, game, b, i, skill, p.action);
-    const reason = selected.blocked || skillEquipmentBlock(data, m, skill) || songEndBlock(game, b, i, skill)
+    const reason = selected.blocked || horizonBlock(data,game,b,i,skill)
+      || horizonTargetBlock(data,game,b,i,skill,p.action,skillMp(data,m,skill,{battle:b,actor:i}))
+      || skillEquipmentBlock(data, m, skill) || songEndBlock(game, b, i, skill)
       || shrineNoEffectBlock(data, game, b, i, skill) || berserkerNoEffectBlock(data, b, i, skill)
       || ((skill.id === 'elementalist_A07' || skill.id === 'elementalist_A08') && battleCombatGeneration(data,b) === DEX_COMBAT
         ? advancedSkillBlock(data,game,b,i,skill) : '')
@@ -1410,12 +1425,16 @@ export function resolvePending(data, game, b, correct) {
   const chosenSkill = reserved && act.type==='landing' ? reserved.skill
     : act.type === 'skill' ? effectiveSkill(data, m, data.skills.get(act.skillId), { generation:battleCombatGeneration(data, b) }) : null;
   beginMasterAction(data, game, b, i, chosenSkill);
+  const horizonActor=usesSkillRefresh(data,m)&&m.skillRefreshVersion>=11;
+  b.voluntaryActor=i;
+  if(horizonActor)b.horizonActionActor=i;
   if (act.type === 'redesignGuard') {
     a.redesignGuard={through:b.round+1,cut:.4*cm};a.advancedAction.executed=true;log(b,m.name+'は防御した');
   } else if (act.type === 'attack') {
     a.advancedAction.selectedNormal=true;
     const beast=a.beast?{id:'druid_beast_attack',kind:'attack',elements:['blunt'],effect:{master:true,base:'phys',element:'blunt',m:.75,rules:{nature_beast:true,nature_normal_attack:true}}}:null;
-    doAttack(data, game, b, i, beast, act.target, cm, { selectedNormal:true });
+    const thrift=horizonThrift(data,m);
+    doAttack(data, game, b, i, beast, act.target,cm*(1-(thrift?.penalty??0)), { selectedNormal:true });
     if (correct) {
       const max = maxMp(data, m);
       const recovery = Math.min(max - m.mp, Math.ceil(max * (data.balance.mp_rules?.normal_attack_regen_rate ?? 0)));
@@ -1434,6 +1453,8 @@ export function resolvePending(data, game, b, correct) {
   else if (act.type === 'item') { a.advancedAction.executed = true; doItem(data, game, b, i, data.items.get(act.itemId), act.target, cm); }
   else if (act.type === 'flee'&&!a.beast) { a.advancedAction.executed = true; doFlee(data, game, b, correct, i); }
   if(b.enemies.some(e=>e.skillProfile?.version===2)) b.redesignPlayerActions=(b.redesignPlayerActions??0)+1;
+  delete b.voluntaryActor;
+  if(horizonActor){delete b.horizonActionActor;horizonOpportunityDone(b,i);}
   const performed = a.advancedAction?.executed;
   if (performed && chosenSkill && mysticSingleElement(chosenSkill) && !chosenSkill.isFinal) {
     const element = act.element ?? chosenSkill.effect.element;
@@ -1709,7 +1730,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const hits = skill?.effect.hits ?? (base !== 'weapon' || skill?.effect.master || (staged && skill) ? [1]
     : wt?.id === 'fist' && mods.fist ? [mods.fist, mods.fist] : staged?.hits ?? (!baseOnly && wt?.hits?.length ? wt.hits : [1]));
   const seaRules=skill?.effect.rules??{};
-  const seaDirect=!reaction&&b.turn?.side==='ally'&&b.turn.i===i
+  const seaDirect=!reaction&&m.skillRefreshVersion>=8&&b.voluntaryActor===i
     && a.advancedAction?.executed&&!masterTags(skill).some(t=>['reaction','trap','followup'].includes(t));
   const seaWeapon=seaDirect&&base==='weapon';
   const seaPrep=seaWeapon&&!skill?.isFinal?a.seaPrep:null;
@@ -1756,6 +1777,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const tactics=tacticsOffense(b,i,e,skill,wt?.id,key=>ruleNumber(data,m,key),{reaction:triggered});
   const masterBonus=tactics.damage+masterDamageBonus(data,game,b,i,e,skill,els);
   pm += masterBonus;
+  if(b.horizonActionActor===i||skill?.effect?.rules?.horizon_pet_strike)pm+=horizonAttackBonus(data,game,b,i,e,skill,base);
   if(seaDirect){
     if(b.round<=1)pm+=ruleNumber(data,m,'sea_opening_damage');
     pm+=a.seaNextAttack?.clock!==b.actionClock?a.seaNextAttack?.rate??0:0;
@@ -2054,7 +2076,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   const tacticsBefore = Object.values(a.masterEffects??{}).some(e=>e.tacticsExploit||e.tacticsStatusCrit)
     ? b.enemies.map(e=>({statuses:{...e.statuses},debuffs:{...e.debuffs},masterDebuffs:{...e.masterDebuffs}})) : [];
   const finishAttack = () => {
-    if((a.seaPrep||a.seaNextAttack||a.seaOwnKillClock!=null)&&a.advancedAction?.executed && b.turn?.side==='ally'&&b.turn.i===i
+    if((a.seaPrep||a.seaNextAttack||a.seaOwnKillClock!=null)&&a.advancedAction?.executed && b.voluntaryActor===i
       && !masterTags(skill).some(t=>['reaction','trap','followup'].includes(t))) {
       a.advancedAction.seaDirectAttack=true;
       if(skill?.effect.rules?.sea_own_kill_power&&a.seaOwnKillClock!=null&&a.seaOwnKillClock<b.actionClock)
@@ -2200,7 +2222,10 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
         }
       }
     }
-    if (skill && r.landed && r.damage > 0) applyAttackStatuses(data, game, b, i, e, skill.effect, cm);
+    if (skill && r.landed && r.damage > 0) {
+      applyAttackStatuses(data, game, b, i, e, skill.effect, cm);
+      if(skill.effect.rules?.horizon_pet_strike)horizonPetFear(data,game,b,i,e,cm);
+    }
     if (skill) applyMasterAttackAfter(data, game, b, i, e, skill, cm, { ...r, dealt });
     const ap = memberMods(data, m).auto_poison;
     if (!skill && ap && r.landed && b.enemies[e].hp > 0) inflictByActor(data, game, b, i, e, [data.statusEffects.get('poison').name, ap], cm);
@@ -2285,11 +2310,12 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
 function specialistFollowups(data, game, b, actor, skill, cm, primaryTarget, secondaryTarget, hits) {
   const ally=b.allies[actor];
   if (!ally.advancedAction?.executed || game.party[actor].hp<=0) return false;
-  const strike=(target,base,m,elements,label)=>{
+  const strike=(target,base,m,elements,label,rules)=>{
     const followup={id:'specialist_followup',kind:'attack',elements,
-      effect:{master:true,base,m,tags:['reaction','followup'],hits:[1],...(elements.length===1?{element:elements[0]}:{})}};
+      effect:{master:true,base,m,rules,tags:['reaction','followup'],hits:[1],...(elements.length===1?{element:elements[0]}:{})}};
     const result=attackDamage(data,game,b,actor,target,followup,cm);
     hitEnemy(data,game,b,actor,target,result.damage,{...result,prefix:label,allowKillEffects:false});
+    if(rules?.horizon_pet_strike&&result.landed&&result.damage>0)horizonPetFear(data,game,b,actor,target,cm);
   };
   const killed=hits.some(hit=>hit.target===primaryTarget&&hit.killed);
   const primary=hits.find(hit=>hit.target===primaryTarget&&hit.damage>0);
@@ -2312,6 +2338,15 @@ function specialistFollowups(data, game, b, actor, skill, cm, primaryTarget, sec
       && !skill?.isFinal&&!masterTags(skill).some(t=>['reaction','trap','followup'].includes(t))){
     const power=ruleNumber(data,game.party[actor],'sea_bleed_follow');
     if(power>0){strike(primaryTarget,'weapon',power,[],'血の追撃！');return true;}
+  }
+  if(primary&&b.horizonActionActor===actor&&ally.companion?.hp>0&&ally.companion.remaining>0){
+    const candidate=skill?.effect.rules?.horizon_pet_follow??(!skill?ruleNumber(data,game.party[actor],'horizon_pet_normal_follow'):0);
+    if(candidate>0){
+      if(skill?.effect.rules?.horizon_pet_restore)ally.companion.hp=ally.companion.maxHp;
+      if(b.enemies[primaryTarget]?.hp>0)
+        strike(primaryTarget,'phys',candidate,['blunt'],'相棒の追撃！',{horizon_pet_strike:true,no_weapon_power:true,sea_formula:true,attack_reference:{weights:{str:1},equipment:['common',0]}});
+      return true;
+    }
   }
   if (directMagic(skill)) {
     const preparation=Object.entries(ally.masterEffects??{}).find(([,effect])=>effect.nextMagicEcho);
@@ -2496,10 +2531,43 @@ function modernHealingStrength(data, game, b, actor, skill) {
 }
 
 function scaledDirectHealing(data, game, b, actor, skill, power, cm, legacyBonuses = 0) {
+  const guide=b.allies[actor].horizonGuide;
+  if(guide&&guide.clock!==b.actionClock)power*=1+guide.rate;
   if (usesMndHealing(data, b)) return modernHealingStrength(data, game, b, actor, skill) * power * cm;
   const member = game.party[actor], st = battleStats(data, game, b, actor);
   return evaluate(f(data, 'heal'), { MAG: st.mag, wpow: spellPower(data, member), m: power,
     heal_mul: weaponTraits(data, member.equip.weapon, b).heal_mul ?? 1 }) * cm * (1 + legacyBonuses);
+}
+
+function horizonPetFear(data,game,b,i,t,cm){
+  if(b.enemies[t]?.hp<=0)return;
+  const chance=ruleNumber(data,game.party[i],'horizon_pet_fear');
+  if(chance>0&&inflictByActor(data,game,b,i,t,['fear',chance],cm,false))
+    b.enemies[t].statuses.fear.turns=3;
+}
+function horizonContext(data,game,b){
+  return {
+    log:message=>log(b,message),
+    recovery:(actor,skill,power,cm)=>Math.max(0,Math.round(scaledDirectHealing(data,game,b,actor,skill,power,cm))),
+    snapshot:(actor,skill,type,power,cm)=>{
+      const member=game.party[actor],st=battleStats(data,game,b,actor),rule=data.basicJobRules.protection;
+      const guide=b.allies[actor].horizonGuide;
+      if(type.startsWith('attack'))return {mag:st.mag*(guide&&guide.clock!==b.actionClock?1+guide.rate:1),spell:spellPower(data,member)*(guide&&guide.clock!==b.actionClock?1+guide.rate:1)};
+      if(type==='shield')return generatedShieldAmount(data,b,member,Math.floor(rule.base+rule.per_level*member.lv+rule.stat_scale*st.res)*power*cm);
+      return scaledDirectHealing(data,game,b,actor,skill,power,cm);
+    },
+    attack:(row,target)=>{
+      const proxy={id:row.id,kind:'attack',elements:['none'],effect:{master:true,base:'mag',element:'none',m:row.power,
+        tags:['reaction'],rules:{nature_snapshot:row.snapshot,sea_formula:true,horizon_release:true}}};
+      const result=attackDamage(data,game,b,row.actor,target,proxy,row.cm);
+      hitEnemy(data,game,b,row.actor,target,result.damage,{...result,prefix:'予兆が発動！',allowKillEffects:false});
+    },
+    heal:(row,target)=>healAlly(data,game,b,target,receivedSpellHealing(data,b,game.party[target],row.snapshot)),
+    shield:(row,target)=>{
+      const amount=Math.max(0,Math.floor(Math.min(masterShieldRoom(data,game,b,target,row.id),row.snapshot)));
+      if(amount>0)grantMasterEffect(b,target,row.id,{skillId:row.id,source:row.actor,shield:amount,remaining:row.turns});
+    },
+  };
 }
 
 function natureContext(data,game,b,i,cm=1,skill=null){
@@ -2606,6 +2674,9 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     recordHit(b, 'ally', i, before - m.hp);
   }
   a.advancedAction.mpPaid = spentMp;
+  if(spentMp>0)delete a.horizonTicket;
+  const thrift=horizonThrift(data,m);
+  if(thrift)cm*=1-thrift.penalty;
   if (s.isFinal && !s.effect.jump_landing) { m.ultimateGauge = 0; if (ultimateRules(data).once_per_battle) a.once.push(s.id); }
   if (s.effect.once) a.once.push(s.id);
   log(b, `${m.name}の${s.name}！`);
@@ -2649,7 +2720,8 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     if(full)s={...s,effect:{...s.effect,m:(s.effect.m??1)*1.10}};
     delete a.decoy;
   }
-  if(e.rules?.nature){a.advancedAction.executed=true;runNature(data,game,b,i,s,target,cm,action,natureContext(data,game,b,i,cm,s));}
+  if(horizonRule(s)){a.advancedAction.executed=true;runHorizon(data,game,b,i,s,target,cm,action,horizonContext(data,game,b));}
+  else if(e.rules?.nature){a.advancedAction.executed=true;runNature(data,game,b,i,s,target,cm,action,natureContext(data,game,b,i,cm,s));}
   else if(e.rules?.legendary){a.advancedAction.executed=true;runLegendary(data,game,b,i,s,target,cm,action,{
     correct, stats:()=>battleStats(data,game,b,i),elementMultiplier:(enemy,element)=>elementMul(data,enemy,element),
     heal:(t,power)=>healAlly(data,game,b,t,scaledDirectHealing(data,game,b,i,s,power,cm)),
@@ -3937,7 +4009,8 @@ function absorbCompanionGuard(data,game,b,target,damage){
     if(game.party[owner].hp<=0)continue;
     for(const kind of ['companion','puppet','machine']){
       const unit=b.allies[owner][kind],guard=unit?.guard;
-      if(!unit?.hp||!guard?.remaining||guard.target!==target||guard.usedClock===b.enemyActionClock)continue;
+      if(!unit?.hp||!guard?.remaining||guard.target!==target||guard.usedClock===b.enemyActionClock
+        ||unit.horizon&&b.allies[owner].horizonCoverRound===b.round)continue;
       options.push({owner,kind,unit,guard});
     }
     const decoy=b.allies[owner].decoy;
@@ -3946,6 +4019,15 @@ function absorbCompanionGuard(data,game,b,target,damage){
   }
   if(!options.length)return damage;
   const chosen=options.sort((a,c)=>c.guard.placedClock-a.guard.placedClock||c.owner-a.owner)[0];
+  if(chosen.unit.horizon){
+    const reduction=Math.min(.70,ruleNumber(data,game.party[chosen.owner],'horizon_pet_guard_cut'));
+    const covered=Math.min(damage,Math.floor(chosen.unit.hp/(1-reduction)));
+    chosen.unit.hp-=Math.max(1,Math.round(covered*(1-reduction)));
+    b.allies[chosen.owner].horizonCoverRound=b.round;
+    log(b,`${game.party[chosen.owner].name}の相棒が${covered}ダメージを引き受けた`);
+    if(chosen.unit.hp<=0)delete b.allies[chosen.owner].companion;
+    return damage-covered;
+  }
   const cut=chosen.kind==='decoy'?0:chosen.kind==='machine'?0:ruleNumber(data,game.party[chosen.owner],chosen.kind==='companion'?'companion_cover_cut':'puppet_cover_cut');
   const incoming=Math.max(1,Math.round(damage*(1-Math.min(.70,cut))));
   const deviceReduction=chosen.kind==='machine'&&chosen.unit.mode==='guard'?(chosen.unit.modeBonus??0):0;
@@ -4204,17 +4286,19 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     const bt = data.balance.battle;
     const magic = actionMagic;
     const masterCover = !intent.sweep ? masterCoverTarget(data, game, b, original, magic) : null;
-    if (masterCover && chance(b, masterCover.rate)) {
+    if (masterCover && b.allies[masterCover.actor].horizonCoverRound!==b.round && chance(b, masterCover.rate)) {
       t = masterCover.actor;
+      if(b.horizonMpBudget)b.allies[t].horizonCoverRound=b.round;
         onMasterCover(data, game, b, t);
         finalOnCover(b,t);
       log(b, `${game.party[t].name}が${game.party[original].name}をかばった！`);
     }
     const coverRate = (j) => Math.min(0.9, Math.max(!data.basicJobRules && game.party[j].job === 'knight' ? bt.knight_cover_rate : 0, memberMods(data, game.party[j]).cover ?? 0));
-    const knight = !intent.sweep && alive.find((j) => j !== t && !isAirborne(b,j) && coverRate(j) > 0 && canAct(game, b, j)
+    const knight = !intent.sweep && alive.find((j) => b.allies[j].horizonCoverRound!==b.round && j !== t && !isAirborne(b,j) && coverRate(j) > 0 && canAct(game, b, j)
       && !has(b.allies[j], 'skip_until_hit', data) && !has(b.allies[j], 'skip_once', data));
     if (!masterCover && knight !== false && knight != null && chance(b, coverRate(knight))) {
       t = knight; cover = 1 - bt.knight_cover_cut;
+      if(b.horizonMpBudget)b.allies[t].horizonCoverRound=b.round;
       log(b, `${game.party[t].name}がかばった！`);
     }
     const target = game.party[t];

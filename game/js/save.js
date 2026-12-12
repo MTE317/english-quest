@@ -413,6 +413,8 @@ export class GameSession {
   endBattle(fn) {
     this.#needRun();
     fn?.(this.state.game, this.state.run);
+    if(this.state.run.battle?.horizonMpBudget)
+      this.state.run.horizonMpBudget=clone(this.state.run.battle.horizonMpBudget);
     this.state.run.battle = null;
     this.state.run.battlesDone += 1;
     this.save();

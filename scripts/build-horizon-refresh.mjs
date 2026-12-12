@@ -12,7 +12,7 @@ function effect(skill,level){
   const star=(target,payload)=>utility(target,payload,['active','magic','support']);
   const attack=(base,element,other={})=>({kind:'attack',base,m,tags:['active',base==='mag'?'magic':'physical',...(base==='weapon'?['weapon']:[])],
     ...(element?{element,elements:[element]}:{}),...other});
-  const companion=(element)=>attack('phys',element,{rules:{horizon_pet_strike:true,requires_companion:true,no_weapon_power:true,sea_formula:true}});
+  const companion=(element)=>attack('phys',element,{rules:{horizon_pet_strike:true,requires_companion:true,no_weapon_power:true,sea_formula:true,attack_reference:{weights:{str:1},equipment:['common',0]}}});
   const astrologer={
     A01:()=>star('enemy',{forecast:'attack',m}),
     A02:()=>star('ally',{forecast:'shield',m,turns:3}),
