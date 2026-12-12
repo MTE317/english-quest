@@ -346,14 +346,26 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   function saveProgress() {
     if (!b.result) {
       if (run.worldVersion === 2) session.save();
-      return;
+      return true;
     }
     if (b.result === 'lose' && onDefeat) {
       if (!defeatSaved) {
-        onDefeat();
-        defeatSaved = true;
+        try {
+          // Keep the completed defeat authoritative across reloads before attempting settlement.
+          if (run.worldVersion === 2 && !session.save()) throw new Error('敗北を保存できなかったため、遠征を終了していません。');
+          onDefeat();
+          defeatSaved = true;
+        } catch (error) {
+          showPanel('帰還できませんでした', [
+            el('p', { role: 'alert' }, error.message),
+            el('p', {}, '空き容量を確認してください。別の画面で進行した場合は、この画面を再読み込みしてください。'),
+            el('button', { class: 'primary', onclick: () => loop() }, '帰還を再試行'),
+          ]);
+          return false;
+        }
       }
     } else session.save();
+    return true;
   }
 
   async function loop(previousHits = []) {
@@ -365,7 +377,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       }))
       : [];
     const hits = Array.isArray(previousHits) ? [...previousHits, ...nextHits] : nextHits;
-    saveProgress();
+    if (saveProgress() === false) return;
     if (b.result) {
       if (hits.length || enemyActions.length) {
         drawField(null);
@@ -1023,7 +1035,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       rewards.answers += 1;
       rewards.total += correct ? weights[q.reason] ?? 1 : 1;
       const hits = collectBattleHits(b, () => resolvePending(data, g, b, correct));
-      saveProgress();
+      if (saveProgress() === false) return;
 
       drawField(actor, {}, action);
       showPanel(title, [

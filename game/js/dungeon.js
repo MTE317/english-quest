@@ -598,8 +598,10 @@ function receiveLoot(data, game, run, loot) {
 }
 
 export function returnAfterDefeat(data, session, updateTown) {
-  const game = session.game;
-  const { battle, snapshot, worldVersion } = session.run;
+  const { snapshot, worldVersion } = session.run;
+  // Process defeat on a copy so a failed save leaves the resolved battle intact for a safe retry.
+  const game = worldVersion === 2 ? structuredClone(session.game) : session.game;
+  const battle = worldVersion === 2 ? structuredClone(session.run.battle) : session.run.battle;
   const battleData = worldDataForRun(data, session.run);
   const finalizeTown = town => {
     updateTown?.(town);
@@ -608,7 +610,7 @@ export function returnAfterDefeat(data, session, updateTown) {
   };
   finishBattle(battleData, game, battle);
   if (partyCanAct(game)) {
-    session.rollbackRun(finalizeTown); // 戦闘の規定ラウンド数を超えた場合
+    session.rollbackRun(finalizeTown, game); // 戦闘の規定ラウンド数を超えた場合
     return false;
   }
   session.wipe(town => {
@@ -619,7 +621,7 @@ export function returnAfterDefeat(data, session, updateTown) {
     }
     finalizeTown(town);
     queueRankUpNotice(battleData, town, snapshot?.rank);
-  });
+  }, game);
   return true;
 }
 
@@ -629,12 +631,15 @@ export function afterBattle(data, session, updateTown) {
   const b = session.run.battle;
   const game = session.game;
   if (!b || !['win', 'fled', 'lose'].includes(b.result)) throw new Error('戦闘はまだ終わっていません');
-  migrateRecipeProgress(recipeData, game);
   if (b.result === 'lose') {
-    recordMonsterDefeats(game, b.encounterKind==='bounty' ? b.enemies.filter(e=>!e.bounty) : b.enemies);
-    const wiped = returnAfterDefeat(recipeData, session, updateTown);
+    const wiped = returnAfterDefeat(recipeData, session, town => {
+      migrateRecipeProgress(recipeData, town);
+      recordMonsterDefeats(town, b.encounterKind==='bounty' ? b.enemies.filter(e=>!e.bounty) : b.enemies);
+      updateTown?.(town);
+    });
     return { result: 'lose', wiped, growth: [], loot: null };
   }
+  migrateRecipeProgress(recipeData, game);
   finishBattle(data, game, b);
   const growth = [];
   let loot = null;
