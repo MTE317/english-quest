@@ -5,7 +5,7 @@ import { loadLiveData } from '../difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { equipmentArmorStats, weaponPower, computeStats, gearDef, gearEffects } from '../../js/character.js';
 import { equipmentWeight } from '../../js/equipment-weight.js';
-import { makeEnemy } from '../../js/battle.js';
+import { allyElementMultiplier, makeEnemy, nextTurn } from '../../js/battle.js';
 import { createStage7,startStage7Battle,stage7Resolve } from './runtime.mjs';
 import { stage7EquipmentCoverage, equipStage7Common, equipStage7Progression } from './gear-runtime.mjs';
 
@@ -19,6 +19,7 @@ const fallback={
   greatsword_t2:{id:'greatsword_t2',slot:'weapon',star:1,category:'greatsword',hands:2,name:'鉄の大剣',weight:6,base:{weaponPower:47}},
   small_shield_t1:{id:'small_shield_t1',slot:'shield',star:1,category:'small_shield',name:'小盾',weight:2,base:{DEF:4,HP:0,MP:0,RES:1}},
   cr1_ring:{id:'cr1_ring',slot:'accessory',star:1,category:'ring',name:'小鬼の指輪',weight:0,base:{STR:3},fixedEffects:[{id:'NORMAL_DMG',amount:6,registryStatus:'linked'}]},
+  craft_resist_elem_res_slash:{id:'craft_resist_elem_res_slash',slot:'accessory',star:1,category:'ring',name:'刃除けの指輪',weight:0,base:{STR:3},fixedEffects:[{id:'ELEM_RES:slash',amount:8,registryStatus:'linked'}]},
   ring_t2:{id:'ring_t2',slot:'accessory',star:1,category:'ring',name:'赤銅の指輪',weight:0,base:{STR:4}},
   staff_t2:{id:'staff_t2',slot:'weapon',star:1,category:'staff',hands:1,name:'鉄の杖',weight:3,base:{weaponPower:26},spellSupport:13},
 };
@@ -181,4 +182,51 @@ test('affix position, slot budget, unsupported triggers, and fixed duplicate val
   assert.throws(()=>equipStage7Common(session,member,'accessory1',{...row('ring_t2'),base:{MAG:4}}),/primary/);
   assert.deepEqual(session.game,original);
   assert.equal(session.data.equipment,defs);
+});
+
+test('elemental resistance rolls affect matching real enemy hits only; fixed accessory base is not reduced twice',()=>{
+  const specialist=row('craft_resist_elem_res_slash');
+  const standard=row('ring_t2');
+  const sample=(element,mode,enhancement,enemySplit)=>{
+    const session=createStage7(data,game,{verification:true,sources:master??undefined});
+    const i=session.game.party.findIndex(m=>m.job==='warrior'), member=session.game.party[i];
+    const variant=mode==='fixed'?specialist:mode==='weakness'
+      ?{...specialist,fixedEffects:[{...specialist.fixedEffects[0],amount:-8}]}:{...standard,base:specialist.base};
+    const affixPositions=mode==='rolled'?{'ELEM_RES:slash':1}:{};
+    const gear=equipStage7Progression(session,member,'accessory1',variant,{rarity:'rare',enhancement,affixPositions});
+    const enemy=makeEnemy(session.data,'goblin',{lv:11});
+    enemy.magicRate=0;enemy.skillProfile=null;enemy.attackElement=element;enemy.sureHit=true;
+    enemy.str=60;
+    const battle=startStage7Battle(session,{enemies:[enemy],seed:51,firstBattle:true},{enemySplit});
+    session.game.party.forEach((m,j)=>{if(j!==i)m.hp=0;else m.hp=5000});
+    battle.turn=null;
+    battle.queue=[{side:'enemy',i:0},{side:'ally',i}];
+    const expected=allyElementMultiplier(session.data,session.game,battle,i,element);
+    nextTurn(session.data,session.game,battle);
+    const damage=5000-member.hp;
+    if(mode==='fixed') {
+      const equipped=structuredClone(gear.gear);
+      const next=equipStage7Common(session,member,'accessory1',variant);
+      assert.notEqual(next.gear.uid,equipped.uid);
+      assert.deepEqual(session.game.storage.gear.find(g=>g.uid===equipped.uid),equipped);
+    }
+    assert(!data.equipment.has(gear.gear.id));
+    return {base:equipmentArmorStats(session.data,member,gear.gear).str, damage, expected,
+      resist:gearEffects(gear.gear,gear.def,session.data,member)['ELEM_RES:slash']??0};
+  };
+  for(const enemySplit of [false,true]){
+    const plain=sample('slash','plain',0,enemySplit);
+    const fixed=sample('slash','fixed',0,enemySplit);
+    const rolled=sample('slash','rolled',0,enemySplit);
+    assert.equal(fixed.base,plain.base);
+    assert.equal(fixed.resist,8);
+    assert.equal(fixed.expected,0.92);
+    assert(fixed.damage<plain.damage&&fixed.damage>0);
+    assert(rolled.resist>0&&rolled.damage<plain.damage);
+    assert(sample('slash','weakness',0,enemySplit).damage>plain.damage);
+    assert.equal(sample('pierce','fixed',0,enemySplit).damage,sample('pierce','plain',0,enemySplit).damage);
+    const enhanced=sample('slash','fixed',10,enemySplit);
+    assert(enhanced.base>fixed.base);
+    assert.equal(enhanced.resist,fixed.resist);
+  }
 });
