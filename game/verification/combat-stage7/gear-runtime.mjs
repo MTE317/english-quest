@@ -6,7 +6,7 @@ import { weaponHands } from '../../js/dual-wield.js';
 import { definitionWeight } from '../../js/equipment-weight.js';
 import { RARITY_FIRST, RARITY_FIRST_IDS } from '../../js/rarity-first.js';
 import { accessoryEnhancementProfile, equipmentTier } from '../../js/equipment-scaling.js';
-import { AFFIX_V2, affixV2CommonBasis, affixV2Sample, commonAffixV2Candidates } from '../../js/affix-rulebook-v2.js';
+import { AFFIX_V2, affixV2CommonBasis, affixV2Sample, commonAffixV2Candidates, isResistanceAffix } from '../../js/affix-rulebook-v2.js';
 import { ARMOR_DEFINITION_V1 } from '../../js/individual-equipment.js';
 import { STAGE7_GENERATION } from './runtime.mjs';
 
@@ -17,12 +17,19 @@ const armorStats=new Set(['HP','MP','STR','DEX','MAG','DEF','RES','SPD','LUK']);
 const supportedPreparedAffix=new Set(['HP','MP','STR','DEX','MAG','DEF','RES','SPD','LUK','NORMAL_DMG']);
 const supportedFixed=new Set(['HP','MP','STR','DEX','MAG','DEF','RES','SPD','LUK','CRT','EVA','HIT','NORMAL_DMG']);
 
+// Neutral damage is deliberately excluded until its equipment route is verified.
+function verifiedElementResistance(data, id) {
+  if(typeof id!=='string'||!id.startsWith('ELEM_RES:')) return false;
+  const element=id.slice('ELEM_RES:'.length), rule=data.affixV2?.registry.get(id);
+  return element!=='none'&&data.elements.has(element)&&rule?.numeric===true&&rule.supported===true;
+}
+
 export function stage7EquipmentCoverage(data,row,member) {
   if(!row) return ['missing manifest row'];
   const reasons=[], live=data.equipment.get(row.id);
   if(!live || live.slot!==row.slot || live.star!==row.star) return ['no same-slot and same-star live definition'];
   const fixed=row.fixedEffects??[];
-  if(fixed.some(x=>x.registryStatus!=='linked'||!supportedFixed.has(x.id)||!Number.isFinite(x.amount)))
+  if(fixed.some(x=>x.registryStatus!=='linked'||!(supportedFixed.has(x.id)||verifiedElementResistance(data,x.id))||!Number.isFinite(x.amount)))
     reasons.push('fixed effect absent from verified pass-through allowlist');
   if(new Set(fixed.map(x=>x.id)).size!==fixed.length) reasons.push('duplicate fixed effect');
   if(row.addedElement!=null&&!data.elements.has(row.addedElement)) reasons.push('unknown element');
@@ -108,7 +115,7 @@ function equipCandidate(session, member, slot, row, progression) {
       const eligible=new Map(commonAffixV2Candidates(working,def).map(rule=>[rule.id,rule]));
       for(const [id,position] of Object.entries(positions)){
         const rule=eligible.get(id);
-        if(!supportedPreparedAffix.has(id)||!rule?.numeric||!Number.isFinite(position)||position<0||position>1)
+        if(!(supportedPreparedAffix.has(id)||verifiedElementResistance(data,id))||!rule?.numeric||!Number.isFinite(position)||position<0||position>1)
           throw new Error('Unsupported Stage 7 fixture affix: '+id);
         prepared[id]=affixV2Sample(affixV2CommonBasis(working,def,rule,'common'),()=>position,multiplier);
       }
@@ -130,7 +137,13 @@ function equipCandidate(session, member, slot, row, progression) {
   if(row.slot==='accessory') {
     const profile=accessoryEnhancementProfile(working,def);
     const authored=row.base[profile.stat.toUpperCase()];
-    if(stats) instance.dropLineupAccessoryMultiplier=authored/profile.base;
+    if(stats) {
+      // Native rarity-first applies resistance's primary-stat reduction first.
+      // The authored specialist value already includes the trade-off.
+      const resistant=Object.entries(fixed).some(([id,value])=>value>0&&isResistanceAffix(id));
+      const reference=resistant?Math.max(1,Math.floor(profile.base*profile.rule.resistanceStatMultiplier)):profile.base;
+      instance.dropLineupAccessoryMultiplier=authored/reference;
+    }
     const zero={...instance,enh:0,dropRarityFill:0};
     if(equipmentArmorStats(working,member,zero)[profile.stat]!==authored)
       throw new Error('Authored accessory base was not preserved by engine');
