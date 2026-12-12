@@ -1,0 +1,2151 @@
+{
+  "base": "d236a9fab4b475e85b39d7c4975b36497450ac45",
+  "designOnly": true,
+  "enemies": [
+    {
+      "id": "map1_valley_ironboar",
+      "name": "鉄牙のボルガ",
+      "theme": "常時全体打撃",
+      "counter": "打撃・氷・雷、麻痺、全体回復、早期撃破",
+      "notes": "群体との3/5体編成。通常攻撃のみで明確な圧力を出す。毒・出血無効維持。単体攻撃の護衛だけでは対処できない。",
+      "original": {
+        "name": "鉄牙のボルガ",
+        "grade": "strong",
+        "role": "物理範囲",
+        "level": 9,
+        "types": [
+          "beast",
+          "machine"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 1187,
+          "str": 133,
+          "mag": 82,
+          "def": 32,
+          "res": 27,
+          "spd": 36,
+          "mp": 13
+        },
+        "weak": [
+          "blunt",
+          "ice",
+          "thunder"
+        ],
+        "resist": [
+          "slash"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "poison": "×",
+          "bleed": "×",
+          "paralysis": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "鉄牙の突進",
+            "kind": "attack",
+            "type": "physical",
+            "element": "blunt",
+            "targets": "all",
+            "power": 0.57,
+            "weight": 100,
+            "mp": 0,
+            "cooldown": 0
+          }
+        ],
+        "material": {
+          "id": "nut_squirrel_mat",
+          "name": "どんぐり",
+          "star": 1,
+          "essence": "beast_dragon_1",
+          "previousEssence": "beast_dragon_1"
+        }
+      },
+      "locations": [
+        {
+          "site": "map1_valley",
+          "name": "獣群の谷",
+          "star": 3,
+          "section": "14c",
+          "floors": [
+            7,
+            8
+          ],
+          "counts": {
+            "3": 75,
+            "4": 20,
+            "5": 5
+          },
+          "patterns": [
+            {
+              "id": "14c-3F",
+              "count": 3,
+              "weight": 10,
+              "enemies": [
+                "map1_valley_ironboar",
+                "map1_valley_burrower",
+                "map1_valley_needlewing"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            },
+            {
+              "id": "14c-5A",
+              "count": 5,
+              "weight": 5,
+              "enemies": [
+                "map1_valley_ironboar",
+                "map1_valley_burrower",
+                "map1_valley_burrower",
+                "map1_valley_needlewing",
+                "map1_valley_needlewing"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map1_valley_ironboar"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "鉄牙の突進",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": "all",
+          "power": 0.57,
+          "weight": 100,
+          "mp": 0,
+          "cooldown": 0
+        }
+      ]
+    },
+    {
+      "id": "map3_pearl_klav",
+      "name": "クラーヴ",
+      "theme": "硬殻と重い刺突",
+      "counter": "打撃・炎・斬撃、火傷、魔法攻撃・DEF低下・強化解除",
+      "notes": "現行の二つの高威力単体攻撃が似ているため、打撃の重撃を短いDEF強化に差し替え。支援・回復の仲間がいる場合は先に仲間を倒す選択も有効。",
+      "original": {
+        "name": "クラーヴ",
+        "grade": "strong",
+        "role": "重戦士",
+        "level": 10,
+        "types": [
+          "insect"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 1592,
+          "str": 172,
+          "mag": 90,
+          "def": 44,
+          "res": 28,
+          "spd": 34,
+          "mp": 11
+        },
+        "weak": [
+          "blunt",
+          "fire",
+          "slash"
+        ],
+        "resist": [
+          "pierce"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "burn": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "真珠殻の一撃",
+            "kind": "attack",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 1,
+            "power": 1.04,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "真珠殻割り",
+            "kind": "attack",
+            "type": "physical",
+            "element": "pierce",
+            "targets": 1,
+            "power": 1.35,
+            "weight": 38,
+            "mp": 2,
+            "cooldown": 1
+          },
+          {
+            "id": "heavy",
+            "name": "打撃の重撃",
+            "kind": "attack",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 1,
+            "power": 1.42,
+            "weight": 25,
+            "mp": 2,
+            "cooldown": 1
+          }
+        ],
+        "material": {
+          "id": "map3_pearl_klav_mat",
+          "name": "真珠甲片",
+          "star": 3,
+          "essence": "wing_bug_1",
+          "previousEssence": "wing_bug_1"
+        }
+      },
+      "locations": [
+        {
+          "site": "map3_pearl_cove",
+          "name": "真珠の入り江",
+          "star": 3,
+          "section": "23a",
+          "floors": [
+            1,
+            2
+          ],
+          "counts": {
+            "1": 40,
+            "2": 50,
+            "3": 10
+          },
+          "patterns": [
+            {
+              "id": "23a-1A",
+              "count": 1,
+              "weight": 25,
+              "enemies": [
+                "map3_pearl_klav"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "23a-2A",
+              "count": 2,
+              "weight": 20,
+              "enemies": [
+                "map3_pearl_klav",
+                "map3_shore_kail"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            },
+            {
+              "id": "23a-3A",
+              "count": 3,
+              "weight": 10,
+              "enemies": [
+                "map3_pearl_klav",
+                "map3_shore_kail",
+                "map3_pearl_lamella"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map3_pearl_klav"
+          ]
+        },
+        {
+          "site": "map3_pearl_cove",
+          "name": "真珠の入り江",
+          "star": 3,
+          "section": "23b",
+          "floors": [
+            3,
+            4
+          ],
+          "counts": {
+            "1": 35,
+            "2": 55,
+            "3": 10
+          },
+          "patterns": [
+            {
+              "id": "23b-1A",
+              "count": 1,
+              "weight": 20,
+              "enemies": [
+                "map3_pearl_klav"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "23b-2A",
+              "count": 2,
+              "weight": 20,
+              "enemies": [
+                "map3_pearl_lamella",
+                "map3_pearl_klav"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            },
+            {
+              "id": "23b-2B",
+              "count": 2,
+              "weight": 15,
+              "enemies": [
+                "map3_pearl_klav",
+                "map3_pearl_niad"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map3_pearl_klav"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "真珠殻の一撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.04,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "真珠殻割り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1.35,
+          "weight": 30,
+          "mp": 2,
+          "cooldown": 1
+        },
+        {
+          "id": "shell",
+          "name": "真珠殻の守り",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "weight": 15,
+          "mp": 2,
+          "cooldown": 3,
+          "selector": "self",
+          "when": {
+            "unbuffedStat": "def"
+          },
+          "effect": {
+            "stat": "def",
+            "rate": 0.25,
+            "duration": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "map4_obsid_sord",
+      "name": "ソルド",
+      "theme": "単体ための巨拳",
+      "counter": "打撃・刺突・雷、暗闇、予告対象の防御・護衛",
+      "notes": "既存のため攻撃を残し、単体に大きな危険が来ることを明確にする。呪い等の妨害役との混成では治療の優先度も比較。",
+      "original": {
+        "name": "ソルド",
+        "grade": "strong",
+        "role": "重戦士",
+        "level": 21,
+        "types": [
+          "giant"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 2671,
+          "str": 293,
+          "mag": 152,
+          "def": 74,
+          "res": 42,
+          "spd": 37,
+          "mp": 17
+        },
+        "weak": [
+          "blunt",
+          "pierce",
+          "thunder"
+        ],
+        "resist": [
+          "earth"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "blind": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "石鎚",
+            "kind": "attack",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 1,
+            "power": 1.04,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "黒晶の巨拳",
+            "kind": "charge",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 1,
+            "power": 1.82,
+            "weight": 34,
+            "mp": 4,
+            "cooldown": 3,
+            "chargeGroup": "charge",
+            "selector": "lowestHpRatio",
+            "release": "endOfNextRound",
+            "when": {
+              "fromRound": 2
+            }
+          }
+        ],
+        "material": {
+          "id": "map4_obsid_sord_mat",
+          "name": "黒晶の関節片",
+          "star": 5,
+          "essence": "light_2",
+          "previousEssence": "machine_2"
+        }
+      },
+      "locations": [
+        {
+          "site": "map4_obsidian_crags",
+          "name": "黒曜の岩場",
+          "star": 4,
+          "section": "29a",
+          "floors": [
+            1,
+            2
+          ],
+          "counts": {
+            "1": 70,
+            "2": 30
+          },
+          "patterns": [
+            {
+              "id": "29a-1A",
+              "count": 1,
+              "weight": 40,
+              "enemies": [
+                "map4_obsid_sord"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "29a-2A",
+              "count": 2,
+              "weight": 15,
+              "enemies": [
+                "map4_obsid_sord",
+                "cursed_idol"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map4_obsid_sord"
+          ]
+        },
+        {
+          "site": "map4_obsidian_crags",
+          "name": "黒曜の岩場",
+          "star": 4,
+          "section": "29b",
+          "floors": [
+            3,
+            4
+          ],
+          "counts": {
+            "1": 60,
+            "2": 40
+          },
+          "patterns": [
+            {
+              "id": "29b-1A",
+              "count": 1,
+              "weight": 30,
+              "enemies": [
+                "map4_obsid_sord"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "29b-2B",
+              "count": 2,
+              "weight": 15,
+              "enemies": [
+                "cursed_idol",
+                "map4_obsid_sord"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map4_obsid_sord"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "石鎚",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.04,
+          "weight": 70,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "黒晶の巨拳",
+          "kind": "charge",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.82,
+          "weight": 30,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          },
+          "selector": "lowestHpRatio"
+        }
+      ]
+    },
+    {
+      "id": "map4_flame_ignel",
+      "name": "イグネル",
+      "theme": "即時炎範囲と火傷",
+      "counter": "刺突・氷・水、毒、火傷耐性・治療、炎耐性",
+      "notes": "現行の全体ためと拡散を火傷つき3人攻撃に統合。群体と一緒のときも1回で脅威が伝わる。沈黙時は現行の待機を維持（物理代替は#520の別比較）。",
+      "original": {
+        "name": "イグネル",
+        "grade": "strong",
+        "role": "魔法",
+        "level": 27,
+        "types": [
+          "dragon"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 2519,
+          "str": 245,
+          "mag": 396,
+          "def": 52,
+          "res": 71,
+          "spd": 60,
+          "mp": 29
+        },
+        "weak": [
+          "pierce",
+          "ice",
+          "water"
+        ],
+        "resist": [
+          "fire"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "poison": "◎",
+          "burn": "△"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "火弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "fire",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "火竜の焔",
+            "kind": "charge",
+            "type": "magic",
+            "element": "fire",
+            "targets": "all",
+            "power": 0.8,
+            "weight": 34,
+            "mp": 4,
+            "cooldown": 3,
+            "chargeGroup": "charge",
+            "release": "endOfNextRound",
+            "when": {
+              "fromRound": 2
+            }
+          },
+          {
+            "id": "spellFan",
+            "name": "火弾の拡散",
+            "kind": "attack",
+            "type": "magic",
+            "element": "fire",
+            "targets": 3,
+            "power": 0.57,
+            "weight": 22,
+            "mp": 3,
+            "cooldown": 1
+          }
+        ],
+        "material": {
+          "id": "map4_flame_ignel_mat",
+          "name": "灼熱の火晶",
+          "star": 5,
+          "essence": "fire_2",
+          "previousEssence": "fire_2"
+        }
+      },
+      "locations": [
+        {
+          "site": "map4_scorching_ascent",
+          "name": "灼熱の登山道",
+          "star": 5,
+          "section": "30b",
+          "floors": [
+            3,
+            4,
+            5
+          ],
+          "counts": {
+            "1": 50,
+            "2": 50
+          },
+          "patterns": [
+            {
+              "id": "30b-1A",
+              "count": 1,
+              "weight": 30,
+              "enemies": [
+                "map4_flame_ignel"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "30b-2A",
+              "count": 2,
+              "weight": 20,
+              "enemies": [
+                "map4_flame_ignel",
+                "map4_flame_flit"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map4_flame_ignel"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "火弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 1,
+          "power": 1,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "火竜の焔",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 3,
+          "power": 0.57,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "minPlayerTargets": 2
+          },
+          "ailments": [
+            {
+              "id": "burn",
+              "rate": 0.3
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map4_melt_volk",
+      "name": "ヴォルク",
+      "theme": "重い土打撃とスタン",
+      "counter": "打撃・雷・水、麻痺、護衛・スタン対策",
+      "notes": "ためを外し、単体の即時土物理攻撃で差別化。毒・出血無効維持。妨害役や範囲攻撃役との混成で連続拘束を検証。",
+      "original": {
+        "name": "ヴォルク",
+        "grade": "strong",
+        "role": "重戦士",
+        "level": 28,
+        "types": [
+          "golem"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 3536,
+          "str": 381,
+          "mag": 200,
+          "def": 91,
+          "res": 50,
+          "spd": 39,
+          "mp": 20
+        },
+        "weak": [
+          "blunt",
+          "thunder",
+          "water"
+        ],
+        "resist": [
+          "slash",
+          "fire"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "poison": "×",
+          "bleed": "×",
+          "paralysis": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "鉱柱の一撃",
+            "kind": "attack",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 1,
+            "power": 1.04,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "熔晶落とし",
+            "kind": "charge",
+            "type": "physical",
+            "element": "earth",
+            "targets": 1,
+            "power": 1.82,
+            "weight": 34,
+            "mp": 4,
+            "cooldown": 3,
+            "chargeGroup": "charge",
+            "selector": "lowestHpRatio",
+            "release": "endOfNextRound",
+            "when": {
+              "fromRound": 2
+            }
+          }
+        ],
+        "material": {
+          "id": "map4_melt_volk_mat",
+          "name": "赤礫の殻",
+          "star": 5,
+          "essence": "earth_2",
+          "previousEssence": "earth_2"
+        }
+      },
+      "locations": [
+        {
+          "site": "map4_meltcrystal_cavern",
+          "name": "熔晶の洞穴",
+          "star": 5,
+          "section": "32b",
+          "floors": [
+            3,
+            4,
+            5
+          ],
+          "counts": {
+            "1": 60,
+            "2": 40
+          },
+          "patterns": [
+            {
+              "id": "32b-1A",
+              "count": 1,
+              "weight": 30,
+              "enemies": [
+                "map4_melt_volk"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "32b-2C",
+              "count": 2,
+              "weight": 10,
+              "enemies": [
+                "map4_melt_volk",
+                "eq3_coolant_slime"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map4_melt_volk"
+          ]
+        },
+        {
+          "site": "map5_alloy_vault",
+          "name": "合金の貯蔵庫",
+          "star": 5,
+          "section": "41a",
+          "floors": [
+            1,
+            2
+          ],
+          "counts": {
+            "1": 85,
+            "2": 15
+          },
+          "patterns": [
+            {
+              "id": "41a-1A",
+              "count": 1,
+              "weight": 35,
+              "enemies": [
+                "map4_melt_volk"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "41a-2A",
+              "count": 2,
+              "weight": 10,
+              "enemies": [
+                "map4_melt_volk",
+                "eq3_fan_giant"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map4_melt_volk",
+            "map5_alloy_bruk"
+          ]
+        },
+        {
+          "site": "map5_alloy_vault",
+          "name": "合金の貯蔵庫",
+          "star": 5,
+          "section": "41b",
+          "floors": [
+            3,
+            4
+          ],
+          "counts": {
+            "1": 75,
+            "2": 25
+          },
+          "patterns": [
+            {
+              "id": "41b-1B",
+              "count": 1,
+              "weight": 25,
+              "enemies": [
+                "map4_melt_volk"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            }
+          ],
+          "strong": [
+            "map5_alloy_bruk",
+            "map4_melt_volk"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "鉱柱の一撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.04,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "熔晶落とし",
+          "kind": "attack",
+          "type": "physical",
+          "element": "earth",
+          "targets": 1,
+          "power": 1.3,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "stun",
+              "rate": 0.25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map4_ridge_throm",
+      "name": "スロム",
+      "theme": "単体雷ため",
+      "counter": "刺突・氷・土、出血、雷耐性・防御・護衛",
+      "notes": "現行の物理雷のため攻撃を保持。ソルドとは攻撃属性と出血弱点、護衛役との編成で差別化。新戦闘世代の攻防参照と耐性適用を要照合。",
+      "original": {
+        "name": "スロム",
+        "grade": "strong",
+        "role": "重戦士",
+        "level": 30,
+        "types": [
+          "giant"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 4148,
+          "str": 401,
+          "mag": 226,
+          "def": 89,
+          "res": 51,
+          "spd": 41,
+          "mp": 21
+        },
+        "weak": [
+          "pierce",
+          "ice",
+          "earth"
+        ],
+        "resist": [
+          "blunt"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "bleed": "◎",
+          "stun": "△"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "雷稜の大鎚",
+            "kind": "attack",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 1,
+            "power": 1.04,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "雷鎚落とし",
+            "kind": "charge",
+            "type": "physical",
+            "element": "thunder",
+            "targets": 1,
+            "power": 1.82,
+            "weight": 34,
+            "mp": 4,
+            "cooldown": 3,
+            "chargeGroup": "charge",
+            "selector": "lowestHpRatio",
+            "release": "endOfNextRound",
+            "when": {
+              "fromRound": 2
+            }
+          }
+        ],
+        "material": {
+          "id": "map4_ridge_throm_mat",
+          "name": "鳴雷の小核",
+          "star": 5,
+          "essence": "thunder_2",
+          "previousEssence": "thunder_2"
+        }
+      },
+      "locations": [
+        {
+          "site": "map4_thundercrest",
+          "name": "雷鳴の稜線",
+          "star": 5,
+          "section": "33b",
+          "floors": [
+            3
+          ],
+          "counts": {
+            "1": 50,
+            "2": 50
+          },
+          "patterns": [
+            {
+              "id": "33b-1A",
+              "count": 1,
+              "weight": 35,
+              "enemies": [
+                "map4_ridge_throm"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "33b-2A",
+              "count": 2,
+              "weight": 10,
+              "enemies": [
+                "map4_ridge_throm",
+                "map4_ridge_olarn"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map4_ridge_throm"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雷稜の大鎚",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.04,
+          "weight": 70,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "雷鎚落とし",
+          "kind": "charge",
+          "type": "physical",
+          "element": "thunder",
+          "targets": 1,
+          "power": 1.82,
+          "weight": 30,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          },
+          "selector": "lowestHpRatio"
+        }
+      ]
+    },
+    {
+      "id": "map4_den_rhodra",
+      "name": "ロドラ",
+      "theme": "単体出血・竜の重撃",
+      "counter": "刺突・氷・水、出血、物理軽減・出血治療",
+      "notes": "ためを外して裂傷技にする。プレイヤー側の出血対策を求めるが、出血中特効までは持たせない。氷魔法の仲間との混成も比較。",
+      "original": {
+        "name": "ロドラ",
+        "grade": "strong",
+        "role": "重戦士",
+        "level": 34,
+        "types": [
+          "dragon"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 5419,
+          "str": 471,
+          "mag": 305,
+          "def": 95,
+          "res": 62,
+          "spd": 47,
+          "mp": 23
+        },
+        "weak": [
+          "pierce",
+          "ice",
+          "water"
+        ],
+        "resist": [
+          "blunt"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "bleed": "◎",
+          "bind": "△"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "原竜の裂爪",
+            "kind": "attack",
+            "type": "physical",
+            "element": "slash",
+            "targets": 1,
+            "power": 1.04,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "原岩の尾撃",
+            "kind": "charge",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 1,
+            "power": 1.82,
+            "weight": 34,
+            "mp": 4,
+            "cooldown": 3,
+            "chargeGroup": "charge",
+            "selector": "lowestHpRatio",
+            "release": "endOfNextRound",
+            "when": {
+              "fromRound": 2
+            }
+          }
+        ],
+        "material": {
+          "id": "map4_den_rhodra_mat",
+          "name": "原竜の外皮",
+          "star": 5,
+          "essence": "beast_dragon_2",
+          "previousEssence": "beast_dragon_2"
+        }
+      },
+      "locations": [
+        {
+          "site": "map4_primeval_dragon_den",
+          "name": "原初の竜窟",
+          "star": 6,
+          "section": "36a",
+          "floors": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "counts": {
+            "1": 85,
+            "2": 15
+          },
+          "patterns": [
+            {
+              "id": "36a-1A",
+              "count": 1,
+              "weight": 35,
+              "enemies": [
+                "map4_den_rhodra"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "36a-2A",
+              "count": 2,
+              "weight": 10,
+              "enemies": [
+                "map4_den_rhodra",
+                "eq3_frost_dragon"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map4_den_rhodra",
+            "map4_den_ohrun"
+          ]
+        },
+        {
+          "site": "map4_primeval_dragon_den",
+          "name": "原初の竜窟",
+          "star": 6,
+          "section": "36b",
+          "floors": [
+            6,
+            7,
+            8
+          ],
+          "counts": {
+            "1": 80,
+            "2": 20
+          },
+          "patterns": [
+            {
+              "id": "36b-1C",
+              "count": 1,
+              "weight": 25,
+              "enemies": [
+                "map4_den_rhodra"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "36b-2B",
+              "count": 2,
+              "weight": 10,
+              "enemies": [
+                "map4_den_rhodra",
+                "eq3_frost_dragon"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map4_den_ohrun",
+            "map4_den_rhodra"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "原竜の裂爪",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1.04,
+          "weight": 65,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "原岩の裂尾",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1.2,
+          "weight": 35,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "bleed",
+              "rate": 0.45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "map4_den_ohrun",
+      "name": "オールン",
+      "theme": "恐怖と闇魔法",
+      "counter": "刺突・水・光、火傷、恐怖治療・闇耐性・沈黙",
+      "notes": "既存の3技を維持して重みだけ整理。恐怖は攻撃技能制限で完全行動不能ではない。沈黙時の待機は現行維持。",
+      "original": {
+        "name": "オールン",
+        "grade": "strong",
+        "role": "魔法",
+        "level": 36,
+        "types": [
+          "dragon"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 3491,
+          "str": 313,
+          "mag": 536,
+          "def": 61,
+          "res": 88,
+          "spd": 64,
+          "mp": 35
+        },
+        "weak": [
+          "pierce",
+          "water",
+          "light"
+        ],
+        "resist": [
+          "dark"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "burn": "◎",
+          "weaken": "△"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "闇弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "暗竜の咆哮",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 40,
+            "mp": 2,
+            "cooldown": 1,
+            "ailments": [
+              {
+                "id": "fear",
+                "rate": 0.4
+              }
+            ],
+            "when": {
+              "targetLacks": "fear"
+            }
+          },
+          {
+            "id": "spellFan",
+            "name": "闇弾の拡散",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 3,
+            "power": 0.57,
+            "weight": 22,
+            "mp": 3,
+            "cooldown": 1
+          }
+        ],
+        "material": {
+          "id": "map4_den_ohrun_mat",
+          "name": "竜窟の暗鱗",
+          "star": 5,
+          "essence": "dark_2",
+          "previousEssence": "dark_2"
+        }
+      },
+      "locations": [
+        {
+          "site": "map4_primeval_dragon_den",
+          "name": "原初の竜窟",
+          "star": 6,
+          "section": "36a",
+          "floors": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "counts": {
+            "1": 85,
+            "2": 15
+          },
+          "patterns": [
+            {
+              "id": "36a-1B",
+              "count": 1,
+              "weight": 30,
+              "enemies": [
+                "map4_den_ohrun"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "36a-2B",
+              "count": 2,
+              "weight": 5,
+              "enemies": [
+                "map4_den_ohrun",
+                "eq3_frost_dragon"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map4_den_rhodra",
+            "map4_den_ohrun"
+          ]
+        },
+        {
+          "site": "map4_primeval_dragon_den",
+          "name": "原初の竜窟",
+          "star": 6,
+          "section": "36b",
+          "floors": [
+            6,
+            7,
+            8
+          ],
+          "counts": {
+            "1": 80,
+            "2": 20
+          },
+          "patterns": [
+            {
+              "id": "36b-1A",
+              "count": 1,
+              "weight": 25,
+              "enemies": [
+                "map4_den_ohrun"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "36b-2A",
+              "count": 2,
+              "weight": 10,
+              "enemies": [
+                "map4_den_ohrun",
+                "map4_den_rugath"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map4_den_ohrun",
+            "map4_den_rhodra"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "闇弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 1,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "暗竜の咆哮",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 30,
+          "mp": 2,
+          "cooldown": 1,
+          "when": {
+            "targetLacks": "fear"
+          },
+          "ailments": [
+            {
+              "id": "fear",
+              "rate": 0.4
+            }
+          ]
+        },
+        {
+          "id": "spellFan",
+          "name": "闇弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 3,
+          "power": 0.57,
+          "weight": 20,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "map5_trans_orx",
+      "name": "オルクス",
+      "theme": "機械護衛と単体重撃",
+      "counter": "打撃・雷・土、麻痺、範囲攻撃・護衛を消費させる",
+      "notes": "ためを廃止し既存の護衛機構を追加。範囲役ファンジャイアント等を守ると優先順位が変わる。単独では護衛候補なし。毒・出血無効維持。",
+      "original": {
+        "name": "オルクス",
+        "grade": "strong",
+        "role": "重戦士",
+        "level": 25,
+        "types": [
+          "machine"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 3010,
+          "str": 335,
+          "mag": 200,
+          "def": 81,
+          "res": 49,
+          "spd": 48,
+          "mp": 18
+        },
+        "weak": [
+          "blunt",
+          "thunder",
+          "earth"
+        ],
+        "resist": [
+          "slash"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "poison": "×",
+          "bleed": "×",
+          "paralysis": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "搬送アーム",
+            "kind": "attack",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 1,
+            "power": 1.04,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "積載ハンマー",
+            "kind": "charge",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 1,
+            "power": 1.82,
+            "weight": 34,
+            "mp": 4,
+            "cooldown": 3,
+            "chargeGroup": "charge",
+            "selector": "lowestHpRatio",
+            "release": "endOfNextRound",
+            "when": {
+              "fromRound": 2
+            }
+          }
+        ],
+        "material": {
+          "id": "map5_trans_orx_mat",
+          "name": "搬送機の軸片",
+          "star": 5,
+          "essence": "machine_2",
+          "previousEssence": "machine_2"
+        }
+      },
+      "locations": [
+        {
+          "site": "map5_transport",
+          "name": "地下搬送路",
+          "star": 5,
+          "section": "37a",
+          "floors": [
+            1,
+            2
+          ],
+          "counts": {
+            "1": 60,
+            "2": 40
+          },
+          "patterns": [
+            {
+              "id": "37a-1A",
+              "count": 1,
+              "weight": 30,
+              "enemies": [
+                "map5_trans_orx"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "37a-2A",
+              "count": 2,
+              "weight": 10,
+              "enemies": [
+                "map5_trans_orx",
+                "eq3_fan_giant"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map5_trans_orx"
+          ]
+        },
+        {
+          "site": "map5_transport",
+          "name": "地下搬送路",
+          "star": 5,
+          "section": "37b",
+          "floors": [
+            3,
+            4
+          ],
+          "counts": {
+            "1": 60,
+            "2": 40
+          },
+          "patterns": [
+            {
+              "id": "37b-1A",
+              "count": 1,
+              "weight": 25,
+              "enemies": [
+                "map5_trans_orx"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "37b-2C",
+              "count": 2,
+              "weight": 5,
+              "enemies": [
+                "map5_trans_orx",
+                "eq3_fan_giant"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map5_trans_orx"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "搬送アーム",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.04,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "積載ハンマー",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.35,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "cover",
+          "name": "搬送機の護り",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 15,
+          "mp": 2,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "excludeEnemyIds": [
+              "map5_trans_orx"
+            ],
+            "uncoveredTarget": true
+          },
+          "effect": {
+            "intercepts": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "map5_alloy_bruk",
+      "name": "ブルク",
+      "theme": "STR強化と即時重撃",
+      "counter": "斬撃・光・雷、出血、STR低下・強化解除",
+      "notes": "同じ打撃ためを外す。自身のSTR強化と即時重撃を組み合わせる。護衛役と出る場合は解除や範囲攻撃を活用。",
+      "original": {
+        "name": "ブルク",
+        "grade": "strong",
+        "role": "重戦士",
+        "level": 30,
+        "types": [
+          "humanoid"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 3468,
+          "str": 386,
+          "mag": 204,
+          "def": 82,
+          "res": 48,
+          "spd": 49,
+          "mp": 21
+        },
+        "weak": [
+          "slash",
+          "light",
+          "thunder"
+        ],
+        "resist": [
+          "blunt"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "bleed": "◎",
+          "stun": "△"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "仮面のすくい槍",
+            "kind": "attack",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 1,
+            "power": 1.04,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "合金巨鎚",
+            "kind": "charge",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 1,
+            "power": 1.82,
+            "weight": 34,
+            "mp": 4,
+            "cooldown": 3,
+            "chargeGroup": "charge",
+            "selector": "lowestHpRatio",
+            "release": "endOfNextRound",
+            "when": {
+              "fromRound": 2
+            }
+          }
+        ],
+        "material": {
+          "id": "map5_alloy_bruk_mat",
+          "name": "合金工の手甲片",
+          "star": 5,
+          "essence": "humanoid_demon_2",
+          "previousEssence": "humanoid_demon_2"
+        }
+      },
+      "locations": [
+        {
+          "site": "map5_alloy_vault",
+          "name": "合金の貯蔵庫",
+          "star": 5,
+          "section": "41a",
+          "floors": [
+            1,
+            2
+          ],
+          "counts": {
+            "1": 85,
+            "2": 15
+          },
+          "patterns": [
+            {
+              "id": "41a-1B",
+              "count": 1,
+              "weight": 30,
+              "enemies": [
+                "map5_alloy_bruk"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "41a-2B",
+              "count": 2,
+              "weight": 5,
+              "enemies": [
+                "map5_alloy_bruk",
+                "eq3_fan_giant"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map4_melt_volk",
+            "map5_alloy_bruk"
+          ]
+        },
+        {
+          "site": "map5_alloy_vault",
+          "name": "合金の貯蔵庫",
+          "star": 5,
+          "section": "41b",
+          "floors": [
+            3,
+            4
+          ],
+          "counts": {
+            "1": 75,
+            "2": 25
+          },
+          "patterns": [
+            {
+              "id": "41b-1A",
+              "count": 1,
+              "weight": 30,
+              "enemies": [
+                "map5_alloy_bruk"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            },
+            {
+              "id": "41b-2B",
+              "count": 2,
+              "weight": 10,
+              "enemies": [
+                "map5_alloy_jargo",
+                "map5_alloy_bruk"
+              ],
+              "seasonal_variants": {},
+              "type": "混成"
+            }
+          ],
+          "strong": [
+            "map5_alloy_bruk",
+            "map4_melt_volk"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "仮面のすくい槍",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.04,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "合金巨鎚",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1.35,
+          "weight": 30,
+          "mp": 3,
+          "cooldown": 2
+        },
+        {
+          "id": "forge",
+          "name": "合金工の力溜め",
+          "kind": "buff",
+          "type": "physical",
+          "targets": "self",
+          "weight": 15,
+          "mp": 2,
+          "cooldown": 3,
+          "selector": "self",
+          "when": {
+            "unbuffedStat": "str"
+          },
+          "effect": {
+            "stat": "str",
+            "rate": 0.25,
+            "duration": 2
+          }
+        }
+      ]
+    },
+    {
+      "id": "map4_future_berio",
+      "name": "熱喰いのベリオ",
+      "theme": "高MAG・全体炎ため",
+      "counter": "刺突・光・氷、暗闇、炎耐性・沈黙・全体防護",
+      "notes": "★7の単独出現。現行全体ためを維持。高MAGのため即時範囲攻撃の重みを抑え、予告を見て防御する余地を残す。沈黙時の待機は現行維持。",
+      "original": {
+        "name": "熱喰いのベリオ",
+        "grade": "strong",
+        "role": "魔法",
+        "level": 43,
+        "types": [
+          "demon"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 3988,
+          "str": 343,
+          "mag": 615,
+          "def": 67,
+          "res": 113,
+          "spd": 66,
+          "mp": 39
+        },
+        "weak": [
+          "pierce",
+          "light",
+          "ice"
+        ],
+        "resist": [
+          "fire"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "burn": "△",
+          "blind": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "火弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "fire",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "封炎の大噴火",
+            "kind": "charge",
+            "type": "magic",
+            "element": "fire",
+            "targets": "all",
+            "power": 0.8,
+            "weight": 34,
+            "mp": 4,
+            "cooldown": 3,
+            "chargeGroup": "charge",
+            "release": "endOfNextRound",
+            "when": {
+              "fromRound": 2
+            }
+          },
+          {
+            "id": "spellFan",
+            "name": "火弾の拡散",
+            "kind": "attack",
+            "type": "magic",
+            "element": "fire",
+            "targets": 3,
+            "power": 0.57,
+            "weight": 22,
+            "mp": 3,
+            "cooldown": 1
+          }
+        ],
+        "material": {
+          "id": "map4_future_berio_mat",
+          "name": "虚晶の獣紋",
+          "star": 7,
+          "essence": "humanoid_demon_3",
+          "previousEssence": "humanoid_demon_3"
+        }
+      },
+      "locations": [
+        {
+          "site": "map5_sector_zero",
+          "name": "零号封印区",
+          "star": 7,
+          "section": "45a",
+          "floors": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "counts": {
+            "1": 82,
+            "2": 18
+          },
+          "patterns": [
+            {
+              "id": "45a-1C",
+              "count": 1,
+              "weight": 8,
+              "enemies": [
+                "map4_future_berio"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            }
+          ],
+          "strong": [
+            "map4_future_berio"
+          ]
+        },
+        {
+          "site": "map5_sector_zero",
+          "name": "零号封印区",
+          "star": 7,
+          "section": "45b",
+          "floors": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "counts": {
+            "1": 74,
+            "2": 26
+          },
+          "patterns": [
+            {
+              "id": "45b-1C",
+              "count": 1,
+              "weight": 7,
+              "enemies": [
+                "map4_future_berio"
+              ],
+              "seasonal_variants": {},
+              "type": "単独"
+            }
+          ],
+          "strong": [
+            "map4_future_berio"
+          ]
+        }
+      ],
+      "actions": [
+        {
+          "id": "basic",
+          "name": "火弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "封炎の大噴火",
+          "kind": "charge",
+          "type": "magic",
+          "element": "fire",
+          "targets": "all",
+          "power": 0.8,
+          "weight": 25,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        },
+        {
+          "id": "spellFan",
+          "name": "火弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 3,
+          "power": 0.57,
+          "weight": 15,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ]
+    }
+  ]
+}
