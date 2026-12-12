@@ -11,8 +11,8 @@ import {MemoryStorage,readCsv,readJson} from './helpers.js';
 
 const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,file])=>[key,file.endsWith('.json')?readJson(file):readCsv(file).rows]));
 const enabled={...raw.warriorSkillRefresh,enabled:true};
-const preview=buildGameData({...raw,disciplineSkillRefresh:undefined,warriorSkillRefresh:enabled});
-const pinned=buildGameData({...raw,disciplineSkillRefresh:undefined,warriorSkillRefresh:enabled,supportAdditionalSkillRefresh:undefined});
+const preview=buildGameData({...raw,disciplineSkillRefresh:undefined,arcanaSkillRefresh:undefined,warriorSkillRefresh:enabled});
+const pinned=buildGameData({...raw,disciplineSkillRefresh:undefined,arcanaSkillRefresh:undefined,warriorSkillRefresh:enabled,supportAdditionalSkillRefresh:undefined});
 const released=buildGameData(raw);
 const jobs={elementalist:21,shrine_maiden:19,dancer:16};
 const newGame=data=>createNewGame(data,defaultPartySpecs(data));
