@@ -32,12 +32,13 @@ import { installIntroEquipmentTrial } from '../../js/intro-equipment-trial.js';
 import { equipmentWeight } from '../../js/equipment-weight.js';
 import { spendRoleAp } from '../star3-natural-entry/skills-pilot.mjs';
 import { equipAltarDefense, orionTacticalAction } from '../star3-natural-entry/altar-defensive-loadout.mjs';
-const data=await loadLiveData();
 const publicAudit=process.argv.includes('--public-audit');
 const equipmentAudit=process.argv.find(x=>x.startsWith('--equipment-audit='))?.split('=')[1];
+// A/B arms reproduce their declared controls after the equipment launch as well.
+const data=await loadLiveData({publishEquipment:!equipmentAudit});
 if(equipmentAudit){
  assert(publicAudit && ['current','weight','refresh'].includes(equipmentAudit),'choose current, weight or refresh in the public campaign');
- assert(!data.introEquipmentTrial,'checked-in public release must be the current-equipment control');
+ assert(!data.introEquipmentTrial,'A/B analysis starts from the explicit unpublished equipment control');
  if(equipmentAudit==='weight') data.balance.equipment_weight.enabled=true;
  if(equipmentAudit==='refresh'){
   const enabled=name=>({...readJson(name),enabled:true});
@@ -242,7 +243,8 @@ function campaign(opts, seed) {
  const line=[], starFights={}, times={}, chapterFailures={};
  a.retreats=0; a.gateBattles=[];
  if(publicAudit){a.publicAudit={firstUpdate:null,firstUpdateByStar:{},bosses:[],reloads:[],visits:[]};
-  assert.equal(Boolean(s.game.introEquipmentTrial),equipmentAudit==='refresh','only the explicit refresh arm may activate preview gear');}
+  assert.equal(Boolean(s.game.introEquipmentTrial),equipmentAudit==='refresh'||(!equipmentAudit&&Boolean(data.introEquipmentTrial?.publicRelease)),
+   'new saves must match the chosen equipment A/B arm or the public release');}
  if(equipmentAudit)a.equipmentAudit={firstRetained:{},firstRefreshedEquip:{},upgrades:[],weightDiffs:[],spendByMaterial:{},firstBossGear:{},lastWeight:[]};
  const equipmentRow=gear=>{
   if(!gear)return null;
