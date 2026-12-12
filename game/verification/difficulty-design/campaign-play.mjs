@@ -910,6 +910,8 @@ function campaign(opts, seed) {
    const record=gram?a.gram:!boss?a.ordinary:null;
    if(record){record.count++;record.questions+=asked;record.rounds+=b.round;}
    a.battles++;a.asked+=asked;
+   if(equipmentAudit&&args.includes('--progress')&&a.battles%30===0)
+    console.error(JSON.stringify({arm:equipmentAudit,seed,battle:a.battles,site:node.id,trips:a.trips,hp:s.game.party.map(m=>m.hp)}));
    add(starFights,star,1);
    const summary=a.byStar[star]??={checkpoints:{},bossAttempts:0,bossWins:0,rounds:[],questions:[],wins:0};
    summary.rounds.push(b.round);summary.questions.push(asked);

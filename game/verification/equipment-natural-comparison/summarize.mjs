@@ -32,6 +32,24 @@ const measure=(report)=>{
  });
  return {arm,limit,perCase,seedStart,goalIds,rows};
 };
-const reports=args.map(path=>measure(JSON.parse(readFileSync(path,'utf8'))));
-for(const r of reports)assert.deepEqual([r.limit,r.perCase,r.seedStart,r.goalIds],[reports[0].limit,reports[0].perCase,reports[0].seedStart,reports[0].goalIds]);
-console.log(JSON.stringify({baseline:reports[0],comparison:reports.slice(1)},null,2));
+const grouped=new Map();
+for(const path of args){
+ const report=measure(JSON.parse(readFileSync(path,'utf8')));
+ const previous=grouped.get(report.arm);
+ if(previous){
+  assert.deepEqual([report.limit,report.goalIds],[previous.limit,previous.goalIds]);
+  previous.rows.push(...report.rows);
+ } else grouped.set(report.arm,report);
+}
+const baseline=grouped.get('current');
+assert(baseline&&grouped.size>1);
+for(const report of grouped.values()){
+ report.rows.sort((a,b)=>a.seedIndex-b.seedIndex);
+ report.perCase=report.rows.length;
+ report.seedStart=report.rows[0].seedIndex;
+ const seeds=report.rows.map(r=>r.seedIndex);
+ assert.equal(new Set(seeds).size,seeds.length,'duplicate seed');
+ assert.deepEqual([report.limit,report.goalIds,seeds],[baseline.limit,baseline.goalIds,baseline.rows.map(r=>r.seedIndex)]);
+}
+grouped.delete('current');
+console.log(JSON.stringify({baseline,comparison:[...grouped.values()]},null,2));
