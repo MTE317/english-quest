@@ -198,6 +198,10 @@ export function allyEffectEntries(data, game, battle, index) {
   if (member.hp>0 && ally.weaponEnchant?.remaining>0) ongoing.push(entry(`武器付与：${data.elements.get(ally.weaponEnchant.element)?.name??ally.weaponEnchant.element}${duration(ally.weaponEnchant.remaining)}`));
   if(member.hp>0 && ally.familiar?.uses>0)ongoing.push(entry(`使い魔：${ally.familiar.mode==='pursuit'?'追撃型':'悪戯型'}・残り${ally.familiar.uses}回${duration(ally.familiar.remaining)}`));
   if(member.hp>0 && (member.job==='necromancer'||(ally.soul??0)>0))ongoing.push(entry(`魂 ${ally.soul??0}/3`));
+  if(member.hp>0 && ally.soulGhost?.turns>0) ongoing.push(entry(`亡霊：攻撃に追撃・残り${ally.soulGhost.turns}行動`));
+  if(member.hp>0 && ally.soulMark?.turns>0 && battle.enemies[ally.soulMark.target]?.hp>0)
+    ongoing.push(entry(`追跡札：${battle.enemies[ally.soulMark.target].name}・対象の残り${ally.soulMark.turns}行動`));
+  if(member.hp>0 && ally.soulAim) ongoing.push(entry('射線固定：次の射撃を強化'));
   if(member.hp>0 && ally.ghost?.remaining>0)ongoing.push(entry(`亡霊：指示残り${ally.ghost.charges}回${duration(ally.ghost.remaining)}`));
   if(member.hp>0 && (member.job==='onmyoji'||(ally.seals??0)>0))ongoing.push(entry(`調和符 ${ally.seals??0}/2${ally.lastPolarity?'・直前'+(ally.lastPolarity==='light'?'光':'闇'):''}`));
   if(member.hp>0 && ally.mysticNext)ongoing.push(entry(`符の転回：次の光・闇魔法 +${Math.round(ally.mysticNext.bonus*100)}%${duration(ally.mysticNext.remaining)}`));

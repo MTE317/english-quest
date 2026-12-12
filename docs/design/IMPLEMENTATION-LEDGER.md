@@ -57,6 +57,9 @@ python3 game/verification/combat-stage7/refresh-progress-ledger.py \
 
 世代5・6で[暗黒騎士・僧兵・忍者・竜騎士の64技能](DISCIPLINE-ADDITIONAL-SKILL-REFRESH.md)、[魔女・薬師・陰陽師・召喚士の72技能](ARCANA-ADDITIONAL-SKILL-REFRESH.md)を追加。世代7の[剣闘士・暗殺者・銃士・軍師の67技能](TACTICS-ADDITIONAL-SKILL-REFRESH.md)を合わせ、通常試遊経路は**26職／50職・458技能／849技能**。新規4職は取得・装着および全36能動技能・4奥義の実戦エンジンでの実行を確認。全パッシブの発動組合せ・統合バランス・本番公開の完了とは区別する。
 
+
+世代10の[修験者・賞金稼ぎ・死霊術師49技能](SOUL-ADDITIONAL-SKILL-REFRESH.md)を加え、新規ローカルの通常試遊経路は**35職／50職・608技能／849技能**。新規3職の全27能動技・3奥義を実際の戦闘で確認。統合バランス、本番公開は未実施。
+
 ## STEP 0 の基準・詳細（履歴）
 
 以下は #531 の基準時点における履歴。最新の集計・判定は上段を使用する。
