@@ -219,14 +219,16 @@ const enemyMpCapacity = (level, boss) => Math.max(4, Math.round(6 + level * 0.6)
 export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false, eliteId = null } = {}) {
   const m = data.monsters.get(monsterId);
   if (!m) throw new Error(`monsters.csv に ${monsterId} がない`);
-  const fixed = m.fixedStats;
+  const dg = dungeonId ? data.dungeons.get(dungeonId) : null;
+  const star = dg?.rank ?? m.rank;
+  const placement = dg?.worldKey && data.encounterStatsByStar?.get(star)?.get(monsterId);
+  const fixed = placement ?? m.fixedStats;
   if (fixed) {
     lv = fixed.level;
     boss = boss || m.isBoss;
     eliteId = eliteId && m.eliteEligible && !boss ? 'elite' : null;
+    if (placement && eliteId) lv = Math.max(lv, star * 10 - 2);
   }
-  const dg = dungeonId ? data.dungeons.get(dungeonId) : null;
-  const star = dg?.rank ?? m.rank;
   const elite = !fixed && eliteId ? data.elitePrefixes.find((e) => e.id === eliteId) : null;
   const em = elite?.mods ?? { muls: {}, other: {} };
   const E = data.balance.enemy;
@@ -260,7 +262,11 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
     }
     enemy.hp = Math.round(enemy.hp); enemy.mp = Math.round(enemy.mp);
     enemy.maxHp = enemy.hp; enemy.maxMp = enemy.mp; enemy.statsVersion = 1;
-    enemy.baseStats = { ...fixed };
+    enemy.baseStats = { ...fixed, level: lv };
+    if (placement) {
+      enemy.star = star;
+      if (enemy.skillProfile) enemy.skillProfile.level = lv;
+    }
   }
   if (dungeonId && data.worldRoutes?.version === 2 && !data.worldRoutes.legacyMap1Encounter
     && data.worldRoutes.nodes.some(node=>node.id === dungeonId)) {
