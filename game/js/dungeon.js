@@ -1,3 +1,4 @@
+import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js';
 import {horizonAllowance} from './horizon-skill-refresh.js';
 import { assertExpeditionWeight } from './equipment-weight.js';
 import { activeOnHitStacking } from './on-hit-status.js?v=status-after-mnd-1';
@@ -257,7 +258,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     ensureGuildRecords(data, game);
     Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision,
-      ...(data.worldRoutes.encounterRevision === 'world-enemy-v2' ? {enemyTacticsRevision:currentEnemyTacticsRevision} : {}),
+      ...(['world-enemy-v2', STAR1_ENCOUNTER_REVISION].includes(data.worldRoutes.encounterRevision) ? {enemyTacticsRevision:currentEnemyTacticsRevision} : {}),
       worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
       ...snapshotForestGateApproach(data),
       ...snapshotThundercrestBasicScope(data),

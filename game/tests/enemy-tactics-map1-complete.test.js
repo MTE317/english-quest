@@ -12,7 +12,8 @@ import {applyEnemyTacticsForRun,currentEnemyTacticsRevision,enemyTacticsSitesV1}
 import {enemyTacticsSitesV2} from '../js/enemy-tactics-map1-woods-road-hill.js';
 import {enemyTacticsSitesV3} from '../js/enemy-tactics-map1-complete.js';
 
-const data=await loadLiveData();
+// 各弾の編成網羅テストは、その弾を公開した時点の世界で検証する。
+const data=(await loadLiveData()).previousEnemyRedesignWorld;
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const castle='map1_castle', crown='map1_castle_lord', gate='map1_castle_mordred';
 function unit(id,site=castle){
