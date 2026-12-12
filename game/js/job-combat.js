@@ -1,3 +1,4 @@
+import {soulCondition,finishSoulAction} from './soul-skill-refresh.js';
 import {tacticsCondition, tacticsHealBonus, finishTacticsOpportunity} from './tactics-skill-refresh.js';
 import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js';
 import { gardenBeast, gardenMaxHp, gardenRule, gardenValue } from './garden-skill-refresh.js';
@@ -72,7 +73,7 @@ export function masterCondition(data, game, b, actor, target, condition = {}, sk
     case 'mp_threshold': return member.mp >= maxMp(data, member) * (condition.threshold ?? .5);
     case 'mp_half': return member.mp >= maxMp(data, member) * .5;
     case 'hp_below': return member.hp <= maxHp(data, member) * condition.threshold;
-    default: return tacticsCondition(b,actor,target,condition.when) ?? !condition.when;
+    default: return soulCondition(b,actor,target,condition.when) ?? tacticsCondition(b,actor,target,condition.when) ?? !condition.when;
   }
 }
 export function scopeMatches(skill, scope) {
@@ -481,6 +482,7 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
   if(member.hp>0&&hadGardenHp)member.hp=Math.min(member.hp,gardenMaxHp(maxHp(data,member),a));
   a.lastOpportunityRound = b.round;
   finishTacticsOpportunity(b,actor);
+  if (usesSkillRefresh(data,member)&&member.skillRefreshVersion>=10) finishSoulAction(b,actor,skill,performed,voluntary);
   finishTacticalOpportunity(data, game, b, actor, skill, voluntary && performed, voluntary);
   finishSpecialistOpportunity(data, game, b, actor, skill, voluntary && performed, voluntary);
   finishPursuitJumpOpportunity(data, game, b, actor, skill, voluntary && performed);
@@ -573,6 +575,8 @@ export function advancedSkillBlock(data, game, b, actor, skill) {
   if (rules.requires_shield && !(game.party[actor].equip.offhand && gearDef(data,game.party[actor].equip.offhand).slot==='shield')) return '盾の装備が必要';
   if (rules.tactics_proxy && !game.party.some((m,i)=>i!==actor && m.hp>0 && m.equip.weapon
     && !['petrify','sleep','freeze','stun','paralysis','confusion','charm'].some(id=>b.allies[i]?.statuses?.[id]))) return '武器を装備した行動可能な味方が必要';
+  if ((rules.soul_cost?.require??0) > (b.allies[actor].soul??0)) return '魂が足りない';
+  if (rules.soul_bounty_party_accuracy && !soulCondition(b,actor,b.allies[actor].soulMark?.target,'bounty_mark')) return '追跡中の生存敵が必要';
   if (rules.tactics_target_edges && !tacticsCondition(b,actor,b.allies[actor].tacticsTarget?.target,'designated_target')) return '標的の指定が必要';
   if (rules.field_guard && !activeField(game,b))return '属性の場が必要';
   if (rules.release_field && activeField(game,b)?.source!==actor)return '自分の属性の場が必要';
@@ -606,6 +610,7 @@ export function advancedTargetBlock(data, game, b, actor, skill, target, action)
   if (!skill.effect.additional) return '';
   const rule=skill.effect.rules??{};
   if (rule.gamble && rule.choose_mode && !['safe','risk'].includes(action.element)) return '堅実か大勝負を選んでください';
+  if (rule.soul_doom && b.enemies[target]?.boss) return 'ボスには死の宣告が効かない';
   if (rule.tactics_proxy && (action.sourceTarget===actor || !(game.party[action.sourceTarget]?.equip.weapon))) return '武器を装備した別の味方を選んでください';
   if (rule.proxy_attack && (!game.party[action.sourceTarget]?.hp||
     ['petrify','sleep','freeze','stun','paralysis','confusion','charm'].some(id=>b.allies[action.sourceTarget]?.statuses?.[id]))) return '行動できる味方を選んでください';
@@ -905,7 +910,7 @@ export function clearDefeatedTacticalTargets(b) {
   }
 }
 export function resetTacticalState(ally) {
-  for (const key of ['stance', 'duel', 'distance', 'tacticsTarget', 'tacticsNextSpeed', 'readGuard', 'clones', 'substitute', 'breathReady',
+  for (const key of ['stance', 'duel', 'distance', 'tacticsTarget', 'tacticsNextSpeed', 'soulMark', 'soulGhost', 'soulAim', 'soulPrevious', 'readGuard', 'clones', 'substitute', 'breathReady',
     'previousSelfRecovery', 'cloneDefense', 'cloneEnemySnapshot', 'mark', 'pursuit', 'jump', 'landingReady', 'previousPreparation', 'previousLanding']) delete ally[key];
   ally.prayer = 0;
   // 決着の余裕の一戦1回フラグは、蘇生しても戻さない。

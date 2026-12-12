@@ -3,9 +3,14 @@ const harmful = enemy => Object.keys(enemy?.statuses ?? {}).some(key => key !== 
 const weakened = enemy => Object.values(enemy?.debuffs ?? {}).some(x=>x?.[0]>0)
   || Object.values(enemy?.masterDebuffs ?? {}).some(x=>x.value>0) || Boolean(enemy?.statuses?.statdown);
 const gun = (skill, weapon) => weapon==='gun' && (!skill || skill.effect?.base==='weapon' && skill.effect?.tags?.includes('gunshot'));
-const direct = (b,actor,skill) => b.turn?.side==='ally' && b.turn.i===actor
-  && (!skill || skill.kind==='attack' && !skill.effect?.rules?.proxy_attack
-    && !skill.effect?.tags?.some(tag=>['reaction','trap','followup'].includes(tag)));
+// resolvePending clears the UI turn before resolving the paid native action.
+const ownAction=(b,actor,skill)=>{
+  const a=b.allies[actor], state=a?.advancedAction;
+  return Boolean(state&&a.currentActionClock===b.actionClock
+    && (skill ? state.skillId===skill.id : state.selectedNormal===true));
+};
+const direct=(b,actor,skill)=>ownAction(b,actor,skill)&&(!skill || skill.kind==='attack'
+  && !skill.effect?.rules?.proxy_attack && !skill.effect?.tags?.some(tag=>['reaction','trap','followup'].includes(tag)));
 const effects=(b,actor)=>Object.values(b.allies[actor]?.masterEffects??{});
 
 export function tacticsCondition(b,actor,target,when) {
@@ -29,6 +34,7 @@ export function tacticsOffense(b,actor,target,skill,weapon,rate,{reaction=false}
   for (const e of effects(b,actor)) {
     if (aim && gun(skill,weapon)) {accuracy+=e.tacticsAim??0;crit+=e.tacticsAim??0;}
     if (aim && harmful(enemy)) crit+=e.tacticsStatusCrit??0;
+    if (aim) damage+=e.tacticsDamage??0;
     if (aim && !skill?.isFinal) {
       damage+=e.tacticsDecisive??0;
       if (weakened(enemy)) damage+=e.tacticsExploit??0;
@@ -50,12 +56,13 @@ export function consumeTacticsGuard(b,actor) {
   for (const [key,e] of Object.entries(b.allies[actor].masterEffects??{})) if (e.tacticsGuard) delete b.allies[actor].masterEffects[key];
 }
 export function tacticsAttackSpent(b,actor,skill,weapon,targetsBefore) {
+  if (!direct(b,actor,skill)) return;
   for (const [key,e] of Object.entries(b.allies[actor].masterEffects??{}))
-    if (e.tacticsAim && gun(skill,weapon) || e.tacticsStatusCrit && targetsBefore.some(harmful)
+    if (e.tacticsDamage || e.tacticsAim && gun(skill,weapon) || e.tacticsStatusCrit && targetsBefore.some(harmful)
         || e.tacticsExploit && !skill?.isFinal && targetsBefore.some(weakened) || e.tacticsDecisive && !skill?.isFinal || e.tacticsUltimate)
       delete b.allies[actor].masterEffects[key];
 }
-export const tacticsHealBonus=(b,actor,skill)=>['heal','heal_all'].includes(skill?.kind)&&b.turn?.i===actor&&b.turn?.side==='ally'
+export const tacticsHealBonus=(b,actor,skill)=>['heal','heal_all'].includes(skill?.kind)&&ownAction(b,actor,skill)
   ? effects(b,actor).reduce((sum,e)=>sum+(e.tacticsUltimate??0)+(skill.isFinal?0:e.tacticsDecisive??0),0):0;
 export function consumeTacticsHeal(b,actor,skill) {
   if (tacticsHealBonus(b,actor,skill)>0) for (const [key,e] of Object.entries(b.allies[actor].masterEffects??{}))

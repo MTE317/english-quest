@@ -1,3 +1,4 @@
+import {soulCondition,soulSkillMultiplier,soulOutgoingBonus,beginSoulAction,finishSoulEnemy,grantSoul,canGhostStrike} from './soul-skill-refresh.js';
 import {tacticsOffense,tacticsCut,tacticsEvasion,tacticsEvadeCounter,consumeTacticsGuard,tacticsAttackSpent,consumeTacticsHeal,finishTacticsEnemy} from './tactics-skill-refresh.js';
 import { applySupportSkill, supportElementAffinity, supportElementPart, supportEntry, supportFieldResist,
   supportMpRate, supportPrevented, supportRule, supportSkillBlock, supportSkillPower, supportStatusRate,
@@ -374,6 +375,7 @@ export function allyElementMultiplier(data, game, b, index, element, magic = fal
   const target = game.party[index];
   const resist = element
     ? Object.values(b.allies[index].masterEffects??{}).reduce((sum,effect)=>sum+(effect.enchantGuard?.attributeResistance&&effect.enchantGuard.element===element?effect.enchantGuard.rate:0),0)
+      + (element==='dark'?ruleNumber(data,target,'soul_dark_resist'):0)
       + passiveRules(data,target).reduce((sum,p)=>sum+(p.sea_resist?.elements.includes(element)?p.sea_resist.rate:0),0)
       + passiveRules(data,target).reduce((total,p)=>total+(p.arcana_resist?.elements.includes(element)?p.arcana_resist.rate:0),0) + bval(b.partyBuffs, `eres:${element}`) + bval(b.incenseBuffs ?? {}, `eres:${element}`) + bval(b.allies[index].buffs, `eres:${element}`) + battleAffix(data,target, `ELEM_RES:${element}`, data) / 100 + partyPassive(data, game, b, 'party_eres')
       + masterBuff(data,game,b,index,`eres:${element}`)+supportFieldResist(game,b,element)
@@ -455,7 +457,7 @@ function endRound(data, game, b, onEnemyAction) {
 
 function expireDoom(data, b, unit, name) {
   const id = statusOfKind(unit, 'doom', data);
-  if (!id || --unit.statuses[id].turns > 0) return false;
+  if (!id || unit.statuses[id].soulTargetCountdown || --unit.statuses[id].turns > 0) return false;
   delete unit.statuses[id];
   log(b, name + 'に死の宣告が下った');
   return true;
@@ -545,7 +547,7 @@ const START_DOT = new Set(['dot', 'dot_strdown', 'dot_rising']);
 function tickStatuses(data, b, unit, name) {
   for (const [id, state] of Object.entries(unit.statuses)) {
     const st = data.statusEffects.get(id);
-    if (st?.persists || st?.kind === 'petrify' || st?.kind === 'doom') continue;
+    if (st?.persists && !state.soulExpiry || st?.kind === 'petrify' || st?.kind === 'doom') continue;
     if (--state.turns > 0 && st?.kind !== 'skip_once') continue;
     delete unit.statuses[id];
     if (st) log(b, name + 'の' + st.name + 'が治った');
@@ -1196,6 +1198,7 @@ export function actionOptions(data, game, b, i) {
       for (let index=0;index<b.enemies.length;index++) targetReasons[index] ||= temple4SelectedEnemyBlock(data,b,s,index);
     if (s.job==='necromancer' && ['attack','debuff'].includes(s.kind) && s.effect.tgt!=='all' && battleCombatGeneration(data,b)===DEX_COMBAT)
       for (let index=0;index<b.enemies.length;index++) targetReasons[index]=necromancerTargetBlock(data,b,s,index);
+    if (s.effect.rules?.soul_doom) for (let j=0;j<b.enemies.length;j++) if (b.enemies[j].boss) targetReasons[j]='ボスには死の宣告が効かない';
     if (s.effect.rules?.release_curse) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((_, index) => [index, ownCurseMark(b, i, index) ? '' : '自分の呪印がない'])));
     if (['archaeologist_A05', 'archaeologist_A08'].includes(s.id)) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((enemy, index) => [index, enemy.civicMarks?.[i] ? '' : '鑑定印がない'])));
     const allyTargetReasons = s.id === 'merchant_A03' || isMpTransfer(s) ? Object.fromEntries(game.party.map((_, index) => [index,
@@ -1321,6 +1324,7 @@ function refreshSkillAction(data, game, battle, actor, skill, action) {
   const member = game.party[actor];
   if (!refreshSkillAvailable(data, member, skill)) return { blocked: 'このスキルは使えない' };
   if (!skill.skillRefreshVersion) return { action };
+  if (skill.effect.rules?.soul_doom && battle.enemies[action.target]?.boss) return { blocked:'ボスには死の宣告が効かない' };
   const equipped = skill.isFinal ? member.loadout?.ultimate === skill.id : member.loadout?.actions?.includes(skill.id);
   if (!equipped) return { blocked: 'スキルを装備してください' };
   const reason = skillBlock(data, game, battle, actor, skill);
@@ -1418,6 +1422,7 @@ export function resolvePending(data, game, b, correct) {
   const chosenSkill = reserved && act.type==='landing' ? reserved.skill
     : act.type === 'skill' ? effectiveSkill(data, m, data.skills.get(act.skillId), { generation:battleCombatGeneration(data, b) }) : null;
   beginMasterAction(data, game, b, i, chosenSkill);
+  if (!chosenSkill && usesSkillRefresh(data,m) && m.skillRefreshVersion>=10) beginSoulAction(b,i,null);
   if (act.type === 'redesignGuard') {
     a.redesignGuard={through:b.round+1,cut:.4*cm};a.advancedAction.executed=true;log(b,m.name+'は防御した');
   } else if (act.type === 'attack') {
@@ -1520,7 +1525,7 @@ const allySeaEnchant=ally=>(ally.weaponEnchant?.remaining??0)>0;
 const seaC50=Object.freeze({mode:'split',equipmentElements:'C50'});
 function seaSkillFormula(b,skill){
   const rules=skill?.effect?.rules;
-  return rules?.sea_formula||rules?.sea_fixed ? {...(readCombatFormula(b)??seaC50),equipmentElements:'C50',affinityMode:'split'} : readCombatFormula(b);
+  return rules?.sea_formula||rules?.sea_fixed||rules?.soul_formula ? {...(readCombatFormula(b)??seaC50),...(rules.soul_formula?{referenceMode:'profile'}:{}),equipmentElements:'C50',affinityMode:'split'} : readCombatFormula(b);
 }
 function seaOnPrimaryKill(data,game,b,actor){
   const member=game.party[actor], ally=b.allies[actor];
@@ -1725,7 +1730,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     *(b.round<=1?(seaRules.sea_opening_power??1):1)
     *(a.seaOwnKillClock!=null&&a.seaOwnKillClock<b.actionClock?(seaRules.sea_own_kill_power??1):1)
     *(allySeaEnchant(a)&&seaRules.sea_enchanted_power?seaRules.sea_enchanted_power:1);
-  const mult = seaScale*((skill?.effect.m ?? 1) + (skill?.effect.rules?.rhythm_power ?? 0)*(a.advancedAction?.rhythmSpent ?? 0))
+  const mult = soulSkillMultiplier(b,i,skill)*seaScale*((skill?.effect.m ?? 1) + (skill?.effect.rules?.rhythm_power ?? 0)*(a.advancedAction?.rhythmSpent ?? 0))
     * (skill && base === 'weapon' && !(staged && wt?.id === 'greatsword') ? traits.weapon_skill_mul ?? 1 : 1)
     * (skill?.effect.rules?.blessed_multiplier && a.masterEffects?.blessing?.shield > 0 ? skill.effect.rules.blessed_multiplier : 1)
     * (a.stance ? skill?.effect.rules?.stance_multiplier ?? (a.stance.mode==='attack'?skill?.effect.rules?.attack_stance_multiplier:1) ?? 1 : 1)
@@ -1763,8 +1768,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const directBonus = !triggered ? (!skill ? 'NORMAL_DMG' : base==='weapon' && !qigong ? 'WEAPON_SKILL_DMG'
     : base==='mag' && kind==='mag' && !skill.effect.rules?.nature_beast ? 'MAGIC_DMG' : null) : null;
   const tactics=tacticsOffense(b,i,e,skill,wt?.id,key=>ruleNumber(data,m,key),{reaction:triggered});
-  const masterBonus=tactics.damage+masterDamageBonus(data,game,b,i,e,skill,els);
-  pm += masterBonus;
+  const soul=soulOutgoingBonus(b,i,e,skill,els,key=>ruleNumber(data,m,key));
+  const masterBonus=masterDamageBonus(data,game,b,i,e,skill,els);
+  pm += masterBonus+tactics.damage+soul.bonus;
   if(seaDirect){
     if(b.round<=1)pm+=ruleNumber(data,m,'sea_opening_damage');
     pm+=a.seaNextAttack?.clock!==b.actionClock?a.seaNextAttack?.rate??0:0;
@@ -1887,7 +1893,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const critBase = st.crit + (seaPrep?.crit??0) + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
   const accuracy = (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
-    + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + specialistAccuracy(b,i,skill,{selectedNormal,reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
+    + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + specialistAccuracy(b,i,skill,{selectedNormal,reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
   const refreshPenalty=usesSkillRefresh(data,m) ? ruleNumber(data,m,'refresh_accuracy_penalty') : 0;
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
   let total = 0;
@@ -1946,6 +1952,15 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
   if (wasAlive && enemy.hp <= 0 && game.party[i]) {
     const m = game.party[i];
     notePrimaryKill(b,i,e,primaryAction);
+    if (primaryAction && allowKillEffects && b.allies[i]?.advancedAction?.executed) {
+      const state=b.allies[i].advancedAction;
+      if (ruleNumber(data,m,'soul_on_kill')) grantSoul(b,i);
+      const refund=ruleNumber(data,m,'soul_kill_mp');
+      if (refund>0&&!state.soulKillMp) {
+        state.soulKillMp=true;
+        deliverBattleMp(b,{kind:'generation',recipient:m,maximum:maxMp(data,m),request:Math.floor(maxMp(data,m)*refund)});
+      }
+    }
     if(primaryAction&&allowKillEffects&&b.allies[i]?.advancedAction?.executed)seaOnPrimaryKill(data,game,b,i);
     if (allowKillEffects) {
       const recovery = duelVictory(data, game, b, i, e, primaryAction);
@@ -2071,6 +2086,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     }
     tacticsAttackSpent(b,i,skill,wt?.id,primaryHits.map(hit=>tacticsBefore[hit.target]));
     recordPrimaryHits(b,i,primaryHits);
+    if (skill?.effect.rules?.soul_gain_attack && primaryHits.some(hit=>hit.damage>0)) grantSoul(b,i);
     const order=a.strategistOrder;
     if(order && (order.type==='damage'||order.type==='flank' && !skill && primaryHits.some(h=>h.target===order.enemy&&h.damage>0)))
       delete a.strategistOrder;
@@ -2078,7 +2094,15 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     if(a.winCrit && (!skill||skill.job==='gambler'&&(!skill.effect.rules?.gamble||!a.advancedAction?.gambleRisk)))delete a.winCrit;
     for(const hit of primaryHits)if(a.analysisMarks?.[hit.target])delete a.analysisMarks[hit.target];
     const followupUsed=specialistFollowups(data,game,b,i,skill,cm,primaryTarget,secondaryTarget,primaryHits);
-    resolveFamiliar(data,game,b,i,skill,cm,primaryTarget,primaryHits,followupUsed);
+    const ghostTarget=!followupUsed ? canGhostStrike(b,i,skill,primaryHits) : undefined;
+    if (ghostTarget!=null) {
+      const proxy={id:'soul_ghost_followup',kind:'attack',elements:['dark'],effect:{base:'mag',master:true,element:'dark',
+        m:.5*(1+a.soulGhost.rate+ruleNumber(data,m,'soul_ghost_damage')),tags:['reaction','magic'],
+        rules:{soul_formula:true,attack_reference:{weights:{mag:1},equipment:['spell',1]}}}};
+      const hit=attackDamage(data,game,b,i,ghostTarget,proxy,cm,{reaction:true});
+      hitEnemy(data,game,b,i,ghostTarget,hit.damage,{...hit,prefix:'亡霊の追撃！',allowKillEffects:false});
+    }
+    resolveFamiliar(data,game,b,i,skill,cm,primaryTarget,primaryHits,followupUsed||ghostTarget!=null);
     if (a.advancedAction) a.advancedAction.actualDamage += actualDamage;
     if (!skill && cm === 1 && actualDamage > 0 && battleAffix(data,m, 'NORMAL_SKILL') > 0) {
       a.normalSkillReady = true;
@@ -2421,7 +2445,7 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
   const gearRate=(battleAffix(data,member, 'STATUS_RATE') + battleAffix(data,member, `STATUS_RATE:${targetId}`)) / 100;
   const authoredRate=supportStatusRate(data,member,id,base[1]);
   return inflictEnemy(data, b, target, [base[0], Math.min(.95,authoredRate+danceCharm)], cm,
-    (mods.stat_rate ?? 0) + skillRate + ruleNumber(data,member,'tactics_status_rate') + arcanaStatus + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
+    (mods.stat_rate ?? 0) + skillRate + ruleNumber(data,member,'tactics_status_rate') + (targetId==='bind'?ruleNumber(data,member,'soul_bind_rate'):0) + arcanaStatus + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
     { actor, potency: 1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0) + arcanaDot
       + (battleAffix(data,member, 'DOT_POWER') + battleAffix(data,member, `DOT_POWER:${targetId}`)) / 100) });
 }
@@ -2608,6 +2632,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   if (boost) a.currentBoost = boost;
   payAdvancedCosts(data,game,b,i,s,action);
   payMysticCosts(b, i, s);
+  if (usesSkillRefresh(data,m)&&m.skillRefreshVersion>=10) beginSoulAction(b,i,s);
   a.advancedAction.skillId=s.id;
   if (a.advancedAction.paidHp > 0) log(b, `${m.name}はHPを${a.advancedAction.paidHp}支払った`);
   m.mp -= spentMp;
@@ -2763,11 +2788,15 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       const blessingBonus = e.rules?.heal_own_blessing && ownedBlessing(b,i,t) ? e.rules.heal_own_blessing : 0;
       const low=game.party[t].hp<=maxHp(data,game.party[t])*.3;
       const lowBonus=low?(e.rules?.arcana_low_heal??1)*(1+ruleNumber(data,m,'arcana_low_target_healing')):1;
+      const soulRecovery=e.rules?.soul_self_heal ? 1+ruleNumber(data,m,'soul_self_heal_power')
+        +(a.advancedAction.soulPrior==='qigong'?ruleNumber(data,m,'soul_cycle'):0) : 1;
+      if (e.rules?.soul_cleanse) masterCure(data,game,b,i,t,e.rules.soul_cleanse,cm);
       const amount = e.rules?.ticket_heal ? maxHp(data,game.party[t])*e.rules.ticket_heal*cm
-        : e.rules?.heal_frac ? maxHp(data,game.party[t])*e.rules.heal_frac*cm
+        : e.rules?.heal_frac ? maxHp(data,game.party[t])*e.rules.heal_frac*cm*soulRecovery
         : healAmt()*(1+blessingBonus)*lowBonus*between(b,f(data,'ally_rand'));
       const directSpell=isMagicSkill(s)&&!e.rules?.ticket_heal&&!e.rules?.heal_frac;
       const v = basicJobHealing(data, game, b, i, t, directSpell ? receivedSpellHealing(data, b, game.party[t], amount) : amount, shieldRate);
+      if (e.rules?.soul_self_heal) a.advancedAction.soulHealing=v;
       a.advancedAction.disciplineHeal=v;
       log(b, `${game.party[t].name}のHPが ${v} 回復`);
       break;
@@ -2870,11 +2899,14 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     case 'status': {
       const ts = (action.targets ?? (e.tgt === 'all' ? livingEnemies(b) : attackTargets(b, 'enemy', target))).slice(0,e.target_limit??b.enemies.length);
       for (const t of ts) {
+        if (e.rules?.soul_doom && b.enemies[t].boss) continue;
         const low=e.rules?.low_hp_status;
         const state=low && b.enemies[t].hp<=b.enemies[t].maxHp*low.threshold ? [e.st[0],low.rate] : e.st;
         const applied = inflictByActor(data, game, b, i, t, state, cm);
         const id = data.statusByName.get(e.st?.[0])?.id ?? e.st?.[0];
         if (applied && e.status_turns && b.enemies[t].statuses[id]) {
+          if (e.rules?.soul_doom) b.enemies[t].statuses[id].soulTargetCountdown=true;
+          if (s.id==='V2-necromancer-A07') b.enemies[t].statuses[id].soulExpiry=true;
           const control = CONTROL_KINDS.has(data.statusEffects.get(id)?.kind);
           b.enemies[t].statuses[id].turns = b.enemies[t].boss && control ? Math.min(1, e.status_turns) : e.status_turns;
         }
@@ -3125,6 +3157,19 @@ function applyMasterAttackAfter(data, game, b, actor, target, skill, cm, result)
 function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action = {}) {
   const member = game.party[actor], ally = b.allies[actor], effect = skill.effect, rules = effect.rules ?? {};
   const living = game.party.map((m, i) => i).filter(i => game.party[i].hp > 0 && !isPetrified(b, i));
+  if (rules.soul_bounty_mark && b.enemies[target]?.hp>0)
+    ally.soulMark={target,turns:rules.soul_bounty_mark};
+  if (rules.soul_bounty_party_accuracy && b.enemies[ally.soulMark?.target]?.hp>0)
+    for (const t of living) grantMasterEffect(b,t,skill.id,{source:actor,soulAccuracy:{target:ally.soulMark.target,
+      rate:rules.soul_bounty_party_accuracy.rate*cm},remaining:rules.soul_bounty_party_accuracy.turns});
+  if (rules.soul_aim) ally.soulAim=1+(rules.soul_aim-1)*cm;
+  if (rules.soul_self_poison) {
+    const old=ally.statuses.poison;
+    ally.statuses.poison={turns:Math.max(4,old?.turns??0),n:1,potency:1,actor};
+    log(b,member.name+'は苦行で自ら毒を受けた');
+  }
+  if (rules.soul_ghost) ally.soulGhost={turns:rules.soul_ghost.turns,clock:b.actionClock,
+    rate:rules.soul_ghost.bonus*cm};
   const order=rules.tactics_order;
   const previewEffect=(who,key,value,remaining=1,untilDirect=true)=>grantMasterEffect(b,who,`${skill.id}:${key}`,{
     [key]:value,remaining,untilDirect,source:actor});
@@ -3154,7 +3199,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
       const apply=(key,val)=>previewEffect(t,key,val,order.turns??1,!order.turns);
       if (order.type==='speed'||order.type==='ultimate') b.allies[t].tacticsNextSpeed=Math.max(b.allies[t].tacticsNextSpeed??0,
         order.type==='speed'?value:order.speed*cm);
-      if (order.type==='damage') grantMasterEffect(b,t,`${skill.id}:damage`,{nextDamage:{rate:value,nextDirect:true},untilDirect:true,remaining:1});
+      if (order.type==='damage') apply('tacticsDamage',value);
       if (order.type==='guard') apply('tacticsGuard',value);
       if (order.type==='exploit') apply('tacticsExploit',value);
       if (order.type==='decisive') apply('tacticsDecisive',value);
@@ -4025,7 +4070,13 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   const cancelCharge=()=>{if(charge)log(b, `${enemy.name}の構えが崩れた`);};
   const trapBlocked = ['sleep','freeze','stun','petrify'].some(id=>enemy.statuses[id]);
   b.enemyActionClock = (b.enemyActionClock ?? 0) + 1;
-  const finish=(intent={})=>{finishCompanionEnemyAction(b);finishArcaneEnemy(data,game,b,e,intent);finishCivicEnemy(b,e);finishTacticsEnemy(b,e);};
+  const finish=(intent={})=>{finishCompanionEnemyAction(b);finishArcaneEnemy(data,game,b,e,intent);finishCivicEnemy(b,e);finishTacticsEnemy(b,e);finishSoulEnemy(b,e);
+    const doom=enemy.statuses.doom;
+    if (enemy.hp>0&&doom?.soulTargetCountdown&&--doom.turns<=0) {
+      delete enemy.statuses.doom;
+      enemy.hp=0;cancelCharge();log(b,enemy.name+'に死の宣告が下った');
+    }
+  };
   snapshotCloneDefense(b);
   // 罠は対象の行動機会に一度発動。反撃や資源蓄積を再帰させない。
   const triggered = (b.masterTraps ?? []).filter(trap => trap.target === e);
@@ -4314,7 +4365,9 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       return bval(b.partyBuffs, 'cut') + bval(ta.buffs, 'cut')
         + (memberMods(data, target).damage_cut ?? 0) + gearCut + (typeMagic ? 0 : bval(ta.buffs, 'pcut'))
         + masterBuff(data, game, b, t, 'cut') + masterBuff(data, game, b, t, typeMagic ? 'mcut' : 'pcut')
-        + masterCutBonus(data, game, b, t, typeMagic, e, splitIncoming ? elements : undefined) + tacticsCut(b,t,e,key=>ruleNumber(data,target,key)) + mysticCut(data, game, b, t, typeMagic, elements)
+        + masterCutBonus(data, game, b, t, typeMagic, e, splitIncoming ? elements : undefined) + tacticsCut(b,t,e,key=>ruleNumber(data,target,key))
+        + (soulCondition(b,t,e,'bounty_mark')?ruleNumber(data,target,'soul_bounty_cut'):0)
+        + mysticCut(data, game, b, t, typeMagic, elements)
         + (counterStance?.cut ?? 0) + readGuardCut(b, t, typeMagic, elements)
         + (masterCover && t !== original ? (masterCover.cover.cut ?? 0) + ruleNumber(data, game.party[t], 'cover_damage_cut') : 0)+orderCut+civicIncomingCut(data,game,b,t,e)+natureIncomingCut(data,game,b,t)
         +(splitIncoming ? legendCut+legendaryElementCut(data,target,elements[0]) : legendaryIncomingCut(data,game,b,t,elements[0]))+finalIncomingCut(data,game,b,t,elements);
