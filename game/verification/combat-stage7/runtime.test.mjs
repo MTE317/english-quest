@@ -154,3 +154,24 @@ test('explicit equipment-element comparison is isolated from default and pre-Sta
     assert.equal(lab.combatFormula?.outgoingElementGroup,s.generation?'equipment-v1':undefined);
   }
 });
+
+test('retirement refunds only the exact historical Stage 7 paid receipt, once; public data stays unchanged',()=>{
+  const old=structuredClone(live);
+  const id='common_mana_afterglow', member=old.party[0], unproven=old.party[1];
+  member.ap=20;member.learned.push(id);
+  member.stage7={paid:{[id]:15,warrior_A01:10}};
+  unproven.ap=20;unproven.learned.push(id);
+  const noVerification=createStage7(data,old);
+  assert.equal(noVerification.game.party[0].ap,20);
+  const migrated=createStage7(data,old,{verification:true,sources});
+  assert.equal(migrated.game.party[0].ap,35);
+  assert.deepEqual(migrated.game.party[0].stage7.manaAfterglowRefund,{id,ap:15});
+  assert.deepEqual(migrated.game.party[0].stage7.paid,{warrior_A01:10});
+  assert.deepEqual(migrated.game.party[0].retiredManaAfterglow,{learned:true,commonTree:false});
+  assert.equal(migrated.game.party[1].ap,20);
+  assert.equal(migrated.game.party[1].stage7.manaAfterglowRefund,undefined);
+  assert(!migrated.skills.has(id));
+  const resumed=createStage7(data,JSON.parse(JSON.stringify(migrated.game)),{verification:true,sources});
+  assert.equal(resumed.game.party[0].ap,35);
+  assert.equal(old.party[0].ap,20);
+});

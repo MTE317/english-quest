@@ -44,7 +44,6 @@ const DISPLAY_COPY = {
     2: '支援の歌と光属性攻撃が強くなる。',
     3: '支援の歌と光・水属性攻撃が強くなる。',
   },
-  common_mana_afterglow: '戦闘後に自分のMPを少し回復する。',
   paladin_A07: '自分にかけた加護を1つ使い、しばらく味方全員への攻撃ダメージを減らす。',
   dark_knight_P04: {
     1: 'HPが4割以下の間、攻撃で受けるダメージが減る。',
@@ -466,7 +465,6 @@ export function revisedSkillCopy(skill, level) {
 
 const COMMON_COPY = {
   vit1: '自分の最大HPが上がる。',
-  mana_afterglow: '戦闘後に自分のMPを少し回復する。',
   str1: '自分の力が上がる。',
   mag1: '自分の魔力が上がる。',
   learn: '旧仕様の習得記録です。現在は発動しません。',

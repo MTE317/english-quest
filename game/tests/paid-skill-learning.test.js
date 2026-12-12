@@ -66,7 +66,7 @@ test('旧職業技能は費用相当APを返し、保存再開・全滅復元で
   const run = { snapshot: structuredClone(game) };
   normalizeGame(data, game, run);
   assert.equal(member.ap, expected);
-  assert.deepEqual(member.learned, ['common_mana_afterglow']);
+  assert.deepEqual(member.learned, []);
   assert.equal(member.skillUseLevels, undefined);
   assert.ok(!isLearned(member, data.skills.get('warrior_A01')));
   assert.equal(run.snapshot.party[0].ap, expected);
@@ -81,7 +81,7 @@ test('旧職業技能は費用相当APを返し、保存再開・全滅復元で
   normalizeGame(data, resumed.game, resumed.run);
   resumed.wipe();
   assert.equal(resumed.game.party[0].ap, expected);
-  assert.deepEqual(resumed.game.party[0].learned, ['common_mana_afterglow']);
+  assert.deepEqual(resumed.game.party[0].learned, []);
 });
 
 test('新規セーブは保存再読込でも初期APと未修得状態を維持する', () => {

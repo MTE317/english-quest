@@ -12,11 +12,11 @@ class TestSkillMaster(unittest.TestCase):
         cls.by_id = {s['designId']:s for s in cls.ledger['skills']}
 
     def test_inventory_and_compatibility(self):
-        self.assertEqual(len(self.by_id), 850)
+        self.assertEqual(len(self.by_id), 849)
         self.assertEqual(self.ledger['skillCounts']['byKind'],
-                         {'active':461, 'passive':338, 'ultimate':50, 'common':1})
-        self.assertEqual(len({s['jobId'] for s in self.by_id.values() if s['kind'] != 'common'}), 50)
-        self.assertEqual(self.ledger['skillCounts']['provisionalRuntimeId'], 698)
+                         {'active':461, 'passive':338, 'ultimate':50})
+        self.assertEqual(len({s['jobId'] for s in self.by_id.values()}), 50)
+        self.assertEqual(self.ledger['skillCounts']['provisionalRuntimeId'], 697)
         self.assertEqual(self.ledger['skillCounts']['unresolvedRuntimeId'], 152)
         self.assertEqual(len(self.ledger['skillCounts']['unlinkedRuntimeIds']), 66)
         for s in self.by_id.values():
@@ -29,7 +29,7 @@ class TestSkillMaster(unittest.TestCase):
                 self.assertIsNone(s['legacyEvidence']['runtimeId'])
 
     def test_b_price_and_prerequisite_graph(self):
-        self.assertEqual(self.ledger['skillCounts']['totalApB'], 75940)
+        self.assertEqual(self.ledger['skillCounts']['totalApB'], 75925)
         self.assertEqual(self.ledger['skillCounts']['proposedPrerequisites'], 20)
         for s in self.by_id.values():
             self.assertEqual([level['level'] for level in s['levels']], list(range(1, s['levelMax']+1)))
@@ -50,18 +50,19 @@ class TestSkillMaster(unittest.TestCase):
         actives = Counter(s['capacity'] for s in self.by_id.values() if s['kind'] == 'active')
         self.assertEqual(actives, {1:17, 2:329, 3:103, 4:12})
 
-    def test_ultimate_and_common_not_regular_capacity_or_investment(self):
+    def test_ultimate_not_regular_capacity_or_investment(self):
         for s in self.by_id.values():
             if s['kind'] == 'ultimate':
                 self.assertIsNone(s['capacity'])
                 self.assertEqual((s['effectCandidate']['ex'], s['baseMp'], s['levelMax'], s['ap']['total']),
                                  (100, 0, 1, 60))
                 self.assertIsNone(s['levels'][0]['multiplier'])
-            if s['kind'] in ('ultimate', 'common'):
+            if s['kind'] == 'ultimate':
                 self.assertFalse(s['ap']['countsForUltimate'])
                 self.assertFalse(s['ap']['countsForMastery'])
-        self.assertIn('common-post-battle-mp-policy-unresolved',
-                      self.by_id['V2-common-P01']['activation']['reasons'])
+        self.assertNotIn('V2-common-P01', self.by_id)
+        self.assertEqual(self.ledger['retiredSkillIds'], ['V2-common-P01'])
+        self.assertNotIn('common_mana_afterglow', self.ledger['skillCounts']['unlinkedRuntimeIds'])
 
 
 if __name__ == '__main__':

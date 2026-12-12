@@ -71,9 +71,9 @@
       "remaining": 50
     },
     "common": {
-      "total": 1,
+      "total": 0,
       "states": {
-        "未実装": 1,
+        "未実装": 0,
         "部分実装": 0,
         "実装済み・未検証": 0,
         "実装済み・テスト済み": 0,
@@ -85,7 +85,7 @@
       "tested": 0,
       "fired": 0,
       "published": 0,
-      "remaining": 1
+      "remaining": 0
     },
     "equipment": {
       "total": 758,

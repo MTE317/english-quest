@@ -7,6 +7,7 @@ import json
 ROOT = Path(__file__).resolve().parents[3]
 DISPLAY_ROWS = {"アクティブ": 461, "パッシブ": 338, "奥義": 50, "共通": 1}
 KEYS = {"アクティブ": "active", "パッシブ": "passive", "奥義": "ultimate", "共通": "common"}
+RETIRED_DESIGN = {'V2-common-P01': 'common_mana_afterglow'}
 SAFE_MAPPING = {"same_id_name", "unique_same_job_name"}
 
 def require(ok, what):
@@ -46,6 +47,13 @@ def build_skill_master(repo_root=ROOT):
     runtime509 = table(root, 'combat-integration/skill-runtime-ledger.csv', 'runtime_id')
     require(Counter(r['スキル種別'] for r in base.values()) == DISPLAY_ROWS, 'v2 split')
     require(ap.keys() == base.keys() == map509.keys(), 'AP / runtime mappings must cover all design IDs')
+    # Keep the date-stamped PR evidence intact; only active/composable inputs are removed.
+    for key, retired_runtime in RETIRED_DESIGN.items():
+        require(base[key]['スキル種別'] == '共通' and ap[key]['current_id'] == retired_runtime
+            and map509[key]['mapped_current_id'] == retired_runtime, 'retired identity drift '+key)
+        for source in (base, ap, map509):
+            del source[key]
+        del runtime509[retired_runtime]
     for cat, rows in (('アクティブ', active), ('パッシブ', passive), ('奥義', ultimate)):
         require(set(rows) == {k for k,r in base.items() if r['スキル種別'] == cat}, 'v3 inventory: '+cat)
     skills = []
@@ -56,7 +64,6 @@ def build_skill_master(repo_root=ROOT):
         kind = initial['スキル種別']
         maximum = int(initial['最大Lv案'])
         capacity = portable_number(initial['容量候補'])
-        common = kind == '共通'
         effect = switch(initial, ('category','効果分類'), ('target','対象'), ('reference','参照能力・基礎'),
                         ('attribute','属性／合成'), ('equipment','装備条件'), ('unit','倍率単位'),
                         ('chance','基礎付与率（Lv1→最大）'), ('duration','持続'), ('trigger','発動条件'),
@@ -132,8 +139,6 @@ def build_skill_master(repo_root=ROOT):
         reasons = ['candidate-v3-effect-not-compiled']
         if runtime_id is None:
             reasons.append('runtime-id-unresolved')
-        if common:
-            reasons.append('common-post-battle-mp-policy-unresolved')
         if kind == '奥義':
             reasons.append('ultimate-inheritance-and-equipment-rules-unresolved')
         unresolved.append({'designId':key, 'reasons':reasons, 'review':review,
@@ -161,7 +166,7 @@ def build_skill_master(repo_root=ROOT):
             complete.add(node)
     for node in edges:
         validate_course(node, set())
-    return {'skills':skills, 'skillUnresolved':unresolved,
+    return {'skills':skills, 'skillUnresolved':unresolved, 'retiredSkillIds':sorted(RETIRED_DESIGN),
             'skillCounts':{'byKind':dict(Counter(s['kind'] for s in skills)),
                            'bySkillSourcePR':dict(Counter(str(s['source']['effect']) for s in skills)),
                            'provisionalRuntimeId':len(runtime_links),

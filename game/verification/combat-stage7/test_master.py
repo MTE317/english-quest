@@ -27,7 +27,7 @@ class MasterTest(unittest.TestCase):
         self.assertEqual(len(m["affixFamilies"]), 56)
         self.assertEqual(sum(x["in507"] for x in m["effectIds"]), 181)
         self.assertEqual(Counter(v["kind"] for v in m["skills"]),
-                         {"active": 461, "passive": 338, "ultimate": 50, "common": 1})
+                         {"active": 461, "passive": 338, "ultimate": 50})
         self.assertTrue(all(len(sha) == 64 for sha in m["sourceSha256"].values()))
 
     def test_rebuilding_exact_inputs_is_deterministic(self):

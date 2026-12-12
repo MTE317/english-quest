@@ -1,6 +1,5 @@
 ﻿id,name,level,points,kind,effect,ap_to_learn
 vit1,体力の心得I,2,1,passive,最大HP+5%,10
-mana_afterglow,魔力の余韻,3,1,passive,戦闘が終わったときMP最大の10%回復,10
 str1,力の心得,5,1,passive,STR+3%,10
 mag1,魔の心得,5,1,passive,MAG+3%,10
 learn,学びの心,8,1,retired,効果なし（旧習得記録のみ）,10

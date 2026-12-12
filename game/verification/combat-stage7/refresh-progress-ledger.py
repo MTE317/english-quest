@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 DESIGN = ROOT / "docs" / "design"
 COUNTS = {
-    "job": 50, "active": 461, "passive": 338, "ultimate": 50, "common": 1,
+    "job": 50, "active": 461, "passive": 338, "ultimate": 50, "common": 0,
     "equipment": 758, "affix_family": 56, "affix_effect": 181,
     "normal": 168, "seasonal": 10, "strong": 11, "bounty": 19, "boss": 28,
     "affinity": 236, "formation": 521, "dungeon": 45,
@@ -126,7 +126,7 @@ def inventory(master, gear):
         rows.append(row("dungeon", d["site"], "部分実装", evidence="#537",
                         scope="隔離で当該地点の配置はテスト済み。自然攻略・入手経路は未完", test=True))
     keys = {(r["category"], r["id"]) for r in rows}
-    if len(keys) != len(rows) or collections.Counter(r["category"] for r in rows) != COUNTS:
+    if len(keys) != len(rows) or collections.Counter(r["category"] for r in rows) != collections.Counter(COUNTS):
         raise ValueError("designed rows changed: update denominators with evidence, rather than guessing")
     return sorted(rows, key=lambda r: (list(COUNTS).index(r["category"]), r["id"]))
 
