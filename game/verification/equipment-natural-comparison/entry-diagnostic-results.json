@@ -1,0 +1,560 @@
+[
+  {
+    "ordinal": 27,
+    "site": "map2_sluice_ruins",
+    "floor": 2,
+    "foes": [
+      [
+        "marsh_frog",
+        5
+      ],
+      [
+        "mud_slime",
+        6
+      ]
+    ],
+    "sameLearnedAndLoadouts": true,
+    "orig": [
+      12,
+      22
+    ],
+    "alignment": [
+      [
+        278,
+        15
+      ],
+      [
+        430,
+        62
+      ],
+      [
+        256,
+        66
+      ],
+      [
+        300,
+        26
+      ],
+      [
+        243,
+        14
+      ],
+      [
+        223,
+        39
+      ]
+    ],
+    "bh": [
+      {
+        "weapon": "bow_t2",
+        "uid": 48,
+        "enh": 2,
+        "startingHp": 300,
+        "startingMp": 26,
+        "legal": [
+          [
+            "V2-thief-A01",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A02",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A05",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A03",
+            ""
+          ]
+        ]
+      },
+      {
+        "weapon": "dagger_starter",
+        "uid": 7,
+        "enh": 0,
+        "startingHp": 300,
+        "startingMp": 26,
+        "legal": [
+          [
+            "V2-thief-A01",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A02",
+            "弓・銃が必要"
+          ],
+          [
+            "V2-bounty_hunter-A05",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A03",
+            "弓・銃が必要"
+          ]
+        ]
+      },
+      {
+        "weapon": "dr1_aim_gun",
+        "uid": 23,
+        "enh": 2,
+        "startingHp": 300,
+        "startingMp": 26,
+        "legal": [
+          [
+            "V2-thief-A01",
+            "短剣・弓が必要"
+          ],
+          [
+            "V2-bounty_hunter-A02",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A05",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A03",
+            ""
+          ]
+        ]
+      }
+    ],
+    "sameEntry": [
+      {
+        "wins": 12,
+        "total": 12,
+        "questions": 15.42,
+        "netMp": 58.58,
+        "actions": {
+          "attack": 161,
+          "heal_all": 4,
+          "heal": 8,
+          "item": 12
+        },
+        "attackSkills": {
+          "V2-bounty_hunter-A02": 30,
+          "V2-warrior-A02": 12,
+          "V2-black_mage-A01": 20,
+          "V2-hunter-A01": 24,
+          "V2-knight-A03": 14,
+          "V2-black_mage-A02": 6
+        }
+      },
+      {
+        "wins": 12,
+        "total": 12,
+        "questions": 21.08,
+        "netMp": 62.33,
+        "actions": {
+          "attack": 211,
+          "heal_all": 11,
+          "heal": 12,
+          "item": 19
+        },
+        "attackSkills": {
+          "V2-thief-A01": 14,
+          "V2-black_mage-A01": 36,
+          "V2-hunter-A01": 24,
+          "V2-warrior-A02": 12,
+          "V2-knight-A03": 20
+        }
+      },
+      {
+        "wins": 12,
+        "total": 12,
+        "questions": 16.33,
+        "netMp": 67.42,
+        "actions": {
+          "attack": 174,
+          "heal_all": 4,
+          "item": 12,
+          "heal": 6
+        },
+        "attackSkills": {
+          "V2-black_mage-A01": 27,
+          "V2-hunter-A01": 24,
+          "V2-bounty_hunter-A02": 30,
+          "V2-warrior-A02": 12,
+          "V2-knight-A03": 19,
+          "V2-black_mage-A02": 5
+        }
+      }
+    ],
+    "forced": [
+      {
+        "actor": 0,
+        "shared": "V2-warrior-A01",
+        "paired": [
+          {
+            "job": "warrior",
+            "weapon": "w2_fist_evade",
+            "power": 69,
+            "spell": 0,
+            "attempts": [
+              {
+                "skill": null,
+                "count": 12,
+                "dmg": 63.08,
+                "mp": -4
+              },
+              {
+                "skill": "V2-warrior-A01",
+                "count": 12,
+                "dmg": 107,
+                "mp": 7
+              }
+            ]
+          },
+          {
+            "job": "warrior",
+            "weapon": "w2_fist_evade",
+            "power": 72,
+            "spell": 0,
+            "attempts": [
+              {
+                "skill": null,
+                "count": 12,
+                "dmg": 64.75,
+                "mp": -4
+              },
+              {
+                "skill": "V2-warrior-A01",
+                "count": 12,
+                "dmg": 109.67,
+                "mp": 7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "actor": 5,
+        "shared": "V2-black_mage-A01",
+        "paired": [
+          {
+            "job": "black_mage",
+            "weapon": "tome_t2",
+            "power": 61,
+            "spell": 31,
+            "attempts": [
+              {
+                "skill": null,
+                "count": 12,
+                "dmg": 130.75,
+                "mp": -6.17
+              },
+              {
+                "skill": "V2-black_mage-A01",
+                "count": 12,
+                "dmg": 247.25,
+                "mp": 6.83
+              }
+            ]
+          },
+          {
+            "job": "black_mage",
+            "weapon": "tome_t4",
+            "power": 50,
+            "spell": 47,
+            "attempts": [
+              {
+                "skill": null,
+                "count": 12,
+                "dmg": 113.17,
+                "mp": -5
+              },
+              {
+                "skill": "V2-black_mage-A01",
+                "count": 12,
+                "dmg": 297.5,
+                "mp": 7
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ordinal": 26,
+    "site": "map2_sluice_ruins",
+    "floor": 1,
+    "foes": [
+      [
+        "marsh_frog",
+        5
+      ],
+      [
+        "mud_slime",
+        6
+      ]
+    ],
+    "sameLearnedAndLoadouts": true,
+    "orig": [
+      10,
+      16
+    ],
+    "alignment": [
+      [
+        321,
+        32
+      ],
+      [
+        394,
+        73
+      ],
+      [
+        238,
+        71
+      ],
+      [
+        273,
+        34
+      ],
+      [
+        292,
+        32
+      ],
+      [
+        205,
+        47
+      ]
+    ],
+    "bh": [
+      {
+        "weapon": "bow_t2",
+        "uid": 48,
+        "enh": 2,
+        "startingHp": 273,
+        "startingMp": 34,
+        "legal": [
+          [
+            "V2-thief-A01",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A02",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A05",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A03",
+            ""
+          ]
+        ]
+      },
+      {
+        "weapon": "dagger_starter",
+        "uid": 7,
+        "enh": 0,
+        "startingHp": 273,
+        "startingMp": 34,
+        "legal": [
+          [
+            "V2-thief-A01",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A02",
+            "弓・銃が必要"
+          ],
+          [
+            "V2-bounty_hunter-A05",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A03",
+            "弓・銃が必要"
+          ]
+        ]
+      },
+      {
+        "weapon": "dr1_aim_gun",
+        "uid": 23,
+        "enh": 2,
+        "startingHp": 273,
+        "startingMp": 34,
+        "legal": [
+          [
+            "V2-thief-A01",
+            "短剣・弓が必要"
+          ],
+          [
+            "V2-bounty_hunter-A02",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A05",
+            ""
+          ],
+          [
+            "V2-bounty_hunter-A03",
+            ""
+          ]
+        ]
+      }
+    ],
+    "sameEntry": [
+      {
+        "wins": 12,
+        "total": 12,
+        "questions": 14.58,
+        "netMp": 84.33,
+        "actions": {
+          "attack": 160,
+          "item": 7,
+          "heal": 4,
+          "heal_all": 4
+        },
+        "attackSkills": {
+          "V2-bounty_hunter-A02": 29,
+          "V2-warrior-A02": 24,
+          "V2-black_mage-A01": 22,
+          "V2-hunter-A01": 28,
+          "V2-knight-A03": 15,
+          "V2-thief-A01": 1,
+          "V2-black_mage-A02": 2
+        }
+      },
+      {
+        "wins": 12,
+        "total": 12,
+        "questions": 18,
+        "netMp": 83.58,
+        "actions": {
+          "attack": 194,
+          "item": 12,
+          "heal_all": 4,
+          "heal": 6
+        },
+        "attackSkills": {
+          "V2-thief-A01": 25,
+          "V2-black_mage-A01": 32,
+          "V2-hunter-A01": 35,
+          "V2-warrior-A02": 24,
+          "V2-knight-A03": 11,
+          "V2-black_mage-A02": 2
+        }
+      },
+      {
+        "wins": 12,
+        "total": 12,
+        "questions": 17.42,
+        "netMp": 88.83,
+        "actions": {
+          "attack": 184,
+          "item": 13,
+          "heal_all": 4,
+          "heal": 8
+        },
+        "attackSkills": {
+          "V2-bounty_hunter-A02": 33,
+          "V2-black_mage-A01": 29,
+          "V2-hunter-A01": 30,
+          "V2-warrior-A02": 24,
+          "V2-knight-A03": 15,
+          "V2-black_mage-A02": 1
+        }
+      }
+    ],
+    "forced": [
+      {
+        "actor": 0,
+        "shared": "V2-warrior-A01",
+        "paired": [
+          {
+            "job": "warrior",
+            "weapon": "w2_fist_evade",
+            "power": 69,
+            "spell": 0,
+            "attempts": [
+              {
+                "skill": null,
+                "count": 12,
+                "dmg": 63.17,
+                "mp": 0
+              },
+              {
+                "skill": "V2-warrior-A01",
+                "count": 12,
+                "dmg": 107.42,
+                "mp": 7
+              }
+            ]
+          },
+          {
+            "job": "warrior",
+            "weapon": "w2_fist_evade",
+            "power": 72,
+            "spell": 0,
+            "attempts": [
+              {
+                "skill": null,
+                "count": 12,
+                "dmg": 64.83,
+                "mp": -3
+              },
+              {
+                "skill": "V2-warrior-A01",
+                "count": 12,
+                "dmg": 109.92,
+                "mp": 7
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "actor": 5,
+        "shared": "V2-black_mage-A01",
+        "paired": [
+          {
+            "job": "black_mage",
+            "weapon": "tome_t2",
+            "power": 61,
+            "spell": 31,
+            "attempts": [
+              {
+                "skill": null,
+                "count": 12,
+                "dmg": 119.58,
+                "mp": -4
+              },
+              {
+                "skill": "V2-black_mage-A01",
+                "count": 12,
+                "dmg": 222.75,
+                "mp": 6.92
+              }
+            ]
+          },
+          {
+            "job": "black_mage",
+            "weapon": "tome_t4",
+            "power": 50,
+            "spell": 47,
+            "attempts": [
+              {
+                "skill": null,
+                "count": 12,
+                "dmg": 107.5,
+                "mp": 0
+              },
+              {
+                "skill": "V2-black_mage-A01",
+                "count": 12,
+                "dmg": 282.58,
+                "mp": 7
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

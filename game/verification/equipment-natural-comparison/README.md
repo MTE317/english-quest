@@ -76,3 +76,28 @@ BATTLES=5 SAMPLES=1 sh game/verification/equipment-natural-comparison/run.sh
 | 2 | 447問 | 395問 | 464問 |
 
 重量制だけは +6問／−52問で方向が一致しない。刷新群の追加分は各23問／69問だが、装備個体・武器選択・技能の利用可否・戦闘中の行動が連動するため、これだけで装備の基礎能力が過小とは判定できない。重量上限や敵の数値は据え置いた。再現には本稿の手順に `--battles=30`、現行／刷新用の `--equipment-audit=current/refresh` と並べて追加条件 `--equipment-audit=weight` を指定する。
+
+### 同じ戦闘での追加試験：武器条件による技の不発生
+
+シード2で戦闘相手・階・ジョブ・Lv・習得済み技能・技能Lv・装着技能が一致し、自然進行で刷新の出題増が最大だった2戦を再現。水門跡1F（26戦目）と2F（27戦目）、ヌマガエルLv5・泥スライムLv6。各個体の開始HP・MP・道具数は、両群が実際に持っていた少ない方に揃え、現行側の敵・戦闘条件と共通の12乱数を使った。試験用の第3条件は、刷新側の賞金稼ぎに**既に倉庫にあった照準銃（エピック★1+2）を1本だけ手動装備**。技能・AP・消費アイテム・敵・他5人の装備を変更していない。
+
+| 戦闘 | 現行 | 刷新・初期短剣 | 刷新・所持済み照準銃 |
+|---|---:|---:|---:|
+| 26戦目：平均出題 | 14.58 | 18.00 | 17.42 |
+| 27戦目：平均出題 | 15.42 | 21.08 | 16.33 |
+| 26戦目：追矢使用（12試行合計） | 29 | 0 | 33 |
+| 27戦目：追矢使用（12試行合計） | 30 | 0 | 30 |
+
+全ケース12/12勝。刷新の黒魔道士の同一魔法は、開始時に同じ敵へ同じ正解で放つと、平均実ダメージが26戦目222.75→282.58、27戦目247.25→297.50に上がった。戦士の同一武器技も微増で、装備全般の火力低下とは言えない。一方、賞金稼ぎの「追矢」は短剣で `弓・銃が必要`、照準銃なら使用可能。装着し直しても習得・セット済みの盗賊技は消えないが、銃を持っている間だけ `短剣・弓が必要` で使えない。銃に替えると刷新に比べ平均MP純消費はそれぞれ+5.25・+5.09。**転職後に武器と主力技をセットで確認**する価値を示すもので、他のシード・敵・最終区画への一般化や、武器と既存技能を自動で外すルール変更は行わない。
+
+修正前の本PR headで再現（重い生ログはローカルだけに出力。成果物は[同一戦闘比較JSON](entry-diagnostic-results.json)）。
+
+```sh
+for arm in current refresh; do
+  node --max-old-space-size=512 game/verification/difficulty-design/campaign-play.mjs \
+    --public-audit --public-branches --trace-entry --case=public80 --battles=30 --samples=1 \
+    --seed-start=2 --equipment-audit="$arm" --equipment-entry-snapshots > "/tmp/eq-entry-$arm-2.json"
+done
+node game/verification/equipment-natural-comparison/entry-diagnostic.mjs \
+  /tmp/eq-entry-current-2.json /tmp/eq-entry-refresh-2.json 12
+```

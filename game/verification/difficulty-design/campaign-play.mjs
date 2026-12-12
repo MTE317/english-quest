@@ -75,6 +75,7 @@ const perCase=Number(get('samples',8)), limit=Number(get('battles',300)), seedSt
 assert(Number.isSafeInteger(seedStart)&&seedStart>=1);
 assert.ok(Number.isSafeInteger(perCase)&&perCase>=1&&Number.isSafeInteger(limit)&&limit>=1);
 const traceEntry=process.argv.includes('--trace-entry');
+if(args.includes('--equipment-entry-snapshots'))assert(equipmentAudit&&limit<=30,'entry snapshot diagnostics are bounded to 30 fights');
 const traceProgression=process.argv.includes('--trace-progression');
 const traceNamedLoot=process.argv.includes('--trace-named-loot');
 const traceFinalSupport=process.argv.includes('--trace-final-support');
@@ -831,6 +832,9 @@ function campaign(opts, seed) {
    const observedEnemyAction=counterTrace?(i,name)=>{
     if(b.enemies[i]===actualBoss||b.enemies[i]?.monsterId===actualBoss.monsterId)add(counterTrace.actions,name,1);
    }:onEnemyAction;
+   const pairedEntry=args.includes('--equipment-entry-snapshots')?{
+    ordinal:a.battles+1,site:node.id,floor:r.floor,star,foes:b.enemies.map(e=>[e.monsterId,e.lv]),
+    game:structuredClone(s.game),battle:structuredClone(b),commands:{}}:null;
    let asked=0,ticks=0;
    while(!b.result&&asked<300&&ticks++<1500){
     if(!nextTurn(data,s.game,b,observedEnemyAction?{onEnemyAction:observedEnemyAction}:undefined))break;
@@ -864,6 +868,7 @@ function campaign(opts, seed) {
      if(ids&&target>=0&&(!picked||picked.kind==='attack')&&!b.enemies[target].statuses[ids[1]]
       &&options.skills.some(x=>x.skill.id===ids[0]&&!x.reason))action={type:'skill',skillId:ids[0],target};
     }
+    if(pairedEntry)add(pairedEntry.commands,(action.skillId??action.itemId??action.type),1);
     if(studyFight)add(studyFight.queued,action.skillId??action.itemId??action.type,1);
     let wordId='synthetic-answer', reason='practice', question;
     if(publicAudit){
@@ -907,6 +912,8 @@ function campaign(opts, seed) {
     if(traceEntry&&correct)a.correct++;
     asked++;
    }
+   if(pairedEntry)(a.equipmentAudit.entryFights??=[]).push({...pairedEntry,asked,outcome:b.result,rounds:b.round,
+    exit:s.game.party.map(m=>[m.hp,m.mp])});
    const record=gram?a.gram:!boss?a.ordinary:null;
    if(record){record.count++;record.questions+=asked;record.rounds+=b.round;}
    a.battles++;a.asked+=asked;
