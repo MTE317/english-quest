@@ -23,3 +23,13 @@ Lv20・★4レア+3・満タンのネプトス固定戦は旧2/8/18勝、#520そ
 TACTICS_REVISION=5 TACTICS_SITES=map3_ocean_palace TACTICS_FLOOR=3 TACTICS_ONE_BATTLE=1 TACTICS_LEVEL=18 TACTICS_GEAR_STAR=3 node game/verification/enemy-tactics-rollout/map-rollout.mjs 8 --raw
 TACTICS_REVISION=5 TACTICS_SITES=map3_ocean_palace TACTICS_FLOOR=6 TACTICS_ONE_BATTLE=1 TACTICS_LEVEL=20 TACTICS_GEAR_STAR=4 node game/verification/enemy-tactics-rollout/map-rollout.mjs 8 --raw
 ```
+
+## MAP3全地点の比較
+四季×5シード×3正答率×9地点×2世代＝1,080遠征（各旧・新20）。宮殿は両ボス調整後、珊瑚礁はシェルカ調整後を再計測した。シェルカは通常を3人から単体にした影響が大きく、旧0/0/0→設計値1/5/9勝だった。単体・甲殻・予告の形は維持し、珊瑚槌1.05→1.25、予告攻撃1.50→1.75で0/1/1。調整後の珊瑚礁の平均巡は65/80/95%で5.74/5.55/5.37（現行4.31/3.88/3.37）。双方負けが多く、長期化は失敗戦を含む。弱点や相性は未変更。
+
+踏破数（65/80/95%、旧→新各20）：
+- 波打ち際 18→18／18→19／20→20、珊瑚礁 0→0／0→1／0→1、海風の崖 6→6／16→16／18→18
+- 波音の洞窟 8→8／10→10／15→15、真珠の入り江 7→8／14→15／17→19、沈没街区 0→0／0→0／0→0
+- 月潮の祭壇 0→0／0→0／0→0、蒼海の宮殿 0→0／0→0／0→0、深淵の海溝 12→12／17→16／19→18
+
+連続行動不能は通常の検証全体で最大3。0→0はこの用意した編成・装備での結果であり、実ゲームでの自然到達や攻略不能を示さない。

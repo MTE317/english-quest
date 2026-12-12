@@ -100,9 +100,9 @@ export const enemyTacticsActionsV5 = {
     {"id":"guardBash","name":"盾返し","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.62,"weight":21,"mp":2,"cooldown":1,"when":{"minPlayerTargets":2}},
   ],
   map3_coral_shelka: [
-    {"id":"basic","name":"珊瑚槌","kind":"attack","type":"physical","element":"blunt","power":1.05,"weight":45,"mp":0,"cooldown":0,"targets":1},
+    {"id":"basic","name":"珊瑚槌","kind":"attack","type":"physical","element":"blunt","power":1.25,"weight":45,"mp":0,"cooldown":0,"targets":1},
     {"id":"shell","name":"珊瑚の甲殻","kind":"buff","type":"physical","weight":30,"mp":4,"cooldown":3,"targets":"self","stat":"def","rate":0.4,"turns":3,"when":{"unbuffedStat":"def"}},
-    {"id":"signature","name":"珊瑚槌崩し","kind":"charge","type":"physical","element":"blunt","power":1.5,"weight":25,"mp":4,"cooldown":3,"targets":1,"selector":"lowestHpRatio","when":{"fromRound":2},"showTarget":true},
+    {"id":"signature","name":"珊瑚槌崩し","kind":"charge","type":"physical","element":"blunt","power":1.75,"weight":25,"mp":4,"cooldown":3,"targets":1,"selector":"lowestHpRatio","when":{"fromRound":2},"showTarget":true},
   ],
   wind_spirit: [
     {"id":"basic","name":"風刃","kind":"attack","type":"magic","element":"wind","targets":1,"power":1,"weight":61,"mp":0,"cooldown":0},
