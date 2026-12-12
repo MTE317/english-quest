@@ -1,0 +1,749 @@
+{
+  "scope": "natural early campaign, partial bridge; separate policy per mode; not a causal combat-only comparison",
+  "results": [
+    {
+      "profile": "finalAffinityMain",
+      "seed": 1,
+      "rate": 0.8,
+      "hours": 0,
+      "mode": "live",
+      "battleLimit": 45,
+      "battles": 45,
+      "trips": 8,
+      "questions": 615,
+      "wins": 45,
+      "wipes": 0,
+      "retreats": 1,
+      "halt": null,
+      "firstStar2": {
+        "battles": 16,
+        "trips": 4
+      },
+      "finalLevel": 8,
+      "finalGold": 34050,
+      "firstBossClears": [
+        {
+          "chapter": 1,
+          "battle": 9,
+          "node": "map1_well"
+        },
+        {
+          "chapter": 2,
+          "battle": 37,
+          "node": "map2_stoneguard_pass"
+        }
+      ],
+      "leadSkillAp": null,
+      "leadJobFee": null,
+      "leadPurchases": [],
+      "ultimateEquip": [],
+      "ultimateAvailable": {},
+      "firstCast": {},
+      "casts": [],
+      "stockSpending": {
+        "gold": -4780
+      },
+      "enhancementSpending": {
+        "gold": -870,
+        "stone": -28
+      }
+    },
+    {
+      "profile": "finalAffinityMain",
+      "seed": 1,
+      "rate": 0.8,
+      "hours": 0,
+      "mode": "single",
+      "battleLimit": 45,
+      "battles": 45,
+      "trips": 8,
+      "questions": 566,
+      "wins": 43,
+      "wipes": 2,
+      "retreats": 0,
+      "halt": null,
+      "firstStar2": {
+        "battles": 16,
+        "trips": 4
+      },
+      "finalLevel": 7,
+      "finalGold": 24350,
+      "firstBossClears": [
+        {
+          "chapter": 1,
+          "battle": 9,
+          "node": "map1_well"
+        }
+      ],
+      "leadSkillAp": 145,
+      "leadJobFee": 0,
+      "leadPurchases": [
+        {
+          "battle": 0,
+          "trip": 0,
+          "questions": 0,
+          "member": 0,
+          "kind": "learn",
+          "id": "warrior_A01",
+          "cost": 10,
+          "gold": 10000,
+          "ap": 10
+        },
+        {
+          "battle": 3,
+          "trip": 1,
+          "questions": 41,
+          "member": 0,
+          "kind": "learn",
+          "id": "warrior_A02",
+          "cost": 15,
+          "gold": 10250,
+          "ap": 35
+        },
+        {
+          "battle": 3,
+          "trip": 1,
+          "questions": 41,
+          "member": 0,
+          "kind": "learn",
+          "id": "warrior_P01",
+          "cost": 10,
+          "gold": 10250,
+          "ap": 25
+        },
+        {
+          "battle": 3,
+          "trip": 1,
+          "questions": 41,
+          "member": 0,
+          "kind": "upgrade",
+          "id": "warrior_A01",
+          "cost": 10,
+          "gold": 10250,
+          "ap": 15
+        },
+        {
+          "battle": 3,
+          "trip": 1,
+          "questions": 41,
+          "member": 0,
+          "kind": "upgrade",
+          "id": "warrior_A01",
+          "cost": 15,
+          "gold": 10250,
+          "ap": 0
+        },
+        {
+          "battle": 9,
+          "trip": 2,
+          "questions": 97,
+          "member": 0,
+          "kind": "upgrade",
+          "id": "warrior_A01",
+          "cost": 25,
+          "gold": 12935,
+          "ap": 55
+        },
+        {
+          "battle": 15,
+          "trip": 3,
+          "questions": 151,
+          "member": 0,
+          "kind": "learn",
+          "id": "warrior_U01",
+          "cost": 60,
+          "gold": 15300,
+          "ap": 70
+        },
+        {
+          "battle": 15,
+          "trip": 3,
+          "questions": 151,
+          "member": 0,
+          "kind": "equip",
+          "id": "warrior_U01",
+          "cost": 0,
+          "gold": 15300,
+          "ap": 70
+        }
+      ],
+      "ultimateEquip": [
+        {
+          "battle": 15,
+          "trip": 3,
+          "questions": 151,
+          "member": 0,
+          "kind": "equip",
+          "id": "warrior_U01",
+          "cost": 0,
+          "gold": 15300,
+          "ap": 70
+        }
+      ],
+      "ultimateAvailable": {
+        "warrior_U01": {
+          "battle": 16,
+          "questions": 153,
+          "trip": 4,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "id": "warrior_U01",
+          "battle": 16,
+          "questions": 154,
+          "trip": 4,
+          "star": 2
+        }
+      },
+      "casts": [
+        {
+          "id": "warrior_U01",
+          "battle": 16,
+          "questions": 154,
+          "trip": 4,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 19,
+          "questions": 205,
+          "trip": 4,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 23,
+          "questions": 253,
+          "trip": 5,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 27,
+          "questions": 320,
+          "trip": 5,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 31,
+          "questions": 364,
+          "trip": 6,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 35,
+          "questions": 413,
+          "trip": 6,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 37,
+          "questions": 444,
+          "trip": 6,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 38,
+          "questions": 458,
+          "trip": 7,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 41,
+          "questions": 502,
+          "trip": 7,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 45,
+          "questions": 541,
+          "trip": 8,
+          "star": 2
+        }
+      ],
+      "stockSpending": {
+        "gold": -5080
+      },
+      "enhancementSpending": {
+        "gold": -405,
+        "stone": -15
+      }
+    },
+    {
+      "profile": "finalAffinityMain",
+      "seed": 1,
+      "rate": 0.8,
+      "hours": 0,
+      "mode": "three",
+      "battleLimit": 45,
+      "battles": 45,
+      "trips": 8,
+      "questions": 566,
+      "wins": 43,
+      "wipes": 2,
+      "retreats": 0,
+      "halt": null,
+      "firstStar2": {
+        "battles": 16,
+        "trips": 4
+      },
+      "finalLevel": 7,
+      "finalGold": 23350,
+      "firstBossClears": [
+        {
+          "chapter": 1,
+          "battle": 9,
+          "node": "map1_well"
+        }
+      ],
+      "leadSkillAp": 430,
+      "leadJobFee": 1000,
+      "leadPurchases": [
+        {
+          "battle": 0,
+          "trip": 0,
+          "questions": 0,
+          "member": 0,
+          "kind": "learn",
+          "id": "warrior_A01",
+          "cost": 10,
+          "gold": 10000,
+          "ap": 10
+        },
+        {
+          "battle": 3,
+          "trip": 1,
+          "questions": 41,
+          "member": 0,
+          "kind": "learn",
+          "id": "warrior_A02",
+          "cost": 15,
+          "gold": 10250,
+          "ap": 35
+        },
+        {
+          "battle": 3,
+          "trip": 1,
+          "questions": 41,
+          "member": 0,
+          "kind": "learn",
+          "id": "warrior_P01",
+          "cost": 10,
+          "gold": 10250,
+          "ap": 25
+        },
+        {
+          "battle": 3,
+          "trip": 1,
+          "questions": 41,
+          "member": 0,
+          "kind": "upgrade",
+          "id": "warrior_A01",
+          "cost": 10,
+          "gold": 10250,
+          "ap": 15
+        },
+        {
+          "battle": 3,
+          "trip": 1,
+          "questions": 41,
+          "member": 0,
+          "kind": "upgrade",
+          "id": "warrior_A01",
+          "cost": 15,
+          "gold": 10250,
+          "ap": 0
+        },
+        {
+          "battle": 9,
+          "trip": 2,
+          "questions": 97,
+          "member": 0,
+          "kind": "upgrade",
+          "id": "warrior_A01",
+          "cost": 25,
+          "gold": 12935,
+          "ap": 55
+        },
+        {
+          "battle": 15,
+          "trip": 3,
+          "questions": 151,
+          "member": 0,
+          "kind": "learn",
+          "id": "warrior_U01",
+          "cost": 60,
+          "gold": 15300,
+          "ap": 70
+        },
+        {
+          "battle": 15,
+          "trip": 3,
+          "questions": 151,
+          "member": 0,
+          "kind": "equip",
+          "id": "warrior_U01",
+          "cost": 0,
+          "gold": 15300,
+          "ap": 70
+        },
+        {
+          "battle": 29,
+          "trip": 5,
+          "questions": 355,
+          "member": 0,
+          "kind": "visit",
+          "id": "knight",
+          "cost": 500,
+          "gold": 22435,
+          "ap": 220
+        },
+        {
+          "battle": 29,
+          "trip": 5,
+          "questions": 355,
+          "member": 0,
+          "kind": "learn",
+          "id": "knight_A01",
+          "cost": 10,
+          "gold": 22435,
+          "ap": 210
+        },
+        {
+          "battle": 29,
+          "trip": 5,
+          "questions": 355,
+          "member": 0,
+          "kind": "learn",
+          "id": "knight_A02",
+          "cost": 25,
+          "gold": 22435,
+          "ap": 185
+        },
+        {
+          "battle": 29,
+          "trip": 5,
+          "questions": 355,
+          "member": 0,
+          "kind": "learn",
+          "id": "knight_A03",
+          "cost": 10,
+          "gold": 22435,
+          "ap": 175
+        },
+        {
+          "battle": 29,
+          "trip": 5,
+          "questions": 355,
+          "member": 0,
+          "kind": "learn",
+          "id": "knight_P01",
+          "cost": 10,
+          "gold": 22435,
+          "ap": 165
+        },
+        {
+          "battle": 29,
+          "trip": 5,
+          "questions": 355,
+          "member": 0,
+          "kind": "upgrade",
+          "id": "knight_A02",
+          "cost": 10,
+          "gold": 22435,
+          "ap": 155
+        },
+        {
+          "battle": 29,
+          "trip": 5,
+          "questions": 355,
+          "member": 0,
+          "kind": "upgrade",
+          "id": "knight_A02",
+          "cost": 15,
+          "gold": 22435,
+          "ap": 140
+        },
+        {
+          "battle": 29,
+          "trip": 5,
+          "questions": 355,
+          "member": 0,
+          "kind": "learn",
+          "id": "knight_U01",
+          "cost": 60,
+          "gold": 22435,
+          "ap": 80
+        },
+        {
+          "battle": 29,
+          "trip": 5,
+          "questions": 355,
+          "member": 0,
+          "kind": "equip",
+          "id": "knight_U01",
+          "cost": 0,
+          "gold": 22435,
+          "ap": 80
+        },
+        {
+          "battle": 41,
+          "trip": 7,
+          "questions": 502,
+          "member": 0,
+          "kind": "visit",
+          "id": "white_mage",
+          "cost": 500,
+          "gold": 24005,
+          "ap": 175
+        },
+        {
+          "battle": 41,
+          "trip": 7,
+          "questions": 502,
+          "member": 0,
+          "kind": "learn",
+          "id": "white_mage_A01",
+          "cost": 10,
+          "gold": 24005,
+          "ap": 165
+        },
+        {
+          "battle": 41,
+          "trip": 7,
+          "questions": 502,
+          "member": 0,
+          "kind": "learn",
+          "id": "white_mage_A02",
+          "cost": 10,
+          "gold": 24005,
+          "ap": 155
+        },
+        {
+          "battle": 41,
+          "trip": 7,
+          "questions": 502,
+          "member": 0,
+          "kind": "learn",
+          "id": "white_mage_P02",
+          "cost": 15,
+          "gold": 24005,
+          "ap": 140
+        },
+        {
+          "battle": 41,
+          "trip": 7,
+          "questions": 502,
+          "member": 0,
+          "kind": "upgrade",
+          "id": "white_mage_A01",
+          "cost": 10,
+          "gold": 24005,
+          "ap": 130
+        },
+        {
+          "battle": 41,
+          "trip": 7,
+          "questions": 502,
+          "member": 0,
+          "kind": "upgrade",
+          "id": "white_mage_A01",
+          "cost": 15,
+          "gold": 24005,
+          "ap": 115
+        },
+        {
+          "battle": 41,
+          "trip": 7,
+          "questions": 502,
+          "member": 0,
+          "kind": "upgrade",
+          "id": "white_mage_A01",
+          "cost": 25,
+          "gold": 24005,
+          "ap": 90
+        },
+        {
+          "battle": 41,
+          "trip": 7,
+          "questions": 502,
+          "member": 0,
+          "kind": "learn",
+          "id": "white_mage_U01",
+          "cost": 60,
+          "gold": 24005,
+          "ap": 30
+        },
+        {
+          "battle": 41,
+          "trip": 7,
+          "questions": 502,
+          "member": 0,
+          "kind": "equip",
+          "id": "white_mage_U01",
+          "cost": 0,
+          "gold": 24005,
+          "ap": 30
+        }
+      ],
+      "ultimateEquip": [
+        {
+          "battle": 15,
+          "trip": 3,
+          "questions": 151,
+          "member": 0,
+          "kind": "equip",
+          "id": "warrior_U01",
+          "cost": 0,
+          "gold": 15300,
+          "ap": 70
+        },
+        {
+          "battle": 29,
+          "trip": 5,
+          "questions": 355,
+          "member": 0,
+          "kind": "equip",
+          "id": "knight_U01",
+          "cost": 0,
+          "gold": 22435,
+          "ap": 80
+        },
+        {
+          "battle": 41,
+          "trip": 7,
+          "questions": 502,
+          "member": 0,
+          "kind": "equip",
+          "id": "white_mage_U01",
+          "cost": 0,
+          "gold": 24005,
+          "ap": 30
+        }
+      ],
+      "ultimateAvailable": {
+        "warrior_U01": {
+          "battle": 16,
+          "questions": 153,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "battle": 31,
+          "questions": 363,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 45,
+          "questions": 540,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "id": "warrior_U01",
+          "battle": 16,
+          "questions": 154,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "id": "knight_U01",
+          "battle": 45,
+          "questions": 541,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "casts": [
+        {
+          "id": "warrior_U01",
+          "battle": 16,
+          "questions": 154,
+          "trip": 4,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 19,
+          "questions": 205,
+          "trip": 4,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 23,
+          "questions": 253,
+          "trip": 5,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 27,
+          "questions": 320,
+          "trip": 5,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 31,
+          "questions": 364,
+          "trip": 6,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 35,
+          "questions": 413,
+          "trip": 6,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 37,
+          "questions": 444,
+          "trip": 6,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 38,
+          "questions": 458,
+          "trip": 7,
+          "star": 2
+        },
+        {
+          "id": "warrior_U01",
+          "battle": 41,
+          "questions": 502,
+          "trip": 7,
+          "star": 2
+        },
+        {
+          "id": "knight_U01",
+          "battle": 45,
+          "questions": 541,
+          "trip": 8,
+          "star": 2
+        }
+      ],
+      "stockSpending": {
+        "gold": -5080
+      },
+      "enhancementSpending": {
+        "gold": -405,
+        "stone": -15
+      }
+    }
+  ]
+}

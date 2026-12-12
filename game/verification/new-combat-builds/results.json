@@ -1,0 +1,2155 @@
+[
+  {
+    "input": null,
+    "mode": "live-comparator",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "normal",
+        {
+          "attempts": 56,
+          "clear": 56,
+          "loss": 0,
+          "other": 0,
+          "battles": 56,
+          "questionsMean": 7.482,
+          "roundsMean": 1.661,
+          "damageMean": 3603.679,
+          "takenMean": 71.125,
+          "healedMean": 0,
+          "spendMpMean": 23.464,
+          "mpDeltaMean": -21.054,
+          "conditionTransitions": 2,
+          "ultimateCasts": 0,
+          "netExGains": 7000
+        }
+      ],
+      [
+        "count1",
+        {
+          "attempts": 56,
+          "clear": 56,
+          "loss": 0,
+          "other": 0,
+          "battles": 56,
+          "questionsMean": 5.214,
+          "roundsMean": 1.321,
+          "damageMean": 2740.929,
+          "takenMean": 31.821,
+          "healedMean": 0,
+          "spendMpMean": 17.25,
+          "mpDeltaMean": -16.018,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 5095
+        }
+      ],
+      [
+        "count2",
+        {
+          "attempts": 56,
+          "clear": 56,
+          "loss": 0,
+          "other": 0,
+          "battles": 56,
+          "questionsMean": 10.714,
+          "roundsMean": 2.179,
+          "damageMean": 5506.696,
+          "takenMean": 239.786,
+          "healedMean": 2.196,
+          "spendMpMean": 35.893,
+          "mpDeltaMean": -30.607,
+          "conditionTransitions": 5,
+          "ultimateCasts": 0,
+          "netExGains": 10335
+        }
+      ],
+      [
+        "count4",
+        {
+          "attempts": 56,
+          "clear": 56,
+          "loss": 0,
+          "other": 0,
+          "battles": 56,
+          "questionsMean": 24.536,
+          "roundsMean": 4.554,
+          "damageMean": 11428.893,
+          "takenMean": 1158.732,
+          "healedMean": 423.089,
+          "spendMpMean": 85.268,
+          "mpDeltaMean": -61,
+          "conditionTransitions": 22,
+          "ultimateCasts": 0,
+          "netExGains": 22245
+        }
+      ],
+      [
+        "count8",
+        {
+          "attempts": 56,
+          "clear": 54,
+          "loss": 2,
+          "other": 0,
+          "battles": 56,
+          "questionsMean": 49.446,
+          "roundsMean": 9.232,
+          "damageMean": 22316.357,
+          "takenMean": 4944.643,
+          "healedMean": 2992.929,
+          "spendMpMean": 207.411,
+          "mpDeltaMean": -149.589,
+          "conditionTransitions": 43,
+          "ultimateCasts": 0,
+          "netExGains": 31355
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 56,
+          "clear": 56,
+          "loss": 0,
+          "other": 0,
+          "battles": 56,
+          "questionsMean": 18.214,
+          "roundsMean": 3.554,
+          "damageMean": 8930.482,
+          "takenMean": 2154.357,
+          "healedMean": 707.536,
+          "spendMpMean": 77.321,
+          "mpDeltaMean": -60.589,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 18610
+        }
+      ],
+      [
+        "expedition",
+        {
+          "attempts": 56,
+          "clear": 56,
+          "loss": 0,
+          "other": 0,
+          "battles": 168,
+          "questionsMean": 31.054,
+          "roundsMean": 6.5,
+          "damageMean": 15862.768,
+          "takenMean": 2217.661,
+          "healedMean": 846.018,
+          "spendMpMean": 119.964,
+          "mpDeltaMean": -94.536,
+          "conditionTransitions": 4,
+          "ultimateCasts": 0,
+          "netExGains": 27715
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": []
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "scopes": [
+        "normal",
+        "boss",
+        "expedition"
+      ],
+      "accuracy": [
+        0.65,
+        0.8,
+        0.95,
+        1
+      ],
+      "quality": "rare",
+      "enhancement": 0,
+      "samples": 4
+    },
+    "mode": "paired-live-control",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "normal",
+        {
+          "attempts": 112,
+          "clear": 112,
+          "loss": 0,
+          "other": 0,
+          "battles": 112,
+          "questionsMean": 7.143,
+          "roundsMean": 1.598,
+          "damageMean": 3596.054,
+          "takenMean": 67.188,
+          "healedMean": 0,
+          "spendMpMean": 21.366,
+          "mpDeltaMean": -18.83,
+          "conditionTransitions": 2,
+          "ultimateCasts": 0,
+          "netExGains": 13395
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 112,
+          "clear": 112,
+          "loss": 0,
+          "other": 0,
+          "battles": 112,
+          "questionsMean": 18.018,
+          "roundsMean": 3.563,
+          "damageMean": 8935.393,
+          "takenMean": 2341.929,
+          "healedMean": 691.884,
+          "spendMpMean": 76.714,
+          "mpDeltaMean": -59.661,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 37420
+        }
+      ],
+      [
+        "expedition",
+        {
+          "attempts": 112,
+          "clear": 112,
+          "loss": 0,
+          "other": 0,
+          "battles": 336,
+          "questionsMean": 30.67,
+          "roundsMean": 6.375,
+          "damageMean": 16126.652,
+          "takenMean": 2309.58,
+          "healedMean": 864.759,
+          "spendMpMean": 116.241,
+          "mpDeltaMean": -91.366,
+          "conditionTransitions": 4,
+          "ultimateCasts": 0,
+          "netExGains": 56160
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": []
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "scopes": [
+        "normal",
+        "boss",
+        "expedition"
+      ],
+      "accuracy": [
+        0.65,
+        0.8,
+        0.95,
+        1
+      ],
+      "quality": "rare",
+      "enhancement": 0,
+      "samples": 4
+    },
+    "mode": "stage7-partial-bridge",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "normal",
+        {
+          "attempts": 112,
+          "clear": 112,
+          "loss": 0,
+          "other": 0,
+          "battles": 112,
+          "questionsMean": 8.107,
+          "roundsMean": 1.75,
+          "damageMean": 3511.473,
+          "takenMean": 98.232,
+          "healedMean": 0,
+          "spendMpMean": 38.268,
+          "mpDeltaMean": -33.732,
+          "conditionTransitions": 6,
+          "ultimateCasts": 0,
+          "netExGains": 15350
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 112,
+          "clear": 112,
+          "loss": 0,
+          "other": 0,
+          "battles": 112,
+          "questionsMean": 20.286,
+          "roundsMean": 3.911,
+          "damageMean": 8901.821,
+          "takenMean": 2894.009,
+          "healedMean": 1164.536,
+          "spendMpMean": 135.17,
+          "mpDeltaMean": -117.571,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 41455
+        }
+      ],
+      [
+        "expedition",
+        {
+          "attempts": 112,
+          "clear": 112,
+          "loss": 0,
+          "other": 0,
+          "battles": 336,
+          "questionsMean": 35.107,
+          "roundsMean": 7.196,
+          "damageMean": 15867.286,
+          "takenMean": 3026.705,
+          "healedMean": 1527.375,
+          "spendMpMean": 209.705,
+          "mpDeltaMean": -179.036,
+          "conditionTransitions": 13,
+          "ultimateCasts": 0,
+          "netExGains": 58785
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": []
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "common",
+      "enhancement": 0,
+      "samples": 1
+    },
+    "mode": "paired-live-control",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 66,
+          "roundsMean": 11.333,
+          "damageMean": 23929.667,
+          "takenMean": 3619.667,
+          "healedMean": 2573,
+          "spendMpMean": 311.333,
+          "mpDeltaMean": -263.333,
+          "conditionTransitions": 6,
+          "ultimateCasts": 0,
+          "netExGains": 1690
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 24,
+          "roundsMean": 4.333,
+          "damageMean": 9847,
+          "takenMean": 4920.333,
+          "healedMean": 2994.667,
+          "spendMpMean": 132,
+          "mpDeltaMean": -116,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1265
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "common": 25
+        },
+        "enhancements": {
+          "0": 25
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "common": 31
+        },
+        "enhancements": {
+          "0": 31
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "common": 31
+        },
+        "enhancements": {
+          "0": 31
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "common",
+      "enhancement": 0,
+      "samples": 1
+    },
+    "mode": "stage7-partial-bridge",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 77.667,
+          "roundsMean": 13.333,
+          "damageMean": 24228.667,
+          "takenMean": 7379.333,
+          "healedMean": 6460.667,
+          "spendMpMean": 501,
+          "mpDeltaMean": -333,
+          "conditionTransitions": 8,
+          "ultimateCasts": 0,
+          "netExGains": 1690
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 24.667,
+          "roundsMean": 4.667,
+          "damageMean": 9570,
+          "takenMean": 4063,
+          "healedMean": 2703.667,
+          "spendMpMean": 202.667,
+          "mpDeltaMean": -190.333,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1265
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "common": 25
+        },
+        "enhancements": {
+          "0": 25
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "common": 31
+        },
+        "enhancements": {
+          "0": 31
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "common": 31
+        },
+        "enhancements": {
+          "0": 31
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "common",
+      "enhancement": 10,
+      "samples": 1
+    },
+    "mode": "paired-live-control",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 61.333,
+          "roundsMean": 11,
+          "damageMean": 24320,
+          "takenMean": 4351,
+          "healedMean": 3124.667,
+          "spendMpMean": 294.333,
+          "mpDeltaMean": -191.333,
+          "conditionTransitions": 6,
+          "ultimateCasts": 0,
+          "netExGains": 1580
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 21,
+          "roundsMean": 4,
+          "damageMean": 9613,
+          "takenMean": 3938.667,
+          "healedMean": 2825.667,
+          "spendMpMean": 123,
+          "mpDeltaMean": -108.333,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1160
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "common": 25
+        },
+        "enhancements": {
+          "10": 25
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "common": 31
+        },
+        "enhancements": {
+          "10": 31
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "common": 31
+        },
+        "enhancements": {
+          "10": 31
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "common",
+      "enhancement": 10,
+      "samples": 1
+    },
+    "mode": "stage7-partial-bridge",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 72,
+          "roundsMean": 12.333,
+          "damageMean": 24398,
+          "takenMean": 5828,
+          "healedMean": 5419.333,
+          "spendMpMean": 453,
+          "mpDeltaMean": -297.667,
+          "conditionTransitions": 6,
+          "ultimateCasts": 0,
+          "netExGains": 1595
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 24,
+          "roundsMean": 4.667,
+          "damageMean": 9638,
+          "takenMean": 4235.333,
+          "healedMean": 2768.667,
+          "spendMpMean": 185.333,
+          "mpDeltaMean": -172.667,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1265
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "common": 25
+        },
+        "enhancements": {
+          "10": 25
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "common": 31
+        },
+        "enhancements": {
+          "10": 31
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "common": 31
+        },
+        "enhancements": {
+          "10": 31
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "common",
+      "enhancement": 5,
+      "samples": 1
+    },
+    "mode": "paired-live-control",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 62.333,
+          "roundsMean": 10.667,
+          "damageMean": 23887,
+          "takenMean": 3644.667,
+          "healedMean": 2395.333,
+          "spendMpMean": 290,
+          "mpDeltaMean": -248.333,
+          "conditionTransitions": 5,
+          "ultimateCasts": 0,
+          "netExGains": 1610
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 21.333,
+          "roundsMean": 4,
+          "damageMean": 9452.667,
+          "takenMean": 3993.333,
+          "healedMean": 2827.667,
+          "spendMpMean": 125.333,
+          "mpDeltaMean": -111.333,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1180
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "common": 25
+        },
+        "enhancements": {
+          "5": 25
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "common": 31
+        },
+        "enhancements": {
+          "5": 31
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "common": 31
+        },
+        "enhancements": {
+          "5": 31
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "common",
+      "enhancement": 5,
+      "samples": 1
+    },
+    "mode": "stage7-partial-bridge",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 72.333,
+          "roundsMean": 12.667,
+          "damageMean": 24050,
+          "takenMean": 4926,
+          "healedMean": 3894,
+          "spendMpMean": 436.333,
+          "mpDeltaMean": -289.333,
+          "conditionTransitions": 5,
+          "ultimateCasts": 0,
+          "netExGains": 1635
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 24,
+          "roundsMean": 4.667,
+          "damageMean": 9718.667,
+          "takenMean": 4016.667,
+          "healedMean": 2706,
+          "spendMpMean": 191.667,
+          "mpDeltaMean": -175,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1225
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "common": 25
+        },
+        "enhancements": {
+          "5": 25
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "common": 31
+        },
+        "enhancements": {
+          "5": 31
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "common": 31
+        },
+        "enhancements": {
+          "5": 31
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "epic",
+      "enhancement": 0,
+      "samples": 1
+    },
+    "mode": "paired-live-control",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 54.667,
+          "roundsMean": 9.667,
+          "damageMean": 24349.667,
+          "takenMean": 4217.667,
+          "healedMean": 3030.333,
+          "spendMpMean": 237.667,
+          "mpDeltaMean": -175,
+          "conditionTransitions": 4,
+          "ultimateCasts": 0,
+          "netExGains": 1580
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 18.667,
+          "roundsMean": 3.667,
+          "damageMean": 9803,
+          "takenMean": 3794.667,
+          "healedMean": 2154.667,
+          "spendMpMean": 98.333,
+          "mpDeltaMean": -81.333,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1050
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "0": 37
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "0": 37
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "0": 37
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "epic",
+      "enhancement": 0,
+      "samples": 1
+    },
+    "mode": "stage7-partial-bridge",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 61.667,
+          "roundsMean": 10.667,
+          "damageMean": 24535.333,
+          "takenMean": 4470.333,
+          "healedMean": 3887,
+          "spendMpMean": 344.333,
+          "mpDeltaMean": -241.667,
+          "conditionTransitions": 8,
+          "ultimateCasts": 0,
+          "netExGains": 1700
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 20,
+          "roundsMean": 3.667,
+          "damageMean": 9676.333,
+          "takenMean": 4076,
+          "healedMean": 2176.333,
+          "spendMpMean": 149,
+          "mpDeltaMean": -130,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1080
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "0": 37
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "0": 37
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "0": 37
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "epic",
+      "enhancement": 10,
+      "samples": 1
+    },
+    "mode": "paired-live-control",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 51,
+          "roundsMean": 9,
+          "damageMean": 24667.333,
+          "takenMean": 4146,
+          "healedMean": 3060.333,
+          "spendMpMean": 227.333,
+          "mpDeltaMean": -143.333,
+          "conditionTransitions": 6,
+          "ultimateCasts": 0,
+          "netExGains": 1525
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 17,
+          "roundsMean": 3.333,
+          "damageMean": 9746.667,
+          "takenMean": 2785.667,
+          "healedMean": 1806.667,
+          "spendMpMean": 85.667,
+          "mpDeltaMean": -71.667,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 920
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "10": 37
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "10": 37
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "10": 37
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "epic",
+      "enhancement": 10,
+      "samples": 1
+    },
+    "mode": "stage7-partial-bridge",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 57.667,
+          "roundsMean": 10,
+          "damageMean": 24201.333,
+          "takenMean": 4964,
+          "healedMean": 4216.333,
+          "spendMpMean": 342.667,
+          "mpDeltaMean": -232,
+          "conditionTransitions": 6,
+          "ultimateCasts": 0,
+          "netExGains": 1580
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 19,
+          "roundsMean": 3.667,
+          "damageMean": 9765,
+          "takenMean": 3979.667,
+          "healedMean": 2188.333,
+          "spendMpMean": 143.667,
+          "mpDeltaMean": -129.667,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1055
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "10": 37
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "10": 37
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "10": 37
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "epic",
+      "enhancement": 5,
+      "samples": 1
+    },
+    "mode": "paired-live-control",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 53.333,
+          "roundsMean": 9.333,
+          "damageMean": 24331.333,
+          "takenMean": 4204.667,
+          "healedMean": 3723.333,
+          "spendMpMean": 242.667,
+          "mpDeltaMean": -160,
+          "conditionTransitions": 5,
+          "ultimateCasts": 0,
+          "netExGains": 1500
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 18,
+          "roundsMean": 3.667,
+          "damageMean": 9857.667,
+          "takenMean": 3746.333,
+          "healedMean": 1811,
+          "spendMpMean": 91.333,
+          "mpDeltaMean": -72,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1010
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "5": 37
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "5": 37
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "5": 37
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "epic",
+      "enhancement": 5,
+      "samples": 1
+    },
+    "mode": "stage7-partial-bridge",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 60,
+          "roundsMean": 10.333,
+          "damageMean": 24305.333,
+          "takenMean": 4204,
+          "healedMean": 3730.333,
+          "spendMpMean": 351,
+          "mpDeltaMean": -251,
+          "conditionTransitions": 8,
+          "ultimateCasts": 0,
+          "netExGains": 1635
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 19.333,
+          "roundsMean": 3.667,
+          "damageMean": 9704,
+          "takenMean": 4026,
+          "healedMean": 2184,
+          "spendMpMean": 147,
+          "mpDeltaMean": -128,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1060
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "5": 37
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "5": 37
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "epic": 6,
+          "common": 12,
+          "uncommon": 13,
+          "rare": 6
+        },
+        "enhancements": {
+          "5": 37
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "rare",
+      "enhancement": 0,
+      "samples": 1
+    },
+    "mode": "paired-live-control",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 58.333,
+          "roundsMean": 10,
+          "damageMean": 24552,
+          "takenMean": 4269,
+          "healedMean": 3580,
+          "spendMpMean": 269.333,
+          "mpDeltaMean": -195,
+          "conditionTransitions": 6,
+          "ultimateCasts": 0,
+          "netExGains": 1595
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 19.333,
+          "roundsMean": 3.667,
+          "damageMean": 9676.333,
+          "takenMean": 3804.667,
+          "healedMean": 2147.333,
+          "spendMpMean": 101.333,
+          "mpDeltaMean": -79,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1080
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "0": 37
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "0": 37
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "0": 37
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "rare",
+      "enhancement": 0,
+      "samples": 1
+    },
+    "mode": "stage7-partial-bridge",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 63.667,
+          "roundsMean": 11,
+          "damageMean": 24516.333,
+          "takenMean": 3944,
+          "healedMean": 2701.667,
+          "spendMpMean": 364,
+          "mpDeltaMean": -267.333,
+          "conditionTransitions": 10,
+          "ultimateCasts": 0,
+          "netExGains": 1740
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 21.333,
+          "roundsMean": 4,
+          "damageMean": 9551.667,
+          "takenMean": 4100,
+          "healedMean": 2167.667,
+          "spendMpMean": 153.667,
+          "mpDeltaMean": -136,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1160
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "0": 37
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "0": 37
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "0": 37
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "rare",
+      "enhancement": 10,
+      "samples": 1
+    },
+    "mode": "paired-live-control",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 55,
+          "roundsMean": 9.333,
+          "damageMean": 24532.667,
+          "takenMean": 4231.667,
+          "healedMean": 3259.667,
+          "spendMpMean": 237.333,
+          "mpDeltaMean": -153,
+          "conditionTransitions": 4,
+          "ultimateCasts": 0,
+          "netExGains": 1530
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 18,
+          "roundsMean": 3.667,
+          "damageMean": 9745,
+          "takenMean": 3696.667,
+          "healedMean": 1802.667,
+          "spendMpMean": 91.333,
+          "mpDeltaMean": -72,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1010
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "10": 37
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "10": 37
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "10": 37
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "rare",
+      "enhancement": 10,
+      "samples": 1
+    },
+    "mode": "stage7-partial-bridge",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 60.333,
+          "roundsMean": 10.333,
+          "damageMean": 24237,
+          "takenMean": 4374.333,
+          "healedMean": 3693,
+          "spendMpMean": 352.667,
+          "mpDeltaMean": -260,
+          "conditionTransitions": 12,
+          "ultimateCasts": 0,
+          "netExGains": 1645
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 19.667,
+          "roundsMean": 3.667,
+          "damageMean": 9715.333,
+          "takenMean": 3979.667,
+          "healedMean": 2180,
+          "spendMpMean": 147,
+          "mpDeltaMean": -124.667,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1080
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "10": 37
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "10": 37
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "10": 37
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "rare",
+      "enhancement": 5,
+      "samples": 1
+    },
+    "mode": "paired-live-control",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 54,
+          "roundsMean": 9.667,
+          "damageMean": 24200.333,
+          "takenMean": 4067.333,
+          "healedMean": 3073,
+          "spendMpMean": 240,
+          "mpDeltaMean": -173,
+          "conditionTransitions": 2,
+          "ultimateCasts": 0,
+          "netExGains": 1585
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 18.667,
+          "roundsMean": 3.667,
+          "damageMean": 9722.333,
+          "takenMean": 3746,
+          "healedMean": 2143.333,
+          "spendMpMean": 99.667,
+          "mpDeltaMean": -82.667,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1050
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "5": 37
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "5": 37
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "5": 37
+        }
+      }
+    ]
+  },
+  {
+    "input": {
+      "stars": [
+        1,
+        4,
+        7
+      ],
+      "scopes": [
+        "count8",
+        "boss"
+      ],
+      "accuracy": [
+        0.8
+      ],
+      "quality": "rare",
+      "enhancement": 5,
+      "samples": 1
+    },
+    "mode": "stage7-partial-bridge",
+    "scope": "in-memory battle/HP/MP carry; not earned equipment, not natural playthrough",
+    "scopeTotals": [
+      [
+        "count8",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 62.333,
+          "roundsMean": 11,
+          "damageMean": 24685.333,
+          "takenMean": 4529,
+          "healedMean": 3608.667,
+          "spendMpMean": 351,
+          "mpDeltaMean": -248.333,
+          "conditionTransitions": 7,
+          "ultimateCasts": 0,
+          "netExGains": 1695
+        }
+      ],
+      [
+        "boss",
+        {
+          "attempts": 3,
+          "clear": 3,
+          "loss": 0,
+          "other": 0,
+          "battles": 3,
+          "questionsMean": 20.667,
+          "roundsMean": 4,
+          "damageMean": 9560.667,
+          "takenMean": 4049.667,
+          "healedMean": 2173,
+          "spendMpMean": 151,
+          "mpDeltaMean": -131.667,
+          "conditionTransitions": 0,
+          "ultimateCasts": 0,
+          "netExGains": 1160
+        }
+      ]
+    ],
+    "missing": [],
+    "qualityExamples": [
+      {
+        "star": 1,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "5": 37
+        }
+      },
+      {
+        "star": 4,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "5": 37
+        }
+      },
+      {
+        "star": 7,
+        "trims": [],
+        "rarities": {
+          "rare": 12,
+          "common": 12,
+          "uncommon": 13
+        },
+        "enhancements": {
+          "5": 37
+        }
+      }
+    ]
+  }
+]

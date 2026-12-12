@@ -1,0 +1,63 @@
+--- a/game/verification/difficulty-design/campaign-play.mjs
++++ b/game/verification/difficulty-design/campaign-play.mjs
+@@ -29 +29,8 @@
+-const data=await loadLiveData();
++import { createStage7, STAGE7_GENERATION, stage7Options, stage7Resolve } from '../combat-stage7/runtime.mjs';
++import { trimTownWeight, learnStage7Town } from '../new-combat-builds/early-route-policy.mjs';
++import { WEIGHT_C } from '../../js/equipment-weight.js';
++const liveData=await loadLiveData();
++let data=liveData;
++const stageMode=process.env.EQ_STAGE7_ROUTE ?? 'live';
++assert(['live','single','three'].includes(stageMode));
++const stageSources=process.env.EQ_STAGE7_MASTER ? JSON.parse(readFileSync(process.env.EQ_STAGE7_MASTER,'utf8')) : undefined;
+@@ -194 +201,9 @@
+- s.startNew(createNewGame(data,defaultPartySpecs(data)));
++ data=liveData;
++ const initial=createNewGame(liveData,defaultPartySpecs(liveData));
++ const trial=stageMode==='live'?null:createStage7(liveData,initial,{verification:true,sources:stageSources});
++ if(trial){
++  data=trial.data;
++  trial.game.equipmentWeightGeneration=WEIGHT_C;
++  trial.game.party.find(m=>m.job==='warrior').stage7Lead=true;
++ }
++ s.startNew(trial?.game??initial);
+@@ -197,0 +213 @@
++ a.stage7={mode:stageMode, purchases:[],casts:[],availability:{}};
+@@ -252,0 +269,5 @@
++  if(trial){
++   trial.game=g;
++   learnStage7Town(trial,stageMode,a.stage7.purchases,{battle:a.battles,trip:a.trips,questions:a.asked});
++   for(const m of g.party){equipRecommended(data,g,m);trimTownWeight(trial,m);}
++  } else {
+@@ -309,0 +331 @@
++  } // retain the same sale, supply and workshop policies for both groups
+@@ -615,0 +638,6 @@
++   if(trial){
++    trial.game=s.game;
++    r.stage7Generation=STAGE7_GENERATION;
++    b.stage7Generation=STAGE7_GENERATION;
++    b.combatFormula={mode:'split',equipmentElements:'C50',enemySplit:false};
++   }
+@@ -700 +728 @@
+-    const options=actionOptions(data,s.game,b,b.turn.i);
++    const options=trial?stage7Options(trial,b,b.turn.i):actionOptions(data,s.game,b,b.turn.i);
+@@ -714 +742,10 @@
+-    setPending(b,action,{wordId:'synthetic-answer'});
++    if(trial&&s.game.party[b.turn.i].stage7Lead){
++     const optionsReady=options.ultimates.filter(o=>!o.reason);
++     for(const o of optionsReady) a.stage7.availability[o.skill.id]??={battle:a.battles+1,questions:a.asked+asked,trip:a.trips,star};
++     const weak=s.game.party.some(m=>m.hp>0&&m.hp/maxHp(data,m)<.5);
++     const preferred=weak?'white_mage_U01':boss?'knight_U01':'warrior_U01';
++     const pick=optionsReady.find(o=>o.skill.id===preferred)??optionsReady.find(o=>o.skill.id==='warrior_U01');
++     const enemy=b.enemies.findIndex(e=>e.hp>0);
++     if(pick&&enemy>=0)action={type:'skill',skillId:pick.skill.id,target:enemy};
++    }
++    if(!trial)setPending(b,action,{wordId:'synthetic-answer'});
+@@ -718 +755,6 @@
+-    resolvePending(data,s.game,b,correct);
++    if(trial){
++     const actor=s.game.party[b.turn.i], ex=actor.ultimateGauge;
++     const result=stage7Resolve(trial,b,action,{wordId:'synthetic-answer'},correct);
++     if(!result?.blocked&&actor.stage7Lead&&data.skills.get(action.skillId)?.isFinal&&ex-actor.ultimateGauge===100)
++      a.stage7.casts.push({id:action.skillId,battle:a.battles+1,questions:a.asked+asked+1,trip:a.trips,star});
++    }else resolvePending(data,s.game,b,correct);
