@@ -20,7 +20,7 @@ import {
   commonApCost, commonBlock, isCommonRetired, learnCommon, visibleCommonPassives, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
 } from '../growth.js?v=status-after-mnd-1';
-import { skillMp } from '../battle.js?v=enemy-tactics-map2-1';
+import { skillMp } from '../battle.js?v=enemy-tactics-map3-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=forest-approach-1';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=forest-approach-1';
 import { el, render, stars } from '../dom.js?v=skill-growth-2';

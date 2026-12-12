@@ -672,7 +672,14 @@ function damageAlly(data, game, b, i, amount, prefix, source) {
     log(b, `${m.name}の生命障壁が ${absorbed}のダメージを防いだ`);
     if (dmg === 0) return;
   }
-  if (m.hp > 0) recordHit(b, 'ally', i, dmg, source);
+  if (m.hp > 0) {
+    const displayed=Math.min(dmg,Math.max(1,source?.displayHits??1));
+    // Per-hit visuals divide the final damage; shields, HP, statuses, reactions and EX still resolve once.
+    if (displayed>1) {
+      for(let hit=1;hit<=displayed;hit++)
+        recordHit(b,'ally',i,Math.round(dmg*hit/displayed)-Math.round(dmg*(hit-1)/displayed),source);
+    } else recordHit(b, 'ally', i, dmg, source);
+  }
   m.hp = Math.max(0, m.hp - dmg);
   log(b, `${prefix} ${dmg}のダメージ`);
   const endure = passiveRules(data, m).find(rule => rule.endure);
@@ -4593,7 +4600,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   const intent = redesigned ? {sweep:false,power:1} : enemyIntent(data, enemy, b.round);
   const eligibleV2=alive.filter(i=>(enemy.sureHit||!isAirborne(b,i))&&!b.allies[i].statuses?.petrify);
   const options=redesigned&&!charge?redesignChoices(data,game,b,e,eligibleV2,maxHp):[];
-  const priority=options.filter(x=>x.skill.priority>0).sort((a,c)=>a.skill.priority-c.skill.priority)[0];
+  const priority=options.filter(x=>x.skill.priority>0&&(!x.skill.priorityOnce||!enemy.redesignPrioritiesUsed?.[x.skill.id])).sort((a,c)=>a.skill.priority-c.skill.priority)[0];
   const weightedOptions=options.filter(x=>x.skill.weight>0);
   const selected=priority??(weightedOptions.length?weighted(b,weightedOptions,x=>x.skill.weight):null);
   const choices = !redesigned&&!intent.sweep ? enemySkillChoices(data,enemy,b.enemies,b.round) : [];
@@ -4614,6 +4621,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   }
   if(redesigned&&skill.kind==='charge'&&!charge){
     const targets=v2Targets(selected);
+    if(selected===priority&&skill.priorityOnce)(enemy.redesignPrioritiesUsed??={})[skill.id]=true;
     spendEnemySkill(enemy,skill,b.round);enemy.redesignChargeReadyRound=b.round+skill.cooldown+1;
     enemy.redesignCharge = { round: b.round + 1, skill, targets };
     const cue = enemyChargeCue(skill);
@@ -4837,7 +4845,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         });
       }
       damageAlly(data,game,b,t,remaining,`${enemy.name}の${skill?.name??magicName??'攻撃'}！ ${target.name}に`,
-        {side:'enemy',i:e,direct:true,element:attackElement??'none',magic,parts});
+        {side:'enemy',i:e,direct:true,element:attackElement??'none',magic,parts,...(skill?.displayHits ? {displayHits:skill.displayHits} : {})});
     }
     if (target.hp < beforeHp) {
       noteDuelHit(game, b, t, e);
