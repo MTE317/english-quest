@@ -1,0 +1,2142 @@
+{
+  "rows": [
+    {
+      "naturalSeed": 1,
+      "seed": 2654435766,
+      "accuracy": 0.8,
+      "scope": "normal",
+      "site": "map1_well",
+      "floor": 1,
+      "naturalBattle": 7,
+      "gear": {
+        "id": "greatsword_t2",
+        "star": 1,
+        "enh": 0,
+        "rarity": "rare"
+      },
+      "foes": [
+        [
+          "slime",
+          1,
+          324,
+          324
+        ],
+        [
+          "eq3_lamp_bug",
+          2,
+          156,
+          156
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 7,
+        "rounds": 2,
+        "teamDamageTaken": 50,
+        "leadActions": {
+          "warrior_A02": 1
+        },
+        "leadDamage": 40,
+        "leadMpSpent": 6,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 63,
+          "remainingAP": 13,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 7,
+        "rounds": 2,
+        "teamDamageTaken": 50,
+        "leadActions": {
+          "stage7_lab_warrior_A02": 1
+        },
+        "leadDamage": 60,
+        "leadMpSpent": 11,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 63,
+          "remainingAP": 3,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 1,
+      "seed": 2654435768,
+      "accuracy": 0.8,
+      "scope": "boss",
+      "site": "map1_well",
+      "floor": 3,
+      "naturalBattle": 9,
+      "gear": {
+        "id": "greatsword_t2",
+        "star": 1,
+        "enh": 0,
+        "rarity": "rare"
+      },
+      "foes": [
+        [
+          "map1_well_keeper",
+          4,
+          1450,
+          1450
+        ],
+        [
+          "slime",
+          1,
+          324,
+          324
+        ],
+        [
+          "cave_bat",
+          1,
+          283,
+          283
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 27,
+        "rounds": 5,
+        "teamDamageTaken": 262,
+        "leadActions": {
+          "warrior_A02": 3,
+          "warrior_A03": 2
+        },
+        "leadDamage": 533,
+        "leadMpSpent": 24,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 83,
+          "remainingAP": 33,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 24,
+        "rounds": 4,
+        "teamDamageTaken": 335,
+        "leadActions": {
+          "stage7_lab_warrior_A02": 1,
+          "stage7_lab_warrior_A03": 2,
+          "attack": 1
+        },
+        "leadDamage": 696,
+        "leadMpSpent": 27,
+        "leadRecovery": 5,
+        "prep": {
+          "budget": 83,
+          "remainingAP": 23,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 1,
+      "seed": 2654435731,
+      "accuracy": 0.8,
+      "scope": "normal",
+      "site": "map2_stoneguard_pass",
+      "floor": 1,
+      "naturalBattle": 34,
+      "gear": {
+        "id": "w2_bow_fowler",
+        "star": 2,
+        "enh": 1,
+        "rarity": "legendary"
+      },
+      "foes": [
+        [
+          "eq3_stone_young",
+          8,
+          1867,
+          1867
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 13,
+        "rounds": 3,
+        "teamDamageTaken": 291,
+        "leadActions": {
+          "warrior_A01": 2
+        },
+        "leadDamage": 481,
+        "leadMpSpent": 12,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 248,
+          "remainingAP": 213,
+          "bought": [
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {
+            "A02": "剣・大剣・刀・短剣・斧・槍・鎚・拳・鞭・鎌が必要"
+          },
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 14,
+        "rounds": 3,
+        "teamDamageTaken": 291,
+        "leadActions": {
+          "stage7_lab_warrior_A01": 2
+        },
+        "leadDamage": 321,
+        "leadMpSpent": 12,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 248,
+          "remainingAP": 203,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {
+            "A02": "剣・大剣・刀・短剣・斧・槍・鎚・拳・鞭・鎌が必要"
+          },
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 1,
+      "seed": 2654435732,
+      "accuracy": 0.8,
+      "scope": "boss",
+      "site": "map2_stoneguard_pass",
+      "floor": 4,
+      "naturalBattle": 37,
+      "gear": {
+        "id": "w2_bow_fowler",
+        "star": 2,
+        "enh": 1,
+        "rarity": "legendary"
+      },
+      "foes": [
+        [
+          "map2_pass_grondel",
+          10,
+          3781,
+          3781
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 30,
+        "rounds": 6,
+        "teamDamageTaken": 2925,
+        "leadActions": {
+          "warrior_A03": 2,
+          "revive_salts": 2
+        },
+        "leadDamage": 547,
+        "leadMpSpent": 6,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 278,
+          "remainingAP": 243,
+          "bought": [
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {
+            "A02": "剣・大剣・刀・短剣・斧・槍・鎚・拳・鞭・鎌が必要"
+          },
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 30,
+        "rounds": 6,
+        "teamDamageTaken": 2925,
+        "leadActions": {
+          "stage7_lab_warrior_A03": 2,
+          "revive_salts": 2
+        },
+        "leadDamage": 547,
+        "leadMpSpent": 16,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 278,
+          "remainingAP": 233,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {
+            "A02": "剣・大剣・刀・短剣・斧・槍・鎚・拳・鞭・鎌が必要"
+          },
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 1,
+      "seed": 2654435739,
+      "accuracy": 0.8,
+      "scope": "normal",
+      "site": "map2_forest_king_gate",
+      "floor": 1,
+      "naturalBattle": 42,
+      "gear": {
+        "id": "w2_bow_fowler",
+        "star": 2,
+        "enh": 2,
+        "rarity": "legendary"
+      },
+      "foes": [
+        [
+          "canyon_wolf",
+          9,
+          964,
+          964
+        ],
+        [
+          "wind_spirit",
+          10,
+          1015,
+          1015
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 8,
+        "rounds": 2,
+        "teamDamageTaken": 335,
+        "leadActions": {
+          "warrior_A01": 2
+        },
+        "leadDamage": 1097,
+        "leadMpSpent": 12,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 368,
+          "remainingAP": 333,
+          "bought": [
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {
+            "A02": "剣・大剣・刀・短剣・斧・槍・鎚・拳・鞭・鎌が必要"
+          },
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 11,
+        "rounds": 2,
+        "teamDamageTaken": 564,
+        "leadActions": {
+          "stage7_lab_warrior_A01": 2
+        },
+        "leadDamage": 727,
+        "leadMpSpent": 12,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 368,
+          "remainingAP": 323,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {
+            "A02": "剣・大剣・刀・短剣・斧・槍・鎚・拳・鞭・鎌が必要"
+          },
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 1,
+      "seed": 2654435741,
+      "accuracy": 0.8,
+      "scope": "boss",
+      "site": "map2_forest_king_gate",
+      "floor": 3,
+      "naturalBattle": 44,
+      "gear": {
+        "id": "w2_bow_fowler",
+        "star": 2,
+        "enh": 2,
+        "rarity": "legendary"
+      },
+      "foes": [
+        [
+          "map2_gate_bulk",
+          11,
+          3418,
+          3418
+        ]
+      ],
+      "control": {
+        "outcome": "lose",
+        "questions": 14,
+        "rounds": 5,
+        "teamDamageTaken": 2785,
+        "leadActions": {
+          "warrior_A03": 3
+        },
+        "leadDamage": 411,
+        "leadMpSpent": 9,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 413,
+          "remainingAP": 378,
+          "bought": [
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {
+            "A02": "剣・大剣・刀・短剣・斧・槍・鎚・拳・鞭・鎌が必要"
+          },
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "lose",
+        "questions": 21,
+        "rounds": 9,
+        "teamDamageTaken": 2594,
+        "leadActions": {
+          "stage7_lab_warrior_A03": 1,
+          "stage7_lab_warrior_A01": 2
+        },
+        "leadDamage": 601,
+        "leadMpSpent": 20,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 413,
+          "remainingAP": 368,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {
+            "A02": "剣・大剣・刀・短剣・斧・槍・鎚・拳・鞭・鎌が必要"
+          },
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 2,
+      "seed": 1013904229,
+      "accuracy": 0.65,
+      "scope": "normal",
+      "site": "map1_well",
+      "floor": 1,
+      "naturalBattle": 7,
+      "gear": {
+        "id": "dr1_reach_greatsword",
+        "star": 1,
+        "enh": 0,
+        "rarity": "common"
+      },
+      "foes": [
+        [
+          "slime",
+          1,
+          324,
+          324
+        ],
+        [
+          "map1_carabus",
+          1,
+          413,
+          413
+        ],
+        [
+          "cave_bat",
+          1,
+          283,
+          283
+        ],
+        [
+          "eq3_lamp_bug",
+          2,
+          156,
+          156
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 14,
+        "rounds": 3,
+        "teamDamageTaken": 64,
+        "leadActions": {
+          "warrior_A02": 2
+        },
+        "leadDamage": 341,
+        "leadMpSpent": 12,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 53,
+          "remainingAP": 3,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 11,
+        "rounds": 2,
+        "teamDamageTaken": 41,
+        "leadActions": {
+          "stage7_lab_warrior_A02": 2
+        },
+        "leadDamage": 758,
+        "leadMpSpent": 22,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 53,
+          "remainingAP": 8,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ]
+          ],
+          "unavailable": {
+            "P02": "AP が 8 / 15"
+          },
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 2,
+      "seed": 1013904235,
+      "accuracy": 0.65,
+      "scope": "boss",
+      "site": "map1_well",
+      "floor": 3,
+      "naturalBattle": 9,
+      "gear": {
+        "id": "dr1_reach_greatsword",
+        "star": 1,
+        "enh": 0,
+        "rarity": "common"
+      },
+      "foes": [
+        [
+          "map1_well_keeper",
+          4,
+          1450,
+          1450
+        ],
+        [
+          "slime",
+          1,
+          324,
+          324
+        ],
+        [
+          "cave_bat",
+          1,
+          283,
+          283
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 33,
+        "rounds": 6,
+        "teamDamageTaken": 415,
+        "leadActions": {
+          "warrior_A02": 2,
+          "warrior_A03": 3
+        },
+        "leadDamage": 632,
+        "leadMpSpent": 21,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 88,
+          "remainingAP": 38,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 28,
+        "rounds": 5,
+        "teamDamageTaken": 356,
+        "leadActions": {
+          "stage7_lab_warrior_A02": 2,
+          "stage7_lab_warrior_A03": 1,
+          "attack": 1,
+          "stage7_lab_warrior_A01": 1
+        },
+        "leadDamage": 975,
+        "leadMpSpent": 36,
+        "leadRecovery": 5,
+        "prep": {
+          "budget": 88,
+          "remainingAP": 28,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 2,
+      "seed": 1013904192,
+      "accuracy": 0.65,
+      "scope": "normal",
+      "site": "map2_stoneguard_pass",
+      "floor": 1,
+      "naturalBattle": 34,
+      "gear": {
+        "id": "w2_greatsword_opening",
+        "star": 2,
+        "enh": 1,
+        "rarity": "epic"
+      },
+      "foes": [
+        [
+          "fort_bandit",
+          7,
+          894,
+          894
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 2,
+        "rounds": 1,
+        "teamDamageTaken": 0,
+        "leadActions": {},
+        "leadDamage": 0,
+        "leadMpSpent": 0,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 313,
+          "remainingAP": 263,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [
+              "affinity_cr1_heavy_arm"
+            ],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 2,
+        "rounds": 1,
+        "teamDamageTaken": 0,
+        "leadActions": {},
+        "leadDamage": 0,
+        "leadMpSpent": 0,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 313,
+          "remainingAP": 253,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [
+              "affinity_cr1_heavy_arm"
+            ],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 2,
+      "seed": 1013904199,
+      "accuracy": 0.65,
+      "scope": "boss",
+      "site": "map2_stoneguard_pass",
+      "floor": 4,
+      "naturalBattle": 37,
+      "gear": {
+        "id": "w2_greatsword_opening",
+        "star": 2,
+        "enh": 1,
+        "rarity": "epic"
+      },
+      "foes": [
+        [
+          "map2_pass_grondel",
+          10,
+          3781,
+          3781
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 23,
+        "rounds": 4,
+        "teamDamageTaken": 1972,
+        "leadActions": {
+          "warrior_A03": 3,
+          "warrior_A01": 1
+        },
+        "leadDamage": 556,
+        "leadMpSpent": 15,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 358,
+          "remainingAP": 308,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [
+              "affinity_cr1_heavy_arm"
+            ],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 21,
+        "rounds": 4,
+        "teamDamageTaken": 1572,
+        "leadActions": {
+          "stage7_lab_warrior_A03": 2,
+          "stage7_lab_warrior_A01": 2
+        },
+        "leadDamage": 576,
+        "leadMpSpent": 28,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 358,
+          "remainingAP": 298,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [
+              "affinity_cr1_heavy_arm"
+            ],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 2,
+      "seed": 1013904200,
+      "accuracy": 0.65,
+      "scope": "normal",
+      "site": "map2_forest_king_gate",
+      "floor": 1,
+      "naturalBattle": 42,
+      "gear": {
+        "id": "w2_greatsword_opening",
+        "star": 2,
+        "enh": 2,
+        "rarity": "epic"
+      },
+      "foes": [
+        [
+          "wind_spirit",
+          10,
+          1015,
+          1015
+        ],
+        [
+          "rock_troll",
+          11,
+          1871,
+          1871
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 15,
+        "rounds": 3,
+        "teamDamageTaken": 334,
+        "leadActions": {
+          "warrior_A02": 2
+        },
+        "leadDamage": 861,
+        "leadMpSpent": 12,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 433,
+          "remainingAP": 383,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 13,
+        "rounds": 3,
+        "teamDamageTaken": 305,
+        "leadActions": {
+          "stage7_lab_warrior_A02": 1,
+          "stage7_lab_warrior_A01": 1
+        },
+        "leadDamage": 1011,
+        "leadMpSpent": 18,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 433,
+          "remainingAP": 373,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 2,
+      "seed": 1013904206,
+      "accuracy": 0.65,
+      "scope": "boss",
+      "site": "map2_forest_king_gate",
+      "floor": 3,
+      "naturalBattle": 44,
+      "gear": {
+        "id": "w2_greatsword_opening",
+        "star": 2,
+        "enh": 2,
+        "rarity": "epic"
+      },
+      "foes": [
+        [
+          "map2_gate_bulk",
+          11,
+          3418,
+          3418
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 39,
+        "rounds": 12,
+        "teamDamageTaken": 3037,
+        "leadActions": {
+          "warrior_A03": 10,
+          "warrior_A01": 2
+        },
+        "leadDamage": 767,
+        "leadMpSpent": 42,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 478,
+          "remainingAP": 428,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 30,
+        "rounds": 5,
+        "teamDamageTaken": 330,
+        "leadActions": {
+          "stage7_lab_warrior_A03": 3,
+          "stage7_lab_warrior_A01": 2
+        },
+        "leadDamage": 387,
+        "leadMpSpent": 36,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 478,
+          "remainingAP": 418,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 3,
+      "seed": 3668339988,
+      "accuracy": 0.95,
+      "scope": "normal",
+      "site": "map1_well",
+      "floor": 1,
+      "naturalBattle": 7,
+      "gear": {
+        "id": "cr_oborozuki",
+        "star": 1,
+        "enh": 0,
+        "rarity": "rare"
+      },
+      "foes": [
+        [
+          "slime",
+          1,
+          324,
+          324
+        ],
+        [
+          "eq3_lamp_bug",
+          2,
+          156,
+          156
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 4,
+        "rounds": 1,
+        "teamDamageTaken": 14,
+        "leadActions": {
+          "warrior_A02": 1
+        },
+        "leadDamage": 175,
+        "leadMpSpent": 6,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 68,
+          "remainingAP": 18,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 3,
+        "rounds": 1,
+        "teamDamageTaken": 0,
+        "leadActions": {
+          "stage7_lab_warrior_A02": 1
+        },
+        "leadDamage": 259,
+        "leadMpSpent": 11,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 68,
+          "remainingAP": 8,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 3,
+      "seed": 3668339994,
+      "accuracy": 0.95,
+      "scope": "boss",
+      "site": "map1_well",
+      "floor": 3,
+      "naturalBattle": 9,
+      "gear": {
+        "id": "cr_oborozuki",
+        "star": 1,
+        "enh": 0,
+        "rarity": "rare"
+      },
+      "foes": [
+        [
+          "map1_well_keeper",
+          4,
+          1450,
+          1450
+        ],
+        [
+          "slime",
+          1,
+          324,
+          324
+        ],
+        [
+          "cave_bat",
+          1,
+          283,
+          283
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 24,
+        "rounds": 5,
+        "teamDamageTaken": 291,
+        "leadActions": {
+          "warrior_A02": 2,
+          "warrior_A03": 2,
+          "potion": 1
+        },
+        "leadDamage": 607,
+        "leadMpSpent": 17,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 93,
+          "remainingAP": 43,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 25,
+        "rounds": 5,
+        "teamDamageTaken": 596,
+        "leadActions": {
+          "stage7_lab_warrior_A02": 1,
+          "stage7_lab_warrior_A01": 1,
+          "attack": 1,
+          "potion": 1
+        },
+        "leadDamage": 635,
+        "leadMpSpent": 17,
+        "leadRecovery": 4,
+        "prep": {
+          "budget": 93,
+          "remainingAP": 33,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 3,
+      "seed": 3668340017,
+      "accuracy": 0.95,
+      "scope": "normal",
+      "site": "map2_stoneguard_pass",
+      "floor": 1,
+      "naturalBattle": 34,
+      "gear": {
+        "id": "dr1_reach_greatsword",
+        "star": 1,
+        "enh": 1,
+        "rarity": "artifact"
+      },
+      "foes": [
+        [
+          "fort_bandit",
+          7,
+          894,
+          894
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 4,
+        "rounds": 1,
+        "teamDamageTaken": 116,
+        "leadActions": {
+          "warrior_A01": 1
+        },
+        "leadDamage": 448,
+        "leadMpSpent": 6,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 248,
+          "remainingAP": 198,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              "heavy_arm_t2"
+            ]
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 5,
+        "rounds": 1,
+        "teamDamageTaken": 116,
+        "leadActions": {
+          "stage7_lab_warrior_A01": 1
+        },
+        "leadDamage": 308,
+        "leadMpSpent": 6,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 248,
+          "remainingAP": 188,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              "heavy_arm_t2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 3,
+      "seed": 3668340022,
+      "accuracy": 0.95,
+      "scope": "boss",
+      "site": "map2_stoneguard_pass",
+      "floor": 4,
+      "naturalBattle": 37,
+      "gear": {
+        "id": "dr1_reach_greatsword",
+        "star": 1,
+        "enh": 1,
+        "rarity": "artifact"
+      },
+      "foes": [
+        [
+          "map2_pass_grondel",
+          10,
+          3781,
+          3781
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 38,
+        "rounds": 7,
+        "teamDamageTaken": 3720,
+        "leadActions": {
+          "warrior_A03": 4,
+          "warrior_A01": 3
+        },
+        "leadDamage": 1320,
+        "leadMpSpent": 30,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 278,
+          "remainingAP": 228,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              "heavy_arm_t2"
+            ]
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 39,
+        "rounds": 10,
+        "teamDamageTaken": 4837,
+        "leadActions": {
+          "stage7_lab_warrior_A03": 6,
+          "stage7_lab_warrior_A01": 3,
+          "attack": 1
+        },
+        "leadDamage": 1617,
+        "leadMpSpent": 58,
+        "leadRecovery": 9,
+        "prep": {
+          "budget": 278,
+          "remainingAP": 218,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            [
+              "heavy_arm_t2"
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 3,
+      "seed": 3668340025,
+      "accuracy": 0.95,
+      "scope": "normal",
+      "site": "map2_forest_king_gate",
+      "floor": 1,
+      "naturalBattle": 42,
+      "gear": {
+        "id": "w2_greatsword_giantbane",
+        "star": 2,
+        "enh": 1,
+        "rarity": "rare"
+      },
+      "foes": [
+        [
+          "canyon_wolf",
+          9,
+          964,
+          964
+        ],
+        [
+          "wind_spirit",
+          10,
+          1015,
+          1015
+        ]
+      ],
+      "control": {
+        "outcome": "win",
+        "questions": 12,
+        "rounds": 2,
+        "teamDamageTaken": 581,
+        "leadActions": {
+          "warrior_A02": 2
+        },
+        "leadDamage": 512,
+        "leadMpSpent": 12,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 348,
+          "remainingAP": 298,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "win",
+        "questions": 11,
+        "rounds": 2,
+        "teamDamageTaken": 424,
+        "leadActions": {
+          "stage7_lab_warrior_A02": 1,
+          "stage7_lab_warrior_A01": 1
+        },
+        "leadDamage": 643,
+        "leadMpSpent": 18,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 348,
+          "remainingAP": 288,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    {
+      "naturalSeed": 3,
+      "seed": 3668340031,
+      "accuracy": 0.95,
+      "scope": "boss",
+      "site": "map2_forest_king_gate",
+      "floor": 3,
+      "naturalBattle": 44,
+      "gear": {
+        "id": "w2_greatsword_giantbane",
+        "star": 2,
+        "enh": 1,
+        "rarity": "rare"
+      },
+      "foes": [
+        [
+          "map2_gate_bulk",
+          11,
+          3418,
+          3418
+        ]
+      ],
+      "control": {
+        "outcome": "lose",
+        "questions": 20,
+        "rounds": 6,
+        "teamDamageTaken": 2973,
+        "leadActions": {
+          "warrior_A03": 3,
+          "warrior_A01": 2
+        },
+        "leadDamage": 533,
+        "leadMpSpent": 21,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 378,
+          "remainingAP": 328,
+          "bought": [
+            [
+              "warrior_A02",
+              15
+            ],
+            [
+              "warrior_A03",
+              10
+            ],
+            [
+              "warrior_P01",
+              10
+            ],
+            [
+              "warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      },
+      "candidate": {
+        "outcome": "lose",
+        "questions": 17,
+        "rounds": 5,
+        "teamDamageTaken": 3079,
+        "leadActions": {
+          "stage7_lab_warrior_A03": 2,
+          "stage7_lab_warrior_A01": 2
+        },
+        "leadDamage": 373,
+        "leadMpSpent": 28,
+        "leadRecovery": 0,
+        "prep": {
+          "budget": 378,
+          "remainingAP": 318,
+          "bought": [
+            [
+              "stage7_lab_warrior_A01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_A02",
+              15
+            ],
+            [
+              "stage7_lab_warrior_A03",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P01",
+              10
+            ],
+            [
+              "stage7_lab_warrior_P02",
+              15
+            ]
+          ],
+          "unavailable": {},
+          "trimmed": [
+            [],
+            [],
+            [],
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    }
+  ]
+}
