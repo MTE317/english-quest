@@ -1,0 +1,151 @@
+{
+  "common": {
+    "stars": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "scopes": [
+      "normal",
+      "boss"
+    ],
+    "accuracy": [
+      0.65,
+      0.8,
+      0.95
+    ],
+    "samples": 2
+  },
+  "coverage": {
+    "groups": 84,
+    "battles": 336,
+    "changedSample": [
+      "canyon_wolf",
+      "cave_bat",
+      "eq3_lamp_bug",
+      "eq3_sealed_dragon",
+      "eq3_sealed_golem",
+      "eq3_stone_young",
+      "fort_bandit",
+      "m01_001",
+      "map1_carabus",
+      "map1_well_keeper",
+      "map2_gate_sylvan",
+      "map3_palace_pyra",
+      "map3_palace_silex",
+      "map4_ridge_olarn",
+      "map4_ridge_ravok",
+      "map5_alloy_jargo",
+      "map5_core_naxel",
+      "rock_troll",
+      "slime",
+      "stone_statue",
+      "wind_spirit"
+    ],
+    "uncoveredIds": []
+  },
+  "summary": {
+    "control": {
+      "clears": 84,
+      "questions": 1125,
+      "rounds": 227,
+      "damageTaken": 98957,
+      "healed": 34599,
+      "spentMpNet": 4500,
+      "weakHits": 809,
+      "controlNew": 1
+    },
+    "player": {
+      "clears": 84,
+      "questions": 1285,
+      "rounds": 252,
+      "damageTaken": 141363,
+      "healed": 55221,
+      "spentMpNet": 7898,
+      "weakHits": 408,
+      "controlNew": 3
+    },
+    "affinity": {
+      "clears": 84,
+      "questions": 1133,
+      "rounds": 229,
+      "damageTaken": 98943,
+      "healed": 34599,
+      "spentMpNet": 4518,
+      "weakHits": 801,
+      "controlNew": 1
+    },
+    "both": {
+      "clears": 84,
+      "questions": 1285,
+      "rounds": 252,
+      "damageTaken": 141546,
+      "healed": 55221,
+      "spentMpNet": 7963,
+      "weakHits": 397,
+      "controlNew": 3
+    }
+  },
+  "contrasts": [
+    {
+      "before": "control",
+      "after": "affinity",
+      "winChanges": 0,
+      "byStar": {
+        "1": 0,
+        "2": 0,
+        "3": 5,
+        "4": 0,
+        "5": 3,
+        "6": 0,
+        "7": 0
+      }
+    },
+    {
+      "before": "control",
+      "after": "player",
+      "winChanges": 0,
+      "byStar": {
+        "1": 8,
+        "2": 12,
+        "3": 12,
+        "4": 19,
+        "5": 11,
+        "6": 56,
+        "7": 42
+      }
+    },
+    {
+      "before": "player",
+      "after": "both",
+      "winChanges": 0,
+      "byStar": {
+        "1": 0,
+        "2": 0,
+        "3": 0,
+        "4": 0,
+        "5": 0,
+        "6": 0,
+        "7": 0
+      }
+    },
+    {
+      "before": "affinity",
+      "after": "both",
+      "winChanges": 0,
+      "byStar": {
+        "1": 8,
+        "2": 12,
+        "3": 7,
+        "4": 19,
+        "5": 8,
+        "6": 56,
+        "7": 42
+      }
+    }
+  ]
+}

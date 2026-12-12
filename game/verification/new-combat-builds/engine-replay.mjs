@@ -189,12 +189,13 @@ function replay(fixtureInfo, scenario, {seed,accuracy,adapter,hooks=engine,mpDet
   return {outcome:end,start:{hp:hpStart,mp:mpStart},end:{hp:hp(g),mp:mp(g),ex:ex(g)},battles:battleRows};
 }
 export async function run({stars=[1],scopes:sc=['normal','boss','expedition'],accuracy=[1],quality='rare',
-  enhancement=0,samples=1,baseSeed=0x39f71189,adapter=null,buildId=null,mpDetail=false}={}) {
+  enhancement=0,samples=1,baseSeed=0x39f71189,adapter=null,buildId=null,mpDetail=false,encounterTransform=null}={}) {
   assert(stars.every(x=>Number.isInteger(x)&&x>=1&&x<=7));
   assert(sc.every(x=>modes.includes(x)));
   assert(accuracy.every(x=>x>=0&&x<=1) && [0,5,10].includes(enhancement));
   assert(Number.isInteger(samples)&&samples>0);
   assert(!adapter || (typeof adapter.fixture==='function'&&typeof adapter.isIntegratedBattle==='function'));
+  assert(encounterTransform===null||typeof encounterTransform==='function');
   if(buildId)assert(adapter,'requested design build must use an integrated adapter');
   const data = await loadLiveData();
   const flagsBefore=JSON.stringify(data.balance);
@@ -206,7 +207,13 @@ export async function run({stars=[1],scopes:sc=['normal','boss','expedition'],ac
     // Always draw opponents from the unchanged live snapshot, never from the adapter.
     const params={star,seed,boss:structuredClone(scenario.boss),quality,enhancement,buildId,liveFixture};
     const setup=await (adapter?.fixture??liveFixture)(data,params);
-    const play=replay(setup,scenario,{seed,accuracy:acc,adapter,mpDetail,hooks:{...engine,...adapter?.engine}});
+    // Let a verification arm vary only the selected foes, after matching
+    // equipment and formation. The unmodified input is kept for the comparison.
+    const battleScenario=encounterTransform
+      ? {...scenario,encounters:scenario.encounters.map((foes,i)=>encounterTransform(structuredClone(foes),data,i))} : scenario;
+    assert.deepEqual(battleScenario.encounters.map(foes=>foes.map(x=>x.monsterId)),scenario.encounters.map(foes=>foes.map(x=>x.monsterId)),
+      'A fixed-encounter comparison may not change the foes or order');
+    const play=replay(setup,battleScenario,{seed,accuracy:acc,adapter,mpDetail,hooks:{...engine,...adapter?.engine}});
     result.push({star,scope,site:scenario.site,syntheticCount:scenario.synthetic,seed,accuracy:acc,
       requestedQuality:quality,enhancement,buildId,applied:setup.applied,loadout:setup.loadout??null,
       enemies:scenario.encounters.map(es=>es.map(e=>e.monsterId)),...play});
