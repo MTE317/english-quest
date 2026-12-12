@@ -1,3 +1,4 @@
+import { vegetableDishCureIds } from './skill-cure-targets.js';
 import { deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 // 追加34〜36職の一時資源。保存対象は battle の JSON だけに置く。
@@ -156,7 +157,7 @@ export function runCivic(data,game,b,actor,skill,target,cm,action,ctx){
       if(consumed)portion();afterMeal(target,heal(target,at([.40,.50,.60,.70,.80],L)*(1+extra))*(consumed?1:0));
     }
     if(id==='cook_A03'){portion();markEffect(target,id,strBoost(at([.08,.11,.14],L)*cm));afterMeal(target,heal(target,at([.25,.35,.45],L)));}
-    if(id==='cook_A04'){portion();markEffect(target,id,{def:at([.06,.09,.12],L)*cm,res:at([.06,.09,.12],L)*cm});ctx.cure(target,['poison','toxic'],1);}
+    if(id==='cook_A04'){portion();markEffect(target,id,{def:at([.06,.09,.12],L)*cm,res:at([.06,.09,.12],L)*cm});ctx.cure(target,vegetableDishCureIds,1);}
     if(id==='cook_A05'){portion();afterMeal(target,heal(target,at([.50,.65,.80],L)));game.party[target].mp=Math.min(maxMp(data,game.party[target]),game.party[target].mp+at([2,3,4],L));}
     if(id==='cook_A06'){dish.taste=action.element;portion();heal(actor,at([.20,.30,.40],L));}
     if(id==='cook_A07'){portion();const statuses=[...data.statusEffects.values()].filter(s=>s.group==='継続ダメージ').map(s=>s.id);markEffect(target,id,{}, {statusResist:{statuses,rate:at([.30,.40,.50],L)}});}

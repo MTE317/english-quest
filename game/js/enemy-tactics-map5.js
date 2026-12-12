@@ -127,9 +127,9 @@ export const enemyTacticsActionsV7 = {
     {"id":"guardBash","name":"盾返し","kind":"attack","type":"physical","element":"blunt","targets":2,"power":0.62,"weight":21,"mp":2,"cooldown":1,"when":{"minPlayerTargets":2}},
   ],
   map5_foundry_bastion: [
-    {"id":"basic","name":"炉心の臂鎚","kind":"attack","type":"physical","element":"blunt","power":0.817,"weight":45,"mp":0,"cooldown":0,"targets":2},
+    {"id":"basic","name":"炉心の臂鎚","kind":"attack","type":"physical","element":"blunt","power":0.92,"weight":35,"mp":0,"cooldown":0,"targets":2},
     {"id":"output","name":"炉心出力上昇","kind":"resource","type":"physical","weight":35,"mp":3,"cooldown":1,"targets":"self","resourceDelta":1,"when":{"outputBelow":2}},
-    {"id":"sweep","name":"炉心の横薙ぎ","kind":"attack","type":"physical","element":"slash","power":0.588,"weight":20,"mp":3,"cooldown":2,"targets":"all","when":{"minPlayerTargets":2}},
+    {"id":"sweep","name":"炉心の横薙ぎ","kind":"attack","type":"physical","element":"slash","power":0.9,"weight":30,"mp":3,"cooldown":1,"targets":"all","when":{"minPlayerTargets":2}},
     {"id":"signature","name":"炉心暴走","kind":"charge","type":"magic","element":"fire","power":1.056,"weight":0,"mp":7,"cooldown":3,"targets":"all","outputCost":2,"when":{"outputAtLeast":2,"fromRound":2},"showTarget":true,"priority":1},
   ],
   map5_auto_trixel: [
@@ -261,10 +261,10 @@ export const enemyTacticsActionsV7 = {
     {"id":"signature","name":"都市核の同期","kind":"buff","type":"magic","targets":"otherEnemy","stat":"mag","rate":0.22,"turns":3,"weight":29,"mp":3,"cooldown":3,"when":{"targetNotBuffed":"mag","minOtherEnemies":1,"excludeEnemyIds":["map5_core_zenith"]}},
   ],
   map5_core_vertig: [
-    {"id":"basic","name":"城核の穿針","kind":"attack","type":"physical","element":"blunt","power":0.944,"weight":35,"mp":0,"cooldown":0,"targets":2},
-    {"id":"phys","name":"城核の物理防護","kind":"buff","type":"physical","weight":25,"mp":4,"cooldown":3,"targets":"self","stat":"def","rate":0.4,"turns":3,"when":{"unbuffedStat":"def"},"excludeBuff":"res"},
-    {"id":"magic","name":"城核の術式防護","kind":"buff","type":"magic","weight":25,"mp":4,"cooldown":3,"targets":"self","stat":"res","rate":0.4,"turns":3,"when":{"unbuffedStat":"res"},"excludeBuff":"def"},
-    {"id":"sweep","name":"城核の掃討","kind":"attack","type":"physical","element":"slash","power":0.85,"weight":15,"mp":3,"cooldown":1,"targets":3,"when":{"minPlayerTargets":2}},
+    {"id":"basic","name":"城核の穿針","kind":"attack","type":"physical","element":"blunt","power":0.944,"weight":30,"mp":0,"cooldown":0,"targets":2},
+    {"id":"phys","name":"城核の物理防護","kind":"buff","type":"physical","weight":20,"mp":4,"cooldown":3,"targets":"self","stat":"def","rate":0.4,"turns":3,"when":{"unbuffedStat":"def"},"excludeBuff":"res"},
+    {"id":"magic","name":"城核の術式防護","kind":"buff","type":"magic","weight":20,"mp":4,"cooldown":3,"targets":"self","stat":"res","rate":0.4,"turns":3,"when":{"unbuffedStat":"res"},"excludeBuff":"def"},
+    {"id":"sweep","name":"城核の掃討","kind":"attack","type":"physical","element":"slash","power":1.05,"weight":30,"mp":3,"cooldown":1,"targets":3,"when":{"minPlayerTargets":2}},
   ],
   map5_core_lumegis: [
     {"id":"basic","name":"雷弾","kind":"attack","type":"magic","element":"thunder","power":0.875,"weight":40,"mp":0,"cooldown":0,"targets":2,"silenceFallback":{"id":"collision","name":"核の衝突","element":"blunt","power":0.65,"targets":1}},
