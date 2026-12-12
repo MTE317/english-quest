@@ -11,7 +11,7 @@ import {MemoryStorage,readCsv,readJson} from './helpers.js';
 
 const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,file])=>[key,file.endsWith('.json')?readJson(file):readCsv(file).rows]));
 const enabled={...raw.warriorSkillRefresh,enabled:true};
-const preview=buildGameData({...raw,warriorSkillRefresh:enabled});
+const preview=buildGameData({...raw,seaSteelSkillRefresh:undefined,warriorSkillRefresh:enabled});
 const released=buildGameData(raw);
 const jobs={gladiator:18,assassin:15,gunner:17,strategist:17};
 const newGame=data=>createNewGame(data,defaultPartySpecs(data));

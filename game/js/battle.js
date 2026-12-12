@@ -372,7 +372,9 @@ export function battleStats(data, game, b, i) {
 export function allyElementMultiplier(data, game, b, index, element, magic = false) {
   const target = game.party[index];
   const resist = element
-    ? passiveRules(data,target).reduce((total,p)=>total+(p.arcana_resist?.elements.includes(element)?p.arcana_resist.rate:0),0) + bval(b.partyBuffs, `eres:${element}`) + bval(b.incenseBuffs ?? {}, `eres:${element}`) + bval(b.allies[index].buffs, `eres:${element}`) + battleAffix(data,target, `ELEM_RES:${element}`, data) / 100 + partyPassive(data, game, b, 'party_eres')
+    ? Object.values(b.allies[index].masterEffects??{}).reduce((sum,effect)=>sum+(effect.enchantGuard?.attributeResistance&&effect.enchantGuard.element===element?effect.enchantGuard.rate:0),0)
+      + passiveRules(data,target).reduce((sum,p)=>sum+(p.sea_resist?.elements.includes(element)?p.sea_resist.rate:0),0)
+      + passiveRules(data,target).reduce((total,p)=>total+(p.arcana_resist?.elements.includes(element)?p.arcana_resist.rate:0),0) + bval(b.partyBuffs, `eres:${element}`) + bval(b.incenseBuffs ?? {}, `eres:${element}`) + bval(b.allies[index].buffs, `eres:${element}`) + battleAffix(data,target, `ELEM_RES:${element}`, data) / 100 + partyPassive(data, game, b, 'party_eres')
       + masterBuff(data,game,b,index,`eres:${element}`)+supportFieldResist(game,b,element)
     : 0;
   return 1 - Math.min(f(data, 'element_resist_cap'), resist + (magic || element ? partyPassive(data, game, b, 'party_ecut') : 0));
@@ -1444,6 +1446,9 @@ export function resolvePending(data, game, b, correct) {
     else delete a.arcanaLastMagic;
   }
   if(a.arcanaPrep&&a.arcanaPrep.clock!==b.actionClock)delete a.arcanaPrep;
+  if(a.seaPrep&&a.seaPrep.clock!==b.actionClock)delete a.seaPrep;
+  if(a.seaNextAttack?.clock!==b.actionClock && a.advancedAction?.seaDirectAttack)delete a.seaNextAttack;
+  if(a.advancedAction?.seaPowerSpent && a.seaOwnKillClock!==b.actionClock)delete a.seaOwnKillClock;
   tickStatuses(data, b, a, m.name);
   finishMasterOpportunity(data, game, b, i, masterContext(data, game, b), chosenSkill ?? (act.type === 'attack' ? null : { kind: 'utility', effect: {} }));
   finishTrioOpportunity(b,i);
@@ -1503,6 +1508,25 @@ function attackTargets(b, kind, target) {
 }
 
 // 武器属性・属性付与・スキルによる置き換えを、実際の攻撃と相性表示で揃える。
+const allySeaEnchant=ally=>(ally.weaponEnchant?.remaining??0)>0;
+const seaC50=Object.freeze({mode:'split',equipmentElements:'C50'});
+function seaSkillFormula(b,skill){
+  const rules=skill?.effect?.rules;
+  return rules?.sea_formula||rules?.sea_fixed ? {...(readCombatFormula(b)??seaC50),equipmentElements:'C50',affinityMode:'split'} : readCombatFormula(b);
+}
+function seaOnPrimaryKill(data,game,b,actor){
+  const member=game.party[actor], ally=b.allies[actor];
+  if(!usesSkillRefresh(data,member)||member.skillRefreshVersion<8)return;
+  if(member.learned?.includes('V2-pirate-A08'))ally.seaOwnKillClock=b.actionClock;
+  const rage=ruleNumber(data,member,'sea_kill_str');
+  if(rage>0)grantMasterEffect(b,actor,'V2-pirate-P01',{skillId:'V2-pirate-P01',source:actor,values:{str:rage},remaining:3});
+  for(const [target,other] of game.party.entries()){
+    if(other.hp<=0||isPetrified(b,target))continue;
+    const rate=ruleNumber(data,other,target===actor?'sea_own_next_attack':'sea_ally_next_attack');
+    if(rate>0)b.allies[target].seaNextAttack={rate:Math.max(rate,b.allies[target].seaNextAttack?.rate??0),clock:b.actionClock};
+  }
+}
+
 export function attackProfile(data, member, ally, enemy, skill, offhand = false, elementRate = id => elementMul(data, enemy, id), formula = null) {
   const weapon = offhand ? member.equip.offhand : member.equip.weapon;
   const wdef = weapon ? gearDef(data, weapon) : null;
@@ -1514,6 +1538,17 @@ export function attackProfile(data, member, ally, enemy, skill, offhand = false,
   const imbued = base === 'weapon' && ally.imbue && kind === 'phys';
   let elements = skill?.elements ?? [];
   let elementShares;
+  let seaShared=[];
+  if(base==='weapon'&&skill?.effect.rules?.sea_fixed){
+    const weaponSource=normalizeAttackElements([...(wt?.elements??['blunt']),wdef?.addedElement,
+      ...Object.keys(weapon?battleGearEffects(data,member,weapon):{}).filter(k=>k.startsWith('ELEMENT:')).map(k=>k.slice(8))]);
+    const fixed=skill.effect.rules.sea_fixed;
+    const shares=weaponSkillShares(weaponSource,fixed);
+    seaShared=weaponSource.filter(el=>fixed.includes(el)&&el!=='none');
+    // This explicit branch partitions native/affix weapon elements and authored
+    // fixed elements. Temporary replacement has its own separate skill route.
+    return {weapon,wt,base,kind,elements:[...shares.keys()],elementShares:shares,imbued:false,seaShared};
+  }
   if (base === 'weapon') {
     elements = wt?.elements ?? ['blunt'];
     if (wdef?.addedElement) elements = [...new Set([...elements, wdef.addedElement])];
@@ -1562,7 +1597,7 @@ export function attackProfile(data, member, ally, enemy, skill, offhand = false,
     elements = normalizeAttackElements(elements);
   }
   if (!elements.length && kind === 'mag') elements = ['none'];
-  return { weapon, wt, base, kind, elements, elementShares, imbued };
+  return { weapon, wt, base, kind, elements, elementShares, imbued, seaShared };
 }
 
 function skillWithSelectedElement(skill, element) {
@@ -1574,7 +1609,7 @@ function skillWithSelectedElement(skill, element) {
 export function skillAffinityTargets(data, game, battle, actor, action, indices) {
   const affinities = new Map();
   const opt = readCombatFormula(battle);
-  const formula = opt?.affinityMode !== 'legacy' ? opt : null;
+  let formula = opt?.affinityMode !== 'legacy' ? opt : null;
   const normal = formula && action?.type === 'attack';
   if (!indices.length || (!normal && action?.type !== 'skill' && action?.type !== 'landing')) return affinities;
   const member = game.party[actor];
@@ -1583,6 +1618,7 @@ export function skillAffinityTargets(data, game, battle, actor, action, indices)
   let skill = action.type === 'landing' ? ally.landingReady?.skill
     : authored ? effectiveSkill(data, member, authored, { generation: battleCombatGeneration(data, battle) }) : null;
   if (!normal && skill?.kind !== 'attack') return affinities;
+  if(skill?.effect.rules?.sea_formula||skill?.effect.rules?.sea_fixed)formula=seaSkillFormula(battle,skill);
   const rules = skill?.effect.rules;
   // 独自の攻撃処理で属性を決める技能は、定義の属性だけで相性を予告しない。
   if (rules?.nature || rules?.legendary || rules?.legendary_final || rules?.trio || rules?.civic || rules?.proxy_attack)
@@ -1660,9 +1696,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const a = b.allies[i];
   const st = battleStats(data, game, b, i);
   const enemy = b.enemies[e];
-  const formula = readCombatFormula(b);
+  const formula = seaSkillFormula(b,skill);
   const split = formula && formula.affinityMode !== 'legacy';
-  const { weapon, wt, base, kind, elements: els, elementShares, imbued } = attackProfile(data, m, a, enemy, skill, offhand, undefined, split ? formula : null);
+  const { weapon, wt, base, kind, elements: els, elementShares, imbued, seaShared } = attackProfile(data, m, a, enemy, skill, offhand, undefined, split ? formula : null);
   const generation = battleCombatGeneration(data, b);
   const baseOnly=individualWeaponRules(data,b);
   const staged = stagedWeaponBalance(data, wt?.id, generation,baseOnly);
@@ -1672,7 +1708,16 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const imb = imbued ? f(data, 'imbue_mul') + (mods.imbue ?? 0) : 1;
   const hits = skill?.effect.hits ?? (base !== 'weapon' || skill?.effect.master || (staged && skill) ? [1]
     : wt?.id === 'fist' && mods.fist ? [mods.fist, mods.fist] : staged?.hits ?? (!baseOnly && wt?.hits?.length ? wt.hits : [1]));
-  const mult = ((skill?.effect.m ?? 1) + (skill?.effect.rules?.rhythm_power ?? 0)*(a.advancedAction?.rhythmSpent ?? 0))
+  const seaRules=skill?.effect.rules??{};
+  const seaDirect=!reaction&&b.turn?.side==='ally'&&b.turn.i===i
+    && a.advancedAction?.executed&&!masterTags(skill).some(t=>['reaction','trap','followup'].includes(t));
+  const seaWeapon=seaDirect&&base==='weapon';
+  const seaPrep=seaWeapon&&!skill?.isFinal?a.seaPrep:null;
+  const seaScale=(seaPrep?.m??1)*(seaRules.sea_hp_power?.find(x=>enemy.hp<=enemy.maxHp*x.threshold)?.m??1)
+    *(b.round<=1?(seaRules.sea_opening_power??1):1)
+    *(a.seaOwnKillClock!=null&&a.seaOwnKillClock<b.actionClock?(seaRules.sea_own_kill_power??1):1)
+    *(allySeaEnchant(a)&&seaRules.sea_enchanted_power?seaRules.sea_enchanted_power:1);
+  const mult = seaScale*((skill?.effect.m ?? 1) + (skill?.effect.rules?.rhythm_power ?? 0)*(a.advancedAction?.rhythmSpent ?? 0))
     * (skill && base === 'weapon' && !(staged && wt?.id === 'greatsword') ? traits.weapon_skill_mul ?? 1 : 1)
     * (skill?.effect.rules?.blessed_multiplier && a.masterEffects?.blessing?.shield > 0 ? skill.effect.rules.blessed_multiplier : 1)
     * (a.stance ? skill?.effect.rules?.stance_multiplier ?? (a.stance.mode==='attack'?skill?.effect.rules?.attack_stance_multiplier:1) ?? 1 : 1)
@@ -1711,6 +1756,17 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const tactics=tacticsOffense(b,i,e,skill,wt?.id,key=>ruleNumber(data,m,key),{reaction:triggered});
   const masterBonus=tactics.damage+masterDamageBonus(data,game,b,i,e,skill,els);
   pm += masterBonus;
+  if(seaDirect){
+    if(b.round<=1)pm+=ruleNumber(data,m,'sea_opening_damage');
+    pm+=a.seaNextAttack?.clock!==b.actionClock?a.seaNextAttack?.rate??0:0;
+    if(seaWeapon){
+      if(hits.length===1&&(skill||!offhandWeapon(data,m)))pm+=ruleNumber(data,m,'sea_single_weapon');
+      if(allySeaEnchant(a))pm+=ruleNumber(data,m,'sea_enchanted_weapon');
+      if(masterTags(skill).includes('spellblade'))pm+=ruleNumber(data,m,'sea_rune_damage');
+      const mixed=els.filter(el=>el!=='none'&&(elementShares?.get(el)??1/els.length)>=.2&&elementMul(data,enemy,el)>0);
+      if(mixed.length>=2)pm+=ruleNumber(data,m,'sea_mixed_damage');
+    }
+  }
   if (!split) pm += mysticDamageBonus(data, game, b, i, skill, els);
   pm += civicAttackBonus(data,game,b,i,e,skill);
   pm += natureAttackBonus(data,game,b,i,skill,els);
@@ -1813,13 +1869,13 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const weakness = rate(el) >= 1.5;
     const field = ['wind','earth','water'].includes(el);
     const elem = separateEquipmentElement ? 0 : equipmentElementRate(el);
-    return arcanaElementPart(data,m,skill,el) + supportElementPart(data,game,b,i,skill,el) + (mods.edmg ?? []).reduce((sum,[name,value]) => sum + (nameIs(data.elements, el, name) ? value : 0),0)
+    return (seaWeapon&&seaShared?.includes(el)?ruleNumber(data,m,'sea_matched_part'):0) + arcanaElementPart(data,m,skill,el) + supportElementPart(data,game,b,i,skill,el) + (mods.edmg ?? []).reduce((sum,[name,value]) => sum + (nameIs(data.elements, el, name) ? value : 0),0)
       + (modernAffixes ? Math.min(elem, elementalAffixHeadroom, affixBattleLimit(data,'maxTypePct')) : elem)
       + (weakness ? (skill?.effect.rules?.weak_damage ?? 0) + weakAttributeDamage : 0)
       + (weakness && field && directMagic(skill) ? ruleNumber(data,m,'field_weak_magic') : 0)
       + (field && enemy.weak.includes(el) ? mods.weak_wew ?? 0 : 0);
   };
-  const critBase = st.crit + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
+  const critBase = st.crit + (seaPrep?.crit??0) + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
   const accuracy = (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
     + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + specialistAccuracy(b,i,skill,{selectedNormal,reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
@@ -1881,6 +1937,7 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
   if (wasAlive && enemy.hp <= 0 && game.party[i]) {
     const m = game.party[i];
     notePrimaryKill(b,i,e,primaryAction);
+    if(primaryAction&&allowKillEffects&&b.allies[i]?.advancedAction?.executed)seaOnPrimaryKill(data,game,b,i);
     if (allowKillEffects) {
       const recovery = duelVictory(data, game, b, i, e, primaryAction);
       if (recovery) healAlly(data, game, b, i, recovery);
@@ -1997,6 +2054,12 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   const tacticsBefore = Object.values(a.masterEffects??{}).some(e=>e.tacticsExploit||e.tacticsStatusCrit)
     ? b.enemies.map(e=>({statuses:{...e.statuses},debuffs:{...e.debuffs},masterDebuffs:{...e.masterDebuffs}})) : [];
   const finishAttack = () => {
+    if((a.seaPrep||a.seaNextAttack||a.seaOwnKillClock!=null)&&a.advancedAction?.executed && b.turn?.side==='ally'&&b.turn.i===i
+      && !masterTags(skill).some(t=>['reaction','trap','followup'].includes(t))) {
+      a.advancedAction.seaDirectAttack=true;
+      if(skill?.effect.rules?.sea_own_kill_power&&a.seaOwnKillClock!=null&&a.seaOwnKillClock<b.actionClock)
+        a.advancedAction.seaPowerSpent=true;
+    }
     tacticsAttackSpent(b,i,skill,wt?.id,primaryHits.map(hit=>tacticsBefore[hit.target]));
     recordPrimaryHits(b,i,primaryHits);
     const order=a.strategistOrder;
@@ -2240,7 +2303,15 @@ function specialistFollowups(data, game, b, actor, skill, cm, primaryTarget, sec
   if (rule && killed) {
     const candidates=livingEnemies(b).filter(target=>target!==primaryTarget);
     const next=candidates.includes(secondaryTarget)?secondaryTarget:candidates[0];
-    if (next!=null)strike(next,'weapon',rule.m,[rule.element],'断ち継ぐ追撃！');
+    if (next!=null) {
+      strike(next,'weapon',rule.m,rule.inheritElements?[]:[rule.element],'断ち継ぐ追撃！');
+      if(rule.inheritElements)return true;
+    }
+  }
+  if(primary&&b.enemies[primaryTarget]?.hp>0&&ally.advancedAction.familiarStatuses?.[primaryTarget]?.includes('bleed')
+      && !skill?.isFinal&&!masterTags(skill).some(t=>['reaction','trap','followup'].includes(t))){
+    const power=ruleNumber(data,game.party[actor],'sea_bleed_follow');
+    if(power>0){strike(primaryTarget,'weapon',power,[],'血の追撃！');return true;}
   }
   if (directMagic(skill)) {
     const preparation=Object.entries(ally.masterEffects??{}).find(([,effect])=>effect.nextMagicEcho);
