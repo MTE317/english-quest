@@ -5,7 +5,7 @@ const validCost = value => Number.isSafeInteger(value) && value >= 0;
 // when the same skill catalog is expanded to the other basic jobs.
 export const skillRefreshVersion = subject => subject?.skillRefreshVersion ?? subject?.warriorSkillVersion ?? 0;
 
-export function installSkillRefresh(data, config, expansion = {}, early = {}) {
+export function installSkillRefresh(data, config, expansion = {}, early = {}, support = {}) {
   if (config?.enabled !== true) return;
   const { version, capacity, ultimate, skills } = config;
   const { skills: additional = [], grades = {} } = expansion;
@@ -15,11 +15,13 @@ export function installSkillRefresh(data, config, expansion = {}, early = {}) {
     throw new Error('刷新技能の設定が不正です');
   }
   if (early.version != null && (early.version !== 3 || !Array.isArray(early.skills))) throw new Error('追加職の刷新技能の設定が不正です');
+  if (support.version != null && (support.version !== 4 || !Array.isArray(support.skills))) throw new Error("支援職の刷新技能の設定が不正です");
   const jobs = new Map();
   const expandedIds = new Set(additional.map(skill => skill.id));
   const earlyIds = new Set((early.skills ?? []).map(skill => skill.id));
-  for (const entry of [...skills, ...additional, ...(early.skills ?? [])]) {
-    const { id, kind, description, effect, levels, ...skill } = entry;
+  const supportIds=new Set((support.skills??[]).map(skill=>skill.id));
+  for (const entry of [...skills, ...additional, ...(early.skills ?? []), ...(support.skills ?? [])]) {
+    const { id, kind, description, effect, levels, elements = [], ...skill } = entry;
     const [, job, category] = /^V2-(\w+)-([APU])\d{2}$/.exec(id) ?? [];
     const isFinal = category === 'U';
     const passive = kind === 'passive';
@@ -28,26 +30,27 @@ export function installSkillRefresh(data, config, expansion = {}, early = {}) {
       || ![skill.cost, skill.mp, skill.apToLearn].every(validCost) || !skill.apToLearn || !effect
       || ![0, 2, 4].includes(levels?.length) || (isFinal && levels.length !== 0)
       || levels.some(level => !validCost(level.ap) || !level.ap || !level.effect)
+      || !Array.isArray(elements) || !elements.every(el=>data.elements.has(el))
       || !(effect.weapons ?? []).every(id => id === 'none' || data.weaponTypes.has(id))) {
       throw new Error(`刷新技能が不正です：${id}`);
     }
-    const introduced = earlyIds.has(id) ? 3 : expandedIds.has(id) ? 2 : VERSION;
+    const introduced = supportIds.has(id) ? 4 : earlyIds.has(id) ? 3 : expandedIds.has(id) ? 2 : VERSION;
     jobs.set(job, introduced);
-    data.skills.set(id, { ...skill, id, job, kind, isFinal, elements: [], skillRefreshVersion: introduced,
+    data.skills.set(id, { ...skill, id, job, kind, isFinal, elements, skillRefreshVersion: introduced,
       path: isFinal ? '奥義' : passive ? 'パッシブ' : '通常技能',
       effect: { master: true, retuned: true, prerequisites: [], description,
         tags: [isFinal ? 'ultimate' : passive ? 'passive' : 'active', ...(attack ? ['weapon'] : [])],
         ...(attack ? { base: 'weapon' } : {}), ...effect, levels },
     });
   }
-  const allGrades = {...grades,...early.grades};
+  const allGrades = {...grades,...early.grades,...support.grades};
   for (const [job, statGrades] of Object.entries(allGrades)) {
     if (!jobs.has(job) || !['hp', 'mp', 'str', 'dex', 'mag', 'mnd', 'def', 'res', 'spd', 'luk']
       .every(stat => Object.hasOwn(data.balance.player.grade_points, statGrades[stat]))) {
       throw new Error(`刷新ジョブの成長ランクが不正です：${job}`);
     }
   }
-  data.skillRefresh = { version: earlyIds.size ? 3 : additional.length ? 2 : VERSION, capacity, ultimate, jobs, grades:allGrades };
+  data.skillRefresh = { version: supportIds.size ? 4 : earlyIds.size ? 3 : additional.length ? 2 : VERSION, capacity, ultimate, jobs, grades:allGrades };
 }
 
 export function refreshSkillAvailable(data, member, skill) {

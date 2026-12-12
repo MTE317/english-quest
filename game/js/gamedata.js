@@ -74,6 +74,7 @@ const FILES = {
   warriorSkillRefresh: 'warrior_skill_refresh.json',
   basicJobSkillRefresh: 'basic_job_skill_refresh.json',
   earlyAdditionalSkillRefresh: 'early_additional_skill_refresh.json',
+  supportAdditionalSkillRefresh: 'support_additional_skill_refresh.json',
   items: 'items.csv',
   elitePrefixes: 'elite_prefixes.csv',
   dungeons: 'dungeons.csv',
@@ -251,7 +252,7 @@ export function buildGameData(raw) {
     data.publicMonsterFixedRewards = rewards;
   }
   installSkillRulebook(data, raw.skillRetuning);
-  installSkillRefresh(data, raw.warriorSkillRefresh, raw.basicJobSkillRefresh, raw.earlyAdditionalSkillRefresh);
+  installSkillRefresh(data, raw.warriorSkillRefresh, raw.basicJobSkillRefresh, raw.earlyAdditionalSkillRefresh, raw.supportAdditionalSkillRefresh);
   installAffixRulebookV2(data, raw.affixRulesV2, raw.affixMaterialsV2, { fullWorld: Boolean(raw.worldMap1 && laterMaps.length === 4) });
   const fullWorld = Boolean(raw.worldMap1 && laterMaps.length === 4);
   const weaponData = map1Crafting ? { ...raw.individualEquipment,
