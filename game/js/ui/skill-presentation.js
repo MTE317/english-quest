@@ -1,6 +1,6 @@
 import { usesEquipmentWeight } from '../equipment-weight.js';
 import { shieldConditionText, SHIELD_NAMES } from '../skill-equipment.js?v=shield-skills-1';
-import { warriorUltimateTraining } from '../growth.js?v=status-after-mnd-1';
+import { refreshUltimateTraining } from '../growth.js?v=status-after-mnd-1';
 // 習得・装備・戦闘の画面で共通に使う、技能の分類と表示。
 export const SKILL_CATEGORIES = ['攻撃', '回復・治療', '防御・支援', '妨害・調査', 'パッシブ', '奥義'];
 
@@ -55,12 +55,12 @@ export function prerequisiteText(data, member, skill) {
     return `${data.skills.get(id)?.name ?? id} Lv${level}（${current >= level ? '達成' : `現在Lv${current}`}）`;
   });
   if (skill.isFinal) {
-    const refresh = warriorUltimateTraining(data, member, skill);
+    const refresh = refreshUltimateTraining(data, member, skill);
     if (refresh) entries.unshift(refresh.text);
     else {
       const required = data.basicJobRules?.ultimate?.required_skills ?? 10;
       const learned = [...data.skills.values()].filter(candidate => candidate.job === skill.job && !candidate.isFinal
-        && !candidate.warriorSkillVersion && (member.learned ?? []).includes(candidate.id)).length;
+        && !candidate.skillRefreshVersion && (member.learned ?? []).includes(candidate.id)).length;
       entries.unshift(`同職の非奥義${required}種類（${learned}/${required}）`);
     }
   }

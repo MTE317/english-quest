@@ -51,11 +51,19 @@ def row(kind, id_, state, *, evidence="", scope="", test=False, fired=False, com
 def inventory(master, gear):
     if master["publicEnabled"] is not False:
         raise ValueError("refresh master is no longer public-OFF")
+    expanded = json.loads((ROOT / "data/basic_job_skill_refresh.json").read_text(encoding="utf-8"))
+    expanded_jobs = set(expanded["grades"]) - {"warrior"}
+    expanded_ids = {skill["id"] for skill in expanded["skills"]}
+    if expanded_ids != {skill["designId"] for skill in master["skills"] if skill["jobId"] in expanded_jobs}:
+        raise ValueError("basic job playtest IDs do not match the design master")
     rows = []
     for k in master["jobs"]:
         if k == "warrior":
             rows.append(row("job", k, "部分実装", evidence=WARRIOR_PLAYTEST, test=True,
                             scope="新規試遊セーブの通常画面・戦闘に全17技能を接続。武器条件の最終確定と統合調整は残件"))
+        elif k in expanded_jobs:
+            rows.append(row("job", k, "実装済み・未検証", evidence="REFRESH-RESUME-ROADMAP.md#基本職8職の試遊実装",
+                            scope="試遊用の通常導線に全技能と成長ランクを接続。職単位の統合・数値確認は後工程"))
         else:
             rows.append(row("job", k, "部分実装", evidence="#518", scope="候補成長の実行入口あり。全技能・継承・装備を合わせた職単位合格なし"))
     warrior_skills = json.loads((ROOT / "data/warrior_skill_refresh.json").read_text(encoding="utf-8"))["skills"]
@@ -72,6 +80,9 @@ def inventory(master, gear):
         elif id_ in EXACT_SKILLS:
             ref, scope = EXACT_SKILLS[id_]
             rows.append(row(kind, id_, "実戦発動確認済み", job=job, evidence=ref, scope=scope+"。隔離での個別確認のみ", test=True, fired=True))
+        elif id_ in expanded_ids:
+            rows.append(row(kind, id_, "実装済み・未検証", job=job, evidence="data/basic_job_skill_refresh.json",
+                            scope="通常の習得・装備・戦闘へ接続。効果の個別照合とバランス検証は後工程"))
         elif old in NUMERIC_ONLY:
             rows.append(row(kind, id_, "部分実装", job=job, evidence="#518", scope="承認した数値の一部を接続。全契約の確認は別"))
         else:

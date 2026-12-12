@@ -4,7 +4,7 @@ import { goldJobUnlockActive, rankJobCandidates, rankJobOffering } from './templ
 import { retuneSkill } from './skill-rulebook.js?v=mnd-healing-1';
 import { skillEquipmentBlock, applyShieldBonus } from './skill-equipment.js?v=shield-skills-1';
 import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skill-growth-2';
-import { warriorSkillAvailable } from './warrior-skill-refresh.js';
+import { refreshSkillAvailable, skillRefreshVersion } from './skill-refresh.js';
 // 成長：共通AP・技能の修得と強化・装備枠・ジョブチェンジ。
 // data に数として書かれていないものは GROWTH_FORMULAS に置く（docs/requests.md で依頼済み）。
 import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand } from './character.js?v=status-after-mnd-1';
@@ -47,7 +47,7 @@ export function parseBonusText(text) {
 
 // ---------------- スキルツリー ----------------
 export function jobSkills(data, jobId, member) {
-  return [...data.skills.values()].filter((s) => s.job === jobId && warriorSkillAvailable(member, s))
+  return [...data.skills.values()].filter((s) => s.job === jobId && refreshSkillAvailable(data, member, s))
     .sort((a, b) => a.path.localeCompare(b.path) || a.stage - b.stage);
 }
 export function jobPaths(data, jobId, member) {
@@ -57,7 +57,7 @@ export function jobPaths(data, jobId, member) {
 }
 /** 習得は明示的な記録だけで判定する。ジョブ経験やAP0では自動習得しない。 */
 export function isLearned(member, skill) {
-  return Boolean(skill && warriorSkillAvailable(member, skill) && (member.learned ?? []).includes(skill.id));
+  return Boolean(skill && (member.learned ?? []).includes(skill.id));
 }
 /** 無料習得廃止前のセーブに限り、既得の初期スキルを明示的な習得記録へ移す。 */
 export function migrateInitialSkills(data, member) {
@@ -78,25 +78,25 @@ export function skillPrerequisite(data, skill) {
   return jobSkills(data, skill.job).find((candidate) => candidate.path === skill.path && candidate.stage === skill.stage - 1);
 }
 
-export function warriorUltimateTraining(data, member, skill) {
-  if (!skill.isFinal || !skill.warriorSkillVersion) return null;
-  const { minimumAp, minimumSkills } = data.warriorSkillRefresh.ultimate;
+export function refreshUltimateTraining(data, member, skill) {
+  if (!skill.isFinal || !skill.skillRefreshVersion) return null;
+  const { minimumAp, minimumSkills } = data.skillRefresh.ultimate;
   const learned = jobSkills(data, skill.job, member).filter(candidate => !candidate.isFinal && isLearned(member, candidate));
   const invested = learned.reduce((total, candidate) => total + candidate.apToLearn + candidate.effect.levels
     .slice(0, learnedSkillLevel(member, candidate) - 1).reduce((cost, level) => cost + level.ap, 0), 0);
   const hasBothKinds = learned.some(candidate => candidate.kind === 'passive') && learned.some(candidate => candidate.kind !== 'passive');
   return {
     met: invested >= minimumAp && learned.length >= minimumSkills && hasBothKinds,
-    text: `戦士の技能にAP ${invested}/${minimumAp}・アクティブとパッシブを含む${minimumSkills}種（${learned.length}種修得）`,
+    text: `${data.jobsById.get(skill.job).name}の技能にAP ${invested}/${minimumAp}・アクティブとパッシブを含む${minimumSkills}種（${learned.length}種修得）`,
   };
 }
 /** 覚えられるか → 理由（覚えられるなら ''） */
 export function learnBlock(data, member, skill) {
-  if (!skill || !warriorSkillAvailable(member, skill)) return 'そのスキルはない';
+  if (!skill || !refreshSkillAvailable(data, member, skill)) return 'そのスキルはない';
   if (isLearned(member, skill)) return '覚えている';
   if (skill.job !== 'common' && !hasVisitedJob(member, skill.job)) return '先にこのジョブへ転職してください';
   if (skill.isFinal) {
-    const refresh = warriorUltimateTraining(data, member, skill);
+    const refresh = refreshUltimateTraining(data, member, skill);
     if (refresh) {
       if (!refresh.met) return refresh.text;
     } else {
@@ -225,7 +225,7 @@ function normalizeLoadout(data, member) {
   const used = { actions: 0, passives: 0 };
   for (const id of ids) {
     const skill = data.skills.get(id);
-    if (!isLearned(member, skill)) continue;
+    if (!isLearned(member, skill) || !refreshSkillAvailable(data, member, skill)) continue;
     if (skill.isFinal) { ultimate ??= id; continue; }
     const key = isPassive(skill) ? 'passives' : 'actions';
     const list = key === 'passives' ? passives : actions;
@@ -247,7 +247,7 @@ export function ensureLoadout(data, member) {
 }
 export function capacity(data, member) {
   const m = commonMods(data, member);
-  const refresh = member.warriorSkillVersion ? data.warriorSkillRefresh?.capacity : null;
+  const refresh = skillRefreshVersion(member) ? data.skillRefresh?.capacity : null;
   return {
     actions: (refresh?.actions ?? data.basicJobRules?.capacity?.actions ?? GROWTH_FORMULAS.action_capacity) + (m.cap_action ?? 0),
     passives: (refresh?.passives ?? data.basicJobRules?.capacity?.passives ?? GROWTH_FORMULAS.passive_capacity) + (m.cap_passive ?? 0),
@@ -260,7 +260,7 @@ export function usedCapacity(data, member) {
 }
 /** 枠につけられるか → 理由 */
 export function equipBlock(data, member, skill) {
-  if (!skill || !warriorSkillAvailable(member, skill)) return 'そのスキルはない';
+  if (!skill || !refreshSkillAvailable(data, member, skill)) return 'そのスキルはない';
   const lo = normalizeLoadout(data, member);
   if (skill.isFinal) {
     if (lo.ultimate === skill.id) return 'つけている';
@@ -365,7 +365,7 @@ export function memberMods(data, member) {
   if (!data.skills) return out;
   for (const id of member.loadout?.passives ?? []) {
     const skill = data.skills.get(id);
-    if (!isLearned(member, skill)) continue;
+    if (!isLearned(member, skill) || !refreshSkillAvailable(data, member, skill)) continue;
     const resolved = effectiveSkill(data, member, skill);
     if (skillEquipmentBlock(data, member, resolved)) continue;
     const mod = resolved.effect.mod ?? {};

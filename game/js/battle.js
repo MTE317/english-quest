@@ -1,5 +1,5 @@
 import { battleMpBudgetActive, deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
-import { warriorSkillAvailable } from './warrior-skill-refresh.js';
+import { refreshSkillAvailable, usesSkillRefresh } from './skill-refresh.js';
 import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weaponSkillShares, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, referenceEquipment, attackReference } from './combat-formula.js';
 import { activeOnHitStacking, combinedNormalBleed, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=status-after-mnd-1';
@@ -36,7 +36,7 @@ import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growt
 import { monsterUnlocks } from './monster-catalog.js?v=guild-points-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness, knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
-  masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
+  applySongFinale, scopeMatches, masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
   masterHealingBonus, masterStatusResist, masterStatusMultiplier, beginMasterAction, startMasterOpportunity, finishMasterOpportunity,
   masterCoverTarget, onMasterCover, hpPayment, spendHpPayment, ownedBlessing, advancedSkillBlock, advancedTargetBlock, payAdvancedCosts,
   masterShieldRoom, grantBlessing, absorbMasterShields, resolveBrokenBlessings,
@@ -261,7 +261,7 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
 export function createBattle(data, game, { enemies, seed = Date.now(), canFlee = true, firstBattle = false, healingRulesGeneration = game.healingRulesGeneration, onHitStackingGeneration = activeOnHitStacking(data) } = {}) {
   encounterMonsters(game, enemies);
   const b = {
-    ...(data.warriorSkillRefresh && game.warriorSkillVersion === data.warriorSkillRefresh.version
+    ...(usesSkillRefresh(data, game)
       ? { combatFormula: { mode: 'split', equipmentElements: 'C50' } } : {}),
     ...(game.affixRulesGeneration === AFFIX_V2 ? { affixRulesGeneration:AFFIX_V2 } : {}),
     ...(onHitStackingGeneration === ON_HIT_STACKING_GENERATION ? { onHitStackingGeneration } : {}),
@@ -1144,10 +1144,17 @@ export function fleeRate(data, game, b, actor = b.turn?.side === 'ally' ? b.turn
 }
 
 /** 味方 i が選べる行動 */
+function skillMpBoost(data, game, b, actor, skill) {
+  if (skill.isFinal || skill.kind !== 'attack' || skill.effect.base !== 'mag') return null;
+  const member = game.party[actor];
+  const boost = passiveRules(data, member).find(rule => rule.mp_boost)?.mp_boost;
+  if (!boost || boost.mp_ratio == null) return boost;
+  return { ...boost, mp: Math.ceil(skillMp(data, member, skill, { battle: b, actor }) * boost.mp_ratio) };
+}
+
 export function actionOptions(data, game, b, i) {
   const entry = s => {
-    const boost = !s.isFinal && s.kind === 'attack' && s.effect.base === 'mag'
-      ? passiveRules(data, game.party[i]).find(rule => rule.mp_boost)?.mp_boost : null;
+    const boost = skillMpBoost(data, game, b, i, s);
     const targetReasons = s.effect.rules?.move_mark ? Object.fromEntries(b.enemies.map((_,index)=>[index,activeMark(game,b,i)?.target===index?'現在の標的と別の敵を選ぶ':''])) : s.kind === 'utility' && s.effect.rules?.steal ? Object.fromEntries(b.enemies.map((enemy, index) => {
       return [index, enemy.stolen ? 'すでに盗んでいる' : stealableIds(data, enemy).length ? '' : '盗める物を持っていない'];
     })) : {};
@@ -1269,15 +1276,15 @@ export function setPending(b, action, question) {
   b.pending = { actor: b.turn.i, action, question };
 }
 
-function warriorSkillAction(data, game, battle, actor, skill, action) {
+function refreshSkillAction(data, game, battle, actor, skill, action) {
   const member = game.party[actor];
-  if (!warriorSkillAvailable(member, skill)) return { blocked: 'このスキルは使えない' };
-  if (!skill.warriorSkillVersion) return { action };
+  if (!refreshSkillAvailable(data, member, skill)) return { blocked: 'このスキルは使えない' };
+  if (!skill.skillRefreshVersion) return { action };
   const equipped = skill.isFinal ? member.loadout?.ultimate === skill.id : member.loadout?.actions?.includes(skill.id);
   if (!equipped) return { blocked: 'スキルを装備してください' };
   const reason = skillBlock(data, game, battle, actor, skill);
   if (reason) return { blocked: reason };
-  if (skill.kind !== 'attack') return { action };
+  if (!['enemy', 'enemies'].includes(targetKind(data, action, member, battle))) return { action };
   const living = livingEnemies(battle);
   if (skill.effect.select_targets) {
     const targets = action.targets ?? [action.target];
@@ -1306,7 +1313,7 @@ export function resolvePending(data, game, b, correct) {
     const authored = data.skills.get(p.action.skillId);
     if (!authored) { b.pending = null; return { blocked: 'このスキルは使えない' }; }
     const skill = effectiveSkill(data, m, authored, { generation:battleCombatGeneration(data, b) });
-    const selected = warriorSkillAction(data, game, b, i, skill, p.action);
+    const selected = refreshSkillAction(data, game, b, i, skill, p.action);
     const reason = selected.blocked || skillEquipmentBlock(data, m, skill) || songEndBlock(game, b, i, skill)
       || shrineNoEffectBlock(data, game, b, i, skill) || berserkerNoEffectBlock(data, b, i, skill)
       || ((skill.id === 'elementalist_A07' || skill.id === 'elementalist_A08') && battleCombatGeneration(data,b) === DEX_COMBAT
@@ -1737,20 +1744,23 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const equipmentElementRate = el => Math.max(0, battleAffix(data,m,'ELEM_DMG:'+el)/100);
   const equipmentElementFactor = el => separateEquipmentElement
     ? 1 + Math.min(1.5, equipmentElementRate(el)) : 1;
+  const refreshed = usesSkillRefresh(data, m);
+  const weakAttributeDamage = refreshed ? ruleNumber(data, m, 'weak_attribute_damage') : 0;
+  const outgoingPenalty = refreshed ? Math.max(0, 1 - ruleNumber(data, m, 'outgoing_damage_penalty')) : 1;
   const partBonus = el => {
     const weakness = rate(el) >= 1.5;
     const field = ['wind','earth','water'].includes(el);
     const elem = separateEquipmentElement ? 0 : equipmentElementRate(el);
     return (mods.edmg ?? []).reduce((sum,[name,value]) => sum + (nameIs(data.elements, el, name) ? value : 0),0)
       + (modernAffixes ? Math.min(elem, elementalAffixHeadroom, affixBattleLimit(data,'maxTypePct')) : elem)
-      + (weakness ? skill?.effect.rules?.weak_damage ?? 0 : 0)
+      + (weakness ? (skill?.effect.rules?.weak_damage ?? 0) + weakAttributeDamage : 0)
       + (weakness && field && directMagic(skill) ? ruleNumber(data,m,'field_weak_magic') : 0)
       + (field && enemy.weak.includes(el) ? mods.weak_wew ?? 0 : 0);
   };
   const critBase = st.crit + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
   const accuracy = (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
-    + (skill?.effect.rules?.accuracy ?? 0) + specialistAccuracy(b,i,skill)+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
+    + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + specialistAccuracy(b,i,skill)+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
   let total = 0;
   let crits = 0;
@@ -1779,7 +1789,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   }
   if (a.advancedAction && !masterTags(skill).some(tag => ['reaction','trap'].includes(tag))) a.advancedAction.elements = [...new Set([...(a.advancedAction.elements ?? []), ...els])];
   legendaryAttackUsed(b,i);
-  return { damage: Math.round(total*(split ? 1 : finalDamageMultiplier(data,game,b,i,skill,kind))), crits, misses, landed: misses < hits.length, em, elements: els, ...(split ? { effectiveness: splitAffinityLabel(em) } : {}) };
+  return { damage: Math.round(total * outgoingPenalty * (split ? 1 : finalDamageMultiplier(data,game,b,i,skill,kind))), crits, misses, landed: misses < hits.length, em, elements: els, ...(split ? { effectiveness: splitAffinityLabel(em) } : {}) };
 }
 
 function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements = [], landed = damage > 0, primaryAction = false, allowKillEffects = true, effectiveness } = {}) {
@@ -2002,12 +2012,25 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
       hits.push([dealtExtra,extra]);
     }
     // 追撃は通常攻撃1行動につき最大1回。追加ヒットからの再発動はなし。
-    if (!skill && !extraHitGranted && dealt > 0 && b.enemies[e].hp > 0
-      && chance(b, Math.min(f(data, 'extra_hit_cap'), battleAffix(data,m, 'EXTRA_HIT') / 100))) {
-      extraHitGranted = true;
-      const beforeExtra = b.enemies[e].hp;
-      hitEnemy(data, game, b, i, e, Math.round(primaryDamage * 0.5), { ...r, prefix: '追加攻撃！' });
-      hits.push([Math.max(0, beforeExtra - b.enemies[e].hp), r]);
+    if (!skill && !extraHitGranted && dealt > 0 && b.enemies[e].hp > 0) {
+      const followUp = selectedNormal && e === primaryTarget && usesSkillRefresh(data, m) ? passiveRules(data, m).reduce((best, rule) => {
+        const follow = rule.normal_follow_up;
+        return follow && (!follow.weak || r.elements.some(el => elementMul(data, b.enemies[e], el) >= 1.5))
+          ? Math.max(best, follow.multiplier) : best;
+      }, 0) : 0;
+      if (followUp || chance(b, Math.min(f(data, 'extra_hit_cap'), battleAffix(data,m, 'EXTRA_HIT') / 100))) {
+        extraHitGranted = true;
+        const beforeExtra = b.enemies[e].hp;
+        hitEnemy(data, game, b, i, e, Math.round(primaryDamage * (followUp || .5)), { ...r, prefix: '追加攻撃！' });
+        hits.push([Math.max(0, beforeExtra - b.enemies[e].hp), r]);
+      }
+    }
+    if (selectedNormal && e === primaryTarget && dealt > 0 && b.enemies[e].hp > 0 && usesSkillRefresh(data, m)) {
+      for (const { normal_hit_status: status } of passiveRules(data, m)) {
+        if (status && inflictByActor(data, game, b, i, e, [status.id, status.rate], cm, false)) {
+          b.enemies[e].statuses[status.id].turns = Math.max(b.enemies[e].statuses[status.id].turns, status.turns);
+        }
+      }
     }
     let secondLanded=false, secondDealt=0;
     if (!skill && offhandWeapon(data, m) && b.enemies[e].hp > 0) {
@@ -2203,9 +2226,11 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
   const base = [status[0], status[1] + (allowPursuit ? pursuitStatusBonus(data, game, b, actor, target, id) : 0)];
   const danceCharm=base?.[0]==='charm' && b.allies[actor]?.advancedAction?.skillId==='dancer_A03'
     ? ruleNumber(data,member,'charm_bonus') : 0;
+  const skillRate = usesSkillRefresh(data, member) ? passiveRules(data, member).reduce((sum, rule) => sum + (rule.status_rate ?? [])
+    .filter(entry => entry.statuses.includes(targetId)).reduce((total, entry) => total + entry.rate, 0), 0) : 0;
   const gearRate=(battleAffix(data,member, 'STATUS_RATE') + battleAffix(data,member, `STATUS_RATE:${targetId}`)) / 100;
   return inflictEnemy(data, b, target, [base[0], Math.min(.95,base[1]+danceCharm)], cm,
-    (mods.stat_rate ?? 0) + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
+    (mods.stat_rate ?? 0) + skillRate + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
     { actor, potency: 1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0)
       + (battleAffix(data,member, 'DOT_POWER') + battleAffix(data,member, `DOT_POWER:${targetId}`)) / 100) });
 }
@@ -2263,6 +2288,22 @@ function putBuff(buffs, key, value, turns) {
 }
 
 // ---------------- スキル ----------------
+function basicJobHealing(data, game, b, actor, target, amount, shieldRate = 0) {
+  const caster = game.party[actor];
+  const recipient = game.party[target];
+  const passives = usesSkillRefresh(data, caster) ? passiveRules(data, caster) : [];
+  const bonus = passives.reduce((sum, rule) => rule.low_hp_healing
+    && recipient.hp <= maxHp(data, recipient) * rule.low_hp_healing.threshold ? sum + rule.low_hp_healing.rate : sum, 0);
+  const healed = healAlly(data, game, b, target, amount * (1 + bonus), shieldRate, caster);
+  if (healed > 0) for (const passive of passives) {
+    if (passive.on_target_healing) {
+      const { cut, turns } = passive.on_target_healing;
+      grantMasterEffect(b, target, passive.skill.id, { values: { cut }, remaining: turns, source: actor });
+    }
+  }
+  return healed;
+}
+
 function modernHealingStrength(data, game, b, actor, skill) {
   const member = game.party[actor];
   const mnd = battleStats(data, game, b, actor).mnd;
@@ -2356,8 +2397,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     if (!choices.includes(action.element)) { log(b, '属性を選んでください'); return; }
     if (!s.effect.rules?.choose_mode) s = skillWithSelectedElement(s, action.element);
   }
-  const boost = action.boost && !s.isFinal && s.kind === 'attack' && s.effect.base === 'mag'
-    ? passiveRules(data, m).find(rule => rule.mp_boost)?.mp_boost : null;
+  const boost = action.boost ? skillMpBoost(data, game, b, i, s) : null;
   const spentMp = skillMp(data, m, s, { battle: b, actor: i }) + (boost?.mp ?? 0);
   if (m.mp < spentMp) { log(b, '追加分のMPが足りない'); return; }
   const supportBefore = s.kind !== 'attack' && !s.effect.rules?.stance ? supportSnapshot(data, game, b) : null;
@@ -2368,6 +2408,13 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   a.advancedAction.skillId=s.id;
   if (a.advancedAction.paidHp > 0) log(b, `${m.name}はHPを${a.advancedAction.paidHp}支払った`);
   m.mp -= spentMp;
+  const hpRate = passiveRules(data, m).reduce((rate, rule) => rule.tag_hp_cost && scopeMatches(s, rule.tag_hp_cost.scope)
+    ? Math.max(rate, rule.tag_hp_cost.rate) : rate, 0);
+  if (hpRate) {
+    const before = m.hp;
+    m.hp = Math.max(1, m.hp - Math.ceil(maxHp(data, m) * hpRate));
+    recordHit(b, 'ally', i, before - m.hp);
+  }
   a.advancedAction.mpPaid = spentMp;
   if (s.isFinal) { m.ultimateGauge = 0; if (ultimateRules(data).once_per_battle) a.once.push(s.id); }
   if (s.effect.once) a.once.push(s.id);
@@ -2512,14 +2559,14 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
         : e.rules?.heal_frac ? maxHp(data,game.party[t])*e.rules.heal_frac*cm
         : healAmt()*(1+blessingBonus)*between(b,f(data,'ally_rand'));
       const directSpell=isMagicSkill(s)&&!e.rules?.ticket_heal&&!e.rules?.heal_frac;
-      const v=healAlly(data,game,b,t,directSpell ? receivedSpellHealing(data,b,game.party[t],amount):amount,shieldRate,m);
+      const v = basicJobHealing(data, game, b, i, t, directSpell ? receivedSpellHealing(data, b, game.party[t], amount) : amount, shieldRate);
       log(b, `${game.party[t].name}のHPが ${v} 回復`);
       break;
     }
     case 'heal_all': {
       const amt = healAmt();
       for (const j of allies()) if (!e.master || !isPetrified(b, j))
-        healAlly(data,game,b,j,isMagicSkill(s)?receivedSpellHealing(data,b,game.party[j],amt):amt,shieldRate,m);
+        basicJobHealing(data, game, b, i, j, isMagicSkill(s) ? receivedSpellHealing(data, b, game.party[j], amt) : amt, shieldRate);
       if (e.cure) for (const j of allies()) cureAlly(data, game, b, j, () => chance(b, cm));
       if (e.revive_all) {
         for (const j of allies((x) => game.party[x].hp <= 0 && !isPetrified(b, x))) {
@@ -2543,7 +2590,9 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     case 'cure': case 'cure_all': {
       if (e.master) {
         const ts = s.kind === 'cure_all' || e.tgt === 'all' ? allies() : [game.party[target]?.hp > 0 ? target : i];
-        for (const j of ts) if (!isPetrified(b, j)) masterCure(data, game, b, i, j, e.rules?.cure_statuses ?? [], cm);
+        const statuses = e.rules?.cure_statuses ?? [];
+        for (const j of ts) if (!isPetrified(b, j) || statuses.includes('petrify'))
+          masterCure(data, game, b, i, j, statuses, cm, e.rules?.cure_limit);
         break;
       }
       // 治せるのは status_effects.csv の cure 列にこのスキルの名前があるもの
@@ -2590,6 +2639,11 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       log(b, `${m.name}の武器に${data.elements.get(a.imbue)?.name ?? ''}の力が宿った`);
       break;
     case 'debuff': {
+      if (e.rules?.attack_after) {
+        const targets = e.tgt === 'all' ? livingEnemies(b) : [target];
+        for (const t of targets) applyMasterAttackAfter(data, game, b, i, t, s, cm, { landed: true, damage: 1 });
+        break;
+      }
       const ts = e.tgt === 'all' ? livingEnemies(b).sort((a,c)=>Number(c===target)-Number(a===target)).slice(0,e.target_limit??8) : attackTargets(b, 'enemy', target);
       for (const t of ts) {
         for (const [k, v] of Object.entries(e.deb ?? {})) putBuff(b.enemies[t].debuffs, k,
@@ -2697,9 +2751,9 @@ function magicProtectionBase(data, game, b, actor) {
   const member = game.party[actor];
   return battleStats(data, game, b, actor).mag + spellPower(data, member);
 }
-function masterCure(data, game, b, actor, target, ids, cm) {
+function masterCure(data, game, b, actor, target, ids, cm, limit = Infinity) {
   const before = Object.keys(b.allies[target].statuses).length;
-  cureAlly(data, game, b, target, status => ids.includes(status.id) && chance(b, cm));
+  cureAlly(data, game, b, target, status => ids.includes(status.id) && chance(b, cm), limit);
   if (Object.keys(b.allies[target].statuses).length < before) {
     const rate = ruleNumber(data, game.party[actor], 'cure_heal_frac');
     if (rate) healAlly(data, game, b, target, maxHp(data, game.party[target]) * rate);
@@ -2781,6 +2835,16 @@ function applyMasterAttackAfter(data, game, b, actor, target, skill, cm, result)
   if (!result.landed || result.damage <= 0) return;
   if (rules.steal) masterSteal(data, game, b, actor, target, rules.steal, cm);
   if (enemy.hp <= 0) return;
+  if (rules.take_enemy_buff) {
+    const stolen = Object.entries(enemy.buffs ?? {}).find(([key, value]) => !key.startsWith('permanent:')
+      && Array.isArray(value) && value[0] > 0 && value[1] > 0);
+    if (stolen) {
+      const [key, [value, turns]] = stolen;
+      delete enemy.buffs[key];
+      grantMasterEffect(b, actor, `${skill.id}:stolen`, { values: { [key]: value }, remaining: turns });
+      log(b, `${enemy.name}の強化を奪った`);
+    }
+  }
   const after = rules.attack_after;
   if (after && chance(b, enemyStatusChance(data, enemy, b.round, 'statdown', after.rate * cm))) {
     for (const [key, value] of Object.entries(after.debuff ?? {})) {
@@ -2803,7 +2867,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
   const songCount = new Set(Object.values(ally.masterEffects ?? {}).filter(e => e.song && e.skillId !== skill.id).map(e => e.skillId)).size;
   let support = 1, songMagicSupport = 0;
   if (song) {
-    support += passives.reduce((sum, p) => sum + (p.instrument?.song ?? 0) + (p.song_combo && songCount >= p.song_combo.count ? p.song_combo.rate : 0), 0);
+    support += passives.reduce((sum, p) => sum + (p.instrument?.song ?? 0) + (p.song_power ?? 0) + (p.song_combo && songCount >= p.song_combo.count ? p.song_combo.rate : 0), 0);
     const formula = data.basicJobRules?.song_support ?? {};
     const mag = battleStats(data, game, b, actor).mag;
     songMagicSupport = (formula.mag_scale ?? .2) * mag / (mag + (formula.mag_divisor ?? 100));
@@ -2906,7 +2970,24 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
     if (count) for (const t of living) grantMasterEffect(b, t, `${skill.id}:mp`, { nextMpSave: { tag: 'active', rate: rules.steal_buffs.next_mp_save }, remaining: effect.turns ?? 2 });
     if (count) log(b, '敵の強化を奪い、味方の次の技能を支えた');
   }
-  if (rules.song_end) for (const t of living) {
+  if (rules.encourage && living.includes(target)) {
+    masterCure(data, game, b, actor, target, ['fear'], cm);
+    grantMasterEffect(b, target, skill.id, {
+      nextDamage: { direct: true, rate: rules.encourage.rate * cm }, remaining: rules.encourage.turns,
+    });
+  }
+  if (rules.song_end?.heal) {
+    const owned = b.allies.flatMap((_, t) => ownedSongs(b, actor, t)).sort(([, a], [, c]) => a.grantedClock - c.grantedClock);
+    const songId = owned[0]?.[1].skillId;
+    if (songId) {
+      for (const unit of b.allies) for (const [key, applied] of Object.entries(unit.masterEffects ?? {})) {
+        if (applied.song && applied.source === actor && applied.skillId === songId) delete unit.masterEffects[key];
+      }
+      const amount = scaledDirectHealing(data, game, b, actor, skill, rules.song_end.heal, cm);
+      for (const t of living) basicJobHealing(data, game, b, actor, t, amount);
+      applySongFinale(data, game, b, actor, (t, hp) => healAlly(data, game, b, t, hp));
+    }
+  } else if (rules.song_end) for (const t of living) {
     const owned = ownedSongs(b, actor, t).sort(([, a], [, c]) => a.remaining - c.remaining || a.grantedClock - c.grantedClock);
     if (!owned.length) continue;
     for (const [key] of owned.slice(0, rules.song_end.max_songs ?? owned.length)) delete b.allies[t].masterEffects[key];
@@ -3296,10 +3377,11 @@ export function curedBy(st, name) {
   return String(st.cure ?? '').split('・').map((x) => x.trim()).includes(name);
 }
 
-function cureAlly(data, game, b, j, pred) {
+function cureAlly(data, game, b, j, pred, limit = Infinity) {
   const a = b.allies[j];
   let cured = 0;
   for (const id of Object.keys(a.statuses)) {
+    if (cured >= limit) break;
     const st = data.statusEffects.get(id);
     if (st && pred(st)) { delete a.statuses[id]; cured += 1; }
   }
@@ -3532,6 +3614,7 @@ function finishCompanionEnemyAction(b){
 }
 function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   const enemy = b.enemies[e];
+  if (usesSkillRefresh(data, game)) enemy.lastOpportunityRound = b.round;
   const announce = name => onEnemyAction?.(e, name);
   if(enemy.redesignCharge&&!charge)return;
   delete enemy.redesignCover;
@@ -3824,7 +3907,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         + masterBuff(data, game, b, t, 'cut') + masterBuff(data, game, b, t, typeMagic ? 'mcut' : 'pcut')
         + masterCutBonus(data, game, b, t, typeMagic, e, splitIncoming ? elements : undefined) + mysticCut(data, game, b, t, typeMagic, elements)
         + (counterStance?.cut ?? 0) + readGuardCut(b, t, typeMagic, elements)
-        + (masterCover && t !== original ? masterCover.cover.cut ?? 0 : 0)+orderCut+civicIncomingCut(data,game,b,t,e)+natureIncomingCut(data,game,b,t)
+        + (masterCover && t !== original ? (masterCover.cover.cut ?? 0) + ruleNumber(data, game.party[t], 'cover_damage_cut') : 0)+orderCut+civicIncomingCut(data,game,b,t,e)+natureIncomingCut(data,game,b,t)
         +(splitIncoming ? legendCut+legendaryElementCut(data,target,elements[0]) : legendaryIncomingCut(data,game,b,t,elements[0]))+finalIncomingCut(data,game,b,t,elements);
     };
     const guardCut = ta.redesignGuard?.through >= b.round ? ta.redesignGuard.cut : 0;

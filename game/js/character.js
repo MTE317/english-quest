@@ -1,3 +1,4 @@
+import { skillRefreshJobGrades, skillRefreshVersion } from './skill-refresh.js';
 import { definitionWeight, equipmentWeight, usesEquipmentWeight } from './equipment-weight.js';
 import { rarityFirstGear } from './rarity-first.js?v=ordinary-rarity-ap-1';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=status-after-mnd-1';
@@ -137,7 +138,8 @@ export function reconcileOffhand(data, game, member) {
 function grade(data, member, stat, generation) {
   const job = data.jobsById.get(member.job);
   const grades = generation === DEX_COMBAT ? data.combatRulebook.jobGrades.get(job.id) : job.grades;
-  const letter = stat === 'mnd' ? data.combatRulebook.healing.jobGrades.get(job.id) : grades[stat] ?? (stat === 'mp' ? job.grades.mag : undefined);
+  const letter = skillRefreshJobGrades(data, member)?.[stat]
+    ?? (stat === 'mnd' ? data.combatRulebook.healing.jobGrades.get(job.id) : grades[stat] ?? (stat === 'mp' ? job.grades.mag : undefined));
   const g = data.balance.player.grade_points[letter];
   if (g == null) throw new Error(`${member.job} の ${stat} の段階「${letter}」が grade_points にない`);
   return g;
@@ -841,7 +843,7 @@ export function createMember(data, game, spec, index) {
   if (!data.jobsById.has(spec.job)) throw new Error(`ジョブ ${spec.job} がない`);
   const member = {
     ...(data.combatRulebook?.activeGeneration === DEX_COMBAT ? { combatRulesGeneration: DEX_COMBAT } : {}),
-    ...(game.warriorSkillVersion ? { warriorSkillVersion: game.warriorSkillVersion } : {}),
+    ...(skillRefreshVersion(game) ? { skillRefreshVersion: skillRefreshVersion(game) } : {}),
     id: `m${index + 1}`, name: spec.name, icon: spec.icon, job: spec.job,
     lv: 1, xp: 0, hp: 0, mp: 0, ap: data.basicJobRules?.starting_ap ?? 30, apVersion: 1, skillAcquisitionVersion: 1, visitedJobs: [spec.job], persist: [], learned: [], common: [], loadout: null,
     equip: Object.fromEntries(SLOTS.map((s) => [s, null])),

@@ -35,6 +35,7 @@ import { uiIcon } from '../ui/pixel-icons.js?v=skill-growth-2';
 import { armorIcon, equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { portraitIcon, portraitLabel, PORTRAIT_GROUPS } from '../ui/portrait.js?v=skill-growth-2';
 import { skillIcon as renderSkillIcon } from '../ui/skill-icons.js?v=status-after-mnd-1';
+import { skillRefreshJobGrades } from '../skill-refresh.js';
 
 const view = document.getElementById('view');
 setSceneMusic('facility');
@@ -264,9 +265,9 @@ function memberNavigation(index, active, switchMember, {
   ];
 }
 
-function jobAptitudeChart(job, generation) {
+function jobAptitudeChart(job, generation, member) {
   const stats = playerStatKeys(generation, Boolean(activeHealingGeneration(data)));
-  const jobGrades = { ...(generation === DEX_COMBAT ? data.combatRulebook.jobGrades.get(job?.id) : job?.grades),
+  const jobGrades = skillRefreshJobGrades(data, member) ?? { ...(generation === DEX_COMBAT ? data.combatRulebook.jobGrades.get(job?.id) : job?.grades),
     mnd: data.combatRulebook?.healing?.jobGrades.get(job?.id) };
   const grades = data.balance.player.grade_points;
   const max = Math.max(1, ...Object.values(grades).filter(Number.isFinite));
@@ -366,7 +367,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
         effectPanel(),
         el('details', { class: 'panel aptitude-toggle' },
           el('summary', {}, usesEquipmentWeight(m) ? '能力成長' : '能力適性'),
-          jobAptitudeChart(data.jobsById.get(m.job), generation)),
+          jobAptitudeChart(data.jobsById.get(m.job), generation, m)),
         shieldSkillStatus(m, true));
     }
     const nav = el('div', { class: 'member-ability-tabs', role: 'group', 'aria-label': '能力のメニュー' },

@@ -8,7 +8,7 @@ import { installArmorEquipment, installIndividualEquipment } from './individual-
 import { installStartingEquipment } from './starter-equipment.js?v=status-after-mnd-1';
 import { installAffixRulebookV2 } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 import { installSkillRulebook } from './skill-rulebook.js?v=mnd-healing-1';
-import { installWarriorSkillRefresh } from './warrior-skill-refresh.js';
+import { installSkillRefresh } from './skill-refresh.js';
 import { installCombatRulebook } from './combat-rulebook.js?v=mnd-healing-1';
 import { installWeaponCrafting, weaponCraftingDefinitions } from './weapon-crafting.js';
 import { installEquipmentRulebook } from './equipment-rulebook.js?v=equipment-generation-1';
@@ -72,6 +72,7 @@ const FILES = {
   statusEffects: 'status_effects.csv',
   skills: 'skills.csv',
   warriorSkillRefresh: 'warrior_skill_refresh.json',
+  basicJobSkillRefresh: 'basic_job_skill_refresh.json',
   items: 'items.csv',
   elitePrefixes: 'elite_prefixes.csv',
   dungeons: 'dungeons.csv',
@@ -249,7 +250,7 @@ export function buildGameData(raw) {
     data.publicMonsterFixedRewards = rewards;
   }
   installSkillRulebook(data, raw.skillRetuning);
-  installWarriorSkillRefresh(data, raw.warriorSkillRefresh);
+  installSkillRefresh(data, raw.warriorSkillRefresh, raw.basicJobSkillRefresh);
   installAffixRulebookV2(data, raw.affixRulesV2, raw.affixMaterialsV2, { fullWorld: Boolean(raw.worldMap1 && laterMaps.length === 4) });
   const fullWorld = Boolean(raw.worldMap1 && laterMaps.length === 4);
   const weaponData = map1Crafting ? { ...raw.individualEquipment,

@@ -1,3 +1,4 @@
+import { skillRefreshVersion, usesSkillRefresh } from './skill-refresh.js';
 import { archiveManaAfterglow, retireManaAfterglow } from './mana-afterglow-retirement.js';
 import { syncWeightGeneration, WEIGHT_C } from './equipment-weight.js';
 import { recoverTownParty } from './town-recovery.js?v=status-after-mnd-1';
@@ -48,7 +49,7 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     gold: start.gold ?? 0,
     goldVersion: goldVersion(data),
     nextUid: 1,
-    ...(data.warriorSkillRefresh ? { warriorSkillVersion: data.warriorSkillRefresh.version } : {}),
+    ...(data.skillRefresh ? { skillRefreshVersion: data.skillRefresh.version } : {}),
     ...(armorDefinitionActive(data) ? { armorRulesGeneration: ARMOR_DEFINITION_V1 } : {}),
     party: [],
     storage: { gear: [], materials: {} },
@@ -83,8 +84,8 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
  */
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
   if (!game) return game;
-  if (game.warriorSkillVersion != null && game.warriorSkillVersion !== data.warriorSkillRefresh?.version) {
-    throw new Error('このセーブを開くには戦士技能の試遊設定が必要です');
+  if (skillRefreshVersion(game) && !usesSkillRefresh(data, game)) {
+    throw new Error('このセーブを開くには刷新技能の試遊設定が必要です');
   }
   registerActiveIndividualAdditions(data);
   if (!run && worldMigration) {

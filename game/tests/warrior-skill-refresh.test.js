@@ -45,7 +45,7 @@ test('the playtest catalog and common capacity are selected only for new playtes
   assert.deepEqual(jobSkills(preview, 'warrior', member).map(skill => skill.id).sort(), raw.warriorSkillRefresh.skills.map(skill => skill.id).sort());
   assert.deepEqual(capacity(preview, member), { actions: 15, passives: 15 });
   assert.equal(learnBlock(preview, member, preview.skills.get('warrior_A01')), 'そのスキルはない');
-  assert.throws(() => normalizeGame(released, game), /戦士技能の試遊設定/);
+  assert.throws(() => normalizeGame(released, game), /刷新技能の試遊設定/);
 });
 
 test('the current save entry points resume a selected Whirlwind target and spend MP exactly once', () => {
