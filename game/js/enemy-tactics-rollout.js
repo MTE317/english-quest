@@ -1,6 +1,7 @@
+import { enemyTacticsSitesV3, enemyTacticsActionsV3 } from './enemy-tactics-map1-complete.js?v=1';
 import { enemyTacticsSitesV2, enemyTacticsActionsV2 } from './enemy-tactics-map1-woods-road-hill.js?v=1';
 // MAP1第1弾。設計原本 #526 / #522 / #520。戦闘生成後の行動テーブルだけを置換する。
-export const currentEnemyTacticsRevision = 2;
+export const currentEnemyTacticsRevision = 3;
 export const enemyTacticsSitesV1 = {
   "map1_grassland": [
     "slime",
@@ -78,12 +79,15 @@ export const enemyTacticsActionsV1 = {
 export function applyEnemyTacticsForRun(run, enemies) {
   // 旧遠征の保存にこの値はない。対象外地点では同一の敵IDでも従来行動。
   const revision=run.enemyTacticsRevision;
-  if (revision !== 1 && revision !== 2) return;
-  const ids = enemyTacticsSitesV1[run.dungeonId] ?? (revision === 2 ? enemyTacticsSitesV2[run.dungeonId] : undefined);
+  if (!Number.isInteger(revision) || revision < 1 || revision > currentEnemyTacticsRevision) return;
+  const id=run.dungeonId;
+  const ids=enemyTacticsSitesV1[id]
+    ?? (revision >= 2 ? enemyTacticsSitesV2[id] : undefined)
+    ?? (revision >= 3 ? enemyTacticsSitesV3[id] : undefined);
   if (!ids) return;
   for (const enemy of enemies) {
     if (!ids.includes(enemy.monsterId) || enemy.skillProfile?.version !== 2) continue;
-    enemy.skillProfile = {...enemy.skillProfile, skills: (enemyTacticsActionsV1[enemy.monsterId] ?? enemyTacticsActionsV2[enemy.monsterId]).map((action, i) => {
+    enemy.skillProfile = {...enemy.skillProfile, skills: (enemyTacticsActionsV1[enemy.monsterId] ?? enemyTacticsActionsV2[enemy.monsterId] ?? enemyTacticsActionsV3[enemy.monsterId]).map((action, i) => {
       const a = structuredClone(action);
       return {...a, id: enemy.monsterId + '_' + a.id, basic: i === 0, magic: a.type === 'magic',
         ...(a.kind === 'heal' ? {rate: a.rate ?? a.effect?.maxHpRate} : {}),

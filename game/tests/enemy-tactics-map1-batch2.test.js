@@ -6,7 +6,7 @@ import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {startRun,startNextBattle,chooseWorldBounty} from '../js/dungeon.js';
 import {createBattle,makeEnemy,nextTurn} from '../js/battle.js';
-import {applyEnemyTacticsForRun} from '../js/enemy-tactics-rollout.js';
+import {applyEnemyTacticsForRun,currentEnemyTacticsRevision} from '../js/enemy-tactics-rollout.js';
 import {enemyTacticsSitesV2} from '../js/enemy-tactics-map1-woods-road-hill.js';
 
 const data=await loadLiveData();
@@ -16,7 +16,7 @@ const fixture=(node,seed=127)=>{
   session.startNew(fresh());
   startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',seed});
   session.updateRun(r=>{
-    assert.equal(r.enemyTacticsRevision,2);
+    assert.equal(r.enemyTacticsRevision,currentEnemyTacticsRevision);
     Object.assign(r,{dungeonId:node,floor:1,battleIndex:0,route:structuredClone(data.dungeonFloors.filter(f=>f.dungeonId===node)),state:'ready'});
     delete r.bounty;
   });
