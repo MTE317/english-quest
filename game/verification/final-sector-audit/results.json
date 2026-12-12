@@ -1,0 +1,677 @@
+{
+  "baseline": [
+    {
+      "seedIndex": 1,
+      "played": 140,
+      "questions": 1729,
+      "wipes": 4,
+      "retreats": 1,
+      "wipeLocations": [
+        {
+          "trip": 13,
+          "site": "map5_autonomous_district"
+        },
+        {
+          "trip": 19,
+          "site": "map5_sector_zero"
+        },
+        {
+          "trip": 21,
+          "site": "map5_sector_zero"
+        },
+        {
+          "trip": 23,
+          "site": "map5_sector_zero"
+        }
+      ],
+      "bossAttempts": [
+        {
+          "id": "map5_seal_gramus",
+          "site": "map5_sealed_corridor",
+          "floor": 4,
+          "battle": 94,
+          "trip": 16,
+          "levels": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "gold": 155470,
+          "ap": [
+            1747,
+            1747,
+            1692,
+            1752,
+            1847,
+            1747
+          ],
+          "questions": 24,
+          "rounds": 5,
+          "outcome": "win",
+          "hp": 3153,
+          "mp": 165,
+          "living": 6
+        },
+        {
+          "id": "map5_null_orthez",
+          "site": "map5_sector_zero",
+          "floor": 5,
+          "battle": 114,
+          "trip": 19,
+          "levels": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "gold": 299185,
+          "ap": [
+            2649,
+            2591,
+            2506,
+            2654,
+            2669,
+            2521
+          ],
+          "questions": 11,
+          "rounds": 3,
+          "outcome": "lose",
+          "hp": 1901,
+          "mp": 65,
+          "living": 6
+        },
+        {
+          "id": "map5_null_orthez",
+          "site": "map5_sector_zero",
+          "floor": 5,
+          "battle": 124,
+          "trip": 21,
+          "levels": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "gold": 271665,
+          "ap": [
+            3045,
+            2987,
+            2902,
+            3050,
+            3065,
+            2917
+          ],
+          "questions": 35,
+          "rounds": 7,
+          "outcome": "win",
+          "hp": 3648,
+          "mp": 438,
+          "living": 6
+        },
+        {
+          "id": "map5_null_azravel",
+          "site": "map5_sector_zero",
+          "floor": 10,
+          "battle": 129,
+          "trip": 21,
+          "levels": [
+            15,
+            15,
+            15,
+            15,
+            15,
+            15
+          ],
+          "gold": 306005,
+          "ap": [
+            3251,
+            3193,
+            3108,
+            3256,
+            3271,
+            3123
+          ],
+          "questions": 12,
+          "rounds": 3,
+          "outcome": "lose",
+          "hp": 3382,
+          "mp": 203,
+          "living": 6
+        },
+        {
+          "id": "map5_null_orthez",
+          "site": "map5_sector_zero",
+          "floor": 5,
+          "battle": 139,
+          "trip": 23,
+          "levels": [
+            16,
+            16,
+            16,
+            16,
+            16,
+            16
+          ],
+          "gold": 300405,
+          "ap": [
+            3657,
+            3599,
+            3514,
+            3662,
+            3677,
+            3529
+          ],
+          "questions": 19,
+          "rounds": 7,
+          "outcome": "lose",
+          "hp": 3768,
+          "mp": 460,
+          "living": 6
+        }
+      ]
+    },
+    {
+      "seedIndex": 2,
+      "played": 140,
+      "questions": 1746,
+      "wipes": 4,
+      "retreats": 1,
+      "wipeLocations": [
+        {
+          "trip": 13,
+          "site": "map5_autonomous_district"
+        },
+        {
+          "trip": 16,
+          "site": "map5_sealed_corridor"
+        },
+        {
+          "trip": 18,
+          "site": "map5_sealed_corridor"
+        },
+        {
+          "trip": 20,
+          "site": "map5_sealed_corridor"
+        }
+      ],
+      "bossAttempts": [
+        {
+          "id": "map5_seal_gramus",
+          "site": "map5_sealed_corridor",
+          "floor": 4,
+          "battle": 94,
+          "trip": 16,
+          "levels": [
+            12,
+            12,
+            12,
+            12,
+            12,
+            12
+          ],
+          "gold": 153165,
+          "ap": [
+            1959,
+            1959,
+            1797,
+            1840,
+            2007,
+            1904
+          ],
+          "questions": 26,
+          "rounds": 7,
+          "outcome": "lose",
+          "hp": 2595,
+          "mp": 250,
+          "living": 6
+        },
+        {
+          "id": "map5_seal_gramus",
+          "site": "map5_sealed_corridor",
+          "floor": 4,
+          "battle": 102,
+          "trip": 18,
+          "levels": [
+            13,
+            13,
+            13,
+            13,
+            13,
+            13
+          ],
+          "gold": 158535,
+          "ap": [
+            2191,
+            2191,
+            2029,
+            2072,
+            2239,
+            2136
+          ],
+          "questions": 16,
+          "rounds": 4,
+          "outcome": "lose",
+          "hp": 2150,
+          "mp": 250,
+          "living": 6
+        },
+        {
+          "id": "map5_seal_gramus",
+          "site": "map5_sealed_corridor",
+          "floor": 4,
+          "battle": 110,
+          "trip": 20,
+          "levels": [
+            13,
+            13,
+            13,
+            13,
+            13,
+            13
+          ],
+          "gold": 177595,
+          "ap": [
+            2409,
+            2409,
+            2247,
+            2290,
+            2457,
+            2354
+          ],
+          "questions": 24,
+          "rounds": 6,
+          "outcome": "lose",
+          "hp": 3020,
+          "mp": 357,
+          "living": 6
+        },
+        {
+          "id": "map5_seal_gramus",
+          "site": "map5_sealed_corridor",
+          "floor": 4,
+          "battle": 122,
+          "trip": 23,
+          "levels": [
+            14,
+            14,
+            14,
+            14,
+            14,
+            14
+          ],
+          "gold": 227045,
+          "ap": [
+            2840,
+            2840,
+            2678,
+            2721,
+            2888,
+            2785
+          ],
+          "questions": 23,
+          "rounds": 5,
+          "outcome": "win",
+          "hp": 3043,
+          "mp": 328,
+          "living": 6
+        }
+      ]
+    }
+  ],
+  "earnedSupply": [
+    {
+      "seedIndex": 1,
+      "played": 140,
+      "questions": 1707,
+      "wipes": 4,
+      "retreats": 1,
+      "supplySpendG": 25930,
+      "wipeLocations": [
+        {
+          "trip": 13,
+          "site": "map5_autonomous_district"
+        },
+        {
+          "trip": 19,
+          "site": "map5_sector_zero"
+        },
+        {
+          "trip": 21,
+          "site": "map5_sector_zero"
+        },
+        {
+          "trip": 23,
+          "site": "map5_sector_zero"
+        }
+      ],
+      "bossAttempts": [
+        {
+          "id": "map5_seal_gramus",
+          "battle": 94,
+          "floor": 4,
+          "outcome": "win",
+          "rounds": 5,
+          "questions": 24,
+          "hp": 3153,
+          "mp": 165
+        },
+        {
+          "id": "map5_null_orthez",
+          "battle": 114,
+          "floor": 5,
+          "outcome": "lose",
+          "rounds": 5,
+          "questions": 14,
+          "hp": 3397,
+          "mp": 432
+        },
+        {
+          "id": "map5_null_orthez",
+          "battle": 124,
+          "floor": 5,
+          "outcome": "lose",
+          "rounds": 5,
+          "questions": 24,
+          "hp": 3407,
+          "mp": 587
+        },
+        {
+          "id": "map5_null_orthez",
+          "battle": 134,
+          "floor": 5,
+          "outcome": "lose",
+          "rounds": 9,
+          "questions": 31,
+          "hp": 3841,
+          "mp": 626
+        }
+      ]
+    },
+    {
+      "seedIndex": 2,
+      "played": 140,
+      "questions": 1746,
+      "wipes": 4,
+      "retreats": 1,
+      "supplySpendG": 19280,
+      "wipeLocations": [
+        {
+          "trip": 13,
+          "site": "map5_autonomous_district"
+        },
+        {
+          "trip": 16,
+          "site": "map5_sealed_corridor"
+        },
+        {
+          "trip": 18,
+          "site": "map5_sealed_corridor"
+        },
+        {
+          "trip": 20,
+          "site": "map5_sealed_corridor"
+        }
+      ],
+      "bossAttempts": [
+        {
+          "id": "map5_seal_gramus",
+          "battle": 94,
+          "floor": 4,
+          "outcome": "lose",
+          "rounds": 7,
+          "questions": 26,
+          "hp": 2595,
+          "mp": 250
+        },
+        {
+          "id": "map5_seal_gramus",
+          "battle": 102,
+          "floor": 4,
+          "outcome": "lose",
+          "rounds": 4,
+          "questions": 16,
+          "hp": 2150,
+          "mp": 250
+        },
+        {
+          "id": "map5_seal_gramus",
+          "battle": 110,
+          "floor": 4,
+          "outcome": "lose",
+          "rounds": 6,
+          "questions": 24,
+          "hp": 3020,
+          "mp": 357
+        },
+        {
+          "id": "map5_seal_gramus",
+          "battle": 122,
+          "floor": 4,
+          "outcome": "win",
+          "rounds": 5,
+          "questions": 23,
+          "hp": 3043,
+          "mp": 328
+        }
+      ]
+    }
+  ],
+  "earnedSupplyAndCounters": [
+    {
+      "seedIndex": 1,
+      "played": 140,
+      "questions": 1707,
+      "wipes": 4,
+      "retreats": 1,
+      "supplySpendG": 26610,
+      "wipeLocations": [
+        {
+          "trip": 13,
+          "site": "map5_autonomous_district"
+        },
+        {
+          "trip": 19,
+          "site": "map5_sector_zero"
+        },
+        {
+          "trip": 21,
+          "site": "map5_sector_zero"
+        },
+        {
+          "trip": 23,
+          "site": "map5_sector_zero"
+        }
+      ],
+      "bossAttempts": [
+        {
+          "id": "map5_seal_gramus",
+          "battle": 94,
+          "floor": 4,
+          "outcome": "win",
+          "rounds": 5,
+          "questions": 24,
+          "hp": 3153,
+          "mp": 165,
+          "counterTrace": {
+            "actions": {
+              "封門の大刃": 3,
+              "封門の刻印": 1
+            },
+            "observedTurns": 0,
+            "stockedTurns": 24,
+            "used": 0
+          }
+        },
+        {
+          "id": "map5_null_orthez",
+          "battle": 114,
+          "floor": 5,
+          "outcome": "lose",
+          "rounds": 5,
+          "questions": 14,
+          "hp": 3397,
+          "mp": 432,
+          "counterTrace": {
+            "actions": {
+              "封骸の薙ぎ": 1,
+              "封骸の黒腕": 3,
+              "封骸の裂傷": 1
+            },
+            "observedTurns": 0,
+            "stockedTurns": 14,
+            "used": 0
+          }
+        },
+        {
+          "id": "map5_null_orthez",
+          "battle": 124,
+          "floor": 5,
+          "outcome": "lose",
+          "rounds": 5,
+          "questions": 24,
+          "hp": 3407,
+          "mp": 587,
+          "counterTrace": {
+            "actions": {
+              "封骸の黒腕": 4,
+              "封骸の薙ぎ": 1
+            },
+            "observedTurns": 0,
+            "stockedTurns": 24,
+            "used": 0
+          }
+        },
+        {
+          "id": "map5_null_orthez",
+          "battle": 134,
+          "floor": 5,
+          "outcome": "lose",
+          "rounds": 9,
+          "questions": 31,
+          "hp": 3841,
+          "mp": 626,
+          "counterTrace": {
+            "actions": {
+              "封骸の裂傷": 3,
+              "封骸の黒腕": 6
+            },
+            "observedTurns": 0,
+            "stockedTurns": 31,
+            "used": 0
+          }
+        }
+      ]
+    },
+    {
+      "seedIndex": 2,
+      "played": 140,
+      "questions": 1746,
+      "wipes": 4,
+      "retreats": 1,
+      "supplySpendG": 19960,
+      "wipeLocations": [
+        {
+          "trip": 13,
+          "site": "map5_autonomous_district"
+        },
+        {
+          "trip": 16,
+          "site": "map5_sealed_corridor"
+        },
+        {
+          "trip": 18,
+          "site": "map5_sealed_corridor"
+        },
+        {
+          "trip": 20,
+          "site": "map5_sealed_corridor"
+        }
+      ],
+      "bossAttempts": [
+        {
+          "id": "map5_seal_gramus",
+          "battle": 94,
+          "floor": 4,
+          "outcome": "lose",
+          "rounds": 7,
+          "questions": 26,
+          "hp": 2595,
+          "mp": 250,
+          "counterTrace": {
+            "actions": {
+              "封門の刻印": 2,
+              "封門の大刃": 5
+            },
+            "observedTurns": 0,
+            "stockedTurns": 26,
+            "used": 0
+          }
+        },
+        {
+          "id": "map5_seal_gramus",
+          "battle": 102,
+          "floor": 4,
+          "outcome": "lose",
+          "rounds": 4,
+          "questions": 16,
+          "hp": 2150,
+          "mp": 250,
+          "counterTrace": {
+            "actions": {
+              "封門の大刃": 3,
+              "封門の刻印": 1
+            },
+            "observedTurns": 0,
+            "stockedTurns": 16,
+            "used": 0
+          }
+        },
+        {
+          "id": "map5_seal_gramus",
+          "battle": 110,
+          "floor": 4,
+          "outcome": "lose",
+          "rounds": 6,
+          "questions": 24,
+          "hp": 3020,
+          "mp": 357,
+          "counterTrace": {
+            "actions": {
+              "封門の大刃": 4,
+              "封門の刻印": 2
+            },
+            "observedTurns": 0,
+            "stockedTurns": 24,
+            "used": 0
+          }
+        },
+        {
+          "id": "map5_seal_gramus",
+          "battle": 122,
+          "floor": 4,
+          "outcome": "win",
+          "rounds": 5,
+          "questions": 23,
+          "hp": 3043,
+          "mp": 328,
+          "counterTrace": {
+            "actions": {
+              "封門の刻印": 1,
+              "封門の大刃": 3
+            },
+            "observedTurns": 0,
+            "stockedTurns": 23,
+            "used": 0
+          }
+        }
+      ]
+    }
+  ]
+}

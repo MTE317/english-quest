@@ -32,6 +32,8 @@ import { spendRoleAp } from '../star3-natural-entry/skills-pilot.mjs';
 import { equipAltarDefense, orionTacticalAction } from '../star3-natural-entry/altar-defensive-loadout.mjs';
 const data=await loadLiveData();
 const publicAudit=process.argv.includes('--public-audit');
+const latePrepAudit=publicAudit&&process.argv.includes('--public-sector-prep');
+const lateCounterAudit=publicAudit&&process.argv.includes('--public-sector-counter');
 const catalog=publicAudit?await loadLiveLearning():null;
 const learningWeights=data.balance.rewards?.learning_weights??{due:1.2,new:1.2,retry:1,practice:.8};
 // Opt in to the release implementation only when the data and engine include it.
@@ -448,9 +450,11 @@ function campaign(opts, seed) {
   if(opts.supply){
    const shop=new Map(itemShopStock(data,g).map(row=>[row.item.id,row]));
    const prep=opts.districtPrep&&g.worldJourney.stones.includes('map_stone_3');
-   const upgradeStock=(opts.palaceStocked&&g.worldJourney.stones.includes('map_stone_3')||opts.altarPrep&&g.cleared?.map4_thundercrest)
+   const upgradeStock=(latePrepAudit&&routeGoals[target]==='map5_sector_zero'||opts.palaceStocked&&g.worldJourney.stones.includes('map_stone_3')||opts.altarPrep&&g.cleared?.map4_thundercrest)
     ? [['hi_potion',6],['hi_ether',5],['healing_incense',3]] : [];
-   for(const [id,goal] of [['potion',prep?10:8],['ether',prep?8:5],['revive_salts',prep?5:2],['return_feather',1],...upgradeStock]){
+   const statusStock=lateCounterAudit&&['map5_corrosion_lab','map5_sector_zero'].includes(routeGoals[target])
+    ? [['throat_drop',6],['blood_salve',8]] : [];
+   for(const [id,goal] of [['potion',prep?10:8],['ether',prep?8:5],['revive_salts',prep?5:2],['return_feather',1],...upgradeStock,...statusStock]){
     const offer=shop.get(id);
     if(!offer)continue;
     const price=offer.price;
@@ -626,6 +630,26 @@ function campaign(opts, seed) {
     const id=['resist_light_2','resist_light_1'].find(id=>s.game.items[id]);
     if(id){track('wardCaeloth',()=>useIncense(data,s,id));add(a.economy.wardCaeloth,id,1);}
    }
+   if(latePrepAudit&&r.dungeonId==='map5_sector_zero'&&[5,10].includes(r.floor)) {
+    let consumed={};
+    const use=(id,i)=>{
+     const before=s.game.items[id]??0;
+     if(!before)return false;
+     track('latePrep',()=>useItemOutsideBattle(data,s.game,id,i));
+     if((s.game.items[id]??0)>=before)return false;
+     consumed[id]=(consumed[id]??0)+1;return true;
+    };
+    if(s.game.party.filter(m=>m.hp>0).reduce((n,m)=>n+Math.min(300,maxHp(data,m)-m.hp),0)>=450)
+      use('healing_incense',0);
+    for(const [i,m] of s.game.party.entries()){
+     if(m.hp<=0)use('revive_salts',i);
+     for(const ids of [['hi_potion','potion'],['hi_ether','ether']]){
+      const needs=()=>ids[1]==='potion'?m.hp<maxHp(data,m)*.82:m.mp<maxMp(data,m)*.7;
+      for(const id of ids)while(m.hp>0&&needs()&&use(id,i)){}
+     }
+    }
+    console.error(JSON.stringify({phase:'sector-prep',seed,floor:r.floor,trip:a.trips,battle:a.battles+1,consumed}));
+   }
    const preparingZero=opts.azravelPrep&&r.dungeonId==='map5_sector_zero'&&r.floor===10;
    if(preparingZero&&r.incense?.element?.key!=='eres:dark'){
     const id=['resist_dark_2','resist_dark_1'].find(id=>s.game.items[id]);
@@ -739,12 +763,33 @@ function campaign(opts, seed) {
    }:null;
    const actualBoss=publicAudit&&b.enemies.find(e=>e.boss&&!e.bounty);
    const bossArrival=actualBoss?{id:actualBoss.monsterId,site:node.id,floor:r.floor,battle:a.battles+1,trip:a.trips,party:vitals(),levels:s.game.party.map(m=>m.lv),gold:s.game.gold,ap:s.game.party.map(m=>m.ap)}:null;
+   const counterTrace=lateCounterAudit&&['map5_seal_gramus','map5_null_orthez'].includes(actualBoss?.monsterId)
+      ? {actions:{},observedTurns:0,stockedTurns:0,used:0} : null;
+   const observedEnemyAction=counterTrace?(i,name)=>{
+    if(b.enemies[i]===actualBoss||b.enemies[i]?.monsterId===actualBoss.monsterId)add(counterTrace.actions,name,1);
+   }:onEnemyAction;
    let asked=0,ticks=0;
    while(!b.result&&asked<300&&ticks++<1500){
-    if(!nextTurn(data,s.game,b,onEnemyAction?{onEnemyAction}:undefined))break;
+    if(!nextTurn(data,s.game,b,observedEnemyAction?{onEnemyAction:observedEnemyAction}:undefined))break;
     if(!prepareQuizAction(data,s.game,b))continue;
     const options=actionOptions(data,s.game,b,b.turn.i);
     let action=chooseAction(data,s.game,b,options,{supportAware:Boolean(preparingZero)});
+    if(counterTrace){
+     const seal=actualBoss.monsterId==='map5_seal_gramus';
+     const status=seal?'seal':'bleed',itemId=seal?'throat_drop':'blood_salve';
+     const exposed=s.game.party.map((m,j)=>({j,hp:m.hp/maxHp(data,m)}))
+        .filter(({j,hp})=>b.allies[j].statuses[status]&&hp>.15)
+        .sort((a,b)=>a.hp-b.hp);
+     const stocked=options.items.some(row=>row.item.id===itemId&&!row.reason);
+     if(stocked)counterTrace.stockedTurns++;
+     if(exposed.length)counterTrace.observedTurns++;
+     const revival=action.type==='item'&&data.items.get(action.itemId)?.effect==='revive_pct'
+       ||action.type==='skill'&&data.skills.get(action.skillId)?.kind==='revive';
+     if(exposed.length&&stocked&&!revival){
+      action={type:'item',itemId,target:exposed[0].j};
+      counterTrace.used++;
+     }
+    }
     if(opts.altarCounter&&node.id==='map4_firmament_altar'&&r.floor===3){
      const j=b.enemies.findIndex(e=>e.monsterId==='map4_canopy_orion'&&e.hp>0);
      action=orionTacticalAction(b,options,j,{guard:opts.altarShield})??action;
@@ -820,7 +865,7 @@ function campaign(opts, seed) {
      goldBefore:s.game.gold, partyLevels:s.game.party.map(m=>m.lv),dead:s.game.party.filter(m=>m.hp<=0).length});
    const completedTrace=studyFight?{...studyFight,...(supportTrace?{supportTrace}:{}),outcome:b.result,rounds:b.round,asked,after:vitals(),
     itemsAfter:structuredClone(s.game.items),livingEnemies:b.enemies.filter(e=>e.hp>0).length}:null;
-   if(bossArrival)a.publicAudit.bosses.push({...bossArrival,questions:asked,rounds:b.round,outcome:b.result});
+   if(bossArrival)a.publicAudit.bosses.push({...bossArrival,questions:asked,rounds:b.round,outcome:b.result,...(counterTrace?{counterTrace}:{})});
    const rewardFloor=r.floor; // afterBattle can advance the run object to the next floor.
    const res=afterBattle(rewardData,s);
    if(traceNamedLoot)a.namedLoot.drops.push(...namedItems(res.loot?.gear).map(item=>({...item,site:node.id,floor:rewardFloor,battle:a.battles,trip:a.trips})));
