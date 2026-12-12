@@ -1,0 +1,136 @@
+{
+  "base": "826c1a2de604e40be0bf52bbe6291b819185f3d6",
+  "enemies": 236,
+  "changed": 137,
+  "weakOld": {
+    "slash": 101,
+    "pierce": 80,
+    "blunt": 103,
+    "fire": 57,
+    "ice": 81,
+    "wind": 37,
+    "earth": 51,
+    "thunder": 71,
+    "water": 42,
+    "light": 39,
+    "dark": 16,
+    "none": 0
+  },
+  "weakNew": {
+    "slash": 101,
+    "pierce": 80,
+    "blunt": 103,
+    "fire": 58,
+    "ice": 65,
+    "wind": 40,
+    "earth": 51,
+    "thunder": 65,
+    "water": 42,
+    "light": 41,
+    "dark": 35,
+    "none": 0
+  },
+  "basePatterns": {
+    "n": 521,
+    "commonOld": 369,
+    "commonNew": 353,
+    "statusCommonOld": 98,
+    "statusCommonNew": 217,
+    "noPhysNew": 0,
+    "noMagicNew": 0
+  },
+  "multiPatterns": {
+    "n": 333,
+    "commonOld": 181,
+    "commonNew": 165,
+    "statusCommonOld": 13,
+    "statusCommonNew": 29,
+    "noPhysNew": 0,
+    "noMagicNew": 0
+  },
+  "existingPatterns": {
+    "n": 518,
+    "commonOld": 368,
+    "commonNew": 352,
+    "statusCommonOld": 98,
+    "statusCommonNew": 217,
+    "noPhysNew": 0,
+    "noMagicNew": 0
+  },
+  "seasonalVariants": {
+    "n": 82,
+    "commonOld": 52,
+    "commonNew": 50,
+    "statusCommonOld": 15,
+    "statusCommonNew": 35,
+    "noPhysNew": 0,
+    "noMagicNew": 0
+  },
+  "star": {
+    "1": {
+      "n": 55,
+      "commonOld": 23,
+      "commonNew": 23,
+      "statusCommonOld": 1,
+      "statusCommonNew": 4,
+      "noPhysNew": 0,
+      "noMagicNew": 0
+    },
+    "2": {
+      "n": 74,
+      "commonOld": 52,
+      "commonNew": 46,
+      "statusCommonOld": 14,
+      "statusCommonNew": 33,
+      "noPhysNew": 0,
+      "noMagicNew": 0
+    },
+    "3": {
+      "n": 98,
+      "commonOld": 73,
+      "commonNew": 65,
+      "statusCommonOld": 11,
+      "statusCommonNew": 33,
+      "noPhysNew": 0,
+      "noMagicNew": 0
+    },
+    "4": {
+      "n": 80,
+      "commonOld": 57,
+      "commonNew": 60,
+      "statusCommonOld": 19,
+      "statusCommonNew": 35,
+      "noPhysNew": 0,
+      "noMagicNew": 0
+    },
+    "5": {
+      "n": 138,
+      "commonOld": 106,
+      "commonNew": 101,
+      "statusCommonOld": 32,
+      "statusCommonNew": 71,
+      "noPhysNew": 0,
+      "noMagicNew": 0
+    },
+    "6": {
+      "n": 58,
+      "commonOld": 45,
+      "commonNew": 45,
+      "statusCommonOld": 15,
+      "statusCommonNew": 29,
+      "noPhysNew": 0,
+      "noMagicNew": 0
+    },
+    "7": {
+      "n": 18,
+      "commonOld": 13,
+      "commonNew": 13,
+      "statusCommonOld": 6,
+      "statusCommonNew": 12,
+      "noPhysNew": 0,
+      "noMagicNew": 0
+    }
+  },
+  "invalid": 0,
+  "manualReview": 22
+}
