@@ -22,7 +22,7 @@ import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGenerat
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';
 import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=status-after-mnd-1';
-import { redesignChoices, redesignCoverFor, chargeForbidden, conditionalPower } from './enemy-actions-v2.js?v=enemy-redesign-step6';
+import { redesignChoices, redesignCoverFor, chargeForbidden, conditionalPower } from './enemy-actions-v2.js?v=enemy-tactics-map2-1';
 import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill, enemyBuffTarget } from './monster-skills.js?v=enemy-skills-1';
 // 戦闘：行動順・通常攻撃とスキル・1行動ごとに1問・属性・状態異常・道具・逃げる。
 //
@@ -4641,7 +4641,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     } else if (skill.kind === 'buff') {
       const ally=redesigned?b.enemies[selected.friend]:enemyBuffTarget(enemy,skill,b.enemies);
       putBuff(ally.buffs ??= {},skill.stat,skill.rate,redesigned?(skill.turns??3)+Number(ally===enemy):3);
-      log(b,`${enemy.name}の${skill.name}！ ${ally.name}の${ {str:'攻撃力',mag:'魔力',def:'防御力',res:'魔法防御'}[skill.stat]}が上がった`);
+      log(b,`${enemy.name}の${skill.name}！ ${ally.name}の${ {str:'攻撃力',mag:'魔力',def:'防御力',res:'魔法防御',spd:'素早さ'}[skill.stat]}が上がった`);
     }
     if (skill.kind !== 'attack' && skill.kind !== 'charge') {
       announce(skill.name);

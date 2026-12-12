@@ -8,7 +8,7 @@ import {maxHp} from '../js/character.js';
 import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {startRun,startNextBattle} from '../js/dungeon.js';
-import {applyEnemyTacticsForRun,enemyTacticsSitesV1} from '../js/enemy-tactics-rollout.js';
+import {applyEnemyTacticsForRun,currentEnemyTacticsRevision,enemyTacticsSitesV1} from '../js/enemy-tactics-rollout.js';
 import {enemyTacticsSitesV2} from '../js/enemy-tactics-map1-woods-road-hill.js';
 import {enemyTacticsSitesV3} from '../js/enemy-tactics-map1-complete.js';
 
@@ -88,7 +88,7 @@ test('モルドレッドの全体予告・MP・実発動は新規遠征の戦闘
   const storage=new MemoryStorage(),s=new GameSession({storage});
   s.startNew(fresh());startRun(data,s,{dungeonId:'map1_grassland',stoneId:'00',seed:111});
   s.updateRun(r=>{
-    assert.equal(r.enemyTacticsRevision,3);
+    assert.equal(r.enemyTacticsRevision,currentEnemyTacticsRevision);
     Object.assign(r,{dungeonId:castle,route:structuredClone(data.dungeonFloors.filter(f=>f.dungeonId===castle)),floor:5,battleIndex:0,state:'ready'});
     delete r.bounty;
   });

@@ -1,5 +1,5 @@
 // 通常時の属性耐性。戦闘と同じ属性ダメージ補正を表示する。
-import { allyElementMultiplier } from './battle.js?v=enemy-tactics-map1-3';
+import { allyElementMultiplier } from './battle.js?v=enemy-tactics-map2-1';
 
 export const ELEMENT_RESISTANCE = Object.freeze([
   { symbol: '▲', label: '弱点', kind: 'weak' },
