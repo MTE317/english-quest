@@ -11,7 +11,7 @@ const weaponSpeed={dagger:[.15,.15],fist:[.1,.1],fan:[.1,.1],katana:[.05,0],staf
   whip:[.05,.05],axe:[-.1,-.15],hammer:[-.05,-.1],scythe:[-.05,-.05],greatsword:[-.15,-.15]};
 const shieldSpeed={small_shield:0,shield:-.05,great_shield:-.1};
 
-export function installIntroEquipmentTrial(data,packed,upper=[]){
+export function installIntroEquipmentTrial(data,packed,upper=[],cloth=null){
   if(!packed)return;
   const configs=[packed,...upper.filter(x=>x?.enabled)];
   const rows=new Map();
@@ -23,7 +23,18 @@ export function installIntroEquipmentTrial(data,packed,upper=[]){
     validateCohort(data,config,star,rows);
     maxStar=star;
   }
-  if(maxStar>0)data.introEquipmentTrial={enabled:true,rows,maxStar};
+  if(cloth?.enabled){
+    if(!maxStar||cloth.version!==INTRO_EQUIPMENT_V1||!Array.isArray(cloth.items))throw Error('装飾装備試遊の定義が不正です');
+    for(const [id,star,slot,weight,base,fixed] of cloth.items){
+      const def=data.armorEquipment?.definitions.get(id)??data.individualEquipment?.definitions.get(id)??data.equipment.get(id);
+      if(rows.has(id)||!['cloak','accessory'].includes(slot)||def?.slot!==slot||def.star!==star
+        ||weight!==0||!Object.keys(base).length||!Object.entries(base).every(([k,v])=>['str','dex','mag','res','spd','hp','mp'].includes(k)&&Number.isFinite(v)&&v>0)
+        ||Object.entries(fixed).some(([id,v])=>!data.affixV2?.registry.get(id)?.supported||!Number.isFinite(v)))
+        throw Error('装飾装備試遊の銘柄が不正：'+id);
+      rows.set(id,{star,weight,hands:null,base,fixed,decor:true});
+    }
+  }
+  if(maxStar>0)data.introEquipmentTrial={enabled:true,rows,maxStar,decor:cloth?.enabled===true};
 }
 
 function validateCohort(data,packed,star,rows){

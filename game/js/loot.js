@@ -267,6 +267,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     const weight=({category,kind})=>dropIncenseWeight(ruleSnapshot,star,category,kind,category==='armor'?kind.split(':')[0]:undefined);
     const ordinary=enemies.length>0&&enemies.every(enemy=>['normal','strong'].includes(dropRefreshRole(data,enemy)));
     const generations={
+      cloakAccessoryTrial:ruleSnapshot?.cloakAccessoryTrial===1,
       introEquipmentTrial:introTrialRoute(ruleSnapshot,dungeonId,star),
       namedGeneration:ruleSnapshot?.worldVersion ? (ruleSnapshot.namedDropGeneration??0) : NAMED_DROP_GENERATION,
       lineupGeneration:ruleSnapshot?.worldVersion ? (ruleSnapshot.dropLineupGeneration??0) : (data.dropRefreshRoleIdentityVersion??0),

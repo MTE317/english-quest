@@ -122,7 +122,7 @@ export function rollOrdinaryBattleGear(data,game,star,rng,weightMultiplier,gener
     makeDrop(data,game,star,rng,selectDropRefreshCommon(data,star,rng,weightMultiplier,generations.lineupGeneration??0),ordinary,undefined,generations));
 }
 
-function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,onHitGeneration=0,mndGeneration=0,introEquipmentTrial=false}={}) {
+function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,onHitGeneration=0,mndGeneration=0,introEquipmentTrial=false,cloakAccessoryTrial=false}={}) {
   const config=data.balance.loot_refresh;
   if (!def) throw new Error(`★${star}の装備候補がありません。`);
   const recipe=craftAccess(data,def)?.recipe;
@@ -131,7 +131,8 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,o
   const fixed=roleIdentity?.fixed ? {...identity,...recipe?.fixedEffects,...roleIdentity.fixed}
     : identity ? {...identity,...recipe?.fixedEffects} : recipe?.fixedEffects;
   const standard=withCraftFixedEffects(dropMintDefinition(data,def,candidate?lineupGeneration:0),fixed);
-  const trial=candidate&&introEquipmentTrial?introTrialRow(data,def.id):null;
+  const row=candidate&&introEquipmentTrial?introTrialRow(data,def.id):null;
+  const trial=row?.decor&&!cloakAccessoryTrial ? null : row;
   const source=trial?introTrialDefinition(standard,trial):standard;
   const selected = candidate ? {...source,
     ...(onHitGeneration===ON_HIT_AFFIX_GENERATION && data.affixV2?.randomOnHit ? {onHitAffixGeneration:onHitGeneration} : {}),
