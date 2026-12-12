@@ -1,0 +1,96 @@
+{
+  "star": 6,
+  "site": "map5_corrosion_lab",
+  "referenceLevel": 38,
+  "enemyRevision": 7,
+  "results": [
+    {
+      "name": "★5+3",
+      "wins": 12,
+      "samples": 12,
+      "questions": 15,
+      "rounds": 2.92,
+      "hpUsed": 549.5,
+      "mpUsed": 89,
+      "defender": {
+        "def": 338,
+        "res": 246
+      },
+      "weaponPower": 187,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    },
+    {
+      "name": "★5+5",
+      "wins": 12,
+      "samples": 12,
+      "questions": 14.25,
+      "rounds": 2.75,
+      "hpUsed": 500.17,
+      "mpUsed": 90,
+      "defender": {
+        "def": 339,
+        "res": 246
+      },
+      "weaponPower": 194,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    },
+    {
+      "name": "★5+10",
+      "wins": 12,
+      "samples": 12,
+      "questions": 13.92,
+      "rounds": 2.67,
+      "hpUsed": 500.17,
+      "mpUsed": 86.67,
+      "defender": {
+        "def": 343,
+        "res": 248
+      },
+      "weaponPower": 213,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    },
+    {
+      "name": "★6+0",
+      "wins": 12,
+      "samples": 12,
+      "questions": 13.67,
+      "rounds": 2.67,
+      "hpUsed": 569.83,
+      "mpUsed": 79.67,
+      "defender": {
+        "def": 347,
+        "res": 251
+      },
+      "weaponPower": 237,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    }
+  ]
+}
