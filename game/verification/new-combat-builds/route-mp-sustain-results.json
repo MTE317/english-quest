@@ -1,0 +1,5176 @@
+{
+  "baseline": "bef82a42b43534e1edf4f28b7329d09426772127",
+  "notes": "Fixed Stage 7 partial bridge natural route: starts new; no study diary; current enemies; ordinary support policy; 140-battle timeout.",
+  "cases": [
+    {
+      "scale": 0,
+      "mode": "three",
+      "rate": 65,
+      "seed": 2,
+      "profile": "finalAffinityMain65",
+      "battles": 140,
+      "trips": 32,
+      "wins": 131,
+      "wipes": 9,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 41
+        }
+      ],
+      "grondel": 41,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16
+      },
+      "leadSkillAp": 430,
+      "leadVisitGold": 1000,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "star": 1,
+          "trip": 3
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "star": 2,
+          "trip": 8
+        },
+        "knight_U01": {
+          "battle": 45,
+          "star": 2,
+          "trip": 9
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 8,
+          "wins": 4,
+          "defeats": [
+            {
+              "battle": 53,
+              "endMp": 288,
+              "maxMp": 379,
+              "questions": 23,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 39
+            },
+            {
+              "battle": 60,
+              "endMp": 336,
+              "maxMp": 412,
+              "questions": 40,
+              "constraintNormals": 1,
+              "healingShortage": 0,
+              "skillMpPaid": 59
+            },
+            {
+              "battle": 71,
+              "endMp": 269,
+              "maxMp": 388,
+              "questions": 34,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 64
+            },
+            {
+              "battle": 82,
+              "endMp": 305,
+              "maxMp": 388,
+              "questions": 15,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 34
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 3,
+          "wins": 0,
+          "defeats": [
+            {
+              "battle": 96,
+              "endMp": 301,
+              "maxMp": 400,
+              "questions": 5,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 14
+            },
+            {
+              "battle": 110,
+              "endMp": 247,
+              "maxMp": 388,
+              "questions": 18,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 41
+            },
+            {
+              "battle": 136,
+              "endMp": 275,
+              "maxMp": 397,
+              "questions": 23,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 37
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 131,
+        "questions": 1756,
+        "actualCorrect": 1147,
+        "skillMpPaid": 3898,
+        "normal": 534,
+        "normalsWithMpBlockedOption": 3,
+        "healShortageTurns": 0,
+        "normalMpNet": 498,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8461811671301623,
+        "minWinEndMpFraction": 0.5462962962962963,
+        "firstMpStop": {
+          "battle": 40,
+          "site": "map2_stoneguard_pass",
+          "questionInFight": 21,
+          "job": "hunter",
+          "mp": 3,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 18,
+            "questions": 212,
+            "skillMpPaid": 446,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 122,
+            "questions": 1544,
+            "skillMpPaid": 3452,
+            "mpBlockedNormal": 3,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 821,
+            "calls": 275,
+            "normals": 29,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 1020,
+            "calls": 256,
+            "normals": 42,
+            "mpBlockedNormal": 3,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 730,
+            "calls": 255,
+            "normals": 30,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 975,
+            "calls": 245,
+            "normals": 26,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 352,
+            "calls": 88,
+            "normals": 186,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 221,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 99,
+        "wins": 90,
+        "questions": 1170,
+        "actualCorrect": 767,
+        "skillMpPaid": 2593,
+        "normal": 348,
+        "normalsWithMpBlockedOption": 2,
+        "healShortageTurns": 0,
+        "normalMpNet": 274,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8744162032894063,
+        "minWinEndMpFraction": 0.633245382585752,
+        "firstMpStop": {
+          "battle": 45,
+          "site": "map2_stoneguard_pass",
+          "questionInFight": 35,
+          "job": "hunter",
+          "mp": 1,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map2": {
+            "battles": 99,
+            "questions": 1170,
+            "skillMpPaid": 2593,
+            "mpBlockedNormal": 2,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 567,
+            "calls": 189,
+            "normals": 10,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 708,
+            "calls": 177,
+            "normals": 25,
+            "mpBlockedNormal": 2,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 660,
+            "calls": 165,
+            "normals": 9,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 196,
+            "calls": 49,
+            "normals": 134,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 462,
+            "calls": 170,
+            "normals": 15,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 155,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 91140,
+      "finalAp": [
+        1241,
+        1636,
+        1502,
+        1478,
+        1557,
+        1453
+      ],
+      "shopSpending": -14280
+    },
+    {
+      "scale": 0,
+      "mode": "three",
+      "rate": 80,
+      "seed": 1,
+      "profile": "finalAffinityMain",
+      "battles": 140,
+      "trips": 31,
+      "wins": 131,
+      "wipes": 9,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 45
+        }
+      ],
+      "grondel": 45,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16
+      },
+      "leadSkillAp": 430,
+      "leadVisitGold": 1000,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "star": 2,
+          "trip": 4
+        },
+        "knight_U01": {
+          "battle": 37,
+          "star": 2,
+          "trip": 6
+        },
+        "white_mage_U01": {
+          "battle": 43,
+          "star": 2,
+          "trip": 8
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 8,
+          "wins": 4,
+          "defeats": [
+            {
+              "battle": 60,
+              "endMp": 271,
+              "maxMp": 378,
+              "questions": 14,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 26
+            },
+            {
+              "battle": 67,
+              "endMp": 310,
+              "maxMp": 383,
+              "questions": 23,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 42
+            },
+            {
+              "battle": 99,
+              "endMp": 345,
+              "maxMp": 447,
+              "questions": 29,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 63
+            },
+            {
+              "battle": 123,
+              "endMp": 397,
+              "maxMp": 438,
+              "questions": 19,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 31
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 2,
+          "wins": 0,
+          "defeats": [
+            {
+              "battle": 88,
+              "endMp": 314,
+              "maxMp": 417,
+              "questions": 21,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 35
+            },
+            {
+              "battle": 137,
+              "endMp": 319,
+              "maxMp": 471,
+              "questions": 17,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 39
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 131,
+        "questions": 1515,
+        "actualCorrect": 1203,
+        "skillMpPaid": 3228,
+        "normal": 451,
+        "normalsWithMpBlockedOption": 0,
+        "healShortageTurns": 0,
+        "normalMpNet": 525,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8701540032731754,
+        "minWinEndMpFraction": 0.6046511627906976,
+        "firstMpStop": null,
+        "byMap": {
+          "map1": {
+            "battles": 15,
+            "questions": 148,
+            "skillMpPaid": 328,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 125,
+            "questions": 1367,
+            "skillMpPaid": 2900,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 719,
+            "calls": 244,
+            "normals": 23,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 596,
+            "calls": 213,
+            "normals": 32,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 804,
+            "calls": 215,
+            "normals": 38,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 821,
+            "calls": 216,
+            "normals": 23,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 288,
+            "calls": 80,
+            "normals": 146,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 189,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 95,
+        "wins": 87,
+        "questions": 948,
+        "actualCorrect": 752,
+        "skillMpPaid": 2085,
+        "normal": 254,
+        "normalsWithMpBlockedOption": 0,
+        "healShortageTurns": 0,
+        "normalMpNet": 263,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.9020477191762347,
+        "minWinEndMpFraction": 0.7168949771689498,
+        "firstMpStop": null,
+        "byMap": {
+          "map2": {
+            "battles": 95,
+            "questions": 948,
+            "skillMpPaid": 2085,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 486,
+            "calls": 162,
+            "normals": 4,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 470,
+            "calls": 128,
+            "normals": 11,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 564,
+            "calls": 141,
+            "normals": 14,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 214,
+            "calls": 59,
+            "normals": 84,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 351,
+            "calls": 133,
+            "normals": 19,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 122,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 75780,
+      "finalAp": [
+        918,
+        1401,
+        1337,
+        1308,
+        1254,
+        1224
+      ],
+      "shopSpending": -11510
+    },
+    {
+      "scale": 0,
+      "mode": "three",
+      "rate": 95,
+      "seed": 3,
+      "profile": "finalAffinityMain95",
+      "battles": 140,
+      "trips": 30,
+      "wins": 132,
+      "wipes": 8,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 37
+        }
+      ],
+      "grondel": 37,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16
+      },
+      "leadSkillAp": 430,
+      "leadVisitGold": 1000,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "star": 1,
+          "trip": 3
+        },
+        "knight_U01": {
+          "battle": 37,
+          "star": 2,
+          "trip": 6
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "star": 2,
+          "trip": 7
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 9,
+          "wins": 6,
+          "defeats": [
+            {
+              "battle": 44,
+              "endMp": 305,
+              "maxMp": 409,
+              "questions": 6,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 18
+            },
+            {
+              "battle": 75,
+              "endMp": 373,
+              "maxMp": 457,
+              "questions": 26,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 46
+            },
+            {
+              "battle": 86,
+              "endMp": 421,
+              "maxMp": 485,
+              "questions": 22,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 43
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 4,
+          "wins": 0,
+          "defeats": [
+            {
+              "battle": 54,
+              "endMp": 288,
+              "maxMp": 415,
+              "questions": 13,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 20
+            },
+            {
+              "battle": 64,
+              "endMp": 256,
+              "maxMp": 434,
+              "questions": 25,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 55
+            },
+            {
+              "battle": 100,
+              "endMp": 419,
+              "maxMp": 531,
+              "questions": 6,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 19
+            },
+            {
+              "battle": 114,
+              "endMp": 392,
+              "maxMp": 562,
+              "questions": 26,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 71
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 132,
+        "questions": 1501,
+        "actualCorrect": 1415,
+        "skillMpPaid": 3316,
+        "normal": 443,
+        "normalsWithMpBlockedOption": 0,
+        "healShortageTurns": 0,
+        "normalMpNet": 568,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8742719311229412,
+        "minWinEndMpFraction": 0.5169082125603864,
+        "firstMpStop": null,
+        "byMap": {
+          "map1": {
+            "battles": 15,
+            "questions": 136,
+            "skillMpPaid": 288,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 125,
+            "questions": 1365,
+            "skillMpPaid": 3028,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 794,
+            "calls": 266,
+            "normals": 16,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 574,
+            "calls": 212,
+            "normals": 23,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 845,
+            "calls": 212,
+            "normals": 48,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 857,
+            "calls": 216,
+            "normals": 24,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 246,
+            "calls": 65,
+            "normals": 159,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 173,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 103,
+        "wins": 95,
+        "questions": 1089,
+        "actualCorrect": 1032,
+        "skillMpPaid": 2437,
+        "normal": 311,
+        "normalsWithMpBlockedOption": 0,
+        "healShortageTurns": 0,
+        "normalMpNet": 394,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.9089444086441739,
+        "minWinEndMpFraction": 0.6772616136919315,
+        "firstMpStop": null,
+        "byMap": {
+          "map2": {
+            "battles": 103,
+            "questions": 1089,
+            "skillMpPaid": 2437,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 594,
+            "calls": 198,
+            "normals": 8,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 612,
+            "calls": 153,
+            "normals": 20,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 644,
+            "calls": 161,
+            "normals": 24,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 200,
+            "calls": 52,
+            "normals": 118,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 387,
+            "calls": 146,
+            "normals": 16,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 125,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 87425,
+      "finalAp": [
+        1036,
+        1519,
+        1416,
+        1441,
+        1470,
+        1382
+      ],
+      "shopSpending": -10850
+    },
+    {
+      "scale": 0.5,
+      "mode": "three",
+      "rate": 65,
+      "seed": 2,
+      "profile": "finalAffinityMain65",
+      "battles": 140,
+      "trips": 32,
+      "wins": 131,
+      "wipes": 9,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 15
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 58
+        }
+      ],
+      "grondel": 58,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 22
+      },
+      "leadSkillAp": 430,
+      "leadVisitGold": 1000,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 13,
+          "star": 1,
+          "trip": 4
+        },
+        "white_mage_U01": {
+          "battle": 37,
+          "star": 2,
+          "trip": 9
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 6,
+          "wins": 4,
+          "defeats": [
+            {
+              "battle": 78,
+              "endMp": 340,
+              "maxMp": 433,
+              "questions": 27,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 66
+            },
+            {
+              "battle": 129,
+              "endMp": 284,
+              "maxMp": 432,
+              "questions": 12,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 30
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 2,
+          "wins": 0,
+          "defeats": [
+            {
+              "battle": 92,
+              "endMp": 263,
+              "maxMp": 445,
+              "questions": 15,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 57
+            },
+            {
+              "battle": 118,
+              "endMp": 274,
+              "maxMp": 420,
+              "questions": 18,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 69
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 131,
+        "questions": 1924,
+        "actualCorrect": 1257,
+        "skillMpPaid": 5411,
+        "normal": 600,
+        "normalsWithMpBlockedOption": 9,
+        "healShortageTurns": 0,
+        "normalMpNet": 988,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8096578061205009,
+        "minWinEndMpFraction": 0.4887459807073955,
+        "firstMpStop": {
+          "battle": 7,
+          "site": "map1_well",
+          "questionInFight": 14,
+          "job": "hunter",
+          "mp": 4,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 24,
+            "questions": 290,
+            "skillMpPaid": 701,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 116,
+            "questions": 1634,
+            "skillMpPaid": 4710,
+            "mpBlockedNormal": 8,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 842,
+            "calls": 282,
+            "normals": 48,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 1335,
+            "calls": 244,
+            "normals": 76,
+            "mpBlockedNormal": 4,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 1197,
+            "calls": 294,
+            "normals": 45,
+            "mpBlockedNormal": 5,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 1388,
+            "calls": 254,
+            "normals": 35,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 649,
+            "calls": 129,
+            "normals": 161,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 235,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 82,
+        "wins": 75,
+        "questions": 1085,
+        "actualCorrect": 707,
+        "skillMpPaid": 3228,
+        "normal": 323,
+        "normalsWithMpBlockedOption": 3,
+        "healShortageTurns": 0,
+        "normalMpNet": 574,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.845094953231684,
+        "minWinEndMpFraction": 0.6338383838383839,
+        "firstMpStop": {
+          "battle": 62,
+          "site": "map2_stoneguard_pass",
+          "questionInFight": 25,
+          "job": "hunter",
+          "mp": 1,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map2": {
+            "battles": 82,
+            "questions": 1085,
+            "skillMpPaid": 3228,
+            "mpBlockedNormal": 3,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 513,
+            "calls": 171,
+            "normals": 20,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 790,
+            "calls": 135,
+            "normals": 37,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 733,
+            "calls": 173,
+            "normals": 21,
+            "mpBlockedNormal": 2,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 823,
+            "calls": 141,
+            "normals": 21,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 369,
+            "calls": 73,
+            "normals": 90,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 134,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 83740,
+      "finalAp": [
+        1196,
+        1621,
+        1597,
+        1543,
+        1572,
+        1527
+      ],
+      "shopSpending": -15050
+    },
+    {
+      "scale": 0.5,
+      "mode": "three",
+      "rate": 80,
+      "seed": 1,
+      "profile": "finalAffinityMain",
+      "battles": 140,
+      "trips": 29,
+      "wins": 132,
+      "wipes": 8,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 45
+        }
+      ],
+      "grondel": 45,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16
+      },
+      "leadSkillAp": 430,
+      "leadVisitGold": 1000,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "star": 2,
+          "trip": 4
+        },
+        "knight_U01": {
+          "battle": 45,
+          "star": 2,
+          "trip": 8
+        },
+        "white_mage_U01": {
+          "battle": 49,
+          "star": 2,
+          "trip": 9
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 7,
+          "wins": 7,
+          "defeats": []
+        },
+        "sylvan": {
+          "attempts": 6,
+          "wins": 0,
+          "defeats": [
+            {
+              "battle": 59,
+              "endMp": 260,
+              "maxMp": 379,
+              "questions": 11,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 32
+            },
+            {
+              "battle": 69,
+              "endMp": 256,
+              "maxMp": 400,
+              "questions": 10,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 29
+            },
+            {
+              "battle": 91,
+              "endMp": 322,
+              "maxMp": 419,
+              "questions": 6,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 22
+            },
+            {
+              "battle": 105,
+              "endMp": 280,
+              "maxMp": 419,
+              "questions": 18,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 59
+            },
+            {
+              "battle": 119,
+              "endMp": 299,
+              "maxMp": 436,
+              "questions": 6,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 16
+            },
+            {
+              "battle": 133,
+              "endMp": 294,
+              "maxMp": 436,
+              "questions": 7,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 15
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 132,
+        "questions": 1457,
+        "actualCorrect": 1158,
+        "skillMpPaid": 4113,
+        "normal": 439,
+        "normalsWithMpBlockedOption": 6,
+        "healShortageTurns": 0,
+        "normalMpNet": 529,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8341991006850016,
+        "minWinEndMpFraction": 0.5041322314049587,
+        "firstMpStop": {
+          "battle": 9,
+          "site": "map1_well",
+          "questionInFight": 20,
+          "job": "black_mage",
+          "mp": 2,
+          "healShortage": false,
+          "skillIds": [
+            "black_mage_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 15,
+            "questions": 148,
+            "skillMpPaid": 389,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 125,
+            "questions": 1309,
+            "skillMpPaid": 3724,
+            "mpBlockedNormal": 5,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 662,
+            "calls": 225,
+            "normals": 25,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 897,
+            "calls": 224,
+            "normals": 30,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 1154,
+            "calls": 210,
+            "normals": 43,
+            "mpBlockedNormal": 4,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 1090,
+            "calls": 218,
+            "normals": 22,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 310,
+            "calls": 64,
+            "normals": 141,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 178,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 95,
+        "wins": 88,
+        "questions": 915,
+        "actualCorrect": 728,
+        "skillMpPaid": 2697,
+        "normal": 256,
+        "normalsWithMpBlockedOption": 4,
+        "healShortageTurns": 0,
+        "normalMpNet": 268,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.860232347547683,
+        "minWinEndMpFraction": 0.5041322314049587,
+        "firstMpStop": {
+          "battle": 56,
+          "site": "map2_forest_king_gate",
+          "questionInFight": 26,
+          "job": "hunter",
+          "mp": 2,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map2": {
+            "battles": 95,
+            "questions": 915,
+            "skillMpPaid": 2697,
+            "mpBlockedNormal": 4,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 438,
+            "calls": 146,
+            "normals": 4,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 680,
+            "calls": 136,
+            "normals": 9,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 804,
+            "calls": 140,
+            "normals": 22,
+            "mpBlockedNormal": 4,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 200,
+            "calls": 40,
+            "normals": 81,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 575,
+            "calls": 142,
+            "normals": 21,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 119,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 76155,
+      "finalAp": [
+        1054,
+        1523,
+        1311,
+        1237,
+        1390,
+        1272
+      ],
+      "shopSpending": -11740
+    },
+    {
+      "scale": 0.5,
+      "mode": "three",
+      "rate": 95,
+      "seed": 3,
+      "profile": "finalAffinityMain95",
+      "battles": 140,
+      "trips": 30,
+      "wins": 131,
+      "wipes": 9,
+      "retreats": 0,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 37
+        }
+      ],
+      "grondel": 37,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16
+      },
+      "leadSkillAp": 430,
+      "leadVisitGold": 1000,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "star": 1,
+          "trip": 3
+        },
+        "knight_U01": {
+          "battle": 37,
+          "star": 2,
+          "trip": 6
+        },
+        "white_mage_U01": {
+          "battle": 43,
+          "star": 3,
+          "trip": 7
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 9,
+          "wins": 4,
+          "defeats": [
+            {
+              "battle": 44,
+              "endMp": 252,
+              "maxMp": 409,
+              "questions": 26,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 82
+            },
+            {
+              "battle": 51,
+              "endMp": 294,
+              "maxMp": 415,
+              "questions": 34,
+              "constraintNormals": 2,
+              "healingShortage": 0,
+              "skillMpPaid": 65
+            },
+            {
+              "battle": 58,
+              "endMp": 324,
+              "maxMp": 426,
+              "questions": 26,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 61
+            },
+            {
+              "battle": 69,
+              "endMp": 358,
+              "maxMp": 449,
+              "questions": 19,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 39
+            },
+            {
+              "battle": 80,
+              "endMp": 372,
+              "maxMp": 485,
+              "questions": 27,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 73
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 4,
+          "wins": 0,
+          "defeats": [
+            {
+              "battle": 94,
+              "endMp": 361,
+              "maxMp": 517,
+              "questions": 8,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 8
+            },
+            {
+              "battle": 108,
+              "endMp": 377,
+              "maxMp": 559,
+              "questions": 24,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 72
+            },
+            {
+              "battle": 122,
+              "endMp": 413,
+              "maxMp": 544,
+              "questions": 20,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 43
+            },
+            {
+              "battle": 136,
+              "endMp": 398,
+              "maxMp": 571,
+              "questions": 23,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 87
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 131,
+        "questions": 1478,
+        "actualCorrect": 1394,
+        "skillMpPaid": 4095,
+        "normal": 442,
+        "normalsWithMpBlockedOption": 3,
+        "healShortageTurns": 0,
+        "normalMpNet": 744,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8554454247812651,
+        "minWinEndMpFraction": 0.5217391304347826,
+        "firstMpStop": {
+          "battle": 9,
+          "site": "map1_well",
+          "questionInFight": 21,
+          "job": "black_mage",
+          "mp": 2,
+          "healShortage": false,
+          "skillIds": [
+            "black_mage_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 15,
+            "questions": 134,
+            "skillMpPaid": 339,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 125,
+            "questions": 1344,
+            "skillMpPaid": 3756,
+            "mpBlockedNormal": 2,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 791,
+            "calls": 265,
+            "normals": 16,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 809,
+            "calls": 212,
+            "normals": 24,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 1060,
+            "calls": 195,
+            "normals": 42,
+            "mpBlockedNormal": 2,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 1120,
+            "calls": 224,
+            "normals": 28,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 315,
+            "calls": 63,
+            "normals": 163,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 169,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 103,
+        "wins": 94,
+        "questions": 1076,
+        "actualCorrect": 1021,
+        "skillMpPaid": 3047,
+        "normal": 307,
+        "normalsWithMpBlockedOption": 2,
+        "healShortageTurns": 0,
+        "normalMpNet": 540,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8903030784030457,
+        "minWinEndMpFraction": 0.6308068459657702,
+        "firstMpStop": {
+          "battle": 51,
+          "site": "map2_forest_king_gate",
+          "questionInFight": 22,
+          "job": "hunter",
+          "mp": 2,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map2": {
+            "battles": 103,
+            "questions": 1076,
+            "skillMpPaid": 3047,
+            "mpBlockedNormal": 2,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 600,
+            "calls": 200,
+            "normals": 6,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 815,
+            "calls": 163,
+            "normals": 21,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 795,
+            "calls": 142,
+            "normals": 23,
+            "mpBlockedNormal": 2,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 250,
+            "calls": 50,
+            "normals": 119,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 587,
+            "calls": 152,
+            "normals": 13,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 125,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 85215,
+      "finalAp": [
+        1031,
+        1451,
+        1426,
+        1396,
+        1278,
+        1337
+      ],
+      "shopSpending": -10810
+    },
+    {
+      "scale": 1,
+      "mode": "three",
+      "rate": 65,
+      "seed": 2,
+      "profile": "finalAffinityMain65",
+      "battles": 140,
+      "trips": 31,
+      "wins": 132,
+      "wipes": 8,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 43
+        }
+      ],
+      "grondel": 43,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16
+      },
+      "leadSkillAp": 430,
+      "leadVisitGold": 1000,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "star": 1,
+          "trip": 3
+        },
+        "knight_U01": {
+          "battle": 43,
+          "star": 2,
+          "trip": 8
+        },
+        "white_mage_U01": {
+          "battle": 45,
+          "star": 2,
+          "trip": 9
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 7,
+          "wins": 4,
+          "defeats": [
+            {
+              "battle": 56,
+              "endMp": 222,
+              "maxMp": 389,
+              "questions": 32,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 100
+            },
+            {
+              "battle": 63,
+              "endMp": 271,
+              "maxMp": 414,
+              "questions": 24,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 56
+            },
+            {
+              "battle": 116,
+              "endMp": 218,
+              "maxMp": 372,
+              "questions": 38,
+              "constraintNormals": 0,
+              "healingShortage": 1,
+              "skillMpPaid": 121
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 4,
+          "wins": 0,
+          "defeats": [
+            {
+              "battle": 77,
+              "endMp": 241,
+              "maxMp": 402,
+              "questions": 3,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 12
+            },
+            {
+              "battle": 91,
+              "endMp": 198,
+              "maxMp": 392,
+              "questions": 8,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 19
+            },
+            {
+              "battle": 105,
+              "endMp": 206,
+              "maxMp": 389,
+              "questions": 20,
+              "constraintNormals": 1,
+              "healingShortage": 0,
+              "skillMpPaid": 76
+            },
+            {
+              "battle": 130,
+              "endMp": 203,
+              "maxMp": 389,
+              "questions": 22,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 89
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 132,
+        "questions": 1833,
+        "actualCorrect": 1197,
+        "skillMpPaid": 6261,
+        "normal": 604,
+        "normalsWithMpBlockedOption": 30,
+        "healShortageTurns": 1,
+        "normalMpNet": 887,
+        "itemMpNet": 30,
+        "meanWinEndMpFraction": 0.7655026844669,
+        "minWinEndMpFraction": 0.38425925925925924,
+        "firstMpStop": {
+          "battle": 9,
+          "site": "map1_well",
+          "questionInFight": 9,
+          "job": "hunter",
+          "mp": 6,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 18,
+            "questions": 217,
+            "skillMpPaid": 636,
+            "mpBlockedNormal": 5,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 122,
+            "questions": 1616,
+            "skillMpPaid": 5625,
+            "mpBlockedNormal": 25,
+            "healShortage": 1
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 829,
+            "calls": 281,
+            "normals": 45,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 1579,
+            "calls": 226,
+            "normals": 74,
+            "mpBlockedNormal": 16,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 1428,
+            "calls": 274,
+            "normals": 45,
+            "mpBlockedNormal": 5,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 1684,
+            "calls": 241,
+            "normals": 44,
+            "mpBlockedNormal": 9,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 741,
+            "calls": 106,
+            "normals": 165,
+            "mpBlockedNormal": 0,
+            "healShortage": 1
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 231,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 97,
+        "wins": 89,
+        "questions": 1205,
+        "actualCorrect": 787,
+        "skillMpPaid": 4230,
+        "normal": 375,
+        "normalsWithMpBlockedOption": 12,
+        "healShortageTurns": 1,
+        "normalMpNet": 492,
+        "itemMpNet": 30,
+        "meanWinEndMpFraction": 0.7934460817024235,
+        "minWinEndMpFraction": 0.4651741293532338,
+        "firstMpStop": {
+          "battle": 47,
+          "site": "map2_stoneguard_pass",
+          "questionInFight": 27,
+          "job": "hunter",
+          "mp": 2,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map2": {
+            "battles": 97,
+            "questions": 1205,
+            "skillMpPaid": 4230,
+            "mpBlockedNormal": 12,
+            "healShortage": 1
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 560,
+            "calls": 190,
+            "normals": 19,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 1127,
+            "calls": 161,
+            "normals": 32,
+            "mpBlockedNormal": 10,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 954,
+            "calls": 183,
+            "normals": 22,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 1155,
+            "calls": 165,
+            "normals": 20,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 434,
+            "calls": 62,
+            "normals": 122,
+            "mpBlockedNormal": 0,
+            "healShortage": 1
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 160,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 91450,
+      "finalAp": [
+        1276,
+        1651,
+        1523,
+        1547,
+        1572,
+        1517
+      ],
+      "shopSpending": -15280
+    },
+    {
+      "scale": 1,
+      "mode": "three",
+      "rate": 80,
+      "seed": 1,
+      "profile": "finalAffinityMain",
+      "battles": 140,
+      "trips": 30,
+      "wins": 132,
+      "wipes": 8,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 53
+        },
+        {
+          "site": "map2_forest_king_gate",
+          "battle": 134
+        }
+      ],
+      "grondel": 53,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16
+      },
+      "leadSkillAp": 430,
+      "leadVisitGold": 1000,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "star": 2,
+          "trip": 4
+        },
+        "knight_U01": {
+          "battle": 45,
+          "star": 2,
+          "trip": 8
+        },
+        "white_mage_U01": {
+          "battle": 53,
+          "star": 2,
+          "trip": 10
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 8,
+          "wins": 4,
+          "defeats": [
+            {
+              "battle": 60,
+              "endMp": 229,
+              "maxMp": 373,
+              "questions": 12,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 41
+            },
+            {
+              "battle": 84,
+              "endMp": 263,
+              "maxMp": 373,
+              "questions": 28,
+              "constraintNormals": 1,
+              "healingShortage": 0,
+              "skillMpPaid": 78
+            },
+            {
+              "battle": 95,
+              "endMp": 266,
+              "maxMp": 378,
+              "questions": 25,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 73
+            },
+            {
+              "battle": 120,
+              "endMp": 262,
+              "maxMp": 407,
+              "questions": 35,
+              "constraintNormals": 3,
+              "healingShortage": 0,
+              "skillMpPaid": 126
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 3,
+          "wins": 1,
+          "defeats": [
+            {
+              "battle": 70,
+              "endMp": 234,
+              "maxMp": 387,
+              "questions": 8,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 43
+            },
+            {
+              "battle": 109,
+              "endMp": 271,
+              "maxMp": 397,
+              "questions": 2,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 0
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 132,
+        "questions": 1458,
+        "actualCorrect": 1159,
+        "skillMpPaid": 5007,
+        "normal": 449,
+        "normalsWithMpBlockedOption": 18,
+        "healShortageTurns": 0,
+        "normalMpNet": 708,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8163226263322146,
+        "minWinEndMpFraction": 0.5085995085995086,
+        "firstMpStop": {
+          "battle": 9,
+          "site": "map1_well",
+          "questionInFight": 15,
+          "job": "hunter",
+          "mp": 0,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 21,
+            "questions": 170,
+            "skillMpPaid": 550,
+            "mpBlockedNormal": 2,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 119,
+            "questions": 1288,
+            "skillMpPaid": 4457,
+            "mpBlockedNormal": 16,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 663,
+            "calls": 226,
+            "normals": 27,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 1057,
+            "calls": 201,
+            "normals": 33,
+            "mpBlockedNormal": 5,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 1318,
+            "calls": 195,
+            "normals": 55,
+            "mpBlockedNormal": 12,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 1448,
+            "calls": 208,
+            "normals": 24,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 521,
+            "calls": 77,
+            "normals": 141,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 169,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 87,
+        "wins": 81,
+        "questions": 791,
+        "actualCorrect": 636,
+        "skillMpPaid": 2834,
+        "normal": 217,
+        "normalsWithMpBlockedOption": 10,
+        "healShortageTurns": 0,
+        "normalMpNet": 360,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8570956230505441,
+        "minWinEndMpFraction": 0.5085995085995086,
+        "firstMpStop": {
+          "battle": 57,
+          "site": "map2_stoneguard_pass",
+          "questionInFight": 21,
+          "job": "hunter",
+          "mp": 4,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map2": {
+            "battles": 81,
+            "questions": 772,
+            "skillMpPaid": 2780,
+            "mpBlockedNormal": 10,
+            "healShortage": 0
+          },
+          "map1": {
+            "battles": 6,
+            "questions": 19,
+            "skillMpPaid": 54,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 390,
+            "calls": 130,
+            "normals": 6,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 749,
+            "calls": 108,
+            "normals": 11,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 812,
+            "calls": 116,
+            "normals": 22,
+            "mpBlockedNormal": 9,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 540,
+            "calls": 103,
+            "normals": 20,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 343,
+            "calls": 49,
+            "normals": 67,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 91,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 76935,
+      "finalAp": [
+        964,
+        1411,
+        1394,
+        1273,
+        1302,
+        1303
+      ],
+      "shopSpending": -12930
+    },
+    {
+      "scale": 1,
+      "mode": "three",
+      "rate": 95,
+      "seed": 3,
+      "profile": "finalAffinityMain95",
+      "battles": 140,
+      "trips": 33,
+      "wins": 131,
+      "wipes": 9,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 45
+        }
+      ],
+      "grondel": 45,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16
+      },
+      "leadSkillAp": 430,
+      "leadVisitGold": 1000,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "star": 1,
+          "trip": 3
+        },
+        "white_mage_U01": {
+          "battle": 45,
+          "star": 2,
+          "trip": 8
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 9,
+          "wins": 2,
+          "defeats": [
+            {
+              "battle": 66,
+              "endMp": 322,
+              "maxMp": 414,
+              "questions": 22,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 63
+            },
+            {
+              "battle": 73,
+              "endMp": 339,
+              "maxMp": 422,
+              "questions": 21,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 57
+            },
+            {
+              "battle": 84,
+              "endMp": 334,
+              "maxMp": 449,
+              "questions": 31,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 85
+            },
+            {
+              "battle": 95,
+              "endMp": 351,
+              "maxMp": 443,
+              "questions": 18,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 57
+            },
+            {
+              "battle": 106,
+              "endMp": 319,
+              "maxMp": 466,
+              "questions": 31,
+              "constraintNormals": 1,
+              "healingShortage": 0,
+              "skillMpPaid": 88
+            },
+            {
+              "battle": 117,
+              "endMp": 343,
+              "maxMp": 472,
+              "questions": 30,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 98
+            },
+            {
+              "battle": 128,
+              "endMp": 356,
+              "maxMp": 463,
+              "questions": 30,
+              "constraintNormals": 3,
+              "healingShortage": 0,
+              "skillMpPaid": 74
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 1,
+          "wins": 0,
+          "defeats": [
+            {
+              "battle": 59,
+              "endMp": 280,
+              "maxMp": 422,
+              "questions": 9,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 18
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 131,
+        "questions": 1419,
+        "actualCorrect": 1339,
+        "skillMpPaid": 4640,
+        "normal": 458,
+        "normalsWithMpBlockedOption": 7,
+        "healShortageTurns": 0,
+        "normalMpNet": 745,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8443836868028278,
+        "minWinEndMpFraction": 0.4782608695652174,
+        "firstMpStop": {
+          "battle": 3,
+          "site": "map1_grassland",
+          "questionInFight": 8,
+          "job": "hunter",
+          "mp": 4,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 15,
+            "questions": 134,
+            "skillMpPaid": 433,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 125,
+            "questions": 1285,
+            "skillMpPaid": 4207,
+            "mpBlockedNormal": 6,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 710,
+            "calls": 238,
+            "normals": 15,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 1057,
+            "calls": 213,
+            "normals": 28,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 1124,
+            "calls": 161,
+            "normals": 62,
+            "mpBlockedNormal": 7,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 1396,
+            "calls": 202,
+            "normals": 20,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 353,
+            "calls": 53,
+            "normals": 161,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 172,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 95,
+        "wins": 87,
+        "questions": 911,
+        "actualCorrect": 867,
+        "skillMpPaid": 2976,
+        "normal": 284,
+        "normalsWithMpBlockedOption": 6,
+        "healShortageTurns": 0,
+        "normalMpNet": 491,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.89450430629417,
+        "minWinEndMpFraction": 0.6800947867298578,
+        "firstMpStop": {
+          "battle": 106,
+          "site": "map2_forest_king_gate",
+          "questionInFight": 18,
+          "job": "hunter",
+          "mp": 5,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map2": {
+            "battles": 95,
+            "questions": 911,
+            "skillMpPaid": 2976,
+            "mpBlockedNormal": 6,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 462,
+            "calls": 154,
+            "normals": 4,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 749,
+            "calls": 107,
+            "normals": 33,
+            "mpBlockedNormal": 6,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 884,
+            "calls": 128,
+            "normals": 16,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 233,
+            "calls": 34,
+            "normals": 104,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 648,
+            "calls": 133,
+            "normals": 20,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 107,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 95860,
+      "finalAp": [
+        948,
+        1368,
+        1294,
+        1234,
+        1264,
+        1195
+      ],
+      "shopSpending": -11580
+    },
+    {
+      "scale": 0,
+      "mode": "single",
+      "rate": 65,
+      "seed": 2,
+      "profile": "finalAffinityMain65",
+      "battles": 140,
+      "trips": 33,
+      "wins": 131,
+      "wipes": 9,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 41
+        }
+      ],
+      "grondel": 41,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16
+      },
+      "leadSkillAp": 145,
+      "leadVisitGold": 0,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "star": 1,
+          "trip": 3
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 8,
+          "wins": 4,
+          "defeats": [
+            {
+              "battle": 54,
+              "endMp": 254,
+              "maxMp": 379,
+              "questions": 20,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 52
+            },
+            {
+              "battle": 61,
+              "endMp": 353,
+              "maxMp": 420,
+              "questions": 28,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 45
+            },
+            {
+              "battle": 85,
+              "endMp": 270,
+              "maxMp": 388,
+              "questions": 28,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 59
+            },
+            {
+              "battle": 108,
+              "endMp": 306,
+              "maxMp": 388,
+              "questions": 16,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 29
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 0,
+          "wins": 0,
+          "defeats": []
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 131,
+        "questions": 1654,
+        "actualCorrect": 1081,
+        "skillMpPaid": 3713,
+        "normal": 485,
+        "normalsWithMpBlockedOption": 1,
+        "healShortageTurns": 0,
+        "normalMpNet": 460,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8542878141083988,
+        "minWinEndMpFraction": 0.5462962962962963,
+        "firstMpStop": {
+          "battle": 40,
+          "site": "map2_stoneguard_pass",
+          "questionInFight": 21,
+          "job": "hunter",
+          "mp": 3,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 18,
+            "questions": 212,
+            "skillMpPaid": 446,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 122,
+            "questions": 1442,
+            "skillMpPaid": 3267,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 836,
+            "calls": 280,
+            "normals": 27,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 948,
+            "calls": 238,
+            "normals": 36,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 670,
+            "calls": 235,
+            "normals": 24,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 919,
+            "calls": 231,
+            "normals": 31,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 340,
+            "calls": 85,
+            "normals": 164,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 203,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 99,
+        "wins": 90,
+        "questions": 1069,
+        "actualCorrect": 702,
+        "skillMpPaid": 2408,
+        "normal": 300,
+        "normalsWithMpBlockedOption": 0,
+        "healShortageTurns": 0,
+        "normalMpNet": 242,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8863985267373323,
+        "minWinEndMpFraction": 0.6543535620052771,
+        "firstMpStop": null,
+        "byMap": {
+          "map2": {
+            "battles": 99,
+            "questions": 1069,
+            "skillMpPaid": 2408,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 582,
+            "calls": 194,
+            "normals": 8,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 636,
+            "calls": 159,
+            "normals": 19,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 604,
+            "calls": 151,
+            "normals": 14,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 184,
+            "calls": 46,
+            "normals": 112,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 402,
+            "calls": 150,
+            "normals": 10,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 137,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 95910,
+      "finalAp": [
+        1358,
+        1571,
+        1390,
+        1424,
+        1434,
+        1424
+      ],
+      "shopSpending": -13950
+    },
+    {
+      "scale": 0,
+      "mode": "single",
+      "rate": 80,
+      "seed": 1,
+      "profile": "finalAffinityMain",
+      "battles": 140,
+      "trips": 27,
+      "wins": 134,
+      "wipes": 6,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 37
+        },
+        {
+          "site": "map2_forest_king_gate",
+          "battle": 124
+        }
+      ],
+      "grondel": 37,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16,
+        "map3": 140
+      },
+      "leadSkillAp": 145,
+      "leadVisitGold": 0,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "star": 2,
+          "trip": 4
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 8,
+          "wins": 6,
+          "defeats": [
+            {
+              "battle": 51,
+              "endMp": 298,
+              "maxMp": 371,
+              "questions": 13,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 24
+            },
+            {
+              "battle": 58,
+              "endMp": 252,
+              "maxMp": 365,
+              "questions": 39,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 80
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 5,
+          "wins": 1,
+          "defeats": [
+            {
+              "battle": 68,
+              "endMp": 237,
+              "maxMp": 373,
+              "questions": 10,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 21
+            },
+            {
+              "battle": 82,
+              "endMp": 245,
+              "maxMp": 364,
+              "questions": 14,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 36
+            },
+            {
+              "battle": 96,
+              "endMp": 272,
+              "maxMp": 378,
+              "questions": 5,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 10
+            },
+            {
+              "battle": 110,
+              "endMp": 266,
+              "maxMp": 384,
+              "questions": 15,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 25
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 134,
+        "questions": 1393,
+        "actualCorrect": 1105,
+        "skillMpPaid": 3117,
+        "normal": 409,
+        "normalsWithMpBlockedOption": 1,
+        "healShortageTurns": 0,
+        "normalMpNet": 551,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8522447847711374,
+        "minWinEndMpFraction": 0.5068493150684932,
+        "firstMpStop": {
+          "battle": 44,
+          "site": "map2_forest_king_gate",
+          "questionInFight": 33,
+          "job": "hunter",
+          "mp": 3,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 30,
+            "questions": 226,
+            "skillMpPaid": 494,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 109,
+            "questions": 1158,
+            "skillMpPaid": 2602,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "map3": {
+            "battles": 1,
+            "questions": 9,
+            "skillMpPaid": 21,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 695,
+            "calls": 236,
+            "normals": 28,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 596,
+            "calls": 210,
+            "normals": 27,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 740,
+            "calls": 195,
+            "normals": 44,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 818,
+            "calls": 211,
+            "normals": 27,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 268,
+            "calls": 70,
+            "normals": 131,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 152,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 103,
+        "wins": 97,
+        "questions": 969,
+        "actualCorrect": 767,
+        "skillMpPaid": 2250,
+        "normal": 251,
+        "normalsWithMpBlockedOption": 1,
+        "healShortageTurns": 0,
+        "normalMpNet": 346,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8718491383173923,
+        "minWinEndMpFraction": 0.5068493150684932,
+        "firstMpStop": {
+          "battle": 44,
+          "site": "map2_forest_king_gate",
+          "questionInFight": 33,
+          "job": "hunter",
+          "mp": 3,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map2": {
+            "battles": 87,
+            "questions": 882,
+            "skillMpPaid": 2063,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "map1": {
+            "battles": 15,
+            "questions": 78,
+            "skillMpPaid": 166,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map3": {
+            "battles": 1,
+            "questions": 9,
+            "skillMpPaid": 21,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 516,
+            "calls": 172,
+            "normals": 11,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 551,
+            "calls": 144,
+            "normals": 18,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 566,
+            "calls": 143,
+            "normals": 23,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 402,
+            "calls": 150,
+            "normals": 16,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 215,
+            "calls": 56,
+            "normals": 81,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 102,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 96085,
+      "finalAp": [
+        1647,
+        1806,
+        1732,
+        1727,
+        1683,
+        1732
+      ],
+      "shopSpending": -10670
+    },
+    {
+      "scale": 0,
+      "mode": "single",
+      "rate": 95,
+      "seed": 3,
+      "profile": "finalAffinityMain95",
+      "battles": 140,
+      "trips": 29,
+      "wins": 133,
+      "wipes": 7,
+      "retreats": 0,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 37
+        },
+        {
+          "site": "map2_forest_king_gate",
+          "battle": 117
+        }
+      ],
+      "grondel": 37,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16,
+        "map3": 133
+      },
+      "leadSkillAp": 145,
+      "leadVisitGold": 0,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "star": 1,
+          "trip": 3
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 7,
+          "wins": 1,
+          "defeats": [
+            {
+              "battle": 52,
+              "endMp": 271,
+              "maxMp": 415,
+              "questions": 10,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 18
+            },
+            {
+              "battle": 59,
+              "endMp": 329,
+              "maxMp": 426,
+              "questions": 18,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 34
+            },
+            {
+              "battle": 70,
+              "endMp": 332,
+              "maxMp": 449,
+              "questions": 31,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 66
+            },
+            {
+              "battle": 81,
+              "endMp": 416,
+              "maxMp": 485,
+              "questions": 22,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 37
+            },
+            {
+              "battle": 92,
+              "endMp": 462,
+              "maxMp": 517,
+              "questions": 23,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 38
+            },
+            {
+              "battle": 103,
+              "endMp": 480,
+              "maxMp": 545,
+              "questions": 15,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 23
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 1,
+          "wins": 1,
+          "defeats": []
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 133,
+        "questions": 1346,
+        "actualCorrect": 1270,
+        "skillMpPaid": 2987,
+        "normal": 390,
+        "normalsWithMpBlockedOption": 0,
+        "healShortageTurns": 0,
+        "normalMpNet": 547,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8750572968629653,
+        "minWinEndMpFraction": 0.5169082125603864,
+        "firstMpStop": null,
+        "byMap": {
+          "map1": {
+            "battles": 30,
+            "questions": 213,
+            "skillMpPaid": 469,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 102,
+            "questions": 1074,
+            "skillMpPaid": 2386,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map3": {
+            "battles": 8,
+            "questions": 59,
+            "skillMpPaid": 132,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 680,
+            "calls": 228,
+            "normals": 17,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 565,
+            "calls": 212,
+            "normals": 21,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 729,
+            "calls": 183,
+            "normals": 46,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 841,
+            "calls": 212,
+            "normals": 19,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 172,
+            "calls": 47,
+            "normals": 145,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 142,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 103,
+        "wins": 96,
+        "questions": 936,
+        "actualCorrect": 889,
+        "skillMpPaid": 2114,
+        "normal": 258,
+        "normalsWithMpBlockedOption": 0,
+        "healShortageTurns": 0,
+        "normalMpNet": 373,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.9095063881372707,
+        "minWinEndMpFraction": 0.6674698795180722,
+        "firstMpStop": null,
+        "byMap": {
+          "map2": {
+            "battles": 80,
+            "questions": 800,
+            "skillMpPaid": 1801,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map1": {
+            "battles": 15,
+            "questions": 77,
+            "skillMpPaid": 181,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map3": {
+            "battles": 8,
+            "questions": 59,
+            "skillMpPaid": 132,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 480,
+            "calls": 160,
+            "normals": 9,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 596,
+            "calls": 149,
+            "normals": 15,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 528,
+            "calls": 132,
+            "normals": 22,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 126,
+            "calls": 34,
+            "normals": 104,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 384,
+            "calls": 148,
+            "normals": 14,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 94,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 108185,
+      "finalAp": [
+        1546,
+        1624,
+        1599,
+        1571,
+        1576,
+        1631
+      ],
+      "shopSpending": -10210
+    },
+    {
+      "scale": 0.5,
+      "mode": "single",
+      "rate": 65,
+      "seed": 2,
+      "profile": "finalAffinityMain65",
+      "battles": 140,
+      "trips": 33,
+      "wins": 131,
+      "wipes": 9,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 15
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 58
+        },
+        {
+          "site": "map2_forest_king_gate",
+          "battle": 139
+        }
+      ],
+      "grondel": 58,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 22
+      },
+      "leadSkillAp": 145,
+      "leadVisitGold": 0,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 13,
+          "star": 1,
+          "trip": 4
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 6,
+          "wins": 3,
+          "defeats": [
+            {
+              "battle": 78,
+              "endMp": 310,
+              "maxMp": 433,
+              "questions": 32,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 85
+            },
+            {
+              "battle": 114,
+              "endMp": 280,
+              "maxMp": 420,
+              "questions": 21,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 51
+            },
+            {
+              "battle": 125,
+              "endMp": 262,
+              "maxMp": 420,
+              "questions": 32,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 99
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 1,
+          "wins": 1,
+          "defeats": []
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 131,
+        "questions": 1860,
+        "actualCorrect": 1217,
+        "skillMpPaid": 5267,
+        "normal": 561,
+        "normalsWithMpBlockedOption": 5,
+        "healShortageTurns": 0,
+        "normalMpNet": 821,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8065844775418165,
+        "minWinEndMpFraction": 0.37942122186495175,
+        "firstMpStop": {
+          "battle": 7,
+          "site": "map1_well",
+          "questionInFight": 14,
+          "job": "hunter",
+          "mp": 4,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 25,
+            "questions": 295,
+            "skillMpPaid": 721,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 115,
+            "questions": 1565,
+            "skillMpPaid": 4546,
+            "mpBlockedNormal": 4,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 800,
+            "calls": 268,
+            "normals": 42,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 1354,
+            "calls": 246,
+            "normals": 69,
+            "mpBlockedNormal": 3,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 1252,
+            "calls": 306,
+            "normals": 37,
+            "mpBlockedNormal": 2,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 1320,
+            "calls": 243,
+            "normals": 38,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 541,
+            "calls": 108,
+            "normals": 154,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 221,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 82,
+        "wins": 75,
+        "questions": 1025,
+        "actualCorrect": 671,
+        "skillMpPaid": 3065,
+        "normal": 292,
+        "normalsWithMpBlockedOption": 0,
+        "healShortageTurns": 0,
+        "normalMpNet": 445,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8471484843349206,
+        "minWinEndMpFraction": 0.5024509803921569,
+        "firstMpStop": null,
+        "byMap": {
+          "map2": {
+            "battles": 81,
+            "questions": 1020,
+            "skillMpPaid": 3045,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map1": {
+            "battles": 1,
+            "questions": 5,
+            "skillMpPaid": 20,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 471,
+            "calls": 157,
+            "normals": 13,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 824,
+            "calls": 140,
+            "normals": 33,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 774,
+            "calls": 180,
+            "normals": 14,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 725,
+            "calls": 124,
+            "normals": 23,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 271,
+            "calls": 54,
+            "normals": 89,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 120,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 87340,
+      "finalAp": [
+        1482,
+        1597,
+        1439,
+        1491,
+        1488,
+        1469
+      ],
+      "shopSpending": -16440
+    },
+    {
+      "scale": 0.5,
+      "mode": "single",
+      "rate": 80,
+      "seed": 1,
+      "profile": "finalAffinityMain",
+      "battles": 140,
+      "trips": 29,
+      "wins": 132,
+      "wipes": 8,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 45
+        }
+      ],
+      "grondel": 45,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16
+      },
+      "leadSkillAp": 145,
+      "leadVisitGold": 0,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "star": 2,
+          "trip": 4
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 7,
+          "wins": 7,
+          "defeats": []
+        },
+        "sylvan": {
+          "attempts": 6,
+          "wins": 0,
+          "defeats": [
+            {
+              "battle": 60,
+              "endMp": 299,
+              "maxMp": 410,
+              "questions": 5,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 23
+            },
+            {
+              "battle": 70,
+              "endMp": 287,
+              "maxMp": 430,
+              "questions": 12,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 47
+            },
+            {
+              "battle": 80,
+              "endMp": 310,
+              "maxMp": 430,
+              "questions": 22,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 44
+            },
+            {
+              "battle": 94,
+              "endMp": 298,
+              "maxMp": 454,
+              "questions": 21,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 50
+            },
+            {
+              "battle": 108,
+              "endMp": 303,
+              "maxMp": 453,
+              "questions": 8,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 25
+            },
+            {
+              "battle": 134,
+              "endMp": 358,
+              "maxMp": 466,
+              "questions": 4,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 15
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 132,
+        "questions": 1425,
+        "actualCorrect": 1131,
+        "skillMpPaid": 4043,
+        "normal": 411,
+        "normalsWithMpBlockedOption": 3,
+        "healShortageTurns": 0,
+        "normalMpNet": 543,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8398512241067533,
+        "minWinEndMpFraction": 0.5826330532212886,
+        "firstMpStop": {
+          "battle": 9,
+          "site": "map1_well",
+          "questionInFight": 20,
+          "job": "black_mage",
+          "mp": 2,
+          "healShortage": false,
+          "skillIds": [
+            "black_mage_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 15,
+            "questions": 148,
+            "skillMpPaid": 389,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 125,
+            "questions": 1277,
+            "skillMpPaid": 3654,
+            "mpBlockedNormal": 2,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 671,
+            "calls": 228,
+            "normals": 24,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 833,
+            "calls": 209,
+            "normals": 23,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 1049,
+            "calls": 192,
+            "normals": 38,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 1110,
+            "calls": 222,
+            "normals": 27,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 380,
+            "calls": 78,
+            "normals": 131,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 168,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 95,
+        "wins": 88,
+        "questions": 883,
+        "actualCorrect": 701,
+        "skillMpPaid": 2617,
+        "normal": 231,
+        "normalsWithMpBlockedOption": 1,
+        "healShortageTurns": 0,
+        "normalMpNet": 292,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8693471509639877,
+        "minWinEndMpFraction": 0.6088154269972452,
+        "firstMpStop": {
+          "battle": 57,
+          "site": "map2_forest_king_gate",
+          "questionInFight": 25,
+          "job": "hunter",
+          "mp": 2,
+          "healShortage": false,
+          "skillIds": [
+            "hunter_A01"
+          ]
+        },
+        "byMap": {
+          "map2": {
+            "battles": 95,
+            "questions": 883,
+            "skillMpPaid": 2617,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 453,
+            "calls": 151,
+            "normals": 2,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 695,
+            "calls": 139,
+            "normals": 15,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 694,
+            "calls": 121,
+            "normals": 16,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 260,
+            "calls": 52,
+            "normals": 73,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 515,
+            "calls": 128,
+            "normals": 14,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 111,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 74160,
+      "finalAp": [
+        1225,
+        1468,
+        1358,
+        1315,
+        1311,
+        1310
+      ],
+      "shopSpending": -11630
+    },
+    {
+      "scale": 0.5,
+      "mode": "single",
+      "rate": 95,
+      "seed": 3,
+      "profile": "finalAffinityMain95",
+      "battles": 140,
+      "trips": 27,
+      "wins": 133,
+      "wipes": 7,
+      "retreats": 0,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 37
+        },
+        {
+          "site": "map2_forest_king_gate",
+          "battle": 108
+        }
+      ],
+      "grondel": 37,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16,
+        "map3": 124
+      },
+      "leadSkillAp": 145,
+      "leadVisitGold": 0,
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "star": 1,
+          "trip": 3
+        }
+      },
+      "forestGate": {
+        "bulk": {
+          "attempts": 7,
+          "wins": 2,
+          "defeats": [
+            {
+              "battle": 44,
+              "endMp": 280,
+              "maxMp": 409,
+              "questions": 7,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 17
+            },
+            {
+              "battle": 61,
+              "endMp": 325,
+              "maxMp": 426,
+              "questions": 27,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 41
+            },
+            {
+              "battle": 72,
+              "endMp": 338,
+              "maxMp": 457,
+              "questions": 22,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 79
+            },
+            {
+              "battle": 83,
+              "endMp": 391,
+              "maxMp": 485,
+              "questions": 21,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 55
+            },
+            {
+              "battle": 94,
+              "endMp": 392,
+              "maxMp": 517,
+              "questions": 36,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 97
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 2,
+          "wins": 1,
+          "defeats": [
+            {
+              "battle": 54,
+              "endMp": 241,
+              "maxMp": 415,
+              "questions": 19,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 54
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 133,
+        "questions": 1387,
+        "actualCorrect": 1311,
+        "skillMpPaid": 3849,
+        "normal": 423,
+        "normalsWithMpBlockedOption": 1,
+        "healShortageTurns": 0,
+        "normalMpNet": 629,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8474501550197073,
+        "minWinEndMpFraction": 0.5217391304347826,
+        "firstMpStop": {
+          "battle": 9,
+          "site": "map1_well",
+          "questionInFight": 21,
+          "job": "black_mage",
+          "mp": 2,
+          "healShortage": false,
+          "skillIds": [
+            "black_mage_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 30,
+            "questions": 218,
+            "skillMpPaid": 581,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 93,
+            "questions": 1012,
+            "skillMpPaid": 2839,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map3": {
+            "battles": 17,
+            "questions": 157,
+            "skillMpPaid": 429,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 728,
+            "calls": 244,
+            "normals": 22,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 784,
+            "calls": 200,
+            "normals": 24,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 1061,
+            "calls": 192,
+            "normals": 41,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 1040,
+            "calls": 205,
+            "normals": 25,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 236,
+            "calls": 47,
+            "normals": 156,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 155,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 103,
+        "wins": 96,
+        "questions": 991,
+        "actualCorrect": 944,
+        "skillMpPaid": 2835,
+        "normal": 289,
+        "normalsWithMpBlockedOption": 0,
+        "healShortageTurns": 0,
+        "normalMpNet": 448,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8782252512175756,
+        "minWinEndMpFraction": 0.6064400715563506,
+        "firstMpStop": null,
+        "byMap": {
+          "map2": {
+            "battles": 71,
+            "questions": 750,
+            "skillMpPaid": 2164,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map1": {
+            "battles": 15,
+            "questions": 84,
+            "skillMpPaid": 242,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map3": {
+            "battles": 17,
+            "questions": 157,
+            "skillMpPaid": 429,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 534,
+            "calls": 178,
+            "normals": 12,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 755,
+            "calls": 148,
+            "normals": 18,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 816,
+            "calls": 143,
+            "normals": 22,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 176,
+            "calls": 35,
+            "normals": 113,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 554,
+            "calls": 137,
+            "normals": 15,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 0,
+            "calls": 0,
+            "normals": 109,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 105770,
+      "finalAp": [
+        1724,
+        1827,
+        1754,
+        1804,
+        1777,
+        1809
+      ],
+      "shopSpending": -12380
+    },
+    {
+      "scale": 1,
+      "mode": "live",
+      "rate": 65,
+      "seed": 2,
+      "profile": "finalAffinityMain65",
+      "battles": 140,
+      "trips": 23,
+      "wins": 135,
+      "wipes": 5,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 37
+        },
+        {
+          "site": "map2_forest_king_gate",
+          "battle": 88
+        }
+      ],
+      "grondel": 37,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16,
+        "map3": 104
+      },
+      "leadSkillAp": null,
+      "leadVisitGold": null,
+      "firstCast": {},
+      "forestGate": {
+        "bulk": {
+          "attempts": 5,
+          "wins": 5,
+          "defeats": []
+        },
+        "sylvan": {
+          "attempts": 4,
+          "wins": 1,
+          "defeats": [
+            {
+              "battle": 54,
+              "endMp": 309,
+              "maxMp": 396,
+              "questions": 6,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 18
+            },
+            {
+              "battle": 64,
+              "endMp": 296,
+              "maxMp": 396,
+              "questions": 20,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 67
+            },
+            {
+              "battle": 74,
+              "endMp": 305,
+              "maxMp": 423,
+              "questions": 16,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 78
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 135,
+        "questions": 1674,
+        "actualCorrect": 1094,
+        "skillMpPaid": 4512,
+        "normal": 528,
+        "normalsWithMpBlockedOption": 1,
+        "healShortageTurns": 0,
+        "normalMpNet": 623,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8824278682798334,
+        "minWinEndMpFraction": 0.42790697674418604,
+        "firstMpStop": {
+          "battle": 9,
+          "site": "map1_well",
+          "questionInFight": 45,
+          "job": "warrior",
+          "mp": 3,
+          "healShortage": false,
+          "skillIds": [
+            "warrior_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 41,
+            "questions": 375,
+            "skillMpPaid": 744,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 73,
+            "questions": 994,
+            "skillMpPaid": 2817,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map3": {
+            "battles": 26,
+            "questions": 305,
+            "skillMpPaid": 951,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 11,
+            "calls": 5,
+            "normals": 3,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 919,
+            "calls": 244,
+            "normals": 52,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 1025,
+            "calls": 257,
+            "normals": 39,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 924,
+            "calls": 216,
+            "normals": 41,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 881,
+            "calls": 90,
+            "normals": 166,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 14,
+            "calls": 2,
+            "normals": 174,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "bounty_hunter": {
+            "paid": 738,
+            "calls": 246,
+            "normals": 53,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 103,
+        "wins": 98,
+        "questions": 1126,
+        "actualCorrect": 737,
+        "skillMpPaid": 3158,
+        "normal": 327,
+        "normalsWithMpBlockedOption": 0,
+        "healShortageTurns": 0,
+        "normalMpNet": 325,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.9147019884205624,
+        "minWinEndMpFraction": 0.6277372262773723,
+        "firstMpStop": null,
+        "byMap": {
+          "map2": {
+            "battles": 51,
+            "questions": 658,
+            "skillMpPaid": 1896,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map1": {
+            "battles": 26,
+            "questions": 163,
+            "skillMpPaid": 311,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map3": {
+            "battles": 26,
+            "questions": 305,
+            "skillMpPaid": 951,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "bounty_hunter": {
+            "paid": 543,
+            "calls": 181,
+            "normals": 26,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 712,
+            "calls": 178,
+            "normals": 20,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 671,
+            "calls": 152,
+            "normals": 20,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 611,
+            "calls": 61,
+            "normals": 108,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 607,
+            "calls": 165,
+            "normals": 36,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 14,
+            "calls": 2,
+            "normals": 117,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 105795,
+      "finalAp": [
+        2132,
+        2230,
+        1841,
+        2390,
+        2243,
+        2075
+      ],
+      "shopSpending": -11530
+    },
+    {
+      "scale": 1,
+      "mode": "live",
+      "rate": 80,
+      "seed": 1,
+      "profile": "finalAffinityMain",
+      "battles": 140,
+      "trips": 22,
+      "wins": 135,
+      "wipes": 5,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 37
+        },
+        {
+          "site": "map2_forest_king_gate",
+          "battle": 88
+        }
+      ],
+      "grondel": 37,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16,
+        "map3": 104
+      },
+      "leadSkillAp": null,
+      "leadVisitGold": null,
+      "firstCast": {},
+      "forestGate": {
+        "bulk": {
+          "attempts": 5,
+          "wins": 5,
+          "defeats": []
+        },
+        "sylvan": {
+          "attempts": 4,
+          "wins": 1,
+          "defeats": [
+            {
+              "battle": 54,
+              "endMp": 334,
+              "maxMp": 445,
+              "questions": 2,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 4
+            },
+            {
+              "battle": 64,
+              "endMp": 407,
+              "maxMp": 470,
+              "questions": 13,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 30
+            },
+            {
+              "battle": 74,
+              "endMp": 423,
+              "maxMp": 471,
+              "questions": 15,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 33
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 135,
+        "questions": 1464,
+        "actualCorrect": 1164,
+        "skillMpPaid": 3848,
+        "normal": 444,
+        "normalsWithMpBlockedOption": 3,
+        "healShortageTurns": 0,
+        "normalMpNet": 623,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.8951529095241944,
+        "minWinEndMpFraction": 0.5327102803738317,
+        "firstMpStop": {
+          "battle": 25,
+          "site": "map2_sluice_ruins",
+          "questionInFight": 29,
+          "job": "warrior",
+          "mp": 1,
+          "healShortage": false,
+          "skillIds": [
+            "warrior_A01"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 38,
+            "questions": 295,
+            "skillMpPaid": 600,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map2": {
+            "battles": 73,
+            "questions": 872,
+            "skillMpPaid": 2358,
+            "mpBlockedNormal": 3,
+            "healShortage": 0
+          },
+          "map3": {
+            "battles": 29,
+            "questions": 297,
+            "skillMpPaid": 890,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 31,
+            "calls": 11,
+            "normals": 8,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 773,
+            "calls": 206,
+            "normals": 47,
+            "mpBlockedNormal": 3,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 772,
+            "calls": 203,
+            "normals": 30,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 851,
+            "calls": 92,
+            "normals": 140,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 730,
+            "calls": 181,
+            "normals": 43,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 77,
+            "calls": 11,
+            "normals": 162,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "elementalist": {
+            "paid": 614,
+            "calls": 219,
+            "normals": 14,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 103,
+        "wins": 98,
+        "questions": 977,
+        "actualCorrect": 778,
+        "skillMpPaid": 2654,
+        "normal": 289,
+        "normalsWithMpBlockedOption": 2,
+        "healShortageTurns": 0,
+        "normalMpNet": 425,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.9257842964757979,
+        "minWinEndMpFraction": 0.5604651162790698,
+        "firstMpStop": {
+          "battle": 44,
+          "site": "map2_forest_king_gate",
+          "questionInFight": 23,
+          "job": "warrior",
+          "mp": 0,
+          "healShortage": false,
+          "skillIds": [
+            "warrior_A01"
+          ]
+        },
+        "byMap": {
+          "map2": {
+            "battles": 51,
+            "questions": 547,
+            "skillMpPaid": 1527,
+            "mpBlockedNormal": 2,
+            "healShortage": 0
+          },
+          "map1": {
+            "battles": 23,
+            "questions": 133,
+            "skillMpPaid": 237,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map3": {
+            "battles": 29,
+            "questions": 297,
+            "skillMpPaid": 890,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "warrior": {
+            "paid": 487,
+            "calls": 134,
+            "normals": 35,
+            "mpBlockedNormal": 2,
+            "healShortage": 0
+          },
+          "elementalist": {
+            "paid": 442,
+            "calls": 154,
+            "normals": 8,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 524,
+            "calls": 131,
+            "normals": 21,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 611,
+            "calls": 68,
+            "normals": 89,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 513,
+            "calls": 120,
+            "normals": 30,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 77,
+            "calls": 11,
+            "normals": 106,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 89025,
+      "finalAp": [
+        1778,
+        2041,
+        1569,
+        1918,
+        1918,
+        1677
+      ],
+      "shopSpending": -12180
+    },
+    {
+      "scale": 1,
+      "mode": "live",
+      "rate": 95,
+      "seed": 3,
+      "profile": "finalAffinityMain95",
+      "battles": 140,
+      "trips": 22,
+      "wins": 135,
+      "wipes": 5,
+      "retreats": 1,
+      "halt": null,
+      "clears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 37
+        },
+        {
+          "site": "map2_forest_king_gate",
+          "battle": 85
+        }
+      ],
+      "grondel": 37,
+      "firstMaps": {
+        "map1": 1,
+        "map2": 16,
+        "map3": 101
+      },
+      "leadSkillAp": null,
+      "leadVisitGold": null,
+      "firstCast": {},
+      "forestGate": {
+        "bulk": {
+          "attempts": 5,
+          "wins": 4,
+          "defeats": [
+            {
+              "battle": 44,
+              "endMp": 362,
+              "maxMp": 418,
+              "questions": 20,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 44
+            }
+          ]
+        },
+        "sylvan": {
+          "attempts": 3,
+          "wins": 1,
+          "defeats": [
+            {
+              "battle": 54,
+              "endMp": 313,
+              "maxMp": 422,
+              "questions": 28,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 107
+            },
+            {
+              "battle": 64,
+              "endMp": 350,
+              "maxMp": 442,
+              "questions": 17,
+              "constraintNormals": 0,
+              "healingShortage": 0,
+              "skillMpPaid": 53
+            }
+          ]
+        }
+      },
+      "all": {
+        "battles": 140,
+        "wins": 135,
+        "questions": 1414,
+        "actualCorrect": 1334,
+        "skillMpPaid": 3861,
+        "normal": 422,
+        "normalsWithMpBlockedOption": 1,
+        "healShortageTurns": 1,
+        "normalMpNet": 610,
+        "itemMpNet": 30,
+        "meanWinEndMpFraction": 0.9147450298153597,
+        "minWinEndMpFraction": 0.470873786407767,
+        "firstMpStop": {
+          "battle": 9,
+          "site": "map1_well",
+          "questionInFight": 32,
+          "job": "white_mage",
+          "mp": 0,
+          "healShortage": true,
+          "skillIds": [
+            "white_mage_A01",
+            "white_mage_A03",
+            "white_mage_A02"
+          ]
+        },
+        "byMap": {
+          "map1": {
+            "battles": 38,
+            "questions": 280,
+            "skillMpPaid": 579,
+            "mpBlockedNormal": 1,
+            "healShortage": 1
+          },
+          "map2": {
+            "battles": 70,
+            "questions": 789,
+            "skillMpPaid": 2247,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map3": {
+            "battles": 32,
+            "questions": 345,
+            "skillMpPaid": 1035,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "thief": {
+            "paid": 11,
+            "calls": 5,
+            "normals": 3,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 813,
+            "calls": 222,
+            "normals": 43,
+            "mpBlockedNormal": 1,
+            "healShortage": 0
+          },
+          "black_mage": {
+            "paid": 887,
+            "calls": 228,
+            "normals": 21,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 886,
+            "calls": 217,
+            "normals": 28,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 660,
+            "calls": 68,
+            "normals": 145,
+            "mpBlockedNormal": 0,
+            "healShortage": 1
+          },
+          "knight": {
+            "paid": 112,
+            "calls": 16,
+            "normals": 150,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "dark_knight": {
+            "paid": 492,
+            "calls": 164,
+            "normals": 32,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "afterGrondel": {
+        "battles": 103,
+        "wins": 98,
+        "questions": 991,
+        "actualCorrect": 941,
+        "skillMpPaid": 2770,
+        "normal": 283,
+        "normalsWithMpBlockedOption": 0,
+        "healShortageTurns": 0,
+        "normalMpNet": 398,
+        "itemMpNet": 0,
+        "meanWinEndMpFraction": 0.9413686284863833,
+        "minWinEndMpFraction": 0.625,
+        "firstMpStop": null,
+        "byMap": {
+          "map2": {
+            "battles": 48,
+            "questions": 528,
+            "skillMpPaid": 1514,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map1": {
+            "battles": 23,
+            "questions": 118,
+            "skillMpPaid": 221,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "map3": {
+            "battles": 32,
+            "questions": 345,
+            "skillMpPaid": 1035,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        },
+        "jobs": {
+          "black_mage": {
+            "paid": 615,
+            "calls": 159,
+            "normals": 11,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "dark_knight": {
+            "paid": 363,
+            "calls": 121,
+            "normals": 23,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "hunter": {
+            "paid": 677,
+            "calls": 164,
+            "normals": 14,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "white_mage": {
+            "paid": 459,
+            "calls": 43,
+            "normals": 99,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "warrior": {
+            "paid": 544,
+            "calls": 152,
+            "normals": 32,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          },
+          "knight": {
+            "paid": 112,
+            "calls": 16,
+            "normals": 104,
+            "mpBlockedNormal": 0,
+            "healShortage": 0
+          }
+        }
+      },
+      "finalGold": 89505,
+      "finalAp": [
+        1882,
+        2063,
+        1525,
+        2072,
+        2032,
+        1788
+      ],
+      "shopSpending": -10820
+    }
+  ],
+  "aggregates": [
+    {
+      "arm": "0-three",
+      "attempts": 3,
+      "battles": 420,
+      "grondel": 3,
+      "map3": 0,
+      "map5": 0,
+      "finalBoss": 0,
+      "postGrondelBattles": 297,
+      "postGrondelQuestions": 3207,
+      "skillMpPer100Questions": 221.8584346741503,
+      "mpBlockedNormalPer100Questions": 0.06236357966947303,
+      "healShortagePer100Questions": 0,
+      "meanWipes": 8.666666666666666
+    },
+    {
+      "arm": ".5-three",
+      "attempts": 3,
+      "battles": 420,
+      "grondel": 3,
+      "map3": 0,
+      "map5": 0,
+      "finalBoss": 0,
+      "postGrondelBattles": 280,
+      "postGrondelQuestions": 3076,
+      "skillMpPer100Questions": 291.6775032509753,
+      "mpBlockedNormalPer100Questions": 0.2925877763328999,
+      "healShortagePer100Questions": 0,
+      "meanWipes": 8.666666666666666
+    },
+    {
+      "arm": "1-three",
+      "attempts": 3,
+      "battles": 420,
+      "grondel": 3,
+      "map3": 0,
+      "map5": 0,
+      "finalBoss": 0,
+      "postGrondelBattles": 279,
+      "postGrondelQuestions": 2907,
+      "skillMpPer100Questions": 345.3732370141039,
+      "mpBlockedNormalPer100Questions": 0.9631922944616443,
+      "healShortagePer100Questions": 0.03439972480220158,
+      "meanWipes": 8.333333333333334
+    },
+    {
+      "arm": "0-single",
+      "attempts": 3,
+      "battles": 420,
+      "grondel": 3,
+      "map3": 2,
+      "map5": 0,
+      "finalBoss": 0,
+      "postGrondelBattles": 305,
+      "postGrondelQuestions": 2974,
+      "skillMpPer100Questions": 227.7067921990585,
+      "mpBlockedNormalPer100Questions": 0.03362474781439139,
+      "healShortagePer100Questions": 0,
+      "meanWipes": 7.333333333333333
+    },
+    {
+      "arm": ".5-single",
+      "attempts": 3,
+      "battles": 420,
+      "grondel": 3,
+      "map3": 1,
+      "map5": 0,
+      "finalBoss": 0,
+      "postGrondelBattles": 280,
+      "postGrondelQuestions": 2899,
+      "skillMpPer100Questions": 293.7909624008279,
+      "mpBlockedNormalPer100Questions": 0.03449465332873405,
+      "healShortagePer100Questions": 0,
+      "meanWipes": 8
+    },
+    {
+      "arm": "1-live",
+      "attempts": 3,
+      "battles": 420,
+      "grondel": 3,
+      "map3": 3,
+      "map5": 0,
+      "finalBoss": 0,
+      "postGrondelBattles": 309,
+      "postGrondelQuestions": 3094,
+      "skillMpPer100Questions": 277.3755656108597,
+      "mpBlockedNormalPer100Questions": 0.06464124111182935,
+      "healShortagePer100Questions": 0,
+      "meanWipes": 5
+    }
+  ]
+}

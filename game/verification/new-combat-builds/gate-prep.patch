@@ -1,0 +1,6 @@
+--- a/game/verification/difficulty-design/campaign-play.mjs
++++ b/game/verification/difficulty-design/campaign-play.mjs
+@@ -0,0 +1 @@
++import { buyGatePrep } from '../new-combat-builds/gate-prep-candidate.mjs';
+@@ -272,0 +274 @@
++   buyGatePrep(trial,(a.stage7.gatePrep??=[]),{battle:a.battles,trip:a.trips,questions:a.asked});

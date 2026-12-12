@@ -1,0 +1,25 @@
+--- a/game/verification/difficulty-design/campaign-play.mjs
++++ b/game/verification/difficulty-design/campaign-play.mjs
+@@ -0,0 +1 @@
++import { beginBattleTelemetry, measureRouteCommand,finishBattleTelemetry,partyMp } from '../new-combat-builds/route-mp-telemetry.mjs';
+@@ -213 +214 @@
+- a.stage7={mode:stageMode, purchases:[],casts:[],availability:{}};
++ a.stage7={mode:stageMode, purchases:[],casts:[],availability:{},sustain:[]};
+@@ -724 +725,3 @@
+-   let asked=0,ticks=0;
++   let asked=0,ticks=0,nCorrect=0;
++   const mpr=beginBattleTelemetry(s.game,b,{data,battle:a.battles+1,trip:a.trips,star,
++    site:node.id,floor:r.floor,boss,foes:b.enemies.map(e=>e.monsterId)});
+@@ -752 +755 @@
+-    const correct=answer()<opts.rate;
++    const correct=answer()<opts.rate;nCorrect+=Number(correct);
+@@ -757 +760 @@
+-     const result=stage7Resolve(trial,b,action,{wordId:'synthetic-answer'},correct);
++     const result=measureRouteCommand(data,s.game,b,options,action,mpr,()=>stage7Resolve(trial,b,action,{wordId:'synthetic-answer'},correct));
+@@ -760 +763 @@
+-    }else resolvePending(data,s.game,b,correct);
++    }else measureRouteCommand(data,s.game,b,options,action,mpr,()=>resolvePending(data,s.game,b,correct));
+@@ -789,0 +793 @@
++   const mpRow=finishBattleTelemetry(mpr,s.game,b,{questions:asked,correct:nCorrect});
+@@ -790,0 +795 @@
++   a.stage7.sustain.push({...mpRow,endMpAfterReward:partyMp(s.game)});

@@ -1,0 +1,97 @@
+{
+  "note": "Matched MP4.5, single seed; only add AP purchases after Grondel, which can then alter equip recommendation and decisions.",
+  "outcomes": [
+    {
+      "policy": "starterPolicy",
+      "seed": 1,
+      "rate": 0.8,
+      "windowBattles": 110,
+      "questions": 1192,
+      "losses": 6,
+      "reachedMaps": [
+        "map1",
+        "map2"
+      ],
+      "bossClears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 45
+        }
+      ],
+      "gateAttempts": 4,
+      "gateWipes": 5,
+      "gateSkillMpPaid": 977,
+      "gateHealShortage": 0,
+      "addedAp": 0,
+      "addedEquipped": []
+    },
+    {
+      "policy": "rolePrep",
+      "seed": 1,
+      "rate": 0.8,
+      "windowBattles": 110,
+      "questions": 1156,
+      "losses": 6,
+      "reachedMaps": [
+        "map1",
+        "map2"
+      ],
+      "bossClears": [
+        {
+          "site": "map1_well",
+          "battle": 9
+        },
+        {
+          "site": "map2_stoneguard_pass",
+          "battle": 45
+        }
+      ],
+      "gateAttempts": 3,
+      "gateWipes": 5,
+      "gateSkillMpPaid": 1370,
+      "gateHealShortage": 1,
+      "addedAp": 300,
+      "addedEquipped": [
+        {
+          "member": 1,
+          "id": "knight_A02",
+          "battle": 45
+        },
+        {
+          "member": 2,
+          "id": "white_mage_A02",
+          "battle": 45
+        },
+        {
+          "member": 2,
+          "id": "white_mage_A04",
+          "battle": 45
+        },
+        {
+          "member": 2,
+          "id": "white_mage_A03",
+          "battle": 45
+        },
+        {
+          "member": 4,
+          "id": "hunter_A05",
+          "battle": 45
+        },
+        {
+          "member": 5,
+          "id": "black_mage_A02",
+          "battle": 45
+        },
+        {
+          "member": 5,
+          "id": "black_mage_A03",
+          "battle": 45
+        }
+      ]
+    }
+  ]
+}
