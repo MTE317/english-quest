@@ -31,6 +31,7 @@ import {finalTarget,finalBlock,finalTargetBlock,finalMpSave,finalDamageMultiplie
  finalOnKO,finalOnHit,finalOnCover,clearFinal,finishFinalOpportunity,runFinal} from './legendary-final-combat.js?v=status-after-mnd-1';
 import { civicItems, civicBlock, civicTargetBlock, clearCivic, finishCivicOpportunity, finishCivicEnemy,
   civicIncomingCut, civicAttackBonus, civicOnHit, runCivic } from './civic-combat.js?v=status-after-mnd-1';
+import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=status-after-mnd-1';
 import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growth.js?v=status-after-mnd-1';
 import { monsterUnlocks } from './monster-catalog.js?v=guild-points-1';
@@ -278,6 +279,13 @@ export function createBattle(data, game, { enemies, seed = Date.now(), canFlee =
       ? { combatRulesGeneration: DEX_COMBAT } : {}),
     enemies, partyBuffs: {}, delayed: [], pending: null, log: [], actionClock: 0, field: null,
   };
+  if (usesSkillRefresh(data,game)) for(const [i,member] of game.party.entries()) {
+    if(member.hp<=0||isPetrified(b,i))continue;
+    for(const {skill,entry_barrier:rule} of passiveRules(data,member)) if(rule) {
+      const shield=Math.min(masterShieldRoom(data,game,b,i),Math.floor(maxHp(data,member)*rule.rate));
+      if(shield>0)grantMasterEffect(b,i,skill.id,{shield,remaining:rule.turns,source:i,skillId:skill.id});
+    }
+  }
   const curse = partyPassive(data, game, b, 'open_curse');
   if (curse) for (const enemy of b.enemies) {
     enemy.debuffs.def = [curse, f(data, 'max_rounds')];
@@ -1167,6 +1175,9 @@ export function actionOptions(data, game, b, i) {
     if (['archaeologist_A05', 'archaeologist_A08'].includes(s.id)) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((enemy, index) => [index, enemy.civicMarks?.[i] ? '' : '鑑定印がない'])));
     const allyTargetReasons = s.id === 'merchant_A03' || isMpTransfer(s) ? Object.fromEntries(game.party.map((_, index) => [index,
       mpTransferTargetBlock(data, game, b, i, index)])) : {};
+    if(s.effect.rules?.blessing?.refresh)for(let target=0;target<game.party.length;target++){
+      allyTargetReasons[target]=b.allies[target].masterEffects?.blessing?.shield?'':'更新対象の加護がない';
+    }
     if (s.id === 'shrine_maiden_A02' && battleCombatGeneration(data, b) === DEX_COMBAT)
       Object.assign(allyTargetReasons, Object.fromEntries(game.party.map((_, index) => [index,
         shrineCureTargetBlock(data, game, b, index, s)])));
@@ -1284,7 +1295,12 @@ function refreshSkillAction(data, game, battle, actor, skill, action) {
   if (!equipped) return { blocked: 'スキルを装備してください' };
   const reason = skillBlock(data, game, battle, actor, skill);
   if (reason) return { blocked: reason };
-  if (!['enemy', 'enemies'].includes(targetKind(data, action, member, battle))) return { action };
+  const kind=targetKind(data, action, member, battle);
+  if(skill.skillRefreshVersion>=3&&kind==='ally'){
+    const why=advancedTargetBlock(data,game,battle,actor,skill,action.target,action);
+    if(why)return {blocked:why};
+  }
+  if (!['enemy', 'enemies'].includes(kind)) return { action };
   const living = livingEnemies(battle);
   if (skill.effect.select_targets) {
     const targets = action.targets ?? [action.target];
@@ -1618,12 +1634,16 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const baseOnly=individualWeaponRules(data,b);
   const staged = stagedWeaponBalance(data, wt?.id, generation,baseOnly);
   const traits = base === 'def' ? {} : weaponCategoryTraits(data,wt,b);
+  const wdef=weapon?gearDef(data,weapon):null;
   const mods = memberMods(data, m);
   const imb = imbued ? f(data, 'imbue_mul') + (mods.imbue ?? 0) : 1;
   const hits = skill?.effect.hits ?? (base !== 'weapon' || skill?.effect.master || (staged && skill) ? [1]
     : wt?.id === 'fist' && mods.fist ? [mods.fist, mods.fist] : staged?.hits ?? (!baseOnly && wt?.hits?.length ? wt.hits : [1]));
   const mult = ((skill?.effect.m ?? 1) + (skill?.effect.rules?.rhythm_power ?? 0)*(a.advancedAction?.rhythmSpent ?? 0))
-    * (skill && base === 'weapon' && !(staged && wt?.id === 'greatsword') ? traits.weapon_skill_mul ?? 1 : 1);
+    * (skill && base === 'weapon' && !(staged && wt?.id === 'greatsword') ? traits.weapon_skill_mul ?? 1 : 1)
+    * (skill?.effect.rules?.blessed_multiplier && a.masterEffects?.blessing?.shield > 0 ? skill.effect.rules.blessed_multiplier : 1)
+    * (a.stance ? skill?.effect.rules?.stance_multiplier ?? (a.stance.mode==='attack'?skill?.effect.rules?.attack_stance_multiplier:1) ?? 1 : 1)
+    * (skill?.effect.rules?.spend_anger_multiplier ? a.advancedAction?.angerMultiplier ?? 1 : 1);
   const qigong = masterTags(skill).includes('qigong') || skill?.effect.rules?.no_weapon_power;
   // DEX applies to weapon-based attacks, not pure-stat or spell-power actions.
   const dexWeapon = base === 'weapon' && !qigong && !skill?.effect.rules?.nature_beast
@@ -1700,6 +1720,11 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   }
   if (base === 'weapon' && traits.vs_status && enemy.statuses[traits.vs_status.id]) pm += (traits.vs_status.mul ?? 1) - 1;
   if (!skill) pm += mods.normal_damage ?? 0;
+  if (usesSkillRefresh(data,m) && b.turn?.side==='ally' && b.turn.i===i && !reaction && (selectedNormal||weaponSkill(skill))) {
+    if (a.hitWeaponNext>0) pm+=a.hitWeaponNext;
+    if (!offhand && (!skill||!['all','random'].includes(skill.effect.tgt)) && hits.length===1 &&
+        wdef && weaponHands(data,wdef,m.equipmentRulesGeneration)===2) pm+=ruleNumber(data,m,'two_handed_single');
+  }
   if (selectedNormal && !reaction) {
     // Normal-shaped counters/forced/splash attacks never pass this marker.
     pm += passiveRules(data,m).reduce((total,rule)=>{
@@ -1760,7 +1785,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const critBase = st.crit + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
   const accuracy = (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
-    + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + specialistAccuracy(b,i,skill)+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
+    + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + specialistAccuracy(b,i,skill,{selectedNormal,reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
+  const refreshPenalty=usesSkillRefresh(data,m) ? ruleNumber(data,m,'refresh_accuracy_penalty') : 0;
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
   let total = 0;
   let crits = 0;
@@ -1768,9 +1794,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   for (const h of hits) {
     const hpBefore=Math.max(0,enemy.hp-Math.round(total));
     if (hpBefore<=0) break;
-    const hit = accuracy+analyzed > 0
+    const hit = accuracy+analyzed > 0 || refreshPenalty>0
       ? chance(b, Math.min(1, (1-(kind==='phys'&&blind?data.statusEffects.get(blind).value*(traits.blind_miss_mul??1):0))
-        *(1-(enemy.statuses.bind?0:enemy.evasion??0))+accuracy+analyzed))
+        *(1-(enemy.statuses.bind?0:enemy.evasion??0))+accuracy+analyzed-refreshPenalty))
       : !(kind === 'phys' && blind && chance(b, data.statusEffects.get(blind).value * (traits.blind_miss_mul ?? 1)))
         && !(!enemy.statuses.bind && enemy.evasion > 0 && chance(b, enemy.evasion));
     if (!hit) { misses += 1; continue; }
@@ -1778,7 +1804,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
       +(a.winCrit && (!skill||skill.job==='gambler'&&(!skill.effect.rules?.gamble||!a.advancedAction?.gambleRisk)) ? a.winCrit.rate : 0)));
     if (crit) crits += 1;
     const criticalFactor = crit ? Math.min(f(data, 'crit_multiplier_cap'), data.balance.battle.crit_mult + (mods.crit_dmg ?? 0)
-        + (mods.crit_damage ?? 0) + battleAffix(data,m, 'CRIT_DMG') / 100) : 1;
+        + (mods.crit_damage ?? 0) + battleAffix(data,m, 'CRIT_DMG') / 100
+        + (selectedNormal&&!reaction ? ruleNumber(data,m,'selected_normal_crit') : 0)) : 1;
     const variance = between(b, f(data, 'ally_rand'));
     const perHitPm = pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore);
     total += h * (split ? splitDamage(attackBase * criticalFactor * variance, els, (el, physical) =>
@@ -1988,6 +2015,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     return;
   }
   const targets = (allMul ? livingEnemies(b) : selectedTargets ?? attackTargets(b, kind, target)).slice(0,skill?.effect.target_limit??b.enemies.length);
+  if (a.advancedAction && (selectedNormal||weaponSkill(skill)) && targets.some(j=>b.enemies[j]&&enemyCanAct(b.enemies[j]))) a.advancedAction.attackLegal=true;
   if(kind==='enemy'&&!allMul&&targets.length===1){const requested=targets[0],protector=redesignCoverFor(b,requested);
     if(protector>=0){delete b.enemies[protector].redesignCover;targets[0]=primaryTarget=protector;log(b,b.enemies[protector].name+'が'+b.enemies[requested].name+'をかばった！');}}
   if (a.advancedAction?.executed) preparePursuitAttack(data,game,b,i,targets);
@@ -2887,7 +2915,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
       else
         amount = (regen.frac ? maxHp(data,game.party[t])*regen.frac : magicProtectionBase(data,game,b,actor)*regen.m) * support * cm * healBonus;
     }
-    grantMasterEffect(b, t, skill.id, { values, source: actor, skillId: skill.id, song, remaining: duration,
+    grantMasterEffect(b, t, skill.id, { values, source: actor, skillId: skill.id, song, remaining: duration, ...(rules.calm_removable?{calmRemovable:true}:{}),
       ...(regen ? { regen: { amount, trigger: regen.trigger } } : {}), ...(rules.mp_save ? { mpSave: rules.mp_save } : {}) });
   }
   // Explicit authoring contract: after a valid attack action, once on the
@@ -2908,7 +2936,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
   }
   if (rules.cover && (rules.cover.target !== 'selected' || target !== actor)) { const key=rules.cover.target==='all'?'masterUltimateCover':'masterCover'; ally[key]={...rules.cover,targetIndex:target,remaining:rules.cover.turns,grantedClock:b.actionClock}; }
   if (rules.next_direct_cut) grantMasterEffect(b,actor,skill.id,{values:{cut:rules.next_direct_cut*cm},remaining:1,expire:'start',consumeDirect:true,skillId:skill.id});
-  if (rules.counter) ally.masterCounter = { ...rules.counter, remaining: rules.counter.turns, grantedClock: b.actionClock, skillId: skill.id,
+  if (rules.counter) ally.masterCounter = { ...rules.counter, ...(rules.counter.direct?{m:rules.counter.m*cm}:{}), remaining: rules.counter.turns, grantedClock: b.actionClock, skillId: skill.id,
     ...(rules.counter.targeted ? {target} : {}) };
   if (rules.status_resist) for (const t of targets.length ? targets : [actor]) grantMasterEffect(b, t, skill.id, { statusResist: {...rules.status_resist}, remaining: rules.status_resist.turns });
   if (rules.next_mp_save) grantMasterEffect(b, actor, `${skill.id}:mp`, { nextMpSave: rules.next_mp_save, remaining: rules.next_mp_save.turns });
@@ -2953,9 +2981,15 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
     delete ally.masterEffects[rules.calm.remove];
     if (previous>0) healAlly(data,game,b,actor,Math.floor(maxHp(data,member)*rules.calm.heal*cm));
   }
+  if (rules.refresh_calm) {
+    ally.anger=0;
+    for(const [key,effect] of Object.entries(ally.masterEffects))if(effect.calmRemovable)delete ally.masterEffects[key];
+  }
   if (rules.after_lifesteal) grantMasterEffect(b,actor,skill.id,{lifesteal:rules.after_lifesteal.rate,remaining:rules.after_lifesteal.turns});
   if (rules.after_weapon_buff) grantMasterEffect(b,actor,skill.id,{weaponDamage:rules.after_weapon_buff.damage*cm,
-    values:{cut:-rules.after_weapon_buff.received*cm},remaining:rules.after_weapon_buff.turns});
+    values:rules.after_weapon_buff.values
+      ? Object.fromEntries(Object.entries(rules.after_weapon_buff.values).map(([k,v])=>[k,v*cm]))
+      : {cut:-rules.after_weapon_buff.received*cm},remaining:rules.after_weapon_buff.turns});
   if (rules.revive && skill.kind !== 'revive') {
     const dead = game.party.map((m, i) => i).filter(i => game.party[i].hp <= 0 && !isPetrified(b, i));
     const selected = dead.includes(target) ? target : dead[0];
@@ -3890,8 +3924,9 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       * (enemy.statuses.fear ? 0.8 : 1);
     const df = magic ? ts.res : ts.def;
 
-    const counterStance = !magic && !isAirborne(b,t) && ta.masterCounter && !ta.masterCounterUsed
-      && (ta.masterCounter.target == null || ta.masterCounter.target === e) ? ta.masterCounter : null;
+    const armedCounter=ta.masterCounter??ta.stance?.counter;
+    const counterStance = (!magic||armedCounter?.direct) && !isAirborne(b,t) && armedCounter && !ta.masterCounterUsed
+      && (armedCounter.target == null || armedCounter.target === e) ? armedCounter : null;
     const incomingElements = Array.isArray(attackElement) ? attackElement : String(attackElement ?? '').split('|');
     const orderCut=!intent.sweep&&t===original?Math.max(ta.strategistOrder?.type==='guard'?ta.strategistOrder.rate:0,
       ta.strategistUltimate?.guard??0):0;
@@ -3940,7 +3975,11 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       if(ta.strategistUltimate)delete ta.strategistUltimate.guard;}
     const remaining=!intent.sweep&&t===original ? absorbCompanionGuard(data,game,b,t,dmg) : dmg;
     if(remaining>0)damageAlly(data, game, b, t, remaining, `${enemy.name}の${skill?.name ?? magicName ?? '攻撃'}！ ${target.name}に`, { side: 'enemy', i: e, direct:true });
-    if (target.hp < beforeHp) noteDuelHit(game, b, t, e);
+    if (target.hp < beforeHp) {
+      noteDuelHit(game, b, t, e);
+      const amount=ruleNumber(data,target,'hit_weapon_next');
+      if(amount>0)ta.hitWeaponNext=amount;
+    }
     legendaryAfterDamage(data,game,b,t,beforeHp);
     if (masterCover && t !== original) {
       if(target.hp<beforeHp)onMasterCover(data,game,b,t,true);
@@ -3976,19 +4015,20 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       }
     }
     stanceReactions.push(() => {
-    if (!magic && enemy.hp > 0 && counterStance && canAct(game, b, t)
+    if (enemy.hp > 0 && counterStance && (!counterStance.direct||target.hp<beforeHp) && canAct(game, b, t)
       && !['sleep', 'freeze', 'stun', 'petrify', 'paralysis', 'confusion', 'charm'].some(id => ta.statuses[id])) {
       if (ta.counterRound !== b.round) { ta.counterRound = b.round; ta.counterCount = 0; }
       if ((ta.counterCount ?? 0) < Math.min(sharedCounterCap, counterStance.limit ?? 1)) {
         ta.counterCount = (ta.counterCount ?? 0) + 1;
         ta.counteredEnemyClock=b.enemyActionClock;
+        const bonus=ta.stance?.mode==='guard'?ruleNumber(data,target,'guard_counter_bonus'):0;
         const skill = { id: 'reaction', kind: 'attack', elements: counterStance.element ? [counterStance.element] : [],
-          effect: { master: true, base: 'weapon', m: counterStance.m, element: counterStance.element, hits: [1], tags: ['reaction'] } };
+          effect: { master: true, base: 'weapon', m: counterStance.m*(1+bonus), element: counterStance.element, hits: [1], tags: ['reaction'] } };
         const result = attackDamage(data, game, b, t, e, skill, 1);
         hitEnemy(data, game, b, t, e, result.damage, { ...result, prefix: `${target.name}の反撃！` });
       }
     }
-    if (counterStance?.once) { ta.masterCounterUsed = true; delete ta.masterCounter; }
+    if (counterStance?.once && (!counterStance.direct||target.hp<beforeHp)) { ta.masterCounterUsed = true; delete ta.masterCounter; }
     });
     gearReactions.push(() => {
     if (!magic && !isAirborne(b,t) && enemy.hp > 0 && canAct(game,b,t) && ta.counterCount < sharedCounterCap
