@@ -5,6 +5,7 @@ import {createNewGame,defaultPartySpecs,normalizeGame} from '../js/game-state.js
 import {rollBattleLoot} from '../js/loot.js';
 import {dropRefreshPool,dropRefreshNamed} from '../js/drop-refresh.js';
 import {gearDef,weaponPower,spellPower,equipmentArmorStats,canEquip,maxHp,equipFromStorage} from '../js/character.js';
+import {weaponHands} from '../js/dual-wield.js';
 import {equipmentWeight} from '../js/equipment-weight.js';
 import {GameSession} from '../js/save.js';
 import {startRun} from '../js/dungeon.js';
@@ -40,11 +41,18 @@ test('actual ordinary pools and named Well reward use #507 only on both scoped r
   const pool=dropRefreshPool(data,1).flatMap(r=>r.defs).filter(d=>['weapon','shield','head','body','arm'].includes(d.slot));
   const actual=sample('map1_grassland');
   assert.equal(pool.length,85);assert(pool.every(d=>data.introEquipmentTrial.rows.has(d.id)));
+  for(const d of pool.filter(d=>d.slot==='weapon'))assert.equal(data.introEquipmentTrial.rows.get(d.id).hands,weaponHands(data,d,1),d.id);
   assert(actual.size>=83);
-  for(const [id,g] of actual)assert.equal(g.introEquipmentTrial,data.introEquipmentTrial.rows.has(id)?1:undefined,id);
+  for(const [id,g] of actual){
+    const row=data.introEquipmentTrial.rows.get(id);
+    assert.equal(g.introEquipmentTrial,row?1:undefined,id);
+    if(row)assert(Object.keys(row.fixed).every(key=>!Object.hasOwn(g.affixes,key)),id);
+  }
   const boss={monsterId:'map1_well_keeper',boss:true};
   assert(dropRefreshNamed(data,boss.monsterId,1).some(row=>row.def.id==='u_well_maul'));
   assert.equal(sample('map1_well',[boss]).get('u_well_maul').introEquipmentTrial,1);
+  const bounty={monsterId:'map1_bounty_almiraj',bounty:true};
+  assert.equal(sample('map1_grassland',[bounty]).get('u_bounty_almiraj_new').introEquipmentTrial,1);
   assert([...sample('map1_woods').values()].every(g=>!g.introEquipmentTrial));
   assert(!roll(legacy,'map1_grassland',15).gear.some(g=>g.introEquipmentTrial));
 });
