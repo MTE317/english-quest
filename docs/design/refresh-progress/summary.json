@@ -1,0 +1,278 @@
+{
+  "base": "f08020f91a003d218deac52384de6b6a23c24366",
+  "criteria": "新設計全体の統合のみ完了。tested/firedは各行に示した範囲のみ",
+  "counts": {
+    "job": {
+      "total": 50,
+      "states": {
+        "未実装": 0,
+        "部分実装": 50,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 0,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 0,
+      "fired": 0,
+      "published": 0,
+      "remaining": 50
+    },
+    "active": {
+      "total": 461,
+      "states": {
+        "未実装": 451,
+        "部分実装": 5,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 5,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 5,
+      "fired": 5,
+      "published": 0,
+      "remaining": 461
+    },
+    "passive": {
+      "total": 338,
+      "states": {
+        "未実装": 338,
+        "部分実装": 0,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 0,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 0,
+      "fired": 0,
+      "published": 0,
+      "remaining": 338
+    },
+    "ultimate": {
+      "total": 50,
+      "states": {
+        "未実装": 50,
+        "部分実装": 0,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 0,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 0,
+      "fired": 0,
+      "published": 0,
+      "remaining": 50
+    },
+    "common": {
+      "total": 0,
+      "states": {
+        "未実装": 0,
+        "部分実装": 0,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 0,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 0,
+      "fired": 0,
+      "published": 0,
+      "remaining": 0
+    },
+    "equipment": {
+      "total": 758,
+      "states": {
+        "未実装": 432,
+        "部分実装": 323,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 3,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 326,
+      "fired": 3,
+      "published": 0,
+      "remaining": 758
+    },
+    "affix_family": {
+      "total": 56,
+      "states": {
+        "未実装": 51,
+        "部分実装": 5,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 0,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 5,
+      "fired": 4,
+      "published": 0,
+      "remaining": 56
+    },
+    "affix_effect": {
+      "total": 181,
+      "states": {
+        "未実装": 175,
+        "部分実装": 1,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 5,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 6,
+      "fired": 5,
+      "published": 0,
+      "remaining": 181
+    },
+    "normal": {
+      "total": 168,
+      "states": {
+        "未実装": 168,
+        "部分実装": 0,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 0,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 0,
+      "fired": 0,
+      "published": 0,
+      "remaining": 168
+    },
+    "seasonal": {
+      "total": 10,
+      "states": {
+        "未実装": 10,
+        "部分実装": 0,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 0,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 0,
+      "fired": 0,
+      "published": 0,
+      "remaining": 10
+    },
+    "strong": {
+      "total": 11,
+      "states": {
+        "未実装": 11,
+        "部分実装": 0,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 0,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 0,
+      "fired": 0,
+      "published": 0,
+      "remaining": 11
+    },
+    "bounty": {
+      "total": 19,
+      "states": {
+        "未実装": 19,
+        "部分実装": 0,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 0,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 0,
+      "fired": 0,
+      "published": 0,
+      "remaining": 19
+    },
+    "boss": {
+      "total": 28,
+      "states": {
+        "未実装": 27,
+        "部分実装": 0,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 1,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 1,
+      "fired": 1,
+      "published": 0,
+      "remaining": 28
+    },
+    "affinity": {
+      "total": 236,
+      "states": {
+        "未実装": 0,
+        "部分実装": 0,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 235,
+        "実戦発動確認済み": 1,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 236,
+      "fired": 1,
+      "published": 0,
+      "remaining": 236
+    },
+    "formation": {
+      "total": 521,
+      "states": {
+        "未実装": 0,
+        "部分実装": 0,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 521,
+        "実戦発動確認済み": 0,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 521,
+      "fired": 0,
+      "published": 0,
+      "remaining": 521
+    },
+    "dungeon": {
+      "total": 45,
+      "states": {
+        "未実装": 0,
+        "部分実装": 45,
+        "実装済み・未検証": 0,
+        "実装済み・テスト済み": 0,
+        "実戦発動確認済み": 0,
+        "本番反映済み": 0,
+        "設計矛盾・判断待ち": 0
+      },
+      "implemented_complete": 0,
+      "tested": 45,
+      "fired": 0,
+      "published": 0,
+      "remaining": 45
+    }
+  }
+}

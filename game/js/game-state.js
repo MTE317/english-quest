@@ -1,3 +1,4 @@
+import { archiveManaAfterglow, retireManaAfterglow } from './mana-afterglow-retirement.js';
 import { syncWeightGeneration, WEIGHT_C } from './equipment-weight.js';
 import { recoverTownParty } from './town-recovery.js?v=status-after-mnd-1';
 import { ARMOR_DEFINITION_V1, armorDefinitionActive, registerArmorAdditions, registerActiveIndividualAdditions, usesIndividualEquipment } from './individual-equipment.js?v=status-after-mnd-1';
@@ -145,6 +146,8 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   game.unlockedJobs = game.unlockedJobs ?? [];
   game.examsPassed = game.examsPassed ?? [];
   const masterChangedMembers = new Set((game.party ?? []).filter((member) => member.jobMasterVersion !== JOB_MASTER_VERSION));
+  // Capture exact history before the older job-master migration can drop a retired ID.
+  for (const member of game.party ?? []) archiveManaAfterglow(data, member);
   const masterChanged = migrateJobMaster(data, game, run);
   migrateRankJobOfferings(data, game);
   for (const member of game.party ?? []) migrateInitialSkills(data, member);
@@ -154,6 +157,7 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
   for (const m of game.party ?? []) {
     m.persist = m.persist ?? []; normalizeAp(data, m);
     m.learned = m.learned ?? []; m.common = m.common ?? [];
+    retireManaAfterglow(data, m);
     // 廃止した武器熟練度は初期化・加算しない。旧セーブの mastery は未参照のまま保持する。
     m.masteredJobs ??= [];
     if (data.skills) { normalizeSkillLevels(data, m); ensureLoadout(data, m); }

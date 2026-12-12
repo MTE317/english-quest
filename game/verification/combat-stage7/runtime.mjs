@@ -1,3 +1,4 @@
+import { RETIRED_AFTERGLOW_SKILL, retireManaAfterglow } from '../../js/mana-afterglow-retirement.js';
 // Offline verification bridge. No production imports of this file; no save IO.
 import { readFileSync } from 'node:fs';
 import { parseCsv } from '../../js/csv.js';
@@ -110,13 +111,14 @@ export function createStage7(base, sourceGame, { verification = false, run = nul
   const data=isolateGrowth(base,sources,policy);
   const game=structuredClone(sourceGame);
   const v3=new Map([...(sources.active ?? []),...(sources.passive ?? [])].map(row=>[row.design_id,row]));
-  const safe=sources.skills.filter(row=>{
+  const proposed=sources.skills.filter(row=>row.design_id!=='V2-common-P01');
+  const safe=proposed.filter(row=>{
     const s=base.skills.get(row.current_id);
     return s && s.job===row.job_id && s.name===row.name && safeMapping.has(row.mapping);
   });
   const byDesign=new Map(safe.map(row=>[row.design_id,row.current_id]));
   const skills=new Map(), unresolved=[];
-  for (const row of sources.skills) {
+  for (const row of proposed) {
     const id=byDesign.get(row.design_id);
     if (!id) {unresolved.push({designId:row.design_id,reason:'no verified live ID'});continue;}
     const original=base.skills.get(id);
@@ -150,6 +152,17 @@ export function createStage7(base, sourceGame, { verification = false, run = nul
     member.stage7={...member.stage7,
       paid:{...member.stage7?.paid},
       ultimates:[...new Set(member.stage7?.ultimates ?? [member.loadout?.ultimate].filter(Boolean))].slice(0,policy.ultimateSlots)};
+    retireManaAfterglow(data,member);
+    // Only this isolated runtime wrote stage7.paid. Its recorded purchase can
+    // be returned without guessing historical public costs or free grants.
+    const paid=member.stage7.paid[RETIRED_AFTERGLOW_SKILL];
+    if (Number.isSafeInteger(paid) && paid>0
+      && Number.isFinite(member.ap) && member.ap>=0 && !data.skills.has(RETIRED_AFTERGLOW_SKILL)
+      && !member.stage7.manaAfterglowRefund) {
+      member.ap+=paid;
+      member.stage7.manaAfterglowRefund={id:RETIRED_AFTERGLOW_SKILL,ap:paid};
+      delete member.stage7.paid[RETIRED_AFTERGLOW_SKILL];
+    }
     member.hp=Math.min(member.hp,maxHp(data,member)); member.mp=Math.min(member.mp,maxMp(data,member));
   }
   return {generation:STAGE7_GENERATION,data,game,policy,skills,unresolved};

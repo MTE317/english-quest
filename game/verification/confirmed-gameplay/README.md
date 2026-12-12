@@ -129,9 +129,12 @@ node sim/balance.mjs --stars 1,6,12 --kind 標準 \
 ```sh
 node --test game/tests/mana-afterglow.test.js
 node --test game/tests/*.test.js
+# このコマンドは現在は廃止後の仕様を再現する。従来版は当時のコミットを使用。
 node game/verification/confirmed-gameplay/mana-recovery.mjs /tmp/mana-recovery.json
 ```
 
 小規模計測は本体 `recoverAfterBattle` と正式データを使い、合成6人・Lv3/30・初期MP0・生存状態・3回の戦闘後回復を同条件で比較した。乱数なし。結果は `mana-recovery.json`。なし0%、ツリー／装着／両方10%、上位のみ15%、基本版＋上位25%。戦闘・出題を省略した回復処理の計測で、勝率や実戦MP収支を示さない。先行の魔法回避の遠征比較は旧ソースの結果として保持し、この追加変更後の再計測とは扱わない。
 
 変更後の全体テストは293/293成功（追加10件を含む）。従来の共通パッシブ装着失敗も解消した。`git diff --check` 成功。小規模計測は `sourceUnchangedAtCompletion: true`。全体の再現ログ要約は `mana-tests.txt`。
+
+旧「魔力の余韻」の結果は履歴。廃止後の結果と既存セーブの扱いは [廃止時点の検証](MANA-AFTERGLOW-RETIREMENT.md) を参照。

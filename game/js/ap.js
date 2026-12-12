@@ -4,7 +4,10 @@ export function normalizeAp(data, member) {
   member.visitedJobs = [...new Set([...(member.visitedJobs ?? []), ...Object.keys(legacy ?? {}), member.job].filter(Boolean))];
   if (member.apVersion !== 1) {
     const balance = legacy ? Object.values(legacy).reduce((sum, value) => sum + validAp(value), 0) : validAp(member.ap);
-    const spent = (member.common ?? []).reduce((sum, id) => sum + (data.commonTree?.find(node => node.id === id)?.points ?? 0), 0);
+    // The retired base node cost one old common point. Do not re-create it as
+    // unspent AP while translating saves that still use pre-AP balances.
+    const spent = [...new Set(member.common ?? [])].reduce((sum, id) =>
+      sum + (data.commonTree?.find(node => node.id === id)?.points ?? (id === 'mana_afterglow' ? 1 : 0)), 0);
     const remaining = Math.max(0, (member.lv ?? 1) - 1 - spent);
     member.ap = balance + remaining * (data.balance?.ap_system?.legacy_common_point_ap ?? 10);
     member.apVersion = 1;

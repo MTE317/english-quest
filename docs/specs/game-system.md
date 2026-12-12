@@ -36,8 +36,8 @@
 
 参照先は [戦闘仕様](../battle-system.md)、[既存36ビルド](../build-catalog.md)、[拡張設計](../build-expansion-design.md)、[候補カタログ](../../sim/build-design-catalog.json)、[効果案](../../sim/build-design-effects.json)、[ジョブ案](../../sim/build-design-jobs.json)、[武器](../../data/weapon_types.csv)、[属性](../../data/elements.csv)、[状態異常](../../data/status_effects.csv)、[種族](../../data/monster_types.csv)。
 
-## 魔力の余韻の取得経路（2026-11-23 A案確定）
+## 廃止された「魔力の余韻」と既存のMP回復
 
-共通ツリー `mana_afterglow`（Lv3・1点）と装着パッシブ `common_mana_afterglow`（0 AP・1枠）を両方残す。基本効果は片方だけでも両方でも戦闘後に最大MPの10%回復。両経路の基本効果だけを重複加算せず、Lv30の `mana2`（魔力の余韻・改、15%）や他のMP回復要因は従来どおり加算する。最大MPを超えない処理や生存者のみの回復も維持する。
+共通ツリー `mana_afterglow` と装着パッシブ `common_mana_afterglow` は廃止し、表示・習得・装着・戦闘後MP回復の対象外。旧セーブの両IDは読み込み時に有効な技能から取り除き、どの経路を持っていたかだけを効果なしの履歴として保存する。上位の「魔力の余韻・改」`mana2` は独立したLv30・20 APノードであり、戦闘後15%回復を維持する。通常攻撃の正解、技能、その他のMP回復は変更しない。
 
-当該共通パッシブだけを職経験不要の初期技能として既存の装着経路で扱い、未経験職の0 AP技能一般の条件は緩めない。既に外れた旧装着の復元や特別な移行は行わない。保存されている有効な装着は通常の正規化で保持する。保存形式・データIDは変更せず、ユーザーの保存データの操作・削除は行わない。
+AP残高に購入元別の記録がなく、旧パッシブは無料付与、同名ツリーは旧共通ポイントで取得した経路も存在した。習得記録だけからAP額を推定して返還しない。旧共通ポイントのAP換算時、取得済みの基本ノードは消費済み1点として維持する。[実装と検証](../../game/verification/confirmed-gameplay/MANA-AFTERGLOW-RETIREMENT.md)

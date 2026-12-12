@@ -353,15 +353,7 @@ export function memberMods(data, member) {
       else if (typeof v === 'number') out[k] = (out[k] ?? 0) + v;
     }
   }
-  const common = commonMods(data, member);
-  if ((member.common ?? []).includes('mana_afterglow')
-    && (member.loadout?.passives ?? []).includes('common_mana_afterglow')) {
-    // 基本版2経路の重複だけを除く。上位ノード・他の回復効果は加算のまま。
-    const treeRate = parseBonusText(data.commonTree.find(n => n.id === 'mana_afterglow')?.effect).mp_regen ?? 0;
-    const passiveRate = data.skills.get('common_mana_afterglow')?.effect.mod?.mp_regen ?? 0;
-    common.mp_regen -= Math.min(treeRate, passiveRate);
-  }
-  add(out, common);
+  add(out, commonMods(data, member));
   out.regen = (out.regen ?? 0) + affixSum(member, 'REGEN', data, {includeFixed:false}) / 100;
   if (affixSum(member, 'ENDURE', data, {includeFixed:false}) > 0) out.endure = 1;
   // マスター状態は実績用。装着枠の外から常時能力を加算しない。

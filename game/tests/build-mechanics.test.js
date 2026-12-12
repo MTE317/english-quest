@@ -394,26 +394,19 @@ test('清めの舞は複数味方の対象異常を治し、呪い・石化・�
     '不正解は全回復でも一律失敗でもなく、弱まった効果で異常ごとに治療を判定する');
 });
 
-test('魔力の余韻はパッシブ枠へ装備した生存者だけの戦闘後MPを10%回復する', () => {
+test('他の戦闘後MP回復は生存者に適用し最大MPで止まる', () => {
   const ctx = setup({ job: 'white_mage', weapon: 'staff_t1' });
+  ctx.member.common.push('mana2');
   const maximum = maxMp(ctx.data, ctx.member);
   ctx.member.mp = 0;
   recoverAfterBattle(ctx.data, ctx.game);
-  assert.equal(ctx.member.mp, 0, '覚えていても未装備なら回復しない');
-  ctx.member.learned.push('common_mana_afterglow'); // 戦闘効果の検証用に習得済みを用意
-  equipSkill(ctx.data, ctx.member, 'common_mana_afterglow');
-  recoverAfterBattle(ctx.data, ctx.game);
-  assert.equal(ctx.member.mp, Math.round(maximum * .1));
+  assert.equal(ctx.member.mp, Math.round(maximum * .15));
   ctx.member.mp = maximum - 1;
   recoverAfterBattle(ctx.data, ctx.game);
-  assert.equal(ctx.member.mp, maximum, '最大MPを超えない');
+  assert.equal(ctx.member.mp, maximum);
   ctx.member.hp = 0; ctx.member.mp = 0;
   recoverAfterBattle(ctx.data, ctx.game);
-  assert.equal(ctx.member.mp, 0, '戦闘不能のままでは回復しない');
-  ctx.member.hp = 1;
-  unequipSkill(ctx.data, ctx.game, ctx.member, 'common_mana_afterglow');
-  recoverAfterBattle(ctx.data, ctx.game);
-  assert.equal(ctx.member.mp, 0, '枠から外すと効果がなくなる');
+  assert.equal(ctx.member.mp, 0);
 });
 
 

@@ -86,9 +86,9 @@ export function auditSkillCoverage(master){
   const fromDesign=load('combat-integration/skill-design-ledger.csv');
   const runtimeById=new Map(runtime.map(r=>[r.runtime_id,r]));
   const masterById=new Map(master.skills.map(s=>[s.designId,s]));
-  assert.equal(masterById.size,850);
+  assert.equal(masterById.size,849);
   const runtimeUsed=new Set(master.skills.map(s=>s.legacyEvidence.runtimeId).filter(Boolean));
-  assert.equal(runtimeUsed.size,698);
+  assert.equal(runtimeUsed.size,697);
   const profiles=JSON.parse(read('integrated-builds-v3-20261212/build-profiles.json'));
   const uses=new Map();
   for(const p of profiles)for(const raw of [...p.active,...p.passive,...p.ultimate]){

@@ -5,9 +5,11 @@ import {parseCsvRecords} from '../../js/csv.js';
 
 const dir=new URL('../../../docs/design/ap-progression/',import.meta.url);
 const [head,...records]=parseCsvRecords(readFileSync(new URL('skill-ap-ledger.csv',dir),'utf8'));
-const rows=records.map(v=>Object.fromEntries(head.map((x,i)=>[x,v[i]??''])));
-assert.equal(rows.length,850);
-assert.equal(new Set(rows.map(r=>r.design_id)).size,850);
+const history=records.map(v=>Object.fromEntries(head.map((x,i)=>[x,v[i]??''])));
+assert.equal(history.filter(r=>r.design_id==='V2-common-P01').length,1);
+const rows=history.filter(r=>r.design_id!=='V2-common-P01');
+assert.equal(rows.length,849);
+assert.equal(new Set(rows.map(r=>r.design_id)).size,849);
 for (const row of rows) {
   const max=+row.max_lv; assert([1,3,5].includes(max),row.design_id);
   for(const band of ['A','B','C']) {
@@ -189,7 +191,7 @@ for(const band of BANDS){
   for(const x of [3,5])addPlan('7-'+x,'特化'+x+'職', names.slice(0,x),merge(...names.slice(0,x).map(id=>core(id,3))));
   addPlan(8,'5職の段階マスター候補', names.slice(0,5),merge(...names.slice(0,5).map(masteryOf)));
   addPlan(9,'10職の主要技能を最大', names,merge(...names.map(id=>core(id,5))));
-  addPlan(10,'全50職・全850件最大（共通1件含む）',[...jobs.keys()],buy(rows,5));
+  addPlan(10,'全50職・全849件最大',[...jobs.keys()],buy(rows,5));
 }
 const write=(name,value)=>writeFileSync(new URL(name,dir),JSON.stringify(value,null,2)+'\n');
 write('portfolio-costs.json',{plans,
