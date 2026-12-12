@@ -695,7 +695,7 @@
       "thief-P05",
       "thief-P08",
       "ninja-P06",
-      "dancer-P06"
+      "jester-P02"
     ],
     "ultimate": [
       "ninja-U01",
@@ -709,7 +709,7 @@
     "jobsUsed": [
       "ninja",
       "thief",
-      "dancer",
+      "jester",
       "knight"
     ],
     "jobTiers": [
