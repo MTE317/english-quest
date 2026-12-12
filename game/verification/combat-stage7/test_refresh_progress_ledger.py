@@ -29,6 +29,7 @@ class RefreshProgressEvidenceTest(unittest.TestCase):
             self.assertEqual(groups["affinity", "slime"]["fired"], "True")
             self.assertEqual(groups["normal", "slime"]["tested"], "False")
             self.assertEqual(groups["active", "V2-warrior-A01"]["implemented_complete"], "False")
+            self.assertEqual(sum(r["fired"] == "True" for r in rows if r["job"] == "warrior"), 17)
             self.assertEqual(groups["active", "V2-white_mage-A09"]["fired"], "True")
             self.assertEqual(groups["active", "V2-white_mage-A09"]["published"], "False")
 

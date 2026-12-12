@@ -821,7 +821,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const indices=enemyIndices;
       const limit=Math.min(skill.effect.target_limit,indices.length);
       if (!limit) return showCommand(sub,'選べる敵がいません。');
-      if (limit===indices.length) return ask({...action,targets:indices});
+      if (limit===indices.length && !skill.effect.allow_partial_targets) return ask({...action,targets:indices});
       const selected=new Set();
       const select=index=>{if(selected.has(index))selected.delete(index);else if(selected.size<limit)selected.add(index);drawSelection();};
       const drawSelection=()=>{
