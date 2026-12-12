@@ -861,7 +861,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     } else {
       indices = g.party.flatMap((target, index) => target.hp > 0
         && !targetReasons.ally?.[index]
-        && !(skill?.effect.master && b.allies[index].statuses?.petrify && !rule.cure_statuses?.includes('petrify'))
+        && !(skill?.effect.master && b.allies[index].statuses?.petrify && !rule.cure_statuses?.includes('petrify') && !rule.sovereign?.cure)
         && (!(skill?.effect.rules?.order_front||skill?.effect.rules?.order_speed)||b.queue.some(u=>u.side==='ally'&&u.i===index))
         && !(skill?.effect.rules?.decoy_move && b.allies[b.turn.i].decoy?.target===index)
         && !(skill?.effect.rules?.move_blessing && index===action.sourceTarget)
