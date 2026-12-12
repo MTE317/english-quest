@@ -17,7 +17,10 @@ const base = await loadLiveData();
 for (const id of ['late_boss_basic_scopes','orion_basic_scope','thundercrest_basic_scope','forest_gate_approach'])
   if (base.balance[id]) base.balance[id].enabled=true;
 const bossId='map2_gate_sylvan';
-const modes=['baseline','guard','earlyHeal','coverHealer','holdDefenseEX','combined'];
+const profile=process.env.EQ_SYLVAN_PROFILE??'current';
+assert(['current','authored'].includes(profile));
+const authored=profile==='authored'?await import('../combat-stage7/sylvan-authored-lab.mjs'):null;
+const modes=authored?['baseline','combined']:['baseline','guard','earlyHeal','coverHealer','holdDefenseEX','combined'];
 const results=[];
 for (const [index,run] of runs.entries()) for (const state of run.bossStates.filter(x=>x.battle.enemies.some(e=>e.monsterId===bossId))) {
   const previous = run.stage7.sustain.slice(0,state.battleNumber-1).reduce((sum,x)=>sum+x.questions,0);
@@ -28,6 +31,10 @@ for (const [index,run] of runs.entries()) for (const state of run.bossStates.fil
     const b=structuredClone(state.battle);
     const trial=createStage7(base,state.game,{verification:true,sources:master,run:{stage7Generation:STAGE7_GENERATION}});
     const {data,game}=trial;
+    if(authored){
+      assert.equal(b.round,0,'use a snapshot from the start of a battle');
+      b.enemies=b.enemies.map(e=>e.monsterId===bossId?authored.authoredSylvanEnemy(data,e,{verification:true}):e);
+    }
     const seed=Math.imul(source.seedStart+index,0x9e3779b1)>>>0;
     const answer=seededRng(seed^0x1e64c297);
     for(let n=0;n<previous;n++)answer();
@@ -82,7 +89,7 @@ for (const [index,run] of runs.entries()) for (const state of run.bossStates.fil
     const row={mode,outcome:b.result,rounds:b.round,questions,correct:correctCount,entry,mpAtEntry,
       hp:vitals(),remainingEnemy:b.enemies.map(e=>e.hp),remainingMp:game.party.map(m=>m.mp),choices,
       enemyActions:Object.fromEntries(enemies),release};
-    if(mode==='baseline') {
+    if(mode==='baseline'&&!authored) {
       assert.equal(row.questions,reference.questions,'campaign baseline question count');
       assert.equal(row.correct,reference.correct,'campaign baseline exact answer sequence');
       assert.equal(row.outcome,reference.outcome,'campaign baseline outcome');

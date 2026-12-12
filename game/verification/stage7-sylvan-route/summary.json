@@ -1,0 +1,51 @@
+{
+  "firstPairedSylvanBattle": 59,
+  "runs": {
+    "current": {
+      "battles": 100,
+      "wins": 95,
+      "questions": 1088,
+      "trips": 21,
+      "retreats": 1,
+      "wipes": 5,
+      "clearedGateAt": null,
+      "firstFightByMap": {
+        "map1": 1,
+        "map2": 16
+      },
+      "level": 10,
+      "rank": "E+",
+      "fame": 1080,
+      "gold": 55560,
+      "pendingGold": 420,
+      "remainingApParty": 5588,
+      "battleGoldRecorded": 46730,
+      "itemShopGoldChange": -9100,
+      "enhancementGoldChange": -2400,
+      "saleGoldRecorded": 13840
+    },
+    "authored": {
+      "battles": 100,
+      "wins": 95,
+      "questions": 1124,
+      "trips": 21,
+      "retreats": 1,
+      "wipes": 5,
+      "clearedGateAt": null,
+      "firstFightByMap": {
+        "map1": 1,
+        "map2": 16
+      },
+      "level": 10,
+      "rank": "E+",
+      "fame": 1080,
+      "gold": 58600,
+      "pendingGold": 3360,
+      "remainingApParty": 5408,
+      "battleGoldRecorded": 46730,
+      "itemShopGoldChange": -9000,
+      "enhancementGoldChange": -2400,
+      "saleGoldRecorded": 13840
+    }
+  }
+}
