@@ -24,3 +24,5 @@ node --experimental-vm-modules scripts/check-game-modules.cjs
 ```
 
 コード・設定の変更では、関連テストに加えて実際の画面の導線も確認します。環境・保存・データの扱いは[開発者向け案内](CLAUDE.md)、検証の残件は[未解決事項](docs/specs/OPEN-ISSUES.md)を参照してください。
+
+刷新版は公開ゲームと分離したローカル試遊のみです。[現在試遊できる職・準備手順](docs/design/IMPLEMENTATION-LEDGER.md)を参照してください。

@@ -1,3 +1,4 @@
+import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 import { generatedShieldAmount } from './affix-combat-v2.js?v=status-after-mnd-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
@@ -106,8 +107,9 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
       && order.enemy===target;
     rate+=Math.max(eligible?order.rate:0,ultimate?.damage??0);
   }
+  if ((!skill || skill.kind==='attack') && !reactionSkill(skill)) rate+=masterBuff(data,game,b,actor,'dmg');
   const field=activeField(game,b), state=a.advancedAction;
-  if (field && elements.includes(field.element) && (!skill || skill.kind==='attack')) rate+=field.rate;
+  if (field && !field.partOnly && elements.includes(field.element) && (!skill || skill.kind==='attack')) rate+=field.rate;
   if (directMagic(skill)) {
     if (field && elements.includes(field.element)) rate+=ruleNumber(data,member,'matching_field_magic');
     if (field?.source===actor && state?.fieldAtStart?.element===field.element
@@ -413,6 +415,7 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
       if(effect.conditionalMagic && effect.grantedClock!==b.actionClock
         && (a.advancedAction?.elements??skill.elements??[]).some(el=>effect.conditionalMagic.elements.includes(el)))
         delete a.masterEffects[key];
+  if (skill?.effect.rules?.support_refresh || a.supportLastDance) supportSkillDone(b,actor,skill,voluntary,performed);
   a.jobOpportunities=(a.jobOpportunities??0)+1;
   if (usingWeapon && primaryKills && a.momentumRound!==b.round) {
     const rule=passiveRules(data,member).find(p=>p.kill_momentum)?.kill_momentum;
@@ -701,7 +704,9 @@ export function absorbMasterShields(b, target, damage, source, notify) {
   const shields=Object.entries(b.allies[target].masterEffects??{}).filter(([,effect])=>effect.shield>0)
     .sort(([ak,a],[bk,c])=>a.remaining-c.remaining || (a.createdClock??a.grantedClock)-(c.createdClock??c.grantedClock)||ak.localeCompare(bk));
   for (const [key,effect] of shields) {
-    const absorbed=Math.min(damage,effect.shield);
+    const absorbed=Math.min(absorbScopedShield(effect,source,damage),effect.shield);
+    if(absorbed<=0)continue;
+    spendShieldParts(effect,source,absorbed);
     effect.shield-=absorbed; damage-=absorbed;
     notify(absorbed);
     if (effect.shield<=0) {
