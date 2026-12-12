@@ -33,7 +33,8 @@ const ARMOR_SLOTS = ['head', 'body', 'arm'];
 export const SIM_FORMULAS = Object.freeze({
   crit: '0.03 + 0.15 * LUK / (20 + 6*Lv) + crit_bonus',
   evasion: 'min(0.45, 0.02 + 0.08 * SPD / (20 + 6*Lv) + armor_evasion)',
-  status_resist: 'min(0.8, 0.25 * LUK / (20 + 6*Lv))',
+  // LUK alone never reaches the 25% threshold for ◎; equipment and skills can.
+  status_resist: 'min(0.2, 0.10 * LUK / (20 + 6*Lv))',
 });
 
 function formula(data, key) {

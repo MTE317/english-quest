@@ -120,7 +120,7 @@ class Char:
     def eva(s):
         pe = sum(ARMOR_W[p["w"]]["eva"] for p in s.parts.values()) / 3
         return min(0.45, 0.02 + 0.08 * s.stat("SPD") / s.scale() + pe + s.aff("EVA") / 100 + s.mods.get("eva", 0))
-    def sres(s): return min(0.8, 0.25 * s.stat("LUK") / s.scale() + s.room.get("sres", 0) + s.mods.get("sres", 0) + s.aff("STATUS_RES") / 100)
+    def sres(s): return max(0, min(1.0, min(0.2, 0.10 * s.stat("LUK") / s.scale()) + s.room.get("sres", 0) + s.mods.get("sres", 0) + s.aff("STATUS_RES") / 100))
     def gain_xp(s, x):
         x *= 1 + s.mods.get("xp", 0) + s.aff("EXP") / 100
         if s.lv >= 99: return
