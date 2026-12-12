@@ -7,6 +7,7 @@ import {afterBattle,chooseWorldBounty,continueRun,flushPendingLoot,seededRng,sta
 import {planWorldBounty} from '../../js/encounter.js';
 import {actionOptions,collectBattleHits,nextTurn,prepareQuizAction,resolvePending,setPending} from '../../js/battle.js';
 import {gearDef,maxHp,maxMp} from '../../js/character.js';
+import {buyItem} from '../../js/town.js';
 import {chooseAction,rngFor} from '../../../sim/balance.mjs';
 
 const [path, starText, ...flags] = process.argv.slice(2);
@@ -18,6 +19,9 @@ const live = await loadLiveData();
 const fallback=flags.find(flag=>flag.startsWith('--updated-from='))?.slice(15);
 assert(fallback===undefined || (kind==='updated'&&Number.isInteger(Number(fallback))&&Number(fallback)>star&&Number(fallback)<=7),
   '--updated-from requires --updated and a later ★');
+const etherStockText=flags.find(flag=>flag.startsWith('--ether-stock='))?.slice(14);
+const etherStock=etherStockText===undefined?null:Number(etherStockText);
+assert(etherStock===null||(Number.isSafeInteger(etherStock)&&etherStock>=1&&etherStock<=10),'invalid ether stock');
 const fixtures = runs.map(run => {
   const captures=run.starEntrySnapshots;
   const primary=captures?.[star]?.[kind];
@@ -25,7 +29,14 @@ const fixtures = runs.map(run => {
   const later=captures?.[fallback]?.entry;
   if(!later?.game.party.some(m=>Object.values(m.equip??{}).some(g=>g&&gearDef(live,g)?.star===star)))return undefined;
   return later;
-}).filter(Boolean);
+}).filter(Boolean).map(snapshot=>{
+  if(etherStock===null)return snapshot;
+  const copy=structuredClone(snapshot);
+  const before=copy.game.items.ether??0, gold=copy.game.gold;
+  if(before<etherStock)buyItem(live,copy.game,'ether',etherStock-before);
+  copy.provision={before,after:copy.game.items.ether??0,goldSpent:gold-copy.game.gold};
+  return copy;
+});
 const only=flags.find(flag=>flag.startsWith('--only='))?.slice(7);
 const sites = live.worldRoutes.nodes.filter(node => node.rank === star && (only===undefined||node.id===only));
 assert(sites.length,'no site for the requested ★');
@@ -80,7 +91,7 @@ function replay(data,node,fixture,adjusted,{singleBattle=false}={}) {
     if(!first)session.run.rng=encounterSeed;
     const itemsBefore=Object.fromEntries(medicines.map(id=>[id,session.game.items[id]??0]));
     const beforePrep=roleVitals(data,session.game);
-    if(!first)prepare(data,session.game);
+    if(!first || (fixture.provision&&!singleBattle))prepare(data,session.game);
     first=false;
     const preFight=!adjusted&&!singleBattle ? {game:structuredClone(session.game),run:structuredClone(session.run)} : null;
     startNextBattle(data,session);
@@ -158,6 +169,6 @@ for(const node of sites) for(const fixture of fixtures){
   }) : [];
   delete baseline.bossStates;
   if(adjusted)delete adjusted.bossStates;
-  results.push({site:node.id,name:node.name,seed:fixture.seed,sourceSite:fixture.site,sourceBattle:fixture.battleNumber,season:fixture.season,baseline,adjusted,bossOnly});
+  results.push({site:node.id,name:node.name,seed:fixture.seed,sourceSite:fixture.site,sourceBattle:fixture.battleNumber,season:fixture.season,provision:fixture.provision??null,baseline,adjusted,bossOnly});
 }
 console.log(JSON.stringify({star,kind,requestedSeeds:runs.length,capturedSeeds:fixtures.length,results},null,2));

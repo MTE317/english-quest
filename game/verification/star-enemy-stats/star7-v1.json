@@ -1,0 +1,18 @@
+{
+  "star": 7, "revision": 1, "enabled": false,
+  "profiles": {
+    "eq3_sealed_dragon": {"level":65,"hp":7167,"str":567,"mag":266,"def":115,"res":68,"spd":42,"mp":23},
+    "eq3_sealed_golem": {"level":63,"hp":6289,"str":395,"mag":315,"def":138,"res":102,"spd":51,"mp":32},
+    "eq3_sealed_moth": {"level":66,"hp":3795,"str":378,"mag":421,"def":71,"res":85,"spd":77,"mp":35},
+    "eq3_sealed_spirit": {"level":65,"hp":3373,"str":252,"mag":642,"def":51,"res":115,"spd":67,"mp":44},
+    "eq3_sealed_tree": {"level":66,"hp":3341,"str":276,"mag":534,"def":59,"res":111,"spd":74,"mp":46},
+    "map4_future_berio": {"level":69,"hp":4068,"str":343,"mag":615,"def":67,"res":113,"spd":66,"mp":39},
+    "map5_bounty_nullox": {"level":69,"hp":6514,"str":462,"mag":493,"def":93,"res":103,"spd":64,"mp":53},
+    "map5_null_azravel": {"level":70,"hp":17626,"str":601,"mag":2060,"def":94,"res":108,"spd":61,"mp":82},
+    "map5_null_eyris": {"level":62,"hp":3909,"str":372,"mag":507,"def":67,"res":92,"spd":78,"mp":35},
+    "map5_null_lyssa": {"level":66,"hp":4269,"str":443,"mag":516,"def":73,"res":90,"spd":73,"mp":34},
+    "map5_null_orthez": {"level":68,"hp":9180,"str":1932,"mag":642,"def":84,"res":93,"spd":54,"mp":69},
+    "map5_null_rheza": {"level":61,"hp":3727,"str":595,"mag":394,"def":63,"res":69,"spd":83,"mp":25},
+    "map5_null_zenrak": {"level":67,"hp":4012,"str":607,"mag":448,"def":68,"res":85,"spd":74,"mp":32}
+  }
+}
