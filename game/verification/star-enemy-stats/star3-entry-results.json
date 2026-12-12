@@ -1,0 +1,1678 @@
+{
+  "star": 3,
+  "kind": "entry",
+  "requestedSeeds": 2,
+  "capturedSeeds": 2,
+  "bySite": {
+    "map1_valley": {
+      "baseline": {
+        "clear": 2,
+        "n": 2,
+        "battles": 16,
+        "wins": 16,
+        "meanRounds": 2.5,
+        "meanQuestions": 11.69,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 16,
+          "wins": 16
+        },
+        "meds": {
+          "revive_salts": 0,
+          "potion": 4,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 9828,
+        "ap": 3420,
+        "gear": 49,
+        "mana": 57,
+        "moves": {
+          "map1_valley_needlewing:飛針": {
+            "hits": 16,
+            "damage": 575,
+            "max": 51,
+            "average": 35.94
+          },
+          "map1_valley_wisp:羽風": {
+            "hits": 11,
+            "damage": 273,
+            "max": 32,
+            "average": 24.82
+          },
+          "map1_valley_burrower:土潜りの爪": {
+            "hits": 12,
+            "damage": 468,
+            "max": 50,
+            "average": 39
+          },
+          "map1_valley_frog:跳び頭突き": {
+            "hits": 4,
+            "damage": 211,
+            "max": 69,
+            "average": 52.75
+          },
+          "map1_valley_burrower:礫はじき": {
+            "hits": 3,
+            "damage": 75,
+            "max": 29,
+            "average": 25
+          },
+          "map1_valley_hornbeetle:硬角突き": {
+            "hits": 1,
+            "damage": 46,
+            "max": 46,
+            "average": 46
+          },
+          "map1_valley_hornbeetle:二連押し": {
+            "hits": 2,
+            "damage": 51,
+            "max": 27,
+            "average": 25.5
+          },
+          "map1_valley_greymane:裂き牙": {
+            "hits": 1,
+            "damage": 52,
+            "max": 52,
+            "average": 52
+          },
+          "map1_valley_weaver:毒糸巻き": {
+            "hits": 1,
+            "damage": 37,
+            "max": 37,
+            "average": 37
+          },
+          "map1_valley_greymane:灰牙": {
+            "hits": 1,
+            "damage": 68,
+            "max": 68,
+            "average": 68
+          },
+          "map1_bounty_grimgar:裂牙": {
+            "hits": 1,
+            "damage": 172,
+            "max": 172,
+            "average": 172
+          },
+          "map1_valley_mossstag:角払い": {
+            "hits": 3,
+            "damage": 126,
+            "max": 51,
+            "average": 42
+          },
+          "map1_valley_hawk:翼刃": {
+            "hits": 1,
+            "damage": 55,
+            "max": 55,
+            "average": 55
+          },
+          "map1_valley_ridgecat:崖駆け裂き": {
+            "hits": 2,
+            "damage": 105,
+            "max": 61,
+            "average": 52.5
+          },
+          "map1_valley_rockscorpion:毒砂針": {
+            "hits": 1,
+            "damage": 56,
+            "max": 56,
+            "average": 56
+          },
+          "(unattributed)": {
+            "hits": 1,
+            "damage": 13,
+            "max": 13,
+            "average": 13
+          },
+          "map1_valley_rockscorpion:岩尾針": {
+            "hits": 1,
+            "damage": 71,
+            "max": 71,
+            "average": 71
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 2,
+        "n": 2,
+        "battles": 16,
+        "wins": 16,
+        "meanRounds": 2.75,
+        "meanQuestions": 12.63,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 16,
+          "wins": 16
+        },
+        "meds": {
+          "revive_salts": 0,
+          "potion": 5,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 10530,
+        "ap": 3420,
+        "gear": 49,
+        "mana": 57,
+        "moves": {
+          "map1_valley_needlewing:飛針": {
+            "hits": 22,
+            "damage": 906,
+            "max": 52,
+            "average": 41.18
+          },
+          "map1_valley_wisp:羽風": {
+            "hits": 10,
+            "damage": 278,
+            "max": 33,
+            "average": 27.8
+          },
+          "map1_valley_burrower:土潜りの爪": {
+            "hits": 13,
+            "damage": 491,
+            "max": 56,
+            "average": 37.77
+          },
+          "map1_valley_frog:跳び頭突き": {
+            "hits": 1,
+            "damage": 47,
+            "max": 47,
+            "average": 47
+          },
+          "map1_valley_frog:水玉はね": {
+            "hits": 4,
+            "damage": 109,
+            "max": 32,
+            "average": 27.25
+          },
+          "map1_valley_burrower:礫はじき": {
+            "hits": 1,
+            "damage": 23,
+            "max": 23,
+            "average": 23
+          },
+          "map1_valley_hornbeetle:硬角突き": {
+            "hits": 2,
+            "damage": 97,
+            "max": 50,
+            "average": 48.5
+          },
+          "map1_valley_greymane:灰牙": {
+            "hits": 2,
+            "damage": 122,
+            "max": 63,
+            "average": 61
+          },
+          "map1_valley_weaver:裂糸": {
+            "hits": 2,
+            "damage": 78,
+            "max": 41,
+            "average": 39
+          },
+          "map1_valley_weaver:毒糸巻き": {
+            "hits": 1,
+            "damage": 28,
+            "max": 28,
+            "average": 28
+          },
+          "(unattributed)": {
+            "hits": 4,
+            "damage": 79,
+            "max": 22,
+            "average": 19.75
+          },
+          "map1_valley_greymane:裂き牙": {
+            "hits": 1,
+            "damage": 61,
+            "max": 61,
+            "average": 61
+          },
+          "map1_bounty_grimgar:裂牙": {
+            "hits": 1,
+            "damage": 204,
+            "max": 204,
+            "average": 204
+          },
+          "map1_bounty_grimgar:巨牙": {
+            "hits": 1,
+            "damage": 87,
+            "max": 87,
+            "average": 87
+          },
+          "map1_valley_mossstag:角払い": {
+            "hits": 5,
+            "damage": 217,
+            "max": 62,
+            "average": 43.4
+          },
+          "map1_valley_hawk:翼刃": {
+            "hits": 2,
+            "damage": 109,
+            "max": 56,
+            "average": 54.5
+          },
+          "map1_valley_ridgecat:崖駆け裂き": {
+            "hits": 2,
+            "damage": 108,
+            "max": 63,
+            "average": 54
+          },
+          "map1_valley_rockscorpion:毒砂針": {
+            "hits": 1,
+            "damage": 56,
+            "max": 56,
+            "average": 56
+          },
+          "map1_valley_rockscorpion:岩尾針": {
+            "hits": 1,
+            "damage": 40,
+            "max": 40,
+            "average": 40
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    },
+    "map2_windward_trail": {
+      "baseline": {
+        "clear": 1,
+        "n": 2,
+        "battles": 8,
+        "wins": 7,
+        "meanRounds": 4,
+        "meanQuestions": 17,
+        "boss": {
+          "battles": 2,
+          "wins": 1,
+          "hp": 3298,
+          "mp": 265,
+          "maxHp": 3849,
+          "maxMp": 688
+        },
+        "ordinary": {
+          "battles": 6,
+          "wins": 6
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 12,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 4566,
+        "ap": 840,
+        "gear": 19,
+        "mana": 19,
+        "moves": {
+          "harpy:爪の一撃": {
+            "hits": 7,
+            "damage": 1159,
+            "max": 209,
+            "average": 165.57
+          },
+          "wind_spirit:風の刃": {
+            "hits": 2,
+            "damage": 257,
+            "max": 134,
+            "average": 128.5
+          },
+          "harpy:羽刃": {
+            "hits": 9,
+            "damage": 569,
+            "max": 95,
+            "average": 63.22
+          },
+          "wind_spirit:風刃": {
+            "hits": 3,
+            "damage": 425,
+            "max": 156,
+            "average": 141.67
+          },
+          "map2_trail_valstorm:疾風の急降下": {
+            "hits": 4,
+            "damage": 2392,
+            "max": 721,
+            "average": 598
+          },
+          "map2_trail_valstorm:風刃": {
+            "hits": 13,
+            "damage": 5037,
+            "max": 436,
+            "average": 387.46
+          },
+          "canyon_wolf:裂牙": {
+            "hits": 1,
+            "damage": 78,
+            "max": 78,
+            "average": 78
+          },
+          "map2_bounty_aerok:裂風の爪突き": {
+            "hits": 3,
+            "damage": 616,
+            "max": 216,
+            "average": 205.33
+          },
+          "map2_bounty_aerok:裂風の翼": {
+            "hits": 2,
+            "damage": 184,
+            "max": 97,
+            "average": 92
+          },
+          "owl_sage:風刃": {
+            "hits": 2,
+            "damage": 322,
+            "max": 165,
+            "average": 161
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 1,
+        "n": 2,
+        "battles": 8,
+        "wins": 7,
+        "meanRounds": 4,
+        "meanQuestions": 17,
+        "boss": {
+          "battles": 2,
+          "wins": 1,
+          "hp": 3298,
+          "mp": 265,
+          "maxHp": 3849,
+          "maxMp": 688
+        },
+        "ordinary": {
+          "battles": 6,
+          "wins": 6
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 12,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 4566,
+        "ap": 840,
+        "gear": 19,
+        "mana": 19,
+        "moves": {
+          "harpy:爪の一撃": {
+            "hits": 7,
+            "damage": 1159,
+            "max": 209,
+            "average": 165.57
+          },
+          "wind_spirit:風の刃": {
+            "hits": 2,
+            "damage": 257,
+            "max": 134,
+            "average": 128.5
+          },
+          "harpy:羽刃": {
+            "hits": 9,
+            "damage": 569,
+            "max": 95,
+            "average": 63.22
+          },
+          "wind_spirit:風刃": {
+            "hits": 3,
+            "damage": 425,
+            "max": 156,
+            "average": 141.67
+          },
+          "map2_trail_valstorm:疾風の急降下": {
+            "hits": 4,
+            "damage": 2392,
+            "max": 721,
+            "average": 598
+          },
+          "map2_trail_valstorm:風刃": {
+            "hits": 13,
+            "damage": 5037,
+            "max": 436,
+            "average": 387.46
+          },
+          "canyon_wolf:裂牙": {
+            "hits": 1,
+            "damage": 78,
+            "max": 78,
+            "average": 78
+          },
+          "map2_bounty_aerok:裂風の爪突き": {
+            "hits": 3,
+            "damage": 616,
+            "max": 216,
+            "average": 205.33
+          },
+          "map2_bounty_aerok:裂風の翼": {
+            "hits": 2,
+            "damage": 184,
+            "max": 97,
+            "average": 92
+          },
+          "owl_sage:風刃": {
+            "hits": 2,
+            "damage": 322,
+            "max": 165,
+            "average": 161
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 1,
+          "meanRounds": 8,
+          "meanQuestions": 28,
+          "boss": {
+            "battles": 2,
+            "wins": 1,
+            "hp": 3298,
+            "mp": 265,
+            "maxHp": 3849,
+            "maxMp": 688
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 4,
+            "potion": 2,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 1620,
+          "ap": 90,
+          "gear": 2,
+          "mana": 5,
+          "moves": {
+            "map2_trail_valstorm:疾風の急降下": {
+              "hits": 4,
+              "damage": 2392,
+              "max": 721,
+              "average": 598
+            },
+            "map2_trail_valstorm:風刃": {
+              "hits": 13,
+              "damage": 5037,
+              "max": 436,
+              "average": 387.46
+            }
+          }
+        },
+        "adjusted": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 1,
+          "meanRounds": 8,
+          "meanQuestions": 28,
+          "boss": {
+            "battles": 2,
+            "wins": 1,
+            "hp": 3298,
+            "mp": 265,
+            "maxHp": 3849,
+            "maxMp": 688
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 4,
+            "potion": 2,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 1620,
+          "ap": 90,
+          "gear": 2,
+          "mana": 5,
+          "moves": {
+            "map2_trail_valstorm:疾風の急降下": {
+              "hits": 4,
+              "damage": 2392,
+              "max": 721,
+              "average": 598
+            },
+            "map2_trail_valstorm:風刃": {
+              "hits": 13,
+              "damage": 5037,
+              "max": 436,
+              "average": 387.46
+            }
+          }
+        }
+      }
+    },
+    "map2_forest_king_gate": {
+      "baseline": {
+        "clear": 0,
+        "n": 2,
+        "battles": 6,
+        "wins": 4,
+        "meanRounds": 4.83,
+        "meanQuestions": 19.5,
+        "boss": {
+          "battles": 2,
+          "wins": 0,
+          "hp": 3271,
+          "mp": 361,
+          "maxHp": 3849,
+          "maxMp": 688
+        },
+        "ordinary": {
+          "battles": 4,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 14,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 1914,
+        "ap": 510,
+        "gear": 12,
+        "mana": 8,
+        "moves": {
+          "rock_troll:岩こん棒": {
+            "hits": 1,
+            "damage": 213,
+            "max": 213,
+            "average": 213
+          },
+          "canyon_wolf:裂爪": {
+            "hits": 6,
+            "damage": 822,
+            "max": 159,
+            "average": 137
+          },
+          "rock_troll:岩腕振り下ろし": {
+            "hits": 1,
+            "damage": 160,
+            "max": 160,
+            "average": 160
+          },
+          "canyon_wolf:裂牙": {
+            "hits": 1,
+            "damage": 90,
+            "max": 90,
+            "average": 90
+          },
+          "wind_spirit:風刃": {
+            "hits": 3,
+            "damage": 541,
+            "max": 194,
+            "average": 180.33
+          },
+          "map2_gate_bulk:根絡み": {
+            "hits": 17,
+            "damage": 6190,
+            "max": 542,
+            "average": 364.12
+          },
+          "map2_gate_bulk:根の拳": {
+            "hits": 7,
+            "damage": 2023,
+            "max": 402,
+            "average": 289
+          },
+          "wind_spirit:風の刃": {
+            "hits": 2,
+            "damage": 238,
+            "max": 120,
+            "average": 119
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 0,
+        "n": 2,
+        "battles": 7,
+        "wins": 5,
+        "meanRounds": 4.86,
+        "meanQuestions": 18.29,
+        "boss": {
+          "battles": 2,
+          "wins": 1,
+          "hp": 3390,
+          "mp": 361,
+          "maxHp": 3849,
+          "maxMp": 688
+        },
+        "ordinary": {
+          "battles": 5,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 14,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 2934,
+        "ap": 558,
+        "gear": 13,
+        "mana": 11,
+        "moves": {
+          "rock_troll:岩こん棒": {
+            "hits": 1,
+            "damage": 213,
+            "max": 213,
+            "average": 213
+          },
+          "canyon_wolf:裂爪": {
+            "hits": 6,
+            "damage": 822,
+            "max": 159,
+            "average": 137
+          },
+          "rock_troll:岩腕振り下ろし": {
+            "hits": 1,
+            "damage": 160,
+            "max": 160,
+            "average": 160
+          },
+          "canyon_wolf:裂牙": {
+            "hits": 1,
+            "damage": 90,
+            "max": 90,
+            "average": 90
+          },
+          "wind_spirit:風刃": {
+            "hits": 3,
+            "damage": 541,
+            "max": 194,
+            "average": 180.33
+          },
+          "map2_gate_bulk:根絡み": {
+            "hits": 15,
+            "damage": 5511,
+            "max": 479,
+            "average": 367.4
+          },
+          "map2_gate_bulk:根の拳": {
+            "hits": 7,
+            "damage": 1701,
+            "max": 277,
+            "average": 243
+          },
+          "kamaitachi:爪の一撃": {
+            "hits": 2,
+            "damage": 423,
+            "max": 241,
+            "average": 211.5
+          },
+          "kamaitachi:三日月風刃": {
+            "hits": 2,
+            "damage": 192,
+            "max": 111,
+            "average": 96
+          },
+          "wind_spirit:風の刃": {
+            "hits": 2,
+            "damage": 238,
+            "max": 120,
+            "average": 119
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 0,
+          "meanRounds": 8.5,
+          "meanQuestions": 28.5,
+          "boss": {
+            "battles": 2,
+            "wins": 0,
+            "hp": 3271,
+            "mp": 361,
+            "maxHp": 3849,
+            "maxMp": 688
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 2,
+            "potion": 7,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map2_gate_bulk:根絡み": {
+              "hits": 17,
+              "damage": 6190,
+              "max": 542,
+              "average": 364.12
+            },
+            "map2_gate_bulk:根の拳": {
+              "hits": 7,
+              "damage": 2023,
+              "max": 402,
+              "average": 289
+            }
+          }
+        },
+        "adjusted": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 0,
+          "meanRounds": 8.5,
+          "meanQuestions": 28.5,
+          "boss": {
+            "battles": 2,
+            "wins": 0,
+            "hp": 3271,
+            "mp": 361,
+            "maxHp": 3849,
+            "maxMp": 688
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 2,
+            "potion": 7,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map2_gate_bulk:根絡み": {
+              "hits": 17,
+              "damage": 6190,
+              "max": 542,
+              "average": 364.12
+            },
+            "map2_gate_bulk:根の拳": {
+              "hits": 7,
+              "damage": 2023,
+              "max": 402,
+              "average": 289
+            }
+          }
+        }
+      }
+    },
+    "map3_wave_shore": {
+      "baseline": {
+        "clear": 2,
+        "n": 2,
+        "battles": 6,
+        "wins": 6,
+        "meanRounds": 2.67,
+        "meanQuestions": 14,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 6,
+          "wins": 6
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 4,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 2352,
+        "ap": 600,
+        "gear": 19,
+        "mana": 10,
+        "moves": {
+          "map3_coral_momu:泡弾": {
+            "hits": 1,
+            "damage": 67,
+            "max": 67,
+            "average": 67
+          },
+          "harpy:羽刃": {
+            "hits": 6,
+            "damage": 357,
+            "max": 87,
+            "average": 59.5
+          },
+          "map3_shore_kail:潮爪": {
+            "hits": 2,
+            "damage": 370,
+            "max": 217,
+            "average": 185
+          },
+          "harpy:爪の一撃": {
+            "hits": 7,
+            "damage": 1117,
+            "max": 187,
+            "average": 159.57
+          },
+          "map3_shore_kail:斬撃": {
+            "hits": 5,
+            "damage": 687,
+            "max": 147,
+            "average": 137.4
+          },
+          "map3_coral_momu:波の体当たり": {
+            "hits": 1,
+            "damage": 54,
+            "max": 54,
+            "average": 54
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 2,
+        "n": 2,
+        "battles": 6,
+        "wins": 6,
+        "meanRounds": 2.83,
+        "meanQuestions": 14,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 6,
+          "wins": 6
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 4,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 2352,
+        "ap": 600,
+        "gear": 19,
+        "mana": 10,
+        "moves": {
+          "map3_coral_momu:泡弾": {
+            "hits": 1,
+            "damage": 67,
+            "max": 67,
+            "average": 67
+          },
+          "harpy:羽刃": {
+            "hits": 6,
+            "damage": 357,
+            "max": 87,
+            "average": 59.5
+          },
+          "map3_shore_kail:潮爪": {
+            "hits": 2,
+            "damage": 370,
+            "max": 217,
+            "average": 185
+          },
+          "harpy:爪の一撃": {
+            "hits": 7,
+            "damage": 1117,
+            "max": 187,
+            "average": 159.57
+          },
+          "map3_shore_kail:斬撃": {
+            "hits": 5,
+            "damage": 687,
+            "max": 147,
+            "average": 137.4
+          },
+          "map3_coral_momu:波の体当たり": {
+            "hits": 1,
+            "damage": 55,
+            "max": 55,
+            "average": 55
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    },
+    "map3_coral_shoals": {
+      "baseline": {
+        "clear": 2,
+        "n": 2,
+        "battles": 6,
+        "wins": 6,
+        "meanRounds": 4.5,
+        "meanQuestions": 23.83,
+        "boss": {
+          "battles": 2,
+          "wins": 2,
+          "hp": 3634,
+          "mp": 375,
+          "maxHp": 3849,
+          "maxMp": 688
+        },
+        "ordinary": {
+          "battles": 4,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 6,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 3972,
+        "ap": 534,
+        "gear": 16,
+        "mana": 15,
+        "moves": {
+          "map3_coral_momu:泡弾": {
+            "hits": 1,
+            "damage": 77,
+            "max": 77,
+            "average": 77
+          },
+          "map3_shore_kail:斬撃": {
+            "hits": 3,
+            "damage": 430,
+            "max": 146,
+            "average": 143.33
+          },
+          "map3_coral_shelka:珊瑚槌": {
+            "hits": 9,
+            "damage": 3498,
+            "max": 463,
+            "average": 388.67
+          },
+          "map3_coral_shelka:珊瑚槌崩し": {
+            "hits": 2,
+            "damage": 553,
+            "max": 293,
+            "average": 276.5
+          },
+          "map3_shore_kail:潮爪": {
+            "hits": 1,
+            "damage": 158,
+            "max": 158,
+            "average": 158
+          },
+          "map3_coral_cerula:珊瑚鋏の突き": {
+            "hits": 1,
+            "damage": 92,
+            "max": 92,
+            "average": 92
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 2,
+        "n": 2,
+        "battles": 6,
+        "wins": 6,
+        "meanRounds": 4.5,
+        "meanQuestions": 23.17,
+        "boss": {
+          "battles": 2,
+          "wins": 2,
+          "hp": 3693,
+          "mp": 365,
+          "maxHp": 3849,
+          "maxMp": 688
+        },
+        "ordinary": {
+          "battles": 4,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 7,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 3972,
+        "ap": 586,
+        "gear": 16,
+        "mana": 15,
+        "moves": {
+          "map3_coral_momu:泡弾": {
+            "hits": 1,
+            "damage": 77,
+            "max": 77,
+            "average": 77
+          },
+          "map3_shore_kail:斬撃": {
+            "hits": 3,
+            "damage": 430,
+            "max": 146,
+            "average": 143.33
+          },
+          "map3_coral_shelka:珊瑚槌": {
+            "hits": 9,
+            "damage": 3612,
+            "max": 554,
+            "average": 401.33
+          },
+          "map3_coral_shelka:珊瑚槌崩し": {
+            "hits": 2,
+            "damage": 589,
+            "max": 318,
+            "average": 294.5
+          },
+          "map3_shore_kail:潮爪": {
+            "hits": 1,
+            "damage": 158,
+            "max": 158,
+            "average": 158
+          },
+          "map3_coral_cerula:珊瑚鋏の突き": {
+            "hits": 2,
+            "damage": 183,
+            "max": 92,
+            "average": 91.5
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 2,
+          "meanRounds": 9.5,
+          "meanQuestions": 52.5,
+          "boss": {
+            "battles": 2,
+            "wins": 2,
+            "hp": 3634,
+            "mp": 375,
+            "maxHp": 3849,
+            "maxMp": 688
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 4,
+            "potion": 5,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 2820,
+          "ap": 234,
+          "gear": 4,
+          "mana": 10,
+          "moves": {
+            "map3_coral_shelka:珊瑚槌": {
+              "hits": 9,
+              "damage": 3498,
+              "max": 463,
+              "average": 388.67
+            },
+            "map3_coral_shelka:珊瑚槌崩し": {
+              "hits": 2,
+              "damage": 553,
+              "max": 293,
+              "average": 276.5
+            }
+          }
+        },
+        "adjusted": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 2,
+          "meanRounds": 9.5,
+          "meanQuestions": 52.5,
+          "boss": {
+            "battles": 2,
+            "wins": 2,
+            "hp": 3634,
+            "mp": 375,
+            "maxHp": 3849,
+            "maxMp": 688
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 4,
+            "potion": 5,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 2820,
+          "ap": 234,
+          "gear": 4,
+          "mana": 10,
+          "moves": {
+            "map3_coral_shelka:珊瑚槌": {
+              "hits": 9,
+              "damage": 3498,
+              "max": 463,
+              "average": 388.67
+            },
+            "map3_coral_shelka:珊瑚槌崩し": {
+              "hits": 2,
+              "damage": 553,
+              "max": 293,
+              "average": 276.5
+            }
+          }
+        }
+      }
+    },
+    "map3_seabreeze_cliffs": {
+      "baseline": {
+        "clear": 2,
+        "n": 2,
+        "battles": 8,
+        "wins": 8,
+        "meanRounds": 3.38,
+        "meanQuestions": 17,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 3,
+          "potion": 13,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 3792,
+        "ap": 890,
+        "gear": 23,
+        "mana": 15,
+        "moves": {
+          "harpy:爪の一撃": {
+            "hits": 10,
+            "damage": 1819,
+            "max": 213,
+            "average": 181.9
+          },
+          "map3_glint_lira:風刃": {
+            "hits": 9,
+            "damage": 1205,
+            "max": 165,
+            "average": 133.89
+          },
+          "harpy:羽刃": {
+            "hits": 10,
+            "damage": 788,
+            "max": 92,
+            "average": 78.8
+          },
+          "wind_spirit:風刃": {
+            "hits": 12,
+            "damage": 1988,
+            "max": 189,
+            "average": 165.67
+          },
+          "wind_spirit:風の刃": {
+            "hits": 6,
+            "damage": 669,
+            "max": 136,
+            "average": 111.5
+          },
+          "owl_sage:風刃": {
+            "hits": 2,
+            "damage": 290,
+            "max": 163,
+            "average": 145
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 2,
+        "n": 2,
+        "battles": 8,
+        "wins": 8,
+        "meanRounds": 3.38,
+        "meanQuestions": 16.88,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 12,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 3792,
+        "ap": 930,
+        "gear": 23,
+        "mana": 15,
+        "moves": {
+          "harpy:爪の一撃": {
+            "hits": 9,
+            "damage": 1514,
+            "max": 226,
+            "average": 168.22
+          },
+          "map3_glint_lira:風刃": {
+            "hits": 10,
+            "damage": 1288,
+            "max": 153,
+            "average": 128.8
+          },
+          "harpy:羽刃": {
+            "hits": 6,
+            "damage": 459,
+            "max": 90,
+            "average": 76.5
+          },
+          "wind_spirit:風刃": {
+            "hits": 8,
+            "damage": 1262,
+            "max": 187,
+            "average": 157.75
+          },
+          "wind_spirit:風の刃": {
+            "hits": 9,
+            "damage": 986,
+            "max": 147,
+            "average": 109.56
+          },
+          "owl_sage:風刃": {
+            "hits": 2,
+            "damage": 290,
+            "max": 163,
+            "average": 145
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    },
+    "map3_surfsong_cave": {
+      "baseline": {
+        "clear": 2,
+        "n": 2,
+        "battles": 8,
+        "wins": 8,
+        "meanRounds": 3.38,
+        "meanQuestions": 16.75,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 12,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 3198,
+        "ap": 780,
+        "gear": 22,
+        "mana": 13,
+        "moves": {
+          "wind_spirit:風刃": {
+            "hits": 3,
+            "damage": 446,
+            "max": 179,
+            "average": 148.67
+          },
+          "map3_tide_nera:水弾": {
+            "hits": 6,
+            "damage": 905,
+            "max": 198,
+            "average": 150.83
+          },
+          "eq3_tide_ghost:波間の霜": {
+            "hits": 5,
+            "damage": 953,
+            "max": 222,
+            "average": 190.6
+          },
+          "eq3_tide_ghost:氷弾": {
+            "hits": 5,
+            "damage": 1016,
+            "max": 266,
+            "average": 203.2
+          },
+          "eq3_tide_ghost:氷弾の拡散": {
+            "hits": 8,
+            "damage": 972,
+            "max": 146,
+            "average": 121.5
+          },
+          "wind_spirit:風の刃": {
+            "hits": 2,
+            "damage": 188,
+            "max": 127,
+            "average": 94
+          },
+          "map3_rime_syl:洞氷の鎖": {
+            "hits": 2,
+            "damage": 326,
+            "max": 166,
+            "average": 163
+          },
+          "map3_rime_syl:氷弾": {
+            "hits": 2,
+            "damage": 377,
+            "max": 201,
+            "average": 188.5
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 2,
+        "n": 2,
+        "battles": 8,
+        "wins": 8,
+        "meanRounds": 3.25,
+        "meanQuestions": 16.63,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 3,
+          "potion": 10,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 3198,
+        "ap": 780,
+        "gear": 22,
+        "mana": 13,
+        "moves": {
+          "wind_spirit:風刃": {
+            "hits": 3,
+            "damage": 446,
+            "max": 179,
+            "average": 148.67
+          },
+          "map3_tide_nera:水弾": {
+            "hits": 4,
+            "damage": 602,
+            "max": 198,
+            "average": 150.5
+          },
+          "eq3_tide_ghost:波間の霜": {
+            "hits": 4,
+            "damage": 764,
+            "max": 211,
+            "average": 191
+          },
+          "eq3_tide_ghost:氷弾": {
+            "hits": 7,
+            "damage": 1548,
+            "max": 266,
+            "average": 221.14
+          },
+          "eq3_tide_ghost:氷弾の拡散": {
+            "hits": 4,
+            "damage": 466,
+            "max": 145,
+            "average": 116.5
+          },
+          "map3_tide_nera:反響水弾": {
+            "hits": 5,
+            "damage": 511,
+            "max": 108,
+            "average": 102.2
+          },
+          "wind_spirit:風の刃": {
+            "hits": 2,
+            "damage": 188,
+            "max": 127,
+            "average": 94
+          },
+          "map3_rime_syl:洞氷の鎖": {
+            "hits": 2,
+            "damage": 326,
+            "max": 166,
+            "average": 163
+          },
+          "map3_rime_syl:氷弾": {
+            "hits": 2,
+            "damage": 377,
+            "max": 201,
+            "average": 188.5
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    },
+    "map3_pearl_cove": {
+      "baseline": {
+        "clear": 2,
+        "n": 2,
+        "battles": 8,
+        "wins": 8,
+        "meanRounds": 2.75,
+        "meanQuestions": 14.13,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 1,
+          "potion": 5,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 2808,
+        "ap": 660,
+        "gear": 29,
+        "mana": 13,
+        "moves": {
+          "map3_shore_kail:斬撃": {
+            "hits": 7,
+            "damage": 963,
+            "max": 180,
+            "average": 137.57
+          },
+          "map3_pearl_lamella:石弾": {
+            "hits": 3,
+            "damage": 301,
+            "max": 105,
+            "average": 100.33
+          },
+          "map3_pearl_niad:水弾": {
+            "hits": 4,
+            "damage": 464,
+            "max": 128,
+            "average": 116
+          },
+          "map3_shore_kail:潮爪": {
+            "hits": 2,
+            "damage": 315,
+            "max": 160,
+            "average": 157.5
+          },
+          "map3_pearl_klav:真珠殻の一撃": {
+            "hits": 3,
+            "damage": 529,
+            "max": 180,
+            "average": 176.33
+          },
+          "map3_pearl_klav:真珠殻割り": {
+            "hits": 1,
+            "damage": 246,
+            "max": 246,
+            "average": 246
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 2,
+        "n": 2,
+        "battles": 8,
+        "wins": 8,
+        "meanRounds": 3,
+        "meanQuestions": 14.88,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 0,
+          "potion": 7,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 2808,
+        "ap": 660,
+        "gear": 29,
+        "mana": 13,
+        "moves": {
+          "map3_shore_kail:斬撃": {
+            "hits": 6,
+            "damage": 900,
+            "max": 180,
+            "average": 150
+          },
+          "map3_pearl_lamella:石弾": {
+            "hits": 5,
+            "damage": 515,
+            "max": 126,
+            "average": 103
+          },
+          "map3_pearl_niad:水弾": {
+            "hits": 4,
+            "damage": 484,
+            "max": 140,
+            "average": 121
+          },
+          "map3_shore_kail:潮爪": {
+            "hits": 2,
+            "damage": 315,
+            "max": 160,
+            "average": 157.5
+          },
+          "map3_pearl_klav:真珠殻の一撃": {
+            "hits": 3,
+            "damage": 457,
+            "max": 180,
+            "average": 152.33
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    }
+  },
+  "version": 3,
+  "validation": "All sites on v2; the only v3 change was Aerok, which occurs exclusively on Windward Trail at this star. Re-ran both phases there on v3."
+}

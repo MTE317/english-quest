@@ -1,3 +1,4 @@
+import {encounterStatsForRun} from './encounter-stat-preview.js';
 // 世界の接続と永続の地図記録。教材のstoneIdとは別に扱う。
 export const DIRECTIONS = Object.freeze({ left: '左', forward: '直進', right: '右' });
 
@@ -8,14 +9,17 @@ export function worldNode(data, id) {
 /** 旧遠征の定義は帰還まで固定し、帰還後のみ新しい地図を使う。 */
 export function worldDataForRun(data, run) {
   if(run?.worldLayout==='map1' && data.previousEnemyRedesignWorld && run.worldEncounterRevision!==data.worldRoutes.encounterRevision) {
-    return worldDataForRun(data.previousEnemyRedesignWorld,run);
+    const previous=data.previousEnemyRedesignWorld;
+    return worldDataForRun(data.encounterStatPreview
+      ? {...previous,encounterStatPreview:data.encounterStatPreview}
+      : previous,run);
   }
   if (run?.worldLayout === 'map1' && !run.worldEncounterRevision && data.previousMap1Encounter) {
-    return { ...data, ...data.previousMap1Encounter };
+    return encounterStatsForRun({ ...data, ...data.previousMap1Encounter },run);
   }
   const config = run?.worldVersion === 1 ? data.legacyWorldRoutes
     : run?.worldVersion === 2 && !run.worldLayout ? data.previousWorldRoutes : null;
-  return config && data.worldRoutes !== config ? { ...data, worldRoutes: config } : data;
+  return encounterStatsForRun(config && data.worldRoutes !== config ? { ...data, worldRoutes: config } : data,run);
 }
 
 export function installWorldData(data, config) {
