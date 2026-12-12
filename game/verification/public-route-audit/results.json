@@ -3423,6 +3423,869 @@
   },
   {
     "route": "branches",
+    "scenario": "public65",
+    "seedIndex": 1,
+    "limit": 140,
+    "played": 140,
+    "questions": 1877,
+    "wins": 136,
+    "defeats": 4,
+    "retreats": 1,
+    "halt": null,
+    "firstUpdate": {
+      "battles": 3,
+      "trips": 1,
+      "items": 9,
+      "gear": [
+        {
+          "id": "greatsword_t2",
+          "rarity": "rare",
+          "star": 1
+        },
+        {
+          "id": "cr1_heavy_head",
+          "rarity": "common",
+          "star": 1
+        },
+        {
+          "id": "affinity_cr1_medium_body",
+          "rarity": "epic",
+          "star": 1
+        },
+        {
+          "id": "cr1_light_arm",
+          "rarity": "uncommon",
+          "star": 1
+        },
+        {
+          "id": "bracelet_t2",
+          "rarity": "epic",
+          "star": 1
+        },
+        {
+          "id": "nd_squirrel_charm",
+          "rarity": "rare",
+          "star": 1
+        },
+        {
+          "id": "greatsword_t2",
+          "rarity": "uncommon",
+          "star": 1
+        },
+        {
+          "id": "cr1_heavy_body",
+          "rarity": "rare",
+          "star": 1
+        },
+        {
+          "id": "affinity_cr1_medium_arm",
+          "rarity": "uncommon",
+          "star": 1
+        }
+      ]
+    },
+    "firstUpdateByStar": {
+      "1": {
+        "battle": 3,
+        "completedTrips": 1,
+        "id": "greatsword_t2",
+        "rarity": "rare"
+      },
+      "2": {
+        "battle": 20,
+        "completedTrips": 4,
+        "id": "greatsword_t4",
+        "rarity": "rare"
+      },
+      "3": {
+        "battle": 44,
+        "completedTrips": 6,
+        "id": "axe_2h_s3",
+        "rarity": "epic"
+      },
+      "4": {
+        "battle": 62,
+        "completedTrips": 10,
+        "id": "heavy_arm_t8",
+        "rarity": "uncommon"
+      },
+      "5": {
+        "battle": 69,
+        "completedTrips": 12,
+        "id": "medium_head_t10",
+        "rarity": "common"
+      },
+      "6": {
+        "battle": 102,
+        "completedTrips": 18,
+        "id": "affinity_cr_map4_canopy_helm",
+        "rarity": "uncommon"
+      }
+    },
+    "firstMap": {
+      "map1": {
+        "site": "map1_grassland",
+        "battle": 1,
+        "questions": 0
+      },
+      "map2": {
+        "site": "map2_sluice_ruins",
+        "battle": 16,
+        "questions": 195
+      },
+      "map3": {
+        "site": "map3_wave_shore",
+        "battle": 45,
+        "questions": 600
+      },
+      "map4": {
+        "site": "map4_ash_foothills",
+        "battle": 59,
+        "questions": 702
+      },
+      "map5": {
+        "site": "map5_transport",
+        "battle": 66,
+        "questions": 763
+      }
+    },
+    "bossAttempts": [
+      {
+        "id": "map1_well_keeper",
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 9,
+        "trip": 2,
+        "levels": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "gold": 11905,
+        "ap": [
+          55,
+          55,
+          60,
+          55,
+          55,
+          55
+        ],
+        "questions": 33,
+        "rounds": 6,
+        "outcome": "win",
+        "hp": 1150,
+        "mp": 164,
+        "living": 6
+      },
+      {
+        "id": "map1_well_keeper",
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 12,
+        "trip": 3,
+        "levels": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "gold": 9940,
+        "ap": [
+          35,
+          35,
+          40,
+          40,
+          60,
+          35
+        ],
+        "questions": 35,
+        "rounds": 6,
+        "outcome": "win",
+        "hp": 1367,
+        "mp": 222,
+        "living": 6
+      },
+      {
+        "id": "map1_well_keeper",
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 65,
+        "trip": 11,
+        "levels": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "gold": 56660,
+        "ap": [
+          790,
+          790,
+          735,
+          815,
+          865,
+          765
+        ],
+        "questions": 11,
+        "rounds": 2,
+        "outcome": "win",
+        "hp": 2300,
+        "mp": 416,
+        "living": 6
+      },
+      {
+        "id": "map5_seal_gramus",
+        "site": "map5_sealed_corridor",
+        "floor": 4,
+        "battle": 92,
+        "trip": 16,
+        "levels": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "gold": 189080,
+        "ap": [
+          1683,
+          1708,
+          1603,
+          1733,
+          1758,
+          1631
+        ],
+        "questions": 19,
+        "rounds": 5,
+        "outcome": "win",
+        "hp": 2754,
+        "mp": 275,
+        "living": 6
+      },
+      {
+        "id": "map5_null_orthez",
+        "site": "map5_sector_zero",
+        "floor": 5,
+        "battle": 112,
+        "trip": 19,
+        "levels": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gold": 242460,
+        "ap": [
+          2405,
+          2430,
+          2325,
+          2485,
+          2480,
+          2383
+        ],
+        "questions": 11,
+        "rounds": 3,
+        "outcome": "lose",
+        "hp": 2805,
+        "mp": 138,
+        "living": 6
+      },
+      {
+        "id": "map5_null_orthez",
+        "site": "map5_sector_zero",
+        "floor": 5,
+        "battle": 122,
+        "trip": 21,
+        "levels": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "gold": 274445,
+        "ap": [
+          2916,
+          2941,
+          2836,
+          2996,
+          2991,
+          2894
+        ],
+        "questions": 23,
+        "rounds": 6,
+        "outcome": "lose",
+        "hp": 3132,
+        "mp": 452,
+        "living": 6
+      },
+      {
+        "id": "map5_null_orthez",
+        "site": "map5_sector_zero",
+        "floor": 5,
+        "battle": 132,
+        "trip": 23,
+        "levels": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "gold": 297890,
+        "ap": [
+          3282,
+          3307,
+          3202,
+          3362,
+          3357,
+          3260
+        ],
+        "questions": 23,
+        "rounds": 6,
+        "outcome": "lose",
+        "hp": 3819,
+        "mp": 423,
+        "living": 6
+      }
+    ],
+    "milestones": [
+      {
+        "node": "map1_well",
+        "battle": 9,
+        "trips": 2
+      },
+      {
+        "node": "map2_sluice_ruins",
+        "battle": 20,
+        "trips": 4
+      },
+      {
+        "node": "map2_white_quarry",
+        "battle": 29,
+        "trips": 5
+      },
+      {
+        "node": "map3_wave_shore",
+        "battle": 47,
+        "trips": 7
+      },
+      {
+        "node": "map3_seabreeze_cliffs",
+        "battle": 54,
+        "trips": 8
+      },
+      {
+        "node": "map4_ash_foothills",
+        "battle": 62,
+        "trips": 10
+      },
+      {
+        "node": "map5_transport",
+        "battle": 69,
+        "trips": 12
+      },
+      {
+        "node": "map5_autonomous_district",
+        "battle": 84,
+        "trips": 15
+      },
+      {
+        "node": "map5_corrosion_lab",
+        "battle": 102,
+        "trips": 18
+      }
+    ],
+    "wipeLocations": [
+      {
+        "trip": 16,
+        "site": "map5_corrosion_lab"
+      },
+      {
+        "trip": 19,
+        "site": "map5_sector_zero"
+      },
+      {
+        "trip": 21,
+        "site": "map5_sector_zero"
+      },
+      {
+        "trip": 23,
+        "site": "map5_sector_zero"
+      }
+    ],
+    "reloads": [
+      {
+        "site": "map1_grassland",
+        "floor": 1,
+        "battle": 1,
+        "charges": []
+      },
+      {
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 9,
+        "charges": [
+          {
+            "skill": "map1_well_keeper_torrent",
+            "round": 5,
+            "targets": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "site": "map5_sector_zero",
+        "floor": 3,
+        "battle": 110,
+        "charges": [
+          {
+            "skill": "eq3_sealed_dragon_signature",
+            "round": 4,
+            "targets": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "route": "branches",
+    "scenario": "public65",
+    "seedIndex": 2,
+    "limit": 140,
+    "played": 140,
+    "questions": 2197,
+    "wins": 135,
+    "defeats": 5,
+    "retreats": 1,
+    "halt": null,
+    "firstUpdate": {
+      "battles": 3,
+      "trips": 1,
+      "items": 8,
+      "gear": [
+        {
+          "id": "dr1_reach_greatsword",
+          "rarity": "common",
+          "star": 1
+        },
+        {
+          "id": "cr1_medium_head",
+          "rarity": "rare",
+          "star": 1
+        },
+        {
+          "id": "craft_resist_elem_res_dark",
+          "rarity": "uncommon",
+          "star": 1
+        },
+        {
+          "id": "ring_t2",
+          "rarity": "common",
+          "star": 1
+        },
+        {
+          "id": "dr1_aim_gun",
+          "rarity": "epic",
+          "star": 1
+        },
+        {
+          "id": "shield_t1",
+          "rarity": "common",
+          "star": 1
+        },
+        {
+          "id": "affinity_cr1_light_head",
+          "rarity": "common",
+          "star": 1
+        },
+        {
+          "id": "staff_t2",
+          "rarity": "uncommon",
+          "star": 1
+        }
+      ]
+    },
+    "firstUpdateByStar": {
+      "1": {
+        "battle": 3,
+        "completedTrips": 1,
+        "id": "dr1_reach_greatsword",
+        "rarity": "common"
+      },
+      "2": {
+        "battle": 18,
+        "completedTrips": 4,
+        "id": "w2_sword_drill",
+        "rarity": "rare"
+      },
+      "3": {
+        "battle": 50,
+        "completedTrips": 8,
+        "id": "affinity_cr3_medium_body",
+        "rarity": "legendary"
+      },
+      "4": {
+        "battle": 68,
+        "completedTrips": 12,
+        "id": "w4_greatsword_opening",
+        "rarity": "uncommon"
+      },
+      "5": {
+        "battle": 75,
+        "completedTrips": 14,
+        "id": "heavy_arm_t10",
+        "rarity": "rare"
+      },
+      "6": {
+        "battle": 127,
+        "completedTrips": 24,
+        "id": "axe_2h_s6",
+        "rarity": "common"
+      }
+    },
+    "firstMap": {
+      "map1": {
+        "site": "map1_grassland",
+        "battle": 1,
+        "questions": 0
+      },
+      "map2": {
+        "site": "map2_sluice_ruins",
+        "battle": 16,
+        "questions": 227
+      },
+      "map3": {
+        "site": "map3_wave_shore",
+        "battle": 51,
+        "questions": 650
+      },
+      "map4": {
+        "site": "map4_ash_foothills",
+        "battle": 65,
+        "questions": 763
+      },
+      "map5": {
+        "site": "map5_transport",
+        "battle": 72,
+        "questions": 858
+      }
+    },
+    "bossAttempts": [
+      {
+        "id": "map1_well_keeper",
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 9,
+        "trip": 2,
+        "levels": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "gold": 8895,
+        "ap": [
+          70,
+          70,
+          65,
+          70,
+          70,
+          70
+        ],
+        "questions": 48,
+        "rounds": 8,
+        "outcome": "win",
+        "hp": 1120,
+        "mp": 143,
+        "living": 6
+      },
+      {
+        "id": "map1_well_keeper",
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 12,
+        "trip": 3,
+        "levels": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "gold": 9995,
+        "ap": [
+          55,
+          55,
+          45,
+          65,
+          80,
+          55
+        ],
+        "questions": 27,
+        "rounds": 5,
+        "outcome": "win",
+        "hp": 1381,
+        "mp": 223,
+        "living": 6
+      },
+      {
+        "id": "map1_well_keeper",
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 71,
+        "trip": 13,
+        "levels": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "gold": 68430,
+        "ap": [
+          1035,
+          1055,
+          940,
+          1020,
+          1155,
+          995
+        ],
+        "questions": 13,
+        "rounds": 3,
+        "outcome": "win",
+        "hp": 2423,
+        "mp": 388,
+        "living": 6
+      },
+      {
+        "id": "map5_seal_gramus",
+        "site": "map5_sealed_corridor",
+        "floor": 4,
+        "battle": 108,
+        "trip": 20,
+        "levels": [
+          13,
+          13,
+          13,
+          13,
+          13,
+          13
+        ],
+        "gold": 184290,
+        "ap": [
+          2397,
+          2444,
+          2081,
+          2409,
+          2433,
+          2136
+        ],
+        "questions": 19,
+        "rounds": 5,
+        "outcome": "lose",
+        "hp": 2668,
+        "mp": 206,
+        "living": 6
+      },
+      {
+        "id": "map5_seal_gramus",
+        "site": "map5_sealed_corridor",
+        "floor": 4,
+        "battle": 116,
+        "trip": 22,
+        "levels": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gold": 204515,
+        "ap": [
+          2717,
+          2764,
+          2401,
+          2729,
+          2753,
+          2456
+        ],
+        "questions": 27,
+        "rounds": 6,
+        "outcome": "win",
+        "hp": 2794,
+        "mp": 314,
+        "living": 6
+      },
+      {
+        "id": "map5_null_orthez",
+        "site": "map5_sector_zero",
+        "floor": 5,
+        "battle": 137,
+        "trip": 25,
+        "levels": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "gold": 297995,
+        "ap": [
+          3711,
+          3758,
+          3308,
+          3636,
+          3747,
+          3450
+        ],
+        "questions": 17,
+        "rounds": 5,
+        "outcome": "lose",
+        "hp": 3138,
+        "mp": 90,
+        "living": 6
+      }
+    ],
+    "milestones": [
+      {
+        "node": "map1_well",
+        "battle": 9,
+        "trips": 2
+      },
+      {
+        "node": "map2_sluice_ruins",
+        "battle": 26,
+        "trips": 6
+      },
+      {
+        "node": "map2_white_quarry",
+        "battle": 35,
+        "trips": 7
+      },
+      {
+        "node": "map3_wave_shore",
+        "battle": 53,
+        "trips": 9
+      },
+      {
+        "node": "map3_seabreeze_cliffs",
+        "battle": 60,
+        "trips": 10
+      },
+      {
+        "node": "map4_ash_foothills",
+        "battle": 68,
+        "trips": 12
+      },
+      {
+        "node": "map5_transport",
+        "battle": 75,
+        "trips": 14
+      },
+      {
+        "node": "map5_autonomous_district",
+        "battle": 100,
+        "trips": 19
+      },
+      {
+        "node": "map5_corrosion_lab",
+        "battle": 127,
+        "trips": 24
+      }
+    ],
+    "wipeLocations": [
+      {
+        "trip": 15,
+        "site": "map5_autonomous_district"
+      },
+      {
+        "trip": 17,
+        "site": "map5_autonomous_district"
+      },
+      {
+        "trip": 20,
+        "site": "map5_sealed_corridor"
+      },
+      {
+        "trip": 22,
+        "site": "map5_corrosion_lab"
+      },
+      {
+        "trip": 25,
+        "site": "map5_sector_zero"
+      }
+    ],
+    "reloads": [
+      {
+        "site": "map1_grassland",
+        "floor": 1,
+        "battle": 1,
+        "charges": []
+      },
+      {
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 9,
+        "charges": [
+          {
+            "skill": "map1_well_keeper_torrent",
+            "round": 4,
+            "targets": [
+              0,
+              3,
+              5,
+              4,
+              2,
+              1
+            ]
+          }
+        ]
+      },
+      {
+        "site": "map5_sector_zero",
+        "floor": 1,
+        "battle": 133,
+        "charges": [
+          {
+            "skill": "eq3_sealed_dragon_signature",
+            "round": 4,
+            "targets": [
+              2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "route": "branches",
     "scenario": "public80",
     "seedIndex": 1,
     "limit": 140,
@@ -3483,6 +4346,44 @@
           "star": 1
         }
       ]
+    },
+    "firstUpdateByStar": {
+      "1": {
+        "battle": 3,
+        "completedTrips": 1,
+        "id": "greatsword_t2",
+        "rarity": "rare"
+      },
+      "2": {
+        "battle": 20,
+        "completedTrips": 4,
+        "id": "greatsword_t4",
+        "rarity": "rare"
+      },
+      "3": {
+        "battle": 44,
+        "completedTrips": 6,
+        "id": "axe_2h_s3",
+        "rarity": "epic"
+      },
+      "4": {
+        "battle": 62,
+        "completedTrips": 10,
+        "id": "heavy_arm_t8",
+        "rarity": "uncommon"
+      },
+      "5": {
+        "battle": 69,
+        "completedTrips": 12,
+        "id": "medium_head_t10",
+        "rarity": "common"
+      },
+      "6": {
+        "battle": 95,
+        "completedTrips": 16,
+        "id": "craft_cloak_5_s6",
+        "rarity": "uncommon"
+      }
     },
     "firstMap": {
       "map1": {
@@ -3918,6 +4819,44 @@
         }
       ]
     },
+    "firstUpdateByStar": {
+      "1": {
+        "battle": 3,
+        "completedTrips": 1,
+        "id": "dr1_reach_greatsword",
+        "rarity": "common"
+      },
+      "2": {
+        "battle": 20,
+        "completedTrips": 4,
+        "id": "w2_sword_drill",
+        "rarity": "rare"
+      },
+      "3": {
+        "battle": 44,
+        "completedTrips": 6,
+        "id": "medium_head_t6",
+        "rarity": "epic"
+      },
+      "4": {
+        "battle": 62,
+        "completedTrips": 10,
+        "id": "w4_greatsword_opening",
+        "rarity": "uncommon"
+      },
+      "5": {
+        "battle": 69,
+        "completedTrips": 12,
+        "id": "w5_fist_counter",
+        "rarity": "epic"
+      },
+      "6": {
+        "battle": 131,
+        "completedTrips": 25,
+        "id": "axe_2h_s6",
+        "rarity": "common"
+      }
+    },
     "firstMap": {
       "map1": {
         "site": "map1_grassland",
@@ -4258,6 +5197,965 @@
             "round": 3,
             "targets": [
               2
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "route": "branches",
+    "scenario": "public95",
+    "seedIndex": 1,
+    "limit": 140,
+    "played": 140,
+    "questions": 1401,
+    "wins": 137,
+    "defeats": 3,
+    "retreats": 1,
+    "halt": null,
+    "firstUpdate": {
+      "battles": 3,
+      "trips": 1,
+      "items": 9,
+      "gear": [
+        {
+          "id": "greatsword_t2",
+          "rarity": "rare",
+          "star": 1
+        },
+        {
+          "id": "cr1_heavy_head",
+          "rarity": "common",
+          "star": 1
+        },
+        {
+          "id": "affinity_cr1_medium_body",
+          "rarity": "epic",
+          "star": 1
+        },
+        {
+          "id": "cr1_light_arm",
+          "rarity": "uncommon",
+          "star": 1
+        },
+        {
+          "id": "bracelet_t2",
+          "rarity": "epic",
+          "star": 1
+        },
+        {
+          "id": "nd_squirrel_charm",
+          "rarity": "rare",
+          "star": 1
+        },
+        {
+          "id": "greatsword_t2",
+          "rarity": "uncommon",
+          "star": 1
+        },
+        {
+          "id": "cr1_heavy_body",
+          "rarity": "rare",
+          "star": 1
+        },
+        {
+          "id": "affinity_cr1_medium_arm",
+          "rarity": "uncommon",
+          "star": 1
+        }
+      ]
+    },
+    "firstUpdateByStar": {
+      "1": {
+        "battle": 3,
+        "completedTrips": 1,
+        "id": "greatsword_t2",
+        "rarity": "rare"
+      },
+      "2": {
+        "battle": 20,
+        "completedTrips": 4,
+        "id": "greatsword_t4",
+        "rarity": "rare"
+      },
+      "3": {
+        "battle": 44,
+        "completedTrips": 6,
+        "id": "axe_2h_s3",
+        "rarity": "epic"
+      },
+      "4": {
+        "battle": 62,
+        "completedTrips": 10,
+        "id": "heavy_arm_t8",
+        "rarity": "uncommon"
+      },
+      "5": {
+        "battle": 69,
+        "completedTrips": 12,
+        "id": "medium_head_t10",
+        "rarity": "common"
+      },
+      "6": {
+        "battle": 99,
+        "completedTrips": 16,
+        "id": "greatsword_t12",
+        "rarity": "uncommon"
+      }
+    },
+    "firstMap": {
+      "map1": {
+        "site": "map1_grassland",
+        "battle": 1,
+        "questions": 0
+      },
+      "map2": {
+        "site": "map2_sluice_ruins",
+        "battle": 16,
+        "questions": 142
+      },
+      "map3": {
+        "site": "map3_wave_shore",
+        "battle": 45,
+        "questions": 430
+      },
+      "map4": {
+        "site": "map4_ash_foothills",
+        "battle": 59,
+        "questions": 502
+      },
+      "map5": {
+        "site": "map5_transport",
+        "battle": 66,
+        "questions": 552
+      }
+    },
+    "bossAttempts": [
+      {
+        "id": "map1_well_keeper",
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 9,
+        "trip": 2,
+        "levels": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "gold": 11965,
+        "ap": [
+          55,
+          55,
+          60,
+          55,
+          55,
+          55
+        ],
+        "questions": 26,
+        "rounds": 5,
+        "outcome": "win",
+        "hp": 1158,
+        "mp": 181,
+        "living": 6
+      },
+      {
+        "id": "map1_well_keeper",
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 12,
+        "trip": 3,
+        "levels": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "gold": 10000,
+        "ap": [
+          35,
+          35,
+          40,
+          40,
+          60,
+          35
+        ],
+        "questions": 23,
+        "rounds": 4,
+        "outcome": "win",
+        "hp": 1358,
+        "mp": 201,
+        "living": 6
+      },
+      {
+        "id": "map1_well_keeper",
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 65,
+        "trip": 11,
+        "levels": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "gold": 57240,
+        "ap": [
+          790,
+          790,
+          735,
+          815,
+          890,
+          790
+        ],
+        "questions": 9,
+        "rounds": 2,
+        "outcome": "win",
+        "hp": 2300,
+        "mp": 416,
+        "living": 6
+      },
+      {
+        "id": "map5_seal_gramus",
+        "site": "map5_sealed_corridor",
+        "floor": 4,
+        "battle": 94,
+        "trip": 16,
+        "levels": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "gold": 199085,
+        "ap": [
+          1735,
+          1819,
+          1653,
+          1738,
+          1919,
+          1735
+        ],
+        "questions": 19,
+        "rounds": 4,
+        "outcome": "win",
+        "hp": 2976,
+        "mp": 386,
+        "living": 6
+      },
+      {
+        "id": "map5_null_orthez",
+        "site": "map5_sector_zero",
+        "floor": 5,
+        "battle": 109,
+        "trip": 17,
+        "levels": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gold": 298715,
+        "ap": [
+          2399,
+          2483,
+          2317,
+          2402,
+          2583,
+          2341
+        ],
+        "questions": 20,
+        "rounds": 5,
+        "outcome": "lose",
+        "hp": 2823,
+        "mp": 336,
+        "living": 6
+      },
+      {
+        "id": "map5_null_orthez",
+        "site": "map5_sector_zero",
+        "floor": 5,
+        "battle": 119,
+        "trip": 19,
+        "levels": [
+          14,
+          14,
+          14,
+          14,
+          14,
+          14
+        ],
+        "gold": 297240,
+        "ap": [
+          2768,
+          2852,
+          2686,
+          2771,
+          2952,
+          2710
+        ],
+        "questions": 8,
+        "rounds": 3,
+        "outcome": "lose",
+        "hp": 3303,
+        "mp": 451,
+        "living": 6
+      },
+      {
+        "id": "map5_null_orthez",
+        "site": "map5_sector_zero",
+        "floor": 5,
+        "battle": 129,
+        "trip": 21,
+        "levels": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "gold": 328320,
+        "ap": [
+          3175,
+          3259,
+          3093,
+          3178,
+          3359,
+          3117
+        ],
+        "questions": 29,
+        "rounds": 7,
+        "outcome": "lose",
+        "hp": 3290,
+        "mp": 571,
+        "living": 6
+      }
+    ],
+    "milestones": [
+      {
+        "node": "map1_well",
+        "battle": 9,
+        "trips": 2
+      },
+      {
+        "node": "map2_sluice_ruins",
+        "battle": 20,
+        "trips": 4
+      },
+      {
+        "node": "map2_white_quarry",
+        "battle": 29,
+        "trips": 5
+      },
+      {
+        "node": "map3_wave_shore",
+        "battle": 47,
+        "trips": 7
+      },
+      {
+        "node": "map3_seabreeze_cliffs",
+        "battle": 54,
+        "trips": 8
+      },
+      {
+        "node": "map4_ash_foothills",
+        "battle": 62,
+        "trips": 10
+      },
+      {
+        "node": "map5_transport",
+        "battle": 69,
+        "trips": 12
+      },
+      {
+        "node": "map5_autonomous_district",
+        "battle": 86,
+        "trips": 15
+      },
+      {
+        "node": "map5_corrosion_lab",
+        "battle": 99,
+        "trips": 16
+      }
+    ],
+    "wipeLocations": [
+      {
+        "trip": 17,
+        "site": "map5_sector_zero"
+      },
+      {
+        "trip": 19,
+        "site": "map5_sector_zero"
+      },
+      {
+        "trip": 21,
+        "site": "map5_sector_zero"
+      }
+    ],
+    "reloads": [
+      {
+        "site": "map1_grassland",
+        "floor": 1,
+        "battle": 1,
+        "charges": []
+      },
+      {
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 9,
+        "charges": [
+          {
+            "skill": "map1_well_keeper_torrent",
+            "round": 4,
+            "targets": [
+              2,
+              5,
+              0,
+              1,
+              3,
+              4
+            ]
+          }
+        ]
+      },
+      {
+        "site": "map5_sector_zero",
+        "floor": 3,
+        "battle": 107,
+        "charges": [
+          {
+            "skill": "eq3_sealed_dragon_signature",
+            "round": 3,
+            "targets": [
+              1
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "route": "branches",
+    "scenario": "public95",
+    "seedIndex": 2,
+    "limit": 140,
+    "played": 140,
+    "questions": 1567,
+    "wins": 136,
+    "defeats": 4,
+    "retreats": 1,
+    "halt": null,
+    "firstUpdate": {
+      "battles": 3,
+      "trips": 1,
+      "items": 8,
+      "gear": [
+        {
+          "id": "dr1_reach_greatsword",
+          "rarity": "common",
+          "star": 1
+        },
+        {
+          "id": "cr1_medium_head",
+          "rarity": "rare",
+          "star": 1
+        },
+        {
+          "id": "craft_resist_elem_res_dark",
+          "rarity": "uncommon",
+          "star": 1
+        },
+        {
+          "id": "ring_t2",
+          "rarity": "common",
+          "star": 1
+        },
+        {
+          "id": "dr1_aim_gun",
+          "rarity": "epic",
+          "star": 1
+        },
+        {
+          "id": "shield_t1",
+          "rarity": "common",
+          "star": 1
+        },
+        {
+          "id": "affinity_cr1_light_head",
+          "rarity": "common",
+          "star": 1
+        },
+        {
+          "id": "staff_t2",
+          "rarity": "uncommon",
+          "star": 1
+        }
+      ]
+    },
+    "firstUpdateByStar": {
+      "1": {
+        "battle": 3,
+        "completedTrips": 1,
+        "id": "dr1_reach_greatsword",
+        "rarity": "common"
+      },
+      "2": {
+        "battle": 20,
+        "completedTrips": 4,
+        "id": "w2_sword_drill",
+        "rarity": "rare"
+      },
+      "3": {
+        "battle": 44,
+        "completedTrips": 6,
+        "id": "medium_head_t6",
+        "rarity": "epic"
+      },
+      "4": {
+        "battle": 62,
+        "completedTrips": 10,
+        "id": "w4_greatsword_opening",
+        "rarity": "uncommon"
+      },
+      "5": {
+        "battle": 69,
+        "completedTrips": 12,
+        "id": "w5_fist_counter",
+        "rarity": "epic"
+      },
+      "6": {
+        "battle": 103,
+        "completedTrips": 18,
+        "id": "cr_map4_primordial_mail",
+        "rarity": "epic"
+      }
+    },
+    "firstMap": {
+      "map1": {
+        "site": "map1_grassland",
+        "battle": 1,
+        "questions": 0
+      },
+      "map2": {
+        "site": "map2_sluice_ruins",
+        "battle": 16,
+        "questions": 155
+      },
+      "map3": {
+        "site": "map3_wave_shore",
+        "battle": 45,
+        "questions": 382
+      },
+      "map4": {
+        "site": "map4_ash_foothills",
+        "battle": 59,
+        "questions": 464
+      },
+      "map5": {
+        "site": "map5_transport",
+        "battle": 66,
+        "questions": 540
+      }
+    },
+    "bossAttempts": [
+      {
+        "id": "map1_well_keeper",
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 9,
+        "trip": 2,
+        "levels": [
+          3,
+          3,
+          3,
+          3,
+          3,
+          3
+        ],
+        "gold": 8835,
+        "ap": [
+          70,
+          70,
+          65,
+          70,
+          70,
+          70
+        ],
+        "questions": 24,
+        "rounds": 4,
+        "outcome": "win",
+        "hp": 1106,
+        "mp": 151,
+        "living": 6
+      },
+      {
+        "id": "map1_well_keeper",
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 12,
+        "trip": 3,
+        "levels": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "gold": 10295,
+        "ap": [
+          55,
+          55,
+          45,
+          65,
+          80,
+          55
+        ],
+        "questions": 22,
+        "rounds": 4,
+        "outcome": "win",
+        "hp": 1407,
+        "mp": 230,
+        "living": 6
+      },
+      {
+        "id": "map1_well_keeper",
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 65,
+        "trip": 11,
+        "levels": [
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "gold": 67055,
+        "ap": [
+          940,
+          940,
+          830,
+          925,
+          1040,
+          940
+        ],
+        "questions": 9,
+        "rounds": 2,
+        "outcome": "win",
+        "hp": 2407,
+        "mp": 413,
+        "living": 6
+      },
+      {
+        "id": "map5_seal_gramus",
+        "site": "map5_sealed_corridor",
+        "floor": 4,
+        "battle": 86,
+        "trip": 14,
+        "levels": [
+          11,
+          11,
+          11,
+          11,
+          11,
+          11
+        ],
+        "gold": 164420,
+        "ap": [
+          1728,
+          1728,
+          1566,
+          1713,
+          1828,
+          1728
+        ],
+        "questions": 12,
+        "rounds": 4,
+        "outcome": "lose",
+        "hp": 2638,
+        "mp": 120,
+        "living": 6
+      },
+      {
+        "id": "map5_seal_gramus",
+        "site": "map5_sealed_corridor",
+        "floor": 4,
+        "battle": 94,
+        "trip": 16,
+        "levels": [
+          12,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "gold": 182685,
+        "ap": [
+          2068,
+          2068,
+          1906,
+          2053,
+          2168,
+          2068
+        ],
+        "questions": 23,
+        "rounds": 7,
+        "outcome": "win",
+        "hp": 2835,
+        "mp": 299,
+        "living": 6
+      },
+      {
+        "id": "map5_null_orthez",
+        "site": "map5_sector_zero",
+        "floor": 5,
+        "battle": 113,
+        "trip": 19,
+        "levels": [
+          15,
+          15,
+          15,
+          15,
+          15,
+          15
+        ],
+        "gold": 311660,
+        "ap": [
+          3005,
+          2975,
+          2813,
+          2960,
+          3075,
+          2975
+        ],
+        "questions": 7,
+        "rounds": 3,
+        "outcome": "lose",
+        "hp": 2921,
+        "mp": 200,
+        "living": 6
+      },
+      {
+        "id": "map5_null_orthez",
+        "site": "map5_sector_zero",
+        "floor": 5,
+        "battle": 123,
+        "trip": 21,
+        "levels": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "gold": 312065,
+        "ap": [
+          3497,
+          3467,
+          3305,
+          3452,
+          3567,
+          3467
+        ],
+        "questions": 20,
+        "rounds": 5,
+        "outcome": "lose",
+        "hp": 3533,
+        "mp": 393,
+        "living": 6
+      },
+      {
+        "id": "map5_null_orthez",
+        "site": "map5_sector_zero",
+        "floor": 5,
+        "battle": 133,
+        "trip": 23,
+        "levels": [
+          16,
+          16,
+          16,
+          16,
+          16,
+          16
+        ],
+        "gold": 351025,
+        "ap": [
+          3996,
+          3966,
+          3804,
+          3951,
+          4066,
+          3966
+        ],
+        "questions": 30,
+        "rounds": 6,
+        "outcome": "win",
+        "hp": 3636,
+        "mp": 453,
+        "living": 6
+      },
+      {
+        "id": "map5_null_azravel",
+        "site": "map5_sector_zero",
+        "floor": 10,
+        "battle": 138,
+        "trip": 23,
+        "levels": [
+          17,
+          17,
+          17,
+          17,
+          17,
+          17
+        ],
+        "gold": 392735,
+        "ap": [
+          4242,
+          4212,
+          4050,
+          4197,
+          4270,
+          4170
+        ],
+        "questions": 13,
+        "rounds": 3,
+        "outcome": "lose",
+        "hp": 3837,
+        "mp": 214,
+        "living": 6
+      }
+    ],
+    "milestones": [
+      {
+        "node": "map1_well",
+        "battle": 9,
+        "trips": 2
+      },
+      {
+        "node": "map2_sluice_ruins",
+        "battle": 20,
+        "trips": 4
+      },
+      {
+        "node": "map2_white_quarry",
+        "battle": 29,
+        "trips": 5
+      },
+      {
+        "node": "map3_wave_shore",
+        "battle": 47,
+        "trips": 7
+      },
+      {
+        "node": "map3_seabreeze_cliffs",
+        "battle": 54,
+        "trips": 8
+      },
+      {
+        "node": "map4_ash_foothills",
+        "battle": 62,
+        "trips": 10
+      },
+      {
+        "node": "map5_transport",
+        "battle": 69,
+        "trips": 12
+      },
+      {
+        "node": "map5_autonomous_district",
+        "battle": 78,
+        "trips": 13
+      },
+      {
+        "node": "map5_corrosion_lab",
+        "battle": 103,
+        "trips": 18
+      }
+    ],
+    "wipeLocations": [
+      {
+        "trip": 14,
+        "site": "map5_sealed_corridor"
+      },
+      {
+        "trip": 19,
+        "site": "map5_sector_zero"
+      },
+      {
+        "trip": 21,
+        "site": "map5_sector_zero"
+      },
+      {
+        "trip": 23,
+        "site": "map5_sector_zero"
+      }
+    ],
+    "reloads": [
+      {
+        "site": "map1_grassland",
+        "floor": 1,
+        "battle": 1,
+        "charges": []
+      },
+      {
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 9,
+        "charges": [
+          {
+            "skill": "map1_well_keeper_torrent",
+            "round": 4,
+            "targets": [
+              0,
+              2,
+              3,
+              4,
+              1,
+              5
+            ]
+          }
+        ]
+      },
+      {
+        "site": "map1_well",
+        "floor": 3,
+        "battle": 12,
+        "charges": [
+          {
+            "skill": "map1_well_keeper_strike",
+            "round": 3,
+            "targets": [
+              3
+            ]
+          }
+        ]
+      },
+      {
+        "site": "map5_sector_zero",
+        "floor": 4,
+        "battle": 112,
+        "charges": [
+          {
+            "skill": "eq3_sealed_dragon_signature",
+            "round": 3,
+            "targets": [
+              3
             ]
           }
         ]

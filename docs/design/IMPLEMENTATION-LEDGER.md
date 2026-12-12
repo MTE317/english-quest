@@ -1,6 +1,6 @@
 # 大規模刷新 実装管理台帳
 
-2026-12-12 更新。基準は [#572反映後の `main`（`eb22d74c`）](https://github.com/MTE317/english-quest/commit/eb22d74cf39d2125d08c5b7686c628142722b91f)。
+2026-12-12 更新。本番の保存修正は [#581（`cf069412`）](https://github.com/MTE317/english-quest/pull/581)。通し検証の計測基準は [#572反映後の `main`（`eb22d74c`）](https://github.com/MTE317/english-quest/commit/eb22d74cf39d2125d08c5b7686c628142722b91f)。
 
 **公開版では、新規パーティーに全50職・849技能が適用される。敵の新行動はMAP1〜5の全45地点・236種を配信済み。草原・井戸の★1装備87銘柄はローカル試遊で使用できる。** [公開ゲーム](https://mte317.github.io/english-quest/game/) · [スキル公開 #562](https://github.com/MTE317/english-quest/pull/562) · [敵行動の最終公開 #572](https://github.com/MTE317/english-quest/pull/572) · [装備試遊 #564](https://github.com/MTE317/english-quest/pull/564)
 
@@ -10,10 +10,10 @@
 | --- | --- | --- |
 | ジョブ・技能 | **全50職・849技能を公開**。アクティブ461・パッシブ338・奥義50・共通0。新規パーティーに適用。基礎容量はアクティブ15・パッシブ15、奥義は1枠。 | 設計IDとロード済みIDの全件一致、刷新関連テスト105件。個々の効果や組み合わせ、全地域を通したバランス調整は継続。 [統合前の検証 #559](https://github.com/MTE317/english-quest/pull/559) · [main統合 #560](https://github.com/MTE317/english-quest/pull/560) · [公開 #562](https://github.com/MTE317/english-quest/pull/562) |
 | 敵の新行動 | **MAP1〜5の45/45地点・236/236種を本番に反映**。新規遠征に世代7を保存し、既存遠征の世代を保持。 | 各MAPの実戦エンジン比較とCI、公開ブラウザーで新規出発と再読込を確認。地点ごとの固定装備比較は新規開始からの全45地点通し攻略を意味しない。 [#572最終記録](https://github.com/MTE317/english-quest/pull/572) |
-| 装備・重量制 | **草原・井戸の★1装備87銘柄をmainに統合し、ローカル試遊で有効**。武器・頭・胴・腕・盾が対象。公開設定はOFF。 | 取得経路、重量と固定効果、装備・再読込を確認。グラム調整後の80%正答・初回帰還の比較では公開装備22/32勝、重量＋再設計装備21/32勝。公開判断と他地点・上位★の実装は残件。 [装備設計 #507](https://github.com/MTE317/english-quest/pull/507) · [試遊 #564](https://github.com/MTE317/english-quest/pull/564) · [起動・比較手順](../../game/verification/intro-equipment-trial/README.md) |
+| 装備・重量制 | **草原・井戸の★1装備87銘柄をmainに統合し、ローカル試遊で有効**。武器・頭・胴・腕・盾が対象。公開設定はOFF。 | 取得経路、重量と固定効果、装備・再読込を確認。グラム調整後の80%正答・初回帰還の比較では公開装備22/32勝、重量＋再設計装備21/32勝。他の★1地点は対象外。★2〜7の武器・頭・胴・腕・盾は試遊PR [#573](https://github.com/MTE317/english-quest/pull/573)〜[#579](https://github.com/MTE317/english-quest/pull/579)、マント・装飾品は別の試遊 [#582](https://github.com/MTE317/english-quest/pull/582)。本番公開はしていない。 [装備設計 #507](https://github.com/MTE317/english-quest/pull/507) · [試遊 #564](https://github.com/MTE317/english-quest/pull/564) · [起動・比較手順](../../game/verification/intro-equipment-trial/README.md) |
 | エンチャント再設計 | 56系統・181効果IDを設計。実装検証は一部の効果が対象。 | 属性ダメージや装飾品の属性耐性などを個別検証。新しい抽選幅・重み・重複や上限の一括適用は残件。 [設計 #507](https://github.com/MTE317/english-quest/pull/507) · [属性補正 #533](https://github.com/MTE317/english-quest/pull/533) · [耐性 #536](https://github.com/MTE317/english-quest/pull/536) |
-| 敵の弱点・耐性と編成 | 先行版の相性236体は実装済み。最新の相性再査定236体・新編成521件は隔離検証まで。 | 45地点・5,316ケースで遭遇生成を確認。相性変更後にその進行段階の技能や装備で対策できるか、自然進行と公開反映は残件。 [先行版 #429](https://github.com/MTE317/english-quest/pull/429) · [編成候補 #527](https://github.com/MTE317/english-quest/pull/527) · [相性候補 #528](https://github.com/MTE317/english-quest/pull/528) · [検証 #537](https://github.com/MTE317/english-quest/pull/537) |
-| 統合バランス・自然進行 | 代表戦闘と序盤の比較を実施。 | [公開設定の新規6人通し検証](../../game/verification/public-route-audit/README.md)を開始。新技能・新装備・新敵行動を一緒に使った全45地点の通し攻略、進行に沿った戦闘難度・学習量・資源収支の確認は残件。 [代表戦闘 #539](https://github.com/MTE317/english-quest/pull/539) · [序盤比較 #563](https://github.com/MTE317/english-quest/pull/563) · [装備比較 #564](https://github.com/MTE317/english-quest/pull/564) |
+| 敵の弱点・耐性と編成 | 先行版の相性236体は実装済み。最新の相性再査定236体・新編成521件は隔離検証まで。 | 45地点・5,316ケースで遭遇生成を確認。相性変更後にその進行段階の技能や装備で対策できるか、MAP1の草原・井戸・旧道は [#580](https://github.com/MTE317/english-quest/pull/580) で現行戦術・編成のまま比較。候補の公開は未実施、他6地点での実戦効果は未確認。 [先行版 #429](https://github.com/MTE317/english-quest/pull/429) · [編成候補 #527](https://github.com/MTE317/english-quest/pull/527) · [相性候補 #528](https://github.com/MTE317/english-quest/pull/528) · [検証 #537](https://github.com/MTE317/english-quest/pull/537) |
+| 統合バランス・自然進行 | 代表戦闘と序盤の比較を実施。 | [公開設定の新規6人通し検証](../../game/verification/public-route-audit/README.md)を開始。本番装備で別経路からMAP1〜5の入場を確認。最終区画は未踏破。全45地点の通し攻略と、試遊装備の自然進行・公開判断は未完。 [代表戦闘 #539](https://github.com/MTE317/english-quest/pull/539) · [序盤比較 #563](https://github.com/MTE317/english-quest/pull/563) · [装備比較 #564](https://github.com/MTE317/english-quest/pull/564) |
 
 ## 敵行動のMAP別進捗
 
