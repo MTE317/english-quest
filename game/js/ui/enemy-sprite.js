@@ -250,8 +250,15 @@ const byDungeon = new Map([
   ['region1_g', new Set(['skeleton', 'fort_bandit', 'stone_statue', 'paper_golem', 'rock_troll', 'stone_giant'])],
 ]);
 
+const spriteAliases = new Map([
+  ['map1_old_road_knight', 'map1_castle_knight'],
+  ['map1_highway_fang_goblin', 'goblin'],
+  ['map1_field_great_mantis', 'eq3_mantis'],
+  ['map1_hill_crown_florula', 'map1_florula'],
+]);
+
 export function enemySpriteUrl(dungeonId, monsterId) {
-  if (/^map[1-5]_/.test(dungeonId ?? '')) return sprites.get(monsterId);
+  if (/^map[1-5]_/.test(dungeonId ?? '')) return sprites.get(spriteAliases.get(monsterId) ?? monsterId);
   return byDungeon.get(dungeonId)?.has(monsterId) ? sprites.get(monsterId) : undefined;
 }
 

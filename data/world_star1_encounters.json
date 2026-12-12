@@ -1,0 +1,100 @@
+{
+  "revision": "world-enemy-v3",
+  "levelChanges": {
+    "map1_well_keeper": {"level": 7},
+    "wolf_pup": {"level": 6, "hp": 380, "str": 66},
+    "eq3_shadow_scout": {"level": 7, "hp": 345, "str": 72},
+    "m01_006": {"level": 6},
+    "map1_bounty_almiraj": {"level": 8},
+    "map1_bounty_oberon": {"level": 10}
+  },
+  "oldRoad": {
+    "formations": [
+      [[50, ["goblin", "wolf_pup"]], [50, ["m01_002", "wolf_pup"]]],
+      [[50, ["eq3_shadow_scout", "wolf_pup"]], [25, ["eq3_shadow_scout", "m01_002"]], [25, ["eq3_shadow_scout", "goblin", "wolf_pup"]]]
+    ],
+    "boss": {
+      "id": "map1_old_road_knight",
+      "name": "朽門の騎士",
+      "icon": "🛡️",
+      "types": ["golem"],
+      "weak": ["blunt", "thunder"],
+      "resist": ["slash"],
+      "statusAffinity": {"blind": "〇", "bleed": "〇", "petrify": "×", "doom": "×"},
+      "stats": {"level": 10, "hp": 2400, "mp": 16, "str": 106, "mag": 50, "def": 30, "res": 24, "spd": 31},
+      "exp": 75,
+      "ap": 16,
+      "materials": ["朽ちた門番の鎧片", "朽門の紋章", "essence_machine_1"],
+      "actions": [
+        {"id":"slash","name":"門守りの斬撃","kind":"attack","type":"physical","element":"slash","targets":1,"power":0.95,"weight":65,"mp":0,"cooldown":0},
+        {"id":"sweep","name":"横薙ぎ","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.65,"weight":35,"mp":2,"cooldown":1,"when":{"minPlayerTargets":2}},
+        {"id":"crush","name":"門砕き","kind":"charge","type":"physical","element":"blunt","targets":1,"power":1.45,"weight":0,"mp":4,"cooldown":2,"selector":"lowestHpRatio","when":{"fromRound":2,"selfHpAtMost":65},"showTarget":true,"release":"endOfNextRound","chargeGroup":"charge","priority":1,"maxUses":1}
+      ]
+    },
+    "shield": {
+      "id": "u_old_road_knight_shield",
+      "name": "旧道守りの盾",
+      "base": {"DEF": 6, "RES": 2, "HP": 2},
+      "fixed": {"PHYS_CUT": 3}
+    }
+  },
+  "strongEncounters": {
+    "map1_highway": {
+      "floor": 3,
+      "enemy": {
+        "id": "map1_highway_fang_goblin",
+        "name": "荒牙のゴブリン",
+        "icon": "👹",
+        "types": ["humanoid"],
+        "weak": ["slash", "pierce", "fire"],
+        "stats": {"level": 8, "hp": 420, "mp": 8, "str": 82, "mag": 35, "def": 19, "res": 14, "spd": 26},
+        "exp": 25,
+        "ap": 7,
+        "materials": ["荒牙の腰布", "荒牙の棍棒片", "essence_humanoid_demon_1"],
+        "actions": [
+          {"id":"club","name":"荒打ち","kind":"attack","type":"physical","element":"blunt","targets":1,"power":1,"weight":75,"mp":0,"cooldown":0},
+          {"id":"rage","name":"荒牙の咆哮","kind":"buff","type":"physical","targets":"self","weight":25,"mp":2,"cooldown":2,"selector":"self","stat":"str","rate":0.2,"turns":2,"maxUses":1}
+        ]
+      }
+    },
+    "map1_field": {
+      "floor": 4,
+      "earlySwap": {"before": 3, "from": "wolf_pup", "to": "map1_carabus"},
+      "enemy": {
+        "id": "map1_field_great_mantis",
+        "name": "大鎌のカマバネ",
+        "icon": "🐛",
+        "types": ["insect"],
+        "weak": ["blunt", "fire", "wind"],
+        "stats": {"level": 9, "hp": 450, "mp": 8, "str": 84, "mag": 30, "def": 17, "res": 15, "spd": 38},
+        "exp": 29,
+        "ap": 8,
+        "materials": ["大鎌の殻", "鋭い大鎌翅", "essence_wing_bug_1"],
+        "actions": [
+          {"id":"cut","name":"大鎌の斬撃","kind":"attack","type":"physical","element":"slash","targets":1,"power":1,"weight":65,"mp":0,"cooldown":0},
+          {"id":"sweep","name":"旋回斬り","kind":"attack","type":"physical","element":"slash","targets":2,"power":0.68,"weight":35,"mp":2,"cooldown":1,"when":{"minPlayerTargets":2}}
+        ]
+      }
+    },
+    "map1_hill": {
+      "floor": 3,
+      "earlySwap": {"before": 3, "from": "m01_006", "to": "map1_florula"},
+      "enemy": {
+        "id": "map1_hill_crown_florula",
+        "name": "花冠のフロルラ",
+        "icon": "🌸",
+        "types": ["plant"],
+        "weak": ["blunt", "fire", "water"],
+        "resist": ["earth"],
+        "stats": {"level": 10, "hp": 480, "mp": 12, "str": 31, "mag": 80, "def": 18, "res": 23, "spd": 27},
+        "exp": 33,
+        "ap": 9,
+        "materials": ["花冠の花弁", "花冠の種核", "essence_earth_1"],
+        "actions": [
+          {"id":"seed","name":"花冠の種弾","kind":"attack","type":"magic","element":"earth","targets":1,"power":0.95,"weight":65,"mp":0,"cooldown":0},
+          {"id":"bloom","name":"根の波","kind":"attack","type":"magic","element":"earth","targets":2,"power":0.65,"weight":35,"mp":2,"cooldown":1,"when":{"minPlayerTargets":2}}
+        ]
+      }
+    }
+  }
+}

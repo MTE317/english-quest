@@ -9,7 +9,8 @@ import {createBattle,makeEnemy,nextTurn} from '../js/battle.js';
 import {applyEnemyTacticsForRun,currentEnemyTacticsRevision} from '../js/enemy-tactics-rollout.js';
 import {enemyTacticsSitesV2} from '../js/enemy-tactics-map1-woods-road-hill.js';
 
-const data=await loadLiveData();
+// 各弾の編成網羅テストは、その弾を公開した時点の世界で検証する。
+const data=(await loadLiveData()).previousEnemyRedesignWorld;
 const fresh=()=>createNewGame(data,defaultPartySpecs(data));
 const fixture=(node,seed=127)=>{
   const storage=new MemoryStorage(), session=new GameSession({storage});

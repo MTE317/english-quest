@@ -1,3 +1,4 @@
+import { installStar1Encounters } from './world-star1-encounters.js';
 import {installIntroEquipmentTrial} from './intro-equipment-trial.js';
 import { validateWeightRules } from './equipment-weight.js';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=status-after-mnd-1';
@@ -299,7 +300,7 @@ export function buildGameData(raw) {
   }
   installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial,raw.star3EquipmentTrial,raw.star4EquipmentTrial,raw.star5EquipmentTrial,raw.star6EquipmentTrial,raw.star7EquipmentTrial],raw.cloakAccessoryTrial);
   validateDropRefresh(world);
-  return world;
+  return raw.worldStar1Encounters ? installStar1Encounters(world, raw.worldStar1Encounters) : world;
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
@@ -520,6 +521,7 @@ export function loadGameData({ publishEquipment = true } = {}) {
         const world = await loadOptional('world_enemy_redesign.json');
         if (world) {
           raw.worldEnemyRedesign = world.data;
+          raw.worldStar1Encounters = (await loadOptional('world_star1_encounters.json'))?.data;
           raw.map1Crafting = (await loadJson('map1_crafting.json')).data;
           raw.monsterMaterialDrops = (await loadJson('monster_material_drops_v2.json')).data;
           raw.materialCraftRecipes = (await loadJson('material_craft_recipes_v2.json')).data;
