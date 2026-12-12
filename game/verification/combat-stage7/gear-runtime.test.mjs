@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { loadLiveData } from '../difficulty-design/live-data.mjs';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
 import { equipmentArmorStats, weaponPower, computeStats, gearDef, gearEffects } from '../../js/character.js';
+import { equipmentWeight } from '../../js/equipment-weight.js';
 import { makeEnemy } from '../../js/battle.js';
 import { createStage7,startStage7Battle,stage7Resolve } from './runtime.mjs';
 import { stage7EquipmentCoverage, equipStage7Common, equipStage7Progression } from './gear-runtime.mjs';
@@ -17,6 +18,8 @@ const fallback={
   dr1_guard_sword:{id:'dr1_guard_sword',slot:'weapon',star:1,category:'sword',hands:1,name:'衛兵の剣',weight:3,base:{weaponPower:27},fixedEffects:[{id:'DEF',amount:3,registryStatus:'linked'}]},
   greatsword_t2:{id:'greatsword_t2',slot:'weapon',star:1,category:'greatsword',hands:2,name:'鉄の大剣',weight:6,base:{weaponPower:47}},
   small_shield_t1:{id:'small_shield_t1',slot:'shield',star:1,category:'small_shield',name:'小盾',weight:2,base:{DEF:4,HP:0,MP:0,RES:1}},
+  cr1_ring:{id:'cr1_ring',slot:'accessory',star:1,category:'ring',name:'小鬼の指輪',weight:0,base:{STR:3},fixedEffects:[{id:'NORMAL_DMG',amount:6,registryStatus:'linked'}]},
+  ring_t2:{id:'ring_t2',slot:'accessory',star:1,category:'ring',name:'赤銅の指輪',weight:0,base:{STR:4}},
   staff_t2:{id:'staff_t2',slot:'weapon',star:1,category:'staff',hands:1,name:'鉄の杖',weight:3,base:{weaponPower:26},spellSupport:13},
 };
 const row=id=>master?.equipment?.find(x=>x.id===id)??fallback[id];
@@ -127,4 +130,55 @@ test('two-handed progression obeys shield rules, invalid values are transactiona
   const a=strike(0),b=strike(10);
   assert.equal(a.power,47);
   assert(a.damage>0&&b.damage>a.damage);
+});
+
+test('designed accessory and a current common affix affect real combat once in two zero-weight slots',()=>{
+  const ring=row('cr1_ring');
+  const run=(position,enchantment=0,withFixed=true)=>{
+    const session=createStage7(data,game,{verification:true,sources:master??undefined});
+    const member=session.game.party.find(m=>m.job==='warrior');
+    const before=computeStats(session.data,member);
+    const weight=equipmentWeight(session.data,member);
+    const opts={rarity:'rare',enhancement:enchantment,affixPositions:position};
+    const a=equipStage7Progression(session,member,'accessory1',withFixed?ring:{...ring,fixedEffects:[]},opts);
+    const b=equipStage7Common(session,member,'accessory2',row('ring_t2'));
+    assert(a.gear.uid!==b.gear.uid);
+    assert.deepEqual(equipmentWeight(session.data,member),weight);
+    assert.equal(gearEffects(a.gear,a.def,session.data,member).NORMAL_DMG,withFixed?6:undefined);
+    assert.equal(equipmentArmorStats(session.data,member,b.gear).str,4);
+    const stats=computeStats(session.data,member);
+    assert((stats.str??0)>(before.str??0));
+    const enemy=makeEnemy(session.data,'goblin',{lv:1});
+    enemy.hp=10000;enemy.maxHp=10000;enemy.evasion=0;
+    const battle=startStage7Battle(session,{enemies:[enemy],seed:51,firstBattle:true});
+    battle.turn={side:'ally',i:session.game.party.indexOf(member),bleedProcessed:true};
+    stage7Resolve(session,battle,{type:'attack',target:0},{wordId:'gear-affix-test'},true);
+    return {damage:10000-enemy.hp,affix:a.gear.affixes.STR,stat:stats.str,
+      base:equipmentArmorStats(session.data,member,a.gear).str};
+  };
+  const plain=run({},0,false);
+  const noAffix=run({});
+  const withAffix=run({STR:1});
+  const enhanced=run({STR:1},10);
+  assert(plain.damage>0&&noAffix.damage>plain.damage&&withAffix.damage>noAffix.damage);
+  assert.equal(noAffix.stat,plain.stat);
+  assert.equal(withAffix.base,noAffix.base);
+  assert.equal(withAffix.stat-noAffix.stat,Math.ceil(withAffix.affix));
+  assert.equal(enhanced.affix,withAffix.affix);
+  assert(enhanced.base>withAffix.base&&enhanced.damage>withAffix.damage);
+});
+
+test('affix position, slot budget, unsupported triggers, and fixed duplicate validation preserve state',()=>{
+  const session=createStage7(data,game,{verification:true,sources:master??undefined});
+  const member=session.game.party.find(m=>m.job==='warrior'),original=structuredClone(session.game);
+  const defs=session.data.equipment;
+  const attempt=(affixPositions,rarity='rare')=>equipStage7Progression(session,member,'accessory1',row('cr1_ring'),{rarity,affixPositions});
+  assert.throws(()=>attempt({STR:0},'common'),/slot count/);
+  assert.throws(()=>attempt({STR:0,DEX:0,HP:0}),/slot count/);
+  assert.throws(()=>attempt({STR:1.1}),/Unsupported/);
+  assert.throws(()=>attempt({'STATUS_ON_HIT:poison':0}),/Unsupported/);
+  assert.throws(()=>attempt({NORMAL_DMG:0}),/Unsupported/);
+  assert.throws(()=>equipStage7Common(session,member,'accessory1',{...row('ring_t2'),base:{MAG:4}}),/primary/);
+  assert.deepEqual(session.game,original);
+  assert.equal(session.data.equipment,defs);
 });
