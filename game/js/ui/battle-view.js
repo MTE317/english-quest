@@ -10,7 +10,7 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { battleMaxHp, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=forest-approach-1';
+import { battleMaxHp, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyChargeTargetLabel, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=enemy-tactics-map1-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=status-after-mnd-1';
 import { maxHp, maxMp } from '../character.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -547,7 +547,9 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const intent = enemyIntent(data, enemy, b.round);
       const pendingEnemyTurn = b.queue?.some(turn => turn.side === 'enemy' && turn.i === index)
         || (b.turn?.side === 'enemy' && b.turn.i === index);
-      const intentCue = enemy.hp > 0 && (intent.warning || (intent.sweep && pendingEnemyTurn)) ? intent.cue : '';
+      const targetLabel = enemyChargeTargetLabel(enemy,g.party);
+      const intentCue = enemy.hp > 0 && (intent.warning || (intent.sweep && pendingEnemyTurn))
+        ? intent.cue + (targetLabel ? `（対象：${targetLabel}）` : '') : '';
       const affinity = affinities.get(index);
       const affinityLabel = affinityLabelFor(b, affinity);
       const art = battleEnemyArt(run.dungeonId, enemy);

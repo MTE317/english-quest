@@ -4224,6 +4224,12 @@ const ENEMY_CHARGE_CUES = new Map([
   ['iron_worm_strike', '地中に潜った'],
 ]);
 
+export function enemyChargeTargetLabel(enemy, party) {
+  const charge=enemy.redesignCharge;
+  if (!charge?.skill.showTarget) return '';
+  return charge.skill.targets==='all' ? '全体' : charge.targets.map(i=>party[i]?.name).filter(Boolean).join('・');
+}
+
 function enemyChargeCue(skill) {
   return ENEMY_CHARGE_CUES.get(skill?.id) ?? (skill?.magic ? '魔力を集めている' : '力をためている');
 }
@@ -4587,7 +4593,9 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   const intent = redesigned ? {sweep:false,power:1} : enemyIntent(data, enemy, b.round);
   const eligibleV2=alive.filter(i=>(enemy.sureHit||!isAirborne(b,i))&&!b.allies[i].statuses?.petrify);
   const options=redesigned&&!charge?redesignChoices(data,game,b,e,eligibleV2,maxHp):[];
-  const selected=options.length?weighted(b,options,x=>x.skill.weight):null;
+  const priority=options.filter(x=>x.skill.priority>0).sort((a,c)=>a.skill.priority-c.skill.priority)[0];
+  const weightedOptions=options.filter(x=>x.skill.weight>0);
+  const selected=priority??(weightedOptions.length?weighted(b,weightedOptions,x=>x.skill.weight):null);
   const choices = !redesigned&&!intent.sweep ? enemySkillChoices(data,enemy,b.enemies,b.round) : [];
   const skill = redesigned?(charge?.skill??selected?.skill):intent.skill ?? (choices.length ? weighted(b,choices,s=>s.weight) : null);
   if(redesigned&&!skill){announce('待機');log(b,enemy.name+'は様子を見ている');finish();return;}
@@ -4597,7 +4605,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     if(skill.selector==='highestAttack')pool.sort((a,c)=>{const x=battleStats(data,game,b,a),y=battleStats(data,game,b,c);return Math.max(y.str,y.mag)-Math.max(x.str,x.mag)||a-c;});
     const targets=[];
     const taunter=enemy.statuses.taunt?.actor;
-    if(count===1&&pool.includes(taunter)&&!['sleep','freeze','petrify','stun','paralysis'].some(id=>b.allies[taunter].statuses[id]))targets.push(taunter);
+    if(count===1&&!skill.showTarget&&pool.includes(taunter)&&!['sleep','freeze','petrify','stun','paralysis'].some(id=>b.allies[taunter].statuses[id]))targets.push(taunter);
     while(targets.length<count&&pool.some(i=>!targets.includes(i))){
       const available=pool.filter(i=>!targets.includes(i));
       targets.push(skill.selector?available[0]:weighted(b,available,i=>1+bval(b.allies[i].buffs,'taunt')*f(data,'taunt_weight')));
@@ -4610,7 +4618,8 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     enemy.redesignCharge = { round: b.round + 1, skill, targets };
     const cue = enemyChargeCue(skill);
     announce(cue);
-    log(b, `${enemy.name}は${cue}`);
+    const targetLabel=enemyChargeTargetLabel(enemy,game.party);
+    log(b, `${enemy.name}は${cue}${targetLabel ? `（対象：${targetLabel}）` : ''}`);
     finish();
     return;
   }
