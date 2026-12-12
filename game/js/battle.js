@@ -1593,6 +1593,10 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   // パッシブ：武器・属性・種別へのダメージ、ピンチのときのダメージ
   let pm = 1;
   const modernAffixes=affixBattleV2(data,b);
+  // Opt-in C50/Affix V2 trial: only the existing ELEM_DMG reader is
+  // classified here. Passives, fields and weakness effects stay on their old paths.
+  const separateEquipmentElement = split && modernAffixes
+    && formula.equipmentElements === 'C50' && formula.outgoingElementGroup === 'equipment-v1';
   const triggered= reaction || masterTags(skill).some(tag=>['reaction','trap'].includes(tag)) || Boolean(skill?.effect.rules?.proxy_attack);
   const directBonus = !triggered ? (!skill ? 'NORMAL_DMG' : base==='weapon' && !qigong ? 'WEAPON_SKILL_DMG'
     : base==='mag' && kind==='mag' && !skill.effect.rules?.nature_beast ? 'MAGIC_DMG' : null) : null;
@@ -1678,10 +1682,13 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     return floorResist * defenseFactor(partDf) * (weak ? (skill?.effect.wb ?? 1) * (1 + (mods.weak_all ?? 0))
       * (base === 'weapon' ? traits.weak_damage_mul ?? 1 : 1) * (1 + Math.min(.6, battleAffix(data,m,'WEAK_DMG') / 100)) : 1);
   };
+  const equipmentElementRate = el => Math.max(0, battleAffix(data,m,'ELEM_DMG:'+el)/100);
+  const equipmentElementFactor = el => separateEquipmentElement
+    ? 1 + Math.min(1.5, equipmentElementRate(el)) : 1;
   const partBonus = el => {
     const weakness = rate(el) >= 1.5;
     const field = ['wind','earth','water'].includes(el);
-    const elem = Math.max(0, battleAffix(data,m,'ELEM_DMG:'+el)/100);
+    const elem = separateEquipmentElement ? 0 : equipmentElementRate(el);
     return (mods.edmg ?? []).reduce((sum,[name,value]) => sum + (nameIs(data.elements, el, name) ? value : 0),0)
       + (modernAffixes ? Math.min(elem, elementalAffixHeadroom, affixBattleLimit(data,'maxTypePct')) : elem)
       + (weakness ? skill?.effect.rules?.weak_damage ?? 0 : 0)
@@ -1714,7 +1721,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const perHitPm = pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore);
     total += h * (split ? splitDamage(attackBase * criticalFactor * variance, els, (el, physical) =>
       (pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,[el],hpBefore)
-        +mysticDamageBonus(data,game,b,i,skill,[el])+legendaryAttackBonus(data,game,b,i,skill,e,[el],kind)+partBonus(el)) * partFactor(el, physical) * finalDamageMultiplier(data,game,b,i,skill,physical ? 'phys' : 'mag'), elementShares)
+        +mysticDamageBonus(data,game,b,i,skill,[el])+legendaryAttackBonus(data,game,b,i,skill,e,[el],kind)+partBonus(el)) * equipmentElementFactor(el) * partFactor(el, physical) * finalDamageMultiplier(data,game,b,i,skill,physical ? 'phys' : 'mag'), elementShares)
       : evaluate(f(data, 'ally_damage'), {atk:attackBase*perHitPm, em, df, crit:criticalFactor, r:variance}));
 
   }
