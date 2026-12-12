@@ -1,0 +1,331 @@
+{
+  "star": 7,
+  "kind": "entry",
+  "requestedSeeds": 2,
+  "capturedSeeds": 2,
+  "bySite": {
+    "map5_sector_zero": {
+      "baseline": {
+        "clear": 0,
+        "n": 2,
+        "battles": 10,
+        "wins": 8,
+        "meanRounds": 4,
+        "meanQuestions": 19.9,
+        "boss": {
+          "battles": 2,
+          "wins": 0,
+          "hp": 6159,
+          "mp": 318,
+          "maxHp": 7815,
+          "maxMp": 1298
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 6,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 11448,
+        "ap": 2742,
+        "gear": 23,
+        "mana": 12,
+        "moves": {
+          "map5_null_eyris:魔弾": {
+            "hits": 1,
+            "damage": 271,
+            "max": 271,
+            "average": 271
+          },
+          "map5_null_eyris:零界封縛": {
+            "hits": 1,
+            "damage": 223,
+            "max": 223,
+            "average": 223
+          },
+          "eq3_sealed_dragon:斬撃": {
+            "hits": 6,
+            "damage": 1985,
+            "max": 412,
+            "average": 330.83
+          },
+          "map5_null_rheza:零層の刃": {
+            "hits": 7,
+            "damage": 2596,
+            "max": 491,
+            "average": 370.86
+          },
+          "eq3_sealed_spirit:光弾": {
+            "hits": 6,
+            "damage": 2078,
+            "max": 431,
+            "average": 346.33
+          },
+          "eq3_sealed_spirit:封晶の光": {
+            "hits": 7,
+            "damage": 1557,
+            "max": 271,
+            "average": 222.43
+          },
+          "map5_null_orthez:封骸の裂傷": {
+            "hits": 4,
+            "damage": 2891,
+            "max": 944,
+            "average": 722.75
+          },
+          "map5_null_orthez:封骸の黒腕": {
+            "hits": 3,
+            "damage": 1813,
+            "max": 640,
+            "average": 604.33
+          },
+          "map5_null_orthez:封骸の薙ぎ": {
+            "hits": 9,
+            "damage": 6819,
+            "max": 1043,
+            "average": 757.67
+          },
+          "map5_null_rheza:禁断の裂刃": {
+            "hits": 2,
+            "damage": 425,
+            "max": 240,
+            "average": 212.5
+          },
+          "eq3_sealed_golem:打撃": {
+            "hits": 4,
+            "damage": 826,
+            "max": 223,
+            "average": 206.5
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 0,
+        "n": 2,
+        "battles": 10,
+        "wins": 8,
+        "meanRounds": 4,
+        "meanQuestions": 19.1,
+        "boss": {
+          "battles": 2,
+          "wins": 0,
+          "hp": 6551,
+          "mp": 304,
+          "maxHp": 7815,
+          "maxMp": 1298
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 6,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 11448,
+        "ap": 2742,
+        "gear": 23,
+        "mana": 12,
+        "moves": {
+          "map5_null_eyris:魔弾": {
+            "hits": 1,
+            "damage": 274,
+            "max": 274,
+            "average": 274
+          },
+          "map5_null_eyris:零界封縛": {
+            "hits": 1,
+            "damage": 225,
+            "max": 225,
+            "average": 225
+          },
+          "eq3_sealed_dragon:斬撃": {
+            "hits": 5,
+            "damage": 1573,
+            "max": 408,
+            "average": 314.6
+          },
+          "map5_null_rheza:零層の刃": {
+            "hits": 7,
+            "damage": 2621,
+            "max": 496,
+            "average": 374.43
+          },
+          "eq3_sealed_spirit:光弾": {
+            "hits": 6,
+            "damage": 2078,
+            "max": 431,
+            "average": 346.33
+          },
+          "eq3_sealed_spirit:封晶の光": {
+            "hits": 7,
+            "damage": 1557,
+            "max": 271,
+            "average": 222.43
+          },
+          "map5_null_orthez:封骸の裂傷": {
+            "hits": 4,
+            "damage": 3053,
+            "max": 944,
+            "average": 763.25
+          },
+          "map5_null_orthez:封骸の黒腕": {
+            "hits": 8,
+            "damage": 6458,
+            "max": 1065,
+            "average": 807.25
+          },
+          "map5_null_rheza:禁断の裂刃": {
+            "hits": 2,
+            "damage": 430,
+            "max": 243,
+            "average": 215
+          },
+          "eq3_sealed_golem:打撃": {
+            "hits": 4,
+            "damage": 835,
+            "max": 226,
+            "average": 208.75
+          },
+          "map5_null_orthez:封骸の薙ぎ": {
+            "hits": 3,
+            "damage": 2115,
+            "max": 879,
+            "average": 705
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 0,
+          "meanRounds": 4,
+          "meanQuestions": 18,
+          "boss": {
+            "battles": 2,
+            "wins": 0,
+            "hp": 6159,
+            "mp": 318,
+            "maxHp": 7815,
+            "maxMp": 1298
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 1,
+            "potion": 0,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map5_null_orthez:封骸の裂傷": {
+              "hits": 4,
+              "damage": 2891,
+              "max": 944,
+              "average": 722.75
+            },
+            "map5_null_orthez:封骸の黒腕": {
+              "hits": 3,
+              "damage": 1813,
+              "max": 640,
+              "average": 604.33
+            },
+            "map5_null_orthez:封骸の薙ぎ": {
+              "hits": 9,
+              "damage": 6819,
+              "max": 1043,
+              "average": 757.67
+            }
+          }
+        },
+        "adjusted": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 0,
+          "meanRounds": 4,
+          "meanQuestions": 18,
+          "boss": {
+            "battles": 2,
+            "wins": 0,
+            "hp": 6159,
+            "mp": 318,
+            "maxHp": 7815,
+            "maxMp": 1298
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 1,
+            "potion": 0,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map5_null_orthez:封骸の裂傷": {
+              "hits": 4,
+              "damage": 2891,
+              "max": 944,
+              "average": 722.75
+            },
+            "map5_null_orthez:封骸の黒腕": {
+              "hits": 3,
+              "damage": 1813,
+              "max": 640,
+              "average": 604.33
+            },
+            "map5_null_orthez:封骸の薙ぎ": {
+              "hits": 9,
+              "damage": 6819,
+              "max": 1043,
+              "average": 757.67
+            }
+          }
+        }
+      }
+    }
+  },
+  "provision": [
+    [
+      2654435761,
+      {
+        "before": 1,
+        "after": 5,
+        "goldSpent": 240
+      }
+    ],
+    [
+      1013904226,
+      {
+        "before": 0,
+        "after": 5,
+        "goldSpent": 300
+      }
+    ]
+  ],
+  "version": 2
+}

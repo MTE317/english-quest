@@ -265,7 +265,7 @@ export function makeEnemy(data, monsterId, { lv, dungeonId = null, boss = false,
     enemy.baseStats = { ...fixed, level: lv };
     if (placement) {
       enemy.star = star;
-      if (enemy.skillProfile) enemy.skillProfile.level = lv;
+      if (enemy.skillProfile && !data.encounterStatPreview) enemy.skillProfile.level = lv; // keep the authored tactics unchanged in the versioned preview
     }
   }
   if (dungeonId && data.worldRoutes?.version === 2 && !data.worldRoutes.legacyMap1Encounter

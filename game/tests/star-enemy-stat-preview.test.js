@@ -1,0 +1,124 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {existsSync} from 'node:fs';
+import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
+import {withEnemyStatPreview,readEnemyStatPreview} from '../verification/star-enemy-stats/pilot.mjs';
+import {measureSupply} from '../verification/monster-materials-v2/supply.mjs';
+import {createNewGame,defaultPartySpecs} from '../js/game-state.js';
+import {levelBand,pinEnemyStatPreview,installEncounterStatPreview} from '../js/encounter-stat-preview.js';
+import {worldDataForRun} from '../js/world-journey.js';
+import {makeEncounter} from '../js/encounter.js';
+import {makeEnemy} from '../js/battle.js';
+import {rollBattleLoot} from '../js/loot.js';
+import {startRun,startNextBattle} from '../js/dungeon.js';
+import {GameSession} from '../js/save.js';
+import {MemoryStorage,seededRng} from './helpers.js';
+
+const live=await loadLiveData();
+const stars=[3,4,5,6,7].filter(s=>existsSync(new URL(`../verification/star-enemy-stats/star${s}.json`,import.meta.url)));
+const trial=withEnemyStatPreview(live,stars);
+const supply=measureSupply(live);
+const pinned={}; pinEnemyStatPreview(trial,pinned);
+const active=worldDataForRun(trial,pinned);
+
+const dataFloor=id=>live.dungeonFloors.find(row=>row.dungeonId===id);
+
+test('production pins the reviewed revisions only to new expeditions',()=>{
+  const versions={3:3,4:1,5:2,6:2,7:2};
+  assert.deepEqual(live.encounterStatPreview.active,versions);
+  const before={...live,encounterStatPreview:undefined};
+  for(const [star, revision] of Object.entries(versions)){
+    assert.deepEqual(live.encounterStatPreview.revisions.get(star+':'+revision),active.encounterStatsByStar.get(Number(star)));
+    for(let older=1;older<revision;older++){
+      assert.deepEqual(Object.fromEntries(live.encounterStatPreview.revisions.get(star+':'+older)),readEnemyStatPreview(Number(star),older).profiles);
+    }
+  }
+  const begin=data=>{
+    const storage=new MemoryStorage(), session=new GameSession({storage});
+    session.startNew(createNewGame(data,defaultPartySpecs(data)));
+    startRun(data,session,{dungeonId:'map1_grassland',stoneId:'00',worldStoneId:'map_stone_origin',seed:201});
+    return new GameSession({storage});
+  };
+  const old=begin(before), fresh=begin(live);
+  assert.equal(old.run.enemyStatRevisions,undefined);
+  startNextBattle(live,old);
+  assert.equal(old.run.enemyStatRevisions,undefined);
+  assert.deepEqual(fresh.run.enemyStatRevisions,versions);
+  const sample='map1_valley_burrower', opts={dungeonId:'map1_valley'};
+  assert.equal(makeEnemy(worldDataForRun(live,old.run),sample,opts).lv,makeEnemy(before,sample,opts).lv);
+  assert.equal(makeEnemy(worldDataForRun(live,fresh.run),sample,opts).lv,readEnemyStatPreview(3).profiles[sample].level);
+  assert.equal(worldDataForRun(trial,{worldLayout:'map1'}).encounterStatsByStar,undefined);
+  assert.equal(worldDataForRun(trial,undefined).encounterStatsByStar,undefined);
+  assert.throws(()=>worldDataForRun(before,pinned),/再開するには/);
+});
+
+for(const star of stars) test(`★${star}: all four seasons, formations, fixed escorts and bounty escorts have exact validated rows`,()=>{
+  const placements=supply.filter(r=>r.star===star);
+  const rows=active.encounterStatsByStar.get(star);
+  const roster=new Set(placements.flatMap(r=>[...Object.keys(r.foes),...Object.keys(r.bountyFoes)]));
+  assert.deepEqual(new Set(rows.keys()),roster);
+  for(const {id:site,foes,bountyFoes} of placements) for(const id of new Set([...Object.keys(foes),...Object.keys(bountyFoes)])) {
+    const options={dungeonId:site,lv:1};
+    const old=makeEnemy(live,id,options), now=makeEnemy(active,id,options), p=rows.get(id), m=live.monsters.get(id);
+    const role=live.monsterMaterialDrops.drops.get(id).role, [min,max]=levelBand(star,role);
+    assert(now.lv>=min&&now.lv<=max,`${site}/${id}`);
+    assert.deepEqual(now.baseStats,p);
+    assert.equal(now.star,star);
+    for(const key of ['monsterId','name','boss','statusAffinity','tactics','weak','resist','strongWeak','immune','skillProfile',
+      'rewardProfile','statusRate','attackElement']) assert.deepEqual(now[key],old[key],`${site}/${id}/${key}`);
+    if(m.eliteEligible&&!m.isBoss) {
+      const elite=makeEnemy(active,id,{...options,eliteId:'elite'});
+      assert(elite.lv>=star*10-2&&elite.lv<=star*10,id);
+      assert.equal(elite.eliteId,'elite');
+    }
+  }
+  const row=placements.find(p=>Object.keys(p.foes).some(id=>!live.monsters.get(id).isBoss));
+  const foe=Object.keys(row.foes).find(id=>!live.monsters.get(id).isBoss);
+  const game=createNewGame(live,defaultPartySpecs(live));
+  let observed=0,mana=0;
+  for(let seed=1;seed<=35;seed++){
+    const old=rollBattleLoot(live,structuredClone(game),row.id,1,[makeEnemy(live,foe,{dungeonId:row.id})],seededRng(seed));
+    const fresh=rollBattleLoot(active,structuredClone(game),row.id,1,[makeEnemy(active,foe,{dungeonId:row.id})],seededRng(seed));
+    assert.deepEqual(fresh,old);
+    for(const gear of fresh.gear) {assert.equal(active.equipment.get(gear.id)?.star,star);observed++;}
+    for(const entry of fresh.materials.filter(m=>m.id.startsWith('mana_star_'))) {assert.equal(entry.id,`mana_star_${star}`);mana++;}
+  }
+  assert(observed&&mana);
+  for(const [i,entry] of placements.entries()){
+    const row=dataFloor(entry.id);
+    const opts={season:entry.season,elites:true,maxElites:1,rowOverride:row};
+    const controls=makeEncounter(live,entry.id,row.floor,seededRng(i+19),opts);
+    const altered=makeEncounter(active,entry.id,row.floor,seededRng(i+19),opts);
+    const matchup=e=>[e.monsterId,e.boss,e.eliteId,e.attackElement,e.weak,e.statusRate];
+    assert.deepEqual(altered.map(matchup),controls.map(matchup));
+    for(const e of altered)assert.equal(e.star,star);
+  }
+});
+
+test('a shared monster uses its ★3 profile without changing the ★2 record',()=>{
+  const enemy='wind_spirit';
+  const node=supply.find(x=>x.star===2&&x.foes[enemy]);
+  const star3=supply.find(x=>x.star===3&&x.foes[enemy]);
+  assert(node&&star3);
+  const old=makeEnemy(live,enemy,{dungeonId:node.id});
+  assert.deepEqual(makeEnemy(active,enemy,{dungeonId:node.id}),old);
+  assert.notEqual(makeEnemy(active,enemy,{dungeonId:star3.id}).lv,old.lv);
+});
+
+test('saved expedition retains its exact revision after changing the active one',()=>{
+  const old=readEnemyStatPreview(3);
+  const next=structuredClone(old);next.revision=old.revision+1;
+  const sample='map1_valley_burrower';next.profiles[sample].hp+=10;
+  const others=stars.filter(star=>star!==3).map(star=>readEnemyStatPreview(star));
+  const newTrial=installEncounterStatPreview({...live},[{...old,enabled:false},next,...others]);
+  const storage=new MemoryStorage(), s=new GameSession({storage});
+  s.startNew(createNewGame(live,defaultPartySpecs(live)));
+  startRun(trial,s,{dungeonId:'map1_grassland',stoneId:'00',worldStoneId:'map_stone_origin',seed:201});
+  assert.equal(new GameSession({storage}).run.enemyStatRevisions[3],old.revision);
+  const oldRun=new GameSession({storage});
+  assert.equal(makeEnemy(worldDataForRun(newTrial,oldRun.run),sample,{dungeonId:'map1_valley'}).hp,old.profiles[sample].hp);
+  const revised={};pinEnemyStatPreview(newTrial,revised);
+  assert.equal(makeEnemy(worldDataForRun(newTrial,revised),sample,{dungeonId:'map1_valley'}).hp,next.profiles[sample].hp);
+  startNextBattle(newTrial,oldRun);
+  assert.deepEqual(new GameSession({storage}).run.battle.enemies,oldRun.run.battle.enemies);
+});

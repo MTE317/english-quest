@@ -39,6 +39,7 @@ const equipmentAudit=process.argv.find(x=>x.startsWith('--equipment-audit='))?.s
 const star2StatsPilot=process.argv.includes('--star2-stat-pilot');
 assert(!star2StatsPilot||publicAudit&&!equipmentAudit,'★2 stats pilot uses live equipment and campaign rules');
 const liveData=await loadLiveData({publishEquipment:!equipmentAudit});
+if(process.argv.includes('--legacy-enemy-stats')) delete liveData.encounterStatPreview;
 const data=star2StatsPilot?withStar2EnemyStats(liveData):liveData;
 if(equipmentAudit){
  assert(publicAudit && ['current','weight','refresh'].includes(equipmentAudit),'choose current, weight or refresh in the public campaign');
@@ -80,6 +81,10 @@ const perCase=Number(get('samples',8)), limit=Number(get('battles',300)), seedSt
 assert(Number.isSafeInteger(seedStart)&&seedStart>=1);
 assert.ok(Number.isSafeInteger(perCase)&&perCase>=1&&Number.isSafeInteger(limit)&&limit>=1);
 const traceEntry=process.argv.includes('--trace-entry');
+const starEntrySnapshots = new Set(String(get('star-entry-snapshots', '')).split(',').filter(Boolean).map(Number));
+assert([...starEntrySnapshots].every(star => Number.isInteger(star) && star >= 1 && star <= 7), 'invalid snapshot ★');
+assert(!starEntrySnapshots.size || publicAudit, 'star snapshots must use the actual release campaign');
+
 if(args.includes('--equipment-entry-snapshots'))assert(equipmentAudit&&limit<=30,'entry snapshot diagnostics are bounded to 30 fights');
 const traceProgression=process.argv.includes('--trace-progression');
 const traceNamedLoot=process.argv.includes('--trace-named-loot');
@@ -744,6 +749,14 @@ function campaign(opts, seed) {
     const f=row?.worldEncounter?.formation;
     if(f)row.worldEncounter={...row.worldEncounter,formation:{...f,counts:{1:70,2:30},patterns:f.patterns.map(p=>
       ({...p,weight:({'12a-2A':40,'12a-2B':10,'12a-2C':5})[p.id]??p.weight}))}};
+   }
+   const snapshotSite = byId.get(r.dungeonId), snapshotStar = snapshotSite.rank;
+   if (starEntrySnapshots.has(snapshotStar) && r.floor === 1 && r.battleIndex === 0) {
+    const collected = (a.starEntrySnapshots ??= {})[snapshotStar] ??= {};
+    const capture = () => ({ seed, site: snapshotSite.id, star: snapshotStar, season: r.worldSeason, battleNumber:a.battles+1, trip:a.trips, game:structuredClone(s.game), run:structuredClone(r) });
+    collected.entry ??= capture();
+    if (!collected.updated && s.game.party.some(member => Object.values(member.equip ?? {}).some(gear => gear && gearDef(data, gear)?.star === snapshotStar)))
+     collected.updated = capture();
    }
    startNextBattle(data,s);
    if(s.run.state==='bounty_choice')chooseWorldBounty(data,s,publicAudit?'challenge':'skip',s.run.bountyEncounter.instanceId);

@@ -1,3 +1,4 @@
+import {installEncounterStatPreview} from './encounter-stat-preview.js';
 import { installStar1Encounters } from './world-star1-encounters.js';
 import {installIntroEquipmentTrial} from './intro-equipment-trial.js';
 import { validateWeightRules } from './equipment-weight.js';
@@ -300,7 +301,11 @@ export function buildGameData(raw) {
   }
   installIntroEquipmentTrial(world,raw.introEquipmentTrial,[raw.star2EquipmentTrial,raw.star3EquipmentTrial,raw.star4EquipmentTrial,raw.star5EquipmentTrial,raw.star6EquipmentTrial,raw.star7EquipmentTrial],raw.cloakAccessoryTrial);
   validateDropRefresh(world);
-  return raw.worldStar1Encounters ? installStar1Encounters(world, raw.worldStar1Encounters) : world;
+  const finalWorld=raw.worldStar1Encounters ? installStar1Encounters(world, raw.worldStar1Encounters) : world;
+  // Dungeon-star revisions only apply to the complete world with public enemy roles.
+  // Historical/partial world fixtures do not contain these monsters.
+  return fullWorld && finalWorld.monsterMaterialDrops
+    ? installEncounterStatPreview(finalWorld,raw.balance.encounter_stat_preview) : finalWorld;
 }
 
 /** `STR:4|特効:beast:15` → { STR: 4, '特効:beast': 15 } */
