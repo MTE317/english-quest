@@ -1,0 +1,96 @@
+{
+  "star": 5,
+  "site": "map3_abyssal_trench",
+  "referenceLevel": 30,
+  "enemyRevision": 7,
+  "results": [
+    {
+      "name": "★4+3",
+      "wins": 12,
+      "samples": 12,
+      "questions": 14,
+      "rounds": 2.92,
+      "hpUsed": 610.5,
+      "mpUsed": 78.58,
+      "defender": {
+        "def": 274,
+        "res": 200
+      },
+      "weaponPower": 134,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    },
+    {
+      "name": "★4+5",
+      "wins": 12,
+      "samples": 12,
+      "questions": 14,
+      "rounds": 2.92,
+      "hpUsed": 610,
+      "mpUsed": 75.58,
+      "defender": {
+        "def": 275,
+        "res": 200
+      },
+      "weaponPower": 140,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    },
+    {
+      "name": "★4+10",
+      "wins": 12,
+      "samples": 12,
+      "questions": 13.33,
+      "rounds": 2.83,
+      "hpUsed": 555.25,
+      "mpUsed": 75.67,
+      "defender": {
+        "def": 279,
+        "res": 203
+      },
+      "weaponPower": 155,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    },
+    {
+      "name": "★5+0",
+      "wins": 12,
+      "samples": 12,
+      "questions": 12.83,
+      "rounds": 2.67,
+      "hpUsed": 528.25,
+      "mpUsed": 72.58,
+      "defender": {
+        "def": 283,
+        "res": 204
+      },
+      "weaponPower": 175,
+      "load": [
+        "10/21",
+        "11/25",
+        "5/15",
+        "6/15",
+        "8/18",
+        "5/12"
+      ]
+    }
+  ]
+}

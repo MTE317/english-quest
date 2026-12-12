@@ -2456,8 +2456,11 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
           if(id.startsWith('STATUS_ON_HIT:'))offer(id.slice(14),value/100);
       }
       if (r.landed || secondLanded) for(const gear of [m.equip.accessory1,m.equip.accessory2]) {
-        if (!gear?.affixContext?.onHitAffixGeneration || gear.effectSchema!==AFFIX_V2) continue;
+        if (!gear) continue;
         const def=definitionForInstance(data,gear);
+        if(def.introEquipmentDefinition?.decor&&selectedNormal) for(const [id,value] of Object.entries(def.intrinsicEffects??{}))
+          if(id.startsWith('STATUS_ON_HIT:')) offer(id.slice(14),value/100);
+        if (!gear.affixContext?.onHitAffixGeneration || gear.effectSchema!==AFFIX_V2) continue;
         for(const [id,value] of Object.entries(gear.affixes??{}))
           if(gear.affixOrigins?.[id]==='common' && randomOnHitCandidate(data,def,id)) offer(id.slice(14),value/100);
       }

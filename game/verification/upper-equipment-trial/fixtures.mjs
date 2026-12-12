@@ -8,7 +8,7 @@ import {dropRefreshPool,dropRefreshNamed} from '../../js/drop-refresh.js';
 
 export const supportedStars=Array.from({length:6},(_,i)=>i+2)
   .filter(star=>existsSync(new URL(`../../../data/star${star}_equipment_trial.json`,import.meta.url)));
-const loaded=await loadLiveData();
+const loaded=await loadLiveData({publishEquipment:false});
 if(introTrialActive(loaded))throw Error('Preview must be disabled in checked-in release');
 export const data=loaded;
 export function enable(maxStar=supportedStars.at(-1)??1){
