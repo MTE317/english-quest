@@ -252,15 +252,15 @@ export const enemyTacticsActionsV5 = {
     {"id":"signature","name":"追毒水牙","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1,"weight":25,"mp":3,"cooldown":1,"selector":"lowestHpRatio","when":{"targetHas":"poison","afterPlayerActionSinceStatus":"poison"},"conditionalPower":{"status":"poison","multiplier":1.55},"designNote":"付与後にプレイヤーが1手使えること。実被弾者で倍率を判定。"},
   ],
   map3_palace_triton: [
-    {"id":"basic","name":"潮門の槍突き","kind":"attack","type":"physical","element":"pierce","power":0.95,"weight":45,"mp":0,"cooldown":0,"targets":1},
-    {"id":"triple","name":"潮門三叉槍","kind":"attack","type":"physical","element":"pierce","power":1.35,"weight":35,"mp":4,"cooldown":1,"targets":1,"selector":"lowestHpRatio","displayHits":3},
-    {"id":"sweep","name":"潮門の薙ぎ","kind":"attack","type":"physical","element":"blunt","power":0.75,"weight":20,"mp":3,"cooldown":2,"targets":3,"when":{"minPlayerTargets":2}},
+    {"id":"basic","name":"潮門の槍突き","kind":"attack","type":"physical","element":"pierce","power":1.05,"weight":25,"mp":0,"cooldown":0,"targets":1},
+    {"id":"triple","name":"潮門三叉槍","kind":"attack","type":"physical","element":"pierce","power":1.7,"weight":35,"mp":4,"cooldown":1,"targets":1,"selector":"lowestHpRatio","displayHits":3},
+    {"id":"sweep","name":"潮門の薙ぎ","kind":"attack","type":"physical","element":"blunt","power":1.1,"weight":40,"mp":3,"cooldown":1,"targets":3,"when":{"minPlayerTargets":2}},
   ],
   map3_palace_neptos: [
     {"id":"basic","name":"海王の三叉槍","kind":"attack","type":"physical","element":"pierce","power":0.875,"weight":45,"mp":0,"cooldown":0,"targets":3},
     {"id":"sweep","name":"海王の横薙ぎ","kind":"attack","type":"physical","element":"blunt","power":0.66,"weight":25,"mp":3,"cooldown":1,"targets":"all","when":{"minPlayerTargets":2}},
     {"id":"tide","name":"潮流弾","kind":"attack","type":"magic","element":"water","power":0.8,"weight":20,"mp":4,"cooldown":1,"targets":2,"when":{"selfHpAtMost":60}},
-    {"id":"signature","name":"海王の大津波","kind":"charge","type":"magic","element":"water","power":1.056,"weight":10,"mp":7,"cooldown":3,"targets":"all","when":{"fromRound":2,"selfHpAtMost":60},"showTarget":true,"priority":1,"priorityOnce":true},
+    {"id":"signature","name":"海王の大津波","kind":"charge","type":"magic","element":"water","power":0.95,"weight":10,"mp":7,"cooldown":3,"targets":"all","when":{"fromRound":2,"selfHpAtMost":60},"showTarget":true,"priority":1,"priorityOnce":true},
   ],
   map3_trench_meruk: [
     {"id":"basic","name":"闇弾","kind":"attack","type":"magic","element":"dark","targets":1,"power":1,"weight":60,"mp":0,"cooldown":0},
