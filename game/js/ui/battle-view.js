@@ -207,6 +207,10 @@ export function allyEffectEntries(data, game, battle, index) {
   if(member.hp>0 && ally.mysticNext)ongoing.push(entry(`符の転回：次の光・闇魔法 +${Math.round(ally.mysticNext.bonus*100)}%${duration(ally.mysticNext.remaining)}`));
   if(member.hp>0 && ally.mysticDark)ongoing.push(entry(`魂の余韻：次の闇魔法 +${Math.round(ally.mysticDark.bonus*100)}%${duration(ally.mysticDark.remaining)}`));
   if(member.hp>0 && ally.mysticGuard)ongoing.push(entry(`両儀の守り：光・闇の被害 -${Math.round(ally.mysticGuard.cut*100)}%${duration(ally.mysticGuard.remaining)}`));
+  if(member.hp>0&&ally.machine?.industry&&ally.machine.hp>0)
+    ongoing.push(entry(`機械：耐久${ally.machine.hp}/${ally.machine.maxHp}${duration(ally.machine.remaining)}${ally.machine.guard?'・護衛中':''}`));
+  if(member.hp>0&&ally.industryPrep)ongoing.push(entry('反応準備：次の複合魔法を強化'));
+  if(member.hp>0&&ally.industryReplace)ongoing.push(entry(`反応組み替え：${data.elements.get(ally.industryReplace)?.name??''}`));
   if(member.hp>0 && ally.companion?.hp>0)ongoing.push(entry(`相棒：耐久${ally.companion.hp}/${ally.companion.maxHp}${duration(ally.companion.remaining)}`));
   if(member.hp>0 && ally.puppet?.hp>0)ongoing.push(entry(`人形：${ally.puppet.stance==='guard'?'防御型':'攻撃型'}・耐久${ally.puppet.hp}/${ally.puppet.maxHp}${duration(ally.puppet.remaining)}`));
   if(member.hp>0 && ally.decoy?.hp>0)ongoing.push(entry(`囮：${game.party[ally.decoy.target]?.name??'味方'}を保護・耐久${ally.decoy.hp}/${ally.decoy.maxHp}・残り${ally.decoy.uses}回`));
@@ -763,7 +767,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     showPanel(`${skill.name}の${skill.effect.rules?.gamble?'勝負':skill.effect.rules?.puppet_quick_stance?'構え':'属性'}`, [
       el('p', { class: 'battle-notice' }, [describeSkillForUI(data, skill), healingSkillReference(data, skill, b)].filter(Boolean).join(' ／ ')),
       el('div', { class: 'battle-action-list' }, elements.map(element => listChoice(
-         ({pursuit:'追撃型',mischief:'悪戯型',attack:'攻撃型',guard:'防御型',safe:'堅実',risk:'大勝負',meat:'肉料理',vegetable:'野菜料理',soup:'スープ'}[element] ?? data.elements.get(element)?.name ?? element), `MP ${battleMp(skill)}`, null,
+         ({pursuit:'追撃型',mischief:'悪戯型',attack:'攻撃型',durability:'耐久型',guard:'防御型',safe:'堅実',risk:'大勝負',meat:'肉料理',vegetable:'野菜料理',soup:'スープ'}[element] ?? data.elements.get(element)?.name ?? element), `MP ${battleMp(skill)}`, null,
         () => chooseResource({ ...action, element })))),
     ], { back });
   }

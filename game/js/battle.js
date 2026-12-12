@@ -1,3 +1,4 @@
+import {industryRule,industryMachine,repairable,industryGuardActive,industryTargetBlock,transformIndustry,industryDamage,industryPart,industryPartyDamage,industryPartyAccuracy,resolveIndustrySupport,industryAffinity,finishIndustryEnemy} from './industry-skill-refresh.js';
 import {soulCondition,soulSkillMultiplier,soulOutgoingBonus,beginSoulAction,finishSoulEnemy,grantSoul,canGhostStrike} from './soul-skill-refresh.js';
 import {horizonRule,horizonChoices,horizonTarget,horizonBlock,horizonTargetBlock,horizonAtRound,horizonAtAlly,
   horizonThrift,horizonPartyMpSave,horizonMpSave,horizonOpportunityDone,horizonAttackBonus,runHorizon} from './horizon-skill-refresh.js';
@@ -44,7 +45,7 @@ import { weaponHands } from './dual-wield.js?v=dual-wield-1';
 import { computeStats, mndHealingBase, equipmentHealingBonus, dexWeaponReference, commonWeaponSupport, gearDef, weaponPower, spellPower, scytheSpellPower, maxHp, maxMp, gearEffects, affixSum, memberCanAct, offhandWeapon } from './character.js?v=status-after-mnd-1';
 import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growth.js?v=status-after-mnd-1';
 import { monsterUnlocks } from './monster-catalog.js?v=guild-points-1';
-import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness, knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
+import { encounterMonsters, learnMonsterHp, learnMonsterElements, learnMonsterStates, hitEffectiveness, knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
   applySongFinale, scopeMatches, masterCondition, grantProtection, masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
   masterHealingBonus, masterStatusResist, masterStatusMultiplier, beginMasterAction, startMasterOpportunity, finishMasterOpportunity,
@@ -395,7 +396,7 @@ export function elementMul(data, enemy, el) {
   const base=enemy.strongWeak?.includes(el) ? (bval(enemy.buffs ?? {}, 'guard:' + el) ? 1.5 : 2)
     : enemy.weak.includes(el) ? (bval(enemy.buffs ?? {}, 'guard:' + el) ? 1 : bt.weak)
     : enemy.resist.includes(el) ? bt.resist : 1;
-  return supportElementAffinity(enemy,el,base);
+  return industryAffinity(enemy,el,supportElementAffinity(enemy,el,base));
 }
 
 // ---------------- 行動順 ----------------
@@ -405,6 +406,7 @@ const enemyStatDebuff = (data, enemy, key) => Math.min(enemy.boss ? 0.3 : f(data
 
 function startRound(data, game, b) {
   b.round += 1;
+  if(b.allies.some(industryMachine))industryMachineRound(data,game,b);
   for(const q of b.gardenMealQueue??[]) if(q.round===b.round && canAct(game,b,q.actor))
     for(const [i,m] of game.party.entries()) if(m.hp>0&&!isPetrified(b,i)) healAlly(data,game,b,i,q.amount);
   if(b.gardenMealQueue) b.gardenMealQueue=b.gardenMealQueue.filter(q=>q.round>b.round);
@@ -1131,6 +1133,9 @@ function skillBlock(data, game, b, i, s) {
   const supportReason=temple7SupportBlock(data,game,b,i,s);
   if (supportReason) return supportReason;
   const stagecraftReason=stagecraftBlock(b,i,s,Boolean(stagecraftRule(s)?.insurance && knownSkills(data,m).some(k=>stagecraftRule(k)?.gamble&&!skillEquipmentBlock(data,m,k))));
+  const industry=industryRule(s);
+  if(industry?.repair&&!game.party.some((m,t)=>m.hp>0&&repairable(b.allies[t])))return '耐久が減った随伴物がいない';
+  if(industry?.partyAccuracy&&!livingEnemies(b).some(t=>industryAnalyzed(data,game,b.enemies[t])))return '鑑定済みの敵がいない';
   const advancedBlock = stagecraftReason || gardenBlock(b,i,s) || preparationTargetBlock(data, game, b, i, s) || advancedSkillBlock(data, game, b, i, s);
   if (advancedBlock) return advancedBlock;
   const horizonReason=horizonBlock(data,game,b,i,s);
@@ -1212,11 +1217,18 @@ export function actionOptions(data, game, b, i) {
       for (let index=0;index<b.enemies.length;index++) targetReasons[index] ||= temple4SelectedEnemyBlock(data,b,s,index);
     if (s.job==='necromancer' && ['attack','debuff'].includes(s.kind) && s.effect.tgt!=='all' && battleCombatGeneration(data,b)===DEX_COMBAT)
       for (let index=0;index<b.enemies.length;index++) targetReasons[index]=necromancerTargetBlock(data,b,s,index);
+    if (industryRule(s)?.noBoss||industryRule(s)?.requiresAnalysis)
+      for (let j=0;j<b.enemies.length;j++){
+        const r=industryRule(s);
+        if(r.noBoss&&b.enemies[j].boss)targetReasons[j]='ボスには石化が効かない';
+        if(r.requiresAnalysis&&!industryAnalyzed(data,game,b.enemies[j]))targetReasons[j]='鑑定済みの敵を選んでください';
+      }
     if (s.effect.rules?.soul_doom) for (let j=0;j<b.enemies.length;j++) if (b.enemies[j].boss) targetReasons[j]='ボスには死の宣告が効かない';
     if (s.effect.rules?.release_curse) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((_, index) => [index, ownCurseMark(b, i, index) ? '' : '自分の呪印がない'])));
     if (['archaeologist_A05', 'archaeologist_A08'].includes(s.id)) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((enemy, index) => [index, enemy.civicMarks?.[i] ? '' : '鑑定印がない'])));
-    const allyTargetReasons = s.id === 'merchant_A03' || isMpTransfer(s) ? Object.fromEntries(game.party.map((_, index) => [index,
-      mpTransferTargetBlock(data, game, b, i, index)])) : {};
+    const industryRepairReasons=industryRule(s)?.repair?Object.fromEntries(game.party.map((m,j)=>[j,m.hp>0&&repairable(b.allies[j])?'':'耐久が減った随伴物がいない'])):null;
+    const allyTargetReasons = industryRepairReasons??( s.id === 'merchant_A03' || isMpTransfer(s) ? Object.fromEntries(game.party.map((_, index) => [index,
+      mpTransferTargetBlock(data, game, b, i, index)])) : {});
     if(stagecraftRule(s)?.decoyMove) for(let t=0;t<game.party.length;t++) allyTargetReasons[t]=stagecraftTargetBlock(b,i,s,t,canAct(game,b,t));
     if(gardenRule(s)?.cultivate) for(let t=0;t<game.party.length;t++) allyTargetReasons[t]=usefulGardenTarget(b,s,t)?'':'継続回復中ではない';
     if(s.effect.rules?.blessing?.refresh)for(let target=0;target<game.party.length;target++){
@@ -1350,6 +1362,8 @@ function refreshSkillAction(data, game, battle, actor, skill, action) {
   if(supportRule(skill) && selectedElement?.length && !selectedElement.includes(action.element))return {blocked:'属性を選んでください'};
   const supportTarget=supportTargetBlock(data,game,battle,actor,skill,action.target,supportContext);
   if(supportTarget)return {blocked:supportTarget};
+  const industryTarget=industryTargetBlock(game,battle,actor,skill,action,enemy=>industryAnalyzed(data,game,enemy));
+  if(industryTarget)return {blocked:industryTarget};
   const kind=targetKind(data, action, member, battle);
   if(skill.skillRefreshVersion>=3&&kind==='ally'){
     const why=advancedTargetBlock(data,game,battle,actor,skill,action.target,action);
@@ -1551,7 +1565,7 @@ const allySeaEnchant=ally=>(ally.weaponEnchant?.remaining??0)>0;
 const seaC50=Object.freeze({mode:'split',equipmentElements:'C50'});
 function seaSkillFormula(b,skill){
   const rules=skill?.effect?.rules;
-  return rules?.sea_formula||rules?.sea_fixed||rules?.soul_formula ? {...(readCombatFormula(b)??seaC50),...(rules.soul_formula?{referenceMode:'profile'}:{}),equipmentElements:'C50',affinityMode:'split'} : readCombatFormula(b);
+  return rules?.sea_formula||rules?.sea_fixed||rules?.soul_formula||rules?.industry?.formula ? {...(readCombatFormula(b)??seaC50),...((rules.soul_formula||rules.industry?.formula)?{referenceMode:'profile'}:{}),equipmentElements:'C50',affinityMode:'split'} : readCombatFormula(b);
 }
 function seaOnPrimaryKill(data,game,b,actor){
   const member=game.party[actor], ally=b.allies[actor];
@@ -1578,10 +1592,10 @@ export function attackProfile(data, member, ally, enemy, skill, offhand = false,
   let elements = skill?.elements ?? [];
   let elementShares;
   let seaShared=[];
-  if(base==='weapon'&&skill?.effect.rules?.sea_fixed){
+  if(base==='weapon'&&(skill?.effect.rules?.sea_fixed||industryRule(skill)?.elements?.length)){
     const weaponSource=normalizeAttackElements([...(wt?.elements??['blunt']),wdef?.addedElement,
       ...Object.keys(weapon?battleGearEffects(data,member,weapon):{}).filter(k=>k.startsWith('ELEMENT:')).map(k=>k.slice(8))]);
-    const fixed=skill.effect.rules.sea_fixed;
+    const fixed=skill.effect.rules.sea_fixed??industryRule(skill).elements;
     const shares=weaponSkillShares(weaponSource,fixed);
     seaShared=weaponSource.filter(el=>fixed.includes(el)&&el!=='none');
     // This explicit branch partitions native/affix weapon elements and authored
@@ -1657,7 +1671,8 @@ export function skillAffinityTargets(data, game, battle, actor, action, indices)
   let skill = action.type === 'landing' ? ally.landingReady?.skill
     : authored ? effectiveSkill(data, member, authored, { generation: battleCombatGeneration(data, battle) }) : null;
   if (!normal && skill?.kind !== 'attack') return affinities;
-  if(skill?.effect.rules?.sea_formula||skill?.effect.rules?.sea_fixed)formula=seaSkillFormula(battle,skill);
+  skill=transformIndustry(ally,skill,action);
+  if(skill?.effect.rules?.sea_formula||skill?.effect.rules?.sea_fixed||industryRule(skill)?.formula)formula=seaSkillFormula(battle,skill);
   const rules = skill?.effect.rules;
   // 独自の攻撃処理で属性を決める技能は、定義の属性だけで相性を予告しない。
   if (rules?.nature || rules?.legendary || rules?.legendary_final || rules?.trio || rules?.civic || rules?.proxy_attack)
@@ -1735,7 +1750,9 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const a = b.allies[i];
   const st = battleStats(data, game, b, i);
   const enemy = b.enemies[e];
-  const formula = seaSkillFormula(b,skill);
+  const industryWeakActive=ruleNumber(data,m,'industry_known_weak')>0
+    ||Object.values(a.masterEffects??{}).some(effect=>effect.industryWeak>0);
+  const formula = seaSkillFormula(b,skill)??(industryWeakActive?{...seaC50,affinityMode:'split'}:null);
   const split = formula && formula.affinityMode !== 'legacy';
   const { weapon, wt, base, kind, elements: els, elementShares, imbued, seaShared } = attackProfile(data, m, a, enemy, skill, offhand, undefined, split ? formula : null);
   const generation = battleCombatGeneration(data, b);
@@ -1756,7 +1773,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     *(b.round<=1?(seaRules.sea_opening_power??1):1)
     *(a.seaOwnKillClock!=null&&a.seaOwnKillClock<b.actionClock?(seaRules.sea_own_kill_power??1):1)
     *(allySeaEnchant(a)&&seaRules.sea_enchanted_power?seaRules.sea_enchanted_power:1);
-  const mult = soulSkillMultiplier(b,i,skill)*seaScale*((skill?.effect.m ?? 1) + (skill?.effect.rules?.rhythm_power ?? 0)*(a.advancedAction?.rhythmSpent ?? 0))
+  const industry=industryDamage(b,i,skill,els,key=>ruleNumber(data,m,key),industryAnalyzed(data,game,enemy));
+  const mult = industry.m*soulSkillMultiplier(b,i,skill)*seaScale*((skill?.effect.m ?? 1) + (skill?.effect.rules?.rhythm_power ?? 0)*(a.advancedAction?.rhythmSpent ?? 0))
     * (skill && base === 'weapon' && !(staged && wt?.id === 'greatsword') ? traits.weapon_skill_mul ?? 1 : 1)
     * (skill?.effect.rules?.blessed_multiplier && a.masterEffects?.blessing?.shield > 0 ? skill.effect.rules.blessed_multiplier : 1)
     * (a.stance ? skill?.effect.rules?.stance_multiplier ?? (a.stance.mode==='attack'?skill?.effect.rules?.attack_stance_multiplier:1) ?? 1 : 1)
@@ -1798,7 +1816,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const tactics=tacticsOffense(b,i,e,skill,wt?.id,key=>ruleNumber(data,m,key),{reaction:triggered});
   const soul=soulOutgoingBonus(b,i,e,skill,els,key=>ruleNumber(data,m,key));
   const masterBonus=masterDamageBonus(data,game,b,i,e,skill,els);
-  pm += masterBonus+tactics.damage+soul.bonus;
+  pm += masterBonus+tactics.damage+soul.bonus+industry.bonus+industryPartyDamage(b,i,e);
   if(b.horizonActionActor===i||skill?.effect?.rules?.horizon_pet_strike)pm+=horizonAttackBonus(data,game,b,i,e,skill,base);
   if(seaDirect){
     if(b.round<=1)pm+=ruleNumber(data,m,'sea_opening_damage');
@@ -1913,7 +1931,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const weakness = rate(el) >= 1.5;
     const field = ['wind','earth','water'].includes(el);
     const elem = separateEquipmentElement ? 0 : equipmentElementRate(el);
-    return (seaWeapon&&seaShared?.includes(el)?ruleNumber(data,m,'sea_matched_part'):0) + arcanaElementPart(data,m,skill,el) + supportElementPart(data,game,b,i,skill,el) + (mods.edmg ?? []).reduce((sum,[name,value]) => sum + (nameIs(data.elements, el, name) ? value : 0),0)
+    const industryWeak=industryPart(b,i,e,skill,el,weakness,industryAnalyzed(data,game,enemy)||knownMonsterAffinities(game,enemy).has(el),key=>ruleNumber(data,m,key));
+    return industryWeak + (seaWeapon&&seaShared?.includes(el)?ruleNumber(data,m,'sea_matched_part'):0) + arcanaElementPart(data,m,skill,el) + supportElementPart(data,game,b,i,skill,el) + (mods.edmg ?? []).reduce((sum,[name,value]) => sum + (nameIs(data.elements, el, name) ? value : 0),0)
       + (modernAffixes ? Math.min(elem, elementalAffixHeadroom, affixBattleLimit(data,'maxTypePct')) : elem)
       + (weakness ? (skill?.effect.rules?.weak_damage ?? 0) + weakAttributeDamage : 0)
       + (weakness && field && directMagic(skill) ? ruleNumber(data,m,'field_weak_magic') : 0)
@@ -1922,7 +1941,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const critBase = st.crit + (seaPrep?.crit??0) + (base === 'weapon' && !qigong ? staged?.crit ?? 0 : 0) + (skill?.effect.crt ?? skill?.effect.crit ?? 0);
   const blind = statusOfKind(a, 'blind', data);
   const accuracy = (modernAffixes ? cappedEquipmentRate(data,m,'HIT') : 0) + (base === 'weapon' && !qigong ? staged?.accuracy ?? 0 : 0)
-    + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + specialistAccuracy(b,i,skill,{selectedNormal,reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
+    + (skill?.effect.rules?.accuracy ?? 0) + (skill?.effect.accuracy ?? 0) + (mods.accuracy ?? 0) + tactics.accuracy + soul.accuracy + industry.accuracy + industryPartyAccuracy(b,i,e) + specialistAccuracy(b,i,skill,{selectedNormal,reaction})+pursuitAccuracy(data,game,b,i,e,skill)+legendaryAccuracy(data,game,b,i,skill);
   const refreshPenalty=usesSkillRefresh(data,m) ? ruleNumber(data,m,'refresh_accuracy_penalty') : 0;
   const analyzed=masterTags(skill).some(tag=>['reaction','trap'].includes(tag))?0:a.analysisMarks?.[e]?.rate??0;
   let total = 0;
@@ -2118,6 +2137,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     }
     tacticsAttackSpent(b,i,skill,wt?.id,primaryHits.map(hit=>tacticsBefore[hit.target]));
     recordPrimaryHits(b,i,primaryHits);
+    if(industryRule(skill)&&a.advancedAction)a.advancedAction.primaryHitTargets=primaryHits.filter(h=>h.damage>0).map(h=>h.target);
     if (skill?.effect.rules?.soul_gain_attack && primaryHits.some(hit=>hit.damage>0)) grantSoul(b,i);
     const order=a.strategistOrder;
     if(order && (order.type==='damage'||order.type==='flank' && !skill && primaryHits.some(h=>h.target===order.enemy&&h.damage>0)))
@@ -2494,7 +2514,8 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
   const old=Boolean(b.enemies[target]?.statuses[id]);
   const authoredRate=supportStatusRate(data,member,id,base[1]*(1+trick));
   const applied=inflictEnemy(data, b, target, [base[0], Math.min(.95,authoredRate+danceCharm)], cm,
-    (mods.stat_rate ?? 0) + skillRate + ruleNumber(data,member,'tactics_status_rate') + (targetId==='bind'?ruleNumber(data,member,'soul_bind_rate'):0) + arcanaStatus + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
+    (mods.stat_rate ?? 0) + skillRate + ruleNumber(data,member,'tactics_status_rate') + (targetId==='bind'?ruleNumber(data,member,'soul_bind_rate'):0) + (actionSkill?.effect?.tags?.includes('magic')?ruleNumber(data,member,'industry_status_rate'):0)
+       + (targetId==='stun'?ruleNumber(data,member,'industry_stun_rate'):0) + arcanaStatus + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
     { actor, potency: 1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0) + arcanaDot
       + (battleAffix(data,member, 'DOT_POWER') + battleAffix(data,member, `DOT_POWER:${targetId}`)) / 100) });
   const a=b.allies[actor], state=a.advancedAction, evasion=stagecraftValue(stagecraft,'trickEvasion');
@@ -2726,6 +2747,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   a.advancedAction.skillId=s.id;
   if (a.advancedAction.paidHp > 0) log(b, `${m.name}はHPを${a.advancedAction.paidHp}支払った`);
   m.mp -= spentMp;
+  const industryAfterPay=m.mp;
   const hpRate = passiveRules(data, m).reduce((rate, rule) => rule.tag_hp_cost && scopeMatches(s, rule.tag_hp_cost.scope)
     ? Math.max(rate, rule.tag_hp_cost.rate) : rate, 0);
   if (hpRate) {
@@ -2743,6 +2765,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   s=supportSkillPower(data,game,b,i,s,action);
   s=arcanaSkillPower(data,game,b,i,s,action,spentMp);
   if (s.id === 'necromancer_U01') s = { ...s, effect: { ...s.effect, m: 1.8 + (a.advancedAction.soulSpent ?? 0) * .25 } };
+  s=transformIndustry(a,s,action);
   const e = s.effect;
   if (e.rules?.before_party_buff) {
     const rule = e.rules.before_party_buff;
@@ -3085,6 +3108,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   });
   if (e.master) applyMasterSkillRules(data, game, b, i, s, target, cm, action);
   consumeTacticsHeal(b,i,s);
+  runIndustry(data,game,b,i,s,target,cm,action,allies,spentMp,industryAfterPay);
   applyRefreshArcana(data,game,b,i,s,target,cm,allies);
   if (e.rules?.heal_ally_after_attack) {
     const t=game.party.map((member,index)=>({member,index}))
@@ -4144,6 +4168,75 @@ function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physic
   }
   finishEnemyTurn(enemy,data,b);
 }
+function industryAnalyzed(data,game,enemy) {
+  if(!enemy)return false;
+  const id=enemy.monsterId;
+  return Boolean(enemy.industryAnalyzed || game.catalog?.affinities?.[id]?.scanned
+    || id&&monsterUnlocks(data.monsters.get(id)??enemy,game.catalog?.defeats?.[id]??0).elements);
+}
+function industryScan(data,game,b,index,mode) {
+  const enemy=b.enemies[index];if(!(enemy?.hp>0))return;
+  const showElements=mode==='both'||mode==='elemental';
+  if(showElements){
+    enemy.industryAnalyzed=true;
+    learnMonsterElements(game,enemy,[...data.elements.keys()].filter(e=>e!=='none'),true);
+    if(enemy.monsterId)game.catalog.affinities[enemy.monsterId].industryElements=true;
+    const labels=ids=>ids.map(id=>data.elements.get(id)?.name??id).join('・')||'なし';
+    log(b,`${enemy.name}の弱点：${labels([...new Set([...(enemy.strongWeak??[]),...enemy.weak])])}／耐性：${labels(enemy.resist)}／無効：${labels(enemy.immune??[])}`);
+  }
+  if(mode==='both'||mode==='statuses'){
+    const labels=Object.entries(enemy.statusAffinity??{}).filter(([,tier])=>tier!=='〇')
+      .map(([id,tier])=>`${data.statusEffects.get(id)?.name??id}${tier}`).join('・')||'なし';
+    learnMonsterStates(game,enemy);
+    log(b,`${enemy.name}の異常耐性：${labels}`);
+  }
+}
+function erodeIndustry(data,b,index,element,rate,base,turns,source) {
+  const enemy=b.enemies[index];if(!(enemy?.hp>0)||enemy.immune?.includes(element))return;
+  if(chance(b,enemyStatusChance(data,enemy,b.round,'statdown',base)))
+    (enemy.industryResists??={})[element+':'+source]={element,rate,remaining:turns};
+}
+function runIndustry(data,game,b,i,s,target,cm,action,allies,spentMp,afterPaidMp) {
+  const r=industryRule(s);if(!r)return;
+  const m=game.party[i],a=b.allies[i];
+  const read=key=>ruleNumber(data,m,key);
+  resolveIndustrySupport(b,i,s,target,action,cm,{
+    read,allies:()=>allies().filter(t=>!isPetrified(b,t)),
+    enemies:()=>livingEnemies(b),analyzed:t=>industryAnalyzed(data,game,b.enemies[t]),
+    scan:(t,mode)=>industryScan(data,game,b,t,mode),maxHp:()=>maxHp(data,m),
+    erode:(t,el,rate,base,turns)=>erodeIndustry(data,b,t,el,rate,base,turns,i),
+    grant:(t,effect)=>grantMasterEffect(b,t,s.id,{...effect,source:i,skillId:s.id}),
+    repair:power=>Math.floor(modernHealingStrength(data,game,b,i,s)*power),
+    shield:(t,power,element,turns)=>{
+      grantProtection(data,game,b,i,t,s,{stat:'res',m:power,turns},battleStats(data,game,b,i),1);
+      const effect=b.allies[t].masterEffects?.[s.id];
+      if(effect?.grantedClock===b.actionClock)effect.shieldScope={scope:'element',element};
+    },
+  });
+  if(r.repairHit&&a.advancedAction?.actualDamage>0){
+    const machine=industryMachine(a);
+    if(machine)machine.hp=Math.min(machine.maxHp,machine.hp+Math.floor(machine.maxHp*r.repairHit*cm*(1+read('industry_repair_bonus'))));
+  }
+  if(r.erosion&&s.kind==='attack')for(const t of a.advancedAction?.primaryHitTargets??[])
+    for(const el of r.elements)erodeIndustry(data,b,t,el,r.erosion*cm,r.rate*cm,r.turns,i);
+  if (a.advancedAction?.actualDamage>0&&s.effect.base==='mag'&&r.elements?.length>1&&spentMp>0) {
+    const maximum=maxMp(data,m), limit=Math.ceil(maximum*read('industry_refund'));
+    const gained=Math.min(maximum-m.mp, limit, Math.max(0,spentMp-Math.max(0,m.mp-afterPaidMp)));
+    if(gained>0){m.mp+=gained;log(b,`${m.name}は反応からMPを${gained}回収した`);}
+  }
+}
+function industryMachineRound(data,game,b){
+  for(const [i,member] of game.party.entries()){
+    const machine=industryMachine(b.allies[i]), target=livingEnemies(b)[0];
+    if(!machine||member.hp<=0||target==null||isPetrified(b,i))continue;
+    const r={formula:true,elements:['blunt']};
+    const proxy={id:'industry-machine-volley',kind:'attack',elements:['blunt'],effect:{base:'phys',master:true,element:'blunt',
+      m:.4*(1+(machine.mode==='attack'?machine.modeBonus:0)+(machine.overdrive?.rate??0)+ruleNumber(data,member,'industry_machine_followup')),
+      tags:['reaction','physical','machine'],rules:{industry:r,attack_reference:{weights:{str:1},equipment:['common',0]}}}};
+    const hit=attackDamage(data,game,b,i,target,proxy,1,{reaction:true});
+    hitEnemy(data,game,b,i,target,hit.damage,{...hit,prefix:'機械の自動攻撃！',allowKillEffects:false});
+  }
+}
 function absorbCompanionGuard(data,game,b,target,damage,{magic=false}={}){
   const options=[];
   for(let owner=0;owner<game.party.length;owner++){
@@ -4166,7 +4259,8 @@ function absorbCompanionGuard(data,game,b,target,damage,{magic=false}={}){
     if(decoy?.hp>0&&decoy.remaining>0&&decoy.uses>0&&decoy.target===target&&decoy.usedClock!==b.enemyActionClock)
       options.push({owner,kind:'decoy',unit:decoy,guard:{placedClock:decoy.placedClock}});
   }
-  if(!options.length)return damage;
+  if(!options.length||industryGuardActive(b)&&b.industryGuardRound===b.round)return damage;
+  if(industryGuardActive(b))b.industryGuardRound=b.round;
   const chosen=options.sort((a,c)=>c.guard.placedClock-a.guard.placedClock||c.owner-a.owner)[0];
   if(chosen.unit.horizon){
     const reduction=Math.min(.70,ruleNumber(data,game.party[chosen.owner],'horizon_pet_guard_cut'));
@@ -4223,7 +4317,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   const cancelCharge=()=>{if(charge)log(b, `${enemy.name}の構えが崩れた`);};
   const trapBlocked = ['sleep','freeze','stun','petrify'].some(id=>enemy.statuses[id]);
   b.enemyActionClock = (b.enemyActionClock ?? 0) + 1;
-  const finish=(intent={})=>{finishCompanionEnemyAction(b);finishArcaneEnemy(data,game,b,e,intent);finishCivicEnemy(b,e);finishTacticsEnemy(b,e);finishSoulEnemy(b,e);
+  const finish=(intent={})=>{finishCompanionEnemyAction(b);finishArcaneEnemy(data,game,b,e,intent);finishCivicEnemy(b,e);finishTacticsEnemy(b,e);finishSoulEnemy(b,e);finishIndustryEnemy(enemy);
     const doom=enemy.statuses.doom;
     if (enemy.hp>0&&doom?.soulTargetCountdown&&--doom.turns<=0) {
       delete enemy.statuses.doom;
@@ -4452,19 +4546,22 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     let cover = 1;
     const bt = data.balance.battle;
     const magic = actionMagic;
-    const masterCover = !intent.sweep ? masterCoverTarget(data, game, b, original, magic) : null;
+    const industryGuardSlot=!industryGuardActive(b)||b.industryGuardRound!==b.round;
+    const masterCover = !intent.sweep && industryGuardSlot ? masterCoverTarget(data, game, b, original, magic) : null;
     if (masterCover && b.allies[masterCover.actor].horizonCoverRound!==b.round && chance(b, masterCover.rate)) {
       t = masterCover.actor;
+      if(industryGuardActive(b))b.industryGuardRound=b.round;
       if(b.horizonMpBudget)b.allies[t].horizonCoverRound=b.round;
         onMasterCover(data, game, b, t);
         finalOnCover(b,t);
       log(b, `${game.party[t].name}が${game.party[original].name}をかばった！`);
     }
     const coverRate = (j) => Math.min(0.9, Math.max(!data.basicJobRules && game.party[j].job === 'knight' ? bt.knight_cover_rate : 0, memberMods(data, game.party[j]).cover ?? 0));
-    const knight = !intent.sweep && alive.find((j) => b.allies[j].horizonCoverRound!==b.round && j !== t && !isAirborne(b,j) && coverRate(j) > 0 && canAct(game, b, j)
+    const knight = !intent.sweep && industryGuardSlot && alive.find((j) => b.allies[j].horizonCoverRound!==b.round && j !== t && !isAirborne(b,j) && coverRate(j) > 0 && canAct(game, b, j)
       && !has(b.allies[j], 'skip_until_hit', data) && !has(b.allies[j], 'skip_once', data));
     if (!masterCover && knight !== false && knight != null && chance(b, coverRate(knight))) {
       t = knight; cover = 1 - bt.knight_cover_cut;
+      if(industryGuardActive(b))b.industryGuardRound=b.round;
       if(b.horizonMpBudget)b.allies[t].horizonCoverRound=b.round;
       log(b, `${game.party[t].name}がかばった！`);
     }
@@ -4522,6 +4619,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         + masterBuff(data, game, b, t, 'cut') + masterBuff(data, game, b, t, typeMagic ? 'mcut' : 'pcut')
         + masterCutBonus(data, game, b, t, typeMagic, e, splitIncoming ? elements : undefined) + tacticsCut(b,t,e,key=>ruleNumber(data,target,key))
         + (soulCondition(b,t,e,'bounty_mark')?ruleNumber(data,target,'soul_bounty_cut'):0)
+        + (industryAnalyzed(data,game,enemy)?ruleNumber(data,target,'industry_mark_cut'):0)
         + mysticCut(data, game, b, t, typeMagic, elements)
         + (counterStance?.cut ?? 0) + readGuardCut(b, t, typeMagic, elements)
         + (masterCover && t !== original ? (masterCover.cover.cut ?? 0) + ruleNumber(data, game.party[t], 'cover_damage_cut') : 0)+orderCut+civicIncomingCut(data,game,b,t,e)+natureIncomingCut(data,game,b,t)

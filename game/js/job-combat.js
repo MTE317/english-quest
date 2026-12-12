@@ -1,3 +1,4 @@
+import {industryBlock,finishIndustryOpportunity} from './industry-skill-refresh.js';
 import {soulCondition,finishSoulAction} from './soul-skill-refresh.js';
 import {tacticsCondition, tacticsHealBonus, finishTacticsOpportunity} from './tactics-skill-refresh.js';
 import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js';
@@ -494,6 +495,7 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
   if(member.hp>0&&hadGardenHp)member.hp=Math.min(member.hp,gardenMaxHp(maxHp(data,member),a));
   a.lastOpportunityRound = b.round;
   finishTacticsOpportunity(b,actor);
+  if (usesSkillRefresh(data,member)&&member.skillRefreshVersion>=13) finishIndustryOpportunity(b,actor);
   if (usesSkillRefresh(data,member)&&member.skillRefreshVersion>=10) finishSoulAction(b,actor,skill,performed,voluntary);
   finishTacticalOpportunity(data, game, b, actor, skill, voluntary && performed, voluntary);
   finishSpecialistOpportunity(data, game, b, actor, skill, voluntary && performed, voluntary);
@@ -589,6 +591,8 @@ export function advancedSkillBlock(data, game, b, actor, skill) {
     && !['petrify','sleep','freeze','stun','paralysis','confusion','charm'].some(id=>b.allies[i]?.statuses?.[id]))) return '武器を装備した行動可能な味方が必要';
   if ((rules.soul_cost?.require??0) > (b.allies[actor].soul??0)) return '魂が足りない';
   if (rules.soul_bounty_party_accuracy && !soulCondition(b,actor,b.allies[actor].soulMark?.target,'bounty_mark')) return '追跡中の生存敵が必要';
+  const industryReason=industryBlock(b,actor,skill,ruleNumber(data,game.party[actor],'industry_machine_cost'));
+  if(industryReason)return industryReason;
   if (rules.tactics_target_edges && !tacticsCondition(b,actor,b.allies[actor].tacticsTarget?.target,'designated_target')) return '標的の指定が必要';
   if (rules.field_guard && !activeField(game,b))return '属性の場が必要';
   if (rules.release_field && activeField(game,b)?.source!==actor)return '自分の属性の場が必要';
