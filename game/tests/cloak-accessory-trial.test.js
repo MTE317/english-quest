@@ -30,8 +30,8 @@ for(let star=1;star<=7;star++){
 
 test('140件の最新版設計と、公開抽選での入手対象を区別する',()=>{
  let available=0;const absent=[];
- for(const [id,star,slot,weight,base,fixed] of decor.items){
-  const row=data.introEquipmentTrial.rows.get(id);assert.deepEqual([row.star,row.weight,row.base,row.fixed],[star,weight,base,fixed]);
+ for(const [id,star,slot,name,weight,base,fixed] of decor.items){
+  const row=data.introEquipmentTrial.rows.get(id);assert.deepEqual([row.star,row.name,row.weight,row.base,row.fixed],[star,name,weight,base,fixed]);
   const {regular,named,extras}=candidates[star];
   if([...regular,...named,...extras].some(d=>d.id===id))available++;else absent.push(id);
  }
@@ -54,7 +54,7 @@ test('各★のネイティブ抽選品は固定値が重ならず、装備時�
   const g=structuredClone(trial),m=g.party[0];
   for(const [idx,id] of ids.entries()){
    const item=mint(g,site,[id]).get(id),row=data.introEquipmentTrial.rows.get(id);
-   assert.equal(item.introEquipmentTrial,1);
+   assert.equal(item.introEquipmentTrial,1);assert.equal(gearDef(data,item).name,row.name);
    assert(Object.keys(row.fixed).every(key=>!Object.hasOwn(item.affixes,key)));
    const common={...item,rarity:'common',dropRarityFill:0,enh:0,affixes:{},affixOrigins:{}};
    assert.deepEqual(equipmentPerformance(data,m,common).base,row.base,id);
