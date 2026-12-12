@@ -441,9 +441,9 @@ export class GameSession {
   }
 
   /** 全滅時の状態と成果を反映してから、町での状態を保存する。 */
-  wipe(fn) {
+  wipe(fn, game = this.game) {
     this.#needRun();
-    const { run, game } = this.state;
+    const { run } = this.state;
     const town = clone(run.snapshot);
     for (const key of ['chants', 'jp', 'catalog', 'worldJourney']) {
       if (game[key] != null) town[key] = clone(game[key]);
@@ -471,16 +471,13 @@ export class GameSession {
       }
     });
     fn?.(town);
-    this.state.game = town;
-    this.state.run = null;
-    this.state.lastWipe = { at: this.now(), dungeonId: run.dungeonId, floor: run.floor, battlesDone: run.battlesDone };
-    this.save();
+    this.#settleDefeat(town, { at: this.now(), dungeonId: run.dungeonId, floor: run.floor, battlesDone: run.battlesDone });
   }
 
   /** 挑戦の中止・試験終了・時間切れでは開始前の状態へ戻す。 */
-  rollbackRun(fn) {
+  rollbackRun(fn, game = this.game) {
     this.#needRun();
-    const { run, game } = this.state;
+    const { run } = this.state;
     const town = clone(run.snapshot);
     if (game.chants != null) town.chants = game.chants;
     if (game.catalog) town.catalog = {
@@ -490,9 +487,18 @@ export class GameSession {
       ...(game.catalog.recipeProgress ? { recipeProgress: clone(game.catalog.recipeProgress) } : {}),
     };
     fn?.(town);
-    this.state.game = town;
-    this.state.run = null;
-    this.save();
+    this.#settleDefeat(town, this.state.lastWipe);
+  }
+
+  #settleDefeat(game, lastWipe) {
+    if(this.run.worldVersion !== 2) {
+      Object.assign(this.state, {game, run:null, lastWipe});
+      this.save();
+      return;
+    }
+    const pending={...this.state,game,run:null,lastWipe,savedAt:this.now()};
+    if(!this.store.write(pending))throw new Error('敗北後の状態を保存できなかったため、遠征を終了していません。');
+    this.state=pending;
   }
 
   /** セーブを消す（学習記録は消さない） */
