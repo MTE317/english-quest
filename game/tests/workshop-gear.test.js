@@ -71,7 +71,7 @@ test('工房は全員の装備中アイテムを表示し、外さずに強化�
       if (!item) continue;
       game.storage.materials.enhancement_stone_1 = 10;
       const root = view(game, { tab: 'gear', gear: item.uid });
-      assert.ok(button(root, '装備強化・分解'));
+      assert.ok(button(root, '装備強化'));
       assert.ok(text(root).includes(`${member.name}：装備中`));
       assert.equal(button(root, '分解する'), undefined);
       if (slot.startsWith('accessory')) {
@@ -98,8 +98,9 @@ test('所持品と装備中の同じ種類を区別し、選び直した所持�
   const equipped = game.party[0].equip.weapon;
   const stored = makeGear(game, equipped.id);
   game.storage.gear.push(stored);
-  const selection = { tab: 'gear', gear: equipped.uid };
+  const selection = { tab: 'dismantle', gear: equipped.uid };
   const root = view(game, selection);
+  assert.equal(button(root, '分解する'), undefined);
   const storedButton = nodes(root).find(n => n.attrs?.['data-workshop-item'] === String(stored.uid));
   assert.ok(text(storedButton).includes('所持品'));
   storedButton.attrs.onclick();
@@ -118,7 +119,7 @@ test('所持品が空でも装備中のアイテムを初期選択し、所持�
   assert.ok(game.party.some(m => Object.values(m.equip).some(item => item?.uid === selection.gear)));
   game.party.forEach(m => { m.equip = {}; });
   const root = view(game, selection);
-  assert.ok(text(root).includes('強化・分解できる装備がありません。'));
+  assert.ok(text(root).includes('対象の装備がありません。'));
   assert.equal(button(root, '強化する'), undefined);
 });
 
@@ -134,7 +135,7 @@ for (const slot of ['weapon', 'head', 'accessory1']) {
     const savedOther = structuredClone(otherGear);
     const price = enchantCost(data, data.equipment.get(item.id));
     const gold = game.gold;
-    const root = view(game, { tab: 'gear', gear: item.uid });
+    const root = view(game, { tab: 'enchant', gear: item.uid });
     assert.ok(text(root).includes(`${price} G・エンチャント粉 4/3個`));
     const full = button(root, 'すべて再抽選する');
     assert.ok(full && !full.attrs.disabled);
@@ -147,7 +148,7 @@ for (const slot of ['weapon', 'head', 'accessory1']) {
     assert.deepEqual(otherGear, savedOther);
     // 数値再抽選は種類と装備先を維持する。
     item.affixes = { [stat]: 999 };
-    const rerollRoot = view(game, { tab: 'gear', gear: item.uid });
+    const rerollRoot = view(game, { tab: 'enchant', gear: item.uid });
     const valuePrice = enchantCost(data, data.equipment.get(item.id), 'value');
     assert.ok(text(rerollRoot).includes(`${valuePrice} G・粉1個`));
     const numeric = nodes(rerollRoot).find(n => n.tag === 'button' && text(n).includes('の数値を引き直す'));
@@ -175,7 +176,7 @@ test('再付与と数値再抽選は個別の粉必要数で有効・無効を�
     item.affixes = { STR: 2 };
     game.gold = gold;
     game.storage.materials[ENCHANT_POWDER_ID] = powder;
-    const root = view(game, { tab: 'gear', gear: item.uid });
+    const root = view(game, { tab: 'enchant', gear: item.uid });
     const full = button(root, 'すべて再抽選する');
     const numeric = nodes(root).find(n => n.tag === 'button' && text(n).includes('の数値を引き直す'));
     assert.equal(full.attrs.disabled, fullDisabled);
@@ -245,7 +246,7 @@ test('まとめて分解：★とレアリティのチップで対象を選び�
   const add = (rarity, enh = 0) => { const g = makeGear(game, def.id); g.rarity = rarity; g.enh = enh; game.storage.gear.push(g); return g; };
   const keep = add('rare'), plus = add('common', 3);
   add('common'); add('common');
-  const selection = { tab: 'gear' };
+  const selection = { tab: 'dismantle' };
   const chips = (root) => nodes(root).filter(n => n.tag === 'label' && n.attrs.class === 'bulk-chip');
   const chip = (root, label) => chips(root).find(n => text(n) === label).children.find(c => c.tag === 'input');
   let root = view(game, selection);
