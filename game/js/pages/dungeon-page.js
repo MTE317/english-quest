@@ -8,13 +8,13 @@ import { loadLearningCatalog } from '../learning-catalog.js?v=battle-vocabulary-
 import { Scheduler } from '../srs.js?v=adventure-learning-1';
 import { LearningStore, now, loadSettings, saveSettings } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker } from '../picker.js?v=adventure-learning-1';
-import { GameSession } from '../save.js?v=drop-surface-1';
+import { BattleSettlementSaveError, GameSession } from '../save.js?v=battle-settlement-1';
 import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=status-after-mnd-1';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=enemy-tactics-map5-1';
+} from '../dungeon.js?v=battle-settlement-1';
 import { backpackSummary, addItem } from '../loot.js?v=status-after-mnd-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=status-after-mnd-1';
 import { createBattleView } from '../ui/battle-view.js?v=enemy-tactics-map5-1';
@@ -33,7 +33,7 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=late-boss-scope-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=expedition-days-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=enemy-tactics-map5-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=battle-settlement-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=departure-cards-1';
 
 const view = document.getElementById('view');
@@ -652,6 +652,24 @@ function beginBattle() {
   else showRun();
 }
 
+function settleBattleResult() {
+  let result;
+  try {
+    // Keep the completed battle available across reloads even when only the
+    // larger checkpoint with rewards and progress no longer fits.
+    if (session.run.worldVersion === 2 && !session.save()) throw new BattleSettlementSaveError();
+    result = afterBattle(data, session);
+  } catch (error) {
+    if (!(error instanceof BattleSettlementSaveError)) throw error;
+    render(view, el('h2', {}, '戦闘結果を確定できませんでした'),
+      el('p', { role: 'alert' }, error.message),
+      el('p', {}, '空き容量を確認してください。別の画面で進行した場合は、この画面を再読み込みしてください。'),
+      el('button', { class: 'primary', onclick: settleBattleResult }, '戦闘結果の保存を再試行'));
+    return;
+  }
+  showRun(result);
+}
+
 function battleView() {
   let defeat;
   return createBattleView({
@@ -671,7 +689,7 @@ function battleView() {
         showReturnNotices(view, data, session);
         return;
       }
-      showRun(afterBattle(data, session));
+      settleBattleResult();
     },
   });
 }

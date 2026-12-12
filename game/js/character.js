@@ -796,6 +796,21 @@ export function equipRecommended(data, game, member) {
     for (const slot of ['cloak','accessory1','accessory2']) {
       for (const gear of candidates(slot)) consider({ ...best, [slot]:gear });
     }
+    // Beam pruning scores partial kits before the final accessories are known.
+    // Recheck armor against the complete, legal kit: the beam can miss a useful
+    // item even when there is spare capacity. Bound the local search and use the
+    // same legality, skill and score checks as the rest of the recommendation.
+    const armorChoices = ARMOR_SLOTS.filter(slot => !locks[slot])
+      .map(slot => [slot, [...new Set(candidates(slot))]]);
+    for (let pass = 0; pass < armorChoices.length; pass++) {
+      const incumbent = best;
+      for (const [slot, choices] of armorChoices) {
+        for (const gear of choices) {
+          if (gear?.uid !== incumbent[slot]?.uid) consider({ ...incumbent, [slot]:gear });
+        }
+      }
+      if (best === incumbent) break;
+    }
   } else {
     // 主武器・サブ装備とアクセサリーはペア評価。他の枠は改善がなくなるまで反復。
     let previous;
