@@ -1,19 +1,19 @@
 # 大規模刷新 実装管理台帳
 
-2026-12-12 更新。基準は [#565反映後の `main`（`ac8ca69c`）](https://github.com/MTE317/english-quest/commit/ac8ca69c695d87f99dae0f6868740c0b4a3502c8)。
+2026-12-12 更新。基準は [#572反映後の `main`（`eb22d74c`）](https://github.com/MTE317/english-quest/commit/eb22d74cf39d2125d08c5b7686c628142722b91f)。
 
-**公開版では、新規パーティーに全50職・849技能が適用される。敵の新行動はMAP1の5地点を配信済み。草原・井戸の★1装備87銘柄はローカル試遊で使用できる。** [公開ゲーム](https://mte317.github.io/english-quest/game/) · [スキル公開 #562](https://github.com/MTE317/english-quest/pull/562) · [敵行動第2弾のデプロイ](https://github.com/MTE317/english-quest/actions/runs/48948375134) · [装備試遊 #564](https://github.com/MTE317/english-quest/pull/564)
+**公開版では、新規パーティーに全50職・849技能が適用される。敵の新行動はMAP1〜5の全45地点・236種を配信済み。草原・井戸の★1装備87銘柄はローカル試遊で使用できる。** [公開ゲーム](https://mte317.github.io/english-quest/game/) · [スキル公開 #562](https://github.com/MTE317/english-quest/pull/562) · [敵行動の最終公開 #572](https://github.com/MTE317/english-quest/pull/572) · [装備試遊 #564](https://github.com/MTE317/english-quest/pull/564)
 
 ## 実装・公開・検証状況
 
 | 対象 | 実装・公開状況 | 確認した範囲と残件 |
 | --- | --- | --- |
 | ジョブ・技能 | **全50職・849技能を公開**。アクティブ461・パッシブ338・奥義50・共通0。新規パーティーに適用。基礎容量はアクティブ15・パッシブ15、奥義は1枠。 | 設計IDとロード済みIDの全件一致、刷新関連テスト105件。個々の効果や組み合わせ、全地域を通したバランス調整は継続。 [統合前の検証 #559](https://github.com/MTE317/english-quest/pull/559) · [main統合 #560](https://github.com/MTE317/english-quest/pull/560) · [公開 #562](https://github.com/MTE317/english-quest/pull/562) |
-| 敵の新行動 | **MAP1の5/9地点を配信済み**。各公開世代で新しく出発した遠征に適用。 | 草原・井戸は公開版のブラウザ確認済み。第2弾の3地点は実戦エンジンでの地点単体比較、統合後CI、Pagesデプロイを確認。第2弾の公開版での実戦確認と自然進行の通し確認は記録待ち。 [第1弾 #563](https://github.com/MTE317/english-quest/pull/563) · [第2弾 #565](https://github.com/MTE317/english-quest/pull/565) · [統合後CI](https://github.com/MTE317/english-quest/actions/runs/48948375991) · [Pages](https://github.com/MTE317/english-quest/actions/runs/48948375134) |
+| 敵の新行動 | **MAP1〜5の45/45地点・236/236種を本番に反映**。新規遠征に世代7を保存し、既存遠征の世代を保持。 | 各MAPの実戦エンジン比較とCI、公開ブラウザーで新規出発と再読込を確認。地点ごとの固定装備比較は新規開始からの全45地点通し攻略を意味しない。 [#572最終記録](https://github.com/MTE317/english-quest/pull/572) |
 | 装備・重量制 | **草原・井戸の★1装備87銘柄をmainに統合し、ローカル試遊で有効**。武器・頭・胴・腕・盾が対象。公開設定はOFF。 | 取得経路、重量と固定効果、装備・再読込を確認。グラム調整後の80%正答・初回帰還の比較では公開装備22/32勝、重量＋再設計装備21/32勝。公開判断と他地点・上位★の実装は残件。 [装備設計 #507](https://github.com/MTE317/english-quest/pull/507) · [試遊 #564](https://github.com/MTE317/english-quest/pull/564) · [起動・比較手順](../../game/verification/intro-equipment-trial/README.md) |
 | エンチャント再設計 | 56系統・181効果IDを設計。実装検証は一部の効果が対象。 | 属性ダメージや装飾品の属性耐性などを個別検証。新しい抽選幅・重み・重複や上限の一括適用は残件。 [設計 #507](https://github.com/MTE317/english-quest/pull/507) · [属性補正 #533](https://github.com/MTE317/english-quest/pull/533) · [耐性 #536](https://github.com/MTE317/english-quest/pull/536) |
 | 敵の弱点・耐性と編成 | 先行版の相性236体は実装済み。最新の相性再査定236体・新編成521件は隔離検証まで。 | 45地点・5,316ケースで遭遇生成を確認。相性変更後にその進行段階の技能や装備で対策できるか、自然進行と公開反映は残件。 [先行版 #429](https://github.com/MTE317/english-quest/pull/429) · [編成候補 #527](https://github.com/MTE317/english-quest/pull/527) · [相性候補 #528](https://github.com/MTE317/english-quest/pull/528) · [検証 #537](https://github.com/MTE317/english-quest/pull/537) |
-| 統合バランス・自然進行 | 代表戦闘と序盤の比較を実施。 | 新技能・新装備・新敵行動を一緒に使った全45地点の通し攻略、進行に沿った戦闘難度・学習量・資源収支の確認は残件。 [代表戦闘 #539](https://github.com/MTE317/english-quest/pull/539) · [序盤比較 #563](https://github.com/MTE317/english-quest/pull/563) · [装備比較 #564](https://github.com/MTE317/english-quest/pull/564) |
+| 統合バランス・自然進行 | 代表戦闘と序盤の比較を実施。 | [公開設定の新規6人通し検証](../../game/verification/public-route-audit/README.md)を開始。新技能・新装備・新敵行動を一緒に使った全45地点の通し攻略、進行に沿った戦闘難度・学習量・資源収支の確認は残件。 [代表戦闘 #539](https://github.com/MTE317/english-quest/pull/539) · [序盤比較 #563](https://github.com/MTE317/english-quest/pull/563) · [装備比較 #564](https://github.com/MTE317/english-quest/pull/564) |
 
 ## 敵行動のMAP別進捗
 
@@ -21,8 +21,11 @@
 | --- | --- | --- |
 | MAP1 第1弾 | 川沿いの草原・街道の井戸 | 12種を接続。公開版で新規出発・再読込を確認。 [#563](https://github.com/MTE317/english-quest/pull/563) |
 | MAP1 第2弾 | 木漏れ日の小道・森境の旧道・花咲く丘 | 22種を接続。Pagesで配信済み。公開版での個別の動作確認は記録待ち。 [#565](https://github.com/MTE317/english-quest/pull/565) · [Pages](https://github.com/MTE317/english-quest/actions/runs/48948375134) |
-| MAP1 残り | 古い街道・群生の野原・獣群の谷・荊冠の古城 | 新行動の公開対応が残る。 [次の対象 #565](https://github.com/MTE317/english-quest/pull/565) |
-| MAP2 → MAP3 → MAP4 → MAP5 | 各MAPの対象地点 | MAP1完了後の対応。森王シルヴァンの行動4件は検証環境で比較済み。 [シルヴァンの試作 #538](https://github.com/MTE317/english-quest/pull/538) |
+| MAP1 残り | 古い街道・群生の野原・獣群の谷・荊冠の古城 | 公開済み。 [#567](https://github.com/MTE317/english-quest/pull/567) |
+| MAP2 | 全9地点 | 公開済み。 [#568](https://github.com/MTE317/english-quest/pull/568) |
+| MAP3 | 全9地点 | 公開済み。 [#569](https://github.com/MTE317/english-quest/pull/569) |
+| MAP4 | 全9地点 | 公開済み。 [#570](https://github.com/MTE317/english-quest/pull/570) |
+| MAP5 | 全9地点 | 公開済み。 [#572](https://github.com/MTE317/english-quest/pull/572) |
 
 ## 個別の証跡と履歴
 
