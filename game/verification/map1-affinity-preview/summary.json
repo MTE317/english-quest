@@ -1,0 +1,1259 @@
+{
+  "baseline": "eb22d74cf39d2125d08c5b7686c628142722b91f",
+  "sites": [
+    "map1_grassland",
+    "map1_old_road",
+    "map1_well"
+  ],
+  "seedIndices": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "accuracy": [
+    0.65,
+    0.8,
+    0.95
+  ],
+  "realEncounterStarts": 54,
+  "matchedPairs": 324,
+  "nativeBattles": 648,
+  "inventory": {
+    "mapSites": [
+      "map1_grassland",
+      "map1_well",
+      "map1_woods",
+      "map1_old_road",
+      "map1_hill",
+      "map1_highway",
+      "map1_field",
+      "map1_valley",
+      "map1_castle"
+    ],
+    "totalSpecies": 58,
+    "changedElements": 10,
+    "changedStatuses": 43,
+    "effects": [
+      {
+        "id": "cave_bat",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "silence",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "cave_rat",
+        "elements": [
+          {
+            "el": "dark",
+            "before": 1,
+            "after": 1.5
+          }
+        ],
+        "statuses": [
+          {
+            "status": "blind",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "eq3_ember_imp",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "silence",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "eq3_lamp_bug",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "sleep",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "eq3_lantern_fairy",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "blind",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "eq3_mantis",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "burn",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "eq3_shadow_scout",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "blind",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "eq3_stingbee",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "seal",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "glowmoss_sprite",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "curse",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "goblin",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "burn",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "iron_worm",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "stun",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "m01_001",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "stun",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "m01_002",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "confusion",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "m01_006",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "silence",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "m04_007",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "paralysis",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_aper",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "seal",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_carabus",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "paralysis",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_castle_knight",
+        "elements": [
+          {
+            "el": "ice",
+            "before": 1.5,
+            "after": 1
+          },
+          {
+            "el": "light",
+            "before": 1,
+            "after": 1.5
+          }
+        ],
+        "statuses": [
+          {
+            "status": "seal",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_castle_weaver",
+        "elements": [
+          {
+            "el": "ice",
+            "before": 1.5,
+            "after": 1
+          },
+          {
+            "el": "dark",
+            "before": 1,
+            "after": 1.5
+          }
+        ],
+        "statuses": [
+          {
+            "status": "seal",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_kobold",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "paralysis",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_lepus",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "sleep",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_malgin",
+        "elements": [
+          {
+            "el": "ice",
+            "before": 1.5,
+            "after": 1
+          },
+          {
+            "el": "dark",
+            "before": 1,
+            "after": 1.5
+          }
+        ],
+        "statuses": [
+          {
+            "status": "blind",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_nycter",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "sleep",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_phalena",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "weaken",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_rascal",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "seal",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_valley_burrower",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "poison",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_valley_frog",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "blind",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_valley_greymane",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "stun",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_valley_hawk",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "weaken",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_valley_hornbeetle",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "seal",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_valley_mossstag",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "paralysis",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_valley_needlewing",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "poison",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_valley_ridgecat",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "blind",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_valley_rockscorpion",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "silence",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_valley_weaver",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "silence",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_valley_wisp",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "silence",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "map1_vesti",
+        "elements": [
+          {
+            "el": "ice",
+            "before": 1.5,
+            "after": 1
+          },
+          {
+            "el": "dark",
+            "before": 1,
+            "after": 1.5
+          }
+        ],
+        "statuses": []
+      },
+      {
+        "id": "map1_well_keeper",
+        "elements": [
+          {
+            "el": "water",
+            "before": 1,
+            "after": 0.5
+          }
+        ],
+        "statuses": []
+      },
+      {
+        "id": "mushroom_soldier",
+        "elements": [
+          {
+            "el": "earth",
+            "before": 1,
+            "after": 0.5
+          }
+        ],
+        "statuses": [
+          {
+            "status": "confusion",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "nut_squirrel",
+        "elements": [
+          {
+            "el": "dark",
+            "before": 1,
+            "after": 1.5
+          }
+        ],
+        "statuses": [
+          {
+            "status": "sleep",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "pollen_bug",
+        "elements": [
+          {
+            "el": "wind",
+            "before": 1,
+            "after": 0.5
+          }
+        ],
+        "statuses": [
+          {
+            "status": "silence",
+            "before": "〇",
+            "after": "◎"
+          },
+          {
+            "status": "confusion",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "prank_pixie",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "silence",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "slime",
+        "elements": [
+          {
+            "el": "dark",
+            "before": 1,
+            "after": 1.5
+          }
+        ],
+        "statuses": [
+          {
+            "status": "blind",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "snow_hare",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "silence",
+            "before": "〇",
+            "after": "◎"
+          },
+          {
+            "status": "blind",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      },
+      {
+        "id": "wolf_pup",
+        "elements": [],
+        "statuses": [
+          {
+            "status": "burn",
+            "before": "〇",
+            "after": "◎"
+          }
+        ]
+      }
+    ]
+  },
+  "results": {
+    "equipped": {
+      "all": {
+        "pairs": 162,
+        "control": {
+          "wins": 150,
+          "asked": 2112,
+          "rounds": 475,
+          "weakHits": 771,
+          "damageTaken": 35245,
+          "everWeak": 162,
+          "everShown": 151,
+          "entryCoverage": {
+            "targets": 396,
+            "available": 396,
+            "learned": 177,
+            "badge": 177
+          }
+        },
+        "candidate": {
+          "wins": 150,
+          "asked": 2112,
+          "rounds": 475,
+          "weakHits": 771,
+          "damageTaken": 35245,
+          "everWeak": 162,
+          "everShown": 151,
+          "entryCoverage": {
+            "targets": 396,
+            "available": 396,
+            "learned": 177,
+            "badge": 177
+          }
+        },
+        "improvedWins": 0,
+        "lostWins": 0
+      },
+      "normal": {
+        "pairs": 144,
+        "control": {
+          "wins": 141,
+          "asked": 1627,
+          "rounds": 350,
+          "weakHits": 581,
+          "damageTaken": 15408,
+          "everWeak": 144,
+          "everShown": 133,
+          "entryCoverage": {
+            "targets": 342,
+            "available": 342,
+            "learned": 150,
+            "badge": 150
+          }
+        },
+        "candidate": {
+          "wins": 141,
+          "asked": 1627,
+          "rounds": 350,
+          "weakHits": 581,
+          "damageTaken": 15408,
+          "everWeak": 144,
+          "everShown": 133,
+          "entryCoverage": {
+            "targets": 342,
+            "available": 342,
+            "learned": 150,
+            "badge": 150
+          }
+        },
+        "improvedWins": 0,
+        "lostWins": 0
+      },
+      "boss": {
+        "pairs": 18,
+        "control": {
+          "wins": 9,
+          "asked": 485,
+          "rounds": 125,
+          "weakHits": 190,
+          "damageTaken": 19837,
+          "everWeak": 18,
+          "everShown": 18,
+          "entryCoverage": {
+            "targets": 54,
+            "available": 54,
+            "learned": 27,
+            "badge": 27
+          }
+        },
+        "candidate": {
+          "wins": 9,
+          "asked": 485,
+          "rounds": 125,
+          "weakHits": 190,
+          "damageTaken": 19837,
+          "everWeak": 18,
+          "everShown": 18,
+          "entryCoverage": {
+            "targets": 54,
+            "available": 54,
+            "learned": 27,
+            "badge": 27
+          }
+        },
+        "improvedWins": 0,
+        "lostWins": 0
+      },
+      "byAccuracy": {
+        "0.65": {
+          "pairs": 54,
+          "control": {
+            "wins": 49,
+            "asked": 780,
+            "rounds": 181,
+            "weakHits": 293,
+            "damageTaken": 13097,
+            "everWeak": 54,
+            "everShown": 51,
+            "entryCoverage": {
+              "targets": 132,
+              "available": 132,
+              "learned": 59,
+              "badge": 59
+            }
+          },
+          "candidate": {
+            "wins": 49,
+            "asked": 780,
+            "rounds": 181,
+            "weakHits": 293,
+            "damageTaken": 13097,
+            "everWeak": 54,
+            "everShown": 51,
+            "entryCoverage": {
+              "targets": 132,
+              "available": 132,
+              "learned": 59,
+              "badge": 59
+            }
+          },
+          "improvedWins": 0,
+          "lostWins": 0
+        },
+        "0.8": {
+          "pairs": 54,
+          "control": {
+            "wins": 51,
+            "asked": 697,
+            "rounds": 150,
+            "weakHits": 248,
+            "damageTaken": 11297,
+            "everWeak": 54,
+            "everShown": 50,
+            "entryCoverage": {
+              "targets": 132,
+              "available": 132,
+              "learned": 59,
+              "badge": 59
+            }
+          },
+          "candidate": {
+            "wins": 51,
+            "asked": 697,
+            "rounds": 150,
+            "weakHits": 248,
+            "damageTaken": 11297,
+            "everWeak": 54,
+            "everShown": 50,
+            "entryCoverage": {
+              "targets": 132,
+              "available": 132,
+              "learned": 59,
+              "badge": 59
+            }
+          },
+          "improvedWins": 0,
+          "lostWins": 0
+        },
+        "0.95": {
+          "pairs": 54,
+          "control": {
+            "wins": 50,
+            "asked": 635,
+            "rounds": 144,
+            "weakHits": 230,
+            "damageTaken": 10851,
+            "everWeak": 54,
+            "everShown": 50,
+            "entryCoverage": {
+              "targets": 132,
+              "available": 132,
+              "learned": 59,
+              "badge": 59
+            }
+          },
+          "candidate": {
+            "wins": 50,
+            "asked": 635,
+            "rounds": 144,
+            "weakHits": 230,
+            "damageTaken": 10851,
+            "everWeak": 54,
+            "everShown": 50,
+            "entryCoverage": {
+              "targets": 132,
+              "available": 132,
+              "learned": 59,
+              "badge": 59
+            }
+          },
+          "improvedWins": 0,
+          "lostWins": 0
+        }
+      },
+      "bySite": {
+        "map1_grassland": {
+          "pairs": 54,
+          "control": {
+            "wins": 54,
+            "asked": 822,
+            "rounds": 159,
+            "weakHits": 208,
+            "damageTaken": 4946,
+            "everWeak": 54,
+            "everShown": 54,
+            "entryCoverage": {
+              "targets": 129,
+              "available": 129,
+              "learned": 57,
+              "badge": 57
+            }
+          },
+          "candidate": {
+            "wins": 54,
+            "asked": 822,
+            "rounds": 159,
+            "weakHits": 208,
+            "damageTaken": 4946,
+            "everWeak": 54,
+            "everShown": 54,
+            "entryCoverage": {
+              "targets": 129,
+              "available": 129,
+              "learned": 57,
+              "badge": 57
+            }
+          },
+          "improvedWins": 0,
+          "lostWins": 0
+        },
+        "map1_well": {
+          "pairs": 54,
+          "control": {
+            "wins": 45,
+            "asked": 848,
+            "rounds": 198,
+            "weakHits": 359,
+            "damageTaken": 22436,
+            "everWeak": 54,
+            "everShown": 54,
+            "entryCoverage": {
+              "targets": 144,
+              "available": 144,
+              "learned": 78,
+              "badge": 78
+            }
+          },
+          "candidate": {
+            "wins": 45,
+            "asked": 848,
+            "rounds": 198,
+            "weakHits": 359,
+            "damageTaken": 22436,
+            "everWeak": 54,
+            "everShown": 54,
+            "entryCoverage": {
+              "targets": 144,
+              "available": 144,
+              "learned": 78,
+              "badge": 78
+            }
+          },
+          "improvedWins": 0,
+          "lostWins": 0
+        },
+        "map1_old_road": {
+          "pairs": 54,
+          "control": {
+            "wins": 51,
+            "asked": 442,
+            "rounds": 118,
+            "weakHits": 204,
+            "damageTaken": 7863,
+            "everWeak": 54,
+            "everShown": 43,
+            "entryCoverage": {
+              "targets": 123,
+              "available": 123,
+              "learned": 42,
+              "badge": 42
+            }
+          },
+          "candidate": {
+            "wins": 51,
+            "asked": 442,
+            "rounds": 118,
+            "weakHits": 204,
+            "damageTaken": 7863,
+            "everWeak": 54,
+            "everShown": 43,
+            "entryCoverage": {
+              "targets": 123,
+              "available": 123,
+              "learned": 42,
+              "badge": 42
+            }
+          },
+          "improvedWins": 0,
+          "lostWins": 0
+        }
+      }
+    },
+    "earnedAP": {
+      "all": {
+        "pairs": 162,
+        "control": {
+          "wins": 154,
+          "asked": 1996,
+          "rounds": 442,
+          "weakHits": 765,
+          "damageTaken": 31933,
+          "everWeak": 162,
+          "everShown": 149,
+          "entryCoverage": {
+            "targets": 396,
+            "available": 396,
+            "learned": 177,
+            "badge": 177
+          }
+        },
+        "candidate": {
+          "wins": 154,
+          "asked": 2000,
+          "rounds": 443,
+          "weakHits": 764,
+          "damageTaken": 32075,
+          "everWeak": 162,
+          "everShown": 149,
+          "entryCoverage": {
+            "targets": 396,
+            "available": 396,
+            "learned": 177,
+            "badge": 177
+          }
+        },
+        "improvedWins": 0,
+        "lostWins": 0
+      },
+      "normal": {
+        "pairs": 144,
+        "control": {
+          "wins": 141,
+          "asked": 1527,
+          "rounds": 335,
+          "weakHits": 553,
+          "damageTaken": 14624,
+          "everWeak": 144,
+          "everShown": 131,
+          "entryCoverage": {
+            "targets": 342,
+            "available": 342,
+            "learned": 150,
+            "badge": 150
+          }
+        },
+        "candidate": {
+          "wins": 141,
+          "asked": 1531,
+          "rounds": 336,
+          "weakHits": 552,
+          "damageTaken": 14766,
+          "everWeak": 144,
+          "everShown": 131,
+          "entryCoverage": {
+            "targets": 342,
+            "available": 342,
+            "learned": 150,
+            "badge": 150
+          }
+        },
+        "improvedWins": 0,
+        "lostWins": 0
+      },
+      "boss": {
+        "pairs": 18,
+        "control": {
+          "wins": 13,
+          "asked": 469,
+          "rounds": 107,
+          "weakHits": 212,
+          "damageTaken": 17309,
+          "everWeak": 18,
+          "everShown": 18,
+          "entryCoverage": {
+            "targets": 54,
+            "available": 54,
+            "learned": 27,
+            "badge": 27
+          }
+        },
+        "candidate": {
+          "wins": 13,
+          "asked": 469,
+          "rounds": 107,
+          "weakHits": 212,
+          "damageTaken": 17309,
+          "everWeak": 18,
+          "everShown": 18,
+          "entryCoverage": {
+            "targets": 54,
+            "available": 54,
+            "learned": 27,
+            "badge": 27
+          }
+        },
+        "improvedWins": 0,
+        "lostWins": 0
+      },
+      "byAccuracy": {
+        "0.65": {
+          "pairs": 54,
+          "control": {
+            "wins": 50,
+            "asked": 750,
+            "rounds": 164,
+            "weakHits": 299,
+            "damageTaken": 11510,
+            "everWeak": 54,
+            "everShown": 51,
+            "entryCoverage": {
+              "targets": 132,
+              "available": 132,
+              "learned": 59,
+              "badge": 59
+            }
+          },
+          "candidate": {
+            "wins": 50,
+            "asked": 750,
+            "rounds": 164,
+            "weakHits": 298,
+            "damageTaken": 11582,
+            "everWeak": 54,
+            "everShown": 51,
+            "entryCoverage": {
+              "targets": 132,
+              "available": 132,
+              "learned": 59,
+              "badge": 59
+            }
+          },
+          "improvedWins": 0,
+          "lostWins": 0
+        },
+        "0.8": {
+          "pairs": 54,
+          "control": {
+            "wins": 51,
+            "asked": 657,
+            "rounds": 148,
+            "weakHits": 245,
+            "damageTaken": 10987,
+            "everWeak": 54,
+            "everShown": 49,
+            "entryCoverage": {
+              "targets": 132,
+              "available": 132,
+              "learned": 59,
+              "badge": 59
+            }
+          },
+          "candidate": {
+            "wins": 51,
+            "asked": 659,
+            "rounds": 148,
+            "weakHits": 244,
+            "damageTaken": 11058,
+            "everWeak": 54,
+            "everShown": 49,
+            "entryCoverage": {
+              "targets": 132,
+              "available": 132,
+              "learned": 59,
+              "badge": 59
+            }
+          },
+          "improvedWins": 0,
+          "lostWins": 0
+        },
+        "0.95": {
+          "pairs": 54,
+          "control": {
+            "wins": 53,
+            "asked": 589,
+            "rounds": 130,
+            "weakHits": 221,
+            "damageTaken": 9436,
+            "everWeak": 54,
+            "everShown": 49,
+            "entryCoverage": {
+              "targets": 132,
+              "available": 132,
+              "learned": 59,
+              "badge": 59
+            }
+          },
+          "candidate": {
+            "wins": 53,
+            "asked": 591,
+            "rounds": 131,
+            "weakHits": 222,
+            "damageTaken": 9435,
+            "everWeak": 54,
+            "everShown": 49,
+            "entryCoverage": {
+              "targets": 132,
+              "available": 132,
+              "learned": 59,
+              "badge": 59
+            }
+          },
+          "improvedWins": 0,
+          "lostWins": 0
+        }
+      },
+      "bySite": {
+        "map1_grassland": {
+          "pairs": 54,
+          "control": {
+            "wins": 54,
+            "asked": 756,
+            "rounds": 150,
+            "weakHits": 213,
+            "damageTaken": 5054,
+            "everWeak": 54,
+            "everShown": 54,
+            "entryCoverage": {
+              "targets": 129,
+              "available": 129,
+              "learned": 57,
+              "badge": 57
+            }
+          },
+          "candidate": {
+            "wins": 54,
+            "asked": 760,
+            "rounds": 151,
+            "weakHits": 212,
+            "damageTaken": 5196,
+            "everWeak": 54,
+            "everShown": 54,
+            "entryCoverage": {
+              "targets": 129,
+              "available": 129,
+              "learned": 57,
+              "badge": 57
+            }
+          },
+          "improvedWins": 0,
+          "lostWins": 0
+        },
+        "map1_well": {
+          "pairs": 54,
+          "control": {
+            "wins": 49,
+            "asked": 803,
+            "rounds": 174,
+            "weakHits": 385,
+            "damageTaken": 19671,
+            "everWeak": 54,
+            "everShown": 54,
+            "entryCoverage": {
+              "targets": 144,
+              "available": 144,
+              "learned": 78,
+              "badge": 78
+            }
+          },
+          "candidate": {
+            "wins": 49,
+            "asked": 803,
+            "rounds": 174,
+            "weakHits": 385,
+            "damageTaken": 19671,
+            "everWeak": 54,
+            "everShown": 54,
+            "entryCoverage": {
+              "targets": 144,
+              "available": 144,
+              "learned": 78,
+              "badge": 78
+            }
+          },
+          "improvedWins": 0,
+          "lostWins": 0
+        },
+        "map1_old_road": {
+          "pairs": 54,
+          "control": {
+            "wins": 51,
+            "asked": 437,
+            "rounds": 118,
+            "weakHits": 167,
+            "damageTaken": 7208,
+            "everWeak": 54,
+            "everShown": 41,
+            "entryCoverage": {
+              "targets": 123,
+              "available": 123,
+              "learned": 42,
+              "badge": 42
+            }
+          },
+          "candidate": {
+            "wins": 51,
+            "asked": 437,
+            "rounds": 118,
+            "weakHits": 167,
+            "damageTaken": 7208,
+            "everWeak": 54,
+            "everShown": 41,
+            "entryCoverage": {
+              "targets": 123,
+              "available": 123,
+              "learned": 42,
+              "badge": 42
+            }
+          },
+          "improvedWins": 0,
+          "lostWins": 0
+        }
+      }
+    }
+  }
+}
