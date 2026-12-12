@@ -11,7 +11,7 @@ import {MemoryStorage,readCsv,readJson} from './helpers.js';
 
 const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,file])=>[key,file.endsWith('.json')?readJson(file):readCsv(file).rows]));
 const enabled={...raw.warriorSkillRefresh,enabled:true};
-const preview=buildGameData({...raw,industrySkillRefresh:undefined,stagecraftSkillRefresh:undefined,soulSkillRefresh:undefined,horizonSkillRefresh:undefined,legendFirstSkillRefresh:undefined,warriorSkillRefresh:enabled});
+const preview=buildGameData({...raw,sovereignSkillRefresh:undefined,industrySkillRefresh:undefined,stagecraftSkillRefresh:undefined,soulSkillRefresh:undefined,horizonSkillRefresh:undefined,legendFirstSkillRefresh:undefined,warriorSkillRefresh:enabled});
 const released=buildGameData(raw);
 const jobs={hexer:16,druid:19,cook:16};
 const newGame=data=>createNewGame(data,defaultPartySpecs(data));

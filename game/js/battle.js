@@ -11,6 +11,7 @@ import { applySupportSkill, supportElementAffinity, supportElementPart, supportE
 import { battleMpBudgetActive, deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
 import { refreshSkillAvailable, usesSkillRefresh } from './skill-refresh.js';
 import { applyGardenSkill, gardenBeast, gardenBlock, gardenMaxHp, gardenRule, gardenTargetKind, gardenValue, usefulGardenTarget } from './garden-skill-refresh.js';
+import { applySovereignSupport, sovereignRule, sovereignTarget, sovereignValue, sovereignMax, sovereignEffects, sovereignSupportBlock, sovereignMagicAction, sovereignMagic, sovereignWeapon } from './sovereign-skill-refresh.js';
 import { activeDevice, applyStagecraft, directStagecraftAttack, stagecraftBlock, stagecraftRoll, stagecraftRule, stagecraftTarget, stagecraftTargetBlock, stagecraftValue } from './stagecraft-skill-refresh.js';
 import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weaponSkillShares, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, referenceEquipment, attackReference } from './combat-formula.js';
 import { activeOnHitStacking, combinedNormalBleed, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
@@ -384,6 +385,7 @@ export function allyElementMultiplier(data, game, b, index, element, magic = fal
   const target = game.party[index];
   const resist = element
     ? Object.values(b.allies[index].masterEffects??{}).reduce((sum,effect)=>sum+(effect.enchantGuard?.attributeResistance&&effect.enchantGuard.element===element?effect.enchantGuard.rate:0),0)
+      + (b.allies[index].sovereignLastMagic?.includes(element)?sovereignValue(passiveRules(data,target),'historyResist'):0)
       + (element==='dark'?ruleNumber(data,target,'soul_dark_resist'):0)
       + (['dark','fire'].includes(element)?legendValue(data,target,'darkFireResist'):0)
       + passiveRules(data,target).reduce((sum,p)=>sum+(p.sea_resist?.elements.includes(element)?p.sea_resist.rate:0),0)
@@ -683,6 +685,18 @@ function damageAlly(data, game, b, i, amount, prefix, source) {
   if (m.hp <= 0 && memberMods(data, m).endure && !b.allies[i].endured) {
     m.hp = 1; b.allies[i].endured = true; log(b, `${m.name}は踏みとどまった！`); return;
   }
+  if(m.hp<=0&&source?.side==='enemy'){
+    const a=b.allies[i];
+    const groups=Object.entries(a.masterEffects??{}).filter(([,e])=>e.sovereignImmortal||e.sovereignWard&&!b.sovereignWardUsed);
+    const [ward,e]=groups.find(([,e])=>e.sovereignWard)??groups[0]??[];
+    const personal=sovereignValue(passiveRules(data,m),'selfWard');
+    if(ward||personal>0&&!a.sovereignPersonalSpent){
+      if(ward){delete a.masterEffects[ward];if(e.sovereignWard)b.sovereignWardUsed=true;}
+      else a.sovereignPersonalSpent=true;
+      m.hp=Math.max(1,Math.floor(maxHp(data,m)*(e?.sovereignWard??(ward?0:personal))));
+      log(b,`${m.name}は致命傷を耐えた`);return;
+    }
+  }
   if(m.hp<=0&&finalBeforeFatal(data,game,b,i,source)){log(b,`${m.name}は命の護符で踏みとどまった！`);return;}
   if (m.hp <= 0) {finalOnKO(data,game,b,i,source);koAlly(game, b, i);}
 }
@@ -704,6 +718,7 @@ function koAlly(game, b, i) {
   delete b.allies[i].familiar;
   delete b.allies[i].companion;
   for(const key of ['legendForm','legendChain','legendPreparation','legendCoverTicket','legendUsedWeapon'])delete b.allies[i][key];
+  delete b.allies[i].sovereignLastMagic;delete b.allies[i].sovereignNextElement;
   delete b.allies[i].horizonGuide;delete b.allies[i].horizonTicket;
   if(b.horizonForecasts)b.horizonForecasts=b.horizonForecasts.filter(row=>row.actor!==i&&(row.when!=='ally'||row.target!==i));
   delete b.allies[i].puppet;
@@ -774,9 +789,11 @@ export function skillMp(data, member, skill, { battle = null, actor = null } = {
     && elements.length > 0 && elements.every(id => id === 'none');
   const cap = data.basicJobRules?.caps?.mp_save ?? 0.5;
   const master = masterMpSave(data, member, skill, battle, actor);
+  const sovereignMp = sovereignMagic(skill)
+    ? sovereignValue(passiveRules(data,member),'magicMp')+ (actor!=null&&battle?.allies[actor]?sovereignEffects(battle.allies[actor],'sovereignMagicMp'):0):0;
   const reduction = Math.min(cap, battleAffix(data,member, 'MP_SAVE') / 100
     + (neutralMagic ? memberMods(data, member).neutral_magic_mp_save ?? 0 : 0)
-    + master.rate + supportMpRate(data,member,skill,battle) + natureMpSave(data,member,skill,battle,actor)
+    + sovereignMp + master.rate + supportMpRate(data,member,skill,battle) + natureMpSave(data,member,skill,battle,actor)
     + legendaryMpSave(data,member,skill,battle,actor)
     + finalMpSave(data,member,skill,battle,actor)
     + horizonMpSave(data,member,skill,battle,actor)+firstLegendMpSave(data,member,skill,battle,actor));
@@ -1123,6 +1140,13 @@ function legendaryPending(data,game,b,i,skill,action){
 }
 
 const supportContext={maxHp,shieldRoom:masterShieldRoom};
+function sovereignCurable(data,b,t) {
+  return Object.keys(b.allies[t]?.statuses??{}).filter(id=>data.statusEffects.get(id)?.cure?.includes('万能薬'));
+}
+function sovereignBattleBlock(data,game,b,i,skill,t) {
+  return sovereignSupportBlock(game,b,i,skill,t,{petrified:j=>isPetrified(b,j),curable:j=>sovereignCurable(data,b,j),
+   shieldRoom:j=>masterShieldRoom(data,game,b,j,skill.id)});
+}
 
 function skillBlock(data, game, b, i, s) {
   const m = game.party[i];
@@ -1266,6 +1290,7 @@ export function actionOptions(data, game, b, i) {
     if(battleCombatGeneration(data,b)===DEX_COMBAT&&legendaryEnemyChecks.has(s.job)
         && (legendaryTarget(s)==='enemy'||finalTarget(s)==='enemy'))
       for(let t=0;t<b.enemies.length;t++) targetReasons[t]=b.enemies[t]?.hp>0?'':'生存中の敵を選ぶ';
+    if(sovereignTarget(s)==='ally') for(let t=0;t<game.party.length;t++) allyTargetReasons[t]=sovereignBattleBlock(data,game,b,i,s,t);
     const noTarget = Object.keys(targetReasons).length && b.enemies.every((enemy, index) => enemy.hp <= 0 || targetReasons[index]);
     if (supportRule(s) && s.effect.tgt==='single' && !['attack','debuff','status'].includes(s.kind))
       game.party.forEach((_,t)=>{allyTargetReasons[t]=supportTargetBlock(data,game,b,i,s,t,supportContext);});
@@ -1283,8 +1308,8 @@ export function actionOptions(data, game, b, i) {
       elements=elements.filter(element=>element!==b.allies[i].sageMemory?.element);
     if (s.id === 'alchemist_A08') elements = elements.filter(element => b.allies[i].reagents?.[0]?.element !== element);
     const noMode = elements.length === 0 && (s.effect.rules?.choose_element ?? s.effect.rules?.choose_mode ?? s.effect.choose_element ?? []).length > 0;
-    return { skill: s, reason: skillBlock(data, game, b, i, s) || (noTarget ? (steal ? '盗める物を持つ敵がいない' : Object.values(targetReasons).find(Boolean) ?? '選べる敵がいない') : '')
-      || (noAlly && !supportRule(s) && !tacticsTarget && !temple5Heal && !merchantTarget && !legendaryAlly ? 'MPを渡せる味方がいない' : '') || (noMode ? '選べる型がない' : ''), targetReasons, allyTargetReasons, boost: boost ? { mp: boost.mp, bonus: boost.damage } : null,
+    return { skill: s, reason: sovereignBattleBlock(data,game,b,i,s) || skillBlock(data, game, b, i, s) || (noTarget ? (steal ? '盗める物を持つ敵がいない' : Object.values(targetReasons).find(Boolean) ?? '選べる敵がいない') : '')
+      || (noAlly && !supportRule(s) && !tacticsTarget && !temple5Heal && !merchantTarget && !legendaryAlly && !sovereignTarget(s) ? 'MPを渡せる味方がいない' : '') || (noMode ? '選べる型がない' : ''), targetReasons, allyTargetReasons, boost: boost ? { mp: boost.mp, bonus: boost.damage } : null,
       hpCost: hpPayment(data,game,b,i,s), optionalBlessing: Boolean(s.effect.rules?.optional_blessing && ownedBlessing(b,i)),
       optionalClone: Boolean(s.effect.rules?.optional_clone && cloneCount(b.allies[i])),
       optionalCourage: s.id==='hero_A05' && (b.allies[i].heroCourage??0)>0,
@@ -1321,6 +1346,7 @@ export function targetKind(data, action, member = null, battle = null) {
   }
   const s = member ? effectiveSkill(data, member, data.skills.get(action.skillId)) : data.skills.get(action.skillId);
   const tgt = s.effect.tgt;
+  if (sovereignTarget(s)) return sovereignTarget(s);
   if (stagecraftTarget(s)) return stagecraftTarget(s);
   if (legendTarget(s)) return legendTarget(s);
   if (gardenTargetKind(s)) return gardenTargetKind(s);
@@ -1369,7 +1395,9 @@ function refreshSkillAction(data, game, battle, actor, skill, action) {
   const reason = skillBlock(data, game, battle, actor, skill);
   if (reason) return { blocked: reason };
   const selectedElement=skill.effect.rules?.choose_element;
-  if(supportRule(skill) && selectedElement?.length && !selectedElement.includes(action.element))return {blocked:'属性を選んでください'};
+  if((supportRule(skill)||sovereignRule(skill)) && selectedElement?.length && !selectedElement.includes(action.element))return {blocked:'属性を選んでください'};
+  const sovereignWhy=sovereignBattleBlock(data,game,battle,actor,skill,action.target);
+  if(sovereignWhy)return {blocked:sovereignWhy};
   const supportTarget=supportTargetBlock(data,game,battle,actor,skill,action.target,supportContext);
   if(supportTarget)return {blocked:supportTarget};
   const industryTarget=industryTargetBlock(game,battle,actor,skill,action,enemy=>industryAnalyzed(data,game,enemy));
@@ -1495,6 +1523,43 @@ export function resolvePending(data, game, b, correct) {
   }
   else if (act.type === 'item') { a.advancedAction.executed = true; doItem(data, game, b, i, data.items.get(act.itemId), act.target, cm); }
   else if (act.type === 'flee'&&!a.beast) { a.advancedAction.executed = true; doFlee(data, game, b, correct, i); }
+  const soActual=a.advancedAction;
+  const sovereignEnabled=game.party.some(member=>usesSkillRefresh(data,member)&&member.skillRefreshVersion>=15);
+  if(sovereignEnabled && soActual?.executed){
+    const attack=act.type==='attack'||chosenSkill?.kind==='attack';
+    if(attack)for(let j=0;j<b.allies.length;j++)if(j!==i)b.allies[j].sovereignFormation=Math.min(5,(b.allies[j].sovereignFormation??0)+1);
+    a.sovereignFormation=0;
+    b.sovereignPreviousAttack=attack?i:null;
+    const ownPassives=passiveRules(data,m),r=sovereignRule(chosenSkill);
+    if(act.type==='attack'||chosenSkill&&sovereignWeapon(chosenSkill)){
+      for(const [key,effect] of Object.entries(a.masterEffects??{})){
+        delete effect.sovereignNextWeapon;delete effect.sovereignNextPen;
+        if(key==='V2-overlord-A05')delete a.masterEffects[key];
+      }
+    }
+    const kill=soActual.sovereignKill;
+    const rally=kill?sovereignValue(ownPassives,'killRally'):0;
+    const weaponType=game.party[i].equip?.weapon?.id;
+    if(act.type==='attack'&&correct&&soActual.actualDamage>0&&['staff','tome','rod','wand','instrument','fan'].some(w=>weaponType?.startsWith(w+'_'))){
+      const maximum=maxMp(data,m),request=Math.floor(maximum*sovereignValue(ownPassives,'magicWeaponMp'));
+      if(request>0)deliverBattleMp(b,{kind:'generation',recipient:m,maximum,request});
+    }
+    if(rally||r?.ultimateRally)for(let j=0;j<game.party.length;j++){
+      if(!canAct(game,b,j))continue;
+      if(rally)grantMasterEffect(b,j,'V2-overlord-P04',{sovereignWeaponDamage:rally,remaining:1,source:i,grantedClock:b.actionClock});
+      if(r?.ultimateRally)grantMasterEffect(b,j,chosenSkill.id,{sovereignWeaponDamage:r.ultimateRally*cm,
+        sovereignNextPen:r.ultimatePen*cm,remaining:3,source:i,grantedClock:b.actionClock});
+    }
+  }
+  const soCast=a.advancedAction?.sovereignCast;
+  if(soCast&&a.advancedAction?.executed){
+    a.sovereignLastMagic=soCast.elements;
+    if(soCast.switched&&a.advancedAction.actualDamage>0){
+      const rate=sovereignValue(passiveRules(data,m),'paidMpRefund'),maximum=maxMp(data,m);
+      const request=Math.min(a.advancedAction.mpPaid??0,Math.floor(maximum*rate));
+      if(request>0)deliverBattleMp(b,{kind:'normal-exempt',recipient:m,maximum,request});
+    }
+  }
   if(b.enemies.some(e=>e.skillProfile?.version===2)) b.redesignPlayerActions=(b.redesignPlayerActions??0)+1;
   legendFinish(data,game,b,i,chosenSkill,Boolean(a.advancedAction?.executed));
   delete b.voluntaryActor;
@@ -1577,7 +1642,7 @@ const allySeaEnchant=ally=>(ally.weaponEnchant?.remaining??0)>0;
 const seaC50=Object.freeze({mode:'split',equipmentElements:'C50'});
 function seaSkillFormula(b,skill){
   const rules=skill?.effect?.rules;
-  return rules?.sea_formula||rules?.sea_fixed||rules?.soul_formula||rules?.industry?.formula ? {...(readCombatFormula(b)??seaC50),...((rules.soul_formula||rules.industry?.formula)?{referenceMode:'profile'}:{}),equipmentElements:'C50',affinityMode:'split'} : readCombatFormula(b);
+  return rules?.sea_formula||rules?.sea_fixed||rules?.soul_formula||rules?.industry?.formula||rules?.sovereignFormula ? {...(readCombatFormula(b)??seaC50),...((rules.soul_formula||rules.industry?.formula)?{referenceMode:'profile'}:{}),equipmentElements:'C50',affinityMode:'split'} : readCombatFormula(b);
 }
 function seaOnPrimaryKill(data,game,b,actor){
   const member=game.party[actor], ally=b.allies[actor];
@@ -1692,6 +1757,10 @@ export function skillAffinityTargets(data, game, battle, actor, action, indices)
   if(supportRule(skill)?.releaseField&&activeField(game,battle))skill=skillWithSelectedElement(skill,battle.field.element);
   const choices = rules?.choose_element ?? skill?.effect.choose_element;
   if (choices?.includes(action.element) && !rules?.choose_mode) skill = skillWithSelectedElement(skill, action.element);
+  if(sovereignMagic(skill)&&(sovereignRule(skill)||ally.sovereignNextElement)){
+    const cast=sovereignMagicAction(ally,skill);
+    skill={...skill,elements:cast.elements,effect:{...skill.effect,element:cast.elements.length===1?cast.elements[0]:undefined}};
+  }
   if (rules?.gamble && !skill.effect.element) skill = skillWithSelectedElement(skill, 'pierce');
   for (const index of indices) {
     const enemy = battle.enemies[index];
@@ -1905,11 +1974,21 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   const reference = formula && formula.referenceMode !== 'legacy'
     ? experimentalAttackReference(data,m,a,st,{weapon,wt,base},skill,generation,dexWeapon?.power,formula) : legacyReference;
   const freshLegend=m.skillRefreshVersion>=14?legendDamage(data,game,b,i,e,skill):{bonus:0,scale:1};
+  const tacticalSovereign=usesSkillRefresh(data,m)&&m.skillRefreshVersion>=15&&b.voluntaryActor===i&&!reaction&&base==='weapon'&&(selectedNormal||sovereignWeapon(skill));
+  const soRules=sovereignRule(skill);
+  if(tacticalSovereign){
+    const prior=b.sovereignPreviousAttack!=null&&b.sovereignPreviousAttack!==i;
+    const own=passiveRules(data,m);
+    const party=Math.max(0,...game.party.map((f,j)=>f.hp>0&&!isPetrified(b,j)?sovereignMax(passiveRules(data,f),'partyWeapon'):0));
+    pm+=party+sovereignEffects(a,'sovereignWeaponDamage')+sovereignEffects(a,'sovereignNextWeapon')+(prior?sovereignValue(own,'preceding'):0);
+  }
   pm+=freshLegend.bonus;
-  const attackBase = reference * mult * cm * dm * imb * freshLegend.scale;
+  const attackBase = reference * mult * cm * dm * imb * freshLegend.scale
+    * (tacticalSovereign&&soRules?.preceding&&b.sovereignPreviousAttack!=null&&b.sovereignPreviousAttack!==i?soRules.preceding:1)
+    * (tacticalSovereign&&soRules?.formation?1+soRules.formation*Math.min(soRules.limit,a.sovereignFormation??0):1);
   const pierce = (split || kind === 'phys')
     ? Math.min(data.basicJobRules?.caps?.def_ignore ?? .9, (qigong || base === 'def' ? 0 : staged ? (base === 'weapon' ? staged.pierce : 0) : baseOnly ? 0 : wt?.defPierce ?? 0) + (skill?.effect.defign ?? 0) + tactics.penetration
-      + tacticalDefIgnore(b, i, skill) + pursuitDefIgnore(b,i,e,skill) + battleAffix(data,m, 'DEF_PIERCE') / 100
+      + (tacticalSovereign?sovereignEffects(a,'sovereignNextPen'):0) + tacticalDefIgnore(b, i, skill) + pursuitDefIgnore(b,i,e,skill) + battleAffix(data,m, 'DEF_PIERCE') / 100
       + (base==='weapon' && wt?.id==='gun' ? ruleNumber(data,m,'gun_def_ignore') : 0)) : 0;
   const magicalPierce=modernAffixes && (split || kind==='mag')
     ? cappedEquipmentRate(data,m,'RES_PIERCE') : 0;
@@ -2017,6 +2096,7 @@ function hitEnemy(data, game, b, i, e, damage, { prefix = '', em = 1, elements =
   if (wasAlive && enemy.hp <= 0 && game.party[i]) {
     const m = game.party[i];
     notePrimaryKill(b,i,e,primaryAction);
+    if(primaryAction&&b.voluntaryActor===i&&b.allies[i].advancedAction)b.allies[i].advancedAction.sovereignKill=true;
     if (primaryAction && allowKillEffects && b.allies[i]?.advancedAction?.executed) {
       const state=b.allies[i].advancedAction;
       if (ruleNumber(data,m,'soul_on_kill')) grantSoul(b,i);
@@ -2160,7 +2240,22 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     if(a.strategistUltimate?.damage)delete a.strategistUltimate.damage;
     if(a.winCrit && (!skill||skill.job==='gambler'&&(!skill.effect.rules?.gamble||!a.advancedAction?.gambleRisk)))delete a.winCrit;
     for(const hit of primaryHits)if(a.analysisMarks?.[hit.target])delete a.analysisMarks[hit.target];
-    const followupUsed=specialistFollowups(data,game,b,i,skill,cm,primaryTarget,secondaryTarget,primaryHits);
+    let followupUsed=specialistFollowups(data,game,b,i,skill,cm,primaryTarget,secondaryTarget,primaryHits);
+    if(usesSkillRefresh(data,m)&&m.skillRefreshVersion>=15&&b.voluntaryActor===i&&(selectedNormal||sovereignWeapon(skill))){
+      const target=primaryHits.find(x=>x.damage>0&&b.enemies[x.target]?.hp>0)?.target;
+      if(!followupUsed&&target!=null)for(let j=0;j<game.party.length;j++){
+        const member=game.party[j], unit=b.allies[j];
+        if(j===i||!canAct(game,b,j)||unit.sovereignFollowupRound===b.round)continue;
+        const power=sovereignValue(passiveRules(data,member),'partyFollowup');
+        if(!(power>0))continue;
+        unit.sovereignFollowupRound=b.round;
+        const proxy={kind:'attack',effect:{base:'weapon',m:power,tags:['weapon','reaction']},elements:[]};
+        const hit=attackDamage(data,game,b,j,target,proxy,cm,{reaction:true});
+        hitEnemy(data,game,b,j,target,hit.damage,{...hit,prefix:'進軍の余勢！',allowKillEffects:false});
+        followupUsed=true;
+        break;
+      }
+    }
     const ghostTarget=!followupUsed ? canGhostStrike(b,i,skill,primaryHits) : undefined;
     if (ghostTarget!=null) {
       const proxy={id:'soul_ghost_followup',kind:'attack',elements:['dark'],effect:{base:'mag',master:true,element:'dark',
@@ -2601,7 +2696,11 @@ function basicJobHealing(data, game, b, actor, target, amount, shieldRate = 0) {
   const passives = usesSkillRefresh(data, caster) ? passiveRules(data, caster) : [];
   const bonus = passives.reduce((sum, rule) => rule.low_hp_healing
     && recipient.hp <= maxHp(data, recipient) * rule.low_hp_healing.threshold ? sum + rule.low_hp_healing.rate : sum, 0);
-  const healed = healAlly(data, game, b, target, amount * (1 + bonus), shieldRate, caster);
+  const p=passiveRules(data,caster),low=recipient.hp<=maxHp(data,recipient)*.30;
+  const sovereign=sovereignValue(p,'heal')+(game.party.some(m=>m.hp<=0)?sovereignValue(p,'healDown'):0)
+    +(low?sovereignValue(p,'healLow'):0);
+  const received=low?sovereignEffects(b.allies[target],'sovereignHealReceived'):0;
+  const healed = healAlly(data, game, b, target, amount * (1 + bonus + sovereign) * (1 + received), shieldRate, caster);
   if (healed > 0) for (const passive of passives) {
     if (passive.on_target_healing) {
       const { cut, turns } = passive.on_target_healing;
@@ -2737,6 +2836,8 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     if (!choices.includes(action.element)) { log(b, '属性を選んでください'); return; }
     if (!s.effect.rules?.choose_mode) s = skillWithSelectedElement(s, action.element);
   }
+  const soBlock=sovereignBattleBlock(data,game,b,i,s,target);
+  if(soBlock){log(b,soBlock);return;}
   const arcanaRule=s.effect.rules??{};
   if (arcanaRule.arcana_poison_amp && !arcanaAmpTarget(b.enemies[target])) { log(b,'増幅できる毒・猛毒がない'); return; }
   if ((arcanaRule.arcana_cure&&s.kind==='cure'||arcanaRule.arcana_prevent&&s.kind==='ally_buff'||arcanaRule.arcana_barrier&&!arcanaRule.arcana_barrier.all)
@@ -2781,6 +2882,15 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   s=arcanaSkillPower(data,game,b,i,s,action,spentMp);
   if (s.id === 'necromancer_U01') s = { ...s, effect: { ...s.effect, m: 1.8 + (a.advancedAction.soulSpent ?? 0) * .25 } };
   s=transformIndustry(a,s,action);
+  if(sovereignMagic(s)&&usesSkillRefresh(data,m)&&m.skillRefreshVersion>=15){
+    const cast=sovereignMagicAction(a,s),r=sovereignRule(s),p=passiveRules(data,m);
+    const mixed=cast.elements.length>=2&&cast.elements.length<=5;
+    const delta=mixed?sovereignValue(p,'mixed'):-sovereignValue(p,'singlePenalty');
+    const multiplier=(s.effect.m??1)*(1+delta+(cast.switched?sovereignValue(p,'alternating'):0))*(cast.switched?r?.alternating??1:1);
+    s={...s,elements:cast.elements,effect:{...s.effect,m:multiplier,element:cast.elements.length===1?cast.elements[0]:undefined}};
+    a.advancedAction.sovereignCast=cast;
+    delete a.sovereignNextElement;
+  }
   const e = s.effect;
   if (e.rules?.before_party_buff) {
     const rule = e.rules.before_party_buff;
@@ -2839,6 +2949,22 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       b.enemies[t].statuses[id].turns=3;
       if(id==='doom')b.enemies[t].statuses[id].soulTargetCountdown=true;},
   });}
+  else if(applySovereignSupport(game,b,i,s,target,action.element,cm,{
+    petrified:t=>isPetrified(b,t),passive:(t,key)=>sovereignValue(passiveRules(data,game.party[t]),key),
+    grant:(t,key,fx)=>grantMasterEffect(b,t,key,{...fx,source:i,skillId:s.id,grantedClock:b.actionClock}),
+    cure:t=>masterCure(data,game,b,i,t,sovereignCurable(data,b,t),cm),
+    shield:(t,power,attribute)=>{
+      const amount=Math.floor(Math.min(masterShieldRoom(data,game,b,t,s.id),
+        generatedShieldAmount(data,b,m,(data.basicJobRules.protection.base+data.basicJobRules.protection.per_level*m.lv+data.basicJobRules.protection.stat_scale*battleStats(data,game,b,i).res)*power*cm),maxHp(data,game.party[t])*.5));
+      if(amount>0)grantMasterEffect(b,t,s.id,{shield:amount,remaining:3,source:i,skillId:s.id,grantedClock:b.actionClock,
+        ...(attribute?{shieldScope:{scope:'element',element:attribute}}:{})});
+    },
+    revive:(t,rate)=>{const member=game.party[t];if(member?.hp!==0||isPetrified(b,t))return;
+      member.hp=Math.min(maxHp(data,member),Math.max(1,Math.round(maxHp(data,member)*rate*cm)));recordRecovery(b,'ally',t,member.hp);
+      log(b,`${member.name}が起き上がった`);},
+    heal:(t,power)=>basicJobHealing(data,game,b,i,t,
+      receivedSpellHealing(data,b,game.party[t],scaledDirectHealing(data,game,b,i,s,power,cm)),shieldRate),
+  })){a.advancedAction.executed=true;}
   else if(horizonRule(s)){a.advancedAction.executed=true;runHorizon(data,game,b,i,s,target,cm,action,horizonContext(data,game,b));}
   else if(e.rules?.nature){a.advancedAction.executed=true;runNature(data,game,b,i,s,target,cm,action,natureContext(data,game,b,i,cm,s));}
   else if(e.rules?.legendary){a.advancedAction.executed=true;runLegendary(data,game,b,i,s,target,cm,action,{
@@ -4645,7 +4771,9 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     const defenseCut = (typeMagic, elements) => {
       const gearCut = battleAffix(data,target, typeMagic ? 'MAGIC_CUT' : 'PHYS_CUT') / 100
         + (typeMagic?legendValue(data,target,'magicCut'):0);
-      return bval(b.partyBuffs, 'cut') + bval(ta.buffs, 'cut')
+      const sovereignCut=typeMagic||!usesSkillRefresh(data,target)||target.skillRefreshVersion<15?0:sovereignEffects(ta,'sovereignPhysicalCut')+
+        Math.max(0,...game.party.map((f,j)=>f.hp>0&&!isPetrified(b,j)?sovereignMax(passiveRules(data,f),'partyPhysicalCut'):0));
+      return sovereignCut+bval(b.partyBuffs, 'cut') + bval(ta.buffs, 'cut')
         + (memberMods(data, target).damage_cut ?? 0) + gearCut + (typeMagic ? 0 : bval(ta.buffs, 'pcut'))
         + masterBuff(data, game, b, t, 'cut') + masterBuff(data, game, b, t, typeMagic ? 'mcut' : 'pcut')
         + masterCutBonus(data, game, b, t, typeMagic, e, splitIncoming ? elements : undefined) + tacticsCut(b,t,e,key=>ruleNumber(data,target,key))
