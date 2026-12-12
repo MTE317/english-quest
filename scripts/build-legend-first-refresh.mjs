@@ -10,7 +10,7 @@ function effect(skill,level){
   const W=(options={},m2=m,fixed=null,weapons)=>({kind:'attack',base:'weapon',m:m2,tags:['active','weapon','physical'],
     ...(weapons&&{weapons}),...(fixed&&{elements:[fixed]}),rules:{...(fixed&&{sea_fixed:[fixed]}),legendFirst:options}});
   const M=(elements,options={})=>({kind:'attack',base:'mag',m,elements,tags:['active','magic'],...rule(options)});
-  const utility=(target,options={},magic=true)=>({kind:target==='enemies'?'utility':target==='enemy'?'utility':target==='self'?'self_buff':target==='allies'?'party_buff':'ally_buff',
+  const utility=(target,options={},magic=true)=>({kind:target==='enemies'?'utility':target==='enemy'?'utility':target==='ko_ally'?'revive':target==='self'?'self_buff':target==='allies'?'party_buff':'ally_buff',
     tags:['active','support',...(magic?['magic']:[])],...rule({target,...options})});
   const mod=mod=>({mod});
   const blades=['sword','katana'];
@@ -18,10 +18,10 @@ function effect(skill,level){
     A01:()=>W({},m,'light'),A02:()=>utility('ally',{cover:true},false),
     A03:()=>utility('ally',{heal:m}),A04:()=>({...W({lowMultiplier:times()}),hits:[.5,.5]}),
     A05:()=>utility('allies',{shield:m}),A06:()=>({...W({},m,'thunder'),tgt:'all',target_limit:4,select_targets:true}),
-    A07:()=>utility('allyKO',{revive:pct()}),A08:()=>W({criticalPartyMultiplier:times()}),
+    A07:()=>utility('ko_ally',{revive:pct()}),A08:()=>W({criticalPartyMultiplier:times()}),
     A09:()=>utility('ally',{shield:m,allyLowMultiplier:times()}),
     P01:()=>rule({first:pct()}),P02:()=>mod({str:pct(),hp:pct()}),
-    P03:()=>rule({coverStrike:pct()}),P04:()=>rule({guts:pct()}),
+    P03:()=>rule({coverStrike:pct()}),P04:()=>({rules:{endure:{hp_frac:pct()}}}),
     P05:()=>rule({whenKo:pct()}),P06:()=>rule({whenLow:pct()}),
     U01:()=>W({criticalPartyMultiplier:1.4,afterPartyHeal:1.5},3.5,'light'),
   };
@@ -40,7 +40,7 @@ function effect(skill,level){
     A01:()=>W({},m,'slash',blades),A02:()=>({...utility('self',{counter:times()},false),weapons:blades}),
     A03:()=>W({unactedMultiplier:times()},m,null,blades),
     A04:()=>({...utility('self',{prepare:+text.match(/×(\d+(?:\.\d+)?)/)[1]},false),weapons:blades}),
-    A05:()=>({...W({},m,null,blades),def_ignore:pct()}),
+    A05:()=>({...W({},m,null,blades),defign:pct()}),
     A06:()=>({...utility('self',{focus:pct()},false),weapons:blades}),
     A07:()=>({...W({},m,null,blades),hits:[.5,.5]}),
     A08:()=>({...utility('self',{cut:pct()},false),weapons:blades}),
