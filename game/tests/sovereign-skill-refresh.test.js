@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {actionOptions,allyElementMultiplier,attackProfile,battleStats,createBattle,makeEnemy,nextTurn,resolvePending,setPending,skillMp,targetKind} from '../js/battle.js';
+import {actionOptions,allyElementMultiplier,attackProfile,battleStats,createBattle,makeEnemy,skillAffinityTargets,nextTurn,resolvePending,setPending,skillMp,targetKind} from '../js/battle.js';
 import {equipFromStorage,makeGear,maxHp,maxMp} from '../js/character.js';
 import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
@@ -163,4 +163,18 @@ test('native Sage quiz preserves selected element and resolves exactly once afte
   assert.equal(current.pending,null);
   assert(reload.game.party[0].mp<before);
   assert(current.enemies[0].hp<5000);
+});
+
+
+test('Sage split-affinity preview withholds partial knowledge and never presents largest single weakness',()=>{
+  const f=candidate('sage'), b=testBattle(f), first=equip(f,'A01'), pair=equip(f,'A04');
+  cast(f,b,first,0,'fire');
+  const enemy=b.enemies[0];enemy.strongWeak=['fire'];enemy.immune=['ice'];enemy.resist=[];enemy.weak=[];
+  f.game.catalog.affinities={slime:{elements:['fire']}};
+  const action={type:'skill',skillId:pair,target:0,element:'ice'};
+  assert.equal(skillAffinityTargets(preview,f.game,b,0,action,[0]).size,0);
+  f.game.catalog.affinities.slime.elements.push('ice');
+  assert.equal(skillAffinityTargets(preview,f.game,b,0,action,[0]).size,0); // (2 + 0) / 2 = 1, not large weakness.
+  enemy.immune=[];
+  assert.equal(skillAffinityTargets(preview,f.game,b,0,action,[0]).get(0),'weak'); // (2 + 1) / 2 = 1.5.
 });

@@ -1749,7 +1749,7 @@ export function skillAffinityTargets(data, game, battle, actor, action, indices)
     : authored ? effectiveSkill(data, member, authored, { generation: battleCombatGeneration(data, battle) }) : null;
   if (!normal && skill?.kind !== 'attack') return affinities;
   skill=transformIndustry(ally,skill,action);
-  if(skill?.effect.rules?.sea_formula||skill?.effect.rules?.sea_fixed||industryRule(skill)?.formula)formula=seaSkillFormula(battle,skill);
+  if(skill?.effect.rules?.sea_formula||skill?.effect.rules?.sea_fixed||skill?.effect.rules?.sovereignFormula||industryRule(skill)?.formula)formula=seaSkillFormula(battle,skill);
   const rules = skill?.effect.rules;
   // 独自の攻撃処理で属性を決める技能は、定義の属性だけで相性を予告しない。
   if (rules?.nature || rules?.legendary || rules?.legendary_final || rules?.trio || rules?.civic || rules?.proxy_attack)
