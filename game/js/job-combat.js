@@ -1,4 +1,9 @@
+import {industryBlock,finishIndustryOpportunity} from './industry-skill-refresh.js';
+import {soulCondition,finishSoulAction} from './soul-skill-refresh.js';
+import {tacticsCondition, tacticsHealBonus, finishTacticsOpportunity} from './tactics-skill-refresh.js';
 import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js';
+import { gardenBeast, gardenMaxHp, gardenRule, gardenValue } from './garden-skill-refresh.js';
+import { directStagecraftAttack, stagecraftRule, stagecraftValue, tickStagecraft } from './stagecraft-skill-refresh.js';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 import { generatedShieldAmount } from './affix-combat-v2.js?v=status-after-mnd-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
@@ -51,6 +56,7 @@ export function masterCondition(data, game, b, actor, target, condition = {}, sk
     case 'target_def_down': return Boolean(enemy && (enemy.debuffs?.def?.[0] > 0 || Object.values(enemy.masterDebuffs ?? {}).some(e => e.stat === 'def' && e.value > 0)));
     case 'target_hp_below': return Boolean(enemy && enemy.hp <= enemy.maxHp * condition.threshold);
     case 'target_def_buff': return Boolean(enemy?.buffs?.def?.[0] > 0 || enemy?.buffs?.pcut?.[0] > 0 || enemy?.buffs?.cut?.[0] > 0);
+    case 'has_clone': return cloneCount(a)>0;
     case 'self_status': return testStatus(a);
     case 'target_status': return testStatus(enemy);
     case 'target_unacted': return Boolean(enemy && enemy.lastOpportunityRound !== b.round);
@@ -69,7 +75,7 @@ export function masterCondition(data, game, b, actor, target, condition = {}, sk
     case 'mp_threshold': return member.mp >= maxMp(data, member) * (condition.threshold ?? .5);
     case 'mp_half': return member.mp >= maxMp(data, member) * .5;
     case 'hp_below': return member.hp <= maxHp(data, member) * condition.threshold;
-    default: return !condition.when;
+    default: return soulCondition(b,actor,target,condition.when) ?? tacticsCondition(b,actor,target,condition.when) ?? !condition.when;
   }
 }
 export function scopeMatches(skill, scope) {
@@ -116,6 +122,12 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
       && skill.effect.rules?.own_matching_field_damage && elements.includes(field.element))
       rate+=skill.effect.rules.own_matching_field_damage;
     const hex=passiveRules(data,member).find(rule=>rule.hex_status_magic)?.hex_status_magic;
+    rate += a.familiar?.damage??0;
+    const polarity=skill.elements?.length===1&&['light','dark'].includes(skill.elements[0])?skill.elements[0]:null;
+    if(polarity&&['light','dark'].includes(a.arcanaLastMagic)&&a.arcanaLastMagic!==polarity)
+      rate+=ruleNumber(data,member,'arcana_alternate_damage');
+    rate-=ruleNumber(data,member,'arcana_magic_penalty');
+    if (masterTags(skill).includes('summon')&&skill.mp>=26)rate+=ruleNumber(data,member,'arcana_costly_summon');
     if (hex && hex.statuses.some(id=>b.enemies[target]?.statuses?.[id]))rate+=hex.rate;
     for(const effect of Object.values(a.masterEffects??{}))if(effect.conditionalMagic?.elements.some(el=>elements.includes(el)))
       rate+=effect.conditionalMagic.rate;
@@ -168,6 +180,31 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
   }
   for (const effect of Object.values(b.enemies[target]?.masterMarks ?? {})) rate += effect.rate ?? 0;
   rate += pursuitJumpDamage(data, game, b, actor, target, skill);
+  if(member.skillRefreshVersion>=12 && a.advancedAction?.executed && directStagecraftAttack(skill)){
+    const stagecraft=stagecraftRule(skill);
+    rate+=a.stagecraftMomentum??0;
+    if(stagecraft?.puppetAttack)rate+=stagecraftValue(passiveRules(data,member),'puppetDamage')+(a.puppet?.stagecraftEmpower?.attack??0);
+  }
+  if(member.skillRefreshVersion>=9&&!reactionSkill(skill)&&(!skill||skill.kind==='attack')) {
+    const passives=passiveRules(data,member);
+    rate+=gardenValue(passives,'directDamage');
+    if(skill?.effect?.base==='mag'&&elements.length&&elements.every(e=>e==='earth'||e==='water'))
+      rate+=gardenValue(passives,'elementMagic');
+    const beast=gardenBeast(a) && gardenRule(skill);
+    if(beast?.beastMultiplier||beast?.beastFear)rate+=gardenValue(passives,'beastDamage');
+  }
+  if (a.advancedAction?.executed && !reactionSkill(skill) && (!skill || skill.kind==='attack')) {
+    if (a.disciplineLastAction==='heal') rate+=ruleNumber(data,member,'alternate_attack_heal');
+    if ((!skill || skill.effect.base==='weapon') && ['heal','support'].includes(a.disciplineLastAction))
+      rate+=ruleNumber(data,member,'previous_support_weapon_damage');
+    rate+=a.advancedAction.disciplineHpPaid?.rate??0;
+    if (a.advancedAction.paidHp>0 && skill?.effect.rules?.hp_cost)
+      rate+=ruleNumber(data,member,'paid_hp_skill_damage');
+    if (skill?.effect.jump_landing) rate+=ruleNumber(data,member,'landing_damage');
+  }
+  if ((!skill || skill.effect.base==='weapon') && elements.length===1)
+    for (const rule of passiveRules(data,member))
+      if (rule.weapon_element_damage?.element===elements[0]) rate+=rule.weapon_element_damage.rate;
   if (!skill || skill.effect?.base === 'weapon') {
     const duel = activeDuel(game, b, actor);
     if (duel?.target === target) rate += duel.damage + (duel.focus ? ruleNumber(data, member, 'duel_focus_bonus') : 0)
@@ -204,6 +241,12 @@ export function masterCutBonus(data, game, b, actor, magic, enemy = null, attack
   rate -= angerStage(data, game, b, actor) * (angerRule(data, game.party[actor])?.received ?? 0);
   const duel = activeDuel(game, b, actor);
   if (duel && enemy != null) rate += duel.target === enemy ? -duel.received : ruleNumber(data, game.party[actor], 'outside_duel_cut');
+  if(game.party[actor].skillRefreshVersion>=9) {
+    const passives=passiveRules(data,game.party[actor]);
+    if(gardenBeast(b.allies[actor]))rate+=gardenValue(passives,'beastCut');
+    if(game.party[actor].hp>=gardenMaxHp(maxHp(data,game.party[actor]),b.allies[actor])*.75)rate+=gardenValue(passives,'healthyCut');
+  }
+  if(b.horizonForecasts?.some(row=>row.actor===actor))rate+=ruleNumber(data,game.party[actor],'horizon_forecast_cut');
   const source = b.enemies[enemy];
   const elements=attackElements ?? (Array.isArray(source?.attackElement)?source.attackElement:String(source?.attackElement??'').split('|'));
   const field=activeField(game,b);
@@ -214,9 +257,10 @@ export function masterCutBonus(data, game, b, actor, magic, enemy = null, attack
   if (elements.includes('water')) rate+=ruleNumber(data,game.party[actor],'water_cut');
   if (magic && b.allies[actor].weaponEnchant?.remaining>0) rate+=ruleNumber(data,game.party[actor],'enchanted_magic_cut');
   if (Object.values(b.allies[actor].masterEffects??{}).some(effect=>effect.enchantGuard && elements.includes(effect.enchantGuard.element)))
-    rate+=Object.values(b.allies[actor].masterEffects).reduce((sum,effect)=>sum+(effect.enchantGuard && elements.includes(effect.enchantGuard.element)?effect.enchantGuard.rate:0),0);
+    rate+=Object.values(b.allies[actor].masterEffects).reduce((sum,effect)=>sum+(effect.enchantGuard && !effect.enchantGuard.attributeResistance && elements.includes(effect.enchantGuard.element)?effect.enchantGuard.rate:0),0);
   for (const rule of passiveRules(data, game.party[actor])) {
     if (source && rule.low_hp_source_cut && source.hp <= source.maxHp * rule.low_hp_source_cut.threshold) rate += rule.low_hp_source_cut.rate;
+    if (b.allies[actor].familiar?.uses>0&&b.allies[actor].familiar?.remaining>0) rate += rule.refresh_familiar_cut??0;
     if (magic && aCloneSnapshot(b, actor)) rate += rule.clone_magic_cut ?? 0;
     if (activeMark(game, b, actor)?.target === enemy) rate += rule.marked_source_cut ?? 0;
     if (source?.types?.includes(rule.type_source_cut?.type)) rate += rule.type_source_cut.rate;
@@ -288,10 +332,12 @@ export function masterMpSave(data, member, skill, b = null, actor = null) {
   return { rate, minimum };
 }
 export function masterHealingBonus(data, game, b, actor, skill) {
-  let rate = 0;
+  let rate = tacticsHealBonus(b,actor,skill) + (b.allies[actor].disciplineLastAction==='attack' && ['heal','heal_all'].includes(skill.kind)
+    ? ruleNumber(data,game.party[actor],'alternate_attack_heal') : 0);
   for (const rule of passiveRules(data, game.party[actor])) for (const condition of rule.condition_heal ?? []) {
     if (masterCondition(data, game, b, actor, null, condition, skill)) rate += condition.rate ?? 0;
   }
+  if(game.party[actor].skillRefreshVersion>=9&&(['heal','heal_all'].includes(skill.kind)||gardenRule(skill)?.reserveHeal))rate+=gardenValue(passiveRules(data,game.party[actor]),'directHeal');
   return rate;
 }
 export function masterStatusResist(data, game, b, actor, status) {
@@ -341,14 +387,16 @@ export function startMasterOpportunity(data, game, b, actor, ctx) {
   }
   delete a.masterCounterUsed;
 }
-function masterRegenAmount(data, game, b, target, effect) {
-  let amount = (effect.regen.amount ?? 0) * (1 + sourceSongBonus(data, game, b, effect));
-  const caster = game.party[effect.source];
-  if (caster) for (const rule of passiveRules(data, caster)) {
-    if (rule.regen_status?.statuses?.some(id => b.allies[target].statuses[id])) amount *= 1 + rule.regen_status.rate;
-    if (rule.regen_power) amount *= 1 + rule.regen_power;
+function masterRegenAmount(data, game, b, target, effect, gardenRules = null) {
+  const caster=game.party[effect.source],regen=effect.regen,seed=regen.seed;
+  const staleSize=seed ? seed.step*seed.count : 0;
+  let amount = ((regen.amount ?? 0)+staleSize) * (1 + sourceSongBonus(data, game, b, effect));
+  const rules=gardenRules??(caster?passiveRules(data,caster):[]);
+  for (const rule of rules) {
+    if(rule.regen_status?.statuses?.some(id=>b.allies[target].statuses[id]))amount*=1+rule.regen_status.rate;
+    if(rule.regen_power)amount*=1+rule.regen_power;
   }
-  return amount;
+  return amount*(1+gardenValue(rules,'regenPower')+(b.allies[target].masterEffects?.gardenCultivate?.gardenCultivate??0));
 }
 
 export function applySongFinale(data, game, battle, source, heal) {
@@ -366,6 +414,8 @@ export function applySongFinale(data, game, battle, source, heal) {
 export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null, voluntary = true) {
   const a = b.allies[actor], member = game.party[actor];
   const performed = a.advancedAction?.executed ?? true;
+  const hadGardenHp=Object.values(a.masterEffects??{}).some(effect=>effect.gardenHp>0);
+  let gardenCut=0;
   if (a.strategistOrder && a.strategistOrder.grantedClock!==b.actionClock && --a.strategistOrder.remaining<=0) delete a.strategistOrder;
   if (a.strategistUltimate && a.strategistUltimate.grantedClock!==b.actionClock && --a.strategistUltimate.remaining<=0) delete a.strategistUltimate;
   if (a.analysisMarks) for(const [enemy,mark] of Object.entries(a.analysisMarks))
@@ -375,6 +425,11 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
   if (a.companion && a.companion.grantedClock!==b.actionClock && --a.companion.remaining<=0) delete a.companion;
   if (a.puppet && a.puppet.grantedClock!==b.actionClock && --a.puppet.remaining<=0) delete a.puppet;
   if (a.puppetQuick && a.puppetQuick.grantedClock!==b.actionClock && --a.puppetQuick.remaining<=0) delete a.puppetQuick;
+  if (member.skillRefreshVersion>=12) {
+    tickStagecraft(a,b.actionClock,voluntary&&performed);
+    a.stagecraftLastLoss=Boolean(voluntary&&performed&&a.advancedAction?.stagecraftOutcome&&!a.advancedAction.stagecraftOutcome.won);
+    if(!(member.hp>0)){delete a.stagecraftInsurance;delete a.stagecraftMomentum;delete a.stagecraftLastLoss;}
+  }
   for (const key of ['ghost', 'mysticNext', 'mysticDark', 'mysticGuard']) {
     if (a[key] && a[key].grantedClock !== b.actionClock && --a[key].remaining <= 0) delete a[key];
   }
@@ -395,7 +450,14 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
   }
   for (const [key, effect] of Object.entries(a.masterEffects ?? {})) {
     if (effect.grantedClock === b.actionClock && voluntary) continue;
-    if (effect.regen?.trigger === 'end' && member.hp > 0 && !a.statuses.petrify) ctx.heal(actor, masterRegenAmount(data, game, b, actor, effect));
+    if(effect.regen?.trigger==='end' && member.hp>0 && !a.statuses.petrify) {
+      const regen=effect.regen,seed=regen.seed,caster=game.party[effect.source];
+      const rules=caster?passiveRules(data,caster):[];
+      if(ctx.heal(actor,masterRegenAmount(data,game,b,actor,effect,rules))>0) {
+        if(seed)seed.count=Math.min(seed.max,seed.count+1);
+        gardenCut=Math.max(gardenCut,gardenValue(rules,'regenCut'));
+      }
+    }
     if (!effect.untilDirect && --effect.remaining <= 0) {
       delete a.masterEffects[key];
       if (effect.blessing && effect.shield > 0) expireBlessing(data, game, b, actor, effect);
@@ -429,11 +491,29 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
     if (Number.isFinite(cover.remaining) && (cover.grantedClock !== b.actionClock || !voluntary) && --cover.remaining <= 0) delete covering.masterCover;
   }
   if (a.masterCounter && !a.masterCounter.untilHit && (a.masterCounter.grantedClock !== b.actionClock || !voluntary) && --a.masterCounter.remaining <= 0) delete a.masterCounter;
+  if(gardenCut)grantMasterEffect(b,actor,'gardenRegenCut',{values:{cut:gardenCut},remaining:1});
+  if(member.hp>0&&hadGardenHp)member.hp=Math.min(member.hp,gardenMaxHp(maxHp(data,member),a));
   a.lastOpportunityRound = b.round;
+  finishTacticsOpportunity(b,actor);
+  if (usesSkillRefresh(data,member)&&member.skillRefreshVersion>=13) finishIndustryOpportunity(b,actor);
+  if (usesSkillRefresh(data,member)&&member.skillRefreshVersion>=10) finishSoulAction(b,actor,skill,performed,voluntary);
   finishTacticalOpportunity(data, game, b, actor, skill, voluntary && performed, voluntary);
   finishSpecialistOpportunity(data, game, b, actor, skill, voluntary && performed, voluntary);
   finishPursuitJumpOpportunity(data, game, b, actor, skill, voluntary && performed);
+  const disciplineAction=a.advancedAction;
   finishAdvancedAction(data, game, b, actor, skill, voluntary);
+  if (a.masterEffects?.disciplineJumpPreparation?.grantedClock!==b.actionClock && a.masterEffects)
+    delete a.masterEffects.disciplineJumpPreparation;
+  if (voluntary && performed && disciplineAction?.executed) {
+    if (disciplineAction.disciplineHeal>0) {
+      const cut=ruleNumber(data,member,'successful_heal_cut');
+      if (cut) grantMasterEffect(b,actor,'disciplineHealCut',{values:{cut},remaining:1});
+    }
+    if (passiveRules(data,member).some(p=>p.alternate_attack_heal || p.previous_support_weapon_damage)
+      || usesSkillRefresh(data,member)) a.disciplineLastAction=!skill || skill.kind==='attack' ? 'attack'
+        : ['heal','heal_all'].includes(skill.kind) ? 'heal'
+        : masterTags(skill).includes('support') ? 'support' : null;
+  } else delete a.disciplineLastAction;
   if (!voluntary || !performed) { a.previousWeaponSkill = null; a.comboStage = 0; delete a.conditionSnapshot; return; }
   for (const rule of passiveRules(data, member)) {
     if ((!skill || weaponSkill(skill)) && rule.on_attack) grantMasterEffect(b, actor, rule.skill.id, { values: rule.on_attack.buff, remaining: rule.on_attack.turns, expire: rule.on_attack.expire });
@@ -506,15 +586,27 @@ export function advancedSkillBlock(data, game, b, actor, skill) {
     if (['puppeteer_A03','puppeteer_A04','puppeteer_A05','puppeteer_A09'].includes(skill.id)
         && ally.puppet?.remaining<=1) return 'この行動のあと人形が消える';
   }
+  if (rules.requires_shield && !(game.party[actor].equip.offhand && gearDef(data,game.party[actor].equip.offhand).slot==='shield')) return '盾の装備が必要';
+  if (rules.tactics_proxy && !game.party.some((m,i)=>i!==actor && m.hp>0 && m.equip.weapon
+    && !['petrify','sleep','freeze','stun','paralysis','confusion','charm'].some(id=>b.allies[i]?.statuses?.[id]))) return '武器を装備した行動可能な味方が必要';
+  if ((rules.soul_cost?.require??0) > (b.allies[actor].soul??0)) return '魂が足りない';
+  if (rules.soul_bounty_party_accuracy && !soulCondition(b,actor,b.allies[actor].soulMark?.target,'bounty_mark')) return '追跡中の生存敵が必要';
+  const industryReason=industryBlock(b,actor,skill,ruleNumber(data,game.party[actor],'industry_machine_cost'));
+  if(industryReason)return industryReason;
+  if (rules.tactics_target_edges && !tacticsCondition(b,actor,b.allies[actor].tacticsTarget?.target,'designated_target')) return '標的の指定が必要';
   if (rules.field_guard && !activeField(game,b))return '属性の場が必要';
   if (rules.release_field && activeField(game,b)?.source!==actor)return '自分の属性の場が必要';
   if ((rules.familiar_mode||rules.familiar_shield||rules.release_familiar) && !(ally.familiar?.uses>0&&ally.familiar?.remaining>0))
     return '使い魔の残回数が必要';
+  if ((rules.refresh_requires_familiar||rules.refresh_familiar_command||rules.refresh_spend_familiar)
+      && !(ally.familiar?.uses>0&&ally.familiar?.remaining>0)) return '使い魔の残回数が必要';
   if (rules.familiar_switch_requires_next && ally.familiar?.remaining === 1) return '切り替え後に使える行動がない';
   if (rules.release_curse && !b.enemies.some((enemy,index)=>enemy.hp>0&&ownCurseMark(b,actor,index)))
     return '自分の呪印が必要';
   if (rules.ammo && (ally.loaded??0)<rules.ammo) return '装填数が足りない';
   if (rules.reload && (ally.loaded??0)>=3) return '装填数が上限';
+  if (rules.sea_first_round && b.round>1) return '初巡にのみ使用できる';
+  if (rules.sea_release_enchant && !(ally.weaponEnchant?.remaining>0)) return '武器属性付与が必要';
   if (rules.spend_momentum && !ally.masterEffects?.pirate_P01?.momentum) return '勝鬨の余勢が必要';
   if ((rules.enchant_guard || rules.release_enchant) && !(ally.weaponEnchant?.remaining>0)) return '武器属性付与が必要';
   if (skill.effect.rules?.requires_mark && !activeMark(game, b, actor)) return '自分の追跡札が付いた生存敵が必要';
@@ -523,7 +615,7 @@ export function advancedSkillBlock(data, game, b, actor, skill) {
   if (skill.effect.rules?.consume_blessing && !ownedBlessing(b,actor)) return '自分に自分の加護が必要';
   if (skill.effect.rules?.move_blessing && !b.allies.some((_,target)=>ownedBlessing(b,actor,target))) return '移せる自分の加護がない';
   if (skill.effect.rules?.require_prayer && prayerStage(data, game, b, actor) <= 0) return '祈りの往還を装備して祈念をためてください';
-  if (skill.effect.rules?.spend_clone && !cloneCount(b.allies[actor])) return '分身が1体必要';
+  if ((skill.effect.rules?.spend_clone || skill.effect.rules?.requires_clone) && !cloneCount(b.allies[actor])) return '分身が1体必要';
   if (skill.effect.rules?.require_direct_magic && !(game.party[actor].loadout?.actions ?? []).some(id => {
     const magic = data.skills.get(id);
     return directMagic(magic) && weaponAllowed(data, game.party[actor], magic);
@@ -534,6 +626,8 @@ export function advancedTargetBlock(data, game, b, actor, skill, target, action)
   if (!skill.effect.additional) return '';
   const rule=skill.effect.rules??{};
   if (rule.gamble && rule.choose_mode && !['safe','risk'].includes(action.element)) return '堅実か大勝負を選んでください';
+  if (rule.soul_doom && b.enemies[target]?.boss) return 'ボスには死の宣告が効かない';
+  if (rule.tactics_proxy && (action.sourceTarget===actor || !(game.party[action.sourceTarget]?.equip.weapon))) return '武器を装備した別の味方を選んでください';
   if (rule.proxy_attack && (!game.party[action.sourceTarget]?.hp||
     ['petrify','sleep','freeze','stun','paralysis','confusion','charm'].some(id=>b.allies[action.sourceTarget]?.statuses?.[id]))) return '行動できる味方を選んでください';
   if ((rule.order?.enemy||rule.proxy_attack) && !(b.enemies[action.secondaryTarget]?.hp>0)) return '生存している敵を選んでください';
@@ -597,7 +691,7 @@ export function payAdvancedCosts(data, game, b, actor, skill, action) {
   if (rule.spend_clone || rule.optional_clone && action.consumeClone) {
     ally.clones.shift();
     state.cloneSpent = true;
-    if (rule.optional_clone) state.damageBonus += rule.optional_clone;
+    if (typeof rule.optional_clone==='number') state.damageBonus += rule.optional_clone;
   }
   state.paidHp=spendHpPayment(data,game,b,actor,skill);
   if (rule.consume_blessing || rule.optional_blessing && action.consumeBlessing) {
@@ -652,7 +746,8 @@ export function applyFirearmSeaArcaneRules(data, game, b, actor, skill, cm, livi
   if (rule.enchant || rule.ultimate_enchant) {
     const incoming=rule.enchant?.element??skill.effect.element;
     const previous=ally.weaponEnchant?.remaining>0?ally.weaponEnchant.element:null;
-    ally.weaponEnchant={element:incoming,remaining:(rule.enchant??rule.ultimate_enchant).turns,grantedClock:b.actionClock};
+    const extend=rule.sea_enchant?ruleNumber(data,game.party[actor],'sea_enchant_extend'):0;
+    ally.weaponEnchant={element:incoming,remaining:(rule.enchant??rule.ultimate_enchant).turns+extend,grantedClock:b.actionClock};
     if (rule.enchant && previous && previous!==incoming && ruleNumber(data,game.party[actor],'switch_enchant_mp'))
       grantMasterEffect(b,actor,'spellblade_P01',{skillId:'spellblade_P01',
         switchMp:{rate:ruleNumber(data,game.party[actor],'switch_enchant_mp')},remaining:2});
@@ -660,7 +755,13 @@ export function applyFirearmSeaArcaneRules(data, game, b, actor, skill, cm, livi
       enchantWeaponDamage:rule.ultimate_enchant.rate,remaining:rule.ultimate_enchant.turns});
   }
   if (rule.enchant_guard) grantMasterEffect(b,actor,skill.id,{skillId:skill.id,
-    enchantGuard:{element:ally.weaponEnchant.element,rate:rule.enchant_guard.rate*cm},remaining:rule.enchant_guard.turns});
+    enchantGuard:{element:ally.weaponEnchant.element,rate:rule.enchant_guard.rate*cm,
+      attributeResistance:rule.enchant_guard.attributeResistance===true},remaining:rule.enchant_guard.turns});
+  if (rule.sea_release_enchant) delete ally.weaponEnchant;
+  if (rule.sea_preparation) ally.seaPrep={m:1+(rule.sea_preparation.m-1)*cm,crit:rule.sea_preparation.crit*cm,clock:b.actionClock};
+  if (rule.sea_party_weapon) for(const target of living) if(game.party[target].hp>0&&!b.allies[target].statuses.petrify)
+    grantMasterEffect(b,target,skill.id,{skillId:skill.id,source:actor,party:true,
+      weaponDamage:rule.sea_party_weapon.rate*cm,remaining:rule.sea_party_weapon.turns});
   if (rule.release_enchant) {
     delete ally.weaponEnchant;
     grantMasterEffect(b,actor,skill.id,{skillId:skill.id,nextDamage:{tag:'weapon',rate:rule.release_enchant.rate*cm},remaining:rule.release_enchant.turns});
@@ -825,7 +926,7 @@ export function clearDefeatedTacticalTargets(b) {
   }
 }
 export function resetTacticalState(ally) {
-  for (const key of ['stance', 'duel', 'distance', 'readGuard', 'clones', 'substitute', 'breathReady',
+  for (const key of ['stance', 'duel', 'distance', 'tacticsTarget', 'tacticsNextSpeed', 'soulMark', 'soulGhost', 'soulAim', 'soulPrevious', 'readGuard', 'clones', 'substitute', 'breathReady',
     'previousSelfRecovery', 'cloneDefense', 'cloneEnemySnapshot', 'mark', 'pursuit', 'jump', 'landingReady', 'previousPreparation', 'previousLanding']) delete ally[key];
   ally.prayer = 0;
   // 決着の余裕の一戦1回フラグは、蘇生しても戻さない。
@@ -929,11 +1030,13 @@ export function cloneDefense(b, actor, {single=true,sureHit=false}={}) {
   ally.cloneDefense=result;
   if (sureHit) return result;
   if (single && ally.substitute) {
+    if (ally.substitute.consumeOnHit && !cloneCount(ally)) { delete ally.substitute; return result; }
+    if (ally.substitute.consumeOnHit) ally.clones.shift();
     result.substitute=true;
     delete ally.substitute;
     return result;
   }
-  if (cloneCount(ally)) {
+  if (cloneCount(ally) && !ally.clones[0].explicitDefense) {
     const clone=ally.clones.shift();
     result.evasion=Math.max(clone.evasion, ...Object.values(ally.masterEffects??{}).map(effect=>effect.cloneEvasion??0));
   }
@@ -977,11 +1080,11 @@ export function applySpecialistRules(data, game, b, actor, skill, target, cm) {
     const clones=rule.replace?[]:(ally.clones??[]);
     for(let n=0;n<rule.count;n++) {
       while(clones.length>=rule.max)clones.shift();
-      clones.push({remaining:rule.turns,evasion:rule.evasion,skillId:skill.id,level:skill.level??1,grantedClock:b.actionClock});
+      clones.push({remaining:rule.turns,evasion:rule.evasion,...(rule.explicitDefense?{explicitDefense:true}:{}),skillId:skill.id,level:skill.level??1,grantedClock:b.actionClock});
     }
     ally.clones=clones;
   }
-  if (rules.substitute) ally.substitute={skillId:skill.id,expire:rules.substitute.expire};
+  if (rules.substitute) ally.substitute={skillId:skill.id,expire:rules.substitute.expire,...(rules.substitute.consume_on_hit?{consumeOnHit:true}:{})};
   if (rules.next_magic_echo) grantMasterEffect(b,actor,skill.id,{
     skillId:skill.id,nextMagicEcho:{m:rules.next_magic_echo.m},remaining:rules.next_magic_echo.turns});
   if (rules.clone_empower) grantMasterEffect(b,actor,skill.id,{
@@ -1134,14 +1237,18 @@ export function applyPursuitJumpRules(data, game, b, actor, skill, target, cm) {
   }
   if (rules.after_self_shield) grantMasterEffect(b,actor,skill.id,{skillId:skill.id,
     shield:Math.min(masterShieldRoom(data,game,b,actor,skill.id),Math.floor(generatedShieldAmount(data,b,game.party[actor],maxHp(data,game.party[actor])*rules.after_self_shield.hp_fraction*cm))),remaining:rules.after_self_shield.turns});
+  if (rules.prepare_next_jump) grantMasterEffect(b,actor,'disciplineJumpPreparation',{
+    nextJumpMultiplier:1+(rules.prepare_next_jump-1)*cm,remaining:1});
   if (rules.jump) {
     let boost=0;
+    const preparation=ally.masterEffects?.disciplineJumpPreparation?.nextJumpMultiplier;
+    if (preparation) delete ally.masterEffects.disciplineJumpPreparation;
     for (const [key,effect] of Object.entries(ally.masterEffects??{})) if (effect.nextJumpDamage) {
       boost+=effect.nextJumpDamage.rate; delete ally.masterEffects[key];
     }
     const landing={...skill,mp:0,kind:'attack',elements:[rules.jump.element],effect:{...skill.effect,
-      base:'weapon',m:rules.jump.m,element:rules.jump.element,tgt:'single',jump_landing:true,
-      tags:['active','physical','weapon'],rules:{}}};
+      base:'weapon',m:rules.jump.m*(skill.isFinal?1:(preparation??1)),element:rules.jump.element,tgt:'single',jump_landing:true,
+      tags:['active','physical','weapon'],rules:rules.jump.cut?{discipline_landing_cut:{rate:rules.jump.cut,turns:rules.jump.turns}}:{}}};
     delete landing.effect.levels;
     ally.jump={skill:landing,target,source:actor,level:skill.level??1,cm,boost,mpPaid:ally.advancedAction.mpPaid};
   }

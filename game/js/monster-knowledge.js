@@ -37,6 +37,13 @@ export function learnMonsterHp(game, enemy) {
   entry.hp = true;
 }
 
+export function learnMonsterStates(game, enemy) {
+  if(!enemy.monsterId)return;
+  encounterMonsters(game,[enemy]);
+  const entries=(game.catalog.affinities??={});
+  const found=(entries[enemy.monsterId]??={elements:[],scanned:false});
+  found.statuses=true;
+}
 function affinityDiscovery(game, enemy) {
   const entry = game?.catalog?.affinities?.[enemy.monsterId ?? enemy.id];
   return { known: new Set(entry?.elements), scanned: Boolean(entry?.scanned || enemy.revealed) };

@@ -10,7 +10,7 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=forest-approach-1';
+import { battleMaxHp, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=forest-approach-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=status-after-mnd-1';
 import { maxHp, maxMp } from '../character.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -198,11 +198,19 @@ export function allyEffectEntries(data, game, battle, index) {
   if (member.hp>0 && ally.weaponEnchant?.remaining>0) ongoing.push(entry(`武器付与：${data.elements.get(ally.weaponEnchant.element)?.name??ally.weaponEnchant.element}${duration(ally.weaponEnchant.remaining)}`));
   if(member.hp>0 && ally.familiar?.uses>0)ongoing.push(entry(`使い魔：${ally.familiar.mode==='pursuit'?'追撃型':'悪戯型'}・残り${ally.familiar.uses}回${duration(ally.familiar.remaining)}`));
   if(member.hp>0 && (member.job==='necromancer'||(ally.soul??0)>0))ongoing.push(entry(`魂 ${ally.soul??0}/3`));
+  if(member.hp>0 && ally.soulGhost?.turns>0) ongoing.push(entry(`亡霊：攻撃に追撃・残り${ally.soulGhost.turns}行動`));
+  if(member.hp>0 && ally.soulMark?.turns>0 && battle.enemies[ally.soulMark.target]?.hp>0)
+    ongoing.push(entry(`追跡札：${battle.enemies[ally.soulMark.target].name}・対象の残り${ally.soulMark.turns}行動`));
+  if(member.hp>0 && ally.soulAim) ongoing.push(entry('射線固定：次の射撃を強化'));
   if(member.hp>0 && ally.ghost?.remaining>0)ongoing.push(entry(`亡霊：指示残り${ally.ghost.charges}回${duration(ally.ghost.remaining)}`));
   if(member.hp>0 && (member.job==='onmyoji'||(ally.seals??0)>0))ongoing.push(entry(`調和符 ${ally.seals??0}/2${ally.lastPolarity?'・直前'+(ally.lastPolarity==='light'?'光':'闇'):''}`));
   if(member.hp>0 && ally.mysticNext)ongoing.push(entry(`符の転回：次の光・闇魔法 +${Math.round(ally.mysticNext.bonus*100)}%${duration(ally.mysticNext.remaining)}`));
   if(member.hp>0 && ally.mysticDark)ongoing.push(entry(`魂の余韻：次の闇魔法 +${Math.round(ally.mysticDark.bonus*100)}%${duration(ally.mysticDark.remaining)}`));
   if(member.hp>0 && ally.mysticGuard)ongoing.push(entry(`両儀の守り：光・闇の被害 -${Math.round(ally.mysticGuard.cut*100)}%${duration(ally.mysticGuard.remaining)}`));
+  if(member.hp>0&&ally.machine?.industry&&ally.machine.hp>0)
+    ongoing.push(entry(`機械：耐久${ally.machine.hp}/${ally.machine.maxHp}${duration(ally.machine.remaining)}${ally.machine.guard?'・護衛中':''}`));
+  if(member.hp>0&&ally.industryPrep)ongoing.push(entry('反応準備：次の複合魔法を強化'));
+  if(member.hp>0&&ally.industryReplace)ongoing.push(entry(`反応組み替え：${data.elements.get(ally.industryReplace)?.name??''}`));
   if(member.hp>0 && ally.companion?.hp>0)ongoing.push(entry(`相棒：耐久${ally.companion.hp}/${ally.companion.maxHp}${duration(ally.companion.remaining)}`));
   if(member.hp>0 && ally.puppet?.hp>0)ongoing.push(entry(`人形：${ally.puppet.stance==='guard'?'防御型':'攻撃型'}・耐久${ally.puppet.hp}/${ally.puppet.maxHp}${duration(ally.puppet.remaining)}`));
   if(member.hp>0 && ally.decoy?.hp>0)ongoing.push(entry(`囮：${game.party[ally.decoy.target]?.name??'味方'}を保護・耐久${ally.decoy.hp}/${ally.decoy.maxHp}・残り${ally.decoy.uses}回`));
@@ -476,7 +484,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const member = g.party[index];
     render(allyDialog, el('div', { class: 'battle-encyclopedia-body' },
       el('h3', { id: 'battle-ally-state-title', tabindex: '-1' }, `${member.name}の状態`),
-      resource('HP', member.hp, maxHp(data, member), 'hp'),
+      resource('HP', member.hp, battleMaxHp(data,g,b,index), 'hp'),
       resource('MP', member.mp, maxMp(data, member), 'mp'),
       allyEffectEntries(data, g, b, index).map(([title, lines]) => el('section', { class: 'battle-effect-section' },
         el('h4', {}, title),
@@ -563,7 +571,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         known.weak.length ? el('span', { class: 'battle-known-weak' }, '弱点 ' + known.weak.join('・')) : null);
     }));
     renderCards(party, g.party.map((member, index) => {
-      const hp = maxHp(data, member);
+      const hp = battleMaxHp(data,g,b,index);
       const mp = maxMp(data, member);
       const targetable = (kind === 'ally' || kind === 'ko_ally') && indices.includes(index);
       const chosen = (selectedKind === 'ally' || selectedKind === 'ko_ally') && action.target === index;
@@ -759,7 +767,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     showPanel(`${skill.name}の${skill.effect.rules?.gamble?'勝負':skill.effect.rules?.puppet_quick_stance?'構え':'属性'}`, [
       el('p', { class: 'battle-notice' }, [describeSkillForUI(data, skill), healingSkillReference(data, skill, b)].filter(Boolean).join(' ／ ')),
       el('div', { class: 'battle-action-list' }, elements.map(element => listChoice(
-         ({pursuit:'追撃型',mischief:'悪戯型',attack:'攻撃型',guard:'防御型',safe:'堅実',risk:'大勝負',meat:'肉料理',vegetable:'野菜料理',soup:'スープ'}[element] ?? data.elements.get(element)?.name ?? element), `MP ${battleMp(skill)}`, null,
+         ({pursuit:'追撃型',mischief:'悪戯型',attack:'攻撃型',durability:'耐久型',guard:'防御型',safe:'堅実',risk:'大勝負',meat:'肉料理',vegetable:'野菜料理',soup:'スープ'}[element] ?? data.elements.get(element)?.name ?? element), `MP ${battleMp(skill)}`, null,
         () => chooseResource({ ...action, element })))),
     ], { back });
   }
@@ -785,7 +793,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       return;
     }
     if(rule.proxy_attack && action.sourceTarget==null){
-      const indices=g.party.flatMap((m,index)=>m.hp>0&&!['petrify','sleep','freeze','stun','paralysis','confusion','charm'].some(id=>b.allies[index].statuses[id])?[index]:[]);
+      const indices=g.party.flatMap((m,index)=>m.hp>0&&(!rule.tactics_proxy||index!==b.turn.i&&m.equip.weapon)&&!['petrify','sleep','freeze','stun','paralysis','confusion','charm'].some(id=>b.allies[index].statuses[id])?[index]:[]);
       const select=sourceTarget=>chooseTarget({...action,sourceTarget},sub,targetReasons);
       drawField(b.turn.i,{kind:'ally',indices,select});
       showPanel(skill.name,[el('p',{class:'battle-target-prompt'},'連携する味方を選ぶ')],{back:()=>showCommand(sub)});
@@ -853,7 +861,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     } else {
       indices = g.party.flatMap((target, index) => target.hp > 0
         && !targetReasons.ally?.[index]
-        && !(skill?.effect.master && b.allies[index].statuses?.petrify && !rule.cure_statuses?.includes('petrify'))
+        && !(skill?.effect.master && b.allies[index].statuses?.petrify && !rule.cure_statuses?.includes('petrify') && !rule.sovereign?.cure)
         && (!(skill?.effect.rules?.order_front||skill?.effect.rules?.order_speed)||b.queue.some(u=>u.side==='ally'&&u.i===index))
         && !(skill?.effect.rules?.decoy_move && b.allies[b.turn.i].decoy?.target===index)
         && !(skill?.effect.rules?.move_blessing && index===action.sourceTarget)

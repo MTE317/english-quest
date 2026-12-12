@@ -1,3 +1,4 @@
+import {horizonAllowance} from './horizon-skill-refresh.js';
 import { assertExpeditionWeight } from './equipment-weight.js';
 import { activeOnHitStacking } from './on-hit-status.js?v=status-after-mnd-1';
 import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=status-after-mnd-1';
@@ -95,6 +96,7 @@ export function startRun(data, session, { dungeonId, stoneId, quizState, seed, b
   if (bountyLure && !(session.game.items.bounty_lure > 0)) throw new Error('おびき寄せ香を持っていません。');
   if (dropIncenseId) throw new Error('この遠征では探索香を使用できません。');
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
+    const horizonBudget=horizonAllowance(data,game); if(horizonBudget)run.horizonMpBudget=horizonBudget;
     game.gold -= fee; // 全滅時は支払い前のスナップショットに戻る。
     run.expeditionFee = fee;
     if (bountyLure) {
@@ -244,6 +246,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   validateWorldBountyLure(session.game,node,null,bountyLure);
   const dropIncense = selectDropIncense(data, session.game, dropIncenseId);
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
+    const horizonBudget=horizonAllowance(data,game); if(horizonBudget)run.horizonMpBudget=horizonBudget;
     applyDropIncense(game, run, dropIncense);
     game.gold -= fee;
     if (bountyLure && !node.bounties) {
@@ -505,7 +508,7 @@ export function startNextBattle(data, session) {
         enemies: structuredClone(enemies) };
     } else delete run.bossEncounter;
   }
-  const battle = createBattle(data, session.game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0 });
+  const battle = createBattle(data, session.game, { enemies, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0, seed: Math.floor(rng() * 4294967296), firstBattle: run.battlesDone === 0, horizonMpBudget:run.horizonMpBudget??null });
   if (approach?.experienceSites?.includes(run.dungeonId)&&
      Number.isFinite(approach.experienceMultiplier)&&approach.experienceMultiplier>1&&approach.experienceMultiplier<=2)
     battle.forestGateExperienceMultiplier=approach.experienceMultiplier;
