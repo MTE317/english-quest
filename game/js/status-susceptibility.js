@@ -1,5 +1,5 @@
 // 戦闘と同じ付与率を基準にした、通常時の状態異常のかかりやすさ。
-import { allyStatusChance } from './battle.js?v=enemy-tactics-map4-1';
+import { allyStatusChance } from './battle.js?v=enemy-tactics-map5-1';
 import { computeStats } from './character.js?v=status-after-mnd-1';
 
 export const STATUS_SUSCEPTIBILITY = Object.freeze([

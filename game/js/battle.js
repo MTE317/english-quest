@@ -22,7 +22,7 @@ import { DEX_COMBAT, usesMndHealing, battleCombatGeneration, memberCombatGenerat
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 import { equipmentTier } from './equipment-scaling.js?v=rarity-release-1';
 import { activeRewardProfile, fixedBattleRewards, monsterStealIds, snapshotRewardProfile } from './monster-rewards.js?v=status-after-mnd-1';
-import { redesignChoices, redesignCoverFor, chargeForbidden, conditionalPower, advanceRedesignPhase } from './enemy-actions-v2.js?v=enemy-tactics-map4-1';
+import { redesignChoices, redesignCoverFor, chargeForbidden, conditionalPower, advanceRedesignPhase } from './enemy-actions-v2.js?v=enemy-tactics-map5-1';
 import { enemySkillAllowed, enemyHealTarget, enemySkillChoices, spendEnemySkill, enemyBuffTarget } from './monster-skills.js?v=enemy-skills-1';
 // 戦闘：行動順・通常攻撃とスキル・1行動ごとに1問・属性・状態異常・道具・逃げる。
 //
@@ -3416,7 +3416,7 @@ function masterSteal(data, game, b, actor, target, rule, cm) {
     grantMasterEffect(b, actor, passive.skill.id, { values, remaining: turns });
   }
 }
-function masterCleanseEnemy(enemy, count) {
+export function masterCleanseEnemy(enemy, count) {
   const keys = Object.keys(enemy?.buffs ?? {}).filter(key => !key.startsWith('permanent:'))
     .sort((left, right) => enemy.buffs[right][1] - enemy.buffs[left][1] || left.localeCompare(right));
   for (const key of keys.slice(0, count)) delete enemy.buffs[key];
@@ -4549,6 +4549,10 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   const skip = enemy.hp > 0 && (blockedAction(data, b, enemy) || (trapBlocked ? {name:'行動不能'} : null));
   if (enemy.hp <= 0 || skip) {
     cancelCharge();
+    if (skip?.id==='paralysis' && enemy.buffs?.coreOutput) {
+      delete enemy.buffs.coreOutput;
+      log(b,`${enemy.name}の炉心出力が0になった`);
+    }
     if (skip && enemy.boss) enemy.controlGuardUntil = b.round + 1;
     log(b, skip ? enemy.name + 'は' + skip.name + 'で動けない' : enemy.name + 'を倒した！');
     finish();
@@ -4631,6 +4635,11 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   if(redesigned&&skill.kind==='charge'&&!charge){
     const targets=v2Targets(selected);
     if(selected===priority&&skill.priorityOnce)(enemy.redesignPrioritiesUsed??={})[skill.id]=true;
+    if (skill.outputCost) {
+      const remaining=enemy.buffs.coreOutput[0]-skill.outputCost;
+      if(remaining>0)enemy.buffs.coreOutput[0]=remaining;
+      else delete enemy.buffs.coreOutput;
+    }
     spendEnemySkill(enemy,skill,b.round);enemy.redesignChargeReadyRound=b.round+skill.cooldown+1;
     enemy.redesignCharge = { round: b.round + 1, skill, targets };
     const cue = enemyChargeCue(skill);
@@ -4655,6 +4664,12 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       friend.hp += amount;
       recordRecovery(b, 'enemy', b.enemies.indexOf(friend), amount);
       log(b,`${enemy.name}の${skill.name}！ ${friend.name}のHPが${amount}回復した`);
+    } else if (redesigned && skill.kind === 'resource') {
+      const buffs=(enemy.buffs??={});
+      // 数値は出力で、行動ごとに消費せず、解除可能な強化として保存する。
+      const output=Math.min(2,(buffs.coreOutput?.[0]??0)+skill.resourceDelta);
+      buffs.coreOutput=[output,9999];
+      log(b,`${enemy.name}の炉心出力 ${output}/2`);
     } else if (redesigned && skill.kind === 'barrier') {
       const ally=b.enemies[selected.friend];
       const hp=Math.max(1,Math.round(ally.maxHp*skill.rate));
@@ -4662,6 +4677,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
       log(b,`${enemy.name}の${skill.name}！ ${ally.name}に障壁${hp} HP`);
     } else if (skill.kind === 'buff') {
       const ally=redesigned?b.enemies[selected.friend]:enemyBuffTarget(enemy,skill,b.enemies);
+      if (redesigned&&skill.excludeBuff&&ally.buffs)delete ally.buffs[skill.excludeBuff];
       putBuff(ally.buffs ??= {},skill.stat,skill.rate,redesigned?(skill.turns??3)+Number(ally===enemy):3);
       log(b,`${enemy.name}の${skill.name}！ ${ally.name}の${ {str:'攻撃力',mag:'魔力',def:'防御力',res:'魔法防御',spd:'素早さ'}[skill.stat]}が上がった`);
     }
@@ -4904,6 +4920,13 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
           }
           log(b, `${target.name}は${st.name}になった`);
         }
+      }
+    }
+    if (redesigned && skill.targetDebuff && dmg>0) {
+      const debuff=skill.targetDebuff;
+      if(chance(b,allyStatusChance(data,game,b,t,'statdown',debuff.chance,ts))){
+        grantMasterEffect(b,t,'enemy:'+skill.id,{values:{['down:'+debuff.stat]:debuff.rate},remaining:debuff.turns,label:'素早さ低下'});
+        log(b,`${target.name}の素早さが下がった`);
       }
     }
     if (dmg>0) consumeTacticsGuard(b,t);

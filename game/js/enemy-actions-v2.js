@@ -23,6 +23,7 @@ export function redesignChoices(data,game,b,index,eligible,maxHp) {
   const clock=b.redesignPlayerActions??0;
   const since=(i,id)=>(b.allies[i].redesignStatusClock?.[id]??-1)<clock;
   const phase=enemy.redesignPhase??0;
+  const output=enemy.buffs?.coreOutput?.[0]??0;
   return enemy.skillProfile.skills.flatMap(base=>{
     const variant=base.phaseVariants?.[phase];
     const authored=variant ? {...base,...variant} : base;
@@ -31,9 +32,9 @@ export function redesignChoices(data,game,b,index,eligible,maxHp) {
       status:undefined,statusRate:undefined,ailments:undefined} : authored;
     if(!redesignAvailable(enemy,skill,b.round))return [];
     const w=skill.when??{};
-    if((w.fromRound??0)>b.round||phase<(w.minPhase??0)||phase>(w.maxPhase??Infinity)||enemy.hp/enemy.maxHp*100>(w.selfHpAtMost??100)
+    if(output<(w.outputAtLeast??0)||output>=(w.outputBelow??Infinity)||(w.fromRound??0)>b.round||phase<(w.minPhase??0)||phase>(w.maxPhase??Infinity)||enemy.hp/enemy.maxHp*100>(w.selfHpAtMost??100)
       ||friends.length<(w.minOtherEnemies??0)||eligible.length<(w.minPlayerTargets??0))return [];
-    if(['heal','cover','buff','barrier'].includes(skill.kind)){
+    if(['heal','cover','buff','barrier','resource'].includes(skill.kind)){
       const stat=skill.stat;
       let targets=skill.targets==='self'?[index]:friends;
       targets=targets.filter(i=>{
