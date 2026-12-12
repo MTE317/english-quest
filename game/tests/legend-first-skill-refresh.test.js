@@ -195,3 +195,17 @@ test('hero covers the selected ally only once per round, gains a weapon ticket, 
   }
   assert(!b.allies[0].masterCover);
 });
+test('weapon C50 shares and dark-only passive respect native element parts',()=>{
+  const h=candidate('hero'),heroSkill=preview.skills.get(equip(h,'A01')),battle=testBattle(h);
+  assert.deepEqual(Object.fromEntries(attackProfile(preview,h.member,battle.allies[0],battle.enemies[0],heroSkill).elementShares),
+    {slash:.5,light:.5});
+  const damage=(withPassive,immune)=>{
+    const f=candidate('demon_lord'),b=testBattle(f),key=equip(f,'A01');
+    b.enemies[0].weak=[];b.enemies[0].resist=[];b.enemies[0].immune=[immune];
+    if(withPassive)equip(f,'P01');
+    cast(f,b,key,0);
+    return 5000-b.enemies[0].hp;
+  };
+  assert.equal(damage(true,'dark'),damage(false,'dark'));
+  assert(damage(true,'fire')>damage(false,'fire'));
+});

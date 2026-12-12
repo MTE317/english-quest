@@ -16,7 +16,7 @@ function effect(skill,level){
   const blades=['sword','katana'];
   const hero={
     A01:()=>W({},m,'light'),A02:()=>utility('ally',{cover:true},false),
-    A03:()=>utility('ally',{heal:m}),A04:()=>({...W({lowMultiplier:times()}),hits:[.5,.5]}),
+    A03:()=>({...utility('ally',{heal:m}),kind:'heal'}),A04:()=>({...W({lowMultiplier:times()}),hits:[.5,.5]}),
     A05:()=>utility('allies',{shield:m}),A06:()=>({...W({},m,'thunder'),tgt:'all',target_limit:4,select_targets:true}),
     A07:()=>utility('ko_ally',{revive:pct()}),A08:()=>W({criticalPartyMultiplier:times()}),
     A09:()=>utility('ally',{shield:m,allyLowMultiplier:times()}),
