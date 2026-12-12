@@ -1,0 +1,102 @@
+--- a/game/verification/difficulty-design/campaign-play.mjs
++++ b/game/verification/difficulty-design/campaign-play.mjs
+@@ -50,6 +50,9 @@
+ const perCase=Number(get('samples',8)), limit=Number(get('battles',300)), seedStart=Number(get('seed-start',1));
+ assert(Number.isSafeInteger(seedStart)&&seedStart>=1);
+ assert.ok(Number.isSafeInteger(perCase)&&perCase>=1&&Number.isSafeInteger(limit)&&limit>=1);
++const traceAp=process.argv.includes('--trace-ap');
++const apStream=process.argv.includes('--ap-stream');
++const farmGrass=process.argv.includes('--farm-grass');
+ const traceEntry=process.argv.includes('--trace-entry');
+ const traceProgression=process.argv.includes('--trace-progression');
+ const traceNamedLoot=process.argv.includes('--trace-named-loot');
+@@ -102,6 +105,7 @@
+  finalAffinityMain:{...finalPrep,azravelAffinity:true,orionBasicTargets:null,caelothBasicTargets:null,orthezBasicTargets:null},
+  finalAffinityMain65:{...finalPrep,azravelAffinity:true,orionBasicTargets:null,caelothBasicTargets:null,orthezBasicTargets:null,rate:.65},
+  finalAffinityTiming65:{...finalPrep,azravelAffinity:true,orionBasicTargets:null,caelothBasicTargets:null,orthezBasicTargets:null,rate:.65,azravelBasicTargets:2,azravelSweepFrom:3},
++ finalAffinityMainDiary1:{...finalPrep,azravelAffinity:true,orionBasicTargets:null,caelothBasicTargets:null,orthezBasicTargets:null,hours:1},
+  finalAffinityMain95:{...finalPrep,azravelAffinity:true,orionBasicTargets:null,caelothBasicTargets:null,orthezBasicTargets:null,rate:.95},
+  finalAffinityMainFixed:{...finalPrep,azravelAffinity:true,orionBasicTargets:null,caelothBasicTargets:null,orthezBasicTargets:null,jobs:false},
+  finalAffinityStock:{...finalPrep,azravelAffinity:true,orionBasicTargets:null,caelothBasicTargets:null,orthezBasicTargets:null,finalStockDetours:3,favorSalvage:true},
+@@ -189,11 +193,14 @@
+  return null;
+ }
+
+-function campaign(opts, seed) {
++function campaign(opts, seed, runLabel) {
+  const s=new GameSession({storage:new MemoryStorage()}), rng=seededRng(seed^0x948219cf), answer=seededRng(seed^0x1e64c297), studyRng=seededRng(seed^0xda588b65);
+  s.startNew(createNewGame(data,defaultPartySpecs(data)));
+  const initGold=s.game.gold;
++ const initialAp=s.game.party.map(m=>m.ap);
++ const cumulativeAp=initialAp.map(()=>0);
+  const a={battles:0,trips:0,wins:0,wipes:0,asked:0,firstGrass:null,firstGear:0,ordinary:{count:0,questions:0,rounds:0},gram:{count:0,wins:0,questions:0,rounds:0},found:0,carries:0,eligible:0,equipped:0,sold:0,dismantled:0,firstSix:null,firstUnlock:null,firstStar2:null,changedUse:0,visitedRanks:{},snapshots:{},economy:{},halt:null,originSpan:[]};
++ if(traceAp){a.apInitial=initialAp;a.apTrace=[];}
+  const kept=new Set(), known=new Set(), prestigious=new Map(), found=new Set();
+  let target=0, targetFails=0, restocks=0, lastFail='', currentGoal='', path=[];
+  const line=[], starFights={}, times={}, chapterFailures={};
+@@ -501,6 +508,7 @@
+    currentGoal='map1_woods';
+    a.caelothWardForages=(a.caelothWardForages??0)+1;
+   }
++  if(farmGrass)currentGoal='map1_grassland';
+   let p=plan(g,currentGoal);
+   if(!p){a.halt='no legitimate route to '+currentGoal;break;}
+   // The current goal may be a stone, not the first node; start only at a real open entry.
+@@ -693,7 +701,8 @@
+     add(supportTrace.enemyActions,name,1);
+     for(const id of ['burn','bleed'])if(azravel.statuses[id])add(supportTrace.active,id,1);
+    }:null;
+-   let asked=0,ticks=0;
++   const apBefore=traceAp?s.game.party.map(m=>m.ap):null;
++   let asked=0,ticks=0,correctAnswers=0;
+    while(!b.result&&asked<300&&ticks++<1500){
+     if(!nextTurn(data,s.game,b,onEnemyAction?{onEnemyAction}:undefined))break;
+     if(!prepareQuizAction(data,s.game,b))continue;
+@@ -720,7 +729,7 @@
+      add(supportTrace.uses,affinity,1);
+      if(!hadAffinity&&azravel.statuses[affinity])add(supportTrace.applied,affinity,1);
+     }
+-    if(traceEntry&&correct)a.correct++;
++    if(correct){correctAnswers++;if(traceEntry)a.correct++;}
+     asked++;
+    }
+    const record=gram?a.gram:!boss?a.ordinary:null;
+@@ -730,7 +739,7 @@
+    const summary=a.byStar[star]??={checkpoints:{},bossAttempts:0,bossWins:0,rounds:[],questions:[],wins:0};
+    summary.rounds.push(b.round);summary.questions.push(asked);
+    if(boss)summary.bossAttempts++;
+-   if(!b.result){a.halt='battle timeout';break;}
++   if(!b.result&&!traceAp){a.halt='battle timeout';break;}
+    if(b.result==='win'){a.wins++;summary.wins++;if(boss)summary.bossWins++;if(gram)a.gram.wins++;}
+    const rewardMultiplier=star===2&&(!opts.lateStar2Only||lateStar2.has(node.id))
+      ? opts.xpStar2Multiplier??(opts.xpStar2Plus50?1.5:opts.xpPilot?3:1)
+@@ -745,7 +754,17 @@
+    const completedTrace=studyFight?{...studyFight,...(supportTrace?{supportTrace}:{}),outcome:b.result,rounds:b.round,asked,after:vitals(),
+     itemsAfter:structuredClone(s.game.items),livingEnemies:b.enemies.filter(e=>e.hp>0).length}:null;
+    const rewardFloor=r.floor; // afterBattle can advance the run object to the next floor.
+-   const res=afterBattle(rewardData,s);
++   const res=b.result?afterBattle(rewardData,s):{growth:[]};
++   if(traceAp){
++    const awarded=initialAp.map((_,i)=>res.growth?.[i]?.ap??0);
++    awarded.forEach((value,i)=>{cumulativeAp[i]+=value;});
++    a.apTrace.push({battle:a.battles,trip:a.trips,questions:a.asked,asked,correctAnswers,
++     star,site:node.id,floor:rewardFloor,boss,outcome:b.result??'timeout',
++     enemies:b.enemies.map(e=>e.monsterId),awarded,earned:[...cumulativeAp],before:apBefore,
++     available:s.game.party.map(m=>m.ap)});
++   }
++   if(traceAp&&apStream)console.error('AP_ROW '+JSON.stringify({runLabel,initial:initialAp,...a.apTrace.at(-1)}));
++   if(!b.result){a.halt='battle timeout';break;}
+    if(traceNamedLoot)a.namedLoot.drops.push(...namedItems(res.loot?.gear).map(item=>({...item,site:node.id,floor:rewardFloor,battle:a.battles,trip:a.trips})));
+    captureRank();
+    if(completedTrace)a.lateTrace.push({...completedTrace,growth:res.growth,lootGold:res.loot?.gold??0,
+@@ -822,8 +841,9 @@
+ for(const name of selected){
+  const rows=[];
+  for(let i=0;i<perCase;i++){
+-  const seedIndex=i+seedStart, r=campaign(cases[name],Math.imul(seedIndex,0x9e3779b1)>>>0);
++  const seedIndex=i+seedStart, r=campaign(cases[name],Math.imul(seedIndex,0x9e3779b1)>>>0,{name,seedIndex,rate:cases[name].rate,hours:cases[name].hours});
+   rows.push(r);
++  if(traceAp&&apStream)console.error('AP_RUN '+JSON.stringify({name,seedIndex,initial:r.apInitial,trace:r.apTrace,censor:r.censor,wins:r.wins,wipes:r.wipes,retreats:r.retreats,finalAp:r.final.ap,milestones:Object.fromEntries(Object.entries(r.milestones).map(([key,v])=>[key,v.battle]))}));
+   if(process.argv.includes('--progress'))console.error(JSON.stringify({name,seedIndex,battles:r.battles,gateClear:r.milestones[3]?.battle??null,endLv:r.final.level,firstBulkLv:r.gateBattles.find(b=>b.foes.includes('map2_gate_bulk'))?.partyLevels?.[0]??null}));
+  }
+  results.results[name]={...cases[name],summary:summary(rows),runs:rows};

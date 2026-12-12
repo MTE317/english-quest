@@ -1,0 +1,11 @@
+case,seed,max_star,battles,current_earned_per_member,attempts_2plus_stars_below_highest_reference_clear,posthoc_half_ap_2plus_below_highest_reference_clear,posthoc_plus15pct_star5_plus
+finalAffinityMain,1,7,378,10403.33,14,10298.33,11348.33
+finalAffinityMain,9,7,425,13525.67,14,13425.67,14944.67
+finalAffinityMain95,1,7,327,9670.67,14,9564.67,10765.17
+finalAffinityMain95,9,7,402,12520.5,14,12407.5,14008.83
+finalAffinityMainDiary1,1,7,420,14007.5,14,13905.5,15693.83
+finalAffinityMain65,9,7,500,14396.83,14,14280.83,15589
+grass_control_finalAffinityMain,1,1,100,1150,0,1150,1150
+grass_control_finalAffinityMain,2,1,100,1165,0,1165,1165
+grass_control_finalAffinityMain,3,1,100,1145,0,1145,1145
+grass_control_finalAffinityMain,4,1,100,1150,0,1150,1150
