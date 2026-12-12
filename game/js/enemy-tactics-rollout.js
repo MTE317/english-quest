@@ -65,7 +65,7 @@ export const enemyTacticsActionsV1 = {
     {"id":"basic","name":"石盾打ち","kind":"attack","type":"physical","element":"blunt","power":0.9,"weight":60,"mp":0,"cooldown":0,"targets":1},
     {"id":"splash","name":"井戸水はね","kind":"attack","type":"magic","element":"water","power":0.85,"weight":25,"mp":2,"cooldown":1,"targets":3,"when":{"minPlayerTargets":2}},
     {"id":"strike","name":"井戸底の一撃","kind":"charge","type":"physical","element":"blunt","power":1.6,"weight":15,"mp":4,"cooldown":2,"targets":1,"when":{"fromRound":2},"selector":"lowestHpRatio","showTarget":true},
-    {"id":"torrent","name":"水脈の奔流","kind":"charge","type":"magic","element":"water","power":1.05,"weight":0,"mp":4,"cooldown":2,"targets":"all","when":{"fromRound":2,"selfHpAtMost":70},"priority":1,"maxUses":1,"showTarget":true},
+    {"id":"torrent","name":"水脈の奔流","kind":"charge","type":"magic","element":"water","power":0.75,"weight":0,"mp":4,"cooldown":2,"targets":"all","when":{"fromRound":2,"selfHpAtMost":70},"priority":1,"maxUses":1,"showTarget":true},
   ],
   map1_bounty_almiraj: [
     {"id":"basic","name":"角で突く","kind":"attack","type":"physical","element":"pierce","targets":1,"power":1,"weight":55,"mp":0,"cooldown":0},

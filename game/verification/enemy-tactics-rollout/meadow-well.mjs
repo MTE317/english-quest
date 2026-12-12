@@ -6,12 +6,17 @@ import {MemoryStorage} from '../../tests/helpers.js';
 import {jobSkills,learnAndEquipSkill,learnBlock} from '../../js/growth.js';
 import {afterBattle,chooseWorldBounty,flushPendingLoot,startNextBattle,startRun,travelWorldExit,returnToTown} from '../../js/dungeon.js';
 import {nextTurn,setPending,resolvePending} from '../../js/battle.js';
+import {enemyTacticsActionsV1} from '../../js/enemy-tactics-rollout.js?v=1';
 import {maxHp,maxMp} from '../../js/character.js';
 
 const data=await loadLiveData();
 const seasons=['spring','summer','autumn','winter'];
 const tactics=process.argv.includes('guard');
 const bounties=process.argv.includes('bounty');
+const trial=process.argv.find(x=>x.startsWith('torrent-round='))?.split('=')[1];
+if(trial)enemyTacticsActionsV1.map1_well_keeper.find(s=>s.id==='torrent').when.fromRound=Number(trial);
+const power=process.argv.find(x=>x.startsWith('torrent-power='))?.split('=')[1];
+if(power)enemyTacticsActionsV1.map1_well_keeper.find(s=>s.id==='torrent').power=Number(power);
 function run(mode,accuracy,seed,season) {
   const session=new GameSession({storage:new MemoryStorage()});
   session.startNew(createNewGame(data,defaultPartySpecs(data)));
@@ -77,21 +82,23 @@ function run(mode,accuracy,seed,season) {
   }
   return {mode,season,accuracy,seed,equipped,bossArrival,battles,blocks,maxBlocks,turns};
 }
-const n=Number(process.argv[2]??12), rows=[];
+const n=Number(process.argv[2]??12), offset=Number(process.argv.find(x=>x.startsWith('offset='))?.split('=')[1]??0), rows=[];
 for(const accuracy of [.65,.80,.95])for(const season of seasons)for(let i=0;i<n;i++){
-  const seed=681392+i*9323+seasons.indexOf(season)*113;
-  for(const mode of ['old','new'])rows.push(run(mode,accuracy,seed,season));
+  const seed=681392+(i+offset)*9323+seasons.indexOf(season)*113;
+  for(const mode of (process.argv.includes('new-only')?['new']:['old','new']))rows.push(run(mode,accuracy,seed,season));
 }
 const round=n=>Math.round(n*100)/100;
 const mean=list=>list.length?round(list.reduce((a,b)=>a+b,0)/list.length):null;
 const sum=x=>x.reduce((a,b)=>a+b,0);
 const summary=[];
 for(const accuracy of [.65,.80,.95])for(const mode of ['old','new']){
- const all=rows.filter(r=>r.accuracy===accuracy&&r.mode===mode), arrived=all.filter(r=>r.bossArrival), battles=all.flatMap(r=>r.battles);
+ const all=rows.filter(r=>r.accuracy===accuracy&&r.mode===mode);
+ if(!all.length)continue;
+ const arrived=all.filter(r=>r.bossArrival), battles=all.flatMap(r=>r.battles);
  summary.push({accuracy,mode,runs:all.length,bossReached:arrived.length,wins:battles.filter(b=>b.boss&&b.result==='win').length,
    ordinaryRounds:mean(battles.filter(b=>!b.boss).map(b=>b.rounds)),bossRounds:mean(battles.filter(b=>b.boss).map(b=>b.rounds)),
    bossHpPct:mean(arrived.map(r=>100*sum(r.bossArrival.hp)/sum(r.bossArrival.hpMax))),bossMpPct:mean(arrived.map(r=>100*sum(r.bossArrival.mp)/sum(r.bossArrival.mpMax))),
    blockedActions:sum(all.map(r=>r.blocks)),maxConsecutiveBlocks:Math.max(...all.map(r=>r.maxBlocks)),
    questionsPerRun:mean(all.map(r=>sum(r.battles.map(b=>b.questions))))});
 }
-console.log(JSON.stringify({policy:tactics?'supplies-and-guard':'standard',bounties,fixture:rows[0]?.equipped,summary,rows},null,2));
+console.log(JSON.stringify({policy:tactics?'supplies-and-guard':'standard',bounties,trial,power,fixture:rows[0]?.equipped,summary,rows},null,2));
