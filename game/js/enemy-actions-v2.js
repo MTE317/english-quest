@@ -8,20 +8,32 @@ export function redesignAvailable(enemy,skill,round) {
 }
 export const chargeForbidden=(enemy,skill)=>Boolean(enemy.statuses?.fear||(skill.magic?enemy.statuses?.silence:enemy.statuses?.seal));
 const active=u=>u.hp>0&&!u.statuses?.petrify;
+export function advanceRedesignPhase(enemy) {
+  const thresholds=enemy.skillProfile?.redesignPhaseThresholds;
+  if (!thresholds?.length||enemy.hp<=0) return false;
+  const hpPct=100*enemy.hp/enemy.maxHp;
+  const phase=thresholds.filter(t=>hpPct<=t).length;
+  if (phase<=(enemy.redesignPhase??0)) return false;
+  enemy.redesignPhase=phase;
+  return true;
+}
 export function redesignChoices(data,game,b,index,eligible,maxHp) {
   const enemy=b.enemies[index], friends=b.enemies.flatMap((u,i)=>i!==index&&active(u)?[i]:[]);
   const allyRatio=i=>game.party[i].hp/maxHp(data,game.party[i]), enemyRatio=i=>b.enemies[i].hp/b.enemies[i].maxHp;
   const clock=b.redesignPlayerActions??0;
   const since=(i,id)=>(b.allies[i].redesignStatusClock?.[id]??-1)<clock;
-  return enemy.skillProfile.skills.flatMap(authored=>{
+  const phase=enemy.redesignPhase??0;
+  return enemy.skillProfile.skills.flatMap(base=>{
+    const variant=base.phaseVariants?.[phase];
+    const authored=variant ? {...base,...variant} : base;
     const fallback=authored.basic&&authored.magic&&enemy.statuses?.silence ? authored.silenceFallback : null;
     const skill=fallback ? {...authored,...fallback,id:enemy.monsterId+'_'+fallback.id,type:'physical',magic:false,
       status:undefined,statusRate:undefined,ailments:undefined} : authored;
     if(!redesignAvailable(enemy,skill,b.round))return [];
     const w=skill.when??{};
-    if((w.fromRound??0)>b.round||enemy.hp/enemy.maxHp*100>(w.selfHpAtMost??100)
+    if((w.fromRound??0)>b.round||phase<(w.minPhase??0)||phase>(w.maxPhase??Infinity)||enemy.hp/enemy.maxHp*100>(w.selfHpAtMost??100)
       ||friends.length<(w.minOtherEnemies??0)||eligible.length<(w.minPlayerTargets??0))return [];
-    if(skill.kind==='heal'||skill.kind==='cover'||skill.kind==='buff'){
+    if(['heal','cover','buff','barrier'].includes(skill.kind)){
       const stat=skill.stat;
       let targets=skill.targets==='self'?[index]:friends;
       targets=targets.filter(i=>{

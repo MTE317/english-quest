@@ -1,7 +1,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE??'playwright');
 const assert=require('node:assert/strict');
 const base=process.env.BASE_URL??'http://127.0.0.1:8853';
-const revision=Number(process.env.EXPECTED_REVISION??5);
+const revision=Number(process.env.EXPECTED_REVISION??6);
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??'/usr/bin/chromium',args:['--no-sandbox'],...(process.env.BROWSER_PROXY?{proxy:{server:process.env.BROWSER_PROXY}}:{})});
   try {
