@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeGear, equipRecommended, canEquip, SLOTS, computeStats } from '../js/character.js';
 import { realGameData } from './helpers.js';
@@ -107,4 +108,54 @@ test('同点なら現在装備を維持し、固定枠はJSON保存後も有効'
   const restored = JSON.parse(JSON.stringify(game));
   equipRecommended(data, restored, restored.party[0]);
   assert.equal(restored.party[0].equip.weapon.uid, current);
+});
+
+// Seed 1, first town visit after battle 20 in the #586 natural-progress comparison.
+// Keep the actor and a minimized subset of their warehouse that exhibits the
+// same beam omission; the preview is enabled only for this test.
+const elementalistSnapshot = new URL('./fixtures/weighted-recommendation-elementalist.json', import.meta.url);
+for (const locked of [false,true]) test(`重量制の精霊術士：合法な胴防具を再評価する${locked?'（空の固定枠は維持）':''}`, async () => {
+  const { loadLiveData } = await import('../verification/difficulty-design/live-data.mjs');
+  const { readJson } = await import('./helpers.js');
+  const { installIntroEquipmentTrial } = await import('../js/intro-equipment-trial.js');
+  const { equipmentWeight } = await import('../js/equipment-weight.js');
+  const { effectiveSkill, skillWeaponBlock } = await import('../js/growth.js');
+  // Scope this profile to this test; don't mutate the shared live data object.
+  const preview = { ...await loadLiveData() };
+  assert.equal(preview.introEquipmentTrial, undefined);
+  const enabled = name => ({...readJson(name), enabled:true});
+  installIntroEquipmentTrial(preview, enabled('intro_equipment_trial.json'),
+    [2,3,4,5,6,7].map(star => enabled(`star${star}_equipment_trial.json`)), enabled('cloak_accessory_equipment_trial.json'));
+  const {member, storage} = JSON.parse(readFileSync(elementalistSnapshot));
+  const other = {id:'other', equip:{weapon:{uid:999,id:'sword_t1'}}};
+  const game = {party:[member, other], storage};
+  if (locked) {
+    game.storage.gear.push(member.equip.body);
+    member.equip.body = null;
+    member.equipmentLocks = {body:true};
+  }
+  const owned = () => [...storage.gear, ...Object.values(member.equip).filter(Boolean)].map(g=>g.uid).sort((a,b)=>a-b);
+  const existingUids = owned();
+  const skills = member.loadout.actions.map(id=>effectiveSkill(preview, member, preview.skills.get(id)));
+  const protectedSkills = skills.filter(skill => !skillWeaponBlock(preview, member, skill));
+  const intact = structuredClone(other);
+  equipRecommended(preview, game, member);
+  assert.equal(member.equip.weapon?.uid, 69);
+  assert.equal(member.equip.arm?.uid, 52);
+  const weight = equipmentWeight(preview, member);
+  assert.equal(weight.ok, true);
+  assert.equal(weight.cap, 12);
+  if (!locked) {
+    assert.equal(member.equip.body?.uid, 56);
+    assert.equal(weight.total, 12);
+    const {def,res,hp,mp} = computeStats(preview, member);
+    assert.deepEqual({def,res,hp,mp}, {def:55,res:75,hp:247,mp:70});
+  } else {
+    assert.equal(member.equip.body, null);
+    assert.ok(storage.gear.some(g => g.uid === 56), '固定された空欄に胴防具を追加しない');
+  }
+  assert.ok(protectedSkills.every(skill => !skillWeaponBlock(preview, member, skill)));
+  assert.deepEqual(owned(), existingUids);
+  assert.deepEqual(game.party[1], intact);
+  assert.equal(equipRecommended(preview, game, member), 0);
 });
