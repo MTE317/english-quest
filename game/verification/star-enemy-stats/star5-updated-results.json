@@ -1,0 +1,2740 @@
+{
+  "star": 5,
+  "kind": "updated",
+  "requestedSeeds": 2,
+  "capturedSeeds": 2,
+  "bySite": {
+    "map1_castle": {
+      "baseline": {
+        "clear": 0,
+        "n": 2,
+        "battles": 10,
+        "wins": 8,
+        "meanRounds": 3.3,
+        "meanQuestions": 15.8,
+        "boss": {
+          "battles": 2,
+          "wins": 0,
+          "hp": 5399,
+          "mp": 539,
+          "maxHp": 5688,
+          "maxMp": 1004
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 16,
+          "hi_potion": 0,
+          "ether": 9,
+          "hi_ether": 0
+        },
+        "exp": 7584,
+        "ap": 2190,
+        "gear": 22,
+        "mana": 16,
+        "moves": {
+          "map1_castle_wraith:嘆き声": {
+            "hits": 4,
+            "damage": 784,
+            "max": 207,
+            "average": 196
+          },
+          "map1_castle_wraith:影弾": {
+            "hits": 7,
+            "damage": 1625,
+            "max": 251,
+            "average": 232.14
+          },
+          "map1_nycter:翼撃": {
+            "hits": 10,
+            "damage": 1209,
+            "max": 169,
+            "average": 120.9
+          },
+          "iron_worm:鉄喰い体当たり": {
+            "hits": 1,
+            "damage": 179,
+            "max": 179,
+            "average": 179
+          },
+          "m04_007:骨剣": {
+            "hits": 4,
+            "damage": 982,
+            "max": 307,
+            "average": 245.5
+          },
+          "map1_castle_wraith:流れる影": {
+            "hits": 3,
+            "damage": 473,
+            "max": 173,
+            "average": 157.67
+          },
+          "map1_castle_mordred:重斬": {
+            "hits": 11,
+            "damage": 5936,
+            "max": 721,
+            "average": 539.64
+          },
+          "map1_vesti:灯火": {
+            "hits": 8,
+            "damage": 1446,
+            "max": 241,
+            "average": 180.75
+          },
+          "map1_vesti:揺らめく灯火": {
+            "hits": 3,
+            "damage": 363,
+            "max": 141,
+            "average": 121
+          },
+          "map1_castle_weaver:荊糸の枷": {
+            "hits": 2,
+            "damage": 171,
+            "max": 115,
+            "average": 85.5
+          },
+          "map1_castle_weaver:荊糸切り": {
+            "hits": 2,
+            "damage": 344,
+            "max": 223,
+            "average": 172
+          },
+          "cursed_idol:呪石弾": {
+            "hits": 1,
+            "damage": 230,
+            "max": 230,
+            "average": 230
+          },
+          "map1_castle_mordred:横薙ぎ": {
+            "hits": 6,
+            "damage": 2136,
+            "max": 442,
+            "average": 356
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 0,
+        "n": 2,
+        "battles": 10,
+        "wins": 8,
+        "meanRounds": 3.6,
+        "meanQuestions": 16.6,
+        "boss": {
+          "battles": 2,
+          "wins": 0,
+          "hp": 5317,
+          "mp": 558,
+          "maxHp": 5688,
+          "maxMp": 1004
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 15,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 7584,
+        "ap": 2190,
+        "gear": 22,
+        "mana": 16,
+        "moves": {
+          "map1_castle_wraith:嘆き声": {
+            "hits": 3,
+            "damage": 604,
+            "max": 210,
+            "average": 201.33
+          },
+          "map1_castle_wraith:影弾": {
+            "hits": 7,
+            "damage": 1711,
+            "max": 325,
+            "average": 244.43
+          },
+          "map1_nycter:翼撃": {
+            "hits": 11,
+            "damage": 1305,
+            "max": 162,
+            "average": 118.64
+          },
+          "iron_worm:鉄喰い体当たり": {
+            "hits": 1,
+            "damage": 180,
+            "max": 180,
+            "average": 180
+          },
+          "m04_007:骨剣": {
+            "hits": 4,
+            "damage": 833,
+            "max": 283,
+            "average": 208.25
+          },
+          "map1_castle_wraith:流れる影": {
+            "hits": 6,
+            "damage": 891,
+            "max": 174,
+            "average": 148.5
+          },
+          "map1_castle_mordred:重斬": {
+            "hits": 9,
+            "damage": 4565,
+            "max": 721,
+            "average": 507.22
+          },
+          "map1_vesti:灯火": {
+            "hits": 4,
+            "damage": 697,
+            "max": 180,
+            "average": 174.25
+          },
+          "map1_vesti:揺らめく灯火": {
+            "hits": 7,
+            "damage": 823,
+            "max": 153,
+            "average": 117.57
+          },
+          "map1_castle_mordred:横薙ぎ": {
+            "hits": 11,
+            "damage": 4181,
+            "max": 556,
+            "average": 380.09
+          },
+          "map1_castle_weaver:毒糸": {
+            "hits": 1,
+            "damage": 151,
+            "max": 151,
+            "average": 151
+          },
+          "(unattributed)": {
+            "hits": 3,
+            "damage": 79,
+            "max": 27,
+            "average": 26.33
+          },
+          "map1_castle_weaver:荊糸切り": {
+            "hits": 1,
+            "damage": 243,
+            "max": 243,
+            "average": 243
+          },
+          "cursed_idol:呪石弾": {
+            "hits": 1,
+            "damage": 232,
+            "max": 232,
+            "average": 232
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 0,
+          "meanRounds": 4,
+          "meanQuestions": 12,
+          "boss": {
+            "battles": 2,
+            "wins": 0,
+            "hp": 5399,
+            "mp": 539,
+            "maxHp": 5688,
+            "maxMp": 1004
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 3,
+            "potion": 3,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map1_nycter:翼撃": {
+              "hits": 7,
+              "damage": 882,
+              "max": 169,
+              "average": 126
+            },
+            "map1_castle_mordred:重斬": {
+              "hits": 11,
+              "damage": 5936,
+              "max": 721,
+              "average": 539.64
+            },
+            "map1_vesti:灯火": {
+              "hits": 7,
+              "damage": 1279,
+              "max": 241,
+              "average": 182.71
+            },
+            "map1_castle_mordred:横薙ぎ": {
+              "hits": 6,
+              "damage": 2136,
+              "max": 442,
+              "average": 356
+            }
+          }
+        },
+        "adjusted": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 0,
+          "meanRounds": 4,
+          "meanQuestions": 12,
+          "boss": {
+            "battles": 2,
+            "wins": 0,
+            "hp": 5399,
+            "mp": 539,
+            "maxHp": 5688,
+            "maxMp": 1004
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 3,
+            "potion": 3,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map1_nycter:翼撃": {
+              "hits": 7,
+              "damage": 891,
+              "max": 171,
+              "average": 127.29
+            },
+            "map1_castle_mordred:重斬": {
+              "hits": 11,
+              "damage": 5936,
+              "max": 721,
+              "average": 539.64
+            },
+            "map1_vesti:灯火": {
+              "hits": 7,
+              "damage": 1288,
+              "max": 243,
+              "average": 184
+            },
+            "map1_castle_mordred:横薙ぎ": {
+              "hits": 6,
+              "damage": 2136,
+              "max": 442,
+              "average": 356
+            }
+          }
+        }
+      }
+    },
+    "map3_abyssal_trench": {
+      "baseline": {
+        "clear": 2,
+        "n": 2,
+        "battles": 14,
+        "wins": 14,
+        "meanRounds": 3.36,
+        "meanQuestions": 17,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 14,
+          "wins": 14
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 13,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 11232,
+        "ap": 2360,
+        "gear": 45,
+        "mana": 21,
+        "moves": {
+          "map3_trench_meruk:闇弾": {
+            "hits": 9,
+            "damage": 1900,
+            "max": 266,
+            "average": 211.11
+          },
+          "map3_trench_moray:深溝の牙": {
+            "hits": 20,
+            "damage": 5119,
+            "max": 386,
+            "average": 255.95
+          },
+          "map3_trench_moray:深海の追牙・前兆": {
+            "hits": 5,
+            "damage": 1062,
+            "max": 309,
+            "average": 212.4
+          },
+          "map3_trench_nevra:魔弾": {
+            "hits": 11,
+            "damage": 2646,
+            "max": 314,
+            "average": 240.55
+          },
+          "map3_trench_nevra:深淵の瘴触手": {
+            "hits": 6,
+            "damage": 1008,
+            "max": 202,
+            "average": 168
+          },
+          "(unattributed)": {
+            "hits": 17,
+            "damage": 466,
+            "max": 37,
+            "average": 27.41
+          },
+          "map3_trench_meruk:深淵の囁き": {
+            "hits": 1,
+            "damage": 166,
+            "max": 166,
+            "average": 166
+          },
+          "map3_trench_moray:深海の追牙": {
+            "hits": 1,
+            "damage": 262,
+            "max": 262,
+            "average": 262
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 2,
+        "n": 2,
+        "battles": 14,
+        "wins": 14,
+        "meanRounds": 3.36,
+        "meanQuestions": 17,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 14,
+          "wins": 14
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 13,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 11232,
+        "ap": 2360,
+        "gear": 45,
+        "mana": 21,
+        "moves": {
+          "map3_trench_meruk:闇弾": {
+            "hits": 9,
+            "damage": 1900,
+            "max": 266,
+            "average": 211.11
+          },
+          "map3_trench_moray:深溝の牙": {
+            "hits": 20,
+            "damage": 5119,
+            "max": 386,
+            "average": 255.95
+          },
+          "map3_trench_moray:深海の追牙・前兆": {
+            "hits": 5,
+            "damage": 1062,
+            "max": 309,
+            "average": 212.4
+          },
+          "map3_trench_nevra:魔弾": {
+            "hits": 11,
+            "damage": 2646,
+            "max": 314,
+            "average": 240.55
+          },
+          "map3_trench_nevra:深淵の瘴触手": {
+            "hits": 6,
+            "damage": 1008,
+            "max": 202,
+            "average": 168
+          },
+          "(unattributed)": {
+            "hits": 17,
+            "damage": 466,
+            "max": 37,
+            "average": 27.41
+          },
+          "map3_trench_meruk:深淵の囁き": {
+            "hits": 1,
+            "damage": 166,
+            "max": 166,
+            "average": 166
+          },
+          "map3_trench_moray:深海の追牙": {
+            "hits": 1,
+            "damage": 262,
+            "max": 262,
+            "average": 262
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    },
+    "map4_scorching_ascent": {
+      "baseline": {
+        "clear": 1,
+        "n": 2,
+        "battles": 10,
+        "wins": 9,
+        "meanRounds": 3.5,
+        "meanQuestions": 16.9,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 10,
+          "wins": 9
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 14,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 8040,
+        "ap": 1822,
+        "gear": 26,
+        "mana": 17,
+        "moves": {
+          "map4_flame_flit:火弾": {
+            "hits": 7,
+            "damage": 1090,
+            "max": 195,
+            "average": 155.71
+          },
+          "map4_flame_kardra:灼熱尾刃": {
+            "hits": 9,
+            "damage": 2049,
+            "max": 298,
+            "average": 227.67
+          },
+          "map4_flame_flit:火粉": {
+            "hits": 15,
+            "damage": 1687,
+            "max": 148,
+            "average": 112.47
+          },
+          "map4_flame_kardra:火竜尾": {
+            "hits": 12,
+            "damage": 2444,
+            "max": 276,
+            "average": 203.67
+          },
+          "eq3_flame_demon:火弾": {
+            "hits": 6,
+            "damage": 1869,
+            "max": 344,
+            "average": 311.5
+          },
+          "eq3_flame_demon:灼熱の舌": {
+            "hits": 4,
+            "damage": 1104,
+            "max": 349,
+            "average": 276
+          },
+          "(unattributed)": {
+            "hits": 5,
+            "damage": 118,
+            "max": 26,
+            "average": 23.6
+          },
+          "eq3_flame_demon:火弾の拡散": {
+            "hits": 8,
+            "damage": 1315,
+            "max": 213,
+            "average": 164.38
+          },
+          "map4_ash_ignis:灼灰息": {
+            "hits": 4,
+            "damage": 759,
+            "max": 236,
+            "average": 189.75
+          },
+          "map4_ash_ignis:火弾": {
+            "hits": 7,
+            "damage": 2246,
+            "max": 381,
+            "average": 320.86
+          },
+          "map4_flame_ignel:火弾": {
+            "hits": 2,
+            "damage": 559,
+            "max": 306,
+            "average": 279.5
+          },
+          "map4_flame_ignel:火竜の焔": {
+            "hits": 2,
+            "damage": 338,
+            "max": 178,
+            "average": 169
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 1,
+        "n": 2,
+        "battles": 10,
+        "wins": 9,
+        "meanRounds": 3.5,
+        "meanQuestions": 16.9,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 10,
+          "wins": 9
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 14,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 8040,
+        "ap": 1822,
+        "gear": 26,
+        "mana": 17,
+        "moves": {
+          "map4_flame_flit:火弾": {
+            "hits": 7,
+            "damage": 1090,
+            "max": 195,
+            "average": 155.71
+          },
+          "map4_flame_kardra:灼熱尾刃": {
+            "hits": 9,
+            "damage": 2049,
+            "max": 298,
+            "average": 227.67
+          },
+          "map4_flame_flit:火粉": {
+            "hits": 15,
+            "damage": 1687,
+            "max": 148,
+            "average": 112.47
+          },
+          "map4_flame_kardra:火竜尾": {
+            "hits": 12,
+            "damage": 2444,
+            "max": 276,
+            "average": 203.67
+          },
+          "eq3_flame_demon:火弾": {
+            "hits": 6,
+            "damage": 1869,
+            "max": 344,
+            "average": 311.5
+          },
+          "eq3_flame_demon:灼熱の舌": {
+            "hits": 4,
+            "damage": 1104,
+            "max": 349,
+            "average": 276
+          },
+          "(unattributed)": {
+            "hits": 5,
+            "damage": 118,
+            "max": 26,
+            "average": 23.6
+          },
+          "eq3_flame_demon:火弾の拡散": {
+            "hits": 8,
+            "damage": 1315,
+            "max": 213,
+            "average": 164.38
+          },
+          "map4_ash_ignis:灼灰息": {
+            "hits": 4,
+            "damage": 759,
+            "max": 236,
+            "average": 189.75
+          },
+          "map4_ash_ignis:火弾": {
+            "hits": 7,
+            "damage": 2246,
+            "max": 381,
+            "average": 320.86
+          },
+          "map4_flame_ignel:火弾": {
+            "hits": 2,
+            "damage": 559,
+            "max": 306,
+            "average": 279.5
+          },
+          "map4_flame_ignel:火竜の焔": {
+            "hits": 2,
+            "damage": 338,
+            "max": 178,
+            "average": 169
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    },
+    "map4_cloudcrest_ridge": {
+      "baseline": {
+        "clear": 1,
+        "n": 2,
+        "battles": 8,
+        "wins": 7,
+        "meanRounds": 3.75,
+        "meanQuestions": 16.5,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 7
+        },
+        "meds": {
+          "revive_salts": 3,
+          "potion": 16,
+          "hi_potion": 0,
+          "ether": 5,
+          "hi_ether": 0
+        },
+        "exp": 7788,
+        "ap": 1796,
+        "gear": 20,
+        "mana": 15,
+        "moves": {
+          "eq3_frost_bird:斬撃": {
+            "hits": 3,
+            "damage": 832,
+            "max": 354,
+            "average": 277.33
+          },
+          "map4_cloud_lumiel:光弾": {
+            "hits": 3,
+            "damage": 900,
+            "max": 386,
+            "average": 300
+          },
+          "map4_cloud_safir:風刃": {
+            "hits": 9,
+            "damage": 1702,
+            "max": 249,
+            "average": 189.11
+          },
+          "map4_cloud_zeon:星角の狙撃": {
+            "hits": 4,
+            "damage": 1442,
+            "max": 505,
+            "average": 360.5
+          },
+          "map4_cloud_zeon:天獅子の角突き": {
+            "hits": 11,
+            "damage": 3471,
+            "max": 446,
+            "average": 315.55
+          },
+          "map4_cloud_zeon:牽制射": {
+            "hits": 2,
+            "damage": 375,
+            "max": 249,
+            "average": 187.5
+          },
+          "map4_cloud_nival:霜翼": {
+            "hits": 1,
+            "damage": 131,
+            "max": 131,
+            "average": 131
+          },
+          "map4_cloud_nival:雲翼の羽刃": {
+            "hits": 3,
+            "damage": 575,
+            "max": 234,
+            "average": 191.67
+          },
+          "map4_bounty_stellar:星爪": {
+            "hits": 4,
+            "damage": 993,
+            "max": 270,
+            "average": 248.25
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 1,
+        "n": 2,
+        "battles": 8,
+        "wins": 7,
+        "meanRounds": 3.88,
+        "meanQuestions": 17.38,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 7
+        },
+        "meds": {
+          "revive_salts": 3,
+          "potion": 15,
+          "hi_potion": 0,
+          "ether": 5,
+          "hi_ether": 0
+        },
+        "exp": 7788,
+        "ap": 1843,
+        "gear": 20,
+        "mana": 15,
+        "moves": {
+          "eq3_frost_bird:斬撃": {
+            "hits": 3,
+            "damage": 841,
+            "max": 358,
+            "average": 280.33
+          },
+          "map4_cloud_lumiel:光弾": {
+            "hits": 3,
+            "damage": 911,
+            "max": 391,
+            "average": 303.67
+          },
+          "map4_cloud_safir:風刃": {
+            "hits": 10,
+            "damage": 1899,
+            "max": 227,
+            "average": 189.9
+          },
+          "map4_cloud_zeon:星角の狙撃": {
+            "hits": 3,
+            "damage": 1097,
+            "max": 505,
+            "average": 365.67
+          },
+          "map4_cloud_zeon:天獅子の角突き": {
+            "hits": 11,
+            "damage": 3418,
+            "max": 429,
+            "average": 310.73
+          },
+          "map4_cloud_zeon:牽制射": {
+            "hits": 4,
+            "damage": 782,
+            "max": 264,
+            "average": 195.5
+          },
+          "map4_cloud_nival:霜翼": {
+            "hits": 1,
+            "damage": 131,
+            "max": 131,
+            "average": 131
+          },
+          "map4_cloud_nival:雲翼の羽刃": {
+            "hits": 2,
+            "damage": 381,
+            "max": 237,
+            "average": 190.5
+          },
+          "map4_bounty_stellar:星爪": {
+            "hits": 4,
+            "damage": 993,
+            "max": 270,
+            "average": 248.25
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    },
+    "map4_meltcrystal_cavern": {
+      "baseline": {
+        "clear": 2,
+        "n": 2,
+        "battles": 10,
+        "wins": 10,
+        "meanRounds": 3.5,
+        "meanQuestions": 17.4,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 10,
+          "wins": 10
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 15,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 6702,
+        "ap": 1608,
+        "gear": 31,
+        "mana": 15,
+        "moves": {
+          "map4_melt_kryot:熔晶拳": {
+            "hits": 8,
+            "damage": 1707,
+            "max": 316,
+            "average": 213.38
+          },
+          "map4_melt_volk:鉱柱の一撃": {
+            "hits": 4,
+            "damage": 1091,
+            "max": 385,
+            "average": 272.75
+          },
+          "map4_melt_volk:熔晶落とし": {
+            "hits": 3,
+            "damage": 1055,
+            "max": 498,
+            "average": 351.67
+          },
+          "eq3_coolant_slime:氷弾": {
+            "hits": 6,
+            "damage": 1324,
+            "max": 261,
+            "average": 220.67
+          },
+          "map4_melt_shara:熔光輪": {
+            "hits": 6,
+            "damage": 1023,
+            "max": 198,
+            "average": 170.5
+          },
+          "map4_melt_shara:火弾": {
+            "hits": 1,
+            "damage": 227,
+            "max": 227,
+            "average": 227
+          },
+          "eq3_coolant_slime:冷却霧": {
+            "hits": 1,
+            "damage": 165,
+            "max": 165,
+            "average": 165
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 2,
+        "n": 2,
+        "battles": 10,
+        "wins": 10,
+        "meanRounds": 3.5,
+        "meanQuestions": 17.4,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 10,
+          "wins": 10
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 13,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 6702,
+        "ap": 1608,
+        "gear": 31,
+        "mana": 15,
+        "moves": {
+          "map4_melt_kryot:熔晶拳": {
+            "hits": 9,
+            "damage": 1944,
+            "max": 319,
+            "average": 216
+          },
+          "map4_melt_volk:鉱柱の一撃": {
+            "hits": 5,
+            "damage": 1256,
+            "max": 385,
+            "average": 251.2
+          },
+          "map4_melt_volk:熔晶落とし": {
+            "hits": 3,
+            "damage": 1055,
+            "max": 498,
+            "average": 351.67
+          },
+          "eq3_coolant_slime:氷弾": {
+            "hits": 4,
+            "damage": 842,
+            "max": 221,
+            "average": 210.5
+          },
+          "map4_melt_shara:熔光輪": {
+            "hits": 6,
+            "damage": 1033,
+            "max": 200,
+            "average": 172.17
+          },
+          "map4_melt_shara:火弾": {
+            "hits": 1,
+            "damage": 229,
+            "max": 229,
+            "average": 229
+          },
+          "eq3_coolant_slime:冷却霧": {
+            "hits": 2,
+            "damage": 347,
+            "max": 181,
+            "average": 173.5
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    },
+    "map4_thundercrest": {
+      "baseline": {
+        "clear": 0,
+        "n": 2,
+        "battles": 8,
+        "wins": 6,
+        "meanRounds": 3.88,
+        "meanQuestions": 17.75,
+        "boss": {
+          "battles": 2,
+          "wins": 0,
+          "hp": 5018,
+          "mp": 565,
+          "maxHp": 5688,
+          "maxMp": 1004
+        },
+        "ordinary": {
+          "battles": 6,
+          "wins": 6
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 12,
+          "hi_potion": 0,
+          "ether": 7,
+          "hi_ether": 0
+        },
+        "exp": 5376,
+        "ap": 1332,
+        "gear": 18,
+        "mana": 9,
+        "moves": {
+          "map4_ridge_ravok:稜翼の双角突き": {
+            "hits": 6,
+            "damage": 1664,
+            "max": 356,
+            "average": 277.33
+          },
+          "map4_ridge_olarn:雷打鎚": {
+            "hits": 5,
+            "damage": 1141,
+            "max": 344,
+            "average": 228.2
+          },
+          "map4_ridge_olarn:盾返し": {
+            "hits": 4,
+            "damage": 514,
+            "max": 169,
+            "average": 128.5
+          },
+          "map4_ridge_ravok:双角裂き": {
+            "hits": 1,
+            "damage": 436,
+            "max": 436,
+            "average": 436
+          },
+          "map4_ridge_zaig:雷角突き": {
+            "hits": 9,
+            "damage": 6594,
+            "max": 1027,
+            "average": 732.67
+          },
+          "map4_ridge_zaig:雷角の帯電": {
+            "hits": 4,
+            "damage": 1988,
+            "max": 571,
+            "average": 497
+          },
+          "map4_ridge_volten:雷鱗の息": {
+            "hits": 2,
+            "damage": 431,
+            "max": 240,
+            "average": 215.5
+          },
+          "map4_ridge_volten:雷弾": {
+            "hits": 1,
+            "damage": 316,
+            "max": 316,
+            "average": 316
+          },
+          "map4_ridge_zaig:雷角放電": {
+            "hits": 6,
+            "damage": 3118,
+            "max": 593,
+            "average": 519.67
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 0,
+        "n": 2,
+        "battles": 8,
+        "wins": 6,
+        "meanRounds": 3.88,
+        "meanQuestions": 17.75,
+        "boss": {
+          "battles": 2,
+          "wins": 0,
+          "hp": 5012,
+          "mp": 565,
+          "maxHp": 5688,
+          "maxMp": 1004
+        },
+        "ordinary": {
+          "battles": 6,
+          "wins": 6
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 12,
+          "hi_potion": 0,
+          "ether": 7,
+          "hi_ether": 0
+        },
+        "exp": 5376,
+        "ap": 1332,
+        "gear": 18,
+        "mana": 9,
+        "moves": {
+          "map4_ridge_ravok:稜翼の双角突き": {
+            "hits": 6,
+            "damage": 1664,
+            "max": 356,
+            "average": 277.33
+          },
+          "map4_ridge_olarn:雷打鎚": {
+            "hits": 5,
+            "damage": 1141,
+            "max": 344,
+            "average": 228.2
+          },
+          "map4_ridge_olarn:盾返し": {
+            "hits": 4,
+            "damage": 514,
+            "max": 169,
+            "average": 128.5
+          },
+          "map4_ridge_ravok:双角裂き": {
+            "hits": 1,
+            "damage": 436,
+            "max": 436,
+            "average": 436
+          },
+          "map4_ridge_zaig:雷角突き": {
+            "hits": 9,
+            "damage": 6594,
+            "max": 1027,
+            "average": 732.67
+          },
+          "map4_ridge_zaig:雷角の帯電": {
+            "hits": 4,
+            "damage": 1988,
+            "max": 571,
+            "average": 497
+          },
+          "map4_ridge_volten:雷鱗の息": {
+            "hits": 2,
+            "damage": 436,
+            "max": 242,
+            "average": 218
+          },
+          "map4_ridge_volten:雷弾": {
+            "hits": 1,
+            "damage": 320,
+            "max": 320,
+            "average": 320
+          },
+          "map4_ridge_zaig:雷角放電": {
+            "hits": 6,
+            "damage": 3118,
+            "max": 593,
+            "average": 519.67
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 0,
+          "meanRounds": 4,
+          "meanQuestions": 12.5,
+          "boss": {
+            "battles": 2,
+            "wins": 0,
+            "hp": 5018,
+            "mp": 565,
+            "maxHp": 5688,
+            "maxMp": 1004
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 2,
+            "potion": 3,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map4_ridge_zaig:雷角突き": {
+              "hits": 9,
+              "damage": 6594,
+              "max": 1027,
+              "average": 732.67
+            },
+            "map4_ridge_zaig:雷角の帯電": {
+              "hits": 4,
+              "damage": 1988,
+              "max": 571,
+              "average": 497
+            },
+            "map4_ridge_zaig:雷角放電": {
+              "hits": 6,
+              "damage": 3118,
+              "max": 593,
+              "average": 519.67
+            }
+          }
+        },
+        "adjusted": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 0,
+          "meanRounds": 4,
+          "meanQuestions": 12.5,
+          "boss": {
+            "battles": 2,
+            "wins": 0,
+            "hp": 5018,
+            "mp": 565,
+            "maxHp": 5688,
+            "maxMp": 1004
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 2,
+            "potion": 3,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map4_ridge_zaig:雷角突き": {
+              "hits": 9,
+              "damage": 6594,
+              "max": 1027,
+              "average": 732.67
+            },
+            "map4_ridge_zaig:雷角の帯電": {
+              "hits": 4,
+              "damage": 1988,
+              "max": 571,
+              "average": 497
+            },
+            "map4_ridge_zaig:雷角放電": {
+              "hits": 6,
+              "damage": 3118,
+              "max": 593,
+              "average": 519.67
+            }
+          }
+        }
+      }
+    },
+    "map4_starfall_spring": {
+      "baseline": {
+        "clear": 0,
+        "n": 2,
+        "battles": 6,
+        "wins": 4,
+        "meanRounds": 5.17,
+        "meanQuestions": 23.67,
+        "boss": {
+          "battles": 2,
+          "wins": 0,
+          "hp": 4043,
+          "mp": 602,
+          "maxHp": 5688,
+          "maxMp": 1004
+        },
+        "ordinary": {
+          "battles": 4,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 13,
+          "hi_potion": 0,
+          "ether": 8,
+          "hi_ether": 0
+        },
+        "exp": 6450,
+        "ap": 1407,
+        "gear": 14,
+        "mana": 12,
+        "moves": {
+          "map3_trench_reference_mola:氷弾": {
+            "hits": 7,
+            "damage": 1293,
+            "max": 228,
+            "average": 184.71
+          },
+          "map4_cloud_zeon:星角の狙撃": {
+            "hits": 2,
+            "damage": 895,
+            "max": 460,
+            "average": 447.5
+          },
+          "map4_cloud_zeon:天獅子の角突き": {
+            "hits": 11,
+            "damage": 3803,
+            "max": 469,
+            "average": 345.73
+          },
+          "map4_cloud_zeon:牽制射": {
+            "hits": 7,
+            "damage": 1373,
+            "max": 273,
+            "average": 196.14
+          },
+          "map4_bounty_stellar:星爪": {
+            "hits": 4,
+            "damage": 934,
+            "max": 331,
+            "average": 233.5
+          },
+          "map4_bounty_stellar:星爪の光陣": {
+            "hits": 2,
+            "damage": 480,
+            "max": 245,
+            "average": 240
+          },
+          "map4_spring_aster:光弾": {
+            "hits": 8,
+            "damage": 6887,
+            "max": 1133,
+            "average": 860.88
+          },
+          "map4_spring_aster:星泉の光雨": {
+            "hits": 5,
+            "damage": 4006,
+            "max": 1024,
+            "average": 801.2
+          },
+          "map4_cloud_lumiel:光弾": {
+            "hits": 4,
+            "damage": 1051,
+            "max": 310,
+            "average": 262.75
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 0,
+        "n": 2,
+        "battles": 6,
+        "wins": 4,
+        "meanRounds": 5.17,
+        "meanQuestions": 22.83,
+        "boss": {
+          "battles": 2,
+          "wins": 0,
+          "hp": 5169,
+          "mp": 632,
+          "maxHp": 5688,
+          "maxMp": 1004
+        },
+        "ordinary": {
+          "battles": 4,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 13,
+          "hi_potion": 0,
+          "ether": 7,
+          "hi_ether": 0
+        },
+        "exp": 6450,
+        "ap": 1522,
+        "gear": 14,
+        "mana": 12,
+        "moves": {
+          "map3_trench_reference_mola:氷弾": {
+            "hits": 9,
+            "damage": 1711,
+            "max": 228,
+            "average": 190.11
+          },
+          "map4_cloud_zeon:星角の狙撃": {
+            "hits": 1,
+            "damage": 460,
+            "max": 460,
+            "average": 460
+          },
+          "map4_cloud_zeon:天獅子の角突き": {
+            "hits": 6,
+            "damage": 1970,
+            "max": 401,
+            "average": 328.33
+          },
+          "map4_bounty_stellar:星爪": {
+            "hits": 4,
+            "damage": 1088,
+            "max": 378,
+            "average": 272
+          },
+          "map4_spring_aster:光弾": {
+            "hits": 8,
+            "damage": 6680,
+            "max": 1133,
+            "average": 835
+          },
+          "map4_spring_aster:星泉の光雨": {
+            "hits": 7,
+            "damage": 4732,
+            "max": 840,
+            "average": 676
+          },
+          "map4_cloud_lumiel:光弾": {
+            "hits": 4,
+            "damage": 1062,
+            "max": 314,
+            "average": 265.5
+          },
+          "map4_cloud_zeon:牽制射": {
+            "hits": 2,
+            "damage": 353,
+            "max": 188,
+            "average": 176.5
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 0,
+          "meanRounds": 5,
+          "meanQuestions": 15.5,
+          "boss": {
+            "battles": 2,
+            "wins": 0,
+            "hp": 4043,
+            "mp": 602,
+            "maxHp": 5688,
+            "maxMp": 1004
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 0,
+            "potion": 0,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map4_spring_aster:光弾": {
+              "hits": 8,
+              "damage": 6887,
+              "max": 1133,
+              "average": 860.88
+            },
+            "map4_spring_aster:星泉の光雨": {
+              "hits": 5,
+              "damage": 4006,
+              "max": 1024,
+              "average": 801.2
+            }
+          }
+        },
+        "adjusted": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 0,
+          "meanRounds": 5,
+          "meanQuestions": 15.5,
+          "boss": {
+            "battles": 2,
+            "wins": 0,
+            "hp": 4043,
+            "mp": 602,
+            "maxHp": 5688,
+            "maxMp": 1004
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 0,
+            "potion": 0,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map4_spring_aster:光弾": {
+              "hits": 8,
+              "damage": 6887,
+              "max": 1133,
+              "average": 860.88
+            },
+            "map4_spring_aster:星泉の光雨": {
+              "hits": 5,
+              "damage": 4006,
+              "max": 1024,
+              "average": 801.2
+            }
+          }
+        }
+      }
+    },
+    "map5_transport": {
+      "baseline": {
+        "clear": 2,
+        "n": 2,
+        "battles": 8,
+        "wins": 8,
+        "meanRounds": 3.75,
+        "meanQuestions": 18.88,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 0,
+          "potion": 6,
+          "hi_potion": 0,
+          "ether": 6,
+          "hi_ether": 0
+        },
+        "exp": 8856,
+        "ap": 2172,
+        "gear": 24,
+        "mana": 18,
+        "moves": {
+          "map5_trans_mill:軌条の切断": {
+            "hits": 11,
+            "damage": 1767,
+            "max": 205,
+            "average": 160.64
+          },
+          "map4_obsid_quarn:黒曜拳": {
+            "hits": 4,
+            "damage": 729,
+            "max": 268,
+            "average": 182.25
+          },
+          "map5_trans_orx:積載ハンマー": {
+            "hits": 1,
+            "damage": 237,
+            "max": 237,
+            "average": 237
+          },
+          "map5_trans_voltis:牽制射": {
+            "hits": 2,
+            "damage": 354,
+            "max": 220,
+            "average": 177
+          },
+          "map5_trans_voltis:運搬器の突き": {
+            "hits": 4,
+            "damage": 1002,
+            "max": 394,
+            "average": 250.5
+          },
+          "map5_trans_orx:搬送アーム": {
+            "hits": 1,
+            "damage": 209,
+            "max": 209,
+            "average": 209
+          },
+          "map5_bounty_gearwulf:歯輪の大切断": {
+            "hits": 2,
+            "damage": 365,
+            "max": 183,
+            "average": 182.5
+          },
+          "map5_bounty_gearwulf:歯輪の切刃": {
+            "hits": 1,
+            "damage": 323,
+            "max": 323,
+            "average": 323
+          },
+          "eq3_fan_giant:風圧の腕": {
+            "hits": 3,
+            "damage": 249,
+            "max": 92,
+            "average": 83
+          },
+          "eq3_fan_giant:打撃": {
+            "hits": 4,
+            "damage": 561,
+            "max": 196,
+            "average": 140.25
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 2,
+        "n": 2,
+        "battles": 8,
+        "wins": 8,
+        "meanRounds": 3.75,
+        "meanQuestions": 19,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 0,
+          "potion": 7,
+          "hi_potion": 0,
+          "ether": 9,
+          "hi_ether": 0
+        },
+        "exp": 8856,
+        "ap": 2172,
+        "gear": 24,
+        "mana": 18,
+        "moves": {
+          "map5_trans_mill:軌条の切断": {
+            "hits": 10,
+            "damage": 1627,
+            "max": 205,
+            "average": 162.7
+          },
+          "map4_obsid_quarn:黒曜拳": {
+            "hits": 4,
+            "damage": 737,
+            "max": 271,
+            "average": 184.25
+          },
+          "map5_trans_orx:積載ハンマー": {
+            "hits": 1,
+            "damage": 237,
+            "max": 237,
+            "average": 237
+          },
+          "map5_trans_voltis:牽制射": {
+            "hits": 2,
+            "damage": 354,
+            "max": 220,
+            "average": 177
+          },
+          "map5_trans_voltis:運搬器の突き": {
+            "hits": 4,
+            "damage": 1002,
+            "max": 394,
+            "average": 250.5
+          },
+          "map5_trans_orx:搬送アーム": {
+            "hits": 1,
+            "damage": 209,
+            "max": 209,
+            "average": 209
+          },
+          "map5_bounty_gearwulf:歯輪の大切断": {
+            "hits": 2,
+            "damage": 365,
+            "max": 183,
+            "average": 182.5
+          },
+          "map5_bounty_gearwulf:歯輪の切刃": {
+            "hits": 1,
+            "damage": 323,
+            "max": 323,
+            "average": 323
+          },
+          "map5_trans_mill:旋削刃": {
+            "hits": 1,
+            "damage": 147,
+            "max": 147,
+            "average": 147
+          },
+          "eq3_fan_giant:風圧の腕": {
+            "hits": 3,
+            "damage": 249,
+            "max": 92,
+            "average": 83
+          },
+          "eq3_fan_giant:打撃": {
+            "hits": 4,
+            "damage": 561,
+            "max": 196,
+            "average": 140.25
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    },
+    "map5_abandoned_foundry": {
+      "baseline": {
+        "clear": 0,
+        "n": 2,
+        "battles": 8,
+        "wins": 6,
+        "meanRounds": 3.88,
+        "meanQuestions": 19.25,
+        "boss": {
+          "battles": 2,
+          "wins": 0,
+          "hp": 5006,
+          "mp": 595,
+          "maxHp": 5688,
+          "maxMp": 1004
+        },
+        "ordinary": {
+          "battles": 6,
+          "wins": 6
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 13,
+          "hi_potion": 0,
+          "ether": 6,
+          "hi_ether": 0
+        },
+        "exp": 6168,
+        "ap": 1464,
+        "gear": 14,
+        "mana": 10,
+        "moves": {
+          "map4_melt_shara:熔光輪": {
+            "hits": 3,
+            "damage": 538,
+            "max": 223,
+            "average": 179.33
+          },
+          "map5_foundry_riol:凝金の体当たり": {
+            "hits": 4,
+            "damage": 785,
+            "max": 246,
+            "average": 196.25
+          },
+          "map4_melt_shara:火弾": {
+            "hits": 4,
+            "damage": 1161,
+            "max": 360,
+            "average": 290.25
+          },
+          "map5_foundry_riol:熔液飛沫": {
+            "hits": 2,
+            "damage": 335,
+            "max": 190,
+            "average": 167.5
+          },
+          "map5_foundry_vulk:熱間切断": {
+            "hits": 4,
+            "damage": 589,
+            "max": 219,
+            "average": 147.25
+          },
+          "(unattributed)": {
+            "hits": 4,
+            "damage": 88,
+            "max": 22,
+            "average": 22
+          },
+          "map5_foundry_vulk:加熱器の爪": {
+            "hits": 3,
+            "damage": 426,
+            "max": 153,
+            "average": 142
+          },
+          "map5_foundry_castor:盾返し": {
+            "hits": 4,
+            "damage": 444,
+            "max": 157,
+            "average": 111
+          },
+          "map5_foundry_castor:母型プレス": {
+            "hits": 7,
+            "damage": 1278,
+            "max": 275,
+            "average": 182.57
+          },
+          "map5_foundry_bastion:炉心の臂鎚": {
+            "hits": 4,
+            "damage": 3074,
+            "max": 1022,
+            "average": 768.5
+          },
+          "map5_foundry_bastion:炉心の横薙ぎ": {
+            "hits": 16,
+            "damage": 11714,
+            "max": 1047,
+            "average": 732.13
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 0,
+        "n": 2,
+        "battles": 8,
+        "wins": 6,
+        "meanRounds": 4,
+        "meanQuestions": 19.38,
+        "boss": {
+          "battles": 2,
+          "wins": 0,
+          "hp": 4753,
+          "mp": 654,
+          "maxHp": 5688,
+          "maxMp": 1004
+        },
+        "ordinary": {
+          "battles": 6,
+          "wins": 6
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 15,
+          "hi_potion": 0,
+          "ether": 7,
+          "hi_ether": 0
+        },
+        "exp": 6168,
+        "ap": 1464,
+        "gear": 14,
+        "mana": 10,
+        "moves": {
+          "map4_melt_shara:熔光輪": {
+            "hits": 3,
+            "damage": 544,
+            "max": 226,
+            "average": 181.33
+          },
+          "map5_foundry_riol:凝金の体当たり": {
+            "hits": 3,
+            "damage": 669,
+            "max": 246,
+            "average": 223
+          },
+          "map4_melt_shara:火弾": {
+            "hits": 4,
+            "damage": 1172,
+            "max": 364,
+            "average": 293
+          },
+          "map5_foundry_riol:熔液飛沫": {
+            "hits": 2,
+            "damage": 335,
+            "max": 190,
+            "average": 167.5
+          },
+          "map5_foundry_vulk:熱間切断": {
+            "hits": 4,
+            "damage": 594,
+            "max": 221,
+            "average": 148.5
+          },
+          "(unattributed)": {
+            "hits": 4,
+            "damage": 88,
+            "max": 22,
+            "average": 22
+          },
+          "map5_foundry_vulk:加熱器の爪": {
+            "hits": 4,
+            "damage": 561,
+            "max": 154,
+            "average": 140.25
+          },
+          "map5_foundry_castor:盾返し": {
+            "hits": 2,
+            "damage": 274,
+            "max": 157,
+            "average": 137
+          },
+          "map5_foundry_castor:母型プレス": {
+            "hits": 7,
+            "damage": 1283,
+            "max": 285,
+            "average": 183.29
+          },
+          "map5_foundry_bastion:炉心の臂鎚": {
+            "hits": 4,
+            "damage": 3074,
+            "max": 1022,
+            "average": 768.5
+          },
+          "map5_foundry_bastion:炉心の横薙ぎ": {
+            "hits": 16,
+            "damage": 11714,
+            "max": 1047,
+            "average": 732.13
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 0,
+          "meanRounds": 4,
+          "meanQuestions": 17.5,
+          "boss": {
+            "battles": 2,
+            "wins": 0,
+            "hp": 5006,
+            "mp": 595,
+            "maxHp": 5688,
+            "maxMp": 1004
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 2,
+            "potion": 3,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map5_foundry_bastion:炉心の臂鎚": {
+              "hits": 4,
+              "damage": 3074,
+              "max": 1022,
+              "average": 768.5
+            },
+            "map5_foundry_bastion:炉心の横薙ぎ": {
+              "hits": 16,
+              "damage": 11714,
+              "max": 1047,
+              "average": 732.13
+            }
+          }
+        },
+        "adjusted": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 0,
+          "meanRounds": 4,
+          "meanQuestions": 17.5,
+          "boss": {
+            "battles": 2,
+            "wins": 0,
+            "hp": 5006,
+            "mp": 595,
+            "maxHp": 5688,
+            "maxMp": 1004
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 2,
+            "potion": 3,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map5_foundry_bastion:炉心の臂鎚": {
+              "hits": 4,
+              "damage": 3074,
+              "max": 1022,
+              "average": 768.5
+            },
+            "map5_foundry_bastion:炉心の横薙ぎ": {
+              "hits": 16,
+              "damage": 11714,
+              "max": 1047,
+              "average": 732.13
+            }
+          }
+        }
+      }
+    },
+    "map5_autonomous_district": {
+      "baseline": {
+        "clear": 2,
+        "n": 2,
+        "battles": 10,
+        "wins": 10,
+        "meanRounds": 4.7,
+        "meanQuestions": 25.2,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 10,
+          "wins": 10
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 16,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 11760,
+        "ap": 2804,
+        "gear": 27,
+        "mana": 18,
+        "moves": {
+          "map5_auto_trixel:自律精密突き": {
+            "hits": 4,
+            "damage": 1212,
+            "max": 363,
+            "average": 303
+          },
+          "eq3_auto_ranger:突き": {
+            "hits": 9,
+            "damage": 2736,
+            "max": 413,
+            "average": 304
+          },
+          "map5_auto_plating:合板の拳": {
+            "hits": 15,
+            "damage": 2985,
+            "max": 306,
+            "average": 199
+          },
+          "eq3_auto_ranger:貫通矢": {
+            "hits": 4,
+            "damage": 1796,
+            "max": 582,
+            "average": 449
+          },
+          "map5_trans_voltis:運搬器の突き": {
+            "hits": 4,
+            "damage": 1155,
+            "max": 344,
+            "average": 288.75
+          },
+          "map5_trans_voltis:搬送レール射撃": {
+            "hits": 2,
+            "damage": 658,
+            "max": 413,
+            "average": 329
+          },
+          "eq3_auto_ranger:牽制射": {
+            "hits": 10,
+            "damage": 1745,
+            "max": 254,
+            "average": 174.5
+          },
+          "map5_auto_veklon:整流槍": {
+            "hits": 4,
+            "damage": 738,
+            "max": 206,
+            "average": 184.5
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 2,
+        "n": 2,
+        "battles": 10,
+        "wins": 10,
+        "meanRounds": 4.9,
+        "meanQuestions": 24.9,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 10,
+          "wins": 10
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 16,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 11760,
+        "ap": 2700,
+        "gear": 27,
+        "mana": 18,
+        "moves": {
+          "map5_auto_trixel:自律精密突き": {
+            "hits": 4,
+            "damage": 1212,
+            "max": 363,
+            "average": 303
+          },
+          "eq3_auto_ranger:突き": {
+            "hits": 11,
+            "damage": 3435,
+            "max": 413,
+            "average": 312.27
+          },
+          "map5_auto_plating:合板の拳": {
+            "hits": 14,
+            "damage": 2696,
+            "max": 311,
+            "average": 192.57
+          },
+          "eq3_auto_ranger:貫通矢": {
+            "hits": 3,
+            "damage": 1214,
+            "max": 491,
+            "average": 404.67
+          },
+          "map5_trans_voltis:運搬器の突き": {
+            "hits": 6,
+            "damage": 1729,
+            "max": 344,
+            "average": 288.17
+          },
+          "map5_trans_voltis:搬送レール射撃": {
+            "hits": 1,
+            "damage": 245,
+            "max": 245,
+            "average": 245
+          },
+          "eq3_auto_ranger:牽制射": {
+            "hits": 10,
+            "damage": 1656,
+            "max": 241,
+            "average": 165.6
+          },
+          "map5_auto_veklon:整流槍": {
+            "hits": 5,
+            "damage": 740,
+            "max": 208,
+            "average": 148
+          },
+          "map5_trans_voltis:牽制射": {
+            "hits": 1,
+            "damage": 179,
+            "max": 179,
+            "average": 179
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    },
+    "map5_sealed_corridor": {
+      "baseline": {
+        "clear": 0,
+        "n": 2,
+        "battles": 7,
+        "wins": 5,
+        "meanRounds": 4.86,
+        "meanQuestions": 24.43,
+        "boss": {
+          "battles": 1,
+          "wins": 0,
+          "hp": 2780,
+          "mp": 305,
+          "maxHp": 2780,
+          "maxMp": 535
+        },
+        "ordinary": {
+          "battles": 6,
+          "wins": 5
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 16,
+          "hi_potion": 0,
+          "ether": 8,
+          "hi_ether": 0
+        },
+        "exp": 5052,
+        "ap": 1224,
+        "gear": 16,
+        "mana": 8,
+        "moves": {
+          "eq3_seal_ghost:封灯の印": {
+            "hits": 1,
+            "damage": 245,
+            "max": 245,
+            "average": 245
+          },
+          "map1_castle_knight:黒盾薙ぎ": {
+            "hits": 6,
+            "damage": 803,
+            "max": 183,
+            "average": 133.83
+          },
+          "eq3_seal_ghost:光弾": {
+            "hits": 2,
+            "damage": 546,
+            "max": 276,
+            "average": 273
+          },
+          "map5_seal_velgra:封印裂き": {
+            "hits": 7,
+            "damage": 1919,
+            "max": 331,
+            "average": 274.14
+          },
+          "map1_castle_knight:荊冠斬り": {
+            "hits": 5,
+            "damage": 1074,
+            "max": 263,
+            "average": 214.8
+          },
+          "map5_seal_velgra:封路剣": {
+            "hits": 12,
+            "damage": 3740,
+            "max": 448,
+            "average": 311.67
+          },
+          "map5_seal_gramus:封門の大刃": {
+            "hits": 6,
+            "damage": 6769,
+            "max": 1373,
+            "average": 1128.17
+          },
+          "map5_seal_gramus:封門の刻印": {
+            "hits": 2,
+            "damage": 1628,
+            "max": 824,
+            "average": 814
+          },
+          "map5_bounty_asmod:侵蝕の断罪・前兆": {
+            "hits": 4,
+            "damage": 715,
+            "max": 220,
+            "average": 178.75
+          },
+          "map5_bounty_asmod:侵蝕刃": {
+            "hits": 7,
+            "damage": 1694,
+            "max": 303,
+            "average": 242
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 0,
+        "n": 2,
+        "battles": 8,
+        "wins": 6,
+        "meanRounds": 4.63,
+        "meanQuestions": 23.38,
+        "boss": {
+          "battles": 2,
+          "wins": 0,
+          "hp": 3976,
+          "mp": 387,
+          "maxHp": 5688,
+          "maxMp": 1004
+        },
+        "ordinary": {
+          "battles": 6,
+          "wins": 6
+        },
+        "meds": {
+          "revive_salts": 4,
+          "potion": 14,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 8454,
+        "ap": 2058,
+        "gear": 19,
+        "mana": 14,
+        "moves": {
+          "eq3_seal_ghost:封灯の印": {
+            "hits": 1,
+            "damage": 245,
+            "max": 245,
+            "average": 245
+          },
+          "map1_castle_knight:黒盾薙ぎ": {
+            "hits": 6,
+            "damage": 798,
+            "max": 158,
+            "average": 133
+          },
+          "eq3_seal_ghost:光弾": {
+            "hits": 2,
+            "damage": 546,
+            "max": 276,
+            "average": 273
+          },
+          "map5_seal_velgra:封印裂き": {
+            "hits": 5,
+            "damage": 1257,
+            "max": 314,
+            "average": 251.4
+          },
+          "map1_castle_knight:荊冠斬り": {
+            "hits": 6,
+            "damage": 1314,
+            "max": 263,
+            "average": 219
+          },
+          "map5_seal_velgra:封路剣": {
+            "hits": 7,
+            "damage": 2458,
+            "max": 448,
+            "average": 351.14
+          },
+          "map5_seal_gramus:封門の大刃": {
+            "hits": 8,
+            "damage": 8391,
+            "max": 1325,
+            "average": 1048.88
+          },
+          "map5_seal_gramus:封門の刻印": {
+            "hits": 4,
+            "damage": 2670,
+            "max": 846,
+            "average": 667.5
+          },
+          "map5_bounty_asmod:侵蝕の断罪・前兆": {
+            "hits": 4,
+            "damage": 779,
+            "max": 220,
+            "average": 194.75
+          },
+          "map5_bounty_asmod:侵蝕刃": {
+            "hits": 6,
+            "damage": 1490,
+            "max": 323,
+            "average": 248.33
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": {
+          "clear": 0,
+          "n": 1,
+          "battles": 1,
+          "wins": 0,
+          "meanRounds": 4,
+          "meanQuestions": 16,
+          "boss": {
+            "battles": 1,
+            "wins": 0,
+            "hp": 2780,
+            "mp": 305,
+            "maxHp": 2780,
+            "maxMp": 535
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 1,
+            "potion": 1,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map5_seal_gramus:封門の大刃": {
+              "hits": 6,
+              "damage": 6769,
+              "max": 1373,
+              "average": 1128.17
+            },
+            "map5_seal_gramus:封門の刻印": {
+              "hits": 2,
+              "damage": 1628,
+              "max": 824,
+              "average": 814
+            }
+          }
+        },
+        "adjusted": {
+          "clear": 0,
+          "n": 1,
+          "battles": 1,
+          "wins": 0,
+          "meanRounds": 4,
+          "meanQuestions": 16,
+          "boss": {
+            "battles": 1,
+            "wins": 0,
+            "hp": 2780,
+            "mp": 305,
+            "maxHp": 2780,
+            "maxMp": 535
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 1,
+            "potion": 1,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map5_seal_gramus:封門の大刃": {
+              "hits": 6,
+              "damage": 6769,
+              "max": 1373,
+              "average": 1128.17
+            },
+            "map5_seal_gramus:封門の刻印": {
+              "hits": 2,
+              "damage": 1628,
+              "max": 824,
+              "average": 814
+            }
+          }
+        }
+      }
+    },
+    "map5_alloy_vault": {
+      "baseline": {
+        "clear": 2,
+        "n": 2,
+        "battles": 8,
+        "wins": 8,
+        "meanRounds": 4.38,
+        "meanQuestions": 24.38,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 3,
+          "potion": 14,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 8754,
+        "ap": 2123,
+        "gear": 22,
+        "mana": 20,
+        "moves": {
+          "map4_melt_volk:鉱柱の一撃": {
+            "hits": 3,
+            "damage": 1083,
+            "max": 418,
+            "average": 361
+          },
+          "map4_melt_volk:熔晶落とし": {
+            "hits": 1,
+            "damage": 394,
+            "max": 394,
+            "average": 394
+          },
+          "eq3_fan_giant:風圧の腕": {
+            "hits": 9,
+            "damage": 721,
+            "max": 103,
+            "average": 80.11
+          },
+          "eq3_fan_giant:打撃": {
+            "hits": 9,
+            "damage": 1116,
+            "max": 184,
+            "average": 124
+          },
+          "map5_alloy_jargo:合金拳": {
+            "hits": 4,
+            "damage": 799,
+            "max": 261,
+            "average": 199.75
+          },
+          "map5_alloy_bruk:仮面のすくい槍": {
+            "hits": 12,
+            "damage": 3216,
+            "max": 433,
+            "average": 268
+          },
+          "map5_bounty_gearwulf:歯輪の切刃": {
+            "hits": 3,
+            "damage": 558,
+            "max": 233,
+            "average": 186
+          },
+          "map5_bounty_gearwulf:歯輪の大切断": {
+            "hits": 2,
+            "damage": 368,
+            "max": 184,
+            "average": 184
+          },
+          "map5_alloy_bruk:合金巨鎚": {
+            "hits": 2,
+            "damage": 487,
+            "max": 244,
+            "average": 243.5
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 2,
+        "n": 2,
+        "battles": 8,
+        "wins": 8,
+        "meanRounds": 4.88,
+        "meanQuestions": 26.63,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 8,
+          "wins": 8
+        },
+        "meds": {
+          "revive_salts": 3,
+          "potion": 16,
+          "hi_potion": 0,
+          "ether": 10,
+          "hi_ether": 0
+        },
+        "exp": 8754,
+        "ap": 2096,
+        "gear": 22,
+        "mana": 20,
+        "moves": {
+          "map4_melt_volk:鉱柱の一撃": {
+            "hits": 3,
+            "damage": 1083,
+            "max": 418,
+            "average": 361
+          },
+          "map4_melt_volk:熔晶落とし": {
+            "hits": 1,
+            "damage": 394,
+            "max": 394,
+            "average": 394
+          },
+          "eq3_fan_giant:風圧の腕": {
+            "hits": 10,
+            "damage": 783,
+            "max": 103,
+            "average": 78.3
+          },
+          "eq3_fan_giant:打撃": {
+            "hits": 11,
+            "damage": 1349,
+            "max": 184,
+            "average": 122.64
+          },
+          "map5_alloy_jargo:合金拳": {
+            "hits": 8,
+            "damage": 1749,
+            "max": 329,
+            "average": 218.63
+          },
+          "map5_alloy_bruk:仮面のすくい槍": {
+            "hits": 13,
+            "damage": 3384,
+            "max": 472,
+            "average": 260.31
+          },
+          "map5_bounty_gearwulf:歯輪の切刃": {
+            "hits": 4,
+            "damage": 878,
+            "max": 320,
+            "average": 219.5
+          },
+          "map5_bounty_gearwulf:歯輪の大切断": {
+            "hits": 2,
+            "damage": 368,
+            "max": 184,
+            "average": 184
+          },
+          "map5_alloy_bruk:合金巨鎚": {
+            "hits": 2,
+            "damage": 487,
+            "max": 244,
+            "average": 243.5
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    }
+  }
+}
