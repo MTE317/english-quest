@@ -200,15 +200,16 @@ export function equipStage7(session,member,id) {
   member.loadout ??= {actions:[],passives:[],ultimate:null};
   member.loadout.ultimate=selected[0];
 }
-export function startStage7Battle(session, options) {
+export function startStage7Battle(session, options, {enemySplit=false}={}) {
   const {data,game}=session;
   if(session.generation!==STAGE7_GENERATION) return createBattle(data,game,options);
+  if(typeof enemySplit!=='boolean')throw new TypeError('enemySplit must be an explicit boolean');
   for(const member of game.party) {
     const weight=equipmentWeight(data,member);
     if(!weight?.ok) throw new Error(`${member.name}: ${weight?.reason ?? 'invalid weight'}`);
   }
   const b=createBattle(data,game,options);
-  b.combatFormula={mode:'split',equipmentElements:'C50',enemySplit:false};
+  b.combatFormula={mode:'split',equipmentElements:'C50',enemySplit};
   b.stage7Generation=STAGE7_GENERATION;
   return b;
 }

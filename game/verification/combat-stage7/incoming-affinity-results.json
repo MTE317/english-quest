@@ -1,0 +1,276 @@
+{
+  "config": {
+    "stars": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "scopes": [
+      "normal",
+      "boss"
+    ],
+    "accuracy": [
+      0.8
+    ],
+    "samples": 1
+  },
+  "missing": [],
+  "trials": [
+    {
+      "star": 1,
+      "site": "map1_well",
+      "scope": "normal",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 6,
+        "remainingHP": 2394,
+        "damageTaken": 0
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 6,
+        "remainingHP": 2394,
+        "damageTaken": 0
+      }
+    },
+    {
+      "star": 1,
+      "site": "map1_well",
+      "scope": "boss",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 15,
+        "remainingHP": 2292,
+        "damageTaken": 102
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 15,
+        "remainingHP": 2292,
+        "damageTaken": 102
+      }
+    },
+    {
+      "star": 2,
+      "site": "map2_stoneguard_pass",
+      "scope": "normal",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 9,
+        "remainingHP": 3859,
+        "damageTaken": 73
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 9,
+        "remainingHP": 3859,
+        "damageTaken": 73
+      }
+    },
+    {
+      "star": 2,
+      "site": "map2_stoneguard_pass",
+      "scope": "boss",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 16,
+        "remainingHP": 3544,
+        "damageTaken": 388
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 16,
+        "remainingHP": 3544,
+        "damageTaken": 388
+      }
+    },
+    {
+      "star": 3,
+      "site": "map2_forest_king_gate",
+      "scope": "normal",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 4,
+        "remainingHP": 5495,
+        "damageTaken": 0
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 4,
+        "remainingHP": 5495,
+        "damageTaken": 0
+      }
+    },
+    {
+      "star": 3,
+      "site": "map2_forest_king_gate",
+      "scope": "boss",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 15,
+        "remainingHP": 5007,
+        "damageTaken": 488
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 15,
+        "remainingHP": 5007,
+        "damageTaken": 488
+      }
+    },
+    {
+      "star": 4,
+      "site": "map3_ocean_palace",
+      "scope": "normal",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 4,
+        "remainingHP": 7056,
+        "damageTaken": 0
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 4,
+        "remainingHP": 7056,
+        "damageTaken": 0
+      }
+    },
+    {
+      "star": 4,
+      "site": "map3_ocean_palace",
+      "scope": "boss",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 21,
+        "remainingHP": 5383,
+        "damageTaken": 2769
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 21,
+        "remainingHP": 5383,
+        "damageTaken": 2769
+      }
+    },
+    {
+      "star": 5,
+      "site": "map4_thundercrest",
+      "scope": "normal",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 9,
+        "remainingHP": 8458,
+        "damageTaken": 162
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 9,
+        "remainingHP": 8458,
+        "damageTaken": 162
+      }
+    },
+    {
+      "star": 5,
+      "site": "map4_thundercrest",
+      "scope": "boss",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 14,
+        "remainingHP": 7978,
+        "damageTaken": 726
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 14,
+        "remainingHP": 7978,
+        "damageTaken": 726
+      }
+    },
+    {
+      "star": 6,
+      "site": "map5_ancient_city_heart",
+      "scope": "normal",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 6,
+        "remainingHP": 10181,
+        "damageTaken": 0
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 6,
+        "remainingHP": 10181,
+        "damageTaken": 0
+      }
+    },
+    {
+      "star": 6,
+      "site": "map5_ancient_city_heart",
+      "scope": "boss",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 27,
+        "remainingHP": 4451,
+        "damageTaken": 5730
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 27,
+        "remainingHP": 4451,
+        "damageTaken": 5730
+      }
+    },
+    {
+      "star": 7,
+      "site": "map5_sector_zero",
+      "scope": "normal",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 14,
+        "remainingHP": 12192,
+        "damageTaken": 394
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 14,
+        "remainingHP": 12192,
+        "damageTaken": 394
+      }
+    },
+    {
+      "star": 7,
+      "site": "map5_sector_zero",
+      "scope": "boss",
+      "seed": 3626928962,
+      "baseline": {
+        "outcome": "clear",
+        "questions": 28,
+        "remainingHP": 8564,
+        "damageTaken": 9429
+      },
+      "split": {
+        "outcome": "clear",
+        "questions": 28,
+        "remainingHP": 8564,
+        "damageTaken": 9429
+      }
+    }
+  ]
+}
