@@ -286,14 +286,14 @@ export const enemyTacticsActionsV4 = {
     {"id":"signature","name":"潮藻の膜","kind":"buff","type":"magic","targets":"otherEnemy","stat":"res","rate":0.22,"turns":3,"weight":29,"mp":3,"cooldown":3,"when":{"targetNotBuffed":"res","minOtherEnemies":1,"excludeEnemyIds":["map3_pearl_lamella"]}},
   ],
   map2_gate_bulk: [
-    {"id":"basic","name":"根の拳","kind":"attack","type":"physical","element":"blunt","power":0.55,"weight":50,"mp":0,"cooldown":0,"targets":"all"},
-    {"id":"signature","name":"樹皮の鎧","kind":"buff","type":"physical","weight":30,"mp":3,"cooldown":2,"targets":"self","stat":"def","rate":0.3,"turns":3,"when":{"unbuffedStat":"def"}},
-    {"id":"roots","name":"根絡み","kind":"attack","type":"physical","element":"earth","power":0.65,"weight":20,"mp":3,"cooldown":2,"targets":3,"ailments":[{"id":"bind","rate":0.6,"turns":2}],"when":{"minPlayerTargets":2}},
+    {"id":"basic","name":"根の拳","kind":"attack","type":"physical","element":"blunt","power":0.9,"weight":45,"mp":0,"cooldown":0,"targets":"all"},
+    {"id":"signature","name":"樹皮の鎧","kind":"buff","type":"physical","weight":25,"mp":3,"cooldown":2,"targets":"self","stat":"def","rate":0.3,"turns":3,"when":{"unbuffedStat":"def"}},
+    {"id":"roots","name":"根絡み","kind":"attack","type":"physical","element":"earth","power":1.15,"weight":30,"mp":2,"cooldown":1,"targets":3,"ailments":[{"id":"bind","rate":0.6,"turns":2}],"when":{"minPlayerTargets":2}},
   ],
   map2_gate_sylvan: [
-    {"id":"basic","name":"森王の拳","kind":"attack","type":"physical","element":"blunt","power":0.875,"weight":40,"mp":0,"cooldown":0,"targets":2},
-    {"id":"roots","name":"森王の根","kind":"attack","type":"physical","element":"earth","power":0.75,"weight":25,"mp":3,"cooldown":2,"targets":3,"ailments":[{"id":"bind","rate":0.45,"turns":2}],"when":{"minPlayerTargets":2}},
+    {"id":"basic","name":"森王の拳","kind":"attack","type":"physical","element":"blunt","power":0.875,"weight":35,"mp":0,"cooldown":0,"targets":2},
+    {"id":"roots","name":"森王の根","kind":"attack","type":"physical","element":"earth","power":0.92,"weight":35,"mp":3,"cooldown":1,"targets":3,"ailments":[{"id":"bind","rate":0.45,"turns":2}],"when":{"minPlayerTargets":2}},
     {"id":"bark","name":"深緑の樹皮","kind":"buff","type":"magic","weight":15,"mp":3,"cooldown":3,"targets":"self","stat":"def","rate":0.25,"turns":3,"when":{"unbuffedStat":"def"}},
-    {"id":"regrowth","name":"生命の芽吹き","kind":"heal","type":"magic","weight":20,"mp":6,"cooldown":3,"maxUses":2,"targets":"self","rate":0.15,"when":{"selfHpAtMost":60,"targetHpAtMost":60}},
+    {"id":"regrowth","name":"生命の芽吹き","kind":"heal","type":"magic","weight":15,"mp":6,"cooldown":3,"maxUses":2,"targets":"self","rate":0.15,"when":{"selfHpAtMost":60,"targetHpAtMost":60}},
   ],
 };
