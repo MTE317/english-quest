@@ -11,8 +11,8 @@ import {MemoryStorage,readCsv,readJson} from './helpers.js';
 
 const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,file])=>[key,file.endsWith('.json')?readJson(file):readCsv(file).rows]));
 const enabled={...raw.warriorSkillRefresh,enabled:true};
-const preview=buildGameData({...raw,warriorSkillRefresh:enabled,supportAdditionalSkillRefresh:undefined});
-const pinned=buildGameData({...raw,warriorSkillRefresh:enabled,earlyAdditionalSkillRefresh:undefined,supportAdditionalSkillRefresh:undefined});
+const preview=buildGameData({...raw,warriorSkillRefresh:enabled,supportAdditionalSkillRefresh:undefined,disciplineSkillRefresh:undefined});
+const pinned=buildGameData({...raw,warriorSkillRefresh:enabled,earlyAdditionalSkillRefresh:undefined,supportAdditionalSkillRefresh:undefined,disciplineSkillRefresh:undefined});
 const released=buildGameData(raw);
 const jobs={paladin:16,berserker:15,samurai:16};
 const newGame=data=>createNewGame(data,defaultPartySpecs(data));
