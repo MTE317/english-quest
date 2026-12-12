@@ -35,6 +35,7 @@ export function matchesTag(skill, tag) {
   return masterTags(skill).includes(tag);
 }
 function nextDamageMatches(skill, effect) {
+  if (effect.nextDirect) return !skill || skill.kind === 'attack' && !reactionSkill(skill);
   // A positional dance buff covers both the normal attack and a direct attack skill,
   // but not recovery, support or subordinate effects. Leave other tags unchanged.
   return effect.direct ? !skill || skill.kind === 'attack' && !reactionSkill(skill) : matchesTag(skill, effect.tag);
@@ -138,7 +139,7 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
   if (skill?.effect?.base === 'mag' && a.advancedAction?.executed && !reactionSkill(skill)) rate += a.advancedAction.cloneFocus ?? 0;
   if (skill?.effect?.rules?.covered_attack_bonus && a.lastCoverClock != null && a.lastCoverClock >= (a.previousActionClock ?? -1)) rate += skill.effect.rules.covered_attack_bonus / (skill.effect.m || 1);
   for (const effect of Object.values(a.masterEffects ?? {})) {
-    if (effect.nextDamage && nextDamageMatches(skill, effect.nextDamage)) rate += effect.nextDamage.rate;
+    if (effect.nextDamage && (!effect.nextDamage.nextDirect||b.turn?.side==='ally'&&b.turn.i===actor) && nextDamageMatches(skill, effect.nextDamage)) rate += effect.nextDamage.rate;
     if (masterTags(skill).includes('qigong')) rate += effect.qigongDamage ?? 0;
     if (skill?.effect?.base === 'mag' && effect.magicDamage && (!effect.magicDamage.normalOnly || directMagic(skill))
       && effect.magicDamage.elements.some(element => elements.includes(element))) rate += effect.magicDamage.rate;
@@ -171,6 +172,7 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
       + (skill?.effect.rules?.duel_finish_bonus ?? 0);
     if (duel?.target === target && duel.wasHit) rate += skill?.effect.rules?.duel_retaliation_bonus ?? 0;
     if (a.stance?.mode === 'attack') rate += skill?.effect.rules?.attack_stance_bonus ?? 0;
+    if (!reactionSkill(skill)) rate += a.stance?.weaponDamage ?? 0;
     if (masterTags(skill).includes('reaction')) rate += ruleNumber(data, member, 'weapon_counter_bonus');
   }
   return rate;
@@ -392,7 +394,7 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
   for (const [key, effect] of Object.entries(a.masterEffects ?? {})) {
     if (effect.grantedClock === b.actionClock && voluntary) continue;
     if (effect.regen?.trigger === 'end' && member.hp > 0 && !a.statuses.petrify) ctx.heal(actor, masterRegenAmount(data, game, b, actor, effect));
-    if (--effect.remaining <= 0) {
+    if (!effect.untilDirect && --effect.remaining <= 0) {
       delete a.masterEffects[key];
       if (effect.blessing && effect.shield > 0) expireBlessing(data, game, b, actor, effect);
       if (effect.song && !b.allies.some(unit => Object.values(unit.masterEffects ?? {}).some(other =>
@@ -423,7 +425,7 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
     // 回数を持たない護衛（身代わりの誓い・仁王の構え）は、引き受けた時だけ解除する。
     if (Number.isFinite(cover.remaining) && (cover.grantedClock !== b.actionClock || !voluntary) && --cover.remaining <= 0) delete covering.masterCover;
   }
-  if (a.masterCounter && (a.masterCounter.grantedClock !== b.actionClock || !voluntary) && --a.masterCounter.remaining <= 0) delete a.masterCounter;
+  if (a.masterCounter && !a.masterCounter.untilHit && (a.masterCounter.grantedClock !== b.actionClock || !voluntary) && --a.masterCounter.remaining <= 0) delete a.masterCounter;
   a.lastOpportunityRound = b.round;
   finishTacticalOpportunity(data, game, b, actor, skill, voluntary && performed, voluntary);
   finishSpecialistOpportunity(data, game, b, actor, skill, voluntary && performed, voluntary);
@@ -437,7 +439,7 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
   for (const [key, effect] of Object.entries(a.masterEffects ?? {})) {
     if (effect.grantedClock === b.actionClock) continue;
     if (effect.nextMpSave && matchesTag(skill, effect.nextMpSave.tag) && ((effect.nextMpSave.uses ??= 1), --effect.nextMpSave.uses <= 0)) delete a.masterEffects[key];
-    if (effect.nextDamage && nextDamageMatches(skill, effect.nextDamage)) delete a.masterEffects[key];
+    if (effect.nextDamage && nextDamageMatches(skill, effect.nextDamage) || effect.nextAccuracy?.nextDirect && nextDamageMatches(skill,effect.nextAccuracy)) delete a.masterEffects[key];
   }
   a.previousWeaponSkill = weaponSkill(skill) ? skill.id : null;
   if (skill && !skill.isFinal && skill.kind !== 'passive') a.firstActiveUsed = true;
@@ -475,6 +477,11 @@ export function spendHpPayment(data, game, b, actor, skill) {
 }
 export function advancedSkillBlock(data, game, b, actor, skill) {
   const rules=skill.effect.rules??{}, ally=b.allies[actor];
+  if (rules.spend_anger_multiplier && angerStage(data,game,b,actor)===0) return '怒気が必要';
+  if (rules.refresh_calm && !(angerStage(data,game,b,actor)>0)
+    && !Object.values(ally.masterEffects??{}).some(effect=>effect.calmRemovable)) return '解除できる怒気・効果がない';
+  if (rules.blessing?.refresh && !b.allies.some((a,i)=>game.party[i]?.hp>0 && !a.statuses.petrify && a.masterEffects?.blessing?.shield>0))
+    return '更新できる加護がない';
   if ((rules.decoy_move||rules.decoy_repair||rules.decoy_burst||rules.decoy_lure) && !(ally.decoy?.hp>0&&ally.decoy.remaining>0)) return '囮が必要';
   if (rules.decoy_repair && ally.decoyRepaired) return 'この戦闘ではもう補修できない';
   if (rules.ticket_heal && !(ally.comebackTickets>0)) return '再起札が必要';
@@ -539,6 +546,7 @@ export function advancedTargetBlock(data, game, b, actor, skill, target, action)
   if (rule.move_mark && target === activeMark(game, b, actor)?.target) return '現在の標的と別の敵を選んでください';
   if (skill.kind === 'jump' && !(b.enemies[target]?.hp > 0)) return '生存している敵を選んでください';
   if (skill.effect.tgt === 'selected_enemy' && !(b.enemies[target]?.hp > 0)) return '生存している敵を選んでください';
+  if (rule.blessing?.refresh && !b.allies[target]?.masterEffects?.blessing?.shield) return '更新する加護のある味方を選んでください';
   // 伝説職の味方全体の技能は、画面が対象を選ばせない（target=null）ので単体の対象確認をしない。
   const declaredTarget = rule.legendary?.target ?? rule.legendary_final?.target;
   const partyTarget = ['ally_buff','heal','cure'].includes(skill.kind) && skill.effect.tgt!=='self'
@@ -593,6 +601,10 @@ export function payAdvancedCosts(data, game, b, actor, skill, action) {
     delete ally.masterEffects.blessing;
     if (rule.optional_blessing) state.damageBonus+=rule.optional_blessing;
   }
+  if (rule.spend_anger_multiplier) {
+    state.angerMultiplier=1+angerStage(data,game,b,actor)*rule.spend_anger_multiplier;
+    ally.anger=0;
+  }
   if (rule.spend_anger) {
     state.damageBonus+=angerStage(data,game,b,actor)*rule.spend_anger;
     ally.anger=0;
@@ -610,10 +622,13 @@ function finishAdvancedAction(data, game, b, actor, skill, voluntary) {
   const ally=b.allies[actor], rule=angerRule(data,game.party[actor]);
   if (game.party[actor].hp<=0 || !rule) ally.anger=0;
   else if (voluntary && ally.advancedAction?.executed) {
-    if ((!skill || weaponSkill(skill)) && !skill?.isFinal && !skill?.effect.rules?.spend_anger && ally.advancedAction.actualDamage>0)
+    if ((!skill || weaponSkill(skill)) && !skill?.isFinal && !skill?.effect.rules?.spend_anger && !skill?.effect.rules?.spend_anger_multiplier &&
+        (rule.refresh ? ally.advancedAction.attackLegal === true : ally.advancedAction.actualDamage>0))
       ally.anger=Math.min(rule.max,angerStage(data,game,b,actor)+1);
-    else if (skill && skill.kind!=='attack' && !masterTags(skill).includes('attack_prepare')) ally.anger=Math.max(0,angerStage(data,game,b,actor)-1);
+    else if (skill && skill.kind!=='attack' && !masterTags(skill).includes('attack_prepare'))
+      ally.anger=rule.refresh ? 0 : Math.max(0,angerStage(data,game,b,actor)-1);
   }
+  if (voluntary && ally.advancedAction?.attackLegal) delete ally.hitWeaponNext;
   delete ally.advancedAction;
 }
 
@@ -654,9 +669,17 @@ export function applyFirearmSeaArcaneRules(data, game, b, actor, skill, cm, livi
 export function grantBlessing(data, game, b, actor, target, skill, stats, cm) {
   const rule=skill.effect.rules.blessing, formula=data.basicJobRules.protection;
   const base=Math.floor(formula.base+formula.per_level*game.party[actor].lv+formula.stat_scale*stats.res);
-  const shield=Math.max(0,Math.min(masterShieldRoom(data,game,b,target,'blessing'),Math.floor(generatedShieldAmount(data,b,game.party[actor],base*rule.m*cm))));
-  if (!shield) return;
+  const shield=Math.max(0,Math.min(masterShieldRoom(data,game,b,target,'blessing'),Math.floor(generatedShieldAmount(data,b,game.party[actor],
+    base*rule.m*cm*(1+ruleNumber(data,game.party[actor],'protection_power'))))));
   const old=b.allies[target].masterEffects.blessing;
+  if(rule.refresh) {
+    if(!old?.shield)return;
+    old.shield=Math.max(old.shield,shield);
+    old.remaining=Math.max(old.remaining,rule.turns);
+    old.grantedClock=b.actionClock;
+    return;
+  }
+  if (!shield) return;
   if (old?.skillId===skill.id && old.source===actor && old.shield>shield) return;
   const passives=passiveRules(data,game.party[actor]);
   const effect={blessing:true,source:actor,skillId:skill.id,shield,remaining:rule.turns,grantedClock:b.actionClock,
@@ -817,7 +840,7 @@ export function noteDuelHit(game, b, actor, enemy) {
 export function grantProtection(data, game, b, actor, target, skill, rule, stats, cm) {
   const formula = data.basicJobRules.protection;
   const base = Math.floor(formula.base + formula.per_level * game.party[actor].lv + formula.stat_scale * stats[rule.stat]);
-  const shield = Math.max(0, Math.floor(Math.min(masterShieldRoom(data, game, b, target, skill.id), generatedShieldAmount(data,b,game.party[actor],base * rule.m * cm))));
+  const shield = Math.max(0, Math.floor(Math.min(masterShieldRoom(data, game, b, target, skill.id), generatedShieldAmount(data,b,game.party[actor],base * rule.m * cm*(1+ruleNumber(data,game.party[actor],'protection_power'))))));
   if (!shield) return;
   grantMasterEffect(b, target, skill.id, { shield, values: {}, remaining: rule.turns, source: actor, skillId: skill.id });
 }
@@ -827,9 +850,11 @@ export function applyTacticalRules(data, game, b, actor, skill, target, cm, acti
     const previous = ally.stance;
     const switched = previous && previous.mode !== rules.stance.mode;
     ally.stance = { mode: rules.stance.mode, skillId: skill.id, held: switched || !previous ? 0 : previous.held,
+      ...(rules.stance.turns ? {remaining:rules.stance.turns, weaponDamage:(rules.stance.weaponDamage??0)*cm,
+        counter:rules.stance.counter?{...rules.stance.counter,m:rules.stance.counter.m*cm}:null}:{}),
       values: Object.fromEntries(Object.entries(rules.stance.values).map(([key, value]) => [key, value * cm])), grantedClock: b.actionClock };
     if (switched) for (const p of passives) if (p.stance_switch && previous.held >= p.stance_switch.minimum_actions) {
-      grantMasterEffect(b, actor, p.skill.id, { nextDamage: { tag: 'weapon', rate: p.stance_switch.rate }, remaining: p.stance_switch.turns });
+      grantMasterEffect(b, actor, p.skill.id, { nextDamage: { tag: 'weapon', rate: p.stance_switch.rate, nextDirect:p.stance_switch.nextDirect }, remaining: p.stance_switch.turns??1, untilDirect:p.stance_switch.nextDirect });
     }
   }
   if (rules.duel) ally.duel = { ...rules.duel, target, remaining: rules.duel.turns, focus: true, wasHit: false, skillId: skill.id, grantedClock: b.actionClock };
@@ -854,7 +879,10 @@ export function applyTacticalRules(data, game, b, actor, skill, target, cm, acti
 }
 function finishTacticalOpportunity(data, game, b, actor, skill, performed, voluntary) {
   const ally = b.allies[actor], state = ally.advancedAction;
-  if (ally.stance && (ally.stance.grantedClock !== b.actionClock || !voluntary)) ally.stance.held++;
+  if (ally.stance && (ally.stance.grantedClock !== b.actionClock || !voluntary)){
+    ally.stance.held++;
+    if(Number.isFinite(ally.stance.remaining)&&--ally.stance.remaining<=0)delete ally.stance;
+  }
   for (const key of ['duel', 'distance']) {
     if (ally[key] && (ally[key].grantedClock !== b.actionClock || !voluntary) && --ally[key].remaining <= 0) delete ally[key];
   }
@@ -906,10 +934,10 @@ export function cloneDefense(b, actor, {single=true,sureHit=false}={}) {
   }
   return result;
 }
-export function specialistAccuracy(b, actor, skill) {
-  if (!weaponSkill(skill)) return 0;
-  return Object.values(b.allies[actor].masterEffects??{}).reduce((sum,effect)=>sum+(effect.nextAccuracy?.rate??0)
-    +(masterTags(skill).includes('gunshot')?(effect.gunAccuracy??0):0),0);
+export function specialistAccuracy(b, actor, skill, {selectedNormal=false,reaction=false}={}) {
+  return Object.values(b.allies[actor].masterEffects??{}).reduce((sum,effect)=>sum+
+    (effect.nextAccuracy&&(effect.nextAccuracy.nextDirect?!reaction&&(selectedNormal||b.turn?.side==='ally'&&b.turn.i===actor&&Boolean(skill))&&nextDamageMatches(skill,effect.nextAccuracy):weaponSkill(skill))?effect.nextAccuracy.rate:0)
+    +(weaponSkill(skill)&&masterTags(skill).includes('gunshot')?(effect.gunAccuracy??0):0),0);
 }
 export function specialistCrit(b, actor, target, skill, targetHp = null) {
   if (!weaponSkill(skill)) return 0;
@@ -937,7 +965,8 @@ export function applySpecialistRules(data, game, b, actor, skill, target, cm) {
   if (rules.next_target_crit) grantMasterEffect(b,actor,skill.id,{
     skillId:skill.id,targetCrit:{...rules.next_target_crit,target},remaining:rules.next_target_crit.turns});
   if (rules.next_accuracy) grantMasterEffect(b,actor,skill.id+':accuracy',{
-    skillId:skill.id,nextAccuracy:{...rules.next_accuracy},remaining:rules.next_accuracy.turns});
+    skillId:skill.id,nextAccuracy:{...rules.next_accuracy,rate:rules.next_accuracy.rate*(rules.next_accuracy.nextDirect?cm:1)},
+    remaining:rules.next_accuracy.turns??1,untilDirect:rules.next_accuracy.nextDirect});
   if (rules.clones) {
     const rule=rules.clones;
     const clones=rule.replace?[]:(ally.clones??[]);

@@ -56,11 +56,21 @@ def inventory(master, gear):
     expanded_ids = {skill["id"] for skill in expanded["skills"]}
     if expanded_ids != {skill["designId"] for skill in master["skills"] if skill["jobId"] in expanded_jobs}:
         raise ValueError("basic job playtest IDs do not match the design master")
+    early = json.loads((ROOT / "data/early_additional_skill_refresh.json").read_text(encoding="utf-8"))
+    early_jobs = set(early["grades"])
+    early_ids = {skill["id"] for skill in early["skills"]}
+    if early_ids != {skill["designId"] for skill in master["skills"] if skill["jobId"] in early_jobs} or early_jobs & expanded_jobs:
+        raise ValueError("early additional playtest IDs do not match the design master")
+    early_fixture = "game/tests/early-additional-skill-refresh.test.js"
+    early_fired = {"V2-paladin-A02", "V2-paladin-A05", "V2-berserker-A03", "V2-samurai-A01", "V2-samurai-A02", "V2-paladin-U01", "V2-berserker-U01", "V2-samurai-U01"}
     rows = []
     for k in master["jobs"]:
         if k == "warrior":
             rows.append(row("job", k, "部分実装", evidence=WARRIOR_PLAYTEST, test=True,
                             scope="新規試遊セーブの通常画面・戦闘に全17技能を接続。武器条件の最終確定と統合調整は残件"))
+        elif k in early_jobs:
+            rows.append(row("job", k, "部分実装", evidence=early_fixture, test=True,
+                            scope="世代3試遊の全技能を接続。解放・転職・購入装備・代表発動を確認。全効果・統合調整は別"))
         elif k in expanded_jobs:
             rows.append(row("job", k, "実装済み・未検証", evidence="REFRESH-RESUME-ROADMAP.md#基本職8職の試遊実装",
                             scope="試遊用の通常導線に全技能と成長ランクを接続。職単位の統合・数値確認は後工程"))
@@ -80,6 +90,11 @@ def inventory(master, gear):
         elif id_ in EXACT_SKILLS:
             ref, scope = EXACT_SKILLS[id_]
             rows.append(row(kind, id_, "実戦発動確認済み", job=job, evidence=ref, scope=scope+"。隔離での個別確認のみ", test=True, fired=True))
+        elif id_ in early_ids:
+            fired = id_ in early_fired
+            rows.append(row(kind, id_, "実戦発動確認済み" if fired else "実装済み・テスト済み", job=job, evidence=early_fixture,
+                            scope="通常導線でAP・全ランク・装着を確認" + ("。個別発動も確認" if fired else "。個別効果の発動は未確認"),
+                            test=True, fired=fired))
         elif id_ in expanded_ids:
             rows.append(row(kind, id_, "実装済み・未検証", job=job, evidence="data/basic_job_skill_refresh.json",
                             scope="通常の習得・装備・戦闘へ接続。効果の個別照合とバランス検証は後工程"))
