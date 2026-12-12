@@ -1,0 +1,515 @@
+{
+  "member": {
+    "combatRulesGeneration": 1,
+    "skillRefreshVersion": 15,
+    "id": "m4",
+    "name": "バルト",
+    "icon": "human_07",
+    "job": "elementalist",
+    "lv": 5,
+    "xp": 69,
+    "hp": 202,
+    "mp": 45,
+    "ap": 55,
+    "apVersion": 1,
+    "skillAcquisitionVersion": 1,
+    "visitedJobs": [
+      "thief",
+      "elementalist"
+    ],
+    "persist": [],
+    "learned": [
+      "V2-thief-A01",
+      "V2-thief-A08",
+      "V2-thief-A02",
+      "V2-elementalist-A04",
+      "V2-elementalist-A01",
+      "V2-elementalist-A05"
+    ],
+    "common": [],
+    "loadout": {
+      "actions": [
+        "V2-thief-A01",
+        "V2-thief-A08",
+        "V2-thief-A02",
+        "V2-elementalist-A04",
+        "V2-elementalist-A01",
+        "V2-elementalist-A05"
+      ],
+      "passives": [],
+      "ultimate": null
+    },
+    "equip": {
+      "weapon": {
+        "uid": 32,
+        "id": "cr1_dagger",
+        "enh": 0,
+        "rarity": "uncommon",
+        "affixes": {
+          "VS_STATUS:blind": 8.8
+        },
+        "affixOrigins": {
+          "VS_STATUS:blind": "common"
+        },
+        "affixGeneration": 2,
+        "effectSchema": 2,
+        "affixContext": {
+          "source": "drop",
+          "workshopMultiplier": 1,
+          "rawIncludes": [
+            "star",
+            "rarity",
+            "workshop"
+          ],
+          "onHitAffixGeneration": 1,
+          "mndAffixGeneration": 1
+        },
+        "dropRefresh": true,
+        "introEquipmentTrial": 1,
+        "dropRarityGeneration": 1,
+        "dropRarityFill": 0.15,
+        "dropRarityEnhance": 0.06,
+        "dropRarityStarOneBase": 30,
+        "affixPositions": {
+          "VS_STATUS:blind": 0.5436856837477535
+        }
+      },
+      "offhand": null,
+      "head": null,
+      "body": {
+        "uid": 6,
+        "id": "light_body_starter",
+        "enh": 0,
+        "rarity": "common",
+        "affixes": {},
+        "affixOrigins": {},
+        "armorRulesGeneration": 1,
+        "starterIssued": true
+      },
+      "arm": null,
+      "cloak": null,
+      "accessory1": {
+        "uid": 43,
+        "id": "craft_resist_status_res_paralysis",
+        "enh": 0,
+        "rarity": "common",
+        "affixes": {},
+        "affixOrigins": {},
+        "armorRulesGeneration": 1,
+        "affixGeneration": 2,
+        "effectSchema": 2,
+        "affixContext": {
+          "source": "drop",
+          "workshopMultiplier": 1,
+          "rawIncludes": [
+            "star",
+            "rarity",
+            "workshop"
+          ],
+          "onHitAffixGeneration": 1,
+          "mndAffixGeneration": 1
+        },
+        "dropRefresh": true,
+        "introEquipmentTrial": 1,
+        "dropRarityGeneration": 1,
+        "dropRarityFill": 0,
+        "dropRarityEnhance": 0.06,
+        "dropRarityStarOneBase": 30,
+        "affixPositions": {}
+      },
+      "accessory2": null
+    },
+    "jobMasterVersion": 1,
+    "skillGrowthVersion": 2,
+    "ultimateGauge": 100,
+    "equipmentRulesGeneration": 1,
+    "masteredJobs": [],
+    "individualWeaponRules": true,
+    "equipmentWeightGeneration": 1,
+    "skillLevels": {
+      "V2-thief-A01": 2,
+      "V2-thief-A08": 2,
+      "V2-elementalist-A04": 4,
+      "V2-elementalist-A05": 4
+    }
+  },
+  "storage": {
+    "gear": [
+      {
+        "uid": 16,
+        "id": "affinity_cr1_medium_arm",
+        "enh": 0,
+        "rarity": "uncommon",
+        "affixes": {
+          "PHYS_CUT": 2
+        },
+        "affixOrigins": {
+          "PHYS_CUT": "common"
+        },
+        "armorRulesGeneration": 1,
+        "affixGeneration": 2,
+        "effectSchema": 2,
+        "affixContext": {
+          "source": "drop",
+          "workshopMultiplier": 1,
+          "rawIncludes": [
+            "star",
+            "rarity",
+            "workshop"
+          ],
+          "onHitAffixGeneration": 1,
+          "mndAffixGeneration": 1
+        },
+        "dropRefresh": true,
+        "introEquipmentTrial": 1,
+        "dropRarityGeneration": 1,
+        "dropRarityFill": 0.15,
+        "dropRarityEnhance": 0.06,
+        "dropRarityStarOneBase": 30,
+        "affixPositions": {
+          "PHYS_CUT": 0.004840606590732932
+        }
+      },
+      {
+        "uid": 15,
+        "id": "cr1_heavy_head",
+        "enh": 0,
+        "rarity": "common",
+        "affixes": {},
+        "affixOrigins": {},
+        "armorRulesGeneration": 1,
+        "affixGeneration": 2,
+        "effectSchema": 2,
+        "affixContext": {
+          "source": "drop",
+          "workshopMultiplier": 1,
+          "rawIncludes": [
+            "star",
+            "rarity",
+            "workshop"
+          ],
+          "onHitAffixGeneration": 1,
+          "mndAffixGeneration": 1
+        },
+        "dropRefresh": true,
+        "introEquipmentTrial": 1,
+        "dropRarityGeneration": 1,
+        "dropRarityFill": 0,
+        "dropRarityEnhance": 0.06,
+        "dropRarityStarOneBase": 30,
+        "affixPositions": {}
+      },
+      {
+        "uid": 52,
+        "id": "cr1_heavy_arm",
+        "enh": 0,
+        "rarity": "rare",
+        "affixes": {
+          "MAG": 8.4,
+          "MP": 10.4
+        },
+        "affixOrigins": {
+          "MAG": "common",
+          "MP": "common"
+        },
+        "armorRulesGeneration": 1,
+        "affixGeneration": 2,
+        "effectSchema": 2,
+        "affixContext": {
+          "source": "drop",
+          "workshopMultiplier": 1,
+          "rawIncludes": [
+            "star",
+            "rarity",
+            "workshop"
+          ],
+          "onHitAffixGeneration": 1,
+          "mndAffixGeneration": 1
+        },
+        "dropRefresh": true,
+        "dropRarityGeneration": 1,
+        "dropRarityFill": 0.35,
+        "dropRarityEnhance": 0.06,
+        "dropRarityStarOneBase": 30,
+        "affixPositions": {
+          "MAG": 0.9463270059786737,
+          "MP": 0.8312120568007231
+        },
+        "dropBaseMultiplier": 0.96,
+        "craftFixedEffects": {
+          "COUNTER": 4
+        }
+      },
+      {
+        "uid": 12,
+        "id": "light_body_starter",
+        "enh": 0,
+        "rarity": "common",
+        "affixes": {},
+        "affixOrigins": {},
+        "armorRulesGeneration": 1,
+        "starterIssued": true
+      },
+      {
+        "uid": 4,
+        "id": "heavy_body_starter",
+        "enh": 0,
+        "rarity": "common",
+        "affixes": {},
+        "affixOrigins": {},
+        "armorRulesGeneration": 1,
+        "starterIssued": true
+      },
+      {
+        "uid": 2,
+        "id": "heavy_body_starter",
+        "enh": 0,
+        "rarity": "common",
+        "affixes": {},
+        "affixOrigins": {},
+        "armorRulesGeneration": 1,
+        "starterIssued": true
+      },
+      {
+        "uid": 39,
+        "id": "cr1_fan",
+        "enh": 0,
+        "rarity": "common",
+        "affixes": {},
+        "affixOrigins": {},
+        "affixGeneration": 2,
+        "effectSchema": 2,
+        "affixContext": {
+          "source": "drop",
+          "workshopMultiplier": 1,
+          "rawIncludes": [
+            "star",
+            "rarity",
+            "workshop"
+          ],
+          "onHitAffixGeneration": 1,
+          "mndAffixGeneration": 1
+        },
+        "dropRefresh": true,
+        "introEquipmentTrial": 1,
+        "dropRarityGeneration": 1,
+        "dropRarityFill": 0,
+        "dropRarityEnhance": 0.06,
+        "dropRarityStarOneBase": 30,
+        "affixPositions": {}
+      },
+      {
+        "uid": 49,
+        "id": "cr1_fist",
+        "enh": 0,
+        "rarity": "epic",
+        "affixes": {
+          "LUK": 6.3,
+          "SPD": 4.2,
+          "NORMAL_DMG": 9.8
+        },
+        "affixOrigins": {
+          "LUK": "common",
+          "SPD": "common",
+          "NORMAL_DMG": "common"
+        },
+        "affixGeneration": 2,
+        "effectSchema": 2,
+        "affixContext": {
+          "source": "drop",
+          "workshopMultiplier": 1,
+          "rawIncludes": [
+            "star",
+            "rarity",
+            "workshop"
+          ],
+          "onHitAffixGeneration": 1,
+          "mndAffixGeneration": 1
+        },
+        "dropRefresh": true,
+        "dropRarityGeneration": 1,
+        "dropRarityFill": 0.6,
+        "dropRarityEnhance": 0.06,
+        "dropRarityStarOneBase": 30,
+        "affixPositions": {
+          "LUK": 0.5851483521983027,
+          "SPD": 0.22569581074640155,
+          "NORMAL_DMG": 0.6907783895730972
+        },
+        "dropBaseMultiplier": 0.96,
+        "craftFixedEffects": {
+          "FIRST_SPD": 10
+        }
+      },
+      {
+        "uid": 56,
+        "id": "cr2_medium_body",
+        "enh": 0,
+        "rarity": "common",
+        "affixes": {},
+        "affixOrigins": {},
+        "armorRulesGeneration": 1,
+        "affixGeneration": 2,
+        "effectSchema": 2,
+        "affixContext": {
+          "source": "drop",
+          "workshopMultiplier": 1,
+          "rawIncludes": [
+            "star",
+            "rarity",
+            "workshop"
+          ],
+          "onHitAffixGeneration": 1,
+          "mndAffixGeneration": 1
+        },
+        "dropRefresh": true,
+        "introEquipmentTrial": 1,
+        "dropRarityGeneration": 1,
+        "dropRarityFill": 0,
+        "dropRarityEnhance": 0.06,
+        "dropRarityStarOneBase": 30,
+        "affixPositions": {}
+      },
+      {
+        "uid": 59,
+        "id": "staff_2h_s2",
+        "enh": 0,
+        "rarity": "rare",
+        "affixes": {
+          "CRIT_DMG": 9,
+          "HEAL_RECEIVED": 7.7
+        },
+        "affixOrigins": {
+          "CRIT_DMG": "common",
+          "HEAL_RECEIVED": "common"
+        },
+        "affixGeneration": 2,
+        "effectSchema": 2,
+        "affixContext": {
+          "source": "drop",
+          "workshopMultiplier": 1,
+          "rawIncludes": [
+            "star",
+            "rarity",
+            "workshop"
+          ],
+          "onHitAffixGeneration": 1,
+          "mndAffixGeneration": 1
+        },
+        "dropRefresh": true,
+        "introEquipmentTrial": 1,
+        "dropRarityGeneration": 1,
+        "dropRarityFill": 0.35,
+        "dropRarityEnhance": 0.06,
+        "dropRarityStarOneBase": 30,
+        "affixPositions": {
+          "CRIT_DMG": 0.5768748528789729,
+          "HEAL_RECEIVED": 0.536546777235344
+        }
+      },
+      {
+        "uid": 62,
+        "id": "necklace_t4",
+        "enh": 0,
+        "rarity": "uncommon",
+        "affixes": {
+          "MP": 13.9
+        },
+        "affixOrigins": {
+          "MP": "common"
+        },
+        "armorRulesGeneration": 1,
+        "affixGeneration": 2,
+        "effectSchema": 2,
+        "affixContext": {
+          "source": "drop",
+          "workshopMultiplier": 1,
+          "rawIncludes": [
+            "star",
+            "rarity",
+            "workshop"
+          ],
+          "onHitAffixGeneration": 1,
+          "mndAffixGeneration": 1
+        },
+        "dropRefresh": true,
+        "introEquipmentTrial": 1,
+        "dropRarityGeneration": 1,
+        "dropRarityFill": 0.15,
+        "dropRarityEnhance": 0.06,
+        "dropRarityStarOneBase": 30,
+        "affixPositions": {
+          "MP": 0.6151932254433632
+        }
+      },
+      {
+        "uid": 68,
+        "id": "cr2_staff_summer",
+        "enh": 0,
+        "rarity": "uncommon",
+        "affixes": {
+          "MAGIC_DMG": 6.6
+        },
+        "affixOrigins": {
+          "MAGIC_DMG": "common"
+        },
+        "affixGeneration": 2,
+        "effectSchema": 2,
+        "affixContext": {
+          "source": "drop",
+          "workshopMultiplier": 1,
+          "rawIncludes": [
+            "star",
+            "rarity",
+            "workshop"
+          ],
+          "onHitAffixGeneration": 1,
+          "mndAffixGeneration": 1
+        },
+        "dropRefresh": true,
+        "introEquipmentTrial": 1,
+        "dropRarityGeneration": 1,
+        "dropRarityFill": 0.15,
+        "dropRarityEnhance": 0.06,
+        "dropRarityStarOneBase": 30,
+        "affixPositions": {
+          "MAGIC_DMG": 0.43062010779976845
+        }
+      },
+      {
+        "uid": 69,
+        "id": "w2_bow_fowler",
+        "enh": 0,
+        "rarity": "uncommon",
+        "affixes": {
+          "DOT_POWER:bleed": 8.4
+        },
+        "affixOrigins": {
+          "DOT_POWER:bleed": "common"
+        },
+        "affixGeneration": 2,
+        "effectSchema": 2,
+        "affixContext": {
+          "source": "drop",
+          "workshopMultiplier": 1,
+          "rawIncludes": [
+            "star",
+            "rarity",
+            "workshop"
+          ],
+          "onHitAffixGeneration": 1,
+          "mndAffixGeneration": 1
+        },
+        "dropRefresh": true,
+        "introEquipmentTrial": 1,
+        "dropRarityGeneration": 1,
+        "dropRarityFill": 0.15,
+        "dropRarityEnhance": 0.06,
+        "dropRarityStarOneBase": 30,
+        "affixPositions": {
+          "DOT_POWER:bleed": 0.2698287561070174
+        }
+      }
+    ]
+  }
+}
