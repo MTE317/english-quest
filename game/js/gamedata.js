@@ -1,3 +1,4 @@
+import {installIntroEquipmentTrial} from './intro-equipment-trial.js';
 import { validateWeightRules } from './equipment-weight.js';
 import { installExtraNamedDrops } from './drop-refresh-named.js?v=status-after-mnd-1';
 import { installDropRefreshLineup } from './drop-refresh-lineup.js?v=status-after-mnd-1';
@@ -56,6 +57,7 @@ const FILES = {
   individualEquipment: 'individual_equipment_v2.json',
   weaponCrafting: 'weapon_crafting.json',
   armorEquipment: 'armor_equipment_v1.json',
+  introEquipmentTrial: 'intro_equipment_trial.json',
   affixMaterialsV2: 'affix_material_preferences_v2.json',
   skillRetuning: 'skill_retuning.json',
   legacyEquipmentAffixes: 'equipment_affix_legacy.json',
@@ -285,6 +287,7 @@ export function buildGameData(raw) {
     installDropRefreshLineup(world);
     installExtraNamedDrops(world);
   }
+  installIntroEquipmentTrial(world,raw.introEquipmentTrial);
   validateDropRefresh(world);
   return world;
 }
