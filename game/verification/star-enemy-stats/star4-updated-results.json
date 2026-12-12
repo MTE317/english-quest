@@ -1,0 +1,1412 @@
+{
+  "star": 4,
+  "kind": "updated",
+  "requestedSeeds": 2,
+  "capturedSeeds": 1,
+  "bySite": {
+    "map2_sealed_reservoir": {
+      "baseline": {
+        "clear": 1,
+        "n": 1,
+        "battles": 7,
+        "wins": 7,
+        "meanRounds": 2.86,
+        "meanQuestions": 13.86,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 7,
+          "wins": 7
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 5,
+          "hi_potion": 0,
+          "ether": 5,
+          "hi_ether": 0
+        },
+        "exp": 4476,
+        "ap": 720,
+        "gear": 22,
+        "mana": 12,
+        "moves": {
+          "m03_001:亡霊の叫び": {
+            "hits": 1,
+            "damage": 190,
+            "max": 190,
+            "average": 190
+          },
+          "eq3_reservoir_jelly:水圧泡": {
+            "hits": 6,
+            "damage": 522,
+            "max": 103,
+            "average": 87
+          },
+          "m03_001:風刃": {
+            "hits": 1,
+            "damage": 172,
+            "max": 172,
+            "average": 172
+          },
+          "exp_moonlit_lake_2:月影の電触手": {
+            "hits": 1,
+            "damage": 149,
+            "max": 149,
+            "average": 149
+          },
+          "exp_moonlit_lake_2:水弾": {
+            "hits": 1,
+            "damage": 150,
+            "max": 150,
+            "average": 150
+          },
+          "map2_reservoir_varnaga:水蛇の牙": {
+            "hits": 6,
+            "damage": 1518,
+            "max": 323,
+            "average": 253
+          },
+          "map2_reservoir_varnaga:追毒水牙・前兆": {
+            "hits": 2,
+            "damage": 386,
+            "max": 216,
+            "average": 193
+          },
+          "eq3_reservoir_jelly:水弾": {
+            "hits": 7,
+            "damage": 738,
+            "max": 125,
+            "average": 105.43
+          },
+          "(unattributed)": {
+            "hits": 1,
+            "damage": 24,
+            "max": 24,
+            "average": 24
+          },
+          "map2_reservoir_varnaga:追毒水牙": {
+            "hits": 1,
+            "damage": 322,
+            "max": 322,
+            "average": 322
+          },
+          "map2_reservoir_mirage_wraith:闇弾": {
+            "hits": 2,
+            "damage": 313,
+            "max": 162,
+            "average": 156.5
+          },
+          "map2_reservoir_mirage_wraith:幻水の氷縛": {
+            "hits": 2,
+            "damage": 316,
+            "max": 171,
+            "average": 158
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 1,
+        "n": 1,
+        "battles": 7,
+        "wins": 7,
+        "meanRounds": 3,
+        "meanQuestions": 13.86,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 7,
+          "wins": 7
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 6,
+          "hi_potion": 0,
+          "ether": 5,
+          "hi_ether": 0
+        },
+        "exp": 4476,
+        "ap": 690,
+        "gear": 22,
+        "mana": 12,
+        "moves": {
+          "m03_001:亡霊の叫び": {
+            "hits": 1,
+            "damage": 192,
+            "max": 192,
+            "average": 192
+          },
+          "eq3_reservoir_jelly:水圧泡": {
+            "hits": 3,
+            "damage": 258,
+            "max": 103,
+            "average": 86
+          },
+          "m03_001:風刃": {
+            "hits": 1,
+            "damage": 174,
+            "max": 174,
+            "average": 174
+          },
+          "exp_moonlit_lake_2:月影の電触手": {
+            "hits": 1,
+            "damage": 151,
+            "max": 151,
+            "average": 151
+          },
+          "exp_moonlit_lake_2:水弾": {
+            "hits": 1,
+            "damage": 151,
+            "max": 151,
+            "average": 151
+          },
+          "map2_reservoir_varnaga:水蛇の牙": {
+            "hits": 6,
+            "damage": 1475,
+            "max": 265,
+            "average": 245.83
+          },
+          "map2_reservoir_varnaga:追毒水牙・前兆": {
+            "hits": 3,
+            "damage": 554,
+            "max": 216,
+            "average": 184.67
+          },
+          "eq3_reservoir_jelly:水弾": {
+            "hits": 10,
+            "damage": 964,
+            "max": 125,
+            "average": 96.4
+          },
+          "(unattributed)": {
+            "hits": 1,
+            "damage": 24,
+            "max": 24,
+            "average": 24
+          },
+          "map2_reservoir_varnaga:追毒水牙": {
+            "hits": 1,
+            "damage": 339,
+            "max": 339,
+            "average": 339
+          },
+          "map2_reservoir_mirage_wraith:闇弾": {
+            "hits": 3,
+            "damage": 528,
+            "max": 187,
+            "average": 176
+          },
+          "map2_reservoir_mirage_wraith:幻水の氷縛": {
+            "hits": 1,
+            "damage": 147,
+            "max": 147,
+            "average": 147
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    },
+    "map3_drowned_quarter": {
+      "baseline": {
+        "clear": 0,
+        "n": 1,
+        "battles": 6,
+        "wins": 5,
+        "meanRounds": 4.17,
+        "meanQuestions": 20.17,
+        "boss": {
+          "battles": 2,
+          "wins": 1,
+          "hp": 5274,
+          "mp": 708,
+          "maxHp": 5280,
+          "maxMp": 1070
+        },
+        "ordinary": {
+          "battles": 4,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 8,
+          "hi_potion": 0,
+          "ether": 5,
+          "hi_ether": 0
+        },
+        "exp": 2778,
+        "ap": 558,
+        "gear": 12,
+        "mana": 10,
+        "moves": {
+          "map3_drowned_ossia:沈骨の剣": {
+            "hits": 2,
+            "damage": 247,
+            "max": 130,
+            "average": 123.5
+          },
+          "map3_drowned_velis:闇弾": {
+            "hits": 1,
+            "damage": 127,
+            "max": 127,
+            "average": 127
+          },
+          "map3_city_zalk:沈門剣": {
+            "hits": 2,
+            "damage": 439,
+            "max": 220,
+            "average": 219.5
+          },
+          "map3_drowned_velis:沈没の呪詛": {
+            "hits": 1,
+            "damage": 114,
+            "max": 114,
+            "average": 114
+          },
+          "map3_drowned_krall:錆殻の毒針": {
+            "hits": 1,
+            "damage": 98,
+            "max": 98,
+            "average": 98
+          },
+          "map3_drowned_serag:呪痕の刃・前兆": {
+            "hits": 1,
+            "damage": 136,
+            "max": 136,
+            "average": 136
+          },
+          "(unattributed)": {
+            "hits": 3,
+            "damage": 72,
+            "max": 24,
+            "average": 24
+          },
+          "map3_drowned_krall:深貝の鋏突き": {
+            "hits": 1,
+            "damage": 82,
+            "max": 82,
+            "average": 82
+          },
+          "map3_drowned_serag:沈都騎兵の斬撃": {
+            "hits": 2,
+            "damage": 292,
+            "max": 175,
+            "average": 146
+          },
+          "map3_city_neris:沈都の呪印": {
+            "hits": 7,
+            "damage": 1656,
+            "max": 287,
+            "average": 236.57
+          },
+          "map3_city_neris:闇弾": {
+            "hits": 9,
+            "damage": 3349,
+            "max": 431,
+            "average": 372.11
+          },
+          "map3_city_neris:沈都の闇波": {
+            "hits": 8,
+            "damage": 2080,
+            "max": 310,
+            "average": 260
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 0,
+        "n": 1,
+        "battles": 6,
+        "wins": 5,
+        "meanRounds": 4.17,
+        "meanQuestions": 20.33,
+        "boss": {
+          "battles": 2,
+          "wins": 1,
+          "hp": 5162,
+          "mp": 676,
+          "maxHp": 5280,
+          "maxMp": 1070
+        },
+        "ordinary": {
+          "battles": 4,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 8,
+          "hi_potion": 0,
+          "ether": 5,
+          "hi_ether": 0
+        },
+        "exp": 2778,
+        "ap": 558,
+        "gear": 12,
+        "mana": 10,
+        "moves": {
+          "map3_drowned_ossia:沈骨の剣": {
+            "hits": 3,
+            "damage": 367,
+            "max": 131,
+            "average": 122.33
+          },
+          "map3_drowned_velis:闇弾": {
+            "hits": 1,
+            "damage": 129,
+            "max": 129,
+            "average": 129
+          },
+          "map3_city_zalk:沈門剣": {
+            "hits": 2,
+            "damage": 439,
+            "max": 220,
+            "average": 219.5
+          },
+          "map3_drowned_velis:沈没の呪詛": {
+            "hits": 1,
+            "damage": 115,
+            "max": 115,
+            "average": 115
+          },
+          "map3_drowned_krall:錆殻の毒針": {
+            "hits": 1,
+            "damage": 99,
+            "max": 99,
+            "average": 99
+          },
+          "map3_drowned_serag:呪痕の刃・前兆": {
+            "hits": 1,
+            "damage": 137,
+            "max": 137,
+            "average": 137
+          },
+          "(unattributed)": {
+            "hits": 3,
+            "damage": 72,
+            "max": 24,
+            "average": 24
+          },
+          "map3_drowned_krall:深貝の鋏突き": {
+            "hits": 1,
+            "damage": 82,
+            "max": 82,
+            "average": 82
+          },
+          "map3_drowned_serag:沈都騎兵の斬撃": {
+            "hits": 2,
+            "damage": 295,
+            "max": 177,
+            "average": 147.5
+          },
+          "map3_city_neris:沈都の呪印": {
+            "hits": 7,
+            "damage": 1656,
+            "max": 287,
+            "average": 236.57
+          },
+          "map3_city_neris:闇弾": {
+            "hits": 11,
+            "damage": 3977,
+            "max": 431,
+            "average": 361.55
+          },
+          "map3_city_neris:沈都の闇波": {
+            "hits": 5,
+            "damage": 1297,
+            "max": 310,
+            "average": 259.4
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 1,
+          "meanRounds": 8,
+          "meanQuestions": 37,
+          "boss": {
+            "battles": 2,
+            "wins": 1,
+            "hp": 5274,
+            "mp": 708,
+            "maxHp": 5280,
+            "maxMp": 1070
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 2,
+            "potion": 8,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 660,
+          "ap": 90,
+          "gear": 1,
+          "mana": 3,
+          "moves": {
+            "map3_city_zalk:沈門剣": {
+              "hits": 2,
+              "damage": 439,
+              "max": 220,
+              "average": 219.5
+            },
+            "map3_city_neris:沈都の呪印": {
+              "hits": 7,
+              "damage": 1656,
+              "max": 287,
+              "average": 236.57
+            },
+            "map3_city_neris:闇弾": {
+              "hits": 9,
+              "damage": 3349,
+              "max": 431,
+              "average": 372.11
+            },
+            "map3_city_neris:沈都の闇波": {
+              "hits": 8,
+              "damage": 2080,
+              "max": 310,
+              "average": 260
+            }
+          }
+        },
+        "adjusted": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 1,
+          "meanRounds": 8,
+          "meanQuestions": 37,
+          "boss": {
+            "battles": 2,
+            "wins": 1,
+            "hp": 5274,
+            "mp": 708,
+            "maxHp": 5280,
+            "maxMp": 1070
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 2,
+            "potion": 8,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 660,
+          "ap": 90,
+          "gear": 1,
+          "mana": 3,
+          "moves": {
+            "map3_city_zalk:沈門剣": {
+              "hits": 2,
+              "damage": 439,
+              "max": 220,
+              "average": 219.5
+            },
+            "map3_city_neris:沈都の呪印": {
+              "hits": 7,
+              "damage": 1656,
+              "max": 287,
+              "average": 236.57
+            },
+            "map3_city_neris:闇弾": {
+              "hits": 9,
+              "damage": 3349,
+              "max": 431,
+              "average": 372.11
+            },
+            "map3_city_neris:沈都の闇波": {
+              "hits": 8,
+              "damage": 2080,
+              "max": 310,
+              "average": 260
+            }
+          }
+        }
+      }
+    },
+    "map3_moontide_altar": {
+      "baseline": {
+        "clear": 0,
+        "n": 1,
+        "battles": 4,
+        "wins": 3,
+        "meanRounds": 3.75,
+        "meanQuestions": 15.5,
+        "boss": {
+          "battles": 1,
+          "wins": 0,
+          "hp": 2139,
+          "mp": 354,
+          "maxHp": 2640,
+          "maxMp": 535
+        },
+        "ordinary": {
+          "battles": 3,
+          "wins": 3
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 6,
+          "hi_potion": 0,
+          "ether": 1,
+          "hi_ether": 0
+        },
+        "exp": 1542,
+        "ap": 348,
+        "gear": 9,
+        "mana": 5,
+        "moves": {
+          "map3_moon_zephyr:風刃": {
+            "hits": 2,
+            "damage": 343,
+            "max": 174,
+            "average": 171.5
+          },
+          "map3_moon_aurea:光弾": {
+            "hits": 1,
+            "damage": 131,
+            "max": 131,
+            "average": 131
+          },
+          "map3_moon_selun:光弾": {
+            "hits": 3,
+            "damage": 322,
+            "max": 118,
+            "average": 107.33
+          },
+          "map3_moon_nimbis:雷弾": {
+            "hits": 1,
+            "damage": 149,
+            "max": 149,
+            "average": 149
+          },
+          "map3_altar_selene:月潮の天雷": {
+            "hits": 3,
+            "damage": 981,
+            "max": 392,
+            "average": 327
+          },
+          "map3_altar_selene:光弾": {
+            "hits": 9,
+            "damage": 3851,
+            "max": 546,
+            "average": 427.89
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 0,
+        "n": 1,
+        "battles": 4,
+        "wins": 3,
+        "meanRounds": 3.5,
+        "meanQuestions": 14.25,
+        "boss": {
+          "battles": 1,
+          "wins": 0,
+          "hp": 2251,
+          "mp": 354,
+          "maxHp": 2640,
+          "maxMp": 535
+        },
+        "ordinary": {
+          "battles": 3,
+          "wins": 3
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 8,
+          "hi_potion": 0,
+          "ether": 1,
+          "hi_ether": 0
+        },
+        "exp": 1542,
+        "ap": 348,
+        "gear": 9,
+        "mana": 5,
+        "moves": {
+          "map3_moon_zephyr:風刃": {
+            "hits": 2,
+            "damage": 346,
+            "max": 176,
+            "average": 173
+          },
+          "map3_moon_aurea:光弾": {
+            "hits": 1,
+            "damage": 132,
+            "max": 132,
+            "average": 132
+          },
+          "map3_moon_selun:光弾": {
+            "hits": 3,
+            "damage": 325,
+            "max": 119,
+            "average": 108.33
+          },
+          "map3_moon_nimbis:雷弾": {
+            "hits": 1,
+            "damage": 151,
+            "max": 151,
+            "average": 151
+          },
+          "map3_altar_selene:月潮の天雷": {
+            "hits": 8,
+            "damage": 2729,
+            "max": 440,
+            "average": 341.13
+          },
+          "map3_altar_selene:光弾": {
+            "hits": 6,
+            "damage": 2114,
+            "max": 413,
+            "average": 352.33
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": {
+          "clear": 0,
+          "n": 1,
+          "battles": 1,
+          "wins": 0,
+          "meanRounds": 7,
+          "meanQuestions": 25,
+          "boss": {
+            "battles": 1,
+            "wins": 0,
+            "hp": 2139,
+            "mp": 354,
+            "maxHp": 2640,
+            "maxMp": 535
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 2,
+            "potion": 4,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map3_altar_selene:月潮の天雷": {
+              "hits": 3,
+              "damage": 981,
+              "max": 392,
+              "average": 327
+            },
+            "map3_altar_selene:光弾": {
+              "hits": 9,
+              "damage": 3851,
+              "max": 546,
+              "average": 427.89
+            }
+          }
+        },
+        "adjusted": {
+          "clear": 0,
+          "n": 1,
+          "battles": 1,
+          "wins": 0,
+          "meanRounds": 7,
+          "meanQuestions": 25,
+          "boss": {
+            "battles": 1,
+            "wins": 0,
+            "hp": 2139,
+            "mp": 354,
+            "maxHp": 2640,
+            "maxMp": 535
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 2,
+            "potion": 4,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 0,
+          "ap": 0,
+          "gear": 0,
+          "mana": 0,
+          "moves": {
+            "map3_altar_selene:月潮の天雷": {
+              "hits": 3,
+              "damage": 981,
+              "max": 392,
+              "average": 327
+            },
+            "map3_altar_selene:光弾": {
+              "hits": 9,
+              "damage": 3851,
+              "max": 546,
+              "average": 427.89
+            }
+          }
+        }
+      }
+    },
+    "map3_ocean_palace": {
+      "baseline": {
+        "clear": 0,
+        "n": 1,
+        "battles": 6,
+        "wins": 5,
+        "meanRounds": 3.33,
+        "meanQuestions": 13.67,
+        "boss": {
+          "battles": 2,
+          "wins": 1,
+          "hp": 3694,
+          "mp": 536,
+          "maxHp": 5280,
+          "maxMp": 1070
+        },
+        "ordinary": {
+          "battles": 4,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 8,
+          "hi_potion": 0,
+          "ether": 5,
+          "hi_ether": 0
+        },
+        "exp": 3390,
+        "ap": 592,
+        "gear": 10,
+        "mana": 10,
+        "moves": {
+          "map3_palace_vespa:潮牙": {
+            "hits": 5,
+            "damage": 968,
+            "max": 302,
+            "average": 193.6
+          },
+          "map3_palace_pyra:火弾": {
+            "hits": 2,
+            "damage": 352,
+            "max": 189,
+            "average": 176
+          },
+          "map3_palace_glacien:氷弾": {
+            "hits": 1,
+            "damage": 166,
+            "max": 166,
+            "average": 166
+          },
+          "map3_palace_glacien:氷華散弾": {
+            "hits": 2,
+            "damage": 221,
+            "max": 126,
+            "average": 110.5
+          },
+          "map3_palace_pyra:火弾の拡散": {
+            "hits": 2,
+            "damage": 239,
+            "max": 127,
+            "average": 119.5
+          },
+          "map3_palace_silex:礁石の角突き": {
+            "hits": 1,
+            "damage": 156,
+            "max": 156,
+            "average": 156
+          },
+          "map3_palace_triton:潮門の薙ぎ": {
+            "hits": 3,
+            "damage": 1423,
+            "max": 670,
+            "average": 474.33
+          },
+          "map3_palace_triton:潮門の槍突き": {
+            "hits": 2,
+            "damage": 804,
+            "max": 471,
+            "average": 402
+          },
+          "map3_palace_triton:潮門三叉槍": {
+            "hits": 3,
+            "damage": 537,
+            "max": 179,
+            "average": 179
+          },
+          "map2_reservoir_varnaga:追毒水牙・前兆": {
+            "hits": 1,
+            "damage": 224,
+            "max": 224,
+            "average": 224
+          },
+          "map3_palace_vespa:護王の突進": {
+            "hits": 1,
+            "damage": 356,
+            "max": 356,
+            "average": 356
+          },
+          "map2_reservoir_varnaga:水蛇の牙": {
+            "hits": 2,
+            "damage": 463,
+            "max": 273,
+            "average": 231.5
+          },
+          "map3_palace_neptos:海王の三叉槍": {
+            "hits": 5,
+            "damage": 2025,
+            "max": 580,
+            "average": 405
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 0,
+        "n": 1,
+        "battles": 6,
+        "wins": 5,
+        "meanRounds": 3.33,
+        "meanQuestions": 13,
+        "boss": {
+          "battles": 2,
+          "wins": 1,
+          "hp": 2626,
+          "mp": 635,
+          "maxHp": 5280,
+          "maxMp": 1070
+        },
+        "ordinary": {
+          "battles": 4,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 2,
+          "potion": 8,
+          "hi_potion": 0,
+          "ether": 5,
+          "hi_ether": 0
+        },
+        "exp": 3390,
+        "ap": 497,
+        "gear": 10,
+        "mana": 10,
+        "moves": {
+          "map3_palace_vespa:潮牙": {
+            "hits": 5,
+            "damage": 978,
+            "max": 305,
+            "average": 195.6
+          },
+          "map3_palace_pyra:火弾": {
+            "hits": 2,
+            "damage": 356,
+            "max": 191,
+            "average": 178
+          },
+          "map3_palace_glacien:氷弾": {
+            "hits": 1,
+            "damage": 167,
+            "max": 167,
+            "average": 167
+          },
+          "map3_palace_glacien:氷華散弾": {
+            "hits": 2,
+            "damage": 223,
+            "max": 127,
+            "average": 111.5
+          },
+          "map3_palace_pyra:火弾の拡散": {
+            "hits": 2,
+            "damage": 242,
+            "max": 129,
+            "average": 121
+          },
+          "map3_palace_silex:礁石の角突き": {
+            "hits": 1,
+            "damage": 158,
+            "max": 158,
+            "average": 158
+          },
+          "map3_palace_triton:潮門の薙ぎ": {
+            "hits": 5,
+            "damage": 2479,
+            "max": 698,
+            "average": 495.8
+          },
+          "map3_palace_triton:潮門の槍突き": {
+            "hits": 1,
+            "damage": 565,
+            "max": 565,
+            "average": 565
+          },
+          "map2_reservoir_varnaga:追毒水牙・前兆": {
+            "hits": 1,
+            "damage": 203,
+            "max": 203,
+            "average": 203
+          },
+          "map3_palace_vespa:護王の突進": {
+            "hits": 2,
+            "damage": 562,
+            "max": 327,
+            "average": 281
+          },
+          "map2_reservoir_varnaga:水蛇の牙": {
+            "hits": 2,
+            "damage": 503,
+            "max": 313,
+            "average": 251.5
+          },
+          "map3_palace_vespa:(ambiguous move)": {
+            "hits": 2,
+            "damage": 537,
+            "max": 315,
+            "average": 268.5
+          },
+          "map3_palace_neptos:海王の三叉槍": {
+            "hits": 1,
+            "damage": 498,
+            "max": 498,
+            "average": 498
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 1,
+          "meanRounds": 4.5,
+          "meanQuestions": 16.5,
+          "boss": {
+            "battles": 2,
+            "wins": 1,
+            "hp": 3694,
+            "mp": 536,
+            "maxHp": 5280,
+            "maxMp": 1070
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 1,
+            "potion": 4,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 780,
+          "ap": 90,
+          "gear": 1,
+          "mana": 3,
+          "moves": {
+            "map3_palace_triton:潮門の薙ぎ": {
+              "hits": 3,
+              "damage": 1423,
+              "max": 670,
+              "average": 474.33
+            },
+            "map3_palace_triton:潮門の槍突き": {
+              "hits": 2,
+              "damage": 804,
+              "max": 471,
+              "average": 402
+            },
+            "map3_palace_triton:潮門三叉槍": {
+              "hits": 3,
+              "damage": 537,
+              "max": 179,
+              "average": 179
+            },
+            "map3_palace_neptos:海王の三叉槍": {
+              "hits": 5,
+              "damage": 2025,
+              "max": 580,
+              "average": 405
+            }
+          }
+        },
+        "adjusted": {
+          "clear": 0,
+          "n": 2,
+          "battles": 2,
+          "wins": 1,
+          "meanRounds": 4.5,
+          "meanQuestions": 16.5,
+          "boss": {
+            "battles": 2,
+            "wins": 1,
+            "hp": 3694,
+            "mp": 536,
+            "maxHp": 5280,
+            "maxMp": 1070
+          },
+          "ordinary": {
+            "battles": 0,
+            "wins": 0
+          },
+          "meds": {
+            "revive_salts": 1,
+            "potion": 4,
+            "hi_potion": 0,
+            "ether": 0,
+            "hi_ether": 0
+          },
+          "exp": 780,
+          "ap": 90,
+          "gear": 1,
+          "mana": 3,
+          "moves": {
+            "map3_palace_triton:潮門の薙ぎ": {
+              "hits": 3,
+              "damage": 1423,
+              "max": 670,
+              "average": 474.33
+            },
+            "map3_palace_triton:潮門の槍突き": {
+              "hits": 2,
+              "damage": 804,
+              "max": 471,
+              "average": 402
+            },
+            "map3_palace_triton:潮門三叉槍": {
+              "hits": 3,
+              "damage": 537,
+              "max": 179,
+              "average": 179
+            },
+            "map3_palace_neptos:海王の三叉槍": {
+              "hits": 5,
+              "damage": 2025,
+              "max": 580,
+              "average": 405
+            }
+          }
+        }
+      }
+    },
+    "map4_ash_foothills": {
+      "baseline": {
+        "clear": 1,
+        "n": 1,
+        "battles": 4,
+        "wins": 4,
+        "meanRounds": 3.25,
+        "meanQuestions": 15.75,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 4,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 1,
+          "potion": 5,
+          "hi_potion": 0,
+          "ether": 3,
+          "hi_ether": 0
+        },
+        "exp": 3780,
+        "ap": 900,
+        "gear": 10,
+        "mana": 9,
+        "moves": {
+          "map4_ash_drake:灰竜の爪": {
+            "hits": 1,
+            "damage": 275,
+            "max": 275,
+            "average": 275
+          },
+          "map4_ash_hound:灰噛み": {
+            "hits": 3,
+            "damage": 613,
+            "max": 228,
+            "average": 204.33
+          },
+          "map4_ash_drake:灰爪": {
+            "hits": 1,
+            "damage": 247,
+            "max": 247,
+            "average": 247
+          },
+          "map4_bounty_ashkarn:灰翼の爪": {
+            "hits": 2,
+            "damage": 535,
+            "max": 327,
+            "average": 267.5
+          },
+          "map4_bounty_ashkarn:灰翼の尾": {
+            "hits": 2,
+            "damage": 237,
+            "max": 132,
+            "average": 118.5
+          },
+          "map4_ash_ignis:灼灰息": {
+            "hits": 2,
+            "damage": 468,
+            "max": 255,
+            "average": 234
+          },
+          "map4_ash_ignis:火弾": {
+            "hits": 1,
+            "damage": 252,
+            "max": 252,
+            "average": 252
+          },
+          "map4_ash_hound:焦痕噛み・前兆": {
+            "hits": 1,
+            "damage": 194,
+            "max": 194,
+            "average": 194
+          },
+          "(unattributed)": {
+            "hits": 1,
+            "damage": 17,
+            "max": 17,
+            "average": 17
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 1,
+        "n": 1,
+        "battles": 4,
+        "wins": 4,
+        "meanRounds": 3.5,
+        "meanQuestions": 17,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 4,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 1,
+          "potion": 7,
+          "hi_potion": 0,
+          "ether": 4,
+          "hi_ether": 0
+        },
+        "exp": 3780,
+        "ap": 900,
+        "gear": 10,
+        "mana": 9,
+        "moves": {
+          "map4_ash_drake:灰竜の爪": {
+            "hits": 1,
+            "damage": 275,
+            "max": 275,
+            "average": 275
+          },
+          "map4_ash_hound:灰噛み": {
+            "hits": 3,
+            "damage": 592,
+            "max": 228,
+            "average": 197.33
+          },
+          "map4_ash_drake:灰爪": {
+            "hits": 1,
+            "damage": 247,
+            "max": 247,
+            "average": 247
+          },
+          "map4_bounty_ashkarn:灰翼の爪": {
+            "hits": 2,
+            "damage": 535,
+            "max": 327,
+            "average": 267.5
+          },
+          "map4_bounty_ashkarn:灰翼の尾": {
+            "hits": 2,
+            "damage": 237,
+            "max": 132,
+            "average": 118.5
+          },
+          "map4_ash_ignis:灼灰息": {
+            "hits": 4,
+            "damage": 891,
+            "max": 255,
+            "average": 222.75
+          },
+          "map4_ash_ignis:火弾": {
+            "hits": 1,
+            "damage": 252,
+            "max": 252,
+            "average": 252
+          },
+          "map4_ash_hound:焦痕噛み・前兆": {
+            "hits": 1,
+            "damage": 194,
+            "max": 194,
+            "average": 194
+          },
+          "(unattributed)": {
+            "hits": 2,
+            "damage": 34,
+            "max": 17,
+            "average": 17
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    },
+    "map4_obsidian_crags": {
+      "baseline": {
+        "clear": 1,
+        "n": 1,
+        "battles": 4,
+        "wins": 4,
+        "meanRounds": 3.25,
+        "meanQuestions": 16.25,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 4,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 0,
+          "potion": 4,
+          "hi_potion": 0,
+          "ether": 2,
+          "hi_ether": 0
+        },
+        "exp": 2496,
+        "ap": 642,
+        "gear": 13,
+        "mana": 8,
+        "moves": {
+          "map4_obsid_sord:石鎚": {
+            "hits": 5,
+            "damage": 1361,
+            "max": 309,
+            "average": 272.2
+          },
+          "map4_obsid_quarn:黒曜拳": {
+            "hits": 2,
+            "damage": 359,
+            "max": 222,
+            "average": 179.5
+          },
+          "cursed_idol:呪石弾": {
+            "hits": 4,
+            "damage": 862,
+            "max": 244,
+            "average": 215.5
+          }
+        }
+      },
+      "adjusted": {
+        "clear": 1,
+        "n": 1,
+        "battles": 4,
+        "wins": 4,
+        "meanRounds": 3.25,
+        "meanQuestions": 16.75,
+        "boss": {
+          "battles": 0,
+          "wins": 0,
+          "hp": 0,
+          "mp": 0,
+          "maxHp": 0,
+          "maxMp": 0
+        },
+        "ordinary": {
+          "battles": 4,
+          "wins": 4
+        },
+        "meds": {
+          "revive_salts": 0,
+          "potion": 3,
+          "hi_potion": 0,
+          "ether": 2,
+          "hi_ether": 0
+        },
+        "exp": 2496,
+        "ap": 642,
+        "gear": 13,
+        "mana": 8,
+        "moves": {
+          "map4_obsid_sord:石鎚": {
+            "hits": 5,
+            "damage": 1361,
+            "max": 309,
+            "average": 272.2
+          },
+          "map4_obsid_quarn:黒曜拳": {
+            "hits": 2,
+            "damage": 359,
+            "max": 222,
+            "average": 179.5
+          },
+          "cursed_idol:呪石弾": {
+            "hits": 4,
+            "damage": 862,
+            "max": 244,
+            "average": 215.5
+          }
+        }
+      },
+      "bossOnly": {
+        "baseline": null,
+        "adjusted": null
+      }
+    }
+  }
+}
