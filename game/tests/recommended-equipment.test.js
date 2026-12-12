@@ -3,6 +3,10 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { createNewGame, defaultPartySpecs } from '../js/game-state.js';
 import { makeGear, equipRecommended, canEquip, SLOTS, computeStats } from '../js/character.js';
+import { changeJob, learnAndEquipSkill, skillWeaponBlock } from '../js/growth.js';
+import { equipmentWeight } from '../js/equipment-weight.js';
+import { unlockJob } from '../js/temple.js';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { realGameData } from './helpers.js';
 
 const data = realGameData();
@@ -52,6 +56,47 @@ test('セット済み武器限定スキルを使用不能にしない', () => {
   add('gun_t3', { enh: 100 });
   equipRecommended(data, game, member);
   assert.equal(member.equip.weapon.uid, bow.uid);
+});
+
+test('転職後に現職スキルを優先すると所持済みの対応武器を選べる', async () => {
+  const live = await loadLiveData();
+  const specs = defaultPartySpecs(live);
+  specs[0].job = 'thief';
+  const game = createNewGame(live, specs);
+  const member = game.party[0];
+  game.gold = 30000;
+  member.ap = 100;
+  const thief = live.skills.get('V2-thief-A04');
+  const bounty = live.skills.get('V2-bounty_hunter-A02');
+  learnAndEquipSkill(live, member, thief.id);
+  unlockJob(live, game, 'bounty_hunter');
+  changeJob(live, game, 0, 'bounty_hunter');
+  learnAndEquipSkill(live, member, bounty.id);
+  const dagger = member.equip.weapon;
+  const gun = makeGear(game, 'dr1_aim_gun', { enh: 2, rarity: 'epic' });
+  game.storage.gear.push(gun);
+  const loadout = structuredClone(member.loadout);
+  assert.equal(skillWeaponBlock(live, member, thief), '');
+  assert.ok(skillWeaponBlock(live, member, bounty));
+
+  const standard = structuredClone(game);
+  equipRecommended(live, standard, standard.party[0]);
+  assert.equal(standard.party[0].equip.weapon.uid, dagger.uid);
+
+  member.equipmentLocks = { weapon: true };
+  assert.equal(equipRecommended(live, game, member, { prioritizeJobSkills: true }), 0);
+  assert.equal(member.equip.weapon.uid, dagger.uid);
+  member.equipmentLocks = {};
+
+  assert.ok(equipRecommended(live, game, member, { prioritizeJobSkills: true }) > 0);
+  assert.equal(member.equip.weapon.uid, gun.uid);
+  assert.equal(skillWeaponBlock(live, member, bounty), '');
+  assert.ok(skillWeaponBlock(live, member, thief));
+  assert.deepEqual(member.loadout, loadout);
+  assert.equal(equipmentWeight(live, member).ok, true);
+  assert.ok(game.storage.gear.some(gear => gear.uid === dagger.uid));
+  assert.ok(!game.storage.gear.some(gear => gear.uid === gun.uid));
+  assert.equal(equipRecommended(live, game, member, { prioritizeJobSkills: true }), 0);
 });
 
 test('固定サブ武器を外す両手武器への交換を防ぐ・空欄も固定できる', () => {
