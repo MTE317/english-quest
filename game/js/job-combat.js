@@ -117,6 +117,12 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
       && skill.effect.rules?.own_matching_field_damage && elements.includes(field.element))
       rate+=skill.effect.rules.own_matching_field_damage;
     const hex=passiveRules(data,member).find(rule=>rule.hex_status_magic)?.hex_status_magic;
+    rate += a.familiar?.damage??0;
+    const polarity=skill.elements?.length===1&&['light','dark'].includes(skill.elements[0])?skill.elements[0]:null;
+    if(polarity&&['light','dark'].includes(a.arcanaLastMagic)&&a.arcanaLastMagic!==polarity)
+      rate+=ruleNumber(data,member,'arcana_alternate_damage');
+    rate-=ruleNumber(data,member,'arcana_magic_penalty');
+    if (masterTags(skill).includes('summon')&&skill.mp>=26)rate+=ruleNumber(data,member,'arcana_costly_summon');
     if (hex && hex.statuses.some(id=>b.enemies[target]?.statuses?.[id]))rate+=hex.rate;
     for(const effect of Object.values(a.masterEffects??{}))if(effect.conditionalMagic?.elements.some(el=>elements.includes(el)))
       rate+=effect.conditionalMagic.rate;
@@ -230,6 +236,7 @@ export function masterCutBonus(data, game, b, actor, magic, enemy = null, attack
     rate+=Object.values(b.allies[actor].masterEffects).reduce((sum,effect)=>sum+(effect.enchantGuard && elements.includes(effect.enchantGuard.element)?effect.enchantGuard.rate:0),0);
   for (const rule of passiveRules(data, game.party[actor])) {
     if (source && rule.low_hp_source_cut && source.hp <= source.maxHp * rule.low_hp_source_cut.threshold) rate += rule.low_hp_source_cut.rate;
+    if (b.allies[actor].familiar?.uses>0&&b.allies[actor].familiar?.remaining>0) rate += rule.refresh_familiar_cut??0;
     if (magic && aCloneSnapshot(b, actor)) rate += rule.clone_magic_cut ?? 0;
     if (activeMark(game, b, actor)?.target === enemy) rate += rule.marked_source_cut ?? 0;
     if (source?.types?.includes(rule.type_source_cut?.type)) rate += rule.type_source_cut.rate;
@@ -537,6 +544,8 @@ export function advancedSkillBlock(data, game, b, actor, skill) {
   if (rules.release_field && activeField(game,b)?.source!==actor)return '自分の属性の場が必要';
   if ((rules.familiar_mode||rules.familiar_shield||rules.release_familiar) && !(ally.familiar?.uses>0&&ally.familiar?.remaining>0))
     return '使い魔の残回数が必要';
+  if ((rules.refresh_requires_familiar||rules.refresh_familiar_command||rules.refresh_spend_familiar)
+      && !(ally.familiar?.uses>0&&ally.familiar?.remaining>0)) return '使い魔の残回数が必要';
   if (rules.familiar_switch_requires_next && ally.familiar?.remaining === 1) return '切り替え後に使える行動がない';
   if (rules.release_curse && !b.enemies.some((enemy,index)=>enemy.hp>0&&ownCurseMark(b,actor,index)))
     return '自分の呪印が必要';

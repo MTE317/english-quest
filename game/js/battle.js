@@ -371,7 +371,7 @@ export function battleStats(data, game, b, i) {
 export function allyElementMultiplier(data, game, b, index, element, magic = false) {
   const target = game.party[index];
   const resist = element
-    ? bval(b.partyBuffs, `eres:${element}`) + bval(b.incenseBuffs ?? {}, `eres:${element}`) + bval(b.allies[index].buffs, `eres:${element}`) + battleAffix(data,target, `ELEM_RES:${element}`, data) / 100 + partyPassive(data, game, b, 'party_eres')
+    ? passiveRules(data,target).reduce((total,p)=>total+(p.arcana_resist?.elements.includes(element)?p.arcana_resist.rate:0),0) + bval(b.partyBuffs, `eres:${element}`) + bval(b.incenseBuffs ?? {}, `eres:${element}`) + bval(b.allies[index].buffs, `eres:${element}`) + battleAffix(data,target, `ELEM_RES:${element}`, data) / 100 + partyPassive(data, game, b, 'party_eres')
       + masterBuff(data,game,b,index,`eres:${element}`)+supportFieldResist(game,b,element)
     : 0;
   return 1 - Math.min(f(data, 'element_resist_cap'), resist + (magic || element ? partyPassive(data, game, b, 'party_ecut') : 0));
@@ -759,6 +759,10 @@ export function skillMp(data, member, skill, { battle = null, actor = null } = {
     const costWithMinimumSaving = Math.max(floor, Math.ceil(base * weaponMul) - master.minimum);
     value = Math.min(value, costWithMinimumSaving);
   }
+  if (skill.mp>0&&!skill.isFinal&&masterTags(skill).includes('summon')) {
+    const rate=passiveRules(data,member).reduce((a,p)=>Math.max(a,p.arcana_overcast?.cost??0),0);
+    if(rate>0)value+=Math.ceil(value*rate);
+  }
   return skill.mp > 0 && !skill.isFinal ? Math.max(data.basicJobRules?.rounding?.minimum_mp ?? 1, value) : value;
 }
 
@@ -1106,6 +1110,10 @@ function skillBlock(data, game, b, i, s) {
   if (supportReason) return supportReason;
   const advancedBlock = preparationTargetBlock(data, game, b, i, s) || advancedSkillBlock(data, game, b, i, s);
   if (advancedBlock) return advancedBlock;
+  if(s.effect.rules?.arcana_poison_amp&&!b.enemies.some(e=>enemyCanAct(e)&&arcanaAmpTarget(e))) return '増幅できる毒・猛毒がない';
+  const cure=s.effect.rules?.arcana_cure;
+  if(cure && s.kind==='cure' && !b.allies.some((a,t)=>game.party[t].hp>0&&!isPetrified(b,t)&&arcanaCureIds(data,a,cure).length))
+    return '治せる異常がない';
   const mysticBlock = mysticSkillBlock(b, i, s);
   if (mysticBlock) return mysticBlock;
   const trioReason = trioBlock(data, game, b, i, s);
@@ -1266,6 +1274,7 @@ export function targetKind(data, action, member = null, battle = null) {
   const tgt = s.effect.tgt;
   if (s.effect.rules?.trio) return s.effect.rules.trio.targetKind;
   if (s.effect.rules?.civic) return s.effect.rules.civic.targetKind;
+  if (s.effect.rules?.arcana_trinity) return action.element==='fire'?'enemies':'allies';
   if (s.id==='summoner_U01'&&action.element!=='fire') return 'self';
   if (s.id==='summoner_A09' && battleCombatGeneration(data,battle) === DEX_COMBAT
       && ['earth','water'].includes(battle.allies[battle.turn?.i]?.contract?.element)) return 'self';
@@ -1427,6 +1436,12 @@ export function resolvePending(data, game, b, correct) {
     if (['light','dark'].includes(element) && a.mysticNext?.grantedClock !== b.actionClock) delete a.mysticNext;
     if (element === 'dark' && a.mysticDark?.grantedClock !== b.actionClock) delete a.mysticDark;
   }
+  if (usesSkillRefresh(data,m)&&m.skillRefreshVersion>=6&&performed) {
+    if (directMagic(chosenSkill) && (a.advancedAction?.actualDamage??0)>0 && a.advancedAction.elements?.length===1)
+      a.arcanaLastMagic=a.advancedAction.elements[0];
+    else delete a.arcanaLastMagic;
+  }
+  if(a.arcanaPrep&&a.arcanaPrep.clock!==b.actionClock)delete a.arcanaPrep;
   tickStatuses(data, b, a, m.name);
   finishMasterOpportunity(data, game, b, i, masterContext(data, game, b), chosenSkill ?? (act.type === 'attack' ? null : { kind: 'utility', effect: {} }));
   finishTrioOpportunity(b,i);
@@ -1795,7 +1810,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     const weakness = rate(el) >= 1.5;
     const field = ['wind','earth','water'].includes(el);
     const elem = separateEquipmentElement ? 0 : equipmentElementRate(el);
-    return supportElementPart(data,game,b,i,skill,el) + (mods.edmg ?? []).reduce((sum,[name,value]) => sum + (nameIs(data.elements, el, name) ? value : 0),0)
+    return arcanaElementPart(data,m,skill,el) + supportElementPart(data,game,b,i,skill,el) + (mods.edmg ?? []).reduce((sum,[name,value]) => sum + (nameIs(data.elements, el, name) ? value : 0),0)
       + (modernAffixes ? Math.min(elem, elementalAffixHeadroom, affixBattleLimit(data,'maxTypePct')) : elem)
       + (weakness ? (skill?.effect.rules?.weak_damage ?? 0) + weakAttributeDamage : 0)
       + (weakness && field && directMagic(skill) ? ruleNumber(data,m,'field_weak_magic') : 0)
@@ -1826,7 +1841,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
         + (mods.crit_damage ?? 0) + battleAffix(data,m, 'CRIT_DMG') / 100
         + (selectedNormal&&!reaction ? ruleNumber(data,m,'selected_normal_crit') : 0)) : 1;
     const variance = between(b, f(data, 'ally_rand'));
-    const perHitPm = pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore);
+    const perHitPm = pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore)
+      + (!split ? els.reduce((sum,el)=>sum+arcanaElementPart(data,m,skill,el),0)/Math.max(1,els.length):0);
     total += h * (split ? splitDamage(attackBase * criticalFactor * variance, els, (el, physical) =>
       (pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,[el],hpBefore)
         +mysticDamageBonus(data,game,b,i,skill,[el])+legendaryAttackBonus(data,game,b,i,skill,e,[el],kind)+partBonus(el)) * equipmentElementFactor(el) * partFactor(el, physical) * finalDamageMultiplier(data,game,b,i,skill,physical ? 'phys' : 'mag'), elementShares)
@@ -2227,7 +2243,9 @@ function arcaneReactionAllowed(game,b,actor){
   return game.party[actor]?.hp>0 && !['petrify','sleep','freeze','stun','paralysis','confusion','charm']
     .some(id=>b.allies[actor]?.statuses?.[id]);
 }
-function indirectMagicDamage(data, b, enemy, attack) {
+function indirectMagicDamage(data, b, enemy, attack, affinity=1) {
+  if(affinity===0)return 0;
+  attack*=affinity;
   const defense = enemy.res * statModifier(data, bval(enemy.buffs ?? {}, 'res'), enemyStatDebuff(data, enemy, 'res'), enemy.boss);
   const variance = between(b, f(data,'ally_rand'));
   const formula = readCombatFormula(b);
@@ -2238,6 +2256,7 @@ function indirectMagicDamage(data, b, enemy, attack) {
 
 function resolveFamiliar(data,game,b,actor,skill,cm,target,hits,followupUsed){
   const ally=b.allies[actor],familiar=ally.familiar;
+  if(familiar?.refresh && (!directMagic(skill)||skill.effect.rules?.refresh_familiar_command))return;
   if(!familiar?.uses || !familiar.remaining || skill?.id==='witch_U01' || !ally.advancedAction?.executed
     || followupUsed || !arcaneReactionAllowed(game,b,actor))return;
   // 反応枠は主対象に固定し、全体攻撃でも追撃を複製しない。
@@ -2247,8 +2266,11 @@ function resolveFamiliar(data,game,b,actor,skill,cm,target,hits,followupUsed){
   if(familiar.mode==='pursuit'){
     const bonus=passiveRules(data,game.party[actor]).find(p=>p.familiar_condition)?.familiar_condition;
     const enhanced=bonus?.statuses.some(id=>ally.advancedAction.familiarStatuses?.[target]?.includes(id));
-    const damage=indirectMagicDamage(data,b,enemy,familiar.power*familiar.m*familiar.cm*cm*(1+(enhanced?bonus.rate:0)));
-    hitEnemy(data,game,b,actor,target,damage,{prefix:'使い魔の追撃！',elements:['none'],allowKillEffects:false});
+    const attack=familiar.power*familiar.m*familiar.cm*cm*(1+(enhanced?bonus.rate:0));
+    const elements=familiar.elements??['none'];
+    const affinity=elements.reduce((sum,element)=>sum+elementMul(data,enemy,element),0)/elements.length;
+    const damage=familiar.refresh?indirectMagicDamage(data,b,enemy,attack,affinity):indirectMagicDamage(data,b,enemy,attack);
+    hitEnemy(data,game,b,actor,target,damage,{prefix:'使い魔の追撃！',elements,allowKillEffects:false});
   }else if(chance(b,enemyStatusChance(data,enemy,b.round,'statdown',familiar.mischiefRate*familiar.cm*cm))){
     enemy.masterDebuffs??={};const key='witch_familiar:'+actor,old=enemy.masterDebuffs[key];
     if(!old||old.value<=.1)enemy.masterDebuffs[key]={stat:'res',value:.1,turns:Math.max(old?.turns??0,2)};
@@ -2292,13 +2314,20 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
   const base = [status[0], status[1] + (allowPursuit ? pursuitStatusBonus(data, game, b, actor, target, id) : 0)];
   const danceCharm=base?.[0]==='charm' && b.allies[actor]?.advancedAction?.skillId==='dancer_A03'
     ? ruleNumber(data,member,'charm_bonus') : 0;
+  const actionSkill=data.skills.get(b.allies[actor]?.advancedAction?.skillId);
+  const arcanaStatus=usesSkillRefresh(data,member)&&!masterTags(actionSkill).some(t=>['reaction','trap'].includes(t))
+    ? passiveRules(data,member).reduce((sum,p)=>{
+      const r=p.arcana_status_rate;
+      return sum+(r&&(!r.statuses||r.statuses.includes(targetId))&&(!r.magic||actionSkill&&isMagicSkill(actionSkill))?r.rate:0);
+    },actionSkill&&isMagicSkill(actionSkill)?b.allies[actor].familiar?.status??0:0):0;
+  const arcanaDot=['poison','toxic'].includes(targetId)?ruleNumber(data,member,'arcana_poison_dot'):0;
   const skillRate = usesSkillRefresh(data, member) ? passiveRules(data, member).reduce((sum, rule) => sum + (rule.status_rate ?? [])
     .filter(entry => entry.statuses.includes(targetId)).reduce((total, entry) => total + entry.rate, 0), 0) : 0;
   const gearRate=(battleAffix(data,member, 'STATUS_RATE') + battleAffix(data,member, `STATUS_RATE:${targetId}`)) / 100;
   const authoredRate=supportStatusRate(data,member,id,base[1]);
   return inflictEnemy(data, b, target, [base[0], Math.min(.95,authoredRate+danceCharm)], cm,
-    (mods.stat_rate ?? 0) + skillRate + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
-    { actor, potency: 1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0)
+    (mods.stat_rate ?? 0) + skillRate + arcanaStatus + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
+    { actor, potency: 1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0) + arcanaDot
       + (battleAffix(data,member, 'DOT_POWER') + battleAffix(data,member, `DOT_POWER:${targetId}`)) / 100) });
 }
 
@@ -2335,7 +2364,8 @@ function inflictEnemy(data, b, e, [name, rate], cm, statRate = 0, source = {}) {
     const current = enemy.statuses[st.id];
     enemy.statuses[st.id] = { turns: enemy.boss && control ? 1 : st.turns,
       n: current?.n ?? 1, actor: source.actor,
-      potency: Math.max(current?.potency ?? 1, source.potency ?? 1) };
+      potency: Math.max(current?.potency ?? 1, source.potency ?? 1),
+      ...(current?.arcanaAmplified && {arcanaAmplified:true}) };
     if (enemy.boss && control) enemy.controlGuardUntil = b.round + 1;
     if (st.kind === 'maxhp_down') {
       enemy.baseMaxHp ??= enemy.maxHp;
@@ -2448,7 +2478,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   if(finalReason){log(b,`${s.name}: ${finalReason}`);return;}
   if (natureReason) { log(b, `${s.name}は使えなかった（${natureReason}）`); return; }
   if (s.effect.rules?.mystic && (
-    (s.kind === 'attack' && (s.effect.tgt === 'all' ? !livingEnemies(b).length : !enemyCanAct(b.enemies[target] ?? {hp:0})))
+    (s.kind === 'attack' && !(s.effect.rules?.arcana_trinity&&['earth','water'].includes(action.element)) && (s.effect.tgt === 'all' ? !livingEnemies(b).length : !enemyCanAct(b.enemies[target] ?? {hp:0})))
     || (s.kind === 'debuff' && !enemyCanAct(b.enemies[target] ?? {hp:0}))
     || (s.id === 'shrine_maiden_A09' && !game.party.some((member,index)=>index!==i && member.hp>0 && !isPetrified(b,index)))
   )) { log(b, `${s.name}は使えなかった（対象がいない）`); return; }
@@ -2463,6 +2493,13 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   if (choices?.length) {
     if (!choices.includes(action.element)) { log(b, '属性を選んでください'); return; }
     if (!s.effect.rules?.choose_mode) s = skillWithSelectedElement(s, action.element);
+  }
+  const arcanaRule=s.effect.rules??{};
+  if (arcanaRule.arcana_poison_amp && !arcanaAmpTarget(b.enemies[target])) { log(b,'増幅できる毒・猛毒がない'); return; }
+  if ((arcanaRule.arcana_cure&&s.kind==='cure'||arcanaRule.arcana_prevent&&s.kind==='ally_buff'||arcanaRule.arcana_barrier&&!arcanaRule.arcana_barrier.all)
+      && (!game.party[target]||game.party[target].hp<=0||isPetrified(b,target)
+        ||arcanaRule.arcana_cure&&s.kind==='cure'&&!arcanaCureIds(data,b.allies[target],arcanaRule.arcana_cure).length)) {
+    log(b,'有効な対象がいない');return;
   }
   const boost = action.boost ? skillMpBoost(data, game, b, i, s) : null;
   const spentMp = skillMp(data, m, s, { battle: b, actor: i }) + (boost?.mp ?? 0);
@@ -2487,6 +2524,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   if (s.effect.once) a.once.push(s.id);
   log(b, `${m.name}の${s.name}！`);
   s=supportSkillPower(data,game,b,i,s,action);
+  s=arcanaSkillPower(data,game,b,i,s,action,spentMp);
   if (s.id === 'necromancer_U01') s = { ...s, effect: { ...s.effect, m: 1.8 + (a.advancedAction.soulSpent ?? 0) * .25 } };
   const e = s.effect;
   if (e.rules?.before_party_buff) {
@@ -2623,9 +2661,11 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       const t = e.tgt==='self' ? i : game.party[target]?.hp > 0 ? target : i;
       if (e.master && isPetrified(b, t)) break;
       const blessingBonus = e.rules?.heal_own_blessing && ownedBlessing(b,i,t) ? e.rules.heal_own_blessing : 0;
+      const low=game.party[t].hp<=maxHp(data,game.party[t])*.3;
+      const lowBonus=low?(e.rules?.arcana_low_heal??1)*(1+ruleNumber(data,m,'arcana_low_target_healing')):1;
       const amount = e.rules?.ticket_heal ? maxHp(data,game.party[t])*e.rules.ticket_heal*cm
         : e.rules?.heal_frac ? maxHp(data,game.party[t])*e.rules.heal_frac*cm
-        : healAmt()*(1+blessingBonus)*between(b,f(data,'ally_rand'));
+        : healAmt()*(1+blessingBonus)*lowBonus*between(b,f(data,'ally_rand'));
       const directSpell=isMagicSkill(s)&&!e.rules?.ticket_heal&&!e.rules?.heal_frac;
       const v = basicJobHealing(data, game, b, i, t, directSpell ? receivedSpellHealing(data, b, game.party[t], amount) : amount, shieldRate);
       a.advancedAction.disciplineHeal=v;
@@ -2635,7 +2675,11 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     case 'heal_all': {
       const amt = healAmt();
       for (const j of allies()) if (!e.master || !isPetrified(b, j))
-        basicJobHealing(data, game, b, i, j, isMagicSkill(s) ? receivedSpellHealing(data, b, game.party[j], amt) : amt, shieldRate);
+        {
+          const low=game.party[j].hp<=maxHp(data,game.party[j])*.3;
+          const amount=amt*(low?1+ruleNumber(data,m,'arcana_low_target_healing'):1);
+          basicJobHealing(data, game, b, i, j, isMagicSkill(s) ? receivedSpellHealing(data,b,game.party[j],amount) : amount, shieldRate);
+        }
       if (e.cure) for (const j of allies()) cureAlly(data, game, b, j, () => chance(b, cm));
       if (e.revive_all) {
         for (const j of allies((x) => game.party[x].hp <= 0 && !isPetrified(b, x))) {
@@ -2657,6 +2701,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       break;
     }
     case 'cure': case 'cure_all': {
+      if(e.rules?.arcana_cure) break;
       if (e.master) {
         const ts = s.kind === 'cure_all' || e.tgt === 'all' ? allies() : [game.party[target]?.hp > 0 ? target : i];
         const statuses = e.rules?.cure_statuses ?? [];
@@ -2708,6 +2753,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       log(b, `${m.name}の武器に${data.elements.get(a.imbue)?.name ?? ''}の力が宿った`);
       break;
     case 'debuff': {
+      if(e.rules?.arcana_poison_amp) break;
       if (e.rules?.attack_after) {
         const targets = e.tgt === 'all' ? livingEnemies(b) : [target];
         for (const t of targets) applyMasterAttackAfter(data, game, b, i, t, s, cm, { landed: true, damage: 1 });
@@ -2777,6 +2823,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     },
   });
   if (e.master) applyMasterSkillRules(data, game, b, i, s, target, cm, action);
+  applyRefreshArcana(data,game,b,i,s,target,cm,allies);
   if (e.rules?.heal_ally_after_attack) {
     const t=game.party.map((member,index)=>({member,index}))
       .filter(({member,index})=>member.hp>0&&!isPetrified(b,index)&&!b.allies[index].statuses.curse)
@@ -3403,6 +3450,85 @@ function applyCompanionSkillRules(data,game,b,actor,skill,target,cm,action,livin
     for(const e of livingEnemies(b))inflictByActor(data,game,b,actor,e,['charm',.35],cm);
   }
 }
+const arcanaSpecialStatuses=new Set(['petrify','doom','curse','charm']);
+function arcanaElementPart(data, member, skill, element) {
+  if(!skill||masterTags(skill).some(t=>['reaction','trap','followup'].includes(t))) return 0;
+  return passiveRules(data,member).reduce((sum,p)=>{
+    const rule=p.arcana_part;
+    return sum+(rule?.elements.includes(element)&&(!rule.magic||skill.effect.base==='mag')?rule.rate:0);
+  },0);
+}
+const arcanaAmpTarget=enemy=>Boolean(enemy?.hp>0&&['poison','toxic'].some(id=>enemy.statuses?.[id]&&!enemy.statuses[id].arcanaAmplified));
+const arcanaCureIds=(data,ally,rule)=>Object.keys(ally?.statuses??{}).filter(id=>data.statusEffects.has(id)
+  && (rule.ids?rule.ids.includes(id):!arcanaSpecialStatuses.has(id)));
+const arcanaSinglePolarity=elements=>elements?.length===1&&['light','dark'].includes(elements[0])?elements[0]:null;
+function arcanaSkillPower(data,game,b,i,skill,action,spentMp){
+  if(skill.skillRefreshVersion!==6)return skill;
+  const member=game.party[i], ally=b.allies[i], effect={...skill.effect}, rules={...effect.rules};
+  if(rules.arcana_trinity){
+    if(action.element==='fire')return skillWithSelectedElement({...skill,effect},'fire');
+    return {...skill,kind:action.element==='earth'?'party_buff':'heal_all',effect:{...effect,m:2.5,
+      rules:{...rules,...(action.element==='earth'?{arcana_barrier:{m:1.8,turns:3,all:true}}:{})}}};
+  }
+  if(rules.refresh_familiar_command){
+    if(--ally.familiar.uses===0)delete ally.familiar;
+    effect.m*=1+ruleNumber(data,member,'refresh_familiar_power');
+  }
+  if(rules.refresh_spend_familiar)delete ally.familiar;
+  const polarity=arcanaSinglePolarity(skill.elements);
+  const alternate=polarity&&['light','dark'].includes(ally.arcanaLastMagic)&&ally.arcanaLastMagic!==polarity;
+  if(rules.arcana_alternate&&alternate) effect.m*=rules.arcana_alternate;
+  const prep=ally.arcanaPrep, summon=masterTags(skill).includes('summon')&&spentMp>0&&!skill.isFinal;
+  if(prep?.kind==='prescription'&&masterTags(skill).includes('prescription')&&!skill.isFinal){
+    if(['heal','heal_all'].includes(skill.kind)) effect.m*=prep.m;
+    if(rules.regen)rules.regen={...rules.regen,m:rules.regen.m*prep.m};
+    if(rules.arcana_cure)rules.arcana_cure={...rules.arcana_cure,limit:rules.arcana_cure.limit+1};
+  }
+  if(summon){
+    const over=passiveRules(data,member).reduce((sum,p)=>sum+(p.arcana_overcast?.power??0),0);
+    const factor=(1+ruleNumber(data,member,'arcana_summon_power')+over)*(prep?.kind==='summon'?prep.m:1);
+    if(effect.m!=null)effect.m*=factor;
+    if(rules.arcana_barrier)rules.arcana_barrier={...rules.arcana_barrier,m:rules.arcana_barrier.m*factor};
+  }
+  return {...skill,effect:{...effect,rules}};
+}
+function applyRefreshArcana(data,game,b,i,skill,target,cm,allies){
+  if(skill.skillRefreshVersion!==6)return;
+  const rules=skill.effect.rules??{}, ally=b.allies[i], member=game.party[i];
+  const living=allies().filter(t=>!isPetrified(b,t));
+  if(rules.arcana_prep)ally.arcanaPrep={...rules.arcana_prep,m:1+(rules.arcana_prep.m-1)*cm,clock:b.actionClock};
+  if(rules.arcana_cure)for(const t of skill.kind==='heal_all'?living:[target]){
+    const before=arcanaCureIds(data,b.allies[t],rules.arcana_cure);
+    if(before.length)masterCure(data,game,b,i,t,before,cm,rules.arcana_cure.limit);
+    if(before.some(id=>!b.allies[t].statuses[id])){
+      const rate=ruleNumber(data,member,'arcana_cure_speed');
+      if(rate>0)grantMasterEffect(b,i,skill.id+':speed',{values:{spd:rate},remaining:1,skillId:skill.id,source:i});
+    }
+  }
+  if(rules.arcana_prevent)for(const t of skill.kind==='heal_all'?living:[target]){
+    const rate=rules.arcana_prevent.rate*(1+ruleNumber(data,member,'arcana_prevent_power'))*cm;
+    grantMasterEffect(b,t,skill.id,{statusResist:{statuses:[...data.statusEffects.keys()],rate},remaining:rules.arcana_prevent.turns,skillId:skill.id,source:i});
+  }
+  if(rules.arcana_barrier)for(const t of rules.arcana_barrier.all?living:[target])
+    arcaneShield(data,game,b,i,t,skill,rules.arcana_barrier.m*(1+ruleNumber(data,member,'arcana_protection'))*cm,rules.arcana_barrier.turns);
+  if(rules.arcana_poison_amp)for(const id of ['poison','toxic']){
+    const st=b.enemies[target].statuses[id];
+    if(st&&!st.arcanaAmplified){st.potency=(st.potency??1)*(1+rules.arcana_poison_amp*cm);st.arcanaAmplified=true;}
+  }
+  if(rules.arcana_banish)for(const t of living){
+    const effects=b.allies[t].masterEffects??{}, buff=b.allies[t].buffs;
+    const key=Object.keys(buff).find(k=>k.startsWith('down:')&&buff[k]?.[0]>0);
+    if(key)delete buff[key];
+    else for(const [id,e] of Object.entries(effects)){
+      const down=Object.keys(e.values??{}).find(k=>k.startsWith('down:')&&e.values[k]>0);
+      if(down){delete e.values[down];if(!Object.keys(e.values).length&&!e.shield&&!e.regen)delete effects[id];break;}
+    }
+  }
+  const summonCut=ruleNumber(data,member,'arcana_summon_cut');
+  if(summonCut>0 && (masterTags(skill).includes('summon')||rules.arcana_trinity))
+    grantMasterEffect(b,i,skill.id+':guard',{values:{cut:summonCut},remaining:1,source:i,skillId:skill.id});
+}
+
 function arcaneShield(data,game,b,actor,target,skill,rate,turns){
   const stats=battleStats(data,game,b,actor),formula=data.basicJobRules.protection;
   const base=Math.floor(formula.base+formula.per_level*game.party[actor].lv+formula.stat_scale*stats.res);
@@ -3411,9 +3537,11 @@ function arcaneShield(data,game,b,actor,target,skill,rate,turns){
 }
 function arcaneFamiliar(data,game,b,actor,skill,rule,cm,mode){
   const member=game.party[actor],passive=passiveRules(data,member).find(p=>p.familiar_on_summon)?.familiar_on_summon;
-  const mag=battleStats(data,game,b,actor).mag,spell=spellPower(data,member)+scytheSpellPower(data,member);
+  const mag=battleStats(data,game,b,actor).mag,spell=spellPower(data,member)+(rule.refresh?0:scytheSpellPower(data,member));
+  const refreshPower=rule.refresh?1+ruleNumber(data,member,'refresh_familiar_power'):1;
   b.allies[actor].familiar={mode,uses:rule.charges,remaining:rule.turns,grantedClock:b.actionClock,
-    skillId:skill.id,cm,power:mag+spell,m:rule.power+(passive?.powerAdd??0),
+    skillId:skill.id,cm,power:mag+spell,m:rule.power*refreshPower+(rule.refresh?0:passive?.powerAdd??0),
+    ...(rule.refresh?{refresh:true,elements:rule.elements,damage:rule.damage,status:rule.status}:{}),
     mischiefRate:.7+(passive?.statusRateAdd??0),mischiefBonus:passive?.statusRateAdd??0};
 }
 function arcaneMark(data,game,b,actor,target,skill,rule,cm){
@@ -3450,7 +3578,7 @@ function applyArcaneSkillRules(data,game,b,actor,skill,target,cm,action,living){
     conditionalMagic:{elements:[state.releasedField.element],rate:rules.release_field.nextMagicDamage.rate*cm},
     remaining:rules.release_field.nextMagicDamage.turns});
   if(rules.familiar||rules.after_familiar)arcaneFamiliar(data,game,b,actor,skill,rules.familiar??rules.after_familiar,
-    cm,rules.familiar?action.element:'pursuit');
+    cm,rules.familiar&&!rules.familiar.refresh?action.element:'pursuit');
   if(rules.familiar_mode&&ally.familiar)ally.familiar.mode=action.element;
   if(rules.familiar_shield)arcaneShield(data,game,b,actor,actor,skill,rules.familiar_shield.power*cm,rules.familiar_shield.turns);
   if(rules.release_familiar&&state.releasedFamiliar>0)grantMasterEffect(b,actor,skill.id,{skillId:skill.id,
