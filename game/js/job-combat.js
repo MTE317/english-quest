@@ -239,6 +239,7 @@ export function masterCutBonus(data, game, b, actor, magic, enemy = null, attack
     if(gardenBeast(b.allies[actor]))rate+=gardenValue(passives,'beastCut');
     if(game.party[actor].hp>=gardenMaxHp(maxHp(data,game.party[actor]),b.allies[actor])*.75)rate+=gardenValue(passives,'healthyCut');
   }
+  if(b.horizonForecasts?.some(row=>row.actor===actor))rate+=ruleNumber(data,game.party[actor],'horizon_forecast_cut');
   const source = b.enemies[enemy];
   const elements=attackElements ?? (Array.isArray(source?.attackElement)?source.attackElement:String(source?.attackElement??'').split('|'));
   const field=activeField(game,b);

@@ -1,3 +1,4 @@
+import {horizonAllowance} from '../horizon-skill-refresh.js';
 import { assertExpeditionWeight } from '../equipment-weight.js';
 import { activeOnHitStacking } from '../on-hit-status.js?v=status-after-mnd-1';
 import { recoverTownParty } from '../town-recovery.js?v=status-after-mnd-1';
@@ -49,7 +50,8 @@ function start(kind, label, battles, pool, extra = {}) {
   recoverTownParty(data, session.game, session.run);
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const stoneId = lex.wordsById.get(pool[0]).stoneId;
-  session.enterDungeon({ challenge: kind, label, battles, questionPool: shuffled(pool), stoneId, onHitStackingGeneration:activeOnHitStacking(data), ...extra });
+  const horizonMpBudget=horizonAllowance(data,session.game);
+  session.enterDungeon({ ...(horizonMpBudget&&{horizonMpBudget}), challenge: kind, label, battles, questionPool: shuffled(pool), stoneId, onHitStackingGeneration:activeOnHitStacking(data), ...extra });
   draw();
 }
 
@@ -70,7 +72,7 @@ function arena(tier, direction, timed) {
 function startBattle() {
   const run = session.run;
   const enemies = run.battles[run.battlesDone].map((e) => makeEnemy(data, e.id, { lv: e.lv, boss: e.boss }));
-  session.setBattle(createBattle(data, session.game, { enemies, canFlee: false, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0 }));
+  session.setBattle(createBattle(data, session.game, { enemies, canFlee: false, healingRulesGeneration: run.healingRulesGeneration ?? 0, onHitStackingGeneration:run.onHitStackingGeneration??0, horizonMpBudget:run.horizonMpBudget??null }));
   draw();
 }
 
