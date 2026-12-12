@@ -1,0 +1,1658 @@
+{
+  "base": "6567a89c0982b8eec59e208797d861b3abe18eeb",
+  "designOnly": true,
+  "grade": "seasonal",
+  "enemies": [
+    {
+      "id": "pollen_bug",
+      "name": "ポルニル",
+      "grade": "seasonal",
+      "role": "妨害",
+      "theme": "単一の異常・行動制限に特化",
+      "primary": "しびれ花粉",
+      "counters": [
+        "paralysis治療・耐性",
+        "RES・属性耐性・沈黙"
+      ],
+      "coRoles": [
+        "標準",
+        "群体",
+        "護衛"
+      ],
+      "locations": [
+        {
+          "site": "map1_grassland",
+          "star": 1,
+          "section": "01a",
+          "floors": [
+            1,
+            2,
+            3
+          ],
+          "directPatternIds": [],
+          "seasonalPatternIds": [
+            "01a-2A",
+            "01a-2B",
+            "01a-2C",
+            "01a-3A",
+            "01a-3B",
+            "01a-3C"
+          ],
+          "directWeight": 0,
+          "coEnemies": [
+            "slime",
+            "nut_squirrel",
+            "map1_carabus",
+            "map1_lepus"
+          ]
+        }
+      ],
+      "original": {
+        "name": "ポルニル",
+        "grade": "seasonal",
+        "role": "妨害",
+        "level": 1,
+        "types": [
+          "insect"
+        ],
+        "season": "spring",
+        "stats": {
+          "hp": 318,
+          "str": 25,
+          "mag": 30,
+          "def": 9,
+          "res": 10,
+          "spd": 22,
+          "mp": 8
+        },
+        "weak": [
+          "slash",
+          "fire",
+          "thunder"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "花羽の風",
+            "kind": "attack",
+            "type": "magic",
+            "element": "wind",
+            "targets": 1,
+            "power": 0.75,
+            "weight": 72,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "pollen",
+            "name": "しびれ花粉",
+            "kind": "attack",
+            "type": "magic",
+            "element": "wind",
+            "targets": 1,
+            "power": 0.52,
+            "weight": 28,
+            "mp": 2,
+            "cooldown": 2,
+            "ailments": [
+              {
+                "id": "paralysis",
+                "rate": 0.24
+              }
+            ]
+          }
+        ],
+        "material": {
+          "id": "pollen_bug_mat",
+          "name": "春の花粉",
+          "star": 1,
+          "essence": "wind_1",
+          "previousEssence": "wind_1"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "花羽の風",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.75,
+          "weight": 72,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "pollen",
+          "name": "しびれ花粉",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 1,
+          "power": 0.52,
+          "weight": 28,
+          "mp": 2,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "paralysis",
+              "rate": 0.24
+            }
+          ],
+          "when": {
+            "targetLacks": "paralysis"
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "単体異常の再付与候補を抑制"
+      ],
+      "notes": []
+    },
+    {
+      "id": "snow_hare",
+      "name": "ネヴェル",
+      "grade": "seasonal",
+      "role": "魔法",
+      "theme": "属性魔法と範囲の使い分け",
+      "primary": "雪玉蹴り",
+      "counters": [
+        "RES・属性耐性・沈黙",
+        "DEF・物理軽減",
+        "全体回復・範囲対策"
+      ],
+      "coRoles": [
+        "標準",
+        "群体",
+        "護衛"
+      ],
+      "locations": [
+        {
+          "site": "map1_grassland",
+          "star": 1,
+          "section": "01a",
+          "floors": [
+            1,
+            2,
+            3
+          ],
+          "directPatternIds": [],
+          "seasonalPatternIds": [
+            "01a-2A",
+            "01a-2B",
+            "01a-2C",
+            "01a-3A",
+            "01a-3B",
+            "01a-3C"
+          ],
+          "directWeight": 0,
+          "coEnemies": [
+            "slime",
+            "nut_squirrel",
+            "map1_carabus",
+            "map1_lepus"
+          ]
+        }
+      ],
+      "original": {
+        "name": "ネヴェル",
+        "grade": "seasonal",
+        "role": "魔法",
+        "level": 2,
+        "types": [
+          "beast"
+        ],
+        "season": "winter",
+        "stats": {
+          "hp": 268,
+          "str": 20,
+          "mag": 35,
+          "def": 9,
+          "res": 14,
+          "spd": 24,
+          "mp": 9
+        },
+        "weak": [
+          "slash",
+          "fire",
+          "thunder"
+        ],
+        "resist": [
+          "ice"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "冷たい息",
+            "kind": "attack",
+            "type": "magic",
+            "element": "ice",
+            "targets": 2,
+            "power": 0.49,
+            "weight": 72,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "snowball",
+            "name": "雪玉蹴り",
+            "kind": "attack",
+            "type": "physical",
+            "element": "ice",
+            "targets": 1,
+            "power": 1.02,
+            "weight": 28,
+            "mp": 2,
+            "cooldown": 1
+          }
+        ],
+        "material": {
+          "id": "snow_hare_mat",
+          "name": "白い毛皮",
+          "star": 1,
+          "essence": "ice_1",
+          "previousEssence": "ice_1"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "冷たい息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 2,
+          "power": 0.49,
+          "weight": 67,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "snowball",
+          "name": "雪玉蹴り",
+          "kind": "attack",
+          "type": "physical",
+          "element": "ice",
+          "targets": 1,
+          "power": 1.02,
+          "weight": 33,
+          "mp": 2,
+          "cooldown": 1
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "冬季個体の物理氷単体技を活かす"
+      ],
+      "notes": []
+    },
+    {
+      "id": "glowmoss_sprite",
+      "name": "リュミエル",
+      "grade": "seasonal",
+      "role": "回復",
+      "theme": "負傷した仲間を回復する",
+      "primary": "癒やしの光",
+      "counters": [
+        "回復役優先・沈黙",
+        "RES・属性耐性・沈黙"
+      ],
+      "coRoles": [
+        "状態異常",
+        "魔法",
+        "妨害",
+        "支援",
+        "群体",
+        "標準",
+        "連携",
+        "回復"
+      ],
+      "locations": [
+        {
+          "site": "map1_woods",
+          "star": 1,
+          "section": "03a",
+          "floors": [
+            1,
+            2,
+            3
+          ],
+          "directPatternIds": [],
+          "seasonalPatternIds": [
+            "03a-2A",
+            "03a-2B",
+            "03a-2C",
+            "03a-3A",
+            "03a-3B",
+            "03a-3C",
+            "03a-4A"
+          ],
+          "directWeight": 0,
+          "coEnemies": [
+            "poison_cap",
+            "map1_phalena",
+            "prank_pixie",
+            "eq3_lantern_fairy",
+            "nut_squirrel",
+            "slime",
+            "m01_001"
+          ]
+        },
+        {
+          "site": "map1_hill",
+          "star": 1,
+          "section": "06a",
+          "floors": [
+            1,
+            2,
+            3
+          ],
+          "directPatternIds": [],
+          "seasonalPatternIds": [
+            "06a-2A",
+            "06a-2B",
+            "06a-2C",
+            "06a-2D",
+            "06a-3A",
+            "06a-3B",
+            "06a-4A"
+          ],
+          "directWeight": 0,
+          "coEnemies": [
+            "poison_cap",
+            "map1_florula",
+            "prank_pixie",
+            "map1_lepus",
+            "eq3_sun_bloom",
+            "m01_006",
+            "nut_squirrel"
+          ]
+        }
+      ],
+      "original": {
+        "name": "リュミエル",
+        "grade": "seasonal",
+        "role": "回復",
+        "level": 4,
+        "types": [
+          "spirit"
+        ],
+        "season": "summer",
+        "stats": {
+          "hp": 339,
+          "str": 37,
+          "mag": 51,
+          "def": 14,
+          "res": 22,
+          "spd": 27,
+          "mp": 11
+        },
+        "weak": [
+          "blunt",
+          "ice",
+          "dark"
+        ],
+        "resist": [
+          "light"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "silence": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "苔明かり",
+            "kind": "attack",
+            "type": "magic",
+            "element": "light",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "heal",
+            "name": "癒やしの光",
+            "kind": "heal",
+            "type": "magic",
+            "element": "light",
+            "targets": "otherEnemy",
+            "weight": 40,
+            "mp": 3,
+            "cooldown": 2,
+            "selector": "lowestHpRatio",
+            "when": {
+              "targetHpAtMost": 55
+            },
+            "effect": {
+              "maxHpRate": 0.22
+            }
+          }
+        ],
+        "material": {
+          "id": "glowmoss_sprite_mat",
+          "name": "光る苔",
+          "star": 1,
+          "essence": "light_1",
+          "previousEssence": "light_1"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "苔明かり",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 64,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "heal",
+          "name": "癒やしの光",
+          "kind": "heal",
+          "type": "magic",
+          "element": "light",
+          "targets": "otherEnemy",
+          "weight": 36,
+          "mp": 3,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 60
+          },
+          "effect": {
+            "maxHpRate": 0.2
+          },
+          "maxUses": 2
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "回復閾値を個体の役割別に分離",
+        "回復量の比較調整",
+        "回復の戦闘内回数を制限",
+        "回復抽選重みを役割別に設定"
+      ],
+      "notes": [
+        "仲間のみ回復、60%以下、最大HP20%、2回。"
+      ]
+    },
+    {
+      "id": "mushroom_soldier",
+      "name": "マイコニド",
+      "grade": "seasonal",
+      "role": "妨害",
+      "theme": "単一の異常・行動制限に特化",
+      "primary": "眠り胞子",
+      "counters": [
+        "sleep治療・耐性",
+        "RES・属性耐性・沈黙",
+        "DEF・物理軽減"
+      ],
+      "coRoles": [
+        "状態異常",
+        "魔法",
+        "妨害",
+        "支援",
+        "群体",
+        "標準",
+        "連携",
+        "回復"
+      ],
+      "locations": [
+        {
+          "site": "map1_woods",
+          "star": 1,
+          "section": "03a",
+          "floors": [
+            1,
+            2,
+            3
+          ],
+          "directPatternIds": [],
+          "seasonalPatternIds": [
+            "03a-2A",
+            "03a-2B",
+            "03a-2C",
+            "03a-3A",
+            "03a-3B",
+            "03a-3C",
+            "03a-4A"
+          ],
+          "directWeight": 0,
+          "coEnemies": [
+            "poison_cap",
+            "map1_phalena",
+            "prank_pixie",
+            "eq3_lantern_fairy",
+            "nut_squirrel",
+            "slime",
+            "m01_001"
+          ]
+        },
+        {
+          "site": "map1_hill",
+          "star": 1,
+          "section": "06a",
+          "floors": [
+            1,
+            2,
+            3
+          ],
+          "directPatternIds": [],
+          "seasonalPatternIds": [
+            "06a-2A",
+            "06a-2B",
+            "06a-2C",
+            "06a-2D",
+            "06a-3A",
+            "06a-3B",
+            "06a-4A"
+          ],
+          "directWeight": 0,
+          "coEnemies": [
+            "poison_cap",
+            "map1_florula",
+            "prank_pixie",
+            "map1_lepus",
+            "eq3_sun_bloom",
+            "m01_006",
+            "nut_squirrel"
+          ]
+        }
+      ],
+      "original": {
+        "name": "マイコニド",
+        "grade": "seasonal",
+        "role": "妨害",
+        "level": 2,
+        "types": [
+          "plant"
+        ],
+        "season": "autumn",
+        "stats": {
+          "hp": 304,
+          "str": 22,
+          "mag": 29,
+          "def": 10,
+          "res": 12,
+          "spd": 25,
+          "mp": 8
+        },
+        "weak": [
+          "blunt",
+          "fire",
+          "water"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "burn": "◎",
+          "bind": "△"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "傘たたき",
+            "kind": "attack",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 1,
+            "power": 0.89,
+            "weight": 68,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "sleep",
+            "name": "眠り胞子",
+            "kind": "attack",
+            "type": "magic",
+            "element": "earth",
+            "targets": 1,
+            "power": 0.5,
+            "weight": 32,
+            "mp": 2,
+            "cooldown": 2,
+            "ailments": [
+              {
+                "id": "sleep",
+                "rate": 0.25
+              }
+            ],
+            "when": {
+              "targetLacks": "sleep"
+            }
+          }
+        ],
+        "material": {
+          "id": "mushroom_soldier_mat",
+          "name": "胞子袋",
+          "star": 1,
+          "essence": "earth_1",
+          "previousEssence": "earth_1"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "傘たたき",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 0.89,
+          "weight": 68,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "sleep",
+          "name": "眠り胞子",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.5,
+          "weight": 32,
+          "mp": 2,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "sleep",
+              "rate": 0.25
+            }
+          ],
+          "when": {
+            "targetLacks": "sleep"
+          }
+        }
+      ],
+      "status": "維持",
+      "changes": [
+        "現行の個性と技構成を維持"
+      ],
+      "notes": []
+    },
+    {
+      "id": "wandering_armor",
+      "name": "レヴナント",
+      "grade": "seasonal",
+      "role": "護衛",
+      "theme": "単体攻撃の撃破順を変える",
+      "primary": "空鎧の盾",
+      "counters": [
+        "範囲攻撃・護衛消費",
+        "DEF・物理軽減"
+      ],
+      "coRoles": [
+        "重戦士",
+        "標準",
+        "妨害",
+        "状態異常"
+      ],
+      "locations": [
+        {
+          "site": "map2_old_catacombs",
+          "star": 2,
+          "section": "05b",
+          "floors": [
+            4,
+            5
+          ],
+          "directPatternIds": [],
+          "seasonalPatternIds": [
+            "05b-1A",
+            "05b-1B",
+            "05b-2A",
+            "05b-2B",
+            "05b-2C",
+            "05b-3A",
+            "05b-1C"
+          ],
+          "directWeight": 0,
+          "coEnemies": [
+            "bog_zombie",
+            "skeleton",
+            "eq3_road_wisp",
+            "poison_spider"
+          ]
+        }
+      ],
+      "original": {
+        "name": "レヴナント",
+        "grade": "seasonal",
+        "role": "護衛",
+        "level": 8,
+        "types": [
+          "ghost",
+          "humanoid"
+        ],
+        "season": "spring",
+        "stats": {
+          "hp": 1506,
+          "str": 125,
+          "mag": 108,
+          "def": 47,
+          "res": 36,
+          "spd": 33,
+          "mp": 12
+        },
+        "weak": [
+          "blunt",
+          "thunder",
+          "light"
+        ],
+        "resist": [
+          "slash"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "bleed": "×",
+          "silence": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "剣の一閃",
+            "kind": "attack",
+            "type": "physical",
+            "element": "slash",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "空鎧の盾",
+            "kind": "cover",
+            "type": "physical",
+            "targets": "otherEnemy",
+            "weight": 38,
+            "mp": 1,
+            "cooldown": 1,
+            "selector": "lowestHpRatio"
+          }
+        ],
+        "material": {
+          "id": "wandering_armor_mat",
+          "name": "錆びた甲冑片",
+          "star": 2,
+          "essence": "dark_1",
+          "previousEssence": "dark_1"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "剣の一閃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1,
+          "weight": 67,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "空鎧の盾",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 33,
+          "mp": 1,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "excludeEnemyIds": [
+              "wandering_armor"
+            ],
+            "uncoveredTarget": true,
+            "targetHpAtMost": 70
+          },
+          "effect": {
+            "intercepts": 1
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "護衛同士の連鎖を避け、個体別の護衛条件を明示",
+        "護衛回数1を明記",
+        "護衛専門と攻撃兼任の再使用差",
+        "護衛タイプ別の重み"
+      ],
+      "notes": [
+        "負傷者護衛。同じ一撃への連鎖なし、全体攻撃には護衛しない。"
+      ]
+    },
+    {
+      "id": "fire_lizard",
+      "name": "サラマンダー",
+      "grade": "seasonal",
+      "role": "魔法",
+      "theme": "属性魔法と範囲の使い分け",
+      "primary": "火炎舌",
+      "counters": [
+        "RES・属性耐性・沈黙",
+        "全体回復・範囲対策"
+      ],
+      "coRoles": [
+        "重戦士",
+        "標準",
+        "妨害",
+        "状態異常"
+      ],
+      "locations": [
+        {
+          "site": "map2_old_catacombs",
+          "star": 2,
+          "section": "05b",
+          "floors": [
+            4,
+            5
+          ],
+          "directPatternIds": [],
+          "seasonalPatternIds": [
+            "05b-1A",
+            "05b-1B",
+            "05b-2A",
+            "05b-2B",
+            "05b-2C",
+            "05b-3A",
+            "05b-1C"
+          ],
+          "directWeight": 0,
+          "coEnemies": [
+            "bog_zombie",
+            "skeleton",
+            "eq3_road_wisp",
+            "poison_spider"
+          ]
+        }
+      ],
+      "original": {
+        "name": "サラマンダー",
+        "grade": "seasonal",
+        "role": "魔法",
+        "level": 7,
+        "types": [
+          "beast"
+        ],
+        "season": "summer",
+        "stats": {
+          "hp": 1015,
+          "str": 103,
+          "mag": 172,
+          "def": 22,
+          "res": 32,
+          "spd": 36,
+          "mp": 13
+        },
+        "weak": [
+          "slash",
+          "ice",
+          "water"
+        ],
+        "resist": [
+          "fire"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "火弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "fire",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "火炎舌",
+            "kind": "attack",
+            "type": "magic",
+            "element": "fire",
+            "targets": 2,
+            "power": 0.72,
+            "weight": 38,
+            "mp": 3,
+            "cooldown": 1
+          }
+        ],
+        "material": {
+          "id": "fire_lizard_mat",
+          "name": "赤い鱗",
+          "star": 2,
+          "essence": "fire_1",
+          "previousEssence": "fire_1"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "火弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 1,
+          "power": 1,
+          "weight": 61,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "火炎舌",
+          "kind": "attack",
+          "type": "magic",
+          "element": "fire",
+          "targets": 3,
+          "power": 0.52,
+          "weight": 39,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "範囲技の最低対象人数を明示",
+        "夏季個体を炎範囲型に差別化",
+        "対象増加に合わせ1体威力を調整"
+      ],
+      "notes": []
+    },
+    {
+      "id": "dark_crow",
+      "name": "ノクレイヴ",
+      "grade": "seasonal",
+      "role": "妨害",
+      "theme": "単一の異常・行動制限に特化",
+      "primary": "夜羽",
+      "counters": [
+        "blind治療・耐性",
+        "RES・属性耐性・沈黙",
+        "DEF・物理軽減"
+      ],
+      "coRoles": [
+        "重戦士",
+        "標準",
+        "妨害",
+        "状態異常"
+      ],
+      "locations": [
+        {
+          "site": "map2_old_catacombs",
+          "star": 2,
+          "section": "05b",
+          "floors": [
+            4,
+            5
+          ],
+          "directPatternIds": [],
+          "seasonalPatternIds": [
+            "05b-1A",
+            "05b-1B",
+            "05b-2A",
+            "05b-2B",
+            "05b-2C",
+            "05b-3A",
+            "05b-1C"
+          ],
+          "directWeight": 0,
+          "coEnemies": [
+            "bog_zombie",
+            "skeleton",
+            "eq3_road_wisp",
+            "poison_spider"
+          ]
+        }
+      ],
+      "original": {
+        "name": "ノクレイヴ",
+        "grade": "seasonal",
+        "role": "妨害",
+        "level": 8,
+        "types": [
+          "bird"
+        ],
+        "season": "autumn",
+        "stats": {
+          "hp": 916,
+          "str": 127,
+          "mag": 153,
+          "def": 28,
+          "res": 34,
+          "spd": 54,
+          "mp": 13
+        },
+        "weak": [
+          "slash",
+          "thunder",
+          "light"
+        ],
+        "resist": [
+          "dark"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "くちばし突き",
+            "kind": "attack",
+            "type": "physical",
+            "element": "pierce",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "夜羽",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 40,
+            "mp": 2,
+            "cooldown": 1,
+            "ailments": [
+              {
+                "id": "blind",
+                "rate": 0.48
+              }
+            ],
+            "when": {
+              "targetLacks": "blind"
+            }
+          }
+        ],
+        "material": {
+          "id": "dark_crow_mat",
+          "name": "黒い羽",
+          "star": 2,
+          "essence": "wind_1",
+          "previousEssence": "wind_1"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "くちばし突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "夜羽",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "blind",
+              "rate": 0.4
+            }
+          ],
+          "when": {
+            "targetLacks": "blind"
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "秋季個体の暗闇強化を維持し過剰付与を抑制"
+      ],
+      "notes": []
+    },
+    {
+      "id": "ice_ghost",
+      "name": "フリジア",
+      "grade": "seasonal",
+      "role": "魔法",
+      "theme": "属性魔法と範囲の使い分け",
+      "primary": "霜の息",
+      "counters": [
+        "freeze治療・耐性",
+        "RES・属性耐性・沈黙"
+      ],
+      "coRoles": [
+        "重戦士",
+        "標準",
+        "妨害",
+        "状態異常"
+      ],
+      "locations": [
+        {
+          "site": "map2_old_catacombs",
+          "star": 2,
+          "section": "05b",
+          "floors": [
+            4,
+            5
+          ],
+          "directPatternIds": [],
+          "seasonalPatternIds": [
+            "05b-1A",
+            "05b-1B",
+            "05b-2A",
+            "05b-2B",
+            "05b-2C",
+            "05b-3A",
+            "05b-1C"
+          ],
+          "directWeight": 0,
+          "coEnemies": [
+            "bog_zombie",
+            "skeleton",
+            "eq3_road_wisp",
+            "poison_spider"
+          ]
+        }
+      ],
+      "original": {
+        "name": "フリジア",
+        "grade": "seasonal",
+        "role": "魔法",
+        "level": 8,
+        "types": [
+          "ghost"
+        ],
+        "season": "winter",
+        "stats": {
+          "hp": 1046,
+          "str": 120,
+          "mag": 192,
+          "def": 25,
+          "res": 38,
+          "spd": 39,
+          "mp": 14
+        },
+        "weak": [
+          "pierce",
+          "fire",
+          "wind"
+        ],
+        "resist": [
+          "ice"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "bleed": "×",
+          "weaken": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "氷弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "ice",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "霜の息",
+            "kind": "attack",
+            "type": "magic",
+            "element": "ice",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 40,
+            "mp": 2,
+            "cooldown": 1,
+            "ailments": [
+              {
+                "id": "freeze",
+                "rate": 0.32
+              }
+            ],
+            "when": {
+              "targetLacks": "freeze"
+            }
+          }
+        ],
+        "material": {
+          "id": "ice_ghost_mat",
+          "name": "凍えた霊気",
+          "star": 2,
+          "essence": "ice_1",
+          "previousEssence": "ice_1"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "氷弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "霜の息",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "freeze",
+              "rate": 0.3
+            }
+          ],
+          "when": {
+            "targetLacks": "freeze"
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "完全行動不能の付与率を比較調整",
+        "完全行動不能の連発抑制"
+      ],
+      "notes": []
+    },
+    {
+      "id": "kamaitachi",
+      "name": "カマイタチ",
+      "grade": "seasonal",
+      "role": "強襲",
+      "theme": "即時攻撃と機動力",
+      "primary": "三日月風刃",
+      "counters": [
+        "RES・属性耐性・沈黙",
+        "DEF・物理軽減",
+        "全体回復・範囲対策"
+      ],
+      "coRoles": [
+        "重戦士",
+        "魔法",
+        "回復",
+        "支援",
+        "強襲"
+      ],
+      "locations": [
+        {
+          "site": "map2_forest_king_gate",
+          "star": 3,
+          "section": "12b",
+          "floors": [
+            4,
+            5
+          ],
+          "directPatternIds": [],
+          "seasonalPatternIds": [
+            "12b-1A",
+            "12b-2A",
+            "12b-2B",
+            "12b-2C",
+            "12b-2D",
+            "12b-2E",
+            "12b-1B"
+          ],
+          "directWeight": 0,
+          "coEnemies": [
+            "rock_troll",
+            "wind_spirit",
+            "owl_sage",
+            "map3_pearl_lamella",
+            "canyon_wolf"
+          ]
+        }
+      ],
+      "original": {
+        "name": "カマイタチ",
+        "grade": "seasonal",
+        "role": "強襲",
+        "level": 12,
+        "types": [
+          "beast",
+          "spirit"
+        ],
+        "season": "spring",
+        "stats": {
+          "hp": 978,
+          "str": 231,
+          "mag": 158,
+          "def": 35,
+          "res": 35,
+          "spd": 71,
+          "mp": 11
+        },
+        "weak": [
+          "pierce",
+          "ice",
+          "thunder"
+        ],
+        "resist": [
+          "wind"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "silence": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "爪の一撃",
+            "kind": "attack",
+            "type": "physical",
+            "element": "slash",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "三日月風刃",
+            "kind": "attack",
+            "type": "magic",
+            "element": "wind",
+            "targets": 2,
+            "power": 0.72,
+            "weight": 38,
+            "mp": 3,
+            "cooldown": 1
+          }
+        ],
+        "material": {
+          "id": "kamaitachi_mat",
+          "name": "風切りの爪",
+          "star": 3,
+          "essence": "wind_1",
+          "previousEssence": "wind_1"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "爪の一撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1,
+          "weight": 61,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "三日月風刃",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 2,
+          "power": 0.65,
+          "weight": 39,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "範囲技の最低対象人数を明示",
+        "春季の2人風攻撃を維持し威力調整"
+      ],
+      "notes": []
+    },
+    {
+      "id": "thunderbird",
+      "name": "サンダーバード",
+      "grade": "seasonal",
+      "role": "魔法",
+      "theme": "属性魔法と範囲の使い分け",
+      "primary": "雷羽／雷弾の拡散",
+      "counters": [
+        "paralysis治療・耐性",
+        "RES・属性耐性・沈黙",
+        "全体回復・範囲対策"
+      ],
+      "coRoles": [
+        "重戦士",
+        "魔法",
+        "回復",
+        "支援",
+        "強襲"
+      ],
+      "locations": [
+        {
+          "site": "map2_forest_king_gate",
+          "star": 3,
+          "section": "12b",
+          "floors": [
+            4,
+            5
+          ],
+          "directPatternIds": [],
+          "seasonalPatternIds": [
+            "12b-1A",
+            "12b-2A",
+            "12b-2B",
+            "12b-2C",
+            "12b-2D",
+            "12b-2E",
+            "12b-1B"
+          ],
+          "directWeight": 0,
+          "coEnemies": [
+            "rock_troll",
+            "wind_spirit",
+            "owl_sage",
+            "map3_pearl_lamella",
+            "canyon_wolf"
+          ]
+        }
+      ],
+      "original": {
+        "name": "サンダーバード",
+        "grade": "seasonal",
+        "role": "魔法",
+        "level": 12,
+        "types": [
+          "bird"
+        ],
+        "season": "summer",
+        "stats": {
+          "hp": 1080,
+          "str": 143,
+          "mag": 242,
+          "def": 33,
+          "res": 52,
+          "spd": 56,
+          "mp": 17
+        },
+        "weak": [
+          "blunt",
+          "wind",
+          "earth"
+        ],
+        "resist": [
+          "thunder"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "雷弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "thunder",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "雷羽",
+            "kind": "attack",
+            "type": "magic",
+            "element": "thunder",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 40,
+            "mp": 2,
+            "cooldown": 1,
+            "ailments": [
+              {
+                "id": "paralysis",
+                "rate": 0.38
+              }
+            ],
+            "when": {
+              "targetLacks": "paralysis"
+            }
+          },
+          {
+            "id": "spellFan",
+            "name": "雷弾の拡散",
+            "kind": "attack",
+            "type": "magic",
+            "element": "thunder",
+            "targets": 2,
+            "power": 0.57,
+            "weight": 22,
+            "mp": 3,
+            "cooldown": 1
+          }
+        ],
+        "material": {
+          "id": "thunderbird_mat",
+          "name": "雷鳥の羽",
+          "star": 3,
+          "essence": "thunder_1",
+          "previousEssence": "thunder_1"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雷弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 1,
+          "power": 1,
+          "weight": 49,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "雷羽",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 33,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "paralysis",
+              "rate": 0.38
+            }
+          ],
+          "when": {
+            "targetLacks": "paralysis"
+          }
+        },
+        {
+          "id": "spellFan",
+          "name": "雷弾の拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 3,
+          "power": 0.48,
+          "weight": 18,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "範囲技の最低対象人数を明示",
+        "夏季の雷範囲を強調",
+        "対象増加に合わせ1体威力を調整"
+      ],
+      "notes": []
+    }
+  ]
+}

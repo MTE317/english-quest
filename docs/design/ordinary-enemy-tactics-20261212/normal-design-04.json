@@ -1,0 +1,3182 @@
+{
+  "base": "6567a89c0982b8eec59e208797d861b3abe18eeb",
+  "designOnly": true,
+  "grade": "normal",
+  "enemies": [
+    {
+      "id": "map5_core_vohld",
+      "name": "ヴォルド",
+      "grade": "normal",
+      "role": "状態異常",
+      "theme": "特定異常の治療・耐性に価値を持たせる",
+      "primary": "侵蝕パルス／侵蝕パルス・残滓",
+      "counters": [
+        "weaken治療・耐性",
+        "RES・属性耐性・沈黙"
+      ],
+      "coRoles": [
+        "回復",
+        "支援"
+      ],
+      "locations": [
+        {
+          "site": "map5_ancient_city_heart",
+          "star": 6,
+          "section": "44a",
+          "floors": [
+            1,
+            2
+          ],
+          "directPatternIds": [
+            "44a-2C",
+            "44a-2D"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 25,
+          "coEnemies": [
+            "map5_core_naxel",
+            "eq3_core_spirit"
+          ]
+        },
+        {
+          "site": "map5_ancient_city_heart",
+          "star": 6,
+          "section": "44b",
+          "floors": [
+            4,
+            5,
+            6
+          ],
+          "directPatternIds": [
+            "44b-1A",
+            "44b-2A",
+            "44b-3A"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 50,
+          "coEnemies": [
+            "eq3_core_spirit",
+            "map5_core_zenith",
+            "map5_core_naxel"
+          ]
+        }
+      ],
+      "original": {
+        "name": "ヴォルド",
+        "grade": "normal",
+        "role": "状態異常",
+        "level": 36,
+        "types": [
+          "aberration"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 2879,
+          "str": 338,
+          "mag": 391,
+          "def": 66,
+          "res": 73,
+          "spd": 69,
+          "mp": 30
+        },
+        "weak": [
+          "blunt",
+          "wind",
+          "light"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "魔弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "none",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "侵蝕パルス",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 40,
+            "mp": 2,
+            "cooldown": 1,
+            "ailments": [
+              {
+                "id": "weaken",
+                "rate": 0.45
+              }
+            ],
+            "when": {
+              "targetLacks": "weaken"
+            }
+          },
+          {
+            "id": "residue",
+            "name": "侵蝕パルス・残滓",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 0.65,
+            "weight": 20,
+            "mp": 3,
+            "cooldown": 2,
+            "ailments": [
+              {
+                "id": "weaken",
+                "rate": 0.4
+              },
+              {
+                "id": "poison",
+                "rate": 0.22
+              }
+            ]
+          }
+        ],
+        "material": {
+          "id": "map5_core_vohld_mat",
+          "name": "都心の黒結晶",
+          "star": 6,
+          "essence": "dark_2",
+          "previousEssence": "dark_2"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "魔弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 1,
+          "power": 1,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "侵蝕パルス",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 33,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "weaken",
+              "rate": 0.45
+            }
+          ],
+          "when": {
+            "targetLacks": "weaken"
+          }
+        },
+        {
+          "id": "residue",
+          "name": "侵蝕パルス・残滓",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.65,
+          "weight": 17,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "weaken",
+              "rate": 0.4
+            }
+          ],
+          "when": {
+            "targetLacks": "weaken"
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "魔力漏出に特化し毒を外す",
+        "単体異常の再付与候補を抑制"
+      ],
+      "notes": []
+    },
+    {
+      "id": "map5_core_zenith",
+      "name": "ゼニス",
+      "grade": "normal",
+      "role": "支援",
+      "theme": "仲間の能力を強化する",
+      "primary": "都市核の同期",
+      "counters": [
+        "強化解除・集中撃破",
+        "RES・属性耐性・沈黙"
+      ],
+      "coRoles": [
+        "護衛",
+        "状態異常",
+        "回復"
+      ],
+      "locations": [
+        {
+          "site": "map5_ancient_city_heart",
+          "star": 6,
+          "section": "44b",
+          "floors": [
+            4,
+            5,
+            6
+          ],
+          "directPatternIds": [
+            "44b-2B",
+            "44b-3A"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 35,
+          "coEnemies": [
+            "map5_alloy_jargo",
+            "map5_core_vohld",
+            "map5_core_naxel"
+          ]
+        }
+      ],
+      "original": {
+        "name": "ゼニス",
+        "grade": "normal",
+        "role": "支援",
+        "level": 38,
+        "types": [
+          "machine"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 3104,
+          "str": 339,
+          "mag": 406,
+          "def": 73,
+          "res": 76,
+          "spd": 70,
+          "mp": 36
+        },
+        "weak": [
+          "blunt",
+          "earth",
+          "thunder"
+        ],
+        "resist": [
+          "pierce"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "poison": "×",
+          "bleed": "×",
+          "paralysis": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "雷弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "thunder",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "都市核の同期",
+            "kind": "buff",
+            "type": "magic",
+            "targets": "otherEnemy",
+            "stat": "mag",
+            "rate": 0.22,
+            "turns": 3,
+            "weight": 35,
+            "mp": 3,
+            "cooldown": 2,
+            "when": {
+              "targetNotBuffed": "mag"
+            }
+          }
+        ],
+        "material": {
+          "id": "map5_core_zenith_mat",
+          "name": "都市機構の小核",
+          "star": 6,
+          "essence": "spirit_2",
+          "previousEssence": "machine_2"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雷弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 71,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "都市核の同期",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 29,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "targetNotBuffed": "mag",
+            "minOtherEnemies": 1,
+            "excludeEnemyIds": [
+              "map5_core_zenith"
+            ]
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "単独時の支援候補除外を明示",
+        "支援対象の手番・効果を踏まえ重みを調整",
+        "支援再付与による足止めを抑制"
+      ],
+      "notes": [
+        "仲間1体のMAG+22%・3行動。"
+      ]
+    },
+    {
+      "id": "map5_null_rheza",
+      "name": "レーザ",
+      "grade": "normal",
+      "role": "強襲",
+      "theme": "即時攻撃と機動力",
+      "primary": "禁断の裂刃",
+      "counters": [
+        "bleed治療・耐性",
+        "DEF・物理軽減"
+      ],
+      "coRoles": [
+        "魔法"
+      ],
+      "locations": [
+        {
+          "site": "map5_sector_zero",
+          "star": 7,
+          "section": "45a",
+          "floors": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "directPatternIds": [
+            "45a-1A",
+            "45a-2A"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 22,
+          "coEnemies": [
+            "eq3_sealed_spirit"
+          ]
+        }
+      ],
+      "original": {
+        "name": "レーザ",
+        "grade": "normal",
+        "role": "強襲",
+        "level": 40,
+        "types": [
+          "demon"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 3618,
+          "str": 589,
+          "mag": 394,
+          "def": 63,
+          "res": 69,
+          "spd": 83,
+          "mp": 25
+        },
+        "weak": [
+          "slash",
+          "blunt",
+          "wind"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "零層の刃",
+            "kind": "attack",
+            "type": "physical",
+            "element": "slash",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "禁断の裂刃",
+            "kind": "attack",
+            "type": "physical",
+            "element": "slash",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 40,
+            "mp": 2,
+            "cooldown": 1,
+            "ailments": [
+              {
+                "id": "bleed",
+                "rate": 0.62
+              }
+            ],
+            "when": {
+              "targetLacks": "bleed"
+            }
+          }
+        ],
+        "material": {
+          "id": "map5_null_rheza_mat",
+          "name": "零界の淀晶",
+          "star": 7,
+          "essence": "dark_3",
+          "previousEssence": "dark_3"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "零層の刃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "禁断の裂刃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "bleed",
+              "rate": 0.62
+            }
+          ],
+          "when": {
+            "targetLacks": "bleed"
+          }
+        }
+      ],
+      "status": "維持",
+      "changes": [
+        "現行の個性と技構成を維持"
+      ],
+      "notes": []
+    },
+    {
+      "id": "map5_null_eyris",
+      "name": "エイリス",
+      "grade": "normal",
+      "role": "妨害",
+      "theme": "単一の異常・行動制限に特化",
+      "primary": "零界封縛",
+      "counters": [
+        "seal治療・耐性",
+        "RES・属性耐性・沈黙"
+      ],
+      "coRoles": [
+        "護衛"
+      ],
+      "locations": [
+        {
+          "site": "map5_sector_zero",
+          "star": 7,
+          "section": "45a",
+          "floors": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "directPatternIds": [
+            "45a-1B",
+            "45a-2B"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 17,
+          "coEnemies": [
+            "eq3_sealed_golem"
+          ]
+        },
+        {
+          "site": "map5_sector_zero",
+          "star": 7,
+          "section": "45b",
+          "floors": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "directPatternIds": [
+            "45b-1D"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 9,
+          "coEnemies": []
+        }
+      ],
+      "original": {
+        "name": "エイリス",
+        "grade": "normal",
+        "role": "妨害",
+        "level": 41,
+        "types": [
+          "aberration"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 3795,
+          "str": 372,
+          "mag": 502,
+          "def": 67,
+          "res": 92,
+          "spd": 78,
+          "mp": 35
+        },
+        "weak": [
+          "slash",
+          "wind",
+          "light"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "魔弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "none",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "零界封縛",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 40,
+            "mp": 2,
+            "cooldown": 1,
+            "ailments": [
+              {
+                "id": "seal",
+                "rate": 0.38
+              }
+            ],
+            "when": {
+              "targetLacks": "seal"
+            }
+          },
+          {
+            "id": "disrupt",
+            "name": "零界封縛・拡散",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 2,
+            "power": 0.42,
+            "weight": 18,
+            "mp": 3,
+            "cooldown": 2,
+            "ailments": [
+              {
+                "id": "seal",
+                "rate": 0.2
+              }
+            ]
+          }
+        ],
+        "material": {
+          "id": "map5_null_eyris_mat",
+          "name": "封界の皮片",
+          "star": 7,
+          "essence": "humanoid_demon_3",
+          "previousEssence": "humanoid_demon_3"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "魔弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "none",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "零界封縛",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "seal",
+              "rate": 0.38
+            }
+          ],
+          "when": {
+            "targetLacks": "seal"
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "単体妨害を主題にし同じ異常の範囲技を削除"
+      ],
+      "notes": []
+    },
+    {
+      "id": "map5_null_lyssa",
+      "name": "リュッサ",
+      "grade": "normal",
+      "role": "状態異常",
+      "theme": "特定異常の治療・耐性に価値を持たせる",
+      "primary": "封魂の呪詛",
+      "counters": [
+        "curse治療・耐性",
+        "RES・属性耐性・沈黙"
+      ],
+      "coRoles": [
+        "回復"
+      ],
+      "locations": [
+        {
+          "site": "map5_sector_zero",
+          "star": 7,
+          "section": "45b",
+          "floors": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "directPatternIds": [
+            "45b-1A",
+            "45b-2B"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 25,
+          "coEnemies": [
+            "eq3_sealed_tree"
+          ]
+        }
+      ],
+      "original": {
+        "name": "リュッサ",
+        "grade": "normal",
+        "role": "状態異常",
+        "level": 44,
+        "types": [
+          "ghost",
+          "demon"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 4145,
+          "str": 443,
+          "mag": 516,
+          "def": 73,
+          "res": 90,
+          "spd": 73,
+          "mp": 34
+        },
+        "weak": [
+          "slash",
+          "wind",
+          "light"
+        ],
+        "resist": [
+          "pierce"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "bleed": "×",
+          "silence": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "闇弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "封魂の呪詛",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 40,
+            "mp": 2,
+            "cooldown": 1,
+            "ailments": [
+              {
+                "id": "curse",
+                "rate": 0.3
+              }
+            ],
+            "when": {
+              "targetLacks": "curse"
+            }
+          },
+          {
+            "id": "residue",
+            "name": "封魂の呪詛・残滓",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 0.65,
+            "weight": 20,
+            "mp": 3,
+            "cooldown": 2,
+            "ailments": [
+              {
+                "id": "curse",
+                "rate": 0.4
+              },
+              {
+                "id": "weaken",
+                "rate": 0.22
+              }
+            ]
+          }
+        ],
+        "material": {
+          "id": "map5_null_lyssa_mat",
+          "name": "封骸に残る魂",
+          "star": 7,
+          "essence": "soul_3",
+          "previousEssence": "soul_3"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "闇弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "封魂の呪詛",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "curse",
+              "rate": 0.3
+            }
+          ],
+          "when": {
+            "targetLacks": "curse"
+          },
+          "maxUses": 1
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "複数異常の重複付与を整理",
+        "通常敵の長期持越し呪いは1戦1回の比較案"
+      ],
+      "notes": [
+        "呪いは現行持続・回復禁止のまま。技別3行動はボス共通機構の別検討。"
+      ]
+    },
+    {
+      "id": "map5_null_zenrak",
+      "name": "ゼンラク",
+      "grade": "normal",
+      "role": "狙撃",
+      "theme": "HPが減った味方への集中攻撃",
+      "primary": "異光の穿孔",
+      "counters": [
+        "早めの回復・護衛",
+        "DEF・物理軽減"
+      ],
+      "coRoles": [
+        "状態異常"
+      ],
+      "locations": [
+        {
+          "site": "map5_sector_zero",
+          "star": 7,
+          "section": "45b",
+          "floors": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "directPatternIds": [
+            "45b-1B",
+            "45b-2A"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 23,
+          "coEnemies": [
+            "eq3_sealed_moth"
+          ]
+        }
+      ],
+      "original": {
+        "name": "ゼンラク",
+        "grade": "normal",
+        "role": "狙撃",
+        "level": 45,
+        "types": [
+          "aberration"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 3895,
+          "str": 607,
+          "mag": 448,
+          "def": 68,
+          "res": 85,
+          "spd": 74,
+          "mp": 32
+        },
+        "weak": [
+          "slash",
+          "light",
+          "dark"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "零晶の歪曲",
+            "kind": "attack",
+            "type": "physical",
+            "element": "light",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "異光の穿孔",
+            "kind": "attack",
+            "type": "physical",
+            "element": "light",
+            "targets": 1,
+            "power": 1.4,
+            "weight": 40,
+            "mp": 3,
+            "cooldown": 1,
+            "selector": "lowestHpRatio",
+            "when": {
+              "targetHpAtMost": 65
+            }
+          },
+          {
+            "id": "suppress",
+            "name": "牽制射",
+            "kind": "attack",
+            "type": "physical",
+            "element": "light",
+            "targets": 2,
+            "power": 0.56,
+            "weight": 18,
+            "mp": 2,
+            "cooldown": 2
+          }
+        ],
+        "material": {
+          "id": "map5_null_zenrak_mat",
+          "name": "零界の淡光片",
+          "star": 7,
+          "essence": "light_3",
+          "previousEssence": "light_3"
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "零晶の歪曲",
+          "kind": "attack",
+          "type": "physical",
+          "element": "light",
+          "targets": 1,
+          "power": 1,
+          "weight": 63,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "異光の穿孔",
+          "kind": "attack",
+          "type": "physical",
+          "element": "light",
+          "targets": 1,
+          "power": 1.4,
+          "weight": 37,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 50
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "狙撃のHP閾値を個体別に調整",
+        "狙撃抽選重みを調整",
+        "単体狙撃型から汎用2人攻撃を除去"
+      ],
+      "notes": [
+        "対象HP50%以下。回復や護衛で対処可能。"
+      ]
+    },
+    {
+      "id": "eq3_fan_giant",
+      "name": "送風巨兵ダン",
+      "grade": "normal",
+      "role": "物理範囲",
+      "theme": "複数対象に継続的な攻撃圧力",
+      "primary": "風圧の腕",
+      "counters": [
+        "RES・属性耐性・沈黙",
+        "DEF・物理軽減",
+        "全体回復・範囲対策"
+      ],
+      "coRoles": [
+        "重戦士",
+        "護衛",
+        "狙撃"
+      ],
+      "locations": [
+        {
+          "site": "map5_transport",
+          "star": 5,
+          "section": "37a",
+          "floors": [
+            1,
+            2
+          ],
+          "directPatternIds": [
+            "37a-2A",
+            "37a-2C"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 25,
+          "coEnemies": [
+            "map5_trans_orx",
+            "map4_obsid_quarn"
+          ]
+        },
+        {
+          "site": "map5_transport",
+          "star": 5,
+          "section": "37b",
+          "floors": [
+            3,
+            4
+          ],
+          "directPatternIds": [
+            "37b-2B",
+            "37b-2C"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 20,
+          "coEnemies": [
+            "map5_trans_voltis",
+            "map5_trans_orx"
+          ]
+        },
+        {
+          "site": "map5_alloy_vault",
+          "star": 5,
+          "section": "41a",
+          "floors": [
+            1,
+            2
+          ],
+          "directPatternIds": [
+            "41a-1C",
+            "41a-2A",
+            "41a-2B"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 35,
+          "coEnemies": [
+            "map4_melt_volk",
+            "map5_alloy_bruk"
+          ]
+        },
+        {
+          "site": "map5_alloy_vault",
+          "star": 5,
+          "section": "41b",
+          "floors": [
+            3,
+            4
+          ],
+          "directPatternIds": [
+            "41b-2A"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 15,
+          "coEnemies": [
+            "map5_alloy_jargo"
+          ]
+        }
+      ],
+      "original": {
+        "name": "送風巨兵ダン",
+        "grade": "normal",
+        "role": "物理範囲",
+        "level": 27,
+        "types": [
+          "giant"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 2664,
+          "str": 369,
+          "mag": 187,
+          "def": 66,
+          "res": 49,
+          "spd": 53,
+          "mp": 26
+        },
+        "weak": [
+          "slash",
+          "earth",
+          "thunder"
+        ],
+        "resist": [
+          "blunt"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "打撃",
+            "kind": "attack",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 2,
+            "power": 0.6,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "風圧の腕",
+            "kind": "attack",
+            "type": "magic",
+            "element": "wind",
+            "targets": 3,
+            "power": 0.64,
+            "weight": 38,
+            "mp": 3,
+            "cooldown": 1
+          }
+        ],
+        "material": {
+          "id": "eq3_fan_giant_mat",
+          "name": "送風翼片",
+          "star": 5,
+          "essence": "wind_2",
+          "previousEssence": null
+        },
+        "newRewards": {
+          "exp": 101,
+          "ap": 25
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 2,
+          "power": 0.6,
+          "weight": 61,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "風圧の腕",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 3,
+          "power": 0.64,
+          "weight": 39,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "範囲技の最低対象人数を明示"
+      ],
+      "notes": []
+    },
+    {
+      "id": "eq3_auto_ranger",
+      "name": "機構猟兵レクト",
+      "grade": "normal",
+      "role": "狙撃",
+      "theme": "HPが減った味方への集中攻撃",
+      "primary": "貫通矢／牽制射",
+      "counters": [
+        "早めの回復・護衛",
+        "DEF・物理軽減",
+        "全体回復・範囲対策"
+      ],
+      "coRoles": [
+        "護衛",
+        "支援",
+        "狙撃"
+      ],
+      "locations": [
+        {
+          "site": "map5_autonomous_district",
+          "star": 5,
+          "section": "39a",
+          "floors": [
+            1,
+            2
+          ],
+          "directPatternIds": [
+            "39a-1C",
+            "39a-2B"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 40,
+          "coEnemies": [
+            "map5_auto_plating"
+          ]
+        },
+        {
+          "site": "map5_autonomous_district",
+          "star": 5,
+          "section": "39b",
+          "floors": [
+            3,
+            4,
+            5
+          ],
+          "directPatternIds": [
+            "39b-1B",
+            "39b-2B",
+            "39b-3A"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 45,
+          "coEnemies": [
+            "map5_auto_plating",
+            "map5_auto_veklon",
+            "map5_trans_voltis"
+          ]
+        }
+      ],
+      "original": {
+        "name": "機構猟兵レクト",
+        "grade": "normal",
+        "role": "狙撃",
+        "level": 30,
+        "types": [
+          "humanoid"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 1797,
+          "str": 439,
+          "mag": 201,
+          "def": 49,
+          "res": 47,
+          "spd": 78,
+          "mp": 26
+        },
+        "weak": [
+          "slash",
+          "pierce",
+          "ice"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "突き",
+            "kind": "attack",
+            "type": "physical",
+            "element": "pierce",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "貫通矢",
+            "kind": "attack",
+            "type": "physical",
+            "element": "thunder",
+            "targets": 1,
+            "power": 1.4,
+            "weight": 40,
+            "mp": 3,
+            "cooldown": 1,
+            "selector": "lowestHpRatio",
+            "when": {
+              "targetHpAtMost": 65
+            }
+          },
+          {
+            "id": "suppress",
+            "name": "牽制射",
+            "kind": "attack",
+            "type": "physical",
+            "element": "pierce",
+            "targets": 2,
+            "power": 0.56,
+            "weight": 18,
+            "mp": 2,
+            "cooldown": 2
+          }
+        ],
+        "material": {
+          "id": "eq3_auto_ranger_mat",
+          "name": "猟兵の矢筒",
+          "star": 5,
+          "essence": "humanoid_demon_2",
+          "previousEssence": null
+        },
+        "newRewards": {
+          "exp": 111,
+          "ap": 27
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 55,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "貫通矢",
+          "kind": "attack",
+          "type": "physical",
+          "element": "thunder",
+          "targets": 1,
+          "power": 1.25,
+          "weight": 28,
+          "mp": 3,
+          "cooldown": 1,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 70
+          }
+        },
+        {
+          "id": "suppress",
+          "name": "牽制射",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 2,
+          "power": 0.56,
+          "weight": 17,
+          "mp": 2,
+          "cooldown": 2,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "狙撃のHP閾値を個体別に調整",
+        "高威力型と広い対象条件型の差別化",
+        "狙撃抽選重みを調整",
+        "範囲技の最低対象人数を明示"
+      ],
+      "notes": [
+        "対象HP70%以下。回復や護衛で対処可能。"
+      ]
+    },
+    {
+      "id": "eq3_seal_ghost",
+      "name": "封灯のエルム",
+      "grade": "normal",
+      "role": "妨害",
+      "theme": "単一の異常・行動制限に特化",
+      "primary": "封灯の印",
+      "counters": [
+        "silence治療・耐性",
+        "RES・属性耐性・沈黙"
+      ],
+      "coRoles": [
+        "護衛",
+        "魔法"
+      ],
+      "locations": [
+        {
+          "site": "map5_sealed_corridor",
+          "star": 5,
+          "section": "40a",
+          "floors": [
+            1,
+            2
+          ],
+          "directPatternIds": [
+            "40a-1D",
+            "40a-2B"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 30,
+          "coEnemies": [
+            "map1_castle_knight"
+          ]
+        },
+        {
+          "site": "map5_sealed_corridor",
+          "star": 5,
+          "section": "40b",
+          "floors": [
+            3
+          ],
+          "directPatternIds": [
+            "40b-1C",
+            "40b-2B"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 30,
+          "coEnemies": [
+            "map5_seal_malvora"
+          ]
+        }
+      ],
+      "original": {
+        "name": "封灯のエルム",
+        "grade": "normal",
+        "role": "妨害",
+        "level": 31,
+        "types": [
+          "ghost"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 2261,
+          "str": 253,
+          "mag": 377,
+          "def": 52,
+          "res": 69,
+          "spd": 86,
+          "mp": 31
+        },
+        "weak": [
+          "blunt",
+          "thunder",
+          "light"
+        ],
+        "resist": [
+          "pierce"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "bleed": "×",
+          "silence": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "光弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "light",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "封灯の印",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 40,
+            "mp": 2,
+            "cooldown": 1,
+            "ailments": [
+              {
+                "id": "silence",
+                "rate": 0.4
+              }
+            ],
+            "when": {
+              "targetLacks": "silence"
+            }
+          },
+          {
+            "id": "disrupt",
+            "name": "封灯の印・拡散",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 2,
+            "power": 0.42,
+            "weight": 18,
+            "mp": 3,
+            "cooldown": 2,
+            "ailments": [
+              {
+                "id": "silence",
+                "rate": 0.2
+              }
+            ]
+          }
+        ],
+        "material": {
+          "id": "eq3_seal_ghost_mat",
+          "name": "封灯の燐火",
+          "star": 5,
+          "essence": "light_2",
+          "previousEssence": null
+        },
+        "newRewards": {
+          "exp": 112,
+          "ap": 27
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "封灯の印",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "silence",
+              "rate": 0.4
+            }
+          ],
+          "when": {
+            "targetLacks": "silence"
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "単体妨害を主題にし同じ異常の範囲技を削除"
+      ],
+      "notes": []
+    },
+    {
+      "id": "eq3_tower_falcon",
+      "name": "塔翔のフェル",
+      "grade": "normal",
+      "role": "強襲",
+      "theme": "即時攻撃と機動力",
+      "primary": "昇風の翼",
+      "counters": [
+        "RES・属性耐性・沈黙",
+        "DEF・物理軽減",
+        "全体回復・範囲対策"
+      ],
+      "coRoles": [
+        "護衛",
+        "狙撃"
+      ],
+      "locations": [
+        {
+          "site": "map5_central_elevator",
+          "star": 6,
+          "section": "42a",
+          "floors": [
+            1,
+            2
+          ],
+          "directPatternIds": [
+            "42a-1C",
+            "42a-2B"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 40,
+          "coEnemies": [
+            "map5_tower_taldor"
+          ]
+        },
+        {
+          "site": "map5_central_elevator",
+          "star": 6,
+          "section": "42b",
+          "floors": [
+            3
+          ],
+          "directPatternIds": [
+            "42b-1C",
+            "42b-2A"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 35,
+          "coEnemies": [
+            "map5_tower_volkrax"
+          ]
+        }
+      ],
+      "original": {
+        "name": "塔翔のフェル",
+        "grade": "normal",
+        "role": "強襲",
+        "level": 34,
+        "types": [
+          "bird"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 2178,
+          "str": 493,
+          "mag": 242,
+          "def": 51,
+          "res": 50,
+          "spd": 93,
+          "mp": 21
+        },
+        "weak": [
+          "slash",
+          "pierce",
+          "thunder"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "斬撃",
+            "kind": "attack",
+            "type": "physical",
+            "element": "slash",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "昇風の翼",
+            "kind": "attack",
+            "type": "magic",
+            "element": "wind",
+            "targets": 3,
+            "power": 0.64,
+            "weight": 38,
+            "mp": 3,
+            "cooldown": 1
+          }
+        ],
+        "material": {
+          "id": "eq3_tower_falcon_mat",
+          "name": "昇風羽",
+          "star": 6,
+          "essence": "wind_2",
+          "previousEssence": null
+        },
+        "newRewards": {
+          "exp": 124,
+          "ap": 30
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1,
+          "weight": 61,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "昇風の翼",
+          "kind": "attack",
+          "type": "magic",
+          "element": "wind",
+          "targets": 3,
+          "power": 0.64,
+          "weight": 39,
+          "mp": 3,
+          "cooldown": 1,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "範囲技の最低対象人数を明示"
+      ],
+      "notes": []
+    },
+    {
+      "id": "eq3_lab_vine",
+      "name": "侵蝕蔓ヴェルド",
+      "grade": "normal",
+      "role": "状態異常",
+      "theme": "特定異常の治療・耐性に価値を持たせる",
+      "primary": "毒蔓棘",
+      "counters": [
+        "poison治療・耐性",
+        "DEF・物理軽減"
+      ],
+      "coRoles": [
+        "状態異常",
+        "妨害",
+        "連携"
+      ],
+      "locations": [
+        {
+          "site": "map5_corrosion_lab",
+          "star": 6,
+          "section": "43a",
+          "floors": [
+            1,
+            2,
+            3
+          ],
+          "directPatternIds": [
+            "43a-2A",
+            "43a-2B"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 40,
+          "coEnemies": [
+            "map5_lab_noedra",
+            "eq3_lab_moth"
+          ]
+        },
+        {
+          "site": "map5_corrosion_lab",
+          "star": 6,
+          "section": "43b",
+          "floors": [
+            4,
+            5
+          ],
+          "directPatternIds": [
+            "43b-2A",
+            "43b-2D"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 40,
+          "coEnemies": [
+            "map5_lab_zemorg",
+            "eq3_lab_moth"
+          ]
+        }
+      ],
+      "original": {
+        "name": "侵蝕蔓ヴェルド",
+        "grade": "normal",
+        "role": "状態異常",
+        "level": 33,
+        "types": [
+          "plant"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 2741,
+          "str": 336,
+          "mag": 346,
+          "def": 61,
+          "res": 67,
+          "spd": 74,
+          "mp": 30
+        },
+        "weak": [
+          "blunt",
+          "ice",
+          "water"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "freeze": "◎",
+          "bind": "△"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "突き",
+            "kind": "attack",
+            "type": "physical",
+            "element": "pierce",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "毒蔓棘",
+            "kind": "attack",
+            "type": "physical",
+            "element": "pierce",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 40,
+            "mp": 2,
+            "cooldown": 1,
+            "ailments": [
+              {
+                "id": "poison",
+                "rate": 0.68
+              }
+            ],
+            "when": {
+              "targetLacks": "poison"
+            }
+          },
+          {
+            "id": "residue",
+            "name": "毒蔓棘・残滓",
+            "kind": "attack",
+            "type": "physical",
+            "element": "pierce",
+            "targets": 1,
+            "power": 0.65,
+            "weight": 20,
+            "mp": 3,
+            "cooldown": 2,
+            "ailments": [
+              {
+                "id": "poison",
+                "rate": 0.4
+              },
+              {
+                "id": "blind",
+                "rate": 0.22
+              }
+            ]
+          }
+        ],
+        "material": {
+          "id": "eq3_lab_vine_mat",
+          "name": "侵蝕蔓の棘",
+          "star": 6,
+          "essence": "life_2",
+          "previousEssence": null
+        },
+        "newRewards": {
+          "exp": 121,
+          "ap": 30
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "毒蔓棘",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 40,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "poison",
+              "rate": 0.68
+            }
+          ],
+          "when": {
+            "targetLacks": "poison"
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "複数異常の重複付与を整理"
+      ],
+      "notes": []
+    },
+    {
+      "id": "eq3_lab_moth",
+      "name": "実験翅モルファ",
+      "grade": "normal",
+      "role": "妨害",
+      "theme": "単一の異常・行動制限に特化",
+      "primary": "侵蝕鱗粉／侵蝕鱗粉・拡散",
+      "counters": [
+        "blind治療・耐性",
+        "RES・属性耐性・沈黙",
+        "全体回復・範囲対策"
+      ],
+      "coRoles": [
+        "状態異常",
+        "妨害"
+      ],
+      "locations": [
+        {
+          "site": "map5_corrosion_lab",
+          "star": 6,
+          "section": "43a",
+          "floors": [
+            1,
+            2,
+            3
+          ],
+          "directPatternIds": [
+            "43a-2B",
+            "43a-2D"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 35,
+          "coEnemies": [
+            "eq3_lab_vine",
+            "map5_lab_frith"
+          ]
+        },
+        {
+          "site": "map5_corrosion_lab",
+          "star": 6,
+          "section": "43b",
+          "floors": [
+            4,
+            5
+          ],
+          "directPatternIds": [
+            "43b-2C",
+            "43b-2D"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 30,
+          "coEnemies": [
+            "map5_seal_shivra",
+            "eq3_lab_vine"
+          ]
+        }
+      ],
+      "original": {
+        "name": "実験翅モルファ",
+        "grade": "normal",
+        "role": "妨害",
+        "level": 34,
+        "types": [
+          "insect"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 2555,
+          "str": 305,
+          "mag": 443,
+          "def": 58,
+          "res": 79,
+          "spd": 84,
+          "mp": 34
+        },
+        "weak": [
+          "slash",
+          "pierce",
+          "fire"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "闇弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "侵蝕鱗粉",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 40,
+            "mp": 2,
+            "cooldown": 1,
+            "ailments": [
+              {
+                "id": "blind",
+                "rate": 0.48
+              }
+            ],
+            "when": {
+              "targetLacks": "blind"
+            }
+          },
+          {
+            "id": "disrupt",
+            "name": "侵蝕鱗粉・拡散",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 2,
+            "power": 0.42,
+            "weight": 18,
+            "mp": 3,
+            "cooldown": 2,
+            "ailments": [
+              {
+                "id": "blind",
+                "rate": 0.2
+              }
+            ]
+          }
+        ],
+        "material": {
+          "id": "eq3_lab_moth_mat",
+          "name": "変異鱗粉",
+          "star": 6,
+          "essence": "wing_bug_2",
+          "previousEssence": null
+        },
+        "newRewards": {
+          "exp": 124,
+          "ap": 30
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "闇弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 1,
+          "weight": 52,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "侵蝕鱗粉",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 35,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "blind",
+              "rate": 0.48
+            }
+          ],
+          "when": {
+            "targetLacks": "blind"
+          }
+        },
+        {
+          "id": "disrupt",
+          "name": "侵蝕鱗粉・拡散",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 2,
+          "power": 0.42,
+          "weight": 13,
+          "mp": 3,
+          "cooldown": 3,
+          "ailments": [
+            {
+              "id": "blind",
+              "rate": 0.2
+            }
+          ],
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "範囲妨害の再使用制限",
+        "範囲妨害の重み調整",
+        "範囲技の最低対象人数を明示"
+      ],
+      "notes": []
+    },
+    {
+      "id": "eq3_core_spirit",
+      "name": "機核霊アニマ",
+      "grade": "normal",
+      "role": "支援",
+      "theme": "仲間の能力を強化する",
+      "primary": "機核の共鳴",
+      "counters": [
+        "強化解除・集中撃破",
+        "RES・属性耐性・沈黙"
+      ],
+      "coRoles": [
+        "護衛",
+        "状態異常"
+      ],
+      "locations": [
+        {
+          "site": "map5_ancient_city_heart",
+          "star": 6,
+          "section": "44a",
+          "floors": [
+            1,
+            2
+          ],
+          "directPatternIds": [
+            "44a-2A",
+            "44a-2D"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 30,
+          "coEnemies": [
+            "map5_alloy_jargo",
+            "map5_core_vohld"
+          ]
+        },
+        {
+          "site": "map5_ancient_city_heart",
+          "star": 6,
+          "section": "44b",
+          "floors": [
+            4,
+            5,
+            6
+          ],
+          "directPatternIds": [
+            "44b-2A"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 20,
+          "coEnemies": [
+            "map5_core_vohld"
+          ]
+        }
+      ],
+      "original": {
+        "name": "機核霊アニマ",
+        "grade": "normal",
+        "role": "支援",
+        "level": 36,
+        "types": [
+          "spirit"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 2634,
+          "str": 270,
+          "mag": 389,
+          "def": 65,
+          "res": 79,
+          "spd": 79,
+          "mp": 41
+        },
+        "weak": [
+          "slash",
+          "earth",
+          "water"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "weaken": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "雷弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "thunder",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "機核の共鳴",
+            "kind": "buff",
+            "type": "magic",
+            "targets": "otherEnemy",
+            "stat": "mag",
+            "rate": 0.22,
+            "turns": 3,
+            "weight": 35,
+            "mp": 3,
+            "cooldown": 2,
+            "when": {
+              "targetNotBuffed": "mag"
+            }
+          }
+        ],
+        "material": {
+          "id": "eq3_core_spirit_mat",
+          "name": "機霊の核片",
+          "star": 6,
+          "essence": "spirit_2",
+          "previousEssence": null
+        },
+        "newRewards": {
+          "exp": 132,
+          "ap": 32
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "雷弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "thunder",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 71,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "機核の共鳴",
+          "kind": "buff",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "stat": "mag",
+          "rate": 0.22,
+          "turns": 3,
+          "weight": 29,
+          "mp": 3,
+          "cooldown": 3,
+          "when": {
+            "targetNotBuffed": "mag",
+            "minOtherEnemies": 1,
+            "excludeEnemyIds": [
+              "eq3_core_spirit"
+            ]
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "単独時の支援候補除外を明示",
+        "支援対象の手番・効果を踏まえ重みを調整",
+        "支援再付与による足止めを抑制"
+      ],
+      "notes": [
+        "仲間1体のMAG+22%・3行動。"
+      ]
+    },
+    {
+      "id": "eq3_sealed_dragon",
+      "name": "封竜ヴァルザ",
+      "grade": "normal",
+      "role": "重戦士",
+      "theme": "強い単体攻撃または自己強化",
+      "primary": "封炎の爪",
+      "counters": [
+        "予告対処・中断",
+        "DEF・物理軽減"
+      ],
+      "coRoles": [
+        "護衛"
+      ],
+      "locations": [
+        {
+          "site": "map5_sector_zero",
+          "star": 7,
+          "section": "45a",
+          "floors": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "directPatternIds": [
+            "45a-1D",
+            "45a-2C"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 24,
+          "coEnemies": [
+            "eq3_sealed_golem"
+          ]
+        }
+      ],
+      "original": {
+        "name": "封竜ヴァルザ",
+        "grade": "normal",
+        "role": "重戦士",
+        "level": 43,
+        "types": [
+          "dragon"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 6958,
+          "str": 567,
+          "mag": 266,
+          "def": 115,
+          "res": 68,
+          "spd": 42,
+          "mp": 23
+        },
+        "weak": [
+          "pierce",
+          "ice",
+          "water"
+        ],
+        "resist": [
+          "fire"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "斬撃",
+            "kind": "attack",
+            "type": "physical",
+            "element": "slash",
+            "targets": 1,
+            "power": 1.04,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "封炎の爪",
+            "kind": "charge",
+            "type": "physical",
+            "element": "fire",
+            "targets": 1,
+            "power": 1.82,
+            "weight": 34,
+            "mp": 4,
+            "cooldown": 3,
+            "chargeGroup": "charge",
+            "selector": "lowestHpRatio",
+            "release": "endOfNextRound",
+            "when": {
+              "fromRound": 2
+            }
+          }
+        ],
+        "material": {
+          "id": "eq3_sealed_dragon_mat",
+          "name": "封竜鱗",
+          "star": 7,
+          "essence": "beast_dragon_3",
+          "previousEssence": null
+        },
+        "newRewards": {
+          "exp": 162,
+          "ap": 40
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "斬撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "slash",
+          "targets": 1,
+          "power": 1.04,
+          "weight": 64,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "封炎の爪",
+          "kind": "charge",
+          "type": "physical",
+          "element": "fire",
+          "targets": 1,
+          "power": 1.82,
+          "weight": 36,
+          "mp": 4,
+          "cooldown": 3,
+          "chargeGroup": "charge",
+          "selector": "lowestHpRatio",
+          "release": "endOfNextRound",
+          "when": {
+            "fromRound": 2
+          }
+        }
+      ],
+      "status": "重み正規化のみ",
+      "changes": [
+        "元の比率を100へ丸め"
+      ],
+      "notes": []
+    },
+    {
+      "id": "eq3_sealed_golem",
+      "name": "禁衛ゴルヴァ",
+      "grade": "normal",
+      "role": "護衛",
+      "theme": "単体攻撃の撃破順を変える",
+      "primary": "禁衛の巨盾",
+      "counters": [
+        "範囲攻撃・護衛消費",
+        "DEF・物理軽減"
+      ],
+      "coRoles": [
+        "妨害",
+        "重戦士"
+      ],
+      "locations": [
+        {
+          "site": "map5_sector_zero",
+          "star": 7,
+          "section": "45a",
+          "floors": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "directPatternIds": [
+            "45a-1E",
+            "45a-2B",
+            "45a-2C"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 24,
+          "coEnemies": [
+            "map5_null_eyris",
+            "eq3_sealed_dragon"
+          ]
+        }
+      ],
+      "original": {
+        "name": "禁衛ゴルヴァ",
+        "grade": "normal",
+        "role": "護衛",
+        "level": 42,
+        "types": [
+          "golem"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 6106,
+          "str": 391,
+          "mag": 315,
+          "def": 138,
+          "res": 102,
+          "spd": 51,
+          "mp": 32
+        },
+        "weak": [
+          "blunt",
+          "earth",
+          "thunder"
+        ],
+        "resist": [
+          "slash"
+        ],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "poison": "×",
+          "bleed": "×",
+          "paralysis": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "打撃",
+            "kind": "attack",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "禁衛の巨盾",
+            "kind": "cover",
+            "type": "physical",
+            "targets": "otherEnemy",
+            "weight": 38,
+            "mp": 1,
+            "cooldown": 1,
+            "selector": "lowestHpRatio"
+          },
+          {
+            "id": "guardBash",
+            "name": "盾返し",
+            "kind": "attack",
+            "type": "physical",
+            "element": "blunt",
+            "targets": 2,
+            "power": 0.62,
+            "weight": 22,
+            "mp": 2,
+            "cooldown": 1
+          }
+        ],
+        "material": {
+          "id": "eq3_sealed_golem_mat",
+          "name": "禁衛核片",
+          "star": 7,
+          "essence": "machine_3",
+          "previousEssence": null
+        },
+        "newRewards": {
+          "exp": 162,
+          "ap": 40
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "打撃",
+          "kind": "attack",
+          "type": "physical",
+          "element": "blunt",
+          "targets": 1,
+          "power": 1,
+          "weight": 67,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "禁衛の巨盾",
+          "kind": "cover",
+          "type": "physical",
+          "targets": "otherEnemy",
+          "weight": 33,
+          "mp": 1,
+          "cooldown": 2,
+          "selector": "lowestHpRatio",
+          "when": {
+            "excludeEnemyIds": [
+              "eq3_sealed_golem"
+            ],
+            "uncoveredTarget": true,
+            "targetHpAtMost": 70
+          },
+          "effect": {
+            "intercepts": 1
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "護衛同士の連鎖を避け、個体別の護衛条件を明示",
+        "護衛回数1を明記",
+        "護衛専門と攻撃兼任の再使用差",
+        "護衛タイプ別の重み",
+        "汎用盾返しを省き護衛役の個性を明確化"
+      ],
+      "notes": [
+        "負傷者護衛。同じ一撃への連鎖なし、全体攻撃には護衛しない。"
+      ]
+    },
+    {
+      "id": "eq3_sealed_spirit",
+      "name": "封霊ルクシア",
+      "grade": "normal",
+      "role": "魔法",
+      "theme": "属性魔法と範囲の使い分け",
+      "primary": "封晶の光",
+      "counters": [
+        "RES・属性耐性・沈黙",
+        "全体回復・範囲対策"
+      ],
+      "coRoles": [
+        "強襲"
+      ],
+      "locations": [
+        {
+          "site": "map5_sector_zero",
+          "star": 7,
+          "section": "45a",
+          "floors": [
+            1,
+            2,
+            3,
+            4
+          ],
+          "directPatternIds": [
+            "45a-1F",
+            "45a-2A"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 23,
+          "coEnemies": [
+            "map5_null_rheza"
+          ]
+        }
+      ],
+      "original": {
+        "name": "封霊ルクシア",
+        "grade": "normal",
+        "role": "魔法",
+        "level": 43,
+        "types": [
+          "spirit"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 3275,
+          "str": 252,
+          "mag": 642,
+          "def": 51,
+          "res": 115,
+          "spd": 67,
+          "mp": 44
+        },
+        "weak": [
+          "pierce",
+          "water",
+          "dark"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "weaken": "◎"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "光弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "light",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "封晶の光",
+            "kind": "charge",
+            "type": "magic",
+            "element": "ice",
+            "targets": "all",
+            "power": 0.8,
+            "weight": 34,
+            "mp": 4,
+            "cooldown": 3,
+            "chargeGroup": "charge",
+            "release": "endOfNextRound",
+            "when": {
+              "fromRound": 2
+            }
+          },
+          {
+            "id": "spellFan",
+            "name": "光弾の拡散",
+            "kind": "attack",
+            "type": "magic",
+            "element": "light",
+            "targets": 3,
+            "power": 0.57,
+            "weight": 22,
+            "mp": 3,
+            "cooldown": 1
+          }
+        ],
+        "material": {
+          "id": "eq3_sealed_spirit_mat",
+          "name": "封晶の霊片",
+          "star": 7,
+          "essence": "spirit_3",
+          "previousEssence": null
+        },
+        "newRewards": {
+          "exp": 162,
+          "ap": 40
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "光弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "light",
+          "targets": 1,
+          "power": 1,
+          "weight": 71,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "封晶の光",
+          "kind": "attack",
+          "type": "magic",
+          "element": "ice",
+          "targets": 3,
+          "power": 0.57,
+          "weight": 29,
+          "mp": 3,
+          "cooldown": 2,
+          "when": {
+            "minPlayerTargets": 2
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "ため攻撃を即時技へ変更し通常戦の待ち時間を減らす",
+        "即時氷範囲に絞り光範囲技を外す"
+      ],
+      "notes": []
+    },
+    {
+      "id": "eq3_sealed_moth",
+      "name": "禁翅ヴェルム",
+      "grade": "normal",
+      "role": "状態異常",
+      "theme": "特定異常の治療・耐性に価値を持たせる",
+      "primary": "禁翅の鱗粉／禁翅の鱗粉・残滓",
+      "counters": [
+        "paralysis治療・耐性",
+        "RES・属性耐性・沈黙",
+        "DEF・物理軽減"
+      ],
+      "coRoles": [
+        "狙撃",
+        "回復"
+      ],
+      "locations": [
+        {
+          "site": "map5_sector_zero",
+          "star": 7,
+          "section": "45b",
+          "floors": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "directPatternIds": [
+            "45b-1E",
+            "45b-2A",
+            "45b-2C"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 32,
+          "coEnemies": [
+            "map5_null_zenrak",
+            "eq3_sealed_tree"
+          ]
+        }
+      ],
+      "original": {
+        "name": "禁翅ヴェルム",
+        "grade": "normal",
+        "role": "状態異常",
+        "level": 44,
+        "types": [
+          "insect"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 3684,
+          "str": 378,
+          "mag": 421,
+          "def": 71,
+          "res": 85,
+          "spd": 77,
+          "mp": 35
+        },
+        "weak": [
+          "blunt",
+          "ice",
+          "wind"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {},
+        "actions": [
+          {
+            "id": "basic",
+            "name": "突き",
+            "kind": "attack",
+            "type": "physical",
+            "element": "pierce",
+            "targets": 1,
+            "power": 1,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "禁翅の鱗粉",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 40,
+            "mp": 2,
+            "cooldown": 1,
+            "ailments": [
+              {
+                "id": "paralysis",
+                "rate": 0.38
+              }
+            ],
+            "when": {
+              "targetLacks": "paralysis"
+            }
+          },
+          {
+            "id": "residue",
+            "name": "禁翅の鱗粉・残滓",
+            "kind": "attack",
+            "type": "magic",
+            "element": "dark",
+            "targets": 1,
+            "power": 0.65,
+            "weight": 20,
+            "mp": 3,
+            "cooldown": 2,
+            "ailments": [
+              {
+                "id": "paralysis",
+                "rate": 0.4
+              },
+              {
+                "id": "poison",
+                "rate": 0.22
+              }
+            ]
+          }
+        ],
+        "material": {
+          "id": "eq3_sealed_moth_mat",
+          "name": "禁翅片",
+          "star": 7,
+          "essence": "wing_bug_3",
+          "previousEssence": null
+        },
+        "newRewards": {
+          "exp": 162,
+          "ap": 40
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "突き",
+          "kind": "attack",
+          "type": "physical",
+          "element": "pierce",
+          "targets": 1,
+          "power": 1,
+          "weight": 50,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "禁翅の鱗粉",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 33,
+          "mp": 2,
+          "cooldown": 1,
+          "ailments": [
+            {
+              "id": "paralysis",
+              "rate": 0.38
+            }
+          ],
+          "when": {
+            "targetLacks": "paralysis"
+          }
+        },
+        {
+          "id": "residue",
+          "name": "禁翅の鱗粉・残滓",
+          "kind": "attack",
+          "type": "magic",
+          "element": "dark",
+          "targets": 1,
+          "power": 0.65,
+          "weight": 17,
+          "mp": 3,
+          "cooldown": 2,
+          "ailments": [
+            {
+              "id": "paralysis",
+              "rate": 0.4
+            }
+          ],
+          "when": {
+            "targetLacks": "paralysis"
+          }
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "麻痺に特化し毒を外す",
+        "単体異常の再付与候補を抑制"
+      ],
+      "notes": []
+    },
+    {
+      "id": "eq3_sealed_tree",
+      "name": "封樹アルラ",
+      "grade": "normal",
+      "role": "回復",
+      "theme": "負傷した仲間を回復する",
+      "primary": "古樹の再生",
+      "counters": [
+        "回復役優先・沈黙",
+        "RES・属性耐性・沈黙"
+      ],
+      "coRoles": [
+        "状態異常"
+      ],
+      "locations": [
+        {
+          "site": "map5_sector_zero",
+          "star": 7,
+          "section": "45b",
+          "floors": [
+            6,
+            7,
+            8,
+            9
+          ],
+          "directPatternIds": [
+            "45b-1F",
+            "45b-2B",
+            "45b-2C"
+          ],
+          "seasonalPatternIds": [],
+          "directWeight": 30,
+          "coEnemies": [
+            "map5_null_lyssa",
+            "eq3_sealed_moth"
+          ]
+        }
+      ],
+      "original": {
+        "name": "封樹アルラ",
+        "grade": "normal",
+        "role": "回復",
+        "level": 44,
+        "types": [
+          "plant"
+        ],
+        "season": "all",
+        "stats": {
+          "hp": 3244,
+          "str": 276,
+          "mag": 534,
+          "def": 59,
+          "res": 111,
+          "spd": 74,
+          "mp": 46
+        },
+        "weak": [
+          "blunt",
+          "fire",
+          "water"
+        ],
+        "resist": [],
+        "strongWeak": [],
+        "immune": [],
+        "statusAffinity": {
+          "burn": "◎",
+          "bind": "△"
+        },
+        "actions": [
+          {
+            "id": "basic",
+            "name": "石弾",
+            "kind": "attack",
+            "type": "magic",
+            "element": "earth",
+            "targets": 1,
+            "power": 0.82,
+            "weight": 60,
+            "mp": 0,
+            "cooldown": 0
+          },
+          {
+            "id": "signature",
+            "name": "古樹の再生",
+            "kind": "heal",
+            "type": "magic",
+            "targets": "otherEnemy",
+            "weight": 55,
+            "mp": 3,
+            "cooldown": 2,
+            "rate": 0.25,
+            "selector": "lowestHpRatio",
+            "when": {
+              "targetHpAtMost": 55
+            }
+          },
+          {
+            "id": "defend",
+            "name": "石弾の波",
+            "kind": "attack",
+            "type": "magic",
+            "element": "earth",
+            "targets": 2,
+            "power": 0.52,
+            "weight": 20,
+            "mp": 2,
+            "cooldown": 1
+          }
+        ],
+        "material": {
+          "id": "eq3_sealed_tree_mat",
+          "name": "封樹の根片",
+          "star": 7,
+          "essence": "life_3",
+          "previousEssence": null
+        },
+        "newRewards": {
+          "exp": 162,
+          "ap": 40
+        }
+      },
+      "actions": [
+        {
+          "id": "basic",
+          "name": "石弾",
+          "kind": "attack",
+          "type": "magic",
+          "element": "earth",
+          "targets": 1,
+          "power": 0.82,
+          "weight": 60,
+          "mp": 0,
+          "cooldown": 0
+        },
+        {
+          "id": "signature",
+          "name": "古樹の再生",
+          "kind": "heal",
+          "type": "magic",
+          "targets": "otherEnemy",
+          "weight": 40,
+          "mp": 3,
+          "cooldown": 3,
+          "rate": 0.25,
+          "selector": "lowestHpRatio",
+          "when": {
+            "targetHpAtMost": 40
+          },
+          "maxUses": 1
+        }
+      ],
+      "status": "性能・条件変更",
+      "changes": [
+        "回復閾値を個体の役割別に分離",
+        "回復の戦闘内回数を制限",
+        "回復の繰返しを抑制",
+        "回復抽選重みを役割別に設定",
+        "緊急回復役は範囲攻撃を外し、回復役の優先撃破を明確化"
+      ],
+      "notes": [
+        "仲間のみ回復、40%以下、最大HP25%、1回。"
+      ]
+    }
+  ]
+}
