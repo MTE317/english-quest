@@ -1,6 +1,7 @@
 const {chromium}=require(process.env.PLAYWRIGHT_MODULE??'playwright');
 const assert=require('node:assert/strict');
 const base=process.env.BASE_URL??'http://127.0.0.1:8853';
+const revision=Number(process.env.EXPECTED_REVISION??2);
 (async()=>{
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH??'/usr/bin/chromium',args:['--no-sandbox'],...(process.env.BROWSER_PROXY?{proxy:{server:process.env.BROWSER_PROXY}}:{})});
   try {
@@ -20,11 +21,11 @@ const base=process.env.BASE_URL??'http://127.0.0.1:8853';
     });
     const run=await read();
     assert.equal(run.dungeonId,'map1_grassland');
-    assert.equal(run.enemyTacticsRevision,1);
+    assert.equal(run.enemyTacticsRevision,revision);
     await page.reload();
     await page.locator('.battle-enemy').first().waitFor();
     const resumed=await read();
-    assert.equal(resumed.enemyTacticsRevision,1);
+    assert.equal(resumed.enemyTacticsRevision,revision);
     assert.ok(resumed.battle.enemies.every(e=>e.skillProfile.skills.reduce((n,s)=>n+s.weight,0)===100));
     assert.deepEqual(resumed.battle.enemies.map(e=>e.skillProfile),run.battle.enemies.map(e=>e.skillProfile));
     assert.deepEqual(errors,[]);
