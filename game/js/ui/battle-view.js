@@ -377,7 +377,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       }))
       : [];
     const hits = Array.isArray(previousHits) ? [...previousHits, ...nextHits] : nextHits;
-    if (!saveProgress()) return;
+    if (saveProgress() === false) return;
     if (b.result) {
       if (hits.length || enemyActions.length) {
         drawField(null);
@@ -1035,7 +1035,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       rewards.answers += 1;
       rewards.total += correct ? weights[q.reason] ?? 1 : 1;
       const hits = collectBattleHits(b, () => resolvePending(data, g, b, correct));
-      if (!saveProgress()) return;
+      if (saveProgress() === false) return;
 
       drawField(actor, {}, action);
       showPanel(title, [
