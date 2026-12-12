@@ -20,5 +20,6 @@ export function withStar2EnemyStats(data) {
       bounty: [18, 20], strong: [18, 20] }[role] ?? [11, 17];
     assert.ok(stats.level >= min && stats.level <= max, id);
   }
-  return { ...data, encounterStatsByStar: new Map([[2, profiles]]) };
+  // The independent ★2 comparison must not inherit published ★3–7 pins.
+  return { ...data, encounterStatPreview: undefined, encounterStatsByStar: new Map([[2, profiles]]) };
 }
