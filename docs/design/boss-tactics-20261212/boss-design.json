@@ -191,7 +191,7 @@
     {
       "id": "map1_castle_mordred",
       "theme": "重甲と防御崩し",
-      "counter": "打・光、DEF低下、解除、スタン、護衛役より回復役を優先する選択も可",
+      "counter": "打・光、DEF低下、解除、スタン、取り巻きの回復や妨害を優先して処理",
       "affinityChanges": "—",
       "mechanic": "重甲は通常の解除可能DEFバフ。予告は重甲がなくても候補に残す。",
       "actions": [
@@ -761,7 +761,7 @@
       "theme": "高消費魔法と節約",
       "counter": "斬・氷、火傷、沈黙、魔力漏出、闇耐性",
       "affinityChanges": "—",
-      "mechanic": "自己MPを回復する新技は持たせず、MP不足で物理代替通常攻撃へ。",
+      "mechanic": "自己MPを回復する新技は持たせない。MP不足時はMP0の闇弾、沈黙時は物理代替通常攻撃。",
       "actions": [
         {
           "id": "basic",
@@ -1343,7 +1343,7 @@
       "theme": "樹皮の装甲と束縛",
       "counter": "打・氷、火傷・麻痺、DEF低下・解除",
       "affinityChanges": "—",
-      "mechanic": "単独戦。自己防御と束縛が主題、ためなし。",
+      "mechanic": "単独戦。自己防御と束縛が主題、ためなし。 全体通常攻撃を個性として残す（威力は比較候補）。",
       "actions": [
         {
           "id": "basic",
@@ -1351,8 +1351,8 @@
           "kind": "attack",
           "type": "physical",
           "element": "blunt",
-          "target": 2,
-          "power": 0.944,
+          "target": "all",
+          "power": 0.55,
           "weight": 50,
           "mp": 0,
           "cooldown": 0,
@@ -3595,7 +3595,7 @@
       "theme": "火傷と条件追撃",
       "counter": "打・氷、出血、火傷治療・耐性、火耐性",
       "affinityChanges": "—",
-      "mechanic": "火傷連携は既存の条件機構。ためなし。",
+      "mechanic": "火傷連携は既存の条件機構。ためなし。 全体通常攻撃を個性として残す（威力は比較候補）。",
       "actions": [
         {
           "id": "basic",
@@ -3603,8 +3603,8 @@
           "kind": "attack",
           "type": "physical",
           "element": "slash",
-          "target": 2,
-          "power": 0.85,
+          "target": "all",
+          "power": 0.623,
           "weight": 40,
           "mp": 0,
           "cooldown": 0,
@@ -4547,7 +4547,7 @@
       "theme": "防護切替",
       "counter": "打・雷、麻痺・暗闇、防御低下・解除",
       "affinityChanges": "—",
-      "mechanic": "物理と魔法のDEF/RESバフを切替。新機構不要な候補として同時維持を許す比較も残す。",
+      "mechanic": "第一候補はDEF/RESバフが排他的（新たな防護で旧防護を解除）。既存処理のみの対照では同時維持を許す。いずれも解除可能、同一バフ有効中は再使用不可。",
       "actions": [
         {
           "id": "basic",
@@ -5118,7 +5118,7 @@
       "theme": "三段階の総合戦",
       "counter": "斬・炎、火傷・出血、解呪、属性防護、MP管理・奥義",
       "affinityChanges": "—",
-      "mechanic": "新機構：HP70%以下で中盤、35%以下で終盤。HP・MP・状態異常・CDは保持。閾値跨ぎは現在HPに合う形態へ一度切替、無料攻撃なし。終盤予告1回のみ優先。",
+      "mechanic": "新機構：HP70%以下で中盤、35%以下で終盤。HP・MP・状態異常・CDは保持。閾値跨ぎは現在HPに合う形態へ一度切替、無料攻撃なし。終盤予告1回のみ優先。 全体通常攻撃を個性として残す（威力は比較候補）。",
       "actions": [
         {
           "id": "basic",
@@ -5126,8 +5126,8 @@
           "kind": "attack",
           "type": "magic",
           "element": "none",
-          "target": 2,
-          "power": 0.85,
+          "target": "all",
+          "power": 0.651,
           "weight": 35,
           "mp": 0,
           "cooldown": 0,
