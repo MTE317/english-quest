@@ -6,7 +6,8 @@ import { describeSkillForUI, describeSkillEffect } from '../js/skill-effects.js'
 import { skillWeaponText } from '../js/ui/skill-presentation.js';
 import { describeCommonSkillForUI } from '../js/skill-ui-copy.js';
 import { effectiveSkill, skillMaxLevel } from '../js/growth.js';
-import { realGameData } from './helpers.js';
+import { buildGameData, GAME_FILES } from '../js/gamedata.js';
+import { readCsv, readRankJobRulesJson, realGameData } from './helpers.js';
 
 const readSpec = name => JSON.parse(readFileSync(new URL('../../docs/specs/' + name, import.meta.url), 'utf8'));
 const basic = readSpec('basic-job-skill-ui-text-v1.json');
@@ -70,7 +71,7 @@ test('前回調整した追加・伝説職は全Lvで短い文を表示し、旧
       const legacy = effectiveSkill(data, member, base, { generation: 0 });
       ranks.push(Boolean(current.effect.ui_description));
       if (!current.effect.ui_description) continue; // future balance-only changes need not set copy
-      assert.equal(describeSkillForUI(data, current, level), current.effect.ui_description);
+      assert.equal(describeSkillForUI(data, current, level).split(' 治療対象：')[0], current.effect.ui_description);
       assert.ok(current.effect.ui_description.length <= 80, id + ' Lv' + level);
       assert.equal(legacy.effect.ui_description, undefined);
       assert.equal(describeSkillEffect(data, current), current.effect.description);
@@ -112,7 +113,7 @@ test('全職と共通パッシブは、現行・旧世代の全Lvで倍率や効
       const current = effectiveSkill(data, { learned: [skill.id] }, skill, { generation, level });
       const text = describeSkillForUI(data, current, level);
       const maxLength = skill.kind === 'passive' ? 50 : skill.isFinal ? 55 : 80;
-      verify(text, skill.id + ' Lv' + level + ' gen' + generation, maxLength);
+      verify(text.split(' 治療対象：')[0], skill.id + ' Lv' + level + ' gen' + generation, maxLength);
       assert.doesNotMatch(text, /装備(?:条件|中|時|すると|が必要)/u, skill.id);
     }
   }
@@ -140,4 +141,28 @@ test('装備条件欄に武器・盾を表示し、説明には戦闘中の発�
   const guard = data.skills.get('knight_A01');
   assert.equal(skillWeaponText(data, guard), '条件なし（盾・大盾装備で軽減効果が上がる）');
   assert.doesNotMatch(describeSkillForUI(data, guard), /盾|装備条件/);
+});
+
+test('刷新版の奥義はEX消費の前置きを省き、治療スキルは実際の対象と解除数を表示する', () => {
+  const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key, file]) =>
+    [key, file.endsWith('.json') ? readRankJobRulesJson(file) : readCsv(file).rows]));
+  raw.warriorSkillRefresh.enabled = raw.warriorSkillRefresh.publish;
+  const data = buildGameData(raw);
+  const describe = (id, level = 1) => describeSkillForUI(data,
+    effectiveSkill(data, { learned: [id] }, data.skills.get(id), { level }));
+
+  assert.equal(describe('V2-warrior-U01'), '敵全体に武器攻撃。命中すると一定確率で対象のDEFを3行動下げる。');
+  for (const skill of data.skills.values()) {
+    if (skill.isFinal) assert.doesNotMatch(describeSkillForUI(data, skill), /EX\s*100(?:を消費して|で)/, skill.id);
+  }
+
+  const general = '毒・猛毒・火傷・出血・睡眠・暗闇・麻痺・凍結・束縛・恐怖・混乱・沈黙・封印';
+  assert.equal(describe('V2-white_mage-A03'), `味方1人の状態異常を1種類治す。 治療対象：${general}。`);
+  assert.equal(describe('V2-white_mage-A11'), `味方全員の状態異常をそれぞれ1種類治す。 治療対象：${general}。`);
+  assert.equal(describe('V2-white_mage-A13'), '味方1人の石化を解除する。');
+  assert.doesNotMatch(describe('white_mage_A03', 1), /火傷|出血/);
+  assert.match(describe('white_mage_A03', 2), /火傷・出血/);
+  assert.doesNotMatch(describe('V2-shrine_maiden-A02'), /石化|死の宣告|挑発/);
+  assert.match(describe('V2-shrine_maiden-U01').split('治療対象：')[1], /石化.*死の宣告/);
+  assert.match(describe('V2-apothecary-A03'), /治療対象：睡眠・麻痺・凍結・スタン/);
 });

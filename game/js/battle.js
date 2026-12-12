@@ -1,3 +1,6 @@
+import {
+  arcanaCureStatus, curedBy, danceCureIds, encourageCureIds, mysticCureStatus, universalCureStatus,
+} from './skill-cure-targets.js';
 import {legendFirst,legendValue,legendTarget,legendTargetBlock,legendBlock,firstLegendMpSave,firstLegendMpCost,
   legendDamage,legendFinish,legendOnCover,runLegendFirst} from './legend-first-skill-refresh.js';
 import {industryRule,industryMachine,repairable,industryGuardActive,industryTargetBlock,transformIndustry,industryDamage,industryPart,industryPartyDamage,industryPartyAccuracy,resolveIndustrySupport,industryAffinity,finishIndustryEnemy} from './industry-skill-refresh.js';
@@ -1119,7 +1122,7 @@ function legendaryUsefulAlly(data,game,b,i,skill,target){
   return '';
 }
 function legendaryCurable(data,a) {
-  return Object.keys(a.statuses??{}).some(id=>id!=='petrify'&&data.statusEffects.get(id)?.cure?.includes('万能薬'));
+  return Object.keys(a.statuses??{}).some(id=>id!=='petrify'&&universalCureStatus(data.statusEffects.get(id)));
 }
 function legendaryCanHeal(data,game,b,target) {
   const m=game.party[target];
@@ -1148,7 +1151,7 @@ function legendaryPending(data,game,b,i,skill,action){
 
 const supportContext={maxHp,shieldRoom:masterShieldRoom};
 function sovereignCurable(data,b,t) {
-  return Object.keys(b.allies[t]?.statuses??{}).filter(id=>data.statusEffects.get(id)?.cure?.includes('万能薬'));
+  return Object.keys(b.allies[t]?.statuses??{}).filter(id=>universalCureStatus(data.statusEffects.get(id)));
 }
 function sovereignBattleBlock(data,game,b,i,skill,t) {
   return sovereignSupportBlock(game,b,i,skill,t,{petrified:j=>isPetrified(b,j),curable:j=>sovereignCurable(data,b,j),
@@ -3002,7 +3005,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     revive:(t,rate)=>{const member=game.party[t];if(member.hp>0||isPetrified(b,t))return false;
       member.hp=Math.max(1,Math.round(maxHp(data,member)*rate*cm));recordRecovery(b,'ally',t,member.hp);return true;},
     cure:(t,count)=>{const candidates=Object.entries(b.allies[t].statuses??{}).filter(([id])=>
-      id!=='petrify'&&Boolean(data.statusEffects.get(id)?.cure?.includes('万能薬')))
+      id!=='petrify'&&universalCureStatus(data.statusEffects.get(id)))
       .sort((x,y)=>(x[1].turns??99)-(y[1].turns??99)).slice(0,count);
       for(const [id] of candidates)delete b.allies[t].statuses[id];return candidates.length;},
     putBuff:(t,key,value,turns)=>putBuff(b.allies[t].buffs,key,value,turns),
@@ -3648,7 +3651,7 @@ function applyMasterSkillRules(data, game, b, actor, skill, target, cm, action =
     if (count) log(b, '敵の強化を奪い、味方の次の技能を支えた');
   }
   if (rules.encourage && living.includes(target)) {
-    masterCure(data, game, b, actor, target, ['fear'], cm);
+    masterCure(data, game, b, actor, target, encourageCureIds, cm);
     grantMasterEffect(b, target, skill.id, {
       nextDamage: { direct: true, rate: rules.encourage.rate * cm }, remaining: rules.encourage.turns,
     });
@@ -3824,9 +3827,7 @@ function applyMysticAttackAfter(data, game, b, actor, target, skill, cm, result)
 }
 function mysticCureIds(data, b, target, rule) {
   const status = b.allies[target].statuses;
-  const allowed = Array.isArray(rule.cure) ? rule.cure : null;
-  return Object.keys(status).filter(id => id !== 'petrify' && (
-    allowed ? allowed.includes(id) : Boolean(data.statusEffects.get(id)?.cure?.length)))
+  return Object.keys(status).filter(id => mysticCureStatus(data, id, rule))
     .sort((left,right) => (status[left].turns ?? 0) - (status[right].turns ?? 0) || left.localeCompare(right));
 }
 
@@ -3963,9 +3964,8 @@ function applyCompanionSkillRules(data,game,b,actor,skill,target,cm,action,livin
     nextDamage:{tag:'',direct:rule.dance_direct_followup === true,rate:(rule.dance_next_damage+(ally.advancedAction?.rhythmSpent??0)*(rule.rhythm_bonus??0))*cm},
     source:actor,remaining:2});
   if(rule.dance_ultimate){
-    const cureable=new Set(['poison','toxic','burn','bleed','curse','bind','fear','silence','blind','confusion','charm','weaken']);
     for(const t of living){
-      const id=Object.keys(b.allies[t].statuses).filter(key=>cureable.has(key))
+      const id=Object.keys(b.allies[t].statuses).filter(key=>danceCureIds.includes(key))
         .sort((a,c)=>(b.allies[t].statuses[a].turns??0)-(b.allies[t].statuses[c].turns??0)||a.localeCompare(c))[0];
       if(id)cureAlly(data,game,b,t,status=>status.id===id);
       grantMasterEffect(b,t,`${skill.id}:damage`,{nextDamage:{tag:'',direct:rule.dance_direct_followup === true,rate:.10*cm},source:actor,remaining:2});
@@ -3973,7 +3973,6 @@ function applyCompanionSkillRules(data,game,b,actor,skill,target,cm,action,livin
     for(const e of livingEnemies(b))inflictByActor(data,game,b,actor,e,['charm',.35],cm);
   }
 }
-const arcanaSpecialStatuses=new Set(['petrify','doom','curse','charm']);
 function arcanaElementPart(data, member, skill, element) {
   if(!skill||masterTags(skill).some(t=>['reaction','trap','followup'].includes(t))) return 0;
   return passiveRules(data,member).reduce((sum,p)=>{
@@ -3982,8 +3981,10 @@ function arcanaElementPart(data, member, skill, element) {
   },0);
 }
 const arcanaAmpTarget=enemy=>Boolean(enemy?.hp>0&&['poison','toxic'].some(id=>enemy.statuses?.[id]&&!enemy.statuses[id].arcanaAmplified));
-const arcanaCureIds=(data,ally,rule)=>Object.keys(ally?.statuses??{}).filter(id=>data.statusEffects.has(id)
-  && (rule.ids?rule.ids.includes(id):!arcanaSpecialStatuses.has(id)));
+const arcanaCureIds=(data,ally,rule)=>Object.keys(ally?.statuses??{}).filter(id=>{
+  const status = data.statusEffects.get(id);
+  return status && arcanaCureStatus(status, rule);
+});
 const arcanaSinglePolarity=elements=>elements?.length===1&&['light','dark'].includes(elements[0])?elements[0]:null;
 function arcanaSkillPower(data,game,b,i,skill,action,spentMp){
   if(skill.skillRefreshVersion!==6)return skill;
@@ -4130,10 +4131,7 @@ function applyArcaneSkillRules(data,game,b,actor,skill,target,cm,action,living){
     arcaneShield(data,game,b,actor,t,skill,rules.after_party_shield.power*cm,rules.after_party_shield.turns);
 }
 
-/** status_effects.csv の cure 列（「毒消し・万能薬・清めの光」）にその名前があるか */
-export function curedBy(st, name) {
-  return String(st.cure ?? '').split('・').map((x) => x.trim()).includes(name);
-}
+export { curedBy };
 
 function cureAlly(data, game, b, j, pred, limit = Infinity) {
   const a = b.allies[j];

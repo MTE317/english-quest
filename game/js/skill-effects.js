@@ -1,5 +1,6 @@
 import { activeHealingGeneration, usesMndHealing } from './combat-rulebook.js?v=mnd-healing-1';
 import { revisedSkillCopy } from './skill-ui-copy.js?v=ordinary-rarity-ap-1';
+import { skillCureStatuses } from './skill-cure-targets.js';
 import { skillUIMessage } from './skill-ui-text.js?v=tactical-jobs-1';
 
 // スキル詳細用の説明。技能データの効果・属性・対象を共通の日本語へ変換する。
@@ -120,7 +121,7 @@ export function describeSkillEffect(data, skill, healing = Boolean(activeHealing
       parts.push(`倒れた味方一人を最大HPの${pct(effect.frac ?? .3)}で蘇生`);
       break;
     case 'cure': case 'cure_all': {
-      const cured = [...data.statusEffects.values()].filter((status) => String(status.cure ?? '').split('・').includes(skill.name)).map((status) => status.name);
+      const cured = skillCureStatuses(data, skill).map(status => status.name);
       parts.push(`${skill.kind === 'cure_all' ? '味方全員' : '味方一人'}の${cured.length ? cured.join('・') + 'を治す' : '状態異常を治療する（対応する状態異常なし）'}`);
       break;
     }
@@ -176,5 +177,11 @@ export function healingSkillReference(data, skill, battle = null) {
 /** ゲーム画面用の簡素説明。 */
 export function describeSkillForUI(data, skill, level = skill.level ?? 1) {
   const current = Math.max(1, Math.floor(Number(level) || 1));
-  return revisedSkillCopy(skill, current) ?? skillUIMessage(skill, current) ?? describeSkillEffect(data, skill);
+  const description = revisedSkillCopy(skill, current) ?? skillUIMessage(skill, current) ?? describeSkillEffect(data, skill);
+  const targets = skillCureStatuses(data, skill).map(status => status.name);
+  if (!targets.length) return description;
+  const text = description.replace(/一般状態異常|一般異常/g, '状態異常');
+  const list = targets.join('・');
+  if (text.includes(list) || (targets.length === 2 && text.includes(targets.join('か')))) return text;
+  return `${text} 治療対象：${list}。`;
 }

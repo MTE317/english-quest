@@ -1,10 +1,10 @@
+import { supportCureIds } from './skill-cure-targets.js';
 import { activeField, grantMasterEffect, passiveRules } from './job-combat.js?v=status-after-mnd-1';
 
 export const supportRule=skill=>skill?.effect?.rules?.support_refresh;
 const passives=(data,m)=>m.skillRefreshVersion>=4?passiveRules(data,m).filter(p=>p.support_refresh):[];
 const total=(data,m,key)=>passives(data,m).reduce((sum,p)=>sum+(p.support_refresh[key]??0),0);
 const statuses=data=>[...data.statusEffects.keys()].filter(id=>!['taunt','statdown'].includes(id));
-const cureIds=(data,mode)=>mode==='doom'?['doom']:statuses(data).filter(x=>mode==='all'||!['petrify','doom'].includes(x));
 const alive=(game,b,i)=>Boolean(game.party[i]?.hp>0&&!b.allies[i]?.statuses?.petrify);
 
 export function supportEntry(data,game,b) {
@@ -67,7 +67,7 @@ export function supportTargetBlock(data,game,b,i,skill,target,{maxHp}){
     ?'':'戦闘不能の味方を選んでください';
   if(!alive(game,b,target))return '生存している味方を選んでください';
   const a=b.allies[target];
-  if(r.cure&&!r.elementResist&&!cureIds(data,r.cure).some(id=>a.statuses[id]))return '治療できる状態異常がない';
+  if(r.cure&&!r.elementResist&&!supportCureIds(data,r.cure).some(id=>a.statuses[id]))return '治療できる状態異常がない';
   if(r.prevent&&Object.values(a.masterEffects??{}).some(e=>e.supportPrevention?.charges>0))return '状態異常予防が有効です';
   if(skill.kind==='heal'&&(game.party[target].hp>=maxHp(data,game.party[target])||
     Object.keys(a.statuses).some(id=>data.statusEffects.get(id)?.kind==='noheal')))return 'HPを回復できない';
@@ -79,7 +79,7 @@ export function supportSkillBlock(data,game,b,i,skill,ctx){
   if((r.fieldResist||r.releaseField)&&!activeField(game,b))return '属性の場がない';
   if(r.previousDance&&!b.allies[i].supportLastDance)return '直前に舞を使ってください';
   if(r.barrier&&!game.party.some((_,t)=>alive(game,b,t)&&ctx.shieldRoom(data,game,b,t,skill.id)>0))return '防護の空きがない';
-  if(r.cure==='general'&&skill.effect.tgt==='all'&&!game.party.some((_,t)=>alive(game,b,t)&&cureIds(data,'general').some(id=>b.allies[t].statuses[id])))
+  if(r.cure==='general'&&skill.effect.tgt==='all'&&!game.party.some((_,t)=>alive(game,b,t)&&supportCureIds(data,'general').some(id=>b.allies[t].statuses[id])))
     return '治療できる状態異常がない';
   if(!game.party.some((_,t)=>!supportTargetBlock(data,game,b,i,skill,t,ctx)))return '対象にできる味方がいない';
   return '';
@@ -116,7 +116,7 @@ export function applySupportSkill(data,game,b,i,skill,target,cm,action,ctx){
   for(const t of ts){
     if(r.cure){
       const before=Object.keys(b.allies[t].statuses).length;
-      ctx.cure(t,cureIds(data,r.cure),r.count??Infinity,Math.min(1,cm*shrine));
+      ctx.cure(t,supportCureIds(data,r.cure),r.count??Infinity,Math.min(1,cm*shrine));
       if(Object.keys(b.allies[t].statuses).length<before){
         const rate=total(data,m,'cureHeal');if(rate)ctx.rawHeal(t,ctx.maxHp(t)*rate*shrine);
       }

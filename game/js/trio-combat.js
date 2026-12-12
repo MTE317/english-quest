@@ -1,3 +1,4 @@
+import { medicineCureIds } from './skill-cure-targets.js';
 // 追加31〜33職の戦闘内資源。技能実行は battle.js の共通命中・回復処理を使う。
 import { passiveRules, grantMasterEffect, masterShieldRoom } from './job-combat.js?v=status-after-mnd-1';
 import { maxHp, maxMp } from './character.js?v=status-after-mnd-1';
@@ -12,12 +13,9 @@ const validMaterial = (data,id) => {
 };
 const healingItems = new Set(['potion','hi_potion','x_potion','elixir','grand_elixir']);
 const reviveItems = new Set(['revive_salts','life_drop']);
-const medicineDots = ['poison','toxic','burn','bleed'];
-const medicineControl = ['sleep','paralysis','freeze','fear','silence','seal','blind','confusion'];
-const medicineCombined = [...medicineDots,...medicineControl];
 const apothecaryTargets = new Map([
-  ['apothecary_A01',[]], ['apothecary_A02',medicineDots], ['apothecary_A03',medicineControl],
-  ['apothecary_A06',[]], ['apothecary_A08',[]], ['apothecary_A09',medicineCombined],
+  ['apothecary_A01',[]], ['apothecary_A02',medicineCureIds('apothecary_A02')], ['apothecary_A03',medicineCureIds('apothecary_A03')],
+  ['apothecary_A06',[]], ['apothecary_A08',[]], ['apothecary_A09',medicineCureIds('apothecary_A09')],
 ]);
 export function apothecaryEffectTargetBlock(data,game,b,skill,target) {
   if (battleCombatGeneration(data,b) !== DEX_COMBAT || !apothecaryTargets.has(skill.id)) return '';
@@ -154,7 +152,7 @@ export function runTrio(data,game,b,actor,skill,target,cm,action,ctx) {
     if(id==='apothecary_A01'){if(heal(target,at([.70,.85,1,1.15,1.30],L))>0)a.medicine=Math.min(3,a.medicine+1);}
     if(id==='apothecary_A02'||id==='apothecary_A03'){
       a.medicine--;
-      const ids=id.endsWith('A02')?medicineDots:medicineControl;
+      const ids=medicineCureIds(id);
       cure(target,ids,id.endsWith('A02')?at([1,2,2],L):at([1,1,2],L));
       heal(target,id.endsWith('A02')?at([.30,.45,.60],L):at([.30,.40,.50],L));
     }
@@ -180,10 +178,10 @@ export function runTrio(data,game,b,actor,skill,target,cm,action,ctx) {
     if(id==='apothecary_A09'){
       a.medicine-=2;heal(target,at([1,1.25,1.50],L));
       if(p('apothecary_P04')&&!a.medicineRefunded){a.medicineRefunded=true;a.medicine=Math.min(3,a.medicine+1);}
-      cure(target,medicineCombined,2);
+      cure(target,medicineCureIds(id),2);
     }
     if(id==='apothecary_U01')for(const t of allies()){
-      heal(t,.95);cure(t,medicineCombined,2);
+      heal(t,.95);cure(t,medicineCureIds(id),2);
     }
   }else if(id.startsWith('alchemist_')){
     const take=()=>a.reagents.shift(),place=(element,enhanced=false,remaining=at([2,2,3,3,4],L))=>
