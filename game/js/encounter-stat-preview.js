@@ -1,0 +1,52 @@
+// Experimental, opt-in enemy base stats.  Only the local preview injects these
+// tables. Each revision is immutable once a test save can refer to it.
+const statKeys = ['level','hp','str','mag','def','res','spd','mp'];
+export function levelBand(star, role) {
+  const end=star*10;
+  if (role==='regionalBoss'||role==='optionalBoss'||role==='boss') return [end,end];
+  if (role==='midboss') return [end-3,end-1];
+  if (role==='bounty'||role==='strong') return [end-2,end];
+  return [end-9,end-3];
+}
+
+export function installEncounterStatPreview(data, config) {
+  if (config == null) return data;
+  if (!Array.isArray(config) || !config.length) throw Error('敵能力の試遊設定が不正です');
+  const revisions=new Map(), active={};
+  for (const {star,revision,profiles,enabled} of config) {
+    if (!Number.isInteger(star)||star<3||star>7||!Number.isSafeInteger(revision)||revision<1
+      || !profiles || typeof profiles!=='object'||Array.isArray(profiles)||!Object.keys(profiles).length
+      || typeof enabled!=='boolean'||revisions.has(star+':'+revision)|| (enabled&&active[star]))
+      throw Error('敵能力の試遊版が不正です');
+    const rows=new Map();
+    for (const [id,stats] of Object.entries(profiles)) {
+      const m=data.monsters.get(id), role=data.monsterMaterialDrops?.drops.get(id)?.role;
+      const [min,max]=levelBand(star,role??m?.role);
+      if(!m?.fixedStats||!stats||Object.keys(stats).length!==statKeys.length
+        ||statKeys.some(k=>!Number.isSafeInteger(stats[k])||stats[k]<1)
+        ||stats.level<min||stats.level>max)
+        throw Error(`★${star}の敵能力が不正です：${id}`);
+      rows.set(id,Object.freeze({...stats}));
+    }
+    revisions.set(star+':'+revision,rows);
+    if(enabled)active[star]=revision;
+  }
+  data.encounterStatPreview={revisions,active:Object.freeze(active)};
+  return data;
+}
+
+export function pinEnemyStatPreview(data,run) {
+  const active=data.encounterStatPreview?.active;
+  if (active && Object.keys(active).length) run.enemyStatRevisions={...active};
+}
+
+export function encounterStatsForRun(data, run) {
+  if (!run?.enemyStatRevisions) return data.encounterStatPreview ? {...data,encounterStatsByStar:undefined} : data;
+  const tables=new Map();
+  for(const [star,rev] of Object.entries(run.enemyStatRevisions)) {
+    const rows=data.encounterStatPreview?.revisions.get(star+':'+rev);
+    if (!rows) throw Error(`この遠征を再開するには★${star}の敵能力試遊版${rev}が必要です`);
+    tables.set(Number(star),rows);
+  }
+  return {...data, encounterStatsByStar:tables};
+}

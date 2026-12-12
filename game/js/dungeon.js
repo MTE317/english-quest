@@ -1,3 +1,4 @@
+import {pinEnemyStatPreview} from './encounter-stat-preview.js';
 import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js';
 import {horizonAllowance} from './horizon-skill-refresh.js';
 import { assertExpeditionWeight } from './equipment-weight.js';
@@ -248,6 +249,7 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
   validateWorldBountyLure(session.game,node,null,bountyLure);
   const dropIncense = selectDropIncense(data, session.game, dropIncenseId);
   session.enterDungeon({ dungeonId, stoneId, onHitStackingGeneration:activeOnHitStacking(data) }, (run, game) => {
+    pinEnemyStatPreview(data,run);
     const horizonBudget=horizonAllowance(data,game); if(horizonBudget)run.horizonMpBudget=horizonBudget;
     applyDropIncense(game, run, dropIncense);
     game.gold -= fee;
