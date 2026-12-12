@@ -2,9 +2,9 @@ import { usesEquipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=status-after-mnd-1';
-import { GameSession } from '../save.js?v=drop-surface-1';
+import { GameSession } from '../save.js?v=battle-settlement-1';
 import { normalizeSessionGame } from '../game-state.js?v=status-after-mnd-1';
-import { currentRank, seededRng } from '../dungeon.js?v=enemy-tactics-map5-1';
+import { currentRank, seededRng } from '../dungeon.js?v=battle-settlement-1';
 import {
   calendarOf, nextRankStatus, checkRankUp, queueRankUpNotice,
 } from '../town.js?v=late-boss-scope-1';

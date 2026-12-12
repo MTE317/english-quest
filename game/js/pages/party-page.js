@@ -9,7 +9,7 @@ import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // パーティーの画面：キャラメイク・6人の一覧・能力値・装備8枠
 import { loadGameData } from '../gamedata.js?v=status-after-mnd-1';
-import { GameSession } from '../save.js?v=drop-surface-1';
+import { GameSession } from '../save.js?v=battle-settlement-1';
 import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-state.js?v=status-after-mnd-1';
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,

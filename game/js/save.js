@@ -263,6 +263,12 @@ export class SaveStore {
  * 遊んでいる間の進み具合を持ち、変わるたびに保存する。
  * 画面からはこのクラスを通して進み具合を変える。
  */
+export class BattleSettlementSaveError extends Error {
+  constructor() {
+    super('戦闘結果を保存できませんでした。報酬と遠征の進行はまだ確定していません。');
+  }
+}
+
 export class GameSession {
   /**
    * @param storage localStorage（テストでは代わりのもの）
@@ -415,12 +421,22 @@ export class GameSession {
    */
   endBattle(fn) {
     this.#needRun();
-    fn?.(this.state.game, this.state.run);
-    if(this.state.run.battle?.horizonMpBudget)
-      this.state.run.horizonMpBudget=clone(this.state.run.battle.horizonMpBudget);
-    this.state.run.battle = null;
-    this.state.run.battlesDone += 1;
-    this.save();
+    const current = this.state;
+    const transactional = current.run.worldVersion === 2 && !current.run.challenge;
+    const next = transactional ? {
+      ...current, game: clone(current.game), run: clone(current.run), savedAt: this.now(),
+    } : current;
+    fn?.(next.game, next.run);
+    if (next.run.battle?.horizonMpBudget)
+      next.run.horizonMpBudget = clone(next.run.battle.horizonMpBudget);
+    next.run.battle = null;
+    next.run.battlesDone += 1;
+    if (!transactional) {
+      this.save();
+      return;
+    }
+    if (!this.store.write(next)) throw new BattleSettlementSaveError();
+    this.state = next;
   }
 
   /** 町に帰る（帰還ポイント・帰還の道具・クリア） */
