@@ -1,10 +1,11 @@
 import {readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {loadGameData} from '../../js/gamedata.js';
+import {loadLearningCatalog} from '../../js/learning-catalog.js';
 
 // Same table assembly and publish-flag decisions as the web client. Only file
 // transport is replaced; no network, localStorage, or runtime flags are used.
-export async function loadLiveData() {
+async function withDataFiles(load) {
   const old = globalThis.fetch;
   globalThis.fetch = async input => {
     const url = new URL(input);
@@ -12,6 +13,9 @@ export async function loadLiveData() {
     try { return new Response(await readFile(url), {status:200}); }
     catch (error) { if (error.code==='ENOENT') return new Response(null,{status:404}); throw error; }
   };
-  try { return await loadGameData(); }
+  try { return await load(); }
   finally { globalThis.fetch = old; }
 }
+
+export const loadLiveData = () => withDataFiles(loadGameData);
+export const loadLiveLearning = () => withDataFiles(loadLearningCatalog);

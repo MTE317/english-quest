@@ -2,15 +2,19 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { parseCsv } from '../../js/csv.js';
-import { loadLiveData } from './live-data.mjs';
+import { loadLiveData, loadLiveLearning } from './live-data.mjs';
 import { MemoryStorage, readJson, seededRng } from '../../tests/helpers.js';
 import { createNewGame, defaultPartySpecs } from '../../js/game-state.js';
+import { LearningStore } from '../../js/storage.js';
+import { Scheduler } from '../../js/srs.js';
+import { QuestionPicker } from '../../js/picker.js';
+import { makePracticeQuestion, DIRECTION } from '../../js/quiz.js';
 import { GameSession } from '../../js/save.js';
-import { afterBattle, chooseWorldBounty, returnItems, returnToTown, useIncense, useItemOutsideBattle, startNextBattle, startRun, travelWorldExit } from '../../js/dungeon.js';
+import { allowedStones, flushPendingLoot, afterBattle, chooseWorldBounty, returnItems, returnToTown, useIncense, useItemOutsideBattle, startNextBattle, startRun, travelWorldExit } from '../../js/dungeon.js';
 import { exitChoices, worldEntries } from "../../js/world-journey.js";
 import { actionOptions, nextTurn, prepareQuizAction, resolvePending, setPending } from '../../js/battle.js';
 import { aptitudeGrade, canEquip, equipRecommended, gearDef, maxHp, maxMp, SLOTS } from '../../js/character.js';
-import { availableJobs, changeJob, commonBlock, learnCommon, equipBlock, equipSkill, jobChangeFee, learnAndEquipSkill, learnBlock, learnedSkillLevel, usedSkillLevel, unequipSkill, upgradeSkill, upgradeSkillBlock } from '../../js/growth.js';
+import { availableJobs, jobSkills, changeJob, commonBlock, learnCommon, equipBlock, equipSkill, jobChangeFee, learnAndEquipSkill, learnBlock, learnedSkillLevel, usedSkillLevel, unequipSkill, upgradeSkill, upgradeSkillBlock } from '../../js/growth.js';
 import { goldJobCandidates, goldJobUnlockFee, unlockJob } from '../../js/temple.js';
 import { availableAlchemyRecipes, brew, canBrew, dismantle, enhance, enhanceQuote, enchant, reroll } from '../../js/workshop.js';
 import { availableStones } from '../../js/workshop-materials.js';
@@ -27,19 +31,22 @@ import { LOOT_FORMULAS } from '../../js/loot.js';
 import { spendRoleAp } from '../star3-natural-entry/skills-pilot.mjs';
 import { equipAltarDefense, orionTacticalAction } from '../star3-natural-entry/altar-defensive-loadout.mjs';
 const data=await loadLiveData();
+const publicAudit=process.argv.includes('--public-audit');
+const catalog=publicAudit?await loadLiveLearning():null;
+const learningWeights=data.balance.rewards?.learning_weights??{due:1.2,new:1.2,retry:1,practice:.8};
 // Opt in to the release implementation only when the data and engine include it.
-if(data.balance.late_boss_basic_scopes)
+if(!publicAudit&&data.balance.late_boss_basic_scopes)
  data.balance.late_boss_basic_scopes.enabled=process.argv.includes('--live-late-boss-scope');
-if(data.balance.orion_basic_scope)
+if(!publicAudit&&data.balance.orion_basic_scope)
  data.balance.orion_basic_scope.enabled=process.argv.includes('--live-orion-scope');
-if(data.balance.thundercrest_basic_scope)
+if(!publicAudit&&data.balance.thundercrest_basic_scope)
  data.balance.thundercrest_basic_scope.enabled=process.argv.includes('--live-thundercrest-scope');
 // Candidate comparisons deliberately turn off the live route rule and apply
 // only their selected scenario. The live check opts back into the exact path.
-if(data.balance.forest_gate_approach&&!process.argv.includes('--live-forest-gate'))
+if(!publicAudit&&data.balance.forest_gate_approach&&!process.argv.includes('--live-forest-gate'))
  data.balance.forest_gate_approach.enabled=false;
 // Verification-only control: freshly started expeditions use the prior weights.
-if(process.argv.includes('--legacy-ordinary-rarity'))delete data.balance.loot_refresh.rarityFirst.ordinaryWeights;
+if(!publicAudit&&process.argv.includes('--legacy-ordinary-rarity'))delete data.balance.loot_refresh.rarityFirst.ordinaryWeights;
 
 assert.equal(data.balance.loot_refresh.rarityFirst.enabled,true);
 assert.equal(data.balance.equipment_economy.starStones.enabled,true);
@@ -64,6 +71,7 @@ const laterScope={...caelothTwo,orthezBasicTargets:2};
 const laterCommon={...laterScope,commonPassives:true};
 const finalPrep={...laterCommon,azravelPrep:true};
 const cases={
+ public65:{...base,supply:true,rate:.65}, public80:{...base,supply:true}, public95:{...base,supply:true,rate:.95},
  base, rate60:{...base,rate:.6}, rate100:{...base,rate:1},
  journal1:{...base,hours:1}, journal2:{...base,hours:2},
  noIncense:{...base,incense:false}, unenhanced:{...base,craft:false}, fixedJobs:{...base,jobs:false},
@@ -134,12 +142,14 @@ const tracedSites = new Set(['map3_drowned_quarter','map3_ocean_palace',...trace
 assert(!traceSitesArg.length||traceEntry,'--trace-sites requires --trace-entry');
 const rules=get('rules','combined');
 assert(['current','lineup','mnd','combined'].includes(rules));
+if(publicAudit)assert.equal(rules,'combined','public audit does not disable live rules');
 if(['current','mnd'].includes(rules))data.dropRefreshRoleIdentityVersion=1;
 if(rules!=='combined')data.extraNamedDrops=null;
 if(['current','lineup'].includes(rules)&&data.affixV2?.randomMnd)
   data.affixV2.randomMnd.enabled=false;
 const selected=String(get('case',['base','journal1','journal2'].join(','))).split(',');
 assert.ok(selected.every(x=>x in cases));
+if(publicAudit)assert.ok(selected.every(x=>['public65','public80','public95'].includes(x)), 'choose explicit public cases');
 const categories={mana:/^mana_star_/,stone:/^enhancement_stone_(?:star_)?\d+$/,fragment:/^enhancement_stone_fragment_/,powder:/^enchant_powder$/,essence:/^essence_/};
 const add=(m,k,x)=>{if(x)m[k]=(m[k]??0)+x;};
 function stock(g) { return Object.fromEntries(Object.entries(categories).map(([k,re])=>[k,Object.entries(g.storage.materials).filter(([id])=>re.test(id)).reduce((n,[,x])=>n+x,0)])) }
@@ -147,6 +157,11 @@ function stock(g) { return Object.fromEntries(Object.entries(categories).map(([k
 // Verification-only later ★2 sites: not the initial Sluice/White Quarry.
 const lateStar2=new Set(['map2_old_catacombs','map2_misty_marsh','map2_stoneguard_pass','map2_blue_crystal_cave']);
 const goalIds=['map1_well','map2_stoneguard_pass','map2_forest_king_gate','map3_ocean_palace','map4_thundercrest','map4_firmament_altar','map5_sector_zero'];
+const branchAudit=publicAudit&&args.includes('--public-branches');
+// MAP3/4/5 open from MAP1 side routes; do not make the Forest King a fake gate.
+const routeGoals=branchAudit?['map1_well','map2_sluice_ruins','map2_white_quarry','map3_wave_shore',
+ 'map3_seabreeze_cliffs','map4_ash_foothills','map5_transport','map5_autonomous_district','map5_corrosion_lab','map5_sector_zero']:goalIds;
+const reachedGoal=(r,index)=>r.dungeonId===routeGoals[index]&&(r.bossDefeated||!byId.get(r.dungeonId).bossId);
 const prerequisites=new Map([
  ['map2_stoneguard_pass','map_stone_2'],
  ['map3_ocean_palace','map_stone_3'],
@@ -190,14 +205,24 @@ function plan(g,target,from=null,season=null){
 }
 
 function campaign(opts, seed) {
- const s=new GameSession({storage:new MemoryStorage()}), rng=seededRng(seed^0x948219cf), answer=seededRng(seed^0x1e64c297), studyRng=seededRng(seed^0xda588b65);
+ const storage=new MemoryStorage();
+ let s=new GameSession({storage});
+ const rng=seededRng(seed^0x948219cf), answer=seededRng(seed^0x1e64c297), studyRng=seededRng(seed^0xda588b65);
  s.startNew(createNewGame(data,defaultPartySpecs(data)));
  const initGold=s.game.gold;
+ const lex=catalog?.lexicon;
+ const scheduler=publicAudit?new Scheduler(readJson('srs.json')):null;
+ const studyStore=publicAudit?new LearningStore(storage):null;
+ const lesson=publicAudit?allowedStones(lex)[0].id:'00';
+ const wordRng=seededRng(seed^0x912dd284);
+ // Two expeditions per model study day (fixed synthetic clock, not measured user time).
+ let learningNow=Date.UTC(2026,11,12,4);
  const a={battles:0,trips:0,wins:0,wipes:0,asked:0,firstGrass:null,firstGear:0,ordinary:{count:0,questions:0,rounds:0},gram:{count:0,wins:0,questions:0,rounds:0},found:0,carries:0,eligible:0,equipped:0,sold:0,dismantled:0,firstSix:null,firstUnlock:null,firstStar2:null,changedUse:0,visitedRanks:{},snapshots:{},economy:{},halt:null,originSpan:[]};
  const kept=new Set(), known=new Set(), prestigious=new Map(), found=new Set();
  let target=0, targetFails=0, restocks=0, lastFail='', currentGoal='', path=[];
  const line=[], starFights={}, times={}, chapterFailures={};
  a.retreats=0; a.gateBattles=[];
+ if(publicAudit){a.publicAudit={firstUpdate:null,firstUpdateByStar:{},bosses:[],reloads:[],visits:[]}; assert.ok(!s.game.introEquipmentTrial, 'public audit must not activate preview gear');}
  a.starFights=starFights;a.milestones={};a.byStar={};a.route=line;a.chaptersFailed=chapterFailures;
  const track=(kind,fn)=>{
   const g=s.game, before=stock(g), gold=g.gold;
@@ -284,7 +309,14 @@ function campaign(opts, seed) {
   }
   for(const m of g.party){
    const id=m.job+'_A01', skill=data.skills.get(id);
-   const core=[id,...(m.job==='white_mage'?['white_mage_A02','white_mage_A03']:[])];
+   let core=[id,...(m.job==='white_mage'?['white_mage_A02','white_mage_A03']:[])];
+   if(publicAudit){
+    const skills=jobSkills(data,m.job,m).filter(rule=>!rule.isFinal&&rule.kind!=='passive');
+    const pick=kind=>skills.find(rule=>rule.kind===kind)?.id;
+    const slots=m.job==='white_mage'?['heal','heal_all','cure','revive']:['attack','self_buff','attack'];
+    core=[...new Set(slots.map((kind,i)=>i===2&&m.job!=='white_mage'
+      ? skills.filter(rule=>rule.kind===kind)[1]?.id : pick(kind)).filter(Boolean))];
+   }
    for(const skillId of core){
     const rule=data.skills.get(skillId);
     if(rule&&!m.learned.includes(skillId)&&!learnBlock(data,m,rule))learnAndEquipSkill(data,m,skillId);
@@ -292,6 +324,7 @@ function campaign(opts, seed) {
    }
    equipRecommended(data,g,m);
   }
+  if(publicAudit&&!a.battles)assert.ok(g.party.every(m=>m.loadout.actions.length>0),'current-generation starter skills must be equipped');
   if(opts.commonPassives){
    const metrics=a.economy.learnCommon??={};
    for(const m of g.party){
@@ -308,9 +341,14 @@ function campaign(opts, seed) {
   }
   if(opts.map3RoleAp&&g.worldJourney.stones.includes('map_stone_3'))spendRoleAp(data,g);
   for(const item of activeSlots()) {
-   if(found.has(item.uid)&&!kept.has(item.uid)){kept.add(item.uid);a.equipped++;}
+   if(found.has(item.uid)&&!kept.has(item.uid)){
+    kept.add(item.uid);a.equipped++;
+    if(publicAudit){const star=gearDef(data,item).star;
+     a.publicAudit.firstUpdateByStar[star]??={battle:a.battles,completedTrips:a.trips,id:item.id,rarity:item.rarity};}
+   }
    if(['legendary','artifact','origin'].includes(item.rarity)&&!prestigious.has(item.uid))prestigious.set(item.uid,a.battles);
   }
+  if(publicAudit&&a.equipped>0&&!a.publicAudit.firstUpdate)a.publicAudit.firstUpdate={battles:a.battles,trips:a.trips,items:a.equipped,gear:activeSlots().filter(x=>kept.has(x.uid)).map(x=>({id:x.id,rarity:x.rarity,star:gearDef(data,x).star}))};
   const now=new Set(activeSlots().map(x=>x.uid));
   for(const [uid,from] of prestigious)if(!now.has(uid)){a.originSpan.push(a.battles-from);prestigious.delete(uid);}
   if(!a.firstSix&&g.party.every(m=>m.equip.weapon&&gearDef(data,m.equip.weapon).star>0))a.firstSix={battles:a.battles,trips:a.trips};
@@ -459,11 +497,12 @@ function campaign(opts, seed) {
     battles:a.battles-a.firstWipe.battles,questions:a.asked-a.firstWipe.questions,trips:a.trips-a.firstWipe.trips};
  }
  function targetFind(g){
-  if(target>=goalIds.length)return null;
-  const goal=goalIds[target], stone=prerequisites.get(goal);
+  if(target>=routeGoals.length)return null;
+  const goal=routeGoals[target], stone=prerequisites.get(goal)??(branchAudit?({2:'map_stone_2',3:'map_stone_3',4:'map_stone_4',5:'map_stone_5'}[Number(goal[3])]):null);
   if(stone&&!g.worldJourney.stones.includes(stone))return stone;
   // Register the important leading nodes before taking on their attached bosses.
   const scouts={2:['map2_sluice_ruins','map2_white_quarry'],4:['map3_wave_shore','map3_seabreeze_cliffs'],5:['map4_ash_foothills','map4_scorching_ascent'],7:['map5_transport','map5_sealed_corridor','map5_corrosion_lab']};
+  if(branchAudit)return goal;
   const first=(scouts[target+1]??[]).find(id=>!g.cleared?.[id]);
   if(first)return first;
   return goal;
@@ -481,7 +520,7 @@ function campaign(opts, seed) {
   journal();
   const g=s.game;
   currentGoal=!firstSuccessfulGrass?'map1_grassland':targetFind(g);
-  if(currentGoal==null){a.halt='all bosses defeated';break;}
+  if(currentGoal==null){a.halt=branchAudit?'branch goals cleared':'all bosses defeated';break;}
   if(restocks>0){currentGoal=restockSite(g,lastFail);restocks--;}
   if(opts.finalStockDetours&&currentGoal==='map5_sector_zero'&&(a.finalStockDetours??0)<opts.finalStockDetours&&
      g.cleared?.map5_corrosion_lab&&plan(g,'map5_corrosion_lab')){
@@ -513,11 +552,14 @@ function campaign(opts, seed) {
    if(!g.items[item]&&recipe&&canBrew(data,g,recipe))track('brew',()=>brew(data,g,recipe));
    if(g.items[item])incense=item;
   }
-  track('departure',()=>startRun(data,s,{dungeonId:destination.id,stoneId:'00',worldStoneId:p.stone,dropIncenseId:incense,
-    seed:(rng()*4294967296)>>>0,quizState:{asked:0}}));
+  learningNow=Date.UTC(2026,11,12+Math.floor((a.trips-1)/2),4);
+  let picker=publicAudit?new QuestionPicker({lex,store:studyStore,scheduler,stoneId:lesson,nowMs:learningNow}):null;
+  track('departure',()=>startRun(data,s,{dungeonId:destination.id,stoneId:lesson,worldStoneId:p.stone,dropIncenseId:incense,
+    seed:(rng()*4294967296)>>>0,quizState:picker?.toState()??{asked:0}}));
   if(incense)add(a.economy.incense??={},incense,1);
   line.push({trip:a.trips,target:currentGoal,depart:destination.id});
   while(s.run&&a.battles<limit){
+   if(publicAudit&&(s.run.state==='loot'||s.run.pendingLoot?.length))flushPendingLoot(data,s);
    const r=s.run;
    if(r.state==='cleared'){
     const here=byId.get(r.dungeonId);
@@ -543,7 +585,7 @@ function campaign(opts, seed) {
      firstSuccessfulGrass=true;
      if(a.trips===1){a.firstGrass=true;a.firstGear=r.backpack.gear.length;}
     }
-    if(r.dungeonId===goalIds[target]&&r.bossDefeated){
+    if(reachedGoal(r,target)){
      a.milestones[target+1]={node:r.dungeonId, battle:a.battles,trips:a.trips, first:times[r.dungeonId]??null, beforeTown:saved()};
      target++;targetFails=0;
     }
@@ -611,8 +653,10 @@ function campaign(opts, seed) {
       ({...p,weight:({'12a-2A':40,'12a-2B':10,'12a-2C':5})[p.id]??p.weight}))}};
    }
    startNextBattle(data,s);
-   if(s.run.state==='bounty_choice')chooseWorldBounty(data,s,'skip',s.run.bountyEncounter.instanceId);
-   const b=s.run.battle, node=byId.get(r.dungeonId), star=node.rank;
+   if(s.run.state==='bounty_choice')chooseWorldBounty(data,s,publicAudit?'challenge':'skip',s.run.bountyEncounter.instanceId);
+   let b=s.run.battle;
+   const node=byId.get(r.dungeonId), star=node.rank;
+   if(publicAudit&&!a.publicAudit.visits.some(v=>v.id===node.id))a.publicAudit.visits.push({id:node.id,battle:a.battles+1,trip:a.trips,season:r.worldSeason});
    const map3Trial=opts.map3LvBand&&node.id.startsWith('map3_');
    const selectedLevels=map3Trial?map3Levels:experimentLevels;
    if(selectedLevels)for(const enemy of b.enemies){
@@ -693,6 +737,8 @@ function campaign(opts, seed) {
     add(supportTrace.enemyActions,name,1);
     for(const id of ['burn','bleed'])if(azravel.statuses[id])add(supportTrace.active,id,1);
    }:null;
+   const actualBoss=publicAudit&&b.enemies.find(e=>e.boss&&!e.bounty);
+   const bossArrival=actualBoss?{id:actualBoss.monsterId,site:node.id,floor:r.floor,battle:a.battles+1,trip:a.trips,party:vitals(),levels:s.game.party.map(m=>m.lv),gold:s.game.gold,ap:s.game.party.map(m=>m.ap)}:null;
    let asked=0,ticks=0;
    while(!b.result&&asked<300&&ticks++<1500){
     if(!nextTurn(data,s.game,b,onEnemyAction?{onEnemyAction}:undefined))break;
@@ -711,8 +757,38 @@ function campaign(opts, seed) {
       &&options.skills.some(x=>x.skill.id===ids[0]&&!x.reason))action={type:'skill',skillId:ids[0],target};
     }
     if(studyFight)add(studyFight.queued,action.skillId??action.itemId??action.type,1);
-    setPending(b,action,{wordId:'synthetic-answer'});
+    let wordId='synthetic-answer', reason='practice', question;
+    if(publicAudit){
+     const next=picker.next(learningNow)??{word:lex.words[0],reason:'practice'};
+     wordId=next.word.id;reason=next.reason;
+     question={...makePracticeQuestion(next.word,lex,{direction:DIRECTION.EN_JA,format:'meaning',familiar:scheduler.isFamiliar(studyStore.get(wordId)),rng:wordRng}),wordId,reason};
+     s.run.quiz=picker.toState();
+    }
+    setPending(b,action,question??{wordId});
+    if(publicAudit){
+     const charges=b.enemies.flatMap(e=>e.redesignCharge?[{enemy:e.monsterId,...e.redesignCharge}]:[]);
+     const profile=charges.length?`charge:${node.id}:${charges.map(e=>e.skill.id).join(',')}`:'pending';
+     if(!a.publicAudit.reloads.some(x=>x.profile===profile)){
+      assert.ok(s.save(), `saving failed: ${node.id}/${r.floor}/${profile}`);
+      const resumed=new GameSession({storage});
+      for(const key of ['pending','turn','queue','enemies','allies','round','rng','seed'])
+       assert.deepEqual(JSON.parse(JSON.stringify(resumed.run.battle[key]??null)),JSON.parse(JSON.stringify(b[key]??null)), `reload changed ${key}: ${profile}`);
+      assert.equal(resumed.run.enemyTacticsRevision,r.enemyTacticsRevision);
+      assert.deepEqual(resumed.game.party.map(m=>[m.hp,m.mp,m.ap]),s.game.party.map(m=>[m.hp,m.mp,m.ap]));
+      a.publicAudit.reloads.push({profile,site:node.id,floor:r.floor,battle:a.battles+1,trip:a.trips,charges});
+      s=resumed;b=s.run.battle;
+      picker=new QuestionPicker({lex,store:studyStore,scheduler,stoneId:lesson,nowMs:learningNow,state:s.run.quiz});
+     }
+    }
     const correct=answer()<opts.rate;
+    if(publicAudit){
+     const rec=scheduler.review(studyStore.get(wordId),correct,learningNow);
+     studyStore.recordAnswer(wordId,rec,scheduler.dayOf(learningNow),correct,{retryGap:scheduler.retryGap});
+     picker.report(wordId,correct);
+     s.run.quiz=picker.toState();
+     const rewards=b.learningRewards??={answers:0,total:0};
+     rewards.answers++;rewards.total+=correct?(learningWeights[reason]??1):1;
+    }
     const affinity=azravel&&{warrior_A05:'bleed',black_mage_A04:'burn'}[action.skillId];
     const hadAffinity=affinity&&Boolean(azravel.statuses[affinity]);
     resolvePending(data,s.game,b,correct);
@@ -744,6 +820,7 @@ function campaign(opts, seed) {
      goldBefore:s.game.gold, partyLevels:s.game.party.map(m=>m.lv),dead:s.game.party.filter(m=>m.hp<=0).length});
    const completedTrace=studyFight?{...studyFight,...(supportTrace?{supportTrace}:{}),outcome:b.result,rounds:b.round,asked,after:vitals(),
     itemsAfter:structuredClone(s.game.items),livingEnemies:b.enemies.filter(e=>e.hp>0).length}:null;
+   if(bossArrival)a.publicAudit.bosses.push({...bossArrival,questions:asked,rounds:b.round,outcome:b.result});
    const rewardFloor=r.floor; // afterBattle can advance the run object to the next floor.
    const res=afterBattle(rewardData,s);
    if(traceNamedLoot)a.namedLoot.drops.push(...namedItems(res.loot?.gear).map(item=>({...item,site:node.id,floor:rewardFloor,battle:a.battles,trip:a.trips})));
@@ -766,7 +843,7 @@ function campaign(opts, seed) {
   if(a.halt)break;
   if(s.run?.state==='cleared'&&a.battles===limit){
     const r=s.run;
-    if(r.dungeonId===goalIds[target]&&r.bossDefeated)
+    if(reachedGoal(r,target))
       a.milestones[target+1]={node:r.dungeonId,battle:a.battles,trips:a.trips,first:times[r.dungeonId]??null,beforeTown:saved()};
     if(r.dungeonId==='map1_grassland'&&a.trips===1){a.firstGrass=true;a.firstGear=r.backpack.gear.length;}
     settle();line.at(-1).result='return';
@@ -805,7 +882,7 @@ function summary(rows){
  const first=(key)=>agg(rows.flatMap(r=>r[key]? [r[key].battles]:[]));
  return {
   firstGrass:{attempts:rows.filter(r=>r.firstGrass!==null).length,successful:rows.filter(r=>r.firstGrass).length,gearOnSuccess:agg(rows.filter(r=>r.firstGrass).map(r=>r.firstGear))},
-  milestones:Object.fromEntries(goalIds.map((node,i)=>[i+1,{node,cleared:rows.filter(r=>r.milestones[i+1]).length,
+  milestones:Object.fromEntries(routeGoals.map((node,i)=>[i+1,{node,cleared:rows.filter(r=>r.milestones[i+1]).length,
     firstBattle:agg(rows.flatMap(r=>r.milestones[i+1]?[r.milestones[i+1].battle]:[]))}])),
   censor:rows.map(r=>r.censor),retreats:counts('retreats'),
   played:agg(rows.map(r=>r.battles)),trips:agg(rows.map(r=>r.trips)),wipes:counts('wipes'),carried:counts('carries'),found:counts('found'),eligible:counts('eligible'),used:counts('equipped'),
@@ -818,13 +895,13 @@ function summary(rows){
   rank:rows.reduce((m,r)=>(add(m,r.rank,1),m),{}),halts:rows.filter(x=>x.halt).map(x=>x.halt)
  };
 }
-const results={limit,perCase,seedStart,rules,levelPilot,goalIds,results:{}};
+const results={limit,perCase,seedStart,rules,levelPilot,publicAudit,branchAudit,goalIds:routeGoals,results:{}};
 for(const name of selected){
  const rows=[];
  for(let i=0;i<perCase;i++){
   const seedIndex=i+seedStart, r=campaign(cases[name],Math.imul(seedIndex,0x9e3779b1)>>>0);
   rows.push(r);
-  if(process.argv.includes('--progress'))console.error(JSON.stringify({name,seedIndex,battles:r.battles,gateClear:r.milestones[3]?.battle??null,endLv:r.final.level,firstBulkLv:r.gateBattles.find(b=>b.foes.includes('map2_gate_bulk'))?.partyLevels?.[0]??null}));
+  if(process.argv.includes('--progress'))console.error(JSON.stringify({name,seedIndex,battles:r.battles,thirdMilestone:r.milestones[3]?.battle??null,endLv:r.final.level,firstBulkLv:r.gateBattles.find(b=>b.foes.includes('map2_gate_bulk'))?.partyLevels?.[0]??null}));
  }
  results.results[name]={...cases[name],summary:summary(rows),runs:rows};
 }
