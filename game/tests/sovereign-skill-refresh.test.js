@@ -6,8 +6,9 @@ import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {buildGameData,GAME_FILES} from '../js/gamedata.js';
 import {createNewGame,defaultPartySpecs,normalizeGame} from '../js/game-state.js';
-import {changeJob,equipSkill,jobChangeFee,jobSkills,jobWeightPlan,learnSkill,upgradeSkill} from '../js/growth.js';
+import {capacity,changeJob,equipSkill,jobChangeFee,jobSkills,jobWeightPlan,learnSkill,upgradeSkill} from '../js/growth.js';
 import {goldJobUnlockFee,unlockJob} from '../js/temple.js';
+import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {readCsv,readJson} from './helpers.js';
 
 const raw=Object.fromEntries(Object.entries(GAME_FILES).map(([key,file])=>[key,file.endsWith('.json')?readJson(file):readCsv(file).rows]));
@@ -63,18 +64,28 @@ function cast(f,b,key,target=f.actor,element,resourceIndex,targets){
 }
 
 import {readFileSync} from 'node:fs';
-test('latest launcher compiles exactly 50 authored jobs and all 849 non-retired design IDs',()=>{
+test('the public game loads all 849 skills and applies the refreshed rules to a new party', async () => {
+  const published = await loadLiveData();
   const design=readFileSync(new URL('../../docs/design/ap-progression/skill-ap-ledger.csv',import.meta.url),'utf8').trim().split(/\r?\n/)
     .slice(1).map(row=>row.split(',',1)[0]).filter(id=>id!=='V2-common-P01');
-  const actual=[...preview.skills.keys()].filter(id=>id.startsWith('V2-'));
-  assert.equal(preview.skillRefresh.version,15);
-  assert.equal(preview.skillRefresh.jobs.size,50);
+  const actual=[...published.skills.keys()].filter(id=>id.startsWith('V2-'));
+  assert.equal(published.skillRefresh.version,15);
+  assert.equal(published.skillRefresh.jobs.size,50);
   assert.equal(design.length,849);
   assert.equal(new Set(design).size,849);
   assert.deepEqual(actual.sort(),design.sort());
   assert.equal(released.skillRefresh,undefined);
+  const thief = newGame(published).party.find(member => member.job === 'thief');
+  assert.deepEqual(capacity(published, thief), { actions: 15, passives: 15 });
+  assert(jobSkills(published, 'thief', thief).some(skill => skill.id === 'V2-thief-A01'));
+
+  const existing = newGame(released);
+  normalizeGame(published, existing);
+  const existingThief = existing.party.find(member => member.job === 'thief');
+  assert.deepEqual(capacity(published, existingThief), { actions: 10, passives: 10 });
+  assert(jobSkills(published, 'thief', existingThief).some(skill => skill.id === 'thief_A02'));
   for(const [job,n] of Object.entries(jobs)){
-    const f=candidate(job), skills=jobSkills(preview,job,f.member);
+    const f=candidate(job), skills=jobSkills(published,job,f.member);
     assert.equal(actual.filter(x=>x.startsWith('V2-'+job+'-')).length,n);
     assert(skills.some(s=>s.id===id(job,'A01')));
   }

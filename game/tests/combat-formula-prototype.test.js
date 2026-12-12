@@ -16,7 +16,7 @@ function scene(job = 'warrior') {
   data.balance.battle_formulas.ally_rand = [1, 1];
   data.balance.battle_formulas.enemy_rand = [1, 1];
   const specs = defaultPartySpecs(data); specs[0].job = job;
-  const game = equippedGame(data, specs);
+  const game = equippedGame({ ...data, skillRefresh: undefined }, specs);
   for(const m of game.party) { m.lv = 20; m.hp = maxHp(data,m); m.mp = maxMp(data,m); }
   const enemy = Object.assign(makeEnemy(data,'goblin',{lv:3}),{
     hp:99999,maxHp:99999,evasion:0,def:200,res:50,weak:[],strongWeak:['thunder'],resist:[],immune:['fire'],
@@ -269,7 +269,7 @@ test('C改の無属性側除外は装備可能な魔導書と連携突破でも�
     const data=live;
     const specs=defaultPartySpecs(data);
     specs[0].job='strategist'; specs[1].job='black_mage';
-    const game=equippedGame(data,specs);
+    const game=equippedGame({...data,skillRefresh:undefined},specs);
     for (const m of game.party) { m.lv=20; m.hp=maxHp(data,m); m.mp=maxMp(data,m); }
     const [strategist,mage]=game.party;
     const id='strategist_A05';

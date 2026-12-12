@@ -495,6 +495,9 @@ export function loadGameData() {
       }
       // The browser selects the release profile. Direct buildGameData callers can replay
       // historical configurations or explicitly opt in to test the replacement rules.
+      if (raw.warriorSkillRefresh?.publish === true) {
+        raw.warriorSkillRefresh = { ...raw.warriorSkillRefresh, enabled: true };
+      }
       if (raw.balance.loot_refresh?.publish === true && raw.monsterMaterialDrops) {
         raw.balance.loot_refresh = { ...raw.balance.loot_refresh, active: true };
       }
