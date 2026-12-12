@@ -14,6 +14,7 @@ const data=await loadLiveData();
 const rolloutRevision=Number(process.env.TACTICS_REVISION??3);
 const sites=(process.env.TACTICS_SITES??'map1_highway,map1_field,map1_valley,map1_castle').split(',');
 const source=data.worldRoutes.nodes.find(n=>n.id==='map1_grassland');
+const startFloor=Number(process.env.TACTICS_FLOOR??1), floorOnly=process.env.TACTICS_ONE_BATTLE==='1';
 const seasons=['spring','summer','autumn','winter'];
 const n=Number(process.argv[2]??8);
 const bounties=process.argv.includes('--bounty');
@@ -25,8 +26,8 @@ function run(site,season,accuracy,seed,revision){
   const route=data.dungeonFloors.filter(f=>f.dungeonId===site);
   const endLevel=route.at(-1).enemyLevel;
   if(node.rank>=2) for(const m of session.game.party){
-    m.lv=Math.max(node.level,Math.round((node.level+endLevel)/2));
-    const pool=dropRefreshPool(data,node.rank-1).flatMap(row=>row.defs);
+    m.lv=Number(process.env.TACTICS_LEVEL??Math.max(node.level,Math.round((node.level+endLevel)/2)));
+    const pool=dropRefreshPool(data,Number(process.env.TACTICS_GEAR_STAR??node.rank-1)).flatMap(row=>row.defs);
     for(const slot of ['weapon','body','head','arm','offhand']){
       const starter=m.equip[slot] && gearDef(data,m.equip[slot]);
       const candidates=pool.filter(def=>slot==='weapon'?def.slot===slot&&def.kind===starter?.kind:
@@ -46,7 +47,7 @@ function run(site,season,accuracy,seed,revision){
   // 地点単体比較: 新規パーティーの育成・装備を変えず、実際の地点入場後の状態を指定する。
   // 道順や自然到達・資源の実測ではない。
   session.updateRun(r=>{
-    Object.assign(r,{dungeonId:site,floor:1,battleIndex:0,route:structuredClone(route),
+    Object.assign(r,{dungeonId:site,floor:startFloor,battleIndex:0,route:structuredClone(route),
       state:'ready',worldSeason:season,enemyTacticsRevision:revision});
     delete r.bounty;
     if(bounties){
@@ -90,6 +91,7 @@ function run(site,season,accuracy,seed,revision){
     }
     rows.push({boss:b.enemies.find(e=>e.boss&&!e.bounty)?.monsterId??null,startHp,startMp,floor:r.floor,ids:b.enemies.map(e=>e.monsterId),questions,rounds:b.round,result:b.result,hp:ratio('hp'),mp:ratio('mp'),actions});
     afterBattle(data,session);
+    if(floorOnly){clear=b.result==='win';break;}
   }
   return {site,season,accuracy,seed,revision,clear,maxBlock,blocked,rows,gear};
 }

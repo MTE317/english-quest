@@ -12,3 +12,12 @@ node --experimental-vm-modules scripts/check-game-modules.cjs
 node game/verification/enemy-tactics-rollout/map-rollout.mjs 8 --bounty --raw
 npm --prefix game test
 ```
+
+## 対照試験
+4季節×8シード、正答率65/80/95%、各セル旧／新32遠征（全768遠征）。賞金首は現行の抽選・自動挑戦。★1は初期装備、★3/5は一つ下の★のレア+3まで。踏破は古い街道 8→8 / 15→14 / 20→20、羽音の野原 21→22 / 30→29 / 31→31、獣群の谷 9→10 / 18→16 / 23→23。荊冠の古城の下位装備では両方ともモルドレッド到達32/32・討伐0/32で、実際の攻略水準の判定には使わない。モルドレッド到着HPは正答80%で71.77→72.25%、MP48.56→48.84%。各地点で連続行動不能は両条件とも検出なし。
+
+別途、Lv30・同★（★5）レア+3・満タンで荊冠王戦だけを固定。各正答率32戦の勝数は0→0 / 0→1 / 0→6。戦闘は旧・新とも難しく、平均巡は旧5.34→新7.56（80%）：長くなった比較には勝てずに倒れた戦闘も含む。初到達からの自然攻略や厳選装備の難易度と同一視しない。
+
+```sh
+TACTICS_SITES=map1_castle TACTICS_FLOOR=9 TACTICS_ONE_BATTLE=1 TACTICS_LEVEL=30 TACTICS_GEAR_STAR=5 node game/verification/enemy-tactics-rollout/map-rollout.mjs 8 --raw
+```

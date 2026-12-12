@@ -8,7 +8,8 @@ import {maxHp} from '../js/character.js';
 import {GameSession} from '../js/save.js';
 import {MemoryStorage} from './helpers.js';
 import {startRun,startNextBattle} from '../js/dungeon.js';
-import {applyEnemyTacticsForRun} from '../js/enemy-tactics-rollout.js';
+import {applyEnemyTacticsForRun,enemyTacticsSitesV1} from '../js/enemy-tactics-rollout.js';
+import {enemyTacticsSitesV2} from '../js/enemy-tactics-map1-woods-road-hill.js';
 import {enemyTacticsSitesV3} from '../js/enemy-tactics-map1-complete.js';
 
 const data=await loadLiveData();
@@ -47,6 +48,8 @@ test('MAP1の残り4地点で通常・季節置換・強敵・賞金首・固定
       assert.deepEqual(old.skillProfile,oldProfile);
     }
   }
+  const allSites=new Set([...Object.keys(enemyTacticsSitesV1),...Object.keys(enemyTacticsSitesV2),...Object.keys(enemyTacticsSitesV3)]);
+  assert.deepEqual(allSites,new Set(data.worldRoutes.nodes.filter(n=>n.id.startsWith('map1_')).map(n=>n.id)));
   assert.equal(unit('map1_valley_ironboar','map1_valley').skillProfile.skills[0].targets,'all');
 });
 
@@ -67,6 +70,14 @@ test('荊冠王の短期呪い、追撃の間隔、防御用の旧長期呪い�
   assert.deepEqual(redesignChoices(data,g,b,0,[cursed],maxHp),[]);
   b.redesignPlayerActions=(b.redesignPlayerActions??0)+1;
   assert.equal(redesignChoices(data,g,b,0,[cursed],maxHp)[0].skill,punish);
+  for(const expected of [2,1,undefined]){
+    b.turn={side:'ally',i:cursed};
+    setPending(b,{type:'redesignGuard'},{});
+    resolvePending(data,g,b,true);
+    assert.equal(b.allies[cursed].statuses.curse?.turns,expected);
+  }
+  // An unexpired temporary curse also must not carry into the next fight.
+  b.allies[cursed].statuses.curse={turns:2,n:1,battleOnly:true};
   b.result='win';finishBattle(data,g,b);
   assert.ok(!g.party[cursed].persist.includes('curse'));
   assert.equal(data.statusEffects.get('curse').persists,true);
