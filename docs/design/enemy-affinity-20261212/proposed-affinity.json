@@ -1,0 +1,7834 @@
+{
+  "base": "826c1a2de604e40be0bf52bbe6291b819185f3d6",
+  "designOnly": true,
+  "enemies": {
+    "slime": {
+      "weak": [
+        "pierce",
+        "fire",
+        "dark"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "nut_squirrel": {
+      "weak": [
+        "pierce",
+        "ice",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "◎",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_carabus": {
+      "weak": [
+        "slash",
+        "blunt",
+        "wind"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_lepus": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "fire"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "◎",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "pollen_bug": {
+      "weak": [
+        "slash",
+        "fire",
+        "thunder"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "◎",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "snow_hare": {
+      "weak": [
+        "slash",
+        "fire",
+        "thunder"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_bounty_almiraj": {
+      "weak": [
+        "slash",
+        "pierce",
+        "fire"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "cave_rat": {
+      "weak": [
+        "pierce",
+        "ice",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "cave_bat": {
+      "weak": [
+        "pierce",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "m01_001": {
+      "weak": [
+        "slash",
+        "blunt",
+        "wind"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "◎",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_well_keeper": {
+      "weak": [
+        "slash",
+        "fire"
+      ],
+      "resist": [
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "◎",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "poison_cap": {
+      "weak": [
+        "slash",
+        "fire",
+        "water"
+      ],
+      "resist": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "△",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "prank_pixie": {
+      "weak": [
+        "pierce",
+        "earth",
+        "dark"
+      ],
+      "resist": [
+        "light"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_phalena": {
+      "weak": [
+        "slash",
+        "fire",
+        "earth"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "glowmoss_sprite": {
+      "weak": [
+        "blunt",
+        "ice",
+        "dark"
+      ],
+      "resist": [
+        "light"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "◎",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "mushroom_soldier": {
+      "weak": [
+        "blunt",
+        "fire",
+        "water"
+      ],
+      "resist": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "△",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "◎",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "wolf_pup": {
+      "weak": [
+        "pierce",
+        "fire",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_aper": {
+      "weak": [
+        "pierce",
+        "fire",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_kobold": {
+      "weak": [
+        "slash",
+        "blunt",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "goblin": {
+      "weak": [
+        "slash",
+        "pierce",
+        "fire"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "m01_002": {
+      "weak": [
+        "slash",
+        "pierce",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "◎",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "m01_006": {
+      "weak": [
+        "slash",
+        "earth",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_florula": {
+      "weak": [
+        "blunt",
+        "fire",
+        "water"
+      ],
+      "resist": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "△",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_bounty_oberon": {
+      "weak": [
+        "slash",
+        "thunder",
+        "dark"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_rascal": {
+      "weak": [
+        "slash",
+        "pierce",
+        "fire"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_malgin": {
+      "weak": [
+        "pierce",
+        "dark",
+        "water"
+      ],
+      "resist": [
+        "fire"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_valley_frog": {
+      "weak": [
+        "slash",
+        "ice",
+        "thunder"
+      ],
+      "resist": [
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_valley_wisp": {
+      "weak": [
+        "slash",
+        "ice",
+        "earth"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_valley_burrower": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "◎",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_valley_needlewing": {
+      "weak": [
+        "slash",
+        "blunt",
+        "wind"
+      ],
+      "resist": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "◎",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_valley_mossstag": {
+      "weak": [
+        "slash",
+        "pierce",
+        "ice"
+      ],
+      "resist": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_valley_weaver": {
+      "weak": [
+        "slash",
+        "blunt",
+        "fire"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_valley_hornbeetle": {
+      "weak": [
+        "slash",
+        "fire",
+        "wind"
+      ],
+      "resist": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_valley_greymane": {
+      "weak": [
+        "slash",
+        "fire",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "◎",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_valley_hawk": {
+      "weak": [
+        "slash",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map1_valley_rockscorpion": {
+      "weak": [
+        "slash",
+        "blunt",
+        "wind"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_valley_ridgecat": {
+      "weak": [
+        "slash",
+        "fire",
+        "thunder"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_valley_ironboar": {
+      "weak": [
+        "blunt",
+        "ice",
+        "thunder"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_bounty_grimgar": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "fire"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_nycter": {
+      "weak": [
+        "pierce",
+        "wind",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "◎",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_vesti": {
+      "weak": [
+        "slash",
+        "dark",
+        "water"
+      ],
+      "resist": [
+        "fire"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "iron_worm": {
+      "weak": [
+        "slash",
+        "fire",
+        "ice"
+      ],
+      "resist": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "◎",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_castle_weaver": {
+      "weak": [
+        "slash",
+        "fire",
+        "dark"
+      ],
+      "resist": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_castle_wraith": {
+      "weak": [
+        "slash",
+        "ice",
+        "wind"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "cursed_idol": {
+      "weak": [
+        "blunt",
+        "thunder",
+        "light"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "m04_007": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "fire"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_castle_knight": {
+      "weak": [
+        "blunt",
+        "fire",
+        "light"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map1_castle_mordred": {
+      "weak": [
+        "blunt",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "△",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "◎",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map1_castle_lord": {
+      "weak": [
+        "pierce",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "eq3_mantis": {
+      "weak": [
+        "blunt",
+        "fire",
+        "wind"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_stingbee": {
+      "weak": [
+        "slash",
+        "fire",
+        "wind"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_bloom": {
+      "weak": [
+        "blunt",
+        "ice",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "◎",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "△",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_lantern_fairy": {
+      "weak": [
+        "slash",
+        "wind",
+        "earth"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_road_wisp": {
+      "weak": [
+        "blunt",
+        "wind",
+        "thunder"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "eq3_ember_imp": {
+      "weak": [
+        "blunt",
+        "ice",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_lamp_bug": {
+      "weak": [
+        "slash",
+        "blunt",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "◎",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_shadow_scout": {
+      "weak": [
+        "slash",
+        "blunt",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_sun_bloom": {
+      "weak": [
+        "slash",
+        "ice",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "◎",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "△",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "marsh_frog": {
+      "weak": [
+        "blunt",
+        "ice",
+        "wind"
+      ],
+      "resist": [
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "mud_slime": {
+      "weak": [
+        "pierce",
+        "fire",
+        "thunder"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "wisp_dragonfly": {
+      "weak": [
+        "slash",
+        "dark",
+        "earth"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "◎",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "stone_statue": {
+      "weak": [
+        "blunt",
+        "thunder",
+        "water"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "paper_golem": {
+      "weak": [
+        "slash",
+        "fire",
+        "thunder"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "skeleton": {
+      "weak": [
+        "blunt",
+        "fire",
+        "light"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "poison_spider": {
+      "weak": [
+        "slash",
+        "blunt",
+        "fire"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "bog_zombie": {
+      "weak": [
+        "slash",
+        "fire",
+        "light"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "wandering_armor": {
+      "weak": [
+        "blunt",
+        "thunder",
+        "light"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "fire_lizard": {
+      "weak": [
+        "slash",
+        "ice",
+        "water"
+      ],
+      "resist": [
+        "fire"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "dark_crow": {
+      "weak": [
+        "slash",
+        "thunder",
+        "light"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "ice_ghost": {
+      "weak": [
+        "pierce",
+        "fire",
+        "wind"
+      ],
+      "resist": [
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map2_catacombs_verm": {
+      "weak": [
+        "slash",
+        "light"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "△",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "◎",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map2_catacombs_nox": {
+      "weak": [
+        "slash",
+        "ice"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "〇",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "×"
+      }
+    },
+    "map2_bounty_morvan": {
+      "weak": [
+        "blunt",
+        "fire",
+        "ice"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "◎",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map2_bounty_gald": {
+      "weak": [
+        "blunt",
+        "ice",
+        "earth"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "m02_001": {
+      "weak": [
+        "pierce",
+        "ice",
+        "wind"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "fort_bandit": {
+      "weak": [
+        "slash",
+        "pierce",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "◎",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map2_pass_grondel": {
+      "weak": [
+        "pierce",
+        "thunder"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "living_tome": {
+      "weak": [
+        "pierce",
+        "fire",
+        "wind"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "◎",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "rogue_mage": {
+      "weak": [
+        "pierce",
+        "dark",
+        "water"
+      ],
+      "resist": [
+        "thunder"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "wind_spirit": {
+      "weak": [
+        "blunt",
+        "dark",
+        "water"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "m03_001": {
+      "weak": [
+        "blunt",
+        "earth",
+        "light"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "exp_moonlit_lake_2": {
+      "weak": [
+        "blunt",
+        "ice",
+        "thunder"
+      ],
+      "resist": [
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "m03_002": {
+      "weak": [
+        "blunt",
+        "wind",
+        "water"
+      ],
+      "resist": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map2_reservoir_varnaga": {
+      "weak": [
+        "slash",
+        "ice",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map2_reservoir_aquaguard": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "earth"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map2_reservoir_mirage_wraith": {
+      "weak": [
+        "blunt",
+        "fire",
+        "light"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map2_bounty_naglas": {
+      "weak": [
+        "slash",
+        "ice",
+        "thunder"
+      ],
+      "resist": [
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "canyon_wolf": {
+      "weak": [
+        "slash",
+        "fire",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "harpy": {
+      "weak": [
+        "pierce",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "owl_sage": {
+      "weak": [
+        "slash",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map2_trail_valstorm": {
+      "weak": [
+        "pierce",
+        "thunder"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map2_bounty_aerok": {
+      "weak": [
+        "pierce",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "◎",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "rock_troll": {
+      "weak": [
+        "slash",
+        "pierce",
+        "dark"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "kamaitachi": {
+      "weak": [
+        "pierce",
+        "ice",
+        "thunder"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "thunderbird": {
+      "weak": [
+        "blunt",
+        "wind",
+        "earth"
+      ],
+      "resist": [
+        "thunder"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map2_gate_bulk": {
+      "weak": [
+        "blunt",
+        "ice"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "◎",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map2_gate_sylvan": {
+      "weak": [
+        "pierce",
+        "fire"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "◎",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "eq3_spark_golem": {
+      "weak": [
+        "blunt",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_stone_young": {
+      "weak": [
+        "slash",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "◎",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_crystal_fae": {
+      "weak": [
+        "slash",
+        "fire",
+        "earth"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "eq3_reservoir_jelly": {
+      "weak": [
+        "slash",
+        "ice",
+        "dark"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "◎",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_coral_momu": {
+      "weak": [
+        "slash",
+        "ice",
+        "dark"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "◎",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_shore_kail": {
+      "weak": [
+        "blunt",
+        "ice",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "◎",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_bounty_barl": {
+      "weak": [
+        "slash",
+        "pierce",
+        "wind"
+      ],
+      "resist": [
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_coral_cerula": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_coral_shelka": {
+      "weak": [
+        "blunt",
+        "ice"
+      ],
+      "resist": [
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "◎",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map3_glint_lira": {
+      "weak": [
+        "pierce",
+        "earth",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_bounty_caelum": {
+      "weak": [
+        "pierce",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "wind"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "◎",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_tide_nera": {
+      "weak": [
+        "slash",
+        "ice",
+        "wind"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map3_rime_syl": {
+      "weak": [
+        "blunt",
+        "fire",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map3_pearl_klav": {
+      "weak": [
+        "blunt",
+        "fire",
+        "slash"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_pearl_niad": {
+      "weak": [
+        "slash",
+        "ice",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_pearl_lamella": {
+      "weak": [
+        "slash",
+        "blunt",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "◎",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "△",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_drowned_ossia": {
+      "weak": [
+        "slash",
+        "blunt",
+        "fire"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_drowned_velis": {
+      "weak": [
+        "blunt",
+        "ice",
+        "wind"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map3_drowned_neval": {
+      "weak": [
+        "pierce",
+        "ice",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "◎",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "m03_006": {
+      "weak": [
+        "slash",
+        "pierce",
+        "ice"
+      ],
+      "resist": [
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_drowned_krall": {
+      "weak": [
+        "blunt",
+        "fire",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_drowned_serag": {
+      "weak": [
+        "slash",
+        "thunder",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "◎",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_city_zalk": {
+      "weak": [
+        "blunt",
+        "light"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "△",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "◎",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map3_city_neris": {
+      "weak": [
+        "blunt",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "〇",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "×"
+      }
+    },
+    "map3_bounty_delgis": {
+      "weak": [
+        "blunt",
+        "wind",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_moon_aurea": {
+      "weak": [
+        "slash",
+        "water",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_moon_zephyr": {
+      "weak": [
+        "slash",
+        "earth",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map3_moon_selun": {
+      "weak": [
+        "slash",
+        "wind",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_moon_nimbis": {
+      "weak": [
+        "blunt",
+        "earth",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map3_moon_wisp": {
+      "weak": [
+        "blunt",
+        "fire",
+        "light"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_altar_selene": {
+      "weak": [
+        "pierce",
+        "fire"
+      ],
+      "resist": [
+        "light"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "〇",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "〇",
+        "doom": "×"
+      }
+    },
+    "map3_palace_glacien": {
+      "weak": [
+        "blunt",
+        "fire",
+        "earth"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map3_palace_silex": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_palace_pyra": {
+      "weak": [
+        "slash",
+        "dark",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map3_palace_brass": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "earth"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_palace_vespa": {
+      "weak": [
+        "slash",
+        "fire",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "◎",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_palace_triton": {
+      "weak": [
+        "slash",
+        "ice"
+      ],
+      "resist": [
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map3_palace_neptos": {
+      "weak": [
+        "pierce",
+        "thunder"
+      ],
+      "resist": [
+        "water",
+        "ice"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "◎",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map3_trench_meruk": {
+      "weak": [
+        "pierce",
+        "wind",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "◎",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_trench_moray": {
+      "weak": [
+        "slash",
+        "ice",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_trench_nevra": {
+      "weak": [
+        "slash",
+        "blunt",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_bounty_morla": {
+      "weak": [
+        "slash",
+        "wind",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "water"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_drowned_marshal": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_tide_ghost": {
+      "weak": [
+        "slash",
+        "fire",
+        "light"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_moon_guard": {
+      "weak": [
+        "pierce",
+        "dark",
+        "wind"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_ash_drake": {
+      "weak": [
+        "pierce",
+        "ice",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_ash_hound": {
+      "weak": [
+        "slash",
+        "fire",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "◎",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_ash_mont": {
+      "weak": [
+        "slash",
+        "blunt",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_ash_ignis": {
+      "weak": [
+        "blunt",
+        "earth",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_bounty_ashkarn": {
+      "weak": [
+        "pierce",
+        "ice",
+        "water"
+      ],
+      "resist": [
+        "fire"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "◎",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_obsid_sord": {
+      "weak": [
+        "blunt",
+        "pierce",
+        "thunder"
+      ],
+      "resist": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_obsid_quarn": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "thunder"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_bounty_obsidurn": {
+      "weak": [
+        "blunt",
+        "thunder",
+        "water"
+      ],
+      "resist": [
+        "earth"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "◎",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_flame_flit": {
+      "weak": [
+        "blunt",
+        "dark",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_flame_kardra": {
+      "weak": [
+        "slash",
+        "earth",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_flame_ignel": {
+      "weak": [
+        "pierce",
+        "ice",
+        "water"
+      ],
+      "resist": [
+        "fire"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "◎",
+        "toxic": "〇",
+        "burn": "△",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_cloud_nival": {
+      "weak": [
+        "blunt",
+        "fire",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_cloud_lumiel": {
+      "weak": [
+        "pierce",
+        "earth",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_cloud_safir": {
+      "weak": [
+        "slash",
+        "earth",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_cloud_zeon": {
+      "weak": [
+        "pierce",
+        "ice",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_bounty_stellar": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "wind"
+      ],
+      "resist": [
+        "light"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "◎",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_melt_kryot": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "water"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_melt_volk": {
+      "weak": [
+        "blunt",
+        "thunder",
+        "water"
+      ],
+      "resist": [
+        "slash",
+        "fire"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_melt_shara": {
+      "weak": [
+        "slash",
+        "dark",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_ridge_volten": {
+      "weak": [
+        "slash",
+        "ice",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map4_ridge_ravok": {
+      "weak": [
+        "pierce",
+        "ice",
+        "earth"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_ridge_olarn": {
+      "weak": [
+        "blunt",
+        "earth",
+        "wind"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_ridge_throm": {
+      "weak": [
+        "pierce",
+        "ice",
+        "earth"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "◎",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "△",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_ridge_zaig": {
+      "weak": [
+        "pierce",
+        "earth"
+      ],
+      "resist": [
+        "thunder",
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "◎",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map4_spring_lumi": {
+      "weak": [
+        "slash",
+        "fire",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "△",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map3_trench_reference_mola": {
+      "weak": [
+        "slash",
+        "fire",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map4_spring_aster": {
+      "weak": [
+        "slash",
+        "dark"
+      ],
+      "resist": [
+        "light"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "◎",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "〇",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map4_sky_aurion": {
+      "weak": [
+        "slash",
+        "pierce",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_sky_draen": {
+      "weak": [
+        "pierce",
+        "earth",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map4_sky_solfer": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "◎",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_canopy_orion": {
+      "weak": [
+        "blunt",
+        "thunder"
+      ],
+      "resist": [
+        "light",
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "◎",
+        "freeze": "◎",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map4_canopy_caeloth": {
+      "weak": [
+        "pierce",
+        "ice"
+      ],
+      "resist": [
+        "light",
+        "thunder"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map4_den_rhodra": {
+      "weak": [
+        "pierce",
+        "ice",
+        "water"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "◎",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "△",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_den_ohrun": {
+      "weak": [
+        "pierce",
+        "water",
+        "light"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "〇"
+      }
+    },
+    "map4_den_rugath": {
+      "weak": [
+        "pierce",
+        "ice",
+        "earth"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_den_baruk": {
+      "weak": [
+        "blunt",
+        "ice"
+      ],
+      "resist": [
+        "fire",
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map4_den_ryuzan": {
+      "weak": [
+        "pierce",
+        "water"
+      ],
+      "resist": [
+        "fire",
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map4_bounty_kaized": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "water"
+      ],
+      "resist": [
+        "fire",
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "◎",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_ash_beetle": {
+      "weak": [
+        "slash",
+        "blunt",
+        "wind"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_flame_demon": {
+      "weak": [
+        "slash",
+        "ice",
+        "wind"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "eq3_frost_bird": {
+      "weak": [
+        "pierce",
+        "fire",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_coolant_slime": {
+      "weak": [
+        "slash",
+        "fire",
+        "ice"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "◎",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_star_fairy": {
+      "weak": [
+        "slash",
+        "ice",
+        "earth"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "◎",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_frost_dragon": {
+      "weak": [
+        "slash",
+        "fire",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_trans_orx": {
+      "weak": [
+        "blunt",
+        "thunder",
+        "earth"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_trans_mill": {
+      "weak": [
+        "blunt",
+        "earth",
+        "water"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_trans_voltis": {
+      "weak": [
+        "pierce",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_bounty_gearwulf": {
+      "weak": [
+        "blunt",
+        "ice",
+        "thunder"
+      ],
+      "resist": [
+        "pierce",
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_foundry_vulk": {
+      "weak": [
+        "blunt",
+        "ice",
+        "water"
+      ],
+      "resist": [
+        "fire"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "◎",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_foundry_riol": {
+      "weak": [
+        "pierce",
+        "ice",
+        "thunder"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_foundry_castor": {
+      "weak": [
+        "blunt",
+        "earth",
+        "water"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_foundry_bastion": {
+      "weak": [
+        "blunt",
+        "water"
+      ],
+      "resist": [
+        "fire",
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "◎",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "×"
+      }
+    },
+    "map5_auto_trixel": {
+      "weak": [
+        "blunt",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_auto_plating": {
+      "weak": [
+        "blunt",
+        "earth",
+        "wind"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_auto_veklon": {
+      "weak": [
+        "blunt",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_bounty_voldrant": {
+      "weak": [
+        "blunt",
+        "earth",
+        "water"
+      ],
+      "resist": [
+        "thunder",
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "◎",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_seal_velgra": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_seal_shivra": {
+      "weak": [
+        "blunt",
+        "thunder",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "◎",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_seal_malvora": {
+      "weak": [
+        "slash",
+        "blunt",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_seal_gramus": {
+      "weak": [
+        "slash",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "△",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map5_bounty_asmod": {
+      "weak": [
+        "slash",
+        "wind",
+        "light"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_alloy_bruk": {
+      "weak": [
+        "slash",
+        "light",
+        "thunder"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "◎",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "△",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_alloy_jargo": {
+      "weak": [
+        "pierce",
+        "blunt",
+        "fire"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_tower_taldor": {
+      "weak": [
+        "blunt",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_tower_volkrax": {
+      "weak": [
+        "blunt",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_tower_arkon": {
+      "weak": [
+        "blunt",
+        "earth"
+      ],
+      "resist": [
+        "thunder",
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "〇",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "◎",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "×"
+      }
+    },
+    "map5_lab_frith": {
+      "weak": [
+        "blunt",
+        "ice",
+        "wind"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "map5_lab_noedra": {
+      "weak": [
+        "slash",
+        "pierce",
+        "wind"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_lab_zemorg": {
+      "weak": [
+        "blunt",
+        "wind",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "◎",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_core_naxel": {
+      "weak": [
+        "pierce",
+        "earth",
+        "light"
+      ],
+      "resist": [
+        "thunder"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "◎",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_core_vohld": {
+      "weak": [
+        "blunt",
+        "wind",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_core_zenith": {
+      "weak": [
+        "blunt",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_core_vertig": {
+      "weak": [
+        "blunt",
+        "thunder"
+      ],
+      "resist": [
+        "pierce",
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "◎",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "◎",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map5_core_lumegis": {
+      "weak": [
+        "slash",
+        "thunder",
+        "light"
+      ],
+      "resist": [
+        "dark",
+        "earth",
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "△",
+        "burn": "△",
+        "bleed": "×",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "◎",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "◎",
+        "doom": "×"
+      }
+    },
+    "map5_null_rheza": {
+      "weak": [
+        "slash",
+        "blunt",
+        "wind"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_null_eyris": {
+      "weak": [
+        "slash",
+        "wind",
+        "light"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map4_future_berio": {
+      "weak": [
+        "pierce",
+        "light",
+        "ice"
+      ],
+      "resist": [
+        "fire"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "△",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_null_lyssa": {
+      "weak": [
+        "slash",
+        "wind",
+        "light"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_null_zenrak": {
+      "weak": [
+        "slash",
+        "light",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "map5_null_orthez": {
+      "weak": [
+        "blunt",
+        "ice"
+      ],
+      "resist": [
+        "dark",
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "△",
+        "toxic": "△",
+        "burn": "〇",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "△",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "〇",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "〇",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map5_null_azravel": {
+      "weak": [
+        "slash",
+        "fire"
+      ],
+      "resist": [
+        "dark",
+        "thunder"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "△",
+        "burn": "◎",
+        "bleed": "◎",
+        "curse": "△",
+        "sleep": "△",
+        "paralysis": "△",
+        "freeze": "△",
+        "stun": "△",
+        "petrify": "×",
+        "bind": "〇",
+        "fear": "△",
+        "silence": "△",
+        "seal": "△",
+        "blind": "△",
+        "confusion": "△",
+        "charm": "△",
+        "taunt": "△",
+        "weaken": "△",
+        "doom": "×"
+      }
+    },
+    "map5_bounty_nullox": {
+      "weak": [
+        "slash",
+        "wind",
+        "thunder"
+      ],
+      "resist": [
+        "dark"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_fan_giant": {
+      "weak": [
+        "slash",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "blunt"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_auto_ranger": {
+      "weak": [
+        "slash",
+        "pierce",
+        "ice"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_seal_ghost": {
+      "weak": [
+        "blunt",
+        "thunder",
+        "light"
+      ],
+      "resist": [
+        "pierce"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_tower_falcon": {
+      "weak": [
+        "slash",
+        "pierce",
+        "thunder"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "◎",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_lab_vine": {
+      "weak": [
+        "blunt",
+        "dark",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "◎",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "△",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_lab_moth": {
+      "weak": [
+        "slash",
+        "pierce",
+        "fire"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "◎",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_core_spirit": {
+      "weak": [
+        "slash",
+        "earth",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "eq3_sealed_dragon": {
+      "weak": [
+        "pierce",
+        "ice",
+        "water"
+      ],
+      "resist": [
+        "fire"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "◎",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_sealed_golem": {
+      "weak": [
+        "blunt",
+        "earth",
+        "thunder"
+      ],
+      "resist": [
+        "slash"
+      ],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "×",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "×",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "◎",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_sealed_spirit": {
+      "weak": [
+        "pierce",
+        "water",
+        "dark"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "◎",
+        "doom": "〇"
+      }
+    },
+    "eq3_sealed_moth": {
+      "weak": [
+        "blunt",
+        "fire",
+        "wind"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "〇",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "〇",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "◎",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    },
+    "eq3_sealed_tree": {
+      "weak": [
+        "blunt",
+        "fire",
+        "water"
+      ],
+      "resist": [],
+      "strongWeak": [],
+      "immune": [],
+      "status": {
+        "poison": "〇",
+        "toxic": "〇",
+        "burn": "◎",
+        "bleed": "〇",
+        "curse": "〇",
+        "sleep": "〇",
+        "paralysis": "〇",
+        "freeze": "〇",
+        "stun": "〇",
+        "petrify": "〇",
+        "bind": "△",
+        "fear": "〇",
+        "silence": "〇",
+        "seal": "〇",
+        "blind": "〇",
+        "confusion": "〇",
+        "charm": "〇",
+        "taunt": "〇",
+        "weaken": "〇",
+        "doom": "〇"
+      }
+    }
+  }
+}
