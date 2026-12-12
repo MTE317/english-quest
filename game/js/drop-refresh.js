@@ -131,7 +131,7 @@ function makeDrop(data,game,star,rng,def,candidate,minimum,{lineupGeneration=0,o
   const fixed=roleIdentity?.fixed ? {...identity,...recipe?.fixedEffects,...roleIdentity.fixed}
     : identity ? {...identity,...recipe?.fixedEffects} : recipe?.fixedEffects;
   const standard=withCraftFixedEffects(dropMintDefinition(data,def,candidate?lineupGeneration:0),fixed);
-  const trial=candidate&&star===1&&introEquipmentTrial?introTrialRow(data,def.id):null;
+  const trial=candidate&&introEquipmentTrial?introTrialRow(data,def.id):null;
   const source=trial?introTrialDefinition(standard,trial):standard;
   const selected = candidate ? {...source,
     ...(onHitGeneration===ON_HIT_AFFIX_GENERATION && data.affixV2?.randomOnHit ? {onHitAffixGeneration:onHitGeneration} : {}),

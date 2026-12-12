@@ -267,7 +267,7 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
     const weight=({category,kind})=>dropIncenseWeight(ruleSnapshot,star,category,kind,category==='armor'?kind.split(':')[0]:undefined);
     const ordinary=enemies.length>0&&enemies.every(enemy=>['normal','strong'].includes(dropRefreshRole(data,enemy)));
     const generations={
-      introEquipmentTrial:introTrialRoute(ruleSnapshot,dungeonId),
+      introEquipmentTrial:introTrialRoute(ruleSnapshot,dungeonId,star),
       namedGeneration:ruleSnapshot?.worldVersion ? (ruleSnapshot.namedDropGeneration??0) : NAMED_DROP_GENERATION,
       lineupGeneration:ruleSnapshot?.worldVersion ? (ruleSnapshot.dropLineupGeneration??0) : (data.dropRefreshRoleIdentityVersion??0),
       // 開始済み遠征に新しい抽選率を遡及しない。フィールドのない旧保存は基準表。

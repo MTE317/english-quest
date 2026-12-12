@@ -362,7 +362,8 @@ export class GameSession {
     const savedAt = this.state.savedAt;
     this.state.run = {
       dungeonId,
-      ...(this.game.introEquipmentTrial==null?{}:{introEquipmentTrial:this.game.introEquipmentTrial}),
+      ...(this.game.introEquipmentTrial==null?{}:{introEquipmentTrial:this.game.introEquipmentTrial,
+        ...(this.game.introEquipmentTrialMaxStar==null?{}:{introEquipmentTrialMaxStar:this.game.introEquipmentTrialMaxStar})}),
       goldVersion: this.game.goldVersion,
       ...(this.game.equipmentWeightGeneration == null ? {} : { equipmentWeightGeneration: this.game.equipmentWeightGeneration }),
       ...(this.game.equipmentRulesGeneration == null ? {} : { equipmentRulesGeneration: this.game.equipmentRulesGeneration }),

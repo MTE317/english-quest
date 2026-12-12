@@ -9,14 +9,21 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[3]
 parser = argparse.ArgumentParser()
 parser.add_argument("--port", type=int, default=8892)
+parser.add_argument("--stars", type=int, default=1, choices=range(1, 8))
 args = parser.parse_args()
+if args.stars > 1 and not (ROOT / f"data/star{args.stars}_equipment_trial.json").is_file():
+    parser.error("This branch does not contain the requested star")
 
 
 class Trial(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
-        if urlsplit(self.path).path != "/data/intro_equipment_trial.json":
+        path = urlsplit(self.path).path
+        trial_paths = {"/data/intro_equipment_trial.json", *(
+            f"/data/star{star}_equipment_trial.json" for star in range(2, args.stars + 1)
+        )}
+        if path not in trial_paths:
             return super().do_GET()
-        data = json.loads((ROOT / "data/intro_equipment_trial.json").read_text())
+        data = json.loads((ROOT / path[1:]).read_text())
         payload = json.dumps({**data, "enabled": True}).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")
