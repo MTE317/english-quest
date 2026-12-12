@@ -23,3 +23,12 @@ export function normalOnHitRates(sources, { mode = 'maximum', singleCap, caps = 
     return [id, Math.min(Math.max(max, caps[id] ?? defaultCap), combined)];
   });
 }
+
+// Stage-7 normal bleed candidate. A named passive is a separate source family:
+// equipment and weapon traits are capped together first; then the passive
+// contributions are added and the result is capped before resistance.
+export function combinedNormalBleed(gearRates, passiveRates) {
+  const sum = rates => rates.reduce((total, rate) =>
+    total + (Number.isFinite(rate) && rate > 0 ? rate : 0), 0);
+  return Math.min(.60, Math.min(.25, sum(gearRates)) + sum(passiveRates));
+}

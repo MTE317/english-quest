@@ -1,3 +1,4 @@
+import { deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 // 追加34〜36職の一時資源。保存対象は battle の JSON だけに置く。
 import { passiveRules, grantMasterEffect } from './job-combat.js?v=status-after-mnd-1';
@@ -25,6 +26,10 @@ export function civicBlock(data,game,b,actor,skill){
   if(!skill.effect?.rules?.civic)return '';
   initCivic(data,game,b,actor);
   const a=b.allies[actor],id=skill.id,dish=a.dish,relic=a.relic;
+  if(id==='merchant_A03') {
+    const blocked=generationBudgetBlock(b);
+    if(blocked)return blocked;
+  }
   const supply=id==='merchant_A09'?3:/^merchant_A0[2346]$/.test(id)?1:0;
   if(supply && a.supply<supply)return '補給札が足りない';
   if(id==='cook_A01'&&a.dishPrepared>=2)return 'この戦闘ではもう仕込めない';
@@ -117,6 +122,8 @@ export function runCivic(data,game,b,actor,skill,target,cm,action,ctx){
   const heal=(t,power,supply=false)=>ctx.heal(t,power*(supply&&passiveLevel('P01')?1+at([.05,.08,.10],passiveLevel('P01')):1));
   const spendItem=()=>{const item=data.items.get(action.itemId);game.items[item.id]--;if(!game.items[item.id])delete game.items[item.id];return item;};
   const attack=(t,power,element,base='mag',bonus=1)=>ctx.attack(t,power,element,base,null,bonus);
+  const generateMp=(t,request)=>deliverBattleMp(b,{kind:'generation',recipient:game.party[t],
+    maximum:maxMp(data,game.party[t]),request});
 
   if(id.startsWith('merchant_')){
     const supplyCost=id==='merchant_A09'?3:/^merchant_A0[2346]$/.test(id)?1:0;
@@ -128,14 +135,14 @@ export function runCivic(data,game,b,actor,skill,target,cm,action,ctx){
       shield(target,R()*at([.40,.50,.60,.70,.80],L));
     }
     if(id==='merchant_A02')heal(target,at([.45,.55,.65,.75,.85],L),true);
-    if(id==='merchant_A03')game.party[target].mp=Math.min(maxMp(data,game.party[target]),game.party[target].mp+at([4,6,8],L)+(passiveLevel('P03')?at([1,2,3],passiveLevel('P03')):0));
+    if(id==='merchant_A03')generateMp(target,at([4,6,8],L)+(passiveLevel('P03')?at([1,2,3],passiveLevel('P03')):0));
     if(id==='merchant_A04')shield(target,R()*at([.80,1,1.20],L),true);
     if(id==='merchant_A05'){const item=spendItem();ctx.healRaw(target,Number(item.value)*(1+(skill.effect.rules.civic.itemHealBonus??at([.05,.08,.10],L)))*cm,.5);}
     if(id==='merchant_A06')markEffect(target,id,{def:at([.06,.09,.12],L)*cm,res:at([.06,.09,.12],L)*cm});
     if(id==='merchant_A07'){attack(target,at([.85,1,1.15,1.30,1.45],L),null,'weapon');if(b.enemies[target]?.statuses?.taunt?.actor===actor)markEffect(actor,id,{cut:.05},{remaining:1});}
     if(id==='merchant_A08'){const item=spendItem();game.party[target].hp=Math.max(1,Math.round(maxHp(data,game.party[target])*Number(item.value)/100*cm));shield(target,R()*at([.30,.45,.60],L));}
-    if(id==='merchant_A09')for(const t of all()){game.party[t].mp=Math.min(maxMp(data,game.party[t]),game.party[t].mp+at([4,6,8],L));heal(t,at([.20,.30,.40],L),true);}
-    if(id==='merchant_U01')for(const t of all()){heal(t,.55);game.party[t].mp=Math.min(maxMp(data,game.party[t]),game.party[t].mp+6);shield(t,R()*.45);}
+    if(id==='merchant_A09')for(const t of all()){generateMp(t,at([4,6,8],L));heal(t,at([.20,.30,.40],L),true);}
+    if(id==='merchant_U01')for(const t of all()){heal(t,.55);generateMp(t,6);shield(t,R()*.45);}
   }else if(id.startsWith('cook_')){
     const strBoost=str=>skill.effect.rules.share_dex?{str,dex:str}:{str};
     const dish=a.dish,portion=()=>{dish.portions--;if(!dish.portions)delete a.dish;};
