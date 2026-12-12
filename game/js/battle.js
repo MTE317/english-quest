@@ -563,7 +563,7 @@ const START_DOT = new Set(['dot', 'dot_strdown', 'dot_rising']);
 function tickStatuses(data, b, unit, name) {
   for (const [id, state] of Object.entries(unit.statuses)) {
     const st = data.statusEffects.get(id);
-    if (st?.persists && !state.soulExpiry || st?.kind === 'petrify' || st?.kind === 'doom') continue;
+    if (st?.persists && !state.soulExpiry && !state.battleOnly || st?.kind === 'petrify' || st?.kind === 'doom') continue;
     if (--state.turns > 0 && st?.kind !== 'skip_once') continue;
     delete unit.statuses[id];
     if (st) log(b, name + 'の' + st.name + 'が治った');
@@ -4855,7 +4855,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     if (target.hp <= 0) continue;
     const counter = Math.min(1, bval(ta.buffs, 'counter') + Math.min(f(data, 'counter_affix_cap'), battleAffix(data,target, 'COUNTER') / 100));
     // 反撃から追撃・吸収・追加状態異常は発生しない。
-    for(const {id:attackStatus,rate:attackStatusRate} of attackStatuses) {
+    for(const {id:attackStatus,rate:attackStatusRate,turns} of attackStatuses) {
       const st = data.statusEffects.get(attackStatus);
       if (attackStatus === 'statdown' && chance(b, allyStatusChance(data, game, b, t, 'statdown', attackStatusRate, ts))) {
         for (const key of playerAbilityKeys(data, b)) putBuff(ta.buffs, 'down:' + key, OLD_DOWN_RATE, 3);
@@ -4870,9 +4870,13 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
            log(b, `${target.name}の予防札が${st.name}を防いだ`);
          } else if (inflicted) {
           const cur = ta.statuses[st.id];
-          if (cur && st.kind === 'dot') { cur.n = Math.min(3, cur.n + 1); cur.turns = st.turns; } else ta.statuses[st.id] = { turns: st.turns, n: 1 };
+          const duration=Number.isInteger(turns)&&turns>0 ? turns : st.turns;
+          const battleOnly=st.persists&&duration!==st.turns;
+          if (cur && st.kind === 'dot') { cur.n = Math.min(3, cur.n + 1); cur.turns = duration; }
+          // A short authored effect must not downgrade an existing persistent instance.
+          else if (!(battleOnly && cur && !cur.battleOnly)) ta.statuses[st.id] = { turns: duration, n: 1, ...(battleOnly ? {battleOnly:true} : {}) };
           if(redesigned)(ta.redesignStatusClock??={})[st.id]=b.redesignPlayerActions??0;
-          if (st.persists && !target.persist.includes(st.id)) {
+          if (st.persists && !battleOnly && !target.persist.includes(st.id)) {
             target.persist.push(st.id);
             if (st.kind === 'maxhp_down') target.hp = Math.min(target.hp, maxHp(data, target));
           }
@@ -4934,7 +4938,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
 export function finishBattle(data, game, b) {
   game.party.forEach((m, i) => {
     const ally = b.allies[i];
-    m.persist = Object.keys(ally.statuses).filter((id) => id !== 'stun' && id !== 'taunt' && data.statusEffects.has(id));
+    m.persist = Object.keys(ally.statuses).filter((id) => id !== 'stun' && id !== 'taunt' && data.statusEffects.has(id) && !ally.statuses[id].battleOnly);
     m.persistState = Object.fromEntries(m.persist.map((id) => [id, { ...ally.statuses[id] }]));
     ally.statuses = structuredClone(m.persistState);
     ally.buffs = {};
