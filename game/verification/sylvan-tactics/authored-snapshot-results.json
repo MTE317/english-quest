@@ -1,0 +1,338 @@
+[
+  {
+    "rate": 65,
+    "seed": 2,
+    "battle": 92,
+    "policy": "baseline",
+    "current": {
+      "outcome": "lose",
+      "questions": 15
+    },
+    "authored": {
+      "outcome": "win",
+      "questions": 26
+    }
+  },
+  {
+    "rate": 65,
+    "seed": 2,
+    "battle": 92,
+    "policy": "combined",
+    "current": {
+      "outcome": "lose",
+      "questions": 25
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 17
+    }
+  },
+  {
+    "rate": 65,
+    "seed": 2,
+    "battle": 118,
+    "policy": "baseline",
+    "current": {
+      "outcome": "lose",
+      "questions": 18
+    },
+    "authored": {
+      "outcome": "win",
+      "questions": 32
+    }
+  },
+  {
+    "rate": 65,
+    "seed": 2,
+    "battle": 118,
+    "policy": "combined",
+    "current": {
+      "outcome": "lose",
+      "questions": 14
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 24
+    }
+  },
+  {
+    "rate": 80,
+    "seed": 1,
+    "battle": 59,
+    "policy": "baseline",
+    "current": {
+      "outcome": "lose",
+      "questions": 11
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 18
+    }
+  },
+  {
+    "rate": 80,
+    "seed": 1,
+    "battle": 59,
+    "policy": "combined",
+    "current": {
+      "outcome": "lose",
+      "questions": 15
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 24
+    }
+  },
+  {
+    "rate": 80,
+    "seed": 1,
+    "battle": 69,
+    "policy": "baseline",
+    "current": {
+      "outcome": "lose",
+      "questions": 10
+    },
+    "authored": {
+      "outcome": "win",
+      "questions": 36
+    }
+  },
+  {
+    "rate": 80,
+    "seed": 1,
+    "battle": 69,
+    "policy": "combined",
+    "current": {
+      "outcome": "lose",
+      "questions": 10
+    },
+    "authored": {
+      "outcome": "win",
+      "questions": 37
+    }
+  },
+  {
+    "rate": 80,
+    "seed": 1,
+    "battle": 91,
+    "policy": "baseline",
+    "current": {
+      "outcome": "lose",
+      "questions": 6
+    },
+    "authored": {
+      "outcome": "win",
+      "questions": 24
+    }
+  },
+  {
+    "rate": 80,
+    "seed": 1,
+    "battle": 91,
+    "policy": "combined",
+    "current": {
+      "outcome": "lose",
+      "questions": 22
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 26
+    }
+  },
+  {
+    "rate": 80,
+    "seed": 1,
+    "battle": 105,
+    "policy": "baseline",
+    "current": {
+      "outcome": "lose",
+      "questions": 18
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 25
+    }
+  },
+  {
+    "rate": 80,
+    "seed": 1,
+    "battle": 105,
+    "policy": "combined",
+    "current": {
+      "outcome": "lose",
+      "questions": 18
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 41
+    }
+  },
+  {
+    "rate": 80,
+    "seed": 1,
+    "battle": 119,
+    "policy": "baseline",
+    "current": {
+      "outcome": "lose",
+      "questions": 6
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 12
+    }
+  },
+  {
+    "rate": 80,
+    "seed": 1,
+    "battle": 119,
+    "policy": "combined",
+    "current": {
+      "outcome": "lose",
+      "questions": 6
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 11
+    }
+  },
+  {
+    "rate": 80,
+    "seed": 1,
+    "battle": 133,
+    "policy": "baseline",
+    "current": {
+      "outcome": "lose",
+      "questions": 7
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 8
+    }
+  },
+  {
+    "rate": 80,
+    "seed": 1,
+    "battle": 133,
+    "policy": "combined",
+    "current": {
+      "outcome": "lose",
+      "questions": 7
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 8
+    }
+  },
+  {
+    "rate": 95,
+    "seed": 3,
+    "battle": 94,
+    "policy": "baseline",
+    "current": {
+      "outcome": "lose",
+      "questions": 8
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 18
+    }
+  },
+  {
+    "rate": 95,
+    "seed": 3,
+    "battle": 94,
+    "policy": "combined",
+    "current": {
+      "outcome": "lose",
+      "questions": 8
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 17
+    }
+  },
+  {
+    "rate": 95,
+    "seed": 3,
+    "battle": 108,
+    "policy": "baseline",
+    "current": {
+      "outcome": "lose",
+      "questions": 24
+    },
+    "authored": {
+      "outcome": "win",
+      "questions": 32
+    }
+  },
+  {
+    "rate": 95,
+    "seed": 3,
+    "battle": 108,
+    "policy": "combined",
+    "current": {
+      "outcome": "win",
+      "questions": 39
+    },
+    "authored": {
+      "outcome": "win",
+      "questions": 36
+    }
+  },
+  {
+    "rate": 95,
+    "seed": 3,
+    "battle": 122,
+    "policy": "baseline",
+    "current": {
+      "outcome": "lose",
+      "questions": 20
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 26
+    }
+  },
+  {
+    "rate": 95,
+    "seed": 3,
+    "battle": 122,
+    "policy": "combined",
+    "current": {
+      "outcome": "lose",
+      "questions": 15
+    },
+    "authored": {
+      "outcome": "lose",
+      "questions": 23
+    }
+  },
+  {
+    "rate": 95,
+    "seed": 3,
+    "battle": 136,
+    "policy": "baseline",
+    "current": {
+      "outcome": "lose",
+      "questions": 23
+    },
+    "authored": {
+      "outcome": "win",
+      "questions": 35
+    }
+  },
+  {
+    "rate": 95,
+    "seed": 3,
+    "battle": 136,
+    "policy": "combined",
+    "current": {
+      "outcome": "lose",
+      "questions": 22
+    },
+    "authored": {
+      "outcome": "win",
+      "questions": 34
+    }
+  }
+]
