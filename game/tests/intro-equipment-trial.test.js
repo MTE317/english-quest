@@ -9,10 +9,12 @@ import {weaponHands} from '../js/dual-wield.js';
 import {equipmentWeight} from '../js/equipment-weight.js';
 import {GameSession} from '../js/save.js';
 import {startRun} from '../js/dungeon.js';
-import {MemoryStorage,seededRng} from './helpers.js';
+import {installIntroEquipmentTrial} from '../js/intro-equipment-trial.js';
+import {MemoryStorage,seededRng,readJson} from './helpers.js';
 const data=await loadLiveData();
 const legacy=createNewGame(data,defaultPartySpecs(data));
-data.introEquipmentTrial.enabled=true;
+assert.equal(data.introEquipmentTrial,undefined);
+installIntroEquipmentTrial(data,{...readJson('intro_equipment_trial.json'),enabled:true});
 const preview=createNewGame(data,defaultPartySpecs(data));
 const plain=[{monsterId:'slime'}];
 function roll(game,id,seed,foes=plain,snapshot=game){

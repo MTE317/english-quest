@@ -1206,5 +1206,113 @@
         "averageNewPieces": 5.97
       }
     ]
+  },
+  "enemyRevisedTorrent075": {
+    "ref": "026eeaba48b3ed268499bd4422f9f314f92907a7",
+    "tacticsBlob": "40729695bd111f8363853f0d4b4087c888881122",
+    "runs": 96,
+    "matchedWeightOnlyVsItemsEnemySetups": 192,
+    "mismatch": 0,
+    "groups": [
+      {
+        "rate": 0.8,
+        "policy": "town",
+        "mode": "release",
+        "starts": 32,
+        "reached": 32,
+        "wins": 22,
+        "losses": 10,
+        "notReached": 0,
+        "updates": 32,
+        "firstUpdate": 3,
+        "pieces": 8.06,
+        "gearTypes": {
+          "weapon": 2.94,
+          "head": 0.81,
+          "body": 0.69,
+          "arm": 0.94,
+          "shield": 0.47,
+          "accessory": 1.41,
+          "cloak": 0.81
+        },
+        "totalQuestions": 88,
+        "bossState": {
+          "hp": 1031.44,
+          "hpMax": 1180.47,
+          "mp": 150.91,
+          "mpMax": 201.66,
+          "living": 6
+        },
+        "weightBlockedCandidates": 0,
+        "fullyLoaded": 0,
+        "averageNewPieces": 0
+      },
+      {
+        "rate": 0.8,
+        "policy": "town",
+        "mode": "weight",
+        "starts": 32,
+        "reached": 32,
+        "wins": 21,
+        "losses": 11,
+        "notReached": 0,
+        "updates": 32,
+        "firstUpdate": 3,
+        "pieces": 8.16,
+        "gearTypes": {
+          "weapon": 3.06,
+          "head": 0.81,
+          "body": 0.69,
+          "arm": 0.94,
+          "shield": 0.44,
+          "accessory": 1.41,
+          "cloak": 0.81
+        },
+        "totalQuestions": 91.84,
+        "bossState": {
+          "hp": 1014.03,
+          "hpMax": 1176.91,
+          "mp": 149.81,
+          "mpMax": 199.78,
+          "living": 6
+        },
+        "weightBlockedCandidates": 0,
+        "fullyLoaded": 0,
+        "averageNewPieces": 0
+      },
+      {
+        "rate": 0.8,
+        "policy": "town",
+        "mode": "new",
+        "starts": 32,
+        "reached": 32,
+        "wins": 21,
+        "losses": 11,
+        "notReached": 0,
+        "updates": 32,
+        "firstUpdate": 3,
+        "pieces": 8.19,
+        "gearTypes": {
+          "weapon": 3.06,
+          "head": 0.81,
+          "body": 0.69,
+          "arm": 0.94,
+          "shield": 0.47,
+          "accessory": 1.41,
+          "cloak": 0.81
+        },
+        "totalQuestions": 92.47,
+        "bossState": {
+          "hp": 1021.34,
+          "hpMax": 1183,
+          "mp": 150.69,
+          "mpMax": 201.28,
+          "living": 5.97
+        },
+        "weightBlockedCandidates": 0,
+        "fullyLoaded": 0.03,
+        "averageNewPieces": 5.97
+      }
+    ]
   }
 }

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
 import {GameSession} from '../../js/save.js';
-import {MemoryStorage,seededRng} from '../../tests/helpers.js';
+import {installIntroEquipmentTrial} from '../../js/intro-equipment-trial.js';
+import {MemoryStorage,seededRng,readJson} from '../../tests/helpers.js';
 import {startRun,startNextBattle,afterBattle,flushPendingLoot,returnToTown,returnItems,chooseWorldExit,chooseWorldBounty} from '../../js/dungeon.js';
 import {actionOptions,nextTurn,prepareQuizAction,resolvePending,setPending} from '../../js/battle.js';
 import {equipRecommended,gearDef,maxHp,maxMp,canEquip,SLOTS} from '../../js/character.js';
@@ -12,7 +13,10 @@ import {jobSkills,learnAndEquipSkill,learnBlock} from '../../js/growth.js';
 import {chooseAction} from '../../../sim/balance.mjs';
 
 const data=await loadLiveData();
+installIntroEquipmentTrial(data,{...readJson('intro_equipment_trial.json'),enabled:true});
 const count=Number(process.argv[2]??32);
+const rates=[.65,.8,.95].filter(rate=>!process.argv.includes('--80-only')||rate===.8);
+const policies=['direct','town'].filter(policy=>!process.argv.includes('--town-only')||policy==='town');
 assert(Number.isSafeInteger(count)&&count>=1);
 const GRASS='map1_grassland',WELL='map1_well',GRAM='map1_well_keeper';
 const ids=m=>Object.fromEntries(Object.entries(m.equip).map(([slot,g])=>[slot,g?.uid??null]));
@@ -99,13 +103,13 @@ function route(mode,policy,seed,rate){
   return {...runRecord,results};
 }
 const runs=[];
-for(const rate of [.65,.8,.95])for(const policy of ['direct','town'])for(let i=1;i<=count;i++){
+for(const rate of rates)for(const policy of policies)for(let i=1;i<=count;i++){
   const seed=Math.imul(i,0x9e3779b9)>>>0;
   for(const mode of ['release','weight','new'])runs.push(route(mode,policy,seed,rate));
 }
 const avg=a=>a.length?Math.round(a.reduce((n,v)=>n+v,0)/a.length*100)/100:null;
 const groups=[];
-for(const rate of [.65,.8,.95])for(const policy of ['direct','town'])for(const mode of ['release','weight','new']){
+for(const rate of rates)for(const policy of policies)for(const mode of ['release','weight','new']){
   const cohort=runs.filter(r=>r.rate===rate&&r.policy===policy&&r.mode===mode);
   const attempts=cohort.flatMap(r=>r.results.filter(b=>b.arrival));
   const upgrades=cohort.map(r=>r.firstUpdate).filter(x=>x!=null);

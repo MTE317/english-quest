@@ -14,6 +14,8 @@ export function installIntroEquipmentTrial(data,packed){
   if(!packed)return;
   if(packed.version!==INTRO_EQUIPMENT_V1||typeof packed.enabled!=='boolean'||!Array.isArray(packed.items))
     throw Error('初期装備試遊の定義が不正です');
+  // The disabled preview must not require any catalog rows in released or historical profiles.
+  if(!packed.enabled)return;
   const rows=new Map();
   for(const [id,slot,category,weight,hands,base,fixed,addedElement] of packed.items){
     const def=data.armorEquipment?.definitions.get(id)??data.individualEquipment?.definitions.get(id)??data.equipment.get(id);
