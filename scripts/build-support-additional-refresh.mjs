@@ -24,7 +24,7 @@ function compile(s,l) {
     if(id==='A07')return buff({fieldResist:n(),turns:d()});
     if(id==='A08')return attack(null,{releaseField:true});
     if(id==='A09')return attack(terrain);
-    if(id==='A10')return pack('debuff',{erosion:n(),chance:n(1),turns:d()},{rules:{choose_element:attributes}});
+    if(id==='A10')return pack('debuff',{erosion:n(),chance:n(1),turns:d()},{rules:{choose_element:attributes.filter(el=>el!=='none')}});
     if(id==='A11')return attack('water');
     if(id==='A12')return pack('party_buff',{barrier:{m:m(),scope:'element',turns:d()}},{rules:{choose_element:attributes}});
     if(id==='P01')return pass({fieldDamage:n()});

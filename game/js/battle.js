@@ -4019,7 +4019,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
         });
       }
       damageAlly(data,game,b,t,remaining,`${enemy.name}の${skill?.name??magicName??'攻撃'}！ ${target.name}に`,
-        {side:'enemy',i:e,direct:true,element:attackElement,magic,parts});
+        {side:'enemy',i:e,direct:true,element:attackElement??'none',magic,parts});
     }
     if (target.hp < beforeHp) {
       noteDuelHit(game, b, t, e);
