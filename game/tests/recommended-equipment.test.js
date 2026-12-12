@@ -122,10 +122,13 @@ for (const locked of [false,true]) test(`重量制の精霊術士：合法な胴
   const { effectiveSkill, skillWeaponBlock } = await import('../js/growth.js');
   // Scope this profile to this test; don't mutate the shared live data object.
   const preview = { ...await loadLiveData() };
-  assert.equal(preview.introEquipmentTrial, undefined);
-  const enabled = name => ({...readJson(name), enabled:true});
-  installIntroEquipmentTrial(preview, enabled('intro_equipment_trial.json'),
-    [2,3,4,5,6,7].map(star => enabled(`star${star}_equipment_trial.json`)), enabled('cloak_accessory_equipment_trial.json'));
+  if (!preview.introEquipmentTrial) {
+    const enabled = name => ({...readJson(name), enabled:true});
+    installIntroEquipmentTrial(preview, enabled('intro_equipment_trial.json'),
+      [2,3,4,5,6,7].map(star => enabled(`star${star}_equipment_trial.json`)), enabled('cloak_accessory_equipment_trial.json'));
+  }
+  assert.equal(preview.introEquipmentTrial.maxStar, 7);
+  assert.equal(preview.introEquipmentTrial.decor, true);
   const {member, storage} = JSON.parse(readFileSync(elementalistSnapshot));
   const other = {id:'other', equip:{weapon:{uid:999,id:'sword_t1'}}};
   const game = {party:[member, other], storage};

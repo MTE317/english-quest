@@ -29,7 +29,7 @@ class Trial(http.server.SimpleHTTPRequestHandler):
         data = json.loads((ROOT / path[1:]).read_text())
         config = {**data, "enabled": True}
         if path == "/data/intro_equipment_trial.json":
-            config.update(maxStar=args.stars, decorators=args.cloaks_accessories)
+            config.update(maxStar=args.stars, decorators=args.cloaks_accessories, publish=False)
         payload = json.dumps(config).encode()
         self.send_response(200)
         self.send_header("Content-Type", "application/json")

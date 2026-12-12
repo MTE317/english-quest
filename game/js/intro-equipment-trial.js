@@ -34,7 +34,8 @@ export function installIntroEquipmentTrial(data,packed,upper=[],cloth=null){
       rows.set(id,{star,name,weight,hands:null,base,fixed,decor:true});
     }
   }
-  if(maxStar>0)data.introEquipmentTrial={enabled:true,rows,maxStar,decor:cloth?.enabled===true};
+  if(packed.publicRelease && (maxStar!==7 || cloth?.enabled!==true)) throw Error('公開装備の定義が揃っていません');
+  if(maxStar>0)data.introEquipmentTrial={enabled:true,rows,maxStar,decor:cloth?.enabled===true,publicRelease:packed.publicRelease===true};
 }
 
 function validateCohort(data,packed,star,rows){

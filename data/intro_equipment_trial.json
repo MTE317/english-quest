@@ -1,4 +1,4 @@
-{"version":1,"enabled":false,"items":[
+{"version":1,"enabled":false,"publish":true,"maxStar":7,"decorators":true,"items":[
   ["sword_t2","weapon","sword",3,1,{"weapon":30},{},null],
   ["dr1_guard_sword","weapon","sword",3,1,{"weapon":27},{"DEF":3},null],
   ["cr1_sword","weapon","sword",3,1,{"weapon":28},{"TYPE_BONUS:humanoid":13},null],

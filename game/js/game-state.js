@@ -84,6 +84,14 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
  * 専用制作の固定効果は現行マスタへそろえる。廃止したルーン能力と枠を移行する。
  * 遠征中は全滅時の復元元にも適用する。
  */
+function needsPublicEquipment(game, data) {
+  const release = data.introEquipmentTrial;
+  return release?.publicRelease === true && (
+    game.introEquipmentTrial !== INTRO_EQUIPMENT_V1 ||
+    game.introEquipmentTrialMaxStar !== release.maxStar ||
+    game.cloakAccessoryTrial !== INTRO_EQUIPMENT_V1);
+}
+
 export function normalizeGame(data, game, run = null, { expandParty = true, worldMigration = true, weightMigration = worldMigration } = {}) {
   if (!game) return game;
   if(game.introEquipmentTrial===INTRO_EQUIPMENT_V1&&(!introTrialActive(data)||(game.introEquipmentTrialMaxStar??1)>(data.introEquipmentTrial.maxStar??1)))throw Error('このセーブを開くには序盤装備の試遊設定が必要です');
@@ -222,6 +230,11 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
     }
     ensureWorldJourney(data, game);
   }
+  if (!run && weightMigration && needsPublicEquipment(game, data)) {
+    game.introEquipmentTrial = INTRO_EQUIPMENT_V1;
+    game.introEquipmentTrialMaxStar = data.introEquipmentTrial.maxStar;
+    game.cloakAccessoryTrial = INTRO_EQUIPMENT_V1;
+  }
   syncWeightGeneration(data, game, run, { town: !run && weightMigration });
   migrateRecipeProgress(data, game);
   // 遠征の復元用スナップショットは町の現在値ではない。
@@ -232,8 +245,8 @@ export function normalizeGame(data, game, run = null, { expandParty = true, worl
 // Town adoption is atomic: on quota, backup or competing-session failure the
 // original in-memory and persisted equipment remain playable with the old rules.
 export function normalizeSessionGame(data, session) {
-  if (!session.run && session.game && !session.readOnly && data.balance.equipment_weight?.enabled === true
-      && session.game.equipmentWeightGeneration !== WEIGHT_C) {
+  if (!session.run && session.game && !session.readOnly && ((data.balance.equipment_weight?.enabled === true
+        && session.game.equipmentWeightGeneration !== WEIGHT_C) || needsPublicEquipment(session.game, data))) {
     session.transactTown(game => normalizeGame(data, game));
     return session.game;
   }

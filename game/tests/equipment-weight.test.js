@@ -10,7 +10,7 @@ import {GameSession, WEIGHT_MIGRATION_BACKUP_KEY} from '../js/save.js';
 import {assertExpeditionWeight} from '../js/equipment-weight.js';
 import {MemoryStorage} from './helpers.js';
 
-const current = await loadLiveData();
+const current = await loadLiveData({publishEquipment:false});
 const data = {...current,balance:{...current.balance,equipment_weight:{...current.balance.equipment_weight,enabled:true}}};
 const fresh = (d=data) => createNewGame(d, defaultPartySpecs(d));
 const shieldId = [...data.equipment.values()].find(d=>d.kind==='great_shield').id;

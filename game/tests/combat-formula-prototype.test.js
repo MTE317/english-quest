@@ -8,7 +8,7 @@ import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { defaultPartySpecs } from '../js/game-state.js';
 import { equippedGame } from './combat-fixtures.js';
 
-const live = await loadLiveData();
+const live = await loadLiveData({publishEquipment:false});
 const mode = (equipmentElements = 'A', extra) => ({mode:'split', equipmentElements, ...extra});
 function scene(job = 'warrior') {
   const data = {...live, balance: structuredClone(live.balance)};

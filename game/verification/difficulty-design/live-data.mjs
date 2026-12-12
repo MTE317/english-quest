@@ -17,5 +17,5 @@ async function withDataFiles(load) {
   finally { globalThis.fetch = old; }
 }
 
-export const loadLiveData = () => withDataFiles(loadGameData);
+export const loadLiveData = (options) => withDataFiles(() => loadGameData(options));
 export const loadLiveLearning = () => withDataFiles(loadLearningCatalog);
