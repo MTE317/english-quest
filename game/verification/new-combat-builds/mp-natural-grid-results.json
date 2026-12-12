@@ -1,0 +1,2535 @@
+{
+  "baseline": "dfa7d801f134be73ea74db251d0cb7a49f56b3e9",
+  "trial": "stage7 three-ultimate policy with earned early gear; only excess base MP for four skills changes; non-clears remain censored",
+  "aggregate": [
+    {
+      "scale": 0,
+      "n": 9,
+      "totalBattles": 540,
+      "gramClears": 9,
+      "grondelClears": 7,
+      "gramFirstMedianAmongClears": 9,
+      "grondelFirstMedianAmongClears": 37,
+      "meanWipes": 2.4444444444444446,
+      "meanQuestions": 752,
+      "meanLeadApSpent": 430,
+      "meanLeadJobFee": 1000,
+      "stage7AllThreeEquipped": 9,
+      "stage7AllThreeActuallyCast": 5,
+      "byUltimate": {
+        "warrior_U01": {
+          "equips": 9,
+          "casts": 9,
+          "medianFirstCastAmongCasts": 10
+        },
+        "knight_U01": {
+          "equips": 9,
+          "casts": 5,
+          "medianFirstCastAmongCasts": 37
+        },
+        "white_mage_U01": {
+          "equips": 9,
+          "casts": 9,
+          "medianFirstCastAmongCasts": 41
+        }
+      },
+      "byRate": [
+        {
+          "rate": 65,
+          "n": 3,
+          "totalBattles": 180,
+          "gramClears": 3,
+          "grondelClears": 1,
+          "gramFirstMedianAmongClears": 9,
+          "grondelFirstMedianAmongClears": 41,
+          "meanWipes": 3,
+          "meanQuestions": 851.3333333333334,
+          "meanLeadApSpent": 430,
+          "meanLeadJobFee": 1000,
+          "stage7AllThreeEquipped": 3,
+          "stage7AllThreeActuallyCast": 2,
+          "byUltimate": {
+            "warrior_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 16
+            },
+            "knight_U01": {
+              "equips": 3,
+              "casts": 2,
+              "medianFirstCastAmongCasts": 49
+            },
+            "white_mage_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 42
+            }
+          }
+        },
+        {
+          "rate": 80,
+          "n": 3,
+          "totalBattles": 180,
+          "gramClears": 3,
+          "grondelClears": 3,
+          "gramFirstMedianAmongClears": 9,
+          "grondelFirstMedianAmongClears": 45,
+          "meanWipes": 2.3333333333333335,
+          "meanQuestions": 754.6666666666666,
+          "meanLeadApSpent": 430,
+          "meanLeadJobFee": 1000,
+          "stage7AllThreeEquipped": 3,
+          "stage7AllThreeActuallyCast": 2,
+          "byUltimate": {
+            "warrior_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 10
+            },
+            "knight_U01": {
+              "equips": 3,
+              "casts": 2,
+              "medianFirstCastAmongCasts": 37
+            },
+            "white_mage_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 43
+            }
+          }
+        },
+        {
+          "rate": 95,
+          "n": 3,
+          "totalBattles": 180,
+          "gramClears": 3,
+          "grondelClears": 3,
+          "gramFirstMedianAmongClears": 9,
+          "grondelFirstMedianAmongClears": 37,
+          "meanWipes": 2,
+          "meanQuestions": 650,
+          "meanLeadApSpent": 430,
+          "meanLeadJobFee": 1000,
+          "stage7AllThreeEquipped": 3,
+          "stage7AllThreeActuallyCast": 1,
+          "byUltimate": {
+            "warrior_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 10
+            },
+            "knight_U01": {
+              "equips": 3,
+              "casts": 1,
+              "medianFirstCastAmongCasts": 37
+            },
+            "white_mage_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 41
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scale": 0.5,
+      "n": 9,
+      "totalBattles": 540,
+      "gramClears": 9,
+      "grondelClears": 9,
+      "gramFirstMedianAmongClears": 9,
+      "grondelFirstMedianAmongClears": 45,
+      "meanWipes": 2.4444444444444446,
+      "meanQuestions": 772.3333333333334,
+      "meanLeadApSpent": 430,
+      "meanLeadJobFee": 1000,
+      "stage7AllThreeEquipped": 9,
+      "stage7AllThreeActuallyCast": 5,
+      "byUltimate": {
+        "warrior_U01": {
+          "equips": 9,
+          "casts": 9,
+          "medianFirstCastAmongCasts": 13
+        },
+        "knight_U01": {
+          "equips": 9,
+          "casts": 5,
+          "medianFirstCastAmongCasts": 43
+        },
+        "white_mage_U01": {
+          "equips": 9,
+          "casts": 9,
+          "medianFirstCastAmongCasts": 45
+        }
+      },
+      "byRate": [
+        {
+          "rate": 65,
+          "n": 3,
+          "totalBattles": 180,
+          "gramClears": 3,
+          "grondelClears": 3,
+          "gramFirstMedianAmongClears": 9,
+          "grondelFirstMedianAmongClears": 45,
+          "meanWipes": 2.3333333333333335,
+          "meanQuestions": 880.3333333333334,
+          "meanLeadApSpent": 430,
+          "meanLeadJobFee": 1000,
+          "stage7AllThreeEquipped": 3,
+          "stage7AllThreeActuallyCast": 0,
+          "byUltimate": {
+            "warrior_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 13
+            },
+            "knight_U01": {
+              "equips": 3,
+              "casts": 0,
+              "medianFirstCastAmongCasts": null
+            },
+            "white_mage_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 45
+            }
+          }
+        },
+        {
+          "rate": 80,
+          "n": 3,
+          "totalBattles": 180,
+          "gramClears": 3,
+          "grondelClears": 3,
+          "gramFirstMedianAmongClears": 9,
+          "grondelFirstMedianAmongClears": 45,
+          "meanWipes": 2.3333333333333335,
+          "meanQuestions": 758,
+          "meanLeadApSpent": 430,
+          "meanLeadJobFee": 1000,
+          "stage7AllThreeEquipped": 3,
+          "stage7AllThreeActuallyCast": 2,
+          "byUltimate": {
+            "warrior_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 13
+            },
+            "knight_U01": {
+              "equips": 3,
+              "casts": 2,
+              "medianFirstCastAmongCasts": 44
+            },
+            "white_mage_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 49
+            }
+          }
+        },
+        {
+          "rate": 95,
+          "n": 3,
+          "totalBattles": 180,
+          "gramClears": 3,
+          "grondelClears": 3,
+          "gramFirstMedianAmongClears": 9,
+          "grondelFirstMedianAmongClears": 37,
+          "meanWipes": 2.6666666666666665,
+          "meanQuestions": 678.6666666666666,
+          "meanLeadApSpent": 430,
+          "meanLeadJobFee": 1000,
+          "stage7AllThreeEquipped": 3,
+          "stage7AllThreeActuallyCast": 3,
+          "byUltimate": {
+            "warrior_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 10
+            },
+            "knight_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 37
+            },
+            "white_mage_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 43
+            }
+          }
+        }
+      ]
+    },
+    {
+      "scale": 1,
+      "n": 9,
+      "totalBattles": 540,
+      "gramClears": 9,
+      "grondelClears": 9,
+      "gramFirstMedianAmongClears": 9,
+      "grondelFirstMedianAmongClears": 53,
+      "meanWipes": 2.4444444444444446,
+      "meanQuestions": 773.2222222222222,
+      "meanLeadApSpent": 430,
+      "meanLeadJobFee": 1000,
+      "stage7AllThreeEquipped": 9,
+      "stage7AllThreeActuallyCast": 7,
+      "byUltimate": {
+        "warrior_U01": {
+          "equips": 9,
+          "casts": 9,
+          "medianFirstCastAmongCasts": 10
+        },
+        "knight_U01": {
+          "equips": 9,
+          "casts": 7,
+          "medianFirstCastAmongCasts": 51
+        },
+        "white_mage_U01": {
+          "equips": 9,
+          "casts": 9,
+          "medianFirstCastAmongCasts": 45
+        }
+      },
+      "byRate": [
+        {
+          "rate": 65,
+          "n": 3,
+          "totalBattles": 180,
+          "gramClears": 3,
+          "grondelClears": 3,
+          "gramFirstMedianAmongClears": 9,
+          "grondelFirstMedianAmongClears": 53,
+          "meanWipes": 2.6666666666666665,
+          "meanQuestions": 878.3333333333334,
+          "meanLeadApSpent": 430,
+          "meanLeadJobFee": 1000,
+          "stage7AllThreeEquipped": 3,
+          "stage7AllThreeActuallyCast": 3,
+          "byUltimate": {
+            "warrior_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 13
+            },
+            "knight_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 51
+            },
+            "white_mage_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 45
+            }
+          }
+        },
+        {
+          "rate": 80,
+          "n": 3,
+          "totalBattles": 180,
+          "gramClears": 3,
+          "grondelClears": 3,
+          "gramFirstMedianAmongClears": 9,
+          "grondelFirstMedianAmongClears": 53,
+          "meanWipes": 2.6666666666666665,
+          "meanQuestions": 761,
+          "meanLeadApSpent": 430,
+          "meanLeadJobFee": 1000,
+          "stage7AllThreeEquipped": 3,
+          "stage7AllThreeActuallyCast": 3,
+          "byUltimate": {
+            "warrior_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 10
+            },
+            "knight_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 57
+            },
+            "white_mage_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 53
+            }
+          }
+        },
+        {
+          "rate": 95,
+          "n": 3,
+          "totalBattles": 180,
+          "gramClears": 3,
+          "grondelClears": 3,
+          "gramFirstMedianAmongClears": 9,
+          "grondelFirstMedianAmongClears": 45,
+          "meanWipes": 2,
+          "meanQuestions": 680.3333333333334,
+          "meanLeadApSpent": 430,
+          "meanLeadJobFee": 1000,
+          "stage7AllThreeEquipped": 3,
+          "stage7AllThreeActuallyCast": 1,
+          "byUltimate": {
+            "warrior_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 10
+            },
+            "knight_U01": {
+              "equips": 3,
+              "casts": 1,
+              "medianFirstCastAmongCasts": 45
+            },
+            "white_mage_U01": {
+              "equips": 3,
+              "casts": 3,
+              "medianFirstCastAmongCasts": 45
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "paired": [
+    {
+      "a": 0,
+      "b": 0.5,
+      "rate": null,
+      "onlyA": 0,
+      "onlyB": 2,
+      "both": 7,
+      "neither": 0,
+      "earlierA": 3,
+      "earlierB": 1,
+      "same": 3,
+      "byRate": [
+        {
+          "a": 0,
+          "b": 0.5,
+          "rate": 65,
+          "onlyA": 0,
+          "onlyB": 2,
+          "both": 1,
+          "neither": 0,
+          "earlierA": 1,
+          "earlierB": 0,
+          "same": 0
+        },
+        {
+          "a": 0,
+          "b": 0.5,
+          "rate": 80,
+          "onlyA": 0,
+          "onlyB": 0,
+          "both": 3,
+          "neither": 0,
+          "earlierA": 1,
+          "earlierB": 1,
+          "same": 1
+        },
+        {
+          "a": 0,
+          "b": 0.5,
+          "rate": 95,
+          "onlyA": 0,
+          "onlyB": 0,
+          "both": 3,
+          "neither": 0,
+          "earlierA": 1,
+          "earlierB": 0,
+          "same": 2
+        }
+      ]
+    },
+    {
+      "a": 0,
+      "b": 1,
+      "rate": null,
+      "onlyA": 0,
+      "onlyB": 2,
+      "both": 7,
+      "neither": 0,
+      "earlierA": 7,
+      "earlierB": 0,
+      "same": 0,
+      "byRate": [
+        {
+          "a": 0,
+          "b": 1,
+          "rate": 65,
+          "onlyA": 0,
+          "onlyB": 2,
+          "both": 1,
+          "neither": 0,
+          "earlierA": 1,
+          "earlierB": 0,
+          "same": 0
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "rate": 80,
+          "onlyA": 0,
+          "onlyB": 0,
+          "both": 3,
+          "neither": 0,
+          "earlierA": 3,
+          "earlierB": 0,
+          "same": 0
+        },
+        {
+          "a": 0,
+          "b": 1,
+          "rate": 95,
+          "onlyA": 0,
+          "onlyB": 0,
+          "both": 3,
+          "neither": 0,
+          "earlierA": 3,
+          "earlierB": 0,
+          "same": 0
+        }
+      ]
+    },
+    {
+      "a": 0.5,
+      "b": 1,
+      "rate": null,
+      "onlyA": 0,
+      "onlyB": 0,
+      "both": 9,
+      "neither": 0,
+      "earlierA": 7,
+      "earlierB": 1,
+      "same": 1,
+      "byRate": [
+        {
+          "a": 0.5,
+          "b": 1,
+          "rate": 65,
+          "onlyA": 0,
+          "onlyB": 0,
+          "both": 3,
+          "neither": 0,
+          "earlierA": 2,
+          "earlierB": 1,
+          "same": 0
+        },
+        {
+          "a": 0.5,
+          "b": 1,
+          "rate": 80,
+          "onlyA": 0,
+          "onlyB": 0,
+          "both": 3,
+          "neither": 0,
+          "earlierA": 3,
+          "earlierB": 0,
+          "same": 0
+        },
+        {
+          "a": 0.5,
+          "b": 1,
+          "rate": 95,
+          "onlyA": 0,
+          "onlyB": 0,
+          "both": 3,
+          "neither": 0,
+          "earlierA": 2,
+          "earlierB": 0,
+          "same": 1
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "profile": "finalAffinityMain65",
+      "scale": 0,
+      "rate": 65,
+      "seed": 1,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 799,
+      "wins": 57,
+      "wipes": 3,
+      "retreats": 0,
+      "halt": null,
+      "gram": 9,
+      "grondel": null,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 185,
+      "endGold": 32490,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 15,
+          "trip": 3,
+          "questions": 165
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 373
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 536
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 16,
+          "questions": 167,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "battle": 33,
+          "questions": 412,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 43,
+          "questions": 562,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "trip": 4,
+          "questions": 168
+        },
+        "knight_U01": null,
+        "white_mage_U01": {
+          "battle": 45,
+          "trip": 8,
+          "questions": 607
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain65",
+      "scale": 0,
+      "rate": 65,
+      "seed": 2,
+      "limit": 60,
+      "battles": 60,
+      "trips": 13,
+      "questions": 884,
+      "wins": 57,
+      "wipes": 3,
+      "retreats": 1,
+      "halt": null,
+      "gram": 9,
+      "grondel": 41,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 390,
+      "endGold": 39115,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 135
+        },
+        "knight_U01": {
+          "battle": 19,
+          "trip": 5,
+          "questions": 251
+        },
+        "white_mage_U01": {
+          "battle": 33,
+          "trip": 7,
+          "questions": 454
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 136,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 22,
+          "questions": 275,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 36,
+          "questions": 478,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 137
+        },
+        "knight_U01": {
+          "battle": 45,
+          "trip": 9,
+          "questions": 628
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 8,
+          "questions": 583
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain65",
+      "scale": 0,
+      "rate": 65,
+      "seed": 3,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 871,
+      "wins": 57,
+      "wipes": 3,
+      "retreats": 0,
+      "halt": null,
+      "gram": 9,
+      "grondel": null,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 155,
+      "endGold": 32315,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 15,
+          "trip": 3,
+          "questions": 185
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 369
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 589
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 16,
+          "questions": 186,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "battle": 31,
+          "questions": 405,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 42,
+          "questions": 605,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "trip": 4,
+          "questions": 187
+        },
+        "knight_U01": {
+          "battle": 53,
+          "trip": 10,
+          "questions": 798
+        },
+        "white_mage_U01": {
+          "battle": 42,
+          "trip": 8,
+          "questions": 606
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain",
+      "scale": 0,
+      "rate": 80,
+      "seed": 1,
+      "limit": 60,
+      "battles": 60,
+      "trips": 11,
+      "questions": 769,
+      "wins": 57,
+      "wipes": 3,
+      "retreats": 0,
+      "halt": null,
+      "gram": 9,
+      "grondel": 45,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 240,
+      "endGold": 29665,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 15,
+          "trip": 3,
+          "questions": 148
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 333
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 501
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 16,
+          "questions": 150,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "battle": 34,
+          "questions": 375,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 43,
+          "questions": 526,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "trip": 4,
+          "questions": 151
+        },
+        "knight_U01": {
+          "battle": 37,
+          "trip": 6,
+          "questions": 416
+        },
+        "white_mage_U01": {
+          "battle": 43,
+          "trip": 8,
+          "questions": 527
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain",
+      "scale": 0,
+      "rate": 80,
+      "seed": 2,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 727,
+      "wins": 58,
+      "wipes": 2,
+      "retreats": 1,
+      "halt": null,
+      "gram": 9,
+      "grondel": 37,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 388,
+      "endGold": 44725,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 110
+        },
+        "knight_U01": {
+          "battle": 20,
+          "trip": 4,
+          "questions": 255
+        },
+        "white_mage_U01": {
+          "battle": 37,
+          "trip": 6,
+          "questions": 474
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 111,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 24,
+          "questions": 279,
+          "trip": 5,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 39,
+          "questions": 489,
+          "trip": 7,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 112
+        },
+        "knight_U01": {
+          "battle": 37,
+          "trip": 6,
+          "questions": 453
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 530
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain",
+      "scale": 0,
+      "rate": 80,
+      "seed": 3,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 768,
+      "wins": 58,
+      "wipes": 2,
+      "retreats": 1,
+      "halt": null,
+      "gram": 9,
+      "grondel": 45,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 195,
+      "endGold": 38955,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 109
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 309
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 505
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 112,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 30,
+          "questions": 329,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 43,
+          "questions": 529,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 113
+        },
+        "knight_U01": null,
+        "white_mage_U01": {
+          "battle": 45,
+          "trip": 8,
+          "questions": 561
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain95",
+      "scale": 0,
+      "rate": 95,
+      "seed": 1,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 627,
+      "wins": 57,
+      "wipes": 3,
+      "retreats": 0,
+      "halt": null,
+      "gram": 9,
+      "grondel": 37,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 265,
+      "endGold": 35835,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 15,
+          "trip": 3,
+          "questions": 137
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 301
+        },
+        "white_mage_U01": {
+          "battle": 37,
+          "trip": 6,
+          "questions": 385
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 16,
+          "questions": 139,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "battle": 32,
+          "questions": 320,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 38,
+          "questions": 388,
+          "trip": 7,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "trip": 4,
+          "questions": 140
+        },
+        "knight_U01": null,
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 421
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain95",
+      "scale": 0,
+      "rate": 95,
+      "seed": 2,
+      "limit": 60,
+      "battles": 60,
+      "trips": 11,
+      "questions": 656,
+      "wins": 59,
+      "wipes": 1,
+      "retreats": 1,
+      "halt": null,
+      "gram": 9,
+      "grondel": 37,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 393,
+      "endGold": 49550,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 100
+        },
+        "knight_U01": {
+          "battle": 20,
+          "trip": 4,
+          "questions": 235
+        },
+        "white_mage_U01": {
+          "battle": 37,
+          "trip": 6,
+          "questions": 423
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 101,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 22,
+          "questions": 242,
+          "trip": 5,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 40,
+          "questions": 455,
+          "trip": 7,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 102
+        },
+        "knight_U01": null,
+        "white_mage_U01": {
+          "battle": 40,
+          "trip": 7,
+          "questions": 456
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain95",
+      "scale": 0,
+      "rate": 95,
+      "seed": 3,
+      "limit": 60,
+      "battles": 60,
+      "trips": 11,
+      "questions": 667,
+      "wins": 58,
+      "wipes": 2,
+      "retreats": 0,
+      "halt": null,
+      "gram": 9,
+      "grondel": 37,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 309,
+      "endGold": 36930,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 98
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 285
+        },
+        "white_mage_U01": {
+          "battle": 37,
+          "trip": 6,
+          "questions": 412
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 101,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 33,
+          "questions": 344,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 39,
+          "questions": 426,
+          "trip": 7,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 102
+        },
+        "knight_U01": {
+          "battle": 37,
+          "trip": 6,
+          "questions": 409
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 467
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain65",
+      "scale": 0.5,
+      "rate": 65,
+      "seed": 1,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 865,
+      "wins": 57,
+      "wipes": 3,
+      "retreats": 0,
+      "halt": null,
+      "gram": 9,
+      "grondel": 45,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 250,
+      "endGold": 30115,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 15,
+          "trip": 3,
+          "questions": 165
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 380
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 569
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 16,
+          "questions": 167,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "battle": 34,
+          "questions": 437,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 42,
+          "questions": 577,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "trip": 4,
+          "questions": 168
+        },
+        "knight_U01": null,
+        "white_mage_U01": {
+          "battle": 45,
+          "trip": 8,
+          "questions": 633
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain65",
+      "scale": 0.5,
+      "rate": 65,
+      "seed": 2,
+      "limit": 60,
+      "battles": 60,
+      "trips": 13,
+      "questions": 863,
+      "wins": 58,
+      "wipes": 2,
+      "retreats": 1,
+      "halt": null,
+      "gram": 15,
+      "grondel": 58,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 345,
+      "endGold": 34580,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 12,
+          "trip": 3,
+          "questions": 156
+        },
+        "knight_U01": {
+          "battle": 25,
+          "trip": 6,
+          "questions": 361
+        },
+        "white_mage_U01": {
+          "battle": 33,
+          "trip": 8,
+          "questions": 466
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 13,
+          "questions": 159,
+          "trip": 4,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 30,
+          "questions": 412,
+          "trip": 8,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 34,
+          "questions": 475,
+          "trip": 9,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 13,
+          "trip": 4,
+          "questions": 160
+        },
+        "knight_U01": null,
+        "white_mage_U01": {
+          "battle": 37,
+          "trip": 9,
+          "questions": 530
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain65",
+      "scale": 0.5,
+      "rate": 65,
+      "seed": 3,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 913,
+      "wins": 58,
+      "wipes": 2,
+      "retreats": 1,
+      "halt": null,
+      "gram": 9,
+      "grondel": 45,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 205,
+      "endGold": 35495,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 130
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 374
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 596
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 133,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 30,
+          "questions": 382,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 45,
+          "questions": 646,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 134
+        },
+        "knight_U01": null,
+        "white_mage_U01": {
+          "battle": 45,
+          "trip": 8,
+          "questions": 647
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain",
+      "scale": 0.5,
+      "rate": 80,
+      "seed": 1,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 738,
+      "wins": 58,
+      "wipes": 2,
+      "retreats": 1,
+      "halt": null,
+      "gram": 9,
+      "grondel": 45,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 254,
+      "endGold": 34010,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 15,
+          "trip": 3,
+          "questions": 148
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 329
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 470
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 16,
+          "questions": 150,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "battle": 33,
+          "questions": 365,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 45,
+          "questions": 513,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "trip": 4,
+          "questions": 151
+        },
+        "knight_U01": {
+          "battle": 45,
+          "trip": 8,
+          "questions": 514
+        },
+        "white_mage_U01": {
+          "battle": 49,
+          "trip": 9,
+          "questions": 599
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain",
+      "scale": 0.5,
+      "rate": 80,
+      "seed": 2,
+      "limit": 60,
+      "battles": 60,
+      "trips": 11,
+      "questions": 734,
+      "wins": 58,
+      "wipes": 2,
+      "retreats": 0,
+      "halt": null,
+      "gram": 9,
+      "grondel": 45,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 374,
+      "endGold": 32965,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 109
+        },
+        "knight_U01": {
+          "battle": 20,
+          "trip": 4,
+          "questions": 252
+        },
+        "white_mage_U01": {
+          "battle": 37,
+          "trip": 6,
+          "questions": 454
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 110,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 24,
+          "questions": 277,
+          "trip": 5,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "questions": 481,
+          "trip": 7,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 111
+        },
+        "knight_U01": null,
+        "white_mage_U01": {
+          "battle": 45,
+          "trip": 8,
+          "questions": 542
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain",
+      "scale": 0.5,
+      "rate": 80,
+      "seed": 3,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 802,
+      "wins": 57,
+      "wipes": 3,
+      "retreats": 0,
+      "halt": null,
+      "gram": 15,
+      "grondel": 43,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 235,
+      "endGold": 31960,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 12,
+          "trip": 3,
+          "questions": 137
+        },
+        "knight_U01": {
+          "battle": 21,
+          "trip": 5,
+          "questions": 216
+        },
+        "white_mage_U01": {
+          "battle": 43,
+          "trip": 8,
+          "questions": 560
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 13,
+          "questions": 138,
+          "trip": 4,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 22,
+          "questions": 223,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 44,
+          "questions": 585,
+          "trip": 9,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 13,
+          "trip": 4,
+          "questions": 139
+        },
+        "knight_U01": {
+          "battle": 43,
+          "trip": 8,
+          "questions": 529
+        },
+        "white_mage_U01": {
+          "battle": 55,
+          "trip": 11,
+          "questions": 754
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain95",
+      "scale": 0.5,
+      "rate": 95,
+      "seed": 1,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 636,
+      "wins": 57,
+      "wipes": 3,
+      "retreats": 0,
+      "halt": null,
+      "gram": 9,
+      "grondel": 37,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 265,
+      "endGold": 35755,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 15,
+          "trip": 3,
+          "questions": 128
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 294
+        },
+        "white_mage_U01": {
+          "battle": 37,
+          "trip": 6,
+          "questions": 389
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 16,
+          "questions": 130,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "battle": 30,
+          "questions": 297,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 38,
+          "questions": 392,
+          "trip": 7,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "trip": 4,
+          "questions": 131
+        },
+        "knight_U01": {
+          "battle": 37,
+          "trip": 6,
+          "questions": 363
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 436
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain95",
+      "scale": 0.5,
+      "rate": 95,
+      "seed": 2,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 717,
+      "wins": 58,
+      "wipes": 2,
+      "retreats": 1,
+      "halt": null,
+      "gram": 9,
+      "grondel": 45,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 389,
+      "endGold": 34715,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 109
+        },
+        "knight_U01": {
+          "battle": 20,
+          "trip": 4,
+          "questions": 245
+        },
+        "white_mage_U01": {
+          "battle": 37,
+          "trip": 6,
+          "questions": 425
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 110,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 25,
+          "questions": 284,
+          "trip": 5,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "questions": 457,
+          "trip": 7,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 111
+        },
+        "knight_U01": {
+          "battle": 45,
+          "trip": 8,
+          "questions": 499
+        },
+        "white_mage_U01": {
+          "battle": 51,
+          "trip": 9,
+          "questions": 568
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain95",
+      "scale": 0.5,
+      "rate": 95,
+      "seed": 3,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 683,
+      "wins": 57,
+      "wipes": 3,
+      "retreats": 0,
+      "halt": null,
+      "gram": 9,
+      "grondel": 37,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 250,
+      "endGold": 36085,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 96
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 274
+        },
+        "white_mage_U01": {
+          "battle": 37,
+          "trip": 6,
+          "questions": 402
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 99,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 33,
+          "questions": 331,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 38,
+          "questions": 406,
+          "trip": 7,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 100
+        },
+        "knight_U01": {
+          "battle": 37,
+          "trip": 6,
+          "questions": 376
+        },
+        "white_mage_U01": {
+          "battle": 43,
+          "trip": 7,
+          "questions": 481
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain65",
+      "scale": 1,
+      "rate": 65,
+      "seed": 1,
+      "limit": 60,
+      "battles": 60,
+      "trips": 11,
+      "questions": 866,
+      "wins": 57,
+      "wipes": 3,
+      "retreats": 0,
+      "halt": null,
+      "gram": 9,
+      "grondel": 53,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 235,
+      "endGold": 25895,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 15,
+          "trip": 3,
+          "questions": 175
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 409
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 594
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 16,
+          "questions": 177,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "battle": 32,
+          "questions": 432,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 42,
+          "questions": 602,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "trip": 4,
+          "questions": 178
+        },
+        "knight_U01": {
+          "battle": 57,
+          "trip": 11,
+          "questions": 827
+        },
+        "white_mage_U01": {
+          "battle": 45,
+          "trip": 8,
+          "questions": 663
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain65",
+      "scale": 1,
+      "rate": 65,
+      "seed": 2,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 865,
+      "wins": 58,
+      "wipes": 2,
+      "retreats": 1,
+      "halt": null,
+      "gram": 9,
+      "grondel": 43,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 395,
+      "endGold": 41645,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 137
+        },
+        "knight_U01": {
+          "battle": 18,
+          "trip": 4,
+          "questions": 272
+        },
+        "white_mage_U01": {
+          "battle": 35,
+          "trip": 7,
+          "questions": 499
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 138,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 19,
+          "questions": 274,
+          "trip": 5,
+          "star": 1
+        },
+        "white_mage_U01": {
+          "battle": 38,
+          "questions": 529,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 139
+        },
+        "knight_U01": {
+          "battle": 43,
+          "trip": 8,
+          "questions": 624
+        },
+        "white_mage_U01": {
+          "battle": 45,
+          "trip": 9,
+          "questions": 652
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain65",
+      "scale": 1,
+      "rate": 65,
+      "seed": 3,
+      "limit": 60,
+      "battles": 60,
+      "trips": 13,
+      "questions": 904,
+      "wins": 57,
+      "wipes": 3,
+      "retreats": 0,
+      "halt": null,
+      "gram": 15,
+      "grondel": 59,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 185,
+      "endGold": 29785,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 12,
+          "trip": 3,
+          "questions": 153
+        },
+        "knight_U01": {
+          "battle": 21,
+          "trip": 5,
+          "questions": 240
+        },
+        "white_mage_U01": {
+          "battle": 43,
+          "trip": 8,
+          "questions": 634
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 13,
+          "questions": 154,
+          "trip": 4,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 24,
+          "questions": 281,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 44,
+          "questions": 647,
+          "trip": 9,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 13,
+          "trip": 4,
+          "questions": 155
+        },
+        "knight_U01": {
+          "battle": 51,
+          "trip": 10,
+          "questions": 778
+        },
+        "white_mage_U01": {
+          "battle": 44,
+          "trip": 9,
+          "questions": 648
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain",
+      "scale": 1,
+      "rate": 80,
+      "seed": 1,
+      "limit": 60,
+      "battles": 60,
+      "trips": 11,
+      "questions": 748,
+      "wins": 57,
+      "wipes": 3,
+      "retreats": 0,
+      "halt": null,
+      "gram": 9,
+      "grondel": 53,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 235,
+      "endGold": 28095,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 15,
+          "trip": 3,
+          "questions": 151
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 355
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 502
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 16,
+          "questions": 153,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "battle": 31,
+          "questions": 363,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 45,
+          "questions": 540,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "trip": 4,
+          "questions": 154
+        },
+        "knight_U01": {
+          "battle": 45,
+          "trip": 8,
+          "questions": 541
+        },
+        "white_mage_U01": {
+          "battle": 53,
+          "trip": 10,
+          "questions": 666
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain",
+      "scale": 1,
+      "rate": 80,
+      "seed": 2,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 766,
+      "wins": 58,
+      "wipes": 2,
+      "retreats": 1,
+      "halt": null,
+      "gram": 9,
+      "grondel": 60,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 390,
+      "endGold": 37935,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 122
+        },
+        "knight_U01": {
+          "battle": 19,
+          "trip": 4,
+          "questions": 251
+        },
+        "white_mage_U01": {
+          "battle": 27,
+          "trip": 6,
+          "questions": 339
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 123,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 24,
+          "questions": 287,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 31,
+          "questions": 371,
+          "trip": 7,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 124
+        },
+        "knight_U01": {
+          "battle": 60,
+          "trip": 12,
+          "questions": 745
+        },
+        "white_mage_U01": {
+          "battle": 36,
+          "trip": 7,
+          "questions": 452
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain",
+      "scale": 1,
+      "rate": 80,
+      "seed": 3,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 769,
+      "wins": 57,
+      "wipes": 3,
+      "retreats": 0,
+      "halt": null,
+      "gram": 9,
+      "grondel": 53,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 210,
+      "endGold": 32735,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 108
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 316
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 507
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 111,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 30,
+          "questions": 325,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 44,
+          "questions": 542,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 112
+        },
+        "knight_U01": {
+          "battle": 57,
+          "trip": 11,
+          "questions": 734
+        },
+        "white_mage_U01": {
+          "battle": 53,
+          "trip": 10,
+          "questions": 681
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain95",
+      "scale": 1,
+      "rate": 95,
+      "seed": 1,
+      "limit": 60,
+      "battles": 60,
+      "trips": 11,
+      "questions": 670,
+      "wins": 58,
+      "wipes": 2,
+      "retreats": 1,
+      "halt": null,
+      "gram": 9,
+      "grondel": 45,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 269,
+      "endGold": 33630,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 15,
+          "trip": 3,
+          "questions": 130
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 294
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 433
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 16,
+          "questions": 132,
+          "trip": 4,
+          "star": 2
+        },
+        "knight_U01": {
+          "battle": 32,
+          "questions": 319,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 43,
+          "questions": 448,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 16,
+          "trip": 4,
+          "questions": 133
+        },
+        "knight_U01": {
+          "battle": 45,
+          "trip": 8,
+          "questions": 485
+        },
+        "white_mage_U01": {
+          "battle": 49,
+          "trip": 9,
+          "questions": 552
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain95",
+      "scale": 1,
+      "rate": 95,
+      "seed": 2,
+      "limit": 60,
+      "battles": 60,
+      "trips": 11,
+      "questions": 684,
+      "wins": 58,
+      "wipes": 2,
+      "retreats": 1,
+      "halt": null,
+      "gram": 9,
+      "grondel": 45,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 384,
+      "endGold": 42680,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 100
+        },
+        "knight_U01": {
+          "battle": 23,
+          "trip": 5,
+          "questions": 262
+        },
+        "white_mage_U01": {
+          "battle": 37,
+          "trip": 7,
+          "questions": 419
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 101,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 24,
+          "questions": 265,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 39,
+          "questions": 431,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 102
+        },
+        "knight_U01": null,
+        "white_mage_U01": {
+          "battle": 45,
+          "trip": 8,
+          "questions": 502
+        }
+      }
+    },
+    {
+      "profile": "finalAffinityMain95",
+      "scale": 1,
+      "rate": 95,
+      "seed": 3,
+      "limit": 60,
+      "battles": 60,
+      "trips": 12,
+      "questions": 687,
+      "wins": 58,
+      "wipes": 2,
+      "retreats": 1,
+      "halt": null,
+      "gram": 9,
+      "grondel": 45,
+      "apSpentLead": 430,
+      "gSpentLeadVisits": 1000,
+      "apSpentTeam": 585,
+      "endApLead": 254,
+      "endGold": 35380,
+      "firstEquip": {
+        "warrior_U01": {
+          "battle": 9,
+          "trip": 2,
+          "questions": 96
+        },
+        "knight_U01": {
+          "battle": 29,
+          "trip": 5,
+          "questions": 266
+        },
+        "white_mage_U01": {
+          "battle": 41,
+          "trip": 7,
+          "questions": 443
+        }
+      },
+      "firstAvailable": {
+        "warrior_U01": {
+          "battle": 10,
+          "questions": 99,
+          "trip": 3,
+          "star": 1
+        },
+        "knight_U01": {
+          "battle": 31,
+          "questions": 294,
+          "trip": 6,
+          "star": 2
+        },
+        "white_mage_U01": {
+          "battle": 42,
+          "questions": 448,
+          "trip": 8,
+          "star": 2
+        }
+      },
+      "firstCast": {
+        "warrior_U01": {
+          "battle": 10,
+          "trip": 3,
+          "questions": 100
+        },
+        "knight_U01": null,
+        "white_mage_U01": {
+          "battle": 45,
+          "trip": 8,
+          "questions": 487
+        }
+      }
+    }
+  ]
+}
