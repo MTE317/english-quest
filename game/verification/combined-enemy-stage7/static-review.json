@@ -1,0 +1,11 @@
+{
+  "enemies": 236,
+  "actionCandidates": 189,
+  "actionChanges": 157,
+  "untranslatedBossAndBounty": 47,
+  "sites": 45,
+  "sections": 86,
+  "oldPatterns": 518,
+  "newPatterns": 521,
+  "staticErrors": 0
+}
