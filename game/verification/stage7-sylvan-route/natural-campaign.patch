@@ -1,0 +1,7 @@
+--- a/game/verification/difficulty-design/campaign-play.mjs
++++ b/game/verification/difficulty-design/campaign-play.mjs
+@@ -0,0 +1 @@
++import {authoredSylvanEnemy,BOSS_ID} from '../combat-stage7/sylvan-authored-lab.mjs';
+@@ -644,0 +646,2 @@
++   if(process.env.EQ_SYLVAN_ROUTE==='authored')
++    b.enemies=b.enemies.map(e=>e.monsterId===BOSS_ID?authoredSylvanEnemy(data,e,{verification:true}):e);
