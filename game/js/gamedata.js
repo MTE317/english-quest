@@ -485,25 +485,26 @@ function installWorldMaps(data, current, redesigned, map1, laterMaps) {
   return data;
 }
 
-let cached = null;
+const cached = new Map();
 /** ブラウザで data/ から読む（1回だけ） */
-export function loadGameData() {
-  if (!cached) {
-    cached = (async () => {
+export function loadGameData({ publishEquipment = true } = {}) {
+  if (!cached.has(publishEquipment)) {
+    const loading = (async () => {
       // Cohorts are deliberately absent from the public boot path. The local
       // server declares the contiguous set it exposes in its intro response.
       const intro = loadJson(FILES.introEquipmentTrial).then(async ({data: config}) => {
-        if (config.enabled !== true) return { introEquipmentTrial: config };
+        const publicRelease = publishEquipment && config.publish === true;
+        if (config.enabled !== true && !publicRelease) return { introEquipmentTrial: config };
         const maxStar = config.maxStar ?? 1;
         if (!Number.isInteger(maxStar) || maxStar < 1 || maxStar > 7) throw Error('装備試遊の★指定が不正です');
         const keys = Array.from({length:maxStar-1}, (_, i) => `star${i+2}EquipmentTrial`);
         if (config.decorators === true) keys.push('cloakAccessoryTrial');
         const cohorts = await Promise.all(keys.map(async key => {
           const {data: cohort} = await loadJson(EQUIPMENT_TRIAL_FILES[key]);
-          if (cohort.enabled !== true) throw Error(`${EQUIPMENT_TRIAL_FILES[key]} が試遊用に有効化されていません`);
-          return [key, cohort];
+          if (!publicRelease && cohort.enabled !== true) throw Error(`${EQUIPMENT_TRIAL_FILES[key]} が試遊用に有効化されていません`);
+          return [key, {...cohort, enabled: true}];
         }));
-        return { introEquipmentTrial: config, ...Object.fromEntries(cohorts) };
+        return { introEquipmentTrial: {...config, enabled:true, publicRelease}, ...Object.fromEntries(cohorts) };
       });
       const core = Promise.all(Object.entries(FILES).filter(([key]) => key !== 'introEquipmentTrial').map(async ([key, name]) => {
         const f = name.endsWith('.json') ? (await loadJson(name)).data : (await loadCsv(name)).rows;
@@ -511,6 +512,9 @@ export function loadGameData() {
       }));
       const [entries, trial] = await Promise.all([core, intro]);
       const raw = { ...Object.fromEntries(entries), ...trial };
+      if (raw.introEquipmentTrial.publicRelease) {
+        raw.balance = {...raw.balance, equipment_weight: {...raw.balance.equipment_weight, enabled:true}};
+      }
       const expansion = (await loadOptional('extra_game_data.json'))?.data;
       if (raw.worldMap5) {
         const world = await loadOptional('world_enemy_redesign.json');
@@ -538,9 +542,10 @@ export function loadGameData() {
       }
       return buildGameData(raw);
     })();
-    cached.catch(() => { cached = null; });
+    cached.set(publishEquipment, loading);
+    loading.catch(() => cached.delete(publishEquipment));
   }
-  return cached;
+  return cached.get(publishEquipment);
 }
 
 // テストや旧版比較は、実ゲームで取得しなくなったマスターも明示的に読める。
