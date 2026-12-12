@@ -1,0 +1,1648 @@
+{
+  "plans": [
+    {
+      "id": 1,
+      "name": "1職の主要技能",
+      "band": "A",
+      "ap": 15,
+      "skills": 3,
+      "gold": 0,
+      "jobIds": [
+        "warrior"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03"
+      ],
+      "slots": {
+        "actions": {
+          "used": 4,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-warrior-A03"
+          ]
+        },
+        "passives": {
+          "used": 2,
+          "skills": [
+            "V2-warrior-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 2,
+      "name": "1職の主要技能を最大",
+      "band": "A",
+      "ap": 165,
+      "skills": 3,
+      "gold": 0,
+      "jobIds": [
+        "warrior"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03"
+      ],
+      "slots": {
+        "actions": {
+          "used": 4,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-warrior-A03"
+          ]
+        },
+        "passives": {
+          "used": 2,
+          "skills": [
+            "V2-warrior-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 3,
+      "name": "1職の奥義",
+      "band": "A",
+      "ap": 120,
+      "skills": 10,
+      "gold": 0,
+      "jobIds": [
+        "warrior"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-warrior-A02",
+        "V2-warrior-A04",
+        "V2-warrior-A05",
+        "V2-warrior-A06",
+        "V2-warrior-A07",
+        "V2-warrior-A08"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-warrior-A03",
+            "V2-warrior-A02",
+            "V2-warrior-A04",
+            "V2-warrior-A05",
+            "V2-warrior-A06",
+            "V2-warrior-A07"
+          ]
+        },
+        "passives": {
+          "used": 2,
+          "skills": [
+            "V2-warrior-P01"
+          ]
+        },
+        "ultimates": [
+          "V2-warrior-U01"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "1職の段階マスター候補",
+      "band": "A",
+      "ap": 135,
+      "skills": 12,
+      "gold": 0,
+      "jobIds": [
+        "warrior"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-warrior-A02",
+        "V2-warrior-A04",
+        "V2-warrior-A05",
+        "V2-warrior-A06",
+        "V2-warrior-A07",
+        "V2-warrior-A08"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-warrior-A03",
+            "V2-warrior-A02",
+            "V2-warrior-A04",
+            "V2-warrior-A05",
+            "V2-warrior-A06",
+            "V2-warrior-A07"
+          ]
+        },
+        "passives": {
+          "used": 10,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-warrior-P02",
+            "V2-warrior-P03",
+            "V2-warrior-P04"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 5,
+      "name": "2職の継承",
+      "band": "A",
+      "ap": 105,
+      "skills": 6,
+      "gold": 500,
+      "jobIds": [
+        "warrior",
+        "thief"
+      ],
+      "sample": [
+        "V2-thief-A03",
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-thief-A02",
+        "V2-thief-P01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 8,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-thief-A03",
+            "V2-warrior-A03"
+          ]
+        },
+        "passives": {
+          "used": 4,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 6,
+      "name": "3職の奥義",
+      "band": "A",
+      "ap": 360,
+      "skills": 30,
+      "gold": 1000,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage"
+      ],
+      "sample": [
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-warrior-A02",
+        "V2-warrior-A04",
+        "V2-warrior-A05",
+        "V2-warrior-A06",
+        "V2-warrior-A07",
+        "V2-warrior-A08",
+        "V2-warrior-U01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-black_mage-A03",
+            "V2-thief-A03",
+            "V2-warrior-A03",
+            "V2-black_mage-A02"
+          ]
+        },
+        "passives": {
+          "used": 9,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01",
+            "V2-black_mage-P02"
+          ]
+        },
+        "ultimates": [
+          "V2-warrior-U01",
+          "V2-thief-U01",
+          "V2-black_mage-U01"
+        ]
+      }
+    },
+    {
+      "id": "7-3",
+      "name": "特化3職",
+      "band": "A",
+      "ap": 165,
+      "skills": 9,
+      "gold": 1000,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage"
+      ],
+      "sample": [
+        "V2-thief-A03",
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-thief-A02",
+        "V2-thief-P01",
+        "V2-black_mage-A01",
+        "V2-black_mage-P01",
+        "V2-black_mage-A03"
+      ],
+      "slots": {
+        "actions": {
+          "used": 12,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-black_mage-A03",
+            "V2-thief-A03",
+            "V2-warrior-A03"
+          ]
+        },
+        "passives": {
+          "used": 7,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": "7-5",
+      "name": "特化5職",
+      "band": "A",
+      "ap": 255,
+      "skills": 15,
+      "gold": 2000,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage",
+        "knight",
+        "white_mage"
+      ],
+      "sample": [
+        "V2-thief-A03",
+        "V2-knight-A01",
+        "V2-knight-P01",
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-thief-A02",
+        "V2-thief-P01",
+        "V2-black_mage-A01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-knight-A01",
+            "V2-white_mage-A01",
+            "V2-black_mage-A03",
+            "V2-knight-A03"
+          ]
+        },
+        "passives": {
+          "used": 13,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01",
+            "V2-knight-P01",
+            "V2-white_mage-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 8,
+      "name": "5職の段階マスター候補",
+      "band": "A",
+      "ap": 770,
+      "skills": 69,
+      "gold": 2000,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage",
+        "knight",
+        "white_mage"
+      ],
+      "sample": [
+        "V2-warrior-A03",
+        "V2-warrior-A02",
+        "V2-warrior-A04",
+        "V2-warrior-A05",
+        "V2-warrior-A06",
+        "V2-warrior-A07",
+        "V2-warrior-A08",
+        "V2-warrior-P02",
+        "V2-warrior-P03"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-knight-A01",
+            "V2-white_mage-A01",
+            "V2-black_mage-A03",
+            "V2-knight-A03"
+          ]
+        },
+        "passives": {
+          "used": 15,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01",
+            "V2-knight-P01",
+            "V2-white_mage-P01",
+            "V2-black_mage-P02"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 9,
+      "name": "10職の主要技能を最大",
+      "band": "A",
+      "ap": 1330,
+      "skills": 30,
+      "gold": 10500,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage",
+        "knight",
+        "white_mage",
+        "hunter",
+        "monk",
+        "bard",
+        "samurai",
+        "ninja"
+      ],
+      "sample": [
+        "V2-thief-A03",
+        "V2-knight-A01",
+        "V2-knight-P01",
+        "V2-hunter-A02",
+        "V2-ninja-A02",
+        "V2-bard-P01",
+        "V2-ninja-A01",
+        "V2-warrior-A01",
+        "V2-warrior-P01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-knight-A01",
+            "V2-white_mage-A01",
+            "V2-hunter-A01",
+            "V2-monk-A01"
+          ]
+        },
+        "passives": {
+          "used": 15,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01",
+            "V2-knight-P01",
+            "V2-white_mage-P01",
+            "V2-monk-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 10,
+      "name": "全50職・全850件最大（共通1件含む）",
+      "band": "A",
+      "ap": 45445,
+      "skills": 850,
+      "gold": 204500,
+      "jobIds": [
+        "warrior",
+        "knight",
+        "monk",
+        "thief",
+        "hunter",
+        "black_mage",
+        "white_mage",
+        "bard",
+        "paladin",
+        "dark_knight",
+        "berserker",
+        "samurai",
+        "gladiator",
+        "warrior_monk",
+        "ascetic",
+        "executioner",
+        "ninja",
+        "assassin",
+        "bounty_hunter",
+        "dragoon",
+        "gunner",
+        "pirate",
+        "spellblade",
+        "elementalist",
+        "witch",
+        "hexer",
+        "necromancer",
+        "onmyoji",
+        "shrine_maiden",
+        "summoner",
+        "druid",
+        "astrologer",
+        "beastmaster",
+        "puppeteer",
+        "dancer",
+        "strategist",
+        "jester",
+        "gambler",
+        "apothecary",
+        "alchemist",
+        "machinist",
+        "merchant",
+        "cook",
+        "archaeologist",
+        "hero",
+        "demon_lord",
+        "sword_saint",
+        "sage",
+        "saint",
+        "overlord"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-A02",
+        "V2-warrior-A03",
+        "V2-warrior-A04",
+        "V2-warrior-A05",
+        "V2-warrior-A06",
+        "V2-warrior-A07",
+        "V2-warrior-A08",
+        "V2-warrior-P01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-knight-A01",
+            "V2-monk-A01",
+            "V2-thief-A02",
+            "V2-hunter-A01",
+            "V2-black_mage-A01",
+            "V2-white_mage-A01"
+          ]
+        },
+        "passives": {
+          "used": 15,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-knight-P01",
+            "V2-monk-P01",
+            "V2-thief-P01",
+            "V2-hunter-P01",
+            "V2-white_mage-P01"
+          ]
+        },
+        "ultimates": [
+          "V2-warrior-U01",
+          "V2-knight-U01",
+          "V2-monk-U01"
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "name": "1職の主要技能",
+      "band": "B",
+      "ap": 30,
+      "skills": 3,
+      "gold": 0,
+      "jobIds": [
+        "warrior"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03"
+      ],
+      "slots": {
+        "actions": {
+          "used": 4,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-warrior-A03"
+          ]
+        },
+        "passives": {
+          "used": 2,
+          "skills": [
+            "V2-warrior-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 2,
+      "name": "1職の主要技能を最大",
+      "band": "B",
+      "ap": 285,
+      "skills": 3,
+      "gold": 0,
+      "jobIds": [
+        "warrior"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03"
+      ],
+      "slots": {
+        "actions": {
+          "used": 4,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-warrior-A03"
+          ]
+        },
+        "passives": {
+          "used": 2,
+          "skills": [
+            "V2-warrior-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 3,
+      "name": "1職の奥義",
+      "band": "B",
+      "ap": 145,
+      "skills": 7,
+      "gold": 0,
+      "jobIds": [
+        "warrior"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-warrior-A02",
+        "V2-warrior-A04",
+        "V2-warrior-A05",
+        "V2-warrior-U01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 10,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-warrior-A03",
+            "V2-warrior-A02",
+            "V2-warrior-A04",
+            "V2-warrior-A05"
+          ]
+        },
+        "passives": {
+          "used": 2,
+          "skills": [
+            "V2-warrior-P01"
+          ]
+        },
+        "ultimates": [
+          "V2-warrior-U01"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "1職の段階マスター候補",
+      "band": "B",
+      "ap": 215,
+      "skills": 12,
+      "gold": 0,
+      "jobIds": [
+        "warrior"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-warrior-A02",
+        "V2-warrior-A04",
+        "V2-warrior-A05",
+        "V2-warrior-A06",
+        "V2-warrior-A07",
+        "V2-warrior-A08"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-warrior-A03",
+            "V2-warrior-A02",
+            "V2-warrior-A04",
+            "V2-warrior-A05",
+            "V2-warrior-A06",
+            "V2-warrior-A07"
+          ]
+        },
+        "passives": {
+          "used": 10,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-warrior-P02",
+            "V2-warrior-P03",
+            "V2-warrior-P04"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 5,
+      "name": "2職の継承",
+      "band": "B",
+      "ap": 185,
+      "skills": 6,
+      "gold": 500,
+      "jobIds": [
+        "warrior",
+        "thief"
+      ],
+      "sample": [
+        "V2-thief-A03",
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-thief-A02",
+        "V2-thief-P01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 8,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-thief-A03",
+            "V2-warrior-A03"
+          ]
+        },
+        "passives": {
+          "used": 4,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 6,
+      "name": "3職の奥義",
+      "band": "B",
+      "ap": 430,
+      "skills": 18,
+      "gold": 1000,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage"
+      ],
+      "sample": [
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-warrior-A02",
+        "V2-warrior-A04",
+        "V2-warrior-A05",
+        "V2-warrior-U01",
+        "V2-thief-A03",
+        "V2-thief-U01",
+        "V2-black_mage-P01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-black_mage-A03",
+            "V2-thief-A03",
+            "V2-warrior-A03",
+            "V2-black_mage-A02"
+          ]
+        },
+        "passives": {
+          "used": 7,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01"
+          ]
+        },
+        "ultimates": [
+          "V2-warrior-U01",
+          "V2-thief-U01",
+          "V2-black_mage-U01"
+        ]
+      }
+    },
+    {
+      "id": "7-3",
+      "name": "特化3職",
+      "band": "B",
+      "ap": 290,
+      "skills": 9,
+      "gold": 1000,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage"
+      ],
+      "sample": [
+        "V2-thief-A03",
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-thief-A02",
+        "V2-thief-P01",
+        "V2-black_mage-A01",
+        "V2-black_mage-P01",
+        "V2-black_mage-A03"
+      ],
+      "slots": {
+        "actions": {
+          "used": 12,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-black_mage-A03",
+            "V2-thief-A03",
+            "V2-warrior-A03"
+          ]
+        },
+        "passives": {
+          "used": 7,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": "7-5",
+      "name": "特化5職",
+      "band": "B",
+      "ap": 450,
+      "skills": 15,
+      "gold": 2000,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage",
+        "knight",
+        "white_mage"
+      ],
+      "sample": [
+        "V2-thief-A03",
+        "V2-knight-A01",
+        "V2-knight-P01",
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-thief-A02",
+        "V2-thief-P01",
+        "V2-black_mage-A01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-knight-A01",
+            "V2-white_mage-A01",
+            "V2-black_mage-A03",
+            "V2-knight-A03"
+          ]
+        },
+        "passives": {
+          "used": 13,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01",
+            "V2-knight-P01",
+            "V2-white_mage-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 8,
+      "name": "5職の段階マスター候補",
+      "band": "B",
+      "ap": 1220,
+      "skills": 69,
+      "gold": 2000,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage",
+        "knight",
+        "white_mage"
+      ],
+      "sample": [
+        "V2-warrior-A03",
+        "V2-warrior-A02",
+        "V2-warrior-A04",
+        "V2-warrior-A05",
+        "V2-warrior-A06",
+        "V2-warrior-A07",
+        "V2-warrior-A08",
+        "V2-warrior-P02",
+        "V2-warrior-P03"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-knight-A01",
+            "V2-white_mage-A01",
+            "V2-black_mage-A03",
+            "V2-knight-A03"
+          ]
+        },
+        "passives": {
+          "used": 15,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01",
+            "V2-knight-P01",
+            "V2-white_mage-P01",
+            "V2-black_mage-P02"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 9,
+      "name": "10職の主要技能を最大",
+      "band": "B",
+      "ap": 2305,
+      "skills": 30,
+      "gold": 10500,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage",
+        "knight",
+        "white_mage",
+        "hunter",
+        "monk",
+        "bard",
+        "samurai",
+        "ninja"
+      ],
+      "sample": [
+        "V2-thief-A03",
+        "V2-knight-A01",
+        "V2-knight-P01",
+        "V2-hunter-A02",
+        "V2-ninja-A02",
+        "V2-bard-P01",
+        "V2-ninja-A01",
+        "V2-warrior-A01",
+        "V2-warrior-P01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-knight-A01",
+            "V2-white_mage-A01",
+            "V2-hunter-A01",
+            "V2-monk-A01"
+          ]
+        },
+        "passives": {
+          "used": 15,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01",
+            "V2-knight-P01",
+            "V2-white_mage-P01",
+            "V2-monk-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 10,
+      "name": "全50職・全850件最大（共通1件含む）",
+      "band": "B",
+      "ap": 75940,
+      "skills": 850,
+      "gold": 204500,
+      "jobIds": [
+        "warrior",
+        "knight",
+        "monk",
+        "thief",
+        "hunter",
+        "black_mage",
+        "white_mage",
+        "bard",
+        "paladin",
+        "dark_knight",
+        "berserker",
+        "samurai",
+        "gladiator",
+        "warrior_monk",
+        "ascetic",
+        "executioner",
+        "ninja",
+        "assassin",
+        "bounty_hunter",
+        "dragoon",
+        "gunner",
+        "pirate",
+        "spellblade",
+        "elementalist",
+        "witch",
+        "hexer",
+        "necromancer",
+        "onmyoji",
+        "shrine_maiden",
+        "summoner",
+        "druid",
+        "astrologer",
+        "beastmaster",
+        "puppeteer",
+        "dancer",
+        "strategist",
+        "jester",
+        "gambler",
+        "apothecary",
+        "alchemist",
+        "machinist",
+        "merchant",
+        "cook",
+        "archaeologist",
+        "hero",
+        "demon_lord",
+        "sword_saint",
+        "sage",
+        "saint",
+        "overlord"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-A02",
+        "V2-warrior-A03",
+        "V2-warrior-A04",
+        "V2-warrior-A05",
+        "V2-warrior-A06",
+        "V2-warrior-A07",
+        "V2-warrior-A08",
+        "V2-warrior-P01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-knight-A01",
+            "V2-monk-A01",
+            "V2-thief-A02",
+            "V2-hunter-A01",
+            "V2-black_mage-A01",
+            "V2-white_mage-A01"
+          ]
+        },
+        "passives": {
+          "used": 15,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-knight-P01",
+            "V2-monk-P01",
+            "V2-thief-P01",
+            "V2-hunter-P01",
+            "V2-white_mage-P01"
+          ]
+        },
+        "ultimates": [
+          "V2-warrior-U01",
+          "V2-knight-U01",
+          "V2-monk-U01"
+        ]
+      }
+    },
+    {
+      "id": 1,
+      "name": "1職の主要技能",
+      "band": "C",
+      "ap": 45,
+      "skills": 3,
+      "gold": 0,
+      "jobIds": [
+        "warrior"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03"
+      ],
+      "slots": {
+        "actions": {
+          "used": 4,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-warrior-A03"
+          ]
+        },
+        "passives": {
+          "used": 2,
+          "skills": [
+            "V2-warrior-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 2,
+      "name": "1職の主要技能を最大",
+      "band": "C",
+      "ap": 366,
+      "skills": 3,
+      "gold": 0,
+      "jobIds": [
+        "warrior"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03"
+      ],
+      "slots": {
+        "actions": {
+          "used": 4,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-warrior-A03"
+          ]
+        },
+        "passives": {
+          "used": 2,
+          "skills": [
+            "V2-warrior-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 3,
+      "name": "1職の奥義",
+      "band": "C",
+      "ap": 161,
+      "skills": 4,
+      "gold": 0,
+      "jobIds": [
+        "warrior"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-warrior-U01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 4,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-warrior-A03"
+          ]
+        },
+        "passives": {
+          "used": 2,
+          "skills": [
+            "V2-warrior-P01"
+          ]
+        },
+        "ultimates": [
+          "V2-warrior-U01"
+        ]
+      }
+    },
+    {
+      "id": 4,
+      "name": "1職の段階マスター候補",
+      "band": "C",
+      "ap": 289,
+      "skills": 12,
+      "gold": 0,
+      "jobIds": [
+        "warrior"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-warrior-A02",
+        "V2-warrior-A04",
+        "V2-warrior-A05",
+        "V2-warrior-A06",
+        "V2-warrior-A07",
+        "V2-warrior-A08"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-warrior-A03",
+            "V2-warrior-A02",
+            "V2-warrior-A04",
+            "V2-warrior-A05",
+            "V2-warrior-A06",
+            "V2-warrior-A07"
+          ]
+        },
+        "passives": {
+          "used": 10,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-warrior-P02",
+            "V2-warrior-P03",
+            "V2-warrior-P04"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 5,
+      "name": "2職の継承",
+      "band": "C",
+      "ap": 250,
+      "skills": 6,
+      "gold": 500,
+      "jobIds": [
+        "warrior",
+        "thief"
+      ],
+      "sample": [
+        "V2-thief-A03",
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-thief-A02",
+        "V2-thief-P01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 8,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-thief-A03",
+            "V2-warrior-A03"
+          ]
+        },
+        "passives": {
+          "used": 4,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 6,
+      "name": "3職の奥義",
+      "band": "C",
+      "ap": 491,
+      "skills": 13,
+      "gold": 1000,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage"
+      ],
+      "sample": [
+        "V2-warrior-U01",
+        "V2-thief-P01",
+        "V2-thief-A03",
+        "V2-thief-U01",
+        "V2-black_mage-U01",
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-thief-A02"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-black_mage-A03",
+            "V2-thief-A03",
+            "V2-warrior-A03",
+            "V2-thief-A01"
+          ]
+        },
+        "passives": {
+          "used": 7,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01"
+          ]
+        },
+        "ultimates": [
+          "V2-warrior-U01",
+          "V2-thief-U01",
+          "V2-black_mage-U01"
+        ]
+      }
+    },
+    {
+      "id": "7-3",
+      "name": "特化3職",
+      "band": "C",
+      "ap": 391,
+      "skills": 9,
+      "gold": 1000,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage"
+      ],
+      "sample": [
+        "V2-thief-A03",
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-thief-A02",
+        "V2-thief-P01",
+        "V2-black_mage-A01",
+        "V2-black_mage-P01",
+        "V2-black_mage-A03"
+      ],
+      "slots": {
+        "actions": {
+          "used": 12,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-black_mage-A03",
+            "V2-thief-A03",
+            "V2-warrior-A03"
+          ]
+        },
+        "passives": {
+          "used": 7,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": "7-5",
+      "name": "特化5職",
+      "band": "C",
+      "ap": 609,
+      "skills": 15,
+      "gold": 2000,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage",
+        "knight",
+        "white_mage"
+      ],
+      "sample": [
+        "V2-thief-A03",
+        "V2-knight-A01",
+        "V2-knight-P01",
+        "V2-warrior-A01",
+        "V2-warrior-P01",
+        "V2-warrior-A03",
+        "V2-thief-A02",
+        "V2-thief-P01",
+        "V2-black_mage-A01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-knight-A01",
+            "V2-white_mage-A01",
+            "V2-black_mage-A03",
+            "V2-knight-A03"
+          ]
+        },
+        "passives": {
+          "used": 13,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01",
+            "V2-knight-P01",
+            "V2-white_mage-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 8,
+      "name": "5職の段階マスター候補",
+      "band": "C",
+      "ap": 1635,
+      "skills": 69,
+      "gold": 2000,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage",
+        "knight",
+        "white_mage"
+      ],
+      "sample": [
+        "V2-warrior-A03",
+        "V2-warrior-A02",
+        "V2-warrior-A04",
+        "V2-warrior-A05",
+        "V2-warrior-A06",
+        "V2-warrior-A07",
+        "V2-warrior-A08",
+        "V2-warrior-P02",
+        "V2-warrior-P03"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-knight-A01",
+            "V2-white_mage-A01",
+            "V2-black_mage-A03",
+            "V2-knight-A03"
+          ]
+        },
+        "passives": {
+          "used": 15,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01",
+            "V2-knight-P01",
+            "V2-white_mage-P01",
+            "V2-black_mage-P02"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 9,
+      "name": "10職の主要技能を最大",
+      "band": "C",
+      "ap": 2975,
+      "skills": 30,
+      "gold": 10500,
+      "jobIds": [
+        "warrior",
+        "thief",
+        "black_mage",
+        "knight",
+        "white_mage",
+        "hunter",
+        "monk",
+        "bard",
+        "samurai",
+        "ninja"
+      ],
+      "sample": [
+        "V2-thief-A03",
+        "V2-knight-A01",
+        "V2-knight-P01",
+        "V2-hunter-A02",
+        "V2-ninja-A02",
+        "V2-bard-P01",
+        "V2-ninja-A01",
+        "V2-warrior-A01",
+        "V2-warrior-P01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-thief-A02",
+            "V2-black_mage-A01",
+            "V2-knight-A01",
+            "V2-white_mage-A01",
+            "V2-hunter-A01",
+            "V2-monk-A01"
+          ]
+        },
+        "passives": {
+          "used": 15,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-thief-P01",
+            "V2-black_mage-P01",
+            "V2-knight-P01",
+            "V2-white_mage-P01",
+            "V2-monk-P01"
+          ]
+        },
+        "ultimates": []
+      }
+    },
+    {
+      "id": 10,
+      "name": "全50職・全850件最大（共通1件含む）",
+      "band": "C",
+      "ap": 96581,
+      "skills": 850,
+      "gold": 204500,
+      "jobIds": [
+        "warrior",
+        "knight",
+        "monk",
+        "thief",
+        "hunter",
+        "black_mage",
+        "white_mage",
+        "bard",
+        "paladin",
+        "dark_knight",
+        "berserker",
+        "samurai",
+        "gladiator",
+        "warrior_monk",
+        "ascetic",
+        "executioner",
+        "ninja",
+        "assassin",
+        "bounty_hunter",
+        "dragoon",
+        "gunner",
+        "pirate",
+        "spellblade",
+        "elementalist",
+        "witch",
+        "hexer",
+        "necromancer",
+        "onmyoji",
+        "shrine_maiden",
+        "summoner",
+        "druid",
+        "astrologer",
+        "beastmaster",
+        "puppeteer",
+        "dancer",
+        "strategist",
+        "jester",
+        "gambler",
+        "apothecary",
+        "alchemist",
+        "machinist",
+        "merchant",
+        "cook",
+        "archaeologist",
+        "hero",
+        "demon_lord",
+        "sword_saint",
+        "sage",
+        "saint",
+        "overlord"
+      ],
+      "sample": [
+        "V2-warrior-A01",
+        "V2-warrior-A02",
+        "V2-warrior-A03",
+        "V2-warrior-A04",
+        "V2-warrior-A05",
+        "V2-warrior-A06",
+        "V2-warrior-A07",
+        "V2-warrior-A08",
+        "V2-warrior-P01"
+      ],
+      "slots": {
+        "actions": {
+          "used": 14,
+          "skills": [
+            "V2-warrior-A01",
+            "V2-knight-A01",
+            "V2-monk-A01",
+            "V2-thief-A02",
+            "V2-hunter-A01",
+            "V2-black_mage-A01",
+            "V2-white_mage-A01"
+          ]
+        },
+        "passives": {
+          "used": 15,
+          "skills": [
+            "V2-warrior-P01",
+            "V2-knight-P01",
+            "V2-monk-P01",
+            "V2-thief-P01",
+            "V2-hunter-P01",
+            "V2-white_mage-P01"
+          ]
+        },
+        "ultimates": [
+          "V2-warrior-U01",
+          "V2-knight-U01",
+          "V2-monk-U01"
+        ]
+      }
+    }
+  ],
+  "methodology": "Rate mastery and logical prerequisites included for each selected portfolio. Greedy breadth, depth and acquisition frontiers are feasible examples, not optimality guarantees; provisional prerequisites only. No AP grants from mastery."
+}

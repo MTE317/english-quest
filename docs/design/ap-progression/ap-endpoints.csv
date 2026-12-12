@@ -1,0 +1,11 @@
+case,seed,nominal_accuracy,hours_per_model_day,battles,trip_at_last_battle,questions,wins,wipes,max_star,censor,initial_ap_1,initial_ap_2,initial_ap_3,initial_ap_4,initial_ap_5,initial_ap_6,last_battle_balance_1,last_battle_balance_2,last_battle_balance_3,last_battle_balance_4,last_battle_balance_5,last_battle_balance_6
+finalAffinityMain,1,0.8,0,378,60,3778,363,15,7,all bosses defeated,20,20,20,20,20,20,9967,10298,9771,10232,10112,9548
+finalAffinityMain,9,0.8,0,425,65,4607,408,17,7,all bosses defeated,20,20,20,20,20,20,13151,13365,12628,13226,13392,12792
+finalAffinityMain95,1,0.95,0,327,53,3086,314,13,7,all bosses defeated,20,20,20,20,20,20,9206,9545,8966,9587,9477,8751
+finalAffinityMain95,9,0.95,0,402,64,4025,386,16,7,all bosses defeated,20,20,20,20,20,20,12305,12476,11677,12390,12400,11275
+finalAffinityMainDiary1,1,0.8,1,420,66,4572,403,17,7,all bosses defeated,20,20,20,20,20,20,13649,13913,13172,13928,13720,13051
+finalAffinityMain65,9,0.65,0,500,83,5648,476,24,7,battle horizon,20,20,20,20,20,20,14044,14241,13475,14351,14283,13387
+grass_control_finalAffinityMain,1,0.8,0,100,34,539,100,0,1,battle horizon,20,20,20,20,20,20,1013,1120,846,1066,1013,1013
+grass_control_finalAffinityMain,2,0.8,0,100,34,449,100,0,1,battle horizon,20,20,20,20,20,20,1028,1135,861,1125,1028,1028
+grass_control_finalAffinityMain,3,0.8,0,100,34,486,100,0,1,battle horizon,20,20,20,20,20,20,1008,1115,841,998,1008,1008
+grass_control_finalAffinityMain,4,0.8,0,100,34,511,100,0,1,battle horizon,20,20,20,20,20,20,1013,1120,846,1110,1013,1013
