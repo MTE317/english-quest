@@ -247,11 +247,11 @@ export const enemyTacticsActionsV6 = {
   map4_canopy_orion: [
     {"id":"basic","name":"星門槌","kind":"attack","type":"physical","element":"blunt","power":0.944,"weight":45,"mp":0,"cooldown":0,"targets":2},
     {"id":"barrier","name":"星門の障壁","kind":"barrier","type":"magic","weight":35,"mp":5,"cooldown":3,"maxUses":2,"targets":"self","rate":0.12,"turns":3,"when":{"unbuffedStat":"barrier"}},
-    {"id":"sweep","name":"星門の反撃","kind":"attack","type":"physical","element":"slash","power":0.85,"weight":20,"mp":3,"cooldown":1,"targets":3,"when":{"minPlayerTargets":2}},
+    {"id":"sweep","name":"星門の反撃","kind":"attack","type":"physical","element":"slash","power":0.92,"weight":20,"mp":3,"cooldown":1,"targets":3,"when":{"minPlayerTargets":2}},
   ],
   map4_canopy_caeloth: [
     {"id":"basic","name":"天蓋の光弾","kind":"attack","type":"magic","element":"light","power":0.85,"weight":40,"mp":0,"cooldown":0,"targets":3,"silenceFallback":{"id":"staff","name":"天蓋杖打ち","element":"blunt","power":0.65,"targets":1},"phaseThresholds":[60],"phaseVariants":{"1":{"element":"wind","name":"天蓋の風弾"}}},
-    {"id":"sweep","name":"光翼の拡散","kind":"attack","type":"magic","element":"light","power":0.7,"weight":25,"mp":4,"cooldown":2,"targets":"all","when":{"minPlayerTargets":2},"phaseVariants":{"1":{"element":"wind","name":"風翼の拡散"}}},
+    {"id":"sweep","name":"光翼の拡散","kind":"attack","type":"magic","element":"light","power":0.8,"weight":25,"mp":4,"cooldown":2,"targets":"all","when":{"minPlayerTargets":2},"phaseVariants":{"1":{"element":"wind","name":"風翼の拡散"}}},
     {"id":"thunder","name":"星界の雷","kind":"attack","type":"magic","element":"thunder","power":1,"weight":20,"mp":4,"cooldown":1,"targets":2},
     {"id":"signature","name":"天蓋の星嵐","kind":"charge","type":"magic","element":"wind","power":1.056,"weight":15,"mp":7,"cooldown":3,"targets":"all","when":{"fromRound":2,"minPhase":1},"showTarget":true},
   ],
