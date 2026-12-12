@@ -1,0 +1,128 @@
+[
+  {
+    "rate": 65,
+    "mode": "baseline",
+    "battles": 140,
+    "questions": 1924,
+    "wipes": 9,
+    "retreats": 1,
+    "sylvanAttempts": 2,
+    "gateClear": null,
+    "maps": [
+      "map1",
+      "map2"
+    ]
+  },
+  {
+    "rate": 65,
+    "mode": "supply",
+    "battles": 140,
+    "questions": 1924,
+    "wipes": 9,
+    "retreats": 1,
+    "sylvanAttempts": 2,
+    "gateClear": null,
+    "maps": [
+      "map1",
+      "map2"
+    ]
+  },
+  {
+    "rate": 65,
+    "mode": "hold",
+    "battles": 140,
+    "questions": 1924,
+    "wipes": 9,
+    "retreats": 1,
+    "sylvanAttempts": 2,
+    "gateClear": null,
+    "maps": [
+      "map1",
+      "map2"
+    ]
+  },
+  {
+    "rate": 80,
+    "mode": "baseline",
+    "battles": 140,
+    "questions": 1457,
+    "wipes": 8,
+    "retreats": 1,
+    "sylvanAttempts": 6,
+    "gateClear": null,
+    "maps": [
+      "map1",
+      "map2"
+    ]
+  },
+  {
+    "rate": 80,
+    "mode": "supply",
+    "battles": 140,
+    "questions": 1450,
+    "wipes": 8,
+    "retreats": 1,
+    "sylvanAttempts": 5,
+    "gateClear": null,
+    "maps": [
+      "map1",
+      "map2"
+    ]
+  },
+  {
+    "rate": 80,
+    "mode": "hold",
+    "battles": 140,
+    "questions": 1461,
+    "wipes": 9,
+    "retreats": 1,
+    "sylvanAttempts": 3,
+    "gateClear": null,
+    "maps": [
+      "map1",
+      "map2"
+    ]
+  },
+  {
+    "rate": 95,
+    "mode": "baseline",
+    "battles": 140,
+    "questions": 1478,
+    "wipes": 9,
+    "retreats": 0,
+    "sylvanAttempts": 4,
+    "gateClear": null,
+    "maps": [
+      "map1",
+      "map2"
+    ]
+  },
+  {
+    "rate": 95,
+    "mode": "supply",
+    "battles": 140,
+    "questions": 1473,
+    "wipes": 9,
+    "retreats": 0,
+    "sylvanAttempts": 4,
+    "gateClear": null,
+    "maps": [
+      "map1",
+      "map2"
+    ]
+  },
+  {
+    "rate": 95,
+    "mode": "hold",
+    "battles": 140,
+    "questions": 1481,
+    "wipes": 9,
+    "retreats": 0,
+    "sylvanAttempts": 4,
+    "gateClear": null,
+    "maps": [
+      "map1",
+      "map2"
+    ]
+  }
+]
