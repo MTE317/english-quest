@@ -24,10 +24,11 @@ const active=worldDataForRun(trial,pinned);
 const dataFloor=id=>live.dungeonFloors.find(row=>row.dungeonId===id);
 
 test('production pins the reviewed revisions only to new expeditions',()=>{
-  const versions={3:3,4:1,5:2,6:2,7:2};
+  const versions={1:1,2:1,3:3,4:1,5:2,6:2,7:2};
   assert.deepEqual(live.encounterStatPreview.active,versions);
   const before={...live,encounterStatPreview:undefined};
-  for(const [star, revision] of Object.entries(versions)){
+  for(const star of stars){
+    const revision=versions[star];
     assert.deepEqual(live.encounterStatPreview.revisions.get(star+':'+revision),active.encounterStatsByStar.get(Number(star)));
     for(let older=1;older<revision;older++){
       assert.deepEqual(Object.fromEntries(live.encounterStatPreview.revisions.get(star+':'+older)),readEnemyStatPreview(Number(star),older).profiles);
