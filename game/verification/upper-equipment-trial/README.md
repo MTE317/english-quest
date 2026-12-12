@@ -19,3 +19,7 @@ node game/verification/intro-equipment-trial/replay.mjs 32 --80-only --town-only
 ```
 
 後続★はそのレビュー用ブランチを取得し、`--stars` に対象の★を指定する。普段のセーブとは別のポートまたは新しいブラウザプロファイルを使う。比較の+3/+5/+10は同じ装備を用意した条件であり、その強化に必要な自然周回数の推計ではない。
+
+## ★3の範囲
+
+通常91・現行取得できる固有9。#507台帳上の `u_bulk_bark` は現行★3の取得候補にないため台帳参照だけを保持し、新しい入手機会を追加しない。[獣群の谷の比較](results/star3.json)では★2+10→★3+0で剣威力74→88、平均問題数9.92→9.25（各12/12勝）。ブラウザ検証は、試遊サーバーを `--stars 3` で起動し、`TRIAL_STAR=3 node game/verification/upper-equipment-trial/browser-smoke.mjs`。
