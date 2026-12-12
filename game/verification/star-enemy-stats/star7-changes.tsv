@@ -1,0 +1,14 @@
+site	dungeon	enemy	name	role	appearances	seasons	before_level	after_level	before_hp	after_hp	before_str	after_str	before_mag	after_mag	before_def	after_def	before_res	after_res	before_spd	after_spd	before_mp	after_mp
+map5_sector_zero	零号封印区	map5_null_rheza	レーザ	normal	通常・固定	spring/summer/autumn/winter	40	61	3618	3618	589	595	394	394	63	63	69	69	83	83	25	25
+map5_sector_zero	零号封印区	map5_null_eyris	エイリス	normal	通常・固定	spring/summer/autumn/winter	41	62	3795	3909	372	372	502	507	67	67	92	92	78	78	35	35
+map5_sector_zero	零号封印区	map4_future_berio	熱喰いのベリオ	strong	通常・固定	spring/summer/autumn/winter	43	69	3988	4068	343	343	615	615	67	67	113	113	66	66	39	39
+map5_sector_zero	零号封印区	eq3_sealed_dragon	封竜ヴァルザ	normal	通常・固定	spring/summer/autumn/winter	43	65	6958	6958	567	567	266	266	115	115	68	68	42	42	23	23
+map5_sector_zero	零号封印区	eq3_sealed_golem	禁衛ゴルヴァ	normal	通常・固定	spring/summer/autumn/winter	42	63	6106	6106	391	395	315	315	138	138	102	102	51	51	32	32
+map5_sector_zero	零号封印区	eq3_sealed_spirit	封霊ルクシア	normal	通常・固定	spring/summer/autumn/winter	43	65	3275	3275	252	252	642	642	51	51	115	115	67	67	44	44
+map5_sector_zero	零号封印区	map5_null_orthez	封骸オルテス	midboss	通常・固定	spring/summer/autumn/winter	44	68	9180	9180	1932	1932	642	642	84	84	93	93	54	54	69	69
+map5_sector_zero	零号封印区	map5_null_lyssa	リュッサ	normal	通常・固定	spring/summer/autumn/winter	44	66	4145	4269	443	443	516	516	73	73	90	90	73	73	34	34
+map5_sector_zero	零号封印区	map5_null_zenrak	ゼンラク	normal	通常・固定	spring/summer/autumn/winter	45	67	3895	4012	607	607	448	448	68	68	85	85	74	74	32	32
+map5_sector_zero	零号封印区	eq3_sealed_moth	禁翅ヴェルム	normal	通常・固定	spring/summer/autumn/winter	44	66	3684	3795	378	378	421	421	71	71	85	85	77	77	35	35
+map5_sector_zero	零号封印区	eq3_sealed_tree	封樹アルラ	normal	通常・固定	spring/summer/autumn/winter	44	66	3244	3341	276	276	534	534	59	59	111	111	74	74	46	46
+map5_sector_zero	零号封印区	map5_null_azravel	零号アズラヴェル	optionalBoss	通常・固定	spring/summer/autumn/winter	48	70	17626	17626	601	601	2060	2060	94	94	108	108	61	61	82	82
+map5_sector_zero	零号封印区	map5_bounty_nullox	零界のヌロクス	bounty	賞金首戦	spring/summer/autumn/winter	50	69	6386	6514	462	462	493	493	93	93	103	103	64	64	53	53
