@@ -1,7 +1,7 @@
 import { activeField, grantMasterEffect, passiveRules } from './job-combat.js?v=status-after-mnd-1';
 
 export const supportRule=skill=>skill?.effect?.rules?.support_refresh;
-const passives=(data,m)=>passiveRules(data,m).filter(p=>p.support_refresh);
+const passives=(data,m)=>m.skillRefreshVersion>=4?passiveRules(data,m).filter(p=>p.support_refresh):[];
 const total=(data,m,key)=>passives(data,m).reduce((sum,p)=>sum+(p.support_refresh[key]??0),0);
 const statuses=data=>[...data.statusEffects.keys()].filter(id=>!['taunt','statdown'].includes(id));
 const cureIds=(data,mode)=>mode==='doom'?['doom']:statuses(data).filter(x=>mode==='all'||!['petrify','doom'].includes(x));
@@ -128,7 +128,7 @@ export function applySupportSkill(data,game,b,i,skill,target,cm,action,ctx){
     }
     if(r.elementResist)values[`eres:${element}`]=r.elementResist*shrine;
     if(r.fieldResist)values[`eres:${b.field.element}`]=r.fieldResist;
-    if(Object.keys(values).length)effect.values=Object.fromEntries(Object.entries(values).map(([k,v])=>[k,v*bonus]));
+    if(Object.keys(values).length)effect.values=Object.fromEntries(Object.entries(values).map(([k,v])=>[k==='dmg'?'support_dmg':k,v*bonus]));
     if(r.statusResist){
       effect.statusResist={statuses:statuses(data),rate:r.statusResist*bonus*shrine};
       effect.remaining+=total(data,m,'statusTurns');

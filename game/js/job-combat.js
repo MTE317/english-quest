@@ -107,7 +107,7 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
       && order.enemy===target;
     rate+=Math.max(eligible?order.rate:0,ultimate?.damage??0);
   }
-  if ((!skill || skill.kind==='attack') && !reactionSkill(skill)) rate+=masterBuff(data,game,b,actor,'dmg');
+  if ((!skill || skill.kind==='attack') && !reactionSkill(skill)) rate+=masterBuff(data,game,b,actor,'support_dmg');
   const field=activeField(game,b), state=a.advancedAction;
   if (field && !field.partOnly && elements.includes(field.element) && (!skill || skill.kind==='attack')) rate+=field.rate;
   if (directMagic(skill)) {
