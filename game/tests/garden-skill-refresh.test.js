@@ -134,3 +134,13 @@ test('cook reservation survives pending anti-duplication and resolves once on th
   assert.equal(b.gardenMealQueue.length,0);
   assert(f.game.party[1].hp>1);
 });
+
+test('Cultivate recognizes and strengthens another job’s existing regeneration',()=>{
+  const f=candidate('druid'), b=testBattle(f), key=equip(f,'A04');
+  f.game.party[1].hp=1;
+  b.allies[1].masterEffects.fromCleric={source:2,skillId:'white-mage-fixture',remaining:3,grantedClock:0,regen:{trigger:'end',amount:10}};
+  cast(f,b,key,1);
+  b.queue=[{side:'ally',i:1}];nextTurn(preview,f.game,b);
+  setPending(b,{type:'redesignGuard'},null);resolvePending(preview,f.game,b,true);
+  assert.equal(f.game.party[1].hp,14);
+});

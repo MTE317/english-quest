@@ -378,14 +378,16 @@ export function startMasterOpportunity(data, game, b, actor, ctx) {
   }
   delete a.masterCounterUsed;
 }
-function masterRegenAmount(data, game, b, target, effect) {
-  let amount = (effect.regen.amount ?? 0) * (1 + sourceSongBonus(data, game, b, effect));
-  const caster = game.party[effect.source];
-  if (caster) for (const rule of passiveRules(data, caster)) {
-    if (rule.regen_status?.statuses?.some(id => b.allies[target].statuses[id])) amount *= 1 + rule.regen_status.rate;
-    if (rule.regen_power) amount *= 1 + rule.regen_power;
+function masterRegenAmount(data, game, b, target, effect, gardenRules = null) {
+  const caster=game.party[effect.source],regen=effect.regen,seed=regen.seed;
+  const staleSize=seed ? seed.step*seed.count : 0;
+  let amount = ((regen.amount ?? 0)+staleSize) * (1 + sourceSongBonus(data, game, b, effect));
+  const rules=gardenRules??(caster?passiveRules(data,caster):[]);
+  for (const rule of rules) {
+    if(rule.regen_status?.statuses?.some(id=>b.allies[target].statuses[id]))amount*=1+rule.regen_status.rate;
+    if(rule.regen_power)amount*=1+rule.regen_power;
   }
-  return amount;
+  return amount*(1+gardenValue(rules,'regenPower')+(b.allies[target].masterEffects?.gardenCultivate?.gardenCultivate??0));
 }
 
 export function applySongFinale(data, game, battle, source, heal) {
@@ -436,14 +438,10 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
     if (effect.grantedClock === b.actionClock && voluntary) continue;
     if(effect.regen?.trigger==='end' && member.hp>0 && !a.statuses.petrify) {
       const regen=effect.regen,seed=regen.seed,caster=game.party[effect.source];
-      if(!regen.garden) ctx.heal(actor,masterRegenAmount(data,game,b,actor,effect));
-      else {
-        const rules=caster?passiveRules(data,caster):[];
-        const calculated=(regen.amount+(seed?seed.step*seed.count:0))*(1+gardenValue(rules,'regenPower')+(a.masterEffects.gardenCultivate?.gardenCultivate??0));
-        if(ctx.heal(actor,calculated)>0) {
-          if(seed)seed.count=Math.min(seed.max,seed.count+1);
-          gardenCut=Math.max(gardenCut,gardenValue(rules,'regenCut'));
-        }
+      const rules=caster?passiveRules(data,caster):[];
+      if(ctx.heal(actor,masterRegenAmount(data,game,b,actor,effect,rules))>0) {
+        if(seed)seed.count=Math.min(seed.max,seed.count+1);
+        gardenCut=Math.max(gardenCut,gardenValue(rules,'regenCut'));
       }
     }
     if (!effect.untilDirect && --effect.remaining <= 0) {
