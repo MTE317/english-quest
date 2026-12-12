@@ -8,6 +8,7 @@ import { applySupportSkill, supportElementAffinity, supportElementPart, supportE
 import { battleMpBudgetActive, deliverBattleMp, generationBudgetBlock } from './battle-mp-budget.js';
 import { refreshSkillAvailable, usesSkillRefresh } from './skill-refresh.js';
 import { applyGardenSkill, gardenBeast, gardenBlock, gardenMaxHp, gardenRule, gardenTargetKind, gardenValue, usefulGardenTarget } from './garden-skill-refresh.js';
+import { activeDevice, applyStagecraft, directStagecraftAttack, stagecraftBlock, stagecraftRoll, stagecraftRule, stagecraftTarget, stagecraftTargetBlock, stagecraftValue } from './stagecraft-skill-refresh.js';
 import { readCombatFormula, normalizeAttackElements, weaponSkillElements, weaponSkillShares, affinityAverage, splitAffinityLabel, splitDamage, isPhysicalElement, defenseFactor, referenceEquipment, attackReference } from './combat-formula.js';
 import { activeOnHitStacking, combinedNormalBleed, normalOnHitRates, ON_HIT_STACKING_GENERATION } from './on-hit-status.js?v=status-after-mnd-1';
 import { definitionForInstance, individualWeaponRules, weaponCategoryTraits } from './individual-equipment.js?v=status-after-mnd-1';
@@ -1129,7 +1130,8 @@ function skillBlock(data, game, b, i, s) {
   if (tacticsReason) return tacticsReason;
   const supportReason=temple7SupportBlock(data,game,b,i,s);
   if (supportReason) return supportReason;
-  const advancedBlock = gardenBlock(b,i,s) || preparationTargetBlock(data, game, b, i, s) || advancedSkillBlock(data, game, b, i, s);
+  const stagecraftReason=stagecraftBlock(b,i,s,Boolean(stagecraftRule(s)?.insurance && knownSkills(data,m).some(k=>stagecraftRule(k)?.gamble&&!skillEquipmentBlock(data,m,k))));
+  const advancedBlock = stagecraftReason || gardenBlock(b,i,s) || preparationTargetBlock(data, game, b, i, s) || advancedSkillBlock(data, game, b, i, s);
   if (advancedBlock) return advancedBlock;
   const horizonReason=horizonBlock(data,game,b,i,s);
   if(horizonReason)return horizonReason;
@@ -1215,6 +1217,7 @@ export function actionOptions(data, game, b, i) {
     if (['archaeologist_A05', 'archaeologist_A08'].includes(s.id)) Object.assign(targetReasons, Object.fromEntries(b.enemies.map((enemy, index) => [index, enemy.civicMarks?.[i] ? '' : '鑑定印がない'])));
     const allyTargetReasons = s.id === 'merchant_A03' || isMpTransfer(s) ? Object.fromEntries(game.party.map((_, index) => [index,
       mpTransferTargetBlock(data, game, b, i, index)])) : {};
+    if(stagecraftRule(s)?.decoyMove) for(let t=0;t<game.party.length;t++) allyTargetReasons[t]=stagecraftTargetBlock(b,i,s,t,canAct(game,b,t));
     if(gardenRule(s)?.cultivate) for(let t=0;t<game.party.length;t++) allyTargetReasons[t]=usefulGardenTarget(b,s,t)?'':'継続回復中ではない';
     if(s.effect.rules?.blessing?.refresh)for(let target=0;target<game.party.length;target++){
       allyTargetReasons[target]=b.allies[target].masterEffects?.blessing?.shield?'':'更新対象の加護がない';
@@ -1297,6 +1300,7 @@ export function targetKind(data, action, member = null, battle = null) {
   }
   const s = member ? effectiveSkill(data, member, data.skills.get(action.skillId)) : data.skills.get(action.skillId);
   const tgt = s.effect.tgt;
+  if (stagecraftTarget(s)) return stagecraftTarget(s);
   if (gardenTargetKind(s)) return gardenTargetKind(s);
   if(horizonRule(s))return battle?horizonTarget(null,battle,battle.turn?.i??0,s,action):horizonRule(s).target;
   if (s.effect.rules?.trio) return s.effect.rules.trio.targetKind;
@@ -1390,6 +1394,7 @@ export function resolvePending(data, game, b, correct) {
       || (skill.id === 'shrine_maiden_A02' && battleCombatGeneration(data, b) === DEX_COMBAT
         ? shrineCureTargetBlock(data, game, b, p.action.target, skill) : '')
       || apothecaryEffectTargetBlock(data, game, b, skill, p.action.target)
+      || stagecraftTargetBlock(b,i,skill,p.action.target,game.party[p.action.target]?.hp>0&&!isPetrified(b,p.action.target))
       || (gardenRule(skill)?.cultivate && !usefulGardenTarget(b,skill,p.action.target)?'継続回復中ではない':'')
       || preparationTargetBlock(data, game, b, i, skill) || temple3PendingBlock(data, game, b, i, skill, p.action)
       || temple4AllyTargetBlock(data, game, b, p.action.target, skill)
@@ -1757,6 +1762,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     * (a.stance ? skill?.effect.rules?.stance_multiplier ?? (a.stance.mode==='attack'?skill?.effect.rules?.attack_stance_multiplier:1) ?? 1 : 1)
     * (skill?.effect.rules?.spend_anger_multiplier ? a.advancedAction?.angerMultiplier ?? 1 : 1)
     * (gardenBeast(a)?gardenRule(skill)?.beastMultiplier??1:1)
+    * (stagecraftRule(skill)?.puppetAttack && a.puppet?.stance==='guard' ? .7 : 1)
+    * (stagecraftRule(skill)?.afterFailure && a.stagecraftLastLoss?stagecraftRule(skill).afterFailure:1)
     * (skill?.effect.rules?.previous_support_multiplier && ['heal','support'].includes(a.disciplineLastAction) ? skill.effect.rules.previous_support_multiplier : 1)
     * (skill?.effect.rules?.skill_multiplier_when && masterCondition(data,game,b,i,e,skill.effect.rules.skill_multiplier_when,skill)
       ? skill.effect.rules.skill_multiplier_when.m : 1);
@@ -1921,6 +1928,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   let total = 0;
   let crits = 0;
   let misses = 0;
+  const stagecraftBuild=m.skillRefreshVersion>=12&&!reaction&&directStagecraftAttack(skill)?passiveRules(data,m):[];
   for (const h of hits) {
     const hpBefore=Math.max(0,enemy.hp-Math.round(total));
     if (hpBefore<=0) break;
@@ -1935,7 +1943,8 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     if (crit) crits += 1;
     const criticalFactor = crit ? Math.min(f(data, 'crit_multiplier_cap'), data.balance.battle.crit_mult + (mods.crit_dmg ?? 0)
         + (mods.crit_damage ?? 0) + battleAffix(data,m, 'CRIT_DMG') / 100
-        + (selectedNormal&&!reaction ? ruleNumber(data,m,'selected_normal_crit') : 0)) : 1;
+        + (selectedNormal&&!reaction ? ruleNumber(data,m,'selected_normal_crit') : 0)
+        + stagecraftValue(stagecraftBuild,'criticalDamage')) : 1-stagecraftValue(stagecraftBuild,'nonCriticalCut');
     const variance = between(b, f(data, 'ally_rand'));
     const perHitPm = pm-masterBonus+masterDamageBonus(data,game,b,i,e,skill,els,hpBefore)
       + (!split ? els.reduce((sum,el)=>sum+arcanaElementPart(data,m,skill,el),0)/Math.max(1,els.length):0);
@@ -2100,6 +2109,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
   const tacticsBefore = Object.values(a.masterEffects??{}).some(e=>e.tacticsExploit||e.tacticsStatusCrit)
     ? b.enemies.map(e=>({statuses:{...e.statuses},debuffs:{...e.debuffs},masterDebuffs:{...e.masterDebuffs}})) : [];
   const finishAttack = () => {
+    if(a.advancedAction?.executed&&directStagecraftAttack(skill))delete a.stagecraftMomentum;
     if((a.seaPrep||a.seaNextAttack||a.seaOwnKillClock!=null)&&a.advancedAction?.executed && b.voluntaryActor===i
       && !masterTags(skill).some(t=>['reaction','trap','followup'].includes(t))) {
       a.advancedAction.seaDirectAttack=true;
@@ -2479,11 +2489,20 @@ function inflictByActor(data, game, b, actor, target, status, cm, allowPursuit =
   const skillRate = usesSkillRefresh(data, member) ? passiveRules(data, member).reduce((sum, rule) => sum + (rule.status_rate ?? [])
     .filter(entry => entry.statuses.includes(targetId)).reduce((total, entry) => total + entry.rate, 0), 0) : 0;
   const gearRate=(battleAffix(data,member, 'STATUS_RATE') + battleAffix(data,member, `STATUS_RATE:${targetId}`)) / 100;
-  const authoredRate=supportStatusRate(data,member,id,base[1]);
-  return inflictEnemy(data, b, target, [base[0], Math.min(.95,authoredRate+danceCharm)], cm,
+  const stagecraft=member.skillRefreshVersion>=12?passiveRules(data,member):[];
+  const trick=['blind','confusion'].includes(id)?stagecraftValue(stagecraft,'trickRate'):id==='taunt'?stagecraftValue(stagecraft,'lureRate'):0;
+  const old=Boolean(b.enemies[target]?.statuses[id]);
+  const authoredRate=supportStatusRate(data,member,id,base[1]*(1+trick));
+  const applied=inflictEnemy(data, b, target, [base[0], Math.min(.95,authoredRate+danceCharm)], cm,
     (mods.stat_rate ?? 0) + skillRate + ruleNumber(data,member,'tactics_status_rate') + (targetId==='bind'?ruleNumber(data,member,'soul_bind_rate'):0) + arcanaStatus + (affixBattleV2(data,b) ? Math.min(affixBattleLimit(data,'statusRatePct'),gearRate) : gearRate),
     { actor, potency: 1 + Math.min(f(data, 'dot_power_cap'), (mods.dot_power ?? 0) + arcanaDot
       + (battleAffix(data,member, 'DOT_POWER') + battleAffix(data,member, `DOT_POWER:${targetId}`)) / 100) });
+  const a=b.allies[actor], state=a.advancedAction, evasion=stagecraftValue(stagecraft,'trickEvasion');
+  if(applied&&!old&&evasion&&state?.executed&&!state.stagecraftEvasionUsed&&['blind','confusion','taunt','bind'].includes(id)){
+    state.stagecraftEvasionUsed=true;
+    grantMasterEffect(b,actor,'stagecraftTrickEvasion',{values:{eva:evasion},remaining:1});
+  }
+  return applied;
 }
 
 function spreadPoison(data, game, b, actor, defeated) {
@@ -2692,7 +2711,9 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   const boost = action.boost ? skillMpBoost(data, game, b, i, s) : null;
   const spentMp = skillMp(data, m, s, { battle: b, actor: i }) + (boost?.mp ?? 0);
   if (m.mp < spentMp) { log(b, '追加分のMPが足りない'); return; }
-  const garden=gardenRule(s);
+  const garden=gardenRule(s), stagecraft=stagecraftRule(s);
+  const stagedTargetBlock=stagecraftTargetBlock(b,i,s,target,game.party[target]?.hp>0&&!isPetrified(b,target));
+  if(stagedTargetBlock){log(b,stagedTargetBlock);return;}
   if(garden?.target==='ally' && (!(game.party[target]?.hp>0) || isPetrified(b,target) || !usefulGardenTarget(b,s,target))) {
     log(b, '対象の味方には使えない'); return;
   }
@@ -2742,6 +2763,16 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
   if (e.rules?.cure_before_heal) masterCure(data,game,b,i,i,e.rules.cure_before_heal,cm);
   if (e.rules?.companion_ultimate) summonCompanion(data,game,b,i,2,true);
   if (e.rules?.puppet_ultimate) summonPuppet(data,game,b,i,2,true);
+  if(stagecraft?.gamble){
+    const ps=passiveRules(data,m), luck=Math.min(.10,Math.floor(battleStats(data,game,b,i).luk/5)/100);
+    const result=stagecraftRoll(stagecraft.gamble,{luck,added:stagecraftValue(ps,'gambleChance'),
+      failureDamage:stagecraftValue(ps,'failureDamage'),insurance:a.stagecraftInsurance?.floor??0,roll:p=>chance(b,p)});
+    if(!result.won)delete a.stagecraftInsurance;
+    a.advancedAction.stagecraftOutcome=result;
+    s={...s,effect:{...s.effect,m:s.effect.m*result.multiplier}};
+    log(b,`${m.name}の${result.won?'勝負成功':'勝負失敗'}！`);
+  }
+  if(stagecraft?.decoyBurst)delete a.decoy;
   if(e.rules?.gamble){
     const gamble=e.rules.gamble,risk=e.rules.risk_only||action.element==='risk';
     const luck=Math.min(.10,Math.floor(battleStats(data,game,b,i).luk/5)/100);
@@ -2823,7 +2854,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       return result;
     },
   });
-  else if (!garden?.target) switch (s.kind) {
+  else if (!garden?.target && !stagecraft?.target) switch (s.kind) {
     case 'jump': break; // 準備だけ。武器攻撃の資源と命中処理は着地時に一度だけ。
     case 'utility': {
       if (e.master) break;
@@ -3027,6 +3058,19 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       return Math.max(0,Math.floor(Math.min(masterShieldRoom(data,game,b,t,s.id),generatedShieldAmount(data,b,m,base*rate))));
     },
   });
+  if(stagecraft?.target)applyStagecraft(b,i,s,target,cm,{
+    maxHp:battleMaxHp(data,game,b,i),passives:passiveRules(data,m),
+    allies:allies().filter(j=>!isPetrified(b,j)),enemies:livingEnemies(b),
+    heal:j=>healAlly(data,game,b,j),
+    log:msg=>log(b,msg),
+    healing:power=>scaledDirectHealing(data,game,b,i,s,power,cm),
+    shield:(j,power,turns)=>grantProtection(data,game,b,i,j,s,{stat:'res',m:power,turns},battleStats(data,game,b,i),cm),
+    status:(j,id,rate,turns)=>{
+      const success=inflictByActor(data,game,b,i,j,[id,rate],cm);
+      if(success&&b.enemies[j].statuses[id])b.enemies[j].statuses[id].turns=b.enemies[j].boss&&CONTROL_KINDS.has(data.statusEffects.get(id)?.kind)?1:turns;
+      return success;
+    },
+  });
   if(garden?.target)applyGardenSkill(game,b,i,s,target,action,cm,{
     passives:passiveRules(data,m),
     eligible:j=>game.party[j].hp>0 && !isPetrified(b,j),
@@ -3060,6 +3104,16 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     if (rate>0) healAlly(data,game,b,i,maxHp(data,m)*rate);
     if (e.rules?.discipline_landing_cut) grantMasterEffect(b,i,s.id,{
       values:{cut:e.rules.discipline_landing_cut.rate},remaining:e.rules.discipline_landing_cut.turns});
+  }
+  if(a.advancedAction.stagecraftOutcome){
+    const ps=passiveRules(data,m), outcome=a.advancedAction.stagecraftOutcome;
+    if(outcome.won){
+      const rate=stagecraftValue(ps,'winMomentum');
+      if(rate)a.stagecraftMomentum=rate;
+    }else{
+      const rate=stagecraftValue(ps,'failureMp'), maximum=maxMp(data,m);
+      if(rate)deliverBattleMp(b,{kind:'generation',recipient:m,maximum,request:Math.ceil(maximum*rate)});
+    }
   }
   if(e.rules?.ticket_heal)a.comebackTickets=Math.max(0,(a.comebackTickets??0)-1);
   if(e.rules?.gamble){
@@ -4090,12 +4144,20 @@ function finishArcaneEnemy(data,game,b,index,{performed=false,magic=false,physic
   }
   finishEnemyTurn(enemy,data,b);
 }
-function absorbCompanionGuard(data,game,b,target,damage){
+function absorbCompanionGuard(data,game,b,target,damage,{magic=false}={}){
   const options=[];
   for(let owner=0;owner<game.party.length;owner++){
     if(game.party[owner].hp<=0)continue;
     for(const kind of ['companion','puppet','machine']){
-      const unit=b.allies[owner][kind],guard=unit?.guard;
+      const unit=b.allies[owner][kind],ownerState=b.allies[owner];
+      let guard=unit?.guard;
+      if(kind==='puppet'&&unit?.stagecraft&&activeDevice(unit)) {
+        const mayGuard=ownerState.coverRound!==b.round||!(ownerState.normalCoverCount>0);
+        const authored=unit.stagecraftGuard;
+        const rescue=stagecraftValue(passiveRules(data,game.party[owner]),'rescue');
+        if(mayGuard && (authored?.target===target && authored.remaining>0 || rescue>0 && game.party[target].hp<=battleMaxHp(data,game,b,target)*rescue))
+          guard={target,remaining:1,placedClock:authored?.placedClock??unit.placedClock};
+      }
       if(!unit?.hp||!guard?.remaining||guard.target!==target||guard.usedClock===b.enemyActionClock
         ||unit.horizon&&b.allies[owner].horizonCoverRound===b.round)continue;
       options.push({owner,kind,unit,guard});
@@ -4115,13 +4177,16 @@ function absorbCompanionGuard(data,game,b,target,damage){
     if(chosen.unit.hp<=0)delete b.allies[chosen.owner].companion;
     return damage-covered;
   }
-  const cut=chosen.kind==='decoy'?0:chosen.kind==='machine'?0:ruleNumber(data,game.party[chosen.owner],chosen.kind==='companion'?'companion_cover_cut':'puppet_cover_cut');
+  const staged=chosen.unit.stagecraft;
+  const cut=staged?0:chosen.kind==='decoy'?0:chosen.kind==='machine'?0:ruleNumber(data,game.party[chosen.owner],chosen.kind==='companion'?'companion_cover_cut':'puppet_cover_cut');
   const incoming=Math.max(1,Math.round(damage*(1-Math.min(.70,cut))));
-  const deviceReduction=chosen.kind==='machine'&&chosen.unit.mode==='guard'?(chosen.unit.modeBonus??0):0;
+  const stageCut=staged&&chosen.kind==='puppet'?Math.min(.70,(chosen.unit.stance==='guard' ? .30 : 0)
+    +(magic?0:stagecraftValue(passiveRules(data,game.party[chosen.owner]),'puppetPhysicalCut'))+(chosen.unit.stagecraftEmpower?.guardCut??0)):0;
+  const deviceReduction=staged?stageCut:chosen.kind==='machine'&&chosen.unit.mode==='guard'?(chosen.unit.modeBonus??0):0;
   const absorbed=Math.min(incoming,Math.floor(chosen.unit.hp/(1-deviceReduction)));
   chosen.unit.hp-=Math.min(chosen.unit.hp,Math.max(1,Math.round(absorbed*(1-deviceReduction))));
   if(chosen.kind==='decoy'){
-    chosen.unit.usedClock=b.enemyActionClock;chosen.unit.uses--;
+    chosen.unit.usedClock=b.enemyActionClock;if(!staged)chosen.unit.uses--;
     const owner=game.party[chosen.owner],record=b.allies[chosen.owner];
     if(absorbed>0&&(record.decoyMpTriggers??0)<3){
       const recovered=Math.max(0,Math.min(maxMp(data,owner)-owner.mp,ruleNumber(data,owner,'decoy_mp_gain')));
@@ -4130,6 +4195,11 @@ function absorbCompanionGuard(data,game,b,target,damage){
         owner.mp=Math.min(maxMp(data,owner),owner.mp+recovered);
       }
     }
+  }else if(staged){
+    const ownerState=b.allies[chosen.owner];
+    if(ownerState.coverRound!==b.round){ownerState.coverRound=b.round;ownerState.normalCoverCount=0;ownerState.coverCount=0;}
+    ownerState.coverCount=(ownerState.coverCount??0)+1;
+    ownerState.normalCoverCount=(ownerState.normalCoverCount??0)+1;
   }else chosen.guard.usedClock=b.enemyActionClock;
   log(b,`${game.party[chosen.owner].name}の${chosen.kind==='companion'?'相棒':chosen.kind==='puppet'?'人形':chosen.kind==='machine'?'装置':'囮'}が${game.party[target].name}への${absorbed}ダメージを引き受けた`);
   if(chosen.unit.hp<=0)delete b.allies[chosen.owner][chosen.kind];
@@ -4141,7 +4211,7 @@ function finishCompanionEnemyAction(b){
     const guard=ally[kind]?.guard;
     if(guard&&--guard.remaining<=0)delete ally[kind].guard;
   }
-  for(const ally of b.allies)if(ally.decoy&&--ally.decoy.remaining<=0)delete ally.decoy;
+  for(const ally of b.allies)if(ally.decoy&&!ally.decoy.stagecraft&&--ally.decoy.remaining<=0)delete ally.decoy;
 }
 function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
   const enemy = b.enemies[e];
@@ -4489,7 +4559,7 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     }
     if(orderCut>0){if(ta.strategistOrder?.type==='guard')delete ta.strategistOrder;
       if(ta.strategistUltimate)delete ta.strategistUltimate.guard;}
-    const remaining=!intent.sweep&&t===original ? absorbCompanionGuard(data,game,b,t,dmg) : dmg;
+    const remaining=!intent.sweep&&t===original ? absorbCompanionGuard(data,game,b,t,dmg,{magic}) : dmg;
     if(remaining>0){
       let parts;
       if(shieldParts?.length){
