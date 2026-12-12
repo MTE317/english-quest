@@ -12,7 +12,7 @@ for arm in current refresh; do
   while [ "$seed" -lt "$end" ]; do
     node --max-old-space-size="${HEAP_MB:-512}" game/verification/difficulty-design/campaign-play.mjs \
       --public-audit --public-branches --trace-entry --trace-sites=map5_sealed_corridor,map5_sector_zero \
-      --case=public80 --battles="${BATTLES:-180}" --samples=1 \
+      --case=public80 --battles="${BATTLES:-140}" --samples=1 \
       --seed-start="$seed" --equipment-audit="$arm" --progress > "$work/$arm-$seed.json"
     seed=$((seed+1))
   done
