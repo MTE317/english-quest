@@ -40,7 +40,7 @@ import { actionSkills, ultimateSkill, memberMods, effectiveSkill } from './growt
 import { monsterUnlocks } from './monster-catalog.js?v=guild-points-1';
 import { encounterMonsters, learnMonsterHp, learnMonsterElements, hitEffectiveness, knownMonsterAffinities } from './monster-knowledge.js?v=battle-affinity-preview-1';
 import { masterTags, weaponSkill, songSkill, healingSkill, weaponAllowed, passiveRules, ruleNumber, matchesTag,
-  applySongFinale, scopeMatches, masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
+  applySongFinale, scopeMatches, masterCondition, grantProtection, masterDamageBonus, masterCritBonus, masterEvasionBonus, masterCutBonus, grantMasterEffect, masterBuff, masterMpSave,
   masterHealingBonus, masterStatusResist, masterStatusMultiplier, beginMasterAction, startMasterOpportunity, finishMasterOpportunity,
   masterCoverTarget, onMasterCover, hpPayment, spendHpPayment, ownedBlessing, advancedSkillBlock, advancedTargetBlock, payAdvancedCosts,
   masterShieldRoom, grantBlessing, absorbMasterShields, resolveBrokenBlessings,
@@ -833,10 +833,10 @@ function berserkerNoEffectBlock(data, b, actor, skill) {
 function preparationTargetBlock(data, game, b, i, skill) {
   if (battleCombatGeneration(data,b) !== DEX_COMBAT) return '';
   const hpPreparation = skill.id === 'dark_knight_A06';
-  if (!hpPreparation && skill.id !== 'dragoon_A06') return '';
+  if (!hpPreparation && skill.id !== 'dragoon_A06' && !skill.effect.rules?.prepare_next_jump) return '';
   const member = game.party[i];
   const supported = knownSkills(data,member).some(candidate => !skillEquipmentBlock(data,member,candidate)
-    && (hpPreparation ? candidate.effect.rules?.hp_cost > 0 : candidate.kind === 'jump' && candidate.effect.rules?.jump));
+    && (hpPreparation ? candidate.effect.rules?.hp_cost > 0 : candidate.kind === 'jump' && !candidate.isFinal && candidate.effect.rules?.jump));
   return supported ? '' : hpPreparation ? 'HPを消費する技能を装着してください' : '跳躍技能を装着してください';
 }
 
@@ -1118,8 +1118,8 @@ function skillBlock(data, game, b, i, s) {
   if (legendaryReason) return legendaryReason;
   const finalReason=finalBlock(data,game,b,i,s);
   if(finalReason)return finalReason;
-  if (s.isFinal && (m.ultimateGauge ?? 0) < (ultimateRules(data).gauge_max ?? 100)) return '必殺技ゲージが足りない';
-  if (s.isFinal && ultimateRules(data).once_per_battle && a.once.includes(s.id)) return 'この戦闘ではもう使った';
+  if (s.isFinal && !s.effect.jump_landing && (m.ultimateGauge ?? 0) < (ultimateRules(data).gauge_max ?? 100)) return '必殺技ゲージが足りない';
+  if (s.isFinal && !s.effect.jump_landing && ultimateRules(data).once_per_battle && a.once.includes(s.id)) return 'この戦闘ではもう使った';
   if (s.effect.require_weapon && (!m.equip.weapon || gearDef(data, m.equip.weapon).kind !== s.effect.require_weapon)) {
     return `${data.weaponTypes.get(s.effect.require_weapon)?.name ?? s.effect.require_weapon}を装備すると使える`;
   }
@@ -1400,6 +1400,7 @@ export function resolvePending(data, game, b, correct) {
   if (act.type === 'redesignGuard') {
     a.redesignGuard={through:b.round+1,cut:.4*cm};a.advancedAction.executed=true;log(b,m.name+'は防御した');
   } else if (act.type === 'attack') {
+    a.advancedAction.selectedNormal=true;
     const beast=a.beast?{id:'druid_beast_attack',kind:'attack',elements:['blunt'],effect:{master:true,base:'phys',element:'blunt',m:.75,rules:{nature_beast:true,nature_normal_attack:true}}}:null;
     doAttack(data, game, b, i, beast, act.target, cm, { selectedNormal:true });
     if (correct) {
@@ -1658,7 +1659,10 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
     * (skill && base === 'weapon' && !(staged && wt?.id === 'greatsword') ? traits.weapon_skill_mul ?? 1 : 1)
     * (skill?.effect.rules?.blessed_multiplier && a.masterEffects?.blessing?.shield > 0 ? skill.effect.rules.blessed_multiplier : 1)
     * (a.stance ? skill?.effect.rules?.stance_multiplier ?? (a.stance.mode==='attack'?skill?.effect.rules?.attack_stance_multiplier:1) ?? 1 : 1)
-    * (skill?.effect.rules?.spend_anger_multiplier ? a.advancedAction?.angerMultiplier ?? 1 : 1);
+    * (skill?.effect.rules?.spend_anger_multiplier ? a.advancedAction?.angerMultiplier ?? 1 : 1)
+    * (skill?.effect.rules?.previous_support_multiplier && ['heal','support'].includes(a.disciplineLastAction) ? skill.effect.rules.previous_support_multiplier : 1)
+    * (skill?.effect.rules?.skill_multiplier_when && masterCondition(data,game,b,i,e,skill.effect.rules.skill_multiplier_when,skill)
+      ? skill.effect.rules.skill_multiplier_when.m : 1);
   const qigong = masterTags(skill).includes('qigong') || skill?.effect.rules?.no_weapon_power;
   // DEX applies to weapon-based attacks, not pure-stat or spell-power actions.
   const dexWeapon = base === 'weapon' && !qigong && !skill?.effect.rules?.nature_beast
@@ -1922,6 +1926,17 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     mpRoom -= recovery;
     log(b, `${prefix}${m.name}のMPが${recovery}回復`);
   };
+  if (a.advancedAction?.executed && b.turn?.side==='ally' && b.turn.i===i
+    && (!skill || !skill.isFinal && skill.effect.base==='weapon' && !skill.effect.jump_landing)
+    && !a.advancedAction.disciplineHpPaid) {
+    const pact=passiveRules(data,m).find(rule=>rule.voluntary_weapon_hp_power)?.voluntary_weapon_hp_power;
+    const cost=pact ? Math.ceil(maxHp(data,m)*pact.cost) : 0;
+    if (cost>0 && m.hp>cost) {
+      m.hp-=cost;
+      a.advancedAction.disciplineHpPaid={cost,rate:pact.rate};
+      log(b,`${m.name}はHPを${cost}支払った`);
+    }
+  }
   const weaponHitBonus = (dealt, hit, primary = false) => {
     if (dealt <= 0) return;
     actualDamage += dealt;
@@ -1934,8 +1949,9 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
     if (!skill || (skill.effect.base ?? 'weapon') === 'weapon') {
       const instant = skill?.effect.rules?.instant_lifesteal;
       const ongoing = Object.values(a.masterEffects ?? {}).reduce((sum,effect)=>sum+(effect.lifesteal??0),0);
-      const rate = instant?.rate ?? Math.min(f(data, 'lifesteal_rate_cap'), battleAffix(data,m, 'LIFESTEAL') / 100)
-        + (skill?.effect.rules?.lifesteal ?? 0) + ongoing;
+      const rate = (instant?.rate ?? Math.min(f(data, 'lifesteal_rate_cap'), battleAffix(data,m, 'LIFESTEAL') / 100)
+        + (skill?.effect.rules?.lifesteal ?? 0) + ongoing + (!skill && a.advancedAction?.selectedNormal ? ruleNumber(data,m,'normal_lifesteal') : 0))
+        * (1+ruleNumber(data,m,'lifesteal_bonus'));
       if (rate > 0) {
         const cap = instant?.cap ?? Math.max(f(data,'lifesteal_action_cap'),ruleNumber(data,m,'lifesteal_cap'));
         const room = Math.max(0, Math.floor(maxHp(data, m) * cap) - absorbedHp);
@@ -2174,7 +2190,7 @@ function doAttack(data, game, b, i, skill, target, cm, { normalSkillReady = fals
 
 function specialistFollowups(data, game, b, actor, skill, cm, primaryTarget, secondaryTarget, hits) {
   const ally=b.allies[actor];
-  if (!skill || !ally.advancedAction?.executed || game.party[actor].hp<=0) return false;
+  if (!ally.advancedAction?.executed || game.party[actor].hp<=0) return false;
   const strike=(target,base,m,elements,label)=>{
     const followup={id:'specialist_followup',kind:'attack',elements,
       effect:{master:true,base,m,tags:['reaction','followup'],hits:[1],...(elements.length===1?{element:elements[0]}:{})}};
@@ -2182,7 +2198,14 @@ function specialistFollowups(data, game, b, actor, skill, cm, primaryTarget, sec
     hitEnemy(data,game,b,actor,target,result.damage,{...result,prefix:label,allowKillEffects:false});
   };
   const killed=hits.some(hit=>hit.target===primaryTarget&&hit.killed);
-  const rule=skill.effect.rules?.kill_followup;
+  const primary=hits.find(hit=>hit.target===primaryTarget&&hit.damage>0);
+  if (primary && b.enemies[primaryTarget]?.hp>0 && !skill?.isFinal) {
+    const clone=ally.advancedAction.cloneSpent ? skill?.effect.rules?.clone_followup : null;
+    const opening=b.enemies[primaryTarget].lastOpportunityRound!==b.round ? ruleNumber(data,game.party[actor],'unacted_followup') : 0;
+    const power=clone ? clone*(1+ruleNumber(data,game.party[actor],'clone_followup_damage')) : opening;
+    if (power>0) { strike(primaryTarget,'weapon',power,primary.elements,'影の追撃！');return true; }
+  }
+  const rule=skill?.effect.rules?.kill_followup;
   if (rule && killed) {
     const candidates=livingEnemies(b).filter(target=>target!==primaryTarget);
     const next=candidates.includes(secondaryTarget)?secondaryTarget:candidates[0];
@@ -2460,7 +2483,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     recordHit(b, 'ally', i, before - m.hp);
   }
   a.advancedAction.mpPaid = spentMp;
-  if (s.isFinal) { m.ultimateGauge = 0; if (ultimateRules(data).once_per_battle) a.once.push(s.id); }
+  if (s.isFinal && !s.effect.jump_landing) { m.ultimateGauge = 0; if (ultimateRules(data).once_per_battle) a.once.push(s.id); }
   if (s.effect.once) a.once.push(s.id);
   log(b, `${m.name}の${s.name}！`);
   s=supportSkillPower(data,game,b,i,s,action);
@@ -2597,7 +2620,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
       }else doAttack(data, game, b, i, s, target, cm, { normalSkillReady, spentMp, selectedTargets: action.targets ?? null, secondaryTarget: action.secondaryTarget ?? null });
       break;
     case 'heal': {
-      const t = game.party[target]?.hp > 0 ? target : i;
+      const t = e.tgt==='self' ? i : game.party[target]?.hp > 0 ? target : i;
       if (e.master && isPetrified(b, t)) break;
       const blessingBonus = e.rules?.heal_own_blessing && ownedBlessing(b,i,t) ? e.rules.heal_own_blessing : 0;
       const amount = e.rules?.ticket_heal ? maxHp(data,game.party[t])*e.rules.ticket_heal*cm
@@ -2605,6 +2628,7 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
         : healAmt()*(1+blessingBonus)*between(b,f(data,'ally_rand'));
       const directSpell=isMagicSkill(s)&&!e.rules?.ticket_heal&&!e.rules?.heal_frac;
       const v = basicJobHealing(data, game, b, i, t, directSpell ? receivedSpellHealing(data, b, game.party[t], amount) : amount, shieldRate);
+      a.advancedAction.disciplineHeal=v;
       log(b, `${game.party[t].name}のHPが ${v} 回復`);
       break;
     }
@@ -2753,6 +2777,25 @@ function doSkill(data, game, b, i, s, target, cm, normalSkillReady = false, acti
     },
   });
   if (e.master) applyMasterSkillRules(data, game, b, i, s, target, cm, action);
+  if (e.rules?.heal_ally_after_attack) {
+    const t=game.party.map((member,index)=>({member,index}))
+      .filter(({member,index})=>member.hp>0&&!isPetrified(b,index)&&!b.allies[index].statuses.curse)
+      .sort((left,right)=>left.member.hp/maxHp(data,left.member)-right.member.hp/maxHp(data,right.member))[0]?.index;
+    if (t!=null) {
+      const amount=scaledDirectHealing(data,game,b,i,s,e.rules.heal_ally_after_attack,cm);
+      const healed=healAlly(data,game,b,t,receivedSpellHealing(data,b,game.party[t],amount));
+      a.advancedAction.disciplineHeal=healed;
+      if(healed)log(b,`${game.party[t].name}のHPが ${healed} 回復`);
+    }
+  }
+  if (e.rules?.discipline_party_barrier)
+    for (const t of allies()) grantProtection(data,game,b,i,t,s,{stat:'res',...e.rules.discipline_party_barrier},battleStats(data,game,b,i),cm);
+  if (e.jump_landing) {
+    const rate=ruleNumber(data,m,'landing_heal');
+    if (rate>0) healAlly(data,game,b,i,maxHp(data,m)*rate);
+    if (e.rules?.discipline_landing_cut) grantMasterEffect(b,i,s.id,{
+      values:{cut:e.rules.discipline_landing_cut.rate},remaining:e.rules.discipline_landing_cut.turns});
+  }
   if(e.rules?.ticket_heal)a.comebackTickets=Math.max(0,(a.comebackTickets??0)-1);
   if(e.rules?.gamble){
     if(a.advancedAction.gambleFailed){
@@ -3932,15 +3975,16 @@ function enemyTurn(data, game, b, e, onEnemyAction, charge=null) {
     if (!sureHit && !has(ta, 'noevade_noflee', data) && chance(b, Math.min(f(data, 'evasion_cap'), ts.evasion + targetedEvasion(b, t, e) + shadow.evasion))) {
       log(b, `${target.name}はひらりとかわした`);
       const retaliation = Math.min(f(data, 'evade_counter_cap'), battleAffix(data,target, 'EVA_COUNTER') / 100);
+      const skillCounter=ruleNumber(data,target,'evasion_counter');
       gearReactions.push(() => {
-      if (!magic && enemy.hp > 0 && canAct(game, b, t) && ta.evadeCounterRound !== b.round
-        && ta.counterCount < sharedCounterCap && retaliation > 0 && chance(b, retaliation)) {
+      if (enemy.hp > 0 && canAct(game, b, t) && ta.evadeCounterRound !== b.round
+        && ta.counterCount < sharedCounterCap && (skillCounter>0 || !magic && retaliation > 0 && chance(b, retaliation))) {
         ta.evadeCounterRound = b.round;
         ta.counterCount += 1;
         ta.counteredEnemyClock=b.enemyActionClock;
         // 回避反撃は一巡一回。初撃・技能準備・追撃・吸収・MP回復を呼び出さない。
         const r = attackDamage(data, game, b, t, e, null,
-          f(data, 'evade_counter_power') * (1 + (memberMods(data, target).counter_power ?? 0)),{reaction:true});
+          (skillCounter || f(data, 'evade_counter_power')) * (1 + (memberMods(data, target).counter_power ?? 0)),{reaction:true});
         hitEnemy(data, game, b, t, e, r.damage, { ...r, prefix: `${target.name}の回避反撃！${describeHit(r)}` });
       }
       });
