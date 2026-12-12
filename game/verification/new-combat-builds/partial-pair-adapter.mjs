@@ -13,7 +13,7 @@ const sessions = new WeakMap(); // fixture installs module-local data; battle cl
 const controls = new WeakMap();
 export const partialModes = ['control','partial'];
 
-function sourcePair(base,args) {
+export function sourcePair(base,args) {
   if(!controls.has(base))controls.set(base,new Map());
   const cache=controls.get(base), key=[args.star,args.quality,args.enhancement].join(':');
   if(cache.has(key))return cache.get(key);
