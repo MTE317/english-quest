@@ -86,7 +86,7 @@ test('道具屋の調合台で調合でき、工房には両機能のタブが�
   assert.equal(game.storage.materials.essence_beast_dragon_1 ?? 0, 0);
   const workshop = view({});
   assert.deepEqual(nodes(workshop).filter(node => node.attrs['data-workshop-tab']).map(node => node.textContent),
-    ['制作', '装備強化・分解']);
+    ['制作', '装備強化', 'エンチャント', '分解']);
 }));
 
 test('制作ボタンは一生成器で固有2〜4個を抽選し、一度だけ支払い保存する', () => fixture(({game,view,button,calls}) => {
@@ -102,7 +102,7 @@ test('制作ボタンは一生成器で固有2〜4個を抽選し、一度だけ
 
 test('全再付与ボタンは一生成器でエピックの個数範囲を満たし一度だけ払う', () => fixture(({game,gear,view,button,calls}) => {
   const gold = game.gold;
-  button(view({tab:'gear',gear:gear.uid}), 'すべて再抽選する').click();
+  button(view({tab:'enchant',gear:gear.uid}), 'すべて再抽選する').click();
   assert.equal(calls(),1);const [min,max]=rarityRange(data,'epic'),count=Object.keys(gear.affixes).length;
   assert.ok(count>=min&&count<=max);finite(gear);assert.equal(gear.rarity,'epic');
   assert.equal(game.gold,gold-enchantCost(data,data.equipment.get(gear.id)));assert.equal(game.storage.materials.enchant_powder,37);
@@ -111,7 +111,7 @@ test('全再付与ボタンは一生成器でエピックの個数範囲を満�
 
 test('数値再抽選ボタンは選択した数値だけを有限値へ変更し保存する', () => fixture(({game,gear,view,button,calls}) => {
   const old=structuredClone(gear),gold=game.gold;
-  button(view({tab:'gear',gear:gear.uid}), /の数値を引き直す$/).click();
+  button(view({tab:'enchant',gear:gear.uid}), /の数値を引き直す$/).click();
   assert.equal(calls(),1);finite(gear);assert.notEqual(gear.affixes.STR,old.affixes.STR);
   assert.deepEqual(Object.keys(gear.affixes),Object.keys(old.affixes));assert.equal(gear.affixes.MAG,old.affixes.MAG);assert.deepEqual(gear.affixOrigins,old.affixOrigins);
   assert.equal(game.gold,gold-enchantCost(data,data.equipment.get(gear.id),'value'));assert.equal(game.storage.materials.enchant_powder,39);
@@ -119,18 +119,18 @@ test('数値再抽選ボタンは選択した数値だけを有限値へ変更�
 }));
 
 test('不足時はボタン無効・表示後の残高不足でも支払いや効果の変更なし', () => fixture(({game,gear,view,button,calls}) => {
-  const stale=button(view({tab:'gear',gear:gear.uid}),'すべて再抽選する');game.gold=0;const old=structuredClone(game);
+  const stale=button(view({tab:'enchant',gear:gear.uid}),'すべて再抽選する');game.gold=0;const old=structuredClone(game);
   assert.throws(()=>stale.click(),/お金/);assert.deepEqual(game,old);
-  const count=calls();button(view({tab:'gear',gear:gear.uid}),'すべて再抽選する').click();assert.equal(calls(),count);assert.deepEqual(game,old);
+  const count=calls();button(view({tab:'enchant',gear:gear.uid}),'すべて再抽選する').click();assert.equal(calls(),count);assert.deepEqual(game,old);
   game.gold=10000;game.storage.materials.enchant_powder=0;const noPowder=structuredClone(game);
-  button(view({tab:'gear',gear:gear.uid}),/の数値を引き直す$/).click();assert.deepEqual(game,noPowder);
+  button(view({tab:'enchant',gear:gear.uid}),/の数値を引き直す$/).click();assert.deepEqual(game,noPowder);
   game.storage.materials.essence_life_1=0;const noMaterial=structuredClone(game);
   button(view({tab:'craft',craftMode:'standard',recipe:'greatsword_t1'}),'制作する').click();assert.deepEqual(game,noMaterial);
 }));
 
 test('強化は従来どおり一生成器、分解は確認後に一度だけ還元する', () => fixture(({game,gear,view,button,calls}) => {
   const gold=game.gold;button(view({tab:'gear',gear:gear.uid}),'強化する').click();assert.equal(calls(),1);assert.equal(gear.enh,1);assert.equal(game.gold,gold-40);assert.equal(game.storage.materials.enhancement_stone_1??0,2);
-  let root=view({tab:'gear',gear:gear.uid});globalThis.confirm=()=>false;const before=structuredClone(game);button(root,/^分解する/).click();assert.deepEqual(game,before);
+  let root=view({tab:'dismantle',gear:gear.uid});globalThis.confirm=()=>false;const before=structuredClone(game);button(root,/^分解する/).click();assert.deepEqual(game,before);
   const dismantleButton = button(root, /^分解する/);
   assert.doesNotMatch(dismantleButton.textContent, /エンチャント粉/);
   globalThis.confirm = message => {
@@ -177,7 +177,7 @@ test('装備強化・分解では制作評価を使い、旧装備は未評価�
   rated.craftRating = { rarity: 'rare', score: 1 };
   game.storage.gear = [legacy, rated];
   const before = structuredClone(game);
-  const root = view({ tab: 'gear', gear: legacy.uid, bulkStars: [1], bulkRarities: ['unique'] });
+  const root = view({ tab:'dismantle', gear: legacy.uid, bulkStars: [1], bulkRarities: ['unique'] });
   const card = item => nodes(root).find(node => node.attrs['data-workshop-item'] === String(item.uid));
   assert.equal(card(legacy).attrs.title, '未評価');
   assert.equal(card(rated).attrs.title, 'レア');
@@ -360,7 +360,7 @@ test('旧制作プロファイルでは解放した装備を工房Lv1で素材�
     assert.ok(effectRows.every(row => row.children[0].attrs.class === 'equipment-effect-label'));
     assert.match(gearTab.textContent, /エンチャント\s*3個/);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
-    button(gearTab, /分解する/).click();
+    button(view({ tab: 'dismantle', gear: gear.uid }), /分解する/).click();
     assert.equal(game.storage.materials.essence_humanoid_demon_1, undefined);
     assert.equal(game.gold, 2900);
     assert.equal(reload(game).storage.materials.essence_humanoid_demon_1, undefined);
@@ -401,13 +401,13 @@ test('旧制作プロファイルでは解放した装備を工房Lv1で素材�
     const gear = game.storage.gear.at(-1);
     assert.equal(gear.id, id);
     assert.equal(game.gold, 0);
-    const gearTab = view({ tab: 'gear', gear: gear.uid });
+    const gearTab = view({ tab: 'enchant', gear: gear.uid });
     assert.doesNotMatch(gearTab.textContent, /引きの平均|固定効果：/);
     assert.match(gearTab.textContent, /エンチャント\s*3個/);
     assert.match(gearTab.textContent, /現在の3枠の効果をすべて引き直し/);
     assert.match(gearTab.textContent, /エンチャント粉 40\/3個/);
     game.gold = 100_000;
-    button(view({ tab: 'gear', gear: gear.uid }), 'すべて再抽選する').click();
+    button(view({ tab:'enchant', gear: gear.uid }), 'すべて再抽選する').click();
     assert.equal(game.storage.materials.enchant_powder, 37);
     assert.equal(Object.keys(gear.affixes).length, 3);
     assert.deepEqual(reload(game).storage.gear.at(-1).craftRating, gear.craftRating);
@@ -417,7 +417,7 @@ test('旧制作プロファイルでは解放した装備を工房Lv1で素材�
     game.storage.materials = { map1_bounty_almiraj_mat: 1, essence_ice_1: 1, enchant_powder: 40 };
     button(view({ craftCategory: 'accessory', recipe: 'u_almiraj_pin' }), '制作する').click();
     const gear = game.storage.gear.at(-1);
-    const gearTab = view({ tab: 'gear', gear: gear.uid });
+    const gearTab = view({ tab: 'enchant', gear: gear.uid });
     assert.match(gearTab.textContent, /コモン/);
     assert.match(gearTab.textContent, /エンチャント\s*0個/);
     assert.match(gearTab.textContent, /0枠のため、全再付与できません/);
@@ -443,3 +443,24 @@ test('旧制作プロファイルでは解放した装備を工房Lv1で素材�
     assert.deepEqual(game.storage.materials, { essence_ice_1: 1 });
   }, modern);
 });
+
+test('工房の強化・エンチャント・分解タブは操作を分離し、選択装備を保持する', () => fixture(({game,gear,view,button}) => {
+  const selection = {tab:'gear',gear:gear.uid};
+  const before = structuredClone(game);
+  const root = view(selection);
+  const labels = () => nodes(root).filter(n => n.tag === 'button' && !n.attrs['data-workshop-tab']).map(n => n.textContent);
+  assert.ok(labels().includes('強化する'));
+  assert.ok(!labels().some(s => /分解|再抽選|引き直す/.test(s)));
+  button(root,'エンチャント').click();
+  assert.equal(selection.gear,gear.uid);
+  assert.ok(labels().includes('すべて再抽選する'));
+  assert.ok(!labels().some(s => /分解|強化する/.test(s)));
+  button(root,'分解').click();
+  assert.equal(selection.gear,gear.uid);
+  assert.ok(labels().some(s => /^分解する/.test(s)));
+  assert.match(root.textContent,/まとめて分解/);
+  assert.ok(!labels().some(s => /強化する|再抽選|引き直す/.test(s)));
+  button(root,'装備強化').click();
+  assert.equal(selection.gear,gear.uid);
+  assert.deepEqual(game,before);
+}));
