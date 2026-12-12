@@ -10,7 +10,7 @@ import { now } from '../storage.js?v=adventure-learning-1';
 import { QuestionPicker, REASON_LABEL } from '../picker.js?v=adventure-learning-1';
 import { makePracticeQuestion, questionDirection, questionSpeech, DIRECTION } from '../quiz.js?v=skill-growth-2';
 import { speak, canSpeak, stopSpeech } from '../speech.js?v=total-test-1';
-import { nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=forest-approach-1';
+import { battleMaxHp, nextTurn, actionOptions, setPending, prepareQuizAction, resolvePending, targetKind, skillMp, skillAffinityTargets, collectBattleHits as collectHits, enemyIntent, enemyCanAct, ENEMY_TACTIC_NAMES } from '../battle.js?v=forest-approach-1';
 import { skillMaxLevel, learnedSkillLevel, effectiveSkill } from '../growth.js?v=status-after-mnd-1';
 import { maxHp, maxMp } from '../character.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
@@ -476,7 +476,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
     const member = g.party[index];
     render(allyDialog, el('div', { class: 'battle-encyclopedia-body' },
       el('h3', { id: 'battle-ally-state-title', tabindex: '-1' }, `${member.name}の状態`),
-      resource('HP', member.hp, maxHp(data, member), 'hp'),
+      resource('HP', member.hp, battleMaxHp(data,g,b,index), 'hp'),
       resource('MP', member.mp, maxMp(data, member), 'mp'),
       allyEffectEntries(data, g, b, index).map(([title, lines]) => el('section', { class: 'battle-effect-section' },
         el('h4', {}, title),
@@ -563,7 +563,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
         known.weak.length ? el('span', { class: 'battle-known-weak' }, '弱点 ' + known.weak.join('・')) : null);
     }));
     renderCards(party, g.party.map((member, index) => {
-      const hp = maxHp(data, member);
+      const hp = battleMaxHp(data,g,b,index);
       const mp = maxMp(data, member);
       const targetable = (kind === 'ally' || kind === 'ko_ally') && indices.includes(index);
       const chosen = (selectedKind === 'ally' || selectedKind === 'ko_ally') && action.target === index;

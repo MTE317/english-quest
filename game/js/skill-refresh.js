@@ -5,7 +5,7 @@ const validCost = value => Number.isSafeInteger(value) && value >= 0;
 // when the same skill catalog is expanded to the other basic jobs.
 export const skillRefreshVersion = subject => subject?.skillRefreshVersion ?? subject?.warriorSkillVersion ?? 0;
 
-export function installSkillRefresh(data, config, expansion = {}, early = {}, support = {}, discipline = {}, arcana = {}, tactics = {}, seaSteel = {}) {
+export function installSkillRefresh(data, config, expansion = {}, early = {}, support = {}, discipline = {}, arcana = {}, tactics = {}, seaSteel = {}, garden = {}) {
   if (config?.enabled !== true) return;
   const { version, capacity, ultimate, skills } = config;
   const { skills: additional = [], grades = {} } = expansion;
@@ -19,6 +19,8 @@ export function installSkillRefresh(data, config, expansion = {}, early = {}, su
   if (discipline.version != null && (discipline.version!==5 || !Array.isArray(discipline.skills))) throw new Error("武技・信仰職の刷新技能の設定が不正です");
   if (arcana.version != null && (arcana.version!==6 || !Array.isArray(arcana.skills))) throw new Error("秘術職の刷新技能の設定が不正です");
   if (seaSteel.version != null && (seaSteel.version!==8 || !Array.isArray(seaSteel.skills))) throw new Error("海戦・術剣職の刷新技能の設定が不正です");
+  if(garden.version!=null&&(garden.version!==9||!Array.isArray(garden.skills)))throw new Error('自然・料理職の刷新技能の設定が不正です');
+  const gardenIds=new Set((garden.skills??[]).map(skill=>skill.id));
   const seaSteelIds=new Set((seaSteel.skills ?? []).map(skill=>skill.id));
   const arcanaIds=new Set((arcana.skills ?? []).map(skill=>skill.id));
   if (tactics.version != null && (tactics.version!==7 || !Array.isArray(tactics.skills))) throw new Error('戦術職の刷新技能の設定が不正です');
@@ -28,7 +30,7 @@ export function installSkillRefresh(data, config, expansion = {}, early = {}, su
   const expandedIds = new Set(additional.map(skill => skill.id));
   const earlyIds = new Set((early.skills ?? []).map(skill => skill.id));
   const supportIds=new Set((support.skills??[]).map(skill=>skill.id));
-  for (const entry of [...skills, ...additional, ...(early.skills ?? []), ...(support.skills ?? []), ...(discipline.skills ?? []), ...(arcana.skills ?? []), ...(tactics.skills ?? []), ...(seaSteel.skills ?? [])]) {
+  for (const entry of [...skills, ...additional, ...(early.skills ?? []), ...(support.skills ?? []), ...(discipline.skills ?? []), ...(arcana.skills ?? []), ...(tactics.skills ?? []), ...(seaSteel.skills ?? []), ...(garden.skills??[])]) {
     const { id, kind, description, effect, levels, elements = [], ...skill } = entry;
     const [, job, category] = /^V2-(\w+)-([APU])\d{2}$/.exec(id) ?? [];
     const isFinal = category === 'U';
@@ -42,7 +44,7 @@ export function installSkillRefresh(data, config, expansion = {}, early = {}, su
       || !(effect.weapons ?? []).every(id => id === 'none' || data.weaponTypes.has(id))) {
       throw new Error(`刷新技能が不正です：${id}`);
     }
-    const introduced = seaSteelIds.has(id) ? 8 : tacticsIds.has(id) ? 7 : arcanaIds.has(id) ? 6 : disciplineIds.has(id) ? 5 : supportIds.has(id) ? 4 : earlyIds.has(id) ? 3 : expandedIds.has(id) ? 2 : VERSION;
+    const introduced = gardenIds.has(id) ? 9 : seaSteelIds.has(id) ? 8 : tacticsIds.has(id) ? 7 : arcanaIds.has(id) ? 6 : disciplineIds.has(id) ? 5 : supportIds.has(id) ? 4 : earlyIds.has(id) ? 3 : expandedIds.has(id) ? 2 : VERSION;
     jobs.set(job, introduced);
     data.skills.set(id, { ...skill, id, job, kind, isFinal, elements, skillRefreshVersion: introduced,
       path: isFinal ? '奥義' : passive ? 'パッシブ' : '通常技能',
@@ -51,14 +53,14 @@ export function installSkillRefresh(data, config, expansion = {}, early = {}, su
         ...(attack ? { base: 'weapon' } : {}), ...effect, levels },
     });
   }
-  const allGrades = {...grades,...early.grades,...support.grades,...discipline.grades,...arcana.grades,...tactics.grades,...seaSteel.grades};
+  const allGrades = {...grades,...early.grades,...support.grades,...discipline.grades,...arcana.grades,...tactics.grades,...seaSteel.grades,...garden.grades};
   for (const [job, statGrades] of Object.entries(allGrades)) {
     if (!jobs.has(job) || !['hp', 'mp', 'str', 'dex', 'mag', 'mnd', 'def', 'res', 'spd', 'luk']
       .every(stat => Object.hasOwn(data.balance.player.grade_points, statGrades[stat]))) {
       throw new Error(`刷新ジョブの成長ランクが不正です：${job}`);
     }
   }
-  data.skillRefresh = { version: seaSteelIds.size ? 8 : tacticsIds.size ? 7 : arcanaIds.size ? 6 : disciplineIds.size ? 5 : supportIds.size ? 4 : earlyIds.size ? 3 : additional.length ? 2 : VERSION, capacity, ultimate, jobs, grades:allGrades };
+  data.skillRefresh = { version: gardenIds.size ? 9 : seaSteelIds.size ? 8 : tacticsIds.size ? 7 : arcanaIds.size ? 6 : disciplineIds.size ? 5 : supportIds.size ? 4 : earlyIds.size ? 3 : additional.length ? 2 : VERSION, capacity, ultimate, jobs, grades:allGrades };
 }
 
 export function refreshSkillAvailable(data, member, skill) {

@@ -1,5 +1,6 @@
 import {tacticsCondition, tacticsHealBonus, finishTacticsOpportunity} from './tactics-skill-refresh.js';
 import { absorbScopedShield, spendShieldParts, supportSkillDone } from './support-skill-refresh.js';
+import { gardenBeast, gardenMaxHp, gardenRule, gardenValue } from './garden-skill-refresh.js';
 import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-healing-1';
 import { generatedShieldAmount } from './affix-combat-v2.js?v=status-after-mnd-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
@@ -176,6 +177,14 @@ export function masterDamageBonus(data, game, b, actor, target, skill, elements 
   }
   for (const effect of Object.values(b.enemies[target]?.masterMarks ?? {})) rate += effect.rate ?? 0;
   rate += pursuitJumpDamage(data, game, b, actor, target, skill);
+  if(member.skillRefreshVersion>=9&&!reactionSkill(skill)&&(!skill||skill.kind==='attack')) {
+    const passives=passiveRules(data,member);
+    rate+=gardenValue(passives,'directDamage');
+    if(skill?.effect?.base==='mag'&&elements.length&&elements.every(e=>e==='earth'||e==='water'))
+      rate+=gardenValue(passives,'elementMagic');
+    const beast=gardenBeast(a) && gardenRule(skill);
+    if(beast?.beastMultiplier||beast?.beastFear)rate+=gardenValue(passives,'beastDamage');
+  }
   if (a.advancedAction?.executed && !reactionSkill(skill) && (!skill || skill.kind==='attack')) {
     if (a.disciplineLastAction==='heal') rate+=ruleNumber(data,member,'alternate_attack_heal');
     if ((!skill || skill.effect.base==='weapon') && ['heal','support'].includes(a.disciplineLastAction))
@@ -224,6 +233,11 @@ export function masterCutBonus(data, game, b, actor, magic, enemy = null, attack
   rate -= angerStage(data, game, b, actor) * (angerRule(data, game.party[actor])?.received ?? 0);
   const duel = activeDuel(game, b, actor);
   if (duel && enemy != null) rate += duel.target === enemy ? -duel.received : ruleNumber(data, game.party[actor], 'outside_duel_cut');
+  if(game.party[actor].skillRefreshVersion>=9) {
+    const passives=passiveRules(data,game.party[actor]);
+    if(gardenBeast(b.allies[actor]))rate+=gardenValue(passives,'beastCut');
+    if(game.party[actor].hp>=gardenMaxHp(maxHp(data,game.party[actor]),b.allies[actor])*.75)rate+=gardenValue(passives,'healthyCut');
+  }
   const source = b.enemies[enemy];
   const elements=attackElements ?? (Array.isArray(source?.attackElement)?source.attackElement:String(source?.attackElement??'').split('|'));
   const field=activeField(game,b);
@@ -314,6 +328,7 @@ export function masterHealingBonus(data, game, b, actor, skill) {
   for (const rule of passiveRules(data, game.party[actor])) for (const condition of rule.condition_heal ?? []) {
     if (masterCondition(data, game, b, actor, null, condition, skill)) rate += condition.rate ?? 0;
   }
+  if(game.party[actor].skillRefreshVersion>=9&&(['heal','heal_all'].includes(skill.kind)||gardenRule(skill)?.reserveHeal))rate+=gardenValue(passiveRules(data,game.party[actor]),'directHeal');
   return rate;
 }
 export function masterStatusResist(data, game, b, actor, status) {
@@ -388,6 +403,8 @@ export function applySongFinale(data, game, battle, source, heal) {
 export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null, voluntary = true) {
   const a = b.allies[actor], member = game.party[actor];
   const performed = a.advancedAction?.executed ?? true;
+  const hadGardenHp=Object.values(a.masterEffects??{}).some(effect=>effect.gardenHp>0);
+  let gardenCut=0;
   if (a.strategistOrder && a.strategistOrder.grantedClock!==b.actionClock && --a.strategistOrder.remaining<=0) delete a.strategistOrder;
   if (a.strategistUltimate && a.strategistUltimate.grantedClock!==b.actionClock && --a.strategistUltimate.remaining<=0) delete a.strategistUltimate;
   if (a.analysisMarks) for(const [enemy,mark] of Object.entries(a.analysisMarks))
@@ -417,7 +434,18 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
   }
   for (const [key, effect] of Object.entries(a.masterEffects ?? {})) {
     if (effect.grantedClock === b.actionClock && voluntary) continue;
-    if (effect.regen?.trigger === 'end' && member.hp > 0 && !a.statuses.petrify) ctx.heal(actor, masterRegenAmount(data, game, b, actor, effect));
+    if(effect.regen?.trigger==='end' && member.hp>0 && !a.statuses.petrify) {
+      const regen=effect.regen,seed=regen.seed,caster=game.party[effect.source];
+      if(!regen.garden) ctx.heal(actor,masterRegenAmount(data,game,b,actor,effect));
+      else {
+        const rules=caster?passiveRules(data,caster):[];
+        const calculated=(regen.amount+(seed?seed.step*seed.count:0))*(1+gardenValue(rules,'regenPower')+(a.masterEffects.gardenCultivate?.gardenCultivate??0));
+        if(ctx.heal(actor,calculated)>0) {
+          if(seed)seed.count=Math.min(seed.max,seed.count+1);
+          gardenCut=Math.max(gardenCut,gardenValue(rules,'regenCut'));
+        }
+      }
+    }
     if (!effect.untilDirect && --effect.remaining <= 0) {
       delete a.masterEffects[key];
       if (effect.blessing && effect.shield > 0) expireBlessing(data, game, b, actor, effect);
@@ -451,6 +479,8 @@ export function finishMasterOpportunity(data, game, b, actor, ctx, skill = null,
     if (Number.isFinite(cover.remaining) && (cover.grantedClock !== b.actionClock || !voluntary) && --cover.remaining <= 0) delete covering.masterCover;
   }
   if (a.masterCounter && !a.masterCounter.untilHit && (a.masterCounter.grantedClock !== b.actionClock || !voluntary) && --a.masterCounter.remaining <= 0) delete a.masterCounter;
+  if(gardenCut)grantMasterEffect(b,actor,'gardenRegenCut',{values:{cut:gardenCut},remaining:1});
+  if(member.hp>0&&hadGardenHp)member.hp=Math.min(member.hp,gardenMaxHp(maxHp(data,member),a));
   a.lastOpportunityRound = b.round;
   finishTacticsOpportunity(b,actor);
   finishTacticalOpportunity(data, game, b, actor, skill, voluntary && performed, voluntary);
