@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { loadData } from '../../sim/balance.mjs';
 import { readCsv, realGameData } from './helpers.js';
 import { monsterPool, makeEncounter } from '../js/encounter.js';
-import { catalogMonsters, monsterUnlocks } from '../js/monster-catalog.js';
+import { catalogMonsters, monsterUnlocks, monsterBattleVisibility, MONSTER_UNLOCK_THRESHOLDS } from '../js/monster-catalog.js';
 import { encounterMonsters, recordMonsterDefeats } from '../js/monster-knowledge.js';
 const counts = (rows, key) => rows.reduce((a, row) => (a[row[key]] = (a[row[key]] ?? 0) + 1, a), {});
 test('モンスター図鑑は1,032体（ワールドの賞金首8体を含む）、既存のカテゴリと新闘技場ボスを保持', () => {
@@ -62,14 +62,22 @@ test('公開7ダンジョンの図鑑は127種を収録する', () => {
   assert.ok(monsters.some(m => m.id === 'goblin_boss'));
 });
 
-test('討伐数で順に開示し、ボスのドロップは5体で解放する', () => {
+test('全モンスターでボスと同じ討伐数を使い、5体で全情報が解放される', () => {
   const data = realGameData();
-  for (const [monster, steps] of [
-    [data.monsters.get('slime'), [[1, 'hp'], [2, 'types'], [3, 'elements'], [10, 'statuses'], [20, 'stats'], [30, 'drops']]],
-    [data.monsters.get('goblin_boss'), [[1, 'hp'], [1, 'types'], [2, 'elements'], [3, 'statuses'], [4, 'stats'], [5, 'drops']]],
-  ]) for (const [count, key] of steps) {
-    assert.equal(monsterUnlocks(monster, count - 1)[key], false);
-    assert.equal(monsterUnlocks(monster, count)[key], true);
+  const expected = {hp:1, types:1, elements:2, statuses:3, stats:4, drops:5};
+  assert.deepEqual(MONSTER_UNLOCK_THRESHOLDS, expected);
+  for (const monster of data.monsters.values()) {
+    for (const [key,count] of Object.entries(expected)) {
+      assert.equal(monsterUnlocks(monster, count - 1)[key], false, monster.id + ':' + key);
+      assert.equal(monsterUnlocks(monster, count)[key], true, monster.id + ':' + key);
+    }
+    assert.ok(Object.values(monsterUnlocks(monster, 5)).every(Boolean));
+    const game = { catalog: { defeats: { [monster.id]: 1 } } };
+    assert.deepEqual(monsterBattleVisibility(data, game, {monsterId:monster.id}), {hp:true,mp:false,types:true});
+    game.catalog.defeats[monster.id] = 4;
+    assert.equal(monsterBattleVisibility(data, game, {monsterId:monster.id}).mp, true);
+    assert.deepEqual(monsterUnlocks(monster, 0, {hp:true, industryElements:true, statuses:true}), {elements:true,hp:true,types:false,statuses:true,stats:false,drops:false});
+    assert.equal(monsterUnlocks(monster, 0, {scanned:true}).hp, true);
   }
 });
 

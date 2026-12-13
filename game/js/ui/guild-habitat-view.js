@@ -3,7 +3,7 @@ import { guildHabitatOffers, guildHabitatInfo } from '../guild-habitat.js?v=stat
 import { worldNode } from '../world-journey.js?v=expedition-days-1';
 import { enemySpriteUrl } from './enemy-sprite.js?v=step7-enemy-art-1';
 import { dropRefreshSiteInfo, showSiteDropRates } from './drop-refresh-catalog.js?v=status-after-mnd-1';
-import { monsterCatalogDetail } from './monster-catalog-view.js?v=status-after-mnd-1';
+import { monsterCatalogDetail } from './monster-catalog-view.js?v=catalog-unlocks-5-1';
 
 const yen = n => `${n.toLocaleString('ja-JP')} G`;
 

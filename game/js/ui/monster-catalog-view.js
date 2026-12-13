@@ -1,7 +1,7 @@
 import { essenceConversionTarget } from '../essences.js?v=status-after-mnd-1';
 import { monsterLootSummary, publicMonsterReward } from '../monster-rewards.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
-import { catalogMonsters, monsterUnlocks } from '../monster-catalog.js?v=guild-points-1';
+import { catalogMonsters, monsterUnlocks, MONSTER_UNLOCK_THRESHOLDS } from '../monster-catalog.js?v=catalog-unlocks-5-1';
 import { dropRefreshMonsterDropText, dropRefreshMonsterInfo } from './drop-refresh-catalog.js?v=status-after-mnd-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
 import { monsterSpriteUrl } from './enemy-sprite.js?v=step7-enemy-art-1';
@@ -40,8 +40,7 @@ export function monsterCatalogDetail(data, game, monster, {showKind=true, dungeo
   if (!game.catalog?.monsters?.includes(monster.id)) return [];
   const count = game.catalog?.defeats?.[monster.id] ?? 0;
   const known = monsterUnlocks(monster, count, game.catalog?.affinities?.[monster.id]);
-  const threshold = monster.isBoss ? { elements: 2, hp: 1, types: 1, statuses: 3, stats: 4, drops: 5 }
-    : { elements: 3, hp: 1, types: 2, statuses: 10, stats: 20, drops: 30 };
+  const threshold = MONSTER_UNLOCK_THRESHOLDS;
   const unlock = (key, value) => known[key] ? value : waiting(count, threshold[key]);
   const sample = monster.fixedStats ? { ...monster.fixedStats, lv: monster.fixedStats.level } : game.catalog?.sightings?.[monster.id];
   const affinity = monsterKnowledge(data, game, { ...monster, monsterId: monster.id });
