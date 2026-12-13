@@ -1,0 +1,41 @@
+name: Growth STEP2.5 paired campaigns
+on:
+  push:
+    branches: ['review/growth-step25']
+    paths:
+      - '.github/workflows/growth-step25.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [beginner, standard, expert]
+        arm: [C, P, P-feather]
+        start: [1, 3, 5, 7, 9, 11]
+        exclude:
+          - profile: standard
+            arm: C
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run two matched native campaigns
+        env:
+          ARM: ${{ matrix.arm }}
+          PROFILE: ${{ matrix.profile }}
+          START: ${{ matrix.start }}
+        run: |
+          mode=observe
+          if [[ "$ARM" == P-feather ]]; then mode=prepared-feather; fi
+          bash game/verification/growth-step2/run.sh "${ARM%-feather}" "$PROFILE" "$mode" "$START" 2 300 "artifacts/$PROFILE-$ARM-$START.json" --step25-reference
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step25-${{ matrix.profile }}-${{ matrix.arm }}-${{ matrix.start }}
+          path: artifacts/*.json
+          if-no-files-found: error
