@@ -505,6 +505,29 @@
         }
       ],
       "bossGroups": {}
+    },
+    {
+      "site": "map4_primeval_dragon_den",
+      "star": 6,
+      "samples": 1,
+      "horizon": 100,
+      "arrivals": 0,
+      "clears": 0,
+      "preparations": {
+        "n": 0,
+        "gold": 0,
+        "hadUnaffordablePreparation": 1,
+        "materialTotals": {}
+      },
+      "arrivalsDetail": [],
+      "notReached": [
+        {
+          "seed": 1,
+          "battleHorizon": 100,
+          "halt": "battle horizon"
+        }
+      ],
+      "bossGroups": {}
     }
   ]
 }

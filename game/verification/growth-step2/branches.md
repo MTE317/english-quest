@@ -14,8 +14,11 @@
 
 ```sh
 node --test game/verification/growth-step2/branches.test.mjs
-node game/verification/growth-step2/branches-capture.mjs /tmp/eq-optional 2,3,4,5,6 3 150 1
-REPLAYS=12 node game/verification/growth-step2/branches-replay.mjs /tmp/eq-optional/star*.json > /tmp/eq-optional-replays.json
+node game/verification/growth-step2/branches-capture.mjs /tmp/eq-optional 2 3 150 1
+node game/verification/growth-step2/branches-capture.mjs /tmp/eq-optional 3 1 70 1
+node game/verification/growth-step2/branches-capture.mjs /tmp/eq-optional 4,5 1 80 1
+node game/verification/growth-step2/branches-capture.mjs /tmp/eq-optional 6 1 100 1
+REPLAYS=6 node game/verification/growth-step2/branches-replay.mjs /tmp/eq-optional/star*.json > /tmp/eq-optional-replays.json
 node game/verification/growth-step2/branches-summary.mjs /tmp/eq-optional-replays.json
 ```
 
@@ -40,5 +43,6 @@ node game/verification/growth-step2/branches-guard-fixture.mjs 12 > /tmp/eq-guar
 | 3 風鳴りの山道・ヴァルストーム | 1/1到達・突破（43戦目、Lv7） | 2／2／4／4勝、各6戦 | 対象付き予告による防御機会0、守りの薬★1は6件使用・適用。単一到達なので効果は要再測定 |
 | 4 月潮の祭壇・月潮のセレーネ | 1/1到達、80戦で未突破 | 全群0/6戦 | 公開の対象付き予告を使う防御機会0、町の調合試行5件すべて資源条件を満たせず、戦闘で調合候補を使える攻撃手番43件は在庫不足。方策の効果がないという結果ではない |
 | 5 星降る泉・星泉のアステル | 1系列80戦で固定戦に未到達 | 未測定 | 町からの調合試行8件は資源条件を満たせず。未到達をボス敗北に加算していない |
+| 6 原初の竜窟・原竜リュザン | 1系列100戦で固定戦に未到達 | 未測定 | 調合試行11件は資源条件を満たせず。未到達をボス敗北に加算していない |
 
 ★2と★3の守りの薬★1の調合は、1回につき200G・魔素★1×3・機巧Ⅰ×1を支払い、2個生成。今回の戦闘だけを根拠に、敵能力や全体のレシピ要求を変更しない。対象の予告がない戦闘へ一律に防御を追加するより、まず予告・対象・資源不足を別々に表示できるかを確認する。
