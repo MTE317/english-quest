@@ -17,7 +17,7 @@ import { checkRankUp } from '../town.js?v=late-boss-scope-1';
 import { makeGear, partyCanAct } from '../character.js?v=status-after-mnd-1';
 import { rollSet } from '../enchantment-roll.js?v=status-after-mnd-1';
 import { arenaReviewWords } from '../study.js?v=renown-only-1';
-import { createBattleView } from '../ui/battle-view.js?v=catalog-unlocks-5-1';
+import { createBattleView } from '../ui/battle-view.js?v=enemy-detail-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { setSceneMusic } from '../battle-music.js?v=total-test-1';
 
