@@ -1,0 +1,50 @@
+name: Difficulty STEP6 priority independent replay
+on:
+  push:
+    branches: ['review/difficulty-step6-star1']
+    paths: ['.github/workflows/difficulty-step6-priority.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  focus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        star: [5, 6, 7]
+        mode: [battle, expedition]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify archived STEP5 corpus source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/49121039597" --jq .head_sha)" == "3a096d5d49a91f01f78c280f3471ec9c1fb0d724" ]]
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ${{ github.repository }}
+          run-id: 49121039597
+          github-token: ${{ github.token }}
+          name: step5-reference-corpus
+          path: corpus
+      - name: Use the actual same-lineage saves
+        env:
+          STAR: ${{ matrix.star }}
+          MODE: ${{ matrix.mode }}
+        run: |
+          prefix="priority-${STAR}-${MODE}"
+          node game/verification/difficulty-step6/priority.mjs corpus/all.jsonl.gz --out "$prefix.jsonl" --stars "$STAR" --mode "$MODE" --seeds 6 --route-seeds 2 --lineages 12 --salt 63802
+          node game/verification/difficulty-step6/priority-report.mjs "$prefix.json" "$prefix.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step6-priority-${{ matrix.star }}-${{ matrix.mode }}
+          path: |
+            priority-*.json
+            priority-*.jsonl
+          if-no-files-found: error

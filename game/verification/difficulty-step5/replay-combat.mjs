@@ -56,13 +56,14 @@ function ensureAction(data,g,b,options,action) {
   return action;
 }
 
-export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300}={}) {
+export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300,priorityDiagnostic=null}={}) {
   const answers=rngFor(seed^0x5f3759df);
   const cost=emptyCost(), advanced=profile!=='beginner', expert=profile==='expert';
   const entry=remaining(data,g,b);
   const extra={guardWindows:0,alchemyAttempts:0,alchemyUsed:0};
   let questions=0,correct=0,initialHpLost=0,enemyActions=0,firstQuestion=false,ticks=0;
-  const blacklisted=new Set();
+  const blacklisted=new Set(), openingOrder=priorityDiagnostic?[]:null;
+  let enemiesBeforeFirstAlly=0;
   function observe(fn,hasItem=false) {
     const round=b.round, hp=g.party.map(m=>m.hp),mp=g.party.map(m=>m.mp), items=hasItem?{...g.items}:null;
     const prior=b.log.slice();
@@ -85,7 +86,11 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300}={}) 
     return result;
   }
   while(!b.result&&questions<maxQuestions&&ticks++<maxQuestions*6+200){
-    const turn=observe(()=>nextTurn(data,g,b,{onEnemyAction:()=>enemyActions++}));
+    const turn=observe(()=>nextTurn(data,g,b,{onEnemyAction:(enemyOrIndex,name)=>{
+      enemyActions++;
+      if(priorityDiagnostic&&!firstQuestion)enemiesBeforeFirstAlly++;
+      if(openingOrder&&b.round===1)openingOrder.push({side:'enemy',id:(Number.isInteger(enemyOrIndex)?b.enemies[enemyOrIndex]:enemyOrIndex)?.monsterId,name});
+    }}));
     if(!turn)break;
     if(!observe(()=>prepareQuizAction(data,g,b)))continue;
     const i=b.turn.i, raw=actionOptions(data,g,b,i), key=id=>[i,id].join(':');
@@ -99,6 +104,18 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300}={}) 
       if(ultimate)action=ultimate;
     }
     action=ensureAction(data,g,b,options,action)??{type:'attack',target:firstLive(b)};
+    // Opt-in STEP6 controlled policy tests. Ordinary STEP5 calls use the unchanged action above.
+    if(priorityDiagnostic?.guardOpening&&b.round===1&&b.enemies.some(e=>e.boss&&!e.bounty)&&['attack','skill'].includes(action.type)){
+      const skill=action.skillId&&data.skills.get(action.skillId);
+      if(!skill||['attack','fixed_damage','delayed'].includes(skill.kind))action={type:'redesignGuard'};
+    }
+    if(priorityDiagnostic?.prioritizeBoss&&['attack','skill'].includes(action.type)){
+      const skill=action.skillId&&data.skills.get(action.skillId);
+      const boss=b.enemies.findIndex(e=>e.hp>0&&e.boss&&!e.bounty);
+      if(boss>=0&&(!skill||['attack','fixed_damage','delayed'].includes(skill.kind)))
+        action=ensureAction(data,g,b,options,{...action,target:boss})??action;
+    }
+    if(openingOrder&&b.round===1)openingOrder.push({side:'ally',slot:i,action:action.type});
     setPending(b,action,{wordId:'step5-verification-only'});
     const ok=answers()<accuracy;
     const alchemyBefore=cost.alchemyUsed;
@@ -115,7 +132,7 @@ export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300}={}) 
     extra.alchemyUsed+=cost.alchemyUsed-alchemyBefore;
   }
   const ending=remaining(data,g,b);
-  return {...cost,enemyActions,rounds:b.round,questions,correct,
+  return {...cost,enemyActions,...(priorityDiagnostic?{enemiesBeforeFirstAlly,openingOrder}:{}),rounds:b.round,questions,correct,
     outcome:b.result==='win'?'win':b.result==='lose'?'loss':b.result==='fled'?'fled':'timeout',
     initialDamagePct:entry.hpMax?100*initialHpLost/entry.hpMax:null,initialHpLost,
     hpBefore:entry.hp,hpAfter:ending.hp,hpMax:ending.hpMax,mpBefore:entry.mp,mpAfter:ending.mp,mpMax:ending.mpMax,

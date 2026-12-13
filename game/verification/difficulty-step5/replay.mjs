@@ -100,7 +100,7 @@ export function legalRoute(data,g,target) {
   return null;
 }
 
-export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route=undefined,challengeTargetBounty=false}={}){
+export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route=undefined,challengeTargetBounty=false,diagnostic=null}={}){
   const g=structuredClone(snapshot.game);
   g.gold=snapshot.goldSpendable??g.gold; // unsettled expedition payout is not spendable in town
   const path=route===undefined?legalRoute(data,g,node):route;
@@ -108,6 +108,7 @@ export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route
   const fee=data.worldRoutes.expeditionFee;
   if(g.gold<fee)return {unobserved:true,reason:'native expedition fee exceeds saved gold'};
   const session=new GameSession({storage:new MemoryStorage(),now:()=>seed});
+  diagnostic?.prepareTown?.(g,fee);
   assert.equal(session.startNew(g),true,'native save could not initialize from snapshot');
   startRun(data,session,{dungeonId:path.path[0].node.id,worldStoneId:path.stone,stoneId:'00',quizState:{asked:0},seed});
   const cost=emptyCost(),profile=snapshot.profile??'standard';
@@ -163,7 +164,11 @@ export function expedition(data,snapshot,node,seed,accuracy,{maxBattles=80,route
       if(role==='midboss')midbossReached=true;
       if(targetBoss){bossReached=true;bossEntry??=remaining(runData,session.game,battle);}
     }
-    const obs=runBattle(runData,session.game,battle,seedFor(seed,encounters,current),accuracy/100,profile);
+    const battleAnswerSeed=seedFor(seed,encounters,current);
+    const context=diagnostic?{data:runData,game:session.game,battle,run:session.run,here,role,encounters,battleAnswerSeed}:null;
+    const battleOptions=diagnostic?.before?.(context);
+    const obs=runBattle(runData,session.game,battle,battleAnswerSeed,accuracy/100,profile,battleOptions);
+    diagnostic?.after?.(context,obs);
     encounters++;questions+=obs.questions;correct+=obs.correct;rounds+=obs.rounds;
     combinedCost(cost,obs);
     ending={hp:obs.hpAfter,mp:obs.mpAfter,hpMax:obs.hpMax,mpMax:obs.mpMax,down:obs.endingKnockouts};
