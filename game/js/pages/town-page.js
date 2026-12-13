@@ -10,7 +10,7 @@ import {
 } from '../town.js?v=late-boss-scope-1';
 import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=job-change-auto-equipment-2';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
-import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=late-boss-scope-1';
+import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=item-shop-services-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
 import { equipmentIcon } from '../ui/equipment-icons.js?v=item-pixel-1';
 import { sectionTabs } from '../ui/section-tabs.js?v=facility-tabs-1';
@@ -45,7 +45,7 @@ const habitatSelection = {};
 const pageParams = new URLSearchParams(window.location.search);
 const guildAliases = new Set(['inn', 'catalog', 'achievements']);
 const facilityParam = pageParams.get('facility');
-if (facilityParam === 'items' && pageParams.get('tab') === 'sell') itemShopSelection.mode = 'sell';
+if (facilityParam === 'items' && ['buy','sell','alchemy','essence'].includes(pageParams.get('tab'))) itemShopSelection.mode = pageParams.get('tab');
 const initialTempleTab = pageParams.get('tab');
 let templeTab = facilityParam === 'temple' && ['jobs','unlock'].includes(initialTempleTab)
   ? initialTempleTab : 'jobs';
