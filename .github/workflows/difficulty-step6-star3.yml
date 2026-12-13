@@ -1,0 +1,62 @@
+name: Difficulty STEP6 ★3 early-route screen
+on:
+  push:
+    branches: ['review/difficulty-step6-star3']
+    paths: ['.github/workflows/difficulty-step6-star3.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {site: map2_forest_king_gate, cohort: forest, roles: 'midboss,boss', kind: patrol}
+          - {site: map2_windward_trail, cohort: trail, roles: boss, kind: patrol}
+          - {site: map3_coral_shoals, cohort: coral, roles: boss, kind: patrol}
+          - {site: map1_valley, cohort: bounty, roles: bounty, kind: challenge}
+          - {site: map3_wave_shore, cohort: bounty, roles: bounty, kind: challenge}
+          - {site: map3_seabreeze_cliffs, cohort: bounty, roles: bounty, kind: challenge}
+          - {site: map2_windward_trail, cohort: bounty, roles: bounty, kind: challenge}
+          - {site: map3_surfsong_cave, cohort: bounty, roles: bounty, kind: challenge}
+          - {site: map3_pearl_cove, cohort: bounty, roles: bounty, kind: challenge}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/49121039597" --jq .head_sha)" == "3a096d5d49a91f01f78c280f3471ec9c1fb0d724" ]]
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ${{ github.repository }}
+          run-id: 49121039597
+          github-token: ${{ github.token }}
+          name: step5-reference-corpus
+          path: corpus
+      - name: Separate matched solo and legal expedition
+        env:
+          SITE: ${{ matrix.site }}
+          COHORT: ${{ matrix.cohort }}
+          ROLES: ${{ matrix.roles }}
+          KIND: ${{ matrix.kind }}
+        run: |
+          prefix="star3-$SITE-$COHORT"
+          route=(--route-seeds 4)
+          [[ "$KIND" == challenge ]] && route=(--route-seeds 10 --challenge-target-bounty)
+          node game/verification/difficulty-step6/compare.mjs corpus/replay.jsonl.gz "game/verification/difficulty-step6/star3-$COHORT.json" --stars 3 --sites "$SITE" --stages S0,S2 --profiles standard --roles "$ROLES" --seed-count 10 --max-parties 3 --salt 64001 "${route[@]}" --out "$prefix.jsonl"
+          node game/verification/difficulty-step6/compare-summary.mjs "$prefix.jsonl" > "$prefix.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step6-star3-${{ matrix.site }}-${{ matrix.cohort }}
+          path: |
+            star3-*.json
+            star3-*.jsonl
+          if-no-files-found: error
