@@ -11,6 +11,7 @@ import { conversionPreview, convertMaterials, genericCraftNeed, essenceWeight } 
 import { essenceExchangeLimit, exchangeEssences, essenceExchangeCost, canExchangeEssence } from '../essence-exchange.js?v=essence-refresh-1';
 import { parseMaterialNeed, matchesNeed } from '../town.js?v=late-boss-scope-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
+import { sectionTabs } from './section-tabs.js?v=facility-tabs-1';
 import { gearRarity, gearRarityLabel } from '../equipment-scaling.js?v=rarity-release-1';
 import { knownCraftMaterialSources } from '../craft-material-sources.js?v=status-after-mnd-1';
 import { isRecipeUnlocked } from '../recipe-unlocks.js?v=status-after-mnd-1';
@@ -200,10 +201,32 @@ function essenceExchangeView(data, g, act, essences, owned) {
 }
 
 export function itemShopWithWorkbench(data, game, selection, act) {
-  return itemShopView(data, game, selection, act, [
-    { id: 'alchemy', label: '調合台', content: () => alchemyView(data, game, act, selection) },
-    { id: 'essence', label: data.monsterMaterialDrops ? 'エッセンス交換' : '素材変換', content: () => materialConversionView(data, game, act) },
-  ]);
+  const tabs = [['shop','道具屋'], ['alchemy','調合台'],
+    ['essence', data.monsterMaterialDrops ? 'エッセンス交換' : '素材変換']];
+  const deck = el('section', { class: 'shop-view item-shop-services', 'aria-label': '道具屋の施設' });
+  const isTrade = mode => mode === 'buy' || mode === 'sell';
+  // Keep the previous trade mode, selected item, category and page when visiting another service.
+  const trade = selection.trade ??= {};
+  if (!isTrade(trade.mode) && isTrade(selection.mode)) trade.mode = selection.mode;
+  trade.mode = isTrade(trade.mode) ? trade.mode : 'buy';
+  const current = () => ['alchemy','essence'].includes(selection.mode) ? selection.mode : 'shop';
+  function draw(focus = false) {
+    const active = current();
+    const choose = id => {
+      selection.mode = id === 'shop' ? trade.mode : id;
+      draw(true);
+    };
+    const content = active === 'shop' ? itemShopView(data, game, trade, act)
+      : active === 'alchemy' ? alchemyView(data, game, act, selection)
+      : materialConversionView(data, game, act);
+      render(deck, sectionTabs({ id:'item-shop-tab', label:'道具屋の施設', tabs, active,
+      panelId:'item-shop-content', onSelect:choose }),
+      el('section', { id:'item-shop-content', role:'tabpanel', 'aria-labelledby':'item-shop-tab-'+active,
+        class:'item-shop-service-content' }, content));
+    if (focus) deck.querySelector('#item-shop-tab-'+active)?.focus({preventScroll:true});
+  }
+  draw();
+  return deck;
 }
 
 export function workshopView(data, g, act, rng, selection) {
