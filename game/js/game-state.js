@@ -19,7 +19,7 @@ import { JOB_OFFERING_VERSION, migrateRankJobOfferings, recordStoredMaterials } 
 import { retireGuildQuests, retireLegacyQuestChains } from './retired-quests.js?v=status-after-mnd-1';
 import { migrateJobMaster, JOB_MASTER_VERSION } from './jobs-migration.js?v=skill-growth-2';
 import { migrateRankFacilities } from './rank-migration.js?v=starter-equipment-1';
-import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=status-after-mnd-1';
+import { issueStartingEquipment, migrateRetiredGearShop } from './starter-equipment.js?v=starter-gear-schema-3';
 import { STONE_STAGES, STONE_FRAGMENT_BY_RARITY, stoneFragmentId } from './workshop-materials.js?v=difficulty-equipment-1';
 
 export const PARTY_SIZE = 6;

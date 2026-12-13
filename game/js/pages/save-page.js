@@ -1,10 +1,10 @@
 import { goldScale } from '../gold.js?v=skill-growth-2';
-import { normalizeSessionGame } from '../game-state.js?v=status-after-mnd-1';
+import { normalizeSessionGame } from '../game-state.js?v=starter-gear-schema-3';
 // 動作確認用：自動保存・ダンジョンの途中からの再開・全滅状態での帰還を試す画面
 // 戦闘とダンジョンはまだないので、報酬（お金・素材・装備・経験値）は「仮」の値を足すだけ
 import { GameSession } from '../save.js?v=battle-settlement-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
-import { loadGameData } from '../gamedata.js?v=status-after-mnd-1';
+import { loadGameData } from '../gamedata.js?v=starter-gear-schema-3';
 import { gainXp, makeGear, partyCanAct } from '../character.js?v=status-after-mnd-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 

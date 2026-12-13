@@ -4,7 +4,7 @@ import { createBattle, makeEnemy } from './battle.js?v=enemy-tactics-map5-1';
 import { floorRow, makeEncounter } from './encounter.js?v=forest-approach-1';
 import { seededRng } from './dungeon.js?v=battle-settlement-1';
 import { maxHp, maxMp } from './character.js?v=status-after-mnd-1';
-import { createNewGame, defaultPartySpecs } from './game-state.js?v=status-after-mnd-1';
+import { createNewGame, defaultPartySpecs } from './game-state.js?v=starter-gear-schema-3';
 import { learnAndEquipSkill, upgradeSkill } from './growth.js?v=status-after-mnd-1';
 import { learnMonsterElements } from './monster-knowledge.js?v=battle-affinity-preview-1';
 

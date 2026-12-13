@@ -10,11 +10,16 @@ const SLOTS = ['weapon', 'head', 'body', 'arm'];
 const rule = data => data.balance?.equipment_transition;
 
 export function installStartingEquipment(data) {
-  const config = data.balance?.new_game?.starting_equipment_v2;
-  if (!config || !armorDefinitionActive(data)) return;
+  const newGame = data.balance?.new_game;
+  // v2 was read by cached clients as both ★0 and ★1. Publish v3 separately,
+  // and accept either old v2 balance document while it expires from caches.
+  const config = newGame?.starting_equipment_v3;
+  const legacy = newGame?.starting_equipment_v2;
+  if (!(config ?? legacy) || !armorDefinitionActive(data)) return;
   const startingEquipment = new Map();
   for (const job of data.jobs.filter(job => job.tier === 'base')) {
-    const weapon = individualDefinition(data, config.weapons[job.id]);
+    const weaponId = config ? config.weapons[job.id] : legacy.weapons[job.id]?.replace(/_t1$/, '_t2');
+    const weapon = individualDefinition(data, weaponId);
     const body = data.armorEquipment.definitions.get(`${job.startArmorWeight}_body_t2`);
     if (weapon?.individualStatus !== 'public' || weapon.slot !== 'weapon' || weapon.star !== 1 ||
         body?.armorStatus !== 'public' || body.star !== 1) {
