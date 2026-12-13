@@ -1,3 +1,4 @@
+import { rewardForAlchemyRun, stochasticExtra } from './alchemy-v2.js';
 import {introTrialRoute} from './intro-equipment-trial.js';
 import { NAMED_DROP_GENERATION } from './drop-refresh-named.js?v=status-after-mnd-1';
 import { MND_AFFIX_GENERATION, ON_HIT_AFFIX_GENERATION, randomMndActive, randomOnHitActive } from './affix-rulebook-v2.js?v=status-after-mnd-1';
@@ -71,7 +72,8 @@ const countInRange = (rng, min, max = min) => min === max ? min : min + Math.flo
 /** 倒した敵1体ぶんの素材 → [{ id, count }] */
 export function materialsForEnemy(data, dungeonId, enemy, rng, dropBonus = 0, ruleSnapshot) {
   if (dropRefreshActive(data) && data.worldRoutes?.nodes.some(node=>node.id===dungeonId)) {
-    return rollDropRefreshMaterials(data,enemy,data.dungeons.get(dungeonId).rank,dropRefreshRole(data,enemy),rng,dropBonus);
+    const star=data.dungeons.get(dungeonId).rank;
+    return rollDropRefreshMaterials(data,enemy,star,dropRefreshRole(data,enemy),rng,dropBonus,rewardForAlchemyRun(ruleSnapshot,star)==='essence'?.2:0);
   }
   if (usesMonsterMaterialDrops(data, ruleSnapshot, dungeonId)) return rollMonsterMaterials(data,enemy,rng,dropBonus,usesIntroCrafting(data,ruleSnapshot,dungeonId));
   const dt = data.dropTables.get(dungeonId);
@@ -263,6 +265,10 @@ export function rollBattleLoot(data, game, dungeonId, floor, enemies, rng, { dro
   if (dropRefreshActive(data) && data.worldRoutes?.nodes.some(node=>node.id===dungeonId)) {
     const star=data.dungeons.get(dungeonId).rank;
     if(essenceRefreshActive(data)&&enemies.length) mats.enchant_powder=refreshBattlePowder(data,enemies.map(e=>dropRefreshRole(data,e)));
+    const reward=rewardForAlchemyRun(ruleSnapshot,star);
+    if(reward==='mana'&&mats['mana_star_'+star])mats['mana_star_'+star]+=stochasticExtra(mats['mana_star_'+star],.5,rng);
+    if(reward==='powder'&&mats.enchant_powder)mats.enchant_powder+=stochasticExtra(mats.enchant_powder,.3,rng);
+    if(reward==='gold')gold=roundGold(data,gold*1.3);
     const ranked=rarityFirstForRun(data,ruleSnapshot);
     const weight=({category,kind})=>dropIncenseWeight(ruleSnapshot,star,category,kind,category==='armor'?kind.split(':')[0]:undefined);
     const ordinary=enemies.length>0&&enemies.every(enemy=>['normal','strong'].includes(dropRefreshRole(data,enemy)));

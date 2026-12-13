@@ -109,3 +109,59 @@ export function rewardForAlchemyRun(run,star){
  const incense=run?.alchemyReward;
  return incense?.star===star?incense.key:null;
 }
+
+// 出発画面からの選択を検証。選択済みの内容を遠征へ固定する。
+export function selectAlchemyExpedition(data,game,{rewardId,encounterId,searchTarget}={}){
+ const select=(id,slot)=>{
+  if(!id)return null;
+  const item=data.items.get(id),info=item?.alchemyV2;
+  if(!info||info.slot!==slot||!(game.items[id]>0))throw Error('使用できる香がありません');
+  return {id,star:info.star,key:info.key,family:info.family};
+ };
+ const reward=select(rewardId,'reward'),encounter=select(encounterId,'encounter');
+ let search=null;
+ if(reward?.family==='search'||reward?.family==='search_precise'){
+  const broad={weapon:2,armor:2,shield:5,cloak:5,accessory:3};
+  let category=searchTarget?.category,kind=searchTarget?.kind??null,multiplier;
+  if(reward.family==='search'){
+   if(!Object.hasOwn(broad,category)||kind!==null)throw Error('探索対象を選択してください');
+   multiplier=broad[category];
+  }else{
+   if(category==='weapon'&&data.weaponTypes.has(kind))multiplier=10;
+   else if(category==='armor'&&['heavy','medium','light'].includes(kind))multiplier=5;
+   else if(category==='accessory'&&['ring','bracelet','necklace','charm'].includes(kind))multiplier=10;
+   else throw Error('精密探索対象を選択してください');
+  }
+  search={id:reward.id,star:reward.star,category,kind,multiplier,name:data.items.get(reward.id).name};
+ }else if(searchTarget)throw Error('探索香を選択してください');
+ return {reward,encounter,search};
+}
+export function applyAlchemyExpedition(game,run,selection){
+ if(!selection)return;
+ const {reward,encounter,search}=selection;
+ if(reward){
+  if(run.alchemyReward||run.dropIncense)throw Error('探索・報酬の香は1枠です');
+  run.alchemyReward=reward;
+  if(search)run.dropIncense=search;
+ }
+ if(encounter){
+  if(run.alchemyEncounter)throw Error('遭遇調整の香は1枠です');
+  run.alchemyEncounter=encounter;
+ }
+ for(const selected of [reward,encounter]){
+  if(!selected)continue;
+  game.items[selected.id]--;
+  if(game.items[selected.id]===0)delete game.items[selected.id];
+ }
+}
+export function monsterLurePatternWeight(data,game,pattern){
+ let best=1;
+ for(const id of pattern.enemies){
+  const m=data.monsters.get(id);
+  const role=data.monsterMaterialDrops?.drops.get(id)?.role;
+  if(!m||role!=='normal'||(m.season&&m.season!=='all'))continue;
+  const defeats=game.catalog?.defeats?.[id]??0;
+  best=Math.max(best,defeats===0?5:defeats<5?3:1);
+ }
+ return best;
+}
