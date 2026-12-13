@@ -1,0 +1,6 @@
+{
+  "knight-str-128":{"1":{"map1_old_road_knight":{"str":128}}},
+  "knight-def-20":{"1":{"map1_old_road_knight":{"def":20}}},
+  "knight-hp-2100":{"1":{"map1_old_road_knight":{"hp":2100}}},
+  "knight-str-128-hp-2100":{"1":{"map1_old_road_knight":{"str":128,"hp":2100}}}
+}
