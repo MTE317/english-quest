@@ -35,6 +35,10 @@ for(const [ra,rb,la,lb] of [[0,0,5,0],[2,0,5,0],[2,2,5,3]]){
  body.push(`### ${rarities[ra]}+${la} → ${rarities[rb]}+${lb}：基礎値が上がる組合せ / 比較組合せ（ペア差中央値%）`,'',
    table(['到達★',...cats.map(c=>labels[c])],coverage.filter(x=>x.star>=2).map(x=>[x.star,...headlineRow(x.star,ra,rb,la,lb,'no_affixes')])),'');
 }
+body.push('### 武器の品質差：前★+5 → 現★コモン+0（基礎威力が上がる組合せ / 比較組合せ）','',
+ table(['到達★','旧レア','旧エピック','旧レジェンド'],coverage.filter(x=>x.star>=2).map(x=>[x.star,
+  ...[2,3,4].map(ra=>format(found(x.star,'weapon',ra,0,5,0,'no_affixes','base:weapon')[0]))
+ ])),'');
 body.push('### 重量・固定効果の差：同系列、コモン+0→コモン+0','',
  table(['到達★','重量減/同じ/増','固定効果のあるキーまたは実値が変化した組合せ'],
  coverage.filter(x=>x.star>=2).map(x=>{
@@ -51,9 +55,9 @@ body.push('### 付与込みの武器：旧レア+5→新コモン+0で付与・�
      return r?key(r,'down')+'/'+key(r,'n'):'—';
    })
  ])), '', '各銘柄ペアは3回の抽選。能力別の母数は両方0を除いた数。効果数は回避や耐性等の有用性・倍率を表さない。','');
-const battleCases=battles.filter(r=>r.from.rarity===2&&r.from.enh===5);
-if(battleCases.length)body.push('### 固定ペアでの実戦：旧レア+5からの乗り換え', '',
- table(['到達★','新装備','敵','試行','同時更新枠','勝利 旧→新','出題数 旧→新','MP残割合 旧→新'],
- battleCases.map(r=>[r.star,rarities[r.to.rarity]+'+'+r.to.enh,r.role==='normal'?'道中':'ボス',r.n,r.swapped,
- r.before.wins+'→'+r.after.wins,r.before.questions+'→'+r.after.questions,r.before.mp+'→'+r.after.mp])), '');
-console.log(body.join('\n'));
+const battleCases=battles;
+if(battleCases.length)body.push('### 固定ペアでの実戦：旧+5からの乗り換え', '',
+ table(['到達★','旧→新装備','敵','試行','同時更新枠','勝利 旧→新','出題数 旧→新','巡数 旧→新','HP/MP残割合 旧→新','上限停止 旧→新'],
+ battleCases.map(r=>[r.star,rarities[r.from.rarity]+'+'+r.from.enh+' → '+rarities[r.to.rarity]+'+'+r.to.enh,r.role==='normal'?'道中':'ボス',r.n,r.swapped,
+ r.before.wins+'→'+r.after.wins,r.before.questions+'→'+r.after.questions,r.before.rounds+'→'+r.after.rounds,r.before.hp+'/'+r.before.mp+' → '+r.after.hp+'/'+r.after.mp,r.before.timeout+'→'+r.after.timeout])), '');
+console.log(body.join('\n').trimEnd());
