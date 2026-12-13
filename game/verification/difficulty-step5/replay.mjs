@@ -62,18 +62,22 @@ export function standalone(data,snapshot,node,formation,role,seed,accuracy,comba
 }
 
 const routeCost=node=>node.battles??1;
-const uniquePath=(path,key)=>!path.some(row=>row.key===key);
 // Routes may traverse a newly discovered legitimate stone, but never unlock using an artificial flag.
 export function legalRoute(data,g,target) {
   const season=currentSeasonId(data,{day:(g.day??1)+data.worldRoutes.expeditionDays});
   const queue=(g.worldJourney?.stones??[]).flatMap(stone=>worldEntries(data,g,stone).map(node=>
     ({stone,path:[{key:node.key,node}],cost:routeCost(node)})));
+  // Only newly fulfilled exit predicates can distinguish two arrivals.
+  // Enumerating full visited sets was exponential on cyclic large maps, even
+  // when a target was season-locked. Positive costs prevent same-state loops.
+  const gates=new Set(data.worldRoutes.nodes.flatMap(node=>node.exits.flatMap(edge=>
+    (edge.clears??[]).map(id=>worldNode(data,id)?.id??id))).filter(id=>!(g.cleared?.[id]>0)));
   const best=new Map();
   while (queue.length) {
     queue.sort((a,b)=>a.cost-b.cost||a.path.length-b.path.length);
     const p=queue.shift(), here=p.path.at(-1).node;
     if (here.id===target.id) return {...p,season};
-    const clears=Object.fromEntries(p.path.map(x=>[x.node.id,1]));
+    const clears=Object.fromEntries(p.path.filter(x=>gates.has(x.node.id)).map(x=>[x.node.id,1]));
     // Normally current node matters; prerequisite-completion paths may reach the same key with different clears.
     const key=here.key+':'+Object.keys(clears).sort().join(',');
     if((best.get(key)??Infinity)<=p.cost)continue;
@@ -81,13 +85,13 @@ export function legalRoute(data,g,target) {
     for(const exit of exitChoices(data,g,{dungeonId:here.id,bossDefeated:Boolean(here.bossId),worldClears:clears},season)) {
       if(!exit.open||exit.town)continue;
       const dest=worldNode(data,exit.to);
-      if(dest&&uniquePath(p.path,dest.key)) {
+      if(dest) {
         queue.push({...p,path:[...p.path,{key:dest.key,node:dest,direction:exit.direction}],cost:p.cost+routeCost(dest)});
-      } else if (!dest) {
+      } else {
         const stone=data.worldRoutes.stones.find(x=>x.id===exit.to);
         if(!stone) continue;
         const scoped={...g,worldJourney:{...g.worldJourney,stones:[...new Set([...g.worldJourney.stones,stone.id])]}};
-        for(const node of worldEntries(data,scoped,stone.id).filter(n=>uniquePath(p.path,n.key))) {
+        for(const node of worldEntries(data,scoped,stone.id)) {
           queue.push({...p,path:[...p.path,{key:node.key,node,direction:exit.direction,frontier:stone.id}],cost:p.cost+routeCost(node)});
         }
       }
@@ -219,6 +223,7 @@ async function main() {
   for(const p of snapshots)for(const site of sites.filter(s=>s.rank===p.star)){
     const spendable=p.goldSpendable??p.game.gold;
     if(task++%shards!==shard)continue;
+    if(process.env.EQ5_TRACE==='1')console.error(JSON.stringify({task,site:site.id,stage:p.stage,seed:p.partySeed,mode:v.mode,cohort:v.cohort,rows}));
     let pools=null,route=null;
     if(v.mode!=='expedition'){
       if(!cached.has(site.id))cached.set(site.id,formations(data,site,seedCount,0));

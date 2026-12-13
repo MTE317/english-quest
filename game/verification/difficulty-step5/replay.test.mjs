@@ -70,3 +70,18 @@ test('route checks spendable gold (excluding pending rewards) and existing suppl
   useInterBattleItems(raw,p.game,'standard',cost,maxHp);
   assert.equal(cost.itemsUsed,1);
 });
+test('route search merges histories with equivalent gate progress and respects closed seasons',()=>{
+  const g=starter().game;
+  const nodes=Array.from({length:10},(_,i)=>({id:'loop'+i,key:'loop'+i,rank:1,battles:1,exits:[]}));
+  const target={id:'target',key:'target',rank:1,battles:1,exits:[]};
+  for(const from of nodes)for(const to of nodes)if(from!==to)from.exits.push({direction:'east',to:to.key});
+  nodes[0].exits.unshift({direction:'east',to:target.key,clears:['loop9']});
+  const stone='start';
+  g.worldJourney.stones=[stone];g.worldJourney.visited=[];
+  const worldRoutes={...raw.worldRoutes,layout:'map2',startStone:stone,nodes:[...nodes,target],stones:[{id:stone,entries:[nodes[0].key]}]};
+  const d={...raw,worldRoutes};
+  const route=legalRoute(d,g,target);
+  assert.deepEqual(route.path.map(p=>p.key),['loop0','loop9','loop0','target']);
+  target.seasons=['not-a-real-season'];
+  assert.equal(legalRoute(d,g,target),null);
+});
