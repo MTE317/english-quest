@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="375" viewBox="0 0 760 375" role="img" aria-label="Entry level under the old S0 benchmark versus two observed campaigns">
+<rect width="760" height="375" rx="12" fill="#f6f8fc"/>
+<g font-family="system-ui, sans-serif" fill="#172942">
+<text x="45" y="40" font-size="23" font-weight="bold">Entry level: old benchmark vs. observed</text>
+<text x="45" y="64" font-size="13">Two prior #628 campaigns, 80% accuracy, no study diary</text>
+<path d="M65 310.0H715" stroke="#d8e1eb"/>
+<text x="52" y="314.0" font-size="12" text-anchor="end">0</text>
+<path d="M65 271.0H715" stroke="#d8e1eb"/>
+<text x="52" y="275.0" font-size="12" text-anchor="end">10</text>
+<path d="M65 232.0H715" stroke="#d8e1eb"/>
+<text x="52" y="236.0" font-size="12" text-anchor="end">20</text>
+<path d="M65 193.0H715" stroke="#d8e1eb"/>
+<text x="52" y="197.0" font-size="12" text-anchor="end">30</text>
+<path d="M65 154.0H715" stroke="#d8e1eb"/>
+<text x="52" y="158.0" font-size="12" text-anchor="end">40</text>
+<path d="M65 115.0H715" stroke="#d8e1eb"/>
+<text x="52" y="119.0" font-size="12" text-anchor="end">50</text>
+<path d="M65 76.0H715" stroke="#d8e1eb"/>
+<text x="52" y="80.0" font-size="12" text-anchor="end">60</text>
+<text x="110" y="333" font-size="14" text-anchor="middle">★1</text>
+<text x="204" y="333" font-size="14" text-anchor="middle">★2</text>
+<text x="298" y="333" font-size="14" text-anchor="middle">★3</text>
+<text x="392" y="333" font-size="14" text-anchor="middle">★4</text>
+<text x="486" y="333" font-size="14" text-anchor="middle">★5</text>
+<text x="580" y="333" font-size="14" text-anchor="middle">★6</text>
+<text x="674" y="333" font-size="14" text-anchor="middle">★7</text>
+<polyline points="110,306.1 204,271.0 298,232.0 392,193.0 486,154.0 580,115.0 674,76.0" fill="none" stroke="#963a20" stroke-width="3"/>
+<circle cx="110" cy="306.1" r="4" fill="#963a20"/>
+<circle cx="204" cy="271.0" r="4" fill="#963a20"/>
+<circle cx="298" cy="232.0" r="4" fill="#963a20"/>
+<circle cx="392" cy="193.0" r="4" fill="#963a20"/>
+<circle cx="486" cy="154.0" r="4" fill="#963a20"/>
+<circle cx="580" cy="115.0" r="4" fill="#963a20"/>
+<circle cx="674" cy="76.0" r="4" fill="#963a20"/>
+<polyline points="110,306.1 204,294.4 298,286.6 392,278.8 486,272.9 580,261.2 674,253.4" fill="none" stroke="#125b8b" stroke-width="3"/>
+<circle cx="110" cy="306.1" r="4" fill="#125b8b"/>
+<circle cx="204" cy="294.4" r="4" fill="#125b8b"/>
+<circle cx="298" cy="286.6" r="4" fill="#125b8b"/>
+<circle cx="392" cy="278.8" r="4" fill="#125b8b"/>
+<circle cx="486" cy="272.9" r="4" fill="#125b8b"/>
+<circle cx="580" cy="261.2" r="4" fill="#125b8b"/>
+<circle cx="674" cy="253.4" r="4" fill="#125b8b"/>
+<text x="92" y="358" font-size="14" fill="#963a20">● Old S0 benchmark</text>
+<text x="327" y="358" font-size="14" fill="#125b8b">● Observed median (2 seeds; not the STEP1 replay)</text>
+</g></svg>
