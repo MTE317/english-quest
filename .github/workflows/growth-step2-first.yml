@@ -1,0 +1,61 @@
+name: Growth STEP2 isolated campaigns
+on:
+  push:
+    branches: ['review/growth-step2']
+    paths:
+      - '.github/workflows/growth-step2-first.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [A, B, C, D, E, A-feather]
+        start: [1, 3, 5, 7, 9, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Native-engine campaigns
+        run: |
+          xp=${ARM%-feather}
+          policy=observe
+          if [[ "$ARM" == A-feather ]]; then policy=early-feather; fi
+          bash game/verification/growth-step2/run.sh "$xp" standard "$policy" "$START" 2 300 "artifacts/$ARM-$START.json"
+        env:
+          ARM: ${{ matrix.arm }}
+          START: ${{ matrix.start }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step2-first-${{ matrix.arm }}-${{ matrix.start }}
+          path: artifacts/*.json
+          if-no-files-found: error
+  summarize:
+    needs: campaign
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: step2-first-*
+          path: campaigns
+      - name: Verify arms, horizons and seed pairing
+        env:
+          EQ_STEP2_REQUIRE_ARMS: A,B,C,D,E,A-feather
+        run: |
+          mkdir report
+          node --test game/verification/growth-step2/*.test.mjs
+          node game/verification/growth-step2/report.mjs campaigns/*/*.json > report/first.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step2-first-report
+          path: report/
+          if-no-files-found: error
