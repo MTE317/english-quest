@@ -202,7 +202,7 @@ function essenceExchangeView(data, g, act, essences, owned) {
 
 export function itemShopWithWorkbench(data, game, selection, act) {
   const tabs = [['shop','道具屋'], ['alchemy','調合台'],
-    ['essence', data.monsterMaterialDrops ? 'エッセンス交換' : '素材変換']];
+    ['essence','エッセンス交換']];
   const deck = el('section', { class: 'shop-view item-shop-services', 'aria-label': '道具屋の施設' });
   const isTrade = mode => mode === 'buy' || mode === 'sell';
   // Keep the previous trade mode, selected item, category and page when visiting another service.
