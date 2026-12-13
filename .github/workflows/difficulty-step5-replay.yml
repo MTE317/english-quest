@@ -1,0 +1,163 @@
+name: Difficulty STEP5 native replay and preparation
+on:
+  push:
+    branches: ['review/difficulty-step5']
+    paths:
+      - '.github/workflows/difficulty-step5-replay.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  CAPTURE_RUN: '49120606297'
+  CAPTURE_SHA: 'ee0ae78cdba0cc257a98b4887f3d9c8c1ec1177a'
+jobs:
+  prepared:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {start: 1, focus: '', deep: '0', key: broad-1}
+          - {start: 3, focus: '', deep: '0', key: broad-3}
+          - {start: 5, focus: '', deep: '0', key: broad-5}
+          - {start: 7, focus: '', deep: '0', key: broad-7}
+          - {start: 1, focus: '1', deep: '1', key: focus-1}
+          - {start: 1, focus: '2', deep: '1', key: focus-2}
+          - {start: 1, focus: '3', deep: '1', key: focus-3}
+          - {start: 1, focus: '4', deep: '1', key: focus-4}
+          - {start: 1, focus: '5', deep: '1', key: focus-5}
+          - {start: 1, focus: '6', deep: '1', key: focus-6}
+          - {start: 1, focus: '7', deep: '1', key: focus-7}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Record actual paid and earned supplemental preparations
+        env:
+          START: ${{ matrix.start }}
+          EQ5_PREP: '1'
+          EQ5_FOCUS_STAR: ${{ matrix.focus }}
+          EQ5_DEEP_PREP: ${{ matrix.deep }}
+          COLLECTOR: ${{ matrix.key }}
+        run: |
+          mkdir supplemental
+          EQ_CAMPAIGN_COMMIT="$GITHUB_SHA" node game/verification/difficulty-step5/snapshot-run.mjs expert "$START" 2 420 balanced multi > "supplemental/prepared-$COLLECTOR.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step5-prepared-${{ matrix.key }}
+          path: supplemental/*.json
+          if-no-files-found: error
+  catalog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    needs: prepared
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Await the immutable primary runs before assembling the corpus
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          seen="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CAPTURE_RUN" --jq .head_sha)"
+          [[ "$seen" == "$CAPTURE_SHA" ]]
+          for n in $(seq 1 200); do
+            state="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CAPTURE_RUN" --jq .status)"
+            if [[ "$state" == completed ]]; then exit 0; fi
+            sleep 25
+          done
+          echo "Primary campaign measurements are not yet ready" >&2
+          exit 1
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: step5-capture-*
+          repository: ${{ github.repository }}
+          run-id: ${{ env.CAPTURE_RUN }}
+          github-token: ${{ github.token }}
+          path: captures
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: step5-prepared-*
+          path: supplemental
+          merge-multiple: true
+      - name: Verify the exact cohort and create candidate corpus
+        run: |
+          shopt -s nullglob
+          primary=(captures/*.json)
+          additional=(supplemental/*.json)
+          [[ ${#primary[@]} == 14 && ${#additional[@]} == 11 ]]
+          mkdir catalog
+          node --test game/verification/difficulty-step5/*.test.mjs
+          STEP5_SOURCE_SHAS="$CAPTURE_SHA,$GITHUB_SHA" node game/verification/difficulty-step5/select.mjs catalog/all.jsonl.gz catalog/replay.jsonl.gz "${primary[@]}" "${additional[@]}" > catalog/coverage.json
+          node game/verification/difficulty-step5/ledger.mjs catalog catalog/all.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step5-reference-corpus
+          path: catalog/
+          if-no-files-found: error
+  replay:
+    needs: catalog
+    runs-on: ubuntu-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: step5-reference-corpus
+          path: catalog
+      - name: Run current enemies without changing attack, stats, or formation
+        env:
+          SHARD: ${{ matrix.index }}
+        run: |
+          mkdir replays
+          tool=game/verification/difficulty-step5/replay.mjs
+          args=(catalog/replay.jsonl.gz --mode both --shard-index "$SHARD" --shard-count 16)
+          node "$tool" "${args[@]}" --cohort core --accuracy 80 --seeds 72 --route-seeds 8 --profiles standard --compositions balanced --diary false --out "replays/core-$SHARD.jsonl"
+          node "$tool" "${args[@]}" --cohort accuracy --accuracy 60,100 --seeds 12 --route-seeds 4 --profiles standard --compositions balanced --diary false --out "replays/accuracy-$SHARD.jsonl"
+          node "$tool" "${args[@]}" --cohort profiles --accuracy 80 --seeds 12 --route-seeds 4 --profiles beginner,expert --compositions balanced --diary both --out "replays/profiles-$SHARD.jsonl"
+          node "$tool" catalog/replay.jsonl.gz.compositions.gz "${args[@]:1}" --cohort compositions --accuracy 80 --seeds 32 --route-seeds 4 --profiles standard --compositions balanced,physical,magic,defense,control --diary false --out "replays/compositions-$SHARD.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step5-replay-${{ matrix.index }}
+          path: replays/
+          if-no-files-found: error
+  report:
+    needs: replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: step5-replay-*
+          path: replays
+          merge-multiple: true
+      - name: Compare with frozen targets and generate the repeatable evidence
+        run: |
+          shopt -s nullglob
+          trials=()
+          flags=()
+          for file in replays/*.jsonl; do
+            if [[ "$file" == *.coverage.jsonl ]]; then flags+=(--coverage "$file"); else trials+=("$file"); fi
+          done
+          [[ ${#trials[@]} == 64 && ${#flags[@]} == 128 ]]
+          node --max-old-space-size=6144 game/verification/difficulty-step5/report.mjs "${trials[@]}" "${flags[@]}" --out report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step5-complete-report
+          path: report/
+          if-no-files-found: error
