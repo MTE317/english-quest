@@ -31,3 +31,19 @@ test('AP E adjusts only refreshed upgrade fees, without adding skill levels or m
   }
   assert.equal(refreshed,849);
 });
+
+test('ultimate eligibility uses configured costs, not a saved spending history',async()=>{
+  const {refreshUltimateTraining,learnBlock}=await import('../../js/growth.js');
+  const {createNewGame,defaultPartySpecs}=await import('../../js/game-state.js');
+  const data=await loadLiveData();
+  const e=withApCosts({...data,skills:new Map(data.skills)},'E');
+  const warrior=createNewGame(data,defaultPartySpecs(data)).party.find(m=>m.job==='warrior');
+  const ids=['V2-warrior-A02','V2-warrior-A04','V2-warrior-P02'];
+  const member={...warrior,learned:ids,skillLevels:{[ids[0]]:4},ap:59};
+  const final=[...data.skills.values()].find(s=>s.job==='warrior'&&s.isFinal&&s.skillRefreshVersion);
+  assert.match(refreshUltimateTraining(data,member,final).text,/AP 95\/80/);
+  assert.match(refreshUltimateTraining(e,member,e.skills.get(final.id)).text,/AP 100\/80/);
+  assert.equal(refreshUltimateTraining(e,member,e.skills.get(final.id)).met,true);
+  assert.match(learnBlock(e,member,e.skills.get(final.id)),/AP/);
+  assert.equal(learnBlock(e,{...member,ap:60},e.skills.get(final.id)),'');
+});

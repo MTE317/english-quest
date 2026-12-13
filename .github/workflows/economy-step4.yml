@@ -1,0 +1,104 @@
+name: Economy STEP4 native campaigns
+on:
+  push:
+    branches: ['review/economy-step4']
+    paths:
+      - '.github/workflows/economy-step4.yml'
+  workflow_dispatch:
+    inputs:
+      extras:
+        description: 'Run 12 seeds each for diary, multijob and optional bosses'
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  paired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [beginner, standard, expert]
+        start: [1, 3, 5, 7, 9, 11]
+        bundle: ['A B C', 'D E F', 'G-income G-fees Mix']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run paired arms with distinct output files
+        env:
+          ARMS: ${{ matrix.bundle }}
+          PROFILE: ${{ matrix.profile }}
+          START: ${{ matrix.start }}
+        run: |
+          mkdir -p artifacts
+          for arm in $ARMS; do
+            EQ_CAMPAIGN_COMMIT="$GITHUB_SHA" node game/verification/economy-step4/run.mjs "$arm" "$PROFILE" "$START" 2 300 > "artifacts/$PROFILE-$arm-$START.json"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: economy-${{ matrix.profile }}-${{ strategy.job-index }}
+          path: artifacts/*.json
+          if-no-files-found: error
+  extras:
+    if: github.event_name == 'push' || inputs.extras
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        start: [1, 3, 5, 7, 9, 11]
+        scenario: ['diary', 'multi', 'map2_old_catacombs', 'map2_windward_trail', 'map3_moontide_altar', 'map4_starfall_spring', 'map4_primeval_dragon_den']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run isolated expert sensitivity
+        env:
+          SCENARIO: ${{ matrix.scenario }}
+          START: ${{ matrix.start }}
+        run: |
+          mkdir -p artifacts
+          args=("$SCENARIO")
+          if [[ "$SCENARIO" == map* ]]; then args=(optional "$SCENARIO"); fi
+          EQ_CAMPAIGN_COMMIT="$GITHUB_SHA" node game/verification/economy-step4/run.mjs A expert "$START" 2 300 "${args[@]}" > "artifacts/$SCENARIO-$START.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: economy-sensitivity-${{ matrix.scenario }}-${{ matrix.start }}
+          path: artifacts/*.json
+          if-no-files-found: error
+  report:
+    if: github.event_name == 'push'
+    needs: [paired, extras]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: economy-*
+          path: measurements
+          merge-multiple: true
+      - name: Validate all types, profiles, exact seeds and campaign settings
+        run: |
+          export EQ_STEP4_GROUPS="$(
+            { for p in beginner standard expert; do
+              for a in A B C D E F G-income G-fees Mix; do echo "$a/main/$p"; done
+            done
+            echo A/diary/expert
+            echo A/multi/expert
+            for s in map2_old_catacombs map2_windward_trail map3_moontide_altar map4_starfall_spring map4_primeval_dragon_den; do echo "A/optional:$s/expert"; done; } | paste -sd, -
+          )"
+          mkdir -p result
+          node game/verification/economy-step4/campaign-report.mjs "$GITHUB_SHA" result measurements/*.json > result/digest.json
+          node --test game/verification/economy-step4/*.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step4-complete-report
+          path: result
+          if-no-files-found: error
