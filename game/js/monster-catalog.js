@@ -18,14 +18,17 @@ export function monsterBattleVisibility(data, game, enemy) {
   return {hp:known.hp,mp:known.stats,types:known.types};
 }
 
+/** 全種共通の討伐数。UIの未解放表示もこの値を使う。 */
+export const MONSTER_UNLOCK_THRESHOLDS = Object.freeze({ hp: 1, types: 1, elements: 2, statuses: 3, stats: 4, drops: 5 });
+
 export function monsterUnlocks(monster, defeats = 0, discovery = {}) {
-  const boss = monster.isBoss;
+  const t = MONSTER_UNLOCK_THRESHOLDS;
   return {
-    elements: defeats >= (boss ? 2 : 3) || discovery.industryElements===true,
-    hp: defeats >= 1 || Boolean(discovery.hp || discovery.scanned),
-    types: defeats >= (boss ? 1 : 2),
-    statuses: defeats >= (boss ? 3 : 10) || discovery.statuses===true,
-    stats: defeats >= (boss ? 4 : 20),
-    drops: defeats >= (boss ? 5 : 30),
+    elements: defeats >= t.elements || discovery.industryElements===true,
+    hp: defeats >= t.hp || Boolean(discovery.hp || discovery.scanned),
+    types: defeats >= t.types,
+    statuses: defeats >= t.statuses || discovery.statuses===true,
+    stats: defeats >= t.stats,
+    drops: defeats >= t.drops,
   };
 }
