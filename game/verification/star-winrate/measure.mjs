@@ -8,7 +8,7 @@ import {canEquip,gearDef,makeGear,maxHp,maxMp,computeStats,gainXp} from '../../j
 import {equipmentWeight} from '../../js/equipment-weight.js';
 import {jobSkills,learnBlock,learnAndEquipSkill,upgradeSkillBlock,upgradeSkill,learnedSkillLevel,skillMaxLevel,commonBlock,learnCommon,capacity,usedCapacity} from '../../js/growth.js';
 import {gainAp} from '../../js/ap.js';
-import {itemShopStock} from '../../js/town.js';
+import {itemShopStock,buyItem} from '../../js/town.js';
 import {workshopEnhanceCap} from '../../js/facilities.js';
 import {dropRefreshPool,dropRefreshRole} from '../../js/drop-refresh.js';
 import {introTrialRow,introTrialDefinition,INTRO_EQUIPMENT_V1} from '../../js/intro-equipment-trial.js';
@@ -107,7 +107,7 @@ function stock(d,g){
   }
   for(const it of shop.filter(x=>x.effect==='cure_status'))g.items[it.id]=1;
 }
-export function fixture(d,p,{fixedGrowth=false}={}){
+export function fixture(d,p,{fixedGrowth=false,supplies="shop"}={}){
   const s=profiles.find(x=>x.star===p.star&&x.stage===2);
   const growth=fixedGrowth?s:p;
   const g=createNewGame(d,defaultPartySpecs(d));
@@ -148,8 +148,19 @@ export function fixture(d,p,{fixedGrowth=false}={}){
     assert(equipmentWeight(d,m)?.ok!==false,'overweight: '+m.job);
     m.hp=maxHp(d,m);m.mp=maxMp(d,m);
   }
-  stock(d,g);
-  return {game:g,profile:p,fixedGrowth,workshopCap:workshopEnhanceCap(d,g),snapshot:g.party.map(m=>({job:m.job,lv:m.lv,apSpent:growth.ap-m.ap,apLeft:m.ap,skills:m.learned.map(id=>[id,learnedSkillLevel(m,d.skills.get(id))]),loadout:m.loadout,common:m.common,stats:computeStats(d,m),weight:equipmentWeight(d,m),gear:Object.fromEntries(Object.entries(m.equip).filter(([,a])=>a).map(([k,a])=>[k,{id:a.id,star:gearDef(d,a).star,rarity:a.rarity,enh:a.enh,affixes:a.affixes}]))}))};
+  assert(["shop","starter","starter-budget"].includes(supplies),"unknown supplies policy");
+  if(supplies==="shop")stock(d,g);
+  const beforeShop=g.gold;
+  if(supplies==="starter-budget"){
+    const shop=itemShopStock(d,g);
+    for(const [effect,count] of [['heal_hp',6],['heal_mp',6],['revive_pct',2]]){
+      const choice=shop.filter(x=>x.item.effect===effect).sort((a,b)=>a.price-b.price||a.item.id.localeCompare(b.item.id))[0];
+      if(choice&&g.gold>=choice.price) buyItem(d,g,choice.item.id,count);
+    }
+    for(const {item,price} of shop.filter(x=>x.item.effect==='cure_status').sort((a,b)=>a.price-b.price||a.item.id.localeCompare(b.item.id)))
+      if(g.gold>=price) buyItem(d,g,item.id,1);
+  }
+  return {game:g,profile:p,fixedGrowth,supplies,items:{...g.items},goldSpent:beforeShop-g.gold,workshopCap:workshopEnhanceCap(d,g),snapshot:g.party.map(m=>({job:m.job,lv:m.lv,apSpent:growth.ap-m.ap,apLeft:m.ap,skills:m.learned.map(id=>[id,learnedSkillLevel(m,d.skills.get(id))]),loadout:m.loadout,common:m.common,stats:computeStats(d,m),weight:equipmentWeight(d,m),gear:Object.fromEntries(Object.entries(m.equip).filter(([,a])=>a).map(([k,a])=>[k,{id:a.id,star:gearDef(d,a).star,rarity:a.rarity,enh:a.enh,affixes:a.affixes}]))}))};
 }
 const roleOrder=['normal','strong','midboss','boss','bounty'];
 const classify=(d,foes)=>roleOrder[Math.max(...foes.map(e=>roleOrder.indexOf(dropRefreshRole(d,e))))];
@@ -245,7 +256,7 @@ function expedition(d,setup,node,seed,patch,rules){
   assert(result,'empty route '+node.id);
   return {...result,b:undefined,rounds,questions,blocked,medicine:usedItems(initial,g.items),battles,bossReached,bossEntry};
 }
-export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=false,patch=null,salt=0,overrides=null}={}){
+export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=false,patch=null,salt=0,overrides=null,stages=[0,1,2,3,4],supplies="shop"}={}){
   const live=await loadLiveData(),pin={};pinEnemyStatPreview(live,pin);
   const d=encounterStatsForRun(live,pin);
   if(overrides) {
@@ -255,11 +266,11 @@ export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=fal
   }
   const rules=activeWorldEnemyCombatRules(d);
 
-  const report={spec,enemyStatRevisions:pin.enemyStatRevisions,fixtures:[],sites:[],summary:[],future:[]};
+  const report={spec,supplies,stages,enemyStatRevisions:pin.enemyStatRevisions,fixtures:[],sites:[],summary:[],future:[]};
   for(const star of stars){
     const nodes=d.worldRoutes.nodes.filter(x=>x.rank===star&&!x.pending&&d.dungeonFloors.some(r=>r.dungeonId===x.id));
     if(!nodes.length||star===8){report.future.push({star,reason:'未実測・将来用'});continue;}
-    const setups=profiles.filter(p=>p.star===star).map(p=>fixture(d,p,{fixedGrowth}));
+    const setups=profiles.filter(p=>p.star===star&&stages.includes(p.stage)).map(p=>fixture(d,p,{fixedGrowth,supplies}));
     report.fixtures.push(...setups.map(({game,...x})=>x));
     const bags=new Map();
     const targets=spec.targets[star<=3?'early':'late'];
@@ -293,10 +304,13 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   const stars=get('stars','1,2,3,4,5,6,7,8').split(',').map(Number),n=Number(get('n','12')),routes=Number(get('routes','3'));
   assert(stars.every(x=>Number.isInteger(x)&&x>=1&&x<=8)&&Number.isInteger(n)&&n>0&&Number.isInteger(routes)&&routes>=0);
   const patchPath=get('patch',''),patch=patchPath?JSON.parse(readFileSync(patchPath,'utf8')):null;
+  const stages=get("stages","0,1,2,3,4").split(",").map(Number);
+  assert(stages.length&&stages.every(x=>Number.isSafeInteger(x)&&x>=0&&x<=4));
+  const supplies=get("supplies","shop");
   if(patch)for(const [role,row] of Object.entries(patch)){assert(roleOrder.includes(role));for(const [k,v] of Object.entries(row))assert(['hp','str','mag','def','res','spd'].includes(k)&&Number.isFinite(v)&&v>0);}
   const salt=Number(get('salt','0')); assert(Number.isSafeInteger(salt));
   const overridesFile=get('overrides',''); const overrides=overridesFile?JSON.parse(readFileSync(overridesFile,'utf8')):null;
-  const result=await run({stars,n,routes,salt,overrides,fixedGrowth:process.argv.includes('--fixed-growth'),patch});
+  const result=await run({stars,n,routes,salt,overrides,stages,supplies,fixedGrowth:process.argv.includes('--fixed-growth'),patch});
   writeFileSync(get('out','star-winrate.json'),JSON.stringify(result,null,2)+'\n');
   console.log('star,stage,role,n,wins,winPct,target,delta,timeouts,blocked');
   for(const r of result.summary)console.log([r.star,r.stage,r.role,r.n,r.wins,r.winPct,r.target,r.delta,r.timeouts,r.blocked].join(','));
