@@ -28,3 +28,17 @@ test('candidate cannot change level, moves or rewards, and cannot be a no-op',()
  for(const patch of [{level:10},{hp:0},{reward:2},{skills:['sweep']},{str:49}])
    assert.throws(()=>applyCandidates(live,{1:{map1_bounty_almiraj:patch}}));
 });
+
+test('release author preserves master structure and archived revisions outside the single star',async()=>{
+ const {readFileSync}=await import('node:fs');
+ const {renderRevision}=await import('./author-release.mjs');
+ const path=new URL('../../../data/balance.json',import.meta.url);
+ const source=readFileSync(path,'utf8'),old=JSON.parse(source.replace(/^\uFEFF/,''));
+ const {configs,decisions}=applyCandidates(live,{1:{map1_bounty_almiraj:{str:60}}});
+ const text=renderRevision(source,configs,decisions);
+ const after=JSON.parse(text.replace(/^\uFEFF/,''));
+ assert.equal(text.charAt(0),source.charAt(0));
+ assert.deepEqual(after,{...old,encounter_stat_preview:configs});
+ assert.deepEqual(after.encounter_stat_preview.find(x=>x.star===1&&x.revision===1).profiles,old.encounter_stat_preview.find(x=>x.star===1&&x.revision===1).profiles);
+ assert.throws(()=>renderRevision(source,configs,[...decisions,{star:2}]),/one star/);
+});
