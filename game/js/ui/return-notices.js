@@ -40,22 +40,6 @@ export function rankFacilityUnlockList(data, game, fromRank, toRank, { compact =
 
 export function showReturnNotices(view, data, session) {
   if (session.inDungeon || session.readOnly || view.querySelector('.return-notice-dialog[open]')) return;
-  const id = session.game?.pendingRankUp;
-  const rank = data.ranks.find(entry => entry.id === id);
-  if (rank) {
-    const fromRank = session.game.pendingRankUpFrom ?? data.ranks[data.ranks.indexOf(rank) - 1]?.id;
-    const unlocks = rankFacilityUnlockList(data, session.game, fromRank, id, { compact: true });
-    showNotice(view, session, 'adventurer-rank-title', '冒険者ランクアップ！', [
-      el('p', {}, el('strong', {}, `${rank.id}・${rank.title}`), ' に昇格しました。'),
-      unlocks,
-    ], game => {
-      if (game.pendingRankUp !== id) return;
-      delete game.pendingRankUp;
-      delete game.pendingRankUpFrom;
-    }, () => showReturnNotices(view, data, session));
-    return;
-  }
-
   if (data.balance?.loot_refresh?.active === true) return;
   const recipes = (session.game?.pendingRecipeUnlocks ?? [])
     .filter(id => isRecipeUnlocked(data, session.game, id))

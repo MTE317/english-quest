@@ -1,5 +1,4 @@
 import { rarityFirstGear } from './rarity-first.js?v=ordinary-rarity-ap-1';
-import { facilityLevel } from './facilities.js';
 import { AFFIX_V2, usesAffixV2, rollAffixV2, affixWorkshopMultiplier, affixV2CommonBasis, affixV2UniqueBasis, affixV2Sample, affixNumericRule } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 import { activeAffixGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 import { roundEquipmentGold } from './gold.js?v=skill-growth-2';
@@ -25,11 +24,8 @@ export function enchantCost(data, def, mode = 'full') {
   return rule ? roundEquipmentGold(Number(income) * rule.goldIncomeRatio)
     : Number(economy?.craft_gold ?? 0) * 2;
 }
-export function facilityValueMul(data, game, generation = activeAffixGeneration(data)) {
-  const level = facilityLevel(data, game, 'workshop');
-  return affixWorkshopMultiplier(data, level, generation) ?? Number(data.enchantGrades.find(row =>
-    Number(row.workshop_rank) === level)?.value_mul ?? 0.7);
-}
+// 施設・冒険者ランクによる数値補正を廃止。効果固有の抽選幅は維持。
+export function facilityValueMul() { return 1; }
 
 function rulesFor(data, slot) {
   const kind = category(slot);

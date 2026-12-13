@@ -120,7 +120,6 @@ function recipeProgress(rules, game) {
 
 function meetsRecipeRule(rules, rule, game) {
   const {star,victories} = recipeProgress(rules, game);
-  if (rule.rankIndex && game.introRecipeGeneration >= 1 && rules.ranks.indexOf(game.rank)<rule.rankIndex) return false;
   if (rule.visit) {
     const visited = (game.worldJourney?.layout === rules.layout && game.worldJourney.visited?.includes(rule.visit.key))
       || game.cleared?.[rule.visit.id]>0;

@@ -12,7 +12,7 @@ import { BattleSettlementSaveError, GameSession } from '../save.js?v=battle-sett
 import { normalizeGame, normalizeSessionGame } from '../game-state.js?v=starter-gear-schema-3';
 import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
-  returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
+  returnItems, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
 } from '../dungeon.js?v=wipe-materials-1';
 import { backpackSummary, addItem } from '../loot.js?v=status-after-mnd-1';
@@ -96,11 +96,10 @@ function showDeparture(message = null) {
   }
   if (data.worldRoutes) return showJourneyDeparture(message);
   const canDepart = partyCanAct(g);
-  const rank = currentRank(data, g);
   const dungeons = allowedDungeons(data, g);
   const nextIntro = Object.keys(data.balance.dungeon?.intro_routes ?? {})
     .map(id => dungeons.find(d => d.id === id)).find(d => d && !(g.cleared?.[d.id] > 0));
-  const suggested = nextIntro ?? dungeons.find(d => d.rank === rank.maxDungeonRank && d.kind === '標準') ?? dungeons[0];
+  const suggested = nextIntro ?? dungeons.find(d => d.kind === '標準' && !(g.cleared?.[d.id] > 0)) ?? dungeons[0];
   const st = { dungeonId: suggested.id, stoneId: loadSettings().lessonId ?? null };
   // 地域の接続線とノードは再設計中。公開ルートだけを一覧で表示する。
   const dungeonLabel = (dungeon) => dungeon.name
@@ -383,18 +382,6 @@ function dungeonFloorLabel(run) {
   return total ? `${run.floor} / ${total}階` : null;
 }
 
-/** 直前の戦闘で入った名声ポイント */
-function guildPointNotice(run) {
-  const lines = run.guildPoints ?? [];
-  const rankUps = run.rankUps ?? [];
-  if (!lines.length && !rankUps.length) return null;
-  const total = lines.reduce((sum, line) => sum + line.points, 0);
-  return el('div', { class: 'panel small guild-point-notice', role: 'status' },
-    lines.length ? el('strong', {}, `名声ポイント +${total}`) : null,
-    lines.length ? el('ul', {}, lines.map(line => el('li', {}, `${line.label}（+${line.points}）`))) : null,
-    rankUps.map(line => el('p', { class: 'rank-up' }, el('strong', {}, line))));
-}
-
 function explorationNotices(run) {
   const notices = run.explorationNotices ?? [];
   if (!notices.length) return null;
@@ -531,7 +518,7 @@ function showRun(result = null, { recovered = false } = {}) {
   const routes = worldDataForRun(data, run);
   const map = run.worldVersion ? el('details', { class: 'journey-map-toggle' }, el('summary', {}, '探索の地図を見る'),
     createJourneyMap({ data: routes, game: g, season: run.worldSeason, currentKey: run.worldFrontier ?? worldNode(routes, run.dungeonId).key })) : null;
-  const notices = [dropIncenseStatus(run), explorationNotices(run), guildPointNotice(run)];
+  const notices = [dropIncenseStatus(run), explorationNotices(run)];
   if (result?.result === 'win') {
     render(view, createVictoryView({
       data, game: g, dungeon: dg, party: g.party, result, backpack,

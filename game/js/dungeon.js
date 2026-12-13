@@ -29,10 +29,9 @@ import { recordMonsterDefeats } from './monster-knowledge.js?v=battle-affinity-p
 import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, recordRecipeVictory } from './recipe-unlocks.js?v=status-after-mnd-1';
 import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=7';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=forest-approach-1';
-import { awardBattleGuildPoints, awardFirstClear, ensureGuildRecords } from './guild-points.js?v=status-after-mnd-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=status-after-mnd-1';
 import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=status-after-mnd-1';
-import { calendarOf, checkRankUp, queueRankUpNotice } from './town.js?v=late-boss-scope-1';
+import { calendarOf } from './town.js?v=late-boss-scope-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
 import { memberMods } from './growth.js?v=status-after-mnd-1';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=forest-approach-1';
@@ -257,7 +256,6 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
       game.items.bounty_lure -= 1;
       if (!game.items.bounty_lure) delete game.items.bounty_lure;
     }
-    ensureGuildRecords(data, game);
     Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision,
       ...(['world-enemy-v2', STAR1_ENCOUNTER_REVISION].includes(data.worldRoutes.encounterRevision) ? {enemyTacticsRevision:currentEnemyTacticsRevision} : {}),
@@ -635,7 +633,6 @@ export function returnAfterDefeat(data, session, updateTown) {
       recordStoredMaterials(town);
     }
     finalizeTown(town);
-    queueRankUpNotice(battleData, town, snapshot?.rank);
   }, game);
   return true;
 }
@@ -666,7 +663,6 @@ export function afterBattle(data, session, updateTown) {
       recordMonsterDefeats(g, b.enemies);
       if (run.worldVersion === 2 && run.worldLayout === recipeData.recipeUnlocks?.layout && !run.training)
         recordRecipeVictory(recipeData, g, b.enemies);
-      if (run.worldVersion) { awardBattleGuildPoints(data, g, run, b.enemies); run.rankUps = checkRankUp(data, g); }
       const r = battleRewards(data, g, b, { dungeonId: run.training || (run.dungeonId === 'howling_canyon' && !run.canyonRouteVersion) ? undefined : run.dungeonId });
       const practice = b.learningRewards;
       if (practice?.answers) {
@@ -741,8 +737,6 @@ function advance(data, game, run) {
         clears[run.dungeonId] = (clears[run.dungeonId] ?? 0) + 1;
         if (!data.worldRoutes.layout) revealWorldExits(data, game, run);
         if (gainWarpShard(data, game, run)) run.warpShardGained = worldNode(data, run.dungeonId).key;
-        awardFirstClear(data, game, run, worldNode(data, run.dungeonId));
-        run.rankUps = [...(run.rankUps ?? []), ...checkRankUp(data, game)];
       }
     } else {
       if (!run.worldVersion) resolveExploration(data, game, run, row.floor, calendarOf(data, game.day).season?.id, seededRng, receiveLoot);
@@ -806,7 +800,6 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
     unloadBackpack(game, run.backpack);
     recordStoredMaterials(game);
     commitExploration(game, run.explorationRecords);
-    queueRankUpNotice(data, game, run.snapshot?.rank);
     recoverTownParty(data, game);
     const asked = run.quiz?.asked ?? 0;
     if (asked > 0 && run.earned.xp > 0) game.xpPerQuestion = run.earned.xp / asked; // 鍛錬の経験値の目安（sim と同じ考え方）

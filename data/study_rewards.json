@@ -252,6 +252,246 @@
         "powder": 15,
         "essence": 4
       }
+    },
+    "star1": {
+      "stoneWeights": [
+        100,
+        0,
+        0,
+        0,
+        0
+      ],
+      "essenceWeights": [
+        100,
+        0,
+        0,
+        0
+      ],
+      "base": {
+        "stone": 1,
+        "powder": 5,
+        "essence": 1
+      }
+    },
+    "star2": {
+      "stoneWeights": [
+        40,
+        35,
+        25,
+        0,
+        0
+      ],
+      "essenceWeights": [
+        85,
+        15,
+        0,
+        0
+      ],
+      "base": {
+        "stone": 1,
+        "powder": 6,
+        "essence": 2
+      }
+    },
+    "star3": {
+      "stoneWeights": [
+        25,
+        30,
+        30,
+        15,
+        0
+      ],
+      "essenceWeights": [
+        85,
+        15,
+        0,
+        0
+      ],
+      "base": {
+        "stone": 1,
+        "powder": 6,
+        "essence": 2
+      }
+    },
+    "star4": {
+      "stoneWeights": [
+        15,
+        20,
+        30,
+        25,
+        10
+      ],
+      "essenceWeights": [
+        40,
+        60,
+        0,
+        0
+      ],
+      "base": {
+        "stone": 2,
+        "powder": 8,
+        "essence": 2
+      }
+    },
+    "star5": {
+      "stoneWeights": [
+        15,
+        20,
+        30,
+        25,
+        10
+      ],
+      "essenceWeights": [
+        40,
+        60,
+        0,
+        0
+      ],
+      "base": {
+        "stone": 2,
+        "powder": 8,
+        "essence": 2
+      }
+    },
+    "star6": {
+      "stoneWeights": [
+        15,
+        20,
+        30,
+        25,
+        10
+      ],
+      "essenceWeights": [
+        40,
+        60,
+        0,
+        0
+      ],
+      "base": {
+        "stone": 2,
+        "powder": 8,
+        "essence": 2
+      }
+    },
+    "star7": {
+      "stoneWeights": [
+        10,
+        15,
+        25,
+        30,
+        20
+      ],
+      "essenceWeights": [
+        20,
+        50,
+        30,
+        0
+      ],
+      "base": {
+        "stone": 2,
+        "powder": 10,
+        "essence": 3
+      }
+    },
+    "star8": {
+      "stoneWeights": [
+        10,
+        15,
+        25,
+        30,
+        20
+      ],
+      "essenceWeights": [
+        20,
+        50,
+        30,
+        0
+      ],
+      "base": {
+        "stone": 2,
+        "powder": 10,
+        "essence": 3
+      }
+    },
+    "star9": {
+      "stoneWeights": [
+        10,
+        15,
+        25,
+        30,
+        20
+      ],
+      "essenceWeights": [
+        20,
+        50,
+        30,
+        0
+      ],
+      "base": {
+        "stone": 2,
+        "powder": 10,
+        "essence": 3
+      }
+    },
+    "star10": {
+      "stoneWeights": [
+        10,
+        10,
+        20,
+        30,
+        30
+      ],
+      "essenceWeights": [
+        10,
+        25,
+        45,
+        20
+      ],
+      "base": {
+        "stone": 3,
+        "powder": 12,
+        "essence": 3
+      }
+    },
+    "star11": {
+      "stoneWeights": [
+        10,
+        10,
+        20,
+        30,
+        30
+      ],
+      "essenceWeights": [
+        10,
+        25,
+        45,
+        20
+      ],
+      "base": {
+        "stone": 3,
+        "powder": 12,
+        "essence": 3
+      }
+    },
+    "star12": {
+      "stoneWeights": [
+        10,
+        10,
+        15,
+        30,
+        35
+      ],
+      "essenceWeights": [
+        10,
+        15,
+        35,
+        40
+      ],
+      "base": {
+        "stone": 3,
+        "powder": 15,
+        "essence": 4
+      }
     }
   }
 }
