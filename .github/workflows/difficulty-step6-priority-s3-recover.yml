@@ -1,0 +1,53 @@
+name: Difficulty STEP6 recover final priority S3
+on:
+  push:
+    branches: ['review/difficulty-step6-priority-pilot']
+    paths: ['.github/workflows/difficulty-step6-priority-s3-recover.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  focus:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {star: 7, site: map5_sector_zero, stage: S3, profile: expert, roles: 'midboss,boss'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Confirm source
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/49121039597" --jq .head_sha)" == "3a096d5d49a91f01f78c280f3471ec9c1fb0d724" ]]
+      - uses: actions/download-artifact@v4
+        with:
+          repository: ${{ github.repository }}
+          run-id: 49121039597
+          github-token: ${{ github.token }}
+          name: step5-reference-corpus
+          path: corpus
+      - name: Compare player and enemy workflows at fixed inputs
+        env:
+          STAR: ${{ matrix.star }}
+          SITE: ${{ matrix.site }}
+          STAGE: ${{ matrix.stage }}
+          PROFILE: ${{ matrix.profile }}
+          ROLES: ${{ matrix.roles }}
+        run: |
+          prefix="late-pilot-$STAR-$STAGE"
+          node game/verification/difficulty-step6/compare.mjs corpus/replay.jsonl.gz "game/verification/difficulty-step6/late-pilot-$STAR.json" --stars "$STAR" --sites "$SITE" --stages "$STAGE" --profiles "$PROFILE" --roles "$ROLES" --max-parties 4 --salt 64025 --seed-count 10 --route-seeds 5 --out "$prefix.jsonl"
+          node game/verification/difficulty-step6/compare-summary.mjs "$prefix.jsonl" > "$prefix.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step6-late-pilot-${{ matrix.star }}-${{ matrix.stage }}
+          path: |
+            late-pilot-*.json
+            late-pilot-*.jsonl
+          if-no-files-found: error
