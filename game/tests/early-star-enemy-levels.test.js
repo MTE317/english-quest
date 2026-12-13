@@ -76,7 +76,10 @@ test('★1の全エリート候補と★2の全出現枠でLv帯に収まり、�
       assert.ok(now.lv >= min && now.lv <= max, key);
       if (star === 1 && !eliteId) assert.equal(now.lv, old.lv, key);
       for (const field of ['maxHp', 'maxMp', 'str', 'mag', 'def', 'res', 'spd', 'skillProfile', 'rewardProfile']) {
-        assert.deepEqual(now[field], old[field], key + '/' + field);
+        // STEP6 explicitly shortened only this boss. All other stats still match
+        // the pre-revision baseline, including the same roll of all reward types.
+        const expected=star===1&&id==='map1_old_road_knight'&&field==='maxHp'?2100:old[field];
+        assert.deepEqual(now[field], expected, key + '/' + field);
       }
       for (const seed of [17, 153, 2201]) {
         const roll = (data, enemy) => rollBattleLoot(data, structuredClone(game), site, 1, [enemy], seededRng(seed), { ruleSnapshot: run });
@@ -87,7 +90,7 @@ test('★1の全エリート候補と★2の全出現枠でLv帯に収まり、�
       }
     }
   }
-  assert.deepEqual(new Set(fresh.encounterStatsByStar.get(1).keys()), eligible);
+  assert.deepEqual(new Set(fresh.encounterStatsByStar.get(1).keys()), new Set([...eligible,'map1_old_road_knight']));
   const star2 = [...cases.values()].filter(entry => entry.star === 2);
   assert.equal(new Set(star2.map(e => e.site)).size, 6);
   assert.equal(star2.length, 40);

@@ -148,7 +148,8 @@ test('朽門の騎士は同じ対象へ門砕きを1回。再開後も予告を�
   assert.deepEqual(enemy.resist, ['slash']);
   const target = 0;
   enemy.sureHit = true;
-  enemy.hp = 1560;
+  const chargeThreshold = Math.floor(enemy.maxHp * .65);
+  enemy.hp = chargeThreshold;
   const enemyTurn = (game, battle, round) => {
     battle.round = round;
     battle.turn = null;
@@ -158,9 +159,9 @@ test('朽門の騎士は同じ対象へ門砕きを1回。再開後も予告を�
     return seen;
   };
   assert.notEqual(enemyTurn(session.game, battle, 1)[0], '力をためている');
-  enemy.hp = 1561;
+  enemy.hp = chargeThreshold + 1;
   assert.notEqual(enemyTurn(session.game, battle, 2)[0], '力をためている');
-  enemy.hp = 1560;
+  enemy.hp = chargeThreshold;
   session.game.party.forEach((member, i) => { member.hp = Math.floor(maxHp(data, member) * (i === target ? .8 : 1)); });
   const beforeMp = enemy.mp;
   assert.deepEqual(enemyTurn(session.game, battle, 2), ['力をためている']);
