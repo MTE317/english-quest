@@ -17,6 +17,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { expeditionBattleScene } from './scenery.js?v=map5-battle-backgrounds-1';
 import { monsterKnowledge } from '../monster-knowledge.js?v=battle-affinity-preview-1';
 import { monsterBattleVisibility } from '../monster-catalog.js?v=catalog-unlocks-5-1';
+import { battleEnemyDetail } from './battle-enemy-detail.js?v=enemy-detail-1';
 import { startBattleMusic, finishBattleMusic } from '../battle-music.js?v=total-test-1';
 import { unlockBattleSound, playBattleHitSound, playBattleRecoverySound } from '../battle-sound.js?v=battle-recovery-1';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';
@@ -319,7 +320,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       logDialog.showModal();
     } }, latest);
   const panel = el('section', { class: 'battle-controls', 'aria-labelledby': 'battle-controls-title' });
-  const encyclopedia = el('dialog', { class: 'battle-encyclopedia', 'aria-labelledby': 'battle-monster-name' });
+  const encyclopedia = el('dialog', { class: 'battle-encyclopedia battle-enemy-dialog', 'aria-labelledby': 'battle-monster-name' });
   encyclopedia.addEventListener('click', (event) => { if (event.target === encyclopedia) encyclopedia.close(); });
   const allyDialog = el('dialog', { class: 'battle-encyclopedia battle-ally-dialog', 'aria-labelledby': 'battle-ally-state-title' });
   allyDialog.addEventListener('click', event => { if (event.target === allyDialog) allyDialog.close(); });
@@ -512,21 +513,32 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
   }
 
   function inspectEnemy(enemy) {
-    const { weak, resist, normal, scanned } = monsterKnowledge(data, g, enemy);
-    const visible = monsterBattleVisibility(data,g,enemy);
-    render(encyclopedia, el('div', { class: 'battle-encyclopedia-body' },
-      battleEnemyArt(run.dungeonId, enemy),
-      el('h3', { id: 'battle-monster-name' }, enemy.name),
-      visible.hp ? resource('HP', enemy.hp, enemy.maxHp, 'hp') : null,
-      visible.mp && enemy.maxMp != null ? resource('MP', enemy.mp, enemy.maxMp, 'mp') : null,
-      el('p', {}, visible.types ? enemy.types.map((id) => data.monsterTypes.get(id)?.name ?? id).join('・') : '種族：未判明'),
-      el('dl', {},
-        el('dt', {}, '判明した弱点'), el('dd', {}, weak.join('・') || (scanned ? 'なし' : '未判明')),
-        el('dt', {}, '判明した耐性'), el('dd', {}, resist.join('・') || '未判明'),
-        el('dt', {}, '通常の相性'), el('dd', {}, normal.join('・') || '未判明')),
-      el('p', { class: 'battle-notice' }, '攻撃が命中すると、使った属性の相性が分かります。'),
-      el('button', { onclick: () => encyclopedia.close(), autofocus: true }, '閉じる')));
+    const detail=battleEnemyDetail(data,g,enemy);
+    const locked=key=>`未解放（${detail.count}/${detail.thresholds[key]}）`;
+    const lockText=key=>el('span',{class:'enemy-detail-locked'},locked(key));
+    const section=(title,...children)=>el('section',{class:'enemy-detail-section'},el('h4',{},title),children);
+    const labels=[['strongWeak','大弱点'],['weak','弱点'],['resist','耐性'],['immune','無効'],['normal','通常']];
+    const affinityRows=labels.filter(([key])=>detail.groups[key].length)
+      .map(([key,label])=>el('div',{class:'enemy-detail-affinity-row','data-affinity':key},
+        el('dt',{},label),el('dd',{},detail.groups[key].join('・'))));
+    const actionRows=detail.actions.map(action=>el('li',{},
+      el('span',{class:'enemy-detail-action-name'},action.name,action.basic?el('small',{},'通常攻撃'):null),
+      el('span',{class:'enemy-detail-action-attribute'},action.attribute)));
+    const hiddenResource=(label,key)=>el('div',{class:'enemy-detail-resource-locked'},el('span',{},label),lockText(key));
+    render(encyclopedia,el('div',{class:'battle-encyclopedia-body enemy-detail-body'},
+      el('header',{class:'enemy-detail-header'},battleEnemyArt(run.dungeonId,enemy),
+        el('h3',{id:'battle-monster-name'},enemy.name),
+        el('div',{class:'enemy-detail-type'},detail.types?(enemy.types??[]).map(id=>data.monsterTypes.get(id)?.name??id).join('・'):lockText('types'))),
+      el('div',{class:'enemy-detail-resources'},
+        detail.hp?resource('HP',enemy.hp,enemy.maxHp,'hp'):hiddenResource('HP','hp'),
+        enemy.maxMp!=null?(detail.mp?resource('MP',enemy.mp,enemy.maxMp,'mp'):hiddenResource('MP','mp')):null),
+      section('属性耐性',affinityRows.length?el('dl',{},affinityRows):null,
+        detail.allAffinities?(!affinityRows.length?el('p',{class:'enemy-detail-locked'},'相性情報なし'):null):lockText('affinities')),
+      section('使用技',actionRows.length?el('ul',{class:'enemy-detail-action-list'},actionRows):null,
+        !detail.basic?lockText('basic'):!detail.skills?el('div',{class:'enemy-detail-locked'},'その他の技：'+locked('skills')):null),
+      el('button',{class:'enemy-detail-close',onclick:()=>encyclopedia.close(),autofocus:true},'閉じる')));
     encyclopedia.showModal();
+    encyclopedia.scrollTop=0;
   }
 
   // 同じ表示のカードはDOMを維持し、画像・レイアウトを毎回作り直さない。
