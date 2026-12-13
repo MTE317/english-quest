@@ -12,7 +12,7 @@ import { shieldRecommendationBonus } from './skill-equipment.js?v=shield-skills-
 import { evaluate, isFormula } from './expr.js?v=skill-growth-2';
 import { accessoryEnhancementProfile, ceilEquipmentValue, enhancedEquipmentValues, equipmentTier, equipmentBaseMultiplier,
   equipmentEffectValue, isFlatEquipmentEffect } from './equipment-scaling.js?v=rarity-release-1';
-import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock } from './growth.js?v=status-after-mnd-1';
+import { memberMods, ensureLoadout, effectiveSkill, skillWeaponBlock, jobSkills } from './growth.js?v=status-after-mnd-1';
 import { dualWieldCheck, weaponHands } from './dual-wield.js?v=dual-wield-1';
 
 export const STATS = LEGACY_STATS;
@@ -633,7 +633,7 @@ export function equipmentAttackPreview(data, member, stats = computeStats(data, 
   return { normal, subNormal, weaponBase, spell, heal, ref };
 }
 
-function stagedRecommendationOffense(data, member, stats, skills) {
+function stagedRecommendationOffense(data, member, stats, skills, jobChangeProfile = null) {
   const preview = equipmentAttackPreview(data, member, stats);
   const attacks = [];
   const heals = [];
@@ -658,10 +658,17 @@ function stagedRecommendationOffense(data, member, stats, skills) {
   // Use the best equipped choice in each role without rewarding duplicate skills.
   const representatives = [attacks, heals].filter(role => role.length).map(role => Math.max(...role));
   const normal = preview.normal + preview.subNormal;
+  if (jobChangeProfile) {
+    // 転職時は現職の魔法・回復・武技を通常攻撃より優先する。
+    const role = jobChangeProfile.healing ? Math.max(preview.heal, ...heals)
+      : representatives.length ? representatives.reduce((a, b) => a + b, 0) / representatives.length
+      : (1 - jobChangeProfile.magic) * normal + jobChangeProfile.magic * preview.spell;
+    return normal * 0.2 + role * 0.8;
+  }
   return representatives.length ? (normal + representatives.reduce((a, b) => a + b, 0) / representatives.length) / 2 : normal;
 }
 
-function recommendationScore(data, member, profile, skills) {
+function recommendationScore(data, member, profile, skills, forJobChange = false) {
   const st = computeStats(data, member);
   const wt = member.equip.weapon && data.weaponTypes.get(gearDef(data, member.equip.weapon).kind);
   const traits = weaponCategoryTraits(data,wt,member);
@@ -679,7 +686,7 @@ function recommendationScore(data, member, profile, skills) {
   const magical = (st.mag * (traits.mag_mul ?? 1) + spell)
     * (profile.healing ? (traits.heal_mul ?? 1) * (1 + rate('HEAL_POWER')) : 1);
   const offense = memberCombatGeneration(data, member) === DEX_COMBAT
-    ? stagedRecommendationOffense(data, member, st, skills)
+    ? stagedRecommendationOffense(data, member, st, skills, forJobChange ? profile : null)
     : (1 - profile.magic) * (physical + offhand) + profile.magic * magical;
   // HPとMPは他の能力より桁が大きいため重みを下げる。適性・追加効果は実能力へ反映済み。
   return offense + (st.def + st.res + st.hp / 8) * (profile.tank ? 0.65 : 0.3)
@@ -714,8 +721,8 @@ function equipmentSkillAvailability(data, member) {
     .map(skill => ({ skill, reason: skillWeaponBlock(data, member, skill) }));
 }
 
-/** 現在装備と所持品から選ぶ。現職技能の優先はプレイヤーが選択した場合だけ適用する。 */
-export function equipRecommended(data, game, member, { prioritizeJobSkills = false } = {}) {
+/** 現在装備と所持品から選ぶ。転職時は専用モードで新しい職を優先する。 */
+export function equipRecommended(data, game, member, { prioritizeJobSkills = false, forJobChange = false } = {}) {
   const before = { ...member.equip };
   // 旧セーブやスキル変更後の不適合は固定枠より優先して返却する。
   ensureLoadout(data, member);
@@ -727,19 +734,33 @@ export function equipRecommended(data, game, member, { prioritizeJobSkills = fal
     .filter(Boolean).map(gear => [gear.uid, gear])).values()];
   const locks = member.equipmentLocks ?? {};
   const availability = equipmentSkillAvailability(data, probe);
-  const skills = availability.map(({ skill }) => effectiveSkill(data, probe, skill));
-  const prioritize = prioritizeJobSkills && usesEquipmentWeight(member);
-  const preferredSkills = prioritize ? availability.filter(({ skill, reason }) =>
-    reason && skill.job === member.job && skill.kind !== 'passive').map(({ skill }) => skill) : [];
+  const currentSkills = availability.filter(({ skill }) => skill.job === member.job).map(({ skill }) => skill);
+  // 初めて就く職にも装備を選べるよう、その職の各経路の最初の攻撃・回復技能を
+  // 評価専用に参照する。習得・セット・APには一切反映しない。
+  const roleSkills = new Map();
+  if (forJobChange) for (const skill of jobSkills(data, member.job, probe)) {
+    if (skill.isFinal || !['attack', 'heal'].includes(skill.kind)) continue;
+    const key = skill.path + ':' + skill.kind;
+    if (!roleSkills.has(key)) roleSkills.set(key, skill);
+  }
+  const evaluationSkills = forJobChange
+    ? [...new Map([...roleSkills.values(), ...currentSkills].map(skill => [skill.id, skill])).values()]
+    : availability.map(({ skill }) => skill);
+  const skills = evaluationSkills.map(skill => effectiveSkill(data, probe, skill));
+  const prioritize = !forJobChange && prioritizeJobSkills && usesEquipmentWeight(member);
+  const preferredSkills = forJobChange
+    ? currentSkills.filter(skill => skill.kind !== 'passive')
+    : prioritize ? availability.filter(({ skill, reason }) =>
+      reason && skill.job === member.job && skill.kind !== 'passive').map(({ skill }) => skill) : [];
   if (prioritize && !preferredSkills.length) return 0;
-  const protectedSkills = availability.filter(({ skill, reason }) =>
+  const protectedSkills = forJobChange ? [] : availability.filter(({ skill, reason }) =>
     !reason && (!prioritize || skill.job === member.job)).map(({ skill }) => skill);
   const profile = recommendationProfile(data, member, skills);
   let best = { ...original };
   probe.equip = best;
-  const evaluate = () => recommendationScore(data, probe, profile, skills) + shieldRecommendationBonus(data, probe, skills);
+  const evaluate = () => recommendationScore(data, probe, profile, skills, forJobChange) + shieldRecommendationBonus(data, probe, skills);
   const enabledPriority = () => preferredSkills.filter(skill => !skillWeaponBlock(data, probe, skill)).length;
-  let enabled = 0;
+  let enabled = forJobChange ? enabledPriority() : 0;
   let score = equipmentWeight(data, probe)?.ok === false ? -Infinity : evaluate();
   const consider = equip => {
     const used = new Set();
