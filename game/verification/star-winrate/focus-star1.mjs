@@ -8,8 +8,10 @@ import {pinEnemyStatPreview,encounterStatsForRun} from '../../js/encounter-stat-
 import {makeEnemy} from '../../js/battle.js';
 import {formations,run} from './measure.mjs';
 const [out='/tmp',sample='12',seed='2718',variant='attack']=process.argv.slice(2);
-assert(['attack','initiative'].includes(variant));
-const spdFactor=variant==='initiative'?1.25:1;
+assert(['attack','initiative','confirm','confirm-initiative','route-review','route-review-initiative'].includes(variant));
+const confirm=variant.startsWith('confirm');
+const routeOnly=variant.startsWith('route-review');
+const spdFactor=['initiative','confirm-initiative','route-review-initiative'].includes(variant)?1.25:1;
 const n=Number(sample), salt=Number(seed);
 assert(Number.isSafeInteger(n)&&n>=1&&Number.isSafeInteger(salt));
 const live=await loadLiveData(),pin={};pinEnemyStatPreview(live,pin);
@@ -33,9 +35,9 @@ const coverage=d.worldRoutes.nodes.filter(node=>node.rank===1).map(node=>{
 });
 const execute=async(scale)=>{
   const rows=Object.fromEntries(Object.entries(enemies).map(([id,{before}])=>[id,{...before,str:Math.round(before.str*scale),mag:Math.round(before.mag*scale),spd:Math.round(before.spd*spdFactor)}]));
-  const results=await run({stars:[1],n,routes:0,salt,stages:[0,2,4],supplies:'starter-budget',roles,overrides:{1:rows}});
+  const results=await run({stars:[1],n,routes:routeOnly?12:0,salt,stages:confirm||routeOnly?[0,1,2,3,4]:[0,2,4],supplies:'starter-budget',roles:routeOnly?[]:roles,overrides:{1:rows}});
   const report={n,salt,scale,spdFactor,enemies,rows,coverage,summary:results.summary,sites:results.sites};
-  writeFileSync(out+'/focus-star1-'+(variant==='initiative'?'initiative-':'')+scale+'-'+salt+'.json',JSON.stringify(report,null,2)+'\n');
+  writeFileSync(out+'/focus-star1-'+(variant==='attack'?'':variant+'-')+scale+'-'+salt+'.json',JSON.stringify(report,null,2)+'\n');
   console.log(JSON.stringify({scale,n,salt,results:results.summary.map(x=>[x.role,x.stage,x.wins,x.n,x.questions,x.ko,x.medicine])}));
 };
-for(const scale of variant==='initiative'?[1.7]:[1,1.35,1.7,2.1])await execute(scale);
+for(const scale of variant==='attack'?[1,1.35,1.7,2.1]:variant==='confirm'||variant==='route-review'?[1,1.7]:[1.7])await execute(scale);

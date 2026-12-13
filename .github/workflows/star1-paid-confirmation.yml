@@ -1,0 +1,80 @@
+name: Star 1 paid-supply confirmation
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/star1-paid-confirmation.yml'
+permissions:
+  contents: read
+jobs:
+  single:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        seed: [18101, 18113, 18127, 18133, 18143, 18149, 18169, 18181]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Matched paid-supply confirmation
+        env:
+          SEED: ${{ matrix.seed }}
+        run: |
+          mkdir -p results
+          node game/verification/star-winrate/focus-star1.mjs results 25 "$SEED" confirm
+          node game/verification/star-winrate/focus-star1.mjs results 25 "$SEED" confirm-initiative
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: star1-paid-shard-${{ matrix.seed }}
+          path: results/*.json
+  route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 100
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [0, 2718]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Full expeditions with the release elite cap and paid supplies
+        env:
+          SEED: ${{ matrix.seed }}
+        run: |
+          mkdir -p results
+          node game/verification/star-winrate/focus-star1.mjs results 1 "$SEED" route-review
+          node game/verification/star-winrate/focus-star1.mjs results 1 "$SEED" route-review-initiative
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: star1-paid-route-${{ matrix.seed }}
+          path: results/*.json
+  summarize:
+    if: ${{ always() }}
+    needs: [single, route]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: star1-paid-*
+          path: collected
+          merge-multiple: true
+      - name: Publish checked aggregate and completeness
+        run: |
+          python3 game/verification/star-winrate/combine-focus.py collected combined
+          cat combined/README.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: star1-paid-combined
+          path: combined/
