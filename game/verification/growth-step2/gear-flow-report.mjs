@@ -27,14 +27,14 @@ export function gearFlowReport(groups){
    const gear=boss?.loadout?.flatMap(x=>Object.values(x.equipment??{})).filter(x=>x?.star===7)??[];
    return {seed,firstBoss:perBoss(boss),firstBossPieces:gear.length,
     firstBossWin:boss?.outcome==='win',everBossWin:r.publicAudit.bosses.some(x=>x.id==='map5_null_azravel'&&x.outcome==='win'),
-    earlyFeather:r.gearFlow?.earlyFeather??null,noLegalFeather:r.gearFlow?.noLegalFeather??null,
+    earlyFeather:r.gearFlow?.earlyFeather??null,preparedFeather:r.gearFlow?.preparedFeather??null,noLegalFeather:r.gearFlow?.noLegalFeather??null,
     star7Ordinary:r.step2.byStar[7]?.ordinary.length??0,
     star7OrdinaryWins:r.step2.byStar[7]?.ordinary.filter(x=>x.win).length??0,
     preBoss:boss?window(boss.battle):null,horizon:window(Infinity)};
   });
   const pre=all.map(r=>r.preBoss).filter(Boolean);
   return [k,{n:all.length,bossAttempts:pre.length,
-   wearingBeforeFirst:all.filter(x=>x.firstBossPieces>0).length,featherUsed:all.filter(x=>x.earlyFeather).length,
+   featherPrepared:all.filter(x=>x.preparedFeather).length,wearingBeforeFirst:all.filter(x=>x.firstBossPieces>0).length,featherUsed:all.filter(x=>x.earlyFeather).length,
    ordinaries:all.reduce((s,x)=>s+x.star7Ordinary,0),ordinaryWins:all.reduce((s,x)=>s+x.star7OrdinaryWins,0),
    preBoss:aggregate(pre),horizon:aggregate(all.map(r=>r.horizon)),
    campaignsWithPreBossRoll:pre.filter(x=>x.roll>0).length,campaignsWithPreBossBank:pre.filter(x=>x.banked>0).length, detail:all}];

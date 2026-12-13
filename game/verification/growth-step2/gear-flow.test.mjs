@@ -94,3 +94,19 @@ test('a released ★7 ready run can truly consume one feather and bank an actual
   assert.equal(session.game.storage.gear.filter(x=>x.uid===gear.uid).length,1);
   assert.equal(trace.finish(session.game,null).items[`${gear.uid}@${at.trip}`].end,'storage');
 });
+
+test('stocked comparison pays the real recipe and does not issue a free feather',()=>{
+  const {game}=make(), flow=createGearFlow(data,'prepared-feather');
+  game.worldJourney.stones.push('map_stone_5');
+  game.gold=30000;
+  delete game.items.return_feather;
+  game.storage.materials.mana_star_1=4;
+  flow.prepareFeather(game,at,()=>assert.fail('lack of mana cannot issue a feather'));
+  assert.equal(game.items.return_feather,undefined);
+  game.storage.materials.mana_star_1=5;
+  flow.prepareFeather(game,at,(_kind,fn)=>fn());
+  assert.equal(game.items.return_feather,1);
+  assert.equal(game.gold,20000);
+  assert.deepEqual(flow.state.preparedFeather.materials,{mana_star_1:5});
+  flow.prepareFeather(game,at,()=>assert.fail('only a single purchase'));
+});

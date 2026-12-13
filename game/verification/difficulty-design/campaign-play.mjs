@@ -87,7 +87,7 @@ const perCase=Number(get('samples',8)), limit=Number(get('battles',300)), seedSt
 assert(Number.isSafeInteger(seedStart)&&seedStart>=1);
 assert.ok(Number.isSafeInteger(perCase)&&perCase>=1&&Number.isSafeInteger(limit)&&limit>=1);
 const gearFlowMode=get('step2-gear-flow','off');
-assert.ok(['off','observe','early-feather','bank-cleared'].includes(gearFlowMode),'bad --step2-gear-flow');
+assert.ok(['off','observe','early-feather','prepared-feather','bank-cleared'].includes(gearFlowMode),'bad --step2-gear-flow');
 assert.ok(gearFlowMode==='off'||publicAudit,'gear flow requires the public campaign');
 const traceEntry=process.argv.includes('--trace-entry');
 const starEntrySnapshots = new Set(String(get('star-entry-snapshots', '')).split(',').filter(Boolean).map(Number));
@@ -600,6 +600,7 @@ function campaign(opts, seed) {
     else if(valid)track('reroll',()=>reroll(data,g,first,valid,workshopRng));
    }
   }
+  gearFlow?.prepareFeather(s.game,{battle:a.battles,trip:a.trips},track);
   gearFlow?.equipped(s.game,{battle:a.battles,trip:a.trips,at:'town'});
   return true;
  }

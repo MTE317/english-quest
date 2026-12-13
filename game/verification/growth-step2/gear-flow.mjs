@@ -2,7 +2,7 @@ import { canEquip, computeStats, equipmentAttackPreview, gearDef, SLOTS, slotAcc
 import { equipmentWeight } from '../../js/equipment-weight.js';
 import { skillWeaponBlock } from '../../js/growth.js';
 import { returnItems } from '../../js/dungeon.js';
-import { enhanceQuote } from '../../js/workshop.js';
+import { availableAlchemyRecipes, brew, canBrew, enhanceQuote } from '../../js/workshop.js';
 import { availableStones } from '../../js/workshop-materials.js';
 
 const round = n => Math.round(n*1000)/1000;
@@ -138,6 +138,17 @@ export function createGearFlow(data, mode) {
     state.firstBoss??=entry;
     if(when.id==='map5_null_azravel')state.firstFinalBoss??=entry;
   }
+  function prepareFeather(game,when,track){
+    if(mode!=='prepared-feather'||state.preparedFeather||!game.worldJourney?.stones?.includes('map_stone_5'))return;
+    if([...data.items.values()].some(x=>x.effect==='return_town'&&game.items[x.id]>0))return;
+    const recipe=availableAlchemyRecipes(data,game).find(x=>data.items.get(x.result)?.effect==='return_town'&&canBrew(data,game,x));
+    if(!recipe){state.unaffordableFeather??=when;return;}
+    const gold=game.gold, stock={...game.storage.materials};
+    track('step2FeatherBrew',()=>brew(data,game,recipe));
+    state.preparedFeather={...when,id:recipe.result,gold:gold-game.gold,materials:Object.fromEntries(
+      Object.entries(stock).map(([id,qty])=>[id,qty-(game.storage.materials[id]??0)]).filter(([,qty])=>qty>0)
+    )};
+  }
   function chooseFeather(game,run,when){
     if(state.earlyFeather||when.star!==7||!run.backpack?.gear?.length||run.state!=='ready')return null;
     const useful=run.backpack.gear.filter(target).find(item=>gearAssessment(data,game,item,{details:false}).some(x=>x.useful));
@@ -145,7 +156,7 @@ export function createGearFlow(data, mode) {
     state.firstUsefulBeforeBoss??={...when,uid:useful.uid,afterFirstFinalBoss:Boolean(state.firstFinalBoss)};
     const itemId=returnItems(data,game,run).find(id=>id==='return_feather'||id.startsWith('return_feather_'));
     if(!itemId){state.noLegalFeather??={...when,uid:useful.uid};return null;}
-    return mode==='early-feather'?{uid:useful.uid,itemId}:null;
+    return ['early-feather','prepared-feather'].includes(mode)?{uid:useful.uid,itemId}:null;
   }
   function chooseClearedBank(game,run,when){
     if(mode!=='bank-cleared'||state.bankedAtCleared||when.star!==7||run.state!=='cleared'||run.battle)return null;
@@ -165,5 +176,5 @@ export function createGearFlow(data, mode) {
     }
     return state;
   }
-  return {state,reward,observeBackpack,returned,equipped,boss,chooseFeather,chooseClearedBank,markClearedBank,markEarlyFeather,finish};
+  return {state,reward,observeBackpack,returned,equipped,boss,prepareFeather,chooseFeather,chooseClearedBank,markClearedBank,markEarlyFeather,finish};
 }

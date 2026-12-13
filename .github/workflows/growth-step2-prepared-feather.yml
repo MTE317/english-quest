@@ -1,0 +1,31 @@
+name: Growth STEP2 prepared feather
+on:
+  push:
+    branches: ['review/growth-step2']
+    paths:
+      - '.github/workflows/growth-step2-prepared-feather.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  paid-feather:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1, 3, 5, 7, 9, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test game/verification/growth-step2/gear-flow.test.mjs
+      - run: bash game/verification/growth-step2/run.sh A standard prepared-feather "$SEED" 2 300 "out/paid-$SEED.json"
+        env:
+          SEED: ${{ matrix.seed }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step2-paid-feather-${{ matrix.seed }}
+          path: out/*.json
+          if-no-files-found: error

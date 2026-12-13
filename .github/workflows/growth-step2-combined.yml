@@ -35,7 +35,7 @@ jobs:
             xp=$(jq -er '.xp' "$cfg")
             policy=$(jq -er '.gear' "$cfg")
             [[ "$xp" =~ ^[A-E]$ ]]
-            [[ "$policy" == observe || "$policy" == early-feather ]]
+            [[ "$policy" == observe || "$policy" == early-feather || "$policy" == prepared-feather ]]
           fi
           bash game/verification/growth-step2/run.sh "$xp" "$PROFILE" "$policy" "$START" 2 300 "artifacts/$PROFILE-$ARM-$START.json"
       - uses: actions/upload-artifact@v4
@@ -58,7 +58,7 @@ jobs:
       - run: |
           mkdir report
           cfg=game/verification/growth-step2/combination.json
-          key=$(jq -er '.xp + (if .gear == "early-feather" then "-feather" else "" end)' "$cfg")
+          key=$(jq -er '.xp + (if .gear == "early-feather" then "-feather" elif .gear == "prepared-feather" then "-prepared-feather" else "" end)' "$cfg")
           [[ "$key" != A ]]
           EQ_STEP2_REQUIRE_ARMS="beginner/A,beginner/$key,standard/A,standard/$key,expert/A,expert/$key" \
             node game/verification/growth-step2/report.mjs campaigns/*/*.json > report/combined.json
