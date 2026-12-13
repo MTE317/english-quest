@@ -55,7 +55,7 @@ export function catalogAction(data, skill) {
     .map(id=>data.elements.get(id)?.name??(id==='none'?'無属性':id)).join('・') : '';
   const statuses=[...new Set([...(skill.ailments??[]).map(a=>a.id),skill.status].filter(Boolean))]
     .map(id=>data.statusEffects.get(id)?.name??id);
-  return {name:skill.name, basic:!!skill.basic, type:attack?(skill.magic?'魔法':'物理'):'',
+  return {name:skill.name, basic:!!skill.basic, type:attack?(skill.legacyMagicRate>0?(skill.legacyMagicRate>=1?'魔法':'物理・魔法'):skill.magic?'魔法':'物理'):'',
     kind:kinds[skill.kind]??'特殊行動',target,element,statuses};
 }
 
