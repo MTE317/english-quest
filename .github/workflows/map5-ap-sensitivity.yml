@@ -1,0 +1,38 @@
+name: MAP5 AP investment sensitivity
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths: ['.github/workflows/map5-ap-sensitivity.yml', 'game/verification/star-winrate/map5-ap-sensitivity.patch']
+permissions:
+  contents: read
+jobs:
+  natural-ap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [1, 2]
+        arm: [public80, public80CurrentSkillUpgrades]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Compare already-equipped skill ranks on published gameplay rules
+        env:
+          SEED: ${{ matrix.seed }}
+          ARM: ${{ matrix.arm }}
+        run: |
+          git apply --check game/verification/star-winrate/map5-ap-sensitivity.patch
+          git apply game/verification/star-winrate/map5-ap-sensitivity.patch
+          node --check game/verification/difficulty-design/campaign-play.mjs
+          mkdir -p ap-result
+          node game/verification/difficulty-design/campaign-play.mjs --public-audit --public-branches --trace-entry --battles=150 --samples=1 --seed-start="$SEED" --case="$ARM" --progress > ap-result/campaign.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: map5-ap-${{ matrix.seed }}-${{ matrix.arm }}
+          path: ap-result/campaign.json
+          if-no-files-found: error
