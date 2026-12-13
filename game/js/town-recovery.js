@@ -1,4 +1,4 @@
-import { maxHp, maxMp } from './character.js?v=status-after-mnd-1';
+import { maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';
 
 /** 町では無料で全員を完全回復する。進行中の遠征には適用しない。 */
 export function recoverTownParty(data, game, run = null) {

@@ -1,6 +1,6 @@
 import { materialIcon } from './item-icons.js?v=item-pixel-1';
 import { definitionForInstance } from '../individual-equipment.js?v=status-after-mnd-1';
-import { gearAffixValue, maxHp, maxMp } from '../character.js?v=status-after-mnd-1';
+import { gearAffixValue, maxHp, maxMp } from '../character.js?v=job-change-auto-equipment-2';
 import { expeditionScene } from './scenery.js?v=map5-battle-backgrounds-1';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { portraitIcon } from './portrait.js?v=skill-growth-2';

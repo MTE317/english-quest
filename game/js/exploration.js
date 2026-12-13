@@ -1,6 +1,6 @@
 import { manaMaterialId } from './drop-refresh-materials.js?v=difficulty-equipment-1';
 import { roundGold } from './gold.js?v=skill-growth-2';
-import { maxHp, maxMp } from './character.js?v=status-after-mnd-1';
+import { maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';
 import { usesMonsterMaterialDrops } from './monster-material-drops.js?v=difficulty-equipment-1';
 import { usesMap1Loot } from './map1-crafting.js?v=status-after-mnd-1';
 import { monsterPool } from './encounter.js?v=forest-approach-1';

@@ -152,14 +152,16 @@ test('monster detail only renders conversion destinations after encounter and dr
   const document=globalThis.document, Node=globalThis.Node;
   class FakeNode {constructor(text=''){this.text=text;this.children=[];}
     setAttribute(){} append(...children){this.children.push(...children);}
+    replaceChildren(...children){this.children=children;}
     addEventListener(){} get textContent(){return this.text+this.children.map(x=>x.textContent).join('');}}
   globalThis.Node=FakeNode;
   globalThis.document={createElement:()=>new FakeNode(),createTextNode:x=>new FakeNode(String(x))};
   try{
-    c.game.catalog={monsters:[m.id],defeats:{[m.id]:29}};
-    const render=()=>monsterCatalogDetail(c.data,c.game,m).map(x=>x.textContent).join(' ');
+    c.game.catalog={monsters:[m.id],defeats:{[m.id]:4}};
+    const render=()=>monsterCatalogDetail(c.data,c.game,m).filter(Boolean).map(x=>x.textContent).join(' ');
     assert.ok(!render().includes('精霊のエッセンス'));
-    c.game.catalog.defeats[m.id]=30;
-    assert.match(render(),/風の結晶 → 精霊のエッセンス（5個で1個）/);
+    assert.match(render(),/討伐 4\/5/);
+    c.game.catalog.defeats[m.id]=5;
+    assert.match(render(),/風の結晶 → 精霊のエッセンス/);
   }finally{globalThis.document=document;globalThis.Node=Node;}
 });

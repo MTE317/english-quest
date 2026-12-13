@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { loadLiveData } from '../verification/difficulty-design/live-data.mjs';
 import { loadData } from '../../sim/balance.mjs';
 import { MemoryStorage, realGameData } from './helpers.js';
 import { createNewGame, defaultPartySpecs, normalizeGame } from '../js/game-state.js';
@@ -78,8 +79,9 @@ test('新規は読み込み・転職・全滅復元後も追給なし。元の�
   assertUnique(resumed.game);
 });
 
-test('公開ルールの基本8職は既存★1の武器と胴・0枠で開始し、保存・再開できる', () => {
-  const live = loadData({ worldLayout: 'map5' });
+test('公開ルールの基本8職は既存★1の武器と胴・0枠で開始し、保存・再開できる', async () => {
+  const live = await loadLiveData();
+  assert.equal(live.introEquipmentTrial.publicRelease,true);
   for (const [job, [oldWeapon, weight]] of Object.entries(expected)) {
     const weaponId = job === 'knight' ? 'spear_t2' : oldWeapon.replace('_t1', '_t2');
     const game = createNewGame(live, defaultPartySpecs(live).map(spec => ({ ...spec, job })));

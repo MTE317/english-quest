@@ -17,7 +17,7 @@ import {
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
 } from '../dungeon.js?v=catalog-detail-1';
 import { backpackSummary, addItem } from '../loot.js?v=status-after-mnd-1';
-import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=status-after-mnd-1';
+import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=job-change-auto-equipment-2';
 import { createBattleView } from '../ui/battle-view.js?v=enemy-detail-1';
 import { createVictoryView, createLootIcons } from '../ui/victory-view.js?v=late-boss-scope-1';
 import { hasGuildHabitat } from '../guild-habitat.js?v=status-after-mnd-1';

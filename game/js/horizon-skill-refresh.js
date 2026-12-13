@@ -1,5 +1,5 @@
 import {createBattleMpBudget,bindBattleMpBudget,deliverBattleMp,generationBudgetBlock} from './battle-mp-budget.js';
-import {maxHp,maxMp} from './character.js?v=status-after-mnd-1';
+import {maxHp,maxMp} from './character.js?v=job-change-auto-equipment-2';
 import {grantMasterEffect,passiveRules,ruleNumber} from './job-combat.js?v=status-after-mnd-1';
 import {usesSkillRefresh,skillRefreshVersion} from './skill-refresh.js';
 

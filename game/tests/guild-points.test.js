@@ -4,6 +4,7 @@ import { realGameData } from './helpers.js';
 import { createNewGame, normalizeGame } from '../js/game-state.js';
 import { guildPointBase, ensureGuildRecords, awardBattleGuildPoints, awardFirstClear } from '../js/guild-points.js';
 import { planWorldBounty } from '../js/encounter.js';
+import { MONSTER_UNLOCK_THRESHOLDS } from '../js/monster-catalog.js';
 import { worldNode } from '../js/world-journey.js';
 
 const data = realGameData({ world: true });
@@ -46,12 +47,12 @@ test('図鑑はドロップ欄が開いた時に1回だけ', () => {
   const g = fresh(), node = worldNode(data, 'A');
   const id = data.worldRoutes.nodes.length && [...data.monsters.values()].find(m => m.role === 'normal' && m.dungeons.includes(node.id)).id;
   const run = { dungeonId: node.id };
-  g.catalog.defeats[id] = 29;
+  g.catalog.defeats[id] = MONSTER_UNLOCK_THRESHOLDS.drops - 1;
   assert.deepEqual(awardBattleGuildPoints(data, g, run, [{ monsterId: id, hp: 0 }]), []);
-  g.catalog.defeats[id] = 30;
+  g.catalog.defeats[id] = MONSTER_UNLOCK_THRESHOLDS.drops;
   const [line] = awardBattleGuildPoints(data, g, run, [{ monsterId: id, hp: 0 }]);
   assert.equal(line.points, guildPointBase(data, data.monsters.get(id).rank) * gp.bestiary_multiplier);
-  g.catalog.defeats[id] = 31;
+  g.catalog.defeats[id] = MONSTER_UNLOCK_THRESHOLDS.drops + 1;
   assert.deepEqual(awardBattleGuildPoints(data, g, run, [{ monsterId: id, hp: 0 }]), []);
 });
 

@@ -1,4 +1,4 @@
-import {gearDef,maxHp,offhandWeapon} from './character.js?v=status-after-mnd-1';
+import {gearDef,maxHp,offhandWeapon} from './character.js?v=job-change-auto-equipment-2';
 import {grantMasterEffect,masterTags,passiveRules} from './job-combat.js?v=status-after-mnd-1';
 
 export const legendFirst=s=>s?.effect?.rules?.legendFirst;

@@ -3,7 +3,7 @@ import { ALCHEMY_CATEGORIES, alchemyCategory } from '../alchemy-v2.js';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear, RARITY_FIRST_IDS } from '../rarity-first.js?v=ordinary-rarity-ap-1';
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
-import { availableJobs } from '../growth.js?v=status-after-mnd-1';
+import { availableJobs } from '../growth.js?v=job-change-auto-equipment-2';
 import { basicMaterialLabel, basicMaterialPayment } from '../basic-materials.js?v=rarity-release-1';
 import { itemIcon } from './item-icons.js?v=item-pixel-1';
 import { armorAcquisitionDefinition, definitionForInstance, effectiveAlchemyRecipe, individualDefinition, usesIndividualEquipment } from '../individual-equipment.js?v=status-after-mnd-1';
@@ -20,7 +20,7 @@ import { knownCraftMaterialSources } from '../craft-material-sources.js?v=status
 import { isRecipeUnlocked } from '../recipe-unlocks.js?v=status-after-mnd-1';
 import { equipmentBaseRows } from '../equipment-picker-model.js?v=status-after-mnd-1';
 import { weaponHands } from '../dual-wield.js?v=dual-wield-1';
-import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=status-after-mnd-1';
+import { gearAffixValue, gearFixedEffects, makeGear, SLOT_LABEL } from '../character.js?v=job-change-auto-equipment-2';
 import { equipmentDetails, itemShopView } from './town-shops.js?v=late-boss-scope-1';
 import { parseAmounts } from '../csv.js?v=skill-growth-2';
 import { craft, brew, craftAccess, craftNeeds, craftGearStats, canCraft, canBrew, enhance, enhanceQuote, dismantle, dismantleMany, bulkDismantleTargets, bulkDismantleYield, bulkDismantleText, reroll, enchant, enchantDefinition, enchantFamilies, availableAlchemyRecipes } from '../workshop.js?v=late-boss-scope-1';

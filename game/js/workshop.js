@@ -7,7 +7,7 @@ export { craftAccess };
 import { genericCraftNeed, essenceWeight } from './essences.js?v=status-after-mnd-1';
 import { roundGold, goldScale, roundEquipmentGold } from './gold.js?v=skill-growth-2';
 import { parseAmounts, splitList } from './csv.js?v=skill-growth-2';
-import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=status-after-mnd-1';
+import { equipmentPerformance, gearAffixValue, makeGear, maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';
 import { rollSet, rerollValue, enchantCost, facilityValueMul, numericEffect } from './enchantment-roll.js?v=status-after-mnd-1';
 import { matchesNeed, parseMaterialNeed } from './town.js?v=late-boss-scope-1';
 import { workshopEnhanceCap } from './facilities.js';

@@ -4,7 +4,7 @@ import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';
 import { effectDisplay } from '../equipment-effects.js?v=rarity-release-1';
-import { gearAffixValue } from '../character.js?v=status-after-mnd-1';
+import { gearAffixValue } from '../character.js?v=job-change-auto-equipment-2';
 import { equipmentAffixRating, equipmentEffectLine, equipmentJobList, intrinsicEffectLines } from './equipment-effect-display.js?v=status-after-mnd-1';
 import { storageEntries, filterStorage, sortStorage, storagePage, STORAGE_SLOTS } from '../storage-list.js?v=status-after-mnd-1';
 

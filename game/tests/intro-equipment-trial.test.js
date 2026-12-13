@@ -32,7 +32,15 @@ test('release config stays off; only fresh opt-in save starts with #506 weight; 
   assert.equal(normalizeGame(data,structuredClone(legacy)).introEquipmentTrial,undefined);
   assert.equal(preview.introEquipmentTrial,1);
   assert(preview.party.every(m=>equipmentWeight(data,m).ok));
-  assert.deepEqual(legacy.party.map(m=>m.equip),preview.party.map(m=>m.equip));
+  const equipment = (g, tagged) => g.party.map(m => Object.fromEntries(Object.entries(m.equip).map(([slot, gear]) => {
+    if (!gear) return [slot,null];
+    const {introEquipmentTrial,dropRarityGeneration,affixPositions,...item}=gear;
+    assert.equal(introEquipmentTrial,tagged?1:undefined);
+    assert.equal(dropRarityGeneration,tagged?1:undefined);
+    assert.deepEqual(affixPositions,tagged?{}:undefined);
+    return [slot,item];
+  })));
+  assert.deepEqual(equipment(legacy,false),equipment(preview,true));
   const s=new GameSession({storage:new MemoryStorage()});s.startNew(preview);
   startRun(data,s,{dungeonId:'map1_grassland',stoneId:'00',quizState:{asked:0},seed:21});
   assert.equal(s.run.introEquipmentTrial,1);

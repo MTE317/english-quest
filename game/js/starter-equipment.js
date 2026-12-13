@@ -3,7 +3,7 @@ import { introTrialRow, INTRO_EQUIPMENT_V1 } from './intro-equipment-trial.js';
 import { RARITY_FIRST, rarityFirstActive } from './rarity-first.js?v=ordinary-rarity-ap-1';
 import { activeHandsGeneration } from './equipment-rulebook.js?v=equipment-generation-1';
 // 初期装備の配布と、武器・防具屋の廃止に伴う一度限りの引継ぎ。
-import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=status-after-mnd-1';
+import { aptitudeGrade, canEquip, makeGear, maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';
 
 const VERSION = 1;
 const SLOTS = ['weapon', 'head', 'body', 'arm'];
