@@ -1,0 +1,31 @@
+{
+  "orthez-str-1642": {
+    "7": {
+      "map5_null_orthez": {
+        "str": 1642
+      }
+    }
+  },
+  "azravel-mag-1545": {
+    "7": {
+      "map5_null_azravel": {
+        "mag": 1545
+      }
+    }
+  },
+  "azravel-mag-1340": {
+    "7": {
+      "map5_null_azravel": {
+        "mag": 1340
+      }
+    }
+  },
+  "azravel-mag-1545-hp-15700": {
+    "7": {
+      "map5_null_azravel": {
+        "mag": 1545,
+        "hp": 15700
+      }
+    }
+  }
+}
