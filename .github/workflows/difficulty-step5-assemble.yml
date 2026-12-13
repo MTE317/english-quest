@@ -1,0 +1,66 @@
+name: Difficulty STEP5 assemble recovered replay
+on:
+  push:
+    branches: ['review/difficulty-step5']
+    paths: ['.github/workflows/difficulty-step5-assemble.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Collect immutable inputs and check coverage
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p sources trials
+          verify_download() {
+            local run="$1" sha="$2" pattern="$3" expected="$4"
+            [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq .head_sha)" == "$sha" ]]
+            gh run download "$run" --repo "$GITHUB_REPOSITORY" --pattern "$pattern" --dir "sources/$run"
+            local prefix="${pattern%\*}"
+            [[ "$(gh api --paginate "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts?per_page=100" --jq ".artifacts[] | select(.expired == false) | .name" | grep -c "^$prefix")" -eq "$expected" ]]
+          }
+          verify_download 49129305943 8ad17e0e586f997a3a2de7a27bea44a15d05b8c1 'step5-bounded-trials-*' 17
+          verify_download 49143926031 de7cb57f0c728de6fc57e2d11ce025d57d442739 'step5-recovered-*' 5
+          verify_download 49145067167 8ddd1a9de323ecf395e709d56f3782d05a16bcc9 'step5-recovered-*' 35
+          verify_download 49151455918 1e3cfa84fc8e21e0355ecbe98b782e3970b0eeb7 'step5-recovered-*' 4
+          verify_download 49152482275 b4f8236120b4a4c24df6fe75a2797c8bd4b0d0f8 'step5-recovered-*' 4
+          verify_download 49154672861 d99dfd1e394b5fbffd91067b335859fe6e24b3a8 'step5-recovered-*' 4
+          verify_download 49155661045 e7699f957519b672b7e552a125a8333ee5e301c5 'step5-recovered-*' 8
+          verify_download 49156637988 f667f3a0cc0097ee9b9d73f44e550557209e414e 'step5-recovered-*' 5
+          while IFS= read -r -d '' file; do
+            name=${file##*/}
+            [[ ! -e "trials/$name" ]]
+            cp -- "$file" "trials/$name"
+            printf '%s\t%s\t%s\n' "$name" "$file" "$(sha256sum "$file" | cut -d ' ' -f1)" >> manifest.tsv
+          done < <(find sources -type f -name '*.jsonl' -print0)
+          for cohort in core accuracy profiles compositions paid; do
+            n=32
+            [[ "$cohort" == paid ]] && n=8
+            for ((i=0; i<n; i++)); do
+              [[ -f "trials/$cohort-$i.jsonl" && -s "trials/$cohort-$i.jsonl.coverage.jsonl" ]]
+            done
+          done
+      - name: Aggregate cohorts and classify candidate gaps
+        run: |
+          trials=()
+          flags=()
+          for file in trials/*.jsonl; do
+            if [[ "$file" == *.coverage.jsonl ]]; then flags+=(--coverage "$file"); else trials+=("$file"); fi
+          done
+          [[ ${#trials[@]} == 136 && ${#flags[@]} == 272 ]]
+          node --max-old-space-size=6144 game/verification/difficulty-step5/report.mjs "${trials[@]}" "${flags[@]}" --out report
+          LC_ALL=C sort manifest.tsv > report/input-manifest.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step5-bounded-report
+          path: report/
+          if-no-files-found: error
