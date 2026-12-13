@@ -14,7 +14,7 @@
 | 分解、強化石の欠片と資源回収 | [装備分解](stone-fragments.md) |
 | 精神力と回復・回復装備 | [MNDと回復](mnd-healing.md) |
 | DEX・武器基礎値・盾・二刀流・技能 | [戦闘と育成](combat-and-jobs.md) · [刷新スキルと容量](combat-and-jobs.md#刷新スキル) · [装備比較](equipment-selection.md) |
-| 名声とランク、施設・職の解放と初回転職 | [名声とランク](rank-promotion.md) · [施設・町の費用](town-facilities-11.md) |
+| 施設・職の解放と初回転職 | [施設・町の費用](town-facilities-11.md) · [ランク・名声の廃止](rank-promotion.md) |
 | ギルド、道具屋、所持品のたどり方 | [町・パーティーの導線](facility-navigation.md) |
 | 現実の学習記録・素材ガチャ | [学習日誌](study-journal.md) |
 | 冒険の4択・日次上限・忘却曲線 | [冒険の単語学習](adventure-learning.md) · [教材](../../data/learning/v1/README.md) |
@@ -29,5 +29,5 @@
 - **未実装・要判断**：MAP6以降の内部、装備ラインナップの追加、旧素材の換算・補償など。確認が必要な点は[未解決事項](OPEN-ISSUES.md)にまとめる。
 - **段階的に採用した設計**：#301の防具等の設計は、[#334](https://github.com/MTE317/english-quest/pull/334)・[#340](https://github.com/MTE317/english-quest/pull/340)を経て[#349](https://github.com/MTE317/english-quest/pull/349)で防具世代1を有効化。#411は設計、[#412](https://github.com/MTE317/english-quest/pull/412)が素材・制作の実装。元の設計表は当時の判断根拠で、すべての提案値が採用されたわけではない。
 - **地域・配置の履歴**：[MAP1〜5導入台帳](equipment-and-world-progression-20261206.md)、[MAP1初版](world-map1-implementation.md)、[MAP2〜5の設計](world-map-regions-2-5.md)、[地図と接続の再設計](world-map-expansion.md)、[先行の7地点](world-region1.md)、[旧ワールドストーン](world-journey.md)。現在の敵編成は [STEP6の反映記録](../design/world-enemy-redesign-step6-20261207/README.md) と [実装データ](../../data/world_enemy_redesign.json) を優先。
-- **旧システム**：[全体概要](../game-overview.md)、[旧チェックリスト](../checklist.md)、[戦闘・職の旧設計](game-system.md)、[学習施設](learning-rank.md)、[依頼と経済](quests-economy.md)、[エンドゲーム](endgame.md)。旧Rランク、JP、月会費、訓練、昇格試験、依頼掲示板、旧武器熟練度は新規プレイの根拠にしない。
+- **旧システム**：[全体概要](../game-overview.md)、[旧チェックリスト](../checklist.md)、[戦闘・職の旧設計](game-system.md)、[学習施設](learning-rank.md)、[依頼と経済](quests-economy.md)、[エンドゲーム](endgame.md)。旧冒険者ランク・名声、JP、月会費、訓練、昇格試験、依頼掲示板、旧武器熟練度は新規プレイの根拠にしない。
 - [過去の実装台帳](../implementation-ledger.md) と [棚卸しの差分・検証](../verification/current-spec-audit-20261208.md)。
