@@ -1,0 +1,74 @@
+name: Difficulty STEP5 replay recovery
+on:
+  push:
+    branches: ['review/difficulty-step5']
+    paths: ['.github/workflows/difficulty-step5-recovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  REFERENCE_RUN: '49121039597'
+  EXTENSION_RUN: '49124134519'
+  REFERENCE_SHA: '3a096d5d49a91f01f78c280f3471ec9c1fb0d724'
+  EXTENSION_SHA: '3c600ceeaa1c2497508d94ba1fbcc0ca7eed1f05'
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [7]
+        cohort: [paid, core, accuracy, profiles, compositions]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the unchanged captured inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REFERENCE_RUN" --jq .head_sha)" == "$REFERENCE_SHA" ]]
+          [[ "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$EXTENSION_RUN" --jq .head_sha)" == "$EXTENSION_SHA" ]]
+      - uses: actions/download-artifact@v4
+        with:
+          name: step5-reference-corpus
+          repository: ${{ github.repository }}
+          run-id: ${{ env.REFERENCE_RUN }}
+          github-token: ${{ github.token }}
+          path: catalog
+      - uses: actions/download-artifact@v4
+        if: matrix.shard < 8 && matrix.cohort == 'paid'
+        with:
+          name: step5-extended-corpus
+          repository: ${{ github.repository }}
+          run-id: ${{ env.EXTENSION_RUN }}
+          github-token: ${{ github.token }}
+          path: extended
+      - name: Measure the fixed cohorts
+        env:
+          SHARD: ${{ matrix.shard }}
+          COHORT: ${{ matrix.cohort }}
+          EQ5_TRACE: '1'
+        run: |
+          mkdir trials
+          tool=game/verification/difficulty-step5/replay.mjs
+          base=(--mode both --shard-index "$SHARD" --shard-count 32)
+          input=catalog/replay.jsonl.gz
+          case "$COHORT" in
+          paid)
+            (( SHARD < 8 ))
+            node "$tool" extended/paid-s4.jsonl.gz --mode both --cohort s4-extension --accuracy 60,80,100 --seeds 72 --route-seeds 8 --shard-index "$SHARD" --shard-count 8 --out "trials/paid-$SHARD.jsonl"
+            ;;
+          core) node "$tool" "$input" "${base[@]}" --cohort core --accuracy 80 --seeds 72 --route-seeds 8 --profiles standard --compositions balanced --diary false --out "trials/core-$SHARD.jsonl" ;;
+          accuracy) node "$tool" "$input" "${base[@]}" --cohort accuracy --accuracy 60,100 --seeds 12 --route-seeds 4 --profiles standard --compositions balanced --diary false --out "trials/accuracy-$SHARD.jsonl" ;;
+          profiles) node "$tool" "$input" "${base[@]}" --cohort profiles --accuracy 80 --seeds 12 --route-seeds 4 --profiles beginner,expert --compositions balanced --diary both --out "trials/profiles-$SHARD.jsonl" ;;
+          compositions) node "$tool" "$input.compositions.gz" "${base[@]}" --cohort compositions --accuracy 80 --seeds 32 --route-seeds 4 --profiles standard --compositions balanced,physical,magic,defense,control --diary false --out "trials/compositions-$SHARD.jsonl" ;;
+          esac
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step5-recovered-${{ matrix.shard }}-${{ matrix.cohort }}
+          path: trials/
+          if-no-files-found: error
