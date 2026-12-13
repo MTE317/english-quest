@@ -1,3 +1,4 @@
+import { battleItemCategory } from '../alchemy-v2.js';
 import { readCombatFormula } from '../combat-formula.js';
 import { dropIncenseLabel } from '../drop-refresh-incense.js?v=rarity-release-1';
 import { usesMap1Loot } from '../map1-crafting.js?v=status-after-mnd-1';
@@ -45,6 +46,7 @@ export function battleConditionLabels(data, unit) {
   for(const mark of Object.values(unit.curseMarks??{}))if(mark.remaining>0&&mark.uses>0)
     names.push(`${data.skills.get(mark.skillId)?.name??'呪印'} ${mark.uses}回・残り${mark.remaining}行動`);
   if (unit.hp != null && unit.hp <= 0) return names;
+  if(unit.hp!=null)for(const [key,e] of Object.entries(unit.alchemyEffects??{}))names.push(buffText(data,'down:'+key,e.value)+'（残り'+e.turns+'行動）');
   const [barrier, turns] = unit.buffs?.barrier ?? [];
   if (Number.isFinite(barrier) && barrier > 0 && turns > 0) names.push(`障壁 ${barrier} HP`);
   for(const [key,e] of Object.entries(unit.masterEffects??{}))if(key.startsWith('enemy:')&&e.label&&e.remaining>0)
@@ -60,7 +62,7 @@ export function battleConditionLabels(data, unit) {
 }
 
 const BUFF_NAMES = {
-  str: 'STR', dex: 'DEX', mag: 'MAG', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK',
+  str: 'STR', dex: 'DEX', mag: 'MAG', mnd:'MND',hit:'命中率', def: 'DEF', res: 'RES', spd: 'SPD', luk: 'LUK',
   atk: '攻撃力', dmg: '与ダメージ', cut: '被ダメージ軽減', pcut: '物理ダメージ軽減',
   mcut: '魔法ダメージ軽減', eva: '回避率', crt: '会心率', crit: '会心率',
   regen: 'HP継続回復', mp_regen: 'MP継続回復', immune: '状態異常無効',
@@ -263,7 +265,7 @@ export function allyEffectEntries(data, game, battle, index) {
     }
   });
   return [
-    ['状態異常', statuses], ['自身の強化・弱化', timedBuffs(Object.fromEntries(Object.entries(ally.buffs ?? {}).filter(([key]) => key !== 'barrier')))],
+    ['状態異常', statuses], ['自身の強化・弱化', [...timedBuffs(Object.fromEntries(Object.entries(ally.buffs ?? {}).filter(([key]) => key !== 'barrier'))),...Object.entries(ally.alchemyEffects??{}).map(([key,e])=>entry(buffText(data,key,e.value)+'（残り'+e.turns+'行動）',buffIconId(key,e.value)))]],
     [JOB_EFFECT_SECTIONS.party, party], [JOB_EFFECT_SECTIONS.ongoing, ongoing], [JOB_EFFECT_SECTIONS.special, special],
   ];
 }
@@ -684,6 +686,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
 
   const battleMp = skill => skillMp(data, g.party[b.turn.i], skill, { battle: b, actor: b.turn.i });
 
+  let selectedItemCategory='all';
   function showCommand(sub = null, message = null) {
     const actor = b.turn.i;
     const member = g.party[actor];
@@ -705,7 +708,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const isUltimate = sub === 'ultimate';
       const skillEntries = isUltimate ? [opts.ultimate].filter(Boolean) : opts.skills;
       const choices = isItem
-        ? opts.items.map(({ item, count, reason }) => listChoice(item.name, `×${count}`, reason || item.description,
+        ? opts.items.filter(({item,reason})=>!data.balance?.alchemy_v2?.enabled||(!reason&&(selectedItemCategory==='all'||battleItemCategory(item)===selectedItemCategory))).map(({ item, count, reason }) => listChoice(item.name, `×${count}`, reason || item.description,
           () => choose({ type: 'item', itemId: item.id }), reason, itemIcon(item)))
         : skillEntries.map(entry => {
           const skill = effectiveSkill(data, member, entry.skill);
@@ -718,6 +721,7 @@ export function createBattleView({ view, data, lex, scheduler, store, session, o
       const empty = isItem ? '道具を持っていません。' : isUltimate ? '奥義を装備していません。' : '使えるスキルがありません。';
       showPanel(isItem ? '道具' : isUltimate ? '奥義' : 'スキル', [
         notice,
+        ...(isItem&&data.balance?.alchemy_v2?.enabled?[el('div',{class:'row'},[['all','すべて'],['heal','回復'],['buff','強化'],['attack','攻撃'],['debuff','弱体'],['other','その他']].map(([id,label])=>el('button',{type:'button','aria-pressed':String(selectedItemCategory===id),onclick:()=>{selectedItemCategory=id;showCommand('item');}},label)))]:[]),
         choices.length
           ? el('div', { class: 'battle-action-list' }, choices)
           : el('p', { class: 'battle-notice' }, empty),

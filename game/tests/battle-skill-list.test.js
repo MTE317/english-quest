@@ -1,3 +1,4 @@
+import { battleItemCategory } from '../js/alchemy-v2.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -33,7 +34,7 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     const start = source.indexOf('  function command('), end = source.indexOf('  function chooseTarget(', start);
     const code = source.slice(start, end).replace(/^  const battleMp = .*;$/m, '');
     const context = vm.createContext({
-      el, effectiveSkill, skillMaxLevel, learnedSkillLevel, describeSkillForUI, healingSkillReference, describeSkillEffect: () => '', skillIcon, itemIcon,
+      battleItemCategory, el, effectiveSkill, skillMaxLevel, learnedSkillLevel, describeSkillForUI, healingSkillReference, describeSkillEffect: () => '', skillIcon, itemIcon,
       data: { skills: new Map([first, second, ultimate].map(skill => [skill.id, skill])), elements: new Map() },
       g: { party: [member] }, b: { turn: { i: 0 }, enemies: [{ hp: 1 }] }, actionOptions: () => opts,
       drawField() {}, battleMp: skill => skill.mp,
@@ -96,6 +97,17 @@ test('戦闘の6コマンドを順に表示し、スキル・奥義・道具を�
     assert.equal(itemSprite.attrs['data-item-icon'], 'hp');
     assert.equal(itemSprite.attrs['aria-hidden'], 'true');
 
+    context.data.balance={alchemy_v2:{enabled:true}};
+    opts.items.push({item:{id:'attack_single_fire_1',name:'火炎の結晶 ★1',effect:'alchemy_attack',description:'敵単体に炎属性ダメージ'},count:3,reason:''});
+    controls[4].events.click();
+    const filters=panel.contents.find(node=>node?.className==='row');
+    assert.ok(filters);
+    assert.deepEqual(filters.children.map(n=>n.textContent),['すべて','回復','強化','攻撃','弱体','その他']);
+    filters.children[3].events.click();
+    assert.equal(actionList().length,1);
+    assert.equal(actionList()[0].children[0].textContent,'火炎の結晶 ★1');
+    actionList()[0].events.click();
+    assert.deepEqual(selection,{type:'item',itemId:'attack_single_fire_1',sub:'item'});
     opts.flee = { reason: '逃げられない', rate: 0 };
     context.showCommand();
     const blockedFlee = panel.contents.find(node => node?.className === 'battle-commands').children[5];

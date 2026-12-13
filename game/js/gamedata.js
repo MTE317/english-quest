@@ -1,3 +1,4 @@
+import { installAlchemyV2 } from './alchemy-v2.js';
 import {installEncounterStatPreview} from './encounter-stat-preview.js';
 import { installStar1Encounters } from './world-star1-encounters.js';
 import {installIntroEquipmentTrial} from './intro-equipment-trial.js';
@@ -293,6 +294,7 @@ export function buildGameData(raw) {
   installRecipeUnlocks(world, raw.recipeUnlocks);
   installDropRefreshMaterials(world);
   installDropRefreshIncense(world);
+  installAlchemyV2(world);
   if (world.balance.loot_refresh?.active === true && fullWorld && world.monsterMaterialDrops) {
     installDropRefreshLineup(world);
     installExtraNamedDrops(world);
@@ -540,6 +542,7 @@ export function loadGameData({ publishEquipment = true } = {}) {
       if (raw.balance.loot_refresh?.publish === true && raw.monsterMaterialDrops) {
         raw.balance.loot_refresh = { ...raw.balance.loot_refresh, active: true };
       }
+      if(raw.balance.alchemy_v2?.publish===true&&raw.balance.loot_refresh?.active===true)raw.balance.alchemy_v2={...raw.balance.alchemy_v2,enabled:true};
       const retiredJobTables = new Set(['jobsAdvanced', 'jobUnlocks', 'jobWeaponApt', 'jobArmorApt', 'skills', 'jobMastery']);
       for (const key of ['jobsAdvanced', 'jobUnlocks', 'jobWeaponApt', 'jobArmorApt', 'skills', 'uniques', 'monsters', 'dungeons', 'dungeonFloors', 'dropTables', 'materials', 'jobMastery']) {
         // 今回の職業マスターへ旧拡張ファイルの職・技能を再混入させない。

@@ -64,7 +64,8 @@ export function createNewGame(data, partySpecs, { partySize = PARTY_SIZE } = {})
     ...(data.introCrafting ? { introRecipeGeneration: 1 } : {}),
     ...(data.monsterMaterialDrops ? { rankJobOfferingVersion: JOB_OFFERING_VERSION } : {}),
   };
-  if (data.worldRoutes?.version === 2 && data.worldRoutes.layout !== 'map1') delete game.items.return_feather;
+  if(data.balance?.alchemy_v2?.enabled)game.items.return_feather=1;
+  else if (data.worldRoutes?.version === 2 && data.worldRoutes.layout !== 'map1') delete game.items.return_feather;
   game.party = partySpecs.map((spec, i) => createMember(data, game, spec, i));
   if (data.basicJobRules) {
     for (const member of game.party) {

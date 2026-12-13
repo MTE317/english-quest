@@ -34,3 +34,22 @@ export function exchangeEssences(data, game, { sourceId, targetId, count }) {
   stock[targetId] = targetOwned + count;
   return `${source.name}×${spent}を${target.name}×${count}に交換した。`;
 }
+
+// 同等級・新IDの別系統を任意に混ぜて3対1。旧単系統交換は維持。
+export function exchangeMixedEssences(data,game,{sources,targetId,count=1}){
+ if(!essenceRefreshActive(data)||!Number.isSafeInteger(count)||count<1)throw Error('交換条件が不正です');
+ const target=data.essenceDefs.get(targetId),stock=game.storage.materials;
+ if(target?.essenceGradeVersion!==2||!Array.isArray(sources))throw Error('交換先が不正です');
+ const payment=new Map();
+ for(const row of sources){
+  const mat=data.essenceDefs.get(row.id);
+  if(row.id===targetId||mat?.essenceGradeVersion!==2||mat.essenceStage!==target.essenceStage||!Number.isSafeInteger(row.count)||row.count<1)throw Error('同等級の別系統を選択してください');
+  payment.set(row.id,(payment.get(row.id)??0)+row.count);
+ }
+ if([...payment.values()].reduce((a,b)=>a+b,0)!==3*count||[...payment].some(([id,n])=>(stock[id]??0)<n))throw Error('交換元の素材が足りません');
+ const owned=stock[targetId]??0;
+ if(!Number.isSafeInteger(owned)||owned<0||!Number.isSafeInteger(owned+count))throw Error('交換先の所持数が不正です');
+ for(const [id,n] of payment){stock[id]-=n;if(!stock[id])delete stock[id];}
+ stock[targetId]=owned+count;
+ return target.name+'×'+count+'に交換した。';
+}

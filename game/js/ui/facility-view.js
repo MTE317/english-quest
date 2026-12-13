@@ -1,3 +1,5 @@
+import { ALCHEMY_CATEGORIES, alchemyCategory } from '../alchemy-v2.js';
+import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear, RARITY_FIRST_IDS } from '../rarity-first.js?v=ordinary-rarity-ap-1';
 import { facilityLevel, rankForFacilityLevel } from '../facilities.js';
 import { availableJobs } from '../growth.js?v=status-after-mnd-1';
@@ -81,7 +83,39 @@ function recipePagination(page, goto) {
     button('last', '⇥', '最後のページへ', page.pages - 1, atEnd));
 }
 
+function alchemyV2View(data,g,act,selection){
+  const deck=el('section'), recipes=availableAlchemyRecipes(data,g);
+  const categories=ALCHEMY_CATEGORIES;
+  if(!categories.some(([id])=>id===selection.alchemyCategory))selection.alchemyCategory='buff';
+  function draw(){
+    const rows=recipes.filter(r=>alchemyCategory(data.items.get(r.result))===selection.alchemyCategory);
+    const stars=[...new Set(rows.map(r=>data.items.get(r.result).alchemyV2.star))].sort((a,b)=>a-b);
+    if(!stars.includes(selection.alchemyStar))selection.alchemyStar=stars[0];
+    const filtered=rows.filter(r=>data.items.get(r.result).alchemyV2.star===selection.alchemyStar);
+    const recipe=filtered.find(r=>r.id===selection.brew)??filtered[0];
+    selection.brew=recipe?.id;
+    const item=recipe&&data.items.get(recipe.result);
+    const controls=el('div',{class:'row'},
+      select('分類 ',categories,v=>{selection.alchemyCategory=v;draw();deck.querySelector('.brew-kind select')?.focus({preventScroll:true});},selection.alchemyCategory,'brew-kind'),
+      select('★ ',stars.map(s=>[String(s),'★'+s]),v=>{selection.alchemyStar=Number(v);draw();deck.querySelector('.brew-star select')?.focus({preventScroll:true});},String(selection.alchemyStar),'brew-star'));
+    render(deck,controls,workshopCatalog(filtered.map(r=>({id:r.id,name:data.items.get(r.result).name,caption:'所持 '+(g.items[r.result]??0)+'個',icon:()=>itemIcon(data.items.get(r.result))})),recipe?.id,id=>{selection.brew=id;draw();focusSelectedRecipe(deck);},item?[
+      el('header',{},itemIcon(item),heading(item.name)),
+      el('p',{class:'shop-description'},item.description),
+      item.effect==='alchemy_attack'?el('p',{class:'small muted'},'基礎威力（暫定）：'+item.value):null,
+      ...parseMaterialNeed(data,recipe.materials).map(need=>{
+        const stock=Object.entries(g.storage.materials).filter(([id])=>matchesNeed(data,id,need)).reduce((n,[,count])=>n+count,0);
+        return el('p',{class:'small '+(stock<need.count?'error':'')},need.text+' ×'+need.count+'（所持 '+stock+'）');
+      }),
+      el('p',{class:'small'},'調合費：'+recipe.gold.toLocaleString()+' G（所持 '+g.gold.toLocaleString()+' G）'),
+      el('p',{class:'small'},'完成 '+recipe.qty+'個 ／ 所持 '+(g.items[item.id]??0)+'個'),
+      btn('調合する',()=>act(game=>brew(data,game,recipe)),!canBrew(data,g,recipe))
+    ]:[],'作れるレシピがありません。'));
+  }
+  draw();return deck;
+}
+
 function alchemyView(data, g, act, selection) {
+  if(data.balance?.alchemy_v2?.enabled)return alchemyV2View(data,g,act,selection);
   const allRecipes = availableAlchemyRecipes(data, g);
   const dropRefresh = data.balance?.loot_refresh?.active === true;
   const deck = el('section');
@@ -143,12 +177,30 @@ function materialConversionView(data, g, act) {
       el('ul', {}, reserved.map(source => el('li', {}, source.name + ' ×' + source.reserved)))) : null,
     btn('一括変換', () => act(game => convertMaterials(data, game, {})), !groups.some(row => row.output)),
     !groups.length ? el('p', { class: 'muted' }, '変換できる通常素材をまだ持っていません。冒険で素材を持ち帰ってください。') : null),
+    data.balance?.alchemy_v2?.enabled ? mixedEssenceView(data,g,act,essences) : null,
     essences.length && data.essences.exchangeCost ? essenceExchangeView(data, g, act, essences, owned) : null,
     heading('エッセンスの所持数'),
     ...owned.map(m => el('p', { class: 'small' }, m.name + ' ×' + g.storage.materials[m.id])),
     !owned.length ? el('p', { class: 'muted' }, 'まだエッセンスを持っていません。') : null);
 }
 
+function mixedEssenceView(data,g,act,essences){
+  const deck=el('section',{class:'panel'});
+  const available=essences.filter(m=>m.essenceGradeVersion===2);
+  let grade=1,target='',payment={};
+  function draw(){
+    const candidates=available.filter(m=>m.essenceStage===grade);
+    const sources=candidates.filter(m=>m.id!==target&&(g.storage.materials[m.id]??0)>0);
+    const total=Object.values(payment).reduce((n,v)=>n+v,0);
+    render(deck,heading('同等級の混合交換'),
+      select('等級 ',[1,2,3,4,5].map(n=>[String(n),['Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ'][n-1]]),v=>{grade=Number(v);target='';payment={};draw();},String(grade)),
+      select('交換先 ',[['','選択'],...candidates.map(m=>[m.id,m.name])],v=>{target=v;payment={};draw();},target),
+      target?el('div',{},sources.map(m=>el('div',{class:'row'},el('span',{},m.name+'（所持 '+g.storage.materials[m.id]+'）'),btn('−',()=>{payment[m.id]--;draw();},!(payment[m.id]>0)),el('span',{},String(payment[m.id]??0)),btn('+',()=>{payment[m.id]=(payment[m.id]??0)+1;draw();},total>=3||(payment[m.id]??0)>=g.storage.materials[m.id])))):null,
+      el('p',{class:'small','aria-live':'polite'},'消費 '+total+' / 3 個'),
+      btn('1個交換する',()=>act(game=>exchangeMixedEssences(data,game,{targetId:target,sources:Object.entries(payment).filter(([,count])=>count>0).map(([id,count])=>({id,count}))})),!target||total!==3));
+  }
+  draw();return deck;
+}
 function essenceExchangeView(data, g, act, essences, owned) {
   const cost = essenceExchangeCost(data);
   const sources = owned.filter(m => essenceExchangeLimit(data, g, m.id) > 0);

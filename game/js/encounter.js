@@ -1,3 +1,4 @@
+import { monsterLurePatternWeight } from './alchemy-v2.js';
 import { usesAffixV2 } from './affix-rulebook-v2.js?v=status-after-mnd-1';
 // 出てくる敵を決める（ダンジョンと階から）。
 import { makeEnemy } from './battle.js?v=enemy-tactics-map5-1';
@@ -72,7 +73,7 @@ export function bountyProbability(data, game, dungeonId, accepted, lure = false,
   const base = baseOverride ?? data.dropTables.get(dungeonId)?.bountyChance ?? 0;
   const passive = Math.min(.10, Math.max(0, ...(game.party ?? []).map(member => memberMods(data, member).bounty_chance ?? 0)));
   const gear = (game.party ?? []).some(member => (!usesAffixV2(data,game.affixRulesGeneration??0)||member.hp>0) && affixSum(member, 'BOUNTY_CHANCE', data, {includeFixed:false}) > 0) ? .05 : 0;
-  const item = lure ? (data.items.get('bounty_lure')?.value ?? 0) / 100 : 0;
+  const item = typeof lure==='number'?lure/100:lure ? (data.items.get('bounty_lure')?.value ?? 0) / 100 : 0;
   return Math.min(rules.bounty_chance_cap ?? .8,
     Math.max(0, (accepted ? rules.bounty_quest_chance ?? .4 : base) + passive + gear + item));
 }
@@ -200,9 +201,9 @@ function scaleEnemy(enemy, scale) {
   return enemy;
 }
 
-function authoredEncounter(data,dungeonId,formation,rng,{season,elites,maxElites,scale}) {
+function authoredEncounter(data,dungeonId,formation,rng,{season,elites,maxElites,scale,monsterLure}) {
   const count=Number(drawWeighted(Object.entries(formation.counts),rng,([,weight])=>weight)[0]);
-  const chosen=drawWeighted(formation.patterns.filter(p=>p.count===count),rng,p=>p.weight);
+  const chosen=drawWeighted(formation.patterns.filter(p=>p.count===count),rng,p=>p.weight*(monsterLure?monsterLurePatternWeight(data,monsterLure,p):1));
   const ids=[...chosen.enemies];
   const variant=chosen.seasonal_variants[season];
   const seasonalVariant=variant && rng()<variant.chance ? variant.to : null;
@@ -231,7 +232,7 @@ function authoredEncounter(data,dungeonId,formation,rng,{season,elites,maxElites
 }
 
 export function makeEncounter(data, dungeonId, floor, rng, {
-  boss = false, season, bountyId, elites = false, quests = [], maxElites = Infinity, rowOverride = null,
+  boss = false, season, bountyId, elites = false, quests = [], maxElites = Infinity, rowOverride = null, monsterLure=null,
 } = {}) {
   const row = rowOverride ?? floorRow(data, dungeonId, floor);
   const world = data.worldRoutes?.nodes.find(node => node.id === dungeonId);
@@ -249,7 +250,7 @@ export function makeEncounter(data, dungeonId, floor, rng, {
       }));
     }
     if (!boss && row.worldEncounter?.formation) {
-      return authoredEncounter(data, dungeonId, row.worldEncounter.formation, rng, {season, elites, maxElites, scale: redesigned ? null : ordinaryScale ?? row.worldCombatScale});
+      return authoredEncounter(data, dungeonId, row.worldEncounter.formation, rng, {season, elites, maxElites, monsterLure, scale: redesigned ? null : ordinaryScale ?? row.worldCombatScale});
     }
     const profile = row.worldEncounter ?? world;
     const count = boss ? 1 : Math.min(5, profile.counts[0] + Math.floor(rng() * (profile.counts[1] - profile.counts[0] + 1)));

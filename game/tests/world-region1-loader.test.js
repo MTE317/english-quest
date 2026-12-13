@@ -47,8 +47,11 @@ test('ブラウザの読込経路で新旧地図と帰還の羽の初期配布�
   game.gold = 20_000;
   brew(data, game, recipe);
   assert.equal(game.items.return_feather, 10);
-  assert.equal(canBrew(data, game, recipe), false);
-  assert.throws(() => brew(data, game, recipe), /10個まで/);
-  assert.equal(game.gold, 10_000);
-  assert.equal(game.storage.materials.mana_star_1, 5);
+  // 調合刷新の帰還の羽は10個を超えても作成可能（旧上限の撤廃）。
+  assert.equal(data.balance.alchemy_v2.enabled,true);
+  assert.equal(canBrew(data, game, recipe), true);
+  brew(data,game,recipe);
+  assert.equal(game.items.return_feather,11);
+  assert.equal(game.gold,0);
+  assert.equal(game.storage.materials.mana_star_1,undefined);
 });
