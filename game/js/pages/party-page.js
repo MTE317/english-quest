@@ -15,12 +15,12 @@ import { createNewGame, defaultPartySpecs, normalizeSessionGame } from '../game-
 import {
   computeStats, equipmentAttackPreview, SLOTS, SLOT_LABEL, STAT_LABEL, equipFromStorage, equipRecommended, unequip, gearDef,
   aptitudeGrade, xpToNext, levelCap, gainXp, makeGear,
-} from '../character.js?v=status-after-mnd-1';
+} from '../character.js?v=job-change-auto-equipment-2';
 import {
   availableJobs, jobPaths, isLearned, learnBlock, learnAndEquipSkill, equipBlock, equipSkill, unequipSkill, capacity, usedCapacity,
   commonApCost, commonBlock, isCommonRetired, learnCommon, visibleCommonPassives, isJobMastered,
   skillMaxLevel, learnedSkillLevel, effectiveSkill, upgradeSkillBlock, upgradeSkill, skillWeaponBlock,
-} from '../growth.js?v=status-after-mnd-1';
+} from '../growth.js?v=job-change-auto-equipment-2';
 import { skillMp } from '../battle.js?v=enemy-tactics-map5-1';
 import { elementResistancePanel } from '../ui/element-resistance.js?v=forest-approach-1';
 import { statusSusceptibilityPanel } from '../ui/status-susceptibility.js?v=forest-approach-1';

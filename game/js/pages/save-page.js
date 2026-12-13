@@ -5,7 +5,7 @@ import { normalizeSessionGame } from '../game-state.js?v=starter-gear-schema-3';
 import { GameSession } from '../save.js?v=battle-settlement-1';
 import { LearningStore } from '../storage.js?v=adventure-learning-1';
 import { loadGameData } from '../gamedata.js?v=starter-gear-schema-3';
-import { gainXp, makeGear, partyCanAct } from '../character.js?v=status-after-mnd-1';
+import { gainXp, makeGear, partyCanAct } from '../character.js?v=job-change-auto-equipment-2';
 import { el, render } from '../dom.js?v=skill-growth-2';
 
 const view = document.getElementById('view');

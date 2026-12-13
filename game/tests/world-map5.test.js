@@ -157,7 +157,7 @@ test('零号の終盤の大技は技名を表示し、次から連続して威�
   }
 });
 
-test('40/44/45固定ボスから逃げても戦闘を飛ばせない。40中ボスは地域ボス名声を追加しない',()=>{
+test('40/44/45固定ボスから逃げても戦闘を飛ばせない。公開遠征に旧名声報酬が復活しない',()=>{
   for(const [key,targets] of [['40',[4]],['44',[3,7]],['45',[5,10]]]){
     let {storage,s}=fixture();
     s.game.worldJourney.visited.push(key);
@@ -180,10 +180,8 @@ test('40/44/45固定ボスから逃げても戦闘を飛ばせない。40中ボ�
       assert.equal(s.run.battle.enemies[0].hp,original.maxHp);
       assert.equal(s.run.battle.enemies[0].mp,original.maxMp);
       win(s);
-      if(key==='40'){
-        assert.ok(!s.game.guildRecords.bosses.includes(original.monsterId));
-        assert.ok(!s.run.guildPoints.some(log=>log.label.startsWith('ボス ')));
-      }
+      assert.equal(s.run.guildPoints,undefined);
+      assert.ok(!s.game.guildRecords.bosses.includes(original.monsterId));
     }
     assert.equal(s.run.state,'cleared');
   }

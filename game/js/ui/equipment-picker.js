@@ -1,7 +1,7 @@
 import { usesEquipmentWeight, weightLabel } from '../equipment-weight.js';
 import { el, render } from '../dom.js?v=skill-growth-2';
 import { equipmentEffectLine, equipmentJobList } from './equipment-effect-display.js?v=status-after-mnd-1';
-import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=status-after-mnd-1';
+import { gearDef, SLOT_LABEL, canEquip } from '../character.js?v=job-change-auto-equipment-2';
 import { weaponCategoryFeature } from '../individual-equipment.js?v=status-after-mnd-1';
 import { equipmentIcon } from './equipment-icons.js?v=item-pixel-1';
 import { uiIcon } from './pixel-icons.js?v=skill-growth-2';

@@ -2,7 +2,7 @@ import { activeRewardProfile } from './monster-rewards.js?v=status-after-mnd-1';
 // 名声ポイント：クエストの代わりに、遠征での「初めて」と強敵の討伐で入る。
 // 倍率は data/balance.json の guild_points、★ごとの基本値は base_by_star。
 // 旧遠征では巻き戻し、新しい地域の遠征では名声と付与済み記録を同時に残す。
-import { monsterUnlocks, catalogMonsters } from './monster-catalog.js?v=guild-points-1';
+import { monsterUnlocks, catalogMonsters } from './monster-catalog.js?v=catalog-unlocks-5-1';
 import { worldNode } from './world-journey.js?v=expedition-days-1';
 
 const rules = (data) => data.balance.guild_points ?? {};

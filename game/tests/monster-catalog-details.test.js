@@ -45,7 +45,7 @@ test('図鑑の行動・能力は公開遠征の現行値と一致し、未遭�
   try {
     const view=count=>{
       game.catalog.defeats={[monster.id]:count};
-      return monsterCatalogDetail(data,game,monster).map(n=>n.textContent).join(' ');
+      return monsterCatalogDetail(data,game,monster).filter(Boolean).map(n=>n.textContent).join(' ');
     };
     assert.doesNotMatch(view(0),/花羽の風|しびれ花粉|魔素/);
     assert.match(view(1),/花羽の風/);

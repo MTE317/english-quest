@@ -78,7 +78,7 @@
       "head": null,
       "body": {
         "uid": 6,
-        "id": "light_body_starter",
+        "id": "light_body_t2",
         "enh": 0,
         "rarity": "common",
         "affixes": {},
@@ -242,7 +242,7 @@
       },
       {
         "uid": 12,
-        "id": "light_body_starter",
+        "id": "light_body_t2",
         "enh": 0,
         "rarity": "common",
         "affixes": {},
@@ -252,7 +252,7 @@
       },
       {
         "uid": 4,
-        "id": "heavy_body_starter",
+        "id": "heavy_body_t2",
         "enh": 0,
         "rarity": "common",
         "affixes": {},
@@ -262,7 +262,7 @@
       },
       {
         "uid": 2,
-        "id": "heavy_body_starter",
+        "id": "heavy_body_t2",
         "enh": 0,
         "rarity": "common",
         "affixes": {},

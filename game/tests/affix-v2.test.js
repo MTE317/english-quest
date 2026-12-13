@@ -128,7 +128,7 @@ test('affixes retain raw values across enhancement levels and still receive elig
   assert.match(rerollBlockReason(data,def,gear,'BOUNTY_CHANCE'),/できません/);
   reroll(data,game,gear,'STR',()=>0);
   assert.notEqual(gear.affixes.STR,10);
-  assert.equal(gear.affixValueContext.STR.workshopMultiplier,1.3);
+  assert.equal(gear.affixValueContext.STR.workshopMultiplier,facilityValueMul(data,game));
   assert.equal(gear.affixOrigins.STR,'common');
   assert.equal(gear.affixes.BOUNTY_CHANCE,5);
   assert.equal(gear.uid,before.uid);

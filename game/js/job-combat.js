@@ -8,8 +8,8 @@ import { battleCombatGeneration, DEX_COMBAT } from './combat-rulebook.js?v=mnd-h
 import { generatedShieldAmount } from './affix-combat-v2.js?v=status-after-mnd-1';
 import { skillEquipmentBlock } from './skill-equipment.js?v=shield-skills-1';
 // 職業の技能効果。数値は技能マスタ、蓄積は戦闘オブジェクトへ保存する。
-import { effectiveSkill } from './growth.js?v=status-after-mnd-1';
-import { gearDef, maxHp, maxMp } from './character.js?v=status-after-mnd-1';
+import { effectiveSkill } from './growth.js?v=job-change-auto-equipment-2';
+import { gearDef, maxHp, maxMp } from './character.js?v=job-change-auto-equipment-2';
 import { refreshSkillAvailable, usesSkillRefresh } from './skill-refresh.js';
 
 export const masterTags = (skill) => skill?.effect?.tags ?? [];

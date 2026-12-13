@@ -32,10 +32,10 @@ import { migrateRecipeProgress, queueRecipeUnlockNotice, recordRecipeArrival, re
 import { applyEnemyTacticsForRun, currentEnemyTacticsRevision } from './enemy-tactics-rollout.js?v=7';
 import { makeEncounter, floorRow, planBounty, planWorldBounty, makeWorldBountyOffer, bountyProbability } from './encounter.js?v=forest-approach-1';
 import { rollBattleLoot, addToBackpack, swapIntoBackpack, unloadBackpack } from './loot.js?v=status-after-mnd-1';
-import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=status-after-mnd-1';
+import { gainXp, maxHp, maxMp, partyCanAct } from './character.js?v=job-change-auto-equipment-2';
 import { calendarOf } from './town.js?v=late-boss-scope-1';
 import { discoverJobs, recordStoredMaterials } from './temple.js?v=town-recovery-1';
-import { memberMods } from './growth.js?v=status-after-mnd-1';
+import { memberMods } from './growth.js?v=job-change-auto-equipment-2';
 import { planExploration, resolveExploration, commitExploration, explorationEntryAllowed } from './exploration.js?v=forest-approach-1';
 import { isTrialDungeonUnlocked, TRIAL_DUNGEON_IDS } from './world-map.js?v=canyon-public-1';
 

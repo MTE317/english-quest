@@ -1,9 +1,9 @@
 import { definitionWeight, usesEquipmentWeight } from './equipment-weight.js';
 import { aptitudeGrade, canEquip, computeStats, equipFromStorage, equipmentAttackPreview, equipmentPerformance,
-  gearAffixValue, gearDef, gearFixedEffects, legacyEnchantTotals, slotAcceptsGear, STAT_LABEL } from './character.js?v=status-after-mnd-1';
+  gearAffixValue, gearDef, gearFixedEffects, legacyEnchantTotals, slotAcceptsGear, STAT_LABEL } from './character.js?v=job-change-auto-equipment-2';
 import { equippedShieldType } from './skill-equipment.js?v=shield-skills-1';
 import { weaponHands } from './dual-wield.js?v=dual-wield-1';
-import { effectiveSkill, skillWeaponBlock } from './growth.js?v=status-after-mnd-1';
+import { effectiveSkill, skillWeaponBlock } from './growth.js?v=job-change-auto-equipment-2';
 import { activeHealingGeneration, DEX_COMBAT, memberCombatGeneration, playerStatKeys } from './combat-rulebook.js?v=mnd-healing-1';
 import { equipmentEffectValue, gearRarity, gearRarityLabel } from './equipment-scaling.js?v=rarity-release-1';
 import { effectDisplay, equipmentPercentDisplay } from './equipment-effects.js?v=rarity-release-1';
