@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-labelledby="title desc">
+<title id="title">English Quest STEP4: AP・ゴールドの自然進行比較</title>
+<desc id="desc">標準方策・本線、各案のシード中央値。獲得、支出、全滅時ゴールド喪失の別表示。APはパーティー合計。</desc>
+<rect width="100%" height="100%" fill="#fff"/>
+<g font-family="system-ui,sans-serif" font-size="13" fill="#18233b">
+<text x="24" y="29" font-weight="bold" font-size="21">標準方策・本線：APとゴールドの収支</text>
+<text x="24" y="53" >各案のシード中央値。APは6人の合計。支出と全滅喪失は別集計。</text>
+<text x="140" y="77" >AP獲得 / 消費</text>
+<text x="600" y="77" >G収入 / 支出 / 全滅喪失</text>
+<rect x="12" y="85" width="1096.00" height="43" fill="#f1f5fa"/>
+<text x="24" y="106" font-weight="bold">A</text>
+<rect x="140" y="88" width="287.17" height="8" fill="#2852a8"/>
+<rect x="140" y="100" width="12.43" height="8" fill="#087a63"/>
+<text x="448" y="97" >64,578.5</text>
+<text x="448" y="111" >2,795</text>
+<rect x="600" y="88" width="295.40" height="8" fill="#2852a8"/>
+<rect x="600" y="100" width="15.38" height="8" fill="#087a63"/>
+<rect x="600" y="112" width="93.94" height="8" fill="#b74733"/>
+<text x="908" y="97" >1,520,537.5</text>
+<text x="908" y="109" >79,155</text>
+<text x="908" y="121" >483,550</text>
+<text x="24" y="150" font-weight="bold">B</text>
+<rect x="140" y="132" width="223.08" height="8" fill="#2852a8"/>
+<rect x="140" y="144" width="12.43" height="8" fill="#087a63"/>
+<text x="448" y="141" >50,165.5</text>
+<text x="448" y="155" >2,795</text>
+<rect x="600" y="132" width="300.00" height="8" fill="#2852a8"/>
+<rect x="600" y="144" width="16.91" height="8" fill="#087a63"/>
+<rect x="600" y="156" width="101.00" height="8" fill="#b74733"/>
+<text x="908" y="141" >1,544,240</text>
+<text x="908" y="153" >87,065</text>
+<text x="908" y="165" >519,870</text>
+<rect x="12" y="173" width="1096.00" height="43" fill="#f1f5fa"/>
+<text x="24" y="194" font-weight="bold">C</text>
+<rect x="140" y="176" width="147.70" height="8" fill="#2852a8"/>
+<rect x="140" y="188" width="12.43" height="8" fill="#087a63"/>
+<text x="448" y="185" >33,214.5</text>
+<text x="448" y="199" >2,795</text>
+<rect x="600" y="176" width="296.20" height="8" fill="#2852a8"/>
+<rect x="600" y="188" width="16.81" height="8" fill="#087a63"/>
+<rect x="600" y="200" width="92.67" height="8" fill="#b74733"/>
+<text x="908" y="185" >1,524,675</text>
+<text x="908" y="197" >86,515</text>
+<text x="908" y="209" >477,020</text>
+<text x="24" y="238" font-weight="bold">D</text>
+<rect x="140" y="220" width="206.43" height="8" fill="#2852a8"/>
+<rect x="140" y="232" width="12.43" height="8" fill="#087a63"/>
+<text x="448" y="229" >46,423</text>
+<text x="448" y="243" >2,795</text>
+<rect x="600" y="220" width="295.40" height="8" fill="#2852a8"/>
+<rect x="600" y="232" width="15.38" height="8" fill="#087a63"/>
+<rect x="600" y="244" width="93.94" height="8" fill="#b74733"/>
+<text x="908" y="229" >1,520,537.5</text>
+<text x="908" y="241" >79,155</text>
+<text x="908" y="253" >483,550</text>
+<rect x="12" y="261" width="1096.00" height="43" fill="#f1f5fa"/>
+<text x="24" y="282" font-weight="bold">E</text>
+<rect x="140" y="264" width="300.00" height="8" fill="#2852a8"/>
+<rect x="140" y="276" width="13.36" height="8" fill="#087a63"/>
+<text x="448" y="273" >67,464</text>
+<text x="448" y="287" >3,005</text>
+<rect x="600" y="264" width="297.89" height="8" fill="#2852a8"/>
+<rect x="600" y="276" width="16.42" height="8" fill="#087a63"/>
+<rect x="600" y="288" width="100.44" height="8" fill="#b74733"/>
+<text x="908" y="273" >1,533,397.5</text>
+<text x="908" y="285" >84,515</text>
+<text x="908" y="297" >517,035</text>
+<text x="24" y="326" font-weight="bold">F</text>
+<rect x="140" y="308" width="213.40" height="8" fill="#2852a8"/>
+<rect x="140" y="320" width="12.43" height="8" fill="#087a63"/>
+<text x="448" y="317" >47,990.5</text>
+<text x="448" y="331" >2,795</text>
+<rect x="600" y="308" width="295.40" height="8" fill="#2852a8"/>
+<rect x="600" y="320" width="15.38" height="8" fill="#087a63"/>
+<rect x="600" y="332" width="93.94" height="8" fill="#b74733"/>
+<text x="908" y="317" >1,520,537.5</text>
+<text x="908" y="329" >79,155</text>
+<text x="908" y="341" >483,550</text>
+<rect x="12" y="349" width="1096.00" height="43" fill="#f1f5fa"/>
+<text x="24" y="370" font-weight="bold">G-income</text>
+<rect x="140" y="352" width="287.17" height="8" fill="#2852a8"/>
+<rect x="140" y="364" width="12.43" height="8" fill="#087a63"/>
+<text x="448" y="361" >64,578.5</text>
+<text x="448" y="375" >2,795</text>
+<rect x="600" y="352" width="270.83" height="8" fill="#2852a8"/>
+<rect x="600" y="364" width="15.38" height="8" fill="#087a63"/>
+<rect x="600" y="376" width="84.63" height="8" fill="#b74733"/>
+<text x="908" y="361" >1,394,082.5</text>
+<text x="908" y="373" >79,155</text>
+<text x="908" y="385" >435,635</text>
+<text x="24" y="414" font-weight="bold">G-fees</text>
+<rect x="140" y="396" width="287.17" height="8" fill="#2852a8"/>
+<rect x="140" y="408" width="12.43" height="8" fill="#087a63"/>
+<text x="448" y="405" >64,578.5</text>
+<text x="448" y="419" >2,795</text>
+<rect x="600" y="396" width="295.40" height="8" fill="#2852a8"/>
+<rect x="600" y="408" width="14.33" height="8" fill="#087a63"/>
+<rect x="600" y="420" width="93.94" height="8" fill="#b74733"/>
+<text x="908" y="405" >1,520,537.5</text>
+<text x="908" y="417" >73,760</text>
+<text x="908" y="429" >483,550</text>
+<rect x="12" y="437" width="1096.00" height="43" fill="#f1f5fa"/>
+<text x="24" y="458" font-weight="bold">Mix</text>
+<rect x="140" y="440" width="213.40" height="8" fill="#2852a8"/>
+<rect x="140" y="452" width="12.43" height="8" fill="#087a63"/>
+<text x="448" y="449" >47,990.5</text>
+<text x="448" y="463" >2,795</text>
+<rect x="600" y="440" width="270.83" height="8" fill="#2852a8"/>
+<rect x="600" y="452" width="14.33" height="8" fill="#087a63"/>
+<rect x="600" y="464" width="84.63" height="8" fill="#b74733"/>
+<text x="908" y="449" >1,394,082.5</text>
+<text x="908" y="461" >73,760</text>
+<text x="908" y="473" >435,635</text>
+</g>
+</svg>

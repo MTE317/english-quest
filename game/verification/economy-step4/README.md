@@ -27,7 +27,7 @@ APは1人単位の貯蓄と用途を区別する。表の「PT計」は6人の�
 ## 資料
 
 - [APの調査・候補](ap-design.md) / [全50職の育成費用](ap-jobs.csv) / [849技能/AP明細](ap-skills.csv) / [AP報酬分布](ap-income.csv) / [4つの育成モデル](ap-builds.csv)
-- 自然進行の計測と各資源の最終判断は結果資料に分離する。
+- [結論・自然進行の比較・推奨値](findings.md) / [STEP5用台帳](step5-reference.csv) / [全案比較](summary.csv) / [★別比較](stages.csv)
 
 ## 計測上の読み方
 
@@ -39,7 +39,7 @@ APは1人単位の貯蓄と用途を区別する。表の「PT計」は6人の�
 
 ## 集計の出力
 
-[自然進行の計測ワークフロー](../../../.github/workflows/economy-step4.yml)では、同じSHAの全シードを照合した結果を `step4-complete-report` にまとめる。
+[自然進行の計測ワークフロー](../../../.github/workflows/economy-step4.yml)と[統合集計](https://github.com/MTE317/english-quest/actions/runs/49105336850)では、測定のSHAと各シードを照合した結果を `step4-complete-report` にまとめる。
 
 | ファイル | 読み方 |
 |---|---|
