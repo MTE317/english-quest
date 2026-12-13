@@ -67,7 +67,7 @@ export function guildHabitatView(data, game, currentSeason, state, onBuy) {
     render(panel, heading,
       el('p', {class:'habitat-summary'}, el('strong', {}, `全${floors}階`),
         dropInfo ? null : el('strong', {}, `討伐レシピ ${recipes.unlocked}/${recipes.total}`)),
-      showSiteDropRates(dropInfo),
+      showSiteDropRates(dropInfo,data),
       el('p', {class:'small muted'}, '購入済み。対象季節でも出現を保証するものではありません。'),
       grid, details);
   };
