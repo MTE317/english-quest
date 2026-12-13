@@ -2,7 +2,7 @@
   "alchemy_v2": {"enabled": false, "publish": true, "maxStar": 7},
   "encounter_stat_preview": [
     {
-      "star": 1, "revision": 1, "enabled": true,
+      "star": 1, "revision": 1, "enabled": false,
       "profiles": {
         "goblin": {"level":5,"hp":629,"str":80,"mag":50,"def":25,"res":19,"spd":22,"mp":8},
         "slime": {"level":1,"hp":324,"str":24,"mag":24,"def":11,"res":8,"spd":16,"mp":7},
@@ -465,6 +465,15 @@
         "map5_null_orthez": {"level":68,"hp":9180,"str":1932,"mag":642,"def":84,"res":93,"spd":54,"mp":69},
         "map5_null_rheza": {"level":61,"hp":3727,"str":595,"mag":394,"def":63,"res":69,"spd":83,"mp":25},
         "map5_null_zenrak": {"level":67,"hp":4012,"str":607,"mag":448,"def":68,"res":85,"spd":74,"mp":32}
+      }
+    },
+    {
+      "star": 1, "revision": 2, "enabled": true,
+      "profiles": {
+        "goblin": {"level":5,"hp":629,"str":80,"mag":50,"def":25,"res":19,"spd":22,"mp":8},
+        "map1_old_road_knight": {"level":10,"hp":2100,"mp":16,"str":106,"mag":50,"def":30,"res":24,"spd":31},
+        "slime": {"level":1,"hp":324,"str":24,"mag":24,"def":11,"res":8,"spd":16,"mp":7},
+        "wolf_pup": {"level":6,"hp":380,"str":66,"mag":39,"def":14,"res":14,"spd":35,"mp":7}
       }
     }
   ],
