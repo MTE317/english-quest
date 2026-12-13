@@ -699,7 +699,8 @@ export function afterBattle(data, session, updateTown) {
       g.party.forEach((m, i) => {
         const xp = r.xp[i];
         const ap = r.ap[i];
-        const levels = gainXp(data, m, xp);
+        // Do not use carried XP to level up on a zero-EXP victory.
+        const levels = xp > 0 ? gainXp(data, m, xp) : 0;
         gainAp(data, m, ap);
         run.earned.xp += xp;
         growth.push({ xp, ap, levels });

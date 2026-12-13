@@ -18,7 +18,7 @@ export function collect(files,{expected}={}){
   for(const [profile,arm] of Object.entries(doc.results)){
    const mode=doc.step2GearFlow??(name.includes('-feather')?'early-feather':'observe');
    const key=doc.arm??(mode==='early-feather'?doc.step2Xp+'-feather':mode==='prepared-feather'?doc.step2Xp+'-prepared-feather':doc.step2Xp);
-   assert.match(key,/^[A-E](?:-(?:prepared-)?feather)?$/);
+   assert.match(key,/^[A-EP](?:-(?:prepared-)?feather)?$/);
    const label=expected?.every(x=>!x.includes('/')) ? key : profile+'/'+key;
    const item=arms.get(label)??{profile,key,rows:new Map(),commits:new Set()};
    if(doc.commit)item.commits.add(doc.commit);

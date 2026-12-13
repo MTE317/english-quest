@@ -362,7 +362,7 @@ function showMember(index, tab = 'skills', selectedSlot = null, { scroll = true,
       if (mode === 'status') return render(body, statusSusceptibilityPanel(data, session.game, index));
       if (mode === 'elements') return render(body, elementResistancePanel(data, session.game, index));
       render(body,
-        el('p', { class: 'muted small ability-next-level' }, m.lv < cap ? `次のレベルまで ${xpToNext(data, m.lv) - m.xp}` : '最大レベル'),
+        el('p', { class: 'muted small ability-next-level' }, m.lv < cap ? `次のレベルまで ${Math.max(0, xpToNext(data, m.lv) - m.xp)}` : '最大レベル'),
         statGrid('基礎能力', baseRows),
         statGrid('戦闘能力', combatRows),
         effectPanel(),

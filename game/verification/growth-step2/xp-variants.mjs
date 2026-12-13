@@ -1,8 +1,9 @@
 // For review simulations only; the browser never imports this module.
 import {dropRefreshRole} from '../../js/drop-refresh.js';
+import {SMOOTH_XP_EXPR} from '../growth-step25/reference.mjs';
 import {fixedBattleRewards} from '../../js/monster-rewards.js';
 
-export const XP_VARIANTS=['A','B','C','D','E'];
+export const XP_VARIANTS=['A','B','C','D','E','P'];
 const assertVariant=variant=>{
   if(!XP_VARIANTS.includes(variant)) throw new RangeError('Unknown XP variant: '+variant);
 };
@@ -11,7 +12,8 @@ export function xpVariantData(data,variant='A'){
   if(variant==='A'||variant==='D')return data;
   const player=data.balance.player, current=String(player.xp_to_next);
   let xp_to_next;
-  if(variant==='E'){
+  if(variant==='P')xp_to_next=SMOOTH_XP_EXPR;
+  else if(variant==='E'){
     // Match the live curve through Lv10, then add 150 EXP for each extra level.
     xp_to_next='('+current.replace(/\bLv\b/g,'min(Lv, 10)')+') + 150 * max(0, Lv - 10)';
   }else{

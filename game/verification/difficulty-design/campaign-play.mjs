@@ -46,7 +46,10 @@ if(process.argv.includes('--legacy-enemy-stats')) delete liveData.encounterStatP
 const step2Xp=process.argv.find(x=>x.startsWith('--step2-xp='))?.split('=')[1];
 assert(!step2Xp||publicAudit&&!equipmentAudit&&!star2StatsPilot,'STEP2 uses public rules without other balance pilots');
 const xpTrial=step2Xp?await import('../growth-step2/xp-variants.mjs'):null;
-const data=xpTrial?xpTrial.xpVariantData(liveData,step2Xp):(star2StatsPilot?withStar2EnemyStats(liveData):liveData);
+const step25Reference=process.argv.includes('--step25-reference');
+assert(!step25Reference||['A','C','P'].includes(step2Xp),'STEP2.5 uses the historical A/C or smooth C-prime');
+const xpInput=step25Reference?(await import('../growth-step25/reference.mjs')).xpReference(liveData):liveData;
+const data=xpTrial?xpTrial.xpVariantData(xpInput,step2Xp):(star2StatsPilot?withStar2EnemyStats(liveData):liveData);
 if(equipmentAudit){
  assert(publicAudit && ['current','weight','refresh'].includes(equipmentAudit),'choose current, weight or refresh in the public campaign');
  assert(!data.introEquipmentTrial,'A/B analysis starts from the explicit unpublished equipment control');
@@ -1143,7 +1146,7 @@ function summary(rows){
   rank:rows.reduce((m,r)=>(add(m,r.rank,1),m),{}),halts:rows.filter(x=>x.halt).map(x=>x.halt)
  };
 }
-const results={limit,perCase,seedStart,...(step2Xp?{step2Xp,step2GearFlow:process.argv.find(x=>x.startsWith('--step2-gear-flow='))?.split('=')[1]??'observe'}:{}),...(process.env.EQ_CAMPAIGN_COMMIT?{commit:process.env.EQ_CAMPAIGN_COMMIT}:{}),rules,levelPilot,star2StatsPilot,publicAudit,branchAudit,equipmentAudit,goalIds:routeGoals,results:{}};
+const results={limit,perCase,seedStart,...(step25Reference?{step25Reference:true}:{}),...(step2Xp?{step2Xp,step2GearFlow:process.argv.find(x=>x.startsWith('--step2-gear-flow='))?.split('=')[1]??'observe'}:{}),...(process.env.EQ_CAMPAIGN_COMMIT?{commit:process.env.EQ_CAMPAIGN_COMMIT}:{}),rules,levelPilot,star2StatsPilot,publicAudit,branchAudit,equipmentAudit,goalIds:routeGoals,results:{}};
 for(const name of selected){
  const rows=[];
  for(let i=0;i<perCase;i++){
