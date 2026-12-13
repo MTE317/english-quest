@@ -1,0 +1,26 @@
+{
+  "verm-hp-2300": {
+    "2": {
+      "map2_catacombs_verm": {
+        "hp": 2300
+      }
+    }
+  },
+  "nox-hp-4020": {
+    "2": {
+      "map2_catacombs_nox": {
+        "hp": 4020
+      }
+    }
+  },
+  "verm-hp-2300-nox-hp-4020": {
+    "2": {
+      "map2_catacombs_verm": {
+        "hp": 2300
+      },
+      "map2_catacombs_nox": {
+        "hp": 4020
+      }
+    }
+  }
+}
