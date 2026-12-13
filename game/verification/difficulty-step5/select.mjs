@@ -9,7 +9,13 @@ import {pathToFileURL} from 'node:url';
 // stage was actually reached in the same series.
 function lex(a,b){for(let i=0;i<a.length;i++)if(a[i]!==b[i])return a[i]-b[i];return 0;}
 const natural=s=>!s.source?.synthetic;
-const balances=s=>s.members??[];
+// Rank only the detached raw native save, not older projected UI objects.
+const balances=s=>s.game?.party?.some(m=>m.equip)?s.game.party.map(m=>({
+  lv:m.lv,equip:Object.fromEntries(Object.entries(m.equip).filter(([,g])=>g).map(([slot,g])=>[slot,{
+    star:s.members?.find((_,i)=>s.game.party[i]===m)?.equip?.[slot]?.uid===g.uid
+      ?s.members.find((_,i)=>s.game.party[i]===m).equip[slot].star:0,enh:g.enh,
+  }])),skills:Object.fromEntries(m.learned.map(id=>[id,{levels:m.skillLevels?.[id]??1}])),
+})):s.members??[];
 const axes=s=>[
   balances(s).map(m=>m.lv).sort((a,b)=>a-b)[2]??0,
   balances(s).flatMap(m=>Object.values(m.equip??{})).reduce((a,g)=>a+(g.star??0),0),
@@ -29,7 +35,7 @@ function stratify(rows,n){
     .map((s,i,a)=>({...s,selection:a.length===1?'single-observation':i===0?'low':i===a.length-1?'high':'middle'}));
 }
 export function selectStates(input){
-  const all=unique(input).filter(natural), chosen=[];
+  const all=unique(input).filter(s=>natural(s)&&(!s.source?.focus||s.source.focus===s.star)), chosen=[];
   for(let star=1;star<=7;star++){
     const standard=all.filter(s=>s.star===star && s.profile==='standard' && s.composition==='balanced' && !s.diary && s.source?.policy==='main');
     const anchors=stratify(cells(standard,star,'S0'),3);
@@ -84,15 +90,20 @@ async function writeGzip(path,rows){
 async function main(){
   const [catalog,subset,...files]=process.argv.slice(2);
   assert.ok(catalog&&subset&&files.length,'usage: select.mjs ALL.jsonl.gz REPLAY.jsonl.gz campaign.json ...');
+  const allowed=process.env.STEP5_SOURCE_SHAS?.split(',').filter(Boolean);
   const input=files.flatMap(path=>{
     const run=JSON.parse(readFileSync(path));
+    if(allowed)assert.ok(allowed.includes(run.commit),'unexpected campaign commit in '+path);
+    assert.equal(run.economyStep4?.arm,'A','only unchanged public economy generates fixtures');
+    assert.equal(run.publicAudit,true,'public game data required');
     return Object.values(run.results).flatMap(r=>r.runs.flatMap(x=>x.step5Snapshots.map(s=>({
-      ...s,source:{...s.source,seedIndex:x.seedIndex,route:s.source?.policy==='optional'?run.goalIds.at(-1):s.source?.policy},
+      ...s,source:{...s.source,seedIndex:x.seedIndex,route:(s.source?.prep?'prepared'+(s.source?.focus??'')+':':'')+(s.source?.policy==='optional'?run.goalIds.at(-1):s.source?.policy)},
     }))));
   });
   validateSeries(input);
   const selected=selectStates(input);
-  await Promise.all([writeGzip(catalog,input),writeGzip(subset,selected)]);
+  const comparison=input.filter(s=>s.profile==='standard'&&!s.diary&&s.source.policy==='main'&&[1,2,3].includes(s.source.seedIndex));
+  await Promise.all([writeGzip(catalog,input),writeGzip(subset,selected),writeGzip(subset+'.compositions.gz',comparison)]);
   console.log(JSON.stringify({states:input.length,selected:selected.length,
     cells:new Set(selected.map(s=>s.star+'/'+s.stage)).size,
     missing:Array.from({length:35},(_,i)=>[1+Math.floor(i/5),'S'+i%5]).filter(([a,b])=>!selected.some(s=>s.star===a&&s.stage===b)),

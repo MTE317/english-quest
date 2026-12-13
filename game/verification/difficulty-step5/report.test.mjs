@@ -31,6 +31,8 @@ test('no fake zeros; timeout and impossible coverage are distinct',()=>{
   assert.equal(s.questionsObserved,0); assert.equal(s.questionsMean,null);
   assert.deepEqual(a.coverage.map(x=>x.status),['partial','not_measured']);
   assert.equal(s.evidence,'incomplete');
+  const sidecar=aggregate([trial()],{coverage:[{star:1,stage:'S0',siteId:'grass-alias',mode:'battle',enemyClass:'boss',partySeed:1}]});
+  assert.equal(sidecar.coverage[0].status,'not_measured');
 });
 test('repeated battle seeds require new party or independent trial coordinates',()=>{
   assert.throws(()=>aggregate([trial(),trial()]),/duplicate trial/);
@@ -47,6 +49,10 @@ test('directional flags need sufficient parties, intervals, and total observatio
   assert.ok(site(under).flags.includes('large_gap_unconfirmed'));
   const n=Array.from({length:219},(_,i)=>trial({seed:i,partySeed:i%3,outcome:'loss'}));
   assert.ok(site(n).flags.includes('too_strong'));
+  const oneTrajectory=n.map(r=>({...r,partyId:'snapshot-'+r.partySeed,partySeed:123}));
+  assert.equal(site(oneTrajectory).partyStateCount,3);
+  assert.equal(site(oneTrajectory).partySourceCount,1);
+  assert.ok(!site(oneTrajectory).flags.includes('too_strong'));
   const weak=Array.from({length:240},(_,i)=>trial({seed:i,partySeed:i%3,enemyClass:'boss'}));
   assert.ok(site(weak).flags.includes('too_weak'));
   const rare=Array.from({length:300},(_,i)=>trial({seed:i,partySeed:i%3,stage:'S4'}));

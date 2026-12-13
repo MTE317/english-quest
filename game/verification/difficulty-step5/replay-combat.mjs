@@ -1,0 +1,143 @@
+// STEP5 verification only. No player or enemy values are created or tuned here.
+import { actionOptions, battleMaxHp, collectBattleHits, nextTurn, prepareQuizAction, resolvePending, setPending, targetKind } from '../../js/battle.js';
+import { maxMp } from '../../js/character.js';
+import { useItemOutsideBattle } from '../../js/dungeon.js';
+import { chooseAction, rngFor } from '../../../sim/balance.mjs';
+import { branchAction } from '../growth-step2/branches-policy.mjs';
+
+export function seedFor(...values) {
+  return [...values.join(':')].reduce((h,c)=>Math.imul(h^c.charCodeAt(0),16777619)>>>0,2166136261);
+}
+export function remaining(data,g,b=null) {
+  const hp=g.party.reduce((n,m)=>n+Math.max(0,m.hp),0);
+  const mp=g.party.reduce((n,m)=>n+Math.max(0,m.mp),0);
+  const hpMax=g.party.reduce((n,m,i)=>n+(b?battleMaxHp(data,g,b,i):0),0);
+  return {hp,mp,hpMax:b?hpMax:null,mpMax:g.party.reduce((n,m)=>n+maxMp(data,m),0),down:g.party.filter(m=>m.hp<=0).length};
+}
+export function emptyCost() {
+  return {hpSpent:0,mpSpent:0,itemsUsed:0,alchemyUsed:0,knockouts:0,guards:0,blocked:0,incapacitations:0,weaknessHits:0,resistedHits:0,itemCounts:{}};
+}
+export function consumeCost(data,cost,before,after) {
+  for (const [id,n] of Object.entries(before)) {
+    const used=Math.max(0,n-(after[id]??0));
+    if(!used)continue;
+    cost.itemsUsed+=used;
+    cost.itemCounts[id]=(cost.itemCounts[id]??0)+used;
+    if(data.items.get(id)?.alchemyV2)cost.alchemyUsed+=used;
+  }
+}
+export function combinedCost(to,from) {
+  for(const k of Object.keys(emptyCost()).filter(k=>k!=='itemCounts'))to[k]+=from[k]??0;
+  for(const [k,n] of Object.entries(from.itemCounts??{}))to.itemCounts[k]=(to.itemCounts[k]??0)+n;
+}
+
+const firstLive=b=>b.enemies.findIndex(e=>e.hp>0);
+const inputNeedsSelection=x=>Boolean(x?.itemChoices?.length||x?.civicItems?.length||x?.natureChoices?.length);
+function ensureAction(data,g,b,options,action) {
+  if(action.type==='landing')return {...action,target:b.enemies[action.target]?.hp>0?action.target:firstLive(b)};
+  if(action.type!=='skill'&&action.type!=='item')return action;
+  const i=b.turn.i;
+  const skill=action.type==='skill'?[...options.skills,...(options.ultimate?[options.ultimate]:[])].find(x=>x.skill.id===action.skillId):null;
+  if(skill&&(skill.reason||inputNeedsSelection(skill)))return null;
+  if(skill?.elements?.length&&!skill.elements.includes(action.element)) {
+    action={...action,element:skill.elements.find(el=>b.enemies.some(e=>e.hp>0&&(e.weak?.includes(el)||e.strongWeak?.includes(el))))??skill.elements[0]};
+  }
+  const kind=targetKind(data,action,g.party[i],b);
+  if(kind==='enemy') {
+    const valid=j=>b.enemies[j]?.hp>0&&!skill?.targetReasons?.[j];
+    const j=valid(action.target)?action.target:b.enemies.findIndex((_,j)=>valid(j));
+    return j>=0?{...action,target:j}:null;
+  }
+  if(kind==='ally'||kind==='ko_ally') {
+    const valid=j=>g.party[j]&&!skill?.allyTargetReasons?.[j]&&(kind==='ally'?g.party[j].hp>0&&!b.allies[j].statuses.petrify:g.party[j].hp<=0);
+    const j=valid(action.target)?action.target:g.party.findIndex((_,j)=>valid(j));
+    return j>=0?{...action,target:j}:null;
+  }
+  return action;
+}
+
+export function runBattle(data,g,b,seed,accuracy,profile,{maxQuestions=300}={}) {
+  const answers=rngFor(seed^0x5f3759df);
+  const cost=emptyCost(), advanced=profile!=='beginner', expert=profile==='expert';
+  const entry=remaining(data,g,b);
+  const extra={guardWindows:0,alchemyAttempts:0,alchemyUsed:0};
+  let questions=0,correct=0,initialHpLost=0,enemyActions=0,firstQuestion=false,ticks=0;
+  const blacklisted=new Set();
+  function observe(fn,hasItem=false) {
+    const round=b.round, hp=g.party.map(m=>m.hp),mp=g.party.map(m=>m.mp), items=hasItem?{...g.items}:null;
+    const prior=b.log.slice();
+    let result;
+    for (const hit of collectBattleHits(b,()=>{result=fn();})) {
+      if (hit.target.side!=='enemy'||hit.source?.side!=='ally')continue;
+      if (['weak','strongWeak'].includes(hit.effectiveness))cost.weaknessHits++;
+      if (['resist','immune'].includes(hit.effectiveness))cost.resistedHits++;
+    }
+    let overlap=Math.min(prior.length,b.log.length);
+    while (overlap>0&&!prior.slice(-overlap).every((line,i)=>line===b.log[i]))overlap--;
+    for(const line of b.log.slice(overlap))if(/で動けない|で攻撃が乱れた！/.test(line))cost.incapacitations++;
+    for (const [i,m] of g.party.entries()) {
+      const lost=Math.max(0,hp[i]-m.hp);
+      cost.hpSpent+=lost;cost.mpSpent+=Math.max(0,mp[i]-m.mp);
+      if(!firstQuestion||round<=1)initialHpLost+=lost;
+      if(hp[i]>0&&m.hp<=0)cost.knockouts++;
+    }
+    if(items)consumeCost(data,cost,items,g.items);
+    return result;
+  }
+  while(!b.result&&questions<maxQuestions&&ticks++<maxQuestions*6+200){
+    const turn=observe(()=>nextTurn(data,g,b,{onEnemyAction:()=>enemyActions++}));
+    if(!turn)break;
+    if(!observe(()=>prepareQuizAction(data,g,b)))continue;
+    const i=b.turn.i, raw=actionOptions(data,g,b,i), key=id=>[i,id].join(':');
+    const options={...raw,skills:raw.skills.filter(x=>!blacklisted.has(key(x.skill.id))&&!inputNeedsSelection(x))};
+    let action=chooseAction(data,g,b,options,{supportAware:advanced});
+    action=branchAction(data,g,b,options,action,{guard:advanced,alchemy:expert},extra);
+    if(advanced&&options.ultimate&&!options.ultimate.reason&&!blacklisted.has(key(options.ultimate.skill.id))
+      && options.ultimate.skill.kind==='attack' && ['attack','skill'].includes(action.type)&&
+      (action.type==='attack'||data.skills.get(action.skillId)?.kind==='attack')&&b.enemies.some(e=>e.hp>0&&e.boss)) {
+      const ultimate=ensureAction(data,g,b,options,{type:'skill',skillId:options.ultimate.skill.id,target:b.enemies.findIndex(e=>e.hp>0&&e.boss)});
+      if(ultimate)action=ultimate;
+    }
+    action=ensureAction(data,g,b,options,action)??{type:'attack',target:firstLive(b)};
+    setPending(b,action,{wordId:'step5-verification-only'});
+    const ok=answers()<accuracy;
+    const alchemyBefore=cost.alchemyUsed;
+    const result=observe(()=>resolvePending(data,g,b,ok),action.type==='item'||action.type==='skill');
+    if(result?.blocked){
+      cost.blocked++;
+      if(action.type!=='skill')throw Error('Blocked non-skill: '+result.blocked);
+      blacklisted.add(key(action.skillId));
+      // Selection-time validation does not represent a completed player turn.
+      // The seeded answer is still counted because the rejection is discovered after submission.
+    }
+    questions++;correct+=Number(ok);firstQuestion=true;
+    if(action.type==='redesignGuard')cost.guards++;
+    extra.alchemyUsed+=cost.alchemyUsed-alchemyBefore;
+  }
+  const ending=remaining(data,g,b);
+  return {...cost,enemyActions,rounds:b.round,questions,correct,
+    outcome:b.result==='win'?'win':b.result==='lose'?'loss':b.result==='fled'?'fled':'timeout',
+    initialDamagePct:entry.hpMax?100*initialHpLost/entry.hpMax:null,initialHpLost,
+    hpBefore:entry.hp,hpAfter:ending.hp,hpMax:ending.hpMax,mpBefore:entry.mp,mpAfter:ending.mp,mpMax:ending.mpMax,
+    hpRemainingPct:ending.hpMax?100*ending.hp/ending.hpMax:null,mpRemainingPct:ending.mpMax?100*ending.mp/ending.mpMax:null,endingKnockouts:ending.down};
+}
+
+// Existing inventory only; largest value where appropriate. Early/standard/expert policy is not S-stage.
+export function useInterBattleItems(data,g,profile,cost,maxHp) {
+  if(profile==='beginner')return;
+  const order=ids=>Object.keys(g.items).filter(id=>g.items[id]>0&&ids.includes(data.items.get(id)?.effect))
+    .sort((a,b)=>data.items.get(b).value-data.items.get(a).value||a.localeCompare(b));
+  const use=(id,i)=>{
+    const before={...g.items};
+    useItemOutsideBattle(data,g,id,i);
+    consumeCost(data,cost,before,g.items);
+  };
+  for(const [i,m] of g.party.entries()) {
+    const revive=order(['revive_pct'])[0];
+    if(m.hp<=0&&revive)use(revive,i);
+    if(m.hp<=0)continue;
+    const hp=order(['heal_hp','heal_hp_pct'])[0], mp=order(['heal_mp','heal_mp_pct'])[0];
+    if(hp&&m.hp<maxHp(data,m)*(profile==='expert'?.65:.53))use(hp,i);
+    if(mp&&m.mp<maxMp(data,m)*(profile==='expert'?.40:.30))use(mp,i);
+  }
+}

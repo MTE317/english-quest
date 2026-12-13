@@ -121,8 +121,9 @@ function rng() {
 // Resample independent party identities, retaining each observed party's full set of battle replicates.
 // This describes sensitivity across sampled party states; it does not turn those selected states
 // into a random representative sample of all players or combine repeated waves as independent parties.
-function clusterInterval(parties, repeats=1000) {
-  if (parties.size<3) return [null,null];
+function clusterInterval(parties, n) {
+  if (parties.size<3||n<30) return [null,null];
+  const repeats=Math.min(1000,Math.max(200,Math.floor(100000/parties.size)));
   const xs=[...parties.entries()].sort(([a],[b])=>a.localeCompare(b)).map(([,v])=>v);
   const roll=rng(), samples=[];
   for (let i=0;i<repeats;i++) {
@@ -139,22 +140,23 @@ function summarize(key, rs, scope) {
   const wins=rows.filter(r=>r.cleared).length, n=rows.length, p=n?wins/n:null;
   const expected=key.mode==='battle'?target(key.star,key.stage,key.role):null;
   const [lo,hi]=wilson(wins,n);
-  const parties=new Map();
+  const parties=new Set(), sources=new Map();
   for (const r of rows) {
-    const v=parties.get(r.party)??{n:0,w:0};
-    v.n++;v.w+=Number(r.cleared);parties.set(r.party,v);
+    parties.add(r.party);
+    const v=sources.get(r.pairId)??{n:0,w:0};
+    v.n++;v.w+=Number(r.cleared);sources.set(r.pairId,v);
   }
-  const [clusterLow,clusterHigh]=clusterInterval(parties);
+  const [clusterLow,clusterHigh]=clusterInterval(sources,n);
   // Both sources of uncertainty have to agree before labelling a directional discrepancy.
   const low=clusterLow==null?lo:Math.min(lo,clusterLow),high=clusterHigh==null?hi:Math.max(hi,clusterHigh);
   const result={
     scope,...key,siteName:scope==='star'?null:rs.find(r=>r.siteName)?.siteName??null,enemyIdSets:scope==='formation'?[...new Set(rs.map(r=>r.enemyIds).filter(Boolean))].sort():undefined,trialCount:rs.length,n,wins,omitted,rate:p,expected,
     deltaPp:p==null||expected==null?null:100*(p-expected),
     wilson95Low:lo,wilson95High:hi,partyBootstrap95Low:clusterLow,partyBootstrap95High:clusterHigh,
-    partyStateCount:parties.size,
+    partyStateCount:parties.size,partySourceCount:sources.size,
     screeningTrialCount:expected==null?null:needN(expected),
     evidence: !n?'unmeasured':expected==null?'descriptive':omitted?'incomplete':
-      n<needN(expected)||parties.size<3?'provisional':'screened',
+      n<needN(expected)||sources.size<3?'provisional':'screened',
     flags:[],
   };
   const reached=rows.filter(r=>r.bossReached===true);
@@ -217,7 +219,7 @@ const ADJUST={
 };
 function makeComparisons(rows,grouped) {
   const groups=new Map();
-  for(const row of rows.filter(x=>x.mode==='battle'&&x.scope==='subgroup'&&x.n>=30&&x.partyStateCount>=3&&x.omitted===0&&x.composition!=='unrecorded')){
+  for(const row of rows.filter(x=>x.mode==='battle'&&x.scope==='subgroup'&&x.n>=30&&x.partySourceCount>=3&&x.omitted===0&&x.composition!=='unrecorded')){
     const key=[row.star,row.stage,row.siteId,row.role,row.accuracy,row.diary,row.profile,row.season,row.route,row.countermeasure,row.sampleSource].join('\t');
     if(!groups.has(key))groups.set(key,[]);
     groups.get(key).push(row);
@@ -271,11 +273,35 @@ export function aggregate(raw,{coverage=[]}={}) {
   }
   // Coverage is an explicit table of attempted/planned coordinates, not inferred from observed data.
   // Manifest entries identify scopes of interest and may include missing formations or impossible snapshots.
+  const covIndex=new Map(), covDimensions=['star','stage','mode','siteId','role'];
+  const fallbackDims=['star','stage','siteId','mode','profile','role','party'];
+  const fallbackIndex=new Map();
+  const coverageKey=r=>JSON.stringify(covDimensions.map(k=>r[k]));
+  for(const r of rows){
+    const key=coverageKey(r);
+    if(!covIndex.has(key))covIndex.set(key,[]);
+    covIndex.get(key).push(r);
+    if(coverage.length)for(const k of fallbackDims){
+      const singleKey=JSON.stringify([k,r[k]]);
+      if(!fallbackIndex.has(singleKey))fallbackIndex.set(singleKey,[]);
+      fallbackIndex.get(singleKey).push(r);
+    }
+  }
   const cov=coverage.map(c=>{
-    const measured=rows.filter(r=>dimensions.every(k=>c[k]==null||r[k]===c[k])&&
-      (c.encounterId==null||r.encounterId===String(c.encounterId)));
+    const coords={...c,role:CLASSES[c.role??c.enemyClass]??c.role??(c.mode==='expedition'?'route':undefined),
+      party:c.partyId==null?null:String(c.partyId)};
+    const source=covDimensions.every(k=>coords[k]!=null)?(covIndex.get(coverageKey(coords))??[]):
+      fallbackDims.reduce((shortest,k)=>{
+        if(coords[k]==null)return shortest;
+        const candidate=fallbackIndex.get(JSON.stringify([k,coords[k]]))??[];
+        return candidate.length<shortest.length?candidate:shortest;
+      },rows);
+    const measured=source.filter(r=>dimensions.every(k=>coords[k]==null||r[k]===coords[k])&&
+      (c.encounterId==null||r.encounterId===String(c.encounterId))&&
+      (c.partyId==null||r.party===String(c.partyId))&&
+      (c.partySeed==null||r.pairId===String(c.partySeed)));
     const valid=measured.filter(r=>r.cleared!==null).length;
-    return {...c,recorded:measured.length,valid,
+    return {...c,role:coords.role,recorded:measured.length,valid,
       status:!valid?'not_measured':c.n!=null&&valid<c.n?'partial':'measured'};
   });
   const summary=[...parts.values()].map(({scope,coords,rs})=>summarize(coords,rs,scope));
@@ -284,7 +310,7 @@ export function aggregate(raw,{coverage=[]}={}) {
     scope:x.scope,star:x.star,stage:x.stage,siteId:x.siteId,role:x.role,
     encounterId:x.encounterId,profile:x.profile,accuracy:x.accuracy,diary:x.diary,
     sampleSource:x.sampleSource,flag,observedRate:x.rate,target:x.expected,deltaPp:x.deltaPp,
-    sample:x.n,partyStates:x.partyStateCount,assessment:x.evidence,nextCheck:ADJUST[flag],
+    sample:x.n,partyStates:x.partyStateCount,partySources:x.partySourceCount,assessment:x.evidence,nextCheck:ADJUST[flag],
   })));
   for(const x of contrasts.filter(r=>r.flag==='composition_gap'))priority.push({...x,scope:'subgroup',nextCheck:ADJUST[x.flag]});
   return { summary,priority,contrasts,coverage:cov,total:rows.length };
