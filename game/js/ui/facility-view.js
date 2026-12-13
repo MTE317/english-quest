@@ -1,3 +1,4 @@
+import { jobSpecialtyView } from './job-specialties-view.js?v=job-specialties-1';
 import { ALCHEMY_CATEGORIES, alchemyCategory } from '../alchemy-v2.js';
 import { exchangeMixedEssences } from '../essence-exchange.js?v=essence-refresh-1';
 import { rarityFirstGear, RARITY_FIRST_IDS } from '../rarity-first.js?v=ordinary-rarity-ap-1';
@@ -765,6 +766,7 @@ export function templeExtras(data, g, act, selection = {}, jobIcon = () => uiIco
       const label = fee.toLocaleString('ja-JP') + ' G';
       render(detail, el('header', {}, jobIcon(job), heading(job.name)),
         el('p', { class: 'shop-description' }, job.role),
+        jobSpecialtyView(data, job),
         el('p', {}, job.tier === 'legendary' ? '伝説職' : '追加職'),
         opened.has(job.id) ? el('p', {}, '解放済み') :
           btn('解放する（' + label + '）', () => act(game => unlockJob(data, game, job.id)), g.gold < fee),
@@ -845,6 +847,7 @@ export function templeExtras(data, g, act, selection = {}, jobIcon = () => uiIco
     render(detail,
       el('header', {}, jobIcon(job), heading(job.name)),
       el('p', { class: 'shop-description' }, job.role),
+        jobSpecialtyView(data, job),
       renderUnlock(rule));
   }
   const grid = el('div', { class: 'shop-grid temple-job-grid', role: 'group', 'aria-label': '解放する追加ジョブ' },
