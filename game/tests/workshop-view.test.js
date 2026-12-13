@@ -21,6 +21,7 @@ class Element {
   append(...nodes) { this.children.push(...nodes.map(n => n instanceof Element ? n : new Element('', String(n)))); }
   replaceChildren(...nodes) { this.children = []; this.append(...nodes); }
   addEventListener(k, v) { this.events[k] = v; }
+  get dataset() { return { item: this.attrs['data-item'] }; }
   get value() { return this.attrs.value ?? this.children.find(n => n.tag === 'option')?.value ?? ''; }
   get textContent() { return this.text + this.children.map(n => n.textContent).join(''); }
   querySelector() { return null; }
@@ -57,7 +58,7 @@ test('道具屋では一括ボタンで素材を変換し、端数と対象外�
   game.quests = [{type:'gather',rank:1,count:3,materialIds:['goblin_mat']}];
   const root=shop({mode:'essence'});
   assert.doesNotMatch(root.textContent, /変換可能|個使用可能/);
-  assert.equal(nodes(root).filter(n => n.tag === 'button' && !n.attrs['data-shop-option']).length, 1);
+  assert.equal(nodes(root).filter(n => n.tag === 'button' && n.attrs.role !== 'tab' && !n.attrs['data-shop-option']).length, 1);
   button(root,'一括変換').click();
   assert.deepEqual(game.storage.materials,{essence_humanoid_demon_1:2, essence_life_1:1, slime_mat:2,
     goblin_rare:2, pollen_bug_rare:3, goblin_boss_mat:4, enchant_powder:10, enhancement_stone_1:2});
@@ -70,6 +71,26 @@ test('道具屋では一括ボタンで素材を変換し、端数と対象外�
   assert.ok('disabled' in disabled.attrs);
   disabled.click();
   assert.deepEqual(game,after);
+}));
+
+test('道具屋の主タブは3つ、買う・売るは道具屋内だけで、サービス往復でも売るを保持', () => fixture(({game,shop,button}) => {
+  const state = {};
+  const before = structuredClone(game);
+  const root = shop(state);
+  const mainTabs = () => nodes(root).filter(n=>n.attrs.role==='tab').map(n=>n.textContent);
+  const tradeTabs = () => nodes(root).filter(n=>n.tag==='button' && ['buy','sell'].includes(n.attrs['data-shop-option']));
+  assert.deepEqual(mainTabs(), ['道具屋','調合台','素材変換']);
+  assert.deepEqual(tradeTabs().map(n=>n.textContent), ['買う','売る']);
+  button(root,'売る').click();
+  assert.equal(state.trade.mode,'sell');
+  assert.equal(tradeTabs()[1].attrs['aria-pressed'],'true');
+  button(root,'調合台').click();
+  assert.equal(tradeTabs().length,0);
+  button(root,'道具屋').click();
+  assert.equal(tradeTabs()[1].attrs['aria-pressed'],'true');
+  assert.deepEqual(game,before);
+  const direct = shop({mode:'sell'});
+  assert.ok(nodes(direct).some(n=>n.attrs['data-shop-option']==='sell' && n.attrs['aria-pressed']==='true'));
 }));
 
 test('道具屋の調合台で調合でき、工房には両機能のタブが出ない', () => fixture(({game,view,shop,button}) => {
