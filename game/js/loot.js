@@ -329,7 +329,7 @@ function needsSlot(pack, entry) {
  * @returns 入らなかったもの
  */
 export function addToBackpack(data, game, pack, entries) {
-  // バックパックの枠は廃止した。拾った物はすべて持ち帰る（全滅すると失う点は今までどおり）。
+  // バックパックの枠は廃止した。拾った物はすべて収納し、帰還時に精算する。
   for (const entry of entries) {
     if (entry.type === 'gear') pack.gear.push(entry.gear);
     else pack.materials[entry.id] = (pack.materials[entry.id] ?? 0) + entry.count;

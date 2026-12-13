@@ -601,7 +601,7 @@ function receiveLoot(data, game, run, loot) {
 }
 
 export function returnAfterDefeat(data, session, updateTown) {
-  const { snapshot, worldVersion } = session.run;
+  const { snapshot, worldVersion, backpack, rng } = session.run;
   // Process defeat on a copy so a failed save leaves the resolved battle intact for a safe retry.
   const game = worldVersion === 2 ? structuredClone(session.game) : session.game;
   const battle = worldVersion === 2 ? structuredClone(session.run.battle) : session.run.battle;
@@ -621,6 +621,18 @@ export function returnAfterDefeat(data, session, updateTown) {
       for (const key of ['day', 'cleared', 'rank', 'rankPoints', 'guildRecords']) {
         if (Object.hasOwn(game, key)) town[key] = structuredClone(game[key]);
       }
+    }
+    // Use a local copy of the saved RNG so reloading or retrying settlement
+    // gives the same result. Odd stacks have a 50% chance to keep the last unit.
+    const random = seededRng({ rng });
+    const materials = {};
+    for (const [id, count] of Object.entries(backpack?.materials ?? {})) {
+      const kept = Math.floor(count / 2) + (count % 2 && random() < 0.5 ? 1 : 0);
+      if (kept > 0) materials[id] = kept;
+    }
+    if (Object.keys(materials).length) {
+      unloadBackpack(town, { gear: [], materials });
+      recordStoredMaterials(town);
     }
     finalizeTown(town);
     queueRankUpNotice(battleData, town, snapshot?.rank);

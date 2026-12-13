@@ -120,7 +120,7 @@ test('★2の冒険先も踏破で発見すればR01のまま既存教材で遠�
   assert.ok(session.game.cleared.ruined_fort > 0);
 });
 
-test('全滅して再読込すると、全回復で町に戻り、戦利品を失っても経験値・APは残る', () => {
+test('全滅して再読込すると、全回復で町に戻り、素材の一部と経験値・APは残る', () => {
   const storage = new MemoryStorage();
   const s = newSession(storage);
   const before = structuredClone(s.game);
@@ -131,6 +131,8 @@ test('全滅して再読込すると、全回復で町に戻り、戦利品を�
   assert.ok(s.game.gold > before.gold);
   const growth = s.game.party.map(({ lv, xp, ap }) => ({ lv, xp, ap }));
   assert.notDeepEqual(growth, before.party.map(({ lv, xp, ap }) => ({ lv, xp, ap })));
+  const materials = structuredClone(s.run.backpack.materials);
+  assert.ok(Object.keys(materials).length > 0);
   // 強い敵で負ける
   for (const m of s.game.party) m.hp = 1;
   startNextBattle(data, s); fightOut(s, 0);
@@ -140,7 +142,11 @@ test('全滅して再読込すると、全回復で町に戻り、戦利品を�
   assert.equal(resumed.inDungeon, false);
   assert.equal(resumed.game.day, before.day);
   assert.equal(resumed.game.gold, before.gold);
-  assert.deepEqual(resumed.game.storage, before.storage);
+  assert.deepEqual(resumed.game.storage.gear, before.storage.gear);
+  for (const [id, count] of Object.entries(materials)) {
+    const kept = (resumed.game.storage.materials[id] ?? 0) - (before.storage.materials[id] ?? 0);
+    assert.ok(kept >= Math.floor(count / 2) && kept <= Math.ceil(count / 2), id);
+  }
   assert.deepEqual(resumed.game.party.map(({ equip }) => equip), before.party.map(({ equip }) => equip));
   assert.deepEqual(resumed.game.party.map(({ lv, xp, ap }) => ({ lv, xp, ap })), growth);
   assert.ok(resumed.game.party.every(m => m.hp === maxHp(data, m) && m.mp === maxMp(data, m)));
@@ -335,7 +341,7 @@ function discardOverflow(local, session) {
 
 const expedition = { dungeonId: 'mossy_cave', stoneId: 'rs_1_001', quizState: { asked: 3 }, seed: 12345 };
 
-test('宝箱の同種道具と盗品は全滅で失い、再読込しても途中で消費した道具は返らない', () => {
+test('全滅で宝箱の道具を失い、盗んだ素材にも持ち帰り規則を適用する', () => {
   const local = structuredClone(data);
   const config = local.balance.dungeon.exploration;
   config.slots = {};
@@ -361,7 +367,9 @@ test('宝箱の同種道具と盗品は全滅で失い、再読込しても途�
   assert.equal(finishWithoutTurns(local, resumed, 'lose').wiped, true);
   const town = new GameSession({ storage });
   assert.deepEqual(town.game.items, { potion: 2, ether: 1 });
-  assert.equal(town.game.storage.materials[stolen], undefined);
+  const stolenCount = win.loot.materials.find(({ id }) => id === stolen).count;
+  const kept = town.game.storage.materials[stolen] ?? 0;
+  assert.ok(kept >= Math.floor(stolenCount / 2) && kept <= Math.ceil(stolenCount / 2));
 });
 
 test('入門以外の既存58経路は2・3・6戦で最奥だけがボス', () => {
@@ -453,7 +461,11 @@ test('固定箱は全滅で再試行でき、途中帰還で確定。調査・�
   assert.equal(session.game.exploration, before.exploration);
   assert.equal(session.game.worldFlags, before.worldFlags);
   assert.equal(session.game.gold, before.gold);
-  assert.deepEqual(session.game.storage, before.storage);
+  assert.deepEqual(session.game.storage.gear, before.storage.gear);
+  for (const [id, count] of Object.entries(savedPack.materials)) {
+    const kept = (session.game.storage.materials[id] ?? 0) - (before.storage.materials[id] ?? 0);
+    assert.ok(kept >= Math.floor(count / 2) && kept <= Math.ceil(count / 2), id);
+  }
   assert.ok(session.game.catalog.monsters.length > 0);
   startRun(local, session, expedition);
   finishWithoutTurns(local, session);

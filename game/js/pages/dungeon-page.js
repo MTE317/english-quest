@@ -14,7 +14,7 @@ import {
   allowedDungeons, allowedStones, expeditionFee, startRun, startNextBattle, chooseWorldBounty, canUseWorldBountyLure, afterBattle, returnToTown, continueRun, resolveLoot,
   returnItems, currentRank, useItemOutsideBattle, FIELD_ITEM_EFFECTS, runFloorCount,
   INCENSE_EFFECTS, useIncense, incenseSlot, incenseLines, flushPendingLoot,
-} from '../dungeon.js?v=battle-settlement-1';
+} from '../dungeon.js?v=wipe-materials-1';
 import { backpackSummary, addItem } from '../loot.js?v=status-after-mnd-1';
 import { gearDef, maxHp, maxMp, partyCanAct } from '../character.js?v=status-after-mnd-1';
 import { createBattleView } from '../ui/battle-view.js?v=enemy-tactics-map5-1';
@@ -33,7 +33,7 @@ import { portraitIcon } from '../ui/portrait.js?v=skill-growth-2';
 import { playDungeonEntrance } from '../ui/dungeon-entrance.js?v=total-test-1';
 import { calendarOf } from '../town.js?v=late-boss-scope-1';
 import { worldNode, ensureWorldJourney, worldEntries, exitChoices, worldDataForRun, worldDestinationInfo } from '../world-journey.js?v=expedition-days-1';
-import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=battle-settlement-1';
+import { chooseWorldExit, travelWorldExit, enterWorldFrontier } from '../dungeon.js?v=wipe-materials-1';
 import { createJourneyDeparture, createJourneyMap } from '../ui/world-journey-view.js?v=departure-cards-1';
 
 const view = document.getElementById('view');
@@ -682,7 +682,7 @@ function battleView() {
         render(view,
           el('h2', {}, defeat.wiped ? 'パーティーは全滅した…' : '遠征に失敗した…'),
           defeat.wiped ? [
-            el('p', {}, '今回の遠征で獲得した戦利品とゴールドをすべて失いました。仲間は町で復活・全回復しました。'),
+            el('p', {}, '遠征で拾った素材は種類ごとに半分を持ち帰りました（端数は50%の確率で持ち帰り）。獲得ゴールド・装備・道具はすべて失いました。仲間は町で復活・全回復しました。'),
             el('p', { class: 'muted small' }, '経験値・AP・図鑑・学習の記録は残ります。'),
           ] : el('p', {}, '戦闘が長引いたため、遠征前の状態に戻りました。'),
           el('a', { class: 'btn primary', href: 'index.html' }, '町へ'));

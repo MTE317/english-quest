@@ -11,8 +11,10 @@ const data = await loadLiveData();
 class SettlementStorage extends MemoryStorage {
   block = false;
   setItem(key, value) {
-    if (this.block && key === SAVE_V4_KEY && JSON.parse(value).run?.battlesDone === 1)
-      throw Error('QuotaExceededError');
+    if (this.block && key === SAVE_V4_KEY) {
+      const { run } = JSON.parse(value);
+      if (!run || run.battlesDone === 1) throw Error('QuotaExceededError');
+    }
     super.setItem(key, value);
   }
 }
@@ -59,4 +61,34 @@ test('別画面が先に確定した勝利を重複して処理しない', () =>
   assert.throws(() => afterBattle(data, session), BattleSettlementSaveError);
   assert.equal(session.run.battle.result, 'win');
   assert.equal(storage.getItem(SAVE_V4_KEY), committed);
+});
+
+test('全滅精算の保存を再試行しても、素材の端数を同じ結果で一度だけ確定する', () => {
+  const {storage, session} = checkpoint('lose');
+  const [common, firstOdd, secondOdd] = [...data.materials.keys()];
+  session.run.snapshot.storage.materials[common] = 7;
+  session.run.backpack.materials = { [common]: 6, [firstOdd]: 1, [secondOdd]: 1 };
+  // この順の端数は、保存された種から持ち帰り・喪失が1回ずつ出る。
+  session.run.rng = 3;
+  session.game.gold += 123;
+  for (const member of session.game.party) member.hp = 0;
+  assert.ok(session.save());
+  const before = structuredClone(session.state);
+  const persisted = storage.getItem(SAVE_V4_KEY);
+
+  storage.block = true;
+  assert.throws(() => afterBattle(data, session), /敗北後の状態を保存できなかった/);
+  assert.deepEqual(session.state, before);
+  assert.equal(storage.getItem(SAVE_V4_KEY), persisted);
+
+  storage.block = false;
+  const reloaded = new GameSession({ storage });
+  assert.equal(afterBattle(data, reloaded).wiped, true);
+  const committed = new GameSession({ storage });
+  assert.equal(committed.run, null);
+  assert.equal(committed.game.gold, before.run.snapshot.gold);
+  assert.equal(committed.game.storage.materials[common], 10);
+  assert.equal(committed.game.storage.materials[firstOdd], 1);
+  assert.equal(committed.game.storage.materials[secondOdd], undefined);
+  assert.deepEqual(new GameSession({ storage }).game.storage, committed.game.storage);
 });

@@ -114,7 +114,7 @@ test('★1の初期武器から更新でき、★1鉄剣は素材・Gを一度�
   assert.equal(canCraft(data,r,def),false);
 });
 
-test('旧遠征の再開では採取せず、羽帰還は全量、全滅は採取とGを失う', () => {
+test('旧遠征の再開では採取せず、羽帰還は全量、全滅は採取の半分を持ち帰りGを失う', () => {
   for(const mode of ['legacy','feather','wipe']){
     const {session:s, storage}=sessionWith(fresh());
     start(s);
@@ -140,7 +140,11 @@ test('旧遠征の再開では採取せず、羽帰還は全量、全滅は採�
       assert.ok(r.game.party.every(m=>m.hp===recoveredMaxHp(data,m)));
     }
     r=new GameSession({storage});
-    for(const [id,n] of Object.entries(picked)) assert.equal(r.game.storage.materials[id],mode==='wipe'?undefined:n);
+    for (const [id, count] of Object.entries(picked)) {
+      const kept = r.game.storage.materials[id] ?? 0;
+      if (mode === 'wipe') assert.ok(kept >= Math.floor(count / 2) && kept <= Math.ceil(count / 2), id);
+      else assert.equal(kept, count);
+    }
     assert.equal(r.game.items.return_feather,mode==='wipe'?1:undefined);
   }
 });
