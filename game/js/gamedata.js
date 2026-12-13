@@ -542,6 +542,7 @@ export function loadGameData({ publishEquipment = true } = {}) {
       if (raw.balance.loot_refresh?.publish === true && raw.monsterMaterialDrops) {
         raw.balance.loot_refresh = { ...raw.balance.loot_refresh, active: true };
       }
+      if(raw.balance.alchemy_v2?.publish===true&&raw.balance.loot_refresh?.active===true)raw.balance.alchemy_v2={...raw.balance.alchemy_v2,enabled:true};
       const retiredJobTables = new Set(['jobsAdvanced', 'jobUnlocks', 'jobWeaponApt', 'jobArmorApt', 'skills', 'jobMastery']);
       for (const key of ['jobsAdvanced', 'jobUnlocks', 'jobWeaponApt', 'jobArmorApt', 'skills', 'uniques', 'monsters', 'dungeons', 'dungeonFloors', 'dropTables', 'materials', 'jobMastery']) {
         // 今回の職業マスターへ旧拡張ファイルの職・技能を再混入させない。

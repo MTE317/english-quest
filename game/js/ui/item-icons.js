@@ -24,6 +24,8 @@ export function spriteIcon(key, className = 'equipment-icon') {
 }
 export function itemIconKey(item) {
   const effect = String(typeof item === 'string' ? item : item?.effect ?? '');
+  if(effect==='alchemy_attack')return 'essence';
+  if(effect==='alchemy_buff'||effect==='alchemy_debuff')return 'cure';
   if (effect.startsWith('heal_hp')) return 'hp';
   if (effect.startsWith('heal_mp')) return 'mp';
   if (effect.startsWith('revive')) return 'revive';

@@ -812,7 +812,7 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
   const run = session.run;
   if (!run) throw new Error('遠征中ではありません');
   if (run.battle) throw new Error('戦闘中は帰還できません');
-  if (run.worldVersion === 2 && (useItem ? run.worldLayout !== 'map1' : run.state !== 'cleared')) {
+  if (run.worldVersion === 2 && (useItem ? !data.balance?.alchemy_v2?.enabled && run.worldLayout !== 'map1' : run.state !== 'cleared')) {
     throw new Error('踏破後にだけ町へ帰還できます');
   }
   if (run.worldVersion === 1 && !useItem && !run.worldArrival) throw new Error('町への出口か帰還の道具が必要です');
@@ -850,7 +850,7 @@ export function returnToTown(data, session, useItem = null, beforeSettlement = n
 
 /** 帰還の道具（items.csv の effect が return_town） */
 export function returnItems(data, game, run) {
-  if (run?.worldVersion === 2 && (run.worldLayout !== 'map1' || run.state !== 'ready' || run.battle || run.pendingLoot?.length)) return [];
+  if (run?.worldVersion === 2 && ((!data.balance?.alchemy_v2?.enabled && run.worldLayout !== 'map1') || run.state !== 'ready' || run.battle || run.pendingLoot?.length)) return [];
   if (!run && data.worldRoutes?.version === 2) return [];
   return Object.keys(game.items ?? {}).filter((id) => data.items.get(id)?.effect === 'return_town' && game.items[id] > 0);
 }

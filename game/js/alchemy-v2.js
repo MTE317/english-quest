@@ -166,3 +166,28 @@ export function monsterLurePatternWeight(data,game,pattern){
  }
  return best;
 }
+
+export const ALCHEMY_CATEGORIES=Object.freeze([['buff','能力強化'],['element','属性耐性'],['status','状態異常耐性'],['single','単体攻撃'],['area','全体攻撃'],['debuff','デバフ'],['search','探索'],['support','冒険補助']]);
+export function alchemyCategory(item){
+ const info=item?.alchemyV2;
+ if(!info)return null;
+ if(item.effect==='alchemy_buff')return 'buff';
+ if(info.slot==='element'||info.slot==='status')return info.slot;
+ if(item.effect==='alchemy_attack')return item.target==='enemies'?'area':'single';
+ if(item.effect==='alchemy_debuff')return 'debuff';
+ if(item.effect==='alchemy_search')return 'search';
+ return 'support';
+}
+export function alchemySearchTargets(data,precise){
+ if(!precise)return [['weapon',null,'武器（2倍）'],['armor',null,'防具（2倍）'],['shield',null,'盾（5倍）'],['cloak',null,'マント（5倍）'],['accessory',null,'装飾品（3倍）']];
+ return [...[...data.weaponTypes].map(([id,w])=>['weapon',id,w.name+'（10倍）']),
+ ...[['heavy','重装'],['medium','中装'],['light','軽装']].map(([id,label])=>['armor',id,label+'（5倍）']),
+ ...[['ring','指輪'],['bracelet','腕輪'],['necklace','首飾り'],['charm','お守り']].map(([id,label])=>['accessory',id,label+'（10倍）'])];
+}
+export function battleItemCategory(item){
+ if(item.effect==='alchemy_attack')return 'attack';
+ if(item.effect==='alchemy_buff'||item.effect?.startsWith('buff_'))return 'buff';
+ if(item.effect==='alchemy_debuff')return 'debuff';
+ if(item.effect?.startsWith('heal_')||item.effect==='revive_pct'||item.effect==='cure_status')return 'heal';
+ return 'other';
+}
