@@ -266,7 +266,7 @@ function expedition(d,setup,node,seed,patch,rules){
   assert(result,'empty route '+node.id);
   return {...result,b:undefined,rounds,questions,blocked,medicine:usedItems(initial,g.items),battles,bossReached,bossEntry,midbossEntry,elitesSeen};
 }
-export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=false,patch=null,salt=0,overrides=null,stages=[0,1,2,3,4],supplies="shop",roles=roleOrder}={}){
+export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=false,patch=null,salt=0,overrides=null,stages=[0,1,2,3,4],supplies="shop",roles=roleOrder,sites=null}={}){
   const live=await loadLiveData(),pin={};pinEnemyStatPreview(live,pin);
   const d=encounterStatsForRun(live,pin);
   if(overrides) {
@@ -278,7 +278,7 @@ export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=fal
 
   const report={spec,supplies,stages,enemyStatRevisions:pin.enemyStatRevisions,fixtures:[],sites:[],summary:[],future:[]};
   for(const star of stars){
-    const nodes=d.worldRoutes.nodes.filter(x=>x.rank===star&&!x.pending&&d.dungeonFloors.some(r=>r.dungeonId===x.id));
+    const nodes=d.worldRoutes.nodes.filter(x=>x.rank===star&&!x.pending&&(!sites||sites.includes(x.id))&&d.dungeonFloors.some(r=>r.dungeonId===x.id));
     if(!nodes.length||star===8){report.future.push({star,reason:'未実測・将来用'});continue;}
     const setups=profiles.filter(p=>p.star===star&&stages.includes(p.stage)).map(p=>fixture(d,p,{fixedGrowth,supplies}));
     report.fixtures.push(...setups.map(({game,...x})=>x));
