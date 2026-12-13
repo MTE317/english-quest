@@ -1,4 +1,4 @@
-import { usesEquipmentWeight, weightLabel } from '../equipment-weight.js';
+import { equipmentWeight, weightLabel } from '../equipment-weight.js';
 import { availableAp } from '../ap.js?v=skill-growth-2';
 // 町をホームにして、施設カードから各施設を開く。
 import { loadGameData } from '../gamedata.js?v=starter-gear-schema-3';
@@ -8,8 +8,7 @@ import { seededRng } from '../dungeon.js?v=wipe-materials-1';
 import {
   calendarOf,
 } from '../town.js?v=late-boss-scope-1';
-import { gearDef } from '../character.js?v=status-after-mnd-1';
-import { availableJobs, changeJob, jobChangeFee, jobWeightPlan } from '../growth.js?v=status-after-mnd-1';
+import { availableJobs, changeJobAndRecommend, jobChangeFee, skillWeaponBlock } from '../growth.js?v=status-after-mnd-1';
 import { recordStoredMaterials } from '../temple.js?v=town-recovery-1';
 import { workshopView, itemShopWithWorkbench, templeExtras } from '../ui/facility-view.js?v=late-boss-scope-1';
 import { jobIcon as templeJobIcon } from '../ui/job-icons.js?v=job-sprites-1';
@@ -223,30 +222,31 @@ function temple() {
       },
     }, templeJobIcon(job), el('span', { class: 'shop-slot-name' }, job.name),
     job.id === member.job ? el('span', { class: 'shop-slot-count' }, '現在のジョブ') : null)));
-  const mass = selected ? jobWeightPlan(data, member, selected.id) : null;
   const detail = selected ? el('section', { class: 'shop-detail temple-job-detail', 'aria-label': '選んだジョブ' },
     el('header', {}, templeJobIcon(selected), el('h2', {}, selected.name)),
     el('p', { class: 'shop-description' }, selected.role),
     selected.weakness ? el('p', { class: 'small muted' }, `苦手：${selected.weakness}`) : null,
     el('p', {}, `${member.name}：${data.jobsById.get(member.job).name} → ${selected.name}`),
     el('p', { class: 'small' }, `残りAP（全ジョブ共通）：${availableAp(data, member)}`),
-    mass ? el('p',{class:'small'},`装備重量：${weightLabel(mass.before)} → ${weightLabel(mass.target)}`) : null,
-    mass?.removed.length ? el('p',{class:'equipment-warning'},`外して所持品に戻す：${mass.removed.map(x=>x.name).join('、')}。変更後：${weightLabel(mass.after)}`) : null,
-    mass?.blocked.length ? el('p',{class:'equipment-warning'},`使えなくなる技能：${mass.blocked.join('、')}`) : null,
-    mass && !mass.after ? el('p',{class:'error'},'固定している装備を見直すか、先に装備を外してください。') : null,
-    el('button', { class: 'primary', disabled: current || g.gold < fee || Boolean(mass && !mass.after), onclick: () => {
+    !current ? el('p', { class: 'small muted' }, '転職時にすべての装備を外し、装備枠の固定を解除して、新しいジョブに適した装備へ自動で変更します。') : null,
+    el('button', { class: 'primary', disabled: current || g.gold < fee, onclick: () => {
       const index = templeMember;
-      if (!confirm(`${member.name}を${selected.name}に転職しますか？（${feeLabel}）${mass?.removed.length ? '\n所持品に戻す装備：'+mass.removed.map(x=>x.name).join('、') : ''}`)) return;
+      if (!confirm(`${member.name}を${selected.name}に転職しますか？（${feeLabel}）\n全装備を外して固定枠を解除し、新しいジョブのおまかせ装備を実行します。`)) return;
       act(gg => {
-        const paid = changeJob(data, gg, index, selected.id, {removeUids:mass?.removed.map(x=>x.uid) ?? []});
-        return `${member.name}は${selected.name}になった${paid ? `（-${paid} G）` : ''}`;
+        const paid = changeJobAndRecommend(data, gg, index, selected.id);
+        const changed = gg.party[index];
+        const weight = equipmentWeight(data, changed);
+        const ids = [...(changed.loadout?.actions ?? []), ...(changed.loadout?.passives ?? []), changed.loadout?.ultimate].filter(Boolean);
+        const blocked = [...new Set(ids)].map(id => data.skills.get(id)).filter(skill => skill && skillWeaponBlock(data, changed, skill)).map(skill => skill.name);
+        return [`${member.name}は${selected.name}になった${paid ? `（-${paid} G）` : ''}。装備を自動で変更しました。`,
+          weight ? `装備重量：${weightLabel(weight)}` : '', blocked.length ? `装備条件を満たさない技能：${blocked.join('、')}` : ''].filter(Boolean);
       });
     } }, current ? '現在のジョブ' : `このジョブに転職する（${feeLabel}）`),
     g.gold < fee ? el('p', { class: 'error small' }, '転職に必要なゴールドが足りません。') : null) : null;
   return [switcher,
     el('h2', {}, '転職する仲間'),
     chooseMember,
-    el('p', { class: 'muted small' }, usesEquipmentWeight(member) ? '初回だけ転職料がかかります。重量を超える場合は、装備を外してから転職します。習得スキルとAPは残ります。' : '仲間ごとに、初めて就くジョブだけ転職料がかかります。装備できなくなる物は所持品へ戻り、習得スキルとAPは残ります。'),
+    el('p', { class: 'muted small' }, '仲間ごとに初回だけ転職料がかかります。転職時は装備を自動で組み直し、習得スキル・セット済みスキル・APは残ります。'),
     el('div', { class: 'shop-layout temple-job-layout' }, grid, detail),
   ];
 }

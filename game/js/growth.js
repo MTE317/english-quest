@@ -7,7 +7,7 @@ import { availableAp, spendAp, normalizeAp, hasVisitedJob } from './ap.js?v=skil
 import { refreshSkillAvailable, skillRefreshVersion } from './skill-refresh.js';
 // 成長：共通AP・技能の修得と強化・装備枠・ジョブチェンジ。
 // data に数として書かれていないものは GROWTH_FORMULAS に置く（docs/requests.md で依頼済み）。
-import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand } from './character.js?v=status-after-mnd-1';
+import { gearDef, aptitudeMul, unequip, maxHp, maxMp, affixSum, reconcileOffhand, equipRecommended, SLOTS } from './character.js?v=status-after-mnd-1';
 
 export const GROWTH_FORMULAS = Object.freeze({
   action_capacity: 10, // 通常スキルの枠（スキルの cost の合計。sim の cap_a）
@@ -432,7 +432,7 @@ export function jobWeightPlan(data, m, jobId) {
   return options[0] ?? { before,target,after:null,blocked:[],removed:[] };
 }
 
-/** Change jobs only after validating the approved equipment and entry fee. */
+/** 旧シミュレーション・既存の低レベル呼出元用。町の転職は changeJobAndRecommend を使う。 */
 export function changeJob(data, game, index, jobId, {removeUids = []} = {}) {
   const m = game.party[index];
   if (!availableJobs(data, game).some((j) => j.id === jobId)) throw new Error('そのジョブはまだ選べない');
@@ -461,5 +461,36 @@ export function changeJob(data, game, index, jobId, {removeUids = []} = {}) {
   return fee;
 }
 
-
-
+/** 町の転職：全8枠を返却し、新職用のおまかせ装備と料金を一体で確定する。 */
+export function changeJobAndRecommend(data, game, index, jobId) {
+  const original = game.party[index];
+  if (!original) throw new Error('転職する仲間がいません。');
+  // 料金・ジョブ・装備はすべて作業コピーで処理し、途中の失敗を反映しない。
+  const draft = structuredClone(game);
+  const member = draft.party[index];
+  const { hp, mp } = member;
+  const returned = SLOTS.map(slot => member.equip[slot]).filter(Boolean);
+  const pool = [...draft.storage.gear, ...returned];
+  if (new Set(pool.map(gear => gear.uid)).size !== pool.length)
+    throw new Error('装備の識別情報が重複しています。');
+  draft.storage.gear = pool;
+  member.equip = Object.fromEntries(SLOTS.map(slot => [slot, null]));
+  delete member.equipmentLocks; // 枠の固定だけ解除。装備個体の保護は維持。
+  const fee = changeJob(data, draft, index, jobId);
+  // 一時的に裸になったことでHP/MPを余計に減らさない。最後の構成でだけ上限を適用。
+  member.hp = hp;
+  member.mp = mp;
+  equipRecommended(data, draft, member, { forJobChange: true });
+  const weight = equipmentWeight(data, member);
+  if (weight?.ok === false) throw new Error(weight.reason);
+  member.hp = Math.min(hp, maxHp(data, member));
+  member.mp = Math.min(mp, maxMp(data, member));
+  const after = [...draft.storage.gear, ...SLOTS.map(slot => member.equip[slot]).filter(Boolean)];
+  const ids = new Set(after.map(gear => gear.uid));
+  if (after.length !== pool.length || ids.size !== pool.length || pool.some(gear => !ids.has(gear.uid)))
+    throw new Error('装備の移動を確認できません。');
+  game.party[index] = member;
+  game.storage.gear = draft.storage.gear;
+  game.gold = draft.gold;
+  return fee;
+}
