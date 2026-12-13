@@ -136,7 +136,7 @@ export function createGearFlow(data, mode) {
     const entry={...when,party,backed:Object.values(state.items).filter(r=>r.banked).map(r=>r.encounterKey),
       used:game.party.flatMap(m=>Object.values(m.equip).filter(x=>x&&target(x)).map(x=>x.uid))};
     state.firstBoss??=entry;
-    if(when.site==='map5_sector_zero')state.firstFinalBoss??=entry;
+    if(when.id==='map5_null_azravel')state.firstFinalBoss??=entry;
   }
   function chooseFeather(game,run,when){
     if(state.earlyFeather||when.star!==7||!run.backpack?.gear?.length||run.state!=='ready')return null;

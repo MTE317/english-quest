@@ -1,0 +1,70 @@
+name: Growth STEP2 combined campaigns
+on:
+  push:
+    branches: ['review/growth-step2']
+    paths:
+      - 'game/verification/growth-step2/combination.json'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [beginner, standard, expert]
+        arm: [control, candidate]
+        start: [1, 3, 5, 7, 9, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Matched natural campaign
+        env:
+          ARM: ${{ matrix.arm }}
+          PROFILE: ${{ matrix.profile }}
+          START: ${{ matrix.start }}
+        run: |
+          cfg=game/verification/growth-step2/combination.json
+          xp=A
+          policy=observe
+          if [[ "$ARM" == candidate ]]; then
+            xp=$(jq -er '.xp' "$cfg")
+            policy=$(jq -er '.gear' "$cfg")
+            [[ "$xp" =~ ^[A-E]$ ]]
+            [[ "$policy" == observe || "$policy" == early-feather ]]
+          fi
+          bash game/verification/growth-step2/run.sh "$xp" "$PROFILE" "$policy" "$START" 2 300 "artifacts/$PROFILE-$ARM-$START.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step2-combined-${{ matrix.profile }}-${{ matrix.arm }}-${{ matrix.start }}
+          path: artifacts/*.json
+          if-no-files-found: error
+  summarize:
+    needs: compare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: step2-combined-*
+          path: campaigns
+      - run: |
+          mkdir report
+          cfg=game/verification/growth-step2/combination.json
+          key=$(jq -er '.xp + (if .gear == "early-feather" then "-feather" else "" end)' "$cfg")
+          [[ "$key" != A ]]
+          EQ_STEP2_REQUIRE_ARMS="beginner/A,beginner/$key,standard/A,standard/$key,expert/A,expert/$key" \
+            node game/verification/growth-step2/report.mjs campaigns/*/*.json > report/combined.json
+          node game/verification/growth-step2/gear-flow-report.mjs campaigns/*/*.json > report/gear-flow.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step2-combined-report
+          path: report/
+          if-no-files-found: error

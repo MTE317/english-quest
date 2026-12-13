@@ -67,8 +67,10 @@ test('intervention uses native return availability, supports legal cleared banki
   assert.deepEqual(bank,{uid:gear.uid});
   cleared.markClearedBank(bank,at);
   assert.equal(cleared.chooseClearedBank(game,{...ready,state:'cleared'},at),null);
-  early.boss(game,{...at,id:'boss'},[]);
-  assert.equal(early.state.firstFinalBoss.battle,at.battle);
+  early.boss(game,{...at,id:'map5_null_orthez'},[]);
+  assert.equal(early.state.firstFinalBoss,null);
+  early.boss(game,{...at,id:'map5_null_azravel',battle:at.battle+5},[]);
+  assert.equal(early.state.firstFinalBoss.battle,at.battle+5);
 });
 
 test('a released ★7 ready run can truly consume one feather and bank an actual equipment instance',()=>{
