@@ -19,8 +19,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: [7]
+        shard: [1, 4, 5, 9, 11, 18, 23, 31]
         cohort: [paid, core, accuracy, profiles, compositions]
+        exclude:
+          - shard: 9
+            cohort: paid
+          - shard: 11
+            cohort: paid
+          - shard: 18
+            cohort: paid
+          - shard: 23
+            cohort: paid
+          - shard: 31
+            cohort: paid
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
