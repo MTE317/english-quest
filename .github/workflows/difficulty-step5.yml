@@ -1,0 +1,80 @@
+name: Difficulty STEP5 native party corpus
+on:
+  push:
+    branches: ['review/difficulty-step5']
+    paths:
+      - '.github/workflows/difficulty-step5.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {profile: standard, composition: balanced, policy: main, start: 1, count: 3}
+          - {profile: standard, composition: balanced, policy: main, start: 4, count: 3}
+          - {profile: standard, composition: balanced, policy: main, start: 7, count: 3}
+          - {profile: standard, composition: balanced, policy: main, start: 10, count: 3}
+          - {profile: beginner, composition: balanced, policy: main, start: 1, count: 4}
+          - {profile: expert, composition: balanced, policy: main, start: 1, count: 4}
+          - {profile: expert, composition: balanced, policy: diary, start: 1, count: 4}
+          - {profile: expert, composition: balanced, policy: multi, start: 1, count: 4}
+          - {profile: standard, composition: physical, policy: main, start: 1, count: 3}
+          - {profile: standard, composition: magic, policy: main, start: 1, count: 3}
+          - {profile: standard, composition: defense, policy: main, start: 1, count: 3}
+          - {profile: standard, composition: control, policy: main, start: 1, count: 3}
+          - {profile: expert, composition: balanced, policy: optional, start: 1, count: 3, site: map2_old_catacombs}
+          - {profile: expert, composition: balanced, policy: optional, start: 1, count: 3, site: map4_starfall_spring}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Record real saved progression states
+        env:
+          PROFILE: ${{ matrix.profile }}
+          COMPOSITION: ${{ matrix.composition }}
+          POLICY: ${{ matrix.policy }}
+          START: ${{ matrix.start }}
+          COUNT: ${{ matrix.count }}
+          SITE: ${{ matrix.site }}
+          JOB_INDEX: ${{ strategy.job-index }}
+        run: |
+          mkdir -p captures
+          args=("$PROFILE" "$START" "$COUNT" 300 "$COMPOSITION" "$POLICY")
+          if [[ -n "$SITE" ]]; then args+=("$SITE"); fi
+          export EQ_CAMPAIGN_COMMIT="$GITHUB_SHA"
+          node game/verification/difficulty-step5/snapshot-run.mjs "${args[@]}" > "captures/${JOB_INDEX}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step5-capture-${{ strategy.job-index }}
+          path: captures/*.json
+          if-no-files-found: error
+  catalog:
+    needs: capture
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: step5-capture-*
+          path: captures
+          merge-multiple: true
+      - name: Check stage chronology, budgets and weight, then select replay parties
+        run: |
+          mkdir results
+          node --test game/verification/difficulty-step5/ledger.test.mjs game/verification/difficulty-step5/select.test.mjs
+          node game/verification/difficulty-step5/select.mjs results/all.jsonl.gz results/replay.jsonl.gz captures/*.json > results/coverage.json
+          node game/verification/difficulty-step5/ledger.mjs results results/all.jsonl.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step5-party-corpus
+          path: results/
+          if-no-files-found: error
