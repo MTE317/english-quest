@@ -44,7 +44,7 @@ EはLv10の近傍の増分を滑らかに保ちつつ、高Lvほど限界費用�
 ```sh
 node --test game/verification/growth-step2/xp-variants.test.mjs
 node game/verification/growth-step2/xp-audit.mjs --write
-node game/verification/growth-step2/xp-audit.mjs | cmp - game/verification/growth-step2/xp-audit.json
+node game/verification/growth-step2/xp-audit.mjs | cmp - <(gzip -dc game/verification/growth-step2/xp-audit.json.gz)
 ```
 
-[監査台帳](xp-audit.json)にLv1〜99の全必要・累積XP、各地点・役割・Lv・固定XP/AP、D適用可否、★をまたぐ15種と候補を収録。必要EXPはネイティブの `xpToNext` と `gainXp`、獲得EXPとAPは `battleRewards` で確認した。Lv差減衰・冠・重複・非公開分岐の境界を試験済み。自然進行での勝敗・質問数・装備入手や適切な育成量は、この静的台帳では判断しない。
+[監査台帳](xp-audit.json.gz)にLv1〜99の全必要・累積XP、各地点・役割・Lv・固定XP/AP、D適用可否、★をまたぐ15種と候補を収録。必要EXPはネイティブの `xpToNext` と `gainXp`、獲得EXPとAPは `battleRewards` で確認した。Lv差減衰・冠・重複・非公開分岐の境界を試験済み。自然進行での勝敗・質問数・装備入手や適切な育成量は、この静的台帳では判断しない。
