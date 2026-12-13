@@ -143,6 +143,7 @@ export function canUseWorldBountyLure(node, run) {
 
 function validateWorldBountyLure(game, node, run, enabled) {
   if (!enabled) return;
+  if(run?.alchemyEncounter)throw Error('遭遇調整の香は1枠です');
   if (!canUseWorldBountyLure(node,run)) throw new Error('この入場では賞金首を抽選できません。');
   if (!(game.items.bounty_lure>0)) throw new Error('おびき寄せ香を持っていません。');
 }

@@ -1949,7 +1949,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   if(!modernAffixes)pm+=typeDamage.reduce((sum,value)=>sum+value,0);
   if (wt?.id === 'gun' && base === 'phys' && skill) pm += mods.bullet ?? 0;
   if (!split && els.some((id) => ['wind', 'earth', 'water'].includes(id) && enemy.weak.includes(id))) pm += mods.weak_wew ?? 0;
-  const affected=Object.keys(enemy.debuffs).length || Object.keys(enemy.statuses).length ||
+  const affected=Object.keys(enemy.alchemyEffects??{}).length || Object.keys(enemy.debuffs).length || Object.keys(enemy.statuses).length ||
     (modernAffixes && Object.keys(enemy.masterDebuffs??{}).length);
   if (affected) pm += mods.vs_debuffed ?? 0;
   const debuffedDamage=affected ? equipmentRate(data,m,'VS_DEBUFFED') : 0;
@@ -1964,7 +1964,7 @@ function attackDamage(data, game, b, i, e, skill, cm, { offhand = false, actionB
   }
   let elementalAffixHeadroom = Infinity;
   if (modernAffixes) {
-    const down=Object.keys(enemy.debuffs).length||Object.keys(enemy.masterDebuffs??{}).length ? equipmentRate(data,m,'VS_STATUS:statdown') : 0;
+    const down=Object.keys(enemy.alchemyEffects??{}).length||Object.keys(enemy.debuffs).length||Object.keys(enemy.masterDebuffs??{}).length ? equipmentRate(data,m,'VS_STATUS:statdown') : 0;
     const bestStatus=Math.min(affixBattleLimit(data,'maxStatusPct'),Math.max(0,down,debuffedDamage,...statusRates));
     const bestType=Math.min(affixBattleLimit(data,'maxTypePct'),Math.max(0,...typeDamage));
     const bestElement=Math.min(affixBattleLimit(data,'maxTypePct'),elementDamage);

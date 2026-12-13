@@ -267,6 +267,7 @@ export function individualRecipe(data,def) {
 }
 
 export function effectiveAlchemyRecipe(data, recipe){
+  if(recipe?.alchemyV2)return recipe; // 旧素材置換・個別装備世代の同ID差分を適用しない
   const effective=usesIndividualEquipment(data)?data.individualEquipment.alchemyMaterials.get(recipe?.id)??recipe:recipe;
   const materials=data.materialAlchemyRecipes?.[effective?.id];
   return materials ? {...effective,materials} : effective;

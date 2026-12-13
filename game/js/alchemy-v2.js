@@ -42,7 +42,7 @@ export function alchemyCatalog(maxStar=10) {
    const materials=['mana_star_'+star+':'+mana];
    if(essence)materials.push((essence==='any'?'essence_v2_any_':'essence_v2_'+essence+'_')+alchemyGrade(star)+':1');
    items.push({id,name:fixedId?name:name+' ★'+star,effect,target,value,valueText,description,turns,battles,source:'調合のみ',shopRank:Infinity,price:0,alchemyV2:{family,star,key,slot}});
-   recipes.push({id:'rc_'+id,result:id,qty:String(qty),workshop_rank:1,materials:materials.join('|'),gold});
+   recipes.push({id:'rc_'+id,result:id,qty:String(qty),workshop_rank:1,materials:materials.join('|'),gold,alchemyV2:true});
  };
  for(let star=1;star<=maxStar;star++){
   const resist=10+star*5;
@@ -107,7 +107,7 @@ export function stochasticExtra(base,rate,rng){
 }
 export function rewardForAlchemyRun(run,star){
  const incense=run?.alchemyReward;
- return incense?.star===star?incense.key:null;
+ return incense&&incense.star===star?incense.key:null;
 }
 
 // 出発画面からの選択を検証。選択済みの内容を遠征へ固定する。
@@ -139,6 +139,7 @@ export function selectAlchemyExpedition(data,game,{rewardId,encounterId,searchTa
 export function applyAlchemyExpedition(game,run,selection){
  if(!selection)return;
  const {reward,encounter,search}=selection;
+ for(const chosen of [reward,encounter])if(chosen&&!(game.items[chosen.id]>0))throw Error('香の在庫が不足しています');
  if(reward){
   if(run.alchemyReward||run.dropIncense)throw Error('探索・報酬の香は1枠です');
   run.alchemyReward=reward;

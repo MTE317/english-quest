@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {alchemyCatalog,alchemyGrade,putAlchemyEffect,alchemyEffect,tickAlchemyEffects,stochasticExtra,rewardForAlchemyRun,selectAlchemyExpedition,applyAlchemyExpedition,monsterLurePatternWeight} from '../js/alchemy-v2.js';
+import {alchemyCatalog,alchemyGrade,putAlchemyEffect,alchemyEffect,tickAlchemyEffects,stochasticExtra,rewardForAlchemyRun,selectAlchemyExpedition,applyAlchemyExpedition,monsterLurePatternWeight,installAlchemyV2} from '../js/alchemy-v2.js';
 test('新調合マスター：全651件、公開候補456件、重複なし、同★素材・新等級',()=>{
  for(const [max,expected] of [[10,651],[7,456]]){
   const {items,recipes}=alchemyCatalog(max);
@@ -52,4 +52,38 @@ test('魔物寄せは通常敵だけの図鑑未完成を優先',()=>{
  assert.equal(monsterLurePatternWeight(data,game,{enemies:['a','b']}),5);
  assert.equal(monsterLurePatternWeight(data,game,{enemies:['b']}),3);
  assert.equal(monsterLurePatternWeight(data,game,{enemies:['c']}),1);
+});
+
+test('旧素材上書きの回避と調合実行・任意等級・帰還上限',async()=>{
+ const {canBrew,brew}=await import('../js/workshop.js');
+ const {effectiveAlchemyRecipe}=await import('../js/individual-equipment.js');
+ const mats=new Map([['mana_star_1',{name:'魔素★1',rank:1,kind:'mana'}]]);
+ for(const family of ['beast_dragon','spirit','machine','soul','wing_bug','humanoid_demon','life','fire','ice','wind','earth','thunder','water','light','dark']){
+  const id='essence_v2_'+family+'_1';
+  mats.set(id,{id,name:id,kind:'essence',essenceGradeVersion:2,essenceStage:1});
+ }
+ mats.set('essence_fire_1',{name:'旧炎',kind:'essence',essenceStage:1});
+ const data={balance:{alchemy_v2:{enabled:true,maxStar:1},loot_refresh:{active:true,essenceRefresh:{enabled:true}}},materials:mats,items:new Map(),alchemyRecipes:[]};
+ installAlchemyV2(data);
+ const r=data.alchemyRecipes.find(r=>r.result==='search_precise_1');
+ data.materialAlchemyRecipes[r.id]='mana_star_1:1';
+ assert.equal(effectiveAlchemyRecipe(data,r),r);
+ const game={items:{return_feather:10},gold:20000,storage:{materials:{mana_star_1:10,essence_fire_1:1}}};
+ assert.equal(canBrew(data,game,r),false);
+ game.storage.materials.essence_v2_fire_1=1;
+ assert.equal(canBrew(data,game,r),true);brew(data,game,r);
+ assert.equal(game.items.search_precise_1,1);assert.equal(game.storage.materials.mana_star_1,5);
+ const feather=data.alchemyRecipes.find(r=>r.result==='return_feather');
+ assert.equal(canBrew(data,game,feather),true);brew(data,game,feather);
+ assert.equal(game.items.return_feather,11);assert.equal(game.gold,10000);
+});
+test('混合交換：同等級3個を1個へ、異等級は拒否',async()=>{
+ const {exchangeMixedEssences}=await import('../js/essence-exchange.js');
+ const def=(id,grade)=>({id,name:id,essenceGradeVersion:2,essenceStage:grade});
+ const data={balance:{loot_refresh:{active:true,essenceRefresh:{enabled:true}}},essenceDefs:new Map([['a',def('a',1)],['b',def('b',1)],['c',def('c',1)],['d',def('d',2)]])};
+ const game={storage:{materials:{a:2,b:1,d:1}}};
+ assert.throws(()=>exchangeMixedEssences(data,game,{sources:[{id:'a',count:2},{id:'d',count:1}],targetId:'c'}));
+ assert.deepEqual(game.storage.materials,{a:2,b:1,d:1});
+ exchangeMixedEssences(data,game,{sources:[{id:'a',count:2},{id:'b',count:1}],targetId:'c'});
+ assert.deepEqual(game.storage.materials,{c:1,d:1});
 });
