@@ -35,6 +35,7 @@ test('図鑑の行動・能力は公開遠征の現行値と一致し、未遭�
     append(...children){this.children.push(...children);}
     replaceChildren(...children){this.children=children;}
     setAttribute(){}
+    addEventListener(){}
     get textContent(){return this.value+this.children.map(c=>c.textContent).join(' ');}
     set textContent(v){this.value=v;this.children=[];}
   }
