@@ -1,0 +1,123 @@
+name: Star 5 difficulty calibration
+on:
+  pull_request:
+    types: [opened, reopened]
+    paths: ['.github/workflows/star5-retune.yml']
+permissions:
+  contents: read
+jobs:
+  search:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Select bounded site and monster candidates
+        run: |
+          mkdir results
+          node game/verification/star-winrate/calibrate-sharded.mjs 5 search results 0 8 0 shop
+      - uses: actions/upload-artifact@v4
+        with:
+          name: star5-candidate
+          path: results/search.json
+  single:
+    needs: search
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      max-parallel: 8
+      matrix:
+        seed: [0, 2729, 2741, 2753, 2767, 2777, 2789, 2801]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: star5-candidate
+          path: results
+      - name: Paired controlled and independent seeds
+        env:
+          SEED: ${{ matrix.seed }}
+        run: node game/verification/star-winrate/calibrate-sharded.mjs 5 verify results "$SEED" 25 0 shop
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: star5-singles-${{ matrix.seed }}
+          path: |
+            results/baseline-*.json
+            results/candidate-*.json
+  route:
+    needs: search
+    runs-on: ubuntu-latest
+    timeout-minutes: 85
+    strategy:
+      fail-fast: false
+      matrix:
+        seed: [0, 2718]
+        supplies: [shop, starter-budget]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: star5-candidate
+          path: results
+      - name: Paired route and affordability sensitivity
+        env:
+          SEED: ${{ matrix.seed }}
+          SUPPLIES: ${{ matrix.supplies }}
+        run: node game/verification/star-winrate/calibrate-sharded.mjs 5 route results "$SEED" 1 12 "$SUPPLIES"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: star5-route-${{ matrix.supplies }}-${{ matrix.seed }}
+          path: |
+            results/baseline-*.json
+            results/candidate-*.json
+  summarize:
+    if: ${{ always() }}
+    needs: [single, route]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: star5-*
+          path: collected
+      - name: Compare counts by site, stage, role and seed
+        run: |
+          mkdir report
+          node game/verification/star-winrate/aggregate-retune.mjs collected report 5
+          cat report/summary.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: star5-combined
+          path: report/
+  natural-entry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Observe natural entry from a new save
+        run: |
+          mkdir -p natural
+          node game/verification/difficulty-design/campaign-play.mjs --public-audit --public-branches --trace-entry --battles=150 --samples=2 --case=public80 --progress > natural/campaign.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: natural-entry-star5
+          path: natural/campaign.json
+          if-no-files-found: error
