@@ -20,14 +20,14 @@ const getOpts=doc=>doc.economyStep4??doc.step4;
 const why=(x,k)=>x?.kind??k;
 const uniq=xs=>new Set(xs).size;
 
-export function collect(files,{sha,groups,seeds=SEEDS,limit=300}={}){
+export function collect(files,{sha,multiSha,groups,seeds=SEEDS,limit=300}={}){
  const found=new Map();
  for(const [name,doc] of Object.entries(files)){
   const cfg=getOpts(doc);
   assert.ok(cfg?.arm,name+' missing STEP4 arm');
   assert.equal(doc.publicAudit,true,name);
   assert.equal(doc.limit,limit,name);
-  if(sha)assert.equal(doc.commit,sha,name);
+  if(sha)assert.equal(doc.commit,cfg.policy==='multi'&&multiSha?multiSha:sha,name+' tested commit');
   for(const [label,profile] of Object.entries(doc.results??{})){
    assert.equal(profile.rate,.8,name+' wrong answer rate');
    if(cfg.policy!=='diary') assert.ok(!profile.hours,name+' diary mixed into basic conditions');
@@ -179,9 +179,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  const [sha,out,...paths]=process.argv.slice(2); assert.match(sha??'',/^[a-f0-9]{40}$/);assert.ok(paths.length);
  const groups=process.env.EQ_STEP4_GROUPS?.split(',');assert.ok(groups?.length,'Set EQ_STEP4_GROUPS to the expected arm/policy/profile keys.');
  const files=Object.fromEntries(paths.map(p=>[p,JSON.parse(readFileSync(p,'utf8'))]));
- const result=summarize(collect(files,{sha,groups}));
+ const multiSha=process.env.EQ_STEP4_MULTI_SHA;
+ if(multiSha)assert.match(multiSha,/^[a-f0-9]{40}$/);
+ const result=summarize(collect(files,{sha,multiSha,groups}));
  mkdirSync(out,{recursive:true});
  for(const [name,rows] of Object.entries(result))writeFileSync(join(out,name+'.csv'),csv(rows));
  writeFileSync(join(out,'campaign-comparison.svg'),surveySvg(result.summary));
- console.log(JSON.stringify({sha,series:sum(result.summary.map(x=>x.series)),fights:sum(result.summary.map(x=>x.totalFights)),summary:result.summary},null,2));
+ console.log(JSON.stringify({sha,multiSha:multiSha??sha,series:sum(result.summary.map(x=>x.series)),fights:sum(result.summary.map(x=>x.totalFights)),summary:result.summary},null,2));
 }

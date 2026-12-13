@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {armData,createEconomy,enhancementData} from './economy-model.mjs';
+import {armData,createEconomy,enhancementData,chooseUltimate} from './economy-model.mjs';
 import {loadLiveData} from '../difficulty-design/live-data.mjs';
 import {createNewGame,defaultPartySpecs} from '../../js/game-state.js';
 import {enhanceQuote} from '../../js/workshop.js';
@@ -56,4 +56,17 @@ test('one banked payout and one wipe reconcile native wallet, AP and material wi
   assert.equal(out.events[0].loot.bountyGold,25);
   assert.equal(out.finalized.bankedGold,125);
   assert.equal(out.finalized.lostGold,125);
+});
+
+test('multi-job simulator skips choice-driven or rejected finals and never targets bounty as a chapter boss',async()=>{
+  const data=await loadLiveData(),g=createNewGame(data,defaultPartySpecs(data));
+  const skill=data.skills.get('V2-warrior-U01');
+  const special=data.skills.get('V2-elementalist-U01');
+  const b={turn:{i:0}, enemies:[{boss:true,bounty:true,hp:100},{boss:true,hp:100}]};
+  const base={type:'attack',target:0};
+  const chooser=(ultimate,rejected)=>chooseUltimate(data,g,b,{ultimate},base,rejected);
+  assert.deepEqual(chooser({skill,reason:''}),{type:'skill',skillId:skill.id,target:1});
+  assert.equal(chooser({skill:special,reason:'',elements:['fire','thunder']}),base);
+  assert.equal(chooser({skill,reason:'',targetReasons:{1:'使用不可'}}),base);
+  assert.equal(chooser({skill,reason:''},new Set([skill.id])),base);
 });

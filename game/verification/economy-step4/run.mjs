@@ -62,8 +62,8 @@ edit("    const q=enhanceQuote(data,g,item);", "    const q=enhanceQuote(enhance
 edit("track('enhance',()=>enhance(data,g,item,workshopRng))","track('enhance',()=>enhance(enhanceData,g,item,workshopRng))");
 edit("  let p=plan(g,currentGoal);", `  if (econSite && currentGoal===econSite) prepareBranchAlchemy(data,g,byId.get(econSite).rank,a.branchPrep??={},track);
   let p=plan(g,currentGoal);`);
-edit("   let asked=0,ticks=0;", "   const branchMetrics={};\n   let asked=0,ticks=0;");
-edit("    if(pairedEntry)add(pairedEntry.commands,", `    if(econPolicy==='multi') action=chooseUltimate(data,s.game,b,options,action);
+edit("   let asked=0,ticks=0;", "   const branchMetrics={}, rejectedFinals=new Set();\n   let asked=0,ticks=0;");
+edit("    if(pairedEntry)add(pairedEntry.commands,", `    if(econPolicy==='multi') action=chooseUltimate(data,s.game,b,options,action,rejectedFinals);
     if(node.id===econSite) action=branchAction(data,s.game,b,options,action,{guard:true,alchemy:true},branchMetrics);
     if(pairedEntry)add(pairedEntry.commands,`);
 edit("  if(!opts.hours)return;", "  const hours=econPolicy==='diary'?1:opts.hours; if(!hours)return;");
@@ -81,6 +81,7 @@ edit("   if(r.state==='cleared'){\n    const here=byId.get(r.dungeonId);", `   i
 `);
 edit("    resolvePending(data,s.game,b,correct);", `    const observation=ledger.actionBefore(s.game,b);
     const resolved=resolvePending(data,s.game,b,correct);
+    if(econPolicy==='multi'&&resolved.blocked&&data.skills.get(action.skillId)?.isFinal)rejectedFinals.add(action.skillId);
     ledger.action({battle:a.battles+1,trip:a.trips,site:node.id,star},observation,s.game,b,resolved);
 `);
 edit("   const res=afterBattle(appliedRewards,s);", `   const before=ledger.before(s.game);

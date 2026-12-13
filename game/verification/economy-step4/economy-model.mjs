@@ -185,12 +185,13 @@ export function trainUltimates(data, g){
     if(m.learned.includes(skill.id)&&!equipBlock(data,m,skill))equipSkill(data,m,skill.id);
   }
 }
-export function chooseUltimate(data,g,b,options,base){
+export function chooseUltimate(data,g,b,options,base,rejected=new Set()){
   const final=options.ultimate;
   const ordinary=['attack','fixed_damage','delayed'];
-  if(!final||final.reason||!ordinary.includes(final.skill.kind)||options.landing||
+  if(!final||final.reason||rejected.has(final.skill.id)||!ordinary.includes(final.skill.kind)||options.landing||
+    final.elements?.length||final.natureChoices?.length||final.itemChoices?.length||final.civicItems?.length||
     !(base.type==='attack'||base.type==='skill'&&ordinary.includes(data.skills.get(base.skillId)?.kind)))return base;
-  const boss=b.enemies.findIndex(e=>e.hp>0&&e.boss);
+  const boss=b.enemies.findIndex((e,i)=>e.hp>0&&e.boss&&!e.bounty&&!final.targetReasons?.[i]);
   if(boss<0)return base;
   const use={type:'skill',skillId:final.skill.id,target:boss};
   return ['enemy','enemies'].includes(targetKind(data,use,g.party[b.turn.i],b))?use:base;
