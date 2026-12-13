@@ -238,6 +238,39 @@ function snapshotLateBossBasicScopes(data) {
   return {lateBossBasicScopes:{revision:rule.revision,encounters}};
 }
 
+// The benchmark uses the same departure rules and boss overrides as live battles.
+export function activeWorldEnemyCombatRules(data) {
+  return {
+    ...(['world-enemy-v2', STAR1_ENCOUNTER_REVISION].includes(data.worldRoutes.encounterRevision) ? {enemyTacticsRevision:currentEnemyTacticsRevision} : {}),
+    ...snapshotForestGateApproach(data), ...snapshotThundercrestBasicScope(data),
+    ...snapshotOrionBasicScope(data), ...snapshotLateBossBasicScopes(data),
+  };
+}
+
+export function applyScopedBossBasicAttacks(run,enemies) {
+  const approach=run.forestGateApproach?.revision===1 ? run.forestGateApproach : null;
+  if (approach?.site===run.dungeonId) {
+    for (const enemy of enemies) {
+      if (enemy.monsterId!==approach.enemy || !enemy.boss || enemy.bounty || !enemy.skillProfile) continue;
+      enemy.skillProfile.skills=enemy.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:1}:s);
+    }
+  }
+  const orion=run.orionBasicScope;
+  const scope=orion?.revision===1&&orion.site===run.dungeonId&&orion.floor===run.floor
+    ? orion : run.thundercrestBasicScope;
+  const late=run.lateBossBasicScopes;
+  const lateScope=late?.revision===1&&Array.isArray(late.encounters)
+    ? late.encounters.find(x=>x?.site===run.dungeonId&&x.floor===run.floor) : null;
+  for (const active of [scope?.revision===1 ? scope : null,lateScope]) {
+    if (!active||active.site!==run.dungeonId||![1,2].includes(active.targets)) continue;
+    for (const enemy of enemies) {
+      if (enemy.monsterId!==active.enemy||!enemy.boss||enemy.bounty||!enemy.skillProfile) continue;
+      enemy.skillProfile.skills=enemy.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:active.targets}:s);
+    }
+  }
+  return approach;
+}
+
 function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, worldStoneId = data.worldRoutes.startStone, bountyLure = false, dropIncenseId }) {
   if (!partyCanAct(session.game)) throw new Error('出発できる仲間がいません。');
   const map = ensureWorldJourney(data, session.game);
@@ -258,12 +291,8 @@ function startWorldRun(data, session, { dungeonId, stoneId, quizState, seed, wor
     }
     Object.assign(run, { dropRarityGeneration:rarityFirstActive(data)?RARITY_FIRST:0, worldVersion: data.worldRoutes.version, worldLayout: data.worldRoutes.layout,
       worldEncounterRevision: data.worldRoutes.encounterRevision,
-      ...(['world-enemy-v2', STAR1_ENCOUNTER_REVISION].includes(data.worldRoutes.encounterRevision) ? {enemyTacticsRevision:currentEnemyTacticsRevision} : {}),
       worldStoneId, worldClears: {}, expeditionFee: fee, bountyLure,
-      ...snapshotForestGateApproach(data),
-      ...snapshotThundercrestBasicScope(data),
-      ...snapshotOrionBasicScope(data),
-      ...snapshotLateBossBasicScopes(data),
+      ...activeWorldEnemyCombatRules(data),
       ...(rarityFirstActive(data) ? {dropLineupGeneration:data.dropRefreshRoleIdentityVersion??0,
         namedDropGeneration:data.extraNamedDrops?NAMED_DROP_GENERATION:0,
         mndAffixGeneration:randomMndActive(data)?MND_AFFIX_GENERATION:0,
@@ -474,26 +503,7 @@ export function startNextBattle(data, session) {
     quests: session.game.quests ?? [], rowOverride: runFloorRow(data, run),
   });
   if (!bountyFight && !retryBoss) applyEnemyTacticsForRun(run, enemies);
-  const approach=run.forestGateApproach?.revision===1 ? run.forestGateApproach : null;
-  if (approach?.site===run.dungeonId) {
-    for (const enemy of enemies) {
-      if (enemy.monsterId!==approach.enemy || !enemy.boss || enemy.bounty || !enemy.skillProfile) continue;
-      enemy.skillProfile.skills=enemy.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:1}:s);
-    }
-  }
-  const orion=run.orionBasicScope;
-  const scope=orion?.revision===1&&orion.site===run.dungeonId&&orion.floor===run.floor
-    ? orion : run.thundercrestBasicScope;
-  const late=run.lateBossBasicScopes;
-  const lateScope=late?.revision===1&&Array.isArray(late.encounters)
-    ? late.encounters.find(x=>x?.site===run.dungeonId&&x.floor===run.floor) : null;
-  for (const active of [scope?.revision===1 ? scope : null,lateScope]) {
-    if (!active||active.site!==run.dungeonId||![1,2].includes(active.targets)) continue;
-    for (const enemy of enemies) {
-      if (enemy.monsterId!==active.enemy||!enemy.boss||enemy.bounty||!enemy.skillProfile) continue;
-      enemy.skillProfile.skills=enemy.skillProfile.skills.map(s=>s.basic&&s.kind==='attack'?{...s,targets:active.targets}:s);
-    }
-  }
+  const approach=applyScopedBossBasicAttacks(run,enemies);
   if (usesDropRefreshRewards(data, run.dungeonId)) {
     const material = manaMaterialId(data.dungeons.get(run.dungeonId).rank);
     for (const enemy of enemies) enemy.dropRefreshStealMaterial = enemy.bounty || enemy.bountyUniqueMaterial ? null : material;

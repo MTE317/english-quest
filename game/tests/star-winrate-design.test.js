@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {profiles,spec,fixture,formations} from '../verification/star-winrate/measure.mjs';
+import {profiles,spec,fixture,formations,prepareBenchmarkEnemies} from '../verification/star-winrate/measure.mjs';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {pinEnemyStatPreview,encounterStatsForRun} from '../js/encounter-stat-preview.js';
 
@@ -23,4 +23,27 @@ test('公開データで★1の5段階を作成し、既存編成を取得でき
   const node=d.worldRoutes.nodes.find(n=>n.rank===1&&!n.pending&&d.dungeonFloors.some(r=>r.dungeonId===n.id&&r.worldEncounter?.formation));
   assert(node);
   assert(Object.values(formations(d,node,2)).some(a=>a.length>0));
+});
+
+
+test('公開遠征と同じ敵戦術・通常攻撃対象を検証用の敵に設定する',async()=>{
+  const {activeWorldEnemyCombatRules}=await import('../js/dungeon.js');
+  const live=await loadLiveData(),pin={};pinEnemyStatPreview(live,pin);
+  const d=encounterStatsForRun(live,pin), rules=activeWorldEnemyCombatRules(d);
+  let compared=0;
+  for(const node of d.worldRoutes.nodes){
+    const pools=formations(d,node,1);
+    for(const {foes,floor} of [...pools.boss,...pools.midboss,...pools.bounty]){
+      const original=structuredClone(foes);
+      const out=prepareBenchmarkEnemies(foes,{...rules,dungeonId:node.id,floor});
+      assert.deepEqual(foes,original);
+      for(const [i,e] of out.entries()){
+        assert.equal(e.lv,original[i].lv);
+        assert.equal(e.hp,original[i].hp);
+        assert.equal(e.monsterId,original[i].monsterId);
+        if(JSON.stringify(e.skillProfile)!==JSON.stringify(original[i].skillProfile))compared++;
+      }
+    }
+  }
+  assert(compared>0,'published battle-specific actions must actually change the fixture');
 });
