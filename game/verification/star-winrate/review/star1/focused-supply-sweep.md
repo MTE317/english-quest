@@ -22,3 +22,16 @@
     node game/verification/star-winrate/focus-star1.mjs /tmp/star1-focus 12 0
     node game/verification/star-winrate/focus-star1.mjs /tmp/star1-focus 12 2718
     node game/verification/star-winrate/focus-star1.mjs /tmp/star1-focus 12 2718 initiative
+
+
+## 連戦のエリート上限を揃えた再計測
+
+従来の連戦ベンチマークでは各戦のエリート制限は適用されていたが、実ゲームの1遠征あたり最大1体が反映されていなかった。公開実装と同じ上限で再計測。★1 S0、実費2,380G、シード0、7地点×3遠征。通常ボス到達と中ボス到達を別記録。
+
+- 21遠征中19踏破（従来の同補給条件も19/21）。街道の井戸は中ボス3/3到達・3/3踏破、到達時の平均HP90.9%。森境の旧道はボス2/3到達・1/3踏破、到達時HP74.1%、平均道具9回・69.3問。
+- すべての遠征でエリートは最大1体。敵の出現率・基礎値・ゲーム本体は変更していない。
+- 独立シードの本比較では、強敵枠の元集計はそのまま、固有強敵を含む組とエリートのみを補助集計して混同を防ぐ。長時間の単戦測定の勝率には遠征上限は影響しないが、連戦の採用判断には修正後のランナーを使う。
+
+[現行能力・実費補給の地点別結果](route-elite-cap-paid-s0.json)
+
+    node game/verification/star-winrate/measure.mjs --stars=1 --stages=0 --supplies=starter-budget --n=1 --routes=3 --routes-only
