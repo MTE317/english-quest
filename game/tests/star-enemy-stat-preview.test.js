@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {withEnemyStatPreview,readEnemyStatPreview} from '../verification/star-enemy-stats/pilot.mjs';
 import {measureSupply} from '../verification/monster-materials-v2/supply.mjs';
@@ -24,14 +24,19 @@ const active=worldDataForRun(trial,pinned);
 const dataFloor=id=>live.dungeonFloors.find(row=>row.dungeonId===id);
 
 test('production pins the reviewed revisions only to new expeditions',()=>{
-  const versions={1:2,2:2,3:3,4:1,5:2,6:2,7:2};
+  const versions={1:2,2:2,3:4,4:1,5:2,6:2,7:2};
   assert.deepEqual(live.encounterStatPreview.active,versions);
   const before={...live,encounterStatPreview:undefined};
   for(const star of stars){
     const revision=versions[star];
-    assert.deepEqual(live.encounterStatPreview.revisions.get(star+':'+revision),active.encounterStatsByStar.get(Number(star)));
+    const reviewed=readEnemyStatPreview(star);
+    const step6Path=new URL(`../verification/difficulty-step6/star${star}-adopted.json`,import.meta.url);
+    const changes=existsSync(step6Path)?JSON.parse(readFileSync(step6Path,'utf8'))[star]:{};
+    const expected=Object.fromEntries(Object.entries(reviewed.profiles).map(([id,stats])=>[id,{...stats,...changes[id]}]));
+    assert.deepEqual(Object.fromEntries(live.encounterStatPreview.revisions.get(star+':'+revision)),expected);
     for(let older=1;older<revision;older++){
-      assert.deepEqual(Object.fromEntries(live.encounterStatPreview.revisions.get(star+':'+older)),readEnemyStatPreview(Number(star),older).profiles);
+      const archived=older===reviewed.revision?reviewed:readEnemyStatPreview(star,older);
+      assert.deepEqual(Object.fromEntries(live.encounterStatPreview.revisions.get(star+':'+older)),archived.profiles);
     }
   }
   const begin=data=>{
@@ -78,6 +83,25 @@ test('★2 Nox HP revision is isolated from already-departed saves and other sta
   for(const k of ['lv','str','mag','def','res','spd','mp','statusAffinity','skillProfile','weak','resist','rewardProfile'])assert.deepEqual(after[k],before[k],k);
   for(const star of [1,3,4,5,6,7])
     assert.deepEqual(worldDataForRun(live,old).encounterStatsByStar.get(star),worldDataForRun(live,fresh).encounterStatsByStar.get(star));
+});
+
+test('★3 shorter Bulk and Valstorm do not alter archived expeditions, tactics or rewards',()=>{
+  const fresh={worldLayout:'map1',worldEncounterRevision:live.worldRoutes.encounterRevision};
+  const old={...fresh,enemyStatRevisions:{...live.encounterStatPreview.active,3:3}};
+  pinEnemyStatPreview(live,fresh);
+  const previous=worldDataForRun(live,JSON.parse(JSON.stringify(old)));
+  const current=worldDataForRun(live,fresh);
+  for(const [id,site,oldHp,newHp] of [
+    ['map2_gate_bulk','map2_forest_king_gate',3418,3000],
+    ['map2_trail_valstorm','map2_windward_trail',3601,3280],
+  ]){
+    const opts={dungeonId:site,boss:true};
+    const before=makeEnemy(previous,id,opts),after=makeEnemy(current,id,opts);
+    assert.equal(before.maxHp,oldHp);assert.equal(after.maxHp,newHp);
+    for(const k of ['lv','str','mag','def','res','spd','mp','statusAffinity','skillProfile','weak','resist','rewardProfile'])assert.deepEqual(after[k],before[k],k);
+  }
+  for(const star of [1,2,4,5,6,7])
+    assert.deepEqual(previous.encounterStatsByStar.get(star),current.encounterStatsByStar.get(star));
 });
 
 for(const star of stars) test(`★${star}: all four seasons, formations, fixed escorts and bounty escorts have exact validated rows`,()=>{
