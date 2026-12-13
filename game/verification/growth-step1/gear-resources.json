@@ -1,0 +1,3455 @@
+{
+  "tries": 48,
+  "horizon": 250,
+  "baseline": "51196570cb205a8b6d15b8ed0c2e9c4c9be2ce3a",
+  "method": "unconditional normal victories, equip drop by group/weight and rarity-or-higher, raw receipts and best-case residual salvage",
+  "result": [
+    {
+      "star": 1,
+      "siteCount": 7,
+      "shieldAlternative": {
+        "id": "cr_mirage",
+        "name": "ミラージュ",
+        "weight": 2,
+        "stages": {
+          "3": {
+            "gold": 75,
+            "stones": 9
+          },
+          "5": {
+            "gold": 170,
+            "stones": 18
+          },
+          "7": {
+            "gold": 310,
+            "stones": 29
+          },
+          "10": {
+            "gold": 655,
+            "stones": 54
+          }
+        }
+      },
+      "stages": [
+        {
+          "stage": "S0",
+          "gearStar": 0,
+          "items": 12,
+          "slots": {
+            "weapon": 6,
+            "body": 6
+          },
+          "enhancement": {
+            "gold": 0,
+            "stones": 0
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 0,
+            "gold": 0,
+            "powder": 0,
+            "optionalEssence": 0
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 0,
+            "powder": 0
+          },
+          "checkpoints": {}
+        },
+        {
+          "stage": "S1",
+          "gearStar": 1,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 0,
+            "stones": 0
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 0,
+            "gold": 0,
+            "powder": 0,
+            "optionalEssence": 0
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 0,
+            "powder": 0
+          },
+          "checkpoints": {
+            "10": {
+              "match": 18,
+              "extraGear": 12,
+              "gold": 3860,
+              "goldAfterEnhancement": 3860,
+              "stonesIfSalvageRemainder": 16,
+              "stonesAfterEnhancement": 16,
+              "powder": 10,
+              "mana": 25
+            },
+            "30": {
+              "match": 37,
+              "extraGear": 53,
+              "gold": 11680,
+              "goldAfterEnhancement": 11680,
+              "stonesIfSalvageRemainder": 79,
+              "stonesAfterEnhancement": 79,
+              "powder": 30,
+              "mana": 76
+            },
+            "50": {
+              "match": 40,
+              "extraGear": 111,
+              "gold": 19880,
+              "goldAfterEnhancement": 19880,
+              "stonesIfSalvageRemainder": 164,
+              "stonesAfterEnhancement": 164,
+              "powder": 50,
+              "mana": 127
+            },
+            "100": {
+              "match": 41,
+              "extraGear": 261,
+              "gold": 40110,
+              "goldAfterEnhancement": 40110,
+              "stonesIfSalvageRemainder": 372,
+              "stonesAfterEnhancement": 372,
+              "powder": 100,
+              "mana": 257
+            },
+            "150": {
+              "match": 41,
+              "extraGear": 411,
+              "gold": 59720,
+              "goldAfterEnhancement": 59720,
+              "stonesIfSalvageRemainder": 577,
+              "stonesAfterEnhancement": 577,
+              "powder": 150,
+              "mana": 386
+            },
+            "200": {
+              "match": 42,
+              "extraGear": 562,
+              "gold": 79590,
+              "goldAfterEnhancement": 79590,
+              "stonesIfSalvageRemainder": 781,
+              "stonesAfterEnhancement": 781,
+              "powder": 200,
+              "mana": 514
+            },
+            "250": {
+              "match": 42,
+              "extraGear": 715,
+              "gold": 99940,
+              "goldAfterEnhancement": 99940,
+              "stonesIfSalvageRemainder": 989,
+              "stonesAfterEnhancement": 989,
+              "powder": 250,
+              "mana": 642
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 36,
+            "median": 159,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 36,
+            "median": 159,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S2",
+          "gearStar": 1,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 5940,
+            "stones": 567
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 2940,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 1050,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 10,
+              "extraGear": 20,
+              "gold": 3860,
+              "goldAfterEnhancement": -2080,
+              "stonesIfSalvageRemainder": 22,
+              "stonesAfterEnhancement": -545,
+              "powder": 10,
+              "mana": 25
+            },
+            "30": {
+              "match": 26,
+              "extraGear": 65,
+              "gold": 11680,
+              "goldAfterEnhancement": 5740,
+              "stonesIfSalvageRemainder": 81,
+              "stonesAfterEnhancement": -486,
+              "powder": 30,
+              "mana": 76
+            },
+            "50": {
+              "match": 34,
+              "extraGear": 118,
+              "gold": 19880,
+              "goldAfterEnhancement": 13940,
+              "stonesIfSalvageRemainder": 152,
+              "stonesAfterEnhancement": -415,
+              "powder": 50,
+              "mana": 127
+            },
+            "100": {
+              "match": 39,
+              "extraGear": 262,
+              "gold": 40110,
+              "goldAfterEnhancement": 34170,
+              "stonesIfSalvageRemainder": 352,
+              "stonesAfterEnhancement": -215,
+              "powder": 100,
+              "mana": 257
+            },
+            "150": {
+              "match": 41,
+              "extraGear": 412,
+              "gold": 59720,
+              "goldAfterEnhancement": 53780,
+              "stonesIfSalvageRemainder": 557,
+              "stonesAfterEnhancement": -10,
+              "powder": 150,
+              "mana": 386
+            },
+            "200": {
+              "match": 41,
+              "extraGear": 563,
+              "gold": 79590,
+              "goldAfterEnhancement": 73650,
+              "stonesIfSalvageRemainder": 762,
+              "stonesAfterEnhancement": 195,
+              "powder": 200,
+              "mana": 514
+            },
+            "250": {
+              "match": 41,
+              "extraGear": 716,
+              "gold": 99940,
+              "goldAfterEnhancement": 94000,
+              "stonesIfSalvageRemainder": 969,
+              "stonesAfterEnhancement": 402,
+              "powder": 250,
+              "mana": 642
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 17,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 17,
+            "median": null,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S3",
+          "gearStar": 1,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 11610,
+            "stones": 987
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 2940,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 1050,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 2,
+              "extraGear": 28,
+              "gold": 3860,
+              "goldAfterEnhancement": -7750,
+              "stonesIfSalvageRemainder": 35,
+              "stonesAfterEnhancement": -952,
+              "powder": 10,
+              "mana": 25
+            },
+            "30": {
+              "match": 6,
+              "extraGear": 84,
+              "gold": 11680,
+              "goldAfterEnhancement": 70,
+              "stonesIfSalvageRemainder": 107,
+              "stonesAfterEnhancement": -880,
+              "powder": 30,
+              "mana": 76
+            },
+            "50": {
+              "match": 10,
+              "extraGear": 141,
+              "gold": 19880,
+              "goldAfterEnhancement": 8270,
+              "stonesIfSalvageRemainder": 184,
+              "stonesAfterEnhancement": -803,
+              "powder": 50,
+              "mana": 127
+            },
+            "100": {
+              "match": 19,
+              "extraGear": 283,
+              "gold": 40110,
+              "goldAfterEnhancement": 28500,
+              "stonesIfSalvageRemainder": 368,
+              "stonesAfterEnhancement": -619,
+              "powder": 100,
+              "mana": 257
+            },
+            "150": {
+              "match": 25,
+              "extraGear": 428,
+              "gold": 59720,
+              "goldAfterEnhancement": 48110,
+              "stonesIfSalvageRemainder": 560,
+              "stonesAfterEnhancement": -427,
+              "powder": 150,
+              "mana": 386
+            },
+            "200": {
+              "match": 28,
+              "extraGear": 577,
+              "gold": 79590,
+              "goldAfterEnhancement": 67980,
+              "stonesIfSalvageRemainder": 760,
+              "stonesAfterEnhancement": -227,
+              "powder": 200,
+              "mana": 514
+            },
+            "250": {
+              "match": 30,
+              "extraGear": 724,
+              "gold": 99940,
+              "goldAfterEnhancement": 88330,
+              "stonesIfSalvageRemainder": 957,
+              "stonesAfterEnhancement": -30,
+              "powder": 250,
+              "mana": 642
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S4",
+          "gearStar": 1,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 31500,
+            "stones": 2268
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 2940,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 1050,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 0,
+              "extraGear": 30,
+              "gold": 3860,
+              "goldAfterEnhancement": -27640,
+              "stonesIfSalvageRemainder": 39,
+              "stonesAfterEnhancement": -2229,
+              "powder": 10,
+              "mana": 25
+            },
+            "30": {
+              "match": 1,
+              "extraGear": 90,
+              "gold": 11680,
+              "goldAfterEnhancement": -19820,
+              "stonesIfSalvageRemainder": 121,
+              "stonesAfterEnhancement": -2147,
+              "powder": 30,
+              "mana": 76
+            },
+            "50": {
+              "match": 1,
+              "extraGear": 150,
+              "gold": 19880,
+              "goldAfterEnhancement": -11620,
+              "stonesIfSalvageRemainder": 201,
+              "stonesAfterEnhancement": -2067,
+              "powder": 50,
+              "mana": 127
+            },
+            "100": {
+              "match": 3,
+              "extraGear": 299,
+              "gold": 40110,
+              "goldAfterEnhancement": 8610,
+              "stonesIfSalvageRemainder": 400,
+              "stonesAfterEnhancement": -1868,
+              "powder": 100,
+              "mana": 257
+            },
+            "150": {
+              "match": 4,
+              "extraGear": 448,
+              "gold": 59720,
+              "goldAfterEnhancement": 28220,
+              "stonesIfSalvageRemainder": 605,
+              "stonesAfterEnhancement": -1663,
+              "powder": 150,
+              "mana": 386
+            },
+            "200": {
+              "match": 5,
+              "extraGear": 599,
+              "gold": 79590,
+              "goldAfterEnhancement": 48090,
+              "stonesIfSalvageRemainder": 809,
+              "stonesAfterEnhancement": -1459,
+              "powder": 200,
+              "mana": 514
+            },
+            "250": {
+              "match": 6,
+              "extraGear": 748,
+              "gold": 99940,
+              "goldAfterEnhancement": 68440,
+              "stonesIfSalvageRemainder": 1011,
+              "stonesAfterEnhancement": -1257,
+              "powder": 250,
+              "mana": 642
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        }
+      ]
+    },
+    {
+      "star": 2,
+      "siteCount": 6,
+      "shieldAlternative": {
+        "id": "cr_ventoguard",
+        "name": "ヴェントガード",
+        "weight": 2,
+        "stages": {
+          "3": {
+            "gold": 175,
+            "stones": 9
+          },
+          "5": {
+            "gold": 400,
+            "stones": 18
+          },
+          "7": {
+            "gold": 725,
+            "stones": 29
+          },
+          "10": {
+            "gold": 1525,
+            "stones": 54
+          }
+        }
+      },
+      "stages": [
+        {
+          "stage": "S0",
+          "gearStar": 1,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 8250,
+            "stones": 756
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 2940,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 1050,
+            "powder": 42
+          },
+          "checkpoints": {}
+        },
+        {
+          "stage": "S1",
+          "gearStar": 2,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 0,
+            "stones": 0
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 0,
+            "gold": 0,
+            "powder": 0,
+            "optionalEssence": 0
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 0,
+            "powder": 0
+          },
+          "checkpoints": {
+            "10": {
+              "match": 18,
+              "extraGear": 12,
+              "gold": 6320,
+              "goldAfterEnhancement": 6320,
+              "stonesIfSalvageRemainder": 17,
+              "stonesAfterEnhancement": 17,
+              "powder": 10,
+              "mana": 15
+            },
+            "30": {
+              "match": 37,
+              "extraGear": 54,
+              "gold": 19320,
+              "goldAfterEnhancement": 19320,
+              "stonesIfSalvageRemainder": 79,
+              "stonesAfterEnhancement": 79,
+              "powder": 30,
+              "mana": 45
+            },
+            "50": {
+              "match": 40,
+              "extraGear": 111,
+              "gold": 32530,
+              "goldAfterEnhancement": 32530,
+              "stonesIfSalvageRemainder": 162,
+              "stonesAfterEnhancement": 162,
+              "powder": 50,
+              "mana": 76
+            },
+            "100": {
+              "match": 42,
+              "extraGear": 259,
+              "gold": 64770,
+              "goldAfterEnhancement": 64770,
+              "stonesIfSalvageRemainder": 368,
+              "stonesAfterEnhancement": 368,
+              "powder": 100,
+              "mana": 152
+            },
+            "150": {
+              "match": 42,
+              "extraGear": 411,
+              "gold": 98070,
+              "goldAfterEnhancement": 98070,
+              "stonesIfSalvageRemainder": 578,
+              "stonesAfterEnhancement": 578,
+              "powder": 150,
+              "mana": 227
+            },
+            "200": {
+              "match": 42,
+              "extraGear": 560,
+              "gold": 130060,
+              "goldAfterEnhancement": 130060,
+              "stonesIfSalvageRemainder": 782,
+              "stonesAfterEnhancement": 782,
+              "powder": 200,
+              "mana": 304
+            },
+            "250": {
+              "match": 42,
+              "extraGear": 709,
+              "gold": 162990,
+              "goldAfterEnhancement": 162990,
+              "stonesIfSalvageRemainder": 984,
+              "stonesAfterEnhancement": 984,
+              "powder": 250,
+              "mana": 380
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 46,
+            "median": 81,
+            "p90": 174
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 46,
+            "median": 81,
+            "p90": 174
+          }
+        },
+        {
+          "stage": "S2",
+          "gearStar": 2,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 13860,
+            "stones": 567
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 6720,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 2310,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 11,
+              "extraGear": 20,
+              "gold": 6320,
+              "goldAfterEnhancement": -7540,
+              "stonesIfSalvageRemainder": 25,
+              "stonesAfterEnhancement": -542,
+              "powder": 10,
+              "mana": 15
+            },
+            "30": {
+              "match": 26,
+              "extraGear": 64,
+              "gold": 19320,
+              "goldAfterEnhancement": 5460,
+              "stonesIfSalvageRemainder": 81,
+              "stonesAfterEnhancement": -486,
+              "powder": 30,
+              "mana": 45
+            },
+            "50": {
+              "match": 34,
+              "extraGear": 117,
+              "gold": 32530,
+              "goldAfterEnhancement": 18670,
+              "stonesIfSalvageRemainder": 152,
+              "stonesAfterEnhancement": -415,
+              "powder": 50,
+              "mana": 76
+            },
+            "100": {
+              "match": 40,
+              "extraGear": 261,
+              "gold": 64770,
+              "goldAfterEnhancement": 50910,
+              "stonesIfSalvageRemainder": 348,
+              "stonesAfterEnhancement": -219,
+              "powder": 100,
+              "mana": 152
+            },
+            "150": {
+              "match": 41,
+              "extraGear": 412,
+              "gold": 98070,
+              "goldAfterEnhancement": 84210,
+              "stonesIfSalvageRemainder": 557,
+              "stonesAfterEnhancement": -10,
+              "powder": 150,
+              "mana": 227
+            },
+            "200": {
+              "match": 42,
+              "extraGear": 561,
+              "gold": 130060,
+              "goldAfterEnhancement": 116200,
+              "stonesIfSalvageRemainder": 761,
+              "stonesAfterEnhancement": 194,
+              "powder": 200,
+              "mana": 304
+            },
+            "250": {
+              "match": 42,
+              "extraGear": 709,
+              "gold": 162990,
+              "goldAfterEnhancement": 149130,
+              "stonesIfSalvageRemainder": 963,
+              "stonesAfterEnhancement": 396,
+              "powder": 250,
+              "mana": 380
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 40,
+            "median": 157,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 40,
+            "median": 162,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S3",
+          "gearStar": 2,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 27090,
+            "stones": 987
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 6720,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 2310,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 2,
+              "extraGear": 29,
+              "gold": 6320,
+              "goldAfterEnhancement": -20770,
+              "stonesIfSalvageRemainder": 36,
+              "stonesAfterEnhancement": -951,
+              "powder": 10,
+              "mana": 15
+            },
+            "30": {
+              "match": 6,
+              "extraGear": 84,
+              "gold": 19320,
+              "goldAfterEnhancement": -7770,
+              "stonesIfSalvageRemainder": 109,
+              "stonesAfterEnhancement": -878,
+              "powder": 30,
+              "mana": 45
+            },
+            "50": {
+              "match": 10,
+              "extraGear": 141,
+              "gold": 32530,
+              "goldAfterEnhancement": 5440,
+              "stonesIfSalvageRemainder": 182,
+              "stonesAfterEnhancement": -805,
+              "powder": 50,
+              "mana": 76
+            },
+            "100": {
+              "match": 18,
+              "extraGear": 282,
+              "gold": 64770,
+              "goldAfterEnhancement": 37680,
+              "stonesIfSalvageRemainder": 368,
+              "stonesAfterEnhancement": -619,
+              "powder": 100,
+              "mana": 152
+            },
+            "150": {
+              "match": 24,
+              "extraGear": 429,
+              "gold": 98070,
+              "goldAfterEnhancement": 70980,
+              "stonesIfSalvageRemainder": 559,
+              "stonesAfterEnhancement": -428,
+              "powder": 150,
+              "mana": 227
+            },
+            "200": {
+              "match": 28,
+              "extraGear": 576,
+              "gold": 130060,
+              "goldAfterEnhancement": 102970,
+              "stonesIfSalvageRemainder": 759,
+              "stonesAfterEnhancement": -228,
+              "powder": 200,
+              "mana": 304
+            },
+            "250": {
+              "match": 30,
+              "extraGear": 722,
+              "gold": 162990,
+              "goldAfterEnhancement": 135900,
+              "stonesIfSalvageRemainder": 955,
+              "stonesAfterEnhancement": -32,
+              "powder": 250,
+              "mana": 380
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S4",
+          "gearStar": 2,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 73260,
+            "stones": 2268
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 6720,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 2310,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 0,
+              "extraGear": 31,
+              "gold": 6320,
+              "goldAfterEnhancement": -66940,
+              "stonesIfSalvageRemainder": 40,
+              "stonesAfterEnhancement": -2228,
+              "powder": 10,
+              "mana": 15
+            },
+            "30": {
+              "match": 1,
+              "extraGear": 90,
+              "gold": 19320,
+              "goldAfterEnhancement": -53940,
+              "stonesIfSalvageRemainder": 121,
+              "stonesAfterEnhancement": -2147,
+              "powder": 30,
+              "mana": 45
+            },
+            "50": {
+              "match": 1,
+              "extraGear": 150,
+              "gold": 32530,
+              "goldAfterEnhancement": -40730,
+              "stonesIfSalvageRemainder": 201,
+              "stonesAfterEnhancement": -2067,
+              "powder": 50,
+              "mana": 76
+            },
+            "100": {
+              "match": 3,
+              "extraGear": 298,
+              "gold": 64770,
+              "goldAfterEnhancement": -8490,
+              "stonesIfSalvageRemainder": 402,
+              "stonesAfterEnhancement": -1866,
+              "powder": 100,
+              "mana": 152
+            },
+            "150": {
+              "match": 4,
+              "extraGear": 449,
+              "gold": 98070,
+              "goldAfterEnhancement": 24810,
+              "stonesIfSalvageRemainder": 604,
+              "stonesAfterEnhancement": -1664,
+              "powder": 150,
+              "mana": 227
+            },
+            "200": {
+              "match": 6,
+              "extraGear": 597,
+              "gold": 130060,
+              "goldAfterEnhancement": 56800,
+              "stonesIfSalvageRemainder": 805,
+              "stonesAfterEnhancement": -1463,
+              "powder": 200,
+              "mana": 304
+            },
+            "250": {
+              "match": 7,
+              "extraGear": 746,
+              "gold": 162990,
+              "goldAfterEnhancement": 89730,
+              "stonesIfSalvageRemainder": 1006,
+              "stonesAfterEnhancement": -1262,
+              "powder": 250,
+              "mana": 380
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        }
+      ]
+    },
+    {
+      "star": 3,
+      "siteCount": 8,
+      "shieldAlternative": {
+        "id": "cr_shield_coral",
+        "name": "潮紋の小盾",
+        "weight": 2,
+        "stages": {
+          "3": {
+            "gold": 315,
+            "stones": 9
+          },
+          "5": {
+            "gold": 725,
+            "stones": 18
+          },
+          "7": {
+            "gold": 1310,
+            "stones": 29
+          },
+          "10": {
+            "gold": 2745,
+            "stones": 54
+          }
+        }
+      },
+      "stages": [
+        {
+          "stage": "S0",
+          "gearStar": 2,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 19290,
+            "stones": 756
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 6720,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 2310,
+            "powder": 42
+          },
+          "checkpoints": {}
+        },
+        {
+          "stage": "S1",
+          "gearStar": 3,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 0,
+            "stones": 0
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 0,
+            "gold": 0,
+            "powder": 0,
+            "optionalEssence": 0
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 0,
+            "powder": 0
+          },
+          "checkpoints": {
+            "10": {
+              "match": 18,
+              "extraGear": 12,
+              "gold": 13850,
+              "goldAfterEnhancement": 13850,
+              "stonesIfSalvageRemainder": 17,
+              "stonesAfterEnhancement": 17,
+              "powder": 10,
+              "mana": 19
+            },
+            "30": {
+              "match": 38,
+              "extraGear": 52,
+              "gold": 41470,
+              "goldAfterEnhancement": 41470,
+              "stonesIfSalvageRemainder": 78,
+              "stonesAfterEnhancement": 78,
+              "powder": 30,
+              "mana": 56
+            },
+            "50": {
+              "match": 41,
+              "extraGear": 108,
+              "gold": 69830,
+              "goldAfterEnhancement": 69830,
+              "stonesIfSalvageRemainder": 163,
+              "stonesAfterEnhancement": 163,
+              "powder": 50,
+              "mana": 95
+            },
+            "100": {
+              "match": 42,
+              "extraGear": 258,
+              "gold": 139970,
+              "goldAfterEnhancement": 139970,
+              "stonesIfSalvageRemainder": 370,
+              "stonesAfterEnhancement": 370,
+              "powder": 100,
+              "mana": 189
+            },
+            "150": {
+              "match": 42,
+              "extraGear": 409,
+              "gold": 209590,
+              "goldAfterEnhancement": 209590,
+              "stonesIfSalvageRemainder": 572,
+              "stonesAfterEnhancement": 572,
+              "powder": 150,
+              "mana": 285
+            },
+            "200": {
+              "match": 42,
+              "extraGear": 558,
+              "gold": 279050,
+              "goldAfterEnhancement": 279050,
+              "stonesIfSalvageRemainder": 776,
+              "stonesAfterEnhancement": 776,
+              "powder": 200,
+              "mana": 378
+            },
+            "250": {
+              "match": 42,
+              "extraGear": 710,
+              "gold": 350390,
+              "goldAfterEnhancement": 350390,
+              "stonesIfSalvageRemainder": 984,
+              "stonesAfterEnhancement": 984,
+              "powder": 250,
+              "mana": 471
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 48,
+            "median": 69,
+            "p90": 133
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 48,
+            "median": 69,
+            "p90": 133
+          }
+        },
+        {
+          "stage": "S2",
+          "gearStar": 3,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 25370,
+            "stones": 567
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 11970,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 3990,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 10,
+              "extraGear": 20,
+              "gold": 13850,
+              "goldAfterEnhancement": -11520,
+              "stonesIfSalvageRemainder": 24,
+              "stonesAfterEnhancement": -543,
+              "powder": 10,
+              "mana": 19
+            },
+            "30": {
+              "match": 27,
+              "extraGear": 63,
+              "gold": 41470,
+              "goldAfterEnhancement": 16100,
+              "stonesIfSalvageRemainder": 78,
+              "stonesAfterEnhancement": -489,
+              "powder": 30,
+              "mana": 56
+            },
+            "50": {
+              "match": 35,
+              "extraGear": 114,
+              "gold": 69830,
+              "goldAfterEnhancement": 44460,
+              "stonesIfSalvageRemainder": 152,
+              "stonesAfterEnhancement": -415,
+              "powder": 50,
+              "mana": 95
+            },
+            "100": {
+              "match": 40,
+              "extraGear": 260,
+              "gold": 139970,
+              "goldAfterEnhancement": 114600,
+              "stonesIfSalvageRemainder": 352,
+              "stonesAfterEnhancement": -215,
+              "powder": 100,
+              "mana": 189
+            },
+            "150": {
+              "match": 41,
+              "extraGear": 410,
+              "gold": 209590,
+              "goldAfterEnhancement": 184220,
+              "stonesIfSalvageRemainder": 552,
+              "stonesAfterEnhancement": -15,
+              "powder": 150,
+              "mana": 285
+            },
+            "200": {
+              "match": 42,
+              "extraGear": 559,
+              "gold": 279050,
+              "goldAfterEnhancement": 253680,
+              "stonesIfSalvageRemainder": 756,
+              "stonesAfterEnhancement": 189,
+              "powder": 200,
+              "mana": 378
+            },
+            "250": {
+              "match": 42,
+              "extraGear": 710,
+              "gold": 350390,
+              "goldAfterEnhancement": 325020,
+              "stonesIfSalvageRemainder": 963,
+              "stonesAfterEnhancement": 396,
+              "powder": 250,
+              "mana": 471
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 39,
+            "median": 183,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 39,
+            "median": 183,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S3",
+          "gearStar": 3,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 49405,
+            "stones": 987
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 11970,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 3990,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 2,
+              "extraGear": 28,
+              "gold": 13850,
+              "goldAfterEnhancement": -35555,
+              "stonesIfSalvageRemainder": 37,
+              "stonesAfterEnhancement": -950,
+              "powder": 10,
+              "mana": 19
+            },
+            "30": {
+              "match": 6,
+              "extraGear": 83,
+              "gold": 41470,
+              "goldAfterEnhancement": -7935,
+              "stonesIfSalvageRemainder": 108,
+              "stonesAfterEnhancement": -879,
+              "powder": 30,
+              "mana": 56
+            },
+            "50": {
+              "match": 10,
+              "extraGear": 139,
+              "gold": 69830,
+              "goldAfterEnhancement": 20425,
+              "stonesIfSalvageRemainder": 181,
+              "stonesAfterEnhancement": -806,
+              "powder": 50,
+              "mana": 95
+            },
+            "100": {
+              "match": 18,
+              "extraGear": 284,
+              "gold": 139970,
+              "goldAfterEnhancement": 90565,
+              "stonesIfSalvageRemainder": 368,
+              "stonesAfterEnhancement": -619,
+              "powder": 100,
+              "mana": 189
+            },
+            "150": {
+              "match": 24,
+              "extraGear": 427,
+              "gold": 209590,
+              "goldAfterEnhancement": 160185,
+              "stonesIfSalvageRemainder": 559,
+              "stonesAfterEnhancement": -428,
+              "powder": 150,
+              "mana": 285
+            },
+            "200": {
+              "match": 28,
+              "extraGear": 574,
+              "gold": 279050,
+              "goldAfterEnhancement": 229645,
+              "stonesIfSalvageRemainder": 753,
+              "stonesAfterEnhancement": -234,
+              "powder": 200,
+              "mana": 378
+            },
+            "250": {
+              "match": 31,
+              "extraGear": 721,
+              "gold": 350390,
+              "goldAfterEnhancement": 300985,
+              "stonesIfSalvageRemainder": 949,
+              "stonesAfterEnhancement": -38,
+              "powder": 250,
+              "mana": 471
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S4",
+          "gearStar": 3,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 131730,
+            "stones": 2268
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 11970,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 3990,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 0,
+              "extraGear": 30,
+              "gold": 13850,
+              "goldAfterEnhancement": -117880,
+              "stonesIfSalvageRemainder": 42,
+              "stonesAfterEnhancement": -2226,
+              "powder": 10,
+              "mana": 19
+            },
+            "30": {
+              "match": 0,
+              "extraGear": 89,
+              "gold": 41470,
+              "goldAfterEnhancement": -90260,
+              "stonesIfSalvageRemainder": 119,
+              "stonesAfterEnhancement": -2149,
+              "powder": 30,
+              "mana": 56
+            },
+            "50": {
+              "match": 1,
+              "extraGear": 147,
+              "gold": 69830,
+              "goldAfterEnhancement": -61900,
+              "stonesIfSalvageRemainder": 200,
+              "stonesAfterEnhancement": -2068,
+              "powder": 50,
+              "mana": 95
+            },
+            "100": {
+              "match": 2,
+              "extraGear": 298,
+              "gold": 139970,
+              "goldAfterEnhancement": 8240,
+              "stonesIfSalvageRemainder": 405,
+              "stonesAfterEnhancement": -1863,
+              "powder": 100,
+              "mana": 189
+            },
+            "150": {
+              "match": 3,
+              "extraGear": 447,
+              "gold": 209590,
+              "goldAfterEnhancement": 77860,
+              "stonesIfSalvageRemainder": 604,
+              "stonesAfterEnhancement": -1664,
+              "powder": 150,
+              "mana": 285
+            },
+            "200": {
+              "match": 4,
+              "extraGear": 597,
+              "gold": 279050,
+              "goldAfterEnhancement": 147320,
+              "stonesIfSalvageRemainder": 802,
+              "stonesAfterEnhancement": -1466,
+              "powder": 200,
+              "mana": 378
+            },
+            "250": {
+              "match": 6,
+              "extraGear": 745,
+              "gold": 350390,
+              "goldAfterEnhancement": 218660,
+              "stonesIfSalvageRemainder": 1004,
+              "stonesAfterEnhancement": -1264,
+              "powder": 250,
+              "mana": 471
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        }
+      ]
+    },
+    {
+      "star": 4,
+      "siteCount": 6,
+      "shieldAlternative": {
+        "id": "cr_lumiere",
+        "name": "ルミエール",
+        "weight": 2,
+        "stages": {
+          "3": {
+            "gold": 600,
+            "stones": 9
+          },
+          "5": {
+            "gold": 1390,
+            "stones": 18
+          },
+          "7": {
+            "gold": 2510,
+            "stones": 29
+          },
+          "10": {
+            "gold": 5265,
+            "stones": 54
+          }
+        }
+      },
+      "stages": [
+        {
+          "stage": "S0",
+          "gearStar": 3,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 34800,
+            "stones": 756
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 11970,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 3990,
+            "powder": 42
+          },
+          "checkpoints": {}
+        },
+        {
+          "stage": "S1",
+          "gearStar": 4,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 0,
+            "stones": 0
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 0,
+            "gold": 0,
+            "powder": 0,
+            "optionalEssence": 0
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 0,
+            "powder": 0
+          },
+          "checkpoints": {
+            "10": {
+              "match": 19,
+              "extraGear": 12,
+              "gold": 19160,
+              "goldAfterEnhancement": 19160,
+              "stonesIfSalvageRemainder": 16,
+              "stonesAfterEnhancement": 16,
+              "powder": 10,
+              "mana": 16
+            },
+            "30": {
+              "match": 38,
+              "extraGear": 53,
+              "gold": 61280,
+              "goldAfterEnhancement": 61280,
+              "stonesIfSalvageRemainder": 78,
+              "stonesAfterEnhancement": 78,
+              "powder": 30,
+              "mana": 47
+            },
+            "50": {
+              "match": 41,
+              "extraGear": 109,
+              "gold": 100500,
+              "goldAfterEnhancement": 100500,
+              "stonesIfSalvageRemainder": 162,
+              "stonesAfterEnhancement": 162,
+              "powder": 50,
+              "mana": 79
+            },
+            "100": {
+              "match": 42,
+              "extraGear": 258,
+              "gold": 203170,
+              "goldAfterEnhancement": 203170,
+              "stonesIfSalvageRemainder": 367,
+              "stonesAfterEnhancement": 367,
+              "powder": 100,
+              "mana": 159
+            },
+            "150": {
+              "match": 42,
+              "extraGear": 408,
+              "gold": 308990,
+              "goldAfterEnhancement": 308990,
+              "stonesIfSalvageRemainder": 573,
+              "stonesAfterEnhancement": 573,
+              "powder": 150,
+              "mana": 240
+            },
+            "200": {
+              "match": 42,
+              "extraGear": 559,
+              "gold": 414610,
+              "goldAfterEnhancement": 414610,
+              "stonesIfSalvageRemainder": 778,
+              "stonesAfterEnhancement": 778,
+              "powder": 200,
+              "mana": 318
+            },
+            "250": {
+              "match": 42,
+              "extraGear": 709,
+              "gold": 514310,
+              "goldAfterEnhancement": 514310,
+              "stonesIfSalvageRemainder": 976,
+              "stonesAfterEnhancement": 976,
+              "powder": 250,
+              "mana": 397
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 48,
+            "median": 51,
+            "p90": 104
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 48,
+            "median": 51,
+            "p90": 104
+          }
+        },
+        {
+          "stage": "S2",
+          "gearStar": 4,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 48620,
+            "stones": 567
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 22890,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 7560,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 10,
+              "extraGear": 20,
+              "gold": 19160,
+              "goldAfterEnhancement": -29460,
+              "stonesIfSalvageRemainder": 24,
+              "stonesAfterEnhancement": -543,
+              "powder": 10,
+              "mana": 16
+            },
+            "30": {
+              "match": 27,
+              "extraGear": 63,
+              "gold": 61280,
+              "goldAfterEnhancement": 12660,
+              "stonesIfSalvageRemainder": 80,
+              "stonesAfterEnhancement": -487,
+              "powder": 30,
+              "mana": 47
+            },
+            "50": {
+              "match": 36,
+              "extraGear": 114,
+              "gold": 100500,
+              "goldAfterEnhancement": 51880,
+              "stonesIfSalvageRemainder": 147,
+              "stonesAfterEnhancement": -420,
+              "powder": 50,
+              "mana": 79
+            },
+            "100": {
+              "match": 41,
+              "extraGear": 260,
+              "gold": 203170,
+              "goldAfterEnhancement": 154550,
+              "stonesIfSalvageRemainder": 346,
+              "stonesAfterEnhancement": -221,
+              "powder": 100,
+              "mana": 159
+            },
+            "150": {
+              "match": 41,
+              "extraGear": 409,
+              "gold": 308990,
+              "goldAfterEnhancement": 260370,
+              "stonesIfSalvageRemainder": 553,
+              "stonesAfterEnhancement": -14,
+              "powder": 150,
+              "mana": 240
+            },
+            "200": {
+              "match": 42,
+              "extraGear": 559,
+              "gold": 414610,
+              "goldAfterEnhancement": 365990,
+              "stonesIfSalvageRemainder": 757,
+              "stonesAfterEnhancement": 190,
+              "powder": 200,
+              "mana": 318
+            },
+            "250": {
+              "match": 42,
+              "extraGear": 709,
+              "gold": 514310,
+              "goldAfterEnhancement": 465690,
+              "stonesIfSalvageRemainder": 955,
+              "stonesAfterEnhancement": 388,
+              "powder": 250,
+              "mana": 397
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 43,
+            "median": 145,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 43,
+            "median": 158,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S3",
+          "gearStar": 4,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 94780,
+            "stones": 987
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 22890,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 7560,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 3,
+              "extraGear": 27,
+              "gold": 19160,
+              "goldAfterEnhancement": -75620,
+              "stonesIfSalvageRemainder": 34,
+              "stonesAfterEnhancement": -953,
+              "powder": 10,
+              "mana": 16
+            },
+            "30": {
+              "match": 7,
+              "extraGear": 83,
+              "gold": 61280,
+              "goldAfterEnhancement": -33500,
+              "stonesIfSalvageRemainder": 107,
+              "stonesAfterEnhancement": -880,
+              "powder": 30,
+              "mana": 47
+            },
+            "50": {
+              "match": 11,
+              "extraGear": 140,
+              "gold": 100500,
+              "goldAfterEnhancement": 5720,
+              "stonesIfSalvageRemainder": 179,
+              "stonesAfterEnhancement": -808,
+              "powder": 50,
+              "mana": 79
+            },
+            "100": {
+              "match": 20,
+              "extraGear": 279,
+              "gold": 203170,
+              "goldAfterEnhancement": 108390,
+              "stonesIfSalvageRemainder": 364,
+              "stonesAfterEnhancement": -623,
+              "powder": 100,
+              "mana": 159
+            },
+            "150": {
+              "match": 26,
+              "extraGear": 426,
+              "gold": 308990,
+              "goldAfterEnhancement": 214210,
+              "stonesIfSalvageRemainder": 554,
+              "stonesAfterEnhancement": -433,
+              "powder": 150,
+              "mana": 240
+            },
+            "200": {
+              "match": 29,
+              "extraGear": 571,
+              "gold": 414610,
+              "goldAfterEnhancement": 319830,
+              "stonesIfSalvageRemainder": 751,
+              "stonesAfterEnhancement": -236,
+              "powder": 200,
+              "mana": 318
+            },
+            "250": {
+              "match": 32,
+              "extraGear": 717,
+              "gold": 514310,
+              "goldAfterEnhancement": 419530,
+              "stonesIfSalvageRemainder": 944,
+              "stonesAfterEnhancement": -43,
+              "powder": 250,
+              "mana": 397
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S4",
+          "gearStar": 4,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 252780,
+            "stones": 2268
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 22890,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 7560,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 0,
+              "extraGear": 29,
+              "gold": 19160,
+              "goldAfterEnhancement": -233620,
+              "stonesIfSalvageRemainder": 40,
+              "stonesAfterEnhancement": -2228,
+              "powder": 10,
+              "mana": 16
+            },
+            "30": {
+              "match": 1,
+              "extraGear": 89,
+              "gold": 61280,
+              "goldAfterEnhancement": -191500,
+              "stonesIfSalvageRemainder": 119,
+              "stonesAfterEnhancement": -2149,
+              "powder": 30,
+              "mana": 47
+            },
+            "50": {
+              "match": 1,
+              "extraGear": 149,
+              "gold": 100500,
+              "goldAfterEnhancement": -152280,
+              "stonesIfSalvageRemainder": 200,
+              "stonesAfterEnhancement": -2068,
+              "powder": 50,
+              "mana": 79
+            },
+            "100": {
+              "match": 3,
+              "extraGear": 297,
+              "gold": 203170,
+              "goldAfterEnhancement": -49610,
+              "stonesIfSalvageRemainder": 400,
+              "stonesAfterEnhancement": -1868,
+              "powder": 100,
+              "mana": 159
+            },
+            "150": {
+              "match": 4,
+              "extraGear": 446,
+              "gold": 308990,
+              "goldAfterEnhancement": 56210,
+              "stonesIfSalvageRemainder": 598,
+              "stonesAfterEnhancement": -1670,
+              "powder": 150,
+              "mana": 240
+            },
+            "200": {
+              "match": 6,
+              "extraGear": 594,
+              "gold": 414610,
+              "goldAfterEnhancement": 161830,
+              "stonesIfSalvageRemainder": 798,
+              "stonesAfterEnhancement": -1470,
+              "powder": 200,
+              "mana": 318
+            },
+            "250": {
+              "match": 7,
+              "extraGear": 742,
+              "gold": 514310,
+              "goldAfterEnhancement": 261530,
+              "stonesIfSalvageRemainder": 994,
+              "stonesAfterEnhancement": -1274,
+              "powder": 250,
+              "mana": 397
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        }
+      ]
+    },
+    {
+      "star": 5,
+      "siteCount": 12,
+      "shieldAlternative": {
+        "id": "cr_shadowcrystal",
+        "name": "黒晶の影盾",
+        "weight": 2,
+        "stages": {
+          "3": {
+            "gold": 980,
+            "stones": 9
+          },
+          "5": {
+            "gold": 2255,
+            "stones": 18
+          },
+          "7": {
+            "gold": 4070,
+            "stones": 29
+          },
+          "10": {
+            "gold": 8530,
+            "stones": 54
+          }
+        }
+      },
+      "stages": [
+        {
+          "stage": "S0",
+          "gearStar": 4,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 66780,
+            "stones": 756
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 22890,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 7560,
+            "powder": 42
+          },
+          "checkpoints": {}
+        },
+        {
+          "stage": "S1",
+          "gearStar": 5,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 0,
+            "stones": 0
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 0,
+            "gold": 0,
+            "powder": 0,
+            "optionalEssence": 0
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 0,
+            "powder": 0
+          },
+          "checkpoints": {
+            "10": {
+              "match": 18,
+              "extraGear": 12,
+              "gold": 40790,
+              "goldAfterEnhancement": 40790,
+              "stonesIfSalvageRemainder": 18,
+              "stonesAfterEnhancement": 18,
+              "powder": 10,
+              "mana": 16
+            },
+            "30": {
+              "match": 38,
+              "extraGear": 53,
+              "gold": 127440,
+              "goldAfterEnhancement": 127440,
+              "stonesIfSalvageRemainder": 80,
+              "stonesAfterEnhancement": 80,
+              "powder": 30,
+              "mana": 46
+            },
+            "50": {
+              "match": 41,
+              "extraGear": 110,
+              "gold": 214110,
+              "goldAfterEnhancement": 214110,
+              "stonesIfSalvageRemainder": 162,
+              "stonesAfterEnhancement": 162,
+              "powder": 50,
+              "mana": 77
+            },
+            "100": {
+              "match": 42,
+              "extraGear": 259,
+              "gold": 433930,
+              "goldAfterEnhancement": 433930,
+              "stonesIfSalvageRemainder": 367,
+              "stonesAfterEnhancement": 367,
+              "powder": 100,
+              "mana": 154
+            },
+            "150": {
+              "match": 42,
+              "extraGear": 408,
+              "gold": 651850,
+              "goldAfterEnhancement": 651850,
+              "stonesIfSalvageRemainder": 574,
+              "stonesAfterEnhancement": 574,
+              "powder": 150,
+              "mana": 230
+            },
+            "200": {
+              "match": 42,
+              "extraGear": 559,
+              "gold": 869220,
+              "goldAfterEnhancement": 869220,
+              "stonesIfSalvageRemainder": 777,
+              "stonesAfterEnhancement": 777,
+              "powder": 200,
+              "mana": 307
+            },
+            "250": {
+              "match": 42,
+              "extraGear": 710,
+              "gold": 1072600,
+              "goldAfterEnhancement": 1072600,
+              "stonesIfSalvageRemainder": 982,
+              "stonesAfterEnhancement": 982,
+              "powder": 250,
+              "mana": 384
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 47,
+            "median": 61,
+            "p90": 141
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 47,
+            "median": 61,
+            "p90": 141
+          }
+        },
+        {
+          "stage": "S2",
+          "gearStar": 5,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 78915,
+            "stones": 567
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 36960,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 12390,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 11,
+              "extraGear": 20,
+              "gold": 40790,
+              "goldAfterEnhancement": -38125,
+              "stonesIfSalvageRemainder": 25,
+              "stonesAfterEnhancement": -542,
+              "powder": 10,
+              "mana": 16
+            },
+            "30": {
+              "match": 26,
+              "extraGear": 64,
+              "gold": 127440,
+              "goldAfterEnhancement": 48525,
+              "stonesIfSalvageRemainder": 82,
+              "stonesAfterEnhancement": -485,
+              "powder": 30,
+              "mana": 46
+            },
+            "50": {
+              "match": 35,
+              "extraGear": 116,
+              "gold": 214110,
+              "goldAfterEnhancement": 135195,
+              "stonesIfSalvageRemainder": 150,
+              "stonesAfterEnhancement": -417,
+              "powder": 50,
+              "mana": 77
+            },
+            "100": {
+              "match": 41,
+              "extraGear": 260,
+              "gold": 433930,
+              "goldAfterEnhancement": 355015,
+              "stonesIfSalvageRemainder": 346,
+              "stonesAfterEnhancement": -221,
+              "powder": 100,
+              "mana": 154
+            },
+            "150": {
+              "match": 42,
+              "extraGear": 408,
+              "gold": 651850,
+              "goldAfterEnhancement": 572935,
+              "stonesIfSalvageRemainder": 552,
+              "stonesAfterEnhancement": -15,
+              "powder": 150,
+              "mana": 230
+            },
+            "200": {
+              "match": 42,
+              "extraGear": 559,
+              "gold": 869220,
+              "goldAfterEnhancement": 790305,
+              "stonesIfSalvageRemainder": 755,
+              "stonesAfterEnhancement": 188,
+              "powder": 200,
+              "mana": 307
+            },
+            "250": {
+              "match": 42,
+              "extraGear": 710,
+              "gold": 1072600,
+              "goldAfterEnhancement": 993685,
+              "stonesIfSalvageRemainder": 961,
+              "stonesAfterEnhancement": 394,
+              "powder": 250,
+              "mana": 384
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 43,
+            "median": 136,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 43,
+            "median": 156,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S3",
+          "gearStar": 5,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 153595,
+            "stones": 987
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 36960,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 12390,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 3,
+              "extraGear": 28,
+              "gold": 40790,
+              "goldAfterEnhancement": -112805,
+              "stonesIfSalvageRemainder": 36,
+              "stonesAfterEnhancement": -951,
+              "powder": 10,
+              "mana": 16
+            },
+            "30": {
+              "match": 7,
+              "extraGear": 84,
+              "gold": 127440,
+              "goldAfterEnhancement": -26155,
+              "stonesIfSalvageRemainder": 108,
+              "stonesAfterEnhancement": -879,
+              "powder": 30,
+              "mana": 46
+            },
+            "50": {
+              "match": 11,
+              "extraGear": 141,
+              "gold": 214110,
+              "goldAfterEnhancement": 60515,
+              "stonesIfSalvageRemainder": 182,
+              "stonesAfterEnhancement": -805,
+              "powder": 50,
+              "mana": 77
+            },
+            "100": {
+              "match": 19,
+              "extraGear": 283,
+              "gold": 433930,
+              "goldAfterEnhancement": 280335,
+              "stonesIfSalvageRemainder": 364,
+              "stonesAfterEnhancement": -623,
+              "powder": 100,
+              "mana": 154
+            },
+            "150": {
+              "match": 24,
+              "extraGear": 425,
+              "gold": 651850,
+              "goldAfterEnhancement": 498255,
+              "stonesIfSalvageRemainder": 552,
+              "stonesAfterEnhancement": -435,
+              "powder": 150,
+              "mana": 230
+            },
+            "200": {
+              "match": 28,
+              "extraGear": 574,
+              "gold": 869220,
+              "goldAfterEnhancement": 715625,
+              "stonesIfSalvageRemainder": 749,
+              "stonesAfterEnhancement": -238,
+              "powder": 200,
+              "mana": 307
+            },
+            "250": {
+              "match": 31,
+              "extraGear": 722,
+              "gold": 1072600,
+              "goldAfterEnhancement": 919005,
+              "stonesIfSalvageRemainder": 949,
+              "stonesAfterEnhancement": -38,
+              "powder": 250,
+              "mana": 384
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S4",
+          "gearStar": 5,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 409410,
+            "stones": 2268
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 36960,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 12390,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 0,
+              "extraGear": 30,
+              "gold": 40790,
+              "goldAfterEnhancement": -368620,
+              "stonesIfSalvageRemainder": 41,
+              "stonesAfterEnhancement": -2227,
+              "powder": 10,
+              "mana": 16
+            },
+            "30": {
+              "match": 1,
+              "extraGear": 90,
+              "gold": 127440,
+              "goldAfterEnhancement": -281970,
+              "stonesIfSalvageRemainder": 122,
+              "stonesAfterEnhancement": -2146,
+              "powder": 30,
+              "mana": 46
+            },
+            "50": {
+              "match": 1,
+              "extraGear": 149,
+              "gold": 214110,
+              "goldAfterEnhancement": -195300,
+              "stonesIfSalvageRemainder": 201,
+              "stonesAfterEnhancement": -2067,
+              "powder": 50,
+              "mana": 77
+            },
+            "100": {
+              "match": 2,
+              "extraGear": 299,
+              "gold": 433930,
+              "goldAfterEnhancement": 24520,
+              "stonesIfSalvageRemainder": 402,
+              "stonesAfterEnhancement": -1866,
+              "powder": 100,
+              "mana": 154
+            },
+            "150": {
+              "match": 3,
+              "extraGear": 447,
+              "gold": 651850,
+              "goldAfterEnhancement": 242440,
+              "stonesIfSalvageRemainder": 599,
+              "stonesAfterEnhancement": -1669,
+              "powder": 150,
+              "mana": 230
+            },
+            "200": {
+              "match": 5,
+              "extraGear": 595,
+              "gold": 869220,
+              "goldAfterEnhancement": 459810,
+              "stonesIfSalvageRemainder": 800,
+              "stonesAfterEnhancement": -1468,
+              "powder": 200,
+              "mana": 307
+            },
+            "250": {
+              "match": 6,
+              "extraGear": 747,
+              "gold": 1072600,
+              "goldAfterEnhancement": 663190,
+              "stonesIfSalvageRemainder": 1003,
+              "stonesAfterEnhancement": -1265,
+              "powder": 250,
+              "mana": 384
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        }
+      ]
+    },
+    {
+      "star": 6,
+      "siteCount": 5,
+      "shieldAlternative": {
+        "id": "cr_logica",
+        "name": "演算盾ロジカ",
+        "weight": 2,
+        "stages": {
+          "3": {
+            "gold": 1145,
+            "stones": 9
+          },
+          "5": {
+            "gold": 2635,
+            "stones": 18
+          },
+          "7": {
+            "gold": 4755,
+            "stones": 29
+          },
+          "10": {
+            "gold": 9965,
+            "stones": 54
+          }
+        }
+      },
+      "stages": [
+        {
+          "stage": "S0",
+          "gearStar": 5,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 108240,
+            "stones": 756
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 36960,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 12390,
+            "powder": 42
+          },
+          "checkpoints": {}
+        },
+        {
+          "stage": "S1",
+          "gearStar": 6,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 0,
+            "stones": 0
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 0,
+            "gold": 0,
+            "powder": 0,
+            "optionalEssence": 0
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 0,
+            "powder": 0
+          },
+          "checkpoints": {
+            "10": {
+              "match": 18,
+              "extraGear": 12,
+              "gold": 33150,
+              "goldAfterEnhancement": 33150,
+              "stonesIfSalvageRemainder": 18,
+              "stonesAfterEnhancement": 18,
+              "powder": 10,
+              "mana": 16
+            },
+            "30": {
+              "match": 37,
+              "extraGear": 52,
+              "gold": 94180,
+              "goldAfterEnhancement": 94180,
+              "stonesIfSalvageRemainder": 79,
+              "stonesAfterEnhancement": 79,
+              "powder": 30,
+              "mana": 46
+            },
+            "50": {
+              "match": 41,
+              "extraGear": 109,
+              "gold": 159860,
+              "goldAfterEnhancement": 159860,
+              "stonesIfSalvageRemainder": 163,
+              "stonesAfterEnhancement": 163,
+              "powder": 50,
+              "mana": 78
+            },
+            "100": {
+              "match": 42,
+              "extraGear": 258,
+              "gold": 313580,
+              "goldAfterEnhancement": 313580,
+              "stonesIfSalvageRemainder": 368,
+              "stonesAfterEnhancement": 368,
+              "powder": 100,
+              "mana": 156
+            },
+            "150": {
+              "match": 42,
+              "extraGear": 408,
+              "gold": 471080,
+              "goldAfterEnhancement": 471080,
+              "stonesIfSalvageRemainder": 573,
+              "stonesAfterEnhancement": 573,
+              "powder": 150,
+              "mana": 235
+            },
+            "200": {
+              "match": 42,
+              "extraGear": 554,
+              "gold": 625680,
+              "goldAfterEnhancement": 625680,
+              "stonesIfSalvageRemainder": 776,
+              "stonesAfterEnhancement": 776,
+              "powder": 200,
+              "mana": 313
+            },
+            "250": {
+              "match": 42,
+              "extraGear": 704,
+              "gold": 789100,
+              "goldAfterEnhancement": 789100,
+              "stonesIfSalvageRemainder": 975,
+              "stonesAfterEnhancement": 975,
+              "powder": 250,
+              "mana": 392
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 48,
+            "median": 64,
+            "p90": 133
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 48,
+            "median": 64,
+            "p90": 133
+          }
+        },
+        {
+          "stage": "S2",
+          "gearStar": 6,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 89230,
+            "stones": 567
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 43260,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 14490,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 10,
+              "extraGear": 20,
+              "gold": 33150,
+              "goldAfterEnhancement": -56080,
+              "stonesIfSalvageRemainder": 24,
+              "stonesAfterEnhancement": -543,
+              "powder": 10,
+              "mana": 16
+            },
+            "30": {
+              "match": 27,
+              "extraGear": 62,
+              "gold": 94180,
+              "goldAfterEnhancement": 4950,
+              "stonesIfSalvageRemainder": 79,
+              "stonesAfterEnhancement": -488,
+              "powder": 30,
+              "mana": 46
+            },
+            "50": {
+              "match": 35,
+              "extraGear": 115,
+              "gold": 159860,
+              "goldAfterEnhancement": 70630,
+              "stonesIfSalvageRemainder": 150,
+              "stonesAfterEnhancement": -417,
+              "powder": 50,
+              "mana": 78
+            },
+            "100": {
+              "match": 40,
+              "extraGear": 260,
+              "gold": 313580,
+              "goldAfterEnhancement": 224350,
+              "stonesIfSalvageRemainder": 350,
+              "stonesAfterEnhancement": -217,
+              "powder": 100,
+              "mana": 156
+            },
+            "150": {
+              "match": 41,
+              "extraGear": 409,
+              "gold": 471080,
+              "goldAfterEnhancement": 381850,
+              "stonesIfSalvageRemainder": 554,
+              "stonesAfterEnhancement": -13,
+              "powder": 150,
+              "mana": 235
+            },
+            "200": {
+              "match": 41,
+              "extraGear": 555,
+              "gold": 625680,
+              "goldAfterEnhancement": 536450,
+              "stonesIfSalvageRemainder": 755,
+              "stonesAfterEnhancement": 188,
+              "powder": 200,
+              "mana": 313
+            },
+            "250": {
+              "match": 42,
+              "extraGear": 705,
+              "gold": 789100,
+              "goldAfterEnhancement": 699870,
+              "stonesIfSalvageRemainder": 954,
+              "stonesAfterEnhancement": 387,
+              "powder": 250,
+              "mana": 392
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 27,
+            "median": 221,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 27,
+            "median": 221,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S3",
+          "gearStar": 6,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 175230,
+            "stones": 987
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 43260,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 14490,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 3,
+              "extraGear": 27,
+              "gold": 33150,
+              "goldAfterEnhancement": -142080,
+              "stonesIfSalvageRemainder": 35,
+              "stonesAfterEnhancement": -952,
+              "powder": 10,
+              "mana": 16
+            },
+            "30": {
+              "match": 7,
+              "extraGear": 82,
+              "gold": 94180,
+              "goldAfterEnhancement": -81050,
+              "stonesIfSalvageRemainder": 106,
+              "stonesAfterEnhancement": -881,
+              "powder": 30,
+              "mana": 46
+            },
+            "50": {
+              "match": 11,
+              "extraGear": 139,
+              "gold": 159860,
+              "goldAfterEnhancement": -15370,
+              "stonesIfSalvageRemainder": 180,
+              "stonesAfterEnhancement": -807,
+              "powder": 50,
+              "mana": 78
+            },
+            "100": {
+              "match": 19,
+              "extraGear": 280,
+              "gold": 313580,
+              "goldAfterEnhancement": 138350,
+              "stonesIfSalvageRemainder": 366,
+              "stonesAfterEnhancement": -621,
+              "powder": 100,
+              "mana": 156
+            },
+            "150": {
+              "match": 24,
+              "extraGear": 425,
+              "gold": 471080,
+              "goldAfterEnhancement": 295850,
+              "stonesIfSalvageRemainder": 557,
+              "stonesAfterEnhancement": -430,
+              "powder": 150,
+              "mana": 235
+            },
+            "200": {
+              "match": 28,
+              "extraGear": 569,
+              "gold": 625680,
+              "goldAfterEnhancement": 450450,
+              "stonesIfSalvageRemainder": 747,
+              "stonesAfterEnhancement": -240,
+              "powder": 200,
+              "mana": 313
+            },
+            "250": {
+              "match": 30,
+              "extraGear": 716,
+              "gold": 789100,
+              "goldAfterEnhancement": 613870,
+              "stonesIfSalvageRemainder": 942,
+              "stonesAfterEnhancement": -45,
+              "powder": 250,
+              "mana": 392
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S4",
+          "gearStar": 6,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 478290,
+            "stones": 2268
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 43260,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 14490,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 0,
+              "extraGear": 30,
+              "gold": 33150,
+              "goldAfterEnhancement": -445140,
+              "stonesIfSalvageRemainder": 40,
+              "stonesAfterEnhancement": -2228,
+              "powder": 10,
+              "mana": 16
+            },
+            "30": {
+              "match": 1,
+              "extraGear": 89,
+              "gold": 94180,
+              "goldAfterEnhancement": -384110,
+              "stonesIfSalvageRemainder": 121,
+              "stonesAfterEnhancement": -2147,
+              "powder": 30,
+              "mana": 46
+            },
+            "50": {
+              "match": 1,
+              "extraGear": 148,
+              "gold": 159860,
+              "goldAfterEnhancement": -318430,
+              "stonesIfSalvageRemainder": 201,
+              "stonesAfterEnhancement": -2067,
+              "powder": 50,
+              "mana": 78
+            },
+            "100": {
+              "match": 3,
+              "extraGear": 297,
+              "gold": 313580,
+              "goldAfterEnhancement": -164710,
+              "stonesIfSalvageRemainder": 400,
+              "stonesAfterEnhancement": -1868,
+              "powder": 100,
+              "mana": 156
+            },
+            "150": {
+              "match": 4,
+              "extraGear": 445,
+              "gold": 471080,
+              "goldAfterEnhancement": -7210,
+              "stonesIfSalvageRemainder": 601,
+              "stonesAfterEnhancement": -1667,
+              "powder": 150,
+              "mana": 235
+            },
+            "200": {
+              "match": 5,
+              "extraGear": 592,
+              "gold": 625680,
+              "goldAfterEnhancement": 147390,
+              "stonesIfSalvageRemainder": 801,
+              "stonesAfterEnhancement": -1467,
+              "powder": 200,
+              "mana": 313
+            },
+            "250": {
+              "match": 6,
+              "extraGear": 740,
+              "gold": 789100,
+              "goldAfterEnhancement": 310810,
+              "stonesIfSalvageRemainder": 996,
+              "stonesAfterEnhancement": -1272,
+              "powder": 250,
+              "mana": 392
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        }
+      ]
+    },
+    {
+      "star": 7,
+      "siteCount": 1,
+      "shieldAlternative": {
+        "id": "cr_shield_seal",
+        "name": "封影の小盾",
+        "weight": 2,
+        "stages": {
+          "3": {
+            "gold": 1555,
+            "stones": 9
+          },
+          "5": {
+            "gold": 3575,
+            "stones": 18
+          },
+          "7": {
+            "gold": 6445,
+            "stones": 29
+          },
+          "10": {
+            "gold": 13500,
+            "stones": 54
+          }
+        }
+      },
+      "stages": [
+        {
+          "stage": "S0",
+          "gearStar": 6,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 126480,
+            "stones": 756
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 43260,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 14490,
+            "powder": 42
+          },
+          "checkpoints": {}
+        },
+        {
+          "stage": "S1",
+          "gearStar": 7,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 0,
+            "stones": 0
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 0,
+            "gold": 0,
+            "powder": 0,
+            "optionalEssence": 0
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 0,
+            "powder": 0
+          },
+          "checkpoints": {
+            "10": {
+              "match": 17,
+              "extraGear": 13,
+              "gold": 50860,
+              "goldAfterEnhancement": 50860,
+              "stonesIfSalvageRemainder": 17,
+              "stonesAfterEnhancement": 17,
+              "powder": 10,
+              "mana": 12
+            },
+            "30": {
+              "match": 37,
+              "extraGear": 52,
+              "gold": 155050,
+              "goldAfterEnhancement": 155050,
+              "stonesIfSalvageRemainder": 77,
+              "stonesAfterEnhancement": 77,
+              "powder": 30,
+              "mana": 36
+            },
+            "50": {
+              "match": 41,
+              "extraGear": 109,
+              "gold": 255430,
+              "goldAfterEnhancement": 255430,
+              "stonesIfSalvageRemainder": 161,
+              "stonesAfterEnhancement": 161,
+              "powder": 50,
+              "mana": 60
+            },
+            "100": {
+              "match": 42,
+              "extraGear": 257,
+              "gold": 516660,
+              "goldAfterEnhancement": 516660,
+              "stonesIfSalvageRemainder": 363,
+              "stonesAfterEnhancement": 363,
+              "powder": 100,
+              "mana": 120
+            },
+            "150": {
+              "match": 42,
+              "extraGear": 407,
+              "gold": 773560,
+              "goldAfterEnhancement": 773560,
+              "stonesIfSalvageRemainder": 568,
+              "stonesAfterEnhancement": 568,
+              "powder": 150,
+              "mana": 181
+            },
+            "200": {
+              "match": 42,
+              "extraGear": 556,
+              "gold": 1026810,
+              "goldAfterEnhancement": 1026810,
+              "stonesIfSalvageRemainder": 775,
+              "stonesAfterEnhancement": 775,
+              "powder": 200,
+              "mana": 239
+            },
+            "250": {
+              "match": 42,
+              "extraGear": 707,
+              "gold": 1287740,
+              "goldAfterEnhancement": 1287740,
+              "stonesIfSalvageRemainder": 979,
+              "stonesAfterEnhancement": 979,
+              "powder": 250,
+              "mana": 300
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 48,
+            "median": 62,
+            "p90": 112
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 48,
+            "median": 62,
+            "p90": 112
+          }
+        },
+        {
+          "stage": "S2",
+          "gearStar": 7,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 123030,
+            "stones": 567
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 58590,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 19530,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 10,
+              "extraGear": 19,
+              "gold": 50860,
+              "goldAfterEnhancement": -72170,
+              "stonesIfSalvageRemainder": 23,
+              "stonesAfterEnhancement": -544,
+              "powder": 10,
+              "mana": 12
+            },
+            "30": {
+              "match": 26,
+              "extraGear": 62,
+              "gold": 155050,
+              "goldAfterEnhancement": 32020,
+              "stonesIfSalvageRemainder": 80,
+              "stonesAfterEnhancement": -487,
+              "powder": 30,
+              "mana": 36
+            },
+            "50": {
+              "match": 35,
+              "extraGear": 115,
+              "gold": 255430,
+              "goldAfterEnhancement": 132400,
+              "stonesIfSalvageRemainder": 150,
+              "stonesAfterEnhancement": -417,
+              "powder": 50,
+              "mana": 60
+            },
+            "100": {
+              "match": 41,
+              "extraGear": 259,
+              "gold": 516660,
+              "goldAfterEnhancement": 393630,
+              "stonesIfSalvageRemainder": 344,
+              "stonesAfterEnhancement": -223,
+              "powder": 100,
+              "mana": 120
+            },
+            "150": {
+              "match": 42,
+              "extraGear": 408,
+              "gold": 773560,
+              "goldAfterEnhancement": 650530,
+              "stonesIfSalvageRemainder": 548,
+              "stonesAfterEnhancement": -19,
+              "powder": 150,
+              "mana": 181
+            },
+            "200": {
+              "match": 42,
+              "extraGear": 556,
+              "gold": 1026810,
+              "goldAfterEnhancement": 903780,
+              "stonesIfSalvageRemainder": 755,
+              "stonesAfterEnhancement": 188,
+              "powder": 200,
+              "mana": 239
+            },
+            "250": {
+              "match": 42,
+              "extraGear": 707,
+              "gold": 1287740,
+              "goldAfterEnhancement": 1164710,
+              "stonesIfSalvageRemainder": 957,
+              "stonesAfterEnhancement": 390,
+              "powder": 250,
+              "mana": 300
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 46,
+            "median": 143,
+            "p90": 233
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 46,
+            "median": 157,
+            "p90": 233
+          }
+        },
+        {
+          "stage": "S3",
+          "gearStar": 7,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 240345,
+            "stones": 987
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 58590,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 19530,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 2,
+              "extraGear": 27,
+              "gold": 50860,
+              "goldAfterEnhancement": -189485,
+              "stonesIfSalvageRemainder": 35,
+              "stonesAfterEnhancement": -952,
+              "powder": 10,
+              "mana": 12
+            },
+            "30": {
+              "match": 6,
+              "extraGear": 82,
+              "gold": 155050,
+              "goldAfterEnhancement": -85295,
+              "stonesIfSalvageRemainder": 106,
+              "stonesAfterEnhancement": -881,
+              "powder": 30,
+              "mana": 36
+            },
+            "50": {
+              "match": 10,
+              "extraGear": 139,
+              "gold": 255430,
+              "goldAfterEnhancement": 15085,
+              "stonesIfSalvageRemainder": 180,
+              "stonesAfterEnhancement": -807,
+              "powder": 50,
+              "mana": 60
+            },
+            "100": {
+              "match": 18,
+              "extraGear": 282,
+              "gold": 516660,
+              "goldAfterEnhancement": 276315,
+              "stonesIfSalvageRemainder": 366,
+              "stonesAfterEnhancement": -621,
+              "powder": 100,
+              "mana": 120
+            },
+            "150": {
+              "match": 23,
+              "extraGear": 425,
+              "gold": 773560,
+              "goldAfterEnhancement": 533215,
+              "stonesIfSalvageRemainder": 557,
+              "stonesAfterEnhancement": -430,
+              "powder": 150,
+              "mana": 181
+            },
+            "200": {
+              "match": 28,
+              "extraGear": 570,
+              "gold": 1026810,
+              "goldAfterEnhancement": 786465,
+              "stonesIfSalvageRemainder": 748,
+              "stonesAfterEnhancement": -239,
+              "powder": 200,
+              "mana": 239
+            },
+            "250": {
+              "match": 31,
+              "extraGear": 718,
+              "gold": 1287740,
+              "goldAfterEnhancement": 1047395,
+              "stonesIfSalvageRemainder": 946,
+              "stonesAfterEnhancement": -41,
+              "powder": 250,
+              "mana": 300
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        },
+        {
+          "stage": "S4",
+          "gearStar": 7,
+          "items": 42,
+          "slots": {
+            "weapon": 6,
+            "head": 6,
+            "body": 6,
+            "arm": 6,
+            "cloak": 6,
+            "accessory": 12
+          },
+          "enhancement": {
+            "gold": 647820,
+            "stones": 2268
+          },
+          "oneFullRerollPerEligiblePiece": {
+            "items": 42,
+            "gold": 58590,
+            "powder": 126,
+            "optionalEssence": 42
+          },
+          "oneNumericRerollPerEligiblePiece": {
+            "gold": 19530,
+            "powder": 42
+          },
+          "checkpoints": {
+            "10": {
+              "match": 0,
+              "extraGear": 29,
+              "gold": 50860,
+              "goldAfterEnhancement": -596960,
+              "stonesIfSalvageRemainder": 40,
+              "stonesAfterEnhancement": -2228,
+              "powder": 10,
+              "mana": 12
+            },
+            "30": {
+              "match": 1,
+              "extraGear": 88,
+              "gold": 155050,
+              "goldAfterEnhancement": -492770,
+              "stonesIfSalvageRemainder": 117,
+              "stonesAfterEnhancement": -2151,
+              "powder": 30,
+              "mana": 36
+            },
+            "50": {
+              "match": 1,
+              "extraGear": 148,
+              "gold": 255430,
+              "goldAfterEnhancement": -392390,
+              "stonesIfSalvageRemainder": 201,
+              "stonesAfterEnhancement": -2067,
+              "powder": 50,
+              "mana": 60
+            },
+            "100": {
+              "match": 2,
+              "extraGear": 297,
+              "gold": 516660,
+              "goldAfterEnhancement": -131160,
+              "stonesIfSalvageRemainder": 399,
+              "stonesAfterEnhancement": -1869,
+              "powder": 100,
+              "mana": 120
+            },
+            "150": {
+              "match": 4,
+              "extraGear": 445,
+              "gold": 773560,
+              "goldAfterEnhancement": 125740,
+              "stonesIfSalvageRemainder": 601,
+              "stonesAfterEnhancement": -1667,
+              "powder": 150,
+              "mana": 181
+            },
+            "200": {
+              "match": 5,
+              "extraGear": 593,
+              "gold": 1026810,
+              "goldAfterEnhancement": 378990,
+              "stonesIfSalvageRemainder": 800,
+              "stonesAfterEnhancement": -1468,
+              "powder": 200,
+              "mana": 239
+            },
+            "250": {
+              "match": 7,
+              "extraGear": 741,
+              "gold": 1287740,
+              "goldAfterEnhancement": 639920,
+              "stonesIfSalvageRemainder": 997,
+              "stonesAfterEnhancement": -1271,
+              "powder": 250,
+              "mana": 300
+            }
+          },
+          "earliestMatchingDrops": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          },
+          "earliestMatchingDropsAndEnhancementBudget": {
+            "completion": 0,
+            "median": null,
+            "p90": null
+          }
+        }
+      ]
+    }
+  ]
+}

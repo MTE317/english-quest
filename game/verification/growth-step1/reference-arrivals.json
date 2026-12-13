@@ -1,0 +1,604 @@
+{
+  "source": {
+    "main": "5549f8bcc92dea3b15aaa9c780f005c5507c83a1",
+    "run": 49060599260,
+    "artifact": 16654036077,
+    "case": "public80/publicBranches",
+    "limit": 150,
+    "seeds": [
+      1,
+      2
+    ]
+  },
+  "model": "fixed credited EXP; not a fight rerun, gear/AP/enemy and overlevel feedback not recomputed",
+  "data": [
+    {
+      "policy": "public80",
+      "seedStart": 1,
+      "trialCount": 2,
+      "stars": [
+        {
+          "star": 1,
+          "start": 1,
+          "end": 10,
+          "battlesBudget": [
+            30,
+            40
+          ],
+          "priorStarCandidateCount": 2,
+          "targetStartXp": 0,
+          "targetEndXp": 4166,
+          "targetMeanXpPerBattle": [
+            105,
+            139
+          ],
+          "targetToObservedRate": null,
+          "arrivals": [
+            {
+              "seed": 1,
+              "star": 1,
+              "site": "map1_grassland",
+              "battle": 1,
+              "questions": 0,
+              "lv": 1,
+              "xp": 0,
+              "unspentAp": 0,
+              "equipped": 12,
+              "localTier": 12,
+              "weaponLocalTier": 6,
+              "enhancement": 0,
+              "projection": {
+                "current": 1,
+                "globalDouble": 1,
+                "post10Half": 1,
+                "post10Quarter": 1
+              }
+            },
+            {
+              "seed": 2,
+              "star": 1,
+              "site": "map1_grassland",
+              "battle": 1,
+              "questions": 0,
+              "lv": 1,
+              "xp": 0,
+              "unspentAp": 0,
+              "equipped": 12,
+              "localTier": 12,
+              "weaponLocalTier": 6,
+              "enhancement": 0,
+              "projection": {
+                "current": 1,
+                "globalDouble": 1,
+                "post10Half": 1,
+                "post10Quarter": 1
+              }
+            }
+          ],
+          "battle": {
+            "n": 2,
+            "p10": 1,
+            "median": 1,
+            "p90": 1
+          },
+          "lv": {
+            "n": 2,
+            "p10": 1,
+            "median": 1,
+            "p90": 1
+          },
+          "questions": {
+            "n": 2,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          },
+          "credited": {
+            "n": 2,
+            "p10": 0,
+            "median": 0,
+            "p90": 0
+          }
+        },
+        {
+          "star": 2,
+          "start": 10,
+          "end": 20,
+          "battlesBudget": [
+            35,
+            45
+          ],
+          "priorStarCandidateCount": 2,
+          "targetStartXp": 4166,
+          "targetEndXp": 25178,
+          "targetMeanXpPerBattle": [
+            467,
+            601
+          ],
+          "targetToObservedRate": 7.26,
+          "arrivals": [
+            {
+              "seed": 1,
+              "star": 2,
+              "site": "map2_sluice_ruins",
+              "battle": 16,
+              "questions": 189,
+              "lv": 4,
+              "xp": 574,
+              "unspentAp": 23.5,
+              "equipped": 27,
+              "localTier": 0,
+              "weaponLocalTier": 0,
+              "enhancement": 0,
+              "projection": {
+                "current": 4,
+                "globalDouble": 6,
+                "post10Half": 4,
+                "post10Quarter": 4
+              }
+            },
+            {
+              "seed": 2,
+              "star": 2,
+              "site": "map2_sluice_ruins",
+              "battle": 16,
+              "questions": 188,
+              "lv": 4,
+              "xp": 573,
+              "unspentAp": 41,
+              "equipped": 31,
+              "localTier": 0,
+              "weaponLocalTier": 0,
+              "enhancement": 0,
+              "projection": {
+                "current": 4,
+                "globalDouble": 6,
+                "post10Half": 4,
+                "post10Quarter": 4
+              }
+            }
+          ],
+          "battle": {
+            "n": 2,
+            "p10": 16,
+            "median": 16,
+            "p90": 16
+          },
+          "lv": {
+            "n": 2,
+            "p10": 4,
+            "median": 4,
+            "p90": 4
+          },
+          "questions": {
+            "n": 2,
+            "p10": 188.1,
+            "median": 188.5,
+            "p90": 188.9
+          },
+          "credited": {
+            "n": 2,
+            "p10": 573.1,
+            "median": 573.5,
+            "p90": 573.9
+          }
+        },
+        {
+          "star": 3,
+          "start": 20,
+          "end": 30,
+          "battlesBudget": [
+            40,
+            50
+          ],
+          "priorStarCandidateCount": 2,
+          "targetStartXp": 25178,
+          "targetEndXp": 70889,
+          "targetMeanXpPerBattle": [
+            915,
+            1143
+          ],
+          "targetToObservedRate": 20.31,
+          "arrivals": [
+            {
+              "seed": 1,
+              "star": 3,
+              "site": "map1_valley",
+              "battle": 37,
+              "questions": 399,
+              "lv": 6,
+              "xp": 1175,
+              "unspentAp": 149,
+              "equipped": 40,
+              "localTier": 0,
+              "weaponLocalTier": 0,
+              "enhancement": 0,
+              "projection": {
+                "current": 6,
+                "globalDouble": 8,
+                "post10Half": 6,
+                "post10Quarter": 6
+              }
+            },
+            {
+              "seed": 2,
+              "star": 3,
+              "site": "map1_valley",
+              "battle": 37,
+              "questions": 427,
+              "lv": 6,
+              "xp": 1304,
+              "unspentAp": 221,
+              "equipped": 41,
+              "localTier": 0,
+              "weaponLocalTier": 0,
+              "enhancement": 0,
+              "projection": {
+                "current": 6,
+                "globalDouble": 8,
+                "post10Half": 6,
+                "post10Quarter": 6
+              }
+            }
+          ],
+          "battle": {
+            "n": 2,
+            "p10": 37,
+            "median": 37,
+            "p90": 37
+          },
+          "lv": {
+            "n": 2,
+            "p10": 6,
+            "median": 6,
+            "p90": 6
+          },
+          "questions": {
+            "n": 2,
+            "p10": 401.8,
+            "median": 413,
+            "p90": 424.2
+          },
+          "credited": {
+            "n": 2,
+            "p10": 1187.9,
+            "median": 1239.5,
+            "p90": 1291.1
+          }
+        },
+        {
+          "star": 4,
+          "start": 30,
+          "end": 40,
+          "battlesBudget": [
+            45,
+            55
+          ],
+          "priorStarCandidateCount": 2,
+          "targetStartXp": 70889,
+          "targetEndXp": 147077,
+          "targetMeanXpPerBattle": [
+            1386,
+            1694
+          ],
+          "targetToObservedRate": 25.31,
+          "arrivals": [
+            {
+              "seed": 1,
+              "star": 4,
+              "site": "map4_ash_foothills",
+              "battle": 59,
+              "questions": 604,
+              "lv": 8,
+              "xp": 2713,
+              "unspentAp": 669,
+              "equipped": 43,
+              "localTier": 0,
+              "weaponLocalTier": 0,
+              "enhancement": 0,
+              "projection": {
+                "current": 8,
+                "globalDouble": 11,
+                "post10Half": 8,
+                "post10Quarter": 8
+              }
+            },
+            {
+              "seed": 2,
+              "star": 4,
+              "site": "map4_ash_foothills",
+              "battle": 59,
+              "questions": 646,
+              "lv": 8,
+              "xp": 2889,
+              "unspentAp": 763.5,
+              "equipped": 44,
+              "localTier": 0,
+              "weaponLocalTier": 0,
+              "enhancement": 0,
+              "projection": {
+                "current": 8,
+                "globalDouble": 11,
+                "post10Half": 8,
+                "post10Quarter": 8
+              }
+            }
+          ],
+          "battle": {
+            "n": 2,
+            "p10": 59,
+            "median": 59,
+            "p90": 59
+          },
+          "lv": {
+            "n": 2,
+            "p10": 8,
+            "median": 8,
+            "p90": 8
+          },
+          "questions": {
+            "n": 2,
+            "p10": 608.2,
+            "median": 625,
+            "p90": 641.8
+          },
+          "credited": {
+            "n": 2,
+            "p10": 2730.6,
+            "median": 2801,
+            "p90": 2871.4
+          }
+        },
+        {
+          "star": 5,
+          "start": 40,
+          "end": 50,
+          "battlesBudget": [
+            50,
+            60
+          ],
+          "priorStarCandidateCount": 2,
+          "targetStartXp": 147077,
+          "targetEndXp": 258572,
+          "targetMeanXpPerBattle": [
+            1859,
+            2230
+          ],
+          "targetToObservedRate": 35.72,
+          "arrivals": [
+            {
+              "seed": 1,
+              "star": 5,
+              "site": "map5_transport",
+              "battle": 76,
+              "questions": 789,
+              "lv": 10,
+              "xp": 4655,
+              "unspentAp": 1154,
+              "equipped": 43,
+              "localTier": 0,
+              "weaponLocalTier": 0,
+              "enhancement": 0,
+              "projection": {
+                "current": 10,
+                "globalDouble": 13,
+                "post10Half": 10,
+                "post10Quarter": 11
+              }
+            },
+            {
+              "seed": 2,
+              "star": 5,
+              "site": "map5_transport",
+              "battle": 66,
+              "questions": 760,
+              "lv": 9,
+              "xp": 3579,
+              "unspentAp": 948.5,
+              "equipped": 45,
+              "localTier": 0,
+              "weaponLocalTier": 0,
+              "enhancement": 0,
+              "projection": {
+                "current": 9,
+                "globalDouble": 12,
+                "post10Half": 9,
+                "post10Quarter": 9
+              }
+            }
+          ],
+          "battle": {
+            "n": 2,
+            "p10": 67,
+            "median": 71,
+            "p90": 75
+          },
+          "lv": {
+            "n": 2,
+            "p10": 9.1,
+            "median": 9.5,
+            "p90": 9.9
+          },
+          "questions": {
+            "n": 2,
+            "p10": 762.9,
+            "median": 774.5,
+            "p90": 786.1
+          },
+          "credited": {
+            "n": 2,
+            "p10": 3686.6,
+            "median": 4117,
+            "p90": 4547.4
+          }
+        },
+        {
+          "star": 6,
+          "start": 50,
+          "end": 60,
+          "battlesBudget": [
+            55,
+            65
+          ],
+          "priorStarCandidateCount": 2,
+          "targetStartXp": 258572,
+          "targetEndXp": 409608,
+          "targetMeanXpPerBattle": [
+            2324,
+            2747
+          ],
+          "targetToObservedRate": 30.29,
+          "arrivals": [
+            {
+              "seed": 1,
+              "star": 6,
+              "site": "map5_corrosion_lab",
+              "battle": 97,
+              "questions": 1167,
+              "lv": 12,
+              "xp": 7852,
+              "unspentAp": 1891,
+              "equipped": 43,
+              "localTier": 0,
+              "weaponLocalTier": 0,
+              "enhancement": 0,
+              "projection": {
+                "current": 12,
+                "globalDouble": 16,
+                "post10Half": 14,
+                "post10Quarter": 17
+              }
+            },
+            {
+              "seed": 2,
+              "star": 6,
+              "site": "map5_corrosion_lab",
+              "battle": 102,
+              "questions": 1355,
+              "lv": 13,
+              "xp": 9219,
+              "unspentAp": 2171,
+              "equipped": 44,
+              "localTier": 0,
+              "weaponLocalTier": 0,
+              "enhancement": 0,
+              "projection": {
+                "current": 13,
+                "globalDouble": 17,
+                "post10Half": 16,
+                "post10Quarter": 19
+              }
+            }
+          ],
+          "battle": {
+            "n": 2,
+            "p10": 97.5,
+            "median": 99.5,
+            "p90": 101.5
+          },
+          "lv": {
+            "n": 2,
+            "p10": 12.1,
+            "median": 12.5,
+            "p90": 12.9
+          },
+          "questions": {
+            "n": 2,
+            "p10": 1185.8,
+            "median": 1261,
+            "p90": 1336.2
+          },
+          "credited": {
+            "n": 2,
+            "p10": 7988.7,
+            "median": 8535.5,
+            "p90": 9082.3
+          }
+        },
+        {
+          "star": 7,
+          "start": 60,
+          "end": 70,
+          "battlesBudget": [
+            60,
+            70
+          ],
+          "priorStarCandidateCount": 2,
+          "targetStartXp": 409608,
+          "targetEndXp": 604007,
+          "targetMeanXpPerBattle": [
+            2778,
+            3240
+          ],
+          "targetToObservedRate": 35.29,
+          "arrivals": [
+            {
+              "seed": 1,
+              "star": 7,
+              "site": "map5_sector_zero",
+              "battle": 112,
+              "questions": 1365,
+              "lv": 14,
+              "xp": 10791,
+              "unspentAp": 2524,
+              "equipped": 43,
+              "localTier": 0,
+              "weaponLocalTier": 0,
+              "enhancement": 0,
+              "projection": {
+                "current": 14,
+                "globalDouble": 18,
+                "post10Half": 17,
+                "post10Quarter": 21
+              }
+            },
+            {
+              "seed": 2,
+              "star": 7,
+              "site": "map5_sector_zero",
+              "battle": 117,
+              "questions": 1559,
+              "lv": 15,
+              "xp": 12425,
+              "unspentAp": 2849,
+              "equipped": 45,
+              "localTier": 0,
+              "weaponLocalTier": 0,
+              "enhancement": 0,
+              "projection": {
+                "current": 15,
+                "globalDouble": 19,
+                "post10Half": 18,
+                "post10Quarter": 23
+              }
+            }
+          ],
+          "battle": {
+            "n": 2,
+            "p10": 112.5,
+            "median": 114.5,
+            "p90": 116.5
+          },
+          "lv": {
+            "n": 2,
+            "p10": 14.1,
+            "median": 14.5,
+            "p90": 14.9
+          },
+          "questions": {
+            "n": 2,
+            "p10": 1384.4,
+            "median": 1462,
+            "p90": 1539.6
+          },
+          "credited": {
+            "n": 2,
+            "p10": 10954.4,
+            "median": 11608,
+            "p90": 12261.6
+          }
+        }
+      ]
+    }
+  ]
+}

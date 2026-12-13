@@ -1,0 +1,61 @@
+name: Growth STEP1 natural campaigns
+on:
+  workflow_dispatch:
+  push:
+    branches: ['review/growth-step1']
+    paths:
+      - '.github/workflows/growth-step1-campaign.yml'
+      - 'game/verification/growth-step1/sim-*'
+      - 'game/verification/difficulty-design/campaign-play.mjs'
+permissions:
+  contents: read
+jobs:
+  campaign:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        arm: [beginner, standard, expert]
+        start: [1, 3, 5, 7, 9, 11]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test game/verification/growth-step1/sim-policy.test.mjs
+      - run: bash game/verification/growth-step1/sim-run.sh "$ARM" "$START" 2 300 "artifacts/$ARM-$START.json"
+        env:
+          ARM: ${{ matrix.arm }}
+          START: ${{ matrix.start }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: growth-${{ matrix.arm }}-${{ matrix.start }}
+          path: artifacts/*.json
+          if-no-files-found: error
+  summarize:
+    needs: campaign
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: growth-*
+          path: campaigns
+      - name: Verify seed coverage and create the arrival ledger
+        env:
+          GROWTH_EXPECT_SEEDS: '12'
+          GROWTH_EXPECT_LIMIT: '300'
+        run: |
+          node --test game/verification/growth-step1/*.test.mjs
+          mkdir -p report
+          node game/verification/growth-step1/campaign-report.mjs report/campaign-ledger campaigns/*/*.json
+          node game/verification/growth-step1/curve.mjs campaigns/*/*.json > report/curve-projections.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: growth-step1-ledger
+          path: report/
+          if-no-files-found: error
