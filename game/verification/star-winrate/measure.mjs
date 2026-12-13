@@ -20,7 +20,8 @@ import {RARITY_FIRST,RARITY_FIRST_IDS} from '../../js/rarity-first.js';
 import {pinEnemyStatPreview,encounterStatsForRun} from '../../js/encounter-stat-preview.js';
 import {makeEncounter,makeWorldBountyOffer} from '../../js/encounter.js';
 import {createBattle,nextTurn,prepareQuizAction,actionOptions,setPending,resolvePending,finishBattle,battleRewards,targetKind} from '../../js/battle.js';
-import {recoverAfterBattle} from '../../js/dungeon.js';
+import {applyEnemyTacticsForRun} from '../../js/enemy-tactics-rollout.js';
+import {activeWorldEnemyCombatRules,applyScopedBossBasicAttacks,recoverAfterBattle} from '../../js/dungeon.js';
 import {chooseAction,prepareNextBattle,rngFor} from '../../../sim/balance.mjs';
 
 export const spec=JSON.parse(readFileSync(new URL('spec.json',import.meta.url),'utf8'));
@@ -111,7 +112,7 @@ export function fixture(d,p,{fixedGrowth=false}={}){
   const growth=fixedGrowth?s:p;
   const g=createNewGame(d,defaultPartySpecs(d));
   assert.deepEqual(g.party.map(m=>m.job),spec.jobs);
-  g.rank=d.ranks.find(r=>r.facilityCap>=p.star)?.id??d.ranks.at(-1).id;
+  if(d.ranks?.length) g.rank=d.ranks.find(r=>r.facilityCap>=p.star)?.id??d.ranks.at(-1).id;
   const entry=p.star===1&&p.stage===0, gearStar=Math.max(1,p.star+p.offset);
   const defs=entry?[]:dropRefreshPool(d,gearStar).flatMap(x=>x.defs).sort((a,b)=>Number(!introTrialRow(d,a.id))-Number(!introTrialRow(d,b.id))||Number(!!a.recipeId)-Number(!!b.recipeId)||a.id.localeCompare(b.id));
   const picks=[];
@@ -152,30 +153,38 @@ export function fixture(d,p,{fixedGrowth=false}={}){
 }
 const roleOrder=['normal','strong','midboss','boss','bounty'];
 const classify=(d,foes)=>roleOrder[Math.max(...foes.map(e=>roleOrder.indexOf(dropRefreshRole(d,e))))];
-export function formations(d,node,n){
+export function formations(d,node,n,salt=0){
   const rows=d.dungeonFloors.filter(x=>x.dungeonId===node.id);
   const ordinary=rows.filter(x=>x.worldEncounter?.formation);
   const fixed=rows.filter(x=>x.worldFixedEncounter);
   const pools=Object.fromEntries(roleOrder.map(r=>[r,[]]));
   const take=(foes,row,seed,season)=>{const r=classify(d,foes);if(pools[r])pools[r].push({foes,seed,season,floor:row.floor});};
   for(let i=0;i<n*12&&ordinary.length&&(pools.normal.length<n||pools.strong.length<n);i++){
-    const seed=seedFor(node.id,'ordinary',i),rng=rngFor(seed),row=ordinary[i%ordinary.length],season=seasons[i%4];
+    const seed=seedFor(node.id,'ordinary',salt,i),rng=rngFor(seed),row=ordinary[i%ordinary.length],season=seasons[i%4];
     const foes=makeEncounter(d,node.id,row.floor,rng,{season,elites:true});
     const r=classify(d,foes);if(pools[r]?.length<n)take(foes,row,seed,season);
   }
   for(const row of fixed)for(let i=0;i<n;i++){
-    const seed=seedFor(node.id,'fixed',row.floor,i);
+    const seed=seedFor(node.id,'fixed',salt,row.floor,i);
     take(makeEncounter(d,node.id,row.floor,rngFor(seed),{boss:true,season:seasons[i%4]}),row,seed,seasons[i%4]);
   }
   for(const option of node.bounties??[])for(let i=0;i<n;i++){
-    const seed=seedFor(node.id,option.id,i),season=seasons[i%4],row=rows.find(x=>x.floor===option.floors[i%option.floors.length]);
+    const seed=seedFor(node.id,option.id,salt,i),season=seasons[i%4],row=rows.find(x=>x.floor===option.floors[i%option.floors.length]);
     assert(row,'bounty floor missing');
     take(makeWorldBountyOffer(d,node.id,row,option,season,rngFor(seed)).enemies,row,seed,season);
   }
   return pools;
 }
-function battle(d,g,foes,seed,first=true){
-  const b=createBattle(d,g,{enemies:structuredClone(foes),seed,firstBattle:first,canFlee:false});
+export function prepareBenchmarkEnemies(foes,combat){
+  const enemies=structuredClone(foes);
+  if(combat) {
+    applyEnemyTacticsForRun(combat,enemies);
+    applyScopedBossBasicAttacks(combat,enemies);
+  }
+  return enemies;
+}
+function battle(d,g,foes,seed,first=true,combat=null){
+  const b=createBattle(d,g,{enemies:prepareBenchmarkEnemies(foes,combat),seed,firstBattle:first,canFlee:false});
   const answer=rngFor(seed^0x5f3759df);let ticks=0,questions=0,correct=0,blocked=0;
   while(!b.result&&ticks++<1500&&questions<400){
     if(!nextTurn(d,g,b))break;
@@ -215,7 +224,7 @@ function adjusted(foes,patch,role){
     return out;
   });
 }
-function expedition(d,setup,node,seed,patch){
+function expedition(d,setup,node,seed,patch,rules){
   const g=structuredClone(setup.game),initial={...g.items},rows=d.dungeonFloors.filter(r=>r.dungeonId===node.id);
   const rng=rngFor(seed),season=seasons[seed%4];let result=null,rounds=0,questions=0,blocked=0,battles=0,bossReached=false,bossEntry=null;
   for(const row of rows)for(let i=0;i<row.battles;i++){
@@ -225,7 +234,7 @@ function expedition(d,setup,node,seed,patch){
     const foes=makeEncounter(d,node.id,row.floor,rng,{boss,season,elites:!boss});
     const role=classify(d,foes);
     if(role==='boss'){bossReached=true;bossEntry={hp:g.party.reduce((a,m)=>a+m.hp,0)/g.party.reduce((a,m)=>a+maxHp(d,m),0),mp:g.party.reduce((a,m)=>a+m.mp,0)/g.party.reduce((a,m)=>a+maxMp(d,m),0)};}
-    result=battle(d,g,adjusted(foes,patch,role),seedFor(seed,row.floor,i),!battles++);
+    result=battle(d,g,adjusted(foes,patch,role),seedFor(seed,row.floor,i),!battles++,{...rules,dungeonId:node.id,floor:row.floor});
     rounds+=result.rounds;questions+=result.questions;blocked+=result.blocked;
     if(result.win){
       const rewards=battleRewards(d,g,result.b,{dungeonId:node.id});
@@ -236,9 +245,16 @@ function expedition(d,setup,node,seed,patch){
   assert(result,'empty route '+node.id);
   return {...result,b:undefined,rounds,questions,blocked,medicine:usedItems(initial,g.items),battles,bossReached,bossEntry};
 }
-export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=false,patch=null}={}){
+export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=false,patch=null,salt=0,overrides=null}={}){
   const live=await loadLiveData(),pin={};pinEnemyStatPreview(live,pin);
   const d=encounterStatsForRun(live,pin);
+  if(overrides) {
+    const map=new Map(d.encounterStatsByStar);
+    for(const [star,rows] of Object.entries(overrides)) map.set(Number(star),new Map([...map.get(Number(star))??[],...Object.entries(rows)]));
+    d.encounterStatsByStar=map;
+  }
+  const rules=activeWorldEnemyCombatRules(d);
+
   const report={spec,enemyStatRevisions:pin.enemyStatRevisions,fixtures:[],sites:[],summary:[],future:[]};
   for(const star of stars){
     const nodes=d.worldRoutes.nodes.filter(x=>x.rank===star&&!x.pending&&d.dungeonFloors.some(r=>r.dungeonId===x.id));
@@ -248,12 +264,12 @@ export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=fal
     const bags=new Map();
     const targets=spec.targets[star<=3?'early':'late'];
     for(const node of nodes){
-      const pools=formations(d,node,n);
+      const pools=formations(d,node,n,salt);
       for(const setup of setups){
         const stage=setup.profile.stage;
         for(const role of roleOrder){
-          const samples=pools[role].map(({foes,seed})=>{
-            const g=structuredClone(setup.game),r=battle(d,g,adjusted(foes,patch,role),seed);
+          const samples=pools[role].map(({foes,seed,floor})=>{
+            const g=structuredClone(setup.game),r=battle(d,g,adjusted(foes,patch,role),seed,true,{...rules,dungeonId:node.id,floor});
             return {...r,b:undefined,medicine:usedItems(setup.game.items,g.items)};
           });
           const key=stage+':'+role;
@@ -262,7 +278,7 @@ export async function run({stars=[1,2,3,4,5,6,7,8],n=12,routes=3,fixedGrowth=fal
           report.sites.push({star,site:node.id,stage,role,...summarize(samples,targets[role][stage])});
         }
         if(routes){
-          const xs=Array.from({length:routes},(_,i)=>expedition(d,setup,node,seedFor(node.id,'route',i),patch));
+          const xs=Array.from({length:routes},(_,i)=>expedition(d,setup,node,seedFor(node.id,'route',salt,i),patch,rules));
           report.sites.push({star,site:node.id,stage,role:'route',...summarize(xs,null),bossReached:xs.filter(x=>x.bossReached).length,
             bossEntryHp:mean(xs.filter(x=>x.bossEntry).map(x=>x.bossEntry.hp)),bossEntryMp:mean(xs.filter(x=>x.bossEntry).map(x=>x.bossEntry.mp))});
         }
@@ -278,7 +294,9 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
   assert(stars.every(x=>Number.isInteger(x)&&x>=1&&x<=8)&&Number.isInteger(n)&&n>0&&Number.isInteger(routes)&&routes>=0);
   const patchPath=get('patch',''),patch=patchPath?JSON.parse(readFileSync(patchPath,'utf8')):null;
   if(patch)for(const [role,row] of Object.entries(patch)){assert(roleOrder.includes(role));for(const [k,v] of Object.entries(row))assert(['hp','str','mag','def','res','spd'].includes(k)&&Number.isFinite(v)&&v>0);}
-  const result=await run({stars,n,routes,fixedGrowth:process.argv.includes('--fixed-growth'),patch});
+  const salt=Number(get('salt','0')); assert(Number.isSafeInteger(salt));
+  const overridesFile=get('overrides',''); const overrides=overridesFile?JSON.parse(readFileSync(overridesFile,'utf8')):null;
+  const result=await run({stars,n,routes,salt,overrides,fixedGrowth:process.argv.includes('--fixed-growth'),patch});
   writeFileSync(get('out','star-winrate.json'),JSON.stringify(result,null,2)+'\n');
   console.log('star,stage,role,n,wins,winPct,target,delta,timeouts,blocked');
   for(const r of result.summary)console.log([r.star,r.stage,r.role,r.n,r.wins,r.winPct,r.target,r.delta,r.timeouts,r.blocked].join(','));

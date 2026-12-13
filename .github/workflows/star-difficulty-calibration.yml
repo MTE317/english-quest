@@ -1,0 +1,36 @@
+name: Star difficulty calibration
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/star-difficulty-calibration.yml'
+      - 'game/verification/star-winrate/calibrate.mjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  star1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Fit candidate and repeat with two seed sets
+        run: |
+          set -e
+          mkdir -p results
+          node game/verification/star-winrate/calibrate.mjs 1 search results 0 8
+          node game/verification/star-winrate/calibrate.mjs 1 verify results 0 200 12 &
+          paired=$!
+          node game/verification/star-winrate/calibrate.mjs 1 verify results 2718 200 12 &
+          held=$!
+          status=0
+          wait "$paired" || status=1
+          wait "$held" || status=1
+          exit "$status"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: star-1-calibration
+          path: results/
