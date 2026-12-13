@@ -1,0 +1,84 @@
+{
+  "sourceCommit": "b654efaf2b8241f5e7b484339b91728c7699c161",
+  "initial": [
+    20,
+    20,
+    20,
+    20,
+    20,
+    20
+  ],
+  "ultimate": {
+    "minimumAp": 80,
+    "minimumSkills": 3
+  },
+  "capacity": {
+    "actions": 15,
+    "passives": 15
+  },
+  "oldTree": [
+    [
+      "vit1",
+      10
+    ],
+    [
+      "str1",
+      10
+    ],
+    [
+      "mag1",
+      10
+    ],
+    [
+      "vit2",
+      10
+    ],
+    [
+      "guard",
+      10
+    ],
+    [
+      "explore",
+      10
+    ],
+    [
+      "vit3",
+      10
+    ],
+    [
+      "cap1",
+      20
+    ],
+    [
+      "cap2",
+      20
+    ],
+    [
+      "mana2",
+      20
+    ]
+  ],
+  "ranges": {
+    "mastery": [
+      255,
+      405
+    ],
+    "maximum": [
+      985,
+      1975
+    ],
+    "maximumE": [
+      1105,
+      2260
+    ],
+    "ultimateTotalMin": [
+      140,
+      140
+    ]
+  },
+  "totals": {
+    "learn": 15615,
+    "maximum": 75925,
+    "maximumE": 86515
+  }
+}
