@@ -108,7 +108,7 @@ test('公開相当の全MAPデータで調合・戦闘・遠征報酬・帰還�
  const {startRun,startNextBattle,afterBattle,chooseWorldBounty,returnToTown}=await import('../js/dungeon.js');
  const {brew}=await import('../js/workshop.js');
  const {setPending,resolvePending,targetKind,battleStats}=await import('../js/battle.js');
- const raw={...loadRaw(),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
+ const raw={...loadRaw({currentMap1:true}),materialCraftRecipes:readJson('material_craft_recipes_v2.json'),recipeUnlocks:readJson('recipe_unlocks.json')};
  raw.balance.loot_refresh.active=true;
  raw.balance.alchemy_v2={enabled:true,maxStar:7};
  const data=buildGameData(raw);

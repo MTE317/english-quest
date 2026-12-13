@@ -4,10 +4,18 @@ import { bountyProbability } from '../../js/encounter.js?v=comprehensive-audit-1
 import { readCsv,readJson } from '../../tests/helpers.js';
 import { writeFileSync } from 'node:fs';
 
-export function loadRaw() {
+export function loadRaw({currentMap1=false}={}) {
   const raw = Object.fromEntries(Object.entries(GAME_FILES).map(([key,path]) =>
     [key,path.endsWith('.json') ? readJson(path) : readCsv(path).rows]));
   for (const [key,file] of Object.entries({map1Crafting:'map1_crafting.json',worldEnemyRedesign:'world_enemy_redesign.json',monsterMaterialDrops:'monster_material_drops_v2.json'})) raw[key]=readJson(file);
+  if (currentMap1) {
+    raw.worldStar1Encounters=readJson('world_star1_encounters.json');
+  } else if (raw.balance.encounter_stat_preview?.some(x=>x.star===1&&x.revision===1)) {
+    // Most callers explicitly exercise the pre-v3 fixtures. Use their archived ★1
+    // snapshot, rather than loading a current profile for a v3-only monster ID.
+    raw.balance.encounter_stat_preview=raw.balance.encounter_stat_preview
+      .filter(x=>x.star!==1||x.revision===1).map(x=>x.star===1?{...x,enabled:true}:x);
+  }
   return raw;
 }
 
