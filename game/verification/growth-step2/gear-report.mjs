@@ -43,8 +43,16 @@ body.push('### 重量・固定効果の差：同系列、コモン+0→コモン
    const count=(rows,k)=>rows.reduce((n,r)=>n+key(r,k),0);
    return [x.star,['down','same','up'].map(k=>count(weight,k)).join('/'),count(fixed,'up')+'/'+count(fixed,'n')];
  })),'');
+body.push('### 付与込みの武器：旧レア+5→新コモン+0で付与・固定能力が下がった件数','',
+ table(['到達★','STR','DEX','MAG','MND','その他の効果数'],
+ ['2','3','4','5','6','7'].map(Number).filter(star=>coverage.some(x=>x.star===star)).map(star=>[star,
+   ...['str','dex','mag','mnd','conditionalEffectCount'].map(stat=>{
+     const [r]=found(star,'weapon',2,0,5,0,'actual_rolls',stat);
+     return r?key(r,'down')+'/'+key(r,'n'):'—';
+   })
+ ])), '', '各銘柄ペアは3回の抽選。能力別の母数は両方0を除いた数。効果数は回避や耐性等の有用性・倍率を表さない。','');
 const battleCases=battles.filter(r=>r.from.rarity===2&&r.from.enh===5);
-body.push('### 固定ペアでの実戦：旧レア+5からの乗り換え', '',
+if(battleCases.length)body.push('### 固定ペアでの実戦：旧レア+5からの乗り換え', '',
  table(['到達★','新装備','敵','試行','同時更新枠','勝利 旧→新','出題数 旧→新','MP残割合 旧→新'],
  battleCases.map(r=>[r.star,rarities[r.to.rarity]+'+'+r.to.enh,r.role==='normal'?'道中':'ボス',r.n,r.swapped,
  r.before.wins+'→'+r.after.wins,r.before.questions+'→'+r.after.questions,r.before.mp+'→'+r.after.mp])), '');
