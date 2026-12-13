@@ -29,6 +29,34 @@ test('図鑑の行動・能力は公開遠征の現行値と一致し、未遭�
   const old={catalog:{monsters:[monster.id]},worldJourney:{seen:[node.key]}};
   assert.equal(catalogSites(data,old,monster)[0].observed,false);
   assert.deepEqual(monsterCatalogDetail(data,{catalog:{monsters:[]}},monster),[]);
+  // Minimal DOM for rendering the actual catalog, without a browser.
+  class FakeNode {
+    constructor(value=''){this.value=value;this.children=[];}
+    append(...children){this.children.push(...children);}
+    replaceChildren(...children){this.children=children;}
+    setAttribute(){}
+    get textContent(){return this.value+this.children.map(c=>c.textContent).join(' ');}
+    set textContent(v){this.value=v;this.children=[];}
+  }
+  const previous={Node:globalThis.Node,document:globalThis.document};
+  globalThis.Node=FakeNode;
+  globalThis.document={createElement:()=>new FakeNode(),createTextNode:v=>new FakeNode(String(v))};
+  try {
+    const view=count=>{
+      game.catalog.defeats={[monster.id]:count};
+      return monsterCatalogDetail(data,game,monster).map(n=>n.textContent).join(' ');
+    };
+    assert.doesNotMatch(view(0),/花羽の風|しびれ花粉|魔素/);
+    assert.match(view(1),/花羽の風/);
+    assert.doesNotMatch(view(1),/しびれ花粉|魔素/);
+    assert.match(view(2),/しびれ花粉/);
+    assert.doesNotMatch(view(4),/魔素/);
+    assert.match(view(5),/魔素/);
+    assert.doesNotMatch(view(5),/盗品候補|共通装備|エンチャント粉/);
+  } finally {
+    globalThis.Node=previous.Node;
+    globalThis.document=previous.document;
+  }
 });
 
 test('属性耐性の通常は集約し、弱点・耐性だけを種類別に列挙する',()=>{
