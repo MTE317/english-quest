@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {profiles,spec,fixture,formations,prepareBenchmarkEnemies} from '../verification/star-winrate/measure.mjs';
+import {profiles,spec,fixture,formations,prepareBenchmarkEnemies,routeEliteAllowance,run} from '../verification/star-winrate/measure.mjs';
 import {loadLiveData} from '../verification/difficulty-design/live-data.mjs';
 import {pinEnemyStatPreview,encounterStatsForRun} from '../js/encounter-stat-preview.js';
 
@@ -58,4 +58,16 @@ test('★1 S0の補給感度は編成を固定し、初期資金から道具代�
   assert(paid.items.potion>0&&paid.items.ether>0&&paid.items.revive_salts>0);
   assert(paid.goldSpent>0&&paid.game.gold>=0);
   assert.equal(paid.game.gold+paid.goldSpent,fresh.game.gold);
+});
+
+test('踏破ベンチマークは遠征のエリート上限と中ボスの到達を別集計する',async()=>{
+  assert.equal(routeEliteAllowance({monsterElites:{maxPerExpedition:1}},0),1);
+  assert.equal(routeEliteAllowance({monsterElites:{maxPerExpedition:1}},1),0);
+  assert.equal(routeEliteAllowance({balance:{dungeon:{elite_max_per_run:2}}},1),1);
+  const result=await run({stars:[1],stages:[2],roles:[],n:1,routes:1,salt:2718,supplies:'starter-budget'});
+  assert.equal(result.summary.length,0);
+  assert(result.sites.length>0&&result.sites.every(row=>row.role==='route'&&row.maxElitesSeen<=1));
+  const well=result.sites.find(row=>row.site==='map1_well');
+  assert.equal(well.midbossReached,1);
+  assert.equal(well.bossReached,0);
 });
