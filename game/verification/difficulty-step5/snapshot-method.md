@@ -23,3 +23,11 @@ EQ5_PREP=1 EQ_CAMPAIGN_COMMIT="$(git rev-parse HEAD)" node game/verification/dif
 深掘りの別系列 `EQ5_PREP=1 EQ5_DEEP_PREP=1` は各★で最大9追加遠征。S3の後に限り、当★・レジェンダリー以上の獲得済み装備について、合法な範囲で+5と2回まで再抽選を試みる。基本職の転職とパッシブ継承は実需がある2人のみ、費用とAPを記録。資源不足の場合はその時点で止め、理想装備や能力は補わない。
 
 高★まで早く進める比較では `EQ5_FOCUS_STAR=7` のように集中先を1つ設定できる。実現しなかった場合でも、系列の `step5Coverage` に到達段階・成功した支払い・立ち寄り回数が残る。
+
+全体の追加育成からS4が見つからなかった★1・6は、実際のS3町セーブの別分岐から再確認する。入手済みの装備を重量・装着制限内で使い、保管中の同★・非高レア・未強化品だけを分解する。獲得済みの石・粉・Gで強化と数値再抽選を実行し、支払前後を台帳化する。元のS3状態・戦闘数は変更しない。この追加方策は「同系列のS3後に、町で追加支出して成立した例」であって、普通に遊ぶだけでS4になる確率や必要戦闘数の推定ではない。
+
+```sh
+node game/verification/difficulty-step5/s4-paid-extension.mjs catalog/all.jsonl.gz paid-s4.jsonl.gz 1 6 > paid-s4-attempts.json
+node game/verification/difficulty-step5/ledger.mjs paid-s4-ledger paid-s4.jsonl.gz
+node game/verification/difficulty-step5/replay.mjs paid-s4.jsonl.gz --mode both --cohort s4-extension --accuracy 60,80,100 --seeds 72 --route-seeds 8 --out paid-s4-replay.jsonl
+```

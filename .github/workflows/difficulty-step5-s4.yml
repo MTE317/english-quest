@@ -1,0 +1,103 @@
+name: Difficulty STEP5 paid S4 checkpoints
+on:
+  push:
+    branches: ['review/difficulty-step5']
+    paths:
+      - '.github/workflows/difficulty-step5-s4.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+env:
+  REFERENCE_RUN: '49121039597'
+  REFERENCE_SHA: '3a096d5d49a91f01f78c280f3471ec9c1fb0d724'
+jobs:
+  checkpoints:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify reference source SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$REFERENCE_RUN" --jq .head_sha)"
+          [[ "$sha" == "$REFERENCE_SHA" ]]
+      - uses: actions/download-artifact@v4
+        with:
+          name: step5-reference-corpus
+          repository: ${{ github.repository }}
+          run-id: ${{ env.REFERENCE_RUN }}
+          github-token: ${{ github.token }}
+          path: catalog
+      - name: Pay for preparation using only banked S3 resources
+        run: |
+          mkdir extended merged
+          node game/verification/difficulty-step5/s4-paid-extension.mjs catalog/all.jsonl.gz extended/paid-s4.jsonl.gz 1 6 > extended/attempts.json
+          cat catalog/all.jsonl.gz extended/paid-s4.jsonl.gz > merged/all.jsonl.gz
+          node game/verification/difficulty-step5/ledger.mjs merged merged/all.jsonl.gz
+          cp merged/party-coverage.csv extended/
+          node --test game/verification/difficulty-step5/*.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step5-extended-corpus
+          path: extended/
+          if-no-files-found: error
+  replay:
+    needs: checkpoints
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          name: step5-extended-corpus
+          path: extended
+      - name: Replay paid S4 separately at 60, 80 and 100 percent
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: |
+          mkdir replays
+          node game/verification/difficulty-step5/replay.mjs extended/paid-s4.jsonl.gz --mode both --cohort s4-extension --accuracy 60,80,100 --seeds 72 --route-seeds 8 --shard-index "$SHARD" --shard-count 4 --out "replays/s4-$SHARD.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step5-extended-replay-${{ matrix.shard }}
+          path: replays/
+          if-no-files-found: error
+  report:
+    needs: replay
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: step5-extended-replay-*
+          merge-multiple: true
+          path: replays
+      - name: Aggregate paid-only comparisons
+        run: |
+          args=()
+          files=()
+          for f in replays/*.jsonl; do
+            if [[ "$f" == *.coverage.jsonl ]]; then args+=(--coverage "$f"); else files+=("$f"); fi
+          done
+          [[ ${#files[@]} == 4 && ${#args[@]} == 8 ]]
+          node game/verification/difficulty-step5/report.mjs "${files[@]}" "${args[@]}" --out report
+      - uses: actions/upload-artifact@v4
+        with:
+          name: step5-extended-report
+          path: report/
+          if-no-files-found: error

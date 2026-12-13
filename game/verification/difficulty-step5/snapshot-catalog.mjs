@@ -31,7 +31,7 @@ const sum = a=>a.reduce((s,n)=>s+n,0);
 function currentCore(data,g,star,exclude) {
  return g.party.flatMap((m,i)=>Object.entries(m.equip??{}).filter(([slot,item])=>item&&usefulCore.has(slot)&&!exclude.has(item.uid)&&gearDef(data,item).star===star).map(([slot,item])=>({member:i,slot,uid:item.uid,rarity:item.rarity,enh:item.enh??0,id:item.id})));
 }
-function packParty(data,g) {
+export function packParty(data,g) {
  return g.party.map(m=>{
   const stats=computeStats(data,m);
   const slots=Object.fromEntries(Object.entries(m.equip??{}).flatMap(([slot,item])=>{
