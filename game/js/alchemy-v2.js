@@ -69,7 +69,7 @@ export function alchemyCatalog(maxStar=10) {
  add(1,'return_feather','帰還の羽','return_town','party',null,'戦利品を持ち帰って町に戻る',{mana:5,qty:1,gold:10000,fixedId:'return_feather'});
  return {items,recipes};
 }
-// 開発段階のため明示的な opt-in のみ。遠征UI・報酬フック完成までは公開不可。
+// ブラウザ試遊用設定と直接ビルドの明示 opt-in を分離。
 // legacy IDは意図的に再利用。公開時は初期化または別途移行を必須とする。
 export function installAlchemyV2(data){
  if(data.balance?.alchemy_v2?.enabled!==true)return data;

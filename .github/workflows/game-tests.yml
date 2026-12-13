@@ -28,6 +28,9 @@ jobs:
           node-version: '22'
       - name: Check browser module imports and exports
         run: node --experimental-vm-modules scripts/check-game-modules.cjs
+      - name: Run alchemy v2 focused tests
+        working-directory: game
+        run: node --test tests/alchemy-v2.test.js
       - name: Run game unit and integration tests
         working-directory: game
         run: npm test

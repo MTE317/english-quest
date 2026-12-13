@@ -1,5 +1,5 @@
 import { selectAlchemyExpedition, applyAlchemyExpedition, rewardForAlchemyRun } from './alchemy-v2.js';
-import { starStoneId } from './workshop-materials.js';
+import { starStoneId } from './workshop-materials.js?v=difficulty-equipment-1';
 import {pinEnemyStatPreview} from './encounter-stat-preview.js';
 import { STAR1_ENCOUNTER_REVISION } from './world-star1-encounters.js';
 import {horizonAllowance} from './horizon-skill-refresh.js';
